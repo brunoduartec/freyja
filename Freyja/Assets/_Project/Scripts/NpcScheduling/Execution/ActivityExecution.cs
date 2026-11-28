@@ -134,7 +134,7 @@ namespace Freyja.NpcScheduling.Execution
                 if(!waitStarted){stepStartedSeconds=now;waitStarted=true;}
                 return now-stepStartedSeconds>=step.DurationSeconds?OperationStatus.Succeeded:OperationStatus.Running;
             }
-            if(step.Action=="move_to"||step.Action=="align_to"||step.Action=="play_animation")
+            if(step.Action=="move_to"||step.Action=="align_to"||step.Action=="equip_prop"||step.Action=="unequip_prop"||step.Action=="play_animation"||step.Action=="hold_animation")
             {
                 if(operation==null)
                 {
@@ -226,7 +226,8 @@ namespace Freyja.NpcScheduling.Execution
         {
             if(operation==null)
             {
-                try{operation=ports.Begin("play_animation",intent.NpcId,ExecutionId,effectiveTarget,null,"stand_up",now);}
+                string cleanupAnimation=String.IsNullOrWhiteSpace(recipe.CleanupAnimation)?"stand_up":recipe.CleanupAnimation;
+                try{operation=ports.Begin("play_animation",intent.NpcId,ExecutionId,effectiveTarget,null,cleanupAnimation,now);}
                 catch{operation=null;}
                 if(operation==null){reason="pose_restore_failed";return OperationStatus.Failed;}
             }

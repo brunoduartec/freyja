@@ -16,6 +16,11 @@ namespace Freyja.NpcScheduling.Unity
         [SerializeField,Min(0.01f)] private float arrivalTolerance = 0.3f;
         [SerializeField,Min(0.01f)] private float alignmentTolerance = 1.35f;
         [SerializeField] private string idleDestinationPointId;
+        [SerializeField] private GameObject activityPropPrefab;
+        [SerializeField] private HumanBodyBones activityPropHand=HumanBodyBones.RightHand;
+        [SerializeField] private Vector3 activityPropLocalPosition;
+        [SerializeField] private Vector3 activityPropLocalEulerAngles;
+        [SerializeField] private Vector3 activityPropLocalScale=Vector3.one;
 
         private sealed class Claim
         {
@@ -23,6 +28,7 @@ namespace Freyja.NpcScheduling.Unity
             public SmartObjectReservationOwner Owner;
             public string NpcId, ExecutionId;
             public bool IsOccupied;
+            public GameObject EquippedProp;
         }
         private sealed class Operation
         {
@@ -70,6 +76,7 @@ namespace Freyja.NpcScheduling.Unity
 
         internal void ResetForActorDeactivation()
         {
+            foreach(Claim claim in claims.Values)DestroyEquippedProp(claim);
             candidates.Clear();
             smartObjectPoints.Clear();
             claims.Clear();
@@ -158,6 +165,7 @@ namespace Freyja.NpcScheduling.Unity
         {
             if(!TryGetClaim(token,requestedNpcId,executionId,out Claim claim))return false;
             if(!claim.Owner.Release(claim.Handle))return false;
+            DestroyEquippedProp(claim);
             claims.Remove(token);
             return true;
         }
@@ -175,7 +183,10 @@ namespace Freyja.NpcScheduling.Unity
             {
                 case "move_to": BeginMove(operation,targetId,point); break;
                 case "align_to": Align(operation,point); break;
+                case "equip_prop": EquipProp(operation); break;
+                case "unequip_prop": UnequipProp(operation); break;
                 case "play_animation": BeginAnimation(operation,animation,nowSeconds); break;
+                case "hold_animation": BeginPoseHold(operation,animation); break;
                 default: SetFailed(operation,"unsupported_operation"); break;
             }
             return value;
@@ -274,6 +285,64 @@ namespace Freyja.NpcScheduling.Unity
                 out NpcAnimationTicket ticket,out string reason))
             {SetFailed(operation,reason??"animation_not_started");return;}
             operation.AnimationTicket=ticket;
+        }
+
+
+        private void BeginPoseHold(Operation operation,string animationId)
+        {
+            if(!animations.TryStartPoseHold(animationId,operation.Value,operation.NpcId,operation.ExecutionId,out string reason))
+            {SetFailed(operation,reason??"animation_not_started");return;}
+            operation.Status=OperationStatus.Succeeded;
+        }
+
+        private void EquipProp(Operation operation)
+        {
+            if(activityPropPrefab==null){SetFailed(operation,"prop_prefab_missing");return;}
+            if(!TryGetOwnedClaim(operation.ExecutionId,out Claim claim)||!claim.IsOccupied||!claim.Handle.IsValid)
+            {SetFailed(operation,"prop_requires_owned_occupied_slot");return;}
+            if(claim.EquippedProp!=null){operation.Status=OperationStatus.Succeeded;return;}
+            Animator animator=actor!=null?actor.GetComponentInChildren<Animator>():null;
+            if(animator==null||!animator.isActiveAndEnabled||animator.avatar==null||!animator.avatar.isValid||!animator.avatar.isHuman)
+            {SetFailed(operation,"prop_avatar_incompatible");return;}
+            Transform hand=animator.GetBoneTransform(activityPropHand);
+            if(hand==null||!hand.IsChildOf(actor)){SetFailed(operation,"prop_hand_unavailable");return;}
+            GameObject instance=Instantiate(activityPropPrefab,hand,false);
+            if(instance==null){SetFailed(operation,"prop_instantiation_failed");return;}
+            instance.transform.localScale=activityPropLocalScale;
+            instance.transform.localPosition=activityPropLocalPosition;
+            instance.transform.localRotation=Quaternion.Euler(activityPropLocalEulerAngles);
+            claim.EquippedProp=instance;
+            operation.Status=OperationStatus.Succeeded;
+        }
+
+        private void UnequipProp(Operation operation)
+        {
+            if(!TryGetOwnedClaim(operation.ExecutionId,out Claim claim)||!claim.IsOccupied)
+            {SetFailed(operation,"prop_requires_owned_occupied_slot");return;}
+            DestroyEquippedProp(claim);
+            operation.Status=OperationStatus.Succeeded;
+        }
+
+        private bool TryGetOwnedClaim(string executionId,out Claim result)
+        {
+            result=null;
+            if(String.IsNullOrWhiteSpace(executionId))return false;
+            foreach(Claim claim in claims.Values)
+            {
+                if(claim.NpcId!=npcId||claim.ExecutionId!=executionId||claim.Owner!=owner)continue;
+                if(result!=null)return false;
+                result=claim;
+            }
+            return result!=null;
+        }
+
+        private void DestroyEquippedProp(Claim claim)
+        {
+            if(claim==null||claim.EquippedProp==null)return;
+            GameObject prop=claim.EquippedProp;
+            claim.EquippedProp=null;
+            prop.SetActive(false);
+            if(Application.isPlaying)Destroy(prop);else DestroyImmediate(prop);
         }
 
         private long GetCurrentMovementTicket()

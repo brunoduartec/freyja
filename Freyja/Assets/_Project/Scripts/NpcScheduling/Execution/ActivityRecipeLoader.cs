@@ -11,7 +11,7 @@ namespace Freyja.NpcScheduling.Execution
     {
         private sealed class RecipeFile { public int SchemaVersion { get; set; } public List<ActivityRecipe> Recipes { get; set; } }
         private static readonly HashSet<string> KnownActions=new HashSet<string>(new[]
-        { "find_target","find_waypoints","reserve_slot","move_to","align_to","occupy_slot","play_animation","wait","release_slot" },StringComparer.Ordinal);
+        { "find_target","find_waypoints","reserve_slot","move_to","align_to","occupy_slot","equip_prop","unequip_prop","play_animation","hold_animation","wait","release_slot" },StringComparer.Ordinal);
 
         public static IDictionary<string,ActivityRecipe> Load(string json,IDictionary<string,ActivityDefinition> activities,string source="recipes.json")
         {
@@ -47,7 +47,7 @@ namespace Freyja.NpcScheduling.Execution
             if(step.Action=="find_target"&&String.IsNullOrWhiteSpace(step.Capability))throw new InvalidDataException(prefix+"capability obrigatória");
             if(step.Action=="find_target"&&String.IsNullOrWhiteSpace(step.Target))throw new InvalidDataException(prefix+"target obrigatório");
             if(step.Action=="move_to"&&String.IsNullOrWhiteSpace(step.Point))throw new InvalidDataException(prefix+"point obrigatório");
-            if(step.Action=="play_animation"&&String.IsNullOrWhiteSpace(step.Animation))throw new InvalidDataException(prefix+"animation obrigatória");
+            if((step.Action=="play_animation"||step.Action=="hold_animation")&&String.IsNullOrWhiteSpace(step.Animation))throw new InvalidDataException(prefix+"animation obrigatória");
             if(step.Action=="wait"&&(step.Until!="schedule_end"&&step.Until!="duration"))throw new InvalidDataException(prefix+"until deve ser schedule_end ou duration");
             if(step.Action=="wait"&&step.Until=="duration"&&step.DurationSeconds<=0)throw new InvalidDataException(prefix+"durationSeconds deve ser positivo");
         }
@@ -61,10 +61,17 @@ namespace Freyja.NpcScheduling.Execution
                 if(cursor!=required.Length)throw new InvalidDataException("sit: sequência precisa encontrar/reservar/mover/alinha/ocupar/entrar/esperar/sair/liberar");
             }
             if(recipe.ActivityId=="wander"&&(!actions.Contains("find_waypoints")||!actions.Contains("move_to")||!actions.Contains("wait")))throw new InvalidDataException("wander: find_waypoints, move_to e wait são obrigatórios");
-            int reserve=actions.IndexOf("reserve_slot"),occupy=actions.IndexOf("occupy_slot"),move=actions.IndexOf("move_to"),align=actions.IndexOf("align_to"),release=actions.LastIndexOf("release_slot");
-            if(reserve>=0&&(actions.IndexOf("find_target")<0||actions.IndexOf("find_target")>reserve||move<reserve||occupy>=0&&align>=0&&(align<move||occupy<align)||occupy>=0&&occupy<move))throw new InvalidDataException(recipe.ActivityId+": ordem de busca/reserva/movimento/alinhamento/ocupação inválida");
+            int find=actions.IndexOf("find_target"),reserve=actions.IndexOf("reserve_slot"),occupy=actions.IndexOf("occupy_slot");
+            int move=actions.IndexOf("move_to"),align=actions.IndexOf("align_to"),lastMove=actions.LastIndexOf("move_to");
+            int release=actions.LastIndexOf("release_slot"),equip=actions.IndexOf("equip_prop"),unequip=actions.IndexOf("unequip_prop"),hold=actions.IndexOf("hold_animation");
+            if(reserve>=0&&(find<0||find>reserve||move<reserve||occupy>=0&&align>=0&&(align<move||occupy<align)||occupy>=0&&occupy<move))throw new InvalidDataException(recipe.ActivityId+": ordem de busca/reserva/movimento/alinhamento/ocupação inválida");
             if(occupy>=0&&reserve<0)throw new InvalidDataException(recipe.ActivityId+": occupy_slot sem reserva");
-            if(release>=0&&reserve<0)throw new InvalidDataException(recipe.ActivityId+": release_slot sem reserva");
+            if(release>=0&&(reserve<0||lastMove>release))throw new InvalidDataException(recipe.ActivityId+": release_slot deve ocorrer após movimento de saída");
+            if(equip>=0&&(occupy<0||equip<occupy))throw new InvalidDataException(recipe.ActivityId+": equip_prop requer ocupação confirmada");
+            if(unequip>=0&&(equip<0||unequip<equip||release>=0&&unequip>release||lastMove>=0&&unequip>lastMove))throw new InvalidDataException(recipe.ActivityId+": unequip_prop deve remover prop equipado antes da saída e liberação");
+            if(equip>=0&&unequip<0)throw new InvalidDataException(recipe.ActivityId+": equip_prop requer unequip_prop explícito");
+            if(hold>=0&&(occupy<0||hold<occupy||!actions.Skip(hold+1).Contains("wait")))throw new InvalidDataException(recipe.ActivityId+": hold_animation requer slot ocupado e wait posterior");
+            if(!String.IsNullOrWhiteSpace(recipe.CleanupAnimation)&&hold<0)throw new InvalidDataException(recipe.ActivityId+": cleanupAnimation requer animação contínua");
         }
     }
 }

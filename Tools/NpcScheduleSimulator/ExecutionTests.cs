@@ -14,7 +14,7 @@ internal static class ExecutionTests
     public static int Run(ResolvedScheduleData data)
     {
         count=0;TestWorldClockProjection();TestWorldIntegrationSchedules();var recipes=RecipeCatalog.Load(Program.DataPath,data.Activities);
-        Is(recipes.Count==3&&recipes.ContainsKey("idle")&&recipes.ContainsKey("wander")&&recipes.ContainsKey("sit")&&!recipes.ContainsKey("fish"),"only idle wander sit have recipes");
+        Is(recipes.Count==4&&recipes.ContainsKey("idle")&&recipes.ContainsKey("wander")&&recipes.ContainsKey("sit")&&recipes.ContainsKey("fish"),"fish recipe joins the existing activity catalog");
         Is(RecipeCatalogRejectsUnknownOperation(data),"recipe whitelist rejects unknown operation");
 
         var sink=new RecordingActivitySink();var ports=new FakeActivityPorts();var coordinator=new ActivityCoordinator("npc_a",recipes,ports,sink);
@@ -45,10 +45,11 @@ internal static class ExecutionTests
         }
         Is(sink.Events.Count(x=>x.Kind==ExecutionEventKind.ActivityStarted)==1,"one activity_started across per-minute resolver calls");
 
-        var fish=Intent("npc_a","fish","pier",1,60,120,"fish");
-        coordinator.Tick(fish,new GameTimeSnapshot(1,60,0),3);
-        var unsupported=coordinator.Tick(fish,new GameTimeSnapshot(1,61,0),4);
-        Is(unsupported.IsFallback&&unsupported.IntendedActivityId=="fish"&&unsupported.ExecutedActivityId=="idle","unsupported activity falls back without changing intent");
+        var fishPorts=new FakeActivityPorts();var fishRunner=new ActivityCoordinator("npc_fish",recipes,fishPorts,new RecordingActivitySink());
+        var fish=Intent("npc_fish","fish","pier",1,60,120,"fish");
+        fishRunner.Tick(fish,new GameTimeSnapshot(1,60,0),3);
+        var unsupported=fishRunner.Tick(fish,new GameTimeSnapshot(1,61,0),4);
+        Is(unsupported.IsFallback&&unsupported.IntendedActivityId=="fish"&&unsupported.ExecutedActivityId=="idle","fish recipe falls back when the adapter has no fish target");
         var badClockRunner=new ActivityCoordinator("clock",recipes,new FakeActivityPorts(),new RecordingActivitySink());
         var clockIntent=Intent("clock","idle",null,1,0,60,"clock");badClockRunner.Tick(clockIntent,new GameTimeSnapshot(1,1,0),5);
         var regressed=badClockRunner.Tick(clockIntent,new GameTimeSnapshot(1,2,0),4);
@@ -103,9 +104,11 @@ internal static class ExecutionTests
         IList<ScheduleEntry>[] schedules=ids.Select(id=>fixtures.NpcSchedules[id]).ToArray();
         Is(schedules.Select(entries=>String.Join("|",entries.Select(entry=>entry.Id+":"+entry.Start+"-"+entry.End+":"+entry.ActivityId+":"+(entry.TargetId??"-"))))
             .Distinct(StringComparer.Ordinal).Count()==3,"world integration schedules are individually distinct");
-        Is(schedules.SelectMany(entries=>entries).All(entry=>(entry.ActivityId=="idle"&&entry.TargetId==null)||
-            ((entry.ActivityId=="wander"||entry.ActivityId=="sit")&&(entry.TargetId=="village_square"||entry.TargetId=="beach"))),
-            "world integration routines use only idle/wander/sit and explicit supported regions");
+        Is(ids.SelectMany((id,index)=>schedules[index].Select(entry=>new{id,entry})).All(item=>
+            (item.entry.ActivityId=="idle"&&item.entry.TargetId==null)||
+            ((item.entry.ActivityId=="wander"||item.entry.ActivityId=="sit")&&(item.entry.TargetId=="village_square"||item.entry.TargetId=="beach"))||
+            (item.id=="world_ivo"&&item.entry.ActivityId=="fish"&&item.entry.TargetId=="pier")),
+            "world integration routines use supported activities and explicit regions");
         ScheduleEntry[] sitEntries=schedules.Select(entries=>entries.Single(entry=>entry.ActivityId=="sit")).ToArray();
         Is(sitEntries.Max(entry=>entry.Start)<sitEntries.Min(entry=>entry.End),"all three sit windows overlap for contention");
     }

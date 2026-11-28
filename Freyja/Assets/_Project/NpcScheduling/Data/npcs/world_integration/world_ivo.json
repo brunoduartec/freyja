@@ -3,9 +3,10 @@
   "npcId": "world_ivo",
   "entries": [
     { "id": "home_morning", "start": "00:00", "end": "07:00", "activityId": "idle" },
-    { "id": "square_morning", "start": "07:00", "end": "11:00", "activityId": "wander", "targetId": "village_square" },
-    { "id": "square_sit", "start": "11:00", "end": "13:00", "activityId": "sit", "targetId": "village_square" },
-    { "id": "beach_afternoon", "start": "13:00", "end": "18:00", "activityId": "wander", "targetId": "beach" },
+    { "id": "square_morning", "start": "07:00", "end": "10:30", "activityId": "wander", "targetId": "village_square" },
+    { "id": "pier_fishing", "start": "10:30", "end": "12:30", "activityId": "fish", "targetId": "pier" },
+    { "id": "square_sit", "start": "12:30", "end": "14:30", "activityId": "sit", "targetId": "village_square" },
+    { "id": "beach_afternoon", "start": "14:30", "end": "18:00", "activityId": "wander", "targetId": "beach" },
     { "id": "home_evening", "start": "18:00", "end": "24:00", "activityId": "idle" }
   ]
 }

@@ -92,21 +92,31 @@ namespace Freyja.NpcScheduling.Editor
             SmartObject[] allSceneObjects = Resources.FindObjectsOfTypeAll<SmartObject>()
                 .Where(item => item != null && !EditorUtility.IsPersistent(item) && IsInActiveScene(item)).ToArray();
             SmartObject[] loaded = allSceneObjects.Where(item => item.IsAvailable).ToArray();
-            var compatibleRegions = new HashSet<string>(StringComparer.Ordinal);
-            foreach (SmartObject item in loaded)
-                if (item.Slots.Any(slot => slot != null && slot.IsEnabled && slot.SupportsActivity("sit")) && !string.IsNullOrWhiteSpace(item.RegionId))
-                    compatibleRegions.Add(item.RegionId);
+            string[] activityIds = allSceneObjects.SelectMany(item => item.Slots)
+                .Where(slot => slot != null && slot.ActivityIds != null)
+                .SelectMany(slot => slot.ActivityIds)
+                .Where(activity => !string.IsNullOrWhiteSpace(activity))
+                .Distinct(StringComparer.Ordinal).ToArray();
 
-            var allSitRegions = allSceneObjects.Where(item => item.Slots.Any(slot => slot != null && slot.SupportsActivity("sit")) && !string.IsNullOrWhiteSpace(item.RegionId))
-                .Select(item => item.RegionId).Distinct(StringComparer.Ordinal).OrderBy(x => x, StringComparer.Ordinal).ToArray();
-            AddLocationOptions("sit", allSitRegions.Select(id => new NpcScheduleDestinationOption
+            foreach (string activityId in activityIds)
             {
-                Id = id, Label = id + (compatibleRegions.Contains(id) ? "" : " · indisponível"),
-                Status = compatibleRegions.Contains(id) ? "resolved" : "unavailable",
-                Evidence = compatibleRegions.Contains(id)
-                    ? "Smart Object ativo com slot sit compatível; disponibilidade do slot é dinâmica."
-                    : "Smart Object sit conhecido, mas sem objeto/slot ativo na cena capturada."
-            }).ToArray());
+                SmartObject[] compatible = allSceneObjects.Where(item => !string.IsNullOrWhiteSpace(item.RegionId) &&
+                    item.Slots.Any(slot => slot != null && slot.SupportsActivity(activityId))).ToArray();
+                var activeRegions = new HashSet<string>(loaded.Where(item => !string.IsNullOrWhiteSpace(item.RegionId) &&
+                    item.Slots.Any(slot => slot != null && slot.IsEnabled && slot.SupportsActivity(activityId)))
+                    .Select(item => item.RegionId), StringComparer.Ordinal);
+                string[] knownRegions = compatible.Select(item => item.RegionId).Distinct(StringComparer.Ordinal)
+                    .OrderBy(id => id, StringComparer.Ordinal).ToArray();
+                AddLocationOptions(activityId, knownRegions.Select(id => new NpcScheduleDestinationOption
+                {
+                    Id = id,
+                    Label = id + (activeRegions.Contains(id) ? "" : " · indisponível"),
+                    Status = activeRegions.Contains(id) ? "resolved" : "unavailable",
+                    Evidence = activeRegions.Contains(id)
+                        ? "Região de Smart Object ativo com slot compatível; disponibilidade do slot é dinâmica."
+                        : "Região de Smart Object conhecido, mas sem slot ativo compatível na cena capturada."
+                }).ToArray());
+            }
 
             var eligible = loaded.Where(item => item.Slots.Any(slot => slot != null && slot.IsEnabled &&
                 slot.ActivityIds != null && slot.ActivityIds.Any(activity => !string.IsNullOrWhiteSpace(activity)))).ToArray();

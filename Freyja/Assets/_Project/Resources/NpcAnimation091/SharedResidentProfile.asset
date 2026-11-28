@@ -41,3 +41,21 @@ MonoBehaviour:
     mode: 0
     transitionSeconds: 0.12
     timeoutSeconds: 5
+  - semanticId: fish_begin
+    stateFullPath: Base Layer.Fishing_Enter
+    layer: 0
+    mode: 0
+    transitionSeconds: 0.12
+    timeoutSeconds: 5
+  - semanticId: fish_loop
+    stateFullPath: Base Layer.Fishing_Loop
+    layer: 0
+    mode: 1
+    transitionSeconds: 0.12
+    timeoutSeconds: 5
+  - semanticId: fish_stop
+    stateFullPath: Base Layer.Fishing_Exit
+    layer: 0
+    mode: 0
+    transitionSeconds: 0.12
+    timeoutSeconds: 5

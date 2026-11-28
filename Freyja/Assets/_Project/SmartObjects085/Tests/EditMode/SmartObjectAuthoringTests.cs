@@ -83,6 +83,55 @@ namespace Freyja.SmartObjects.Tests
             Assert.That(smartObject.Slots[0].SlotId, Is.EqualTo(id));
         }
 
+        [Test]
+        public void ActivityLocationDestinationsUseCompatibleSmartObjectRegions()
+        {
+            var root = new GameObject("ActivityLocationFixture");
+            created.Add(root);
+            Transform approach = Child(root.transform, "Approach");
+            Transform pose = Child(root.transform, "Pose");
+            SmartObject smartObject = root.AddComponent<SmartObject>();
+            Set(smartObject, "objectId", "activity_location_fixture");
+            Set(smartObject, "regionId", "activity_region_fixture");
+            Set(smartObject, "slots", new List<InteractionSlot>
+            {
+                ActivitySlot("activity_slot_fixture", "test_activity", approach, pose)
+            });
+
+            System.Type snapshotType = null;
+            foreach (System.Reflection.Assembly assembly in System.AppDomain.CurrentDomain.GetAssemblies())
+            {
+                snapshotType = assembly.GetType("Freyja.NpcScheduling.Editor.NpcScheduleDestinationSnapshot");
+                if (snapshotType != null) break;
+            }
+            Assert.That(snapshotType, Is.Not.Null, "Schedule Editor destination snapshot must be loaded.");
+            object snapshot = snapshotType.GetMethod("Capture", BindingFlags.Public | BindingFlags.Static).Invoke(null, null);
+            var choicesMethod = snapshotType.GetMethod("Choices", BindingFlags.Public | BindingFlags.Instance);
+            System.Type targetKindType = choicesMethod.GetParameters()[1].ParameterType;
+            object locationKind = System.Enum.Parse(targetKindType, "Location");
+            var choices = (System.Collections.IEnumerable)choicesMethod.Invoke(snapshot, new[] { (object)"test_activity", locationKind });
+            bool found = false;
+            foreach (object choice in choices)
+            {
+                System.Type choiceType = choice.GetType();
+                string id = (string)choiceType.GetField("Id").GetValue(choice);
+                string status = (string)choiceType.GetField("Status").GetValue(choice);
+                if (id == "activity_region_fixture" && status == "resolved") found = true;
+            }
+
+            Assert.That(found, Is.True, "Compatible activity slots must expose their Smart Object region as a resolved location target.");
+        }
+
+        private static InteractionSlot ActivitySlot(string id, string activityId, Transform approach, Transform pose)
+        {
+            var slot = new InteractionSlot();
+            Set(slot, "slotId", id);
+            Set(slot, "activityIds", new List<string> { activityId });
+            Set(slot, "approach", approach);
+            Set(slot, "pose", pose);
+            return slot;
+        }
+
         private static Transform Child(Transform parent, string name)
         {
             var child = new GameObject(name);

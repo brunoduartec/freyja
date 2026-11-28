@@ -107,8 +107,7 @@ namespace Freyja.NpcScheduling.Unity
             if(poseHoldOwner!=null)
             {
                 bool sameExecution=poseHoldNpcId==npcId&&poseHoldExecutionId==executionId;
-                if(!String.Equals(animationId,"stand_up",StringComparison.Ordinal)||!sameExecution)
-                {reason="animation_pose_hold_active";return false;}
+                if(!sameExecution){reason="animation_pose_hold_active";return false;}
                 ClearPoseHold();
             }
             ticket=new NpcAnimationTicket(operation,npcId,executionId,stateHash,cancelStateHash,layer,now,timeout,

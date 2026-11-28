@@ -22191,6 +22191,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 362302468}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &362333984
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 362333986}
+  - component: {fileID: 362333985}
+  m_Layer: 0
+  m_Name: Smart Object - Pier Fishing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &362333985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362333984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000003, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObject
+  objectId: pier_fishing
+  regionId: pier
+  slots:
+  - slotId: fish
+    activityIds:
+    - fish
+    approach: {fileID: 2108954967}
+    pose: {fileID: 1964286352}
+    enabled: 1
+--- !u!4 &362333986
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362333984}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+  m_LocalPosition: {x: -36.73, y: 1.84, z: -55.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2108954967}
+  - {fileID: 1964286352}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &363260637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42844,6 +42899,11 @@ MonoBehaviour:
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
   idleDestinationPointId: world_ivo_home
+  activityPropPrefab: {fileID: 5546201460489113107, guid: 0c00d6f96047f4c80874b2930ff28434, type: 3}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 90, y: 0, z: 0}
+  activityPropLocalScale: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!114 &685979442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48672,6 +48732,11 @@ MonoBehaviour:
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
   idleDestinationPointId: world_luana_home
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
 --- !u!114 &774740939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87896,6 +87961,11 @@ MonoBehaviour:
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
   idleDestinationPointId: world_helena_home
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
 --- !u!114 &1353667874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123375,6 +123445,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be2705b444ec4f2ca9285a53c65a3a2, type: 3}
   m_PrefabInstance: {fileID: 1964179068}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1964286351
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1964286352}
+  m_Layer: 0
+  m_Name: Pose - Fishing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1964286352
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964286351}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 362333986}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1967437900
 GameObject:
   m_ObjectHideFlags: 0
@@ -131103,6 +131204,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 2108429577}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2108954966
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2108954967}
+  m_Layer: 0
+  m_Name: Approach - Fishing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2108954967
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108954966}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+  m_LocalPosition: {x: 0, y: 0, z: -0.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 362333986}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2109574881
 GameObject:
   m_ObjectHideFlags: 0
@@ -133353,3 +133485,4 @@ SceneRoots:
   - {fileID: 1508762167}
   - {fileID: 1497803572}
   - {fileID: 2009272150}
+  - {fileID: 362333986}

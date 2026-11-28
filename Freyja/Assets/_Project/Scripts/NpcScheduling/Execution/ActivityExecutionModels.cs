@@ -28,6 +28,7 @@ namespace Freyja.NpcScheduling.Execution
     {
         public string ActivityId { get; set; }
         public List<ActivityStep> Steps { get; set; }
+        public string CleanupAnimation { get; set; }
     }
 
     public sealed class ActivitySnapshot
