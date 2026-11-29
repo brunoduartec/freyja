@@ -21,6 +21,7 @@
 - O importador preparou e aplicou o documento salvo, e Undo/Redo passou. Em Play Mode na cena principal, um schedule criado somente em memória iniciou `fish/fish` em Ivo e chegou ao estado `Executing`, operação `wait`; `StudioFishingRod(Clone)` ficou ativo sob `mixamorig:RightHand`. `CancelExternal` encerrou a atividade; na avaliação seguinte o snapshot e o prop já tinham sido removidos. O schedule temporário desapareceu ao sair do Play Mode, sem editar o schedule versionado. O Editor terminou parado.
 - Console Unity: **0 erros**, **1 warning** no estado final. A captura visual não foi usada como substituto da verificação de estado.
 - `node --check` passou em `server.mjs`, `app.js` e `preview-scene.js`; `git diff --check` passou.
+- Commit `abcddf2` (`Implement Freyja Studio R4 fishing catalog`) integrado à `main` por fast-forward local. O diff inclui o GLB e o prefab com `.meta`; anexos `.codex-attachments` foram preservados fora do commit.
 
 ## Limites pendentes
 

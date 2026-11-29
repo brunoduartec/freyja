@@ -49,7 +49,7 @@
 
 - [ ] T021 Medir 10 ciclos completos de troca, recursos ativos e memória, e comparar o mesmo ajuste com o fluxo Unity no Mac. Não concluído nesta entrega; a amostra de pesca foi exportada e aplicada, mas falta um ciclo de pesca configurado no schedule de Ivo para fazer comparação equivalente. Registrar o limite em `report.md`.
 - [x] T022 Verificar testes Node, Edit Mode, compilação e Console. Relatório e README registram a implementação e seus limites. Node 16/16, Edit Mode 15/15, recompilação sem erros e Console com zero erros (um warning permanece).
-- [ ] T023 Conferir mudanças, assets e `.meta`, criar o commit e integrar à `main` após a validação. Registrar os commits e o resultado do merge em `specs/101-studio-catalogo-pesca/report.md`.
+- [x] T023 Conferir mudanças, assets e `.meta`, criar o commit e integrar à `main` após a validação. Commit `abcddf2` conferido e integrado por fast-forward; os detalhes estão em `report.md`.
 
 ## Dependências e ordem
 
