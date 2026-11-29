@@ -184,6 +184,25 @@ namespace Freyja.StudioProof.Tests
             Assert.That(GetField(fish, "overrideEnabled"), Is.EqualTo("fishActivityPropOverrideEnabled"));
         }
 
+        [TestCase("{\"id\":\"4f7fa6c8-ab3a-4047-bf48-650b77542f77\"}", "sampleId")]
+        [TestCase("{\"sampleId\":\"fish\",\"id\":\"ivo-fishing-rod\"}", "UUID")]
+        [TestCase("{\"sampleId\":\"../fish\",\"id\":\"4f7fa6c8-ab3a-4047-bf48-650b77542f77\"}", "Amostra de encaixe desconhecida")]
+        public void ExportedSnapshotRejectsInvalidSampleOrDocumentId(string json, string diagnostic)
+        {
+            var path = Path.GetTempFileName();
+            try
+            {
+                File.WriteAllText(path, json);
+                var error = Assert.Throws<TargetInvocationException>(() => Invoke(Importer, "PrepareSnapshot", null, path));
+                Assert.That(error.InnerException, Is.TypeOf<InvalidOperationException>());
+                Assert.That(error.InnerException.Message, Does.Contain(diagnostic));
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        }
+
         [Test]
         public void FishOverrideFallsBackOnlyWhenItIsDisabled()
         {

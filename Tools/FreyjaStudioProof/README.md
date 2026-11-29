@@ -104,3 +104,40 @@ O relatório Unity amostra somente a instância descartável na PreviewScene. A 
 A execução do item de menu pelo MCP salva o relatório, mas o diálogo final EditorUtility.DisplayDialog gera um Assert no Editor não controlado por pessoa. A compilação continua aprovada; considere esse Assert ao validar Console pela CLI.
 
 O serviço limita o JSON a 64 KB e arquivos de preview à pasta previews/. Não expor a porta em interfaces externas.
+
+## R5 · Autoria pelo Codex via MCP
+
+Execute `npm ci` nesta pasta. O serviço usa Chrome instalado para as capturas. Para outro executável Chromium, defina `STUDIO_CHROME_PATH`. Se o Chrome sem janela não disponibilizar WebGL, repita com `STUDIO_CAPTURE_VISIBLE=1`.
+
+Use uma credencial aleatória e compartilhe-a apenas entre o serviço e a sessão local do cliente. Exemplo para uma sessão de terminal que inicia ambos:
+
+```sh
+export STUDIO_AGENT_TOKEN="$(openssl rand -hex 32)"
+export PORT=8033
+export STUDIO_URL="http://127.0.0.1:$PORT"
+npm start &
+codex
+```
+
+Para preservar os documentos do projeto durante uma prova, defina `STUDIO_WORKSPACE` no serviço apontando para um diretório existente com uma cópia das gerações em `previews/`. O serviço cria seus dados nessa raiz. Use um serviço por raiz.
+
+Configure o servidor local no cliente. O exemplo usa o ambiente herdado pelo Codex CLI. Em outro cliente, configure as mesmas duas variáveis no ambiente do adaptador pelo mecanismo de segredos desse cliente.
+
+```toml
+[mcp_servers.freyja_studio]
+command = "node"
+args = ["/caminho/absoluto/Tools/FreyjaStudioProof/mcp-server.mjs"]
+env_vars = ["STUDIO_AGENT_TOKEN", "STUDIO_URL"]
+tool_timeout_sec = 45
+```
+
+Exemplo de pedido para uma amostra autorizada:
+
+> Inspecione a amostra de coleta, crie um encaixe do balde em Ivo na mão direita e capture o detalhe da pega no meio do clipe. Abra a imagem que voltou pelo MCP, descreva a posição da alça em relação à mão e corrija o desvio que observar. Salve com a ETag mais recente e capture de novo com os mesmos parâmetros. Informe o ID e a revisão.
+
+No Studio, clique em **Conectar autoria local** e informe a credencial do serviço. Em seguida, selecione a atividade e o ID em **Encaixe**. A lista atualiza ao focar o seletor. Revise a pega, salve sua alteração e escolha **Exportar revisão para Unity**. No Unity, selecione o binding de Ivo e use **Freyja → Studio Proof → Apply exported attachment to selected Ivo**. Abra o JSON exportado, confira o diff e confirme o destino e a revisão.
+
+- **Serviço indisponível ou acesso recusado.** Confira a porta, `STUDIO_URL` e a credencial nos dois processos.
+- **Conflito de revisão ou geração.** Releia o documento e confirme os dados publicados antes de tentar gravar ou exportar outra vez.
+- **WebGL ou captura indisponível.** Confira Chrome, geração exportada e compatibilidade do clipe. Use 640 × 480 na primeira tentativa. Inspecione o PNG retornado pelo cliente antes de avaliar a pega.
+- **Ferramenta pede aprovação.** Autorize a chamada no cliente para a sessão de autoria. Em uma validação não interativa, configure a política do servidor confiável para a sessão isolada.

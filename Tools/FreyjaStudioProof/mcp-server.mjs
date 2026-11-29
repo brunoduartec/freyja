@@ -1,0 +1,170 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const origin = new URL(process.env.STUDIO_URL ?? "http://127.0.0.1:8009");
+if (origin.protocol !== "http:" || origin.hostname !== "127.0.0.1" ||
+    origin.pathname !== "/" || origin.username || origin.password || origin.search || origin.hash) {
+  throw new Error("STUDIO_URL deve apontar para o serviço IPv4 local.");
+}
+const token = process.env.STUDIO_AGENT_TOKEN;
+if (!token) throw new Error("Defina STUDIO_AGENT_TOKEN no serviço e no adaptador.");
+
+const server = new McpServer({ name: "freyja-studio", version: "1.0.0" });
+const sampleId = z.enum(["collect_water", "fish"]);
+const id = z.string().uuid();
+const revision = z.string().uuid();
+const vector = z.array(z.number()).length(3);
+const quaternion = z.array(z.number()).length(4);
+const transform = {
+  localPosition: vector.optional(),
+  localRotation: quaternion.optional(),
+  localScale: vector.optional(),
+};
+const selection = {
+  clipId: z.string().min(1).max(128),
+  propId: z.string().min(1).max(128),
+  hand: z.enum(["RightHand", "LeftHand"]),
+};
+const composeInput = { sampleId, generationId: z.string().max(128), ...selection, ...transform };
+const encode = encodeURIComponent;
+const asText = value => ({ type: "text", text: JSON.stringify(value) });
+
+async function request(route, { method = "GET", body, etag } = {}) {
+  const response = await fetch(new URL("/api/authoring/" + route, origin), {
+    method,
+    redirect: "error",
+    signal: AbortSignal.timeout(45_000),
+    headers: {
+      authorization: "Bearer " + token,
+      ...(etag ? { "if-match": etag } : {}),
+      ...(body ? { "content-type": "application/json" } : {}),
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  return { status: response.status, etag: response.headers.get("etag"), result: await response.json() };
+}
+
+const readOnly = new Set(["search_catalog", "inspect_sample", "get_attachment", "validate_attachment", "export_attachment"]);
+const errors = { 400: "invalid_input", 403: "access_denied", 404: "not_found", 409: "stale_revision_or_generation",
+  413: "payload_limit", 422: "invalid_reference", 429: "capture_busy", 503: "render_unavailable" };
+
+function tool(name, description, inputSchema, handler) {
+  server.registerTool(name, { description, inputSchema, annotations: { readOnlyHint: readOnly.has(name),
+    destructiveHint: false, openWorldHint: false } }, async input => {
+    try {
+      const answer = await handler(input);
+      const { pngBase64, ...value } = answer.result;
+      const failed = answer.status >= 400;
+      console.error(JSON.stringify({ tool: name, status: answer.status,
+        id: value.id ?? value.document?.id ?? input.id,
+        revision: value.revision ?? value.document?.revision ?? input.revision }));
+      return { isError: failed, content: [
+        ...(pngBase64 ? [{ type: "image", mimeType: "image/png", data: pngBase64 }] : []),
+        asText({ status: answer.status, etag: answer.etag, ...value,
+          ...(failed ? { code: errors[answer.status] ?? "studio_error" } : {}) }),
+      ] };
+    } catch (error) {
+      console.error(JSON.stringify({ tool: name, status: "unavailable" }));
+      return { isError: true, content: [asText({ code: "studio_unavailable", message: error.message })] };
+    }
+  });
+}
+
+tool("search_catalog", "Busca amostras publicadas por personagem, clip, prop ou mão.", {
+  query: z.string().max(120).default(""),
+  sampleId: sampleId.optional(),
+}, async input => {
+  const answer = await request("catalog");
+  if (answer.status !== 200) return answer;
+  const query = input.query.trim().toLocaleLowerCase("pt-BR");
+  answer.result.samples = answer.result.samples.filter(sample =>
+    (!input.sampleId || sample.id === input.sampleId) &&
+    JSON.stringify(sample).toLocaleLowerCase("pt-BR").includes(query));
+  return answer;
+});
+tool("inspect_sample", "Lê a geração e as referências necessárias para montar um encaixe.", { sampleId }, async input => {
+  const answer = await request("catalog");
+  if (answer.status !== 200) return answer;
+  const entry = answer.result.samples.find(sample => sample.id === input.sampleId);
+  return entry?.manifest ? { ...answer, result: entry } :
+    { status: 404, result: { error: entry?.error ?? "Amostra indisponível." } };
+});
+tool("get_attachment", "Lê definição salva e ETag.", { id }, input => request("documents/" + encode(input.id)));
+function applyTransformEdits(input, base) {
+  return Object.fromEntries(Object.keys(transform).map(key => [key, input[key] ?? base[key]]));
+}
+
+async function compose(input, route, options = {}) {
+  const catalog = await request("catalog");
+  if (catalog.status !== 200) return catalog;
+  const manifest = catalog.result.samples.find(sample => sample.id === input.sampleId)?.manifest;
+  if (!manifest) return { status: 404, result: { error: "Amostra indisponível." } };
+  if (manifest.generationId !== input.generationId) {
+    return { status: 409, result: { error: "A geração da amostra mudou.", generationId: manifest.generationId } };
+  }
+  const clip = manifest.clips.find(value => value.id === input.clipId);
+  const prop = manifest.props.find(value => value.id === input.propId);
+  const bone = manifest.bones.find(value => value.semanticId === input.hand);
+  if (!clip || !prop || !bone) {
+    return { status: 422, result: { error: "Clip, prop ou mão incompatível com a amostra." } };
+  }
+  const baselineTransform = prop.baselineTransform;
+  const document = {
+    schemaVersion: 1,
+    generationId: manifest.generationId,
+    character: manifest.character.sourceAsset,
+    clip: { ...clip.sourceAsset, id: clip.id },
+    prop: { ...prop.sourceAsset, id: prop.id },
+    bone: { semanticId: bone.semanticId, nodePath: bone.nodePath },
+    baselineTransform,
+    ...applyTransformEdits(input, baselineTransform),
+  };
+  return request(route, { method: "POST", body: { ...options, sampleId: input.sampleId, document } });
+}
+
+tool("validate_attachment", "Valida seleção e transformação local sem gravar.", composeInput, input => compose(input, "validate"));
+tool("create_attachment", "Cria encaixe a partir dos IDs publicados. TRS omitido usa a referência do prop.",
+  composeInput, input => compose(input, "documents"));
+tool("update_attachment", "Atualiza a transformação local ou a mão se a ETag ainda for a atual.", {
+  id, etag: z.string().max(90_000), hand: selection.hand.optional(), ...transform,
+}, async input => {
+  const path = "documents/" + encode(input.id);
+  const current = await request(path);
+  if (current.status !== 200) return current;
+  const document = { ...current.result, ...applyTransformEdits(input, current.result) };
+  if (input.hand) {
+    const catalog = await request("catalog");
+    if (catalog.status !== 200) return catalog;
+    const manifest = catalog.result.samples.find(sample => sample.id === document.sampleId)?.manifest;
+    const bone = manifest?.bones.find(value => value.semanticId === input.hand);
+    if (!bone || manifest.generationId !== document.generationId) {
+      return { status: 409, result: { error: "A mão não corresponde à geração atual." } };
+    }
+    document.bone = { semanticId: bone.semanticId, nodePath: bone.nodePath };
+  }
+  return request(path, { method: "PUT", etag: input.etag, body: document });
+});
+tool("export_attachment", "Retorna o JSON de uma revisão para entrega ao importador Unity.", { id, revision },
+  input => request("documents/" + encode(input.id) + "/export?revision=" + encode(input.revision)));
+tool("capture_attachment", "Renderiza o mesmo preview do Studio e retorna um PNG para inspeção.", {
+  origin: z.enum(["saved", "draft"]),
+  id: id.optional(),
+  revision: revision.optional(),
+  sampleId: sampleId.optional(),
+  draft: z.object({ ...selection, ...transform }).optional(),
+  generationId: z.string().max(128),
+  clipId: z.string().max(128),
+  timeSeconds: z.number().min(0),
+  cameraPreset: z.enum(["detail", "context"]),
+  width: z.number().int().min(320).max(1920),
+  height: z.number().int().min(320).max(1080),
+}, async body => {
+  if (body.origin === "draft") {
+    if (!body.draft || !body.sampleId) return { status: 400, result: { error: "Informe a amostra e o rascunho." } };
+    return compose({ ...body.draft, sampleId: body.sampleId, generationId: body.generationId }, "capture", body);
+  }
+  return request("capture", { method: "POST", body });
+});
+
+await server.connect(new StdioServerTransport());

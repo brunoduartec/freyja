@@ -1,10 +1,12 @@
+import { findNode, applyAttachmentTransform, captureAttachment } from "./attachment-preview.js";
 import * as THREE from "three";
-import { previewTransformToUnity, unityPositionToPreview, unityQuaternionToPreview } from "./attachment-transform.js";
+import { previewTransformToUnity } from "./attachment-transform.js";
 import { PreviewScene } from "./preview-scene.js?v=4";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 
 const $ = (id) => document.getElementById(id);
-const requestedSample = new URLSearchParams(window.location.search).get("sample");
+const locationParams = new URLSearchParams(window.location.search);
+const requestedSample = locationParams.get("sample");
 if ([...$("activitySample")?.options ?? []].some((option) => option.value === requestedSample)) {
   $("activitySample").value = requestedSample;
 }
@@ -15,6 +17,8 @@ const fields = {
 };
 const state = {
   sampleId: $("activitySample")?.value ?? "collect_water",
+  documentId: locationParams.get("document") ?? "",
+  switching: false,
   manifest: null,
   document: null,
   authoring: null,
@@ -35,6 +39,17 @@ const state = {
   applicationSnapshot: null,
 };
 const sampleQuery = () => "?sample=" + encodeURIComponent(state.sampleId);
+const documentUrl = () => state.documentId ? "/api/authoring/documents/" + encodeURIComponent(state.documentId)
+  : "/api/document" + sampleQuery();
+const credentialKey = "freyja-studio-authoring";
+function authoringFetch(url, options = {}) {
+  const headers = new Headers(options.headers);
+  const token = sessionStorage.getItem(credentialKey);
+  if (token) {
+    headers.set("Authorization", "Bearer " + token);
+  }
+  return fetch(url, { ...options, headers });
+}
 
 const modeButtons = {
   translate: $("modeTranslate"),
@@ -136,37 +151,7 @@ function fillSelect(select, values, label, selectedId) {
   if (selectedId && values.some((item) => item.id === selectedId)) select.value = selectedId;
 }
 
-function findNode(root, path) {
-  if (!path) return null;
-  const exact = root.getObjectByName(path);
-  if (exact) return exact;
-  // GLTFLoader strips ':' from names such as the Unity Humanoid bone
-  // "mixamorig:RightHand" while the manifest preserves the Unity path.
-  const segments = path.split("/").filter(Boolean).map((segment) => segment.replaceAll(":", ""));
-  const matches = [];
-  const sameNameCandidates = [];
-  const handLikeCandidates = [];
-  root.traverse((candidate) => {
-    if (/right|hand/i.test(candidate.name)) handLikeCandidates.push(candidate.name);
-    if (candidate.name.replaceAll(":", "") !== segments.at(-1)) return;
-    const chain = [];
-    for (let current = candidate; current && current !== root; current = current.parent) {
-      chain.unshift(current.name);
-    }
-    sameNameCandidates.push(chain.join("/"));
-    const offset = chain.length - segments.length;
-    if (offset < 0) return;
-    if (segments.every((segment, index) => chain[offset + index] === segment)) matches.push(candidate);
-  });
-  if (matches.length > 1) throw new Error("O caminho do osso é ambíguo no GLB: " + path);
-  if (matches.length === 0 && sameNameCandidates.length) {
-    throw new Error("O osso não corresponde ao caminho registrado. Encontrado: " + sameNameCandidates.join(" | "));
-  }
-  if (matches.length === 0 && handLikeCandidates.length) {
-    throw new Error("O caminho do osso não corresponde. Nós de mão encontrados: " + handLikeCandidates.slice(0, 8).join(" | "));
-  }
-  return matches[0] ?? null;
-}
+
 
 function renderSampleSearch() {
   const container = $("sampleResults");
@@ -317,12 +302,7 @@ function valuesFromFields(ids) {
 }
 
 function applyTransform(document = currentDocument()) {
-  if (!preview.prop || !preview.boneObject || !document) return;
-  // UnityGLTF exports this rig with the X axis reflected into glTF's basis.
-  // Apply the same basis change to attachment position and orientation.
-  preview.prop.position.fromArray(unityPositionToPreview(document.localPosition));
-  preview.prop.quaternion.copy(unityQuaternionToPreview(document.localRotation));
-  preview.prop.scale.fromArray(document.localScale);
+  applyAttachmentTransform(preview, document);
 }
 
 function assertDocumentMatchesManifest(document, manifest) {
@@ -362,7 +342,11 @@ function showDocument(document, etag) {
 }
 
 async function loadDocument() {
-  const response = await fetch("/api/document" + sampleQuery(), { cache: "no-store" });
+  const response = await authoringFetch(documentUrl(), { cache: "no-store" });
+  if (state.documentId && !response.ok) {
+    if (response.status === 403) $("connectAuthoring").hidden = false;
+    throw new Error((await response.json()).error);
+  }
   state.connected = true;
   if (response.status === 404) {
     state.etag = null;
@@ -410,6 +394,9 @@ async function loadManifest() {
 
 async function loadSampleDocument() {
   state.document = await loadDocument();
+  if (state.documentId && state.document?.sampleId !== state.sampleId) {
+    throw new Error("A definição selecionada pertence a outra amostra.");
+  }
   const manifest = await loadManifest();
   if (state.document) return;
 
@@ -436,6 +423,8 @@ async function loadSampleDocument() {
 }
 
 function updateSaveAvailability() {
+  $("exportAttachment").disabled = !state.documentId || !state.document?.revision ||
+    state.authoring?.isDirty || state.documentStale || Boolean(state.pendingExternal) || state.switching;
   $("save").disabled = !state.manifest || !state.authoring || !state.connected || state.invalidInput ||
     state.documentStale || Boolean(state.pendingExternal);
   updateCaptureAvailability();
@@ -538,9 +527,11 @@ function rebaseDraftOnExternal() {
 }
 
 async function pollDocument() {
+  const url = documentUrl();
   const headers = {};
   if (state.etag) headers["If-None-Match"] = state.etag;
-  const response = await fetch("/api/document" + sampleQuery(), { headers, cache: "no-store" });
+  const response = await authoringFetch(url, { headers, cache: "no-store" });
+  if (url !== documentUrl() || state.switching) return;
   if (response.status === 304) {
     setConnection(true);
     const wasDocumentStale = state.documentStale;
@@ -595,6 +586,12 @@ async function pollDocument() {
     $("assetStatus").textContent = "Geração " + state.manifest.generationId + " · " + state.manifest.exporter.name + " " + state.manifest.exporter.version;
   }
   if (wasDocumentStale) refreshDraft();
+  if (state.documentId && state.manifest && result.generationId !== state.manifest.generationId) {
+    state.documentStale = true;
+    $("saveStatus").textContent = "O catálogo mudou. Reabra o encaixe para validar a nova geração.";
+    updateSaveAvailability();
+    return;
+  }
   const etag = response.headers.get("ETag");
   if (!state.authoring) {
     showDocument(result, etag);
@@ -612,7 +609,13 @@ async function pollDocument() {
 }
 
 async function pollApplicationStatus() {
+  const sampleId = state.sampleId;
+  if (state.documentId || state.switching) {
+    $("applicationStatus").textContent = "Confira a aplicação no importador Unity.";
+    return;
+  }
   const response = await fetch("/api/unity-application" + sampleQuery(), { cache: "no-store" });
+  if (state.documentId || state.switching || sampleId !== state.sampleId) return;
   const snapshot = await response.json();
   if (!response.ok) throw new Error(snapshot.error || "Falha ao consultar o status do Unity.");
   state.applicationSnapshot = snapshot;
@@ -717,19 +720,14 @@ async function captureRevision() {
   $("captureStatus").textContent = "Renderizando captura…";
   $("captureResult").hidden = true;
   try {
-    await preview.loadAssets(state.manifest.character, prop);
-    const targetBone = findNode(preview.character, bone.nodePath);
-    if (!targetBone) throw new Error("A mão da revisão não foi encontrada no GLB exportado.");
-    preview.setBone(targetBone);
-    applyTransform(documentSnapshot);
-    const rendered = await preview.capture({
+    const rendered = await captureAttachment(preview, state.manifest, documentSnapshot, {
       clip,
       timeSeconds,
       cameraPreset: $("capturePreset").value,
       width,
       height,
     });
-    const response = await fetch("/api/captures" + sampleQuery(), {
+    const response = await authoringFetch("/api/captures" + sampleQuery(), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -1012,7 +1010,7 @@ async function compareSamples() {
       limitation: "AABB points are not verified handle landmarks; this comparison does not establish CS-02 PASS.",
       samples,
     };
-    const saveResponse = await fetch("/api/browser-comparison", {
+    const saveResponse = await authoringFetch("/api/browser-comparison", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(browserReport),
@@ -1046,7 +1044,7 @@ async function compareSamples() {
 
 async function saveDocument() {
   if (!currentDocument() || !state.manifest || state.invalidInput || !state.connected ||
-      state.documentStale || state.pendingExternal) return;
+      state.documentStale || state.pendingExternal) throw new Error("Resolva o estado do documento antes de salvar.");
   const selectedClip = state.manifest.clips.find((item) => item.id === $("clip").value);
   const selectedBone = state.manifest.bones.find((item) => item.id === $("bone").value);
   const selectedProp = state.manifest.props.find((item) => item.id === $("prop").value);
@@ -1068,7 +1066,7 @@ async function saveDocument() {
   else headers["If-None-Match"] = "*";
   let response;
   try {
-    response = await fetch("/api/document" + sampleQuery(), { method: "PUT", headers, body: JSON.stringify(document) });
+    response = await authoringFetch(documentUrl(), { method: "PUT", headers, body: JSON.stringify(document) });
   } catch (error) {
     setConnection(false);
     throw error;
@@ -1253,40 +1251,102 @@ $("frameHand").addEventListener("click", () => selectPreviewView("detail"));
 $("viewDetail").addEventListener("click", () => selectPreviewView("detail"));
 $("viewContext").addEventListener("click", () => selectPreviewView("context"));
 $("prop").addEventListener("change", () => loadScene().catch((error) => showError(error.message)));
-$("activitySample").addEventListener("change", async (event) => {
-  const nextSample = event.target.value;
-  if (nextSample === state.sampleId) return;
+async function listDocuments() {
+  const response = await authoringFetch("/api/authoring/documents" + sampleQuery(), { cache: "no-store" });
+  $("connectAuthoring").hidden = response.status !== 403;
+  if (response.status === 403) {
+    if (state.documentId) throw new Error("Conecte a autoria para abrir este encaixe.");
+    return;
+  }
+  if (!response.ok) throw new Error((await response.json()).error);
+  const { documents } = await response.json();
+  const options = [{ id: "", label: "Encaixe padrão" }, ...documents.map(item => ({ ...item, label: item.id }))];
+  fillSelect($("attachmentDocument"), options, "label", state.documentId);
+}
+
+async function selectAttachment(nextSample, nextDocument) {
+  if (state.switching || state.captureInFlight ||
+      (nextSample === state.sampleId && nextDocument === state.documentId)) return;
+  const restoreSelectors = () => {
+    $("activitySample").value = state.sampleId;
+    $("attachmentDocument").value = state.documentId;
+  };
   if (state.authoring?.isDirty) {
-    const save = window.confirm("O rascunho tem alterações. OK salva antes de trocar de amostra. Cancelar oferece descartar ou permanecer aqui.");
-    if (save) {
-      try {
-        await saveDocument();
-      } catch {
-        event.target.value = state.sampleId;
-        return;
-      }
-    } else if (!window.confirm("Descartar o rascunho e trocar de amostra?")) {
-      event.target.value = state.sampleId;
+    if (window.confirm("Salvar o rascunho antes de trocar?")) {
+      try { await saveDocument(); }
+      catch (error) { restoreSelectors(); showError(error.message); return; }
+    } else if (!window.confirm("Descartar o rascunho e trocar?")) {
+      restoreSelectors();
       return;
     }
   }
+  state.switching = true;
+  $("activitySample").disabled = true;
+  $("attachmentDocument").disabled = true;
   state.sampleId = nextSample;
+  state.documentId = nextDocument;
   state.manifest = null;
   state.document = null;
   state.authoring = null;
   state.etag = null;
-  state.pendingExternal = null;
+  clearRevisionConflict();
   state.documentStale = false;
   state.applicationSnapshot = null;
   $("loading").hidden = false;
+  updateSaveAvailability();
   try {
     await loadSampleDocument();
+    listDocuments().catch(error => showError(error.message));
     state.authoring = createAuthoringState(state.document, { etag: state.etag });
     refreshDraft();
     await loadScene();
-    updateCaptureAvailability();
-    pollApplicationStatus().catch(() => {});
+    const url = new URL(window.location.href);
+    url.searchParams.set("sample", state.sampleId);
+    if (state.documentId) url.searchParams.set("document", state.documentId);
+    else url.searchParams.delete("document");
+    history.replaceState(null, "", url);
     showError(null);
+  } catch (error) {
+    showError(error.message);
+  } finally {
+    state.switching = false;
+    $("activitySample").disabled = false;
+    $("attachmentDocument").disabled = false;
+    updateSaveAvailability();
+    pollApplicationStatus().catch(() => {});
+  }
+}
+
+$("connectAuthoring").addEventListener("click", async () => {
+  const token = window.prompt("Digite a credencial de autoria do serviço local.");
+  if (!token?.trim()) return;
+  sessionStorage.setItem(credentialKey, token.trim());
+  try {
+    await listDocuments();
+    if (!$("connectAuthoring").hidden) throw new Error("Credencial recusada pelo serviço local.");
+    if (state.documentId && !state.document) window.location.reload();
+    showError(null);
+  } catch (error) {
+    sessionStorage.removeItem(credentialKey);
+    showError(error.message);
+  }
+});
+$("activitySample").addEventListener("change", event => selectAttachment(event.target.value, ""));
+$("attachmentDocument").addEventListener("focus", () => {
+  if (!state.switching) listDocuments().catch(error => showError(error.message));
+});
+$("attachmentDocument").addEventListener("change", event => selectAttachment(state.sampleId, event.target.value));
+$("exportAttachment").addEventListener("click", async () => {
+  try {
+    const snapshot = state.authoring.getSavedSnapshot();
+    const response = await authoringFetch(documentUrl() + "/export?revision=" + encodeURIComponent(snapshot.revision));
+    if (!response.ok) throw new Error((await response.json()).error);
+    const url = URL.createObjectURL(await response.blob());
+    const link = window.document.createElement("a");
+    link.href = url;
+    link.download = "freyja-attachment-" + snapshot.id + "-" + snapshot.revision + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1_000);
   } catch (error) {
     showError(error.message);
   }
@@ -1311,6 +1371,7 @@ $("captureButton").addEventListener("click", async () => {
 
 try {
   await loadSampleDocument();
+  listDocuments().catch(error => showError(error.message));
   state.authoring = createAuthoringState(state.document, { etag: state.etag });
   refreshDraft();
   await loadScene();

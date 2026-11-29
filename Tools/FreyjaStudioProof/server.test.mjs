@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -103,7 +103,7 @@ async function startService() {
   serviceOutput = "";
   service = spawn(process.execPath, [join(fixtureRoot, "server.mjs")], {
     cwd: fixtureRoot,
-    env: { ...process.env, PORT: String(port) },
+    env: { ...process.env, PORT: String(port), STUDIO_AGENT_TOKEN: "test-fixture-token", STUDIO_WORKSPACE: fixtureRoot },
     stdio: ["ignore", "pipe", "pipe"],
   });
   service.stdout.on("data", (chunk) => { serviceOutput += chunk.toString(); });
@@ -147,7 +147,7 @@ function makeDocument(manifest, semanticId = "RightHand", nodePath = "Ivo/Rig/Ri
 async function putDocument(document, etagHeaders) {
   return fetch(`http://127.0.0.1:${port}/api/document`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json", ...etagHeaders },
+    headers: { authorization: "Bearer test-fixture-token", "Content-Type": "application/json", ...etagHeaders },
     body: JSON.stringify(document),
   });
 }
@@ -192,7 +192,7 @@ async function createSavedDocument() {
 async function requestCapture(document, manifest, png = makePng(320, 320), overrides = {}, sampleId = "collect_water") {
   return fetch(`http://127.0.0.1:${port}/api/captures?sample=${encodeURIComponent(sampleId)}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { authorization: "Bearer test-fixture-token", "Content-Type": "application/json" },
     body: JSON.stringify({
       schemaVersion: 1,
       origin: "saved",
@@ -337,7 +337,7 @@ test("documentos e ETags das amostras de pesca e água são independentes", asyn
   const waterSaved = await putDocument(waterDocument, { "If-None-Match": "*" });
   const fishSaved = await fetch(`http://127.0.0.1:${port}/api/document?sample=fish`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json", "If-None-Match": "*" },
+    headers: { authorization: "Bearer test-fixture-token", "Content-Type": "application/json", "If-None-Match": "*" },
     body: JSON.stringify(fishDocument),
   });
   assert.equal(waterSaved.status, 200);
@@ -422,12 +422,15 @@ test("pesca preserva identidades compatíveis entre gerações e isola referênc
   const originalDocument = { ...makeDocument(original.manifest), id: "ivo-fishing-rod" };
   const saved = await fetch(`http://127.0.0.1:${port}/api/document?sample=fish`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json", "If-None-Match": "*" },
+    headers: { authorization: "Bearer test-fixture-token", "Content-Type": "application/json", "If-None-Match": "*" },
     body: JSON.stringify(originalDocument),
   });
   assert.equal(saved.status, 200, await saved.clone().text());
   const savedDocument = await saved.json();
   assert.equal(savedDocument.generationId, original.manifest.generationId);
+  const managedOriginal = await managed("documents", "POST", { sampleId: "fish", document: originalDocument });
+  assert.equal(managedOriginal.status, 201);
+  const managedFish = await managedOriginal.json();
 
   const failedGeneration = join(previewRoot, "generations", "fish", "failed-publication");
   await mkdir(failedGeneration, { recursive: true });
@@ -448,11 +451,25 @@ test("pesca preserva identidades compatíveis entre gerações e isola referênc
   assert.equal(renamedDocument.character.guid, savedDocument.character.guid);
   assert.equal(renamedDocument.clip.id, savedDocument.clip.id);
   assert.equal(renamedDocument.generationId, renamed.manifest.generationId);
+  const managedPath = "documents/" + managedFish.id;
+  const managedReopen = await managed(managedPath, "GET", undefined, {
+    "If-None-Match": managedOriginal.headers.get("etag"),
+  });
+  assert.equal(managedReopen.status, 200);
+  const managedCurrent = await managedReopen.json();
+  assert.equal(managedCurrent.generationId, renamed.manifest.generationId);
+  assert.equal((await managed(managedPath + "/export?revision=" + managedFish.revision)).status, 409);
+  const managedResave = await managed(managedPath, "PUT", managedCurrent, {
+    "If-Match": managedReopen.headers.get("etag"),
+  });
+  assert.equal(managedResave.status, 200);
+  const managedAfter = await managedResave.json();
+  assert.equal((await managed(managedPath + "/export?revision=" + managedAfter.revision)).status, 200);
 
   renamedDocument.localPosition = [0.1, 0, 0];
   const migrated = await fetch(`http://127.0.0.1:${port}/api/document?sample=fish`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json", "If-Match": reopened.headers.get("ETag") },
+    headers: { authorization: "Bearer test-fixture-token", "Content-Type": "application/json", "If-Match": reopened.headers.get("ETag") },
     body: JSON.stringify(renamedDocument),
   });
   assert.equal(migrated.status, 200);
@@ -590,4 +607,56 @@ test("POST /api/captures aceita rascunho e rejeita geração, área e payload ex
   const oversized = Buffer.alloc(8 * 1024 * 1024 + 1).toString("base64");
   const payloadLimit = await requestCapture(document, manifest, makePng(320, 320), { pngBase64: oversized });
   assert.equal(payloadLimit.status, 413);
+});
+
+async function managed(path, method = "GET", body, headers = {}) {
+  return fetch(`http://127.0.0.1:${port}/api/authoring/${path}`, {
+    method,
+    headers: { authorization: "Bearer test-fixture-token", "content-type": "application/json", ...headers },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+}
+
+test("documentos R5 isolam IDs e conferem ETag na gravação e revisão na exportação", async () => {
+  const manifest = await writeManifest();
+  const document = makeDocument(manifest);
+  assert.equal((await managed("documents", "POST", { document })).status, 400);
+  const create = () => managed("documents", "POST", { sampleId: "collect_water", document });
+  const created = await Promise.all([create(), create()]);
+  assert.deepEqual(created.map(response => response.status), [201, 201]);
+  const [a, b] = await Promise.all(created.map(response => response.json()));
+  assert.notEqual(a.id, b.id);
+  const update = (value, index, x) => managed("documents/" + value.id, "PUT",
+    { ...value, localPosition: [x, 0, 0] }, { "if-match": created[index].headers.get("etag") });
+  const results = await Promise.all([update(a, 0, .01), update(a, 0, .02), update(b, 1, .03)]);
+  assert.deepEqual(results.slice(0, 2).map(response => response.status).sort(), [200, 409]);
+  assert.equal(results[2].status, 200);
+  const winning = await results.find(response => response.status === 200).json();
+  const conflict = await results.find(response => response.status === 409).json();
+  assert.equal(conflict.document.revision, winning.revision);
+  const read = await managed("documents/" + a.id);
+  assert.equal((await read.json()).revision, winning.revision);
+  assert.equal((await managed("documents/" + a.id + "/export?revision=" + a.revision)).status, 409);
+  const exported = await managed("documents/" + a.id + "/export?revision=" + winning.revision);
+  assert.deepEqual(await exported.json(), winning);
+  const capture = { id: a.id, origin: "saved", revision: winning.revision, generationId: manifest.generationId,
+    timeSeconds: 0, clipId: document.clip.id, cameraPreset: "detail", width: 640, height: 480 };
+  assert.equal((await managed("capture", "POST", { ...capture, revision: a.revision })).status, 409);
+  assert.equal((await managed("capture", "POST", { ...capture, clipId: "missing" })).status, 409);
+  assert.equal((await managed("capture", "POST", { ...capture, generationId: "old" })).status, 409);
+  assert.equal((await managed("capture", "POST", { ...capture, timeSeconds: 100 })).status, 400);
+  assert.equal((await managed("capture", "POST", capture)).status, 503);
+});
+
+test("R5 recusa origem, agente sem credencial e arquivo que escapa da raiz", async () => {
+  assert.equal((await managed("catalog", "GET", undefined, { authorization: "", "sec-fetch-site": "same-origin" })).status, 403);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/document`, { method: "PUT", body: "{}" })).status, 403);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/captures`, { method: "POST", body: "{}" })).status, 403);
+  assert.equal((await managed("catalog", "GET", undefined, { origin: "https://example.test" })).status, 403);
+  assert.equal((await managed("documents/example")).status, 400);
+  const id = "d1111111-1111-4111-8111-111111111111";
+  await symlink(join(fixtureRoot, "server.mjs"), join(dataRoot, "documents", id + ".json"));
+  assert.equal((await managed("documents/" + id)).status, 400);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/server.mjs`)).status, 404);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/data/attachment.json`)).status, 404);
 });

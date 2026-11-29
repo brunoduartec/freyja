@@ -1,18 +1,22 @@
 import { createServer } from "node:http";
-import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const previewRoot = resolve(root, "previews");
-const documentPath = resolve(root, "data/attachment.json");
-const sampleDefinitions = {
+const workspace = await realpath(resolve(process.env.STUDIO_WORKSPACE ?? root));
+const previewRoot = resolve(workspace, "previews");
+const dataRoot = resolve(workspace, "data");
+const documentsRoot = resolve(dataRoot, "documents");
+const agentToken = process.env.STUDIO_AGENT_TOKEN;
+const documentPath = resolve(workspace, "data/attachment.json");
+const sampleDefinitions = Object.assign(Object.create(null), {
   collect_water: { activityId: "collect_water", documentPath, legacy: true },
-  fish: { activityId: "fish", documentPath: resolve(root, "data/attachment-fish.json"), legacy: false },
-};
+  fish: { activityId: "fish", documentPath: resolve(workspace, "data/attachment-fish.json"), legacy: false },
+});
 const unityReportPath = resolve(previewRoot, "attachment-report.json");
-const browserReportPath = resolve(root, "data/browser-comparison.json");
+const browserReportPath = resolve(workspace, "data/browser-comparison.json");
 const port = Number(process.env.PORT ?? 8009);
 let documentWriteQueue = Promise.resolve();
 let cachedManifest = null;
@@ -42,6 +46,21 @@ function containedPath(base, requested) {
   const candidate = resolve(base, normalize(requested));
   if (!candidate.startsWith(base + sep)) throw new Error("Caminho fora da raiz permitida.");
   return candidate;
+}
+
+async function safePath(base, requested) {
+  const candidate = containedPath(base, requested);
+  const actual = await realpath(candidate);
+  if (!actual.startsWith(base + sep)) throw new Error("Caminho fora da raiz permitida.");
+  return actual;
+}
+
+const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+const staticFiles = new Set(["index.html", "app.js", "styles.css", "preview-scene.js",
+  "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "capture-preview.html", "capture-preview.js"]);
+
+function httpError(status, message) {
+  return Object.assign(new Error(message), { status });
 }
 
 async function readBody(req, maximumBytes = 64_000) {
@@ -102,7 +121,7 @@ async function readSample(sampleId = "collect_water") {
   if (!sample) throw new Error("Amostra desconhecida.");
   let manifestPath = join(previewRoot, "manifest.json");
   if (!sample.legacy) {
-    const catalog = JSON.parse(await readFile(join(previewRoot, "catalog.json"), "utf8"));
+    const catalog = JSON.parse(await readFile(await safePath(previewRoot, "catalog.json"), "utf8"));
     const entry = catalog.samples?.find((item) => item.id === sampleId);
     if (!entry?.manifestPath || entry.documentPath !== "data/attachment-fish.json") {
       throw new Error("A amostra de pesca não está disponível no catálogo.");
@@ -116,7 +135,8 @@ async function readSample(sampleId = "collect_water") {
 }
 
 async function readManifest(sampleId = "collect_water") {
-  const { manifestPath } = await readSample(sampleId);
+  const sample = await readSample(sampleId);
+  const manifestPath = await safePath(previewRoot, sample.manifestPath.slice(previewRoot.length + 1));
   const manifestSignature = await fileSignature(manifestPath);
   if (cachedManifest?.manifestPath === manifestPath && cachedManifest.manifestSignature === manifestSignature) {
     try {
@@ -136,8 +156,8 @@ async function readManifest(sampleId = "collect_water") {
   if (integrity?.algorithm !== "SHA-256") throw new Error("O manifesto não contém o contrato de integridade SHA-256.");
   const unsignedPayload = manifestContent.replace(/,\s*"integrity"\s*:\s*\{[^{}]*\}\s*(?=\})/s, "");
   const payloadHash = sha256(Buffer.from(unsignedPayload));
-  const characterPath = containedPath(previewRoot, manifest.character.previewPath);
-  const propPath = containedPath(previewRoot, manifest.props[0].previewPath);
+  const characterPath = await safePath(previewRoot, manifest.character.previewPath);
+  const propPath = await safePath(previewRoot, manifest.props[0].previewPath);
   const characterHash = sha256(await readFile(characterPath));
   const propHash = sha256(await readFile(propPath));
   const generationHash = sha256(Buffer.from(
@@ -228,7 +248,7 @@ function canonicalJson(value) {
   return JSON.stringify(value);
 }
 
-function validateCaptureRequest(capture, manifest) {
+function validateCaptureParameters(capture, manifest) {
   if (capture?.schemaVersion !== 1 || !["saved", "draft"].includes(capture.origin)) {
     throw new Error("Origem ou versão da captura inválida.");
   }
@@ -249,6 +269,12 @@ function validateCaptureRequest(capture, manifest) {
       width > 1920 || height > 1080 || width * height > MAX_CAPTURE_PIXELS) {
     throw new Error("Dimensões da captura fora do limite permitido.");
   }
+  return clip;
+}
+
+function validateCaptureRequest(capture, manifest) {
+  const clip = validateCaptureParameters(capture, manifest);
+  const { width, height } = capture;
   if (!capture.camera || [capture.camera.position, capture.camera.target].some((vector) =>
     !Array.isArray(vector) || vector.length !== 3 || vector.some((value) => !Number.isFinite(value))) ||
       !Number.isFinite(capture.camera.fov) || capture.camera.fov <= 0 || capture.camera.fov >= 180) {
@@ -287,14 +313,17 @@ async function writeCapture(capture, manifest, png, clip, sampleId = "collect_wa
   if (capture.origin === "saved") {
     let current;
     try {
-      current = JSON.parse(await readFile(sampleDefinitions[sampleId].documentPath, "utf8"));
+      current = uuid.test(capture.document.id)
+        ? (await readManaged(capture.document.id)).document
+        : JSON.parse(await readFile(sampleDefinitions[sampleId].documentPath, "utf8"));
     } catch {
       throw staleDocumentError("Não há uma revisão salva disponível para esta captura.");
     }
     validateDocument(current);
     assertDocumentMatchesManifest(current, manifest);
     if (current.id !== capture.document.id || current.revision !== capture.document.revision ||
-        current.generationId !== capture.document.generationId) {
+        current.generationId !== capture.document.generationId ||
+        (current.sampleId && current.sampleId !== sampleId)) {
       throw staleDocumentError("A revisão salva mudou antes da captura.");
     }
     document = current;
@@ -331,6 +360,7 @@ async function writeCapture(capture, manifest, png, clip, sampleId = "collect_wa
     sha256: digest,
   };
   await mkdir(captureDirectory, { recursive: true });
+  if (await realpath(captureDirectory) !== captureDirectory) throw httpError(403, "Raiz de capturas inválida.");
   try {
     await writeFile(pngTemporary, png, { flag: "wx" });
     await writeFile(metadataTemporary, JSON.stringify(metadata, null, 2) + "\n", { flag: "wx" });
@@ -396,7 +426,7 @@ function unavailableUnityStatus(reasonCode, snapshot = {}) {
 async function readUnityApplicationStatus(sampleId = "collect_water") {
   let snapshot;
   try {
-    snapshot = JSON.parse(await readFile(resolve(root, "data/unity-application-status.json"), "utf8"));
+    snapshot = JSON.parse(await readFile(resolve(workspace, "data/unity-application-status.json"), "utf8"));
   } catch (error) {
     return unavailableUnityStatus(error.code === "ENOENT" ? "heartbeat_missing" : "heartbeat_invalid");
   }
@@ -449,8 +479,173 @@ function serializeDocumentWrite(update) {
   return result;
 }
 
+async function readManaged(id) {
+  if (!uuid.test(id)) throw httpError(400, "ID inválido.");
+  try {
+    const path = await safePath(dataRoot, "documents/" + id + ".json");
+    if (path !== join(documentsRoot, id + ".json")) throw httpError(403, "Caminho de definição inválido.");
+    const content = await readFile(path, "utf8");
+    const document = JSON.parse(content);
+    if (document.id !== id || !sampleDefinitions[document.sampleId]) throw httpError(422, "Identidade da definição inválida.");
+    return { document, etag: documentEtag(content) };
+  } catch (error) {
+    if (error.code === "ENOENT") throw httpError(404, "Definição não encontrada.");
+    throw error;
+  }
+}
+
+async function validateManaged(snapshot, sampleId, id) {
+  if (!sampleDefinitions[sampleId]) throw httpError(400, "Amostra desconhecida.");
+  const manifest = await readManifest(sampleId);
+  const draft = { ...snapshot, id, sampleId };
+  validateDocument(draft);
+  assertDocumentMatchesManifest(draft, manifest);
+  draft.generationId = manifest.generationId;
+  return draft;
+}
+
+async function saveManaged(document) {
+  await mkdir(documentsRoot, { recursive: true });
+  if (await realpath(documentsRoot) !== documentsRoot) throw httpError(403, "Raiz de definições inválida.");
+  document.revision = randomUUID();
+  const content = JSON.stringify(document, null, 2) + "\n";
+  const path = join(documentsRoot, document.id + ".json");
+  const temporary = path + "." + randomUUID() + ".tmp";
+  try {
+    await writeFile(temporary, content, { flag: "wx" });
+    await rename(temporary, path);
+  } finally {
+    await rm(temporary, { force: true });
+  }
+  return { document, etag: documentEtag(content) };
+}
+
+let rendering = false;
+
+async function renderManaged(input) {
+  if (rendering) throw httpError(429, "Já existe uma captura em andamento.");
+  rendering = true;
+  try {
+    const saved = input.origin === "saved" ? (await readManaged(input.id)).document : null;
+    if (saved && saved.revision !== input.revision) throw staleDocumentError("A revisão solicitada mudou.");
+    const sampleId = saved?.sampleId ?? input.sampleId;
+    const manifest = await readManifest(sampleId);
+    const document = saved ?? await validateManaged(input.document, sampleId, randomUUID());
+    const capture = { ...input, schemaVersion: 1, document };
+    const clip = validateCaptureParameters(capture, manifest);
+    const rendered = await import("./capture-runner.mjs").then(({ renderAttachment }) => renderAttachment("http://127.0.0.1:" + port, manifest, document, {
+      clip, timeSeconds: capture.timeSeconds, cameraPreset: capture.cameraPreset, width: capture.width, height: capture.height,
+    })).catch(error => { throw httpError(503, "Renderização indisponível: " + error.message); });
+    const metadata = await serializeDocumentWrite(async () => {
+      const current = await readManifest(sampleId);
+      const finalCapture = { ...capture, ...rendered };
+      const checked = validateCaptureRequest(finalCapture, current);
+      return writeCapture(finalCapture, current, checked.png, checked.clip, sampleId);
+    });
+    return { ...metadata, pngBase64: rendered.pngBase64 };
+  } finally {
+    rendering = false;
+  }
+}
+
+async function handleManaged(req, res, url) {
+  const { method } = req;
+  const route = url.pathname.slice("/api/authoring/".length);
+  const send = (status, value, etag) => response(res, status, value, {
+    "Cache-Control": "no-store", ...(etag ? { ETag: etag } : {}),
+  });
+  if (method === "POST" && route === "capture") return send(201, await renderManaged(await readBody(req)));
+  if (method === "GET" && route === "catalog") {
+    const samples = await Promise.all(Object.keys(sampleDefinitions).map(async (id) => {
+      try { return { id, manifest: await readManifest(id) }; }
+      catch (error) { return { id, error: error.message }; }
+    }));
+    return send(200, { samples });
+  }
+  if (method === "GET" && route === "documents") {
+    const sampleId = url.searchParams.get("sample");
+    if (!sampleDefinitions[sampleId]) throw httpError(400, "Amostra desconhecida.");
+    const files = await readdir(documentsRoot).catch(error => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    });
+    const documents = [];
+    for (const file of files) {
+      const id = file.slice(0, -5);
+      if (!file.endsWith(".json") || !uuid.test(id)) continue;
+      const entry = await readManaged(id).catch(error => {
+        if (error.status === 404 || error.status === 422 || error instanceof SyntaxError) return null;
+        throw error;
+      });
+      const document = entry?.document;
+      if (document?.sampleId === sampleId) documents.push({ id, revision: document.revision });
+    }
+    return send(200, { documents });
+  }
+  if (method === "POST" && ["documents", "validate"].includes(route)) {
+    const { sampleId, document } = await readBody(req);
+    const draft = await validateManaged(document, sampleId, randomUUID());
+    if (route === "validate") return send(200, { valid: true });
+    const saved = await serializeDocumentWrite(() => saveManaged(draft));
+    return send(201, saved.document, saved.etag);
+  }
+  const match = /^documents\/([^/]+)(?:\/(export))?$/.exec(route);
+  if (!match) throw httpError(404, "Operação de autoria desconhecida.");
+  const [, id, operation] = match;
+  if (method === "PUT" && !operation) {
+    const draft = await readBody(req);
+    const result = await serializeDocumentWrite(async () => {
+      const current = await readManaged(id);
+      if (req.headers["if-match"] !== current.etag) return { ...current, conflict: true };
+      const checked = await validateManaged(draft, current.document.sampleId, id);
+      return saveManaged(checked);
+    });
+    return send(result.conflict ? 409 : 200, result.conflict
+      ? { error: "Conflito. Releia o documento antes de gravar.", document: result.document }
+      : result.document, result.etag);
+  }
+  if (method === "GET") {
+    const { document, etag } = await readManaged(id);
+    const manifest = await readManifest(document.sampleId);
+    assertDocumentMatchesManifest(document, manifest);
+    const generationChanged = document.generationId !== manifest.generationId;
+    if (operation && generationChanged) throw staleDocumentError("Salve a definição novamente para usar a geração atual.");
+    if (operation === "export" && url.searchParams.get("revision") !== document.revision) {
+      return send(409, { error: "A revisão solicitada mudou.", document }, etag);
+    }
+    if (!operation && !generationChanged && ifNoneMatchMatches(req.headers["if-none-match"], etag)) {
+      res.writeHead(304, { ETag: etag, "Cache-Control": "no-store" });
+      return res.end();
+    }
+    return send(200, { ...document, generationId: manifest.generationId }, etag);
+  }
+  throw httpError(404, "Operação de autoria desconhecida.");
+}
+
+function authorized(req) {
+  return Boolean(agentToken && req.headers.authorization === "Bearer " + agentToken);
+}
+
 async function handle(req, res) {
   const url = new URL(req.url, "http://127.0.0.1");
+  const allowedHosts = new Set(["127.0.0.1:" + port, "localhost:" + port]);
+  if (!allowedHosts.has(req.headers.host) ||
+      (req.headers.origin && req.headers.origin !== "http://" + req.headers.host) ||
+      (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"]))) {
+    return response(res, 403, { error: "Origem local inválida." });
+  }
+  if (agentToken && req.method !== "GET" &&
+      ["/api/document", "/api/captures", "/api/browser-comparison"].includes(url.pathname) && !authorized(req)) {
+    return response(res, 403, { error: "A gravação requer a credencial do serviço local." });
+  }
+  if (url.pathname.startsWith("/api/authoring/")) {
+    if (!authorized(req)) {
+      return response(res, 403, { error: "Autoria requer a credencial do serviço local." });
+    }
+    try { await handleManaged(req, res, url); }
+    catch (error) { response(res, error.status ?? 400, { error: error.message }); }
+    return;
+  }
   if (req.method === "GET" && url.pathname === "/api/unity-report") {
     try {
       const report = await readUnityReport();
@@ -472,6 +667,7 @@ async function handle(req, res) {
         return;
       }
       const capture = await readBody(req, MAX_CAPTURE_BODY_BYTES);
+      if (uuid.test(capture?.document?.id) && !authorized(req)) throw httpError(403, "Captura requer a credencial do serviço local.");
       const sampleId = url.searchParams.get("sample") ?? "collect_water";
       const manifest = await readManifest(sampleId);
       const { png, clip } = validateCaptureRequest(capture, manifest);
@@ -531,7 +727,14 @@ async function handle(req, res) {
   if (url.pathname.startsWith("/api/preview/") && req.method === "GET") {
     try {
       const requested = decodeURIComponent(url.pathname.slice("/api/preview/".length));
-      const path = containedPath(previewRoot, requested);
+      const captureFile = /^captures\/([a-f0-9-]+)\.(png|json)$/.exec(requested);
+      const manifests = captureFile ? [] : await Promise.all(Object.keys(sampleDefinitions)
+        .map(id => readManifest(id).catch(() => null)));
+      if (!(captureFile && uuid.test(captureFile[1])) && !manifests.some(manifest =>
+        manifest && [manifest.character.previewPath, ...manifest.props.map(prop => prop.previewPath)].includes(requested))) {
+        throw new Error("Recurso fora da publicação.");
+      }
+      const path = await safePath(previewRoot, requested);
       const body = await readFile(path);
       const extension = extname(path);
       const types = { ".glb": "model/gltf-binary", ".png": "image/png", ".json": "application/json; charset=utf-8" };
@@ -619,7 +822,10 @@ async function handle(req, res) {
   if (req.method === "GET") {
     const requested = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
     try {
-      const path = containedPath(root, requested);
+      if (!staticFiles.has(requested) && !/^node_modules\/three\/(build|examples\/jsm)\/.+\.js$/.test(requested)) {
+        throw new Error("Recurso estático indisponível.");
+      }
+      const path = await safePath(root, requested);
       const body = await readFile(path);
       const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8" };
       res.writeHead(200, { "Content-Type": types[extname(path)] ?? "application/octet-stream" });
