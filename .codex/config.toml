@@ -13,3 +13,7 @@ enabled = false
 
 [mcp_servers.playwright]
 enabled = false
+
+[mcp_servers.freyja_studio]
+command = "docker"
+args = ["compose", "--env-file", "Tools/FreyjaStudioProof/.env.studio", "-f", "Tools/FreyjaStudioProof/compose.yaml", "run", "-q", "--rm", "-T", "mcp"]

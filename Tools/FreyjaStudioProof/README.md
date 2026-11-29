@@ -71,7 +71,7 @@ O aplicador salva dez renders locais em `previews/captures/`, um por clip/instan
 
 O serviço local lê e grava um documento em data/attachment.json. `bone.semanticId` aceita `RightHand` ou `LeftHand`, mas `semanticId` e `nodePath` precisam existir juntos no manifesto da geração atual. A mão escolhida e o TRS formam um único encaixe; o viewer reparenta o mesmo prop para atualizar a prévia. Updates usam If-Match e gravações concorrentes são serializadas para que apenas uma revisão possa vencer. Uma criação usa If-None-Match: *. IDs Unity permanecem strings para preservar 64 bits. O servidor valida vetores e normaliza quaternion. Posição, rotação e escala são editáveis para ajustes locais; escala deve permanecer positiva. Ele grava somente o documento local. O aplicador Unity aplica o documento somente à instância descartável em PreviewScene.
 
-No visualizador, os botões **Mover**, **Girar** e **Escalar** alternam o TransformControls em espaço local. Arrastar sincroniza os campos numéricos e mantém o TRS Unity por meio da conversão de base usada pelo GLB. Durante o arraste, a animação pausa e os controles de órbita e scrub ficam suspensos; ao soltar, o estado anterior é restaurado. Escala permanece positiva.
+No visualizador, os botões **Mover**, **Girar** e **Tamanho** alternam o TransformControls em espaço local. Eles ficam na barra acima da prévia, fora do painel de configuração que rola. A barra continua acessível em janela estreita. Arrastar sincroniza os campos numéricos e mantém o TRS Unity por meio da conversão de base usada pelo GLB. Durante o arraste, a animação pausa e os controles de órbita e scrub ficam suspensos; ao soltar, o estado anterior é restaurado. Escala permanece positiva e a opção de manter proporções fica na mesma barra.
 
 Os testes de conversão de TRS e contrato HTTP rodam com `npm test`. Os testes HTTP criam uma raiz temporária com manifesto e GLBs de fixture e removem esses arquivos ao terminar; `data/attachment.json` e as prévias do projeto não são alterados.
 
@@ -104,6 +104,34 @@ O relatório Unity amostra somente a instância descartável na PreviewScene. A 
 A execução do item de menu pelo MCP salva o relatório, mas o diálogo final EditorUtility.DisplayDialog gera um Assert no Editor não controlado por pessoa. A compilação continua aprovada; considere esse Assert ao validar Console pela CLI.
 
 O serviço limita o JSON a 64 KB e arquivos de preview à pasta previews/. Não expor a porta em interfaces externas.
+
+## Docker ARM64 · Studio e MCP
+
+Execute os comandos desta seção no diretório `Tools/FreyjaStudioProof`. O Compose cria imagens para `linux/arm64`: Node 22.16.0, dependências Node de `package-lock.json` e Chromium Debian 156.0.8078.114. O Studio publica a porta somente em `127.0.0.1`; o adaptador MCP usa `studio:8009` em uma rede Docker interna e não publica portas. O Chromium headless usa SwiftShader para WebGL; uma captura sem WebGL disponível retorna erro explícito.
+
+Crie um arquivo local de credencial com acesso restrito; ele é ignorado pelo Git:
+
+```sh
+(umask 077; printf 'STUDIO_AGENT_TOKEN=%s\nSTUDIO_HOST_PORT=18009\n' "$(openssl rand -hex 32)" > .env.studio)
+docker compose --env-file .env.studio up -d --build studio
+```
+
+Abra `http://127.0.0.1:18009/`. Se a porta 18009 também estiver ocupada, troque `STUDIO_HOST_PORT` no `.env.studio` por outra porta loopback e recrie o serviço. A porta entre contêineres permanece 8009.
+
+O serviço monta `previews/` em leitura, `previews/captures/` e `Freyja/Assets/_Project/Studio/Attachments/` em escrita, e `data/` em leitura para o heartbeat do Unity. Se o arquivo ainda não existir, o serviço inicia e informa que o Unity está sem confirmação. Relatórios temporários ficam em `/studio-data` (tmpfs) e desaparecem quando o contêiner é removido. A árvore Unity não é montada.
+
+Configure o cliente MCP com o Compose; `-q` evita mensagens de status no stdout do protocolo stdio:
+
+O servidor já está registrado para este projeto em `.codex/config.toml`. O Codex inicia `mcp` sob demanda por stdio, lendo a credencial do `.env.studio`; por isso, entre as chamadas, só o serviço Studio fica em execução. Para outro cliente, use:
+
+```toml
+[mcp_servers.freyja_studio]
+command = "docker"
+args = ["compose", "--env-file", "/caminho/absoluto/Tools/FreyjaStudioProof/.env.studio", "-f", "/caminho/absoluto/Tools/FreyjaStudioProof/compose.yaml", "run", "-q", "--rm", "-T", "mcp"]
+tool_timeout_sec = 45
+```
+
+O cliente MCP e o serviço leem a mesma credencial do `.env.studio`. Para encerrar, execute `docker compose --env-file .env.studio down`. As definições e capturas persistem nos diretórios do projeto; o estado temporário em tmpfs não.
 
 ## R5 · Autoria pelo Codex via MCP
 

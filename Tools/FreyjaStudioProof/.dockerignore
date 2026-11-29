@@ -1,0 +1,7 @@
+node_modules
+previews
+data/browser-comparison.json
+data/unity-application-status.json
+.git
+.DS_Store
+npm-debug.log*

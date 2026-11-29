@@ -3,7 +3,8 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 const origin = new URL(process.env.STUDIO_URL ?? "http://127.0.0.1:8009");
-if (origin.protocol !== "http:" || origin.hostname !== "127.0.0.1" ||
+const dockerInternal = process.env.STUDIO_DOCKER_INTERNAL === "1" && origin.hostname === "studio";
+if (origin.protocol !== "http:" || (origin.hostname !== "127.0.0.1" && !dockerInternal) ||
     origin.pathname !== "/" || origin.username || origin.password || origin.search || origin.hash) {
   throw new Error("STUDIO_URL deve apontar para o serviço IPv4 local.");
 }
@@ -26,7 +27,7 @@ const selection = {
   propId: z.string().min(1).max(128),
   hand: z.enum(["RightHand", "LeftHand"]),
 };
-const composeInput = { sampleId, generationId: z.string().max(128), ...selection, ...transform };
+const composeInput = { sampleId, generationId: z.string().max(128), sourceCatalog: z.boolean().optional(), ...selection, ...transform };
 const encode = encodeURIComponent;
 const asText = value => ({ type: "text", text: JSON.stringify(value) });
 
@@ -45,7 +46,7 @@ async function request(route, { method = "GET", body, etag } = {}) {
   return { status: response.status, etag: response.headers.get("etag"), result: await response.json() };
 }
 
-const readOnly = new Set(["search_catalog", "inspect_sample", "get_attachment", "validate_attachment", "export_attachment"]);
+const readOnly = new Set(["search_assets", "search_catalog", "inspect_sample", "get_attachment", "validate_attachment", "export_attachment"]);
 const errors = { 400: "invalid_input", 403: "access_denied", 404: "not_found", 409: "stale_revision_or_generation",
   413: "payload_limit", 422: "invalid_reference", 429: "capture_busy", 503: "render_unavailable" };
 
@@ -83,6 +84,18 @@ tool("search_catalog", "Busca amostras publicadas por personagem, clip, prop ou 
     JSON.stringify(sample).toLocaleLowerCase("pt-BR").includes(query));
   return answer;
 });
+tool("search_assets", "Busca animações e objetos descobertos nas pastas do projeto.", {
+  query: z.string().max(120).default(""),
+  type: z.enum(["animation", "prop"]).optional(),
+}, async input => {
+  const answer = await request("sources");
+  if (answer.status !== 200) return answer;
+  const query = input.query.trim().toLocaleLowerCase("pt-BR");
+  answer.result.items = answer.result.items.filter(item =>
+    (!input.type || item.type === input.type) &&
+    (item.name + " " + item.path).toLocaleLowerCase("pt-BR").includes(query));
+  return answer;
+});
 tool("inspect_sample", "Lê a geração e as referências necessárias para montar um encaixe.", { sampleId }, async input => {
   const answer = await request("catalog");
   if (answer.status !== 200) return answer;
@@ -96,9 +109,16 @@ function applyTransformEdits(input, base) {
 }
 
 async function compose(input, route, options = {}) {
-  const catalog = await request("catalog");
-  if (catalog.status !== 200) return catalog;
-  const manifest = catalog.result.samples.find(sample => sample.id === input.sampleId)?.manifest;
+  let manifest;
+  if (input.sourceCatalog) {
+    const result = await request("source-manifest?clip=" + encode(input.clipId) + "&prop=" + encode(input.propId));
+    if (result.status !== 200) return result;
+    manifest = result.result;
+  } else {
+    const catalog = await request("catalog");
+    if (catalog.status !== 200) return catalog;
+    manifest = catalog.result.samples.find(sample => sample.id === input.sampleId)?.manifest;
+  }
   if (!manifest) return { status: 404, result: { error: "Amostra indisponível." } };
   if (manifest.generationId !== input.generationId) {
     return { status: 409, result: { error: "A geração da amostra mudou.", generationId: manifest.generationId } };
@@ -113,6 +133,7 @@ async function compose(input, route, options = {}) {
   const document = {
     schemaVersion: 1,
     generationId: manifest.generationId,
+    ...(input.sourceCatalog ? { sourceCatalog: true, rigSignature: manifest.character.rigSignature } : {}),
     character: manifest.character.sourceAsset,
     clip: { ...clip.sourceAsset, id: clip.id },
     prop: { ...prop.sourceAsset, id: prop.id },
@@ -134,9 +155,16 @@ tool("update_attachment", "Atualiza a transformação local ou a mão se a ETag 
   if (current.status !== 200) return current;
   const document = { ...current.result, ...applyTransformEdits(input, current.result) };
   if (input.hand) {
-    const catalog = await request("catalog");
-    if (catalog.status !== 200) return catalog;
-    const manifest = catalog.result.samples.find(sample => sample.id === document.sampleId)?.manifest;
+    let manifest;
+    if (document.sourceCatalog) {
+      const source = await request("source-manifest?clip=" + encode(document.clip.id) + "&prop=" + encode(document.prop.id));
+      if (source.status !== 200) return source;
+      manifest = source.result;
+    } else {
+      const catalog = await request("catalog");
+      if (catalog.status !== 200) return catalog;
+      manifest = catalog.result.samples.find(sample => sample.id === document.sampleId)?.manifest;
+    }
     const bone = manifest?.bones.find(value => value.semanticId === input.hand);
     if (!bone || manifest.generationId !== document.generationId) {
       return { status: 409, result: { error: "A mão não corresponde à geração atual." } };

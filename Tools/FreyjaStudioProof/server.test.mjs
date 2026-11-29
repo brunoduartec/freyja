@@ -660,3 +660,80 @@ test("R5 recusa origem, agente sem credencial e arquivo que escapa da raiz", asy
   assert.equal((await fetch(`http://127.0.0.1:${port}/server.mjs`)).status, 404);
   assert.equal((await fetch(`http://127.0.0.1:${port}/data/attachment.json`)).status, 404);
 });
+
+test("catálogo de pastas só serve prévias publicadas com hash válido", async () => {
+  const id = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:-123";
+  const preview = Buffer.from("source-catalog-glb");
+  const relative = "generations/sources/0123456789abcdef0123456789abcdef/prop.glb";
+  await mkdir(join(previewRoot, "generations", "sources", "0123456789abcdef0123456789abcdef"), { recursive: true });
+  await writeFile(join(previewRoot, relative), preview);
+  const catalog = { schemaVersion: 1, generationId: "0123456789abcdef0123456789abcdef",
+    folders: { animations: {}, props: {} },
+    items: [{ id, type: "prop", status: "ready", previewPath: relative, hash: sha256(preview) }] };
+  await writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify(catalog));
+  const source = await fetch(`http://127.0.0.1:${port}/api/source-catalog`);
+  assert.equal(source.status, 200);
+  assert.equal((await source.json()).items[0].id, id);
+  const asset = await fetch(`http://127.0.0.1:${port}/api/preview/${relative}`);
+  assert.equal(asset.status, 200);
+  assert.deepEqual(Buffer.from(await asset.arrayBuffer()), preview);
+  await writeFile(join(previewRoot, relative), "corrupted");
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/preview/${relative}`)).status, 404);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/preview/../source-catalog.json`)).status, 404);
+});
+
+test("fonte preparada permite criar, reabrir e migrar encaixe mantendo identidade do rig", async () => {
+  const original = await writeManifest();
+  const character = await readFile(join(previewRoot, "ivo.glb"));
+  const propFile = await readFile(join(previewRoot, "bucket.glb"));
+  const clip = original.clips[0], prop = original.props[0];
+  const clipId = clip.sourceAsset.guid + ":" + clip.sourceAsset.localFileId;
+  const propId = prop.sourceAsset.guid + ":" + prop.sourceAsset.localFileId;
+  const sourceGeneration = "11111111111111111111111111111111";
+  const folder = join(previewRoot, "generations", "sources", sourceGeneration);
+  await mkdir(folder, { recursive: true });
+  await writeFile(join(folder, "ivo.glb"), character);
+  await writeFile(join(folder, "prop.glb"), propFile);
+  const itemPath = "generations/sources/" + sourceGeneration + "/";
+  const catalog = { schemaVersion: 1, generationId: sourceGeneration, folders: {}, items: [
+    { ...clip, id: clipId, type: "animation", status: "ready", character: original.character.sourceAsset,
+      rigSignature: "a".repeat(64), bones: original.bones, previewPath: itemPath + "ivo.glb", hash: sha256(character) },
+    { ...prop, id: propId, type: "prop", status: "ready", previewPath: itemPath + "prop.glb", hash: sha256(propFile),
+      baselineTransform: { localPosition: [0,0,0], localRotation: [0,0,0,1], localScale: [1,1,1] } },
+  ] };
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  await writeFile(catalogPath, JSON.stringify(catalog));
+  const source = await fetch(`http://127.0.0.1:${port}/api/source-manifest?clip=${encodeURIComponent(clipId)}&prop=${encodeURIComponent(propId)}`);
+  assert.equal(source.status, 200);
+  const manifest = await source.json();
+  const document = { ...makeDocument(manifest), clip: { ...clip.sourceAsset, id: clipId },
+    prop: { ...prop.sourceAsset, id: propId }, sourceCatalog: true, rigSignature: "a".repeat(64) };
+  const saved = await managed("documents", "POST", { sampleId: "collect_water", document });
+  assert.equal(saved.status, 201, await saved.clone().text());
+  const created = await saved.json();
+  assert.equal((await managed("documents/" + created.id)).status, 200);
+  const applicationPath = join(dataRoot, "unity-application-status.json");
+  const destinationState = {
+    status: "applied", reasonCode: "", sceneDirty: true, overrideEnabled: true,
+    appliedRevision: created.revision, currentStateHash: "source-state", appliedStateHash: "source-state",
+    destination: { globalObjectId: "GlobalObjectId_V1-source", scenePath: "Assets/_Project/Scenes/Ilha_Principal.unity",
+      sceneName: "Ilha_Principal", npcId: "world_ivo", activityId: "collect_water" },
+  };
+  await writeFile(applicationPath, JSON.stringify({ schemaVersion: 1, sampleId: "collect_water",
+    observedAtUtc: new Date().toISOString(), destinationState, applications: [] }));
+  const applied = await fetch(`http://127.0.0.1:${port}/api/unity-application?sample=collect_water&document=${created.id}`);
+  assert.equal((await applied.json()).status, "applied");
+  destinationState.appliedRevision = "older-revision";
+  await writeFile(applicationPath, JSON.stringify({ schemaVersion: 1, sampleId: "collect_water",
+    observedAtUtc: new Date().toISOString(), destinationState, applications: [] }));
+  const staleApplication = await fetch(`http://127.0.0.1:${port}/api/unity-application?sample=collect_water&document=${created.id}`);
+  assert.equal((await staleApplication.json()).status, "not_applied");
+  catalog.generationId = "22222222222222222222222222222222";
+  await writeFile(catalogPath, JSON.stringify(catalog));
+  const reopened = await managed("documents/" + created.id);
+  assert.equal(reopened.status, 200);
+  assert.equal((await reopened.json()).generationId, catalog.generationId);
+  catalog.items[0].rigSignature = "b".repeat(64);
+  await writeFile(catalogPath, JSON.stringify(catalog));
+  assert.equal((await managed("documents/" + created.id)).status, 409);
+});

@@ -39,8 +39,11 @@ button:hover:not(:disabled) { border-color: #9ac9b1; }
 .preview-tools .hint { margin: 0 0 0 4px; }
 .preview-tools button[aria-pressed="true"] { color: #10201a; background: #9bc9ae; border-color: #9bc9ae; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; }
-.gizmo-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.transform-toolbar { grid-column: 1 / -1; position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 8px 12px; background: #172122; border: 1px solid #405553; border-radius: 8px; box-shadow: 0 8px 18px #09100f66; }
+.gizmo-modes { display: grid; grid-template-columns: repeat(3, minmax(92px, 1fr)); gap: 6px; width: min(480px, 52vw); }
 .gizmo-modes button[aria-pressed="true"] { color: #10201a; background: #9bc9ae; border-color: #9bc9ae; }
+.transform-toolbar .gizmo-hint { min-height: 0; margin: 0; }
+.transform-toolbar .scale-mode { margin: 0 0 0 auto; white-space: nowrap; }
 .gizmo-hint { min-height: 0; margin: 8px 0 10px; }
 fieldset { margin: 12px 0; padding: 8px 10px 2px; border: 1px solid #3a484a; border-radius: 5px; }
 legend { padding: 0 5px; color: #a9bdb8; font-size: .75rem; }
@@ -80,3 +83,57 @@ legend { padding: 0 5px; color: #a9bdb8; font-size: .75rem; }
 .loop { display: flex; align-items: center; gap: 6px; margin: 0; white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 @media (max-width: 900px) { main { grid-template-columns: 1fr; } #viewport { height: 55vh; } }
+
+/* Main editing workflow */
+header { background: #172122; padding: 14px 24px; }
+h1 { font-size: 1.15rem; letter-spacing: -.01em; }
+.eyebrow { color: #a9d7c2; font-weight: 700; }
+main { grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 16px; }
+.preview { position: sticky; top: 16px; align-self: start; }
+#viewport { height: min(72vh, 780px); border-color: #405553; }
+aside section { background: #1d292a; border-color: #344847; }
+aside h2 { font-size: 1rem; color: #e5f0ea; }
+.gizmo-modes button { min-height: 44px; font-weight: 600; }
+.gizmo-modes button[aria-pressed="true"] { box-shadow: 0 0 0 2px #c7efda inset; }
+.transform-toolbar .scale-mode { margin: 0 0 0 auto; }
+.scale-mode { display: flex; align-items: center; gap: 8px; color: #e5f0ea; }
+.scale-mode input { width: 17px; height: 17px; accent-color: #9bc9ae; }
+.advanced { margin: 8px 0; }
+details > summary { cursor: pointer; color: #c4dbd3; font-weight: 600; padding: 5px 0; }
+.error[hidden] { display: none; }
+.error { margin: 0; }
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+  .preview { position: static; }
+  #viewport { height: 55vh; }
+}
+@media (max-width: 520px) {
+  header { align-items: flex-start; flex-direction: column; }
+  .header-status { justify-items: start; }
+  #applicationStatus { text-align: left; }
+  main { padding: 10px; }
+  .playback { gap: 8px; }
+  .transform-toolbar { flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .gizmo-modes { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .transform-toolbar .scale-mode { margin-left: 0; }
+  .transform-toolbar .gizmo-hint { display: none; }
+}
+
+dialog { max-width: min(440px, calc(100vw - 32px)); padding: 24px; color: #e8eeee; background: #1d292a; border: 1px solid #57736d; border-radius: 10px; }
+dialog::backdrop { background: #09100fd9; }
+.dialog-actions { display: grid; gap: 8px; margin-top: 18px; }
+.dialog-actions .primary { margin-top: 0; }
+
+aside section { padding: 13px 15px; }
+aside label { margin: 6px 0; gap: 4px; }
+aside h2 { margin-bottom: 8px; }
+details.advanced { margin: 5px 0; }
+details.advanced summary { font-size: .8rem; }
+@media (min-width: 901px) {
+  aside { max-height: calc(100vh - 90px); overflow-y: auto; padding-right: 3px; }
+}
+
+.source-results { display: grid; gap: 6px; max-height: 200px; overflow-y: auto; }
+.source-item { border: 1px solid #405450; border-radius: 6px; padding: 8px; font-size: .78rem; overflow-wrap: anywhere; }
+.source-item strong { display: block; color: #e8eeee; }
+.source-item span { display: block; color: #afc4bc; margin-top: 3px; }

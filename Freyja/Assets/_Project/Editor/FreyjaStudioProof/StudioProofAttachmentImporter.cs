@@ -17,6 +17,7 @@ namespace Freyja.StudioProof.Editor
         private const string MainScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
         private const string MenuPath = "Freyja/Studio Proof/Apply saved attachment to selected Ivo";
         private const string FishMenuPath = "Freyja/Studio Proof/Apply saved fishing rod attachment to selected Ivo";
+        private const string StoredMenuPath = "Freyja/Studio Proof/Apply project attachment to selected Ivo";
         private const string SnapshotMenuPath = "Freyja/Studio Proof/Apply exported attachment to selected Ivo";
         private const float TransformTolerance = 0.00001f;
 
@@ -31,6 +32,21 @@ namespace Freyja.StudioProof.Editor
         {
             var path = EditorUtility.OpenFilePanel("Selecione o JSON exportado pelo Freyja Studio", "", "json");
             if (!string.IsNullOrEmpty(path)) ApplySelected(ports => PrepareSnapshot(ports, path));
+        }
+
+        [MenuItem(StoredMenuPath)]
+        private static void ApplySelectedStored()
+        {
+            var path = EditorUtility.OpenFilePanel("Selecione uma definição do projeto", StudioProofAttachmentStore.AbsoluteRoot, "json");
+            if (string.IsNullOrEmpty(path)) return;
+            var id = Path.GetFileNameWithoutExtension(path);
+            try
+            {
+                if (!string.Equals(Path.GetFullPath(path), StudioProofAttachmentStore.GetPath(id), StringComparison.Ordinal))
+                    throw new InvalidOperationException("Selecione uma definição na pasta versionável do projeto.");
+                ApplySelected(ports => PrepareStored(ports, id));
+            }
+            catch (Exception exception) { EditorUtility.DisplayDialog("Importação recusada", exception.Message, "OK"); }
         }
 
         private static void ApplySelected(Func<NpcUnityActivityPorts, PreparedImport> prepare)
@@ -88,6 +104,9 @@ namespace Freyja.StudioProof.Editor
         [MenuItem(FishMenuPath, true)]
         private static bool ValidateFishMenu() => ValidateMenu();
 
+        [MenuItem(StoredMenuPath, true)]
+        private static bool ValidateStoredMenu() => ValidateMenu();
+
         [MenuItem(SnapshotMenuPath, true)]
         private static bool ValidateSnapshotMenu() => ValidateMenu();
 
@@ -95,6 +114,14 @@ namespace Freyja.StudioProof.Editor
 
         internal static PreparedImport Prepare(NpcUnityActivityPorts ports, string sampleId) =>
             PrepareImport(ports, sampleId);
+
+        internal static PreparedImport PrepareStored(NpcUnityActivityPorts ports, string id)
+        {
+            var json = StudioProofAttachmentStore.ReadAndImport(id);
+            var document = JObject.Parse(json, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error });
+            return PrepareImport(ports, (string)document["sampleId"],
+                document.ToObject<StudioProofAttachmentApplier.AttachmentDocument>(), json);
+        }
 
         internal static PreparedImport PrepareSnapshot(NpcUnityActivityPorts ports, string path)
         {
@@ -121,10 +148,16 @@ namespace Freyja.StudioProof.Editor
             if (ports.gameObject.scene.isDirty)
                 throw new InvalidOperationException("Salve ou descarte as alterações atuais da cena antes de importar a revisão.");
 
-            var paths = ResolveSamplePaths(sampleId);
-            if (!File.Exists(paths.manifest)) throw new FileNotFoundException("Manifesto da prévia não encontrado.", paths.manifest);
-            var manifestJson = File.ReadAllText(paths.manifest);
-            var manifest = JsonConvert.DeserializeObject<StudioProofAttachmentApplier.PreviewManifest>(manifestJson);
+            var sourceCatalog = snapshotJson != null && (bool?)(JObject.Parse(snapshotJson)["sourceCatalog"]) == true;
+            var paths = sourceCatalog ? new SamplePaths { previews = StudioProofAttachmentApplier.GetToolPaths().previews } : ResolveSamplePaths(sampleId);
+            string manifestJson = null;
+            StudioProofAttachmentApplier.PreviewManifest manifest = null;
+            if (!sourceCatalog)
+            {
+                if (!File.Exists(paths.manifest)) throw new FileNotFoundException("Manifesto da prévia não encontrado.", paths.manifest);
+                manifestJson = File.ReadAllText(paths.manifest);
+                manifest = JsonConvert.DeserializeObject<StudioProofAttachmentApplier.PreviewManifest>(manifestJson);
+            }
             var document = snapshot;
             if (document == null)
             {
@@ -133,7 +166,8 @@ namespace Freyja.StudioProof.Editor
                 if (document == null || document.id != fields.documentId)
                     throw new InvalidOperationException("O documento salvo não corresponde à amostra " + sampleId + ".");
             }
-            StudioProofAttachmentApplier.ValidateManifestHashes(paths.previews, manifestJson, manifest);
+            if (sourceCatalog) manifest = StudioProofSourceAttachmentManifest.Load(paths.previews, document, out manifestJson);
+            else StudioProofAttachmentApplier.ValidateManifestHashes(paths.previews, manifestJson, manifest);
             var references = StudioProofAttachmentApplier.ValidateDocumentAndResolve(manifest, document);
             StudioProofAttachmentState.ResolveWorldIvoBinding(ports.gameObject.scene, document, manifest, ports);
             var nextHand = StudioProofAttachmentApplier.GetHumanBodyBone(document.bone.semanticId);
@@ -152,6 +186,7 @@ namespace Freyja.StudioProof.Editor
                 documentId = document.id,
                 document = document,
                 snapshotJson = snapshotJson,
+                manifestJson = manifestJson,
                 currentPrefab = currentPrefab,
                 nextPrefab = references.bucketPrefab,
                 currentPrefabIdentity = StudioProofAttachmentState.GetAssetIdentity(currentPrefab),
@@ -261,7 +296,7 @@ namespace Freyja.StudioProof.Editor
         private static void EnsureUnchanged(PreparedImport original, PreparedImport current)
         {
             if (original.ports != current.ports || original.sampleId != current.sampleId ||
-                original.snapshotJson != current.snapshotJson ||
+                original.snapshotJson != current.snapshotJson || original.manifestJson != current.manifestJson ||
                 original.documentId != current.documentId || original.document.revision != current.document.revision ||
                 original.document.generationId != current.document.generationId ||
                 original.currentStateHash != current.currentStateHash ||
@@ -348,7 +383,7 @@ namespace Freyja.StudioProof.Editor
             public Scene scene;
             public string sampleId, activityId, documentId;
             public StudioProofAttachmentApplier.AttachmentDocument document;
-            public string snapshotJson;
+            public string snapshotJson, manifestJson;
             public GameObject currentPrefab, nextPrefab;
             public HumanBodyBones nextHand, currentHand;
             public Vector3 nextPosition, nextEuler, nextScale;

@@ -56,7 +56,7 @@ export class PreviewScene {
     this.controls.enableDamping = true;
     this.transformControls = new TransformControls(this.camera, this.renderer.domElement);
     this.transformControls.setSpace("local");
-    this.transformControls.setSize(0.7);
+    this.transformControls.setSize(1.05);
     this.scene.add(this.transformControls.getHelper());
 
     this.resizeObserver = new ResizeObserver(() => this.resize());

@@ -19,6 +19,16 @@ namespace Freyja.StudioProof.Editor
         public string currentStateHash;
         public string appliedStateHash;
         public StudioProofApplicationStatus[] applications;
+        public StudioProofDestinationState destinationState;
+    }
+
+    [Serializable]
+    internal sealed class StudioProofDestinationState
+    {
+        public string status, reasonCode, diagnostic;
+        public StudioProofApplicationDestination destination;
+        public bool sceneDirty, overrideEnabled;
+        public string appliedRevision, currentStateHash, appliedStateHash;
     }
 
     [Serializable]

@@ -1,22 +1,29 @@
 import { createServer } from "node:http";
-import { mkdir, readFile, readdir, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, open, readFile, readdir, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const workspace = await realpath(resolve(process.env.STUDIO_WORKSPACE ?? root));
-const previewRoot = resolve(workspace, "previews");
-const dataRoot = resolve(workspace, "data");
-const documentsRoot = resolve(dataRoot, "documents");
+const previewRoot = resolve(process.env.STUDIO_PREVIEW_ROOT ?? resolve(workspace, "previews"));
+const dataRoot = resolve(process.env.STUDIO_DATA_ROOT ?? resolve(workspace, "data"));
+// Separate roots keep fixture sessions isolated from the Unity project.
+const documentsRoot = process.env.STUDIO_DOCUMENTS_ROOT
+  ? resolve(process.env.STUDIO_DOCUMENTS_ROOT)
+  : process.env.STUDIO_WORKSPACE
+  ? resolve(dataRoot, "documents")
+  : resolve(root, "../../Freyja/Assets/_Project/Studio/Attachments");
+const legacyDocumentsRoot = resolve(dataRoot, "documents");
 const agentToken = process.env.STUDIO_AGENT_TOKEN;
-const documentPath = resolve(workspace, "data/attachment.json");
+const documentPath = resolve(dataRoot, "attachment.json");
+const unityStatusPath = resolve(process.env.STUDIO_UNITY_STATUS_PATH ?? resolve(dataRoot, "unity-application-status.json"));
 const sampleDefinitions = Object.assign(Object.create(null), {
   collect_water: { activityId: "collect_water", documentPath, legacy: true },
-  fish: { activityId: "fish", documentPath: resolve(workspace, "data/attachment-fish.json"), legacy: false },
+  fish: { activityId: "fish", documentPath: resolve(dataRoot, "attachment-fish.json"), legacy: false },
 });
 const unityReportPath = resolve(previewRoot, "attachment-report.json");
-const browserReportPath = resolve(workspace, "data/browser-comparison.json");
+const browserReportPath = resolve(dataRoot, "browser-comparison.json");
 const port = Number(process.env.PORT ?? 8009);
 let documentWriteQueue = Promise.resolve();
 let cachedManifest = null;
@@ -177,6 +184,63 @@ async function readManifest(sampleId = "collect_water") {
     propSignature: await fileSignature(propPath),
   };
   return manifest;
+}
+
+async function readSourceCatalog() {
+  const path = await safePath(previewRoot, "source-catalog.json");
+  const catalog = JSON.parse(await readFile(path, "utf8"));
+  if (catalog.schemaVersion !== 1 || !Array.isArray(catalog.items) ||
+      !/^[a-f0-9]{32}$/.test(catalog.generationId)) throw new Error("Catálogo de pastas inválido.");
+  for (const item of catalog.items) {
+    if (!/^[a-f0-9]{32}:-?[0-9]+$/i.test(item.id ?? "") ||
+        !["animation", "prop"].includes(item.type)) throw new Error("Identidade de recurso inválida.");
+  }
+  return catalog;
+}
+
+async function publishedSourceFile(requested) {
+  const catalog = await readSourceCatalog();
+  const item = catalog.items.find(entry => entry.previewPath === requested &&
+    ["ready", "failed"].includes(entry.status) && /^[a-f0-9]{64}$/.test(entry.hash ?? ""));
+  if (!item) throw new Error("Recurso fora do catálogo publicado.");
+  const path = await safePath(previewRoot, requested);
+  if (sha256(await readFile(path)) !== item.hash) throw new Error("A prévia não corresponde ao recurso publicado.");
+  return path;
+}
+
+async function readSourceManifest(clipId, propId) {
+  const catalog = await readSourceCatalog();
+  const clip = catalog.items.find(item => item.type === "animation" && item.id === clipId);
+  const prop = catalog.items.find(item => item.type === "prop" && item.id === propId);
+  if (!clip || !prop || clip.status !== "ready" || prop.status !== "ready") {
+    throw staleDocumentError("Prepare a animação e o objeto escolhidos no Unity.");
+  }
+  if (!clip.character || !clip.rigSignature || !Array.isArray(clip.bones) || !clip.bones.length) {
+    throw staleDocumentError("A animação preparada não contém rig compatível.");
+  }
+  await Promise.all([publishedSourceFile(clip.previewPath), publishedSourceFile(prop.previewPath)]);
+  return {
+    schemaVersion: 1,
+    generationId: catalog.generationId,
+    referenceCharacterHeightMeters: catalog.referenceCharacterHeightMeters,
+    character: { id: "ivo", name: "Ivo", sourceAsset: clip.character,
+      previewPath: clip.previewPath, rigSignature: clip.rigSignature },
+    clips: [clip], bones: clip.bones, props: [prop],
+    exporter: { name: "UnityGLTF", version: "2.25.1" },
+  };
+}
+
+async function manifestForDocument(document, sampleId) {
+  if (document?.sourceCatalog === true) {
+    const manifest = await readSourceManifest(document.clip?.id, document.prop?.id);
+    if (document.generationId !== manifest.generationId &&
+        document.rigSignature === manifest.character.rigSignature) {
+      // Asset identities and rig paths are rechecked by assertDocumentMatchesManifest.
+      manifest.compatibleGenerations = [document.generationId];
+    }
+    return manifest;
+  }
+  return readManifest(sampleId);
 }
 
 async function fileSignature(path) {
@@ -423,10 +487,10 @@ function unavailableUnityStatus(reasonCode, snapshot = {}) {
   return { ...snapshot, schemaVersion: 1, status: "unavailable", reasonCode };
 }
 
-async function readUnityApplicationStatus(sampleId = "collect_water") {
+async function readUnityApplicationStatus(sampleId = "collect_water", documentId = "") {
   let snapshot;
   try {
-    snapshot = JSON.parse(await readFile(resolve(workspace, "data/unity-application-status.json"), "utf8"));
+    snapshot = JSON.parse(await readFile(unityStatusPath, "utf8"));
   } catch (error) {
     return unavailableUnityStatus(error.code === "ENOENT" ? "heartbeat_missing" : "heartbeat_invalid");
   }
@@ -435,28 +499,40 @@ async function readUnityApplicationStatus(sampleId = "collect_water") {
     : snapshot.applications?.find((application) => application.sampleId === sampleId) ??
       (snapshot.destination?.activityId === sampleDefinitions[sampleId]?.activityId ? snapshot : null);
   if (!snapshot) return unavailableUnityStatus("sample_application_missing");
+  let currentDocument;
+  if (documentId) {
+    try {
+      const managed = await readManaged(documentId);
+      currentDocument = managed.document;
+      if (currentDocument.sampleId !== sampleId) return unavailableUnityStatus("document_sample_mismatch", snapshot);
+      snapshot = { ...snapshot, ...snapshot.destinationState, sampleId };
+    } catch {
+      return unavailableUnityStatus("saved_document_unavailable");
+    }
+  }
   const observedAt = Date.parse(snapshot.observedAtUtc);
   const age = Date.now() - observedAt;
   if (snapshot.schemaVersion !== 1 || !Number.isFinite(observedAt) || age < -1000 || age > UNITY_STATUS_TTL_MS) {
     return unavailableUnityStatus("heartbeat_expired", snapshot);
   }
 
-  let currentDocument;
   try {
     const sample = sampleDefinitions[sampleId];
     if (!sample) return unavailableUnityStatus("sample_unknown");
-    const [content, manifest] = await Promise.all([readFile(sample.documentPath, "utf8"), readManifest(sampleId)]);
-    currentDocument = JSON.parse(content);
-    validateDocument(currentDocument);
+    const manifest = await manifestForDocument(currentDocument, sampleId);
+    if (!currentDocument) {
+      currentDocument = JSON.parse(await readFile(sample.documentPath, "utf8"));
+      validateDocument(currentDocument);
+    }
     assertDocumentMatchesManifest(currentDocument, manifest);
   } catch {
     return unavailableUnityStatus("saved_document_unavailable", snapshot);
   }
   const currentReference = snapshot.document ?? {};
-  const sameRevision = currentReference.id === currentDocument.id &&
-    currentReference.revision === currentDocument.revision &&
-    currentReference.generationId === currentDocument.generationId &&
-    snapshot.appliedRevision === currentDocument.revision;
+  const sameRevision = documentId
+    ? snapshot.appliedRevision === currentDocument.revision
+    : currentReference.id === currentDocument.id && currentReference.revision === currentDocument.revision &&
+      currentReference.generationId === currentDocument.generationId && snapshot.appliedRevision === currentDocument.revision;
   const destination = snapshot.destination ?? {};
   const correctBinding = destination.scenePath === "Assets/_Project/Scenes/Ilha_Principal.unity" &&
     destination.npcId === "world_ivo" && destination.activityId === sampleDefinitions[sampleId]?.activityId &&
@@ -479,10 +555,31 @@ function serializeDocumentWrite(update) {
   return result;
 }
 
+async function serializeManagedWrite(update) {
+  return serializeDocumentWrite(async () => {
+    await mkdir(documentsRoot, { recursive: true });
+    if (await realpath(documentsRoot) !== documentsRoot) throw httpError(403, "Raiz de definições inválida.");
+    const lockPath = join(documentsRoot, ".studio-write.lock");
+    let lock;
+    try {
+      lock = await open(lockPath, "wx");
+    } catch (error) {
+      if (error.code === "EEXIST") throw httpError(409, "Outra operação de autoria está em andamento. Tente novamente.");
+      throw error;
+    }
+    try {
+      return await update();
+    } finally {
+      await lock.close();
+      await rm(lockPath, { force: true });
+    }
+  });
+}
+
 async function readManaged(id) {
   if (!uuid.test(id)) throw httpError(400, "ID inválido.");
   try {
-    const path = await safePath(dataRoot, "documents/" + id + ".json");
+    const path = await safePath(documentsRoot, id + ".json");
     if (path !== join(documentsRoot, id + ".json")) throw httpError(403, "Caminho de definição inválido.");
     const content = await readFile(path, "utf8");
     const document = JSON.parse(content);
@@ -496,7 +593,7 @@ async function readManaged(id) {
 
 async function validateManaged(snapshot, sampleId, id) {
   if (!sampleDefinitions[sampleId]) throw httpError(400, "Amostra desconhecida.");
-  const manifest = await readManifest(sampleId);
+  const manifest = await manifestForDocument(snapshot, sampleId);
   const draft = { ...snapshot, id, sampleId };
   validateDocument(draft);
   assertDocumentMatchesManifest(draft, manifest);
@@ -529,7 +626,7 @@ async function renderManaged(input) {
     const saved = input.origin === "saved" ? (await readManaged(input.id)).document : null;
     if (saved && saved.revision !== input.revision) throw staleDocumentError("A revisão solicitada mudou.");
     const sampleId = saved?.sampleId ?? input.sampleId;
-    const manifest = await readManifest(sampleId);
+    const manifest = await manifestForDocument(saved ?? input.document, sampleId);
     const document = saved ?? await validateManaged(input.document, sampleId, randomUUID());
     const capture = { ...input, schemaVersion: 1, document };
     const clip = validateCaptureParameters(capture, manifest);
@@ -537,7 +634,7 @@ async function renderManaged(input) {
       clip, timeSeconds: capture.timeSeconds, cameraPreset: capture.cameraPreset, width: capture.width, height: capture.height,
     })).catch(error => { throw httpError(503, "Renderização indisponível: " + error.message); });
     const metadata = await serializeDocumentWrite(async () => {
-      const current = await readManifest(sampleId);
+      const current = await manifestForDocument(document, sampleId);
       const finalCapture = { ...capture, ...rendered };
       const checked = validateCaptureRequest(finalCapture, current);
       return writeCapture(finalCapture, current, checked.png, checked.clip, sampleId);
@@ -555,6 +652,10 @@ async function handleManaged(req, res, url) {
     "Cache-Control": "no-store", ...(etag ? { ETag: etag } : {}),
   });
   if (method === "POST" && route === "capture") return send(201, await renderManaged(await readBody(req)));
+  if (method === "GET" && route === "sources") return send(200, await readSourceCatalog());
+  if (method === "GET" && route === "source-manifest") {
+    return send(200, await readSourceManifest(url.searchParams.get("clip"), url.searchParams.get("prop")));
+  }
   if (method === "GET" && route === "catalog") {
     const samples = await Promise.all(Object.keys(sampleDefinitions).map(async (id) => {
       try { return { id, manifest: await readManifest(id) }; }
@@ -578,15 +679,57 @@ async function handleManaged(req, res, url) {
         throw error;
       });
       const document = entry?.document;
-      if (document?.sampleId === sampleId) documents.push({ id, revision: document.revision });
+      if (document?.sampleId === sampleId) documents.push({
+        id, revision: document.revision, sampleId: document.sampleId,
+        clipId: document.clip?.id, propId: document.prop?.id, hand: document.bone?.semanticId,
+      });
     }
     return send(200, { documents });
+  }
+  if (method === "GET" && route === "legacy-documents") {
+    if (documentsRoot === legacyDocumentsRoot) return send(200, { documents: [] });
+    const files = await readdir(legacyDocumentsRoot).catch(error => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    });
+    const documents = [];
+    for (const file of files) {
+      const id = file.slice(0, -5);
+      if (!file.endsWith(".json") || !uuid.test(id)) continue;
+      try {
+        const path = await safePath(legacyDocumentsRoot, file);
+        const document = JSON.parse(await readFile(path, "utf8"));
+        if (document.id === id && sampleDefinitions[document.sampleId]) {
+          documents.push({ id, sampleId: document.sampleId, revision: document.revision });
+        }
+      } catch { /* Ignore files that cannot be safely read. */ }
+    }
+    return send(200, { documents });
+  }
+  if (method === "POST" && route === "import-legacy") {
+    const { id, sampleId } = await readBody(req);
+    if (!uuid.test(id) || !sampleDefinitions[sampleId] || documentsRoot === legacyDocumentsRoot) {
+      throw httpError(400, "Definição anterior inválida.");
+    }
+    const path = await safePath(legacyDocumentsRoot, id + ".json");
+    const document = JSON.parse(await readFile(path, "utf8"));
+    if (document.id !== id || document.sampleId !== sampleId) throw httpError(422, "Definição anterior incompatível.");
+    const result = await serializeManagedWrite(async () => {
+      const existing = await readManaged(id).catch(error => {
+        if (error.status === 404) return null;
+        throw error;
+      });
+      if (existing) throw httpError(409, "Este encaixe já existe no projeto.");
+      const checked = await validateManaged(document, sampleId, id);
+      return saveManaged(checked);
+    });
+    return send(201, result.document, result.etag);
   }
   if (method === "POST" && ["documents", "validate"].includes(route)) {
     const { sampleId, document } = await readBody(req);
     const draft = await validateManaged(document, sampleId, randomUUID());
     if (route === "validate") return send(200, { valid: true });
-    const saved = await serializeDocumentWrite(() => saveManaged(draft));
+    const saved = await serializeManagedWrite(() => saveManaged(draft));
     return send(201, saved.document, saved.etag);
   }
   const match = /^documents\/([^/]+)(?:\/(export))?$/.exec(route);
@@ -594,7 +737,7 @@ async function handleManaged(req, res, url) {
   const [, id, operation] = match;
   if (method === "PUT" && !operation) {
     const draft = await readBody(req);
-    const result = await serializeDocumentWrite(async () => {
+    const result = await serializeManagedWrite(async () => {
       const current = await readManaged(id);
       if (req.headers["if-match"] !== current.etag) return { ...current, conflict: true };
       const checked = await validateManaged(draft, current.document.sampleId, id);
@@ -606,7 +749,7 @@ async function handleManaged(req, res, url) {
   }
   if (method === "GET") {
     const { document, etag } = await readManaged(id);
-    const manifest = await readManifest(document.sampleId);
+    const manifest = await manifestForDocument(document, document.sampleId);
     assertDocumentMatchesManifest(document, manifest);
     const generationChanged = document.generationId !== manifest.generationId;
     if (operation && generationChanged) throw staleDocumentError("Salve a definição novamente para usar a geração atual.");
@@ -628,7 +771,12 @@ function authorized(req) {
 
 async function handle(req, res) {
   const url = new URL(req.url, "http://127.0.0.1");
-  const allowedHosts = new Set(["127.0.0.1:" + port, "localhost:" + port]);
+  const publicPort = Number(process.env.STUDIO_PUBLIC_PORT ?? port);
+  const allowedHosts = new Set(["127.0.0.1:" + publicPort, "localhost:" + publicPort]);
+  const internalHost = process.env.STUDIO_INTERNAL_HOST ?? "";
+  if (/^[a-z0-9.-]+:[0-9]{1,5}$/.test(internalHost) && Number(internalHost.split(":").at(-1)) === port) {
+    allowedHosts.add(internalHost);
+  }
   if (!allowedHosts.has(req.headers.host) ||
       (req.headers.origin && req.headers.origin !== "http://" + req.headers.host) ||
       (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"]))) {
@@ -657,7 +805,7 @@ async function handle(req, res) {
   }
   if (req.method === "GET" && url.pathname === "/api/unity-application") {
     const sampleId = url.searchParams.get("sample") ?? "collect_water";
-    response(res, 200, await readUnityApplicationStatus(sampleId), { "Cache-Control": "no-store" });
+    response(res, 200, await readUnityApplicationStatus(sampleId, url.searchParams.get("document") ?? ""), { "Cache-Control": "no-store" });
     return;
   }
   if (req.method === "POST" && url.pathname === "/api/captures") {
@@ -669,7 +817,7 @@ async function handle(req, res) {
       const capture = await readBody(req, MAX_CAPTURE_BODY_BYTES);
       if (uuid.test(capture?.document?.id) && !authorized(req)) throw httpError(403, "Captura requer a credencial do serviço local.");
       const sampleId = url.searchParams.get("sample") ?? "collect_water";
-      const manifest = await readManifest(sampleId);
+      const manifest = await manifestForDocument(capture.document, sampleId);
       const { png, clip } = validateCaptureRequest(capture, manifest);
       const saved = await writeCapture(capture, manifest, png, clip, sampleId);
       response(res, 201, saved, { "Cache-Control": "no-store" });
@@ -716,6 +864,24 @@ async function handle(req, res) {
     }
     return;
   }
+  if (req.method === "GET" && url.pathname === "/api/source-manifest") {
+    try {
+      response(res, 200, await readSourceManifest(url.searchParams.get("clip"), url.searchParams.get("prop")),
+        { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, error.status ?? 422, { error: error.message }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
+  if (req.method === "GET" && url.pathname === "/api/source-catalog") {
+    try { response(res, 200, await readSourceCatalog(), { "Cache-Control": "no-store" }); }
+    catch (error) {
+      response(res, error.code === "ENOENT" ? 404 : 422,
+        { error: error.code === "ENOENT" ? "Configure e prepare as pastas no Unity." : error.message },
+        { "Cache-Control": "no-store" });
+    }
+    return;
+  }
   if (req.method === "GET" && url.pathname === "/api/manifest") {
     try {
       response(res, 200, await readManifest(url.searchParams.get("sample") ?? "collect_water"));
@@ -730,11 +896,9 @@ async function handle(req, res) {
       const captureFile = /^captures\/([a-f0-9-]+)\.(png|json)$/.exec(requested);
       const manifests = captureFile ? [] : await Promise.all(Object.keys(sampleDefinitions)
         .map(id => readManifest(id).catch(() => null)));
-      if (!(captureFile && uuid.test(captureFile[1])) && !manifests.some(manifest =>
-        manifest && [manifest.character.previewPath, ...manifest.props.map(prop => prop.previewPath)].includes(requested))) {
-        throw new Error("Recurso fora da publicação.");
-      }
-      const path = await safePath(previewRoot, requested);
+      const legacy = (captureFile && uuid.test(captureFile[1])) || manifests.some(manifest =>
+        manifest && [manifest.character.previewPath, ...manifest.props.map(prop => prop.previewPath)].includes(requested));
+      const path = legacy ? await safePath(previewRoot, requested) : await publishedSourceFile(requested);
       const body = await readFile(path);
       const extension = extname(path);
       const types = { ".glb": "model/gltf-binary", ".png": "image/png", ".json": "application/json; charset=utf-8" };
@@ -838,8 +1002,9 @@ async function handle(req, res) {
   response(res, 404, { error: "Rota não encontrada." });
 }
 
+const bindAddress = process.env.STUDIO_BIND === "0.0.0.0" ? "0.0.0.0" : "127.0.0.1";
 createServer((req, res) => {
   handle(req, res).catch((error) => response(res, 500, { error: error.message }));
-}).listen(port, "127.0.0.1", () => {
+}).listen(port, bindAddress, () => {
   console.log("Freyja Studio Proof em http://127.0.0.1:" + port);
 });

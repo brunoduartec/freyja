@@ -57,23 +57,77 @@ namespace Freyja.StudioProof.Editor
                     : "Abra a cena principal para verificar a aplicação.");
 
             var applications = new[] { BuildSampleSnapshotSafe(scene, "collect_water"), BuildSampleSnapshotSafe(scene, "fish") };
-            var legacy = applications[0];
-            legacy.applications = applications;
-            return legacy;
+            var water = applications[0];
+            return new StudioProofApplicationStatus
+            {
+                sessionId = water.sessionId, sampleId = water.sampleId, observedAtUtc = water.observedAtUtc,
+                status = water.status, reasonCode = water.reasonCode, diagnostic = water.diagnostic,
+                destination = water.destination, document = water.document, sceneDirty = water.sceneDirty,
+                appliedRevision = water.appliedRevision, currentStateHash = water.currentStateHash,
+                appliedStateHash = water.appliedStateHash, destinationState = water.destinationState,
+                applications = applications
+            };
         }
 
         private static StudioProofApplicationStatus BuildSampleSnapshotSafe(Scene scene, string sampleId)
         {
-            try { return BuildSampleSnapshot(scene, sampleId); }
+            var destinationState = BuildDestinationStateSafe(scene, sampleId);
+            StudioProofApplicationStatus status;
+            try { status = BuildSampleSnapshot(scene, sampleId); }
             catch (Exception exception)
             {
-                var status = CreateUnavailable("sample_unavailable", exception.Message);
+                status = CreateUnavailable("sample_unavailable", exception.Message);
                 status.sampleId = sampleId;
                 var fields = StudioProofAttachmentState.GetAttachmentFields(sampleId);
                 status.destination = new StudioProofApplicationDestination { npcId = "world_ivo", activityId = fields.activityId };
                 status.document = new StudioProofApplicationDocument { id = fields.documentId };
-                return status;
             }
+            status.destinationState = destinationState;
+            return status;
+        }
+
+        private static StudioProofDestinationState BuildDestinationStateSafe(Scene scene, string sampleId)
+        {
+            try { return BuildDestinationState(scene, sampleId); }
+            catch (Exception exception) { return new StudioProofDestinationState { status = "unavailable", reasonCode = "binding_unavailable", diagnostic = exception.Message }; }
+        }
+
+        private static StudioProofDestinationState BuildDestinationState(Scene scene, string sampleId)
+        {
+            var fields = StudioProofAttachmentState.GetAttachmentFields(sampleId);
+            var controller = StudioProofAttachmentState.ResolveUniqueWorldIvoController(scene);
+            var serializedController = new SerializedObject(controller);
+            serializedController.Update();
+            var ports = serializedController.FindProperty("activityPorts")?.objectReferenceValue as NpcUnityActivityPorts;
+            if (!ports || ports.gameObject.scene != scene) throw new InvalidOperationException("O binding activityPorts de world_ivo está indisponível.");
+            var root = PrefabUtility.GetOutermostPrefabInstanceRoot(ports.gameObject);
+            var source = root ? PrefabUtility.GetCorrespondingObjectFromSource(root) as GameObject : null;
+            var ivo = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Moradores060/IvoBatista.prefab");
+            if (!source || !ivo || source != ivo) throw new InvalidOperationException("O binding não pertence ao prefab de Ivo.");
+            var animator = root.GetComponentInChildren<Animator>(true);
+            if (!animator || !animator.avatar || !animator.avatar.isValid || !animator.avatar.isHuman)
+                throw new InvalidOperationException("O binding não possui Avatar Humanoid válido.");
+            var state = StudioProofAttachmentState.Read(ports, sampleId);
+            var enabled = true;
+            if (!string.IsNullOrEmpty(fields.overrideEnabled))
+            {
+                var serialized = new SerializedObject(ports);
+                serialized.Update();
+                var property = serialized.FindProperty(fields.overrideEnabled);
+                enabled = property != null && property.boolValue;
+            }
+            var matches = enabled && !string.IsNullOrEmpty(state.appliedRevision) &&
+                !string.IsNullOrEmpty(state.appliedStateHash) && state.currentStateHash == state.appliedStateHash;
+            return new StudioProofDestinationState
+            {
+                status = matches ? "applied" : "not_applied",
+                reasonCode = matches ? "" : !enabled ? "fish_override_disabled" :
+                    string.IsNullOrEmpty(state.appliedRevision) ? "no_applied_revision" : "destination_state_mismatch",
+                diagnostic = "", sceneDirty = scene.isDirty, overrideEnabled = enabled,
+                appliedRevision = state.appliedRevision, currentStateHash = state.currentStateHash, appliedStateHash = state.appliedStateHash,
+                destination = new StudioProofApplicationDestination { globalObjectId = GlobalObjectId.GetGlobalObjectIdSlow(ports).ToString(),
+                    scenePath = scene.path, sceneName = scene.name, npcId = "world_ivo", activityId = fields.activityId }
+            };
         }
 
         private static StudioProofApplicationStatus BuildSampleSnapshot(Scene scene, string sampleId)

@@ -38,6 +38,10 @@ namespace Freyja.StudioProof.Editor
         private string profileError;
         private string scaleMessage;
         private MessageType scaleMessageType;
+        private StudioProofSourceCatalog.Folders sourceFolders;
+        private List<StudioProofSourceCatalog.Item> sourceItems = new();
+        private readonly HashSet<string> selectedSources = new();
+        private string sourceMessage;
 
         [MenuItem("Freyja/Studio Proof/Export sample")]
         private static void Open() => GetWindow<StudioProofExporter>("Studio Proof Export");
@@ -50,6 +54,8 @@ namespace Freyja.StudioProof.Editor
             fishingLoopClip ??= AssetDatabase.LoadAssetAtPath<AnimationClip>(FishingLoopPath);
             minSize = new Vector2(780, 380);
             RefreshScaleTable();
+            sourceFolders = StudioProofSourceCatalog.LoadFolders();
+            RefreshSources();
             EditorApplication.projectChanged += RefreshScaleTable;
         }
 
@@ -115,7 +121,200 @@ namespace Freyja.StudioProof.Editor
                 }
             }
 
+            DrawSourceCatalog();
             DrawScaleTable();
+        }
+
+        private void RefreshSources()
+        {
+            sourceItems = StudioProofSourceCatalog.Discover(sourceFolders);
+            Repaint();
+        }
+
+        private void DrawSourceCatalog()
+        {
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Pastas do Studio", EditorStyles.boldLabel);
+            DrawFolder("Animações", sourceFolders.animations);
+            DrawFolder("Props", sourceFolders.props);
+            if (GUILayout.Button("Atualizar lista")) RefreshSources();
+            foreach (var item in sourceItems)
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    var selected = selectedSources.Contains(item.id);
+                    var next = EditorGUILayout.Toggle(selected, GUILayout.Width(18));
+                    if (next) selectedSources.Add(item.id); else selectedSources.Remove(item.id);
+                    EditorGUILayout.LabelField($"{item.name} — {item.path} ({item.type})");
+                }
+            }
+            if (sourceItems.Count == 0) EditorGUILayout.HelpBox("Nenhum recurso encontrado nas pastas selecionadas.", MessageType.Info);
+            using (new EditorGUI.DisabledScope(!characterPrefab || selectedSources.Count == 0))
+            {
+                if (GUILayout.Button("Preparar recursos selecionados"))
+                {
+                    try { PublishSources(); sourceMessage = "Catálogo atualizado."; }
+                    catch (Exception ex) { sourceMessage = ex.Message; Debug.LogException(ex); }
+                }
+            }
+            if (!string.IsNullOrEmpty(sourceMessage)) EditorGUILayout.HelpBox(sourceMessage, MessageType.Info);
+        }
+
+        private void DrawFolder(string label, StudioProofSourceCatalog.Folder folder)
+        {
+            var path = StudioProofSourceCatalog.ResolveFolder(folder);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.LabelField(label, string.IsNullOrEmpty(path) ? "Pasta não selecionada ou indisponível: " + folder.path : path);
+                if (GUILayout.Button("Selecionar…", GUILayout.Width(100)))
+                {
+                    var absolute = EditorUtility.OpenFolderPanel("Selecionar pasta de " + label, Application.dataPath, "");
+                    if (!string.IsNullOrEmpty(absolute))
+                    {
+                        var assets = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar);
+                        absolute = Path.GetFullPath(absolute).TrimEnd(Path.DirectorySeparatorChar);
+                        if (absolute != assets && !absolute.StartsWith(assets + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                            sourceMessage = "Escolha uma pasta dentro de Assets.";
+                        else
+                        {
+                            var chosen = "Assets" + absolute.Substring(assets.Length).Replace('\\', '/');
+                            folder.guid = AssetDatabase.AssetPathToGUID(chosen);
+                            folder.path = chosen;
+                            StudioProofSourceCatalog.SaveFolders(sourceFolders);
+                            RefreshSources();
+                            sourceMessage = null;
+                        }
+                    }
+                }
+            }
+        }
+
+        private void PublishSources(string previewRoot = null)
+        {
+            var root = previewRoot ?? Path.GetFullPath(Path.Combine(Application.dataPath, "../../Tools/FreyjaStudioProof/previews"));
+            Directory.CreateDirectory(root);
+            var generation = Guid.NewGuid().ToString("N");
+            var relative = "generations/sources/" + generation;
+            var output = Path.Combine(root, relative);
+            Directory.CreateDirectory(output);
+            var published = false;
+            var oldPath = Path.Combine(root, "source-catalog.json");
+            StudioProofSourceCatalog.Manifest previous = null;
+            try { if (File.Exists(oldPath)) previous = JsonUtility.FromJson<StudioProofSourceCatalog.Manifest>(File.ReadAllText(oldPath)); }
+            catch (Exception ex) { Debug.LogWarning("Catálogo anterior indisponível: " + ex.Message); }
+            try
+            {
+                var ivoSize = characterPrefab ? StudioProofPropScale.Measure(characterPrefab, true) : Vector3.zero;
+                var ivoHeightMeters = ivoSize.y;
+                for (var i = 0; i < sourceItems.Count; i++)
+                {
+                    var item = sourceItems[i];
+                    var old = previous?.items?.FirstOrDefault(entry => entry.id == item.id && entry.type == item.type && !string.IsNullOrEmpty(entry.previewPath));
+                    if (!selectedSources.Contains(item.id))
+                    {
+                        if (old != null) { old.name = item.name; old.path = item.path; sourceItems[i] = old; }
+                        continue;
+                    }
+                    EditorUtility.DisplayProgressBar("Freyja Studio", $"Preparando {item.name} ({i + 1}/{sourceItems.Count})", (float)i / sourceItems.Count);
+                    try
+                    {
+                        var asset = StudioProofSourceCatalog.Resolve(item);
+                        if (!asset) throw new InvalidOperationException("Recurso não encontrado; atualize a lista.");
+                        var filename = item.guid + "_" + item.localFileId;
+                        if (item.type == "prop")
+                        {
+                            var prop = (GameObject)asset;
+                            var factor = 1f;
+                            var hasScaleProfile = StudioProofPropScaleProfiles.TryIdentify(prop, out var identity) &&
+                                scaleProfiles.TryGetFactor(identity, out factor);
+                            var dimensions = StudioProofPropScale.Measure(prop);
+                            if (!StudioProofPropScale.TryScale(dimensions, factor, out var preparedDimensions))
+                                throw new InvalidOperationException("O fator de preparação do objeto é inválido.");
+                            PrepareSourceProp(prop, output, filename, factor);
+                            item.localScale = new[] { 1f, 1f, 1f };
+                            item.preparedScaleFactor = factor;
+                            item.scaleProfileApplied = hasScaleProfile;
+                            item.preparedDimensionsMeters = new[] { preparedDimensions.x, preparedDimensions.y, preparedDimensions.z };
+                            item.baselineTransform = new StudioProofSourceCatalog.TransformData { localPosition = new[] { 0f, 0f, 0f }, localRotation = new[] { 0f, 0f, 0f, 1f }, localScale = new[] { 1f, 1f, 1f } };
+                        }
+                        else PrepareSourceAnimation((AnimationClip)asset, item, output, filename);
+                        var file = Path.Combine(output, filename + ".glb");
+                        item.previewPath = relative + "/" + filename + ".glb";
+                        item.hash = HashBytes(File.ReadAllBytes(file));
+                        item.status = "ready";
+                        item.diagnostic = "";
+                    }
+                    catch (Exception ex)
+                    {
+                        if (old != null) { old.name = item.name; old.path = item.path; item = old; sourceItems[i] = old; }
+                        item.status = "failed";
+                        item.diagnostic = ex.Message + (old != null ? " A prévia anterior foi preservada." : "");
+                    }
+                }
+                var manifest = new StudioProofSourceCatalog.Manifest { schemaVersion = 1, generationId = generation,
+                    referenceCharacterHeightMeters = ivoHeightMeters, folders = sourceFolders, items = sourceItems.ToArray() };
+                WriteCatalogAtomically(Path.Combine(root, "source-catalog.json"), JsonUtility.ToJson(manifest, true) + "\n");
+                published = true;
+            }
+            finally
+            {
+                EditorUtility.ClearProgressBar();
+                if (!published && Directory.Exists(output)) Directory.Delete(output, true);
+            }
+        }
+
+        private void PrepareSourceProp(GameObject source, string output, string filename, float factor)
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            GameObject instance = null;
+            try
+            {
+                instance = PrefabUtility.InstantiatePrefab(source, scene) as GameObject;
+                if (!instance) throw new InvalidOperationException("Não foi possível instanciar o prop.");
+                instance.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                instance.transform.localScale = Vector3.one * factor;
+                ExportPropGlb(instance, output, filename);
+            }
+            finally { if (instance) DestroyImmediate(instance); if (scene.IsValid()) EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private void PrepareSourceAnimation(AnimationClip clip, StudioProofSourceCatalog.Item item, string output, string filename)
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            GameObject instance = null;
+            string controllerPath = null;
+            try
+            {
+                instance = PrefabUtility.InstantiatePrefab(characterPrefab, scene) as GameObject;
+                if (!instance) throw new InvalidOperationException("Não foi possível instanciar o personagem.");
+                instance.name = "Ivo";
+                var animator = instance.GetComponentInChildren<Animator>(true);
+                if (!animator || !animator.isHuman || !clip.isHumanMotion)
+                    throw new InvalidOperationException("A animação ou o personagem não é compatível com o rig humanoide.");
+                if (!GLTFSettings.GetOrCreateSettings().ExportAnimations) throw new InvalidOperationException("Exportação de animações desativada no UnityGLTF.");
+                controllerPath = "Assets/__StudioProof_Source_" + Guid.NewGuid().ToString("N") + ".controller";
+                animator.runtimeAnimatorController = CreateClipController(new[] { clip }, controllerPath);
+                animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var right = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                if (!right) throw new InvalidOperationException("O personagem não possui mão direita humanoide.");
+                var bones = new List<StudioProofSourceCatalog.Bone> { new StudioProofSourceCatalog.Bone { id = "right-hand", name = "Mão direita", semanticId = "RightHand", nodePath = GetRelativePath(instance.transform, right) } };
+                var left = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                if (left) bones.Add(new StudioProofSourceCatalog.Bone { id = "left-hand", name = "Mão esquerda", semanticId = "LeftHand", nodePath = GetRelativePath(instance.transform, left) });
+                ExportRoot(instance.transform, GLTFSettings.GetOrCreateSettings(), output, filename);
+                item.character = StudioProofSourceCatalog.Identify(characterPrefab);
+                item.rigSignature = CreateRigSignature(animator.transform);
+                item.bones = bones.ToArray();
+                item.exportedName = clip.name;
+                item.durationSeconds = clip.length;
+                item.loop = AnimationUtility.GetAnimationClipSettings(clip).loopTime;
+            }
+            finally
+            {
+                if (instance) DestroyImmediate(instance);
+                if (!string.IsNullOrEmpty(controllerPath)) AssetDatabase.DeleteAsset(controllerPath);
+                if (scene.IsValid()) EditorSceneManager.ClosePreviewScene(scene);
+            }
         }
 
         private void DrawScaleTable()
