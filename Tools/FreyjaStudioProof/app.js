@@ -405,6 +405,34 @@ async function loadManifest() {
   fillSelect($("captureClip"), manifest.clips, "name", state.document?.clip?.id);
   updateCaptureClipControls();
   updateSaveAvailability();
+  return manifest;
+}
+
+async function loadSampleDocument() {
+  state.document = await loadDocument();
+  const manifest = await loadManifest();
+  if (state.document) return;
+
+  const clip = manifest.clips[0];
+  const prop = manifest.props[0];
+  const bone = manifest.bones.find((item) => item.semanticId === "RightHand") ?? manifest.bones[0];
+  const baselineTransform = structuredClone(prop.baselineTransform ?? {
+    localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: prop.localScale,
+  });
+  showDocument({
+    schemaVersion: 1,
+    id: state.sampleId === "fish" ? "ivo-fishing-rod" : "ivo-water-bucket-proof",
+    revision: "",
+    generationId: manifest.generationId,
+    character: manifest.character.sourceAsset,
+    clip: { ...clip.sourceAsset, id: clip.id },
+    prop: { ...prop.sourceAsset, id: prop.id },
+    bone: { semanticId: bone.semanticId, nodePath: bone.nodePath },
+    baselineTransform,
+    localPosition: [...baselineTransform.localPosition],
+    localRotation: [...baselineTransform.localRotation],
+    localScale: [...baselineTransform.localScale],
+  }, state.etag);
 }
 
 function updateSaveAvailability() {
@@ -1252,31 +1280,7 @@ $("activitySample").addEventListener("change", async (event) => {
   state.applicationSnapshot = null;
   $("loading").hidden = false;
   try {
-    state.document = await loadDocument();
-    const manifest = await loadManifest();
-    if (!state.document) {
-      const firstClip = manifest.clips[0];
-      const firstProp = manifest.props[0];
-      const firstBone = manifest.bones.find((bone) => bone.semanticId === "RightHand") ?? manifest.bones[0];
-      const sampleDocumentId = state.sampleId === "fish" ? "ivo-fishing-rod" : "ivo-water-bucket-proof";
-      state.document = {
-        schemaVersion: 1,
-        id: sampleDocumentId,
-        revision: "",
-        generationId: manifest.generationId,
-        character: manifest.character.sourceAsset,
-        clip: { ...firstClip.sourceAsset, id: firstClip.id },
-        prop: { ...firstProp.sourceAsset, id: firstProp.id },
-        bone: { semanticId: firstBone.semanticId, nodePath: firstBone.nodePath },
-        baselineTransform: structuredClone(firstProp.baselineTransform ?? {
-          localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: firstProp.localScale,
-        }),
-        localPosition: [...(firstProp.baselineTransform?.localPosition ?? [0, 0, 0])],
-        localRotation: [...(firstProp.baselineTransform?.localRotation ?? [0, 0, 0, 1])],
-        localScale: [...(firstProp.baselineTransform?.localScale ?? firstProp.localScale)],
-      };
-      showDocument(state.document, state.etag);
-    }
+    await loadSampleDocument();
     state.authoring = createAuthoringState(state.document, { etag: state.etag });
     refreshDraft();
     await loadScene();
@@ -1306,30 +1310,7 @@ $("captureButton").addEventListener("click", async () => {
 });
 
 try {
-  state.document = await loadDocument();
-  const manifest = await loadManifest();
-  if (!state.document) {
-    const firstClip = manifest.clips[0];
-    const firstProp = manifest.props[0];
-    const firstBone = manifest.bones.find((bone) => bone.semanticId === "RightHand") ?? manifest.bones[0];
-    state.document = {
-      schemaVersion: 1,
-      id: "ivo-water-bucket-proof",
-      revision: "",
-      generationId: manifest.generationId,
-      character: manifest.character.sourceAsset,
-      clip: { ...firstClip.sourceAsset, id: firstClip.id },
-      prop: { ...firstProp.sourceAsset, id: firstProp.id },
-      bone: { semanticId: firstBone.semanticId, nodePath: firstBone.nodePath },
-      baselineTransform: structuredClone(firstProp.baselineTransform ?? {
-        localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: firstProp.localScale,
-      }),
-      localPosition: [...(firstProp.baselineTransform?.localPosition ?? [0, 0, 0])],
-      localRotation: [...(firstProp.baselineTransform?.localRotation ?? [0, 0, 0, 1])],
-      localScale: [...(firstProp.baselineTransform?.localScale ?? firstProp.localScale)],
-    };
-    showDocument(state.document, state.etag);
-  }
+  await loadSampleDocument();
   state.authoring = createAuthoringState(state.document, { etag: state.etag });
   refreshDraft();
   await loadScene();

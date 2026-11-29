@@ -6,6 +6,16 @@ The exporter uses UnityGLTF 2.25.1. The water AnimatorController contains the tw
 
 The prop GLB exports the bucket geometry with only the temporary instance root set to identity. The approved attachment reference stays separately in `baselineTransform`: position `(0, -0.0007, 0)`, rotation XYZ `(270, 0, 0)`, and scale `(0.01, 0.01, 0.01)`. The test document keeps that baseline unchanged while `localPosition`, `localRotation`, and `localScale` hold the edited transform.
 
+## Preparar a escala de um prop
+
+Abra **Freyja → Studio Proof → Export sample** e localize **Escala dos props**. O balde e a vara aparecem na tabela. Use **Outro modelo** para medir um prefab ou modelo estático importado. As colunas mostram X/Y/Z antes e depois do fator uniforme em unidades Unity. A porcentagem compara a maior dimensão final com a altura de Ivo em pose de referência.
+
+1. Edite o fator e pressione Enter para confirmar a edição. **Guardar fator** associa o valor à identidade do modelo no projeto. Na próxima abertura, a tabela recupera o fator salvo e mede o asset disponível. Um modelo sem perfil começa em 1×.
+2. Use **Exportar…** na linha do prop. Escolha caminhos novos para o prefab preparado e o GLB. O prefab conserva a origem de pega e tem escala 1 na raiz. O fator está na hierarquia visual interna. Se o GLB precisar de material neutro para a prévia, o material temporário é usado durante a exportação.
+3. Para experimentar o prefab preparado numa amostra, selecione-o no campo do balde ou da vara e exporte pelo fluxo R4 correspondente. Faça a primeira revisão em uma cópia local da amostra, porque o prefab preparado tem identidade própria. Tamanho na mão depende também do rig e do ajuste do gizmo.
+
+Os fatores são gravados em `ProjectSettings/FreyjaStudioPropScales.json` após o primeiro salvamento. Use **Atualizar medidas e perfis** para reler o arquivo e recalcular as dimensões durante a sessão. A tabela mede malhas estáticas ativas e ignora objetos com tag `EditorOnly`.
+
 ## Apply and measure the saved attachment
 
 Use **Freyja > Studio Proof > Apply attachment and report**, or run:

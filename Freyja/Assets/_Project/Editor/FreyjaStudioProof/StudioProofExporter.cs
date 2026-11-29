@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -20,6 +21,7 @@ namespace Freyja.StudioProof.Editor
         private const string BucketPath = "Assets/_Project/Art/Props/StudioProof/WaterBucket.prefab";
         private const string FishingRodPath = "Assets/_Project/Art/Props/Fishing/StudioFishingRod.prefab";
         private const string FishingLoopPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Loop.fbx";
+        private const float DimensionColumnWidth = 148f;
 
         [SerializeField] private GameObject characterPrefab;
         [SerializeField] private GameObject bucketPrefab;
@@ -27,6 +29,15 @@ namespace Freyja.StudioProof.Editor
         [SerializeField] private AnimationClip fishingLoopClip;
         [SerializeField] private AnimationClip firstClip;
         [SerializeField] private AnimationClip secondClip;
+        [SerializeField] private GameObject extraScaleProp;
+
+        private readonly StudioProofPropScaleProfiles scaleProfiles = new StudioProofPropScaleProfiles();
+        private readonly Dictionary<StudioProofPropScaleProfiles.AssetIdentity, float> draftFactors = new();
+        private readonly Dictionary<(GameObject, bool), (Vector3 Size, string Error)> measurements = new();
+        private Vector2 scrollPosition;
+        private string profileError;
+        private string scaleMessage;
+        private MessageType scaleMessageType;
 
         [MenuItem("Freyja/Studio Proof/Export sample")]
         private static void Open() => GetWindow<StudioProofExporter>("Studio Proof Export");
@@ -37,10 +48,24 @@ namespace Freyja.StudioProof.Editor
             bucketPrefab ??= AssetDatabase.LoadAssetAtPath<GameObject>(BucketPath);
             fishingRodPrefab ??= AssetDatabase.LoadAssetAtPath<GameObject>(FishingRodPath);
             fishingLoopClip ??= AssetDatabase.LoadAssetAtPath<AnimationClip>(FishingLoopPath);
+            minSize = new Vector2(780, 380);
+            RefreshScaleTable();
+            EditorApplication.projectChanged += RefreshScaleTable;
+        }
+
+        private void OnDisable() => EditorApplication.projectChanged -= RefreshScaleTable;
+
+        private void RefreshScaleTable()
+        {
+            measurements.Clear();
+            scaleProfiles.TryLoad(out profileError);
+            Repaint();
         }
 
         private void OnGUI()
         {
+            using var scroll = new EditorGUILayout.ScrollViewScope(scrollPosition);
+            scrollPosition = scroll.scrollPosition;
             EditorGUILayout.HelpBox("Exports a temporary Ivo instance with the two explicitly selected animation clips, plus the bucket as a separate GLB. No scene or source asset is modified.", MessageType.Info);
             characterPrefab = (GameObject)EditorGUILayout.ObjectField("Ivo prefab", characterPrefab, typeof(GameObject), false);
             bucketPrefab = (GameObject)EditorGUILayout.ObjectField("Bucket prefab", bucketPrefab, typeof(GameObject), false);
@@ -89,16 +114,184 @@ namespace Freyja.StudioProof.Editor
                     }
                 }
             }
+
+            DrawScaleTable();
         }
 
-        private void ExportCatalog()
+        private void DrawScaleTable()
+        {
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Escala dos props", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Dimensões X / Y / Z em unidades Unity, com o prop solto.");
+            extraScaleProp = (GameObject)EditorGUILayout.ObjectField("Outro modelo", extraScaleProp, typeof(GameObject), false);
+            var ivo = GetMeasurement(AssetDatabase.LoadAssetAtPath<GameObject>(IvoPath), true);
+            var ivoHeight = ivo.Error == null ? ivo.Size.y : 0f;
+            EditorGUILayout.LabelField(ivoHeight > 0f
+                ? $"Altura de Ivo na pose de referência: {ivoHeight:0.###} u"
+                : "Altura de Ivo indisponível.");
+            if (GUILayout.Button("Atualizar medidas e perfis", GUILayout.ExpandWidth(false))) RefreshScaleTable();
+            if (profileError != null) EditorGUILayout.HelpBox(profileError, MessageType.Warning);
+
+            var rows = new Dictionary<StudioProofPropScaleProfiles.AssetIdentity, GameObject>();
+            AddProp(AssetDatabase.LoadAssetAtPath<GameObject>(BucketPath));
+            AddProp(AssetDatabase.LoadAssetAtPath<GameObject>(FishingRodPath));
+            AddProp(bucketPrefab);
+            AddProp(fishingRodPrefab);
+            AddProp(extraScaleProp);
+            foreach (var identity in scaleProfiles.Identities.ToArray())
+                if (!rows.ContainsKey(identity)) rows.Add(identity, StudioProofPropScaleProfiles.ResolveAsset(identity));
+
+            if (extraScaleProp && !StudioProofPropScaleProfiles.TryIdentify(extraScaleProp, out _))
+                EditorGUILayout.HelpBox("O modelo selecionado não tem identidade de asset no projeto.", MessageType.Warning);
+
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                GUILayout.Label("Prop", EditorStyles.boldLabel, GUILayout.MinWidth(100));
+                GUILayout.Label("Origem X / Y / Z", EditorStyles.boldLabel, GUILayout.Width(DimensionColumnWidth));
+                GUILayout.Label("Fator", EditorStyles.boldLabel, GUILayout.Width(62));
+                GUILayout.Label("Final X / Y / Z", EditorStyles.boldLabel, GUILayout.Width(DimensionColumnWidth));
+                GUILayout.Label("% de Ivo", EditorStyles.boldLabel, GUILayout.Width(90));
+                GUILayout.Space(181);
+            }
+            foreach (var entry in rows) DrawScaleRow(entry.Key, entry.Value, ivoHeight);
+            if (scaleMessage != null) EditorGUILayout.HelpBox(scaleMessage, scaleMessageType);
+
+            void AddProp(GameObject asset)
+            {
+                if (StudioProofPropScaleProfiles.TryIdentify(asset, out var identity)) rows[identity] = asset;
+            }
+        }
+
+        private void DrawScaleRow(StudioProofPropScaleProfiles.AssetIdentity identity, GameObject asset, float ivoHeight)
+        {
+            var hasProfile = scaleProfiles.TryGetFactor(identity, out var savedFactor);
+            var factor = draftFactors.TryGetValue(identity, out var draft) ? draft : savedFactor;
+            var measurement = GetMeasurement(asset, false);
+            var validFactor = StudioProofPropScale.TryScale(measurement.Size, factor, out var final);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                var name = asset ? asset.name : "Modelo indisponível";
+                GUILayout.Label(name, GUILayout.MinWidth(100));
+                GUILayout.Label(measurement.Error == null ? FormatSize(measurement.Size) : "Indisponível",
+                    EditorStyles.miniLabel, GUILayout.Width(DimensionColumnWidth));
+                var next = factor;
+                using (new EditorGUILayout.VerticalScope(GUILayout.Width(62)))
+                {
+                    if (measurement.Error == null) next = EditorGUILayout.DelayedFloatField(factor, GUILayout.Width(59));
+                    else GUILayout.Label(hasProfile ? factor.ToString("G", CultureInfo.CurrentCulture) : "—");
+                    GUILayout.Label(draftFactors.ContainsKey(identity) ? "Em edição" : hasProfile ? "Salvo" :
+                        measurement.Error == null ? "Padrão" : "", EditorStyles.miniLabel);
+                }
+                if (!next.Equals(factor))
+                {
+                    if (next.Equals(savedFactor)) draftFactors.Remove(identity);
+                    else draftFactors[identity] = next;
+                    factor = next;
+                    validFactor = StudioProofPropScale.TryScale(measurement.Size, factor, out final);
+                }
+                GUILayout.Label(validFactor ? FormatSize(final) : "—", EditorStyles.miniLabel,
+                    GUILayout.Width(DimensionColumnWidth));
+                GUILayout.Label(validFactor && ivoHeight > 0f
+                    ? (Mathf.Max(final.x, Mathf.Max(final.y, final.z)) / ivoHeight).ToString("P0", CultureInfo.CurrentCulture)
+                    : "—", GUILayout.Width(90));
+                using (new EditorGUI.DisabledScope(!asset || !validFactor || profileError != null || (hasProfile && savedFactor.Equals(factor))))
+                {
+                    if (GUILayout.Button("Guardar fator", GUILayout.Width(84)))
+                    {
+                        if (scaleProfiles.TrySave(identity, factor, out var error))
+                        {
+                            draftFactors.Remove(identity);
+                            SetScaleMessage($"Fator guardado para {asset.name}.", MessageType.Info);
+                        }
+                        else SetScaleMessage(error, MessageType.Error);
+                    }
+                }
+                using (new EditorGUI.DisabledScope(!asset || !validFactor || profileError != null))
+                    if (GUILayout.Button(new GUIContent("Exportar…", "Preparar e exportar com o fator exibido"),
+                        GUILayout.Width(83))) ExportScaleProp(asset, factor);
+            }
+            if (measurement.Error != null) EditorGUILayout.HelpBox(
+                asset ? $"{asset.name}: {measurement.Error}" : $"Modelo ausente: {identity.Guid} / {identity.LocalFileId}",
+                MessageType.Warning);
+            else if (!validFactor) EditorGUILayout.HelpBox("Informe um fator que produza dimensões positivas e finitas.", MessageType.Warning);
+        }
+
+        private (Vector3 Size, string Error) GetMeasurement(GameObject asset, bool skinned)
+        {
+            if (!asset) return (Vector3.zero, "Modelo indisponível.");
+            var key = (asset, skinned);
+            if (!measurements.TryGetValue(key, out var measurement))
+            {
+                try { measurement = (StudioProofPropScale.Measure(asset, skinned), null); }
+                catch (Exception exception) { measurement = (Vector3.zero, exception.Message); }
+                measurements[key] = measurement;
+            }
+            return measurement;
+        }
+
+        private static string FormatSize(Vector3 size) => $"{size.x:0.####} / {size.y:0.####} / {size.z:0.####}";
+
+        private void SetScaleMessage(string message, MessageType type)
+        {
+            scaleMessage = message;
+            scaleMessageType = type;
+        }
+
+        private void ExportScaleProp(GameObject asset, float factor)
+        {
+            const string defaultFolder = "Assets/_Project/Art/Props/Prepared";
+            var name = asset.name + "_Prepared";
+            var prefabPath = EditorUtility.SaveFilePanelInProject("Salvar prefab preparado", name, "prefab",
+                "Escolha um caminho novo para o prefab.",
+                AssetDatabase.IsValidFolder(defaultFolder) ? defaultFolder : "Assets/_Project/Art/Props");
+            if (string.IsNullOrEmpty(prefabPath)) return;
+            var glbPath = EditorUtility.SaveFilePanel("Exportar GLB preparado", "", name, "glb");
+            if (string.IsNullOrEmpty(glbPath)) return;
+            try
+            {
+                StudioProofPropScale.PrepareAndExport(asset, factor, prefabPath, glbPath, WritePreparedGlb);
+                SetScaleMessage($"Prefab: {prefabPath}\nGLB: {glbPath}", MessageType.Info);
+            }
+            catch (Exception exception) { SetScaleMessage(exception.Message, MessageType.Error); }
+        }
+
+        private static void WritePreparedGlb(GameObject root, Stream stream, string name) =>
+            WritePropGlb(root, stream, name);
+
+        private static bool ExportPropGlb(GameObject root, string output, string name)
+        {
+            using var stream = File.Create(Path.Combine(output, name + ".glb"));
+            return WritePropGlb(root, stream, name);
+        }
+
+        private static bool WritePropGlb(GameObject root, Stream stream, string name)
+        {
+            var temporaryMaterials = new List<Material>();
+            var originalMaterials = root.GetComponentsInChildren<Renderer>(true)
+                .ToDictionary(renderer => renderer, renderer => renderer.sharedMaterials);
+            try
+            {
+                var usedFallback = ApplyPreviewMaterialToUnassignedRenderers(root, temporaryMaterials);
+                var exporter = CreateGlbExporter(root.transform, GLTFSettings.GetOrCreateSettings(), allLayers: true);
+                exporter.ExportDisabledGameObjects = false;
+                exporter.SaveGLBToStream(stream, name);
+                return usedFallback;
+            }
+            finally
+            {
+                foreach (var pair in originalMaterials) pair.Key.sharedMaterials = pair.Value;
+                foreach (var material in temporaryMaterials) if (material) DestroyImmediate(material);
+            }
+        }
+
+        private void ExportCatalog(string previewRoot = null)
         {
             if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(fishingRodPrefab, out string rodGuid, out long rodLocalId))
                 throw new InvalidOperationException("The fishing rod prefab has no stable AssetDatabase identity.");
             if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(characterPrefab, out string characterGuid, out long characterLocalId))
                 throw new InvalidOperationException("The Ivo prefab has no stable AssetDatabase identity.");
 
-            var previewRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Tools/FreyjaStudioProof/previews"));
+            previewRoot ??= Path.GetFullPath(Path.Combine(Application.dataPath, "../../Tools/FreyjaStudioProof/previews"));
             if (!File.Exists(Path.Combine(previewRoot, "manifest.json")) || !File.Exists(Path.Combine(previewRoot, "ivo.glb")) || !File.Exists(Path.Combine(previewRoot, "bucket.glb")))
                 throw new InvalidOperationException("The existing collect_water manifest and GLBs must exist before publishing the catalog.");
             var generationId = Guid.NewGuid().ToString("N");
@@ -111,7 +304,6 @@ namespace Freyja.StudioProof.Editor
             AnimatorController controller = null;
             string controllerAssetPath = null;
             var published = false;
-            var temporaryMaterials = new System.Collections.Generic.List<Material>();
             try
             {
                 character = PrefabUtility.InstantiatePrefab(characterPrefab, previewScene) as GameObject;
@@ -134,7 +326,7 @@ namespace Freyja.StudioProof.Editor
 
                 var settings = GLTFSettings.GetOrCreateSettings();
                 ExportRoot(character.transform, settings, output, "ivo");
-                ExportRoot(rod.transform, settings, output, "rod");
+                var rodUsesNeutralMaterial = ExportPropGlb(rod, output, "rod");
                 var bones = new System.Collections.Generic.List<BonePreview>
                 {
                     new BonePreview { id = "right-hand", name = "Mão direita", semanticId = "RightHand", nodePath = GetRelativePath(character.transform, rightHand) }
@@ -182,7 +374,9 @@ namespace Freyja.StudioProof.Editor
                             }
                         }
                     },
-                    limitations = Array.Empty<string>()
+                    limitations = rodUsesNeutralMaterial
+                        ? new[] { "Source prop material was missing; export used a temporary neutral Built-in Standard material." }
+                        : Array.Empty<string>()
                 };
                 manifest.integrity = BuildIntegrity(manifest, Path.Combine(output, "ivo.glb"), Path.Combine(output, "rod.glb"));
                 File.WriteAllText(Path.Combine(output, "manifest.json"), JsonUtility.ToJson(manifest, true), new UTF8Encoding(false));
@@ -205,7 +399,6 @@ namespace Freyja.StudioProof.Editor
             {
                 if (character) DestroyImmediate(character);
                 if (rod) DestroyImmediate(rod);
-                foreach (var material in temporaryMaterials) if (material) DestroyImmediate(material);
                 if (!string.IsNullOrEmpty(controllerAssetPath)) AssetDatabase.DeleteAsset(controllerAssetPath);
                 if (previewScene.IsValid()) EditorSceneManager.ClosePreviewScene(previewScene);
                 if (!published && Directory.Exists(output)) Directory.Delete(output, true);
@@ -296,7 +489,6 @@ namespace Freyja.StudioProof.Editor
             GameObject bucket = null;
             AnimatorController controller = null;
             string controllerAssetPath = null;
-            var temporaryMaterials = new System.Collections.Generic.List<Material>();
             var bucketUsesNeutralMaterial = false;
             try
             {
@@ -322,8 +514,7 @@ namespace Freyja.StudioProof.Editor
                 bucket.name = "WaterBucket";
                 bucket.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
                 bucket.transform.localScale = Vector3.one;
-                bucketUsesNeutralMaterial = ApplyPreviewMaterialToUnassignedRenderers(bucket, temporaryMaterials);
-                ExportRoot(bucket.transform, settings, output, "bucket");
+                bucketUsesNeutralMaterial = ExportPropGlb(bucket, output, "bucket");
 
                 var rightHand = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.RightHand) : null;
                 if (!rightHand) throw new InvalidOperationException("The Ivo Animator does not expose a Humanoid RightHand bone.");
@@ -402,7 +593,6 @@ namespace Freyja.StudioProof.Editor
             {
                 if (character) DestroyImmediate(character);
                 if (bucket) DestroyImmediate(bucket);
-                foreach (var material in temporaryMaterials) if (material) DestroyImmediate(material);
                 if (!string.IsNullOrEmpty(controllerAssetPath)) AssetDatabase.DeleteAsset(controllerAssetPath);
                 if (previewScene.IsValid()) EditorSceneManager.ClosePreviewScene(previewScene);
             }
@@ -432,17 +622,25 @@ namespace Freyja.StudioProof.Editor
 
         private static void ExportRoot(Transform root, GLTFSettings settings, string output, string filename)
         {
-            var context = new ExportContext(settings) { TexturePathRetriever = texture => texture.name };
-            var exporter = new GLTFSceneExporter(root, context);
-            exporter.SaveGLB(output, filename);
+            CreateGlbExporter(root, settings).SaveGLB(output, filename);
         }
 
-        private static bool ApplyPreviewMaterialToUnassignedRenderers(GameObject root, System.Collections.Generic.List<Material> temporaryMaterials)
+        private static GLTFSceneExporter CreateGlbExporter(Transform root, GLTFSettings settings, bool allLayers = false)
+        {
+            var context = new ExportContext(settings) { TexturePathRetriever = texture => texture.name };
+            if (allLayers) context.ExportLayers = -1;
+            return new GLTFSceneExporter(root, context);
+        }
+
+        private static bool ApplyPreviewMaterialToUnassignedRenderers(GameObject root, List<Material> temporaryMaterials)
         {
             var usedFallback = false;
             foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
             {
                 var materials = renderer.sharedMaterials;
+                if (renderer.TryGetComponent<MeshFilter>(out var filter) && filter.sharedMesh &&
+                    materials.Length < filter.sharedMesh.subMeshCount)
+                    Array.Resize(ref materials, filter.sharedMesh.subMeshCount);
                 if (materials.Length == 0 || materials.All(material => material)) continue;
                 usedFallback = true;
                 var shader = Shader.Find("Standard");
