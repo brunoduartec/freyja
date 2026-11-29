@@ -17,15 +17,24 @@
   <body>
     <header>
       <div>
-        <p class="eyebrow">PROVA LOCAL · R2</p>
+          <p class="eyebrow">FREYJA STUDIO · R3</p>
         <h1>Encaixe de prop em Ivo</h1>
       </div>
-      <div id="connection" role="status">Conectando…</div>
+      <div class="header-status">
+        <div id="connection" role="status">Conectando…</div>
+        <div id="applicationStatus" role="status">Unity sem confirmação.</div>
+      </div>
     </header>
     <main>
       <section class="preview">
         <div id="viewport" aria-label="Prévia 3D do personagem animado com o prop anexado">
           <div id="loading">Carregando configuração e modelo…</div>
+        </div>
+        <div class="preview-tools" role="group" aria-label="Enquadramento da prévia">
+          <button id="frameHand" type="button" disabled>Enquadrar mão</button>
+          <button id="viewDetail" type="button" aria-pressed="false" disabled>Detalhe</button>
+          <button id="viewContext" type="button" aria-pressed="true" disabled>Contexto</button>
+          <output id="viewStatus" class="hint" role="status">Vista de contexto.</output>
         </div>
         <div class="playback">
           <button id="playbackToggle" type="button" disabled>Reproduzir</button>
@@ -40,18 +49,32 @@
       <aside>
         <section>
           <h2>Amostra</h2>
+          <label>Buscar na amostra exportada <input id="sampleSearch" type="search" autocomplete="off" placeholder="Ivo, balde, clip ou mão"></label>
+          <div id="sampleResults" class="sample-results" aria-label="Resultados da busca"></div>
+          <p id="searchStatus" class="hint" role="status">Aguardando manifesto de preview.</p>
           <label>Personagem <select id="character"></select></label>
           <label>Animação <select id="clip"></select></label>
           <label>Mão <select id="bone"></select></label>
+          <div id="boneHierarchy" class="bone-hierarchy" role="tree" aria-label="Hierarquia das mãos exportadas"></div>
+          <p id="boneStatus" class="hint" role="status">Aguardando rig.</p>
           <label>Prop <select id="prop"></select></label>
           <p id="assetStatus" class="hint">Aguardando manifesto de preview.</p>
           <button id="compare" type="button" disabled>Comparar amostras</button>
           <p id="compareStatus" class="hint" role="status">Aguardando relatório Unity.</p>
         </section>
+        <section id="revisionConflict" class="revision-conflict" hidden>
+          <h2>Revisão externa detectada</h2>
+          <p id="conflictSummary" class="hint" role="status"></p>
+          <div id="revisionDiff" class="revision-diff" aria-label="Diferenças por campo"></div>
+          <div class="conflict-actions">
+            <button id="loadExternal" type="button">Carregar revisão externa</button>
+            <button id="keepDraft" type="button">Manter rascunho e usar revisão como base</button>
+          </div>
+        </section>
         <section>
           <div class="section-heading">
             <h2>Transformação local</h2>
-            <button id="reset" type="button">Redefinir</button>
+            <button id="reset" type="button">Restaurar inicial</button>
           </div>
           <div class="gizmo-modes" role="group" aria-label="Modo de manipulação do balde">
             <button id="modeTranslate" type="button" aria-pressed="true" disabled>Mover</button>
@@ -62,29 +85,67 @@
           <fieldset>
             <legend>Posição · unidades Unity</legend>
             <div class="axes">
-              <label>X <input id="positionX" type="number" step="0.0001"></label>
-              <label>Y <input id="positionY" type="number" step="0.0001"></label>
-              <label>Z <input id="positionZ" type="number" step="0.0001"></label>
+              <label>X <input id="positionX" type="number" step="0.0001" aria-describedby="transformFeedback"></label>
+              <label>Y <input id="positionY" type="number" step="0.0001" aria-describedby="transformFeedback"></label>
+              <label>Z <input id="positionZ" type="number" step="0.0001" aria-describedby="transformFeedback"></label>
             </div>
           </fieldset>
           <fieldset>
             <legend>Rotação local · graus</legend>
             <div class="axes">
-              <label>X <input id="rotationX" type="number" step="0.1"></label>
-              <label>Y <input id="rotationY" type="number" step="0.1"></label>
-              <label>Z <input id="rotationZ" type="number" step="0.1"></label>
+              <label>X <input id="rotationX" type="number" step="0.1" aria-describedby="transformFeedback"></label>
+              <label>Y <input id="rotationY" type="number" step="0.1" aria-describedby="transformFeedback"></label>
+              <label>Z <input id="rotationZ" type="number" step="0.1" aria-describedby="transformFeedback"></label>
             </div>
           </fieldset>
           <fieldset>
             <legend>Escala local · unidades Unity</legend>
             <div class="axes">
-              <label>X <input id="scaleX" type="number" min="0.001" step="0.001"></label>
-              <label>Y <input id="scaleY" type="number" min="0.001" step="0.001"></label>
-              <label>Z <input id="scaleZ" type="number" min="0.001" step="0.001"></label>
+              <label>X <input id="scaleX" type="number" min="0.001" step="0.001" aria-describedby="transformFeedback"></label>
+              <label>Y <input id="scaleY" type="number" min="0.001" step="0.001" aria-describedby="transformFeedback"></label>
+              <label>Z <input id="scaleZ" type="number" min="0.001" step="0.001" aria-describedby="transformFeedback"></label>
             </div>
           </fieldset>
+          <p id="transformFeedback" class="field-error" role="alert" aria-live="polite" hidden></p>
+          <div class="history-controls" role="group" aria-label="Histórico do encaixe">
+            <button id="undo" type="button" disabled>Desfazer</button>
+            <button id="redo" type="button" disabled>Refazer</button>
+          </div>
           <button id="save" class="primary" type="button" disabled>Salvar encaixe</button>
           <p id="saveStatus" class="hint" role="status">Nenhum documento carregado.</p>
+        </section>
+        <section class="capture-panel">
+          <h2>Captura de revisão</h2>
+          <label>Origem
+            <select id="captureOrigin">
+              <option value="saved">Revisão salva</option>
+              <option value="draft">Rascunho atual</option>
+            </select>
+          </label>
+          <label>Clip da captura <select id="captureClip"></select></label>
+          <label>Instante · segundos <input id="captureTime" type="number" min="0" step="0.001" value="0"></label>
+          <p id="captureDuration" class="hint">Aguardando clip.</p>
+          <label>Enquadramento
+            <select id="capturePreset">
+              <option value="detail">Detalhe da mão</option>
+              <option value="context">Personagem inteiro</option>
+            </select>
+          </label>
+          <label>Resolução
+            <select id="captureResolution">
+              <option value="640x480">640 × 480</option>
+              <option value="1280x720" selected>1280 × 720</option>
+              <option value="1600x900">1600 × 900</option>
+            </select>
+          </label>
+          <button id="captureButton" class="primary" type="button" disabled>Gerar captura PNG</button>
+          <p id="captureStatus" class="hint" role="status">Escolha origem, clip e instante.</p>
+          <div id="captureResult" class="capture-result" hidden>
+            <img id="captureImage" alt="Captura local da prévia">
+            <p id="captureIdentity" class="hint"></p>
+            <a id="capturePngLink" target="_blank" rel="noreferrer">Abrir PNG</a>
+            <a id="captureSidecarLink" target="_blank" rel="noreferrer">Abrir metadados JSON</a>
+          </div>
         </section>
         <p id="error" class="error" role="alert" hidden></p>
       </aside>

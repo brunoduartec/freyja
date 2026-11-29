@@ -1,4 +1,5 @@
 node_modules/
 data/attachment.json
 data/browser-comparison.json
+data/unity-application-status.json
 previews/
