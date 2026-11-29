@@ -4,7 +4,9 @@
 
 **Branch:** `100-studio-revisao-visual`
 
-**Estado:** implementação e validação concluídas; integração local em `main` pendente.
+**Estado:** implementação, validação e integração local concluídas.
+
+**Integração:** commit de entrega `84310b9` é ancestral do merge commit `671963f` em `main`.
 
 ## Resultado
 

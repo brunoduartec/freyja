@@ -55,7 +55,7 @@
 
 - [x] T021 Revisar `spec.md`, `plan.md`, `data-model.md`, `contracts/studio-review.md` e `quickstart.md` contra a implementação e registrar limitações e evidências em `specs/100-studio-revisao-visual/report.md`.
 - [x] T022 Executar `npm test` em `Tools/FreyjaStudioProof`, testes Edit Mode relevantes, recompilação e Console pelo Unity 6000.3.25f1, corrigir falhas e atualizar `report.md`.
-- [ ] T023 Integrar a branch validada em `main` seguindo o fluxo local do repositório e confirmar que o commit de R3 é ancestral de `main`.
+- [x] T023 Integrar a branch validada em `main` seguindo o fluxo local do repositório e confirmar que o commit de R3 é ancestral de `main`.
 
 ## Dependências
 

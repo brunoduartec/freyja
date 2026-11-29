@@ -2,7 +2,7 @@
 
 **Branch** `100-studio-revisao-visual`\
 **Data** 29/11/2026\
-**Estado** Implementada e validada; integração local em `main` pendente\
+**Estado** Implementada, validada e integrada à `main`\
 **Base** [Roadmap R3](../../docs/freyja-studio/FREYJA_STUDIO_ROADMAP.md#etapas-revisadas) e [entrega R2](../099-studio-encaixe-no-jogo/report.md)
 
 O autor consegue encontrar a amostra de Ivo, acertar a pega do balde em um ponto da animação e revisar o mesmo ajuste antes de aplicá-lo no Unity. A tela reúne a seleção da amostra, a prévia e os controles de encaixe da R2.
