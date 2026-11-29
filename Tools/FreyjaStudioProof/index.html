@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Freyja Studio · prova de encaixe</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">PROVA LOCAL · R1</p>
+        <h1>Encaixe na mão direita</h1>
+      </div>
+      <div id="connection" role="status">Conectando…</div>
+    </header>
+    <main>
+      <section class="preview">
+        <div id="viewport" aria-label="Prévia 3D do personagem animado com o prop anexado">
+          <div id="loading">Carregando configuração e modelo…</div>
+        </div>
+        <div class="playback">
+          <button id="playbackToggle" type="button" disabled>Reproduzir</button>
+          <label class="timeline">
+            <span class="sr-only">Instante da animação</span>
+            <input id="time" type="range" min="0" max="1" step="0.001" value="0" disabled>
+          </label>
+          <output id="timeLabel">0.000 s</output>
+          <label class="loop"><input id="loop" type="checkbox" checked> Loop</label>
+        </div>
+      </section>
+      <aside>
+        <section>
+          <h2>Amostra</h2>
+          <label>Personagem <select id="character"></select></label>
+          <label>Animação <select id="clip"></select></label>
+          <label>Osso <select id="bone"></select></label>
+          <label>Prop <select id="prop"></select></label>
+          <p id="assetStatus" class="hint">Aguardando manifesto de preview.</p>
+          <button id="compare" type="button" disabled>Comparar amostras</button>
+          <p id="compareStatus" class="hint" role="status">Aguardando relatório Unity.</p>
+        </section>
+        <section>
+          <div class="section-heading">
+            <h2>Transformação local</h2>
+            <button id="reset" type="button">Redefinir</button>
+          </div>
+          <fieldset>
+            <legend>Posição · unidades Unity</legend>
+            <div class="axes">
+              <label>X <input id="positionX" type="number" step="0.0001"></label>
+              <label>Y <input id="positionY" type="number" step="0.0001"></label>
+              <label>Z <input id="positionZ" type="number" step="0.0001"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Rotação local · graus</legend>
+            <div class="axes">
+              <label>X <input id="rotationX" type="number" step="0.1"></label>
+              <label>Y <input id="rotationY" type="number" step="0.1"></label>
+              <label>Z <input id="rotationZ" type="number" step="0.1"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Escala local · unidades Unity</legend>
+            <div class="axes">
+              <label>X <input id="scaleX" type="number" min="0.001" step="0.001"></label>
+              <label>Y <input id="scaleY" type="number" min="0.001" step="0.001"></label>
+              <label>Z <input id="scaleZ" type="number" min="0.001" step="0.001"></label>
+            </div>
+          </fieldset>
+          <button id="save" class="primary" type="button" disabled>Salvar encaixe de teste</button>
+          <p id="saveStatus" class="hint" role="status">Nenhum documento carregado.</p>
+        </section>
+        <p id="error" class="error" role="alert" hidden></p>
+      </aside>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

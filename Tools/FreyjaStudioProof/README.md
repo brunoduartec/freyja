@@ -1,0 +1,95 @@
+# Freyja Studio Proof
+
+Viewer local descartável para comparar um rig e um prop com um manifesto gerado pelo Unity Editor. Depende do exportador e de um manifesto válido para exibir a amostra.
+
+## Executar
+
+Na pasta Tools/FreyjaStudioProof, executar npm install uma vez e depois npm start. Abrir http://127.0.0.1:8009. O servidor escuta apenas em loopback. Para escolher outra porta, definir a variável PORT.
+
+Colocar o manifesto e os arquivos GLB em previews/. Esse diretório e data/ são locais e ignorados pelo Git.
+
+## Manifesto mínimo
+
+Arquivo previews/manifest.json:
+
+```json
+{
+  "schemaVersion": 1,
+  "generationId": "exemplo-geracao",
+  "exporter": { "name": "UnityGLTF", "version": "release fixada" },
+  "character": {
+    "id": "ivo",
+    "name": "Ivo",
+    "sourceAsset": { "guid": "00000000000000000000000000000000", "localFileId": "1" },
+    "previewPath": "ivo.glb",
+    "rigSignature": "hash ou impressão do rig"
+  },
+  "clips": [
+    {
+      "id": "water-collect",
+      "name": "Coleta",
+      "sourceAsset": { "guid": "00000000000000000000000000000000", "localFileId": "2" },
+      "exportedName": "Water_Collect",
+      "durationSeconds": 1,
+      "loop": false,
+      "rootMotion": false
+    }
+  ],
+  "bones": [
+    { "id": "right-hand", "name": "Mão direita", "semanticId": "RightHand", "nodePath": "Ivo/Hips/Spine/RightHand" }
+  ],
+  "props": [
+    {
+      "id": "bucket",
+      "name": "Balde",
+      "sourceAsset": { "guid": "00000000000000000000000000000000", "localFileId": "3" },
+      "previewPath": "bucket.glb",
+      "localScale": [0.01, 0.01, 0.01]
+    }
+  ]
+}
+```
+
+Os caminhos de osso e clips precisam corresponder à hierarquia e animações reais do GLB. O viewer reporta osso ausente ou clip sem animação correspondente.
+
+## Coordenadas da anexação
+
+O documento persistido conserva a posição XYZ, quaternion XYZW e escala no referencial Unity, local ao osso. Para esta geração UnityGLTF 2.25.1, a comparação com o relatório Unity confirmou o mapeamento de base por reflexão em X: posição Unity↔GLB `(-x, y, z)` e quaternion `(x, -y, -z, w)`; a escala permanece igual. O mesmo mapeamento é aplicado ao prop ao parentear no rig e ao converter medidas GLB de volta para Unity. `saveDocument` continua gravando os valores Unity; o aplicador Unity usa os valores persistidos diretamente. Esse mapeamento está evidenciado para esta geração, sem generalizá-lo a outros exportadores.
+
+Essa reflexão também é aplicada ao transform de anexação, não só ao comparador. Depois do ajuste, o balde aparece na mão em Fishing01 no início e perto do pico (~0,664 s). Em PickUp_Table, o scrub agora atualiza a pose animada; no pico (~0,247 s) o balde aparece junto à mão pela vista lateral, enquanto a vista frontal o oculta parcialmente pelo corpo. A comparação numérica descrita abaixo usa o candidato visual atual de escala 0,015; ele também foi aplicado à instância descartável do Unity. A adequação da pega ainda requer landmarks identificados e capturas pareadas.
+
+O aplicador salva dez renders locais em `previews/captures/`, um por clip/instante do relatório, com o personagem e o balde em uma câmera isolada da cena do jogo. As capturas usam material neutro temporário porque o prefab de origem não tem material atribuído. Para deixar os dois clips visíveis no Editor, execute `unity command script run --file "$PWD/Tools/FreyjaStudioProof/ShowVisualPreview.cs" --entry Freyja.StudioProof.Editor.ShowVisualPreview.Run --caller plugin --skill freyja-unity-edit --project-path "$PWD/Freyja"`. Isso abre uma cena aditiva sem salvar; `ShowVisualPreview.Close` descarta somente essa cena temporária e volta à cena salva aberta.
+
+## Persistência
+
+O serviço local lê e grava um documento em data/attachment.json. Updates usam If-Match. Uma criação usa If-None-Match: *. IDs Unity permanecem strings para preservar 64 bits. O servidor valida vetores e normaliza quaternion. Posição, rotação e escala são editáveis para ajustes locais; escala deve permanecer positiva. Ele grava somente o documento local. O aplicador Unity aplica o documento somente à instância descartável em PreviewScene.
+
+### Candidato de calibração visual
+
+A revisão visual salvou um candidato local na revisão `99b7ab8b-691d-4eaa-a860-1b643331bbcc`, sem tocar em prefab, cena ou fonte: posição `(0, -0.0007, 0)`, Euler `(-90, 0, 0)` e escala uniforme `(0.015, 0.015, 0.015)` — 1,5× do baseline `(0.01, 0.01, 0.01)`. Depois de salvar e reabrir, a UI mostrou os mesmos valores. No browser, o balde ficou visível em Fishing01 no início e perto do pico (`0.668 s`), e em PickUp_Table no pico (`0.248 s`) em vista lateral. A vista frontal de PickUp o oculta parcialmente pelo corpo. O candidato foi aplicado e medido numa `PreviewScene` descartável do Unity; não foram alterados cena persistente nem assets-fonte.
+
+## Comparação Unity ↔ Three
+
+Com o relatório Unity em `previews/attachment-report.json` e a geração correspondente carregada, use **Comparar amostras**. A página reavalia os dois clips nos dez tempos exatos do relatório, calcula transformações relativas à raiz do personagem e converte a reflexão do eixo X para o referencial Unity. Ela restaura clip, instante e estado de reprodução e grava somente em `data/browser-comparison.json`, pela rota local fixa `/api/browser-comparison`. O servidor exige loopback, geração correspondente e os dez pares clip/instante esperados.
+
+O relatório guarda os deltas de posição, rotação e escala da mão e do prop, pontos AABB, o mapeamento de coordenadas e os TRS usados. Tolerâncias de referência: 5 mm, 1 grau e 1% de escala relativa. A primeira tentativa comparativa tinha erro de base em X e Z; a reflexão em X, aplicada ao transform do prop e às medidas, eliminou a diferença sistemática. A comparação de `data/browser-comparison.json` usa o candidato atual: posição `(0, -0.0007, 0)`, Euler `(-90, 0, 0)` e escala `(0.015, 0.015, 0.015)`. Ela contém os mesmos dez pares clip/instante e a mesma geração do relatório Unity regenerado via CLI. A comparação browser foi salva às `2026-11-29T00:02:42Z`; o relatório Unity foi regenerado às `2026-11-29T00:13:23Z`, sem reexecutar a UI após essa regeneração. Os dez tempos, a geração e os valores de referência coincidem; os TRS coincidem dentro da precisão de serialização, com diferença máxima de rotação `1,22 × 10⁻⁸`. Máximos: mão 1,816 mm/0,2973°, prop 1,671 mm/0,2973°, escala relativa 0,0001602% e AABB 2,495 mm. Os maiores deltas residuais são em amostras de `Armature|PickUp_Table`; a causa exata da interpolação residual ainda não foi isolada. Isso confirma comparação numérica dos transforms amostrados, não equivalência visual integral nem adequação da pega.
+
+## Limites da evidência atual
+
+- A comparação numérica browser↔Unity do candidato 0,015 ficou dentro das tolerâncias nesta geração; o arquivo de comparação precisa ser regenerado depois dos renders Unity para manter o mesmo carimbo de relatório. Os dez tempos, a geração e os valores de referência coincidem, e os TRS coincidem dentro da precisão de serialização. Isso demonstra correspondência numérica das transformações amostradas, não equivalência visual completa nem capturas de browser pareadas para todos os dez instantes.
+- Os dois pontos do balde são centros da AABB, não landmarks identificados na alça. A comparação não aprova CS-02.
+- Há dez renders Unity isolados em `previews/captures/`, além da captura da Scene View; falta salvar capturas do browser com o mesmo enquadramento para cada um dos dez instantes.
+- Na inspeção visual depois da conversão X, o balde aparece em Fishing01 no início e no pico (~0,664 s). Em `PickUp_Table` no pico (~0,247 s), aparece junto à mão em vista lateral e fica parcialmente oculto em vista frontal. O candidato visual 0,015 foi aplicado ao clone Unity na `PreviewScene` e está coberto pela comparação numérica de dez amostras; faltam capturas pareadas.
+- Os picos foram verificados visualmente no navegador local. Não foi enviado conteúdo de pesca a um serviço externo de análise.
+
+## Relatório de aplicação Unity
+
+O relatório separa localPositionDeltaFromBaseline (distância entre valores locais, sem unidade efetiva, pois ignora escalas ancestrais) de appliedCharacterSpacePositionDeltaFromBaselineMeters em cada amostra. O segundo mede a distância entre hand.TransformPoint(localPosition) e hand.TransformPoint(baseline.localPosition), removendo a transformação raiz para obter o espaço do personagem. Assim, a escala do osso e dos pais entra no delta efetivo. appliedLocalPositionDeltaFromBaseline mantém o delta local no detalhe por amostra.
+
+O relatório Unity atual foi gerado via `unity command script run` com a revisão local `99b7ab8b-691d-4eaa-a860-1b643331bbcc`: baseline local `(0.01, 0.01, 0.01)`, aplicado `(0.015, 0.015, 0.015)`, escala efetiva no mundo ~`(1.5, 1.5, 1.5)` e dimensões efetivas ~`(0.2229, 0.2125, 0.2976) m`. As dimensões incluem a hierarquia do rig; o mesh bounds isolado não representa o tamanho na mão.
+
+O relatório Unity amostra somente a instância descartável na PreviewScene. A comparação Three usa os mesmos tempos e AABB; a ausência de landmarks da alça, a vista frontal parcialmente ocluída em PickUp_Table e a falta de capturas pareadas mantêm CS-02 sem aprovação.
+
+A execução do item de menu pelo MCP salva o relatório, mas o diálogo final EditorUtility.DisplayDialog gera um Assert no Editor não controlado por pessoa. A compilação continua aprovada; considere esse Assert ao validar Console pela CLI.
+
+O serviço limita o JSON a 64 KB e arquivos de preview à pasta previews/. Não expor a porta em interfaces externas.
