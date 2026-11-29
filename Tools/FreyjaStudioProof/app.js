@@ -4,6 +4,10 @@ import { PreviewScene } from "./preview-scene.js";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 
 const $ = (id) => document.getElementById(id);
+const requestedSample = new URLSearchParams(window.location.search).get("sample");
+if ([...$("activitySample")?.options ?? []].some((option) => option.value === requestedSample)) {
+  $("activitySample").value = requestedSample;
+}
 const fields = {
   position: ["positionX", "positionY", "positionZ"],
   rotation: ["rotationX", "rotationY", "rotationZ"],
