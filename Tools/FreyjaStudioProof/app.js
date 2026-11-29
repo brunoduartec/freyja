@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { previewTransformToUnity, unityPositionToPreview, unityQuaternionToPreview } from "./attachment-transform.js";
-import { PreviewScene } from "./preview-scene.js";
+import { PreviewScene } from "./preview-scene.js?v=4";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 
 const $ = (id) => document.getElementById(id);

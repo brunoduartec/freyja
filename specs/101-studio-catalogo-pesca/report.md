@@ -21,6 +21,7 @@
 - O importador preparou e aplicou o documento salvo, e Undo/Redo passou. Em Play Mode na cena principal, um schedule criado somente em memória iniciou `fish/fish` em Ivo e chegou ao estado `Executing`, operação `wait`; `StudioFishingRod(Clone)` ficou ativo sob `mixamorig:RightHand`. `CancelExternal` encerrou a atividade; na avaliação seguinte o snapshot e o prop já tinham sido removidos. O schedule temporário desapareceu ao sair do Play Mode, sem editar o schedule versionado. O Editor terminou parado.
 - Console Unity: **0 erros**, **1 warning** no estado final. A captura visual não foi usada como substituto da verificação de estado.
 - `node --check` passou em `server.mjs`, `app.js` e `preview-scene.js`; `git diff --check` passou.
+- Na revisão visual da R4, a amostra de pesca mostrava a vara sem o Ivo porque a vista de contexto enquadrava também o prop anexado à mão. O cálculo agora exclui o prop e mede só as malhas do personagem; contexto mostra Ivo com a vara, e detalhe enquadra a mão e a vara. Rótulos do gizmo também usam “prop” nas duas amostras. Revalidado visualmente e `npm test` passou 16/16.
 - Commit `abcddf2` (`Implement Freyja Studio R4 fishing catalog`) integrado à `main` por fast-forward local. O diff inclui o GLB e o prefab com `.meta`; anexos `.codex-attachments` foram preservados fora do commit.
 
 ## Limites pendentes
@@ -32,3 +33,5 @@
 ## Próximo passo sugerido
 
 Para fechar T021, usar uma fonte de profiling que exponha memória e recursos ativos por amostra durante as alternâncias, sem modificar o schedule de jogo. Os dez ciclos e a paridade de TRS já foram verificados.
+
+Como melhoria para futuras importações, preparar uma referência de escala por prop que registre dimensões de origem, fator aplicado e dimensões finais em unidades Unity.

@@ -435,7 +435,16 @@ export class PreviewScene {
   frameContext() {
     if (!this.character) return false;
     this.character.updateMatrixWorld(true);
-    const bounds = new THREE.Box3().setFromObject(this.character);
+    const bounds = new THREE.Box3();
+    const includeCharacterBounds = (object) => {
+      if (object === this.prop) return;
+      if (object.isMesh || object.isLine || object.isPoints) {
+        bounds.expandByObject(object);
+        return;
+      }
+      for (const child of object.children) includeCharacterBounds(child);
+    };
+    includeCharacterBounds(this.character);
     const size = bounds.getSize(new THREE.Vector3());
     const center = bounds.getCenter(new THREE.Vector3());
     const height = Math.max(size.y, 0.5);
