@@ -15,29 +15,35 @@ namespace Freyja.StudioProof.Editor
 
         internal static string ReadStateHash(NpcUnityActivityPorts ports) => Read(ports).currentStateHash;
 
-        internal static Snapshot Read(NpcUnityActivityPorts ports)
+        internal static Snapshot Read(NpcUnityActivityPorts ports) => Read(ports, "collect_water");
+
+        internal static Snapshot Read(NpcUnityActivityPorts ports, string sampleId)
         {
             if (!ports) throw new ArgumentNullException(nameof(ports));
+            var fields = AttachmentFields.ForSample(sampleId);
             var serialized = new SerializedObject(ports);
             serialized.Update();
-            var prefab = Require(serialized, "collectWaterBucketPrefab").objectReferenceValue;
-            var hand = (HumanBodyBones)Require(serialized, "collectWaterBucketHand").intValue;
-            var position = Require(serialized, "collectWaterBucketLocalPosition").vector3Value;
-            var euler = Require(serialized, "collectWaterBucketLocalEulerAngles").vector3Value;
-            var scale = Require(serialized, "collectWaterBucketLocalScale").vector3Value;
+            var prefab = Require(serialized, fields.prefab).objectReferenceValue;
+            var hand = (HumanBodyBones)Require(serialized, fields.hand).intValue;
+            var position = Require(serialized, fields.position).vector3Value;
+            var euler = Require(serialized, fields.euler).vector3Value;
+            var scale = Require(serialized, fields.scale).vector3Value;
             return new Snapshot
             {
+                sampleId = sampleId,
                 prefab = prefab,
                 prefabIdentity = GetAssetIdentity(prefab),
                 hand = hand,
                 position = position,
                 euler = euler,
                 scale = scale,
-                appliedRevision = Require(serialized, "collectWaterBucketAppliedRevision").stringValue,
-                appliedStateHash = Require(serialized, "collectWaterBucketAppliedStateHash").stringValue,
+                appliedRevision = Require(serialized, fields.revision).stringValue,
+                appliedStateHash = Require(serialized, fields.stateHash).stringValue,
                 currentStateHash = ComputeStateHash(hand, position, euler, scale, GetAssetIdentity(prefab))
             };
         }
+
+        internal static AttachmentFields GetAttachmentFields(string sampleId) => AttachmentFields.ForSample(sampleId);
 
         internal static string ComputeDocumentStateHash(StudioProofAttachmentApplier.AttachmentDocument document)
         {
@@ -68,7 +74,7 @@ namespace Freyja.StudioProof.Editor
             if (!ports || ports.gameObject.scene != scene)
                 throw new InvalidOperationException("O binding activityPorts de world_ivo está ausente ou fora da cena principal.");
             if (expectedPorts && ports != expectedPorts)
-                throw new InvalidOperationException("O componente selecionado não é o binding collect_water de world_ivo.");
+                throw new InvalidOperationException("O componente selecionado não é o binding de atividade de world_ivo.");
 
             var sceneRoot = PrefabUtility.GetOutermostPrefabInstanceRoot(ports.gameObject);
             if (!sceneRoot) throw new InvalidOperationException("O binding não pertence a uma instância de prefab de personagem.");
@@ -154,6 +160,8 @@ namespace Freyja.StudioProof.Editor
 
         internal sealed class Snapshot
         {
+            public string sampleId;
+            public string documentId;
             public UnityEngine.Object prefab;
             public string prefabIdentity;
             public HumanBodyBones hand;
@@ -163,6 +171,28 @@ namespace Freyja.StudioProof.Editor
             public string appliedRevision;
             public string appliedStateHash;
             public string currentStateHash;
+        }
+
+        internal sealed class AttachmentFields
+        {
+            public string sampleId, activityId, documentId, prefab, hand, position, euler, scale, revision, stateHash, overrideEnabled;
+
+            public static AttachmentFields ForSample(string sampleId)
+            {
+                if (string.Equals(sampleId, "collect_water", StringComparison.Ordinal))
+                    return new AttachmentFields { sampleId = sampleId, activityId = "collect_water", documentId = "ivo-water-bucket-proof",
+                        prefab = "collectWaterBucketPrefab", hand = "collectWaterBucketHand",
+                        position = "collectWaterBucketLocalPosition", euler = "collectWaterBucketLocalEulerAngles",
+                        scale = "collectWaterBucketLocalScale", revision = "collectWaterBucketAppliedRevision",
+                        stateHash = "collectWaterBucketAppliedStateHash" };
+                if (string.Equals(sampleId, "fish", StringComparison.Ordinal))
+                    return new AttachmentFields { sampleId = sampleId, activityId = "fish", documentId = "ivo-fishing-rod",
+                        prefab = "fishRodPrefab", hand = "fishRodHand", position = "fishRodLocalPosition",
+                        euler = "fishRodLocalEulerAngles", scale = "fishRodLocalScale",
+                        revision = "fishRodAppliedRevision", stateHash = "fishRodAppliedStateHash",
+                        overrideEnabled = "fishActivityPropOverrideEnabled" };
+                throw new InvalidOperationException("Amostra de encaixe desconhecida: " + sampleId + ".");
+            }
         }
     }
 }

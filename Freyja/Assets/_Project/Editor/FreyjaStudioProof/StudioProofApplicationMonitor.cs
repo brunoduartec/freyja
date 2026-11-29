@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Freyja.NpcScheduling.Unity;
 using Newtonsoft.Json;
@@ -16,12 +17,7 @@ namespace Freyja.StudioProof.Editor
         private static readonly string SessionId = Guid.NewGuid().ToString("N");
 
         private static double nextHeartbeatAt;
-        private static string cachedManifestSignature;
-        private static string cachedValidatedSignature;
-        private static string cachedDocumentSignature;
-        private static StudioProofAttachmentApplier.PreviewManifest cachedManifest;
-        private static StudioProofAttachmentApplier.AttachmentDocument cachedDocument;
-        private static string cachedManifestJson;
+        private static readonly Dictionary<string, ReferenceCache> ReferenceCaches = new Dictionary<string, ReferenceCache>(StringComparer.Ordinal);
 
         static StudioProofApplicationMonitor()
         {
@@ -60,21 +56,54 @@ namespace Freyja.StudioProof.Editor
                     ? "A confirmação fica indisponível durante o Play Mode."
                     : "Abra a cena principal para verificar a aplicação.");
 
-            var paths = StudioProofAttachmentApplier.GetToolPaths();
-            var references = ReadCurrentReferences(paths);
+            var applications = new[] { BuildSampleSnapshotSafe(scene, "collect_water"), BuildSampleSnapshotSafe(scene, "fish") };
+            var legacy = applications[0];
+            legacy.applications = applications;
+            return legacy;
+        }
+
+        private static StudioProofApplicationStatus BuildSampleSnapshotSafe(Scene scene, string sampleId)
+        {
+            try { return BuildSampleSnapshot(scene, sampleId); }
+            catch (Exception exception)
+            {
+                var status = CreateUnavailable("sample_unavailable", exception.Message);
+                status.sampleId = sampleId;
+                var fields = StudioProofAttachmentState.GetAttachmentFields(sampleId);
+                status.destination = new StudioProofApplicationDestination { npcId = "world_ivo", activityId = fields.activityId };
+                status.document = new StudioProofApplicationDocument { id = fields.documentId };
+                return status;
+            }
+        }
+
+        private static StudioProofApplicationStatus BuildSampleSnapshot(Scene scene, string sampleId)
+        {
+            var fields = StudioProofAttachmentState.GetAttachmentFields(sampleId);
+            var references = ReadCurrentReferences(StudioProofAttachmentImporter.ResolveSamplePaths(sampleId), sampleId);
             var ports = StudioProofAttachmentState.ResolveWorldIvoBinding(scene, references.document, references.manifest);
-            var state = StudioProofAttachmentState.Read(ports);
+            var state = StudioProofAttachmentState.Read(ports, sampleId);
+            state.documentId = references.document.id;
             var expectedHash = StudioProofAttachmentState.ComputeDocumentStateHash(references.document);
-            var documentMatches = !string.IsNullOrEmpty(references.document.revision) &&
+            bool overrideEnabled = true;
+            if (!string.IsNullOrEmpty(fields.overrideEnabled))
+            {
+                var serialized = new SerializedObject(ports);
+                serialized.Update();
+                var overrideProperty = serialized.FindProperty(fields.overrideEnabled);
+                overrideEnabled = overrideProperty != null && overrideProperty.boolValue;
+            }
+            var documentMatches = !string.IsNullOrEmpty(references.document.revision) && overrideEnabled &&
                 state.appliedRevision == references.document.revision &&
                 state.currentStateHash == expectedHash && state.appliedStateHash == state.currentStateHash;
-
+            var reason = !overrideEnabled ? "fish_override_disabled" :
+                documentMatches ? "" : ResolveMismatchReason(references.document, state, expectedHash);
             return new StudioProofApplicationStatus
             {
                 sessionId = SessionId,
+                sampleId = sampleId,
                 observedAtUtc = DateTime.UtcNow.ToString("o"),
                 status = documentMatches ? "applied" : "not_applied",
-                reasonCode = documentMatches ? "" : ResolveMismatchReason(references.document, state, expectedHash),
+                reasonCode = reason,
                 diagnostic = "",
                 destination = new StudioProofApplicationDestination
                 {
@@ -82,7 +111,7 @@ namespace Freyja.StudioProof.Editor
                     scenePath = scene.path,
                     sceneName = scene.name,
                     npcId = "world_ivo",
-                    activityId = "collect_water"
+                    activityId = fields.activityId
                 },
                 document = new StudioProofApplicationDocument
                 {
@@ -105,39 +134,46 @@ namespace Freyja.StudioProof.Editor
             return "registered_hash_mismatch";
         }
 
-        private static CurrentReferences ReadCurrentReferences(StudioProofAttachmentApplier.ToolPaths paths)
+        private static CurrentReferences ReadCurrentReferences(StudioProofAttachmentImporter.SamplePaths paths, string sampleId)
         {
             var manifestSignature = GetFileSignature(paths.manifest);
-            if (cachedManifest == null || cachedManifestSignature != manifestSignature)
+            if (!ReferenceCaches.TryGetValue(sampleId, out var cache))
             {
-                cachedManifestJson = File.ReadAllText(paths.manifest);
-                cachedManifest = JsonConvert.DeserializeObject<StudioProofAttachmentApplier.PreviewManifest>(cachedManifestJson);
-                cachedManifestSignature = manifestSignature;
-                cachedValidatedSignature = null;
-                cachedDocumentSignature = null;
-                cachedDocument = null;
+                cache = new ReferenceCache();
+                ReferenceCaches.Add(sampleId, cache);
+            }
+            if (cache.manifest == null || cache.manifestSignature != manifestSignature)
+            {
+                cache.manifestJson = File.ReadAllText(paths.manifest);
+                cache.manifest = JsonConvert.DeserializeObject<StudioProofAttachmentApplier.PreviewManifest>(cache.manifestJson);
+                cache.manifestSignature = manifestSignature;
+                cache.validatedSignature = null;
+                cache.documentSignature = null;
+                cache.document = null;
             }
 
-            var characterPath = Path.Combine(paths.previews, cachedManifest.character.previewPath);
-            var propPath = Path.Combine(paths.previews, cachedManifest.props[0].previewPath);
+            var characterPath = Path.Combine(paths.previews, cache.manifest.character.previewPath);
+            var propPath = Path.Combine(paths.previews, cache.manifest.props[0].previewPath);
             var integritySignature = manifestSignature + "|" + GetFileSignature(characterPath) + "|" + GetFileSignature(propPath);
-            if (cachedValidatedSignature != integritySignature)
+            if (cache.validatedSignature != integritySignature)
             {
-                StudioProofAttachmentApplier.ValidateManifestHashes(paths.previews, cachedManifestJson, cachedManifest);
-                cachedValidatedSignature = integritySignature;
-                cachedDocumentSignature = null;
-                cachedDocument = null;
+                StudioProofAttachmentApplier.ValidateManifestHashes(paths.previews, cache.manifestJson, cache.manifest);
+                cache.validatedSignature = integritySignature;
+                cache.documentSignature = null;
+                cache.document = null;
             }
 
             var documentSignature = GetFileSignature(paths.document);
-            if (cachedDocument == null || cachedDocumentSignature != documentSignature)
+            if (cache.document == null || cache.documentSignature != documentSignature)
             {
-                cachedDocument = JsonConvert.DeserializeObject<StudioProofAttachmentApplier.AttachmentDocument>(
+                cache.document = JsonConvert.DeserializeObject<StudioProofAttachmentApplier.AttachmentDocument>(
                     File.ReadAllText(paths.document));
-                StudioProofAttachmentApplier.ValidateDocumentAndResolve(cachedManifest, cachedDocument);
-                cachedDocumentSignature = documentSignature;
+                if (cache.document.id != StudioProofAttachmentState.GetAttachmentFields(sampleId).documentId)
+                    throw new InvalidOperationException("O documento não corresponde à amostra " + sampleId + ".");
+                StudioProofAttachmentApplier.ValidateDocumentAndResolve(cache.manifest, cache.document);
+                cache.documentSignature = documentSignature;
             }
-            return new CurrentReferences { manifest = cachedManifest, document = cachedDocument };
+            return new CurrentReferences { manifest = cache.manifest, document = cache.document };
         }
 
         private static string GetFileSignature(string path)
@@ -199,6 +235,13 @@ namespace Freyja.StudioProof.Editor
 
         private sealed class CurrentReferences
         {
+            public StudioProofAttachmentApplier.PreviewManifest manifest;
+            public StudioProofAttachmentApplier.AttachmentDocument document;
+        }
+
+        private sealed class ReferenceCache
+        {
+            public string manifestSignature, validatedSignature, documentSignature, manifestJson;
             public StudioProofAttachmentApplier.PreviewManifest manifest;
             public StudioProofAttachmentApplier.AttachmentDocument document;
         }

@@ -58,6 +58,39 @@ async function writeManifest(includeLeftHand = true) {
   return manifest;
 }
 
+async function writeFishGeneration(generationId, compatibleGenerations = []) {
+  const fixture = makeManifest();
+  const { manifest, characterBytes, propBytes } = fixture;
+  manifest.generationId = generationId;
+  manifest.compatibleGenerations = compatibleGenerations;
+  manifest.character.name = "Ivo " + generationId;
+  manifest.clips[0].name = "Fishing clip " + generationId;
+  manifest.clips[0].exportedName = manifest.clips[0].name;
+  manifest.props[0].name = "Rod " + generationId;
+  manifest.character.previewPath = "generations/fish/" + generationId + "/ivo.glb";
+  manifest.props[0].previewPath = "generations/fish/" + generationId + "/bucket.glb";
+  const integrity = manifest.integrity;
+  delete manifest.integrity;
+  manifest.integrity = integrity;
+  const characterHash = sha256(characterBytes);
+  const propHash = sha256(propBytes);
+  const provisional = JSON.stringify(manifest, null, 2) + "\n";
+  const unsignedPayload = provisional.replace(/,\s*\"integrity\"\s*:\s*\{[^{}]*\}\s*(?=\})/s, "");
+  const payloadHash = sha256(Buffer.from(unsignedPayload));
+  Object.assign(manifest.integrity, {
+    manifestPayload: payloadHash,
+    characterGlb: characterHash,
+    propGlb: propHash,
+    generation: sha256(Buffer.from(generationId + "\n" + characterHash + "\n" + propHash + "\n" + payloadHash)),
+  });
+  const directory = join(previewRoot, "generations", "fish", generationId);
+  await mkdir(directory, { recursive: true });
+  await writeFile(join(directory, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+  await writeFile(join(directory, "ivo.glb"), characterBytes);
+  await writeFile(join(directory, "bucket.glb"), propBytes);
+  return { manifest, directory };
+}
+
 async function allocatePort() {
   const server = createTcpServer();
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -156,8 +189,8 @@ async function createSavedDocument() {
   return { manifest, document: await created.json(), etag: created.headers.get("ETag") };
 }
 
-async function requestCapture(document, manifest, png = makePng(320, 320), overrides = {}) {
-  return fetch(`http://127.0.0.1:${port}/api/captures`, {
+async function requestCapture(document, manifest, png = makePng(320, 320), overrides = {}, sampleId = "collect_water") {
+  return fetch(`http://127.0.0.1:${port}/api/captures?sample=${encodeURIComponent(sampleId)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -260,6 +293,178 @@ test("salva mão, detecta conflito concorrente e reabre o encaixe após reinicia
   );
   assert.equal(missingHandWrite.status, 409, "a mão precisa constar no manifesto atual");
   assert.equal(await readFile(join(dataRoot, "attachment.json"), "utf8"), storedBeforeMissingHand);
+});
+
+test("documentos e ETags das amostras de pesca e água são independentes", async () => {
+  await rm(join(dataRoot, "attachment.json"), { force: true });
+  await rm(join(dataRoot, "attachment-fish.json"), { force: true });
+  const waterManifest = await writeManifest();
+  const fishRoot = join(previewRoot, "generations", "fish");
+  await mkdir(fishRoot, { recursive: true });
+  const fish = makeManifest();
+  fish.manifest.generationId = "fish-contract-test-generation";
+  const characterHash = sha256(fish.characterBytes);
+  const propHash = sha256(fish.propBytes);
+  const provisional = JSON.stringify(fish.manifest, null, 2) + "\n";
+  const unsignedPayload = provisional.replace(/,\s*"integrity"\s*:\s*\{[^{}]*\}\s*(?=\})/s, "");
+  const payloadHash = sha256(Buffer.from(unsignedPayload));
+  Object.assign(fish.manifest.integrity, {
+    manifestPayload: payloadHash,
+    characterGlb: characterHash,
+    propGlb: propHash,
+    generation: sha256(Buffer.from(fish.manifest.generationId + "\n" + characterHash + "\n" + propHash + "\n" + payloadHash)),
+  });
+  await writeFile(join(fishRoot, "manifest.json"), JSON.stringify(fish.manifest, null, 2) + "\n");
+  await writeFile(join(fishRoot, "ivo.glb"), fish.characterBytes);
+  await writeFile(join(fishRoot, "bucket.glb"), fish.propBytes);
+  await writeFile(join(previewRoot, "catalog.json"), JSON.stringify({
+    samples: [{
+      id: "fish",
+      manifestPath: "generations/fish/manifest.json",
+      documentPath: "data/attachment-fish.json",
+      available: true,
+      diagnostics: [],
+    }],
+  }));
+
+  const fishResponse = await fetch(`http://127.0.0.1:${port}/api/manifest?sample=fish`);
+  assert.equal(fishResponse.status, 200);
+  const fishManifest = await fishResponse.json();
+  assert.equal(fishManifest.generationId, "fish-contract-test-generation");
+
+  const waterDocument = makeDocument(waterManifest);
+  const fishDocument = { ...makeDocument(fishManifest), id: "ivo-fishing-rod" };
+  const waterSaved = await putDocument(waterDocument, { "If-None-Match": "*" });
+  const fishSaved = await fetch(`http://127.0.0.1:${port}/api/document?sample=fish`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", "If-None-Match": "*" },
+    body: JSON.stringify(fishDocument),
+  });
+  assert.equal(waterSaved.status, 200);
+  assert.equal(fishSaved.status, 200);
+  const fishPersistedDocument = await fishSaved.json();
+  const fishCapture = await requestCapture(fishPersistedDocument, fishManifest, makePng(320, 320), {}, "fish");
+  assert.equal(fishCapture.status, 201);
+  assert.equal((await fishCapture.json()).document.revision, fishPersistedDocument.revision);
+  await writeFile(join(dataRoot, "unity-application-status.json"), JSON.stringify({
+    schemaVersion: 1,
+    observedAtUtc: new Date().toISOString(),
+    status: "applied",
+    destination: {
+      globalObjectId: "GlobalObjectId_V1-scene-test",
+      scenePath: "Assets/_Project/Scenes/Ilha_Principal.unity",
+      npcId: "world_ivo",
+      activityId: "collect_water",
+    },
+    applications: [{
+      schemaVersion: 1,
+      sampleId: "fish",
+      observedAtUtc: new Date().toISOString(),
+      status: "applied",
+      destination: {
+        globalObjectId: "GlobalObjectId_V1-scene-test",
+        scenePath: "Assets/_Project/Scenes/Ilha_Principal.unity",
+        npcId: "world_ivo",
+        activityId: "fish",
+      },
+      document: {
+        id: fishPersistedDocument.id,
+        revision: fishPersistedDocument.revision,
+        generationId: fishPersistedDocument.generationId,
+      },
+      appliedRevision: fishPersistedDocument.revision,
+      currentStateHash: "fish-state",
+      appliedStateHash: "fish-state",
+    }],
+  }));
+  const fishApplication = await fetch(`http://127.0.0.1:${port}/api/unity-application?sample=fish`);
+  assert.equal((await fishApplication.json()).status, "applied");
+  const waterEtag = waterSaved.headers.get("ETag");
+  const fishEtag = fishSaved.headers.get("ETag");
+  assert.notEqual(waterEtag, fishEtag);
+
+  const fishRead = await fetch(`http://127.0.0.1:${port}/api/document?sample=fish`, {
+    headers: { "If-None-Match": fishEtag },
+  });
+  const waterRead = await fetch(`http://127.0.0.1:${port}/api/document?sample=collect_water`);
+  assert.equal(fishRead.status, 304);
+  assert.equal(waterRead.status, 200);
+  assert.equal((await waterRead.json()).id, "ivo-water-bucket-proof");
+  await writeFile(join(previewRoot, "catalog.json"), JSON.stringify({
+    samples: [{
+      id: "fish",
+      manifestPath: "generations/fish/manifest.json",
+      documentPath: "data/attachment-fish.json",
+      available: false,
+      diagnostics: ["Prévia de pesca pendente de autorização."],
+    }],
+  }));
+  const unavailable = await fetch(`http://127.0.0.1:${port}/api/manifest?sample=fish`);
+  assert.equal(unavailable.status, 422);
+  assert.match((await unavailable.json()).error, /Prévia de pesca pendente/);
+});
+
+test("pesca preserva identidades compatíveis entre gerações e isola referências inválidas da água", async () => {
+  await rm(join(dataRoot, "attachment.json"), { force: true });
+  await rm(join(dataRoot, "attachment-fish.json"), { force: true });
+  const waterManifest = await writeManifest();
+  const waterSaved = await putDocument(makeDocument(waterManifest), { "If-None-Match": "*" });
+  assert.equal(waterSaved.status, 200);
+  const original = await writeFishGeneration("fish-generation-original");
+  const writeCatalog = async (generationId) => writeFile(join(previewRoot, "catalog.json"), JSON.stringify({
+    schemaVersion: 1,
+    samples: [
+      { id: "collect_water", name: "Coleta de água", manifestPath: "manifest.json", documentPath: "data/attachment.json", available: true, diagnostics: [] },
+      { id: "fish", name: "Pesca", manifestPath: "generations/fish/" + generationId + "/manifest.json", documentPath: "data/attachment-fish.json", available: true, diagnostics: [] },
+    ],
+  }));
+  await writeCatalog(original.manifest.generationId);
+  const originalDocument = { ...makeDocument(original.manifest), id: "ivo-fishing-rod" };
+  const saved = await fetch(`http://127.0.0.1:${port}/api/document?sample=fish`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", "If-None-Match": "*" },
+    body: JSON.stringify(originalDocument),
+  });
+  assert.equal(saved.status, 200, await saved.clone().text());
+  const savedDocument = await saved.json();
+  assert.equal(savedDocument.generationId, original.manifest.generationId);
+
+  const failedGeneration = join(previewRoot, "generations", "fish", "failed-publication");
+  await mkdir(failedGeneration, { recursive: true });
+  await writeFile(join(failedGeneration, "manifest.json"), "{incomplete");
+  const afterFailedPublication = await fetch(`http://127.0.0.1:${port}/api/manifest?sample=fish`);
+  assert.equal(afterFailedPublication.status, 200);
+  assert.equal((await afterFailedPublication.json()).generationId, original.manifest.generationId);
+  await rm(failedGeneration, { recursive: true, force: true });
+
+  const renamed = await writeFishGeneration("fish-generation-renamed", [original.manifest.generationId]);
+  await writeCatalog(renamed.manifest.generationId);
+  const reopened = await fetch(`http://127.0.0.1:${port}/api/document?sample=fish`);
+  assert.equal(reopened.status, 200);
+  const renamedDocument = await reopened.json();
+  const renamedManifest = await (await fetch(`http://127.0.0.1:${port}/api/manifest?sample=fish`)).json();
+  assert.equal(renamedManifest.character.name, "Ivo fish-generation-renamed");
+  assert.equal(renamedManifest.clips[0].name, "Fishing clip fish-generation-renamed");
+  assert.equal(renamedDocument.character.guid, savedDocument.character.guid);
+  assert.equal(renamedDocument.clip.id, savedDocument.clip.id);
+  assert.equal(renamedDocument.generationId, renamed.manifest.generationId);
+
+  renamedDocument.localPosition = [0.1, 0, 0];
+  const migrated = await fetch(`http://127.0.0.1:${port}/api/document?sample=fish`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", "If-Match": reopened.headers.get("ETag") },
+    body: JSON.stringify(renamedDocument),
+  });
+  assert.equal(migrated.status, 200);
+  assert.equal((await migrated.json()).generationId, renamed.manifest.generationId);
+  await readFile(join(original.directory, "manifest.json"));
+
+  await writeFile(join(renamed.directory, "bucket.glb"), "broken fish preview");
+  const invalidFish = await fetch(`http://127.0.0.1:${port}/api/manifest?sample=fish`);
+  assert.equal(invalidFish.status, 422);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/manifest?sample=collect_water`)).status, 200);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/document?sample=collect_water`)).status, 200);
+  assert.equal(waterManifest.generationId, "099-contract-test-generation");
 });
 
 test("GET /api/document usa ETag condicional e /api/unity-application só confirma estado atual", async () => {

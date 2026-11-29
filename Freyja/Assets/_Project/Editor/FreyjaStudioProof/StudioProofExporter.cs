@@ -18,9 +18,13 @@ namespace Freyja.StudioProof.Editor
     {
         private const string IvoPath = "Assets/_Project/Prefabs/Moradores060/IvoBatista.prefab";
         private const string BucketPath = "Assets/_Project/Art/Props/StudioProof/WaterBucket.prefab";
+        private const string FishingRodPath = "Assets/_Project/Art/Props/Fishing/StudioFishingRod.prefab";
+        private const string FishingLoopPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Loop.fbx";
 
         [SerializeField] private GameObject characterPrefab;
         [SerializeField] private GameObject bucketPrefab;
+        [SerializeField] private GameObject fishingRodPrefab;
+        [SerializeField] private AnimationClip fishingLoopClip;
         [SerializeField] private AnimationClip firstClip;
         [SerializeField] private AnimationClip secondClip;
 
@@ -31,6 +35,8 @@ namespace Freyja.StudioProof.Editor
         {
             characterPrefab ??= AssetDatabase.LoadAssetAtPath<GameObject>(IvoPath);
             bucketPrefab ??= AssetDatabase.LoadAssetAtPath<GameObject>(BucketPath);
+            fishingRodPrefab ??= AssetDatabase.LoadAssetAtPath<GameObject>(FishingRodPath);
+            fishingLoopClip ??= AssetDatabase.LoadAssetAtPath<AnimationClip>(FishingLoopPath);
         }
 
         private void OnGUI()
@@ -38,6 +44,15 @@ namespace Freyja.StudioProof.Editor
             EditorGUILayout.HelpBox("Exports a temporary Ivo instance with the two explicitly selected animation clips, plus the bucket as a separate GLB. No scene or source asset is modified.", MessageType.Info);
             characterPrefab = (GameObject)EditorGUILayout.ObjectField("Ivo prefab", characterPrefab, typeof(GameObject), false);
             bucketPrefab = (GameObject)EditorGUILayout.ObjectField("Bucket prefab", bucketPrefab, typeof(GameObject), false);
+            fishingRodPrefab = (GameObject)EditorGUILayout.ObjectField("Fishing rod prefab", fishingRodPrefab, typeof(GameObject), false);
+            fishingLoopClip = (AnimationClip)EditorGUILayout.ObjectField("Fishing loop clip", fishingLoopClip, typeof(AnimationClip), false);
+            if (!fishingRodPrefab || !fishingLoopClip)
+            {
+                var missing = new System.Collections.Generic.List<string>();
+                if (!fishingRodPrefab) missing.Add(FishingRodPath);
+                if (!fishingLoopClip) missing.Add(FishingLoopPath);
+                EditorGUILayout.HelpBox("Fish sample cannot be exported. Missing reference(s):\n" + string.Join("\n", missing), MessageType.Error);
+            }
             firstClip = (AnimationClip)EditorGUILayout.ObjectField("Clip 1", firstClip, typeof(AnimationClip), false);
             secondClip = (AnimationClip)EditorGUILayout.ObjectField("Clip 2", secondClip, typeof(AnimationClip), false);
 
@@ -48,7 +63,7 @@ namespace Freyja.StudioProof.Editor
                     try
                     {
                         Export();
-                        EditorUtility.DisplayDialog("Studio Proof", "Export complete. See Tools/FreyjaStudioProof/previews/manifest.json.", "OK");
+                        EditorUtility.DisplayDialog("Studio Proof", "Water sample exported. Existing manifest path is preserved.", "OK");
                     }
                     catch (Exception exception)
                     {
@@ -57,7 +72,211 @@ namespace Freyja.StudioProof.Editor
                     }
                 }
             }
+
+            using (new EditorGUI.DisabledScope(!characterPrefab || !fishingRodPrefab || !fishingLoopClip))
+            {
+                if (GUILayout.Button("Export catalog (water + animated fish)"))
+                {
+                    try
+                    {
+                        ExportCatalog();
+                        EditorUtility.DisplayDialog("Studio Proof", "Catalog exported with the animated fishing sample.", "OK");
+                    }
+                    catch (Exception exception)
+                    {
+                        Debug.LogException(exception);
+                        EditorUtility.DisplayDialog("Studio Proof catalog export failed", exception.Message, "OK");
+                    }
+                }
+            }
         }
+
+        private void ExportCatalog()
+        {
+            if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(fishingRodPrefab, out string rodGuid, out long rodLocalId))
+                throw new InvalidOperationException("The fishing rod prefab has no stable AssetDatabase identity.");
+            if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(characterPrefab, out string characterGuid, out long characterLocalId))
+                throw new InvalidOperationException("The Ivo prefab has no stable AssetDatabase identity.");
+
+            var previewRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Tools/FreyjaStudioProof/previews"));
+            if (!File.Exists(Path.Combine(previewRoot, "manifest.json")) || !File.Exists(Path.Combine(previewRoot, "ivo.glb")) || !File.Exists(Path.Combine(previewRoot, "bucket.glb")))
+                throw new InvalidOperationException("The existing collect_water manifest and GLBs must exist before publishing the catalog.");
+            var generationId = Guid.NewGuid().ToString("N");
+            var generationRelativePath = "generations/fish/" + generationId;
+            var output = Path.Combine(previewRoot, generationRelativePath);
+            Directory.CreateDirectory(output);
+            var previewScene = EditorSceneManager.NewPreviewScene();
+            GameObject character = null;
+            GameObject rod = null;
+            AnimatorController controller = null;
+            string controllerAssetPath = null;
+            var published = false;
+            var temporaryMaterials = new System.Collections.Generic.List<Material>();
+            try
+            {
+                character = PrefabUtility.InstantiatePrefab(characterPrefab, previewScene) as GameObject;
+                rod = PrefabUtility.InstantiatePrefab(fishingRodPrefab, previewScene) as GameObject;
+                if (!character || !rod) throw new InvalidOperationException("Could not instantiate the catalog preview assets.");
+                character.name = "Ivo";
+                rod.name = "FishingRod";
+                var animator = character.GetComponentInChildren<Animator>(true);
+                if (!animator || !animator.isHuman) throw new InvalidOperationException("The selected Ivo prefab has no Humanoid Animator.");
+                animator.runtimeAnimatorController = null;
+                if (!GLTFSettings.GetOrCreateSettings().ExportAnimations)
+                    throw new InvalidOperationException("UnityGLTF ExportAnimations is disabled in its settings.");
+                controllerAssetPath = "Assets/__StudioProof_Fish_" + Guid.NewGuid().ToString("N") + ".controller";
+                controller = CreateClipController(new[] { fishingLoopClip }, controllerAssetPath);
+                animator.runtimeAnimatorController = controller;
+                animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                if (!rightHand) throw new InvalidOperationException("The Ivo Animator does not expose a Humanoid RightHand bone.");
+
+                var settings = GLTFSettings.GetOrCreateSettings();
+                ExportRoot(character.transform, settings, output, "ivo");
+                ExportRoot(rod.transform, settings, output, "rod");
+                var bones = new System.Collections.Generic.List<BonePreview>
+                {
+                    new BonePreview { id = "right-hand", name = "Mão direita", semanticId = "RightHand", nodePath = GetRelativePath(character.transform, rightHand) }
+                };
+                var leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                if (leftHand) bones.Add(new BonePreview { id = "left-hand", name = "Mão esquerda", semanticId = "LeftHand", nodePath = GetRelativePath(character.transform, leftHand) });
+                var manifest = new PreviewManifest
+                {
+                    schemaVersion = 1,
+                    generationId = generationId,
+                    compatibleGenerations = FindCompatibleFishGenerations(previewRoot, characterPrefab, fishingRodPrefab, fishingLoopClip),
+                    exporter = new ExporterInfo { name = "UnityGLTF", version = "2.25.1" },
+                    character = new AssetPreview
+                    {
+                        id = "ivo", name = "Ivo",
+                        sourceAsset = new AssetIdentity { guid = characterGuid, localFileId = characterLocalId.ToString(CultureInfo.InvariantCulture) },
+                        previewPath = generationRelativePath + "/ivo.glb",
+                        rigSignature = CreateRigSignature(animator.transform)
+                    },
+                    clips = new[]
+                    {
+                        new ClipPreview
+                        {
+                            id = GetIdentity(fishingLoopClip).guid + ":" + GetIdentity(fishingLoopClip).localFileId,
+                            name = fishingLoopClip.name,
+                            sourceAsset = GetIdentity(fishingLoopClip),
+                            exportedName = fishingLoopClip.name,
+                            durationSeconds = fishingLoopClip.length,
+                            loop = AnimationUtility.GetAnimationClipSettings(fishingLoopClip).loopTime,
+                            rootMotion = false
+                        }
+                    },
+                    bones = bones.ToArray(),
+                    props = new[]
+                    {
+                        new PropPreview
+                        {
+                            id = "fishing-rod", name = "Fishing Rod",
+                            sourceAsset = new AssetIdentity { guid = rodGuid, localFileId = rodLocalId.ToString(CultureInfo.InvariantCulture) },
+                            previewPath = generationRelativePath + "/rod.glb",
+                            localScale = new[] { 1f, 1f, 1f },
+                            baselineTransform = new PropTransform
+                            {
+                                localPosition = new[] { 0f, 0f, 0f }, localRotation = new[] { 0f, 0f, 0f, 1f }, localScale = new[] { 1f, 1f, 1f }
+                            }
+                        }
+                    },
+                    limitations = Array.Empty<string>()
+                };
+                manifest.integrity = BuildIntegrity(manifest, Path.Combine(output, "ivo.glb"), Path.Combine(output, "rod.glb"));
+                File.WriteAllText(Path.Combine(output, "manifest.json"), JsonUtility.ToJson(manifest, true), new UTF8Encoding(false));
+                var catalog = new CatalogManifest
+                {
+                    schemaVersion = 1,
+                    samples = new[]
+                    {
+                        new CatalogSample { id = "collect_water", name = "Coleta de água", manifestPath = "manifest.json", documentPath = "data/attachment.json", available = true, diagnostics = Array.Empty<string>() },
+                        new CatalogSample { id = "fish", name = "Pesca", manifestPath = generationRelativePath + "/manifest.json", documentPath = "data/attachment-fish.json", available = true, diagnostics = Array.Empty<string>() }
+                    }
+                };
+                WriteCatalogAtomically(Path.Combine(previewRoot, "catalog.json"),
+                    JsonUtility.ToJson(catalog, true) + "\n");
+                published = true;
+                AssetDatabase.Refresh();
+                Debug.Log($"Freyja Studio catalog exported. Animated fish generation {generationId} using '{fishingLoopClip.name}'.");
+            }
+            finally
+            {
+                if (character) DestroyImmediate(character);
+                if (rod) DestroyImmediate(rod);
+                foreach (var material in temporaryMaterials) if (material) DestroyImmediate(material);
+                if (!string.IsNullOrEmpty(controllerAssetPath)) AssetDatabase.DeleteAsset(controllerAssetPath);
+                if (previewScene.IsValid()) EditorSceneManager.ClosePreviewScene(previewScene);
+                if (!published && Directory.Exists(output)) Directory.Delete(output, true);
+            }
+        }
+
+        private static string[] FindCompatibleFishGenerations(string previewRoot, GameObject characterPrefab,
+            GameObject rodPrefab, AnimationClip fishingClip)
+        {
+            try
+            {
+                var catalogPath = Path.Combine(previewRoot, "catalog.json");
+                if (!File.Exists(catalogPath)) return Array.Empty<string>();
+                var catalog = JsonUtility.FromJson<CatalogManifest>(File.ReadAllText(catalogPath));
+                var previous = catalog?.samples?.FirstOrDefault(sample => sample.id == "fish" && sample.available);
+                if (previous == null || string.IsNullOrWhiteSpace(previous.manifestPath)) return Array.Empty<string>();
+                var previousPath = Path.GetFullPath(Path.Combine(previewRoot, previous.manifestPath));
+                var normalizedRoot = Path.GetFullPath(previewRoot) + Path.DirectorySeparatorChar;
+                if (!previousPath.StartsWith(normalizedRoot, StringComparison.Ordinal) || !File.Exists(previousPath)) return Array.Empty<string>();
+                var oldManifest = JsonUtility.FromJson<PreviewManifest>(File.ReadAllText(previousPath));
+                if (oldManifest == null || string.IsNullOrEmpty(oldManifest.generationId) ||
+                    !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(characterPrefab, out var characterGuid, out long characterLocalId) ||
+                    !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(rodPrefab, out var rodGuid, out long rodLocalId))
+                    return Array.Empty<string>();
+                var clipIdentity = GetIdentity(fishingClip);
+                var animator = characterPrefab.GetComponentInChildren<Animator>(true);
+                if (!animator || !animator.isHuman) return Array.Empty<string>();
+                var oldClip = oldManifest.clips?.SingleOrDefault(item => item.sourceAsset.guid == clipIdentity.guid &&
+                    item.sourceAsset.localFileId == clipIdentity.localFileId);
+                var rodLocalIdText = rodLocalId.ToString(CultureInfo.InvariantCulture);
+                var oldProp = oldManifest.props?.SingleOrDefault(item => item.sourceAsset.guid == rodGuid && item.sourceAsset.localFileId == rodLocalIdText);
+                var oldRightHand = oldManifest.bones?.SingleOrDefault(item => item.semanticId == "RightHand");
+                var oldLeftHand = oldManifest.bones?.SingleOrDefault(item => item.semanticId == "LeftHand");
+                var rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                var leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                var rigSignature = CreateRigSignature(animator.transform);
+                if (oldManifest.character?.sourceAsset.guid != characterGuid ||
+                    oldManifest.character.sourceAsset.localFileId != characterLocalId.ToString(CultureInfo.InvariantCulture) ||
+                    oldManifest.character.rigSignature != rigSignature || oldClip == null || oldProp == null ||
+                    !rightHand || oldRightHand == null || oldRightHand.nodePath != GetRelativePath(characterPrefab.transform, rightHand) ||
+                    (leftHand && (oldLeftHand == null || oldLeftHand.nodePath != GetRelativePath(characterPrefab.transform, leftHand))))
+                    return Array.Empty<string>();
+                var compatible = new System.Collections.Generic.List<string> { oldManifest.generationId };
+                if (oldManifest.compatibleGenerations != null)
+                    compatible.AddRange(oldManifest.compatibleGenerations.Where(id => !string.IsNullOrWhiteSpace(id)));
+                return compatible.Distinct(StringComparer.Ordinal).ToArray();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("Could not build fish generation compatibility map; previous saved attachments will need review. " + exception.Message);
+                return Array.Empty<string>();
+            }
+        }
+
+        private static void WriteCatalogAtomically(string path, string contents)
+        {
+            var temporaryPath = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporaryPath, contents, new UTF8Encoding(false));
+                if (File.Exists(path)) File.Replace(temporaryPath, path, null);
+                else File.Move(temporaryPath, path);
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+            }
+        }
+
+        [Serializable] private sealed class CatalogManifest { public int schemaVersion; public CatalogSample[] samples; }
+        [Serializable] private sealed class CatalogSample { public string id; public string name; public string manifestPath; public string documentPath; public bool available; public string[] diagnostics; }
 
         private void Export()
         {
@@ -278,6 +497,7 @@ namespace Freyja.StudioProof.Editor
         {
             public int schemaVersion;
             public string generationId;
+            public string[] compatibleGenerations;
             public ExporterInfo exporter;
             public AssetPreview character;
             public ClipPreview[] clips;

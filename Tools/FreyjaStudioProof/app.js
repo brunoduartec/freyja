@@ -10,6 +10,7 @@ const fields = {
   scale: ["scaleX", "scaleY", "scaleZ"],
 };
 const state = {
+  sampleId: $("activitySample")?.value ?? "collect_water",
   manifest: null,
   document: null,
   authoring: null,
@@ -29,6 +30,7 @@ const state = {
   captureInFlight: false,
   applicationSnapshot: null,
 };
+const sampleQuery = () => "?sample=" + encodeURIComponent(state.sampleId);
 
 const modeButtons = {
   translate: $("modeTranslate"),
@@ -356,7 +358,7 @@ function showDocument(document, etag) {
 }
 
 async function loadDocument() {
-  const response = await fetch("/api/document", { cache: "no-store" });
+  const response = await fetch("/api/document" + sampleQuery(), { cache: "no-store" });
   state.connected = true;
   if (response.status === 404) {
     state.etag = null;
@@ -375,7 +377,7 @@ async function loadDocument() {
 }
 
 async function loadManifest() {
-  const response = await fetch("/api/manifest");
+  const response = await fetch("/api/manifest" + sampleQuery());
   const manifest = await response.json();
   if (!response.ok) throw new Error(manifest.error);
   if (manifest.schemaVersion !== 1 || !manifest.generationId || !manifest.character || !Array.isArray(manifest.clips) ||
@@ -506,7 +508,7 @@ function rebaseDraftOnExternal() {
 async function pollDocument() {
   const headers = {};
   if (state.etag) headers["If-None-Match"] = state.etag;
-  const response = await fetch("/api/document", { headers, cache: "no-store" });
+  const response = await fetch("/api/document" + sampleQuery(), { headers, cache: "no-store" });
   if (response.status === 304) {
     setConnection(true);
     const wasDocumentStale = state.documentStale;
@@ -578,7 +580,7 @@ async function pollDocument() {
 }
 
 async function pollApplicationStatus() {
-  const response = await fetch("/api/unity-application", { cache: "no-store" });
+  const response = await fetch("/api/unity-application" + sampleQuery(), { cache: "no-store" });
   const snapshot = await response.json();
   if (!response.ok) throw new Error(snapshot.error || "Falha ao consultar o status do Unity.");
   state.applicationSnapshot = snapshot;
@@ -695,7 +697,7 @@ async function captureRevision() {
       width,
       height,
     });
-    const response = await fetch("/api/captures", {
+    const response = await fetch("/api/captures" + sampleQuery(), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -1034,7 +1036,7 @@ async function saveDocument() {
   else headers["If-None-Match"] = "*";
   let response;
   try {
-    response = await fetch("/api/document", { method: "PUT", headers, body: JSON.stringify(document) });
+    response = await fetch("/api/document" + sampleQuery(), { method: "PUT", headers, body: JSON.stringify(document) });
   } catch (error) {
     setConnection(false);
     throw error;
@@ -1219,6 +1221,68 @@ $("frameHand").addEventListener("click", () => selectPreviewView("detail"));
 $("viewDetail").addEventListener("click", () => selectPreviewView("detail"));
 $("viewContext").addEventListener("click", () => selectPreviewView("context"));
 $("prop").addEventListener("change", () => loadScene().catch((error) => showError(error.message)));
+$("activitySample").addEventListener("change", async (event) => {
+  const nextSample = event.target.value;
+  if (nextSample === state.sampleId) return;
+  if (state.authoring?.isDirty) {
+    const save = window.confirm("O rascunho tem alterações. OK salva antes de trocar de amostra. Cancelar oferece descartar ou permanecer aqui.");
+    if (save) {
+      try {
+        await saveDocument();
+      } catch {
+        event.target.value = state.sampleId;
+        return;
+      }
+    } else if (!window.confirm("Descartar o rascunho e trocar de amostra?")) {
+      event.target.value = state.sampleId;
+      return;
+    }
+  }
+  state.sampleId = nextSample;
+  state.manifest = null;
+  state.document = null;
+  state.authoring = null;
+  state.etag = null;
+  state.pendingExternal = null;
+  state.documentStale = false;
+  state.applicationSnapshot = null;
+  $("loading").hidden = false;
+  try {
+    state.document = await loadDocument();
+    const manifest = await loadManifest();
+    if (!state.document) {
+      const firstClip = manifest.clips[0];
+      const firstProp = manifest.props[0];
+      const firstBone = manifest.bones.find((bone) => bone.semanticId === "RightHand") ?? manifest.bones[0];
+      const sampleDocumentId = state.sampleId === "fish" ? "ivo-fishing-rod" : "ivo-water-bucket-proof";
+      state.document = {
+        schemaVersion: 1,
+        id: sampleDocumentId,
+        revision: "",
+        generationId: manifest.generationId,
+        character: manifest.character.sourceAsset,
+        clip: { ...firstClip.sourceAsset, id: firstClip.id },
+        prop: { ...firstProp.sourceAsset, id: firstProp.id },
+        bone: { semanticId: firstBone.semanticId, nodePath: firstBone.nodePath },
+        baselineTransform: structuredClone(firstProp.baselineTransform ?? {
+          localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: firstProp.localScale,
+        }),
+        localPosition: [...(firstProp.baselineTransform?.localPosition ?? [0, 0, 0])],
+        localRotation: [...(firstProp.baselineTransform?.localRotation ?? [0, 0, 0, 1])],
+        localScale: [...(firstProp.baselineTransform?.localScale ?? firstProp.localScale)],
+      };
+      showDocument(state.document, state.etag);
+    }
+    state.authoring = createAuthoringState(state.document, { etag: state.etag });
+    refreshDraft();
+    await loadScene();
+    updateCaptureAvailability();
+    pollApplicationStatus().catch(() => {});
+    showError(null);
+  } catch (error) {
+    showError(error.message);
+  }
+});
 $("captureClip").addEventListener("change", updateCaptureClipControls);
 $("captureTime").addEventListener("input", updateCaptureAvailability);
 $("captureOrigin").addEventListener("change", updateCaptureAvailability);

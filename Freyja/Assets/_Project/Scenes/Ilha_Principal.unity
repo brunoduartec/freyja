@@ -42969,6 +42969,14 @@ MonoBehaviour:
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
   activityPropLocalEulerAngles: {x: 90, y: 0, z: 0}
   activityPropLocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  fishActivityPropOverrideEnabled: 1
+  fishRodPrefab: {fileID: 2304344848807131956, guid: a9f6c24c6df9c4116935f548b73be357, type: 3}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: a2f297dd-47c1-4c1f-adb5-4003688c8f98
+  fishRodAppliedStateHash: 18251ddcea97153baa4e2d300ce21df1f3da5b3bb1345abd827791078e4b68d2
   collectWaterBucketPrefab: {fileID: 9157383773947639731, guid: 826ebb9a2405a464499eea74d99b54b9, type: 3}
   collectWaterBucketHand: 18
   collectWaterBucketLocalPosition: {x: 0, y: -0.0007, z: 0}
@@ -48809,6 +48817,14 @@ MonoBehaviour:
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
   activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
   activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: ""
+  fishRodAppliedStateHash: ""
   collectWaterBucketPrefab: {fileID: 0}
   collectWaterBucketHand: 18
   collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
@@ -88045,6 +88061,14 @@ MonoBehaviour:
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
   activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
   activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: ""
+  fishRodAppliedStateHash: ""
   collectWaterBucketPrefab: {fileID: 0}
   collectWaterBucketHand: 18
   collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}

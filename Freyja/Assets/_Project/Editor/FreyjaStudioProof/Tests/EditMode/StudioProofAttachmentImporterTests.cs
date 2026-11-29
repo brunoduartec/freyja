@@ -40,6 +40,27 @@ namespace Freyja.StudioProof.Tests
         }
 
         [Test]
+        public void SingleClipManifestAcceptsExplicitlyCompatibleGeneration()
+        {
+            var manifest = ReadFixture("attachment-manifest.json", Applier.GetNestedType("PreviewManifest", NestedFlags));
+            SetField(manifest, "generationId", "new-generation");
+            SetField(manifest, "compatibleGenerations", new[] { "old-generation" });
+            var clips = (Array)GetField(manifest, "clips");
+            var singleClip = Array.CreateInstance(clips.GetType().GetElementType(), 1);
+            singleClip.SetValue(clips.GetValue(1), 0);
+            SetField(manifest, "clips", singleClip);
+            var document = ReadFixture("attachment-document.json", Applier.GetNestedType("AttachmentDocument", NestedFlags));
+            SetField(document, "generationId", "old-generation");
+            var selectedClip = clips.GetValue(1);
+            var selectedIdentity = GetField(selectedClip, "sourceAsset");
+            SetField(selectedIdentity, "id", GetField(selectedClip, "id"));
+            SetField(document, "clip", selectedIdentity);
+
+            var references = Invoke(Applier, "ValidateDocumentAndResolve", manifest, document);
+            Assert.That(((Array)GetField(references, "clips")).Length, Is.EqualTo(1));
+        }
+
+        [Test]
         public void InvalidTransformIsRejected()
         {
             var error = Assert.Throws<TargetInvocationException>(() => Invoke(Applier, "ValidateTransform",
@@ -110,6 +131,105 @@ namespace Freyja.StudioProof.Tests
                 if (scene.IsValid() && scene.isLoaded) EditorSceneManager.ClosePreviewScene(scene);
                 if (actor) UnityEngine.Object.DestroyImmediate(actor);
             }
+        }
+
+        [Test]
+        public void FishAttachmentStateIsIndependentFromWaterBucket()
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            GameObject actor = null;
+            Component ports = null;
+            try
+            {
+                actor = new GameObject("StudioProofFishStateTest");
+                SceneManager.MoveGameObjectToScene(actor, scene);
+                ports = actor.AddComponent(FindType(PortsName));
+                var serialized = new SerializedObject(ports);
+                serialized.Update();
+                serialized.FindProperty("fishActivityPropOverrideEnabled").boolValue = true;
+                serialized.FindProperty("fishRodHand").intValue = (int)HumanBodyBones.LeftHand;
+                serialized.FindProperty("fishRodLocalPosition").vector3Value = new Vector3(0.1f, 0.2f, 0.3f);
+                serialized.FindProperty("fishRodAppliedRevision").stringValue = "fish-revision-a";
+                serialized.FindProperty("fishRodAppliedStateHash").stringValue = "fish-hash-a";
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+
+                var water = Invoke(FindType(AttachmentStateName), "Read", ports, "collect_water");
+                var fish = Invoke(FindType(AttachmentStateName), "Read", ports, "fish");
+                Assert.That(GetField(water, "sampleId"), Is.EqualTo("collect_water"));
+                Assert.That(GetField(water, "hand"), Is.EqualTo(HumanBodyBones.RightHand));
+                Assert.That(GetField(water, "appliedRevision"), Is.Empty);
+                Assert.That(GetField(fish, "sampleId"), Is.EqualTo("fish"));
+                Assert.That(GetField(fish, "hand"), Is.EqualTo(HumanBodyBones.LeftHand));
+                Assert.That(GetField(fish, "appliedRevision"), Is.EqualTo("fish-revision-a"));
+            }
+            finally
+            {
+                if (scene.IsValid() && scene.isLoaded) EditorSceneManager.ClosePreviewScene(scene);
+                if (actor) UnityEngine.Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test]
+        public void FishSampleMappingUsesIndependentActivityFields()
+        {
+            var stateType = FindType(AttachmentStateName);
+            var water = Invoke(stateType, "GetAttachmentFields", "collect_water");
+            var fish = Invoke(stateType, "GetAttachmentFields", "fish");
+            Assert.That(GetField(water, "activityId"), Is.EqualTo("collect_water"));
+            Assert.That(GetField(fish, "activityId"), Is.EqualTo("fish"));
+            Assert.That(GetField(water, "documentId"), Is.EqualTo("ivo-water-bucket-proof"));
+            Assert.That(GetField(fish, "documentId"), Is.EqualTo("ivo-fishing-rod"));
+            Assert.That(GetField(water, "prefab"), Is.EqualTo("collectWaterBucketPrefab"));
+            Assert.That(GetField(fish, "prefab"), Is.EqualTo("fishRodPrefab"));
+            Assert.That(GetField(fish, "overrideEnabled"), Is.EqualTo("fishActivityPropOverrideEnabled"));
+        }
+
+        [Test]
+        public void FishOverrideFallsBackOnlyWhenItIsDisabled()
+        {
+            var water = new GameObject("WaterPrefab");
+            var fish = new GameObject("FishPrefab");
+            var generic = new GameObject("GenericPrefab");
+            try
+            {
+                Assert.That(SelectActivityProp("fish", true, water, fish, generic, out GameObject selected, out string reason), Is.True);
+                Assert.That(selected, Is.SameAs(fish));
+                Assert.That(reason, Is.Null);
+
+                Assert.That(SelectActivityProp("fish", false, water, fish, generic, out selected, out reason), Is.True);
+                Assert.That(selected, Is.SameAs(generic));
+
+                Assert.That(SelectActivityProp("fish", true, water, null, generic, out selected, out reason), Is.False);
+                Assert.That(selected, Is.Null);
+                Assert.That(reason, Is.EqualTo("fish_rod_prefab_missing"));
+
+                Assert.That(SelectActivityProp("collect_water", true, water, fish, generic, out selected, out reason), Is.True);
+                Assert.That(selected, Is.SameAs(water));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(water);
+                UnityEngine.Object.DestroyImmediate(fish);
+                UnityEngine.Object.DestroyImmediate(generic);
+            }
+        }
+
+        [Test]
+        public void DisabledFishOverrideCannotBeReportedAsAlreadyApplied()
+        {
+            var prepared = Activator.CreateInstance(Importer.GetNestedType("PreparedImport", NestedFlags), true);
+            var document = ReadFixture("attachment-document.json", Applier.GetNestedType("AttachmentDocument", NestedFlags));
+            SetField(document, "revision", "fish-revision-a");
+            SetField(prepared, "sampleId", "fish");
+            SetField(prepared, "document", document);
+            SetField(prepared, "previousRevision", "fish-revision-a");
+            SetField(prepared, "currentStateHash", "fish-state-a");
+            SetField(prepared, "previousStateHash", "fish-state-a");
+            SetField(prepared, "nextStateHash", "fish-state-a");
+            SetField(prepared, "currentOverrideEnabled", false);
+            Assert.That((bool)Invoke(Importer, "IsAlreadyApplied", prepared), Is.False);
+            SetField(prepared, "currentOverrideEnabled", true);
+            Assert.That((bool)Invoke(Importer, "IsAlreadyApplied", prepared), Is.True);
         }
 
         [Test]
@@ -246,9 +366,21 @@ namespace Freyja.StudioProof.Tests
 
         private static object Invoke(Type type, string method, params object[] args)
         {
-            var target = type.GetMethod(method, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            var target = type.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+                .SingleOrDefault(candidate => candidate.Name == method && candidate.GetParameters().Length == args.Length);
             Assert.That(target, Is.Not.Null, type.FullName + "." + method + " should exist.");
             return target.Invoke(null, args);
+        }
+
+        private static bool SelectActivityProp(string activityId, bool fishOverrideEnabled,
+            GameObject water, GameObject fish, GameObject generic, out GameObject selected, out string reason)
+        {
+            var method = FindType(PortsName).GetMethod("TrySelectActivityProp", BindingFlags.Static | BindingFlags.NonPublic);
+            var args = new object[] { activityId, fishOverrideEnabled, water, fish, generic, null, null };
+            var result = (bool)method.Invoke(null, args);
+            selected = args[5] as GameObject;
+            reason = args[6] as string;
+            return result;
         }
 
         private static Type FindType(string name)

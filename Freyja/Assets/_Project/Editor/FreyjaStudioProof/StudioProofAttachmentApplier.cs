@@ -191,11 +191,13 @@ namespace Freyja.StudioProof.Editor
                 throw new InvalidOperationException("Preview manifest or attachment document has an unsupported schema.");
             if (string.IsNullOrWhiteSpace(document.id) || string.IsNullOrWhiteSpace(document.revision))
                 throw new InvalidOperationException("Attachment id and revision are required.");
-            if (string.IsNullOrWhiteSpace(manifest.generationId) || document.generationId != manifest.generationId)
+            if (string.IsNullOrWhiteSpace(manifest.generationId) ||
+                (document.generationId != manifest.generationId &&
+                 (manifest.compatibleGenerations == null || !manifest.compatibleGenerations.Contains(document.generationId))))
                 throw new InvalidOperationException("Attachment generationId does not match the current manifest.");
-            if (manifest.clips == null || manifest.clips.Length != 2 || manifest.bones == null || manifest.bones.Length == 0 ||
+            if (manifest.clips == null || manifest.clips.Length < 1 || manifest.clips.Length > 2 || manifest.bones == null || manifest.bones.Length == 0 ||
                 manifest.props == null || manifest.props.Length != 1 || manifest.character == null)
-                throw new InvalidOperationException("Manifest must contain one character, two clips, at least one Humanoid hand and one prop.");
+                throw new InvalidOperationException("Manifest must contain one character, one or two clips, at least one Humanoid hand and one prop.");
             if (manifest.bones.Any(item => item == null || (item.semanticId != "RightHand" && item.semanticId != "LeftHand") ||
                     string.IsNullOrWhiteSpace(item.nodePath)) ||
                 manifest.bones.GroupBy(item => item.semanticId, StringComparer.Ordinal).Any(group => group.Count() != 1) ||
@@ -791,6 +793,7 @@ namespace Freyja.StudioProof.Editor
         {
             public int schemaVersion;
             public string generationId;
+            public string[] compatibleGenerations;
             public ManifestAsset character;
             public ClipAsset[] clips;
             public BoneIdentity[] bones;

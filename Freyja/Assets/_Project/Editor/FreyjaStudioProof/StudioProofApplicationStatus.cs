@@ -7,6 +7,7 @@ namespace Freyja.StudioProof.Editor
     {
         public int schemaVersion = 1;
         public string sessionId;
+        public string sampleId;
         public string observedAtUtc;
         public string status;
         public string reasonCode;
@@ -17,6 +18,7 @@ namespace Freyja.StudioProof.Editor
         public string appliedRevision;
         public string currentStateHash;
         public string appliedStateHash;
+        public StudioProofApplicationStatus[] applications;
     }
 
     [Serializable]

@@ -6,6 +6,12 @@ Viewer local descartável para comparar um rig e um prop com um manifesto gerado
 
 Na pasta Tools/FreyjaStudioProof, executar npm install uma vez e depois npm start. Abrir http://127.0.0.1:8009. O servidor escuta apenas em loopback. Para escolher outra porta, definir a variável PORT.
 
+### Amostras R4
+
+O seletor de atividade separa os documentos de `collect_water` e `fish`. A água conserva `data/attachment.json` e `previews/manifest.json`. A pesca usa `data/attachment-fish.json` e a entrada `fish` de `previews/catalog.json`, que aponta para seu manifesto imutável. Para fixtures locais, cada entrada contém `id`, `manifestPath` e `documentPath`. O serviço aceita `?sample=fish` nas rotas de manifesto, documento, aplicação Unity e captura. Sem seletor, as rotas mantêm a amostra de água.
+
+Cada geração da pesca publica os GUIDs e `localFileId` dos assets no manifesto. `compatibleGenerations` lista apenas gerações anteriores que mantêm a identidade do personagem, do clipe, da vara, do rig e dos caminhos das mãos. Ao abrir um documento compatível, o editor migra o rascunho para a geração nova; ao salvar, a nova geração é persistida. Gerações incompatíveis continuam sinalizadas como obsoletas. O exportador escreve os dados da geração antes de trocar o catálogo com rename atômico, preservando a última publicação válida se uma exportação falhar.
+
 Colocar o manifesto e os arquivos GLB em previews/. Esse diretório e data/ são locais e ignorados pelo Git.
 
 ## Manifesto mínimo

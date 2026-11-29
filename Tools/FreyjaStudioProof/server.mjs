@@ -7,6 +7,10 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const previewRoot = resolve(root, "previews");
 const documentPath = resolve(root, "data/attachment.json");
+const sampleDefinitions = {
+  collect_water: { activityId: "collect_water", documentPath, legacy: true },
+  fish: { activityId: "fish", documentPath: resolve(root, "data/attachment-fish.json"), legacy: false },
+};
 const unityReportPath = resolve(previewRoot, "attachment-report.json");
 const browserReportPath = resolve(root, "data/browser-comparison.json");
 const port = Number(process.env.PORT ?? 8009);
@@ -93,10 +97,28 @@ function validateDocument(document) {
   baseline.localRotation = baseline.localRotation.map((value) => value / baselineQuaternionLength);
 }
 
-async function readManifest() {
-  const manifestPath = join(previewRoot, "manifest.json");
+async function readSample(sampleId = "collect_water") {
+  const sample = sampleDefinitions[sampleId];
+  if (!sample) throw new Error("Amostra desconhecida.");
+  let manifestPath = join(previewRoot, "manifest.json");
+  if (!sample.legacy) {
+    const catalog = JSON.parse(await readFile(join(previewRoot, "catalog.json"), "utf8"));
+    const entry = catalog.samples?.find((item) => item.id === sampleId);
+    if (!entry?.manifestPath || entry.documentPath !== "data/attachment-fish.json") {
+      throw new Error("A amostra de pesca não está disponível no catálogo.");
+    }
+    if (!entry.available) {
+      throw new Error(entry.diagnostics?.join(" ") || "A amostra de pesca está indisponível.");
+    }
+    manifestPath = containedPath(previewRoot, entry.manifestPath);
+  }
+  return { sample, manifestPath };
+}
+
+async function readManifest(sampleId = "collect_water") {
+  const { manifestPath } = await readSample(sampleId);
   const manifestSignature = await fileSignature(manifestPath);
-  if (cachedManifest?.manifestSignature === manifestSignature) {
+  if (cachedManifest?.manifestPath === manifestPath && cachedManifest.manifestSignature === manifestSignature) {
     try {
       const characterSignature = await fileSignature(cachedManifest.characterPath);
       const propSignature = await fileSignature(cachedManifest.propPath);
@@ -126,6 +148,7 @@ async function readManifest() {
     throw new Error("O hash do manifesto, dos GLBs ou da geração não corresponde ao preview atual.");
   }
   cachedManifest = {
+    manifestPath,
     manifest,
     manifestSignature,
     characterPath,
@@ -259,12 +282,12 @@ function validateCaptureRequest(capture, manifest) {
   return { png, clip };
 }
 
-async function writeCapture(capture, manifest, png, clip) {
+async function writeCapture(capture, manifest, png, clip, sampleId = "collect_water") {
   let document;
   if (capture.origin === "saved") {
     let current;
     try {
-      current = JSON.parse(await readFile(documentPath, "utf8"));
+      current = JSON.parse(await readFile(sampleDefinitions[sampleId].documentPath, "utf8"));
     } catch {
       throw staleDocumentError("Não há uma revisão salva disponível para esta captura.");
     }
@@ -295,6 +318,7 @@ async function writeCapture(capture, manifest, png, clip) {
     id,
     createdAtUtc,
     origin: capture.origin,
+    sampleId,
     document: { id: document.id, revision: document.revision || "", generationId: document.generationId },
     draftHash,
     generationId: manifest.generationId,
@@ -336,7 +360,10 @@ async function writeCapture(capture, manifest, png, clip) {
 }
 
 function assertDocumentMatchesManifest(document, manifest) {
-  if (document.generationId !== manifest.generationId) throw staleDocumentError("O documento pertence a outra geração de preview. Recrie ou recarregue o documento.");
+  const compatibleGenerations = Array.isArray(manifest.compatibleGenerations) ? manifest.compatibleGenerations : [];
+  if (document.generationId !== manifest.generationId && !compatibleGenerations.includes(document.generationId)) {
+    throw staleDocumentError("O documento pertence a uma geração incompatível de preview. Recrie ou recarregue o documento.");
+  }
   const sameAsset = (reference, asset) => reference?.guid === asset?.guid && reference?.localFileId === asset?.localFileId;
   if (!sameAsset(document.character, manifest.character?.sourceAsset)) throw staleDocumentError("A identidade de personagem não corresponde ao manifesto atual.");
   const clip = manifest.clips?.find((item) => item.id === document.clip?.id);
@@ -366,13 +393,18 @@ function unavailableUnityStatus(reasonCode, snapshot = {}) {
   return { ...snapshot, schemaVersion: 1, status: "unavailable", reasonCode };
 }
 
-async function readUnityApplicationStatus() {
+async function readUnityApplicationStatus(sampleId = "collect_water") {
   let snapshot;
   try {
     snapshot = JSON.parse(await readFile(resolve(root, "data/unity-application-status.json"), "utf8"));
   } catch (error) {
     return unavailableUnityStatus(error.code === "ENOENT" ? "heartbeat_missing" : "heartbeat_invalid");
   }
+  snapshot = sampleId === "collect_water"
+    ? snapshot.applications?.find((application) => application.sampleId === sampleId) ?? snapshot
+    : snapshot.applications?.find((application) => application.sampleId === sampleId) ??
+      (snapshot.destination?.activityId === sampleDefinitions[sampleId]?.activityId ? snapshot : null);
+  if (!snapshot) return unavailableUnityStatus("sample_application_missing");
   const observedAt = Date.parse(snapshot.observedAtUtc);
   const age = Date.now() - observedAt;
   if (snapshot.schemaVersion !== 1 || !Number.isFinite(observedAt) || age < -1000 || age > UNITY_STATUS_TTL_MS) {
@@ -381,7 +413,9 @@ async function readUnityApplicationStatus() {
 
   let currentDocument;
   try {
-    const [content, manifest] = await Promise.all([readFile(documentPath, "utf8"), readManifest()]);
+    const sample = sampleDefinitions[sampleId];
+    if (!sample) return unavailableUnityStatus("sample_unknown");
+    const [content, manifest] = await Promise.all([readFile(sample.documentPath, "utf8"), readManifest(sampleId)]);
     currentDocument = JSON.parse(content);
     validateDocument(currentDocument);
     assertDocumentMatchesManifest(currentDocument, manifest);
@@ -395,7 +429,8 @@ async function readUnityApplicationStatus() {
     snapshot.appliedRevision === currentDocument.revision;
   const destination = snapshot.destination ?? {};
   const correctBinding = destination.scenePath === "Assets/_Project/Scenes/Ilha_Principal.unity" &&
-    destination.npcId === "world_ivo" && destination.activityId === "collect_water" &&
+    destination.npcId === "world_ivo" && destination.activityId === sampleDefinitions[sampleId]?.activityId &&
+    (snapshot.sampleId === undefined || snapshot.sampleId === sampleId) &&
     typeof destination.globalObjectId === "string" && destination.globalObjectId.length > 0;
   const hashMatches = typeof snapshot.currentStateHash === "string" && snapshot.currentStateHash.length > 0 &&
     snapshot.currentStateHash === snapshot.appliedStateHash;
@@ -426,7 +461,8 @@ async function handle(req, res) {
     return;
   }
   if (req.method === "GET" && url.pathname === "/api/unity-application") {
-    response(res, 200, await readUnityApplicationStatus(), { "Cache-Control": "no-store" });
+    const sampleId = url.searchParams.get("sample") ?? "collect_water";
+    response(res, 200, await readUnityApplicationStatus(sampleId), { "Cache-Control": "no-store" });
     return;
   }
   if (req.method === "POST" && url.pathname === "/api/captures") {
@@ -436,9 +472,10 @@ async function handle(req, res) {
         return;
       }
       const capture = await readBody(req, MAX_CAPTURE_BODY_BYTES);
-      const manifest = await readManifest();
+      const sampleId = url.searchParams.get("sample") ?? "collect_water";
+      const manifest = await readManifest(sampleId);
       const { png, clip } = validateCaptureRequest(capture, manifest);
-      const saved = await writeCapture(capture, manifest, png, clip);
+      const saved = await writeCapture(capture, manifest, png, clip, sampleId);
       response(res, 201, saved, { "Cache-Control": "no-store" });
     } catch (error) {
       response(res, error.status ?? 400, { error: error.message }, { "Cache-Control": "no-store" });
@@ -485,7 +522,7 @@ async function handle(req, res) {
   }
   if (req.method === "GET" && url.pathname === "/api/manifest") {
     try {
-      response(res, 200, await readManifest());
+      response(res, 200, await readManifest(url.searchParams.get("sample") ?? "collect_water"));
     } catch (error) {
       manifestFailure(res, error);
     }
@@ -506,9 +543,15 @@ async function handle(req, res) {
     return;
   }
   if (req.method === "GET" && url.pathname === "/api/document") {
+    const sampleId = url.searchParams.get("sample") ?? "collect_water";
+    const sample = sampleDefinitions[sampleId];
+    if (!sample) {
+      response(res, 404, { error: "Amostra desconhecida." }, { "Cache-Control": "no-store" });
+      return;
+    }
     let content;
     try {
-      content = await readFile(documentPath, "utf8");
+      content = await readFile(sample.documentPath, "utf8");
     } catch {
       response(res, 404, { error: "Documento de teste ainda não existe." }, { "Cache-Control": "no-store" });
       return;
@@ -522,7 +565,9 @@ async function handle(req, res) {
     }
     const etag = documentEtag(content);
     try {
-      assertDocumentMatchesManifest(document, await readManifest());
+      const manifest = await readManifest(sampleId);
+      assertDocumentMatchesManifest(document, manifest);
+      document.generationId = manifest.generationId;
       if (ifNoneMatchMatches(req.headers["if-none-match"], etag)) {
         res.writeHead(304, { ETag: etag, "Cache-Control": "no-store" });
         res.end();
@@ -538,20 +583,24 @@ async function handle(req, res) {
   }
   if (req.method === "PUT" && url.pathname === "/api/document") {
     try {
+      const sampleId = url.searchParams.get("sample") ?? "collect_water";
+      const sample = sampleDefinitions[sampleId];
+      if (!sample) throw new Error("Amostra desconhecida.");
       const document = await readBody(req);
+      if (sampleId === "fish" && document.id !== "ivo-fishing-rod") throw new Error("Documento incompatível com a amostra de pesca.");
       validateDocument(document);
-      assertDocumentMatchesManifest(document, await readManifest());
+      assertDocumentMatchesManifest(document, await readManifest(sampleId));
       const result = await serializeDocumentWrite(async () => {
-        const current = await readFile(documentPath, "utf8").catch(() => null);
+        const current = await readFile(sample.documentPath, "utf8").catch(() => null);
         const expected = current === null ? "*" : documentEtag(current);
         if ((current === null && req.headers["if-none-match"] !== "*") ||
             (current !== null && req.headers["if-match"] !== expected)) return { conflict: current, etag: expected };
         document.revision = randomUUID();
         const serialized = JSON.stringify(document, null, 2) + "\n";
-        await mkdir(dirname(documentPath), { recursive: true });
-        const temporary = documentPath + "." + randomUUID() + ".tmp";
+        await mkdir(dirname(sample.documentPath), { recursive: true });
+        const temporary = sample.documentPath + "." + randomUUID() + ".tmp";
         await writeFile(temporary, serialized, { flag: "wx" });
-        await rename(temporary, documentPath);
+        await rename(temporary, sample.documentPath);
         return { serialized, etag: documentEtag(serialized) };
       });
       if (result?.conflict !== undefined) {

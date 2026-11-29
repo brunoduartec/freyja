@@ -21,6 +21,14 @@ namespace Freyja.NpcScheduling.Unity
         [SerializeField] private Vector3 activityPropLocalPosition;
         [SerializeField] private Vector3 activityPropLocalEulerAngles;
         [SerializeField] private Vector3 activityPropLocalScale=Vector3.one;
+        [SerializeField] private bool fishActivityPropOverrideEnabled;
+        [SerializeField] private GameObject fishRodPrefab;
+        [SerializeField] private HumanBodyBones fishRodHand=HumanBodyBones.RightHand;
+        [SerializeField] private Vector3 fishRodLocalPosition;
+        [SerializeField] private Vector3 fishRodLocalEulerAngles;
+        [SerializeField] private Vector3 fishRodLocalScale=Vector3.one;
+        [SerializeField,HideInInspector] private string fishRodAppliedRevision;
+        [SerializeField,HideInInspector] private string fishRodAppliedStateHash;
         [SerializeField] private GameObject collectWaterBucketPrefab;
         [SerializeField] private HumanBodyBones collectWaterBucketHand=HumanBodyBones.RightHand;
         [SerializeField] private Vector3 collectWaterBucketLocalPosition;
@@ -316,24 +324,43 @@ namespace Freyja.NpcScheduling.Unity
                 (!claim.IsOccupied&&!String.Equals(claim.ActivityId,"collect_water",StringComparison.Ordinal)))
             {SetFailed(operation,"prop_requires_owned_reservation");return;}
             bool isCollectWater=String.Equals(claim.ActivityId,"collect_water",StringComparison.Ordinal);
-            GameObject propPrefab=isCollectWater?collectWaterBucketPrefab:activityPropPrefab;
-            if(propPrefab==null){SetFailed(operation,isCollectWater?"water_bucket_prefab_missing":"prop_prefab_missing");return;}
+            bool isFishing=String.Equals(claim.ActivityId,"fish",StringComparison.Ordinal);
+            bool useFishOverride=isFishing&&fishActivityPropOverrideEnabled;
+            if(!TrySelectActivityProp(claim.ActivityId,fishActivityPropOverrideEnabled,collectWaterBucketPrefab,
+                fishRodPrefab,activityPropPrefab,out GameObject propPrefab,out string propFailure))
+            {SetFailed(operation,propFailure);return;}
             if(equippedProps.TryGetValue(operation.ExecutionId,out GameObject equipped)&&equipped!=null)
             {operation.Status=OperationStatus.Succeeded;return;}
             Animator animator=actor!=null?actor.GetComponentInChildren<Animator>():null;
             if(animator==null||!animator.isActiveAndEnabled||animator.avatar==null||!animator.avatar.isValid||!animator.avatar.isHuman)
             {SetFailed(operation,"prop_avatar_incompatible");return;}
-            HumanBodyBones handBone=isCollectWater?collectWaterBucketHand:activityPropHand;
+            HumanBodyBones handBone=isCollectWater?collectWaterBucketHand:
+                useFishOverride?fishRodHand:activityPropHand;
             Transform hand=animator.GetBoneTransform(handBone);
             if(hand==null||!hand.IsChildOf(actor))
-            {SetFailed(operation,isCollectWater?"water_bucket_hand_unavailable":"prop_hand_unavailable");return;}
+            {SetFailed(operation,isCollectWater?"water_bucket_hand_unavailable":
+                useFishOverride?"fish_rod_hand_unavailable":"prop_hand_unavailable");return;}
             GameObject instance=Instantiate(propPrefab,hand,false);
             if(instance==null){SetFailed(operation,"prop_instantiation_failed");return;}
-            instance.transform.localScale=isCollectWater?collectWaterBucketLocalScale:activityPropLocalScale;
-            instance.transform.localPosition=isCollectWater?collectWaterBucketLocalPosition:activityPropLocalPosition;
-            instance.transform.localRotation=Quaternion.Euler(isCollectWater?collectWaterBucketLocalEulerAngles:activityPropLocalEulerAngles);
+            instance.transform.localScale=isCollectWater?collectWaterBucketLocalScale:
+                useFishOverride?fishRodLocalScale:activityPropLocalScale;
+            instance.transform.localPosition=isCollectWater?collectWaterBucketLocalPosition:
+                useFishOverride?fishRodLocalPosition:activityPropLocalPosition;
+            instance.transform.localRotation=Quaternion.Euler(isCollectWater?collectWaterBucketLocalEulerAngles:
+                useFishOverride?fishRodLocalEulerAngles:activityPropLocalEulerAngles);
             equippedProps[operation.ExecutionId]=instance;
             operation.Status=OperationStatus.Succeeded;
+        }
+
+        internal static bool TrySelectActivityProp(string activityId,bool fishOverrideEnabled,
+            GameObject waterPrefab,GameObject fishPrefab,GameObject genericPrefab,out GameObject selected,out string reason)
+        {
+            bool isWater=String.Equals(activityId,"collect_water",StringComparison.Ordinal);
+            bool isFish=String.Equals(activityId,"fish",StringComparison.Ordinal);
+            bool useFishOverride=isFish&&fishOverrideEnabled;
+            selected=isWater?waterPrefab:useFishOverride?fishPrefab:genericPrefab;
+            reason=selected?null:isWater?"water_bucket_prefab_missing":useFishOverride?"fish_rod_prefab_missing":"prop_prefab_missing";
+            return selected!=null;
         }
 
         private void UnequipProp(Operation operation)

@@ -1,5 +1,6 @@
 node_modules/
 data/attachment.json
+data/attachment-fish.json
 data/browser-comparison.json
 data/unity-application-status.json
 previews/

@@ -30,6 +30,7 @@ export class PreviewScene {
     this._loopEndPinned = false;
     this.viewPreset = "context";
     this._assetKey = null;
+    this._assetLoadToken = 0;
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -73,14 +74,27 @@ export class PreviewScene {
     const assetKey = `${characterDefinition.previewPath}\u0000${propDefinition.previewPath}`;
     if (assetKey === this._assetKey) return false;
 
+    const loadToken = ++this._assetLoadToken;
     const [characterGltf, propGltf] = await Promise.all([
       this.loader.loadAsync(assetUrl(characterDefinition.previewPath)),
       this.loader.loadAsync(assetUrl(propDefinition.previewPath)),
     ]);
+    if (loadToken !== this._assetLoadToken) {
+      this.disposeObject(characterGltf.scene);
+      this.disposeObject(propGltf.scene);
+      return false;
+    }
     this.transformControls.detach();
     this.mixer?.stopAllAction();
-    if (this.character) this.scene.remove(this.character);
-    if (this.prop) this.scene.remove(this.prop);
+    this.mixer?.uncacheRoot(this.character);
+    if (this.character) {
+      this.scene.remove(this.character);
+      this.disposeObject(this.character);
+    }
+    if (this.prop) {
+      this.scene.remove(this.prop);
+      this.disposeObject(this.prop);
+    }
 
     this.character = characterGltf.scene;
     this.characterAnimations = characterGltf.animations;
@@ -95,6 +109,26 @@ export class PreviewScene {
     this._assetKey = assetKey;
     this.frameContext();
     return true;
+  }
+
+  disposeObject(root) {
+    const geometries = new Set();
+    const materials = new Set();
+    const textures = new Set();
+    root.traverse((object) => {
+      if (object.geometry) geometries.add(object.geometry);
+      const assigned = Array.isArray(object.material) ? object.material : [object.material];
+      for (const material of assigned) {
+        if (!material) continue;
+        materials.add(material);
+        for (const value of Object.values(material)) {
+          if (value?.isTexture) textures.add(value);
+        }
+      }
+    });
+    for (const texture of textures) texture.dispose();
+    for (const material of materials) material.dispose();
+    for (const geometry of geometries) geometry.dispose();
   }
 
   setBone(boneObject) {
