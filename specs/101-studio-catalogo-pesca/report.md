@@ -26,9 +26,9 @@
 ## Limites pendentes
 
 - O schedule versionado de `world_ivo` permanece sem atividade `fish`. Para não alterar a rotina do jogo, o ciclo foi iniciado com schedule efêmero em Play Mode. Foi confirmado equipar/cancelar e a limpeza da vara; a coleta completa com balde não foi repetida em Play Mode. O fluxo de água e seu encaixe ficaram cobertos pelas regressões automatizadas e não foram modificados pela configuração independente de pesca.
-- A medição de dez trocas e a comparação Studio/Unity (T021) continuam abertas. Não foram registrados tempos ou contagens de memória sem uma execução comparável.
+- Em T021 foram executados **10 ciclos completos** de alternância água↔pesca no Studio. A revisão exibida para pesca coincidiu com o Unity: posição `(0,0,0)`, rotação `(0,0,0)` e escala `(1,1,1)`. A API de inspeção do navegador não expõe `performance.memory` nem os recursos ativos do Three.js; sem uma medição confiável dessas duas métricas, T021 continua aberta. A aba antiga do R3 estava desconectada; a medição foi feita na R4 iniciada em porta local isolada.
 - O documento de encaixe em `Tools/FreyjaStudioProof/data/attachment-fish.json` e as gerações exportadas ficam locais e ignorados pelo Git, como os dados de autoria da amostra de água. A cena versionada contém o prefab e o ajuste aplicado; cada ambiente cria seu próprio documento ao salvar no Studio.
 
 ## Próximo passo sugerido
 
-Se a medição de T021 for necessária antes da próxima amostra, preparar um cenário controlado com dez alternâncias reproduzíveis no Studio e Unity, registrar tempo e memória pelo mesmo método, e manter o schedule de jogo intacto.
+Para fechar T021, usar uma fonte de profiling que exponha memória e recursos ativos por amostra durante as alternâncias, sem modificar o schedule de jogo. Os dez ciclos e a paridade de TRS já foram verificados.
