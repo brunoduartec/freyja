@@ -31,6 +31,9 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 button:hover:not(:disabled) { border-color: #9ac9b1; }
 .primary { width: 100%; margin-top: 14px; color: #10201a; background: #9bc9ae; border-color: #9bc9ae; font-weight: 600; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; }
+.gizmo-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.gizmo-modes button[aria-pressed="true"] { color: #10201a; background: #9bc9ae; border-color: #9bc9ae; }
+.gizmo-hint { min-height: 0; margin: 8px 0 10px; }
 fieldset { margin: 12px 0; padding: 8px 10px 2px; border: 1px solid #3a484a; border-radius: 5px; }
 legend { padding: 0 5px; color: #a9bdb8; font-size: .75rem; }
 .axes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }

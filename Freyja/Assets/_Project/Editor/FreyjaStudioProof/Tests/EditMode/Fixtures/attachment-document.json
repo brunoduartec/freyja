@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "ivo-water-bucket-proof",
+  "generationId": "89b4e81a9cf74efca72652905ff2dbc0",
+  "character": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656"
+  },
+  "clip": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "2857599376137209812",
+    "id": "5e220a3c389264677988ae10c5482184:2857599376137209812"
+  },
+  "prop": {
+    "guid": "826ebb9a2405a464499eea74d99b54b9",
+    "localFileId": "9157383773947639731",
+    "id": "bucket"
+  },
+  "bone": {
+    "semanticId": "RightHand",
+    "nodePath": "IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand"
+  },
+  "baselineTransform": {
+    "localPosition": [
+      0.0,
+      -0.000699999975040555,
+      0.0
+    ],
+    "localRotation": [
+      -0.7071067690849304,
+      0.0,
+      0.0,
+      0.7071067690849304
+    ],
+    "localScale": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ]
+  },
+  "localPosition": [
+    0,
+    -0.000699999975040555,
+    0
+  ],
+  "localRotation": [
+    -0.7071067811865475,
+    0,
+    0,
+    0.7071067811865476
+  ],
+  "localScale": [
+    0.015,
+    0.015,
+    0.015
+  ],
+  "revision": "eacd329f-dc40-4871-94ee-f4c4d5e569b8"
+}

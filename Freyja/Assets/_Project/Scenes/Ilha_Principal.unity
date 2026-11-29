@@ -42969,10 +42969,13 @@ MonoBehaviour:
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
   activityPropLocalEulerAngles: {x: 90, y: 0, z: 0}
   activityPropLocalScale: {x: 0.01, y: 0.01, z: 0.01}
-  collectWaterBucketPrefab: {fileID: 9157383773947639731, guid: 5868d96a41fcf4f5f9b54b04aaaf5c3e, type: 3}
+  collectWaterBucketPrefab: {fileID: 9157383773947639731, guid: 826ebb9a2405a464499eea74d99b54b9, type: 3}
+  collectWaterBucketHand: 18
   collectWaterBucketLocalPosition: {x: 0, y: -0.0007, z: 0}
   collectWaterBucketLocalEulerAngles: {x: 270, y: 0, z: 0}
-  collectWaterBucketLocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  collectWaterBucketLocalScale: {x: 0.015, y: 0.015, z: 0.015}
+  collectWaterBucketAppliedRevision: eacd329f-dc40-4871-94ee-f4c4d5e569b8
+  collectWaterBucketAppliedStateHash: a98f4764e6b2cdd829e260a4583eff4aad357f46d406cab6c4c13009a7476f66
 --- !u!114 &685979442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48807,9 +48810,12 @@ MonoBehaviour:
   activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
   activityPropLocalScale: {x: 1, y: 1, z: 1}
   collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
   collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
   collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
   collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: ""
+  collectWaterBucketAppliedStateHash: ""
 --- !u!114 &774740939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88040,9 +88046,12 @@ MonoBehaviour:
   activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
   activityPropLocalScale: {x: 1, y: 1, z: 1}
   collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
   collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
   collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
   collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: ""
+  collectWaterBucketAppliedStateHash: ""
 --- !u!114 &1353667874
 MonoBehaviour:
   m_ObjectHideFlags: 0

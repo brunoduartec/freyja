@@ -40,6 +40,20 @@ namespace Freyja.StudioProof.Editor
             var document = JObject.Parse(File.ReadAllText(Path.Combine(toolRoot, "data", "attachment.json")));
             var report = JObject.Parse(File.ReadAllText(Path.Combine(previewRoot, "attachment-report.json")));
 
+            var boneReference = document["bone"] as JObject
+                ?? throw new InvalidOperationException("The saved attachment has no bone reference.");
+            var semanticId = (string)boneReference["semanticId"];
+            var nodePath = (string)boneReference["nodePath"];
+            var matchingBone = manifest["bones"]?.Children<JObject>().SingleOrDefault(item =>
+                (string)item["semanticId"] == semanticId && (string)item["nodePath"] == nodePath);
+            if (matchingBone == null)
+                throw new InvalidOperationException("The selected semantic hand and node path do not match the current preview manifest.");
+            HumanBodyBones humanBone;
+            if (semanticId == "RightHand") humanBone = HumanBodyBones.RightHand;
+            else if (semanticId == "LeftHand") humanBone = HumanBodyBones.LeftHand;
+            else throw new InvalidOperationException($"Unsupported Humanoid hand '{semanticId}'.");
+            var handLabel = semanticId == "LeftHand" ? "LeftHand" : "RightHand";
+
             var characterPrefab = LoadAsset<GameObject>((JObject)manifest["character"]["sourceAsset"]);
             var bucketPrefab = LoadAsset<GameObject>((JObject)manifest["props"][0]["sourceAsset"]);
             var position = ReadVector(document["localPosition"], 3);
@@ -82,8 +96,11 @@ namespace Freyja.StudioProof.Editor
                     character.transform.position = new Vector3(offsets[i], 0f, 0f);
 
                     var animator = character.GetComponentInChildren<Animator>(true);
-                    var hand = animator ? animator.GetBoneTransform(HumanBodyBones.RightHand) : null;
-                    if (!hand) throw new InvalidOperationException("The temporary Ivo instance has no resolved Humanoid RightHand.");
+                    var hand = animator ? animator.GetBoneTransform(humanBone) : null;
+                    if (!hand) throw new InvalidOperationException($"The temporary Ivo instance has no resolved Humanoid {handLabel}.");
+                    var actualNodePath = GetRelativePath(character.transform, hand);
+                    if (!string.Equals(actualNodePath, nodePath, StringComparison.Ordinal))
+                        throw new InvalidOperationException($"The {handLabel} node path does not match the saved attachment reference.");
                     if (i == 0) focusHand = hand;
 
                     var bucket = PrefabUtility.InstantiatePrefab(bucketPrefab, previewScene) as GameObject;
@@ -101,7 +118,7 @@ namespace Freyja.StudioProof.Editor
                 var sceneView = SceneView.lastActiveSceneView ?? EditorWindow.GetWindow<SceneView>();
                 sceneView.in2DMode = false;
                 sceneView.LookAtDirect(focusHand.position + new Vector3(0f, 0.12f, 0f), Quaternion.Euler(12f, 180f, 0f), 1.25f);
-                return $"Temporary preview opened in scene '{previewScene.name}' with both clips at peak RightHand reach; no scene or source asset was saved. "
+                return $"Temporary preview opened in scene '{previewScene.name}' with both clips at peak {handLabel}; no scene or source asset was saved. "
                     + $"TRS: ({position.x:0.####}, {position.y:0.####}, {position.z:0.####}), scale {scale.x:0.####}.";
             }
             catch
@@ -122,6 +139,13 @@ namespace Freyja.StudioProof.Editor
             return AssetDatabase.LoadAllAssetsAtPath(path).OfType<T>().FirstOrDefault(asset =>
                 AssetDatabase.TryGetGUIDAndLocalFileIdentifier(asset, out var actualGuid, out long actualLocalId) &&
                 actualGuid == guid && actualLocalId.ToString(System.Globalization.CultureInfo.InvariantCulture) == localFileId);
+        }
+
+        private static string GetRelativePath(Transform root, Transform target)
+        {
+            var parts = new System.Collections.Generic.Stack<string>();
+            for (var current = target; current && current != root; current = current.parent) parts.Push(current.name);
+            return string.Join("/", parts);
         }
 
         private static Vector3 ReadVector(JToken token, int count)

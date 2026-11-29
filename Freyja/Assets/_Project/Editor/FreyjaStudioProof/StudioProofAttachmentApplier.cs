@@ -107,11 +107,12 @@ namespace Freyja.StudioProof.Editor
                 if (!string.Equals(ComputeRigSignature(animator.transform), manifest.character.rigSignature, StringComparison.Ordinal))
                     throw new InvalidOperationException("The instantiated Ivo rig signature differs from the manifest.");
 
-                var hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
-                if (!hand) throw new InvalidOperationException("RightHand is not mapped by Ivo's Avatar.");
+                var handBone = GetHumanBodyBone(document.bone.semanticId);
+                var hand = animator.GetBoneTransform(handBone);
+                if (!hand) throw new InvalidOperationException(document.bone.semanticId + " is not mapped by Ivo's Avatar.");
                 var handPath = GetRelativePath(character.transform, hand);
-                if (!string.Equals(handPath, manifest.bones[0].nodePath, StringComparison.Ordinal))
-                    throw new InvalidOperationException("The resolved RightHand path differs from the manifest.");
+                if (!string.Equals(handPath, references.selectedBone.nodePath, StringComparison.Ordinal))
+                    throw new InvalidOperationException("The resolved " + document.bone.semanticId + " path differs from the manifest.");
 
                 bucket = PrefabUtility.InstantiatePrefab(bucketPrefab, previewScene) as GameObject;
                 if (!bucket) throw new InvalidOperationException("The bucket prefab could not be instantiated in the disposable PreviewScene.");
@@ -184,15 +185,22 @@ namespace Freyja.StudioProof.Editor
             return reportPath;
         }
 
-        private static ResolvedReferences ValidateDocumentAndResolve(PreviewManifest manifest, AttachmentDocument document)
+        internal static ResolvedReferences ValidateDocumentAndResolve(PreviewManifest manifest, AttachmentDocument document)
         {
             if (manifest == null || document == null || manifest.schemaVersion != 1 || document.schemaVersion != 1)
                 throw new InvalidOperationException("Preview manifest or attachment document has an unsupported schema.");
+            if (string.IsNullOrWhiteSpace(document.id) || string.IsNullOrWhiteSpace(document.revision))
+                throw new InvalidOperationException("Attachment id and revision are required.");
             if (string.IsNullOrWhiteSpace(manifest.generationId) || document.generationId != manifest.generationId)
                 throw new InvalidOperationException("Attachment generationId does not match the current manifest.");
-            if (manifest.clips == null || manifest.clips.Length != 2 || manifest.bones == null || manifest.bones.Length != 1 ||
+            if (manifest.clips == null || manifest.clips.Length != 2 || manifest.bones == null || manifest.bones.Length == 0 ||
                 manifest.props == null || manifest.props.Length != 1 || manifest.character == null)
-                throw new InvalidOperationException("Manifest must contain exactly one character, two clips, one RightHand and one prop.");
+                throw new InvalidOperationException("Manifest must contain one character, two clips, at least one Humanoid hand and one prop.");
+            if (manifest.bones.Any(item => item == null || (item.semanticId != "RightHand" && item.semanticId != "LeftHand") ||
+                    string.IsNullOrWhiteSpace(item.nodePath)) ||
+                manifest.bones.GroupBy(item => item.semanticId, StringComparer.Ordinal).Any(group => group.Count() != 1) ||
+                manifest.bones.GroupBy(item => item.nodePath, StringComparer.Ordinal).Any(group => group.Count() != 1))
+                throw new InvalidOperationException("Manifest hands must have unique RightHand/LeftHand semantic IDs and non-empty rig paths.");
             ValidateIdentity(document.character, manifest.character.sourceAsset, "character");
             var selectedClip = manifest.clips.SingleOrDefault(item => item.id == document.clip?.id);
             if (selectedClip == null) throw new InvalidOperationException("Saved clip ID is absent from this manifest.");
@@ -204,8 +212,8 @@ namespace Freyja.StudioProof.Editor
                 throw new InvalidOperationException("Saved baseline transform differs from the source reference in the manifest.");
             var bone = manifest.bones.SingleOrDefault(item =>
                 item.semanticId == document.bone?.semanticId && item.nodePath == document.bone?.nodePath);
-            if (bone == null || bone.semanticId != "RightHand")
-                throw new InvalidOperationException("Saved bone does not resolve to the manifest RightHand.");
+            if (bone == null || (bone.semanticId != "RightHand" && bone.semanticId != "LeftHand"))
+                throw new InvalidOperationException("Saved hand semantic ID and node path do not match an available manifest hand.");
             ValidateTransform(document.localPosition, document.localRotation, document.localScale, "edited");
             ValidateTransform(document.baselineTransform?.localPosition, document.baselineTransform?.localRotation,
                 document.baselineTransform?.localScale, "baseline");
@@ -224,11 +232,12 @@ namespace Freyja.StudioProof.Editor
                 throw new InvalidOperationException("The Ivo source prefab does not contain a valid Humanoid Avatar.");
             if (!string.Equals(ComputeRigSignature(prefabAnimator.transform), manifest.character.rigSignature, StringComparison.Ordinal))
                 throw new InvalidOperationException("The Ivo source prefab rig signature differs from the manifest.");
-            if (!prefabAnimator.avatar.humanDescription.human.Any(bone => bone.humanName == "RightHand"))
-                throw new InvalidOperationException("RightHand is not mapped in the source Humanoid Avatar.");
-            var sourceHandPath = GetRelativePath(characterPrefab.transform, characterPrefab.transform.Find(bone.nodePath));
+            var sourceHand = prefabAnimator.GetBoneTransform(GetHumanBodyBone(bone.semanticId));
+            if (!sourceHand)
+                throw new InvalidOperationException(bone.semanticId + " is not mapped in the source Humanoid Avatar.");
+            var sourceHandPath = GetRelativePath(characterPrefab.transform, sourceHand);
             if (string.IsNullOrEmpty(sourceHandPath) || sourceHandPath != bone.nodePath)
-                throw new InvalidOperationException("RightHand path cannot be resolved uniquely in the source Ivo hierarchy.");
+                throw new InvalidOperationException(bone.semanticId + " path does not resolve in the source Ivo hierarchy.");
 
             var clips = manifest.clips.Select(item =>
             {
@@ -237,10 +246,17 @@ namespace Freyja.StudioProof.Editor
                     throw new InvalidOperationException($"Clip duration changed since export: {clip.name}.");
                 return new ResolvedClip { id = item.id, asset = clip, loop = item.loop, rootMotion = item.rootMotion };
             }).ToArray();
-            return new ResolvedReferences { characterPrefab = characterPrefab, bucketPrefab = bucketPrefab, clips = clips };
+            return new ResolvedReferences { characterPrefab = characterPrefab, bucketPrefab = bucketPrefab, clips = clips, selectedBone = bone };
         }
 
-        private static bool SameTransform(TransformValues actual, TransformValues expected)
+        internal static HumanBodyBones GetHumanBodyBone(string semanticId)
+        {
+            if (semanticId == "RightHand") return HumanBodyBones.RightHand;
+            if (semanticId == "LeftHand") return HumanBodyBones.LeftHand;
+            throw new InvalidOperationException("Unsupported Humanoid hand semantic ID: " + semanticId + ".");
+        }
+
+        internal static bool SameTransform(TransformValues actual, TransformValues expected)
         {
             if (actual == null || expected == null) return false;
             return SameVector(actual.localPosition, expected.localPosition, 3) &&
@@ -254,7 +270,7 @@ namespace Freyja.StudioProof.Editor
                    actual.Zip(expected, (left, right) => Mathf.Abs(left - right) <= IdentityTolerance).All(equal => equal);
         }
 
-        private static T ResolveAsset<T>(AssetIdentity identity, string label) where T : UnityEngine.Object
+        internal static T ResolveAsset<T>(AssetIdentity identity, string label) where T : UnityEngine.Object
         {
             var path = AssetDatabase.GUIDToAssetPath(identity.guid);
             if (string.IsNullOrEmpty(path)) throw new InvalidOperationException($"Could not resolve {label} GUID {identity.guid}.");
@@ -268,7 +284,7 @@ namespace Freyja.StudioProof.Editor
             throw new InvalidOperationException($"Could not resolve exact {label} GUID/fileID {identity.guid}:{identity.localFileId} at {path}.");
         }
 
-        private static void ValidateIdentity(AssetIdentity actual, AssetIdentity expected, string label)
+        internal static void ValidateIdentity(AssetIdentity actual, AssetIdentity expected, string label)
         {
             if (actual == null || expected == null || actual.guid != expected.guid || actual.localFileId != expected.localFileId)
                 throw new InvalidOperationException($"Saved {label} GUID/fileID differs from the current manifest.");
@@ -277,7 +293,7 @@ namespace Freyja.StudioProof.Editor
                 throw new InvalidOperationException($"Saved {label} identity is not a GUID and decimal string.");
         }
 
-        private static void ValidateTransform(float[] position, float[] rotation, float[] scale, string label)
+        internal static void ValidateTransform(float[] position, float[] rotation, float[] scale, string label)
         {
             if (position == null || position.Length != 3 || rotation == null || rotation.Length != 4 || scale == null || scale.Length != 3 ||
                 position.Concat(rotation).Concat(scale).Any(value => !IsFinite(value)))
@@ -288,7 +304,7 @@ namespace Freyja.StudioProof.Editor
                 throw new InvalidOperationException($"The {label} quaternion must be normalized and nonzero.");
         }
 
-        private static void ValidateManifestHashes(string previewsPath, string manifestJson, PreviewManifest manifest)
+        internal static void ValidateManifestHashes(string previewsPath, string manifestJson, PreviewManifest manifest)
         {
             if (manifest == null) throw new InvalidOperationException("Manifest JSON could not be deserialized.");
             if (manifest.integrity == null) throw new InvalidOperationException("Manifest integrity fields could not be read.");
@@ -659,20 +675,20 @@ namespace Freyja.StudioProof.Editor
                 Mathf.Abs(denominator.z) < 1e-8f ? 0f : numerator.z / denominator.z);
         }
 
-        private static string ComputeRigSignature(Transform root)
+        internal static string ComputeRigSignature(Transform root)
         {
             var hierarchy = string.Join("\n", root.GetComponentsInChildren<Transform>(true).Select(item => GetRelativePath(root, item)));
             using (var sha = SHA256.Create())
                 return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(hierarchy))).Replace("-", "").ToLowerInvariant();
         }
 
-        private static string Hash(byte[] bytes)
+        internal static string Hash(byte[] bytes)
         {
             using (var sha = SHA256.Create())
                 return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
         }
 
-        private static string GetRelativePath(Transform root, Transform target)
+        internal static string GetRelativePath(Transform root, Transform target)
         {
             var parts = new Stack<string>();
             for (var current = target; current && current != root; current = current.parent) parts.Push(current.name);
@@ -685,7 +701,7 @@ namespace Freyja.StudioProof.Editor
             File.WriteAllText(reportPath, JsonConvert.SerializeObject(report, Formatting.Indented), new UTF8Encoding(false));
         }
 
-        private static ToolPaths GetToolPaths()
+        internal static ToolPaths GetToolPaths()
         {
             var projectRoot = Directory.GetParent(Application.dataPath).FullName;
             var repositoryRoot = Directory.GetParent(projectRoot).FullName;
@@ -705,20 +721,21 @@ namespace Freyja.StudioProof.Editor
             return Path.Combine(paths.previews, "attachment-report.json");
         }
 
-        private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
-        private static Vector3 ToVector3(float[] values) => new Vector3(values[0], values[1], values[2]);
-        private static Quaternion ToQuaternion(float[] values) => new Quaternion(values[0], values[1], values[2], values[3]).normalized;
-        private static float[] ToArray(Vector3 value) => new[] { value.x, value.y, value.z };
-        private static float[] ToArray(Quaternion value) => new[] { value.x, value.y, value.z, value.w };
+        internal static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+        internal static Vector3 ToVector3(float[] values) => new Vector3(values[0], values[1], values[2]);
+        internal static Quaternion ToQuaternion(float[] values) => new Quaternion(values[0], values[1], values[2], values[3]).normalized;
+        internal static float[] ToArray(Vector3 value) => new[] { value.x, value.y, value.z };
+        internal static float[] ToArray(Quaternion value) => new[] { value.x, value.y, value.z, value.w };
 
-        private sealed class ToolPaths { public string manifest; public string document; public string previews; }
-        [Serializable] private sealed class ResolvedReferences
+        internal sealed class ToolPaths { public string manifest; public string document; public string previews; }
+        [Serializable] internal sealed class ResolvedReferences
         {
             public GameObject characterPrefab;
             public GameObject bucketPrefab;
             public ResolvedClip[] clips;
+            public BoneIdentity selectedBone;
         }
-        [Serializable] private sealed class ResolvedClip
+        [Serializable] internal sealed class ResolvedClip
         {
             public string id;
             public AnimationClip asset;
@@ -742,7 +759,9 @@ namespace Freyja.StudioProof.Editor
         [Serializable] public sealed class AttachmentDocument
         {
             public int schemaVersion;
+            public string id;
             public string generationId;
+            public string revision;
             public AssetIdentity character;
             public AssetIdentity clip;
             public AssetIdentity prop;

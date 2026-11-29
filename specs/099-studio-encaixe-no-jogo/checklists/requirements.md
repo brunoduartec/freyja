@@ -13,8 +13,8 @@
 
 - [x] Os requisitos e critérios de sucesso são verificáveis.
 - [x] Cobre autoria, importação, reversão, concorrência e regressão em jogo.
-- [x] Cobre a edição de posição, rotação e escala, a escolha de mão e a persistência e aplicação de ambas as opções.
-- [x] Delimita o alvo de produção e identifica as dependências locais da 097 e da 098.
+- [x] Cobre a edição com gizmo e campos numéricos, a escolha de mão e a persistência e aplicação de ambas as opções.
+- [x] Delimita o alvo de produção e confirma a integração da 097 e da 098 na `main`.
 - [x] Não há marcadores de esclarecimento em aberto.
 
-**Resultado** Revisão documental concluída. Aprovação da spec pendente.
+**Resultado** Revisão documental e implementação concluídas. As evidências e limitações estão em [report.md](../report.md).

@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { previewTransformToUnity, unityPositionToPreview, unityQuaternionToPreview } from "./attachment-transform.js";
 
 const $ = (id) => document.getElementById(id);
 const fields = {
@@ -8,7 +10,23 @@ const fields = {
   rotation: ["rotationX", "rotationY", "rotationZ"],
   scale: ["scaleX", "scaleY", "scaleZ"],
 };
-const state = { manifest: null, document: null, etag: null, character: null, characterAnimations: [], prop: null, mixer: null, action: null, boneObject: null, playing: false };
+const state = {
+  manifest: null,
+  document: null,
+  etag: null,
+  character: null,
+  characterAnimations: [],
+  prop: null,
+  mixer: null,
+  action: null,
+  boneObject: null,
+  playing: false,
+  draggingTransform: false,
+  actionPausedBeforeTransform: null,
+  orbitEnabledBeforeTransform: null,
+  timeDisabledBeforeTransform: null,
+  playbackDisabledBeforeTransform: null,
+};
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -32,6 +50,71 @@ camera.position.set(2.1, 1.8, 3.5);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 1, 0);
 controls.enableDamping = true;
+const transformControls = new TransformControls(camera, renderer.domElement);
+transformControls.setSpace("local");
+transformControls.setSize(0.7);
+scene.add(transformControls.getHelper());
+
+const modeButtons = {
+  translate: $("modeTranslate"),
+  rotate: $("modeRotate"),
+  scale: $("modeScale"),
+};
+
+function setTransformMode(mode) {
+  transformControls.setMode(mode);
+  for (const [buttonMode, button] of Object.entries(modeButtons)) {
+    button.setAttribute("aria-pressed", String(buttonMode === mode));
+  }
+}
+
+function setTransformControlsEnabled(enabled) {
+  for (const button of Object.values(modeButtons)) button.disabled = !enabled;
+}
+
+for (const [mode, button] of Object.entries(modeButtons)) {
+  button.addEventListener("click", () => setTransformMode(mode));
+}
+
+transformControls.addEventListener("objectChange", () => {
+  if (!state.prop) return;
+  for (const axis of ["x", "y", "z"]) {
+    if (!Number.isFinite(state.prop.scale[axis]) || state.prop.scale[axis] < 0.001) {
+      state.prop.scale[axis] = 0.001;
+    }
+  }
+  const transform = previewTransformToUnity(state.prop.position, state.prop.quaternion, state.prop.scale);
+  fields.position.forEach((id, index) => { $(id).value = transform.position[index].toFixed(4); });
+  fields.rotation.forEach((id, index) => { $(id).value = transform.rotationDegrees[index].toFixed(3); });
+  fields.scale.forEach((id, index) => { $(id).value = transform.scale[index].toFixed(4); });
+  showError(null);
+});
+
+transformControls.addEventListener("dragging-changed", (event) => {
+  if (event.value) {
+    state.draggingTransform = true;
+    state.actionPausedBeforeTransform = state.action?.paused ?? null;
+    state.orbitEnabledBeforeTransform = controls.enabled;
+    state.timeDisabledBeforeTransform = $("time").disabled;
+    state.playbackDisabledBeforeTransform = $("playbackToggle").disabled;
+    if (state.action) state.action.paused = true;
+    controls.enabled = false;
+    $("time").disabled = true;
+    $("playbackToggle").disabled = true;
+    return;
+  }
+  state.draggingTransform = false;
+  if (state.action && state.actionPausedBeforeTransform !== null) {
+    state.action.paused = state.actionPausedBeforeTransform;
+  }
+  if (state.orbitEnabledBeforeTransform !== null) controls.enabled = state.orbitEnabledBeforeTransform;
+  if (state.timeDisabledBeforeTransform !== null) $("time").disabled = state.timeDisabledBeforeTransform;
+  if (state.playbackDisabledBeforeTransform !== null) $("playbackToggle").disabled = state.playbackDisabledBeforeTransform;
+  state.actionPausedBeforeTransform = null;
+  state.orbitEnabledBeforeTransform = null;
+  state.timeDisabledBeforeTransform = null;
+  state.playbackDisabledBeforeTransform = null;
+});
 
 const loader = new GLTFLoader();
 const clock = new THREE.Clock();
@@ -112,13 +195,8 @@ function applyTransform() {
   showError(null);
   // UnityGLTF exports this rig with the X axis reflected into glTF's basis.
   // Apply the same basis change to attachment position and orientation.
-  state.prop.position.set(-transform.position[0], transform.position[1], transform.position[2]);
-  state.prop.quaternion.set(
-    transform.rotation.x,
-    -transform.rotation.y,
-    -transform.rotation.z,
-    transform.rotation.w,
-  );
+  state.prop.position.fromArray(unityPositionToPreview(transform.position));
+  state.prop.quaternion.copy(unityQuaternionToPreview(transform.rotation.toArray()));
   state.prop.scale.fromArray(scale);
 }
 
@@ -140,6 +218,11 @@ function assertDocumentMatchesManifest(document, manifest) {
 function showDocument(document, etag) {
   state.document = document;
   state.etag = etag;
+  if (state.manifest) {
+    const selectedBone = state.manifest.bones.find((bone) =>
+      bone.semanticId === document.bone?.semanticId && bone.nodePath === document.bone?.nodePath);
+    if (selectedBone) $("bone").value = selectedBone.id;
+  }
   for (let index = 0; index < 3; index += 1) {
     $(fields.position[index]).value = document.localPosition[index];
     $(fields.scale[index]).value = document.localScale[index];
@@ -180,13 +263,34 @@ async function loadManifest() {
   if (state.document) assertDocumentMatchesManifest(state.document, manifest);
   fillSelect($("character"), [manifest.character], "name", manifest.character.id);
   fillSelect($("clip"), manifest.clips, "name", state.document?.clip?.id);
-  fillSelect($("bone"), manifest.bones, "name", state.document?.bone?.nodePath);
+  const savedBone = manifest.bones.find((bone) =>
+    bone.semanticId === state.document?.bone?.semanticId && bone.nodePath === state.document?.bone?.nodePath);
+  fillSelect($("bone"), manifest.bones, "name", savedBone?.id ?? manifest.bones[0]?.id);
   fillSelect($("prop"), manifest.props, "name", state.document?.prop?.id);
   $("assetStatus").textContent = "Geração " + manifest.generationId + " · " + manifest.exporter.name + " " + manifest.exporter.version;
   $("playbackToggle").disabled = false;
   $("time").disabled = false;
   $("save").disabled = false;
   $("compare").disabled = false;
+}
+
+function selectPreviewHand() {
+  if (!state.character || !state.prop || !state.manifest) return;
+  const selectedBone = state.manifest.bones.find((bone) => bone.id === $("bone").value);
+  if (!selectedBone) return;
+  const nextBone = findNode(state.character, selectedBone.nodePath);
+  if (!nextBone) {
+    showError("A mão " + selectedBone.name + " não foi encontrada no GLB exportado.");
+    $("save").disabled = true;
+    return;
+  }
+  nextBone.add(state.prop);
+  state.boneObject = nextBone;
+  transformControls.attach(state.prop);
+  state.document.bone = { semanticId: selectedBone.semanticId, nodePath: selectedBone.nodePath };
+  $("save").disabled = false;
+  applyTransform();
+  $("saveStatus").textContent = "Prévia em " + selectedBone.name + " · salve para gravar a mão escolhida.";
 }
 
 async function loadScene() {
@@ -199,6 +303,8 @@ async function loadScene() {
   if (!clip || !bone || !propDefinition) throw new Error("Selecione um clip, osso e prop válidos.");
   $("loading").hidden = false;
   const characterGltf = await loader.loadAsync(assetUrl(character.previewPath));
+  transformControls.detach();
+  setTransformControlsEnabled(false);
   if (state.character) scene.remove(state.character);
   if (state.prop) scene.remove(state.prop);
   if (state.mixer) state.mixer.stopAllAction();
@@ -220,6 +326,8 @@ async function loadScene() {
   const propGltf = await loader.loadAsync(assetUrl(propDefinition.previewPath));
   state.prop = propGltf.scene;
   state.boneObject.add(state.prop);
+  transformControls.attach(state.prop);
+  setTransformControlsEnabled(true);
   applyTransform();
   state.mixer.setTime(0);
   state.action.paused = !state.playing;
@@ -486,6 +594,7 @@ resize();
 for (const id of [...fields.position, ...fields.rotation, ...fields.scale]) {
   $(id).addEventListener("input", applyTransform);
 }
+$("bone").addEventListener("change", selectPreviewHand);
 $("reset").addEventListener("click", () => {
   if (!state.manifest) return;
   const selectedProp = state.manifest.props.find((item) => item.id === $("prop").value);
@@ -500,14 +609,14 @@ $("reset").addEventListener("click", () => {
 });
 $("playbackToggle").addEventListener("click", () => {
   state.playing = !state.playing;
-  if (state.action) state.action.paused = !state.playing;
+  if (state.action) state.action.paused = state.draggingTransform || !state.playing;
   $("playbackToggle").textContent = state.playing ? "Pausar" : "Reproduzir";
 });
 $("time").addEventListener("input", () => {
   const time = Number($("time").value);
   if (state.action) state.action.paused = false;
   state.mixer?.setTime(time);
-  if (state.action) state.action.paused = !state.playing;
+  if (state.action) state.action.paused = state.draggingTransform || !state.playing;
   $("timeLabel").textContent = time.toFixed(3) + " s";
 });
 $("loop").addEventListener("change", () => {
@@ -523,14 +632,14 @@ $("save").addEventListener("click", async () => {
   }
 });
 $("compare").addEventListener("click", compareSamples);
-for (const id of ["clip", "bone", "prop"]) {
+for (const id of ["clip", "prop"]) {
   $(id).addEventListener("change", () => loadScene().catch((error) => showError(error.message)));
 }
 
 function animate() {
   requestAnimationFrame(animate);
   const delta = Math.min(clock.getDelta(), 0.1);
-  if (state.mixer && state.playing) {
+  if (state.mixer && state.playing && !state.draggingTransform) {
     state.mixer.update(delta);
     $("time").value = String(state.mixer.time % Number($("time").max));
     $("timeLabel").textContent = Number($("time").value).toFixed(3) + " s";
