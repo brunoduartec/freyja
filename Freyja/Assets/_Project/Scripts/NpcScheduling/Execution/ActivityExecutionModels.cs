@@ -119,4 +119,7 @@ namespace Freyja.NpcScheduling.Execution
     }
 
     public interface IActivityEventSink { void Emit(ActivityExecutionEvent activityEvent); }
+
+    /// <summary>Optional cleanup for execution-owned props that outlive a Smart Object reservation.</summary>
+    public interface IActivityExecutionCleanup { void CleanupExecution(string npcId, string executionId); }
 }

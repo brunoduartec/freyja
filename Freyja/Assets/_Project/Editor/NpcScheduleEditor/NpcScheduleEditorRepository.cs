@@ -172,10 +172,13 @@ namespace Freyja.NpcScheduling.Editor
                 {
                     string activityId = (string)entry["activityId"];
                     string targetId = (string)entry["targetId"];
+                    string deliveryTargetId = (string)entry["deliveryTargetId"];
                     if (!SourceValidation.Recipes.ContainsKey(activityId)) return "atividade sem receita executável: " + activityId;
                     if (SourceValidation.Data.Activities.TryGetValue(activityId, out ActivityDefinition activity) &&
                         Destinations.StatusFor(activityId, activity.TargetKind, targetId) != "resolved")
                         return "destino " + (targetId ?? "ausente") + " não comprovado nesta cena";
+                    if (activityId == "collect_water" && Destinations.StatusFor("wander", TargetKind.Location, deliveryTargetId) != "resolved")
+                        return "destino de entrega " + (deliveryTargetId ?? "ausente") + " não possui waypoint ativo nesta cena";
                 }
             }
 
@@ -185,6 +188,8 @@ namespace Freyja.NpcScheduling.Editor
                 if (SourceValidation.Data.Activities.TryGetValue(entry.ActivityId, out ActivityDefinition activity) &&
                     Destinations.StatusFor(entry.ActivityId, activity.TargetKind, entry.TargetId) != "resolved")
                     return "destino " + (entry.TargetId ?? "ausente") + " não comprovado nesta cena";
+                if (entry.ActivityId == "collect_water" && Destinations.StatusFor("wander", TargetKind.Location, entry.DeliveryTargetId) != "resolved")
+                    return "destino de entrega " + (entry.DeliveryTargetId ?? "ausente") + " não possui waypoint ativo nesta cena";
             }
             return null;
         }

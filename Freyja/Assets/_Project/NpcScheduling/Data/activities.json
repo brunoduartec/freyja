@@ -42,6 +42,11 @@
       "label": "Fishing"
     },
     {
+      "id": "collect_water",
+      "targetKind": "object",
+      "label": "Collect water"
+    },
+    {
       "id": "sell_goods",
       "targetKind": "location",
       "label": "Demo sell goods"

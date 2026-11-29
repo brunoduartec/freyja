@@ -49,6 +49,23 @@
         { "action": "move_to", "point": "approach" },
         { "action": "release_slot" }
       ]
+    },
+    {
+      "activityId": "collect_water",
+      "steps": [
+        { "action": "find_target", "capability": "collect_water", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "equip_prop" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "water_collect" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "release_slot" },
+        { "action": "find_waypoints", "target": "delivery_target" },
+        { "action": "move_to", "point": "next" },
+        { "action": "unequip_prop" }
+      ]
     }
   ]
 }

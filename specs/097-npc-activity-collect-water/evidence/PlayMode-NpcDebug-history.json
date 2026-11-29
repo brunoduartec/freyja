@@ -1,0 +1,592 @@
+{
+  "evidence": "Unity Play Mode; NpcDebugDiagnostics history cleared before this run; collect_water completed",
+  "npc": {
+    "npcId": "world_ivo",
+    "displayName": "Ivo Batista",
+    "status": "ready",
+    "initializationError": "",
+    "intentStatus": "available",
+    "intendedActivity": "collect_water",
+    "intendedTarget": "water_source_square",
+    "intentSource": "base",
+    "intentEntry": "well_collect_water",
+    "intentPriority": 30,
+    "intentAbsoluteDay": 1,
+    "intentValidFrom": 630,
+    "intentValidUntil": 750,
+    "intentIntervalStatus": "available",
+    "resolutionReason": "regra aplicável de maior prioridade",
+    "executionStatus": "unavailable",
+    "executionState": "",
+    "executionId": "",
+    "executedActivity": "",
+    "operation": "",
+    "effectiveTarget": "",
+    "reason": "",
+    "fallback": false,
+    "residualOwnership": false,
+    "navigationStatus": "Succeeded",
+    "navigationReason": "arrived",
+    "pathStatus": "PathComplete",
+    "requestedPosition": {
+      "x": 18.2999954,
+      "y": 8.004466,
+      "z": 3.199997,
+      "status": "available"
+    },
+    "effectivePosition": {
+      "x": 18.2999954,
+      "y": 8.062603,
+      "z": 3.199997,
+      "status": "available"
+    },
+    "distanceToEffectivePosition": 0.0,
+    "distanceStatus": "unavailable_no_current_navmesh_distance",
+    "velocity": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "status": "available"
+    },
+    "velocityStatus": "available",
+    "pathCorners": [
+      {
+        "x": -3.5,
+        "y": 6.970933,
+        "z": -3.0,
+        "status": "available"
+      },
+      {
+        "x": 18.2999954,
+        "y": 8.062603,
+        "z": 3.199997,
+        "status": "available"
+      }
+    ],
+    "animationStatus": "available",
+    "animationState": "Armature|PickUp_Table",
+    "animationStateHash": -1224063644,
+    "animationStateHashStatus": "available",
+    "lastCompletedStatus": "available",
+    "lastCompletedEvent": "ActivityCompleted",
+    "lastCompletedExecution": "world_ivo-exec-000001",
+    "lastCompletedDay": 1,
+    "lastCompletedMinute": 630,
+    "lastCompletedTimeStatus": "available"
+  },
+  "snapshot": {
+    "schemaVersion": 1,
+    "sessionId": "d89b3a445489455ba8a04eeb3dd61edb",
+    "scenePath": "Assets/_Project/Scenes/Ilha_Principal.unity",
+    "mode": "play",
+    "capturedAtUtc": "2026-11-28T19:00:38.8751450Z",
+    "clockStatus": "available",
+    "absoluteDay": 1,
+    "minuteOfDay": 630,
+    "calendarTimeStatus": "available",
+    "hour": 10.5,
+    "hourStatus": "available",
+    "advancesAutomatically": false,
+    "advancesAutomaticallyStatus": "available",
+    "clockRate": 1.0,
+    "clockRateStatus": "available",
+    "registeredNpcCount": 3,
+    "configuredNpcCount": 3,
+    "inactiveNpcCount": 0,
+    "hostValidationStatus": "available",
+    "activeNpcCount": 3,
+    "readyNpcCount": 3,
+    "failedNpcCount": 0,
+    "slotAvailableCount": 6,
+    "slotReservedCount": 0,
+    "slotOccupiedCount": 0,
+    "slotDisabledCount": 0,
+    "returnedNpcCount": 1,
+    "limit": 100,
+    "truncated": false,
+    "droppedEventCount": 0,
+    "filter": {
+      "search": "world_ivo",
+      "state": 0,
+      "limit": 100
+    },
+    "npcs": [
+      {
+        "npcId": "world_ivo",
+        "displayName": "Ivo Batista",
+        "status": "ready",
+        "initializationError": "",
+        "intentStatus": "available",
+        "intendedActivity": "collect_water",
+        "intendedTarget": "water_source_square",
+        "intentSource": "base",
+        "intentEntry": "well_collect_water",
+        "intentPriority": 30,
+        "intentAbsoluteDay": 1,
+        "intentValidFrom": 630,
+        "intentValidUntil": 750,
+        "intentIntervalStatus": "available",
+        "resolutionReason": "regra aplicável de maior prioridade",
+        "executionStatus": "unavailable",
+        "executionState": "",
+        "executionId": "",
+        "executedActivity": "",
+        "operation": "",
+        "effectiveTarget": "",
+        "reason": "",
+        "fallback": false,
+        "residualOwnership": false,
+        "navigationStatus": "Succeeded",
+        "navigationReason": "arrived",
+        "pathStatus": "PathComplete",
+        "requestedPosition": {
+          "x": 18.2999954,
+          "y": 8.004466,
+          "z": 3.199997,
+          "status": "available"
+        },
+        "effectivePosition": {
+          "x": 18.2999954,
+          "y": 8.062603,
+          "z": 3.199997,
+          "status": "available"
+        },
+        "distanceToEffectivePosition": 0.0,
+        "distanceStatus": "unavailable_no_current_navmesh_distance",
+        "velocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "status": "available"
+        },
+        "velocityStatus": "available",
+        "pathCorners": [
+          {
+            "x": -3.5,
+            "y": 6.970933,
+            "z": -3.0,
+            "status": "available"
+          },
+          {
+            "x": 18.2999954,
+            "y": 8.062603,
+            "z": 3.199997,
+            "status": "available"
+          }
+        ],
+        "animationStatus": "available",
+        "animationState": "Armature|PickUp_Table",
+        "animationStateHash": -1224063644,
+        "animationStateHashStatus": "available",
+        "lastCompletedStatus": "available",
+        "lastCompletedEvent": "ActivityCompleted",
+        "lastCompletedExecution": "world_ivo-exec-000001",
+        "lastCompletedDay": 1,
+        "lastCompletedMinute": 630,
+        "lastCompletedTimeStatus": "available"
+      }
+    ],
+    "smartObjects": [
+      {
+        "objectId": "npc_world_bench_east",
+        "regionId": "village_square",
+        "displayName": "NPC Integration Bench — East",
+        "status": "available",
+        "regionBoundsStatus": "unavailable_no_bounds_contract",
+        "position": {
+          "x": 5.0,
+          "y": 5.22,
+          "z": -9.0,
+          "status": "available"
+        },
+        "slots": [
+          {
+            "slotId": "sit_left",
+            "state": "Available",
+            "activity": "sit",
+            "ownerNpc": "",
+            "ownerObject": "",
+            "approachPosition": {
+              "x": 3.82,
+              "y": 6.31999969,
+              "z": -9.43,
+              "status": "available"
+            },
+            "approachStatus": "available",
+            "posePosition": {
+              "x": 5.0,
+              "y": 6.87,
+              "z": -9.43,
+              "status": "available"
+            },
+            "poseStatus": "available"
+          },
+          {
+            "slotId": "sit_right",
+            "state": "Available",
+            "activity": "sit",
+            "ownerNpc": "",
+            "ownerObject": "",
+            "approachPosition": {
+              "x": 3.82,
+              "y": 6.31999969,
+              "z": -8.57,
+              "status": "available"
+            },
+            "approachStatus": "available",
+            "posePosition": {
+              "x": 5.0,
+              "y": 6.87,
+              "z": -8.57,
+              "status": "available"
+            },
+            "poseStatus": "available"
+          }
+        ],
+        "duplicateId": false
+      },
+      {
+        "objectId": "npc_world_bench_west",
+        "regionId": "village_square",
+        "displayName": "NPC Integration Bench — West",
+        "status": "available",
+        "regionBoundsStatus": "unavailable_no_bounds_contract",
+        "position": {
+          "x": -5.0,
+          "y": 5.2,
+          "z": -9.0,
+          "status": "available"
+        },
+        "slots": [
+          {
+            "slotId": "sit_left",
+            "state": "Available",
+            "activity": "sit",
+            "ownerNpc": "",
+            "ownerObject": "",
+            "approachPosition": {
+              "x": -3.82,
+              "y": 6.35,
+              "z": -8.57,
+              "status": "available"
+            },
+            "approachStatus": "available",
+            "posePosition": {
+              "x": -5.0,
+              "y": 6.85,
+              "z": -8.57,
+              "status": "available"
+            },
+            "poseStatus": "available"
+          },
+          {
+            "slotId": "sit_right",
+            "state": "Available",
+            "activity": "sit",
+            "ownerNpc": "",
+            "ownerObject": "",
+            "approachPosition": {
+              "x": -3.82,
+              "y": 6.35,
+              "z": -9.43,
+              "status": "available"
+            },
+            "approachStatus": "available",
+            "posePosition": {
+              "x": -5.0,
+              "y": 6.85,
+              "z": -9.43,
+              "status": "available"
+            },
+            "poseStatus": "available"
+          }
+        ],
+        "duplicateId": false
+      },
+      {
+        "objectId": "pier_fishing",
+        "regionId": "pier",
+        "displayName": "Smart Object - Pier Fishing",
+        "status": "available",
+        "regionBoundsStatus": "unavailable_no_bounds_contract",
+        "position": {
+          "x": -36.73,
+          "y": 1.84,
+          "z": -55.8,
+          "status": "available"
+        },
+        "slots": [
+          {
+            "slotId": "fish",
+            "state": "Available",
+            "activity": "fish",
+            "ownerNpc": "",
+            "ownerObject": "",
+            "approachPosition": {
+              "x": -36.73,
+              "y": 1.84,
+              "z": -55.0,
+              "status": "available"
+            },
+            "approachStatus": "available",
+            "posePosition": {
+              "x": -36.73,
+              "y": 1.84,
+              "z": -55.8,
+              "status": "available"
+            },
+            "poseStatus": "available"
+          }
+        ],
+        "duplicateId": false
+      },
+      {
+        "objectId": "water_source_square",
+        "regionId": "water_source_square",
+        "displayName": "StoneWell_CollectWater",
+        "status": "available",
+        "regionBoundsStatus": "unavailable_no_bounds_contract",
+        "position": {
+          "x": -5.0,
+          "y": 6.99,
+          "z": -3.0,
+          "status": "available"
+        },
+        "slots": [
+          {
+            "slotId": "collect_water",
+            "state": "Available",
+            "activity": "collect_water",
+            "ownerNpc": "",
+            "ownerObject": "",
+            "approachPosition": {
+              "x": -3.5,
+              "y": 6.99,
+              "z": -3.0,
+              "status": "available"
+            },
+            "approachStatus": "available",
+            "posePosition": {
+              "x": -3.5,
+              "y": 6.99,
+              "z": -3.0,
+              "status": "available"
+            },
+            "poseStatus": "available"
+          }
+        ],
+        "duplicateId": false
+      }
+    ]
+  },
+  "events": [
+    {
+      "captureOrder": 24,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepCompleted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "water_source_square",
+      "step": "play_animation",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.649403054138322
+    },
+    {
+      "captureOrder": 25,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepStarted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "water_source_square",
+      "step": "move_to",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.649403054138322
+    },
+    {
+      "captureOrder": 26,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepCompleted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "water_source_square",
+      "step": "move_to",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.65081352749433
+    },
+    {
+      "captureOrder": 27,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepStarted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "water_source_square",
+      "step": "release_slot",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.65081352749433
+    },
+    {
+      "captureOrder": 28,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "ResourceReleased",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "water_source_square",
+      "step": "release_slot",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.65081352749433
+    },
+    {
+      "captureOrder": 29,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepCompleted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "water_source_square",
+      "step": "release_slot",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.65081352749433
+    },
+    {
+      "captureOrder": 30,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepStarted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "water_source_square",
+      "step": "find_waypoints",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.65081352749433
+    },
+    {
+      "captureOrder": 31,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepCompleted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "home",
+      "step": "find_waypoints",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.65081352749433
+    },
+    {
+      "captureOrder": 32,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepStarted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "home",
+      "step": "move_to",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 10.65081352749433
+    },
+    {
+      "captureOrder": 37,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepCompleted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "home",
+      "step": "move_to",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 24.899913662131517
+    },
+    {
+      "captureOrder": 38,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepStarted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "home",
+      "step": "unequip_prop",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 24.899913662131517
+    },
+    {
+      "captureOrder": 39,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "StepCompleted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "home",
+      "step": "unequip_prop",
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 24.899913662131517
+    },
+    {
+      "captureOrder": 40,
+      "sourceSequence": 0,
+      "sourceSequenceStatus": "unknown_not_emitted_by_source",
+      "kind": "ActivityCompleted",
+      "npcId": "world_ivo",
+      "executionId": "world_ivo-exec-000001",
+      "intendedActivity": "collect_water",
+      "executedActivity": "collect_water",
+      "target": "home",
+      "step": null,
+      "reason": null,
+      "day": 1,
+      "minute": 630,
+      "operationalSeconds": 24.899913662131517
+    }
+  ]
+}

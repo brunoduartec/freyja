@@ -46,6 +46,7 @@ namespace Freyja.NpcScheduling.Execution
             if(!KnownActions.Contains(step.Action))throw new InvalidDataException(prefix+"operação desconhecida: "+step.Action);
             if(step.Action=="find_target"&&String.IsNullOrWhiteSpace(step.Capability))throw new InvalidDataException(prefix+"capability obrigatória");
             if(step.Action=="find_target"&&String.IsNullOrWhiteSpace(step.Target))throw new InvalidDataException(prefix+"target obrigatório");
+            if(step.Action=="find_waypoints"&&!String.IsNullOrWhiteSpace(step.Target)&&step.Target!="intent_target"&&step.Target!="delivery_target")throw new InvalidDataException(prefix+"target deve ser intent_target ou delivery_target");
             if(step.Action=="move_to"&&String.IsNullOrWhiteSpace(step.Point))throw new InvalidDataException(prefix+"point obrigatório");
             if((step.Action=="play_animation"||step.Action=="hold_animation")&&String.IsNullOrWhiteSpace(step.Animation))throw new InvalidDataException(prefix+"animation obrigatória");
             if(step.Action=="wait"&&(step.Until!="schedule_end"&&step.Until!="duration"))throw new InvalidDataException(prefix+"until deve ser schedule_end ou duration");
@@ -64,14 +65,25 @@ namespace Freyja.NpcScheduling.Execution
             int find=actions.IndexOf("find_target"),reserve=actions.IndexOf("reserve_slot"),occupy=actions.IndexOf("occupy_slot");
             int move=actions.IndexOf("move_to"),align=actions.IndexOf("align_to"),lastMove=actions.LastIndexOf("move_to");
             int release=actions.LastIndexOf("release_slot"),equip=actions.IndexOf("equip_prop"),unequip=actions.IndexOf("unequip_prop"),hold=actions.IndexOf("hold_animation");
+            bool carriesToDelivery=recipe.ActivityId=="collect_water";
             if(reserve>=0&&(find<0||find>reserve||move<reserve||occupy>=0&&align>=0&&(align<move||occupy<align)||occupy>=0&&occupy<move))throw new InvalidDataException(recipe.ActivityId+": ordem de busca/reserva/movimento/alinhamento/ocupação inválida");
             if(occupy>=0&&reserve<0)throw new InvalidDataException(recipe.ActivityId+": occupy_slot sem reserva");
-            if(release>=0&&(reserve<0||lastMove>release))throw new InvalidDataException(recipe.ActivityId+": release_slot deve ocorrer após movimento de saída");
-            if(equip>=0&&(occupy<0||equip<occupy))throw new InvalidDataException(recipe.ActivityId+": equip_prop requer ocupação confirmada");
-            if(unequip>=0&&(equip<0||unequip<equip||release>=0&&unequip>release||lastMove>=0&&unequip>lastMove))throw new InvalidDataException(recipe.ActivityId+": unequip_prop deve remover prop equipado antes da saída e liberação");
+            if(release>=0&&(reserve<0||!carriesToDelivery&&lastMove>release))throw new InvalidDataException(recipe.ActivityId+": release_slot deve ocorrer após movimento de saída");
+            if(equip>=0&&(carriesToDelivery?(reserve<0||equip<reserve||equip>=move):(occupy<0||equip<occupy)))
+                throw new InvalidDataException(recipe.ActivityId+(carriesToDelivery?": collect_water deve equipar após reservar e antes de caminhar à fonte":": equip_prop requer ocupação confirmada"));
+            if(unequip>=0&&(equip<0||unequip<equip||!carriesToDelivery&&release>=0&&unequip>release||!carriesToDelivery&&lastMove>=0&&unequip>lastMove))throw new InvalidDataException(recipe.ActivityId+": unequip_prop deve remover prop equipado antes da saída e liberação");
             if(equip>=0&&unequip<0)throw new InvalidDataException(recipe.ActivityId+": equip_prop requer unequip_prop explícito");
             if(hold>=0&&(occupy<0||hold<occupy||!actions.Skip(hold+1).Contains("wait")))throw new InvalidDataException(recipe.ActivityId+": hold_animation requer slot ocupado e wait posterior");
             if(!String.IsNullOrWhiteSpace(recipe.CleanupAnimation)&&hold<0)throw new InvalidDataException(recipe.ActivityId+": cleanupAnimation requer animação contínua");
+            if(carriesToDelivery)
+            {
+                int collect=actions.IndexOf("play_animation",equip+1);
+                int exitMove=collect<0?-1:actions.IndexOf("move_to",collect+1);
+                int deliveryWaypoints=recipe.Steps.FindIndex(step=>step.Action=="find_waypoints"&&step.Target=="delivery_target");
+                int deliveryMove=deliveryWaypoints<0?-1:actions.IndexOf("move_to",deliveryWaypoints+1);
+                if(find<0||reserve<=find||equip<=reserve||equip>=move||move<=equip||align<=move||occupy<=align||collect<=occupy||exitMove<=collect||release<=exitMove||deliveryWaypoints<=release||deliveryMove<=deliveryWaypoints||unequip<=deliveryMove)
+                    throw new InvalidDataException("collect_water: exige reservar/equipar/caminhar à fonte/coletar/sair/liberar/caminhar à entrega/retirar o prop nessa ordem");
+            }
         }
     }
 }

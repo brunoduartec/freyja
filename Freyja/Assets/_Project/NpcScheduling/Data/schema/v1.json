@@ -19,7 +19,8 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" }, "start": { "$ref": "#/$defs/timeStart" },
         "end": { "$ref": "#/$defs/timeEnd" }, "activityId": { "$ref": "#/$defs/id" },
-        "targetId": { "$ref": "#/$defs/id" }
+        "targetId": { "$ref": "#/$defs/id" },
+        "deliveryTargetId": { "$ref": "#/$defs/id" }
       }
     },
     "activities": {

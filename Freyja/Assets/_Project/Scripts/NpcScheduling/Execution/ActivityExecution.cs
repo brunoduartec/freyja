@@ -121,7 +121,9 @@ namespace Freyja.NpcScheduling.Execution
             if(step.Action=="release_slot") return ReleaseCurrent(now,gameTime)?OperationStatus.Succeeded:OperationStatus.Failed;
             if(step.Action=="find_waypoints")
             {
-                waypoints=ports.FindWaypoints(intent.TargetId,intent.NpcId)??new List<string>();waypointIndex=0;
+                string regionId=step.Target=="delivery_target"?intent.DeliveryTargetId:intent.TargetId;
+                if(String.IsNullOrWhiteSpace(regionId)){reason="target_unavailable";return OperationStatus.Failed;}
+                waypoints=ports.FindWaypoints(regionId,intent.NpcId)??new List<string>();waypointIndex=0;effectiveTarget=regionId;
                 if(waypoints.Count==0){reason="target_unavailable";return OperationStatus.Failed;}return OperationStatus.Succeeded;
             }
             if(step.Action=="wait")
@@ -172,7 +174,7 @@ namespace Freyja.NpcScheduling.Execution
 
         private void Complete(double now,GameTimeSnapshot time)
         {
-            Cleanup(now,time);if(resources.Count>0||operationCancelPending){State=ActivityState.Failed;reason=operationCancelPending?"operation_cancel_failed":"cleanup_failed";Emit(ExecutionEventKind.ActivityFailed,null,reason);return;}
+            Cleanup(now,time);if(resources.Count>0||operationCancelPending||reason=="cleanup_failed"){State=ActivityState.Failed;reason=operationCancelPending?"operation_cancel_failed":"cleanup_failed";Emit(ExecutionEventKind.ActivityFailed,null,reason);return;}
             State=ActivityState.Completed;Emit(ExecutionEventKind.ActivityCompleted,null,null);
         }
         private void Fail(string code,double now,GameTimeSnapshot time)
@@ -200,6 +202,13 @@ namespace Freyja.NpcScheduling.Execution
                 if(released){resources.RemoveAt(i);occupied=false;Emit(ExecutionEventKind.ResourceReleased,"release_slot",null);}
                 else reason="cleanup_failed";
             }
+            CleanupExecutionOwnership();
+        }
+        private void CleanupExecutionOwnership()
+        {
+            if(!(ports is IActivityExecutionCleanup cleanup))return;
+            try{cleanup.CleanupExecution(intent.NpcId,ExecutionId);}
+            catch{reason="cleanup_failed";}
         }
         private bool ReleaseCurrent(double now,GameTimeSnapshot time)
         {
@@ -218,6 +227,7 @@ namespace Freyja.NpcScheduling.Execution
             }
             bool all=true;
             for(int i=resources.Count-1;i>=0;i--){string token=resources[i];bool released=false;try{released=ports.Release(token,intent.NpcId,ExecutionId);}catch{}if(released){resources.RemoveAt(i);occupied=false;Emit(ExecutionEventKind.ResourceReleased,"cleanup_retry",null);}else{all=false;reason="cleanup_failed";}}
+            CleanupExecutionOwnership();
             if(all&&(reason=="cleanup_failed"||reason=="operation_cancel_failed"))reason="cleanup_recovered";
             return all;
         }
@@ -346,10 +356,10 @@ namespace Freyja.NpcScheduling.Execution
             return true;
         }
         private static bool SameCommitment(ActivityIntent a,ActivityIntent b)
-        {return a!=null&&b!=null&&a.NpcId==b.NpcId&&a.ActivityId==b.ActivityId&&a.TargetId==b.TargetId&&a.Origin==b.Origin&&a.SourceId==b.SourceId&&a.EntryId==b.EntryId&&a.Priority==b.Priority&&a.AbsoluteDay==b.AbsoluteDay;}
+        {return a!=null&&b!=null&&a.NpcId==b.NpcId&&a.ActivityId==b.ActivityId&&a.TargetId==b.TargetId&&a.DeliveryTargetId==b.DeliveryTargetId&&a.Origin==b.Origin&&a.SourceId==b.SourceId&&a.EntryId==b.EntryId&&a.Priority==b.Priority&&a.AbsoluteDay==b.AbsoluteDay;}
         private static bool ContinuesAtMidnight(ActivityIntent a,ActivityIntent b)
-        {return a!=null&&b!=null&&a.NpcId==b.NpcId&&a.ActivityId==b.ActivityId&&a.TargetId==b.TargetId&&a.Origin==b.Origin&&a.SourceId==b.SourceId&&a.Priority==b.Priority&&b.AbsoluteDay==a.AbsoluteDay+1&&a.ValidUntil==1440&&b.ValidFrom==0;}
-        private static string Occurrence(ActivityIntent i){return i.NpcId+"|"+i.ActivityId+"|"+i.TargetId+"|"+i.Origin+"|"+i.SourceId+"|"+i.EntryId+"|"+i.AbsoluteDay;}
+        {return a!=null&&b!=null&&a.NpcId==b.NpcId&&a.ActivityId==b.ActivityId&&a.TargetId==b.TargetId&&a.DeliveryTargetId==b.DeliveryTargetId&&a.Origin==b.Origin&&a.SourceId==b.SourceId&&a.Priority==b.Priority&&b.AbsoluteDay==a.AbsoluteDay+1&&a.ValidUntil==1440&&b.ValidFrom==0;}
+        private static string Occurrence(ActivityIntent i){return i.NpcId+"|"+i.ActivityId+"|"+i.TargetId+"|"+i.DeliveryTargetId+"|"+i.Origin+"|"+i.SourceId+"|"+i.EntryId+"|"+i.AbsoluteDay;}
         private static bool HasExpired(ActivityIntent i,GameTimeSnapshot t){return t.AbsoluteDay>i.AbsoluteDay||t.AbsoluteDay==i.AbsoluteDay&&t.MinuteOfDay>=i.ValidUntil;}
     }
 }

@@ -37,7 +37,7 @@ internal static class Tests
         Is(GameTimeSnapshot.ParseMinute("00:00",false)==0,"day start parser");
         bool invalid=false;try{GameTimeSnapshot.ParseMinute("24:01",true);}catch(FormatException){invalid=true;}Is(invalid,"invalid time rejected");
         Is(data.NpcSchedules.Count==5,"five demo NPCs");
-        Is(data.Activities.Count==15&&new[]{"idle","wander","sit","sleep","eat","rest","chat","fish","sell_goods","water_crops","harvest","feed_animals","milk_cow","repair","secret_meeting"}.All(id=>data.Activities.ContainsKey(id)),"complete declared activity catalog");
+        Is(data.Activities.Count==16&&new[]{"idle","wander","sit","sleep","eat","rest","chat","fish","collect_water","sell_goods","water_crops","harvest","feed_animals","milk_cow","repair","secret_meeting"}.All(id=>data.Activities.ContainsKey(id)),"complete declared activity catalog");
         Is(data.Activities["milk_cow"].TargetKind==TargetKind.Object&&data.NpcSchedules["demo_livestock_keeper"].Single(e=>e.ActivityId=="milk_cow").TargetId=="demo_cow","logical object target type and alias");
         foreach(var schedule in data.NpcSchedules){var ordered=schedule.Value.OrderBy(e=>e.Start).ToArray();Is(ordered[0].Start==0&&ordered[ordered.Length-1].End==1440&&ordered.Zip(ordered.Skip(1),(a,b)=>a.End==b.Start).All(x=>x),schedule.Key+" covers contiguous 24 hours");}
         int templateCount=data.NpcSchedules["demo_fisherman"].Count;bool protectedData=false;try{data.NpcSchedules["demo_farmer"].Clear();}catch(NotSupportedException){protectedData=true;}Is(protectedData&&data.NpcSchedules["demo_fisherman"].Count==templateCount,"read-only expanded schedules");

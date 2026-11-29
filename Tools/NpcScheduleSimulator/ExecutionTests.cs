@@ -14,7 +14,7 @@ internal static class ExecutionTests
     public static int Run(ResolvedScheduleData data)
     {
         count=0;TestWorldClockProjection();TestWorldIntegrationSchedules();var recipes=RecipeCatalog.Load(Program.DataPath,data.Activities);
-        Is(recipes.Count==4&&recipes.ContainsKey("idle")&&recipes.ContainsKey("wander")&&recipes.ContainsKey("sit")&&recipes.ContainsKey("fish"),"fish recipe joins the existing activity catalog");
+        Is(recipes.Count==5&&recipes.ContainsKey("idle")&&recipes.ContainsKey("wander")&&recipes.ContainsKey("sit")&&recipes.ContainsKey("fish")&&recipes.ContainsKey("collect_water"),"fish and collect_water recipes join the activity catalog");
         Is(RecipeCatalogRejectsUnknownOperation(data),"recipe whitelist rejects unknown operation");
 
         var sink=new RecordingActivitySink();var ports=new FakeActivityPorts();var coordinator=new ActivityCoordinator("npc_a",recipes,ports,sink);
@@ -56,6 +56,7 @@ internal static class ExecutionTests
         Is(regressed.State==ActivityState.Failed&&regressed.ReasonCode=="clock_regressed","monotonic time regression fails explicitly");
 
         TestSitSuccess(recipes);
+        TestCollectWaterTransport(recipes);
         TestFullBankAndOtherBank(recipes);
         TestPathAndInvalidReservation(recipes);
         TestCleanupRetry(recipes);
@@ -107,7 +108,7 @@ internal static class ExecutionTests
         Is(ids.SelectMany((id,index)=>schedules[index].Select(entry=>new{id,entry})).All(item=>
             (item.entry.ActivityId=="idle"&&item.entry.TargetId==null)||
             ((item.entry.ActivityId=="wander"||item.entry.ActivityId=="sit")&&(item.entry.TargetId=="village_square"||item.entry.TargetId=="beach"))||
-            (item.id=="world_ivo"&&item.entry.ActivityId=="fish"&&item.entry.TargetId=="pier")),
+            (item.id=="world_ivo"&&item.entry.ActivityId=="collect_water"&&item.entry.TargetId=="water_source_square"&&item.entry.DeliveryTargetId=="home")),
             "world integration routines use supported activities and explicit regions");
         ScheduleEntry[] sitEntries=schedules.Select(entries=>entries.Single(entry=>entry.ActivityId=="sit")).ToArray();
         Is(sitEntries.Max(entry=>entry.Start)<sitEntries.Min(entry=>entry.End),"all three sit windows overlap for contention");
@@ -150,6 +151,52 @@ internal static class ExecutionTests
         a.Tick(Intent("a","sit","village_square",1,480,600,"seat"),AtStart,0);b.Tick(Intent("b","sit","village_square",1,480,600,"seat"),AtStart,0);c.Tick(Intent("c","sit","village_square",1,480,600,"seat"),AtStart,0);
         Is(fullPorts.ActiveClaims==2&&fullPorts.ReservedSlotIds.Distinct().Count()==2,"two bank A slots arbitrate exclusive claims");
         Is(fullSink.Events.Any(x=>x.NpcId=="c"&&x.Kind==ExecutionEventKind.ActivityFailed),"third claimant fails when bank A is full");
+    }
+
+    private static void TestCollectWaterTransport(IDictionary<string,ActivityRecipe> recipes)
+    {
+        var steps=new List<ActivityStep>
+        {
+            new ActivityStep{Action="find_target",Capability="collect_water",Target="intent_target"},
+            new ActivityStep{Action="reserve_slot"},
+            new ActivityStep{Action="equip_prop"},
+            new ActivityStep{Action="move_to",Point="approach"},
+            new ActivityStep{Action="align_to",Point="pose"},
+            new ActivityStep{Action="occupy_slot"},
+            new ActivityStep{Action="play_animation",Animation="water_collect"},
+            new ActivityStep{Action="move_to",Point="approach"},
+            new ActivityStep{Action="release_slot"},
+            new ActivityStep{Action="find_waypoints",Target="delivery_target"},
+            new ActivityStep{Action="move_to",Point="next"},
+            new ActivityStep{Action="unequip_prop"}
+        };
+        var waterRecipe=new ActivityRecipe{ActivityId="collect_water",Steps=steps};
+        var extendedRecipes=new Dictionary<string,ActivityRecipe>(recipes,StringComparer.Ordinal){["collect_water"]=waterRecipe};
+        var ports=new FakeActivityPorts();var sink=new RecordingActivitySink();
+        var runner=new ActivityCoordinator("water_npc",extendedRecipes,ports,sink);
+        var intent=new ActivityIntent("water_npc","collect_water","water_source",1,480,600,30,ScheduleOrigin.Base,"tests","collect_once","delivery_region");
+        ActivitySnapshot snapshot=null;
+        for(int i=0;i<40&&ports.ClaimsAtDelivery<0;i++)snapshot=runner.Tick(intent,AtStart,i*.25);
+        Is(ports.PropEquippedAtFirstApproach&&ports.ClaimsAtDelivery==0&&ports.PropEquippedAtDelivery&&ports.PropGenerationAtDelivery==1,
+            "collect_water equips before walking to the source, releases the source reservation, then carries the same prop to delivery (approach="+ports.PropEquippedAtFirstApproach+", claims="+ports.ClaimsAtDelivery+", prop="+ports.PropEquippedAtDelivery+", generation="+ports.PropGenerationAtDelivery+", state="+snapshot?.State+", step="+snapshot?.CurrentOperation+", reason="+snapshot?.ReasonCode+")");
+        Is(sink.Events.FindIndex(x=>x.Kind==ExecutionEventKind.ResourceReleased)>-1&&
+            sink.Events.FindIndex(x=>x.Kind==ExecutionEventKind.ResourceReleased)<sink.Events.FindIndex(x=>x.Kind==ExecutionEventKind.StepStarted&&x.Step=="find_waypoints"),
+            "source release is observable before resolving the delivery region");
+        for(int i=40;i<100&&snapshot?.State!=ActivityState.Completed&&snapshot?.State!=ActivityState.Failed;i++)
+            snapshot=runner.Tick(intent,AtStart,i*.25);
+        Is(snapshot!=null&&snapshot.State==ActivityState.Completed&&ports.ActiveClaims==0&&!ports.PropEquipped,
+            "delivery completes and removes the transported prop");
+        runner.Tick(intent,AtStart,100);
+        Is(sink.Events.Count(x=>x.Kind==ExecutionEventKind.ActivityStarted)==1,
+            "a completed collect_water occurrence does not restart on the next tick");
+
+        var failedPorts=new FakeActivityPorts();var failedRunner=new ActivityCoordinator("water_missing_destination",extendedRecipes,failedPorts,new RecordingActivitySink());
+        var missingDestination=new ActivityIntent("water_missing_destination","collect_water","water_source",1,480,600,30,ScheduleOrigin.Base,"tests","collect_once",null);
+        ActivitySnapshot failed=null;
+        for(int i=0;i<60&&failed?.State!=ActivityState.Failed&&failed?.State!=ActivityState.Completed;i++)
+            failed=failedRunner.Tick(missingDestination,AtStart,i*.25);
+        Is(failed!=null&&failed.State==ActivityState.Failed&&failed.ReasonCode=="target_unavailable"&&failedPorts.ActiveClaims==0&&!failedPorts.PropEquipped,
+            "missing delivery destination fails explicitly and cleans execution-owned resources");
     }
 
     private static void TestFullBankAndOtherBank(IDictionary<string,ActivityRecipe> recipes)

@@ -33614,6 +33614,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2809947297067453402, guid: cb5f2c303425145c5a547a93ab83f541, type: 3}
   m_PrefabInstance: {fileID: 526153208}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &527518836
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1682926889105883567, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3578540034812039093, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6515990803796207266, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_Name
+      value: StoneWell_CollectWater
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
 --- !u!1001 &530414917
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42904,6 +42969,10 @@ MonoBehaviour:
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
   activityPropLocalEulerAngles: {x: 90, y: 0, z: 0}
   activityPropLocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  collectWaterBucketPrefab: {fileID: 9157383773947639731, guid: 5868d96a41fcf4f5f9b54b04aaaf5c3e, type: 3}
+  collectWaterBucketLocalPosition: {x: 0, y: -0.0007, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 270, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!114 &685979442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48737,6 +48806,10 @@ MonoBehaviour:
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
   activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
   activityPropLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
 --- !u!114 &774740939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87966,6 +88039,10 @@ MonoBehaviour:
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
   activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
   activityPropLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
 --- !u!114 &1353667874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133486,3 +133563,4 @@ SceneRoots:
   - {fileID: 1497803572}
   - {fileID: 2009272150}
   - {fileID: 362333986}
+  - {fileID: 527518836}

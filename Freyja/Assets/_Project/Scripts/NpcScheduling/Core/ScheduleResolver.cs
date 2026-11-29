@@ -32,7 +32,7 @@ namespace Freyja.NpcScheduling
             int until=selected.End;
             foreach (var rule in data.Overrides.Where(o=>o.NpcId==npcId && o.Entries.Any(e=>e.Start>time.MinuteOfDay && e.Start<until)))
                 until=Math.Min(until,rule.Entries.Where(e=>e.Start>time.MinuteOfDay).Select(e=>e.Start).DefaultIfEmpty(until).Min());
-            var intent=new ActivityIntent(npcId,selected.ActivityId,selected.TargetId,time.AbsoluteDay,time.MinuteOfDay,until,priority,origin,source,selected.Id);
+            var intent=new ActivityIntent(npcId,selected.ActivityId,selected.TargetId,time.AbsoluteDay,time.MinuteOfDay,until,priority,origin,source,selected.Id,selected.DeliveryTargetId);
             return new ResolutionResult(intent,new ResolutionTrace(origin==ScheduleOrigin.Fallback?"lacuna":"regra aplicável de maior prioridade",diagnostics));
         }
     }

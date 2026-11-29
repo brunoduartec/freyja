@@ -18,9 +18,10 @@ namespace Freyja.NpcScheduling
 
     public sealed class ScheduleEntry
     {
-        public readonly string Id, ActivityId, TargetId;
+        public readonly string Id, ActivityId, TargetId, DeliveryTargetId;
         public readonly int Start, End;
-        public ScheduleEntry(string id, int start, int end, string activityId, string targetId) { Id=id; Start=start; End=end; ActivityId=activityId; TargetId=targetId; }
+        public ScheduleEntry(string id, int start, int end, string activityId, string targetId, string deliveryTargetId=null)
+        { Id=id; Start=start; End=end; ActivityId=activityId; TargetId=targetId; DeliveryTargetId=deliveryTargetId; }
         public bool Contains(int minute) { return minute >= Start && minute < End; }
     }
 
@@ -92,11 +93,12 @@ namespace Freyja.NpcScheduling
 
     public sealed class ActivityIntent
     {
-        public readonly string NpcId, ActivityId, TargetId, SourceId, EntryId;
+        public readonly string NpcId, ActivityId, TargetId, DeliveryTargetId, SourceId, EntryId;
         public readonly int AbsoluteDay, ValidFrom, ValidUntil, Priority;
         public readonly ScheduleOrigin Origin;
-        public ActivityIntent(string npc, string activity, string target, int day, int from, int until, int priority, ScheduleOrigin origin, string source, string entry) { NpcId=npc; ActivityId=activity; TargetId=target; AbsoluteDay=day; ValidFrom=from; ValidUntil=until; Priority=priority; Origin=origin; SourceId=source; EntryId=entry; }
-        public string Identity { get { return ActivityId+"|"+TargetId+"|"+Origin+"|"+SourceId+"|"+EntryId+"|"+Priority; } }
+        public ActivityIntent(string npc, string activity, string target, int day, int from, int until, int priority, ScheduleOrigin origin, string source, string entry, string deliveryTarget=null)
+        { NpcId=npc; ActivityId=activity; TargetId=target; DeliveryTargetId=deliveryTarget; AbsoluteDay=day; ValidFrom=from; ValidUntil=until; Priority=priority; Origin=origin; SourceId=source; EntryId=entry; }
+        public string Identity { get { return ActivityId+"|"+TargetId+"|"+DeliveryTargetId+"|"+Origin+"|"+SourceId+"|"+EntryId+"|"+Priority; } }
     }
 
     public sealed class ResolutionTrace

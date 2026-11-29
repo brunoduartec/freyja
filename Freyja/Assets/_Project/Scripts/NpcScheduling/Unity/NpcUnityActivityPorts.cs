@@ -10,7 +10,7 @@ using UnityEngine.AI;
 namespace Freyja.NpcScheduling.Unity
 {
     [DisallowMultipleComponent]
-    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider
+    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup
     {
         [SerializeField,Min(0.01f)] private float moveTimeoutSeconds = 90f;
         [SerializeField,Min(0.01f)] private float arrivalTolerance = 0.3f;
@@ -21,14 +21,18 @@ namespace Freyja.NpcScheduling.Unity
         [SerializeField] private Vector3 activityPropLocalPosition;
         [SerializeField] private Vector3 activityPropLocalEulerAngles;
         [SerializeField] private Vector3 activityPropLocalScale=Vector3.one;
+        [SerializeField] private GameObject collectWaterBucketPrefab;
+        [SerializeField] private Vector3 collectWaterBucketLocalPosition;
+        [SerializeField] private Vector3 collectWaterBucketLocalEulerAngles;
+        [SerializeField] private Vector3 collectWaterBucketLocalScale=Vector3.one;
 
         private sealed class Claim
         {
             public ReservationHandle Handle;
             public SmartObjectReservationOwner Owner;
             public string NpcId, ExecutionId;
+            public string ActivityId;
             public bool IsOccupied;
-            public GameObject EquippedProp;
         }
         private sealed class Operation
         {
@@ -44,6 +48,7 @@ namespace Freyja.NpcScheduling.Unity
         private readonly Dictionary<string,SmartObjectCandidate> candidates=new Dictionary<string,SmartObjectCandidate>(StringComparer.Ordinal);
         private readonly Dictionary<string,Transform> smartObjectPoints=new Dictionary<string,Transform>(StringComparer.Ordinal);
         private readonly Dictionary<string,Claim> claims=new Dictionary<string,Claim>(StringComparer.Ordinal);
+        private readonly Dictionary<string,GameObject> equippedProps=new Dictionary<string,GameObject>(StringComparer.Ordinal);
         private readonly Dictionary<string,Operation> operations=new Dictionary<string,Operation>(StringComparer.Ordinal);
         private readonly ConditionalWeakTable<ActivityOperation,TerminalOperation> terminalOperations =
             new ConditionalWeakTable<ActivityOperation,TerminalOperation>();
@@ -76,7 +81,7 @@ namespace Freyja.NpcScheduling.Unity
 
         internal void ResetForActorDeactivation()
         {
-            foreach(Claim claim in claims.Values)DestroyEquippedProp(claim);
+            CleanupEquippedProps();
             candidates.Clear();
             smartObjectPoints.Clear();
             claims.Clear();
@@ -87,6 +92,14 @@ namespace Freyja.NpcScheduling.Unity
             animations=null;
             walker=null;
             actor=null;
+        }
+
+        private void OnDestroy(){CleanupEquippedProps();}
+
+        private void CleanupEquippedProps()
+        {
+            foreach(GameObject prop in equippedProps.Values)DestroyEquippedProp(prop);
+            equippedProps.Clear();
         }
 
         public bool TryGetTargetlessPoint(string activityId,string action,string requestedNpcId,out string pointId)
@@ -146,7 +159,7 @@ namespace Freyja.NpcScheduling.Unity
                 return false;
             }
             token=npcId+"/"+executionId+"/claim_"+(++claimSequence).ToString("D8");
-            claims.Add(token,new Claim{Handle=handle,Owner=owner,NpcId=npcId,ExecutionId=executionId});
+            claims.Add(token,new Claim{Handle=handle,Owner=owner,NpcId=npcId,ExecutionId=executionId,ActivityId=source.ActivityId});
             return true;
         }
 
@@ -165,7 +178,6 @@ namespace Freyja.NpcScheduling.Unity
         {
             if(!TryGetClaim(token,requestedNpcId,executionId,out Claim claim))return false;
             if(!claim.Owner.Release(claim.Handle))return false;
-            DestroyEquippedProp(claim);
             claims.Remove(token);
             return true;
         }
@@ -297,30 +309,43 @@ namespace Freyja.NpcScheduling.Unity
 
         private void EquipProp(Operation operation)
         {
-            if(activityPropPrefab==null){SetFailed(operation,"prop_prefab_missing");return;}
-            if(!TryGetOwnedClaim(operation.ExecutionId,out Claim claim)||!claim.IsOccupied||!claim.Handle.IsValid)
-            {SetFailed(operation,"prop_requires_owned_occupied_slot");return;}
-            if(claim.EquippedProp!=null){operation.Status=OperationStatus.Succeeded;return;}
+            if(!TryGetOwnedClaim(operation.ExecutionId,out Claim claim)||!claim.Handle.IsValid||
+                (!claim.IsOccupied&&!String.Equals(claim.ActivityId,"collect_water",StringComparison.Ordinal)))
+            {SetFailed(operation,"prop_requires_owned_reservation");return;}
+            bool isCollectWater=String.Equals(claim.ActivityId,"collect_water",StringComparison.Ordinal);
+            GameObject propPrefab=isCollectWater?collectWaterBucketPrefab:activityPropPrefab;
+            if(propPrefab==null){SetFailed(operation,isCollectWater?"water_bucket_prefab_missing":"prop_prefab_missing");return;}
+            if(equippedProps.TryGetValue(operation.ExecutionId,out GameObject equipped)&&equipped!=null)
+            {operation.Status=OperationStatus.Succeeded;return;}
             Animator animator=actor!=null?actor.GetComponentInChildren<Animator>():null;
             if(animator==null||!animator.isActiveAndEnabled||animator.avatar==null||!animator.avatar.isValid||!animator.avatar.isHuman)
             {SetFailed(operation,"prop_avatar_incompatible");return;}
             Transform hand=animator.GetBoneTransform(activityPropHand);
             if(hand==null||!hand.IsChildOf(actor)){SetFailed(operation,"prop_hand_unavailable");return;}
-            GameObject instance=Instantiate(activityPropPrefab,hand,false);
+            GameObject instance=Instantiate(propPrefab,hand,false);
             if(instance==null){SetFailed(operation,"prop_instantiation_failed");return;}
-            instance.transform.localScale=activityPropLocalScale;
-            instance.transform.localPosition=activityPropLocalPosition;
-            instance.transform.localRotation=Quaternion.Euler(activityPropLocalEulerAngles);
-            claim.EquippedProp=instance;
+            instance.transform.localScale=isCollectWater?collectWaterBucketLocalScale:activityPropLocalScale;
+            instance.transform.localPosition=isCollectWater?collectWaterBucketLocalPosition:activityPropLocalPosition;
+            instance.transform.localRotation=Quaternion.Euler(isCollectWater?collectWaterBucketLocalEulerAngles:activityPropLocalEulerAngles);
+            equippedProps[operation.ExecutionId]=instance;
             operation.Status=OperationStatus.Succeeded;
         }
 
         private void UnequipProp(Operation operation)
         {
-            if(!TryGetOwnedClaim(operation.ExecutionId,out Claim claim)||!claim.IsOccupied)
-            {SetFailed(operation,"prop_requires_owned_occupied_slot");return;}
-            DestroyEquippedProp(claim);
+            if(!equippedProps.TryGetValue(operation.ExecutionId,out GameObject prop)||prop==null)
+            {SetFailed(operation,"prop_not_equipped");return;}
+            DestroyEquippedProp(prop);
+            equippedProps.Remove(operation.ExecutionId);
             operation.Status=OperationStatus.Succeeded;
+        }
+
+        public void CleanupExecution(string requestedNpcId,string executionId)
+        {
+            if(!String.Equals(npcId,requestedNpcId,StringComparison.Ordinal)||String.IsNullOrWhiteSpace(executionId))return;
+            if(!equippedProps.TryGetValue(executionId,out GameObject prop))return;
+            DestroyEquippedProp(prop);
+            equippedProps.Remove(executionId);
         }
 
         private bool TryGetOwnedClaim(string executionId,out Claim result)
@@ -336,11 +361,9 @@ namespace Freyja.NpcScheduling.Unity
             return result!=null;
         }
 
-        private void DestroyEquippedProp(Claim claim)
+        private static void DestroyEquippedProp(GameObject prop)
         {
-            if(claim==null||claim.EquippedProp==null)return;
-            GameObject prop=claim.EquippedProp;
-            claim.EquippedProp=null;
+            if(prop==null)return;
             prop.SetActive(false);
             if(Application.isPlaying)Destroy(prop);else DestroyImmediate(prop);
         }

@@ -23,6 +23,7 @@ namespace Freyja.NpcScheduling.Editor
         private string arrayName = "entries";
         private string previewNpcId;
         private string targetText = "";
+        private string deliveryTargetText = "";
         private string removeIdText = "";
         private string previewFlags = "";
         private const float TimelineHeight = 78f;
@@ -433,7 +434,34 @@ namespace Freyja.NpcScheduling.Editor
                 else targetText = EditorGUILayout.DelayedTextField(oldTarget);
                 EditorGUILayout.LabelField("Destino: " + destinationStatus + " · snapshot " + (repository.Destinations?.CapturedAtUtc.ToString("HH:mm:ss 'UTC'") ?? "indisponível") +
                     (repository.Destinations == null ? "" : " · cena " + Path.GetFileNameWithoutExtension(repository.Destinations.CapturedScene)) + " · " + destinationEvidence, EditorStyles.miniLabel);
-                if (nextId != (string)selected["id"] || nextStart != (string)selected["start"] || nextEnd != (string)selected["end"] || activity != (string)selected["activityId"] || targetText != oldTarget)
+                string oldDeliveryTarget = (string)selected["deliveryTargetId"] ?? "";
+                if (activity == "collect_water")
+                {
+                    EditorGUILayout.LabelField("Destino de entrega", EditorStyles.miniLabel);
+                    NpcScheduleDestinationOption[] deliveryOptions = repository.Destinations != null
+                        ? repository.Destinations.Choices("wander", TargetKind.Location)
+                        : Array.Empty<NpcScheduleDestinationOption>();
+                    string deliveryStatus = repository.Destinations?.StatusFor("wander", TargetKind.Location, oldDeliveryTarget) ?? "unverified";
+                    NpcScheduleDestinationOption selectedDelivery = deliveryOptions.FirstOrDefault(x => x.Id == oldDeliveryTarget);
+                    string deliveryEvidence = selectedDelivery?.Evidence ??
+                        (deliveryStatus == "unavailable" ? "a região não possui waypoint ativo na cena capturada" :
+                        deliveryStatus == "invalid_target" ? "destino de entrega inválido" :
+                        deliveryStatus == "unverified" ? "região não comprovada no snapshot da cena" : "região com waypoint ativo");
+                    if (deliveryOptions.Length > 0)
+                    {
+                        var choices = deliveryOptions.ToList();
+                        if (!string.IsNullOrEmpty(oldDeliveryTarget) && !choices.Any(x => x.Id == oldDeliveryTarget))
+                            choices.Insert(0, new NpcScheduleDestinationOption { Id = oldDeliveryTarget, Label = oldDeliveryTarget + " · " + deliveryStatus, Status = deliveryStatus, Evidence = deliveryEvidence });
+                        string[] labels = choices.Select(x => x.Label).ToArray();
+                        int deliveryIndex = choices.FindIndex(x => x.Id == oldDeliveryTarget);
+                        int nextDelivery = EditorGUILayout.Popup(Math.Max(0, deliveryIndex), labels);
+                        if (nextDelivery >= 0 && nextDelivery < choices.Count) deliveryTargetText = choices[nextDelivery].Id;
+                    }
+                    else deliveryTargetText = EditorGUILayout.DelayedTextField(oldDeliveryTarget);
+                    EditorGUILayout.LabelField("Entrega: " + deliveryStatus + " · " + deliveryEvidence, EditorStyles.miniLabel);
+                }
+                else deliveryTargetText = oldDeliveryTarget;
+                if (nextId != (string)selected["id"] || nextStart != (string)selected["start"] || nextEnd != (string)selected["end"] || activity != (string)selected["activityId"] || targetText != oldTarget || deliveryTargetText != oldDeliveryTarget)
                 {
                     JObject root = JObject.Parse(session.Draft);
                     JObject target = root;
@@ -443,6 +471,7 @@ namespace Freyja.NpcScheduling.Editor
                     {
                         entry["id"] = nextId; entry["start"] = nextStart; entry["end"] = nextEnd; entry["activityId"] = activity;
                         if (string.IsNullOrWhiteSpace(targetText)) entry.Remove("targetId"); else entry["targetId"] = targetText;
+                        if (string.IsNullOrWhiteSpace(deliveryTargetText)) entry.Remove("deliveryTargetId"); else entry["deliveryTargetId"] = deliveryTargetText;
                         session.SelectedEntryId = nextId;
                         session.ReplaceDraft(root.ToString(Formatting.Indented));
                     }
@@ -590,7 +619,7 @@ namespace Freyja.NpcScheduling.Editor
             var used = new HashSet<string>(entries.OfType<JObject>().Select(x => (string)x["id"]), StringComparer.Ordinal);
             string id = "new_entry"; int suffix = 1; while (used.Contains(id)) id = "new_entry_" + suffix++;
             var entry = new JObject { ["id"] = id, ["start"] = "08:00", ["end"] = "09:00", ["activityId"] = "idle" };
-            entries.Add(entry); session.SelectedEntryId = id; targetText = ""; SelectEntry(entry); session.ReplaceDraft(root.ToString(Formatting.Indented));
+            entries.Add(entry); session.SelectedEntryId = id; targetText = ""; deliveryTargetText = ""; SelectEntry(entry); session.ReplaceDraft(root.ToString(Formatting.Indented));
         }
 
         private void DuplicateEntry()
@@ -614,6 +643,7 @@ namespace Freyja.NpcScheduling.Editor
             pendingInheritedTemplate = null;
             session.SelectedEntryId = (string)item["id"];
             targetText = (string)item["targetId"] ?? "";
+            deliveryTargetText = (string)item["deliveryTargetId"] ?? "";
         }
 
         private void Save()

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <pattern id="grid" width="55" height="55" patternUnits="userSpaceOnUse">
+      <path d="M55 0H0V55" fill="none" stroke="#d8d0bf" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f1df"/><stop offset="1" stop-color="#e9dec6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#paper)"/>
+  <rect x="90" y="90" width="1020" height="460" fill="url(#grid)" opacity=".7"/>
+  <text x="90" y="58" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#43392d">FONTE E IVO — VISTA LATERAL</text>
+  <text x="90" y="82" font-family="Arial, sans-serif" font-size="15" fill="#766a58">Comparação em escala comum · fonte com 2,00 m de altura · Ivo com 1,83 m</text>
+  <line x1="140" y1="536" x2="1040" y2="536" stroke="#665b4c" stroke-width="3"/>
+  <g stroke="#9d907a" stroke-width="1.5" fill="#766a58" font-family="Arial, sans-serif" font-size="14">
+    <line x1="140" y1="536" x2="140" y2="548"/><text x="132" y="570" stroke="none">0</text>
+    <line x1="360" y1="536" x2="360" y2="548"/><text x="348" y="570" stroke="none">1 m</text>
+    <line x1="580" y1="536" x2="580" y2="548"/><text x="568" y="570" stroke="none">2 m</text>
+    <line x1="800" y1="536" x2="800" y2="548"/><text x="788" y="570" stroke="none">3 m</text>
+    <line x1="1020" y1="536" x2="1020" y2="548"/><text x="1008" y="570" stroke="none">4 m</text>
+  </g>
+  <!-- Atual source silhouette: 2.036 m wide x 2.000 m tall. -->
+  <g stroke="#6f5b45" stroke-width="3" stroke-linejoin="round">
+    <path d="M185 115 L237 96 L685 96 L737 115 L719 133 L203 133 Z" fill="#c86d48"/>
+    <path d="M205 116 L242 107 L680 107 L717 116" fill="none" stroke="#e18a5e" stroke-width="8"/>
+    <path d="M226 128 L250 128 L250 315 L226 315 Z M672 128 L696 128 L696 315 L672 315 Z" fill="#8c6948"/>
+    <path d="M219 304 L703 304 L703 493 Q461 536 219 493 Z" fill="#d2b989"/>
+    <path d="M219 356 Q340 335 461 356 Q582 377 703 356 M219 410 Q340 389 461 410 Q582 431 703 410 M219 464 Q340 443 461 464 Q582 485 703 464 M340 305 L340 356 M582 305 L582 356 M461 357 L461 410 M340 411 L340 464 M582 411 L582 464 M461 465 L461 510" fill="none" stroke="#a88c64" stroke-width="3"/>
+    <ellipse cx="461" cy="305" rx="242" ry="25" fill="#e4d2ae"/>
+    <ellipse cx="461" cy="305" rx="155" ry="15" fill="#584b3b"/>
+    <path d="M420 280 Q461 230 502 280 M423 280 L431 326 Q461 342 491 326 L499 280 Z" fill="#bd8155" stroke-width="3"/>
+    <path d="M422 291 L497 291 M427 307 L493 307 M430 323 L492 323" fill="none" stroke="#936546" stroke-width="3"/>
+  </g>
+  <!-- Ivo reference silhouette: 1.83 m tall. -->
+  <g stroke="#43392d" stroke-width="4" stroke-linejoin="round">
+    <path d="M846 416 L876 416 L872 495 L862 522 L832 522 L843 495 Z" fill="#514738"/>
+    <path d="M887 416 L916 416 L921 495 L934 519 L904 524 L890 496 Z" fill="#514738"/>
+    <path d="M831 517 L865 517 L865 532 L816 532 Q813 521 831 517 Z M904 518 L934 514 L955 528 L953 536 L902 536 Z" fill="#9b6744"/>
+    <path d="M833 247 L914 247 L935 316 L919 422 L833 422 L813 317 Z" fill="#b9a27b"/>
+    <path d="M830 262 L804 278 L781 348 L794 356 L824 314 M916 263 L941 278 L961 342 L948 351 L922 315" fill="#b9a27b"/>
+    <path d="M781 348 L794 356 L791 372 L780 371 Z M948 351 L961 342 L969 360 L958 368 Z" fill="#956848"/>
+    <path d="M837 421 L915 421 L916 435 L833 435 Z" fill="#69513a"/>
+    <path d="M863 225 L863 244 L888 244 L888 225" fill="#9a6b4a"/>
+    <path d="M850 173 Q874 151 899 173 L904 205 L891 229 L859 228 L845 204 Z" fill="#c18a63"/>
+    <path d="M847 190 Q840 161 862 150 Q890 144 904 167 L900 184 L883 173 L862 179 L855 197 Z" fill="#484039"/>
+    <path d="M861 197 L868 197 M883 197 L890 197 M870 212 L882 213" fill="none" stroke="#654733" stroke-width="3"/>
+  </g>
+  <line x1="759" y1="96" x2="759" y2="536" stroke="#705f4a" stroke-width="2"/>
+  <line x1="751" y1="96" x2="767" y2="96" stroke="#705f4a" stroke-width="2"/>
+  <line x1="751" y1="536" x2="767" y2="536" stroke="#705f4a" stroke-width="2"/>
+  <text x="776" y="304" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#43392d" transform="rotate(90 776 304)">2,00 m</text>
+  <line x1="986" y1="133" x2="986" y2="536" stroke="#705f4a" stroke-width="2"/>
+  <line x1="978" y1="133" x2="994" y2="133" stroke="#705f4a" stroke-width="2"/>
+  <line x1="978" y1="536" x2="994" y2="536" stroke="#705f4a" stroke-width="2"/>
+  <text x="1003" y="333" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#43392d" transform="rotate(90 1003 333)">1,83 m</text>
+  <text x="265" y="602" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#43392d">Fonte (largura 2,04 m)</text>
+  <text x="824" y="602" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#43392d">Ivo</text>
+  <rect x="90" y="635" width="1020" height="38" rx="6" fill="#ede3cf"/>
+  <text x="108" y="660" font-family="Arial, sans-serif" font-size="15" fill="#544838">O balde suspenso faz parte da fonte. O prefab independente é a cópia que o NPC transporta.</text>
+</svg>

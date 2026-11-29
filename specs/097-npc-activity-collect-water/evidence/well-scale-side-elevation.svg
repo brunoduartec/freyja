@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <pattern id="grid" width="55" height="55" patternUnits="userSpaceOnUse">
+      <path d="M55 0H0V55" fill="none" stroke="#d8d0bf" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f1df"/>
+      <stop offset="1" stop-color="#e9dec6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#paper)"/>
+  <rect x="90" y="90" width="1020" height="460" fill="url(#grid)" opacity=".7"/>
+  <text x="90" y="58" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#43392d">FONTE E PESSOA — VISTA LATERAL</text>
+  <text x="90" y="82" font-family="Arial, sans-serif" font-size="15" fill="#766a58">Proporções medidas dos assets atuais no Unity/Blender · escala linear comum · antes de redimensionar</text>
+
+  <!-- Baseline and meter marks: 220 px per metre -->
+  <line x1="140" y1="536" x2="1040" y2="536" stroke="#665b4c" stroke-width="3"/>
+  <g stroke="#9d907a" stroke-width="1.5" fill="#766a58" font-family="Arial, sans-serif" font-size="14">
+    <line x1="140" y1="536" x2="140" y2="548"/><text x="132" y="570" stroke="none">0</text>
+    <line x1="360" y1="536" x2="360" y2="548"/><text x="348" y="570" stroke="none">1 m</text>
+    <line x1="580" y1="536" x2="580" y2="548"/><text x="568" y="570" stroke="none">2 m</text>
+    <line x1="800" y1="536" x2="800" y2="548"/><text x="788" y="570" stroke="none">3 m</text>
+    <line x1="1020" y1="536" x2="1020" y2="548"/><text x="1008" y="570" stroke="none">4 m</text>
+  </g>
+
+  <!-- Well, 1.00 m wide by 0.982 m tall (220 px/m). -->
+  <g stroke="#6f5b45" stroke-width="3" stroke-linejoin="round">
+    <!-- canopy -->
+    <path d="M214 355 L257 320 L433 320 L476 355 L463 365 L227 365 Z" fill="#c86d48"/>
+    <path d="M230 357 L259 335 L431 335 L460 357" fill="none" stroke="#e18a5e" stroke-width="7"/>
+    <!-- posts -->
+    <path d="M244 360 L263 360 L263 431 L244 431 Z" fill="#8c6948"/>
+    <path d="M427 360 L446 360 L446 431 L427 431 Z" fill="#8c6948"/>
+    <!-- stone wall -->
+    <path d="M250 420 L440 420 L440 512 Q345 536 250 512 Z" fill="#d2b989"/>
+    <path d="M250 450 Q297 438 345 450 Q392 462 440 450 M250 480 Q297 468 345 480 Q392 492 440 480 M295 421 L295 449 M390 421 L390 450 M345 451 L345 479 M295 480 L295 519 M390 480 L390 519" fill="none" stroke="#a88c64" stroke-width="2"/>
+    <ellipse cx="345" cy="421" rx="95" ry="17" fill="#e4d2ae"/>
+    <ellipse cx="345" cy="421" rx="61" ry="10" fill="#584b3b"/>
+    <!-- decorative hanging bucket, measured 0.198 m tall -->
+    <path d="M329 395 Q345 375 361 395 M330 396 L333 418 Q345 424 357 418 L360 396 Z" fill="#bd8155" stroke-width="2"/>
+    <path d="M329 400 L360 400 M332 408 L358 408 M333 416 L357 416" fill="none" stroke="#936546" stroke-width="2"/>
+  </g>
+  <line x1="214" y1="590" x2="476" y2="590" stroke="#705f4a" stroke-width="2"/>
+  <line x1="214" y1="582" x2="214" y2="598" stroke="#705f4a" stroke-width="2"/>
+  <line x1="476" y1="582" x2="476" y2="598" stroke="#705f4a" stroke-width="2"/>
+  <text x="283" y="618" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#43392d">Poço: 1,00 m de largura</text>
+  <line x1="493" y1="320" x2="493" y2="536" stroke="#705f4a" stroke-width="2"/>
+  <line x1="485" y1="320" x2="501" y2="320" stroke="#705f4a" stroke-width="2"/>
+  <line x1="485" y1="536" x2="501" y2="536" stroke="#705f4a" stroke-width="2"/>
+  <text x="510" y="437" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#43392d" transform="rotate(90 510 437)">0,98 m</text>
+
+  <!-- Low-poly person silhouette, 1.83 m tall (403 px). -->
+  <g stroke="#43392d" stroke-width="4" stroke-linejoin="round">
+    <!-- legs and boots -->
+    <path d="M742 416 L772 416 L769 495 L759 522 L729 522 L740 495 Z" fill="#514738"/>
+    <path d="M783 416 L812 416 L817 495 L830 519 L800 524 L786 496 Z" fill="#514738"/>
+    <path d="M728 517 L762 517 L762 532 L713 532 Q710 521 728 517 Z" fill="#9b6744"/>
+    <path d="M800 518 L830 514 L851 528 L849 536 L798 536 Z" fill="#9b6744"/>
+    <!-- torso and arms -->
+    <path d="M729 247 L810 247 L831 316 L815 422 L729 422 L709 317 Z" fill="#b9a27b"/>
+    <path d="M726 262 L700 278 L677 348 L690 356 L720 314" fill="#b9a27b"/>
+    <path d="M812 263 L837 278 L857 342 L844 351 L818 315" fill="#b9a27b"/>
+    <path d="M677 348 L690 356 L687 372 L676 371 Z M844 351 L857 342 L865 360 L854 368 Z" fill="#956848"/>
+    <path d="M733 421 L811 421 L812 435 L729 435 Z" fill="#69513a"/>
+    <!-- head, hair, neck -->
+    <path d="M759 225 L759 244 L784 244 L784 225" fill="#9a6b4a"/>
+    <path d="M746 173 Q770 151 795 173 L800 205 L787 229 L755 228 L741 204 Z" fill="#c18a63"/>
+    <path d="M743 190 Q736 161 758 150 Q786 144 800 167 L796 184 L779 173 L758 179 L751 197 Z" fill="#484039"/>
+    <!-- simple low-poly face -->
+    <path d="M757 197 L764 197 M779 197 L786 197 M766 212 L778 213" fill="none" stroke="#654733" stroke-width="3"/>
+  </g>
+  <line x1="883" y1="133" x2="883" y2="536" stroke="#705f4a" stroke-width="2"/>
+  <line x1="875" y1="133" x2="891" y2="133" stroke="#705f4a" stroke-width="2"/>
+  <line x1="875" y1="536" x2="891" y2="536" stroke="#705f4a" stroke-width="2"/>
+  <text x="900" y="335" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#43392d" transform="rotate(90 900 335)">Ivo: 1,83 m</text>
+  <text x="701" y="600" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#43392d">Pessoa de referência</text>
+
+  <rect x="90" y="635" width="1020" height="38" rx="6" fill="#ede3cf"/>
+  <text x="108" y="660" font-family="Arial, sans-serif" font-size="15" fill="#544838">O bucket decorativo está representado dentro do poço; o balde carregado permanece como prefab separado.</text>
+</svg>
