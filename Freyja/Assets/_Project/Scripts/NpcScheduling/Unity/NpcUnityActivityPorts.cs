@@ -22,9 +22,12 @@ namespace Freyja.NpcScheduling.Unity
         [SerializeField] private Vector3 activityPropLocalEulerAngles;
         [SerializeField] private Vector3 activityPropLocalScale=Vector3.one;
         [SerializeField] private GameObject collectWaterBucketPrefab;
+        [SerializeField] private HumanBodyBones collectWaterBucketHand=HumanBodyBones.RightHand;
         [SerializeField] private Vector3 collectWaterBucketLocalPosition;
         [SerializeField] private Vector3 collectWaterBucketLocalEulerAngles;
         [SerializeField] private Vector3 collectWaterBucketLocalScale=Vector3.one;
+        [SerializeField,HideInInspector] private string collectWaterBucketAppliedRevision;
+        [SerializeField,HideInInspector] private string collectWaterBucketAppliedStateHash;
 
         private sealed class Claim
         {
@@ -320,8 +323,10 @@ namespace Freyja.NpcScheduling.Unity
             Animator animator=actor!=null?actor.GetComponentInChildren<Animator>():null;
             if(animator==null||!animator.isActiveAndEnabled||animator.avatar==null||!animator.avatar.isValid||!animator.avatar.isHuman)
             {SetFailed(operation,"prop_avatar_incompatible");return;}
-            Transform hand=animator.GetBoneTransform(activityPropHand);
-            if(hand==null||!hand.IsChildOf(actor)){SetFailed(operation,"prop_hand_unavailable");return;}
+            HumanBodyBones handBone=isCollectWater?collectWaterBucketHand:activityPropHand;
+            Transform hand=animator.GetBoneTransform(handBone);
+            if(hand==null||!hand.IsChildOf(actor))
+            {SetFailed(operation,isCollectWater?"water_bucket_hand_unavailable":"prop_hand_unavailable");return;}
             GameObject instance=Instantiate(propPrefab,hand,false);
             if(instance==null){SetFailed(operation,"prop_instantiation_failed");return;}
             instance.transform.localScale=isCollectWater?collectWaterBucketLocalScale:activityPropLocalScale;

@@ -106,8 +106,29 @@ namespace Freyja.StudioProof.Editor
                 bucketUsesNeutralMaterial = ApplyPreviewMaterialToUnassignedRenderers(bucket, temporaryMaterials);
                 ExportRoot(bucket.transform, settings, output, "bucket");
 
-                var hand = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.RightHand) : null;
-                if (!hand) throw new InvalidOperationException("The Ivo Animator does not expose a Humanoid RightHand bone.");
+                var rightHand = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.RightHand) : null;
+                if (!rightHand) throw new InvalidOperationException("The Ivo Animator does not expose a Humanoid RightHand bone.");
+                var bones = new System.Collections.Generic.List<BonePreview>
+                {
+                    new BonePreview
+                    {
+                        id = "right-hand",
+                        name = "Mão direita",
+                        semanticId = "RightHand",
+                        nodePath = GetRelativePath(character.transform, rightHand)
+                    }
+                };
+                var leftHand = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.LeftHand) : null;
+                if (leftHand)
+                {
+                    bones.Add(new BonePreview
+                    {
+                        id = "left-hand",
+                        name = "Mão esquerda",
+                        semanticId = "LeftHand",
+                        nodePath = GetRelativePath(character.transform, leftHand)
+                    });
+                }
                 var manifest = new PreviewManifest
                 {
                     schemaVersion = 1,
@@ -131,10 +152,7 @@ namespace Freyja.StudioProof.Editor
                         loop = AnimationUtility.GetAnimationClipSettings(source).loopTime,
                         rootMotion = false
                     }).ToArray(),
-                    bones = new[]
-                    {
-                        new BonePreview { id = "right-hand", name = "Right Hand", semanticId = "RightHand", nodePath = GetRelativePath(character.transform, hand) }
-                    },
+                    bones = bones.ToArray(),
                     props = new[]
                     {
                         new PropPreview

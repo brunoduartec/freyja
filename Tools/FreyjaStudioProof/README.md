@@ -36,7 +36,8 @@ Arquivo previews/manifest.json:
     }
   ],
   "bones": [
-    { "id": "right-hand", "name": "Mão direita", "semanticId": "RightHand", "nodePath": "Ivo/Hips/Spine/RightHand" }
+    { "id": "right-hand", "name": "Mão direita", "semanticId": "RightHand", "nodePath": "Ivo/Hips/Spine/RightHand" },
+    { "id": "left-hand", "name": "Mão esquerda", "semanticId": "LeftHand", "nodePath": "Ivo/Hips/Spine/LeftHand" }
   ],
   "props": [
     {
@@ -62,7 +63,11 @@ O aplicador salva dez renders locais em `previews/captures/`, um por clip/instan
 
 ## Persistência
 
-O serviço local lê e grava um documento em data/attachment.json. Updates usam If-Match. Uma criação usa If-None-Match: *. IDs Unity permanecem strings para preservar 64 bits. O servidor valida vetores e normaliza quaternion. Posição, rotação e escala são editáveis para ajustes locais; escala deve permanecer positiva. Ele grava somente o documento local. O aplicador Unity aplica o documento somente à instância descartável em PreviewScene.
+O serviço local lê e grava um documento em data/attachment.json. `bone.semanticId` aceita `RightHand` ou `LeftHand`, mas `semanticId` e `nodePath` precisam existir juntos no manifesto da geração atual. A mão escolhida e o TRS formam um único encaixe; o viewer reparenta o mesmo prop para atualizar a prévia. Updates usam If-Match e gravações concorrentes são serializadas para que apenas uma revisão possa vencer. Uma criação usa If-None-Match: *. IDs Unity permanecem strings para preservar 64 bits. O servidor valida vetores e normaliza quaternion. Posição, rotação e escala são editáveis para ajustes locais; escala deve permanecer positiva. Ele grava somente o documento local. O aplicador Unity aplica o documento somente à instância descartável em PreviewScene.
+
+No visualizador, os botões **Mover**, **Girar** e **Escalar** alternam o TransformControls em espaço local. Arrastar sincroniza os campos numéricos e mantém o TRS Unity por meio da conversão de base usada pelo GLB. Durante o arraste, a animação pausa e os controles de órbita e scrub ficam suspensos; ao soltar, o estado anterior é restaurado. Escala permanece positiva.
+
+Os testes de conversão de TRS e contrato HTTP rodam com `npm test`. Os testes HTTP criam uma raiz temporária com manifesto e GLBs de fixture e removem esses arquivos ao terminar; `data/attachment.json` e as prévias do projeto não são alterados.
 
 ### Candidato de calibração visual
 

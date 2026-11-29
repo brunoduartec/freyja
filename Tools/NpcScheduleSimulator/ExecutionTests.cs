@@ -57,6 +57,7 @@ internal static class ExecutionTests
 
         TestSitSuccess(recipes);
         TestCollectWaterTransport(recipes);
+        TestPropHandRouting(recipes);
         TestFullBankAndOtherBank(recipes);
         TestPathAndInvalidReservation(recipes);
         TestCleanupRetry(recipes);
@@ -197,6 +198,30 @@ internal static class ExecutionTests
             failed=failedRunner.Tick(missingDestination,AtStart,i*.25);
         Is(failed!=null&&failed.State==ActivityState.Failed&&failed.ReasonCode=="target_unavailable"&&failedPorts.ActiveClaims==0&&!failedPorts.PropEquipped,
             "missing delivery destination fails explicitly and cleans execution-owned resources");
+    }
+
+    private static void TestPropHandRouting(IDictionary<string,ActivityRecipe> recipes)
+    {
+        var waterPorts=new FakeActivityPorts{CollectWaterBucketHand="LeftHand"};
+        var waterRunner=new ActivityCoordinator("water_hand",recipes,waterPorts,new RecordingActivitySink());
+        var waterIntent=new ActivityIntent("water_hand","collect_water","water_source",1,480,600,30,ScheduleOrigin.Base,"tests","left_bucket_hand","delivery_region");
+        var water=DriveToAction(waterRunner,waterIntent,waterPorts,"move_to",AtStart,0);
+        Is(water.State==ActivityState.Moving&&waterPorts.PropEquipped&&waterPorts.EquippedHand=="LeftHand",
+            "collect_water equips the bucket on its configured left hand");
+        var waterCancelled=waterRunner.Cancel("hand_test_cleanup",AtStart,20);
+        if(waterCancelled.HasResidualOwnership)CompleteResidual(waterRunner,AtStart,20);
+        Is(waterPorts.ActiveClaims==0&&!waterPorts.PropEquipped,"collect_water hand test cleans its prop and reservation");
+
+        var fishPorts=new FakeActivityPorts{EnableFishingTarget=true,CollectWaterBucketHand="LeftHand",ActivityPropHand="RightHand"};
+        var fishRunner=new ActivityCoordinator("fish_hand",recipes,fishPorts,new RecordingActivitySink());
+        var fishIntent=new ActivityIntent("fish_hand","fish","pier",1,480,600,30,ScheduleOrigin.Base,"tests","right_fishing_hand");
+        var fish=DriveToAction(fishRunner,fishIntent,fishPorts,"wait",AtStart,0);
+        Is(fish.State==ActivityState.Executing&&fishPorts.PropEquipped&&fishPorts.EquippedHand=="RightHand",
+            "fish keeps the generic right-hand binding when the bucket hand is left");
+        var fishCancelled=fishRunner.Cancel("hand_test_cleanup",AtStart,20);
+        if(fishCancelled.HasResidualOwnership)CompleteResidual(fishRunner,AtStart,20);
+        Is(fishPorts.ActiveClaims==0&&!fishPorts.PropEquipped&&fishPorts.AnimationRequests.Contains("fish_stop"),
+            "fish hand regression cleanup restores the pose, prop and reservation");
     }
 
     private static void TestFullBankAndOtherBank(IDictionary<string,ActivityRecipe> recipes)

@@ -10,6 +10,7 @@ const documentPath = resolve(root, "data/attachment.json");
 const unityReportPath = resolve(previewRoot, "attachment-report.json");
 const browserReportPath = resolve(root, "data/browser-comparison.json");
 const port = Number(process.env.PORT ?? 8009);
+let documentWriteQueue = Promise.resolve();
 
 function response(res, status, value, headers = {}) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", ...headers });
@@ -46,8 +47,9 @@ function validateDocument(document) {
       throw new Error("GUID e localFileId devem ser preservados como texto decimal.");
     }
   }
-  if (document.bone?.semanticId !== "RightHand" || typeof document.bone?.nodePath !== "string") {
-    throw new Error("O documento exige o caminho confirmado da RightHand.");
+  if (!["RightHand", "LeftHand"].includes(document.bone?.semanticId) ||
+      typeof document.bone?.nodePath !== "string" || !document.bone.nodePath.trim()) {
+    throw new Error("A mão deve ser RightHand ou LeftHand e incluir o caminho do osso.");
   }
   const vectors = [document.localPosition, document.localRotation, document.localScale];
   if (vectors.some((vector) => !Array.isArray(vector) || vector.some((value) => !Number.isFinite(value)))) {
@@ -117,6 +119,12 @@ function staleDocumentError(message) {
   const error = new Error(message);
   error.status = 409;
   return error;
+}
+
+function serializeDocumentWrite(update) {
+  const result = documentWriteQueue.then(update, update);
+  documentWriteQueue = result.then(() => undefined, () => undefined);
+  return result;
 }
 
 async function handle(req, res) {
@@ -215,20 +223,24 @@ async function handle(req, res) {
       const document = await readBody(req);
       validateDocument(document);
       assertDocumentMatchesManifest(document, await readManifest());
-      const current = await readFile(documentPath, "utf8").catch(() => null);
-      const expected = current === null ? "*" : '"' + Buffer.from(current).toString("base64url") + '"';
-      if ((current === null && req.headers["if-none-match"] !== "*") ||
-          (current !== null && req.headers["if-match"] !== expected)) {
+      const result = await serializeDocumentWrite(async () => {
+        const current = await readFile(documentPath, "utf8").catch(() => null);
+        const expected = current === null ? "*" : '"' + Buffer.from(current).toString("base64url") + '"';
+        if ((current === null && req.headers["if-none-match"] !== "*") ||
+            (current !== null && req.headers["if-match"] !== expected)) return null;
+        document.revision = randomUUID();
+        const serialized = JSON.stringify(document, null, 2) + "\n";
+        await mkdir(dirname(documentPath), { recursive: true });
+        const temporary = documentPath + "." + randomUUID() + ".tmp";
+        await writeFile(temporary, serialized, { flag: "wx" });
+        await rename(temporary, documentPath);
+        return { serialized, etag: '"' + Buffer.from(serialized).toString("base64url") + '"' };
+      });
+      if (!result) {
         response(res, 409, { error: "Conflito. Releia o documento antes de gravar." });
         return;
       }
-      document.revision = randomUUID();
-      const serialized = JSON.stringify(document, null, 2) + "\n";
-      await mkdir(dirname(documentPath), { recursive: true });
-      const temporary = documentPath + "." + randomUUID() + ".tmp";
-      await writeFile(temporary, serialized, { flag: "wx" });
-      await rename(temporary, documentPath);
-      response(res, 200, document, { ETag: '"' + Buffer.from(serialized).toString("base64url") + '"' });
+      response(res, 200, document, { ETag: result.etag });
     } catch (error) {
       response(res, error.status ?? 400, { error: error.message });
     }

@@ -28,11 +28,13 @@ internal sealed class RecordingActivitySink : IActivityEventSink
 
 internal sealed class FakeActivityPorts : IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup
 {
-    private sealed class Claim { public ActivityCandidate Candidate; public string Npc,Execution; public bool Occupied,Invalid; }
+    private sealed class Claim { public ActivityCandidate Candidate; public string Npc,Execution,ActivityId; public bool Occupied,Invalid; }
     private readonly Dictionary<string,Claim> claims=new Dictionary<string,Claim>(StringComparer.Ordinal);
     private readonly HashSet<string> activeOps=new HashSet<string>(StringComparer.Ordinal);
     private readonly HashSet<string> stoodUpExecutions=new HashSet<string>(StringComparer.Ordinal);
+    private readonly HashSet<string> stoppedFishingExecutions=new HashSet<string>(StringComparer.Ordinal);
     private readonly HashSet<string> exitedInteractionExecutions=new HashSet<string>(StringComparer.Ordinal);
+    private readonly Dictionary<string,string> candidateActivityIds=new Dictionary<string,string>(StringComparer.Ordinal);
     private int opId,tokenId;
     public double OperationDurationSeconds=0.2;
     public double OperationTimeoutSeconds=120.0;
@@ -40,7 +42,11 @@ internal sealed class FakeActivityPorts : IActivityPorts, ITargetlessActivityPoi
     public double SitAnimationDurationSeconds=-1;
     public bool FailPath,RejectAnimation,FailCleanup,FailOperationCancel,FailPoseRestore,InvalidateNextReservation;
     public bool EnableTargetlessHomeMapping;
+    public bool EnableFishingTarget;
     public string IdleDestinationPointId="home_a";
+    public string ActivityPropHand="RightHand";
+    public string CollectWaterBucketHand="RightHand";
+    public string EquippedHand { get; private set; }
     public int ActiveClaims { get { return claims.Count; } }
     public int ActiveOperationCount { get { return activeOps.Count; } }
     public IList<string> ActiveOperationIds { get { return activeOps.OrderBy(x=>x,StringComparer.Ordinal).ToList(); } }
@@ -62,11 +68,21 @@ internal sealed class FakeActivityPorts : IActivityPorts, ITargetlessActivityPoi
     {
         var list=new List<ActivityCandidate>();
         if(capability=="collect_water"&&target=="water_source")
-            return new[]{new ActivityCandidate("well_slot","water_source","well_approach","well_pose",0)};
+        {
+            var candidate=new ActivityCandidate("well_slot","water_source","well_approach","well_pose",0);
+            candidateActivityIds[candidate.Id]=capability;
+            return new[]{candidate};
+        }
+        if(EnableFishingTarget&&capability=="fish"&&target=="pier")
+        {
+            var candidate=new ActivityCandidate("pier_fishing","pier_fishing","pier_approach","pier_pose",0);
+            candidateActivityIds[candidate.Id]=capability;
+            return new[]{candidate};
+        }
         if(capability!="sit")return list;
         string bank=target=="beach"?"bank_b":target=="village_square"||target=="home"?"bank_a":null;
         if(bank==null)return list;
-        for(int i=0;i<2;i++){string id=bank+"_slot_"+(i+1);list.Add(new ActivityCandidate(id,target,id+"_approach",id+"_pose",(npc.Length+i)%4));}
+        for(int i=0;i<2;i++){string id=bank+"_slot_"+(i+1);list.Add(new ActivityCandidate(id,target,id+"_approach",id+"_pose",(npc.Length+i)%4));candidateActivityIds[id]=capability;}
         return list;
     }
     public bool TryGetTargetlessPoint(string activity,string action,string npc,out string point)
@@ -82,7 +98,8 @@ internal sealed class FakeActivityPorts : IActivityPorts, ITargetlessActivityPoi
     public bool TryReserve(ActivityCandidate candidate,string npc,string execution,out string token)
     {
         token=null;if(claims.Values.Any(x=>x.Candidate.Id==candidate.Id&&!x.Invalid))return false;
-        token="claim_"+(++tokenId).ToString("D5");claims[token]=new Claim{Candidate=candidate,Npc=npc,Execution=execution,Invalid=InvalidateNextReservation};InvalidateNextReservation=false;return true;
+        candidateActivityIds.TryGetValue(candidate.Id,out string activityId);
+        token="claim_"+(++tokenId).ToString("D5");claims[token]=new Claim{Candidate=candidate,Npc=npc,Execution=execution,ActivityId=activityId,Invalid=InvalidateNextReservation};InvalidateNextReservation=false;return true;
     }
     public bool IsReservationValid(string token,string npc,string execution)
     {Claim c;return token!=null&&claims.TryGetValue(token,out c)&&!c.Invalid&&c.Npc==npc&&c.Execution==execution;}
@@ -91,7 +108,7 @@ internal sealed class FakeActivityPorts : IActivityPorts, ITargetlessActivityPoi
     public bool Release(string token,string npc,string execution)
     {
         Claim c;if(!claims.TryGetValue(token,out c)||c.Npc!=npc||c.Execution!=execution)return false;
-        if(c.Occupied&&!stoodUpExecutions.Contains(execution)&&!exitedInteractionExecutions.Contains(execution)){ReleaseBeforeStandUp++;return false;}
+        if(c.Occupied&&!stoodUpExecutions.Contains(execution)&&!stoppedFishingExecutions.Contains(execution)&&!exitedInteractionExecutions.Contains(execution)){ReleaseBeforeStandUp++;return false;}
         if(FailCleanup)return false;
         claims.Remove(token);return true;
     }
@@ -100,7 +117,12 @@ internal sealed class FakeActivityPorts : IActivityPorts, ITargetlessActivityPoi
         string id="op_"+(++opId).ToString("D6");activeOps.Add(id);LastOperation=new ActivityOperation(id,action,target,point,animation,now);
         if(action=="move_to"&&point=="well_approach"&&!PropEquippedAtFirstApproach)PropEquippedAtFirstApproach=PropEquipped;
         if(action=="move_to"&&point=="well_approach"&&claims.Values.Any(x=>x.Execution==execution&&x.Occupied))exitedInteractionExecutions.Add(execution);
-        if(action=="equip_prop"&&!PropEquipped){PropEquipped=true;PropInstanceGeneration++;}
+        if(action=="equip_prop"&&!PropEquipped)
+        {
+            Claim claim=claims.Values.FirstOrDefault(x=>x.Execution==execution);
+            EquippedHand=claim!=null&&claim.ActivityId=="collect_water"?CollectWaterBucketHand:ActivityPropHand;
+            PropEquipped=true;PropInstanceGeneration++;
+        }
         if(action=="move_to"&&point=="delivery_point")
         {PropEquippedAtDelivery=PropEquipped;PropGenerationAtDelivery=PropInstanceGeneration;ClaimsAtDelivery=claims.Count;}
         if(animation=="stand_up")StandUpStarts++;return LastOperation;
@@ -122,6 +144,7 @@ internal sealed class FakeActivityPorts : IActivityPorts, ITargetlessActivityPoi
         if(operation.Action=="unequip_prop")PropEquipped=false;
         if(operation.Action=="play_animation")AnimationRequests.Add(operation.Animation);
         if(operation.Animation=="stand_up"){StandUpCompletions++;stoodUpExecutions.Add(execution);}
+        if(operation.Animation=="fish_stop")stoppedFishingExecutions.Add(execution);
         return ActivityOperationResult.Succeeded(operation.Target);
     }
     public bool Cancel(ActivityOperation operation,string npc,string execution,double now)
