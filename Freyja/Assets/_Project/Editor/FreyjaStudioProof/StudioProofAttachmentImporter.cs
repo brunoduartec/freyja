@@ -1,7 +1,6 @@
 using System;
 using System.Globalization;
 using System.IO;
-using System.Text;
 using Freyja.NpcScheduling.Unity;
 using Newtonsoft.Json;
 using UnityEditor;
@@ -87,28 +86,8 @@ namespace Freyja.StudioProof.Editor
                 File.ReadAllText(paths.document));
             StudioProofAttachmentApplier.ValidateManifestHashes(paths.previews, manifestJson, manifest);
             var references = StudioProofAttachmentApplier.ValidateDocumentAndResolve(manifest, document);
-
-            var sceneRoot = PrefabUtility.GetOutermostPrefabInstanceRoot(ports.gameObject);
-            if (!sceneRoot) throw new InvalidOperationException("O binding selecionado não pertence a uma instância do prefab de Ivo.");
-            var sourceRoot = PrefabUtility.GetCorrespondingObjectFromSource(sceneRoot) as GameObject;
-            if (!sourceRoot || !HasIdentity(sourceRoot, document.character))
-                throw new InvalidOperationException("O destino selecionado não corresponde ao prefab de personagem salvo no manifesto.");
-
-            var animator = sceneRoot.GetComponentInChildren<Animator>(true);
-            if (!animator || !animator.avatar || !animator.avatar.isValid || !animator.avatar.isHuman)
-                throw new InvalidOperationException("O destino não contém um Avatar Humanoid válido.");
-            if (!string.Equals(StudioProofAttachmentApplier.ComputeRigSignature(animator.transform),
-                    manifest.character.rigSignature, StringComparison.Ordinal))
-                throw new InvalidOperationException("O rig do destino difere da geração exportada.");
-
+            StudioProofAttachmentState.ResolveWorldIvoBinding(ports.gameObject.scene, document, manifest, ports);
             var nextHand = StudioProofAttachmentApplier.GetHumanBodyBone(document.bone.semanticId);
-            var handTransform = animator.GetBoneTransform(nextHand);
-            if (!handTransform || !handTransform.IsChildOf(sceneRoot.transform))
-                throw new InvalidOperationException(document.bone.semanticId + " não está mapeada no Avatar do destino.");
-            var handPath = StudioProofAttachmentApplier.GetRelativePath(sceneRoot.transform, handTransform);
-            if (!string.Equals(handPath, document.bone.nodePath, StringComparison.Ordinal))
-                throw new InvalidOperationException("O caminho " + document.bone.nodePath +
-                    " não corresponde à mão resolvida no destino (" + handPath + ").");
 
             var serialized = new SerializedObject(ports);
             serialized.Update();
@@ -122,7 +101,7 @@ namespace Freyja.StudioProof.Editor
                 document = document,
                 currentPrefab = currentPrefab,
                 nextPrefab = references.bucketPrefab,
-                currentPrefabIdentity = GetAssetIdentity(currentPrefab),
+                currentPrefabIdentity = StudioProofAttachmentState.GetAssetIdentity(currentPrefab),
                 nextPrefabIdentity = document.prop.guid + ":" + document.prop.localFileId,
                 nextHand = nextHand,
                 nextPosition = StudioProofAttachmentApplier.ToVector3(document.localPosition),
@@ -136,9 +115,9 @@ namespace Freyja.StudioProof.Editor
                 previousStateHash = RequireProperty(serialized, "collectWaterBucketAppliedStateHash").stringValue
             };
             prepared.nextEuler = prepared.nextRotation.eulerAngles;
-            prepared.currentStateHash = ComputeStateHash(prepared.currentHand, prepared.currentPosition,
+            prepared.currentStateHash = StudioProofAttachmentState.ComputeStateHash(prepared.currentHand, prepared.currentPosition,
                 prepared.currentEuler, prepared.currentScale, prepared.currentPrefabIdentity);
-            prepared.nextStateHash = ComputeStateHash(prepared.nextHand, prepared.nextPosition,
+            prepared.nextStateHash = StudioProofAttachmentState.ComputeStateHash(prepared.nextHand, prepared.nextPosition,
                 prepared.nextEuler, prepared.nextScale, prepared.nextPrefabIdentity);
             prepared.hasLocalDivergence = DetectLocalDivergence(prepared, document);
             return prepared;
@@ -174,12 +153,12 @@ namespace Freyja.StudioProof.Editor
 
                 var verification = new SerializedObject(prepared.ports);
                 verification.Update();
-                var verifiedHash = ComputeStateHash(
+                var verifiedHash = StudioProofAttachmentState.ComputeStateHash(
                     (HumanBodyBones)RequireProperty(verification, "collectWaterBucketHand").intValue,
                     RequireProperty(verification, "collectWaterBucketLocalPosition").vector3Value,
                     RequireProperty(verification, "collectWaterBucketLocalEulerAngles").vector3Value,
                     RequireProperty(verification, "collectWaterBucketLocalScale").vector3Value,
-                    GetAssetIdentity(RequireProperty(verification, "collectWaterBucketPrefab").objectReferenceValue));
+                    StudioProofAttachmentState.GetAssetIdentity(RequireProperty(verification, "collectWaterBucketPrefab").objectReferenceValue));
                 if (verifiedHash != prepared.nextStateHash ||
                     RequireProperty(verification, "collectWaterBucketAppliedRevision").stringValue != prepared.document.revision ||
                     RequireProperty(verification, "collectWaterBucketAppliedStateHash").stringValue != prepared.nextStateHash)
@@ -223,19 +202,6 @@ namespace Freyja.StudioProof.Editor
             return (left - right).sqrMagnitude <= TransformTolerance * TransformTolerance;
         }
 
-        private static string ComputeStateHash(HumanBodyBones hand, Vector3 position, Vector3 euler,
-            Vector3 scale, string prefabIdentity)
-        {
-            var state = string.Join("|", new[]
-            {
-                hand.ToString(), prefabIdentity,
-                Format(position.x), Format(position.y), Format(position.z),
-                Format(euler.x), Format(euler.y), Format(euler.z),
-                Format(scale.x), Format(scale.y), Format(scale.z)
-            });
-            return StudioProofAttachmentApplier.Hash(Encoding.UTF8.GetBytes(state));
-        }
-
         private static string Format(float value) => value.ToString("R", CultureInfo.InvariantCulture);
 
         private static string DescribeState(string label, HumanBodyBones hand, Vector3 position,
@@ -257,22 +223,6 @@ namespace Freyja.StudioProof.Editor
             var property = serialized.FindProperty(name);
             if (property == null) throw new InvalidOperationException("Serialized field is missing: " + name + ".");
             return property;
-        }
-
-        private static bool HasIdentity(UnityEngine.Object asset,
-            StudioProofAttachmentApplier.AssetIdentity expected)
-        {
-            return asset && expected != null &&
-                   AssetDatabase.TryGetGUIDAndLocalFileIdentifier(asset, out var guid, out long localId) &&
-                   guid == expected.guid && localId.ToString(CultureInfo.InvariantCulture) == expected.localFileId;
-        }
-
-        private static string GetAssetIdentity(UnityEngine.Object asset)
-        {
-            if (!asset) return "missing";
-            return AssetDatabase.TryGetGUIDAndLocalFileIdentifier(asset, out var guid, out long localId)
-                ? guid + ":" + localId.ToString(CultureInfo.InvariantCulture)
-                : "unresolved:" + asset.name;
         }
 
         private static string DescribePrefab(GameObject prefab)

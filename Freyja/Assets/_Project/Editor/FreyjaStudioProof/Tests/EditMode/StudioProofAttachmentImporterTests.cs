@@ -14,6 +14,8 @@ namespace Freyja.StudioProof.Tests
     {
         private const string ApplierName = "Freyja.StudioProof.Editor.StudioProofAttachmentApplier";
         private const string ImporterName = "Freyja.StudioProof.Editor.StudioProofAttachmentImporter";
+        private const string AttachmentStateName = "Freyja.StudioProof.Editor.StudioProofAttachmentState";
+        private const string ControllerName = "Freyja.NpcScheduling.Unity.NpcActivityController";
         private const string PortsName = "Freyja.NpcScheduling.Unity.NpcUnityActivityPorts";
         private const string BucketGuid = "826ebb9a2405a464499eea74d99b54b9";
 
@@ -71,6 +73,103 @@ namespace Freyja.StudioProof.Tests
             Assert.That((bool)Invoke(Importer, "IsAlreadyApplied", prepared), Is.True);
             SetField(prepared, "currentStateHash", "locally-edited-state");
             Assert.That((bool)Invoke(Importer, "IsAlreadyApplied", prepared), Is.False);
+        }
+
+        [Test]
+        public void ApplicationHashTracksManualChangesAndUndoRedo()
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            GameObject actor = null;
+            Component ports = null;
+            try
+            {
+                actor = new GameObject("StudioProofApplicationHashTest");
+                SceneManager.MoveGameObjectToScene(actor, scene);
+                ports = actor.AddComponent(FindType(PortsName));
+                string original = (string)Invoke(FindType(AttachmentStateName), "ReadStateHash", ports);
+
+                Undo.RecordObject(ports, "Change bucket attachment");
+                var serialized = new SerializedObject(ports);
+                serialized.Update();
+                serialized.FindProperty("collectWaterBucketLocalPosition").vector3Value = new Vector3(0.1f, 0.2f, 0.3f);
+                serialized.ApplyModifiedProperties();
+                string edited = (string)Invoke(FindType(AttachmentStateName), "ReadStateHash", ports);
+                Assert.That(edited, Is.Not.EqualTo(original));
+
+                Undo.PerformUndo();
+                string undone = (string)Invoke(FindType(AttachmentStateName), "ReadStateHash", ports);
+                Assert.That(undone, Is.EqualTo(original));
+
+                Undo.PerformRedo();
+                string redone = (string)Invoke(FindType(AttachmentStateName), "ReadStateHash", ports);
+                Assert.That(redone, Is.EqualTo(edited));
+            }
+            finally
+            {
+                if (ports) Undo.ClearUndo(ports);
+                if (scene.IsValid() && scene.isLoaded) EditorSceneManager.ClosePreviewScene(scene);
+                if (actor) UnityEngine.Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test]
+        public void MissingWorldIvoBindingIsRejected()
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            try
+            {
+                var error = Assert.Throws<TargetInvocationException>(() =>
+                    Invoke(FindType(AttachmentStateName), "ResolveUniqueWorldIvoController", scene));
+                Assert.That(error.InnerException.Message, Does.Contain("não existe"));
+            }
+            finally
+            {
+                if (scene.IsValid() && scene.isLoaded) EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
+        [Test]
+        public void DuplicateWorldIvoBindingsAreRejected()
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            try
+            {
+                for (int index = 0; index < 2; index++)
+                {
+                    var actor = new GameObject("StudioProofDuplicateIvo" + index);
+                    SceneManager.MoveGameObjectToScene(actor, scene);
+                    var controller = actor.AddComponent(FindType(ControllerName));
+                    var serialized = new SerializedObject(controller);
+                    serialized.Update();
+                    serialized.FindProperty("npcId").stringValue = "world_ivo";
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
+                }
+
+                var error = Assert.Throws<TargetInvocationException>(() =>
+                    Invoke(FindType(AttachmentStateName), "ResolveUniqueWorldIvoController", scene));
+                Assert.That(error.InnerException.Message, Does.Contain("mais de um"));
+            }
+            finally
+            {
+                if (scene.IsValid() && scene.isLoaded) EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
+        [Test]
+        public void ClosedSceneCannotResolveWorldIvoBinding()
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            EditorSceneManager.ClosePreviewScene(scene);
+            var error = Assert.Throws<TargetInvocationException>(() =>
+                Invoke(FindType(AttachmentStateName), "ResolveUniqueWorldIvoController", scene));
+            Assert.That(error.InnerException.Message, Does.Contain("fechada"));
+        }
+
+        [Test]
+        public void PlayModeInvalidatesApplicationConfirmation()
+        {
+            var reason = (string)Invoke(FindType(AttachmentStateName), "GetUnavailableReason", true, default(Scene));
+            Assert.That(reason, Is.EqualTo("play_mode"));
         }
 
         [Test]

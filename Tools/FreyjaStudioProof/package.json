@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "test:authoring": "node --test authoring-state.test.mjs"
   },
   "dependencies": {
     "three": "0.181.2"

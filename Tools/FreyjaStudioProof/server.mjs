@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +11,18 @@ const unityReportPath = resolve(previewRoot, "attachment-report.json");
 const browserReportPath = resolve(root, "data/browser-comparison.json");
 const port = Number(process.env.PORT ?? 8009);
 let documentWriteQueue = Promise.resolve();
+let cachedManifest = null;
+
+const MAX_CAPTURE_BYTES = 8 * 1024 * 1024;
+const MAX_CAPTURE_BODY_BYTES = Math.ceil(MAX_CAPTURE_BYTES * 4 / 3) + 64 * 1024;
+const MAX_CAPTURE_PIXELS = 2_000_000;
+const UNITY_STATUS_TTL_MS = 5_000;
+const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+const PNG_CRC_TABLE = Uint32Array.from({ length: 256 }, (_, value) => {
+  let crc = value;
+  for (let bit = 0; bit < 8; bit += 1) crc = (crc & 1) ? (0xedb88320 ^ (crc >>> 1)) : (crc >>> 1);
+  return crc >>> 0;
+});
 
 function response(res, status, value, headers = {}) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", ...headers });
@@ -18,8 +30,8 @@ function response(res, status, value, headers = {}) {
 }
 
 function manifestFailure(res, error) {
-  if (error.code === "ENOENT") response(res, 404, { error: "Manifesto de preview ainda não foi exportado." });
-  else response(res, 422, { error: "Manifesto inválido: " + error.message });
+  if (error.code === "ENOENT") response(res, 404, { error: "Manifesto de preview ainda não foi exportado." }, { "Cache-Control": "no-store" });
+  else response(res, 422, { error: "Manifesto inválido: " + error.message }, { "Cache-Control": "no-store" });
 }
 
 function containedPath(base, requested) {
@@ -28,13 +40,19 @@ function containedPath(base, requested) {
   return candidate;
 }
 
-async function readBody(req) {
-  let body = "";
+async function readBody(req, maximumBytes = 64_000) {
+  const chunks = [];
+  let size = 0;
   for await (const chunk of req) {
-    body += chunk;
-    if (body.length > 64_000) throw new Error("Documento excede o limite de 64 KB.");
+    size += chunk.length;
+    if (size > maximumBytes) {
+      const error = new Error("Corpo da solicitação excede o limite permitido.");
+      error.status = 413;
+      throw error;
+    }
+    chunks.push(chunk);
   }
-  return JSON.parse(body);
+  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
 
@@ -76,14 +94,30 @@ function validateDocument(document) {
 }
 
 async function readManifest() {
-  const manifestContent = await readFile(join(previewRoot, "manifest.json"), "utf8");
+  const manifestPath = join(previewRoot, "manifest.json");
+  const manifestSignature = await fileSignature(manifestPath);
+  if (cachedManifest?.manifestSignature === manifestSignature) {
+    try {
+      const characterSignature = await fileSignature(cachedManifest.characterPath);
+      const propSignature = await fileSignature(cachedManifest.propPath);
+      if (characterSignature === cachedManifest.characterSignature && propSignature === cachedManifest.propSignature) {
+        return cachedManifest.manifest;
+      }
+    } catch {
+      // Rebuild the cached value so missing or replaced previews fail through normal integrity validation.
+    }
+  }
+
+  const manifestContent = await readFile(manifestPath, "utf8");
   const manifest = JSON.parse(manifestContent);
   const integrity = manifest.integrity;
   if (integrity?.algorithm !== "SHA-256") throw new Error("O manifesto não contém o contrato de integridade SHA-256.");
   const unsignedPayload = manifestContent.replace(/,\s*"integrity"\s*:\s*\{[^{}]*\}\s*(?=\})/s, "");
   const payloadHash = sha256(Buffer.from(unsignedPayload));
-  const characterHash = sha256(await readFile(containedPath(previewRoot, manifest.character.previewPath)));
-  const propHash = sha256(await readFile(containedPath(previewRoot, manifest.props[0].previewPath)));
+  const characterPath = containedPath(previewRoot, manifest.character.previewPath);
+  const propPath = containedPath(previewRoot, manifest.props[0].previewPath);
+  const characterHash = sha256(await readFile(characterPath));
+  const propHash = sha256(await readFile(propPath));
   const generationHash = sha256(Buffer.from(
     manifest.generationId + "\n" + characterHash + "\n" + propHash + "\n" + payloadHash,
   ));
@@ -91,7 +125,20 @@ async function readManifest() {
       integrity.propGlb !== propHash || integrity.generation !== generationHash) {
     throw new Error("O hash do manifesto, dos GLBs ou da geração não corresponde ao preview atual.");
   }
+  cachedManifest = {
+    manifest,
+    manifestSignature,
+    characterPath,
+    propPath,
+    characterSignature: await fileSignature(characterPath),
+    propSignature: await fileSignature(propPath),
+  };
   return manifest;
+}
+
+async function fileSignature(path) {
+  const details = await stat(path, { bigint: true });
+  return details.size.toString() + ":" + details.mtimeNs.toString();
 }
 
 async function readUnityReport() {
@@ -100,6 +147,192 @@ async function readUnityReport() {
 
 function sha256(data) {
   return createHash("sha256").update(data).digest("hex");
+}
+
+function crc32(data) {
+  let crc = 0xffffffff;
+  for (const byte of data) crc = PNG_CRC_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function pngDimensions(data) {
+  if (!Buffer.isBuffer(data) || data.length < 45 || !data.subarray(0, 8).equals(PNG_SIGNATURE)) {
+    throw new Error("A captura não tem uma assinatura PNG válida.");
+  }
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  let hasHeader = false;
+  let hasImageData = false;
+  let hasEnd = false;
+  while (offset + 12 <= data.length) {
+    const length = data.readUInt32BE(offset);
+    const chunkEnd = offset + 12 + length;
+    if (chunkEnd > data.length) throw new Error("O PNG contém um chunk incompleto.");
+    const type = data.toString("ascii", offset + 4, offset + 8);
+    const chunkData = data.subarray(offset + 8, offset + 8 + length);
+    const expectedCrc = data.readUInt32BE(offset + 8 + length);
+    if (crc32(data.subarray(offset + 4, offset + 8 + length)) !== expectedCrc) {
+      throw new Error("O PNG contém um CRC de chunk inválido.");
+    }
+    if (!hasHeader) {
+      if (type !== "IHDR" || length !== 13) throw new Error("O PNG não começa com um IHDR válido.");
+      width = chunkData.readUInt32BE(0);
+      height = chunkData.readUInt32BE(4);
+      hasHeader = true;
+    } else if (type === "IHDR") {
+      throw new Error("O PNG contém mais de um IHDR.");
+    }
+    if (type === "IDAT") hasImageData = true;
+    offset = chunkEnd;
+    if (type === "IEND") {
+      if (length !== 0) throw new Error("O chunk IEND do PNG deve estar vazio.");
+      hasEnd = true;
+      break;
+    }
+  }
+  if (!hasHeader || !hasImageData || !hasEnd || offset !== data.length) {
+    throw new Error("O PNG está incompleto ou contém dados após IEND.");
+  }
+  return { width, height };
+}
+
+function canonicalJson(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonicalJson).join(",") + "]";
+  if (value && typeof value === "object") {
+    return "{" + Object.keys(value).sort().map((key) => JSON.stringify(key) + ":" + canonicalJson(value[key])).join(",") + "}";
+  }
+  return JSON.stringify(value);
+}
+
+function validateCaptureRequest(capture, manifest) {
+  if (capture?.schemaVersion !== 1 || !["saved", "draft"].includes(capture.origin)) {
+    throw new Error("Origem ou versão da captura inválida.");
+  }
+  if (capture.generationId !== manifest.generationId) throw staleDocumentError("A captura pertence a outra geração de preview.");
+  validateDocument(capture.document);
+  assertDocumentMatchesManifest(capture.document, manifest);
+
+  const clip = manifest.clips?.find((item) => item.id === capture.clipId);
+  if (!clip) throw staleDocumentError("O clip capturado não pertence à geração atual.");
+  const durationSeconds = Number(clip.durationSeconds);
+  if (!Number.isFinite(capture.timeSeconds) || capture.timeSeconds < 0 ||
+      Number.isFinite(durationSeconds) && capture.timeSeconds > durationSeconds) {
+    throw new Error("O instante está fora do intervalo do clip.");
+  }
+  if (!["detail", "context"].includes(capture.cameraPreset)) throw new Error("Preset de câmera inválido.");
+  const { width, height } = capture;
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 320 || height < 320 ||
+      width > 1920 || height > 1080 || width * height > MAX_CAPTURE_PIXELS) {
+    throw new Error("Dimensões da captura fora do limite permitido.");
+  }
+  if (!capture.camera || [capture.camera.position, capture.camera.target].some((vector) =>
+    !Array.isArray(vector) || vector.length !== 3 || vector.some((value) => !Number.isFinite(value))) ||
+      !Number.isFinite(capture.camera.fov) || capture.camera.fov <= 0 || capture.camera.fov >= 180) {
+    throw new Error("A câmera deve informar posição, alvo e FOV finitos.");
+  }
+  if (typeof capture.pngBase64 !== "string" || capture.pngBase64.length === 0) {
+    throw new Error("O PNG está vazio.");
+  }
+  if (capture.pngBase64.length > Math.ceil(MAX_CAPTURE_BYTES * 4 / 3) + 4) {
+    const error = new Error("O PNG excede 8 MiB.");
+    error.status = 413;
+    throw error;
+  }
+  if (capture.pngBase64.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(capture.pngBase64)) {
+    throw new Error("O PNG Base64 está mal codificado.");
+  }
+  const png = Buffer.from(capture.pngBase64, "base64");
+  if (png.length > MAX_CAPTURE_BYTES) {
+    const error = new Error("O PNG excede 8 MiB.");
+    error.status = 413;
+    throw error;
+  }
+  if (png.toString("base64") !== capture.pngBase64) throw new Error("O PNG Base64 não está em forma canônica.");
+  const dimensions = pngDimensions(png);
+  if (dimensions.width !== width || dimensions.height !== height) {
+    throw new Error("As dimensões internas do PNG diferem das dimensões solicitadas.");
+  }
+  if (dimensions.width * dimensions.height > MAX_CAPTURE_PIXELS) {
+    throw new Error("A captura excede o limite de 2 megapixels.");
+  }
+  return { png, clip };
+}
+
+async function writeCapture(capture, manifest, png, clip) {
+  let document;
+  if (capture.origin === "saved") {
+    let current;
+    try {
+      current = JSON.parse(await readFile(documentPath, "utf8"));
+    } catch {
+      throw staleDocumentError("Não há uma revisão salva disponível para esta captura.");
+    }
+    validateDocument(current);
+    assertDocumentMatchesManifest(current, manifest);
+    if (current.id !== capture.document.id || current.revision !== capture.document.revision ||
+        current.generationId !== capture.document.generationId) {
+      throw staleDocumentError("A revisão salva mudou antes da captura.");
+    }
+    document = current;
+  } else {
+    document = capture.document;
+  }
+
+  const id = randomUUID();
+  const fileName = id + ".png";
+  const metadataName = id + ".json";
+  const captureDirectory = join(previewRoot, "captures");
+  const pngPath = join(captureDirectory, fileName);
+  const metadataPath = join(captureDirectory, metadataName);
+  const pngTemporary = pngPath + ".tmp";
+  const metadataTemporary = metadataPath + ".tmp";
+  const digest = sha256(png);
+  const draftHash = capture.origin === "draft" ? sha256(Buffer.from(canonicalJson(document))) : null;
+  const createdAtUtc = new Date().toISOString();
+  const metadata = {
+    schemaVersion: 1,
+    id,
+    createdAtUtc,
+    origin: capture.origin,
+    document: { id: document.id, revision: document.revision || "", generationId: document.generationId },
+    draftHash,
+    generationId: manifest.generationId,
+    clip: { id: clip.id, name: clip.name || clip.exportedName || clip.id },
+    timeSeconds: capture.timeSeconds,
+    cameraPreset: capture.cameraPreset,
+    camera: capture.camera,
+    width: capture.width,
+    height: capture.height,
+    sha256: digest,
+  };
+  await mkdir(captureDirectory, { recursive: true });
+  try {
+    await writeFile(pngTemporary, png, { flag: "wx" });
+    await writeFile(metadataTemporary, JSON.stringify(metadata, null, 2) + "\n", { flag: "wx" });
+    await rename(pngTemporary, pngPath);
+    await rename(metadataTemporary, metadataPath);
+  } catch (error) {
+    await Promise.all([rm(pngTemporary, { force: true }), rm(metadataTemporary, { force: true }),
+      rm(pngPath, { force: true }), rm(metadataPath, { force: true })]);
+    throw error;
+  }
+  return {
+    id,
+    pngPath: "captures/" + fileName,
+    metadataPath: "captures/" + metadataName,
+    sha256: digest,
+    origin: capture.origin,
+    document: metadata.document,
+    draftHash,
+    generationId: manifest.generationId,
+    clipId: clip.id,
+    timeSeconds: capture.timeSeconds,
+    cameraPreset: capture.cameraPreset,
+    width: capture.width,
+    height: capture.height,
+    createdAtUtc,
+  };
 }
 
 function assertDocumentMatchesManifest(document, manifest) {
@@ -121,6 +354,60 @@ function staleDocumentError(message) {
   return error;
 }
 
+function documentEtag(content) {
+  return '"' + Buffer.from(content).toString("base64url") + '"';
+}
+
+function ifNoneMatchMatches(header, etag) {
+  return typeof header === "string" && header.split(",").some((value) => value.trim() === "*" || value.trim() === etag);
+}
+
+function unavailableUnityStatus(reasonCode, snapshot = {}) {
+  return { ...snapshot, schemaVersion: 1, status: "unavailable", reasonCode };
+}
+
+async function readUnityApplicationStatus() {
+  let snapshot;
+  try {
+    snapshot = JSON.parse(await readFile(resolve(root, "data/unity-application-status.json"), "utf8"));
+  } catch (error) {
+    return unavailableUnityStatus(error.code === "ENOENT" ? "heartbeat_missing" : "heartbeat_invalid");
+  }
+  const observedAt = Date.parse(snapshot.observedAtUtc);
+  const age = Date.now() - observedAt;
+  if (snapshot.schemaVersion !== 1 || !Number.isFinite(observedAt) || age < -1000 || age > UNITY_STATUS_TTL_MS) {
+    return unavailableUnityStatus("heartbeat_expired", snapshot);
+  }
+
+  let currentDocument;
+  try {
+    const [content, manifest] = await Promise.all([readFile(documentPath, "utf8"), readManifest()]);
+    currentDocument = JSON.parse(content);
+    validateDocument(currentDocument);
+    assertDocumentMatchesManifest(currentDocument, manifest);
+  } catch {
+    return unavailableUnityStatus("saved_document_unavailable", snapshot);
+  }
+  const currentReference = snapshot.document ?? {};
+  const sameRevision = currentReference.id === currentDocument.id &&
+    currentReference.revision === currentDocument.revision &&
+    currentReference.generationId === currentDocument.generationId &&
+    snapshot.appliedRevision === currentDocument.revision;
+  const destination = snapshot.destination ?? {};
+  const correctBinding = destination.scenePath === "Assets/_Project/Scenes/Ilha_Principal.unity" &&
+    destination.npcId === "world_ivo" && destination.activityId === "collect_water" &&
+    typeof destination.globalObjectId === "string" && destination.globalObjectId.length > 0;
+  const hashMatches = typeof snapshot.currentStateHash === "string" && snapshot.currentStateHash.length > 0 &&
+    snapshot.currentStateHash === snapshot.appliedStateHash;
+  const verified = snapshot.status === "applied" && sameRevision && correctBinding && hashMatches;
+  if (verified) return { ...snapshot, status: "applied", reasonCode: "" };
+  if (snapshot.status === "unavailable" || !correctBinding) {
+    return { ...snapshot, status: "unavailable", reasonCode: snapshot.reasonCode || "binding_unavailable" };
+  }
+  return { ...snapshot, status: "not_applied", reasonCode: sameRevision ?
+    (snapshot.reasonCode || "state_mismatch") : "saved_document_mismatch" };
+}
+
 function serializeDocumentWrite(update) {
   const result = documentWriteQueue.then(update, update);
   documentWriteQueue = result.then(() => undefined, () => undefined);
@@ -135,6 +422,26 @@ async function handle(req, res) {
       response(res, 200, report);
     } catch (error) {
       response(res, error.code === "ENOENT" ? 404 : 422, { error: "Relatório Unity indisponível: " + error.message });
+    }
+    return;
+  }
+  if (req.method === "GET" && url.pathname === "/api/unity-application") {
+    response(res, 200, await readUnityApplicationStatus(), { "Cache-Control": "no-store" });
+    return;
+  }
+  if (req.method === "POST" && url.pathname === "/api/captures") {
+    try {
+      if (!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress)) {
+        response(res, 403, { error: "Capturas só podem ser gravadas por loopback." });
+        return;
+      }
+      const capture = await readBody(req, MAX_CAPTURE_BODY_BYTES);
+      const manifest = await readManifest();
+      const { png, clip } = validateCaptureRequest(capture, manifest);
+      const saved = await writeCapture(capture, manifest, png, clip);
+      response(res, 201, saved, { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, error.status ?? 400, { error: error.message }, { "Cache-Control": "no-store" });
     }
     return;
   }
@@ -189,7 +496,9 @@ async function handle(req, res) {
       const requested = decodeURIComponent(url.pathname.slice("/api/preview/".length));
       const path = containedPath(previewRoot, requested);
       const body = await readFile(path);
-      res.writeHead(200, { "Content-Type": extname(path) === ".glb" ? "model/gltf-binary" : "application/octet-stream" });
+      const extension = extname(path);
+      const types = { ".glb": "model/gltf-binary", ".png": "image/png", ".json": "application/json; charset=utf-8" };
+      res.writeHead(200, { "Content-Type": types[extension] ?? "application/octet-stream", "Cache-Control": "no-store" });
       res.end(body);
     } catch (error) {
       response(res, 404, { error: error.message });
@@ -201,17 +510,26 @@ async function handle(req, res) {
     try {
       content = await readFile(documentPath, "utf8");
     } catch {
-      response(res, 404, { error: "Documento de teste ainda não existe." });
+      response(res, 404, { error: "Documento de teste ainda não existe." }, { "Cache-Control": "no-store" });
       return;
     }
-    const document = JSON.parse(content);
-    const etag = '"' + Buffer.from(content).toString("base64url") + '"';
+    let document;
+    try {
+      document = JSON.parse(content);
+    } catch (error) {
+      response(res, 422, { error: "Documento inválido: " + error.message }, { "Cache-Control": "no-store" });
+      return;
+    }
+    const etag = documentEtag(content);
     try {
       assertDocumentMatchesManifest(document, await readManifest());
-      response(res, 200, document, { ETag: etag });
+      if (ifNoneMatchMatches(req.headers["if-none-match"], etag)) {
+        res.writeHead(304, { ETag: etag, "Cache-Control": "no-store" });
+        res.end();
+      } else response(res, 200, document, { ETag: etag, "Cache-Control": "no-store" });
     } catch (error) {
       if (error.status === 409) {
-        response(res, 409, { error: error.message, staleDocument: true }, { ETag: etag });
+        response(res, 409, { error: error.message, staleDocument: true }, { ETag: etag, "Cache-Control": "no-store" });
         return;
       }
       manifestFailure(res, error);
@@ -225,22 +543,25 @@ async function handle(req, res) {
       assertDocumentMatchesManifest(document, await readManifest());
       const result = await serializeDocumentWrite(async () => {
         const current = await readFile(documentPath, "utf8").catch(() => null);
-        const expected = current === null ? "*" : '"' + Buffer.from(current).toString("base64url") + '"';
+        const expected = current === null ? "*" : documentEtag(current);
         if ((current === null && req.headers["if-none-match"] !== "*") ||
-            (current !== null && req.headers["if-match"] !== expected)) return null;
+            (current !== null && req.headers["if-match"] !== expected)) return { conflict: current, etag: expected };
         document.revision = randomUUID();
         const serialized = JSON.stringify(document, null, 2) + "\n";
         await mkdir(dirname(documentPath), { recursive: true });
         const temporary = documentPath + "." + randomUUID() + ".tmp";
         await writeFile(temporary, serialized, { flag: "wx" });
         await rename(temporary, documentPath);
-        return { serialized, etag: '"' + Buffer.from(serialized).toString("base64url") + '"' };
+        return { serialized, etag: documentEtag(serialized) };
       });
-      if (!result) {
-        response(res, 409, { error: "Conflito. Releia o documento antes de gravar." });
+      if (result?.conflict !== undefined) {
+        response(res, 409, {
+          error: "Conflito. Releia o documento antes de gravar.",
+          document: result.conflict === null ? null : JSON.parse(result.conflict),
+        }, { ETag: result.etag, "Cache-Control": "no-store" });
         return;
       }
-      response(res, 200, document, { ETag: result.etag });
+      response(res, 200, document, { ETag: result.etag, "Cache-Control": "no-store" });
     } catch (error) {
       response(res, error.status ?? 400, { error: error.message });
     }

@@ -1,8 +1,7 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { TransformControls } from "three/addons/controls/TransformControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { previewTransformToUnity, unityPositionToPreview, unityQuaternionToPreview } from "./attachment-transform.js";
+import { PreviewScene } from "./preview-scene.js";
+import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 
 const $ = (id) => document.getElementById(id);
 const fields = {
@@ -13,47 +12,23 @@ const fields = {
 const state = {
   manifest: null,
   document: null,
+  authoring: null,
   etag: null,
-  character: null,
-  characterAnimations: [],
-  prop: null,
-  mixer: null,
-  action: null,
-  boneObject: null,
-  playing: false,
   draggingTransform: false,
   actionPausedBeforeTransform: null,
   orbitEnabledBeforeTransform: null,
   timeDisabledBeforeTransform: null,
   playbackDisabledBeforeTransform: null,
+  numericGestureGroup: null,
+  invalidInput: false,
+  connected: false,
+  pendingExternal: null,
+  documentStale: false,
+  pollTimer: null,
+  pollInFlight: false,
+  captureInFlight: false,
+  applicationSnapshot: null,
 };
-
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-$("viewport").append(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x202a2c);
-scene.add(new THREE.HemisphereLight(0xd7e6e5, 0x303b39, 2.2));
-const keyLight = new THREE.DirectionalLight(0xfff1d7, 2.5);
-keyLight.position.set(-3, 5, 4);
-scene.add(keyLight);
-const ground = new THREE.GridHelper(5, 20, 0x71807e, 0x485654);
-ground.position.y = -0.01;
-scene.add(ground);
-
-const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
-camera.position.set(2.1, 1.8, 3.5);
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 1, 0);
-controls.enableDamping = true;
-const transformControls = new TransformControls(camera, renderer.domElement);
-transformControls.setSpace("local");
-transformControls.setSize(0.7);
-scene.add(transformControls.getHelper());
 
 const modeButtons = {
   translate: $("modeTranslate"),
@@ -61,8 +36,30 @@ const modeButtons = {
   scale: $("modeScale"),
 };
 
+function showError(message) {
+  $("error").hidden = !message;
+  $("error").textContent = message ?? "";
+}
+
+const preview = new PreviewScene($("viewport"), {
+  onFrame(time, duration) {
+    if (!state.draggingTransform && duration > 0) {
+      $("time").max = String(duration);
+      $("time").value = String(time);
+      $("timeLabel").textContent = time.toFixed(3) + " s";
+    }
+  },
+  onPlayingChange(playing) {
+    $("playbackToggle").textContent = playing ? "Pausar" : "Reproduzir";
+  },
+  onContextLost() {
+    showError("O preview perdeu o contexto WebGL. Recarregue a página.");
+  },
+});
+const transformControls = preview.transformControls;
+
 function setTransformMode(mode) {
-  transformControls.setMode(mode);
+  preview.setTransformMode(mode);
   for (const [buttonMode, button] of Object.entries(modeButtons)) {
     button.setAttribute("aria-pressed", String(buttonMode === mode));
   }
@@ -70,6 +67,7 @@ function setTransformMode(mode) {
 
 function setTransformControlsEnabled(enabled) {
   for (const button of Object.values(modeButtons)) button.disabled = !enabled;
+  preview.setTransformControlsEnabled(enabled);
 }
 
 for (const [mode, button] of Object.entries(modeButtons)) {
@@ -77,56 +75,50 @@ for (const [mode, button] of Object.entries(modeButtons)) {
 }
 
 transformControls.addEventListener("objectChange", () => {
-  if (!state.prop) return;
+  if (!preview.prop || !state.authoring) return;
   for (const axis of ["x", "y", "z"]) {
-    if (!Number.isFinite(state.prop.scale[axis]) || state.prop.scale[axis] < 0.001) {
-      state.prop.scale[axis] = 0.001;
+    if (!Number.isFinite(preview.prop.scale[axis]) || preview.prop.scale[axis] < 0.001) {
+      preview.prop.scale[axis] = 0.001;
     }
   }
-  const transform = previewTransformToUnity(state.prop.position, state.prop.quaternion, state.prop.scale);
-  fields.position.forEach((id, index) => { $(id).value = transform.position[index].toFixed(4); });
-  fields.rotation.forEach((id, index) => { $(id).value = transform.rotationDegrees[index].toFixed(3); });
-  fields.scale.forEach((id, index) => { $(id).value = transform.scale[index].toFixed(4); });
-  showError(null);
+  const transform = previewTransformToUnity(preview.prop.position, preview.prop.quaternion, preview.prop.scale);
+  state.authoring.updateDraft({
+    localPosition: transform.position,
+    localRotation: transform.quaternion,
+    localScale: transform.scale,
+  });
+  refreshDraft({ renderHands: false });
+  syncTransformFields(state.document);
+  showTransformFeedback(null);
 });
 
 transformControls.addEventListener("dragging-changed", (event) => {
   if (event.value) {
     state.draggingTransform = true;
-    state.actionPausedBeforeTransform = state.action?.paused ?? null;
-    state.orbitEnabledBeforeTransform = controls.enabled;
+    state.actionPausedBeforeTransform = preview.action?.paused ?? null;
+    state.orbitEnabledBeforeTransform = preview.controls.enabled;
     state.timeDisabledBeforeTransform = $("time").disabled;
     state.playbackDisabledBeforeTransform = $("playbackToggle").disabled;
-    if (state.action) state.action.paused = true;
-    controls.enabled = false;
+    preview.beginTransformDrag();
+    if (state.authoring) state.authoring.beginEdit("gizmo-drag");
+    preview.controls.enabled = false;
     $("time").disabled = true;
     $("playbackToggle").disabled = true;
     return;
   }
   state.draggingTransform = false;
-  if (state.action && state.actionPausedBeforeTransform !== null) {
-    state.action.paused = state.actionPausedBeforeTransform;
-  }
-  if (state.orbitEnabledBeforeTransform !== null) controls.enabled = state.orbitEnabledBeforeTransform;
+  preview.endTransformDrag();
+  if (state.actionPausedBeforeTransform !== null && preview.action) preview.action.paused = state.actionPausedBeforeTransform;
+  if (state.orbitEnabledBeforeTransform !== null) preview.controls.enabled = state.orbitEnabledBeforeTransform;
   if (state.timeDisabledBeforeTransform !== null) $("time").disabled = state.timeDisabledBeforeTransform;
   if (state.playbackDisabledBeforeTransform !== null) $("playbackToggle").disabled = state.playbackDisabledBeforeTransform;
   state.actionPausedBeforeTransform = null;
   state.orbitEnabledBeforeTransform = null;
   state.timeDisabledBeforeTransform = null;
   state.playbackDisabledBeforeTransform = null;
+  if (state.authoring) state.authoring.commitEdit();
+  refreshDraft();
 });
-
-const loader = new GLTFLoader();
-const clock = new THREE.Clock();
-
-function showError(message) {
-  $("error").hidden = !message;
-  $("error").textContent = message ?? "";
-}
-
-function assetUrl(path) {
-  return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
-}
 
 function fillSelect(select, values, label, selectedId) {
   select.replaceChildren(...values.map((item) => {
@@ -170,34 +162,161 @@ function findNode(root, path) {
   return matches[0] ?? null;
 }
 
-function readTransforms() {
-  const position = fields.position.map((id) => Number($(id).value));
-  const rotationDegrees = fields.rotation.map((id) => Number($(id).value));
-  const rotation = new THREE.Quaternion().setFromEuler(new THREE.Euler(
-    THREE.MathUtils.degToRad(rotationDegrees[0]),
-    THREE.MathUtils.degToRad(rotationDegrees[1]),
-    THREE.MathUtils.degToRad(rotationDegrees[2]),
-    "XYZ",
-  ));
-  return { position, rotation, rotationDegrees };
+function renderSampleSearch() {
+  const container = $("sampleResults");
+  const manifest = state.manifest;
+  if (!manifest) return;
+  const records = [
+    { type: "Personagem", name: manifest.character.name, select: "character", id: manifest.character.id },
+    ...manifest.clips.map((item) => ({ type: "Clip", name: item.name, select: "clip", id: item.id })),
+    ...manifest.bones.map((item) => ({ type: "Mão", name: item.name, select: "bone", id: item.id })),
+    ...manifest.props.map((item) => ({ type: "Prop", name: item.name, select: "prop", id: item.id })),
+  ];
+  const query = $("sampleSearch").value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
+  const matches = query ? records.filter((record) =>
+    `${record.type} ${record.name}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").includes(query)) : [];
+  container.replaceChildren(...matches.map((record) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sample-result";
+    button.textContent = `${record.type} · ${record.name}`;
+    button.addEventListener("click", () => {
+      const select = $(record.select);
+      select.value = record.id;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      select.focus();
+    });
+    return button;
+  }));
+  $("searchStatus").textContent = query
+    ? matches.length ? `${matches.length} resultado(s) na geração exportada.` : "Nenhum resultado na geração exportada."
+    : "Busque personagem, clip, mão ou prop nesta geração.";
 }
 
-function applyTransform() {
-  if (!state.prop || !state.boneObject) return;
-  const transform = readTransforms();
-  const scale = fields.scale.map((id) => Number($(id).value));
-  if (transform.position.some((value) => !Number.isFinite(value)) ||
-      transform.rotationDegrees.some((value) => !Number.isFinite(value)) ||
-      scale.some((value) => !Number.isFinite(value) || value <= 0)) {
-    showError("Posição e rotação precisam ser finitas; escala precisa ser positiva.");
-    return;
+function renderBoneHierarchy() {
+  const container = $("boneHierarchy");
+  const manifest = state.manifest;
+  if (!container || !manifest) return;
+  const paths = manifest.bones.map((bone) => bone.nodePath.split("/").filter(Boolean));
+  let commonPrefixLength = paths[0]?.length ?? 0;
+  for (const path of paths.slice(1)) {
+    let index = 0;
+    while (index < commonPrefixLength && index < path.length && paths[0][index] === path[index]) index += 1;
+    commonPrefixLength = index;
   }
-  showError(null);
+  const pivot = Math.max(0, commonPrefixLength - 1);
+  const root = { name: "", children: new Map(), bone: null };
+  for (let index = 0; index < manifest.bones.length; index += 1) {
+    const bone = manifest.bones[index];
+    let node = root;
+    for (const name of paths[index].slice(pivot)) {
+      if (!node.children.has(name)) node.children.set(name, { name, children: new Map(), bone: null });
+      node = node.children.get(name);
+    }
+    node.bone = bone;
+  }
+
+  const list = document.createElement("ul");
+  list.setAttribute("role", "group");
+  const appendNodes = (nodes, parent) => {
+    for (const node of nodes.values()) {
+      const item = document.createElement("li");
+      item.setAttribute("role", "treeitem");
+      if (node.children.size) item.setAttribute("aria-expanded", "true");
+      if (node.bone) {
+        const compatible = Boolean(preview.character && (() => {
+          try { return findNode(preview.character, node.bone.nodePath); } catch { return null; }
+        })());
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "bone-node";
+        button.disabled = !compatible;
+        button.setAttribute("aria-pressed", String(node.bone.id === $("bone").value));
+        const name = document.createElement("span");
+        name.textContent = node.bone.name;
+        const status = document.createElement("span");
+        status.className = "bone-status";
+        status.textContent = compatible
+          ? node.bone.id === $("bone").value ? "Ativa · aceita o prop" : "Compatível"
+          : "Indisponível no GLB";
+        button.append(name, status);
+        button.addEventListener("click", () => {
+          $("bone").value = node.bone.id;
+          $("bone").dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        item.append(button);
+      } else {
+        const label = document.createElement("span");
+        label.textContent = node.name;
+        item.append(label);
+      }
+      if (node.children.size) {
+        const childList = document.createElement("ul");
+        childList.setAttribute("role", "group");
+        appendNodes(node.children, childList);
+        item.append(childList);
+      }
+      parent.append(item);
+    }
+  };
+  appendNodes(root.children, list);
+  container.replaceChildren();
+  const label = document.createElement("div");
+  label.textContent = `${manifest.character.name} · Rig`;
+  container.append(label, list);
+}
+
+function currentDocument() {
+  return state.authoring?.getDraft() ?? state.document;
+}
+
+function syncTransformFields(document) {
+  if (!document) return;
+  for (let index = 0; index < 3; index += 1) {
+    $(fields.position[index]).value = String(document.localPosition[index]);
+    $(fields.scale[index]).value = String(document.localScale[index]);
+  }
+  const rotation = new THREE.Euler().setFromQuaternion(new THREE.Quaternion(...document.localRotation), "XYZ");
+  [rotation.x, rotation.y, rotation.z].forEach((radians, index) => {
+    $(fields.rotation[index]).value = THREE.MathUtils.radToDeg(radians).toFixed(3);
+  });
+}
+
+function showTransformFeedback(message, fieldId = null) {
+  const feedback = $("transformFeedback");
+  feedback.hidden = !message;
+  feedback.textContent = message ?? "";
+  for (const id of [...fields.position, ...fields.rotation, ...fields.scale]) {
+    $(id).setAttribute("aria-invalid", String(id === fieldId));
+  }
+  state.invalidInput = Boolean(message);
+  updateSaveAvailability();
+}
+
+function refreshDraft({ renderHands = true } = {}) {
+  if (!state.authoring) return;
+  state.document = state.authoring.getDraft();
+  const dirty = state.authoring.isDirty;
+  $("saveStatus").textContent = dirty
+    ? "Rascunho editado · ainda não salvo."
+    : state.document.revision ? "Documento salvo · " + state.document.revision : "Novo documento de teste.";
+  $("undo").disabled = !state.authoring.canUndo;
+  $("redo").disabled = !state.authoring.canRedo;
+  if (renderHands) renderBoneHierarchy();
+  updateSaveAvailability();
+}
+
+function valuesFromFields(ids) {
+  return ids.map((id) => $(id).value.trim() === "" ? Number.NaN : Number($(id).value));
+}
+
+function applyTransform(document = currentDocument()) {
+  if (!preview.prop || !preview.boneObject || !document) return;
   // UnityGLTF exports this rig with the X axis reflected into glTF's basis.
   // Apply the same basis change to attachment position and orientation.
-  state.prop.position.fromArray(unityPositionToPreview(transform.position));
-  state.prop.quaternion.copy(unityQuaternionToPreview(transform.rotation.toArray()));
-  state.prop.scale.fromArray(scale);
+  preview.prop.position.fromArray(unityPositionToPreview(document.localPosition));
+  preview.prop.quaternion.copy(unityQuaternionToPreview(document.localRotation));
+  preview.prop.scale.fromArray(document.localScale);
 }
 
 function assertDocumentMatchesManifest(document, manifest) {
@@ -216,33 +335,37 @@ function assertDocumentMatchesManifest(document, manifest) {
 }
 
 function showDocument(document, etag) {
-  state.document = document;
+  if (state.authoring) state.authoring.markSaved(document, etag);
+  state.document = structuredClone(document);
   state.etag = etag;
   if (state.manifest) {
+    const selectedClip = state.manifest.clips.find((clip) => clip.id === document.clip?.id);
+    if (selectedClip) $("clip").value = selectedClip.id;
+    const selectedProp = state.manifest.props.find((prop) => prop.id === document.prop?.id);
+    if (selectedProp) $("prop").value = selectedProp.id;
     const selectedBone = state.manifest.bones.find((bone) =>
       bone.semanticId === document.bone?.semanticId && bone.nodePath === document.bone?.nodePath);
     if (selectedBone) $("bone").value = selectedBone.id;
   }
-  for (let index = 0; index < 3; index += 1) {
-    $(fields.position[index]).value = document.localPosition[index];
-    $(fields.scale[index]).value = document.localScale[index];
-  }
-  const rotation = new THREE.Euler().setFromQuaternion(
-    new THREE.Quaternion(...document.localRotation),
-    "XYZ",
-  );
-  [rotation.x, rotation.y, rotation.z].forEach((radians, index) => {
-    $(fields.rotation[index]).value = THREE.MathUtils.radToDeg(radians).toFixed(3);
-  });
-  $("saveStatus").textContent = document.revision ? "Documento salvo · " + document.revision : "Novo documento de teste.";
+  syncTransformFields(document);
+  showTransformFeedback(null);
+  applyTransform(document);
+  if (state.authoring) refreshDraft();
+  else $("saveStatus").textContent = document.revision ? "Documento salvo · " + document.revision : "Novo documento de teste.";
+  updateSaveAvailability();
 }
 
 async function loadDocument() {
-  const response = await fetch("/api/document");
-  if (response.status === 404) return null;
+  const response = await fetch("/api/document", { cache: "no-store" });
+  state.connected = true;
+  if (response.status === 404) {
+    state.etag = null;
+    return null;
+  }
   if (response.status === 409) {
-    state.etag = response.headers.get("ETag");
-    $("saveStatus").textContent = "Documento antigo detectado; a próxima gravação o substituirá pela geração atual.";
+    const result = await response.json();
+    state.documentStale = true;
+    $("saveStatus").textContent = result.error || "O documento salvo não corresponde à geração carregada.";
     return null;
   }
   const document = await response.json();
@@ -267,30 +390,381 @@ async function loadManifest() {
     bone.semanticId === state.document?.bone?.semanticId && bone.nodePath === state.document?.bone?.nodePath);
   fillSelect($("bone"), manifest.bones, "name", savedBone?.id ?? manifest.bones[0]?.id);
   fillSelect($("prop"), manifest.props, "name", state.document?.prop?.id);
+  renderSampleSearch();
+  renderBoneHierarchy();
   $("assetStatus").textContent = "Geração " + manifest.generationId + " · " + manifest.exporter.name + " " + manifest.exporter.version;
   $("playbackToggle").disabled = false;
   $("time").disabled = false;
-  $("save").disabled = false;
   $("compare").disabled = false;
+  fillSelect($("captureClip"), manifest.clips, "name", state.document?.clip?.id);
+  updateCaptureClipControls();
+  updateSaveAvailability();
+}
+
+function updateSaveAvailability() {
+  $("save").disabled = !state.manifest || !state.authoring || !state.connected || state.invalidInput ||
+    state.documentStale || Boolean(state.pendingExternal);
+  updateCaptureAvailability();
+}
+
+function setConnection(connected, message = null) {
+  state.connected = connected;
+  $("connection").textContent = message ?? (connected ? "Serviço local conectado" : "Serviço local desconectado · rascunho preservado");
+  updateSaveAvailability();
+}
+
+function fieldValue(document, key) {
+  if (!document) return "—";
+  if (key === "hand") return `${document.bone?.semanticId ?? "?"} · ${document.bone?.nodePath ?? "?"}`;
+  if (key === "clip" || key === "prop") return document[key]?.id ?? "—";
+  const value = document[key];
+  return Array.isArray(value) ? value.map((item) => Number(item).toFixed(4)).join(", ") : String(value ?? "—");
+}
+
+function showRevisionConflict(externalDocument, etag, { deleted = false, message = null } = {}) {
+  state.pendingExternal = { document: externalDocument ? structuredClone(externalDocument) : null, etag, deleted };
+  const panel = $("revisionConflict");
+  panel.hidden = false;
+  $("conflictSummary").textContent = message ?? (deleted
+    ? "O documento salvo foi removido em outra sessão. Você pode recriá-lo mantendo o rascunho."
+    : "Outra sessão salvou alterações. Escolha qual revisão deve permanecer no arquivo local.");
+  const draft = currentDocument();
+  const values = [
+    ["posição", "localPosition"], ["rotação", "localRotation"], ["escala", "localScale"],
+    ["clip", "clip"], ["prop", "prop"], ["mão", "hand"],
+  ];
+  const rows = values.map(([label, key]) => {
+    const row = document.createElement("div");
+    row.className = "revision-diff-row";
+    const name = document.createElement("strong");
+    name.textContent = label;
+    const ours = document.createElement("span");
+    ours.textContent = "Rascunho: " + fieldValue(draft, key);
+    const theirs = window.document.createElement("span");
+    theirs.textContent = "Externa: " + fieldValue(externalDocument, key);
+    row.append(name, ours, theirs);
+    return row;
+  });
+  $("revisionDiff").replaceChildren(...rows);
+  $("loadExternal").disabled = !externalDocument && !deleted;
+  $("keepDraft").disabled = !state.authoring || (!externalDocument && !deleted);
+  updateSaveAvailability();
+}
+
+function clearRevisionConflict() {
+  state.pendingExternal = null;
+  $("revisionConflict").hidden = true;
+  updateSaveAvailability();
+}
+
+async function adoptExternalDocument(document, etag) {
+  assertDocumentMatchesManifest(document, state.manifest);
+  state.authoring.acceptExternal(document, etag);
+  state.document = state.authoring.getDraft();
+  state.etag = etag;
+  state.documentStale = false;
+  clearRevisionConflict();
+  syncTransformFields(state.document);
+  showTransformFeedback(null);
+  syncDocumentSelections(state.document);
+  refreshDraft();
+  await loadScene();
+  $("saveStatus").textContent = "Revisão externa carregada · " + document.revision;
+}
+
+function syncDocumentSelections(document) {
+  if (!state.manifest) return;
+  if (state.manifest.clips.some((clip) => clip.id === document.clip?.id)) $("clip").value = document.clip.id;
+  if (state.manifest.props.some((prop) => prop.id === document.prop?.id)) $("prop").value = document.prop.id;
+  const bone = state.manifest.bones.find((item) =>
+    item.semanticId === document.bone?.semanticId && item.nodePath === document.bone?.nodePath);
+  if (bone) $("bone").value = bone.id;
+}
+
+function rebaseDraftOnExternal() {
+  if (!state.pendingExternal || !state.authoring) return;
+  const { document: externalDocument, etag, deleted } = state.pendingExternal;
+  let base = externalDocument;
+  let baseEtag = etag;
+  if (deleted) {
+    base = { ...state.authoring.getSavedSnapshot(), revision: "" };
+    baseEtag = null;
+  }
+  assertDocumentMatchesManifest(base, state.manifest);
+  state.authoring.rebaseOn(base, baseEtag);
+  state.etag = baseEtag;
+  state.documentStale = false;
+  clearRevisionConflict();
+  state.document = state.authoring.getDraft();
+  syncDocumentSelections(state.document);
+  syncTransformFields(state.document);
+  applyTransform(state.document);
+  refreshDraft();
+  $("saveStatus").textContent = "Rascunho mantido sobre a revisão externa · salve para publicar.";
+}
+
+async function pollDocument() {
+  const headers = {};
+  if (state.etag) headers["If-None-Match"] = state.etag;
+  const response = await fetch("/api/document", { headers, cache: "no-store" });
+  if (response.status === 304) {
+    setConnection(true);
+    const wasDocumentStale = state.documentStale;
+    state.documentStale = false;
+    if (state.manifest) {
+      $("assetStatus").textContent = "Geração " + state.manifest.generationId + " · " + state.manifest.exporter.name + " " + state.manifest.exporter.version;
+    }
+    if (wasDocumentStale) refreshDraft();
+    return;
+  }
+  if (response.status === 404) {
+    const result = await response.json();
+    setConnection(true);
+    if (result.error?.startsWith("Manifesto de preview")) {
+      state.documentStale = true;
+      $("saveStatus").textContent = result.error;
+      $("assetStatus").textContent = result.error;
+      updateSaveAvailability();
+      return;
+    }
+    if (!state.authoring) return;
+    const hadSavedRevision = Boolean(state.authoring.getSavedSnapshot().revision || state.etag);
+    if (hadSavedRevision && state.authoring.isDirty) {
+      showRevisionConflict(null, null, { deleted: true });
+    } else if (hadSavedRevision) {
+      state.documentStale = true;
+      $("saveStatus").textContent = "O documento salvo foi removido em outra sessão. Recarregue para criar um novo documento.";
+      updateSaveAvailability();
+    }
+    return;
+  }
+  const result = await response.json();
+  if (response.status === 409 && result.staleDocument) {
+    setConnection(true);
+    state.documentStale = true;
+    $("saveStatus").textContent = result.error || "O documento salvo pertence a outra geração de preview.";
+    updateSaveAvailability();
+    return;
+  }
+  if (!response.ok) {
+    setConnection(true);
+    state.documentStale = true;
+    $("saveStatus").textContent = result.error || "Falha ao validar a amostra exportada.";
+    $("assetStatus").textContent = result.error || "A amostra exportada está indisponível.";
+    updateSaveAvailability();
+    return;
+  }
+  setConnection(true);
+  const wasDocumentStale = state.documentStale;
+  state.documentStale = false;
+  if (state.manifest) {
+    $("assetStatus").textContent = "Geração " + state.manifest.generationId + " · " + state.manifest.exporter.name + " " + state.manifest.exporter.version;
+  }
+  if (wasDocumentStale) refreshDraft();
+  const etag = response.headers.get("ETag");
+  if (!state.authoring) {
+    showDocument(result, etag);
+    state.authoring = createAuthoringState(result, { etag });
+    refreshDraft();
+    return;
+  }
+  if (etag === state.etag) return;
+  if (etag === state.pendingExternal?.etag) return;
+  if (state.authoring.isDirty) {
+    showRevisionConflict(result, etag);
+    return;
+  }
+  await adoptExternalDocument(result, etag);
+}
+
+async function pollApplicationStatus() {
+  const response = await fetch("/api/unity-application", { cache: "no-store" });
+  const snapshot = await response.json();
+  if (!response.ok) throw new Error(snapshot.error || "Falha ao consultar o status do Unity.");
+  state.applicationSnapshot = snapshot;
+  const saved = state.authoring?.getSavedSnapshot() ?? state.document;
+  const sameDocument = saved && snapshot.document?.id === saved.id &&
+    snapshot.document?.revision === saved.revision && snapshot.document?.generationId === saved.generationId &&
+    snapshot.appliedRevision === saved.revision;
+  if (snapshot.status === "applied" && sameDocument) {
+    $("applicationStatus").textContent = snapshot.sceneDirty
+      ? "Unity aplicado · cena com alterações não salvas."
+      : "Unity aplicado · cena salva.";
+  } else if (snapshot.status === "not_applied") {
+    $("applicationStatus").textContent = "Unity ainda não aplicou esta revisão.";
+  } else {
+    $("applicationStatus").textContent = "Unity sem confirmação · " + (snapshot.reasonCode || "status indisponível");
+  }
+}
+
+function schedulePoll(delay = 1000) {
+  clearTimeout(state.pollTimer);
+  state.pollTimer = null;
+  if (document.visibilityState !== "visible" || state.pollInFlight) return;
+  state.pollTimer = window.setTimeout(runPoll, delay);
+}
+
+async function runPoll() {
+  if (document.visibilityState !== "visible" || state.pollInFlight) return;
+  state.pollInFlight = true;
+  try {
+    const results = await Promise.allSettled([pollDocument(), pollApplicationStatus()]);
+    const failure = results.find((result) => result.status === "rejected");
+    if (failure) {
+      setConnection(false);
+      $("applicationStatus").textContent = "Unity sem confirmação · serviço indisponível.";
+    }
+  } finally {
+    state.pollInFlight = false;
+    schedulePoll(1000);
+  }
+}
+
+function startPolling() {
+  document.addEventListener("visibilitychange", () => {
+    clearTimeout(state.pollTimer);
+    state.pollTimer = null;
+    if (document.visibilityState === "visible") schedulePoll(0);
+  });
+  schedulePoll(0);
+}
+
+function updateCaptureClipControls() {
+  const clip = state.manifest?.clips.find((item) => item.id === $("captureClip").value);
+  if (!clip) {
+    $("captureDuration").textContent = "Nenhum clip disponível.";
+    updateCaptureAvailability();
+    return;
+  }
+  const duration = Number(clip.durationSeconds);
+  const input = $("captureTime");
+  if (Number.isFinite(duration)) {
+    input.max = String(duration);
+    if (Number(input.value) > duration) input.value = String(duration);
+    $("captureDuration").textContent = `Duração do clip: ${duration.toFixed(3)} s.`;
+  } else {
+    input.removeAttribute("max");
+    $("captureDuration").textContent = "Duração validada pelo modelo ao capturar.";
+  }
+  updateCaptureAvailability();
+}
+
+function updateCaptureAvailability() {
+  const hasClip = state.manifest?.clips.some((item) => item.id === $("captureClip").value);
+  const origin = $("captureOrigin").value;
+  const saved = state.authoring?.getSavedSnapshot();
+  const originReady = origin === "draft" ? Boolean(currentDocument()) : Boolean(saved?.revision);
+  $("captureButton").disabled = !state.connected || !preview.character || !hasClip || !originReady ||
+    state.captureInFlight || state.documentStale || Boolean(state.pendingExternal);
+}
+
+function pngPreviewUrl(path) {
+  return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
+}
+
+async function captureRevision() {
+  const origin = $("captureOrigin").value;
+  const documentSnapshot = origin === "saved" ? state.authoring?.getSavedSnapshot() : currentDocument();
+  if (!documentSnapshot) throw new Error("Não há documento para capturar.");
+  if (origin === "saved" && !documentSnapshot.revision) throw new Error("Salve uma revisão antes de capturar a origem salva.");
+  const clip = state.manifest?.clips.find((item) => item.id === $("captureClip").value);
+  if (!clip) throw new Error("Selecione um clip válido.");
+  const timeSeconds = Number($("captureTime").value);
+  const [width, height] = $("captureResolution").value.split("x").map(Number);
+  const bone = state.manifest.bones.find((item) =>
+    item.semanticId === documentSnapshot.bone?.semanticId && item.nodePath === documentSnapshot.bone?.nodePath);
+  const prop = state.manifest.props.find((item) => item.id === documentSnapshot.prop?.id);
+  if (!bone || !prop) throw new Error("A mão ou o prop da revisão não pertence ao manifesto atual.");
+
+  const originalBonePath = state.document?.bone?.nodePath;
+  const originalProp = state.manifest.props.find((item) => item.id === $("prop").value) ?? state.manifest.props[0];
+  state.captureInFlight = true;
+  updateCaptureAvailability();
+  $("captureStatus").textContent = "Renderizando captura…";
+  $("captureResult").hidden = true;
+  try {
+    await preview.loadAssets(state.manifest.character, prop);
+    const targetBone = findNode(preview.character, bone.nodePath);
+    if (!targetBone) throw new Error("A mão da revisão não foi encontrada no GLB exportado.");
+    preview.setBone(targetBone);
+    applyTransform(documentSnapshot);
+    const rendered = await preview.capture({
+      clip,
+      timeSeconds,
+      cameraPreset: $("capturePreset").value,
+      width,
+      height,
+    });
+    const response = await fetch("/api/captures", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        schemaVersion: 1,
+        origin,
+        document: documentSnapshot,
+        generationId: state.manifest.generationId,
+        clipId: clip.id,
+        timeSeconds,
+        cameraPreset: $("capturePreset").value,
+        width,
+        height,
+        camera: rendered.camera,
+        pngBase64: rendered.pngBase64,
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Não foi possível gravar a captura.");
+    const identity = result.origin === "draft"
+      ? `rascunho ${result.draftHash}`
+      : `revisão ${result.document.revision}`;
+    $("captureImage").src = pngPreviewUrl(result.pngPath);
+    $("capturePngLink").href = pngPreviewUrl(result.pngPath);
+    $("captureSidecarLink").href = pngPreviewUrl(result.metadataPath);
+    $("captureIdentity").textContent = `${identity} · ${result.generationId} · ${result.clipId} · ${result.timeSeconds.toFixed(3)} s · ${result.width}×${result.height} · SHA-256 ${result.sha256}`;
+    $("captureResult").hidden = false;
+    $("captureStatus").textContent = "Captura PNG e metadados gravados localmente.";
+    setConnection(true);
+  } finally {
+    try {
+      const restoreProp = state.manifest.props.find((item) => item.id === originalProp?.id) ?? prop;
+      await preview.loadAssets(state.manifest.character, restoreProp);
+      const restoreBone = state.manifest.bones.find((item) => item.nodePath === originalBonePath) ?? state.manifest.bones[0];
+      const restoreBoneObject = restoreBone ? findNode(preview.character, restoreBone.nodePath) : null;
+      if (restoreBoneObject) preview.setBone(restoreBoneObject);
+      applyTransform(currentDocument());
+    } catch (restoreError) {
+      showError("A captura terminou, mas não foi possível restaurar o preview: " + restoreError.message);
+    } finally {
+      state.captureInFlight = false;
+      updateCaptureAvailability();
+    }
+  }
 }
 
 function selectPreviewHand() {
-  if (!state.character || !state.prop || !state.manifest) return;
+  if (!preview.character || !preview.prop || !state.manifest) return;
   const selectedBone = state.manifest.bones.find((bone) => bone.id === $("bone").value);
   if (!selectedBone) return;
-  const nextBone = findNode(state.character, selectedBone.nodePath);
+  const nextBone = findNode(preview.character, selectedBone.nodePath);
   if (!nextBone) {
     showError("A mão " + selectedBone.name + " não foi encontrada no GLB exportado.");
+    $("boneStatus").textContent = selectedBone.name + " indisponível no GLB desta geração.";
     $("save").disabled = true;
     return;
   }
-  nextBone.add(state.prop);
-  state.boneObject = nextBone;
-  transformControls.attach(state.prop);
-  state.document.bone = { semanticId: selectedBone.semanticId, nodePath: selectedBone.nodePath };
-  $("save").disabled = false;
-  applyTransform();
-  $("saveStatus").textContent = "Prévia em " + selectedBone.name + " · salve para gravar a mão escolhida.";
+  preview.setBone(nextBone);
+  if (state.authoring) {
+    state.authoring.edit("change-hand", (draft) => ({
+      ...draft,
+      bone: { semanticId: selectedBone.semanticId, nodePath: selectedBone.nodePath },
+    }));
+    refreshDraft();
+  }
+  applyTransform(state.document);
+  showError(null);
+  $("boneStatus").textContent = selectedBone.name + " ativa · o prop é compatível com esta mão.";
+  if (preview.viewPreset === "detail") preview.frameHand();
+  renderBoneHierarchy();
 }
 
 async function loadScene() {
@@ -302,40 +776,26 @@ async function loadScene() {
   const propDefinition = manifest.props.find((item) => item.id === $("prop").value) ?? manifest.props[0];
   if (!clip || !bone || !propDefinition) throw new Error("Selecione um clip, osso e prop válidos.");
   $("loading").hidden = false;
-  const characterGltf = await loader.loadAsync(assetUrl(character.previewPath));
-  transformControls.detach();
+  await preview.loadAssets(character, propDefinition);
   setTransformControlsEnabled(false);
-  if (state.character) scene.remove(state.character);
-  if (state.prop) scene.remove(state.prop);
-  if (state.mixer) state.mixer.stopAllAction();
-  state.character = characterGltf.scene;
-  state.characterAnimations = characterGltf.animations;
-  scene.add(state.character);
-  const clipIndex = characterGltf.animations.findIndex((item) => item.name === clip.exportedName);
-  if (clipIndex < 0) throw new Error("O GLB não contém o clip " + clip.exportedName + ".");
-  state.mixer = new THREE.AnimationMixer(state.character);
-  state.action = state.mixer.clipAction(characterGltf.animations[clipIndex]);
-  state.action.setLoop($("loop").checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
-  state.action.play();
-  $("time").max = String(characterGltf.animations[clipIndex].duration);
-  $("time").value = "0";
-  $("timeLabel").textContent = "0.000 s";
-
-  state.boneObject = findNode(state.character, bone.nodePath);
-  if (!state.boneObject) throw new Error("O osso não foi encontrado no GLB: " + bone.nodePath);
-  const propGltf = await loader.loadAsync(assetUrl(propDefinition.previewPath));
-  state.prop = propGltf.scene;
-  state.boneObject.add(state.prop);
-  transformControls.attach(state.prop);
+  $("loop").checked = clip.loop;
+  preview.selectClip(clip, clip.loop);
+  const boneObject = findNode(preview.character, bone.nodePath);
+  if (!boneObject) throw new Error("O osso não foi encontrado no GLB: " + bone.nodePath);
+  preview.setBone(boneObject);
   setTransformControlsEnabled(true);
   applyTransform();
-  state.mixer.setTime(0);
-  state.action.paused = !state.playing;
-  const bounds = new THREE.Box3().setFromObject(state.character);
-  const size = bounds.getSize(new THREE.Vector3());
-  const center = bounds.getCenter(new THREE.Vector3());
-  controls.target.copy(center);
-  camera.position.set(center.x + size.y * 1.6, center.y + size.y * 0.55, center.z + size.y * 2.4);
+  preview.seek(0);
+  preview.setPlaying(false);
+  preview.setViewPreset("context");
+  $("frameHand").disabled = false;
+  $("viewDetail").disabled = false;
+  $("viewContext").disabled = false;
+  $("viewDetail").setAttribute("aria-pressed", "false");
+  $("viewContext").setAttribute("aria-pressed", "true");
+  $("viewStatus").textContent = "Vista de contexto · personagem inteiro.";
+  $("boneStatus").textContent = bone.name + " ativa · o prop é compatível com esta mão.";
+  renderBoneHierarchy();
   $("loading").hidden = true;
 }
 
@@ -367,26 +827,26 @@ function quaternionAngleDegrees(actual, expected) {
 }
 
 function relativeUnityPosition(object) {
-  const point = state.character.worldToLocal(object.getWorldPosition(new THREE.Vector3()));
+  const point = preview.character.worldToLocal(object.getWorldPosition(new THREE.Vector3()));
   point.x = -point.x;
   return point.toArray();
 }
 
 function relativeUnityRotation(object) {
-  const rootRotation = state.character.getWorldQuaternion(new THREE.Quaternion());
+  const rootRotation = preview.character.getWorldQuaternion(new THREE.Quaternion());
   const objectRotation = object.getWorldQuaternion(new THREE.Quaternion());
   return quaternionToUnity(rootRotation.invert().multiply(objectRotation));
 }
 
 function relativeScale(object) {
   const objectScale = object.getWorldScale(new THREE.Vector3());
-  const rootScale = state.character.getWorldScale(new THREE.Vector3());
+  const rootScale = preview.character.getWorldScale(new THREE.Vector3());
   return objectScale.toArray().map((value, index) => value / (rootScale.getComponent(index) || 1));
 }
 
 function relativeUnityBucketBounds() {
   let mesh = null;
-  state.prop.traverse((candidate) => {
+  preview.prop.traverse((candidate) => {
     if (!mesh && candidate.isMesh && candidate.geometry) mesh = candidate;
   });
   if (!mesh) throw new Error("O GLB do balde não contém uma malha para comparar a AABB.");
@@ -395,7 +855,7 @@ function relativeUnityBucketBounds() {
   const center = bounds.getCenter(new THREE.Vector3());
   const makePoint = (y) => {
     const worldPoint = new THREE.Vector3(center.x, y, center.z).applyMatrix4(mesh.matrixWorld);
-    const characterPoint = state.character.worldToLocal(worldPoint);
+    const characterPoint = preview.character.worldToLocal(worldPoint);
     characterPoint.x = -characterPoint.x;
     return characterPoint.toArray();
   };
@@ -411,8 +871,8 @@ async function compareSamples() {
     clipId: $("clip").value,
     time: Number($("time").value),
     timeLabel: $("timeLabel").textContent,
-    playing: state.playing,
-    actionPaused: state.action?.paused,
+    playing: preview.playing,
+    actionPaused: preview.action?.paused,
   };
 
   try {
@@ -424,32 +884,31 @@ async function compareSamples() {
       throw new Error("O relatório Unity precisa corresponder à geração atual e conter 10 amostras.");
     }
 
-    state.playing = false;
-    if (state.action) state.action.paused = true;
+    preview.setPlaying(false);
     const samples = [];
     for (const clipReport of unityReport.clips) {
       const clip = state.manifest.clips.find((candidate) => candidate.id === clipReport.id);
       if (!clip) throw new Error("O relatório inclui um clip ausente do manifesto: " + clipReport.id);
-      const animation = state.characterAnimations.find((candidate) => candidate.name === clip.exportedName);
+      const animation = preview.characterAnimations.find((candidate) => candidate.name === clip.exportedName);
       if (!animation) throw new Error("O GLB não contém a animação: " + clip.exportedName);
 
-      temporaryMixer = new THREE.AnimationMixer(state.character);
+      temporaryMixer = new THREE.AnimationMixer(preview.character);
       const action = temporaryMixer.clipAction(animation);
       action.setLoop(clip.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
       action.play();
 
       for (const unitySample of clipReport.samples) {
         temporaryMixer.setTime(unitySample.timeSeconds);
-        state.character.updateMatrixWorld(true);
+        preview.character.updateMatrixWorld(true);
         const reference = unitySample.characterSpace;
         const bounds = relativeUnityBucketBounds();
         const browserValues = {
-          handPosition: relativeUnityPosition(state.boneObject),
-          handRotation: relativeUnityRotation(state.boneObject),
-          handScaleRelativeToRoot: relativeScale(state.boneObject),
-          propPosition: relativeUnityPosition(state.prop),
-          propRotation: relativeUnityRotation(state.prop),
-          propScaleRelativeToRoot: relativeScale(state.prop),
+          handPosition: relativeUnityPosition(preview.boneObject),
+          handRotation: relativeUnityRotation(preview.boneObject),
+          handScaleRelativeToRoot: relativeScale(preview.boneObject),
+          propPosition: relativeUnityPosition(preview.prop),
+          propRotation: relativeUnityRotation(preview.prop),
+          propScaleRelativeToRoot: relativeScale(preview.prop),
           propAnchorA: bounds.pointA,
           propAnchorB: bounds.pointB,
         };
@@ -500,9 +959,9 @@ async function compareSamples() {
       generationId: state.manifest.generationId,
       unityReportGeneratedAtUtc: unityReport.generatedAtUtc,
       attachmentTransformUnity: {
-        localPosition: fields.position.map((id) => Number($(id).value)),
-        localRotation: readTransforms().rotation.toArray(),
-        localScale: fields.scale.map((id) => Number($(id).value)),
+        localPosition: currentDocument().localPosition,
+        localRotation: currentDocument().localRotation,
+        localScale: currentDocument().localScale,
       },
       sampleCount: samples.length,
       tolerances: { positionMeters: 0.005, rotationDegrees: 1, relativeScale: 0.01 },
@@ -538,12 +997,12 @@ async function compareSamples() {
     $("compareStatus").textContent = error.message;
   } finally {
     if (temporaryMixer) temporaryMixer.stopAllAction();
-    if (state.mixer && state.action) {
-      state.action.paused = false;
-      state.mixer.setTime(original.time);
-      state.action.paused = original.actionPaused;
+    if (preview.mixer && preview.action) {
+      preview.setPlaying(false);
+      preview.seek(original.time);
+      preview.setPlaying(original.playing);
+      preview.action.paused = original.actionPaused;
     }
-    state.playing = original.playing;
     $("clip").value = original.clipId;
     $("time").value = String(original.time);
     $("timeLabel").textContent = original.timeLabel;
@@ -552,75 +1011,175 @@ async function compareSamples() {
 }
 
 async function saveDocument() {
-  if (!state.document || !state.manifest) return;
-  const transform = readTransforms();
+  if (!currentDocument() || !state.manifest || state.invalidInput || !state.connected ||
+      state.documentStale || state.pendingExternal) return;
   const selectedClip = state.manifest.clips.find((item) => item.id === $("clip").value);
   const selectedBone = state.manifest.bones.find((item) => item.id === $("bone").value);
   const selectedProp = state.manifest.props.find((item) => item.id === $("prop").value);
-  const document = {
-    ...state.document,
-    schemaVersion: 1,
-    generationId: state.manifest.generationId,
+  if (!selectedClip || !selectedBone || !selectedProp) throw new Error("Selecione clip, mão e prop válidos antes de salvar.");
+  state.authoring.edit("save-reference", (draft) => ({
+    ...draft,
     clip: { ...selectedClip.sourceAsset, id: selectedClip.id },
     bone: { semanticId: selectedBone.semanticId, nodePath: selectedBone.nodePath },
     prop: { ...selectedProp.sourceAsset, id: selectedProp.id },
-    localPosition: transform.position,
-    localRotation: transform.rotation.toArray(),
-    localScale: fields.scale.map((id) => Number($(id).value)),
+  }));
+  refreshDraft();
+  const document = {
+    ...currentDocument(),
+    schemaVersion: 1,
+    generationId: state.manifest.generationId,
   };
   const headers = { "Content-Type": "application/json" };
   if (state.etag) headers["If-Match"] = state.etag;
   else headers["If-None-Match"] = "*";
-  const response = await fetch("/api/document", { method: "PUT", headers, body: JSON.stringify(document) });
+  let response;
+  try {
+    response = await fetch("/api/document", { method: "PUT", headers, body: JSON.stringify(document) });
+  } catch (error) {
+    setConnection(false);
+    throw error;
+  }
   const result = await response.json();
-  if (response.status === 409) throw new Error("O documento mudou desde a última leitura. Recarregue antes de salvar.");
+  if (response.status === 409) {
+    setConnection(true);
+    if (result.document) showRevisionConflict(result.document, response.headers.get("ETag"));
+    else {
+      state.documentStale = true;
+      $("saveStatus").textContent = result.error || "A revisão deixou de corresponder à geração atual.";
+      updateSaveAvailability();
+    }
+    throw new Error(result.error || "O documento mudou desde a última leitura. Resolva a revisão externa antes de salvar.");
+  }
   if (!response.ok) throw new Error(result.error);
+  setConnection(true);
+  state.documentStale = false;
+  clearRevisionConflict();
   showDocument(result, response.headers.get("ETag"));
 }
 
+$("loadExternal").addEventListener("click", async () => {
+  const pending = state.pendingExternal;
+  if (!pending || (!pending.document && !pending.deleted)) return;
+  try {
+    let externalDocument = pending.document;
+    let etag = pending.etag;
+    if (pending.deleted) {
+      externalDocument = { ...state.authoring.getSavedSnapshot(), revision: "" };
+      etag = null;
+    }
+    await adoptExternalDocument(externalDocument, etag);
+    showError(null);
+  } catch (error) {
+    showError(error.message);
+  }
+});
 
-function resize() {
-  const width = $("viewport").clientWidth;
-  const height = $("viewport").clientHeight;
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+$("keepDraft").addEventListener("click", () => {
+  try {
+    rebaseDraftOnExternal();
+    showError(null);
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+function numericFieldGroup(id) {
+  if (fields.position.includes(id)) return "position";
+  if (fields.rotation.includes(id)) return "rotation";
+  return "scale";
 }
 
-const resizeObserver = new ResizeObserver(resize);
-resizeObserver.observe($("viewport"));
-resize();
+function handleNumericInput(event) {
+  if (!state.authoring) return;
+  if (!state.numericGestureGroup) {
+    state.authoring.beginEdit("numeric-transform");
+    state.numericGestureGroup = numericFieldGroup(event.currentTarget.id);
+  }
+  const group = numericFieldGroup(event.currentTarget.id);
+  const position = valuesFromFields(fields.position);
+  const scale = valuesFromFields(fields.scale);
+  const patch = { localPosition: position, localScale: scale };
+  if (group === "rotation") {
+    const degrees = valuesFromFields(fields.rotation);
+    const rotation = new THREE.Quaternion().setFromEuler(new THREE.Euler(
+      ...degrees.map(THREE.MathUtils.degToRad), "XYZ",
+    ));
+    patch.localRotation = rotation.toArray();
+  }
+  try {
+    state.authoring.updateDraft(patch);
+    state.document = state.authoring.getDraft();
+    applyTransform(state.document);
+    showTransformFeedback(null);
+    refreshDraft({ renderHands: false });
+  } catch (error) {
+    const invalidField = error instanceof AuthoringValidationError
+      ? error.field === "localPosition" ? fields.position.find((id) => $(id).value.trim() === "" || !Number.isFinite(Number($(id).value)))
+        : error.field === "localRotation" ? fields.rotation.find((id) => $(id).value.trim() === "" || !Number.isFinite(Number($(id).value)))
+          : fields.scale.find((id) => $(id).value.trim() === "" || !Number.isFinite(Number($(id).value)) || Number($(id).value) <= 0)
+      : event.currentTarget.id;
+    showTransformFeedback(error.message, invalidField ?? event.currentTarget.id);
+  }
+}
+
+function finishNumericEdit() {
+  if (!state.numericGestureGroup || !state.authoring) return;
+  if (state.invalidInput) {
+    const invalidField = [...fields.position, ...fields.rotation, ...fields.scale]
+      .find((id) => $(id).getAttribute("aria-invalid") === "true");
+    const invalidValue = invalidField ? $(invalidField).value : null;
+    state.authoring.cancelEdit();
+    refreshDraft();
+    syncTransformFields(state.document);
+    if (invalidField) {
+      $(invalidField).value = invalidValue;
+      $(invalidField).setAttribute("aria-invalid", "true");
+    }
+  } else {
+    state.authoring.commitEdit();
+    refreshDraft();
+  }
+  state.numericGestureGroup = null;
+}
 
 for (const id of [...fields.position, ...fields.rotation, ...fields.scale]) {
-  $(id).addEventListener("input", applyTransform);
+  $(id).addEventListener("input", handleNumericInput);
+  $(id).addEventListener("blur", finishNumericEdit);
+  $(id).addEventListener("keydown", (event) => {
+    if (event.key === "Enter") event.currentTarget.blur();
+  });
 }
 $("bone").addEventListener("change", selectPreviewHand);
 $("reset").addEventListener("click", () => {
-  if (!state.manifest) return;
-  const selectedProp = state.manifest.props.find((item) => item.id === $("prop").value);
-  const baseline = state.document.baselineTransform ?? selectedProp.baselineTransform;
-  showDocument({
-    ...state.document,
-    localPosition: [...baseline.localPosition],
-    localRotation: [...baseline.localRotation],
-    localScale: [...baseline.localScale],
-  }, state.etag);
-  applyTransform();
+  if (!state.authoring) return;
+  state.authoring.resetToBaseline();
+  refreshDraft();
+  syncTransformFields(state.document);
+  applyTransform(state.document);
+  showTransformFeedback(null);
 });
-$("playbackToggle").addEventListener("click", () => {
-  state.playing = !state.playing;
-  if (state.action) state.action.paused = state.draggingTransform || !state.playing;
-  $("playbackToggle").textContent = state.playing ? "Pausar" : "Reproduzir";
+$("undo").addEventListener("click", () => {
+  finishNumericEdit();
+  if (!state.authoring?.undo()) return;
+  refreshDraft();
+  syncTransformFields(state.document);
+  applyTransform(state.document);
+  showTransformFeedback(null);
 });
+$("redo").addEventListener("click", () => {
+  finishNumericEdit();
+  if (!state.authoring?.redo()) return;
+  refreshDraft();
+  syncTransformFields(state.document);
+  applyTransform(state.document);
+  showTransformFeedback(null);
+});
+$("playbackToggle").addEventListener("click", () => preview.togglePlaying());
 $("time").addEventListener("input", () => {
-  const time = Number($("time").value);
-  if (state.action) state.action.paused = false;
-  state.mixer?.setTime(time);
-  if (state.action) state.action.paused = state.draggingTransform || !state.playing;
-  $("timeLabel").textContent = time.toFixed(3) + " s";
+  preview.seek(Number($("time").value));
 });
 $("loop").addEventListener("change", () => {
-  if (state.action) state.action.setLoop($("loop").checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+  preview.setLoop($("loop").checked);
 });
 $("save").addEventListener("click", async () => {
   try {
@@ -632,30 +1191,59 @@ $("save").addEventListener("click", async () => {
   }
 });
 $("compare").addEventListener("click", compareSamples);
-for (const id of ["clip", "prop"]) {
-  $(id).addEventListener("change", () => loadScene().catch((error) => showError(error.message)));
-}
-
-function animate() {
-  requestAnimationFrame(animate);
-  const delta = Math.min(clock.getDelta(), 0.1);
-  if (state.mixer && state.playing && !state.draggingTransform) {
-    state.mixer.update(delta);
-    $("time").value = String(state.mixer.time % Number($("time").max));
-    $("timeLabel").textContent = Number($("time").value).toFixed(3) + " s";
+$("sampleSearch").addEventListener("input", renderSampleSearch);
+$("clip").addEventListener("change", () => {
+  const clip = state.manifest?.clips.find((item) => item.id === $("clip").value);
+  if (!clip || !preview.character) return;
+  $("loop").checked = clip.loop;
+  try {
+    preview.selectClip(clip, clip.loop);
+  } catch (error) {
+    showError(error.message);
+    return;
   }
-  controls.update();
-  renderer.render(scene, camera);
+  preview.setViewPreset(preview.viewPreset);
+  $("viewStatus").textContent = preview.viewPreset === "detail" ? "Vista de detalhe · mão ativa." : "Vista de contexto · personagem inteiro.";
+});
+function selectPreviewView(preset) {
+  try {
+    preview.setViewPreset(preset);
+    $("viewDetail").setAttribute("aria-pressed", String(preset === "detail"));
+    $("viewContext").setAttribute("aria-pressed", String(preset === "context"));
+    $("viewStatus").textContent = preset === "detail" ? "Vista de detalhe · mão ativa." : "Vista de contexto · personagem inteiro.";
+  } catch (error) {
+    showError(error.message);
+  }
 }
-animate();
+$("frameHand").addEventListener("click", () => selectPreviewView("detail"));
+$("viewDetail").addEventListener("click", () => selectPreviewView("detail"));
+$("viewContext").addEventListener("click", () => selectPreviewView("context"));
+$("prop").addEventListener("change", () => loadScene().catch((error) => showError(error.message)));
+$("captureClip").addEventListener("change", updateCaptureClipControls);
+$("captureTime").addEventListener("input", updateCaptureAvailability);
+$("captureOrigin").addEventListener("change", updateCaptureAvailability);
+$("captureResolution").addEventListener("change", updateCaptureAvailability);
+$("capturePreset").addEventListener("change", updateCaptureAvailability);
+$("captureButton").addEventListener("click", async () => {
+  try {
+    $("captureButton").disabled = true;
+    await captureRevision();
+    showError(null);
+  } catch (error) {
+    $("captureStatus").textContent = error.message;
+    showError(null);
+  } finally {
+    updateCaptureAvailability();
+  }
+});
 
 try {
-  $("connection").textContent = "Serviço local conectado";
   state.document = await loadDocument();
   const manifest = await loadManifest();
   if (!state.document) {
     const firstClip = manifest.clips[0];
     const firstProp = manifest.props[0];
+    const firstBone = manifest.bones.find((bone) => bone.semanticId === "RightHand") ?? manifest.bones[0];
     state.document = {
       schemaVersion: 1,
       id: "ivo-water-bucket-proof",
@@ -664,7 +1252,7 @@ try {
       character: manifest.character.sourceAsset,
       clip: { ...firstClip.sourceAsset, id: firstClip.id },
       prop: { ...firstProp.sourceAsset, id: firstProp.id },
-      bone: { semanticId: "RightHand", nodePath: manifest.bones[0].nodePath },
+      bone: { semanticId: firstBone.semanticId, nodePath: firstBone.nodePath },
       baselineTransform: structuredClone(firstProp.baselineTransform ?? {
         localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: firstProp.localScale,
       }),
@@ -674,13 +1262,11 @@ try {
     };
     showDocument(state.document, state.etag);
   }
+  state.authoring = createAuthoringState(state.document, { etag: state.etag });
+  refreshDraft();
   await loadScene();
+  startPolling();
 } catch (error) {
   $("loading").textContent = error.message;
   $("assetStatus").textContent = error.message;
 }
-
-renderer.domElement.addEventListener("webglcontextlost", (event) => {
-  event.preventDefault();
-  showError("O preview perdeu o contexto WebGL. Recarregue a página.");
-});
