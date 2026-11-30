@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "generationId": "940f2594c01d4e5984a5ea4070ad6a1d",
+  "items": [
+    { "id": "5e220a3c389264677988ae10c5482184:2857599376137209812", "guid": "5e220a3c389264677988ae10c5482184", "localFileId": "2857599376137209812", "type": "animation", "status": "ready", "sourceAsset": { "guid": "5e220a3c389264677988ae10c5482184", "localFileId": "2857599376137209812" }, "character": { "guid": "1c7454b1464f64940a8585f7c956067e", "localFileId": "2265145618601765656" }, "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48", "durationSeconds": 0.8333333730697632, "loop": false },
+    { "id": "5e220a3c389264677988ae10c5482184:-2328835098782832033", "guid": "5e220a3c389264677988ae10c5482184", "localFileId": "-2328835098782832033", "type": "animation", "status": "ready", "sourceAsset": { "guid": "5e220a3c389264677988ae10c5482184", "localFileId": "-2328835098782832033" }, "character": { "guid": "1c7454b1464f64940a8585f7c956067e", "localFileId": "2265145618601765656" }, "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48", "durationSeconds": 2.0, "loop": false },
+    { "id": "5e220a3c389264677988ae10c5482184:-7321412271681594418", "guid": "5e220a3c389264677988ae10c5482184", "localFileId": "-7321412271681594418", "type": "animation", "status": "ready", "sourceAsset": { "guid": "5e220a3c389264677988ae10c5482184", "localFileId": "-7321412271681594418" }, "character": { "guid": "1c7454b1464f64940a8585f7c956067e", "localFileId": "2265145618601765656" }, "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48", "durationSeconds": 0.8666667342185974, "loop": false }
+  ]
+}

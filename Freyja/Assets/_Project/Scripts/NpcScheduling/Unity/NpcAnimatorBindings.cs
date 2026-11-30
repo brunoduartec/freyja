@@ -61,33 +61,46 @@ namespace Freyja.NpcScheduling.Unity
         private NpcAnimationDriver animationDriver;
         private PlayableGraph actionGraph;
         private AnimationClipPlayable actionClip;
+        private AnimationPlayableOutput actionOutput;
+        private StudioAction activeStudioAction;
         private string actionExecutionId;
         private float actionElapsed, actionDuration;
+        private int actionSegmentIndex = -1;
         private bool actionRootMotion, actionCleanupPending;
         public string ActionState { get; private set; } = "idle";
         public string ActionFailure { get; private set; }
+        public int ActionSegmentIndex => actionSegmentIndex;
 
         public bool TryBeginAction(StudioAction action, string executionId, out string reason)
         {
             reason = null;
             if (!isActiveAndEnabled || !animator || !animator.isActiveAndEnabled) { reason="animator_unavailable"; return false; }
             if (activeTicket != null || poseHoldOwner != null || actionGraph.IsValid() || actionCleanupPending) { reason="animation_operation_in_progress"; return false; }
-            if (!action || !action.Clip || string.IsNullOrWhiteSpace(executionId) || action.DurationSeconds <= 0 ||
-                float.IsNaN(action.DurationSeconds) || float.IsInfinity(action.DurationSeconds)) { reason="action_invalid"; return false; }
-            if (!animator.isHuman || !action.Clip.isHumanMotion || RigSignature(animator.transform) != action.RigSignature)
+            if (!action || string.IsNullOrWhiteSpace(executionId) || action.SegmentCount < 1 || action.SegmentCount > 3)
+            { reason="action_invalid"; return false; }
+            if (!animator.isHuman || RigSignature(animator.transform) != action.RigSignature)
             { reason="action_rig_incompatible"; return false; }
+            var totalDuration=0f;
+            for(var i=0;i<action.SegmentCount;i++)
+            {
+                var segment=action.GetSegment(i);
+                if(segment==null || !segment.Clip || !segment.Clip.isHumanMotion ||
+                    float.IsNaN(segment.DurationSeconds) || float.IsInfinity(segment.DurationSeconds) || segment.DurationSeconds<=0 ||
+                    Math.Abs(segment.Clip.length-segment.DurationSeconds)>0.0001f)
+                {reason="action_segment_invalid";return false;}
+                totalDuration+=segment.DurationSeconds;
+            }
             try
             {
                 actionRootMotion=animator.applyRootMotion;
                 actionCleanupPending=true;
                 actionExecutionId=executionId;
-                actionDuration=action.DurationSeconds; actionElapsed=0;
+                activeStudioAction=action;
+                actionDuration=totalDuration; actionElapsed=0; actionSegmentIndex=-1;
                 actionGraph=PlayableGraph.Create("Freyja action " + executionId);
                 actionGraph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
-                actionClip=AnimationClipPlayable.Create(actionGraph,action.Clip);
-                actionClip.SetApplyFootIK(false); actionClip.SetApplyPlayableIK(false);
-                var output=AnimationPlayableOutput.Create(actionGraph,"Action",animator);
-                output.SetSourcePlayable(actionClip);
+                actionOutput=AnimationPlayableOutput.Create(actionGraph,"Action",animator);
+                SetActionSegment(0,0f);
                 animator.applyRootMotion=false;
                 SetAnimationOperationActive(true);
                 ActionFailure=null; ActionState="running";
@@ -115,8 +128,54 @@ namespace Freyja.NpcScheduling.Unity
         {
             if (ActionState != "running") return;
             if (!animator || !animator.isActiveAndEnabled || !actionGraph.IsValid()) { EndAction("failed","animator_unavailable"); return; }
-            actionElapsed += Time.deltaTime;
-            if (actionElapsed >= actionDuration) EndAction("completed",null);
+            AdvanceAction(Time.deltaTime);
+        }
+
+        private void AdvanceAction(float deltaSeconds)
+        {
+            if(ActionState!="running" || activeStudioAction==null)return;
+            if(float.IsNaN(deltaSeconds)||float.IsInfinity(deltaSeconds)||deltaSeconds<0f)
+            {EndAction("failed","action_time_invalid");return;}
+            var nextElapsed=actionElapsed+deltaSeconds;
+            if(nextElapsed>=actionDuration)
+            {
+                actionElapsed=actionDuration;
+                EndAction("completed",null);
+                return;
+            }
+            actionElapsed=nextElapsed;
+            var segmentStart=0f;
+            for(var i=0;i<activeStudioAction.SegmentCount;i++)
+            {
+                var segment=activeStudioAction.GetSegment(i);
+                var segmentEnd=segmentStart+segment.DurationSeconds;
+                if(actionElapsed<segmentEnd)
+                {
+                    try
+                    {
+                        if(i!=actionSegmentIndex)SetActionSegment(i,actionElapsed-segmentStart);
+                        else actionClip.SetTime(actionElapsed-segmentStart);
+                    }
+                    catch(Exception e) { EndAction("failed","action_segment_failed: "+e.Message); }
+                    return;
+                }
+                segmentStart=segmentEnd;
+            }
+            EndAction("failed","action_segment_unavailable");
+        }
+
+        private void SetActionSegment(int index,float localTime)
+        {
+            var segment=activeStudioAction.GetSegment(index);
+            if(segment==null||!segment.Clip)throw new InvalidOperationException("clip_missing:"+index);
+            var previous=actionClip;
+            var next=AnimationClipPlayable.Create(actionGraph,segment.Clip);
+            if(!next.IsValid())throw new InvalidOperationException("playable_invalid:"+index);
+            next.SetApplyFootIK(false); next.SetApplyPlayableIK(false); next.SetTime(localTime);
+            actionOutput.SetSourcePlayable(next);
+            actionClip=next;
+            actionSegmentIndex=index;
+            if(previous.IsValid())actionGraph.DestroyPlayable(previous);
         }
 
         private bool EndAction(string state,string failure)
@@ -126,6 +185,8 @@ namespace Freyja.NpcScheduling.Unity
                 if (actionGraph.IsValid()) actionGraph.Destroy();
                 if (animator) animator.applyRootMotion=actionRootMotion;
                 SetAnimationOperationActive(false);
+                activeStudioAction=null;
+                actionSegmentIndex=-1;
                 actionCleanupPending=false;
                 ActionFailure=failure; ActionState=state;
                 return true;

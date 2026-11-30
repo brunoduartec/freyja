@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  addSequenceSegment,
+  createSequenceSegment,
+  mapSequenceTime,
+  moveSequenceSegment,
+  removeSequenceSegment,
+  sequenceDuration,
+} from "./action-sequence-state.js";
+
+const clip = (name, durationSeconds = 1) => ({
+  id: name,
+  name,
+  status: "ready",
+  durationSeconds,
+  loop: false,
+  sourceAsset: { guid: `guid-${name}`, localFileId: `file-${name}` },
+});
+
+const segment = (id, durationSeconds = 1) => createSequenceSegment(clip(id, durationSeconds), id);
+
+test("creates a stable full-clip once segment", () => {
+  assert.deepEqual(createSequenceSegment(clip("a", 1.25), "segment-a"), {
+    id: "segment-a",
+    clip: { guid: "guid-a", localFileId: "file-a" },
+    durationSeconds: 1.25,
+    playback: "once",
+    speed: 1,
+  });
+});
+
+test("adds up to three clips with unique segment ids", () => {
+  let segments = [];
+  segments = addSequenceSegment(segments, clip("a"), "segment-a");
+  segments = addSequenceSegment(segments, clip("b"), "segment-b");
+  segments = addSequenceSegment(segments, clip("c"), "segment-c");
+  assert.deepEqual(segments.map((item) => item.id), ["segment-a", "segment-b", "segment-c"]);
+  assert.throws(() => addSequenceSegment(segments, clip("d"), "segment-d"), /três/);
+  assert.throws(() => addSequenceSegment(segments.slice(0, 2), clip("d"), "segment-a"), /único/);
+});
+
+test("rejects unprepared, looping, or invalid clips", () => {
+  assert.throws(() => createSequenceSegment({ ...clip("a"), status: "not-prepared" }, "a"), /preparado/);
+  assert.throws(() => createSequenceSegment({ ...clip("a"), loop: true }, "a"), /loop/);
+  assert.throws(() => createSequenceSegment({ ...clip("a"), durationSeconds: 0 }, "a"), /duração/);
+  assert.throws(() => createSequenceSegment({ ...clip("a"), sourceAsset: null }, "a"), /identidade/);
+});
+
+test("moves segments without changing their identities", () => {
+  const segments = [segment("a"), segment("b"), segment("c")];
+  assert.deepEqual(moveSequenceSegment(segments, "c", -1).map((item) => item.id), ["a", "c", "b"]);
+  assert.deepEqual(moveSequenceSegment(segments, "a", 1).map((item) => item.id), ["b", "a", "c"]);
+  assert.deepEqual(moveSequenceSegment(segments, "a", -1), segments);
+});
+
+test("removes only the selected segment", () => {
+  const segments = [segment("a"), segment("b"), segment("c")];
+  assert.deepEqual(removeSequenceSegment(segments, "b").map((item) => item.id), ["a", "c"]);
+  assert.deepEqual(segments.map((item) => item.id), ["a", "b", "c"]);
+});
+
+test("maps absolute time to local time and accumulates duration", () => {
+  const segments = [segment("a", 0.8), segment("b", 1.1), segment("c", 0.9)];
+  assert.ok(Math.abs(sequenceDuration(segments) - 2.8) < 1e-12);
+  const start = mapSequenceTime(segments, 0);
+  assert.deepEqual({ ...start, totalDuration: 2.8 }, { index: 0, segmentId: "a", localTime: 0, totalDuration: 2.8 });
+  const middle = mapSequenceTime(segments, 0.4);
+  assert.deepEqual({ ...middle, totalDuration: 2.8 }, { index: 0, segmentId: "a", localTime: 0.4, totalDuration: 2.8 });
+  const second = mapSequenceTime(segments, 1);
+  assert.equal(second.index, 1);
+  assert.equal(second.segmentId, "b");
+  assert.ok(Math.abs(second.localTime - 0.2) < 1e-12);
+  assert.ok(Math.abs(second.totalDuration - 2.8) < 1e-12);
+});
+
+test("chooses the next segment exactly at each boundary", () => {
+  const segments = [segment("a", 1), segment("b", 2), segment("c", 3)];
+  assert.deepEqual(mapSequenceTime(segments, 1), { index: 1, segmentId: "b", localTime: 0, totalDuration: 6 });
+  assert.deepEqual(mapSequenceTime(segments, 3), { index: 2, segmentId: "c", localTime: 0, totalDuration: 6 });
+});
+
+test("pins the last segment at sequence end and clamps out-of-range seeks", () => {
+  const segments = [segment("a", 1), segment("b", 2)];
+  assert.deepEqual(mapSequenceTime(segments, 3), { index: 1, segmentId: "b", localTime: 2, totalDuration: 3 });
+  assert.deepEqual(mapSequenceTime(segments, 10), { index: 1, segmentId: "b", localTime: 2, totalDuration: 3 });
+  assert.deepEqual(mapSequenceTime(segments, -1), { index: 0, segmentId: "a", localTime: 0, totalDuration: 3 });
+});
+
+test("repeated reverse seeks resolve deterministically", () => {
+  const segments = [segment("a", 1), segment("b", 0.5), segment("c", 2)];
+  const times = [2.8, 0.25, 1.5, 1, 0.99, 0.25];
+  const first = times.map((time) => mapSequenceTime(segments, time));
+  const second = times.map((time) => mapSequenceTime(segments, time));
+  assert.deepEqual(second, first);
+});
+
+test("rejects empty sequences and non-finite seek values", () => {
+  assert.throws(() => sequenceDuration([]), /segmento/);
+  assert.throws(() => mapSequenceTime([segment("a")], Number.NaN), /tempo/);
+});

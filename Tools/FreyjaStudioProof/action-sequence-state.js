@@ -1,0 +1,86 @@
+const MAX_SEGMENTS = 3;
+
+function assertSequence(segments) {
+  if (!Array.isArray(segments) || segments.length < 1 || segments.length > MAX_SEGMENTS) {
+    throw new TypeError("A sequência deve conter de um a três segmentos.");
+  }
+  for (const [index, segment] of segments.entries()) {
+    if (!segment || typeof segment.id !== "string" || !segment.id ||
+        !Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) {
+      throw new TypeError(`Segmento ${index + 1} tem duração ou identidade inválida.`);
+    }
+  }
+}
+
+export function createSequenceSegment(clip, id = globalThis.crypto?.randomUUID?.()) {
+  if (!clip || clip.status !== "ready") throw new TypeError("Escolha um clip preparado.");
+  if (clip.loop === true) throw new TypeError("Clips em loop não são aceitos.");
+  if (!Number.isFinite(clip.durationSeconds) || clip.durationSeconds <= 0) {
+    throw new TypeError("A duração do clip deve ser positiva.");
+  }
+  if (typeof id !== "string" || !id) throw new TypeError("O ID do segmento é obrigatório.");
+  const source = clip.sourceAsset ?? clip;
+  if (typeof source.guid !== "string" || !source.guid ||
+      typeof source.localFileId !== "string" || !source.localFileId) {
+    throw new TypeError("O clip precisa ter identidade Unity estável.");
+  }
+  return {
+    id,
+    clip: { guid: source.guid, localFileId: source.localFileId },
+    durationSeconds: clip.durationSeconds,
+    playback: "once",
+    speed: 1,
+  };
+}
+
+export function addSequenceSegment(segments, clip, id = globalThis.crypto?.randomUUID?.()) {
+  if (!Array.isArray(segments)) throw new TypeError("A sequência deve ser uma lista.");
+  if (segments.length >= MAX_SEGMENTS) throw new RangeError("O limite é de três segmentos.");
+  const segment = createSequenceSegment(clip, id);
+  if (segments.some((item) => item.id === segment.id)) throw new TypeError("O ID do segmento deve ser único.");
+  return [...segments, segment];
+}
+
+export function removeSequenceSegment(segments, id) {
+  if (!Array.isArray(segments)) throw new TypeError("A sequência deve ser uma lista.");
+  return segments.filter((segment) => segment.id !== id);
+}
+
+export function moveSequenceSegment(segments, id, offset) {
+  if (!Array.isArray(segments)) throw new TypeError("A sequência deve ser uma lista.");
+  if (!Number.isInteger(offset) || Math.abs(offset) !== 1) throw new TypeError("A mudança deve mover uma posição.");
+  const from = segments.findIndex((segment) => segment.id === id);
+  if (from < 0) throw new RangeError("O segmento não existe.");
+  const to = from + offset;
+  if (to < 0 || to >= segments.length) return segments.slice();
+  const next = segments.slice();
+  [next[from], next[to]] = [next[to], next[from]];
+  return next;
+}
+
+export function sequenceDuration(segments) {
+  assertSequence(segments);
+  return segments.reduce((total, segment) => total + segment.durationSeconds, 0);
+}
+
+export function mapSequenceTime(segments, absoluteTime) {
+  if (!Number.isFinite(absoluteTime)) throw new TypeError("O tempo da sequência deve ser finito.");
+  const totalDuration = sequenceDuration(segments);
+  const target = Math.min(Math.max(absoluteTime, 0), totalDuration);
+  let start = 0;
+  for (let index = 0; index < segments.length; index += 1) {
+    const segment = segments[index];
+    const end = start + segment.durationSeconds;
+    const isLastAtEnd = index === segments.length - 1 && target >= totalDuration;
+    if (target < end || isLastAtEnd) {
+      return {
+        index,
+        segmentId: segment.id,
+        localTime: isLastAtEnd ? segment.durationSeconds : target - start,
+        totalDuration,
+      };
+    }
+    start = end;
+  }
+  throw new Error("Não foi possível localizar o tempo na sequência.");
+}

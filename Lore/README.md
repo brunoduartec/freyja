@@ -14,7 +14,7 @@ Esta pasta contém uma proposta editorial de novela curta para Freyja. O `GDD.md
 7. `07_fichas_personagens.json` — desenvolve história, objetivo, motivação, conflito e mudança.
 8. `08_cenas.json` — organiza a sinopse em cenas.
 9. `09_cenas_detalhadas.json` — registra objetivo, conflito e virada/decisão em cada cena.
-10. `10_conto.json` — novela curta literária em quinze capítulos para leitura integral.
+10. `10_conto.json` — novela literária em vinte capítulos para leitura integral.
 
 `jornada_heroi.json` é uma sobreposição da Jornada do Herói; estágios opcionais ou sem função narrativa ficam identificados, sem serem forçados.
 
@@ -26,7 +26,7 @@ Separe `canone`, `crenca`, `depoimento`, `hipotese`, `proposta` e `pendencia`. A
 
 ## Personagens e retratos
 
-`03_personagens.json` inclui os 30 moradores canônicos, os três visitantes e Maura. As 16 pessoas das famílias revistas usam as poses aprovadas em `assets/referencias-familias/`; as demais usam retratos conceituais em atlas, e Maura tem um retrato conceitual individual. Os retratos aprovados preservam a revisão de diversidade em `specs/010-diversidade-visual-moradores/`; a página enquadra o rosto e identifica a origem visual de cada imagem. As seis famílias revistas seguem a especificação aprovada em `specs/010-diversidade-visual-moradores/`: Batista, Neves e Costa são negras; Pires, Seixas e Gomes têm ascendência leste-asiática. Maura, que não possui modelo de jogo, usa retrato conceitual próprio.
+`03_personagens.json` inclui os 30 moradores canônicos, os três visitantes e Maura e Celina, figuras do passado da ilha. Celina aparece com a inicial enquanto não houver retrato aprovado. As 16 pessoas das famílias revistas usam as poses aprovadas em `assets/referencias-familias/`; as demais usam retratos conceituais em atlas, e Maura tem um retrato conceitual individual. Os retratos aprovados preservam a revisão de diversidade em `specs/010-diversidade-visual-moradores/`; a página enquadra o rosto e identifica a origem visual de cada imagem. As seis famílias revistas seguem a especificação aprovada em `specs/010-diversidade-visual-moradores/`: Batista, Neves e Costa são negras; Pires, Seixas e Gomes têm ascendência leste-asiática. Maura, que não possui modelo de jogo, usa retrato conceitual próprio.
 
 ## Ler a novela
 
