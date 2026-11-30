@@ -86,6 +86,7 @@
 
 - [X] T018 Atualize caminhos, categorias, destinos JSON, fluxo Salvar/Aplicar, conflitos e recuperação em `Tools/FreyjaStudioProof/README.md`.
 - [ ] T019 Atualize e execute os cenários ponta a ponta de `specs/108-studio-selection-ux/quickstart.md`; rode `npm test` em `Tools/FreyjaStudioProof/`, recompile/inspecione Console Unity e valide referências/guidos de cenas, prefabs e configurações.
+  - Evidência parcial (2026-11-30): `npm test` 36/36; recompilação sem erros; Console Unity sem erros/avisos após refresh; Edit Mode 82/82; Play Mode `StudioActionPlaybackTests` 8/8; `.meta` de `Templates/{Ceilings,Floors,Walls}` corrigidos (continham `\n` literal). Pendente: cenários manuais do quickstart (UI/bridge, cena suja, Play Mode água/pesca no Studio) e validação de referências em cenas/prefabs.
 - [ ] T020 Conduza o aceite sem README com cinco participantes e registre conclusão, tempo, ajuda e dúvidas em `specs/108-studio-selection-ux/report.md`.
 
 ## Dependencies & Execution Order
