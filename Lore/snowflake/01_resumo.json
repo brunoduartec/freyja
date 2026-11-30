@@ -1,0 +1,36 @@
+{
+  "versao_esquema": "1.0.0",
+  "etapa": "01_resumo",
+  "estado": "rascunho",
+  "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento"],
+  "conteudo": {
+    "resumo": {
+      "texto": "Três amigos desembarcam sem aviso numa ilha cujo povo teme visitantes. Enquanto investigam a maldição que ameaça a comunidade, descobrem que seu fim depende de os moradores vivos presentes se unirem para contribuir de bom grado numa festa de ações de graças; só o idoso que conheceu a bruxa pode saber a finalidade da festa.",
+      "categoria": "proposta",
+      "estado_decisao": "em_avaliacao",
+      "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento"]
+    },
+    "premissas_confirmadas": [
+      {
+        "texto": "A partida dura no máximo três dias e o jogador pode resolver a maldição no primeiro.",
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "fontes": ["GDD.md#Ciclo diário da possessão"]
+      },
+      {
+        "texto": "A festa encerra a maldição se os moradores vivos presentes contribuírem de bom grado sem conhecer essa finalidade; o idoso que conheceu a bruxa é a única exceção e também contribui de bom grado.",
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]
+      }
+    ],
+    "pendencias": [
+      {
+        "texto": "A motivação inicial para investigar e o motivo para os visitantes ficarem ainda precisam de desenvolvimento.",
+        "categoria": "pendencia",
+        "estado_decisao": "nao_definido",
+        "fontes": ["GDD.md#Abertura e segredo"]
+      }
+    ]
+  }
+}

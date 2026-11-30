@@ -1,0 +1,35 @@
+{
+  "versao_esquema": "1.0.0",
+  "etapa": "02_estrutura",
+  "estado": "em_andamento",
+  "fontes": ["GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento", "GDD.md#Ciclo diário da possessão"],
+  "conteudo": {
+    "cenario": {
+      "texto": "Um vilarejo pesqueiro acessível apenas por barco, com 30 moradores e uma rotina organizada em torno de quem já vive na ilha.",
+      "categoria": "canone",
+      "estado_decisao": "confirmado",
+      "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo"]
+    },
+    "arranque": {
+      "texto": "Três amigos chegam de barco, atracam sem aviso e desembarcam antes de Artur os ver. O acontecimento específico que inicia a investigação segue em avaliação.",
+      "categoria": "canone",
+      "estado_decisao": "confirmado",
+      "fontes": ["GDD.md#Abertura e segredo"]
+    },
+    "picos_dramaticos": [
+      {"ordem": 1, "texto": "Pendente de desenvolvimento autoral.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]},
+      {"ordem": 2, "texto": "Pendente de desenvolvimento autoral.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]},
+      {"ordem": 3, "texto": "Pendente de desenvolvimento autoral.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+    ],
+    "final": {
+      "texto": "A maldição se encerra quando os moradores vivos ainda presentes contribuem de bom grado para a festa de ações de graças, sem saber que estão encerrando a maldição; o idoso que conheceu a bruxa é a única exceção e sabe a finalidade.",
+      "categoria": "canone",
+      "estado_decisao": "confirmado",
+      "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]
+    },
+    "questoes_em_aberto": [
+      {"texto": "Acontecimento inicial que motiva a investigação.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]},
+      {"texto": "Motivo dos visitantes para permanecer na ilha.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "versao_esquema": "1.0.0",
+  "etapa": "03_personagens",
+  "estado": "em_andamento",
+  "fontes": ["GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento", "GDD.md#Personalidade dos 30 moradores"],
+  "conteudo": {
+    "personagens": [
+      {
+        "id": "protagonista",
+        "nome": null,
+        "papel": "Personagem jogável e foco da investigação.",
+        "afirmacoes": [
+          {"texto": "Chega à ilha com dois amigos e participa da investigação.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
+          {"texto": "Identidade, motivação pessoal e transformação ao longo da história ainda precisam de desenvolvimento.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]}
+        ]
+      },
+      {
+        "id": "dois_amigos_visitantes",
+        "nome": null,
+        "papel": "Companheiros do protagonista.",
+        "afirmacoes": [
+          {"texto": "São dois amigos que exploram as ilhas com o protagonista num barco pequeno.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
+          {"texto": "Nomes, personalidades e funções na investigação ainda não foram definidos.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+        ]
+      },
+      {
+        "id": "artur_marcal",
+        "nome": "Artur Marçal",
+        "papel": "Responsável pelo cais; primeiro morador que aborda os visitantes.",
+        "afirmacoes": [
+          {"texto": "Pergunta quando os visitantes vão embora e oferece ajuda para soltarem as amarras enquanto há luz.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
+          {"texto": "Sua personalidade habitual é metódica e pragmática.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Personalidade dos 30 moradores"]}
+        ]
+      },
+      {
+        "id": "ivo_batista",
+        "nome": "Ivo Batista",
+        "papel": "Morador escolhido para partir antes do nascimento do bebê de Helena.",
+        "afirmacoes": [
+          {"texto": "Recebeu a marca azul e sabe que voltar para conhecer o bebê custaria uma vida.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
+          {"texto": "É gentil e contido; demora a voltar para casa desde que recebeu a marca.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Personalidade dos 30 moradores"]}
+        ]
+      },
+      {
+        "id": "bruxa",
+        "nome": null,
+        "papel": "Origem da maldição e do conflito histórico da comunidade.",
+        "afirmacoes": [
+          {"texto": "Era boa e foi à ilha buscando paz e refúgio de perseguições.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
+          {"texto": "A vila acredita que ela era má.", "categoria": "crenca", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
+          {"texto": "O nome e a história pessoal detalhada ainda não foram definidos.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+        ]
+      },
+      {
+        "id": "idoso_confidente",
+        "nome": null,
+        "papel": "Morador idoso que conheceu a bruxa e conhece a condição da festa.",
+        "afirmacoes": [
+          {"texto": "Tenta aproximar os moradores, é visto como louco e vive afastado.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
+          {"texto": "Sua identidade entre os moradores ainda está pendente.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "versao_esquema": "1.0.0",
+  "etapa": "04_sinopse",
+  "estado": "rascunho",
+  "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento", "GDD.md#Ciclo diário da possessão"],
+  "conteudo": {
+    "sinopse": {
+      "texto": "Três amigos chegam de barco a um vilarejo pesqueiro que desencoraja visitantes. A vila vive sob uma maldição que impede seu crescimento e associa suas mortes a dias em que há mais de trinta pessoas em terra. Enquanto o protagonista conhece os moradores e investiga os sinais da maldição, descobre que a bruxa tida como má era boa e que a ira dela nasceu dos conflitos e da intolerância da comunidade. A investigação precisa se converter em união: a maldição só termina quando os moradores vivos presentes levam algo de bom grado a uma festa de ações de graças, sem conhecer esse propósito; o idoso que conheceu a bruxa é a única exceção. A chegada ainda precisa de um acontecimento que motive a primeira investigação, e a razão para os visitantes ficarem está em aberto.",
+      "categoria": "proposta",
+      "estado_decisao": "em_avaliacao",
+      "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento", "GDD.md#Ciclo diário da possessão"]
+    },
+    "verdades_e_crencas": [
+      {"texto": "A bruxa era boa e se refugiou na ilha.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
+      {"texto": "A crença predominante entre os moradores é que a bruxa era má.", "categoria": "crenca", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
+      {"texto": "Os moradores associam as mortes ao canto do galo quando há mais de trinta pessoas em terra, sem conhecer ainda a causa.", "categoria": "crenca", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]}
+    ]
+  }
+}
