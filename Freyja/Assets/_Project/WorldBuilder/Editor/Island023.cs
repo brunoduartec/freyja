@@ -8,7 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 namespace Freyja.WorldBuilder.Editor {
 public static class Island023 {
- public const string Folder="Assets/_Project/WorldBuilder/Island023", Art="Assets/_Project/Art/Island023";
+ public const string Folder="Assets/_Project/WorldBuilder/Island023", Art="Assets/_Project/Art/Environment/Islands/Island023";
  [Serializable] public class Plot {public string id,model;public Vector3 position;public float yaw;public Plot(string i,string m,float x,float z,float y,float a=0){id=i;model=m;position=new Vector3(x,y,z);yaw=a;}}
  public static Plot[] Plots={
  new Plot("B1","House",-31,-28,3.5f,-15),new Plot("B2","TallHouse",-30,-10,6,15),new Plot("B3","House",-40,7,9,20),new Plot("B4","TallHouse",-24,15,11,15),

@@ -14,7 +14,7 @@ Nove texturas: grama, terra, areia de caminho, areia de praia, pedra, tijolo e r
 
 Três pedras de 20 triângulos cada. Árvores fornecidas pelo usuário: PineTree_2 e CommonTree_1, provenientes de Low Poly World/downloads/nature; cópias adaptadas com UVs, materiais e pivô inferior. Pinheiro: 1.692 triângulos; copa larga: 2.888. Originais preservados, exports separados em Assets/ThirdParty/Nature022.
 
-Fontes editáveis: .utmp/022-kit-cenario-ps1/Source/Blender/KitPS1_022/KitPS1_022.blend. PNGs e FBX: Freyja/Assets/_Project/Art/KitPS1_022. Plugin e biblioteca: Freyja/Assets/_Project/WorldBuilder/Editor e Demo022.
+Fontes editáveis: .utmp/022-kit-cenario-ps1/Source/Blender/KitPS1_022/KitPS1_022.blend. PNGs e FBX: Freyja/Assets/_Project/Art/Environment/Materials/KitPS1_022. Plugin e biblioteca: Freyja/Assets/_Project/WorldBuilder/Editor e Demo022.
 
 ## Verificado
 16 testes de regressão passaram. Pintura preservada em duas reconstruções e após salvar/reabrir; Undo do reset e da colocação de árvore verificados. Base de alturas e objetos manuais preservados. Resoluções e filtragem conferidas. Caminhada real praia–casa concluída em aproximadamente 18 segundos, com entrada programada no controlador existente; não é teste manual de teclado. Vídeo e capturas em Artifacts/KitPS1_022. Fonte Blender reaberta, UVs e nove mapas empacotados conferidos.

@@ -177,7 +177,7 @@ public static class IslandWaypointSetup
         }
 
         var locomotion = AssetDatabase.LoadAssetAtPath<AnimatorController>(
-            "Assets/_Project/Art/Ilha_Tripo_011/Protagonista.controller");
+            "Assets/_Project/Art/Environment/Islands/Ilha_Tripo_011/Protagonista.controller");
         var idle = (AnimationClip)locomotion.layers[0].stateMachine.defaultState.motion;
         foreach (var actor in cast.Cast<Transform>().Concat(residents.Cast<Transform>()))
         {

@@ -12,7 +12,7 @@ if (Application.isPlaying || SceneManager.GetActiveScene().isDirty)
     throw new System.InvalidOperationException("Stop Play Mode and save any pending scene work.");
 var scene = SceneManager.GetActiveScene().path == path ? SceneManager.GetActiveScene() : EditorSceneManager.OpenScene(path);
 var grass = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<CoastalGrass>(true)).Single();
-var material = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Grass029/LitCoastalGrass.mat");
+var material = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Environment/Vegetation/Grass029/LitCoastalGrass.mat");
 if (!material || !material.enableInstancing)
     throw new System.InvalidOperationException("An instanced Built-in grass material is required.");
 
@@ -43,7 +43,7 @@ var authoredCells = tufts.Where((mesh, index) => valid[index])
         };
     }).ToArray();
 
-const string authoredPath = "Assets/_Project/Art/Grass029/AuthoredCoastalTufts078.asset";
+const string authoredPath = "Assets/_Project/Art/Environment/Vegetation/Grass029/AuthoredCoastalTufts078.asset";
 var authoredLayout = AssetDatabase.LoadAssetAtPath<CoastalGrassLayout>(authoredPath);
 if (!authoredLayout)
 {
@@ -58,7 +58,7 @@ var existingLayout = (CoastalGrassLayout)settings.FindProperty("layout").objectR
 Vector3[] bakedRoots = existingLayout.Cells.SelectMany(cell => cell.Batches).SelectMany(batch => batch.Instances)
     .Select(matrix => (Vector3)matrix.GetColumn(3)).ToArray();
 bool[] bakedValid = CoastalGrassAuthoring.FilterGrassSites(island, bakedRoots, false);
-const string maskPath = "Assets/_Project/Art/Grass029/IslandSurfaceMask078.asset";
+const string maskPath = "Assets/_Project/Art/Environment/Vegetation/Grass029/IslandSurfaceMask078.asset";
 var mask = AssetDatabase.LoadAssetAtPath<GrassSurfaceMask>(maskPath);
 if (!mask)
 {
@@ -71,7 +71,7 @@ EditorUtility.SetDirty(mask);
 AssetDatabase.SaveAssetIfDirty(mask);
 settings.FindProperty("surfaceMask").objectReferenceValue = mask;
 
-const string densityPath = "Assets/_Project/Art/Grass029/IslandDensity078.asset";
+const string densityPath = "Assets/_Project/Art/Environment/Vegetation/Grass029/IslandDensity078.asset";
 var density = AssetDatabase.LoadAssetAtPath<GrassDensityLayout>(densityPath);
 if (!density)
 {

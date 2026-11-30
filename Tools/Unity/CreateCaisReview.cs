@@ -26,7 +26,7 @@ void EnsureFolder(string path)
 
 EnsureFolder("Assets/_Project/Scenes");
 EnsureFolder("Assets/_Project/Prefabs");
-EnsureFolder("Assets/_Project/Art/Materials/Cais");
+EnsureFolder("Assets/_Project/Art/Shared/Materials/Cais");
 var modelPath = "Assets/_Project/Art/Environment/Cais/Cais_Iteracao01.fbx";
 AssetDatabase.ImportAsset(modelPath, ImportAssetOptions.ForceSynchronousImport);
 var importer = (ModelImporter)AssetImporter.GetAtPath(modelPath);
@@ -42,7 +42,7 @@ var manifest = JObject.Parse(File.ReadAllText("Assets/_Project/Art/Environment/C
 foreach (var entry in (JArray)manifest["materials"])
 {
     var name = (string)entry["name"];
-    var materialPath = "Assets/_Project/Art/Materials/Cais/" + name + ".mat";
+    var materialPath = "Assets/_Project/Art/Shared/Materials/Cais/" + name + ".mat";
     var mat = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
     if (mat == null) { mat = new Material(shader); AssetDatabase.CreateAsset(mat, materialPath); }
     mat.color = new Color((float)entry["r"], (float)entry["g"], (float)entry["b"], 1f).gamma;

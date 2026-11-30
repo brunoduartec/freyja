@@ -17,9 +17,9 @@ namespace Freyja.StudioProof.Editor
 {
     internal sealed class StudioProofExporter : EditorWindow
     {
-        private const string IvoPath = "Assets/_Project/Prefabs/Moradores060/IvoBatista.prefab";
-        private const string BucketPath = "Assets/_Project/Art/Props/StudioProof/WaterBucket.prefab";
-        private const string FishingRodPath = "Assets/_Project/Art/Props/Fishing/StudioFishingRod.prefab";
+        private const string IvoPath = "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab";
+        private const string BucketPath = "Assets/_Project/Art/Props/Gameplay/CollectWater/WaterBucket.prefab";
+        private const string FishingRodPath = "Assets/_Project/Art/Props/Gameplay/Fishing/StudioFishingRod.prefab";
         private const string FishingLoopPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Loop.fbx";
         private const float DimensionColumnWidth = 148f;
 
@@ -145,12 +145,36 @@ namespace Freyja.StudioProof.Editor
             finally { if (temporary) DestroyImmediate(window); }
         }
 
+        internal static List<StudioProofSourceCatalog.Item> PrepareSelectedSources(
+            IEnumerable<StudioProofSourceCatalog.Item> requested)
+        {
+            var requestedItems = requested?.ToList() ?? new List<StudioProofSourceCatalog.Item>();
+            if (requestedItems.Count == 0) throw new InvalidOperationException("Nenhum recurso foi solicitado.");
+            var window = Resources.FindObjectsOfTypeAll<StudioProofExporter>().FirstOrDefault();
+            var temporary = !window;
+            if (!window) window = CreateInstance<StudioProofExporter>();
+            try
+            {
+                window.sourceFolders = StudioProofSourceCatalog.LoadFolders();
+                window.RefreshSources();
+                window.selectedSources.Clear();
+                foreach (var item in requestedItems) window.selectedSources.Add(item.id);
+                window.PublishSources(prepareSelected: true);
+                return window.sourceItems.Where(item => requestedItems.Any(requestedItem =>
+                    requestedItem.id == item.id && requestedItem.type == item.type)).ToList();
+            }
+            finally { if (temporary) DestroyImmediate(window); }
+        }
+
         private void DrawSourceCatalog()
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Pastas do Studio", EditorStyles.boldLabel);
             DrawFolder("Animações", sourceFolders.animations);
             DrawFolder("Props", sourceFolders.props);
+            EditorGUILayout.LabelField("Destinos dos catálogos preparados", EditorStyles.boldLabel);
+            DrawFolder("Saída de animações", sourceFolders.animationOutput);
+            DrawFolder("Saída de props", sourceFolders.propOutput);
             if (GUILayout.Button("Atualizar lista")) RefreshSources();
             foreach (var item in sourceItems)
             {
@@ -211,7 +235,7 @@ namespace Freyja.StudioProof.Editor
             var relative = "generations/sources/" + generation;
             var output = Path.Combine(root, relative);
             Directory.CreateDirectory(output);
-            var published = false;
+            var preserveGeneration = false;
             var oldPath = Path.Combine(root, "source-catalog.json");
             StudioProofSourceCatalog.Manifest previous = null;
             try { if (File.Exists(oldPath)) previous = JsonUtility.FromJson<StudioProofSourceCatalog.Manifest>(File.ReadAllText(oldPath)); }
@@ -267,14 +291,63 @@ namespace Freyja.StudioProof.Editor
                 }
                 var manifest = new StudioProofSourceCatalog.Manifest { schemaVersion = 1, generationId = generation,
                     referenceCharacterHeightMeters = ivoHeightMeters, folders = sourceFolders, items = sourceItems.ToArray() };
+                preserveGeneration = true;
+                PublishPreparedCategoryCatalogs(sourceItems, generation);
                 WriteCatalogAtomically(Path.Combine(root, "source-catalog.json"), JsonUtility.ToJson(manifest, true) + "\n");
-                published = true;
             }
             finally
             {
                 EditorUtility.ClearProgressBar();
-                if (!published && Directory.Exists(output)) Directory.Delete(output, true);
+                if (!preserveGeneration && Directory.Exists(output)) Directory.Delete(output, true);
             }
+        }
+
+        private static void PublishPreparedCategoryCatalogs(IEnumerable<StudioProofSourceCatalog.Item> items, string generation)
+        {
+            var folders = StudioProofSourceCatalog.LoadFolders();
+            PublishCategory("animation", folders.animationOutput.path, items.Where(item => item.type == "animation" && item.status == "ready"), generation);
+            PublishCategory("prop", folders.propOutput.path, items.Where(item => item.type == "prop" && item.status == "ready"), generation);
+            AssetDatabase.Refresh();
+        }
+
+        private static void PublishCategory(string category, string folderPath,
+            IEnumerable<StudioProofSourceCatalog.Item> items, string generation)
+        {
+            if (!AssetDatabase.IsValidFolder(folderPath) || !folderPath.StartsWith("Assets/", StringComparison.Ordinal))
+                throw new InvalidOperationException("Destino de catálogo indisponível para " + category + ": " + folderPath);
+            var outputPath = Path.GetFullPath(Path.Combine(Application.dataPath, folderPath.Substring("Assets/".Length)));
+            Directory.CreateDirectory(outputPath);
+            var catalog = new PreparedCategoryManifest
+            {
+                schemaVersion = 1,
+                category = category,
+                generationId = generation,
+                generatedAtUtc = DateTime.UtcNow.ToString("o"),
+                items = items.Select(item => new PreparedCategoryItem
+                {
+                    id = item.id, name = item.name, sourcePath = item.path, sourceAsset = item.sourceAsset,
+                    preparedScaleFactor = item.preparedScaleFactor, preparedDimensionsMeters = item.preparedDimensionsMeters,
+                    durationSeconds = item.durationSeconds, rigSignature = item.rigSignature,
+                    character = item.character, characterName = item.characterName, characterPath = item.characterPath,
+                    previewPath = item.previewPath, previewHash = item.hash
+                }).ToArray()
+            };
+            var filename = category == "animation" ? "animations.json" : "props.json";
+            WriteCatalogAtomically(Path.Combine(outputPath, filename), JsonUtility.ToJson(catalog, true) + "\n");
+        }
+
+        [Serializable] private sealed class PreparedCategoryManifest
+        {
+            public int schemaVersion;
+            public string category, generationId, generatedAtUtc;
+            public PreparedCategoryItem[] items;
+        }
+        [Serializable] private sealed class PreparedCategoryItem
+        {
+            public string id, name, sourcePath, previewPath, previewHash, rigSignature, characterName, characterPath;
+            public StudioProofSourceCatalog.Identity sourceAsset, character;
+            public float preparedScaleFactor, durationSeconds;
+            public float[] preparedDimensionsMeters;
         }
 
         private void PrepareSourceProp(GameObject source, string output, string filename, float factor)
@@ -317,6 +390,8 @@ namespace Freyja.StudioProof.Editor
                 if (left) bones.Add(new StudioProofSourceCatalog.Bone { id = "left-hand", name = "Mão esquerda", semanticId = "LeftHand", nodePath = GetRelativePath(instance.transform, left) });
                 ExportRoot(instance.transform, GLTFSettings.GetOrCreateSettings(), output, filename);
                 item.character = StudioProofSourceCatalog.Identify(characterPrefab);
+                item.characterName = characterPrefab.name;
+                item.characterPath = AssetDatabase.GetAssetPath(characterPrefab);
                 item.rigSignature = CreateRigSignature(animator.transform);
                 item.bones = bones.ToArray();
                 item.exportedName = clip.name;
@@ -452,7 +527,7 @@ namespace Freyja.StudioProof.Editor
 
         private void ExportScaleProp(GameObject asset, float factor)
         {
-            const string defaultFolder = "Assets/_Project/Art/Props/Prepared";
+            const string defaultFolder = "Assets/_Project/Art/Props/Gameplay/Prepared";
             var name = asset.name + "_Prepared";
             var prefabPath = EditorUtility.SaveFilePanelInProject("Salvar prefab preparado", name, "prefab",
                 "Escolha um caminho novo para o prefab.",

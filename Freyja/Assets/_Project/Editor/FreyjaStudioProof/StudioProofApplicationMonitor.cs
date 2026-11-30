@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Freyja.NpcScheduling.Unity;
 using Newtonsoft.Json;
 using UnityEditor;
@@ -19,6 +20,8 @@ namespace Freyja.StudioProof.Editor
         private static double nextHeartbeatAt;
         private static double nextFolderSelectionAt;
         private static bool folderPickerInFlight;
+        private static bool preparationInFlight;
+        private static bool applicationInFlight;
         private static readonly Dictionary<string, ReferenceCache> ReferenceCaches = new Dictionary<string, ReferenceCache>(StringComparer.Ordinal);
 
         static StudioProofApplicationMonitor()
@@ -42,6 +45,16 @@ namespace Freyja.StudioProof.Editor
                 try { ProcessFolderSelectionRequest(); }
                 catch (Exception exception) { Debug.LogException(exception); }
             }
+            if (!preparationInFlight)
+            {
+                try { ProcessPreparationRequest(); }
+                catch (Exception exception) { Debug.LogException(exception); }
+            }
+            if (!applicationInFlight)
+            {
+                try { ProcessAttachmentApplicationRequest(); }
+                catch (Exception exception) { Debug.LogException(exception); }
+            }
             if (EditorApplication.timeSinceStartup < nextHeartbeatAt) return;
             nextHeartbeatAt = EditorApplication.timeSinceStartup + 1.0;
             try
@@ -56,13 +69,267 @@ namespace Freyja.StudioProof.Editor
 
         private static string FolderBridgeRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "../Library/FreyjaStudioBridge"));
 
+        private static void ProcessAttachmentApplicationRequest()
+        {
+            var requestPath = Path.Combine(FolderBridgeRoot, "attachment-apply-request.json");
+            if (!File.Exists(requestPath)) return;
+            applicationInFlight = true;
+            StudioAttachmentApplyRequest request = null;
+            try
+            {
+                request = JsonConvert.DeserializeObject<StudioAttachmentApplyRequest>(File.ReadAllText(requestPath));
+                ValidateAttachmentApplicationRequest(request);
+                if (DateTime.TryParse(request.createdAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var createdAt) &&
+                    (DateTime.UtcNow - createdAt.ToUniversalTime()).TotalMinutes >= 3)
+                    throw new InvalidOperationException("A solicitação de aplicação expirou.");
+                var scene = EditorSceneManager.GetSceneByPath(MainScenePath);
+                var unavailable = StudioProofAttachmentState.GetUnavailableReason(
+                    EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode, scene);
+                if (!string.IsNullOrEmpty(unavailable))
+                    throw new InvalidOperationException(unavailable == "play_mode"
+                        ? "Saia do Play Mode para aplicar o encaixe."
+                        : "Abra a cena principal para aplicar o encaixe.");
+                var controller = StudioProofAttachmentState.ResolveUniqueWorldIvoController(scene);
+                var serializedController = new SerializedObject(controller);
+                serializedController.Update();
+                var ports = serializedController.FindProperty("activityPorts")?.objectReferenceValue as NpcUnityActivityPorts;
+                if (!ports || ports.gameObject.scene != scene)
+                    throw new InvalidOperationException("O binding activityPorts de world_ivo está indisponível.");
+                var prepared = StudioProofAttachmentImporter.PrepareStored(ports, request.documentId);
+                if (prepared.sampleId != request.sampleId || prepared.document.revision != request.revision)
+                    throw new InvalidOperationException("A revisão salva mudou antes da aplicação. Salve novamente e tente outra vez.");
+
+                var response = new StudioAttachmentApplyResponse
+                {
+                    requestId = request.requestId, documentId = request.documentId, revision = request.revision,
+                    sampleId = request.sampleId, destination = CreateApplicationDestination(prepared),
+                    currentStateHash = prepared.currentStateHash, observedAtUtc = DateTime.UtcNow.ToString("o")
+                };
+                if (StudioProofAttachmentImporter.IsAlreadyApplied(prepared))
+                {
+                    response.status = "already-applied";
+                    response.diagnostic = "A mesma revisão já está aplicada no destino.";
+                    WriteAttachmentApplicationResponse(response);
+                    return;
+                }
+                if (request.choice == "replace" &&
+                    !string.Equals(request.expectedStateHash, prepared.currentStateHash, StringComparison.Ordinal))
+                {
+                    response.status = "conflict";
+                    response.diagnostic = "O destino mudou depois da confirmação. Revise a divergência atual antes de substituir.";
+                    WriteAttachmentApplicationResponse(response);
+                    return;
+                }
+                if (request.choice == "apply" && prepared.hasLocalDivergence)
+                {
+                    response.status = "conflict";
+                    response.diagnostic = "A configuração local diverge da revisão salva. Escolha manter Unity ou substituir.";
+                    WriteAttachmentApplicationResponse(response);
+                    return;
+                }
+                StudioProofAttachmentImporter.ApplyPrepared(prepared);
+                if (!StudioProofAttachmentImporter.IsAlreadyApplied(StudioProofAttachmentImporter.PrepareStored(ports, request.documentId)))
+                    throw new InvalidOperationException("O Editor salvou a cena, mas a releitura não confirmou a revisão solicitada.");
+                response.status = "applied";
+                response.diagnostic = "A revisão foi aplicada e salva na cena principal.";
+                response.currentStateHash = prepared.nextStateHash;
+                response.appliedAtUtc = DateTime.UtcNow.ToString("o");
+                WriteAttachmentApplicationResponse(response);
+                RequestHeartbeat();
+            }
+            catch (Exception exception)
+            {
+                WriteAttachmentApplicationResponse(new StudioAttachmentApplyResponse
+                {
+                    requestId = request?.requestId ?? "", documentId = request?.documentId ?? "",
+                    revision = request?.revision ?? "", sampleId = request?.sampleId ?? "",
+                    status = "failed", diagnostic = exception.Message, observedAtUtc = DateTime.UtcNow.ToString("o")
+                });
+            }
+            finally
+            {
+                if (File.Exists(requestPath)) File.Delete(requestPath);
+                applicationInFlight = false;
+            }
+        }
+
+        private static void ValidateAttachmentApplicationRequest(StudioAttachmentApplyRequest request)
+        {
+            if (request == null || !Guid.TryParse(request.requestId, out _) || !Guid.TryParse(request.documentId, out _) ||
+                !Guid.TryParse(request.revision, out _) || (request.sampleId != "collect_water" && request.sampleId != "fish") ||
+                (request.choice != "apply" && request.choice != "replace"))
+                throw new InvalidOperationException("Solicitação de aplicação inválida.");
+            if (request.choice == "replace" && (string.IsNullOrEmpty(request.expectedStateHash) ||
+                request.expectedStateHash.Length != 64 || !request.expectedStateHash.All(Uri.IsHexDigit)))
+                throw new InvalidOperationException("A substituição exige o estado confirmado do conflito.");
+        }
+
+        private static StudioProofApplicationDestination CreateApplicationDestination(StudioProofAttachmentImporter.PreparedImport prepared)
+        {
+            return new StudioProofApplicationDestination
+            {
+                globalObjectId = GlobalObjectId.GetGlobalObjectIdSlow(prepared.ports).ToString(),
+                scenePath = prepared.scene.path, sceneName = prepared.scene.name,
+                npcId = "world_ivo", activityId = prepared.activityId
+            };
+        }
+
+        private static void WriteAttachmentApplicationResponse(StudioAttachmentApplyResponse response)
+        {
+            Directory.CreateDirectory(FolderBridgeRoot);
+            var path = Path.Combine(FolderBridgeRoot, "attachment-apply-response.json");
+            var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, JsonConvert.SerializeObject(response, Formatting.Indented));
+                if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
+            }
+            finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        }
+
+        private static void ProcessPreparationRequest()
+        {
+            var requestPath = Path.Combine(FolderBridgeRoot, "source-preparation-request.json");
+            if (!File.Exists(requestPath)) return;
+            preparationInFlight = true;
+            var request = default(StudioPreparationRequest);
+            try
+            {
+                request = JsonUtility.FromJson<StudioPreparationRequest>(File.ReadAllText(requestPath));
+                ValidatePreparationRequest(request);
+                if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode)
+                    throw new InvalidOperationException("Saia do Play Mode para preparar recursos.");
+                var folders = StudioProofSourceCatalog.LoadFolders();
+                var discovered = StudioProofSourceCatalog.Discover(folders);
+                var requested = new List<StudioProofSourceCatalog.Item>();
+                var outcomes = new List<StudioPreparationOutcome>();
+                foreach (var item in request.items)
+                {
+                    try { requested.Add(ResolveRequestedItem(item, discovered)); }
+                    catch (Exception exception)
+                    {
+                        outcomes.Add(new StudioPreparationOutcome
+                        {
+                            id = item.id, type = item.type, status = "failed", diagnostic = exception.Message
+                        });
+                    }
+                }
+                if (requested.Count > 0)
+                {
+                    try { outcomes.AddRange(ToPreparationOutcomes(StudioProofExporter.PrepareSelectedSources(requested))); }
+                    catch (Exception exception)
+                    {
+                        outcomes.AddRange(requested.Select(item => new StudioPreparationOutcome
+                        {
+                            id = item.id, type = item.type, status = "failed", diagnostic = exception.Message
+                        }));
+                    }
+                }
+                var byIdentity = outcomes.ToDictionary(item => item.type + ":" + item.id, StringComparer.Ordinal);
+                var orderedOutcomes = request.items.Select(item => byIdentity[item.type + ":" + item.id]).ToList();
+                var response = BuildPreparationResponse(request.requestId, orderedOutcomes);
+                WritePreparationResponse(response);
+            }
+            catch (Exception exception)
+            {
+                var expired = exception.Message.IndexOf("expirou", StringComparison.OrdinalIgnoreCase) >= 0;
+                WritePreparationResponse(new StudioPreparationResponse
+                {
+                    requestId = request?.requestId ?? "",
+                    status = expired ? "expired" : "failed",
+                    diagnostic = exception.Message,
+                    items = request?.items?.Select(item => new StudioPreparationOutcome
+                    {
+                        id = item.id, type = item.type, status = "failed", diagnostic = exception.Message
+                    }).ToArray() ?? Array.Empty<StudioPreparationOutcome>()
+                });
+            }
+            finally
+            {
+                if (File.Exists(requestPath)) File.Delete(requestPath);
+                preparationInFlight = false;
+            }
+        }
+
+        private static void ValidatePreparationRequest(StudioPreparationRequest request)
+        {
+            if (request == null || !Guid.TryParse(request.requestId, out _) || request.items == null ||
+                request.items.Length == 0 || request.items.Length > 8)
+                throw new InvalidOperationException("Solicitação de preparação inválida.");
+            if (DateTime.TryParse(request.createdAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var createdAt) &&
+                (DateTime.UtcNow - createdAt.ToUniversalTime()).TotalMinutes >= 3)
+                throw new InvalidOperationException("A solicitação de preparação expirou.");
+            if (request.items.Any(item => item == null || (item.type != "animation" && item.type != "prop") ||
+                !IsStableIdentity(item.id)) || request.items.GroupBy(item => item.id + ":" + item.type).Any(group => group.Count() > 1))
+                throw new InvalidOperationException("A solicitação contém categoria ou identidade inválida.");
+        }
+
+        private static bool IsStableIdentity(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return false;
+            var separator = value.IndexOf(':');
+            return separator > 0 && separator < value.Length - 1 && Guid.TryParse(value.Substring(0, separator), out _) &&
+                   long.TryParse(value.Substring(separator + 1), out _);
+        }
+
+        private static StudioProofSourceCatalog.Item ResolveRequestedItem(StudioPreparationItem requested,
+            List<StudioProofSourceCatalog.Item> discovered)
+        {
+            var item = discovered.FirstOrDefault(candidate => candidate.type == requested.type && candidate.id == requested.id);
+            if (item == null) throw new InvalidOperationException("Recurso ausente, fora da pasta configurada ou de categoria incompatível: " + requested.id);
+            return item;
+        }
+
+        private static IEnumerable<StudioPreparationOutcome> ToPreparationOutcomes(
+            IEnumerable<StudioProofSourceCatalog.Item> prepared)
+        {
+            return prepared.Select(item => new StudioPreparationOutcome
+            {
+                id = item.id, type = item.type, status = item.status, diagnostic = item.diagnostic, previewPath = item.previewPath
+            });
+        }
+
+        private static StudioPreparationResponse BuildPreparationResponse(string requestId,
+            List<StudioPreparationOutcome> outcomes)
+        {
+            var ready = outcomes.Count(item => item.status == "ready");
+            return new StudioPreparationResponse
+            {
+                requestId = requestId,
+                status = ready == outcomes.Count ? "completed" : ready == 0 ? "failed" : "partial",
+                generationId = ReadPublishedGenerationId(), items = outcomes.ToArray()
+            };
+        }
+
+        private static string ReadPublishedGenerationId()
+        {
+            var path = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Tools/FreyjaStudioProof/previews/source-catalog.json"));
+            if (!File.Exists(path)) return "";
+            try { return JsonUtility.FromJson<StudioProofSourceCatalog.Manifest>(File.ReadAllText(path))?.generationId ?? ""; }
+            catch { return ""; }
+        }
+
+        private static void WritePreparationResponse(StudioPreparationResponse response)
+        {
+            Directory.CreateDirectory(FolderBridgeRoot);
+            var path = Path.Combine(FolderBridgeRoot, "source-preparation-response.json");
+            var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, JsonUtility.ToJson(response, true));
+                if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
+            }
+            finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        }
+
         private static void ProcessFolderSelectionRequest()
         {
             var requestPath = Path.Combine(FolderBridgeRoot, "folder-selection-request.json");
             if (!File.Exists(requestPath)) return;
             var request = JsonUtility.FromJson<StudioFolderSelectionRequest>(File.ReadAllText(requestPath));
             if (request == null || !Guid.TryParse(request.requestId, out _) ||
-                (request.category != "animations" && request.category != "props"))
+                (request.category != "animations" && request.category != "props" &&
+                 request.category != "animationOutput" && request.category != "propOutput"))
             {
                 WriteFolderSelectionResult(new StudioFolderSelectionResult
                 {
@@ -94,9 +361,15 @@ namespace Freyja.StudioProof.Editor
             folderPickerInFlight = true;
             try
             {
-                var label = request.category == "animations" ? "animações" : "props";
+                var label = request.category switch
+                {
+                    "animations" => "animações",
+                    "props" => "props",
+                    "animationOutput" => "saída preparada de animações",
+                    _ => "saída preparada de props"
+                };
                 var current = StudioProofSourceCatalog.LoadFolders();
-                var currentFolder = request.category == "animations" ? current.animations : current.props;
+                var currentFolder = GetFolder(current, request.category);
                 var start = StudioProofSourceCatalog.ResolveFolder(currentFolder);
                 if (string.IsNullOrEmpty(start)) start = Application.dataPath;
                 var selectedPath = EditorUtility.OpenFolderPanel("Selecionar pasta de " + label, start, "");
@@ -113,16 +386,18 @@ namespace Freyja.StudioProof.Editor
                     !fullPath.StartsWith(assetsRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("Escolha uma pasta dentro de Assets.");
                 var assetPath = "Assets" + fullPath.Substring(assetsRoot.Length).Replace('\\', '/');
+                if (request.category.EndsWith("Output", StringComparison.Ordinal) && assetPath == "Assets")
+                    throw new InvalidOperationException("Escolha uma subpasta de Assets para o destino do catálogo.");
                 if (!AssetDatabase.IsValidFolder(assetPath)) throw new InvalidOperationException("A pasta escolhida não existe no projeto Unity.");
                 var guid = AssetDatabase.AssetPathToGUID(assetPath);
                 if (string.IsNullOrEmpty(guid)) throw new InvalidOperationException("A pasta não possui um GUID de asset válido.");
 
                 var previous = StudioProofSourceCatalog.LoadFolders();
-                var chosen = request.category == "animations" ? current.animations : current.props;
+                var chosen = GetFolder(current, request.category);
                 chosen.guid = guid;
                 chosen.path = assetPath;
                 chosen.diagnostic = "";
-                if (request.category == "animations") current.animations = chosen; else current.props = chosen;
+                SetFolder(current, request.category, chosen);
                 try
                 {
                     StudioProofSourceCatalog.SaveFolders(current);
@@ -150,6 +425,30 @@ namespace Freyja.StudioProof.Editor
                 if (File.Exists(requestPath)) File.Delete(requestPath);
             }
             finally { folderPickerInFlight = false; }
+        }
+
+        private static StudioProofSourceCatalog.Folder GetFolder(StudioProofSourceCatalog.Folders folders, string category)
+        {
+            return category switch
+            {
+                "animations" => folders.animations,
+                "props" => folders.props,
+                "animationOutput" => folders.animationOutput,
+                "propOutput" => folders.propOutput,
+                _ => throw new InvalidOperationException("Categoria de pasta inválida.")
+            };
+        }
+
+        private static void SetFolder(StudioProofSourceCatalog.Folders folders, string category, StudioProofSourceCatalog.Folder folder)
+        {
+            switch (category)
+            {
+                case "animations": folders.animations = folder; break;
+                case "props": folders.props = folder; break;
+                case "animationOutput": folders.animationOutput = folder; break;
+                case "propOutput": folders.propOutput = folder; break;
+                default: throw new InvalidOperationException("Categoria de pasta inválida.");
+            }
         }
 
         private static void WriteFolderSelectionResult(StudioFolderSelectionResult result)
@@ -185,6 +484,13 @@ namespace Freyja.StudioProof.Editor
             public StudioProofSourceCatalog.Folder folder;
             public string diagnostic;
         }
+
+        [Serializable] private sealed class StudioPreparationRequest { public string requestId; public string createdAtUtc; public StudioPreparationItem[] items; }
+        [Serializable] private sealed class StudioPreparationItem { public string id; public string type; }
+        [Serializable] private sealed class StudioPreparationOutcome { public string id; public string type; public string status; public string diagnostic; public string previewPath; }
+        [Serializable] private sealed class StudioPreparationResponse { public string requestId; public string status; public string diagnostic; public string generationId; public StudioPreparationOutcome[] items; }
+        private sealed class StudioAttachmentApplyRequest { public string requestId; public string documentId; public string revision; public string sampleId; public string choice; public string expectedStateHash; public string createdAtUtc; public string status; }
+        private sealed class StudioAttachmentApplyResponse { public string requestId; public string documentId; public string revision; public string sampleId; public string status; public string diagnostic; public string currentStateHash; public string observedAtUtc; public string appliedAtUtc; public StudioProofApplicationDestination destination; }
 
         private static StudioProofApplicationStatus BuildSnapshot()
         {
@@ -242,7 +548,7 @@ namespace Freyja.StudioProof.Editor
             if (!ports || ports.gameObject.scene != scene) throw new InvalidOperationException("O binding activityPorts de world_ivo está indisponível.");
             var root = PrefabUtility.GetOutermostPrefabInstanceRoot(ports.gameObject);
             var source = root ? PrefabUtility.GetCorrespondingObjectFromSource(root) as GameObject : null;
-            var ivo = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Moradores060/IvoBatista.prefab");
+            var ivo = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab");
             if (!source || !ivo || source != ivo) throw new InvalidOperationException("O binding não pertence ao prefab de Ivo.");
             var animator = root.GetComponentInChildren<Animator>(true);
             if (!animator || !animator.avatar || !animator.avatar.isValid || !animator.avatar.isHuman)

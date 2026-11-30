@@ -9,7 +9,7 @@ namespace Freyja.Editor
 {
     internal static class NpcAnimation091Authoring
     {
-        private const string OutputDirectory = "Assets/_Project/Art/NpcAnimation091";
+        private const string OutputDirectory = "Assets/_Project/Art/Animations/NpcSystemDemo";
         private const string ProfilePath = "Assets/_Project/Resources/NpcAnimation091/SharedResidentProfile.asset";
         private const string ControllerPath = OutputDirectory + "/SharedResident.controller";
         private const string ClipDirectory = "Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/";

@@ -13,13 +13,20 @@ namespace Freyja.StudioProof.Editor
     {
         [Serializable] internal sealed class Identity { public string guid; public string localFileId; }
         [Serializable] internal sealed class Folder { public string guid = ""; public string path = ""; public string diagnostic = ""; }
-        [Serializable] internal sealed class Folders { public Folder animations = new(); public Folder props = new(); }
+        [Serializable] internal sealed class Folders
+        {
+            public Folder animations = new();
+            public Folder props = new();
+            public Folder animationOutput = new();
+            public Folder propOutput = new();
+        }
         [Serializable] internal sealed class Bone { public string id; public string name; public string semanticId; public string nodePath; }
         [Serializable] internal sealed class TransformData { public float[] localPosition; public float[] localRotation; public float[] localScale; }
         [Serializable] internal sealed class Item
         {
             public string id, guid, localFileId, name, path, type, status, diagnostic, previewPath, hash;
             public Identity sourceAsset, character;
+            public string characterName, characterPath;
             public string exportedName, rigSignature;
             public float durationSeconds;
             public float preparedScaleFactor = 1f;
@@ -37,13 +44,45 @@ namespace Freyja.StudioProof.Editor
             try
             {
                 path ??= SettingsPath;
-                if (!File.Exists(path)) return new Folders();
-                var result = JsonUtility.FromJson<Folders>(File.ReadAllText(path)) ?? new Folders();
+                var result = File.Exists(path)
+                    ? JsonUtility.FromJson<Folders>(File.ReadAllText(path)) ?? new Folders()
+                    : new Folders();
                 result.animations ??= new Folder();
                 result.props ??= new Folder();
+                result.animationOutput ??= new Folder();
+                result.propOutput ??= new Folder();
+                EnsureOutputFolder(result.animationOutput, "Assets/_Project/Studio/Prepared/Animations");
+                EnsureOutputFolder(result.propOutput, "Assets/_Project/Studio/Prepared/Props");
                 return result;
             }
             catch (Exception ex) { Debug.LogWarning("Configuração de pastas do Studio indisponível: " + ex.Message); return new Folders(); }
+        }
+        private static void EnsureOutputFolder(Folder folder, string defaultPath)
+        {
+            var isDefault = string.IsNullOrEmpty(folder.path);
+            if (isDefault) folder.path = defaultPath;
+            else if (!string.IsNullOrEmpty(folder.guid))
+            {
+                var resolved = AssetDatabase.GUIDToAssetPath(folder.guid);
+                if (!string.IsNullOrEmpty(resolved) && AssetDatabase.IsValidFolder(resolved)) folder.path = resolved;
+            }
+            if (isDefault && !AssetDatabase.IsValidFolder(folder.path)) CreateAssetFolder(folder.path);
+            if (!AssetDatabase.IsValidFolder(folder.path))
+                throw new InvalidOperationException("Pasta de saída indisponível; selecione novamente: " + folder.path);
+            var currentGuid = AssetDatabase.AssetPathToGUID(folder.path);
+            if (string.IsNullOrEmpty(currentGuid)) throw new InvalidOperationException("Pasta de saída sem GUID Unity válido: " + folder.path);
+            folder.guid = currentGuid;
+            folder.diagnostic = "";
+        }
+        private static void CreateAssetFolder(string assetPath)
+        {
+            if (!assetPath.StartsWith("Assets/", StringComparison.Ordinal) || assetPath.Contains(".."))
+                throw new InvalidOperationException("Pasta de saída precisa estar dentro de Assets.");
+            var parent = Path.GetDirectoryName(assetPath)?.Replace('\\', '/');
+            if (string.IsNullOrEmpty(parent)) throw new InvalidOperationException("Caminho de pasta inválido.");
+            if (!AssetDatabase.IsValidFolder(parent)) CreateAssetFolder(parent);
+            var name = Path.GetFileName(assetPath);
+            if (!AssetDatabase.IsValidFolder(assetPath)) AssetDatabase.CreateFolder(parent, name);
         }
         internal static void SaveFolders(Folders folders, string path = null)
         {
@@ -93,6 +132,11 @@ namespace Freyja.StudioProof.Editor
         {
             var root = ResolveFolder(folder);
             if (string.IsNullOrEmpty(root)) return;
+            if (type == "prop" && string.Equals(root, "Assets", StringComparison.OrdinalIgnoreCase))
+            {
+                folder.diagnostic = "A raiz Assets é ampla demais para props; selecione uma pasta dedicada.";
+                return;
+            }
             try
             {
                 foreach (var guid in AssetDatabase.FindAssets("", new[] { root }).Distinct())
@@ -103,6 +147,9 @@ namespace Freyja.StudioProof.Editor
                         new UnityEngine.Object[] { AssetDatabase.LoadAssetAtPath<GameObject>(path) }.Where(a => a);
                     foreach (var asset in assets)
                     {
+                        var normalizedPath = path.Replace('\\', '/');
+                        if (type == "prop" && IsNonHandheldArtPath(normalizedPath)) continue;
+                        if (type == "prop" && IsRiggedCharacter(asset as GameObject)) continue;
                         var identity = Identify(asset);
                         if (result.Any(item => item.type == type && item.guid == identity.guid && item.localFileId == identity.localFileId)) continue;
                         result.Add(new Item { id = identity.guid + ":" + identity.localFileId, guid = identity.guid, localFileId = identity.localFileId,
@@ -112,6 +159,21 @@ namespace Freyja.StudioProof.Editor
                 if (!result.Any(item => item.type == type)) folder.diagnostic = "Nenhum recurso encontrado nesta pasta.";
             }
             catch (Exception ex) { folder.diagnostic = "Falha ao ler pasta: " + ex.Message; }
+        }
+
+        private static bool IsRiggedCharacter(GameObject asset)
+        {
+            if (!asset) return false;
+            return asset.GetComponentsInChildren<Animator>(true).Any(animator => animator && animator.isHuman);
+        }
+
+        private static bool IsNonHandheldArtPath(string path)
+        {
+            return path.IndexOf("/Art/Environment/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   path.IndexOf("/Art/Characters/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   path.IndexOf("/Art/Animations/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   path.IndexOf("/Art/Shared/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   path.IndexOf("/Art/Materials/", StringComparison.OrdinalIgnoreCase) >= 0;
         }
     }
 }

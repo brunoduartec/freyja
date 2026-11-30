@@ -10,7 +10,7 @@ using Freyja.WorldBuilder.Editor;
 public static class EntrancesTripo023
 {
     const string Evidence = "/Users/bruno.duartec/Documents/Projects/Freyja/Artifacts/Island023/Tripo/";
-    const string Folder = "Assets/_Project/Art/Island023Tripo";
+    const string Folder = "Assets/_Project/Art/Environment/Islands/Island023Tripo";
     public class Route
     {
         public string id;

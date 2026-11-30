@@ -3,7 +3,7 @@ from pathlib import Path
 from mathutils import Vector
 
 ROOT=Path('/Users/bruno.duartec/Documents/Projects/Freyja/.utmp/020-teste-terreno-modular')
-OUT=ROOT/'Freyja/Assets/_Project/Art/Terrain020'
+OUT=ROOT/'Freyja/Assets/_Project/Art/Environment/Terrain/Terrain020'
 SRC=ROOT/'Source/Blender/Terrain020'
 OUT.mkdir(parents=True,exist_ok=True)
 scene=bpy.data.scenes.new('Terrain020_Kit')

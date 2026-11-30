@@ -250,6 +250,91 @@ test("seleção de pasta exige credencial e mantém o estado pendente no bridge 
     body: JSON.stringify({ category: "anything" }),
   });
   assert.equal(badCategory.status, 400);
+
+  const requestPath = join(bridgeRoot, "folder-selection-request.json");
+  const responsePath = join(bridgeRoot, "folder-selection-response.json");
+  await writeFile(responsePath, JSON.stringify({ requestId: request.requestId, status: "selected" }));
+  await rm(requestPath, { force: true });
+  const outputFolder = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" },
+    body: JSON.stringify({ category: "animationOutput" }),
+  });
+  assert.equal(outputFolder.status, 202);
+  assert.equal(JSON.parse(await readFile(requestPath, "utf8")).category, "animationOutput");
+  await rm(requestPath, { force: true });
+});
+
+test("preparação seletiva valida identidade, exige credencial e consulta resultado no bridge", async () => {
+  await rm(join(bridgeRoot, "folder-selection-request.json"), { force: true });
+  const clipId = "dddddddddddddddddddddddddddddddd:5004";
+  const propId = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:5005";
+  await writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify({
+    schemaVersion: 1,
+    generationId: "11111111111111111111111111111111",
+    folders: { animations: { path: "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista" }, props: { path: "Assets/_Project/Art/Props/Gameplay/CollectWater" } },
+    items: [
+      { id: clipId, type: "animation", name: "PickUp", status: "not-prepared" },
+      { id: propId, type: "prop", name: "WaterBucket", status: "failed" },
+    ],
+  }));
+  const url = `http://127.0.0.1:${port}/api/source-preparation`;
+  const body = { items: [{ id: clipId, type: "animation" }, { id: propId, type: "prop" }] };
+  const unauthorized = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  assert.equal(unauthorized.status, 403);
+
+  const created = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  assert.equal(created.status, 202);
+  const request = await created.json();
+  assert.equal(request.status, "pending");
+  const saved = JSON.parse(await readFile(join(bridgeRoot, "source-preparation-request.json"), "utf8"));
+  assert.deepEqual(saved.items, body.items);
+
+  const statusUrl = `${url}/${request.requestId}`;
+  const unauthorizedStatus = await fetch(statusUrl);
+  assert.equal(unauthorizedStatus.status, 403);
+  const pending = await fetch(statusUrl, { headers: { Authorization: "Bearer test-fixture-token" } });
+  assert.deepEqual(await pending.json(), { requestId: request.requestId, status: "pending" });
+
+  const completed = { requestId: request.requestId, status: "completed", items: body.items.map(item => ({ ...item, status: "ready" })) };
+  await writeFile(join(bridgeRoot, "source-preparation-response.json"), JSON.stringify(completed));
+  const finished = await fetch(statusUrl, { headers: { Authorization: "Bearer test-fixture-token" } });
+  assert.deepEqual(await finished.json(), completed);
+
+  const invalid = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" },
+    body: JSON.stringify({ items: [{ id: "../../secret", type: "prop" }] }),
+  });
+  assert.equal(invalid.status, 400);
+
+  await rm(join(bridgeRoot, "source-preparation-request.json"), { force: true });
+  await rm(join(bridgeRoot, "source-preparation-response.json"), { force: true });
+  const concurrentRequests = await Promise.all([body, { items: [{ id: propId, type: "prop" }] }].map(payload => fetch(url, {
+    method: "POST",
+    headers: { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })));
+  assert.deepEqual(concurrentRequests.map(response => response.status).sort(), [202, 409]);
+
+  await rm(join(bridgeRoot, "source-preparation-request.json"), { force: true });
+  await rm(join(bridgeRoot, "source-preparation-response.json"), { force: true });
+  await writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify({
+    schemaVersion: 1,
+    generationId: "11111111111111111111111111111111",
+    folders: { animations: { path: "Assets/_Project/Art/Animations" }, props: { path: "Assets" } },
+    items: [{ id: propId, type: "prop", name: "WaterBucket", status: "not-prepared" }],
+  }));
+  const broadProps = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" },
+    body: JSON.stringify({ items: [{ id: propId, type: "prop" }] }),
+  });
+  assert.equal(broadProps.status, 422);
 });
 
 after(async () => {
@@ -918,4 +1003,70 @@ test("ações preservam identidade e dados em concorrência, reinício e falhas"
   await symlink(join(fixtureRoot, "server.mjs"), join(dataRoot, "actions", outsideId + ".json"));
   assert.notEqual((await actionRequest("/" + outsideId)).status, 200);
   assert.equal((await actionRequest("", "POST", draft, { authorization: "" })).status, 403);
+});
+
+test("salvar e aplicar usa a revisão persistida, autentica o pedido e revalida conflitos", async () => {
+  const manifest = await writeManifest();
+  const createdResponse = await managed("documents", "POST", {
+    sampleId: "collect_water", document: makeDocument(manifest),
+  });
+  assert.equal(createdResponse.status, 201);
+  const saved = await createdResponse.json();
+  const endpoint = "documents/" + saved.id + "/apply";
+
+  const unauthorized = await fetch("http://127.0.0.1:" + port + "/api/authoring/" + endpoint, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ documentId: saved.id, revision: saved.revision, sampleId: saved.sampleId }),
+  });
+  assert.equal(unauthorized.status, 403);
+  assert.equal((await managed(endpoint, "POST", {
+    documentId: saved.id, revision: "00000000-0000-4000-8000-000000000000", sampleId: saved.sampleId,
+  })).status, 409);
+
+  const first = await managed(endpoint, "POST", {
+    documentId: saved.id, revision: saved.revision, sampleId: saved.sampleId,
+  });
+  assert.equal(first.status, 202);
+  const request = await first.json();
+  const requestPath = join(bridgeRoot, "attachment-apply-request.json");
+  const responsePath = join(bridgeRoot, "attachment-apply-response.json");
+  const bridgeRequest = JSON.parse(await readFile(requestPath, "utf8"));
+  assert.deepEqual(Object.keys(bridgeRequest).sort(),
+    ["choice", "createdAtUtc", "documentId", "expectedStateHash", "requestId", "revision", "sampleId", "status"].sort());
+  assert.equal(bridgeRequest.documentId, saved.id);
+  assert.equal(bridgeRequest.revision, saved.revision);
+  assert.equal(bridgeRequest.sampleId, "collect_water");
+  const pending = await managed("applications/" + request.requestId);
+  assert.equal(pending.status, 200);
+  assert.equal((await pending.json()).status, "pending");
+
+  const currentStateHash = "a".repeat(64);
+  await writeFile(responsePath, JSON.stringify({
+    requestId: request.requestId, documentId: saved.id, revision: saved.revision,
+    sampleId: "collect_water", status: "conflict", currentStateHash,
+  }));
+  await rm(requestPath, { force: true });
+  const kept = await managed(endpoint, "POST", {
+    documentId: saved.id, revision: saved.revision, sampleId: "collect_water",
+    choice: "keep", expectedStateHash: currentStateHash,
+  });
+  assert.equal(kept.status, 200);
+  assert.equal((await kept.json()).status, "kept");
+  assert.equal((await readFile(responsePath, "utf8")).includes(currentStateHash), true);
+
+  const staleConflict = await managed(endpoint, "POST", {
+    documentId: saved.id, revision: saved.revision, sampleId: "collect_water",
+    choice: "replace", expectedStateHash: "b".repeat(64),
+  });
+  assert.equal(staleConflict.status, 409);
+  const replaced = await managed(endpoint, "POST", {
+    documentId: saved.id, revision: saved.revision, sampleId: "collect_water",
+    choice: "replace", expectedStateHash: currentStateHash,
+  });
+  assert.equal(replaced.status, 202);
+  const replaceRequest = JSON.parse(await readFile(requestPath, "utf8"));
+  assert.equal(replaceRequest.choice, "replace");
+  assert.equal(replaceRequest.expectedStateHash, currentStateHash);
+  assert.equal(replaceRequest.documentId, saved.id);
+  assert.equal(replaceRequest.revision, saved.revision);
 });

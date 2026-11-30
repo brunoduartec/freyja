@@ -21,7 +21,7 @@ O fator de Transform 5760 depende do FBX e do importador atuais. Ao reexportar o
 
 - Fonte original do cenário em `TripoAi/cenario/stylized island terrain 3d model.glb`.
 - `Cenario.blend` contém a malha original restaurada e sua colisão simplificada. A escala final está aplicada nas instâncias da cena Unity.
-- Exports em `Freyja/Assets/_Project/Art/Ilha_Tripo_011/`.
+- Exports em `Freyja/Assets/_Project/Art/Environment/Islands/Ilha_Tripo_011/`.
 - Cena em `Freyja/Assets/_Project/Scenes/Ilha_Tripo_Caminhada_011.unity`.
 - As escadas adicionais da tentativa anterior foram removidas. Os degraus usados são os do modelo original.
 - A referência de 260 × 180 m do GDD corresponde ao planejamento geral. A instrução mais recente usa os degraus como parâmetro deste modelo. A versão de escala por eixos para atingir 260 × 180 × 24 m foi substituída pela calibração uniforme descrita acima.

@@ -4,7 +4,7 @@ import bpy, bmesh, json, math
 
 base = Path('/Users/bruno.duartec/Documents/Projects/Freyja')
 source = base / 'Source/Blender/Island023Tripo'
-exports = base / 'Freyja/Assets/_Project/Art/Island023Tripo'
+exports = base / 'Freyja/Assets/_Project/Art/Environment/Islands/Island023Tripo'
 preview = base / 'Artifacts/Island023/Tripo'
 items = sorted((base/'TripoAi/cenario').glob('*.glb'), key=lambda p:int(p.name.split()[0]))
 scene = bpy.data.scenes.new('Peças Tripo da ilha')

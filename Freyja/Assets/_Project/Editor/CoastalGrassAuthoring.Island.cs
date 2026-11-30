@@ -9,7 +9,7 @@ namespace Freyja.Editor
 {
     public static partial class CoastalGrassAuthoring
     {
-        private const string IslandArtPath = "Assets/_Project/Art/Grass032/";
+        private const string IslandArtPath = "Assets/_Project/Art/Environment/Vegetation/Grass032/";
         private const int IslandSamplesPerSide = 48;
         private const float PatchEdgeScores = 0.06f;
         private const float ZoneBlendWidth = 1.8f;
