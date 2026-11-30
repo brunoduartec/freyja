@@ -2,7 +2,15 @@
 
 **Primeiro resultado de produção:** um autor ajusta o balde na mão de Ivo durante uma animação, salva, reabre e importa o encaixe. Na cena principal, Ivo usa o balde na atividade `collect_water` e o libera ao terminar. Um agente produz e corrige o mesmo documento pela API, vê o resultado no mesmo preview e entrega a revisão ao autor. A [revisão arquitetural](FREYJA_STUDIO_ARCHITECTURE_REVIEW.md) registra as evidências e os pareceres.
 
-**Estado em 28/11/2026:** a prova R1 está registrada em [specs/098-studio-prova-encaixe/spec.md](../../specs/098-studio-prova-encaixe/spec.md). A R2 foi implementada na `main`; a [spec 099](../../specs/099-studio-encaixe-no-jogo/spec.md) e o [relatório de validação](../../specs/099-studio-encaixe-no-jogo/report.md) registram o resultado. O próximo recorte é R3, depois da avaliação desta entrega.
+**Atualização em 29/11/2026:** R3–R5 tiveram implementações e validações registradas nas specs 100–103; permanecem limites, incluindo a T021 da R4 e os aceites de uso e Play Mode da 104, conforme os respectivos relatórios. A spec 105 está em andamento na árvore local; não presumir sua conclusão. Os quadros R1–R5 abaixo preservam o planejamento histórico, não um indicador atualizado de aceite. A proposta posterior está na [avaliação do Action Composer](ACTION_COMPOSER_ARCHITECTURE_REVIEW.md), ainda sujeita à aprovação e à ressalva sobre a execução da banca.
+
+## Fase 08 · Action Composer — proposta para aprovação
+
+Os seis prompts originais são entradas, não seis entregas obrigatórias. Propõem-se quatro verticais, com provas Unity em cada ampliação: **A**, contrato e um clip real (08.1); **B**, sequência simples e autoria por lista (08.2 + parte de 08.5); **C**, um prop, eventos e ciclo mínimo (08.3–08.4 + parte de 08.5); **D**, MCP e aceite integrado (08.6). O mapa, os gates, riscos e alterações de cada prompt estão na [avaliação](ACTION_COMPOSER_ARCHITECTURE_REVIEW.md). A divisão final em specs depende de aprovação e da prova A.
+
+Para o primeiro ciclo, propõe-se adiar arrastar e soltar, múltiplos props e saída segura generalizada, apesar de constarem explicitamente no ZIP; não contam como concluídos nem substituídos por seus equivalentes simplificados. Velocidade, trim e transições só entram no comportamento persistido quando comprovados no runtime. O jogo continua responsável por agenda, alvos e efeitos; o preview não substitui Unity. Cada nova feature terá sua própria spec após a aprovação deste planejamento e avaliação da entrega anterior.
+
+**Registro histórico de 28/11/2026:** a prova R1 está em [spec 098](../../specs/098-studio-prova-encaixe/spec.md), e a R2 na [spec 099](../../specs/099-studio-encaixe-no-jogo/spec.md) e seu [relatório](../../specs/099-studio-encaixe-no-jogo/report.md).
 
 ## Fronteiras e fluxo de dados
 

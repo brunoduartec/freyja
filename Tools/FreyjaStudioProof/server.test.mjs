@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -766,4 +766,78 @@ test("fonte preparada permite criar, reabrir e migrar encaixe mantendo identidad
   catalog.items[0].rigSignature = "b".repeat(64);
   await writeFile(catalogPath, JSON.stringify(catalog));
   assert.equal((await managed("documents/" + created.id)).status, 409);
+});
+
+async function actionRequest(path = "", method = "GET", body, headers = {}) {
+  return fetch(`http://127.0.0.1:${port}/api/actions${path}`, { method,
+    headers: { authorization: "Bearer test-fixture-token", "content-type": "application/json", ...headers },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+}
+
+test("ações preservam identidade e dados em concorrência, reinício e falhas", async () => {
+  const rig = asset("1c7454b1464f64940a8585f7c956067e", "2265145618601765656");
+  const clip = asset("5e220a3c389264677988ae10c5482184", "2857599376137209812");
+  const signature = "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48";
+  const generationId = "89b4e81a9cf74efca72652905ff2dbc0", durationSeconds = 0.8333333730697632;
+  const catalog = { schemaVersion: 1, generationId, items: [{ id: clip.guid + ":" + clip.localFileId,
+    type: "animation", status: "ready", sourceAsset: clip, character: rig, rigSignature: signature, durationSeconds }] };
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  await writeFile(catalogPath, JSON.stringify(catalog));
+  const draft = { schemaVersion: 1, id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", name: "Pegar",
+    catalogGenerationId: generationId, rig: { ...rig, signature }, segments: [{ id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      clip, durationSeconds, playback: "once", speed: 1 }] };
+  assert.equal((await actionRequest("/validate", "POST", draft)).status, 200);
+  const creations = await Promise.all([actionRequest("", "POST", draft), actionRequest("", "POST", draft)]);
+  assert.deepEqual(creations.map(r => r.status).sort(), [201, 409]);
+  const createdResponse = creations.find(r => r.status === 201), created = await createdResponse.json();
+  const etag = createdResponse.headers.get("etag");
+  assert.equal(etag, `"${created.revision}"`);
+  const independentId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+  const independent = await actionRequest("", "POST", { ...draft, id: independentId });
+  assert.equal(independent.status, 201);
+  assert.equal((await actionRequest("/" + independentId)).status, 200);
+  assert.equal((await actionRequest("/" + created.id, "PUT", created)).status, 428);
+  const updates = await Promise.all(["Um", "Dois"].map(name => actionRequest("/" + created.id, "PUT", { ...created, name }, { "if-match": etag })));
+  assert.deepEqual(updates.map(r => r.status).sort(), [200, 412]);
+  const winning = await updates.find(r => r.status === 200).json();
+  assert.equal(winning.segments[0].id, draft.segments[0].id);
+  assert.equal((await actionRequest("/" + created.id + "/export?revision=" + created.revision)).status, 409);
+  assert.deepEqual(await (await actionRequest("/" + created.id + "/export?revision=" + winning.revision)).json(), winning);
+  await stopService(); await startService();
+  assert.deepEqual(await (await actionRequest("/" + created.id)).json(), winning);
+  const invalids = [
+    { ...winning, schemaVersion: 2 }, { ...winning, props: [] },
+    { ...winning, rig: { ...winning.rig, signature: "b".repeat(64) } },
+    { ...winning, segments: [{ ...winning.segments[0], clip: asset("f".repeat(32), "1") }] },
+    { ...winning, segments: [{ ...winning.segments[0], clip: asset(clip.guid, "9223372036854775808") }] },
+    { ...winning, segments: [{ ...winning.segments[0], durationSeconds: 3 }] },
+    { ...winning, catalogGenerationId: "b".repeat(32) },
+    { ...winning, segments: [{ ...winning.segments[0], id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc" }] },
+  ];
+  for (const invalid of invalids) assert.equal((await actionRequest("/" + created.id, "PUT", invalid, { "if-match": `"${winning.revision}"` })).status, 422);
+  assert.deepEqual(await (await actionRequest("/" + created.id)).json(), winning);
+  catalog.items[0].loop = true;
+  await writeFile(catalogPath, JSON.stringify(catalog));
+  assert.equal((await actionRequest("/validate", "POST", winning)).status, 422);
+  catalog.items[0].loop = false;
+  await writeFile(catalogPath, JSON.stringify(catalog));
+  // Inject an actual write failure without adding a production-only fault switch.
+  if (process.getuid?.() !== 0) {
+    const directory = join(dataRoot, "actions");
+    await chmod(directory, 0o555);
+    try {
+      assert.equal((await actionRequest("/" + created.id, "PUT", { ...winning, name: "Falha" }, { "if-match": `"${winning.revision}"` })).status, 500);
+      assert.deepEqual(await (await actionRequest("/" + created.id)).json(), winning);
+    } finally { await chmod(directory, 0o755); }
+  }
+  catalog.generationId = "b".repeat(32); await writeFile(catalogPath, JSON.stringify(catalog));
+  assert.equal((await actionRequest("/" + created.id + "/export?revision=" + winning.revision)).status, 409);
+  const file = join(dataRoot, "actions", created.id + ".json");
+  await writeFile(file, JSON.stringify({ ...winning, name: "externo" }));
+  assert.equal((await actionRequest("/" + created.id)).status, 409);
+  assert.equal((await actionRequest("/" + created.id, "PUT", winning, { "if-match": `"${winning.revision}"` })).status, 409);
+  const outsideId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  await symlink(join(fixtureRoot, "server.mjs"), join(dataRoot, "actions", outsideId + ".json"));
+  assert.notEqual((await actionRequest("/" + outsideId)).status, 200);
+  assert.equal((await actionRequest("", "POST", draft, { authorization: "" })).status, 403);
 });

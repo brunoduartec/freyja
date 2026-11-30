@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Passed" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:43Z" duration="0.7528328">
+  <test-suite type="TestSuite" id="1000" name="Freyja" fullname="Freyja" runstate="Runnable" testcasecount="80" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:43Z" duration="0.752833" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1087" name="Freyja.StudioProof.EditModeTests.dll" fullname="/private/tmp/freyja106-sandbox/Freyja/Library/ScriptAssemblies/Freyja.StudioProof.EditModeTests.dll" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:43Z" duration="0.748204" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24367" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1088" name="Freyja" fullname="Freyja" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:43Z" duration="0.747683" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1089" name="StudioProof" fullname="Freyja.StudioProof" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:43Z" duration="0.747398" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1090" name="Tests" fullname="Freyja.StudioProof.Tests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:43Z" duration="0.746981" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1040" name="StudioProofActionImporterTests" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:43Z" duration="0.746054" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1049" name="CanonicalMatchesSharedVectors" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.039802" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1041" name="CanonicalMatchesSharedVectors(&quot;0&quot;,&quot;N0000000000000000&quot;)" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors(&quot;0&quot;,&quot;N0000000000000000&quot;)" methodname="CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="83166987" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.024580" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1042" name="CanonicalMatchesSharedVectors(&quot;-0.0&quot;,&quot;N0000000000000000&quot;)" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors(&quot;-0.0&quot;,&quot;N0000000000000000&quot;)" methodname="CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="2017239326" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.001850" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1043" name="CanonicalMatchesSharedVectors(&quot;1&quot;,&quot;N3ff0000000000000&quot;)" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors(&quot;1&quot;,&quot;N3ff0000000000000&quot;)" methodname="CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="303603682" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.001494" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1044" name="CanonicalMatchesSharedVectors(&quot;0.000001&quot;,&quot;N3eb0c6f7a0b5ed8d&quot;)" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors(&quot;0.000001&quot;,&quot;N3eb0c6f7a0b5ed8d&quot;)" methodname="CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="774506537" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.001583" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1045" name="CanonicalMatchesSharedVectors(&quot;1e-7&quot;,&quot;N3e7ad7f29abcaf48&quot;)" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors(&quot;1e-7&quot;,&quot;N3e7ad7f29abcaf48&quot;)" methodname="CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="1563945259" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.001263" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1046" name="CanonicalMatchesSharedVectors(&quot;1e20&quot;,&quot;N4415af1d78b58c40&quot;)" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors(&quot;1e20&quot;,&quot;N4415af1d78b58c40&quot;)" methodname="CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="1799664577" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.001103" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1047" name="CanonicalMatchesSharedVectors(&quot;0.8333333730697632&quot;,&quot;N3feaaaaac0000000&quot;)" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors(&quot;0.8333333730697632&quot;,&quot;N3feaaaaac0000000&quot;)" methodname="CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="700529924" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.001289" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1048" name="CanonicalMatchesSharedVectors(&quot;\&quot;ação 🐟\&quot;&quot;,&quot;\&quot;ação 🐟\&quot;&quot;)" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalMatchesSharedVectors(&quot;\&quot;ação 🐟\&quot;&quot;,&quot;\&quot;ação 🐟\&quot;&quot;)" methodname="CanonicalMatchesSharedVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="1108876212" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.001928" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1050" name="CanonicalStringsMatchJavaScriptVectors" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.CanonicalStringsMatchJavaScriptVectors" methodname="CanonicalStringsMatchJavaScriptVectors" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="2146345435" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:42Z" duration="0.001559" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="ChangedDestinationRequiresReconciliationAndStalePreviewCannotApply" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.ChangedDestinationRequiresReconciliationAndStalePreviewCannotApply" methodname="ChangedDestinationRequiresReconciliationAndStalePreviewCannotApply" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="1813187103" result="Passed" start-time="2026-11-30 01:37:42Z" end-time="2026-11-30 01:37:43Z" duration="0.205295" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1051" name="DateLikeJsonRemainsAStringInDocumentAndCatalogParser" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.DateLikeJsonRemainsAStringInDocumentAndCatalogParser" methodname="DateLikeJsonRemainsAStringInDocumentAndCatalogParser" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="1347599175" result="Passed" start-time="2026-11-30 01:37:43Z" end-time="2026-11-30 01:37:43Z" duration="0.001963" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1053" name="FailedSaveRestoresExistingDestination" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.FailedSaveRestoresExistingDestination" methodname="FailedSaveRestoresExistingDestination" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="1889099033" result="Passed" start-time="2026-11-30 01:37:43Z" end-time="2026-11-30 01:37:43Z" duration="0.086532" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1052" name="ImportDoesNotSaveOtherDirtyAssets" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.ImportDoesNotSaveOtherDirtyAssets" methodname="ImportDoesNotSaveOtherDirtyAssets" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="1750644375" result="Passed" start-time="2026-11-30 01:37:43Z" end-time="2026-11-30 01:37:43Z" duration="0.124937" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1055" name="ImportsOriginalAndReimportIsIdempotent" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.ImportsOriginalAndReimportIsIdempotent" methodname="ImportsOriginalAndReimportIsIdempotent" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="1507883920" result="Passed" start-time="2026-11-30 01:37:43Z" end-time="2026-11-30 01:37:43Z" duration="0.076380" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="InvalidDocumentCannotModifyDestination" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.InvalidDocumentCannotModifyDestination" methodname="InvalidDocumentCannotModifyDestination" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="620167660" result="Passed" start-time="2026-11-30 01:37:43Z" end-time="2026-11-30 01:37:43Z" duration="0.076680" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="ReplacementAfterPreviewIsRejected" fullname="Freyja.StudioProof.Tests.StudioProofActionImporterTests.ReplacementAfterPreviewIsRejected" methodname="ReplacementAfterPreviewIsRejected" classname="Freyja.StudioProof.Tests.StudioProofActionImporterTests" runstate="Runnable" seed="491817522" result="Passed" start-time="2026-11-30 01:37:43Z" end-time="2026-11-30 01:37:43Z" duration="0.126234" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/bruno.duartec/Library/Application Support/DefaultCompany/Freyja/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

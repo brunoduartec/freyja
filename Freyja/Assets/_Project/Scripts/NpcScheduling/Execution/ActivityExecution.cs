@@ -165,7 +165,7 @@ namespace Freyja.NpcScheduling.Execution
                 var result=ports.Poll(operation,intent.NpcId,ExecutionId,now);
                 if(result==null){reason="operation_invalid_result";return OperationStatus.Failed;}
                 if(result.Status==OperationStatus.Succeeded){if(result.EffectiveTargetId!=null)effectiveTarget=result.EffectiveTargetId;operation=null;return OperationStatus.Succeeded;}
-                if(result.Status==OperationStatus.Failed){reason=result.ReasonCode??(step.Action=="move_to"?"path_failed":step.Action=="play_animation"?"animation_rejected":"alignment_failed");operation=null;return OperationStatus.Failed;}
+                if(result.Status==OperationStatus.Failed){reason=result.ReasonCode??(step.Action=="move_to"?"path_failed":step.Action=="play_animation"?"animation_rejected":"alignment_failed");return OperationStatus.Failed;}
                 if(result.Status==OperationStatus.Cancelled){reason="operation_cancelled";operation=null;return OperationStatus.Cancelled;}
                 return OperationStatus.Running;
             }

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-30 01:38:14Z" end-time="2026-11-30 01:38:15Z" duration="1.1700916">
+  <test-suite type="TestSuite" id="1035" name="Freyja" fullname="Freyja" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-30 01:38:14Z" end-time="2026-11-30 01:38:15Z" duration="1.170092" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1009" name="Freyja.NpcAnimation.PlayModeTests.dll" fullname="/private/tmp/freyja106-sandbox/Freyja/Library/ScriptAssemblies/Freyja.NpcAnimation.PlayModeTests.dll" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-30 01:38:14Z" end-time="2026-11-30 01:38:15Z" duration="1.165222" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26388" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1010" name="Freyja" fullname="Freyja" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-30 01:38:14Z" end-time="2026-11-30 01:38:15Z" duration="1.164825" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1011" name="NpcAnimation" fullname="Freyja.NpcAnimation" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-30 01:38:14Z" end-time="2026-11-30 01:38:15Z" duration="1.164651" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1012" name="Tests" fullname="Freyja.NpcAnimation.Tests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-30 01:38:14Z" end-time="2026-11-30 01:38:15Z" duration="1.164491" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1003" name="StudioActionPlaybackTests" fullname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests" classname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-30 01:38:14Z" end-time="2026-11-30 01:38:15Z" duration="1.163995" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1004" name="CompletionAndCancellationRestoreOwnership" fullname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests.CompletionAndCancellationRestoreOwnership" methodname="CompletionAndCancellationRestoreOwnership" classname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests" runstate="Runnable" seed="599652387" result="Passed" start-time="2026-11-30 01:38:14Z" end-time="2026-11-30 01:38:15Z" duration="1.147827" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Start rejected: animation_operation_in_progress
+]]></output>
+              </test-case>
+              <test-case id="1007" name="DeactivationCancelsAndRestoresRootMotion" fullname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests.DeactivationCancelsAndRestoresRootMotion" methodname="DeactivationCancelsAndRestoresRootMotion" classname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests" runstate="Runnable" seed="1158471340" result="Passed" start-time="2026-11-30 01:38:15Z" end-time="2026-11-30 01:38:15Z" duration="0.001746" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="FailedCleanupCanRetryAfterGraphWasDestroyed" fullname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests.FailedCleanupCanRetryAfterGraphWasDestroyed" methodname="FailedCleanupCanRetryAfterGraphWasDestroyed" classname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests" runstate="Runnable" seed="304954508" result="Passed" start-time="2026-11-30 01:38:15Z" end-time="2026-11-30 01:38:15Z" duration="0.001490" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1008" name="FailureWithCompletedCleanupReleasesOperation" fullname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests.FailureWithCompletedCleanupReleasesOperation" methodname="FailureWithCompletedCleanupReleasesOperation" classname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests" runstate="Runnable" seed="2069990434" result="Passed" start-time="2026-11-30 01:38:15Z" end-time="2026-11-30 01:38:15Z" duration="0.001200" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="ScheduledOperationCanBeCancelledAndLegacyAnimationStarts" fullname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests.ScheduledOperationCanBeCancelledAndLegacyAnimationStarts" methodname="ScheduledOperationCanBeCancelledAndLegacyAnimationStarts" classname="Freyja.NpcAnimation.Tests.StudioActionPlaybackTests" runstate="Runnable" seed="2013008665" result="Passed" start-time="2026-11-30 01:38:15Z" end-time="2026-11-30 01:38:15Z" duration="0.004667" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/bruno.duartec/Library/Application Support/DefaultCompany/Freyja/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
