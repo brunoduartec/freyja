@@ -40,7 +40,7 @@ button:hover:not(:disabled) { border-color: #9ac9b1; }
 .preview-tools button[aria-pressed="true"] { color: #10201a; background: #9bc9ae; border-color: #9bc9ae; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; }
 .transform-toolbar { grid-column: 1 / -1; position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 8px 12px; background: #172122; border: 1px solid #405553; border-radius: 8px; box-shadow: 0 8px 18px #09100f66; }
-.gizmo-modes { display: grid; grid-template-columns: repeat(3, minmax(92px, 1fr)); gap: 6px; width: min(480px, 52vw); }
+.gizmo-modes { display: grid; grid-template-columns: repeat(4, minmax(92px, 1fr)); gap: 6px; width: min(620px, 62vw); }
 .gizmo-modes button[aria-pressed="true"] { color: #10201a; background: #9bc9ae; border-color: #9bc9ae; }
 .transform-toolbar .gizmo-hint { min-height: 0; margin: 0; }
 .transform-toolbar .scale-mode { margin: 0 0 0 auto; white-space: nowrap; }
@@ -51,6 +51,10 @@ legend { padding: 0 5px; color: #a9bdb8; font-size: .75rem; }
 .axes label { grid-template-columns: 14px 1fr; align-items: center; gap: 4px; margin: 3px 0 8px; }
 .axes input { min-width: 0; }
 .hint { min-height: 1.1em; color: #9eb4b1; font-size: .78rem; line-height: 1.5; }
+.source-folder-picker { display: grid; gap: 8px; margin: 12px 0; }
+.source-folder-choice { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px !important; align-items: center; padding: 9px; background: #172122; border: 1px solid #344847; border-radius: 5px; }
+.source-folder-choice output { grid-column: 1 / -1; color: #d1e0db; overflow-wrap: anywhere; font-size: .75rem; }
+.source-folder-choice button { grid-column: 1 / -1; }
 .sample-results { display: grid; gap: 5px; max-height: 140px; overflow-y: auto; }
 .sample-results button { width: 100%; text-align: left; font-size: .78rem; }
 .bone-hierarchy { max-height: 240px; overflow: auto; padding: 8px 10px; border: 1px solid #3a484a; border-radius: 5px; color: #b9c9c6; font-size: .76rem; }
@@ -114,7 +118,7 @@ details > summary { cursor: pointer; color: #c4dbd3; font-weight: 600; padding: 
   main { padding: 10px; }
   .playback { gap: 8px; }
   .transform-toolbar { flex-wrap: wrap; gap: 8px; padding: 8px; }
-  .gizmo-modes { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gizmo-modes { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .transform-toolbar .scale-mode { margin-left: 0; }
   .transform-toolbar .gizmo-hint { display: none; }
 }

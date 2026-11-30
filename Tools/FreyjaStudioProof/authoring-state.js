@@ -29,6 +29,7 @@ export function validateTransform(transform) {
     localPosition: vector(transform.localPosition, 3, "localPosition"),
     localRotation: vector(transform.localRotation, 4, "localRotation", { normalize: true }),
     localScale: vector(transform.localScale, 3, "localScale", { positive: true }),
+    localPivot: transform.localPivot === undefined ? [0, 0, 0] : vector(transform.localPivot, 3, "localPivot"),
   };
 }
 
@@ -37,6 +38,7 @@ function transformSnapshot(document) {
     localPosition: [...document.localPosition],
     localRotation: [...document.localRotation],
     localScale: [...document.localScale],
+    localPivot: [...(document.localPivot ?? [0, 0, 0])],
   };
 }
 
@@ -112,6 +114,7 @@ export class AuthoringState {
     const validated = validateTransform(candidate);
     candidate.localPosition = validated.localPosition;
     candidate.localScale = validated.localScale;
+    candidate.localPivot = validated.localPivot;
     candidate.localRotation = Object.hasOwn(changes, "localRotation")
       ? validated.localRotation
       : [...this._draft.localRotation];
@@ -124,6 +127,7 @@ export class AuthoringState {
     const validated = validateTransform(candidate);
     candidate.localPosition = validated.localPosition;
     candidate.localScale = validated.localScale;
+    candidate.localPivot = validated.localPivot;
     candidate.localRotation = sameSnapshot(candidate.localRotation, this._draft.localRotation)
       ? [...this._draft.localRotation]
       : [...candidate.localRotation];

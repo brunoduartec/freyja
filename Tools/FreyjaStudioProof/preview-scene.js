@@ -18,6 +18,8 @@ export class PreviewScene {
     this.character = null;
     this.characterAnimations = [];
     this.prop = null;
+    this.propModel = null;
+    this.localPivot = new THREE.Vector3();
     this.boneObject = null;
     this.mixer = null;
     this.action = null;
@@ -98,7 +100,10 @@ export class PreviewScene {
 
     this.character = characterGltf.scene;
     this.characterAnimations = characterGltf.animations;
-    this.prop = propGltf.scene;
+    this.prop = new THREE.Group();
+    this.prop.name = "FreyjaStudioAttachmentPivot";
+    this.propModel = propGltf.scene;
+    this.prop.add(this.propModel);
     this.scene.add(this.character);
     this.mixer = new THREE.AnimationMixer(this.character);
     this.action = null;
@@ -138,6 +143,13 @@ export class PreviewScene {
     this.boneObject = boneObject;
     this.transformControls.attach(this.prop);
     return boneObject;
+  }
+
+  setPivot(localPivot) {
+    if (!this.prop || !this.propModel) return;
+    this.localPivot.fromArray(localPivot);
+    this.propModel.position.copy(this.localPivot).negate();
+    this.prop.updateMatrix();
   }
 
   selectClip(clip, loop = clip.loop) {
@@ -231,7 +243,7 @@ export class PreviewScene {
   }
 
   setTransformMode(mode) {
-    this.transformControls.setMode(mode);
+    this.transformControls.setMode(mode === "pivot" ? "translate" : mode);
   }
 
   setViewPreset(preset) {

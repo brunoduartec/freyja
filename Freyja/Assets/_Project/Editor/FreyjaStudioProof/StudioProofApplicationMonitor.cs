@@ -17,6 +17,8 @@ namespace Freyja.StudioProof.Editor
         private static readonly string SessionId = Guid.NewGuid().ToString("N");
 
         private static double nextHeartbeatAt;
+        private static double nextFolderSelectionAt;
+        private static bool folderPickerInFlight;
         private static readonly Dictionary<string, ReferenceCache> ReferenceCaches = new Dictionary<string, ReferenceCache>(StringComparer.Ordinal);
 
         static StudioProofApplicationMonitor()
@@ -34,6 +36,12 @@ namespace Freyja.StudioProof.Editor
 
         private static void Update()
         {
+            if (!folderPickerInFlight && EditorApplication.timeSinceStartup >= nextFolderSelectionAt)
+            {
+                nextFolderSelectionAt = EditorApplication.timeSinceStartup + 0.5;
+                try { ProcessFolderSelectionRequest(); }
+                catch (Exception exception) { Debug.LogException(exception); }
+            }
             if (EditorApplication.timeSinceStartup < nextHeartbeatAt) return;
             nextHeartbeatAt = EditorApplication.timeSinceStartup + 1.0;
             try
@@ -44,6 +52,138 @@ namespace Freyja.StudioProof.Editor
             {
                 WriteSnapshot(CreateUnavailable("monitor_error", exception.Message));
             }
+        }
+
+        private static string FolderBridgeRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "../Library/FreyjaStudioBridge"));
+
+        private static void ProcessFolderSelectionRequest()
+        {
+            var requestPath = Path.Combine(FolderBridgeRoot, "folder-selection-request.json");
+            if (!File.Exists(requestPath)) return;
+            var request = JsonUtility.FromJson<StudioFolderSelectionRequest>(File.ReadAllText(requestPath));
+            if (request == null || !Guid.TryParse(request.requestId, out _) ||
+                (request.category != "animations" && request.category != "props"))
+            {
+                WriteFolderSelectionResult(new StudioFolderSelectionResult
+                {
+                    requestId = request?.requestId ?? "", status = "failed", diagnostic = "Solicitação de pasta inválida."
+                });
+                File.Delete(requestPath);
+                return;
+            }
+            if (DateTime.TryParse(request.createdAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var createdAt) &&
+                (DateTime.UtcNow - createdAt.ToUniversalTime()).TotalMinutes >= 2)
+            {
+                WriteFolderSelectionResult(new StudioFolderSelectionResult
+                {
+                    requestId = request.requestId, status = "expired", diagnostic = "A solicitação de pasta expirou."
+                });
+                File.Delete(requestPath);
+                return;
+            }
+            if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                WriteFolderSelectionResult(new StudioFolderSelectionResult
+                {
+                    requestId = request.requestId, status = "failed", diagnostic = "Saia do Play Mode para escolher uma pasta."
+                });
+                File.Delete(requestPath);
+                return;
+            }
+
+            folderPickerInFlight = true;
+            try
+            {
+                var label = request.category == "animations" ? "animações" : "props";
+                var current = StudioProofSourceCatalog.LoadFolders();
+                var currentFolder = request.category == "animations" ? current.animations : current.props;
+                var start = StudioProofSourceCatalog.ResolveFolder(currentFolder);
+                if (string.IsNullOrEmpty(start)) start = Application.dataPath;
+                var selectedPath = EditorUtility.OpenFolderPanel("Selecionar pasta de " + label, start, "");
+                if (string.IsNullOrEmpty(selectedPath))
+                {
+                    WriteFolderSelectionResult(new StudioFolderSelectionResult { requestId = request.requestId, status = "cancelled" });
+                    File.Delete(requestPath);
+                    return;
+                }
+
+                var assetsRoot = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                var fullPath = Path.GetFullPath(selectedPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                if (!string.Equals(fullPath, assetsRoot, StringComparison.OrdinalIgnoreCase) &&
+                    !fullPath.StartsWith(assetsRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("Escolha uma pasta dentro de Assets.");
+                var assetPath = "Assets" + fullPath.Substring(assetsRoot.Length).Replace('\\', '/');
+                if (!AssetDatabase.IsValidFolder(assetPath)) throw new InvalidOperationException("A pasta escolhida não existe no projeto Unity.");
+                var guid = AssetDatabase.AssetPathToGUID(assetPath);
+                if (string.IsNullOrEmpty(guid)) throw new InvalidOperationException("A pasta não possui um GUID de asset válido.");
+
+                var previous = StudioProofSourceCatalog.LoadFolders();
+                var chosen = request.category == "animations" ? current.animations : current.props;
+                chosen.guid = guid;
+                chosen.path = assetPath;
+                chosen.diagnostic = "";
+                if (request.category == "animations") current.animations = chosen; else current.props = chosen;
+                try
+                {
+                    StudioProofSourceCatalog.SaveFolders(current);
+                    StudioProofExporter.RefreshPublishedSourceCatalog();
+                }
+                catch
+                {
+                    StudioProofSourceCatalog.SaveFolders(previous);
+                    throw;
+                }
+                WriteFolderSelectionResult(new StudioFolderSelectionResult
+                {
+                    requestId = request.requestId,
+                    status = "selected",
+                    folder = new StudioProofSourceCatalog.Folder { guid = guid, path = assetPath, diagnostic = "" }
+                });
+                File.Delete(requestPath);
+            }
+            catch (Exception exception)
+            {
+                WriteFolderSelectionResult(new StudioFolderSelectionResult
+                {
+                    requestId = request.requestId, status = "failed", diagnostic = exception.Message
+                });
+                if (File.Exists(requestPath)) File.Delete(requestPath);
+            }
+            finally { folderPickerInFlight = false; }
+        }
+
+        private static void WriteFolderSelectionResult(StudioFolderSelectionResult result)
+        {
+            Directory.CreateDirectory(FolderBridgeRoot);
+            var path = Path.Combine(FolderBridgeRoot, "folder-selection-response.json");
+            var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, JsonUtility.ToJson(result, true));
+                if (File.Exists(path)) File.Replace(temporary, path, null);
+                else File.Move(temporary, path);
+            }
+            finally
+            {
+                if (File.Exists(temporary)) File.Delete(temporary);
+            }
+        }
+
+        [Serializable]
+        private sealed class StudioFolderSelectionRequest
+        {
+            public string requestId;
+            public string category;
+            public string createdAtUtc;
+        }
+
+        [Serializable]
+        private sealed class StudioFolderSelectionResult
+        {
+            public string requestId;
+            public string status;
+            public StudioProofSourceCatalog.Folder folder;
+            public string diagnostic;
         }
 
         private static StudioProofApplicationStatus BuildSnapshot()

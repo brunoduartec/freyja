@@ -73,6 +73,14 @@ O serviço local lê e grava um documento em data/attachment.json. `bone.semanti
 
 No visualizador, os botões **Mover**, **Girar** e **Tamanho** alternam o TransformControls em espaço local. Eles ficam na barra acima da prévia, fora do painel de configuração que rola. A barra continua acessível em janela estreita. Arrastar sincroniza os campos numéricos e mantém o TRS Unity por meio da conversão de base usada pelo GLB. Durante o arraste, a animação pausa e os controles de órbita e scrub ficam suspensos; ao soltar, o estado anterior é restaurado. Escala permanece positiva e a opção de manter proporções fica na mesma barra.
 
+### Pastas e pivot
+
+Na Biblioteca do projeto, use **Selecionar pasta…** separadamente para animações e props. O Unity Editor precisa estar aberto neste projeto e fora de Play Mode; ele abre o seletor nativo e aceita somente pastas sob `Assets/`. A escolha atual fica visível, é salva pela identidade da pasta e atualiza o catálogo do Studio. Cancelar conserva a pasta anterior. Se aparecer o pedido de autorização, use a credencial local configurada no serviço. A comunicação temporária passa por `Freyja/Library/FreyjaStudioBridge/`; o container não monta a árvore do Unity.
+
+Selecionar uma pasta não exporta todos os assets. A biblioteca informa quais itens estão preparados; para preparar itens novos de modo seletivo, abra **Freyja > Studio Proof > Export sample**, marque somente os recursos desejados e use **Preparar recursos selecionados**. Atualize a biblioteca no Studio depois.
+
+Na barra de modos da prévia, **Ajustar pivot** permite mover o ponto de giro/escala do prop. O mesh permanece no mesmo lugar durante o reposicionamento do pivot; posições, rotações e escalas seguintes usam o ponto novo. O valor é guardado no documento do encaixe, e documentos antigos sem pivot são tratados como zero. O asset fonte não é modificado. `localPosition` continua representando a posição efetiva que o Unity aplica.
+
 Os testes de conversão de TRS e contrato HTTP rodam com `npm test`. Os testes HTTP criam uma raiz temporária com manifesto e GLBs de fixture e removem esses arquivos ao terminar; `data/attachment.json` e as prévias do projeto não são alterados.
 
 ### Candidato de calibração visual

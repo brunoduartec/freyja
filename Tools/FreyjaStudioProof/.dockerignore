@@ -1,7 +1,11 @@
 node_modules
+.git
+.env*
 previews
-data/browser-comparison.json
-data/unity-application-status.json
+data/
+*.log
+*.tmp
+.DS_Store
 .git
 .DS_Store
 npm-debug.log*
