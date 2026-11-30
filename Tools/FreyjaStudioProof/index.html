@@ -31,6 +31,7 @@
           <button id="modeTranslate" type="button" aria-pressed="true" disabled>Mover</button>
           <button id="modeRotate" type="button" aria-pressed="false" disabled>Girar</button>
           <button id="modeScale" type="button" aria-pressed="false" disabled>Tamanho</button>
+          <button id="modePivot" type="button" aria-pressed="false" disabled>Ajustar pivot</button>
         </div>
         <label class="scale-mode"><input id="uniformScale" type="checkbox" checked disabled> Manter proporções</label>
         <p class="gizmo-hint">Escolha um modo e manipule o prop direto na prévia.</p>
@@ -61,10 +62,14 @@
         <section>
           <details id="sourcePanel" open>
           <summary>Biblioteca do projeto</summary>
-          <p class="hint">Selecione as pastas no Unity em Freyja → Studio Proof → Export sample e prepare os recursos para o Studio.</p>
+          <p class="hint">Escolha as pastas do projeto pelo Studio. O Unity Editor abre o seletor local.</p>
           <button id="refreshSources" type="button">Atualizar biblioteca</button>
           <p id="sourceStatus" class="hint" role="status">Buscando pastas configuradas…</p>
-          <label>Buscar animações e objetos <input id="sourceSearch" type="search" placeholder="Nome ou caminho"></label>
+          <div class="source-folder-picker">
+            <label class="source-folder-choice"><span>Pastas de animações</span><output id="sourceAnimationFolder">Não selecionada</output><button id="chooseAnimationFolder" type="button">Selecionar pasta…</button></label>
+            <label class="source-folder-choice"><span>Pasta de props</span><output id="sourcePropFolder">Não selecionada</output><button id="choosePropFolder" type="button">Selecionar pasta…</button></label>
+          </div>
+          <p id="folderSelectionStatus" class="hint" role="status" aria-live="polite"></p>
           <div id="sourceResults" class="source-results"></div>
           <label>Animação preparada <select id="sourceClip"><option value="">Escolha uma animação</option></select></label>
           <label>Objeto preparado <select id="sourceProp"><option value="">Escolha um objeto</option></select></label>
@@ -126,6 +131,7 @@
               <label>Y <input id="positionY" type="number" step="0.0001" aria-describedby="transformFeedback"></label>
               <label>Z <input id="positionZ" type="number" step="0.0001" aria-describedby="transformFeedback"></label>
             </div>
+            <p id="pivotStatus" class="hint" role="status">Pivot do prop · (0, 0, 0)</p>
           </fieldset>
           <fieldset>
             <legend>Rotação local · graus</legend>

@@ -131,6 +131,20 @@ namespace Freyja.StudioProof.Editor
             Repaint();
         }
 
+        internal static void RefreshPublishedSourceCatalog()
+        {
+            var window = Resources.FindObjectsOfTypeAll<StudioProofExporter>().FirstOrDefault();
+            var temporary = !window;
+            if (!window) window = CreateInstance<StudioProofExporter>();
+            try
+            {
+                window.sourceFolders = StudioProofSourceCatalog.LoadFolders();
+                window.RefreshSources();
+                window.PublishSources(prepareSelected: false);
+            }
+            finally { if (temporary) DestroyImmediate(window); }
+        }
+
         private void DrawSourceCatalog()
         {
             EditorGUILayout.Space();
@@ -189,7 +203,7 @@ namespace Freyja.StudioProof.Editor
             }
         }
 
-        private void PublishSources(string previewRoot = null)
+        private void PublishSources(string previewRoot = null, bool prepareSelected = true)
         {
             var root = previewRoot ?? Path.GetFullPath(Path.Combine(Application.dataPath, "../../Tools/FreyjaStudioProof/previews"));
             Directory.CreateDirectory(root);
@@ -210,7 +224,7 @@ namespace Freyja.StudioProof.Editor
                 {
                     var item = sourceItems[i];
                     var old = previous?.items?.FirstOrDefault(entry => entry.id == item.id && entry.type == item.type && !string.IsNullOrEmpty(entry.previewPath));
-                    if (!selectedSources.Contains(item.id))
+                    if (!prepareSelected || !selectedSources.Contains(item.id))
                     {
                         if (old != null) { old.name = item.name; old.path = item.path; sourceItems[i] = old; }
                         continue;

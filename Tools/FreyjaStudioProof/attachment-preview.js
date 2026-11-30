@@ -1,4 +1,5 @@
-import { unityPositionToPreview, unityQuaternionToPreview } from "./attachment-transform.js";
+import * as THREE from "three";
+import { unityPositionToPreview, unityQuaternionToPreview, unityVectorToPreview } from "./attachment-transform.js";
 
 export function findNode(root, path) {
   if (!path) return null;
@@ -36,9 +37,14 @@ export function applyAttachmentTransform(preview, document) {
   if (!preview.prop || !preview.boneObject || !document) return;
   // UnityGLTF exports this rig with the X axis reflected into glTF's basis.
   // Apply the same basis change to attachment position and orientation.
-  preview.prop.position.fromArray(unityPositionToPreview(document.localPosition));
+  const pivot = document.localPivot ?? [0, 0, 0];
   preview.prop.quaternion.copy(unityQuaternionToPreview(document.localRotation));
   preview.prop.scale.fromArray(document.localScale);
+  preview.setPivot(unityVectorToPreview(pivot));
+  const effectivePosition = new THREE.Vector3(...unityPositionToPreview(document.localPosition));
+  const pivotOffset = new THREE.Vector3(...unityVectorToPreview(pivot))
+    .multiply(preview.prop.scale).applyQuaternion(preview.prop.quaternion);
+  preview.prop.position.copy(effectivePosition).add(pivotOffset);
 }
 export async function captureAttachment(preview, manifest, document, parameters) {
   const prop = manifest.props.find(item => item.id === document.prop.id);

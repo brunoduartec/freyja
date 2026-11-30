@@ -36,11 +36,13 @@ test("transform validation keeps vector dimensions, finite values and positive s
     localPosition: [1, -2, 3],
     localRotation: [0, 0, 0, 1],
     localScale: [0.25, 1, 3],
+    localPivot: [0, 0, 0],
   });
   assert.throws(() => validateTransform({ localPosition: [0, Number.NaN, 0], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1] }), AuthoringValidationError);
   assert.throws(() => validateTransform({ localPosition: [0, 0], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1] }), AuthoringValidationError);
   assert.throws(() => validateTransform({ localPosition: [0, 0, 0], localRotation: [0, 0, 0, 0], localScale: [1, 1, 1] }), AuthoringValidationError);
   assert.throws(() => validateTransform({ localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: [1, 0, 1] }), AuthoringValidationError);
+  assert.throws(() => validateTransform({ localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1], localPivot: [0, Infinity, 0] }), AuthoringValidationError);
 });
 
 test("one transaction groups multiple updates into one undoable gesture", () => {

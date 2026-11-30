@@ -13,6 +13,7 @@ const sourceDirectory = dirname(fileURLToPath(import.meta.url));
 let fixtureRoot;
 let previewRoot;
 let dataRoot;
+let bridgeRoot;
 let port;
 let service;
 let serviceOutput = "";
@@ -103,7 +104,7 @@ async function startService() {
   serviceOutput = "";
   service = spawn(process.execPath, [join(fixtureRoot, "server.mjs")], {
     cwd: fixtureRoot,
-    env: { ...process.env, PORT: String(port), STUDIO_AGENT_TOKEN: "test-fixture-token", STUDIO_WORKSPACE: fixtureRoot },
+    env: { ...process.env, PORT: String(port), STUDIO_AGENT_TOKEN: "test-fixture-token", STUDIO_WORKSPACE: fixtureRoot, STUDIO_BRIDGE_ROOT: bridgeRoot },
     stdio: ["ignore", "pipe", "pipe"],
   });
   service.stdout.on("data", (chunk) => { serviceOutput += chunk.toString(); });
@@ -214,12 +215,41 @@ before(async () => {
   fixtureRoot = await mkdtemp(join(tmpdir(), "freyja-studio-proof-test-"));
   previewRoot = join(fixtureRoot, "previews");
   dataRoot = join(fixtureRoot, "data");
+  bridgeRoot = join(fixtureRoot, "bridge");
   await mkdir(previewRoot, { recursive: true });
   await mkdir(dataRoot, { recursive: true });
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
   await writeManifest();
   port = await allocatePort();
   await startService();
+});
+
+test("seleção de pasta exige credencial e mantém o estado pendente no bridge isolado", async () => {
+  const url = `http://127.0.0.1:${port}/api/source-folders/select`;
+  const unauthorized = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ category: "props" }) });
+  assert.equal(unauthorized.status, 403);
+
+  const created = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" },
+    body: JSON.stringify({ category: "props" }),
+  });
+  assert.equal(created.status, 202);
+  const request = await created.json();
+  assert.match(request.requestId, /^[0-9a-f-]{36}$/i);
+  assert.equal(request.status, "pending");
+
+  const pending = await fetch(`${url}/${request.requestId}`, { headers: { Authorization: "Bearer test-fixture-token" } });
+  assert.deepEqual(await pending.json(), { requestId: request.requestId, status: "pending" });
+  const savedRequest = JSON.parse(await readFile(join(bridgeRoot, "folder-selection-request.json"), "utf8"));
+  assert.equal(savedRequest.category, "props");
+
+  const badCategory = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" },
+    body: JSON.stringify({ category: "anything" }),
+  });
+  assert.equal(badCategory.status, 400);
 });
 
 after(async () => {

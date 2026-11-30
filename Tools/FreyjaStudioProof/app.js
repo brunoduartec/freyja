@@ -37,6 +37,7 @@ const state = {
   pollTimer: null,
   pollInFlight: false,
   captureInFlight: false,
+  transformMode: "translate",
   applicationSnapshot: null,
 };
 const sampleQuery = () => "?sample=" + encodeURIComponent(state.sampleId);
@@ -56,6 +57,7 @@ const modeButtons = {
   translate: $("modeTranslate"),
   rotate: $("modeRotate"),
   scale: $("modeScale"),
+  pivot: $("modePivot"),
 };
 
 function showError(message) {
@@ -80,9 +82,16 @@ const preview = new PreviewScene($("viewport"), {
 });
 const transformControls = preview.transformControls;
 let scaleAtDragStart = null;
+let pivotDragStart = null;
 
 function setTransformMode(mode) {
+  state.transformMode = mode;
   preview.setTransformMode(mode);
+  document.querySelectorAll(".gizmo-hint").forEach((hint) => {
+    hint.textContent = mode === "pivot"
+      ? "Arraste o gizmo para reposicionar o ponto de rotação e escala; o prop fica visualmente no lugar."
+      : "Arraste as alças coloridas no objeto. A animação pausa durante o ajuste.";
+  });
   for (const [buttonMode, button] of Object.entries(modeButtons)) {
     button.setAttribute("aria-pressed", String(buttonMode === mode));
   }
@@ -112,11 +121,21 @@ transformControls.addEventListener("objectChange", () => {
       Math.abs(value - 1) > Math.abs(selected - 1) ? value : selected, 1);
     current.copy(scaleAtDragStart).multiplyScalar(Math.max(ratio, 0.001));
   }
-  const transform = previewTransformToUnity(preview.prop.position, preview.prop.quaternion, preview.prop.scale);
+  let localPivot = state.authoring.getDraft().localPivot ?? [0, 0, 0];
+  if (state.transformMode === "pivot" && pivotDragStart) {
+    const localDelta = preview.prop.position.clone().sub(pivotDragStart.position)
+      .applyQuaternion(preview.prop.quaternion.clone().invert()).divide(preview.prop.scale);
+    const pivotPreview = new THREE.Vector3(...pivotDragStart.pivotPreview).add(localDelta);
+    localPivot = [-pivotPreview.x, pivotPreview.y, pivotPreview.z];
+    preview.setPivot(pivotPreview.toArray());
+    $("pivotStatus").textContent = "Pivot local do prop · (" + localPivot.map(value => value.toFixed(4)).join(", ") + ")";
+  }
+  const transform = previewTransformToUnity(preview.prop.position, preview.prop.quaternion, preview.prop.scale, localPivot);
   state.authoring.updateDraft({
     localPosition: transform.position,
     localRotation: transform.quaternion,
     localScale: transform.scale,
+    localPivot,
   });
   refreshDraft({ renderHands: false });
   syncTransformFields(state.document);
@@ -127,6 +146,7 @@ transformControls.addEventListener("dragging-changed", (event) => {
   if (event.value) {
     state.draggingTransform = true;
     scaleAtDragStart = preview.prop?.scale.clone() ?? null;
+    pivotDragStart = preview.prop ? { position: preview.prop.position.clone(), pivotPreview: preview.localPivot.toArray() } : null;
     state.actionPausedBeforeTransform = preview.action?.paused ?? null;
     state.orbitEnabledBeforeTransform = preview.controls.enabled;
     state.timeDisabledBeforeTransform = $("time").disabled;
@@ -140,6 +160,7 @@ transformControls.addEventListener("dragging-changed", (event) => {
   }
   state.draggingTransform = false;
   scaleAtDragStart = null;
+  pivotDragStart = null;
   preview.endTransformDrag();
   if (state.actionPausedBeforeTransform !== null && preview.action) preview.action.paused = state.actionPausedBeforeTransform;
   if (state.orbitEnabledBeforeTransform !== null) preview.controls.enabled = state.orbitEnabledBeforeTransform;
@@ -169,10 +190,8 @@ let sourceCatalog = null;
 
 function renderSourceCatalog() {
   const container = $("sourceResults");
-  const query = $("sourceSearch").value.trim().toLocaleLowerCase("pt-BR");
   const items = sourceCatalog?.items ?? [];
-  const filtered = items.filter(item =>
-    (item.name + " " + item.path).toLocaleLowerCase("pt-BR").includes(query));
+  const filtered = items;
   container.replaceChildren(...filtered.map(item => {
     const row = document.createElement("div");
     row.className = "source-item";
@@ -187,6 +206,8 @@ function renderSourceCatalog() {
     return row;
   }));
   if (sourceCatalog) {
+    $("sourceAnimationFolder").textContent = sourceCatalog.folders?.animations?.path ?? "Não selecionada";
+    $("sourcePropFolder").textContent = sourceCatalog.folders?.props?.path ?? "Não selecionada";
     for (const [id, type] of [["sourceClip", "animation"], ["sourceProp", "prop"]]) {
       const select = $(id);
       const selected = select.value;
@@ -211,6 +232,49 @@ async function refreshSourceCatalog() {
     renderSourceCatalog();
   } catch (error) {
     $("sourceStatus").textContent = error.message;
+  }
+}
+
+async function requestSourceFolder(category) {
+  const label = category === "animations" ? "animações" : "props";
+  const status = $("folderSelectionStatus");
+  $("chooseAnimationFolder").disabled = true;
+  $("choosePropFolder").disabled = true;
+  status.textContent = `Aguardando o Unity abrir a pasta de ${label}…`;
+  try {
+    const created = await authoringFetch("/api/source-folders/select", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ category }),
+    });
+    const request = await created.json();
+    if (!created.ok) {
+      if (created.status === 401 || created.status === 403) $("connectAuthoring").hidden = false;
+      throw new Error(request.error || "Não foi possível solicitar a seleção da pasta.");
+    }
+    for (let attempt = 0; attempt < 240; attempt += 1) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      const response = await authoringFetch(`/api/source-folders/select/${encodeURIComponent(request.requestId)}`, { cache: "no-store" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Não foi possível consultar o seletor de pasta.");
+      if (result.status === "pending") {
+        status.textContent = "Selecione uma pasta dentro de Assets no Unity Editor…";
+        continue;
+      }
+      if (result.status === "selected") {
+        status.textContent = `Pasta de ${label} selecionada: ${result.folder.path}. Para usar novos recursos, abra Freyja Studio Proof no Unity e clique em “Preparar recursos selecionados”.`;
+        await refreshSourceCatalog();
+      } else if (result.status === "cancelled") {
+        status.textContent = "Seleção cancelada. A pasta atual foi mantida.";
+      } else {
+        throw new Error(result.diagnostic || result.error || "A solicitação do seletor expirou.");
+      }
+      return;
+    }
+    throw new Error("O Unity não respondeu em 2 minutos. Confirme que o Editor está aberto e tente novamente.");
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    $("chooseAnimationFolder").disabled = false;
+    $("choosePropFolder").disabled = false;
   }
 }
 function updateSourceChoice() {
@@ -259,6 +323,7 @@ $("useSourcePair").addEventListener("click", async () => {
       clip: { ...clip.sourceAsset, id: clip.id }, prop: { ...prop.sourceAsset, id: prop.id },
       bone: { semanticId: bone.semanticId, nodePath: bone.nodePath },
       baselineTransform: baseline, ...structuredClone(baseline),
+      localPivot: [0, 0, 0],
     };
     state.documentId = "";
     state.sourceNew = true;
@@ -279,7 +344,8 @@ $("useSourcePair").addEventListener("click", async () => {
   } catch (error) { showError(error.message); }
 });
 $("refreshSources").addEventListener("click", refreshSourceCatalog);
-$("sourceSearch").addEventListener("input", renderSourceCatalog);
+$("chooseAnimationFolder").addEventListener("click", () => requestSourceFolder("animations"));
+$("choosePropFolder").addEventListener("click", () => requestSourceFolder("props"));
 refreshSourceCatalog();
 
 function renderSampleSearch() {
@@ -396,6 +462,8 @@ function syncTransformFields(document) {
     $(fields.position[index]).value = String(document.localPosition[index]);
     $(fields.scale[index]).value = String(document.localScale[index]);
   }
+  const pivot = document.localPivot ?? [0, 0, 0];
+  $("pivotStatus").textContent = "Pivot local do prop · (" + pivot.map(value => Number(value).toFixed(4)).join(", ") + ")";
   const rotation = new THREE.Euler().setFromQuaternion(new THREE.Quaternion(...document.localRotation), "XYZ");
   [rotation.x, rotation.y, rotation.z].forEach((radians, index) => {
     $(fields.rotation[index]).value = THREE.MathUtils.radToDeg(radians).toFixed(3);
@@ -633,7 +701,7 @@ async function loadSampleDocument() {
   const prop = manifest.props[0];
   const bone = manifest.bones.find((item) => item.semanticId === "RightHand") ?? manifest.bones[0];
   const baselineTransform = structuredClone(prop.baselineTransform ?? {
-    localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: prop.localScale,
+    localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: prop.localScale, localPivot: [0, 0, 0],
   });
   showDocument({
     schemaVersion: 1,
@@ -648,6 +716,7 @@ async function loadSampleDocument() {
     localPosition: [...baselineTransform.localPosition],
     localRotation: [...baselineTransform.localRotation],
     localScale: [...baselineTransform.localScale],
+    localPivot: [...(baselineTransform.localPivot ?? [0, 0, 0])],
   }, state.etag);
 }
 

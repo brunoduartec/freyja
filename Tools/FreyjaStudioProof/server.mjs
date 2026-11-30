@@ -15,6 +15,9 @@ const documentsRoot = process.env.STUDIO_DOCUMENTS_ROOT
   ? resolve(dataRoot, "documents")
   : resolve(root, "../../Freyja/Assets/_Project/Studio/Attachments");
 const legacyDocumentsRoot = resolve(dataRoot, "documents");
+const sourceFolderBridgeRoot = resolve(process.env.STUDIO_BRIDGE_ROOT ?? resolve(root, "../../Freyja/Library/FreyjaStudioBridge"));
+const sourceFolderRequestPath = join(sourceFolderBridgeRoot, "folder-selection-request.json");
+const sourceFolderResponsePath = join(sourceFolderBridgeRoot, "folder-selection-response.json");
 const agentToken = process.env.STUDIO_AGENT_TOKEN;
 const documentPath = resolve(dataRoot, "attachment.json");
 const unityStatusPath = resolve(process.env.STUDIO_UNITY_STATUS_PATH ?? resolve(dataRoot, "unity-application-status.json"));
@@ -32,6 +35,7 @@ const MAX_CAPTURE_BYTES = 8 * 1024 * 1024;
 const MAX_CAPTURE_BODY_BYTES = Math.ceil(MAX_CAPTURE_BYTES * 4 / 3) + 64 * 1024;
 const MAX_CAPTURE_PIXELS = 2_000_000;
 const UNITY_STATUS_TTL_MS = 5_000;
+const SOURCE_FOLDER_REQUEST_TTL_MS = 120_000;
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const PNG_CRC_TABLE = Uint32Array.from({ length: 256 }, (_, value) => {
   let crc = value;
@@ -85,6 +89,18 @@ async function readBody(req, maximumBytes = 64_000) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
+async function writeAtomicJson(path, value) {
+  await mkdir(dirname(path), { recursive: true });
+  const temporary = path + "." + randomUUID() + ".tmp";
+  await writeFile(temporary, JSON.stringify(value, null, 2) + "\n", { flag: "wx" });
+  await rename(temporary, path);
+}
+
+async function readJsonFile(path) {
+  try { return JSON.parse(await readFile(path, "utf8")); }
+  catch (error) { if (error.code === "ENOENT") return null; throw error; }
+}
+
 
 function validateDocument(document) {
   if (document?.schemaVersion !== 1 || typeof document.id !== "string" || typeof document.generationId !== "string") {
@@ -121,6 +137,11 @@ function validateDocument(document) {
   const baselineQuaternionLength = Math.hypot(...baseline.localRotation);
   if (baselineQuaternionLength < 1e-8) throw new Error("Quaternion de referência nulo.");
   baseline.localRotation = baseline.localRotation.map((value) => value / baselineQuaternionLength);
+  const localPivot = document.localPivot ?? [0, 0, 0];
+  if (!Array.isArray(localPivot) || localPivot.length !== 3 || localPivot.some((value) => !Number.isFinite(value))) {
+    throw new Error("O pivot precisa conter três números finitos.");
+  }
+  document.localPivot = [...localPivot];
 }
 
 async function readSample(sampleId = "collect_water") {
@@ -781,6 +802,61 @@ async function handle(req, res) {
       (req.headers.origin && req.headers.origin !== "http://" + req.headers.host) ||
       (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"]))) {
     return response(res, 403, { error: "Origem local inválida." });
+  }
+  if (url.pathname === "/api/source-folders/select" && req.method === "POST") {
+    if (!authorized(req)) return response(res, 403, { error: "Seleção de pastas requer a credencial de autoria local." });
+    try {
+      const input = await readBody(req, 1_024);
+      if (!new Set(["animations", "props"]).has(input?.category)) {
+        throw httpError(400, "A categoria precisa ser animations ou props.");
+      }
+      const current = await readJsonFile(sourceFolderRequestPath);
+      const previous = await readJsonFile(sourceFolderResponsePath);
+      const isPending = current?.status === "pending" && previous?.requestId !== current.requestId;
+      if (isPending && Date.now() - Date.parse(current.createdAtUtc) < SOURCE_FOLDER_REQUEST_TTL_MS) {
+        throw httpError(409, "O Editor já está aguardando outra seleção de pasta.");
+      }
+      const request = {
+        requestId: randomUUID(),
+        category: input.category,
+        status: "pending",
+        createdAtUtc: new Date().toISOString(),
+      };
+      await writeAtomicJson(sourceFolderRequestPath, request);
+      await rm(sourceFolderResponsePath, { force: true });
+      response(res, 202, { requestId: request.requestId, status: request.status }, { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, error.status ?? 400, { error: error.message }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
+  if (url.pathname.startsWith("/api/source-folders/select/") && req.method === "GET") {
+    if (!authorized(req)) return response(res, 403, { error: "Seleção de pastas requer a credencial de autoria local." });
+    const requestId = url.pathname.slice("/api/source-folders/select/".length);
+    if (!uuid.test(requestId)) return response(res, 400, { error: "ID de solicitação inválido." }, { "Cache-Control": "no-store" });
+    try {
+      const result = await readJsonFile(sourceFolderResponsePath);
+      if (result?.requestId === requestId) {
+        response(res, 200, result, { "Cache-Control": "no-store" });
+        return;
+      }
+      const current = await readJsonFile(sourceFolderRequestPath);
+      if (current?.requestId !== requestId) {
+        response(res, 404, { error: "Solicitação não encontrada." }, { "Cache-Control": "no-store" });
+        return;
+      }
+      if (Date.now() - Date.parse(current.createdAtUtc) >= SOURCE_FOLDER_REQUEST_TTL_MS) {
+        const expired = { requestId, status: "expired", diagnostic: "O Unity Editor não concluiu a seleção a tempo." };
+        await writeAtomicJson(sourceFolderResponsePath, expired);
+        await rm(sourceFolderRequestPath, { force: true });
+        response(res, 200, expired, { "Cache-Control": "no-store" });
+        return;
+      }
+      response(res, 200, { requestId, status: "pending" }, { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, 500, { error: "Não foi possível consultar a seleção: " + error.message }, { "Cache-Control": "no-store" });
+    }
+    return;
   }
   if (agentToken && req.method !== "GET" &&
       ["/api/document", "/api/captures", "/api/browser-comparison"].includes(url.pathname) && !authorized(req)) {
