@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { previewTransformToUnity } from "./attachment-transform.js";
 import { PreviewScene } from "./preview-scene.js?v=4";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
+import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 
 const $ = (id) => document.getElementById(id);
 const locationParams = new URLSearchParams(window.location.search);
@@ -39,6 +40,9 @@ const state = {
   captureInFlight: false,
   transformMode: "translate",
   applicationSnapshot: null,
+  actionDraft: null,
+  actionEtag: null,
+  sequencePreviewActive: false,
 };
 const sampleQuery = () => "?sample=" + encodeURIComponent(state.sampleId);
 const documentUrl = () => state.documentId ? "/api/authoring/documents/" + encodeURIComponent(state.documentId)
@@ -66,11 +70,16 @@ function showError(message) {
 }
 
 const preview = new PreviewScene($("viewport"), {
-  onFrame(time, duration) {
+  onFrame(time, duration, sequencePosition = null) {
     if (!state.draggingTransform && duration > 0) {
       $("time").max = String(duration);
       $("time").value = String(time);
       $("timeLabel").textContent = time.toFixed(3) + " s";
+      if (sequencePosition && state.actionDraft?.segments?.[sequencePosition.index]) {
+        const segment = state.actionDraft.segments[sequencePosition.index];
+        const clip = sourceCatalog?.items.find((item) => item.id === `${segment.clip.guid}:${segment.clip.localFileId}`);
+        $("sequenceCurrent").textContent = `${sequencePosition.index + 1}/${state.actionDraft.segments.length} · ${clip?.name ?? "Clip"}`;
+      }
     }
   },
   onPlayingChange(playing) {
@@ -188,6 +197,206 @@ function fillSelect(select, values, label, selectedId) {
 
 let sourceCatalog = null;
 
+const lastActionKey = "freyja-studio-last-action";
+function setActionComposerStatus(message, stateName = "") {
+  const status = $("actionComposerStatus");
+  status.textContent = message;
+  status.dataset.state = stateName;
+}
+
+function actionCatalogClip(segment) {
+  if (!segment?.clip) return null;
+  return sourceCatalog?.items.find((item) => item.type === "animation" &&
+    item.id === `${segment.clip.guid}:${segment.clip.localFileId}`) ?? null;
+}
+
+function sequenceRigMatches(draft, clip) {
+  return draft.catalogGenerationId === sourceCatalog?.generationId &&
+    draft.rig.guid === clip.character?.guid && draft.rig.localFileId === clip.character?.localFileId &&
+    draft.rig.signature === clip.rigSignature;
+}
+
+function renderActionComposer() {
+  const segments = state.actionDraft?.segments ?? [];
+  const clipSelect = $("actionClip");
+  const selectedClip = clipSelect.value;
+  const allReady = (sourceCatalog?.items ?? []).filter((item) => item.type === "animation" && item.status === "ready");
+  const compatible = state.actionDraft ? allReady.filter((item) => sequenceRigMatches(state.actionDraft, item)) : allReady;
+  fillSelect(clipSelect, [{ id: "", name: compatible.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
+    ...compatible.map((item) => ({ ...item, name: `${item.name} · ${item.durationSeconds.toFixed(3)} s` }))], "name", selectedClip);
+  $("addActionClip").disabled = !clipSelect.value || segments.length >= 3;
+  $("previewSequence").disabled = !state.actionDraft || segments.length < 1;
+  $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
+  const list = $("sequenceSegments");
+  list.replaceChildren(...segments.map((segment, index) => {
+    const item = document.createElement("li");
+    item.className = "sequence-segment";
+    const label = document.createElement("div");
+    label.className = "sequence-segment-label";
+    const name = document.createElement("strong");
+    name.textContent = actionCatalogClip(segment)?.name ?? "Clip indisponível";
+    const detail = document.createElement("span");
+    detail.textContent = `${segment.durationSeconds.toFixed(3)} s · segmento ${index + 1}`;
+    label.append(name, detail);
+    const controls = document.createElement("div");
+    controls.className = "sequence-segment-controls";
+    const up = document.createElement("button");
+    up.type = "button";
+    up.textContent = "Subir";
+    up.setAttribute("aria-label", `Mover ${name.textContent} para cima`);
+    up.disabled = index === 0;
+    up.addEventListener("click", () => {
+      state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segment.id, -1);
+      renderActionComposer();
+    });
+    const down = document.createElement("button");
+    down.type = "button";
+    down.textContent = "Descer";
+    down.setAttribute("aria-label", `Mover ${name.textContent} para baixo`);
+    down.disabled = index === segments.length - 1;
+    down.addEventListener("click", () => {
+      state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segment.id, 1);
+      renderActionComposer();
+    });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remover";
+    remove.setAttribute("aria-label", `Remover ${name.textContent}`);
+    remove.addEventListener("click", () => {
+      state.actionDraft.segments = removeSequenceSegment(state.actionDraft.segments, segment.id);
+      renderActionComposer();
+    });
+    controls.append(up, down, remove);
+    item.append(label, controls);
+    return item;
+  }));
+  $("sequenceDuration").textContent = segments.length ? `${sequenceDuration(segments).toFixed(3)} s` : "0.000 s";
+  if (!state.sequencePreviewActive) $("sequenceCurrent").textContent = "Nenhum";
+}
+
+async function openActionDefinition(id = $("actionIdInput").value.trim()) {
+  if (!id) {
+    setActionComposerStatus("Informe o ID da ação para abri-la.", "warning");
+    return;
+  }
+  setActionComposerStatus("Abrindo ação…");
+  try {
+    const response = await authoringFetch("/api/actions/" + encodeURIComponent(id), { cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok) {
+      if ([401, 403].includes(response.status)) $("connectAuthoring").hidden = false;
+      throw new Error(result.error || "Não foi possível abrir a ação.");
+    }
+    if (![1, 2].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
+    const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
+    state.actionDraft = draft;
+    state.actionEtag = response.headers.get("ETag");
+    $("actionName").value = draft.name;
+    $("actionIdInput").value = draft.id;
+    sessionStorage.setItem(lastActionKey, draft.id);
+    renderActionComposer();
+    setActionComposerStatus(result.schemaVersion === 1
+      ? "Ação v1 aberta. Ao salvá-la no Composer, ela será gravada como v2 com o mesmo segmento."
+      : "Ação aberta. Edite a ordem ou a lista e salve para criar uma nova revisão.", "success");
+  } catch (error) {
+    setActionComposerStatus(error.message, "error");
+  }
+}
+
+async function persistActionDefinition() {
+  const draft = state.actionDraft;
+  if (!draft) return;
+  const document = {
+    schemaVersion: 2,
+    id: draft.id,
+    name: $("actionName").value.trim(),
+    catalogGenerationId: draft.catalogGenerationId,
+    rig: draft.rig,
+    segments: draft.segments,
+  };
+  if (!document.name) {
+    setActionComposerStatus("Informe o nome da ação.", "warning");
+    return;
+  }
+  setActionComposerStatus("Validando e salvando a ação…");
+  try {
+    const updating = Boolean(state.actionEtag);
+    const response = await authoringFetch(updating ? "/api/actions/" + encodeURIComponent(document.id) : "/api/actions", {
+      method: updating ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json", ...(updating ? { "If-Match": state.actionEtag } : {}) },
+      body: JSON.stringify(document),
+    });
+    const result = await response.json();
+    if (response.status === 412) {
+      setActionComposerStatus("A ação mudou em outra sessão. Seu rascunho foi mantido; abra a revisão atual em outro momento.", "warning");
+      return;
+    }
+    if (!response.ok) {
+      if ([401, 403].includes(response.status)) $("connectAuthoring").hidden = false;
+      throw new Error(result.error || "Não foi possível salvar a ação.");
+    }
+    state.actionDraft = result;
+    state.actionEtag = response.headers.get("ETag");
+    $("actionIdInput").value = result.id;
+    sessionStorage.setItem(lastActionKey, result.id);
+    renderActionComposer();
+    setActionComposerStatus(`Salvo · revisão ${result.revision.slice(0, 12)}.`, "success");
+  } catch (error) {
+    setActionComposerStatus(error.message, "error");
+  }
+}
+
+async function previewActionSequence() {
+  const draft = state.actionDraft;
+  if (!draft?.segments?.length) return;
+  const items = draft.segments.map(actionCatalogClip);
+  if (items.some((item) => !item || item.status !== "ready") || draft.catalogGenerationId !== sourceCatalog?.generationId) {
+    setActionComposerStatus("Um clip não está pronto na geração atual. O rascunho foi mantido.", "error");
+    return;
+  }
+  if (items.some((item) => !sequenceRigMatches(draft, item))) {
+    setActionComposerStatus("Os clips não pertencem ao mesmo rig e à mesma geração.", "error");
+    return;
+  }
+  try {
+    setActionComposerStatus("Carregando a prévia da sequência…");
+    const loaded = await preview.loadSequence(items);
+    if (loaded === false && !preview.sequenceMode) return;
+    state.sequencePreviewActive = true;
+    $("restoreActionPreview").hidden = false;
+    $("time").disabled = false;
+    $("playbackToggle").disabled = false;
+    $("time").max = String(preview.duration);
+    $("loop").checked = false;
+    $("loop").disabled = true;
+    $("viewDetail").disabled = true;
+    $("viewContext").disabled = true;
+    setTransformControlsEnabled(false);
+    renderActionComposer();
+    setActionComposerStatus("Prévia pronta. O indicador usa tempo absoluto e identifica o segmento ativo.", "success");
+  } catch (error) {
+    setActionComposerStatus(error.message, "error");
+  }
+}
+
+async function restoreAttachmentPreview() {
+  state.sequencePreviewActive = false;
+  $("restoreActionPreview").hidden = true;
+  $("loop").disabled = false;
+  $("viewDetail").disabled = false;
+  $("viewContext").disabled = false;
+  $("time").disabled = true;
+  $("playbackToggle").disabled = true;
+  try {
+    await loadManifest();
+    syncDocumentSelections(currentDocument());
+    await loadScene();
+    renderActionComposer();
+  } catch (error) {
+    setActionComposerStatus("Não foi possível restaurar o preview atual: " + error.message, "error");
+  }
+}
+
 function renderSourceCatalog() {
   const container = $("sourceResults");
   const items = sourceCatalog?.items ?? [];
@@ -230,10 +439,61 @@ async function refreshSourceCatalog() {
     if (!response.ok) throw new Error(result.error);
     sourceCatalog = result;
     renderSourceCatalog();
+    renderActionComposer();
   } catch (error) {
     $("sourceStatus").textContent = error.message;
   }
 }
+
+$("actionName").addEventListener("input", () => {
+  if (state.actionDraft) state.actionDraft.name = $("actionName").value;
+  renderActionComposer();
+});
+$("actionClip").addEventListener("change", () => {
+  $("addActionClip").disabled = !$("actionClip").value || (state.actionDraft?.segments.length ?? 0) >= 3;
+});
+$("addActionClip").addEventListener("click", () => {
+  const item = sourceCatalog?.items.find((candidate) => candidate.id === $("actionClip").value && candidate.type === "animation");
+  if (!item) return;
+  if (!state.actionDraft) {
+    if (!item.character?.guid || !item.character?.localFileId || !item.rigSignature) {
+      setActionComposerStatus("O clip preparado não tem uma identidade de rig completa.", "error");
+      return;
+    }
+    state.actionDraft = {
+      schemaVersion: 2,
+      id: crypto.randomUUID(),
+      name: $("actionName").value.trim() || "Nova ação",
+      catalogGenerationId: sourceCatalog.generationId,
+      rig: { ...item.character, signature: item.rigSignature },
+      segments: [],
+    };
+    state.actionEtag = null;
+    $("actionName").value = state.actionDraft.name;
+    $("actionIdInput").value = state.actionDraft.id;
+  }
+  if (!sequenceRigMatches(state.actionDraft, item)) {
+    setActionComposerStatus("Selecione um clip do mesmo rig e geração publicados para esta ação.", "warning");
+    return;
+  }
+  try {
+    state.actionDraft.segments = addSequenceSegment(state.actionDraft.segments, item);
+    renderActionComposer();
+    setActionComposerStatus("Segmento adicionado. A ordem da lista será a ordem de reprodução.", "success");
+  } catch (error) {
+    setActionComposerStatus(error.message, "warning");
+  }
+});
+$("loadAction").addEventListener("click", () => openActionDefinition());
+$("actionIdInput").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") openActionDefinition();
+});
+$("saveAction").addEventListener("click", persistActionDefinition);
+$("previewSequence").addEventListener("click", previewActionSequence);
+$("restoreActionPreview").addEventListener("click", restoreAttachmentPreview);
+const rememberedActionId = sessionStorage.getItem(lastActionKey);
+if (rememberedActionId) $("actionIdInput").value = rememberedActionId;
+renderActionComposer();
 
 async function requestSourceFolder(category) {
   const label = category === "animations" ? "animações" : "props";
@@ -1109,6 +1369,14 @@ function selectPreviewHand() {
 }
 
 async function loadScene() {
+  if (state.sequencePreviewActive) {
+    state.sequencePreviewActive = false;
+    $("restoreActionPreview").hidden = true;
+    $("loop").disabled = false;
+    $("viewDetail").disabled = false;
+    $("viewContext").disabled = false;
+    $("sequenceCurrent").textContent = "Nenhum";
+  }
   const manifest = state.manifest;
   if (!manifest) return;
   const character = manifest.character;
@@ -1539,7 +1807,8 @@ $("undo").addEventListener("click", () => applyHistory("undo"));
 $("redo").addEventListener("click", () => applyHistory("redo"));
 $("playbackToggle").addEventListener("click", () => preview.togglePlaying());
 $("time").addEventListener("input", () => {
-  preview.seek(Number($("time").value));
+  if (preview.sequenceMode) preview.seekSequence(Number($("time").value));
+  else preview.seek(Number($("time").value));
 });
 $("loop").addEventListener("change", () => {
   preview.setLoop($("loop").checked);
@@ -1555,7 +1824,11 @@ $("save").addEventListener("click", async () => {
 });
 $("compare").addEventListener("click", compareSamples);
 $("sampleSearch").addEventListener("input", renderSampleSearch);
-$("clip").addEventListener("change", () => {
+$("clip").addEventListener("change", async () => {
+  if (state.sequencePreviewActive) {
+    await restoreAttachmentPreview();
+    return;
+  }
   const clip = state.manifest?.clips.find((item) => item.id === $("clip").value);
   if (!clip || !preview.character) return;
   $("loop").checked = clip.loop;

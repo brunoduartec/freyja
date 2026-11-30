@@ -18,7 +18,8 @@ namespace Freyja.StudioProof.Editor
         internal sealed class Prepared
         {
             internal JObject document;
-            internal AnimationClip clip;
+            internal AnimationClip[] clips;
+            internal AnimationClip clip => clips != null && clips.Length > 0 ? clips[0] : null;
             internal StudioAction destination;
             internal string path, before, destinationGuid, catalogPath, catalogHash, json;
             internal bool divergent, alreadyApplied;
@@ -41,7 +42,7 @@ namespace Freyja.StudioProof.Editor
                 if (prepared.alreadyApplied) { EditorUtility.DisplayDialog("Ação", "Revisão já aplicada sem alterações locais.", "OK"); return; }
                 var summary = "Destino: " + destination + "\nAção: " + (string)prepared.document["id"] +
                     "\nRevisão: " + old + " → " + (string)prepared.document["revision"] +
-                    "\nClip: " + prepared.clip.name + "\nRig: " + (string)prepared.document["rig"]["signature"] +
+                    "\nClip(s): " + string.Join(" → ", prepared.clips.Select(clip => clip.name)) + "\nRig: " + (string)prepared.document["rig"]["signature"] +
                     (prepared.divergent ? "\n\nO destino contém alterações locais; confirmar substituição." : "");
                 if (!EditorUtility.DisplayDialog("Prévia da ação", summary, "Aplicar", "Cancelar")) return;
                 if (File.ReadAllText(source) != prepared.json) throw new InvalidOperationException("O documento mudou após a prévia.");
@@ -59,43 +60,56 @@ namespace Freyja.StudioProof.Editor
             if (existing && !(existing is StudioAction)) throw new InvalidOperationException("Destino ocupado por outro tipo de asset.");
             var doc = ParseObject(json);
             Fields(doc, "schemaVersion,id,name,catalogGenerationId,rig,segments,revision");
-            if (doc["schemaVersion"]?.Type != JTokenType.Integer || (int)doc["schemaVersion"] != 1) throw new InvalidOperationException("Schema inválido.");
+            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] != 1 && (int)doc["schemaVersion"] != 2)) throw new InvalidOperationException("Schema inválido.");
+            var schemaVersion = (int)doc["schemaVersion"];
             Uuid(doc["id"]); Str(doc["name"]); Hex(doc["revision"], 64); Hex(doc["catalogGenerationId"], 32);
             var rig = doc["rig"] as JObject; Fields(rig, "guid,localFileId,signature"); Identity(rig); Hex(rig["signature"],64);
             var segments = doc["segments"] as JArray;
-            if (segments == null || segments.Count != 1 || !(segments[0] is JObject segment)) throw new InvalidOperationException("Exatamente um segmento é obrigatório.");
-            Fields(segment, "id,clip,durationSeconds,playback,speed"); Uuid(segment["id"]);
-            var clipId = segment["clip"] as JObject; Fields(clipId,"guid,localFileId"); Identity(clipId);
-            if ((string)segment["playback"] != "once" || !Number(segment["speed"], out var speed) || speed != 1 ||
-                !Number(segment["durationSeconds"], out var duration) || duration <= 0) throw new InvalidOperationException("Playback ou duração inválidos.");
+            if (segments == null || segments.Count < 1 || segments.Count > (schemaVersion == 1 ? 1 : 3))
+                throw new InvalidOperationException(schemaVersion == 1 ? "A v1 exige exatamente um segmento." : "A v2 exige de um a três segmentos.");
+            var segmentIds = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             var copy = (JObject)doc.DeepClone(); copy.Remove("revision");
             if (Hash(Canonical(copy)) != (string)doc["revision"]) throw new InvalidOperationException("Revisão não corresponde ao conteúdo.");
             var catalogJson = File.ReadAllText(catalogPath);
             var catalog = ParseObject(catalogJson);
             if ((int?)catalog["schemaVersion"] != 1 || (string)catalog["generationId"] != (string)doc["catalogGenerationId"] || !(catalog["items"] is JArray items))
                 throw new InvalidOperationException("Catálogo ausente ou geração obsoleta.");
-            var matches = items.OfType<JObject>().Where(i => (string)i["type"] == "animation" && (string)i["guid"] == (string)clipId["guid"] && (string)i["localFileId"] == (string)clipId["localFileId"]).ToArray();
-            if (matches.Length != 1) throw new InvalidOperationException("Clip ausente ou duplicado no catálogo.");
-            var item = matches[0];
-            if ((string)item["status"] != "ready" || (bool?)item["loop"] != false ||
-                (string)item["sourceAsset"]?["guid"] != (string)clipId["guid"] || (string)item["sourceAsset"]?["localFileId"] != (string)clipId["localFileId"] ||
-                (string)item["character"]?["guid"] != (string)rig["guid"] || (string)item["character"]?["localFileId"] != (string)rig["localFileId"] ||
-                (string)item["rigSignature"] != (string)rig["signature"] || !Number(item["durationSeconds"], out var catalogDuration) || catalogDuration != duration)
-                throw new InvalidOperationException("Catálogo, rig ou duração incompatíveis.");
-            var clip = Resolve(clipId) as AnimationClip;
             var character = Resolve(rig) as GameObject;
-            if (!clip || !character || !clip.isHumanMotion || AnimationUtility.GetAnimationClipSettings(clip).loopTime || Math.Abs(clip.length - duration) > 0.00001)
-                throw new InvalidOperationException("Clip ou rig original indisponível ou incompatível.");
+            if (!character) throw new InvalidOperationException("Rig original indisponível.");
             var animator = character.GetComponentInChildren<Animator>(true);
             if (!animator || !animator.isHuman || RigSignature(animator.transform) != (string)rig["signature"])
                 throw new InvalidOperationException("A hierarquia do rig original mudou.");
+            var clips = new AnimationClip[segments.Count];
+            for (var i = 0; i < segments.Count; i++)
+            {
+                if (!(segments[i] is JObject segment)) throw new InvalidOperationException($"Segmento {i + 1} inválido.");
+                Fields(segment, "id,clip,durationSeconds,playback,speed"); Uuid(segment["id"]);
+                if (!segmentIds.Add((string)segment["id"])) throw new InvalidOperationException("IDs de segmento devem ser únicos.");
+                var clipId = segment["clip"] as JObject; Fields(clipId,"guid,localFileId"); Identity(clipId);
+                if ((string)segment["playback"] != "once" || !Number(segment["speed"], out var speed) || speed != 1 ||
+                    !Number(segment["durationSeconds"], out var duration) || duration <= 0)
+                    throw new InvalidOperationException($"Playback ou duração inválidos no segmento {i + 1}.");
+                var matches = items.OfType<JObject>().Where(item => (string)item["type"] == "animation" &&
+                    (string)item["guid"] == (string)clipId["guid"] && (string)item["localFileId"] == (string)clipId["localFileId"]).ToArray();
+                if (matches.Length != 1) throw new InvalidOperationException($"Clip ausente ou duplicado no catálogo no segmento {i + 1}.");
+                var item = matches[0];
+                if ((string)item["status"] != "ready" || (bool?)item["loop"] != false ||
+                    (string)item["sourceAsset"]?["guid"] != (string)clipId["guid"] || (string)item["sourceAsset"]?["localFileId"] != (string)clipId["localFileId"] ||
+                    (string)item["character"]?["guid"] != (string)rig["guid"] || (string)item["character"]?["localFileId"] != (string)rig["localFileId"] ||
+                    (string)item["rigSignature"] != (string)rig["signature"] || !Number(item["durationSeconds"], out var catalogDuration) || catalogDuration != duration)
+                    throw new InvalidOperationException($"Catálogo, rig ou duração incompatíveis no segmento {i + 1}.");
+                var clip = Resolve(clipId) as AnimationClip;
+                if (!clip || !clip.isHumanMotion || AnimationUtility.GetAnimationClipSettings(clip).loopTime || Math.Abs(clip.length - duration) > 0.00001)
+                    throw new InvalidOperationException($"Clip original indisponível ou incompatível no segmento {i + 1}.");
+                clips[i] = clip;
+            }
             var asset = existing as StudioAction;
             if (asset && !string.IsNullOrEmpty(asset.ActionId) && asset.ActionId != (string)doc["id"]) throw new InvalidOperationException("O destino pertence a outra ação.");
             var before = asset ? EditorJsonUtility.ToJson(asset) : null;
             var so = asset ? new SerializedObject(asset) : null;
             var stored = so?.FindProperty("appliedStateHash").stringValue;
             var actual = asset ? StateHash(asset) : null;
-            return new Prepared { document=doc, clip=clip, destination=asset, path=path, before=before, json=json,
+            return new Prepared { document=doc, clips=clips, destination=asset, path=path, before=before, json=json,
                 destinationGuid=asset ? AssetDatabase.AssetPathToGUID(path) : null, catalogPath=catalogPath, catalogHash=Hash(catalogJson), divergent=asset && stored != actual,
                 alreadyApplied=asset && stored == actual && asset.Revision == (string)doc["revision"] };
         }
@@ -104,7 +118,7 @@ namespace Freyja.StudioProof.Editor
         {
             if (p == null) throw new ArgumentNullException(nameof(p));
             var fresh = Prepare(p.json, p.catalogPath, p.path);
-            if (fresh.destination != p.destination || fresh.destinationGuid != p.destinationGuid || fresh.before != p.before || fresh.catalogHash != p.catalogHash || fresh.clip != p.clip) throw new InvalidOperationException("O destino ou catálogo mudou após a prévia.");
+            if (fresh.destination != p.destination || fresh.destinationGuid != p.destinationGuid || fresh.before != p.before || fresh.catalogHash != p.catalogHash || !fresh.clips.SequenceEqual(p.clips)) throw new InvalidOperationException("O destino ou catálogo mudou após a prévia.");
             if (fresh.alreadyApplied) return;
             Undo.IncrementCurrentGroup(); var group = Undo.GetCurrentGroup();
             StudioAction asset = fresh.destination; bool created = false;
@@ -112,11 +126,21 @@ namespace Freyja.StudioProof.Editor
             {
                 if (!asset) { asset = ScriptableObject.CreateInstance<StudioAction>(); AssetDatabase.CreateAsset(asset,p.path); created=true; Undo.RegisterCreatedObjectUndo(asset,"Import action"); }
                 else Undo.RecordObject(asset,"Import action");
-                var s = new SerializedObject(asset); var d=p.document; var rig=d["rig"]; var seg=d["segments"][0];
+                var s = new SerializedObject(asset); var d=p.document; var rig=d["rig"]; var seg=(JObject)d["segments"][0];
                 Set(s,"actionId",d["id"]); Set(s,"actionName",d["name"]); Set(s,"revision",d["revision"]); Set(s,"catalogGenerationId",d["catalogGenerationId"]);
                 Set(s,"rigGuid",rig["guid"]); Set(s,"rigLocalFileId",rig["localFileId"]); Set(s,"rigSignature",rig["signature"]);
                 Set(s,"segmentId",seg["id"]); Set(s,"clipGuid",seg["clip"]["guid"]); Set(s,"clipLocalFileId",seg["clip"]["localFileId"]);
                 s.FindProperty("durationSeconds").floatValue=(float)(double)seg["durationSeconds"]; s.FindProperty("clip").objectReferenceValue=p.clip;
+                var serializedSegments=s.FindProperty("segments"); serializedSegments.arraySize=((JArray)d["segments"]).Count;
+                for(var i=0;i<serializedSegments.arraySize;i++)
+                {
+                    var source=(JObject)d["segments"][i]; var target=serializedSegments.GetArrayElementAtIndex(i);
+                    target.FindPropertyRelative("segmentId").stringValue=(string)source["id"];
+                    target.FindPropertyRelative("clipGuid").stringValue=(string)source["clip"]["guid"];
+                    target.FindPropertyRelative("clipLocalFileId").stringValue=(string)source["clip"]["localFileId"];
+                    target.FindPropertyRelative("durationSeconds").floatValue=(float)(double)source["durationSeconds"];
+                    target.FindPropertyRelative("clip").objectReferenceValue=p.clips[i];
+                }
                 s.ApplyModifiedProperties();
                 s.Update(); s.FindProperty("appliedStateHash").stringValue=StateHash(asset); s.ApplyModifiedProperties();
                 EditorUtility.SetDirty(asset); BeforeSaveForTests?.Invoke(); AssetDatabase.SaveAssetIfDirty(asset); Undo.CollapseUndoOperations(group);
@@ -130,9 +154,24 @@ namespace Freyja.StudioProof.Editor
             var fields = new[] { "actionId", "actionName", "revision", "catalogGenerationId", "rigGuid", "rigLocalFileId", "rigSignature", "segmentId", "clipGuid", "clipLocalFileId" };
             var values = fields.Select(key => s.FindProperty(key).stringValue ?? "").ToList();
             values.Add(s.FindProperty("durationSeconds").floatValue.ToString("R", CultureInfo.InvariantCulture));
-            var clip = s.FindProperty("clip").objectReferenceValue;
-            if (clip && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clip, out string guid, out long id)) values.Add(guid + ":" + id.ToString(CultureInfo.InvariantCulture));
-            else values.Add(clip ? "unstable-reference" : "missing-reference");
+            var clips=s.FindProperty("segments");
+            if(clips.arraySize>0) values.Add("segments="+clips.arraySize.ToString(CultureInfo.InvariantCulture));
+            for(var i=0;i<clips.arraySize;i++)
+            {
+                var segment=clips.GetArrayElementAtIndex(i); var clip=segment.FindPropertyRelative("clip").objectReferenceValue;
+                values.Add(segment.FindPropertyRelative("segmentId").stringValue ?? "");
+                values.Add(segment.FindPropertyRelative("clipGuid").stringValue ?? "");
+                values.Add(segment.FindPropertyRelative("clipLocalFileId").stringValue ?? "");
+                values.Add(segment.FindPropertyRelative("durationSeconds").floatValue.ToString("R",CultureInfo.InvariantCulture));
+                if (clip && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clip,out string guid,out long id)) values.Add(guid+":"+id.ToString(CultureInfo.InvariantCulture));
+                else values.Add(clip ? "unstable-reference" : "missing-reference");
+            }
+            if(clips.arraySize==0)
+            {
+                var legacy=s.FindProperty("clip").objectReferenceValue;
+                if (legacy && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(legacy,out string guid,out long id)) values.Add(guid+":"+id.ToString(CultureInfo.InvariantCulture));
+                else values.Add(legacy ? "unstable-reference" : "missing-reference");
+            }
             return Hash(JsonConvert.SerializeObject(values));
         }
         private static UnityEngine.Object Resolve(JObject id) => StudioProofSourceCatalog.Resolve(new StudioProofSourceCatalog.Item { guid=(string)id["guid"], localFileId=(string)id["localFileId"] });

@@ -5,7 +5,8 @@
   "fontes": [
     "GDD.md#Abertura e segredo",
     "GDD.md#Personalidade dos 30 moradores",
-    "Lore/snowflake/00_brainstorms.json"
+    "Lore/snowflake/00_brainstorms.json",
+    "Lore/snowflake/10_conto.json"
   ],
   "derivado_de": [
     "S1-PREMISE",
@@ -13,15 +14,15 @@
     "D-013-I3",
     "D-014-I3"
   ],
-  "expansao": "Desdobra o elenco com resumo e arco; os 30 moradores vêm do GDD, os três amigos e a caracterização nominal de Maura são propostas.",
+  "expansao": "Apresenta os 30 moradores, os três visitantes, Maura e Celina. Os perfis combinam os vínculos do GDD com a participação de cada personagem na edição de vinte capítulos.",
   "estado_revisao": "atual",
   "conteudo": {
     "personagens": [
       {
         "id": "nilo",
         "nome": "Nilo",
-        "papel": "Visitante · protagonista",
-        "resumo": "Cartógrafo amador; anota o que vê e precisa aprender que registro sem escuta não cria confiança.",
+        "papel": "Visitante · cartógrafo amador",
+        "resumo": "Desenha mapas e compara registros. Alugou um quarto em outra cidade antes de contar aos amigos. Na ilha, a pressa de encontrar uma explicação põe à prova a confiança de Lara, Breno e dos moradores.",
         "portrait": {
           "asset": "./assets/retratos-personagens.png",
           "estado": "proposta_visual",
@@ -37,14 +38,15 @@
         ],
         "fontes": [
           "Lore/snowflake/00_brainstorms.json#D-003",
-          "Lore/snowflake/00_brainstorms.json#D-004"
+          "Lore/snowflake/00_brainstorms.json#D-004",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "lara",
         "nome": "Lara",
-        "papel": "Visitante · amiga",
-        "resumo": "Registra sons e percebe pausas nas conversas que os outros tentam esconder.",
+        "papel": "Visitante · observadora",
+        "resumo": "Viaja com um gravador e ouve com atenção o que as pessoas hesitam em contar. Quer entender por que as versões da vila divergem e precisa decidir quando uma gravação pode ajudar e quando pertence a quem falou.",
         "portrait": {
           "asset": "./assets/retratos-personagens.png",
           "estado": "proposta_visual",
@@ -60,14 +62,15 @@
         ],
         "fontes": [
           "Lore/snowflake/00_brainstorms.json#D-003",
-          "Lore/snowflake/00_brainstorms.json#D-004"
+          "Lore/snowflake/00_brainstorms.json#D-004",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "breno",
         "nome": "Breno",
-        "papel": "Visitante · amigo",
-        "resumo": "Desenha percursos e percebe as ligações entre casas, cisterna e cais.",
+        "papel": "Visitante · responsável pelo barco",
+        "resumo": "Conhece marés e amarras, percebe o que muda nos caminhos e costuma intermediar as brigas dos amigos. Viaja no barco emprestado pelo tio e pretende pilotá-lo em outras travessias depois das férias.",
         "portrait": {
           "asset": "./assets/retratos-personagens.png",
           "estado": "proposta_visual",
@@ -83,14 +86,15 @@
         ],
         "fontes": [
           "Lore/snowflake/00_brainstorms.json#D-003",
-          "Lore/snowflake/00_brainstorms.json#D-004"
+          "Lore/snowflake/00_brainstorms.json#D-004",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "artur_marcal",
         "nome": "Artur Marçal",
         "papel": "Morador · responsável pelo cais",
-        "resumo": "Registra chegadas e partidas; é o primeiro possuído.",
+        "resumo": "Marido de Rosa e pai de Caio. Registra chegadas e partidas e confere quem pisa no cais antes do amanhecer. Depois do que aconteceu com Celina, o caderno virou sua forma de tentar proteger quem ficou.",
         "portrait": {
           "asset": "./assets/retratos-personagens.png",
           "estado": "proposta_visual",
@@ -105,14 +109,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "rosa_marcal",
         "nome": "Rosa Marçal",
-        "papel": "Moradora · pescadora",
-        "resumo": "Remenda redes, separa o pescado e demonstra afeto dividindo trabalho e comida.",
+        "papel": "Moradora · remenda redes",
+        "resumo": "Casada com Artur e mãe de Caio, conserva uma rede que a irmã Celina deixou por terminar. A perda ainda pesa nas decisões que toma no largo e no cuidado com o filho.",
         "portrait": {
           "asset": "./assets/retratos-casas-baixas-a.png",
           "estado": "proposta_visual",
@@ -127,14 +132,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "caio_marcal",
         "nome": "Caio Marçal",
         "papel": "Morador · ajudante do cais",
-        "resumo": "Ajuda nas amarrações e leva pedidos do cais ao largo.",
+        "resumo": "Filho de Rosa e Artur, aprendeu a fazer nós observando as mãos do pai. Ajuda nas amarrações e leva recados ao largo. Quando o cais deixa de parecer seguro, precisa dizer ao pai do que precisa.",
         "portrait": {
           "asset": "./assets/retratos-casas-baixas-a.png",
           "estado": "proposta_visual",
@@ -149,14 +155,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "nuno_pires",
         "nome": "Nuno Pires",
         "papel": "Morador · abastecimento",
-        "resumo": "Coordena o abastecimento e combina embarques com Artur.",
+        "resumo": "Marido de Lídia e pai de Bia. Recebe a carga com a tripulação ainda a bordo e combina os embarques com Artur. Seu visto confirma a entrega de um aviso. Essa pequena distinção ajuda a ler papéis muito mais antigos.",
         "portrait": {
           "asset": "./assets/referencias-familias/nuno-pires.png",
           "estado": "referencia_visual_aprovada"
@@ -168,14 +175,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "lidia_pires",
         "nome": "Lídia Pires",
         "papel": "Moradora · abastecimento",
-        "resumo": "Reúne pedidos das famílias e confere as cargas.",
+        "resumo": "Reúne os pedidos das famílias e confere as cargas com Nuno. Quer saber o que esperam dela antes de aceitar um convite e encoraja Bia a desenhar a mesa do jeito que a menina imagina.",
         "portrait": {
           "asset": "./assets/referencias-familias/lidia-pires.png",
           "estado": "referencia_visual_aprovada"
@@ -187,14 +195,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "bia_pires",
         "nome": "Bia Pires",
         "papel": "Moradora · estudante",
-        "resumo": "Desenha os barcos da enseada.",
+        "resumo": "Filha de Nuno e Lídia, desenha barcos na sala comunitária. Quando começa a desenhar uma mesa, acrescenta cadeiras até precisar emendar outra folha.",
         "portrait": {
           "asset": "./assets/referencias-familias/bia-pires.png",
           "estado": "referencia_visual_aprovada"
@@ -206,14 +215,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "teresa_faria",
         "nome": "Teresa Faria",
-        "papel": "Moradora · sala comunitária",
-        "resumo": "Organiza a troca de livros entre as famílias.",
+        "papel": "Moradora · troca de livros",
+        "resumo": "Irmã de Amélia e mãe de Clara. Faz os livros circularem pela sala comunitária. Quando os visitantes pedem acesso às fotografias antigas, lembra que reconhecer um nome é só o começo da investigação.",
         "portrait": {
           "asset": "./assets/retratos-personagens.png",
           "estado": "proposta_visual",
@@ -228,14 +238,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "clara_faria",
         "nome": "Clara Faria",
         "papel": "Moradora · cozinheira",
-        "resumo": "Prepara refeições por encomenda.",
+        "resumo": "Filha de Teresa, cozinha por encomenda. Mede convites pelo que conseguem sustentar na prática: quem limpa o peixe, onde cabe a panela e quanto tempo a comida aguenta fora do fogo.",
         "portrait": {
           "asset": "./assets/retratos-casas-baixas-a.png",
           "estado": "proposta_visual",
@@ -250,14 +261,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "raul_marcal",
         "nome": "Raul Marçal",
-        "papel": "Morador · reparador",
-        "resumo": "Repara cascos e motores no galpão do cais.",
+        "papel": "Morador · reparador de barcos",
+        "resumo": "Irmão de Artur e pai de Nina. Conserta motores e cascos no galpão e conhece trechos antigos da calha. Quando as conversas ficam difíceis, é mais fácil encontrá-lo trabalhando na oficina.",
         "portrait": {
           "asset": "./assets/retratos-casas-baixas-a.png",
           "estado": "proposta_visual",
@@ -272,14 +284,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "nina_marcal",
         "nome": "Nina Marçal",
         "papel": "Moradora · oficina",
-        "resumo": "Cuida das ferramentas e faz pequenos reparos de madeira.",
+        "resumo": "Filha de Raul, ajuda na oficina e conserta o que os outros já deram por perdido. Repara na qualidade dos nós de Breno e conhece atalhos que se tornam valiosos quando a busca precisa mudar de direção.",
         "portrait": {
           "asset": "./assets/retratos-casas-baixas-a.png",
           "estado": "proposta_visual",
@@ -294,14 +307,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "joaquim_neves",
         "nome": "Joaquim Neves",
-        "papel": "Morador · idoso confidente",
-        "resumo": "Cuida de mudas, troca sementes e é a testemunha viva de Maura.",
+        "papel": "Morador · cuidador de mudas",
+        "resumo": "Marido de Elisa e avô de Duda. Conheceu Maura quando menino e recorda o passado pelas estações. Parte do que sabe ficou guardada por décadas, inclusive nas conversas com a própria família.",
         "portrait": {
           "asset": "./assets/referencias-familias/joaquim-neves.png",
           "estado": "referencia_visual_aprovada"
@@ -313,14 +327,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "elisa_neves",
         "nome": "Elisa Neves",
-        "papel": "Moradora · conservas",
-        "resumo": "Faz conservas e abastece a venda.",
+        "papel": "Moradora · faz conservas",
+        "resumo": "Esposa de Joaquim, mãe de Mauro e avó de Duda. Faz conservas para a venda. Conhece de perto as histórias que o marido conta e percebe as partes que ele evita, mesmo quando fala com quem mais confia nele.",
         "portrait": {
           "asset": "./assets/referencias-familias/elisa-neves.png",
           "estado": "referencia_visual_aprovada"
@@ -332,14 +347,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "mauro_neves",
         "nome": "Mauro Neves",
-        "papel": "Morador · hortas",
-        "resumo": "Mantém as hortas da encosta e distribui legumes.",
+        "papel": "Morador · cuida das hortas",
+        "resumo": "Filho de Joaquim e Elisa, cultiva as hortas da encosta com a ajuda de Duda. Quando a investigação chega aos canteiros, inclui a filha na busca e se responsabiliza pelo trecho mais difícil do caminho.",
         "portrait": {
           "asset": "./assets/referencias-familias/mauro-neves.png",
           "estado": "referencia_visual_aprovada"
@@ -351,14 +367,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "duda_neves",
         "nome": "Duda Neves",
         "papel": "Moradora · estudante",
-        "resumo": "Estuda e ajuda a colher e separar verduras.",
+        "resumo": "Filha de Mauro e neta de Elisa e Joaquim. Ajuda a colher verduras e conhece os cantos da horta onde a água ainda chega. Gosta das sementes que recebe do avô, mas também quer que ele encontre tempo para ficar com ela.",
         "portrait": {
           "asset": "./assets/referencias-familias/duda-neves.png",
           "estado": "referencia_visual_aprovada"
@@ -370,14 +387,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "amelia_faria",
         "nome": "Amélia Faria",
-        "papel": "Moradora · arquivos",
-        "resumo": "Cuida das chaves, fotografias e arquivos da sala comunitária.",
+        "papel": "Moradora · responsável pelo arquivo",
+        "resumo": "Irmã de Teresa, mãe de Sara e avó de Tomás. Guarda chaves, fotografias e papéis da sala comunitária. Quando a investigação transforma um fragmento em acusação, decide quem pode consultar o restante do acervo.",
         "portrait": {
           "asset": "./assets/retratos-casas-altas.png",
           "estado": "proposta_visual",
@@ -392,14 +410,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "sara_faria",
         "nome": "Sara Faria",
         "papel": "Moradora · professora",
-        "resumo": "Dá aulas na sala comunitária.",
+        "resumo": "Filha de Amélia e mãe de Tomás. Dá aulas na sala comunitária e divide o preparo do material com Luana. Conhece tão bem a maneira como a jovem cuida da turma que percebe quando algo muda.",
         "portrait": {
           "asset": "./assets/retratos-casas-altas.png",
           "estado": "proposta_visual",
@@ -414,14 +433,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "tomas_faria",
         "nome": "Tomás Faria",
         "papel": "Morador · estudante",
-        "resumo": "Estuda na sala comunitária e joga bola no largo.",
+        "resumo": "Filho de Sara e neto de Amélia. Gosta de jogar bola e desenhar casas com janelas grandes. Lembra detalhes das histórias que Luana conta enquanto montam as carteiras, mesmo quando os adultos acham que ele está distraído.",
         "portrait": {
           "asset": "./assets/retratos-casas-altas.png",
           "estado": "proposta_visual",
@@ -436,14 +456,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "ivo_batista",
         "nome": "Ivo Batista",
-        "papel": "Morador · reparador",
-        "resumo": "Conserta caminhos e degraus; foi marcado para partir antes do nascimento do bebê.",
+        "papel": "Morador · repara caminhos",
+        "resumo": "Marido de Helena e pai de Luana. Conserta os degraus da encosta e carrega a tira azul de quem foi escolhido para partir. O conserto que deixa por terminar dá à família um motivo para falar do futuro que ele ainda queria ter ali.",
         "portrait": {
           "asset": "./assets/referencias-familias/ivo-batista.png",
           "estado": "referencia_visual_aprovada"
@@ -455,14 +476,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "helena_batista",
         "nome": "Helena Batista",
         "papel": "Moradora · costureira",
-        "resumo": "Costura roupas e espera o segundo filho.",
+        "resumo": "Casada com Ivo, mãe de Luana e grávida do segundo filho. Costura o casaco do bebê enquanto a vila planeja a partida do marido. Insiste em tomar parte nas conversas e escolhas que afetam sua família.",
         "portrait": {
           "asset": "./assets/referencias-familias/helena-batista.png",
           "estado": "referencia_visual_aprovada"
@@ -474,14 +496,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "luana_batista",
         "nome": "Luana Batista",
-        "papel": "Moradora · sala comunitária",
-        "resumo": "Organiza materiais e livros; é possuída no segundo dia.",
+        "papel": "Moradora · auxilia nas aulas",
+        "resumo": "Filha de Helena e Ivo, organiza materiais e ajuda Sara na sala comunitária. Aliada de Rita, quer ouvir de quem votou o que levou a vila a escolher seu pai e saber o que ele próprio quer fazer.",
         "portrait": {
           "asset": "./assets/referencias-familias/luana-batista.png",
           "estado": "referencia_visual_aprovada"
@@ -493,14 +516,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "dalva_seixas",
         "nome": "Dalva Seixas",
-        "papel": "Moradora · criadora",
-        "resumo": "Cria galinhas e vende ovos no largo.",
+        "papel": "Moradora · cria galinhas",
+        "resumo": "Irmã de Osvaldo, vende ovos no largo e ajuda os visitantes desde a primeira busca. É direta quando o nome da família começa a circular junto a acusações que ninguém lhe fez de frente.",
         "portrait": {
           "asset": "./assets/referencias-familias/dalva-seixas.png",
           "estado": "referencia_visual_aprovada"
@@ -512,14 +536,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "osvaldo_seixas",
         "nome": "Osvaldo Seixas",
-        "papel": "Morador · manutenção",
-        "resumo": "Cuida das cisternas e calhas comunitárias.",
+        "papel": "Morador · cuida da água",
+        "resumo": "Irmão de Dalva, conhece as cisternas e os trechos de calha que já mudaram de lugar. Os visitantes precisam do que ele sabe sobre o caminho da água, mas primeiro precisam aprender a perguntar e ouvir a resposta.",
         "portrait": {
           "asset": "./assets/referencias-familias/osvaldo-seixas.png",
           "estado": "referencia_visual_aprovada"
@@ -531,14 +556,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "bento_nogueira",
         "nome": "Bento Nogueira",
-        "papel": "Morador · venda",
-        "resumo": "Atende e administra a venda do largo.",
+        "papel": "Morador · dono da venda",
+        "resumo": "Marido de Joana e pai de Rita. Organiza a vida da venda por contas e pedidos. O que aconteceu com o pai ainda interfere no modo como pesa o risco quando a vila precisa decidir o futuro de alguém.",
         "portrait": {
           "asset": "./assets/retratos-casas-leste.png",
           "estado": "proposta_visual",
@@ -553,14 +579,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "joana_nogueira",
         "nome": "Joana Nogueira",
         "papel": "Moradora · padeira",
-        "resumo": "Faz pão e entrega as fornadas na venda.",
+        "resumo": "Casada com Bento e mãe de Rita, faz o pão vendido no largo. Lembra quem ajudou sua família durante a tempestade e cobra que Bento considere essa história quando fala sobre a partida de Ivo.",
         "portrait": {
           "asset": "./assets/retratos-casas-leste.png",
           "estado": "proposta_visual",
@@ -575,14 +602,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "rita_nogueira",
         "nome": "Rita Nogueira",
-        "papel": "Moradora · venda",
-        "resumo": "Ajuda no balcão e anota pedidos.",
+        "papel": "Moradora · ajuda na venda",
+        "resumo": "Filha de Joana e Bento, anota pedidos e sabe o que cada casa costuma buscar. Ao contar a Luana como os números da venda entraram na conversa sobre a partida, assume um risco com o próprio pai.",
         "portrait": {
           "asset": "./assets/retratos-casas-leste.png",
           "estado": "proposta_visual",
@@ -597,14 +625,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "ines_costa",
         "nome": "Inês Costa",
         "papel": "Moradora · enfermeira",
-        "resumo": "Faz visitas domiciliares e guarda materiais de atendimento.",
+        "resumo": "Casada com Marina, atende os moradores em casa e no cais. Observa como as crises começam e o que acontece quando a vila demora a agir. Seu testemunho muda o que os visitantes decidem fazer na primeira manhã.",
         "portrait": {
           "asset": "./assets/referencias-familias/ines-costa.png",
           "estado": "referencia_visual_aprovada"
@@ -616,14 +645,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "marina_costa",
         "nome": "Marina Costa",
-        "papel": "Moradora · iluminação",
-        "resumo": "Cuida das luminárias do cais e do largo.",
+        "papel": "Moradora · cuida das luminárias",
+        "resumo": "Casada com Inês, cuida das luzes do largo e do cais. Combina um sinal com Breno para chamar ajuda da encosta e volta à sala comunitária para acender as luminárias antes de escurecer.",
         "portrait": {
           "asset": "./assets/referencias-familias/marina-costa.png",
           "estado": "referencia_visual_aprovada"
@@ -635,14 +665,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "vitor_gomes",
         "nome": "Vítor Gomes",
         "papel": "Morador · pescador",
-        "resumo": "Pesca perto da costa e fornece pescado à venda.",
+        "resumo": "Pai de André, conhece os caminhos da pesca e as marcas da enseada. Lembra de ter remado com o pai de Nuno até a cabeça de pedra e sabe por que atravessá-la importa para quem mora na ilha.",
         "portrait": {
           "asset": "./assets/referencias-familias/vitor-gomes.png",
           "estado": "referencia_visual_aprovada"
@@ -654,14 +685,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "andre_gomes",
         "nome": "André Gomes",
         "papel": "Morador · pescador",
-        "resumo": "Pesca com Vítor e limpa o pescado.",
+        "resumo": "Pesca e prepara o pescado com o pai, Vítor. Ajuda a servir o peixe que Clara prepara e conhece o suficiente das manobras do pai para perceber quando uma travessia segue um rumo diferente.",
         "portrait": {
           "asset": "./assets/referencias-familias/andre-gomes.png",
           "estado": "referencia_visual_aprovada"
@@ -673,14 +705,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "cecilia_moura",
         "nome": "Cecília Moura",
-        "papel": "Moradora · reuniões",
-        "resumo": "Coordena as reuniões do vilarejo, avisos e mutirões.",
+        "papel": "Moradora · organiza as reuniões",
+        "resumo": "Organiza os avisos, as reuniões e os mutirões do largo. Quando um papel é entendido como convocação para votar, precisa decidir o que pode pedir à vila e o que cada pessoa deve poder escolher.",
         "portrait": {
           "asset": "./assets/retratos-casas-leste.png",
           "estado": "proposta_visual",
@@ -695,14 +728,15 @@
           "S2-PARAGRAPH"
         ],
         "fontes": [
-          "GDD.md#Personalidade dos 30 moradores"
+          "GDD.md#Personalidade dos 30 moradores",
+          "Lore/snowflake/10_conto.json"
         ]
       },
       {
         "id": "maura",
         "nome": "Maura",
-        "papel": "Memória histórica · mulher perseguida",
-        "resumo": "Uma mulher boa que buscou refúgio na ilha; o nome é proposta deste conto.",
+        "papel": "Memória da ilha · forasteira",
+        "resumo": "Buscou refúgio na ilha e ajudou a comunidade durante a seca. Joaquim lembra o que ela lhe ensinou junto à cisterna. As fotografias e os relatos dos moradores guardam versões diferentes sobre o lugar que ela teve na vila.",
         "portrait": {
           "asset": "./assets/maura.png",
           "estado": "proposta_visual"
@@ -715,7 +749,22 @@
         ],
         "fontes": [
           "Lore/snowflake/00_brainstorms.json#D-003",
-          "Lore/snowflake/00_brainstorms.json#D-004"
+          "Lore/snowflake/00_brainstorms.json#D-004",
+          "Lore/snowflake/10_conto.json"
+        ]
+      },
+      {
+        "id": "celina",
+        "nome": "Celina",
+        "papel": "Memória da ilha · irmã de Rosa",
+        "resumo": "Irmã de Rosa e tia de Caio. Deixou uma rede com a última carreira por terminar. A falta que faz ajuda a entender o medo de Rosa e o cuidado com que Artur passou a registrar os desembarques.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "derivado_de": [
+          "S10-SCENE-02"
+        ],
+        "fontes": [
+          "Lore/snowflake/10_conto.json"
         ]
       }
     ]

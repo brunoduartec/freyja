@@ -77,6 +77,28 @@
           <button id="useSourcePair" type="button" disabled>Usar na prévia</button>
           </details>
         </section>
+        <section id="actionComposer" aria-labelledby="actionComposerTitle">
+          <h2 id="actionComposerTitle">Action Composer</h2>
+          <p class="hint">Componha uma ação com até três clips completos do mesmo rig. A sequência usa a API de ações e o preview atual.</p>
+          <label for="actionName">Nome da ação <input id="actionName" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: Pegar e guardar"></label>
+          <div class="action-load-row">
+            <label for="actionIdInput">Abrir ação por ID <input id="actionIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="UUID da ação"></label>
+            <button id="loadAction" type="button">Abrir</button>
+          </div>
+          <label for="actionClip">Clip preparado <select id="actionClip"><option value="">Escolha um clip compatível</option></select></label>
+          <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
+          <ol id="sequenceSegments" class="sequence-segments" aria-label="Ordem dos segmentos"></ol>
+          <div class="sequence-summary">
+            <span>Duração total</span><output id="sequenceDuration">0.000 s</output>
+            <span>Segmento atual</span><output id="sequenceCurrent" role="status">Nenhum</output>
+          </div>
+          <div class="sequence-actions">
+            <button id="previewSequence" type="button" disabled>Pré-visualizar sequência</button>
+            <button id="restoreActionPreview" type="button" hidden>Voltar ao preview atual</button>
+            <button id="saveAction" class="primary" type="button" disabled>Salvar ação</button>
+          </div>
+          <p id="actionComposerStatus" class="hint" role="status" aria-live="polite">Aguardando catálogo de animações.</p>
+        </section>
         <section>
           <h2>Escolha o que ajustar</h2>
           <label>Atividade <select id="activitySample">
