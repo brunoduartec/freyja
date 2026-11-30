@@ -46,7 +46,7 @@
 - [x] T022 Consolidar resultados, bloqueios, cobertura, riscos e decisão de continuidade em `specs/106-action-foundation/report.md`; manter gate aberto se Play Mode ou Player não foram comprovados.
 - [x] T023 Solicitar revisão independente de diffs e evidências conforme `AGENTS.md`, registrar achados e correções em `specs/106-action-foundation/report.md`.
 - [x] T024 Atualizar evidências e caixas concluídas em `specs/106-action-foundation/tasks.md`; verificar `git diff --check`, `.meta`, Console e preservação de alterações alheias.
-- [ ] T025 Após validação completa e avaliação da entrega, integrar a branch à `main` e verificar resultado, preservando trabalho local alheio; registrar em `specs/106-action-foundation/report.md`.
+- [x] T025 Após validação completa e avaliação da entrega, integrar a branch à `main` e verificar resultado, preservando trabalho local alheio; registrar em `specs/106-action-foundation/report.md`.
 
 ## Dependências e execução
 
