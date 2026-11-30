@@ -1,0 +1,28 @@
+{
+  "versao_esquema": "1.0.0",
+  "etapa": "05_fichas_personagens",
+  "estado": "em_andamento",
+  "fontes": ["GDD.md#Personalidade dos 30 moradores", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento"],
+  "conteudo": {
+    "fichas": [
+      {
+        "personagem_id": "protagonista",
+        "funcao": {"texto": "Investigar a maldição e apoiar a resolução da crise.", "categoria": "proposta", "estado_decisao": "em_avaliacao", "fontes": ["GDD.md#Como se joga", "GDD.md#Origem da maldição e condição de encerramento"]},
+        "objetivo": {"texto": "Compreender a maldição e favorecer a união necessária para a festa.", "categoria": "proposta", "estado_decisao": "em_avaliacao", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
+        "motivacao": {"texto": "A razão pessoal para se envolver ainda não foi definida.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]},
+        "obstaculo": {"texto": "O prazo de até três dias, os conflitos entre moradores e a falta de conhecimento inicial sobre a maldição.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Ciclo diário da possessão", "GDD.md#Origem da maldição e condição de encerramento"]},
+        "aprendizado": {"texto": "Arco pessoal ainda a definir.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]},
+        "ponto_de_vista": {"texto": "O jogo apresenta a investigação pelo ponto de vista do protagonista.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Como se joga"]}
+      },
+      {
+        "personagem_id": "ivo_batista",
+        "funcao": {"texto": "Dar rosto ao custo humano de manter a população da ilha limitada.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Visão"]},
+        "objetivo": {"texto": "Preparar-se para partir e despedir-se da família antes do nascimento do bebê.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
+        "motivacao": {"texto": "Seu afeto por Helena e Luana aparece na forma como fala da família.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Personalidade dos 30 moradores"]},
+        "obstaculo": {"texto": "Se voltar a pisar na ilha depois de partir, alguém morrerá.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
+        "aprendizado": {"texto": "Arco de personagem ainda não especificado.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Personalidade dos 30 moradores"]},
+        "ponto_de_vista": {"texto": "Não há ponto de vista próprio confirmado.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]}
+      }
+    ]
+  }
+}

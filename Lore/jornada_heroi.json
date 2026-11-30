@@ -1,0 +1,39 @@
+{
+  "versao_esquema": "1.0.0",
+  "etapa": "jornada_heroi",
+  "estado": "em_andamento",
+  "modelo": "Partida, iniciação e retorno como movimentos adaptáveis da Jornada do Herói",
+  "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento"],
+  "conteudo": {
+    "protagonista_id": "protagonista",
+    "movimentos": [
+      {
+        "nome": "partida",
+        "estado": "em_andamento",
+        "estagios": [
+          {"nome": "mundo_comum", "evento": "Os três amigos exploram as ilhas da região num barco pequeno.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
+          {"nome": "chamado_e_entrada_na_investigacao", "evento": null, "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]},
+          {"nome": "travessia_do_limiar", "evento": "Os amigos atracam sem aviso e desembarcam antes de Artur os ver.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]}
+        ]
+      },
+      {
+        "nome": "iniciacao",
+        "estado": "em_andamento",
+        "estagios": [
+          {"nome": "provas_e_descobertas", "evento": "O jogador conhece os moradores, observa pistas e investiga a maldição durante um prazo de até três dias.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Como se joga", "GDD.md#Ciclo diário da possessão"]},
+          {"nome": "revelacao_sobre_a_bruxa", "evento": "Pistas revelam gradualmente que a bruxa era boa e que sua ira nasceu dos conflitos da comunidade.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
+          {"nome": "crise_e_transformacao_do_protagonista", "evento": null, "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]}
+        ]
+      },
+      {
+        "nome": "retorno",
+        "estado": "pendente",
+        "estagios": [
+          {"nome": "resolucao_coletiva", "evento": "A festa de ações de graças encerra a maldição se os moradores vivos presentes contribuírem de bom grado sem conhecer essa finalidade; o idoso que conheceu a bruxa é a única exceção e contribui sabendo disso.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
+          {"nome": "retorno_ou_elixir", "evento": null, "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+        ]
+      }
+    ],
+    "nota_autoral": "A associação dos eventos do GDD aos movimentos é uma organização de trabalho. O chamado, a crise pessoal e o significado do retorno ainda precisam de decisão autoral."
+  }
+}

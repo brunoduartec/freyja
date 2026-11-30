@@ -1,0 +1,11 @@
+{
+  "versao_esquema": "1.0.0",
+  "etapa": "07_cenas_detalhadas",
+  "estado": "pendente",
+  "fontes": ["GDD.md#Primeira versão jogável", "GDD.md#Decisões em aberto"],
+  "conteudo": {
+    "campos_de_cena": ["objetivo", "conflito", "resultado", "personagem_ponto_de_vista", "pistas", "estado_decisao", "fontes"],
+    "cenas": [],
+    "observacao": "Preencher após aprovar a ordem e os acontecimentos da lista em 06_cenas.json; não inferir cenas a partir de lacunas."
+  }
+}
