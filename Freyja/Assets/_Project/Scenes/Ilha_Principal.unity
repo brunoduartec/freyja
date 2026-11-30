@@ -42960,6 +42960,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
@@ -48808,6 +48809,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
@@ -48823,15 +48825,15 @@ MonoBehaviour:
   fishRodLocalPosition: {x: 0, y: 0, z: 0}
   fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
   fishRodLocalScale: {x: 1, y: 1, z: 1}
-  fishRodAppliedRevision: ""
-  fishRodAppliedStateHash: ""
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
   collectWaterBucketPrefab: {fileID: 0}
   collectWaterBucketHand: 18
   collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
   collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
   collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
-  collectWaterBucketAppliedRevision: ""
-  collectWaterBucketAppliedStateHash: ""
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
 --- !u!114 &774740939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88052,6 +88054,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
@@ -88067,15 +88070,15 @@ MonoBehaviour:
   fishRodLocalPosition: {x: 0, y: 0, z: 0}
   fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
   fishRodLocalScale: {x: 1, y: 1, z: 1}
-  fishRodAppliedRevision: ""
-  fishRodAppliedStateHash: ""
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
   collectWaterBucketPrefab: {fileID: 0}
   collectWaterBucketHand: 18
   collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
   collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
   collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
-  collectWaterBucketAppliedRevision: ""
-  collectWaterBucketAppliedStateHash: ""
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
 --- !u!114 &1353667874
 MonoBehaviour:
   m_ObjectHideFlags: 0
