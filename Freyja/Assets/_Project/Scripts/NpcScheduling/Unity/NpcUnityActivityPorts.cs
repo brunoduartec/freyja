@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using Freyja.NpcScheduling.Execution;
 using Freyja.Prototype;
 using Freyja.SmartObjects;
+using Freyja.Studio.Actions;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,6 +13,7 @@ namespace Freyja.NpcScheduling.Unity
     [DisallowMultipleComponent]
     public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup
     {
+        [SerializeField] private StudioAction[] studioActions = Array.Empty<StudioAction>();
         [SerializeField,Min(0.01f)] private float moveTimeoutSeconds = 90f;
         [SerializeField,Min(0.01f)] private float arrivalTolerance = 0.3f;
         [SerializeField,Min(0.01f)] private float alignmentTolerance = 1.35f;
@@ -52,6 +54,7 @@ namespace Freyja.NpcScheduling.Unity
             public Transform Target;
             public long MoveTicket;
             public NpcAnimationTicket AnimationTicket;
+            public string StudioActionToken;
             public OperationStatus Status;
             public string Reason;
         }
@@ -224,9 +227,9 @@ namespace Freyja.NpcScheduling.Unity
                 return FailMovementAndForget(active,"destination_unavailable");
             if(active.Status==OperationStatus.Succeeded)return SucceedAndForget(active);
             if(HasOwnedClaim(executionId)&&!IsOwnedClaimValid(executionId))
-                return active.Value.Action=="move_to"?FailMovementAndForget(active,"reservation_invalid"):FailAndForgetAfterSet(active,"reservation_invalid");
+                return active.Value.Action=="move_to"?FailMovementAndForget(active,"reservation_invalid"):FailOperation(active,"reservation_invalid");
             if(nowSeconds-active.Value.StartedAt>moveTimeoutSeconds)
-                return active.Value.Action=="move_to"?FailMovementAndForget(active,"operation_timeout"):FailAndForgetAfterSet(active,"operation_timeout");
+                return active.Value.Action=="move_to"?FailMovementAndForget(active,"operation_timeout"):FailOperation(active,"operation_timeout");
 
             if(active.Value.Action=="move_to")
             {
@@ -240,6 +243,12 @@ namespace Freyja.NpcScheduling.Unity
 
             if(active.Value.Action=="play_animation")
             {
+                if(active.StudioActionToken!=null)
+                {
+                    if(animations.ActionState=="running")return ActivityOperationResult.Running;
+                    if(animations.ActionState=="completed")return SucceedAndForget(active);
+                    return FailOperation(active,animations.ActionFailure??"studio_action_interrupted");
+                }
                 if(!animations.TryPoll(active.AnimationTicket,active.Value,active.NpcId,active.ExecutionId,
                     nowSeconds,out bool completed,out string reason))
                 {SetFailed(active,reason??"animation_failed");return FailAndForget(active,active.Reason);}
@@ -262,6 +271,11 @@ namespace Freyja.NpcScheduling.Unity
             if(!TryGetOperation(operation,requestedNpcId,executionId,out Operation active))
                 return operation==null||IsNpc(requestedNpcId)&&terminalOperations.TryGetValue(operation,out TerminalOperation terminal)&&
                     String.Equals(terminal.ExecutionId,executionId,StringComparison.Ordinal);
+            if(active.StudioActionToken!=null)
+            {
+                if(!animations.CancelAction(active.StudioActionToken))return false;
+                active.Status=OperationStatus.Cancelled; operations.Remove(active.Value.Id); RememberTerminal(active); return true;
+            }
             if(active.Status!=OperationStatus.Running)
             {operations.Remove(active.Value.Id);RememberTerminal(active);return true;}
             if(active.Value.Action=="move_to")
@@ -304,6 +318,23 @@ namespace Freyja.NpcScheduling.Unity
 
         private void BeginAnimation(Operation operation,string animationId,double nowSeconds)
         {
+            const string prefix="studio:";
+            if(animationId != null && animationId.StartsWith(prefix,StringComparison.Ordinal))
+            {
+                string id=animationId.Substring(prefix.Length);
+                StudioAction selected=null;
+                foreach(var candidate in studioActions ?? Array.Empty<StudioAction>())
+                {
+                    if(!candidate || candidate.ActionId!=id)continue;
+                    if(selected) { SetFailed(operation,"studio_action_duplicate"); return; }
+                    selected=candidate;
+                }
+                if(!selected) { SetFailed(operation,"studio_action_missing"); return; }
+                string token=operation.ExecutionId+"/"+operation.Value.Id;
+                if(!animations.TryBeginAction(selected,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
+                operation.StudioActionToken=token;
+                return;
+            }
             if(!animations.TryBegin(animationId,operation.Value,operation.NpcId,operation.ExecutionId,nowSeconds,
                 out NpcAnimationTicket ticket,out string reason))
             {SetFailed(operation,reason??"animation_not_started");return;}
@@ -456,6 +487,15 @@ namespace Freyja.NpcScheduling.Unity
         private ActivityOperationResult FailMovementAndForget(Operation operation,string reason)
         {
             if(walker!=null&&operation.MoveTicket!=0)walker.CancelMove(operation.MoveTicket);
+            return FailAndForgetAfterSet(operation,reason);
+        }
+        private ActivityOperationResult FailOperation(Operation operation,string reason)
+        {
+            if(operation.StudioActionToken!=null && !animations.CancelAction(operation.StudioActionToken))
+            {
+                SetFailed(operation,reason);
+                return ActivityOperationResult.Failed(reason);
+            }
             return FailAndForgetAfterSet(operation,reason);
         }
         private ActivityOperationResult FailAndForgetAfterSet(Operation operation,string reason)

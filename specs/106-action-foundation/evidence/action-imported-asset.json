@@ -1,0 +1,15 @@
+{
+  "project": "/tmp/freyja106-sandbox/Freyja",
+  "editorVersion": "6000.3.25f1",
+  "scene": "Assets/_Project/Scenes/Ilha_Principal.unity",
+  "json": "/tmp/freyja106-action-export-v2.json",
+  "catalog": "/tmp/freyja106-preview/source-catalog.json",
+  "asset": "Assets/_Project/Studio/Actions/Freyja106_ImportedAction.asset",
+  "assetGuid": "6effaefae760a4971bd938484ac3835f",
+  "assetLocalId": 11400000,
+  "actionId": "6cad04b1-24bf-4a4f-b8d6-9ad301e2f26f",
+  "revision": "f1872a4559ab4d2f76bfd25960ffc6cb8af30d157ba9efec63a76acaf03af819",
+  "clip": "Armature|PickUp_Table",
+  "clipLengthSeconds": 0.8333334,
+  "result": "Imported=True"
+}

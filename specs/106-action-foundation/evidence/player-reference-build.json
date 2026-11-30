@@ -1,0 +1,24 @@
+{
+  "result": "Succeeded",
+  "platform": "StandaloneOSX",
+  "errors": 0,
+  "warnings": 345,
+  "actionAssets": [
+    "Assets/_Project/Studio/Actions/Freyja106_ImportedAction.asset"
+  ],
+  "clipAssets": [
+    "Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx",
+    "Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx",
+    "Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx",
+    "Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx"
+  ],
+  "playerAppExists": true,
+  "actionGuid": "6effaefae760a4971bd938484ac3835f",
+  "actionLocalFileId": 11400000,
+  "serializedClipGuid": "5e220a3c389264677988ae10c5482184",
+  "serializedClipLocalFileId": "2857599376137209812",
+  "clipReferenceInActionAsset": true,
+  "actionReferenceInBuildFixture": true,
+  "fixtureScene": "Assets/_Project/Temp/PlayerReferenceFixture.unity",
+  "method": "BuildPipeline.BuildPlayer from Unity 6000.3.25f1 batchmode; scene contains studioActions[0] -> imported action; BuildReport packed imported action and original FBX source"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "0561ba65-657c-4835-a2b0-dd82efc7eb51",
+  "name": "Pegar objeto",
+  "catalogGenerationId": "9fe0cafd523946db9cc2f87fc98916a5",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "02a79029-660a-4ac8-9b6d-f85c5cf134af",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "2857599376137209812"
+      },
+      "durationSeconds": 0.8333333730697632,
+      "playback": "once",
+      "speed": 1
+    }
+  ],
+  "revision": "44a43e717481bac5820a8d4d43db853ff605c058bb50cad28398a0f21ee905be"
+}

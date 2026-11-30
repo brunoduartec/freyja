@@ -11,6 +11,7 @@ services:
       STUDIO_WORKSPACE: /app
       STUDIO_DATA_ROOT: /studio-data
       STUDIO_DOCUMENTS_ROOT: /studio-attachments
+      STUDIO_ACTIONS_ROOT: /studio-actions
       STUDIO_BRIDGE_ROOT: /studio-bridge
       STUDIO_PUBLIC_PORT: "${STUDIO_HOST_PORT:-8009}"
       STUDIO_UNITY_STATUS_PATH: /unity-data/unity-application-status.json
@@ -34,6 +35,9 @@ services:
       - type: bind
         source: ${STUDIO_ATTACHMENTS_HOST:-../../Freyja/Assets/_Project/Studio/Attachments}
         target: /studio-attachments
+      - type: bind
+        source: ${STUDIO_ACTIONS_HOST:-../../Freyja/Assets/_Project/Studio/Actions/Definitions}
+        target: /studio-actions
       - type: bind
         source: ${STUDIO_UNITY_STATUS_HOST:-./data}
         target: /unity-data

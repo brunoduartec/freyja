@@ -14,6 +14,8 @@ const documentsRoot = process.env.STUDIO_DOCUMENTS_ROOT
   : process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "documents")
   : resolve(root, "../../Freyja/Assets/_Project/Studio/Attachments");
+const actionsRoot = resolve(process.env.STUDIO_ACTIONS_ROOT ?? (process.env.STUDIO_WORKSPACE
+  ? resolve(dataRoot, "actions") : resolve(root, "../../Freyja/Assets/_Project/Studio/Actions/Definitions")));
 const legacyDocumentsRoot = resolve(dataRoot, "documents");
 const sourceFolderBridgeRoot = resolve(process.env.STUDIO_BRIDGE_ROOT ?? resolve(root, "../../Freyja/Library/FreyjaStudioBridge"));
 const sourceFolderRequestPath = join(sourceFolderBridgeRoot, "folder-selection-request.json");
@@ -638,6 +640,161 @@ async function saveManaged(document) {
   return { document, etag: documentEtag(content) };
 }
 
+// One writer per root; queues are deliberately independent of attachment documents.
+const actionUuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+const actionQueues = new Map();
+function actionLock(id, operation) {
+  const previous = actionQueues.get(id) ?? Promise.resolve();
+  const result = previous.then(operation, operation);
+  const tail = result.then(() => undefined, () => undefined);
+  actionQueues.set(id, tail);
+  tail.then(() => { if (actionQueues.get(id) === tail) actionQueues.delete(id); });
+  return result;
+}
+function actionError(status, field, message) {
+  return Object.assign(httpError(status, message), { field });
+}
+function exactFields(value, required, optional = [], field = "document") {
+  if (!value || typeof value !== "object" || Array.isArray(value) ||
+      required.some(key => !Object.hasOwn(value, key)) ||
+      Object.keys(value).some(key => !required.includes(key) && !optional.includes(key))) {
+    throw actionError(422, field, "Campos ausentes ou não suportados.");
+  }
+}
+function identity(value, field, extra = []) {
+  exactFields(value, ["guid", "localFileId", ...extra], [], field);
+  if (!/^[a-f0-9]{32}$/.test(value.guid) || typeof value.localFileId !== "string" ||
+      !/^-?(0|[1-9][0-9]*)$/.test(value.localFileId) ||
+      BigInt(value.localFileId) < -(1n << 63n) || BigInt(value.localFileId) > (1n << 63n) - 1n)
+    throw actionError(422, field, "Identidade Unity inválida.");
+}
+function canonical(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
+  if (value && typeof value === "object") return "{" + Object.keys(value).sort().map(key => JSON.stringify(key) + ":" + canonical(value[key])).join(",") + "}";
+  // IEEE-754 bits avoid cross-runtime differences in decimal number formatting.
+  if (typeof value === "number") {
+    const bits = Buffer.allocUnsafe(8);
+    bits.writeDoubleBE(value === 0 ? 0 : value);
+    return "N" + bits.toString("hex");
+  }
+  return JSON.stringify(value);
+}
+function actionRevision(document) {
+  const { revision, ...content } = document;
+  return createHash("sha256").update(canonical(content)).digest("hex");
+}
+function validateActionShape(document, requireRevision = false) {
+  exactFields(document, ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"], ["revision"]);
+  if (document.schemaVersion !== 1) throw actionError(422, "schemaVersion", "Versão não suportada.");
+  if (!actionUuid.test(document.id ?? "")) throw actionError(422, "id", "ID inválido.");
+  if (typeof document.name !== "string" || !document.name.trim()) throw actionError(422, "name", "Nome obrigatório.");
+  if (!/^[a-f0-9]{32}$/.test(document.catalogGenerationId ?? "")) throw actionError(422, "catalogGenerationId", "Geração inválida.");
+  identity(document.rig, "rig", ["signature"]);
+  if (!/^[a-f0-9]{64}$/.test(document.rig.signature ?? "")) throw actionError(422, "rig.signature", "Assinatura inválida.");
+  if (!Array.isArray(document.segments) || document.segments.length !== 1) throw actionError(422, "segments", "Exatamente um segmento é obrigatório.");
+  const segment = document.segments[0];
+  exactFields(segment, ["id", "clip", "durationSeconds", "playback", "speed"], [], "segments[0]");
+  if (!actionUuid.test(segment.id ?? "")) throw actionError(422, "segments[0].id", "ID de segmento inválido.");
+  identity(segment.clip, "segments[0].clip");
+  if (!Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) throw actionError(422, "segments[0].durationSeconds", "Duração inválida.");
+  if (segment.playback !== "once" || segment.speed !== 1) throw actionError(422, "segments[0].playback", "Playback não suportado.");
+  if ((requireRevision || Object.hasOwn(document, "revision")) && !/^[a-f0-9]{64}$/.test(document.revision ?? "")) throw actionError(422, "revision", "Revisão inválida.");
+}
+async function validateActionCatalog(document, status = 422) {
+  let catalog;
+  try { catalog = await readSourceCatalog(); } catch { throw actionError(status, "catalogGenerationId", "Catálogo indisponível ou inválido."); }
+  if (catalog.generationId !== document.catalogGenerationId) throw actionError(status, "catalogGenerationId", "Geração do catálogo obsoleta.");
+  const clip = document.segments[0].clip;
+  const item = catalog.items.find(entry => entry.type === "animation" && entry.id === clip.guid + ":" + clip.localFileId);
+  if (!item || item.status !== "ready" || item.sourceAsset?.guid !== clip.guid || item.sourceAsset?.localFileId !== clip.localFileId)
+    throw actionError(status, "segments[0].clip", "Animação ausente ou indisponível.");
+  if (item.loop === true) throw actionError(status, "segments[0].clip", "Animações em loop não são suportadas nesta versão.");
+  if (item.character?.guid !== document.rig.guid || item.character?.localFileId !== document.rig.localFileId || item.rigSignature !== document.rig.signature)
+    throw actionError(status, "rig", "Rig incompatível com a animação.");
+  if (item.durationSeconds !== document.segments[0].durationSeconds) throw actionError(status, "segments[0].durationSeconds", "Duração difere do catálogo.");
+}
+async function ensureActionsRoot() {
+  await mkdir(actionsRoot, { recursive: true });
+  if (await realpath(actionsRoot) !== actionsRoot) throw actionError(403, "root", "Raiz de ações inválida.");
+}
+async function readAction(id) {
+  if (!actionUuid.test(id)) throw actionError(400, "id", "ID inválido.");
+  try {
+    await ensureActionsRoot();
+    const path = await safePath(actionsRoot, id + ".json");
+    if (path !== join(actionsRoot, id + ".json")) throw actionError(403, "id", "Arquivo de ação inválido.");
+    const document = JSON.parse(await readFile(path, "utf8"));
+    validateActionShape(document, true);
+    if (document.id !== id || actionRevision(document) !== document.revision) throw actionError(409, "revision", "Integridade da ação alterada externamente.");
+    return document;
+  } catch (error) {
+    if (error.code === "ENOENT") throw actionError(404, "id", "Ação não encontrada.");
+    if (error instanceof SyntaxError) throw actionError(409, "document", "Documento persistido inválido.");
+    throw error;
+  }
+}
+async function saveAction(document) {
+  await ensureActionsRoot();
+  const path = join(actionsRoot, document.id + ".json");
+  const temporary = path + "." + randomUUID() + ".tmp";
+  try {
+    await writeFile(temporary, JSON.stringify(document, null, 2) + "\n", { flag: "wx" });
+    await rename(temporary, path);
+  } finally { await rm(temporary, { force: true }); }
+}
+async function handleActions(req, res, url) {
+  const send = (status, value) => response(res, status, value, { "Cache-Control": "no-store", ...(value?.revision ? { ETag: '"' + value.revision + '"' } : {}) });
+  const route = url.pathname.slice("/api/actions".length);
+  if (req.method === "POST" && (route === "" || route === "/validate")) {
+    const input = await readBody(req);
+    const document = { ...input, id: input?.id ?? randomUUID() };
+    validateActionShape(document);
+    if (route === "/validate") { await validateActionCatalog(document); return send(200, { valid: true }); }
+    return actionLock(document.id, async () => {
+      try { await readAction(document.id); throw actionError(409, "id", "Ação já existe."); }
+      catch (error) { if (error.status !== 404) throw error; }
+      await validateActionCatalog(document);
+      delete document.revision;
+      document.revision = actionRevision(document);
+      await saveAction(document);
+      return send(201, document);
+    });
+  }
+  const match = route.match(/^\/([^/]+)(\/export)?$/);
+  if (!match || !actionUuid.test(match[1])) throw actionError(400, "id", "ID ou operação inválidos.");
+  const id = match[1];
+  if (req.method === "GET") return actionLock(id, async () => {
+    const document = await readAction(id);
+    if (match[2]) {
+      if (url.searchParams.get("revision") !== document.revision) throw actionError(409, "revision", "Revisão solicitada não é a atual.");
+      await validateActionCatalog(document, 409);
+    }
+    return send(200, document);
+  });
+  if (req.method === "PUT" && !match[2]) {
+    if (!req.headers["if-match"]) throw actionError(428, "If-Match", "If-Match é obrigatório.");
+    const document = await readBody(req);
+    validateActionShape(document);
+    if (document.id !== id) throw actionError(422, "id", "ID diverge da rota.");
+    return actionLock(id, async () => {
+      const current = await readAction(id);
+      if (req.headers["if-match"] !== '"' + current.revision + '"') {
+        response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
+        return;
+      }
+      if (document.segments[0].id !== current.segments[0].id) throw actionError(422, "segments[0].id", "ID do segmento deve permanecer estável.");
+      await validateActionCatalog(document);
+      const checked = await readAction(id);
+      if (checked.revision !== current.revision) throw actionError(412, "revision", "Ação mudou durante a gravação.");
+      delete document.revision;
+      document.revision = actionRevision(document);
+      await saveAction(document);
+      return send(200, document);
+    });
+  }
+  throw actionError(404, "operation", "Operação desconhecida.");
+}
+
 let rendering = false;
 
 async function renderManaged(input) {
@@ -861,6 +1018,12 @@ async function handle(req, res) {
   if (agentToken && req.method !== "GET" &&
       ["/api/document", "/api/captures", "/api/browser-comparison"].includes(url.pathname) && !authorized(req)) {
     return response(res, 403, { error: "A gravação requer a credencial do serviço local." });
+  }
+  if (url.pathname === "/api/actions" || url.pathname.startsWith("/api/actions/")) {
+    if (!authorized(req)) return response(res, 403, { error: "Ações requerem a credencial do serviço local." });
+    try { await handleActions(req, res, url); }
+    catch (error) { response(res, error.status ?? (error instanceof SyntaxError ? 400 : 500), { error: error.status ? error.message : "Falha ao processar ação.", field: error.field ?? "document" }, { "Cache-Control": "no-store" }); }
+    return;
   }
   if (url.pathname.startsWith("/api/authoring/")) {
     if (!authorized(req)) {
