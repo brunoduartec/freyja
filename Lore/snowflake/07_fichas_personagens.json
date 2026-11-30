@@ -1,0 +1,663 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "07_fichas_personagens",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/03_personagens.json",
+    "Lore/snowflake/05_sinopses_personagens.json"
+  ],
+  "derivado_de": [
+    "nilo",
+    "lara",
+    "breno",
+    "artur_marcal",
+    "rosa_marcal",
+    "caio_marcal",
+    "nuno_pires",
+    "lidia_pires",
+    "bia_pires",
+    "teresa_faria",
+    "clara_faria",
+    "raul_marcal",
+    "nina_marcal",
+    "joaquim_neves",
+    "elisa_neves",
+    "mauro_neves",
+    "duda_neves",
+    "amelia_faria",
+    "sara_faria",
+    "tomas_faria",
+    "ivo_batista",
+    "helena_batista",
+    "luana_batista",
+    "dalva_seixas",
+    "osvaldo_seixas",
+    "bento_nogueira",
+    "joana_nogueira",
+    "rita_nogueira",
+    "ines_costa",
+    "marina_costa",
+    "vitor_gomes",
+    "andre_gomes",
+    "cecilia_moura",
+    "maura",
+    "S5-THREAD-NILO",
+    "S5-THREAD-LARA",
+    "S5-THREAD-BRENO",
+    "S5-THREAD-ARTUR_MARCAL",
+    "S5-THREAD-ROSA_MARCAL",
+    "S5-THREAD-CAIO_MARCAL",
+    "S5-THREAD-NUNO_PIRES",
+    "S5-THREAD-LIDIA_PIRES",
+    "S5-THREAD-BIA_PIRES",
+    "S5-THREAD-TERESA_FARIA",
+    "S5-THREAD-CLARA_FARIA",
+    "S5-THREAD-RAUL_MARCAL",
+    "S5-THREAD-NINA_MARCAL",
+    "S5-THREAD-JOAQUIM_NEVES",
+    "S5-THREAD-ELISA_NEVES",
+    "S5-THREAD-MAURO_NEVES",
+    "S5-THREAD-DUDA_NEVES",
+    "S5-THREAD-AMELIA_FARIA",
+    "S5-THREAD-SARA_FARIA",
+    "S5-THREAD-TOMAS_FARIA",
+    "S5-THREAD-IVO_BATISTA",
+    "S5-THREAD-HELENA_BATISTA",
+    "S5-THREAD-LUANA_BATISTA",
+    "S5-THREAD-DALVA_SEIXAS",
+    "S5-THREAD-OSVALDO_SEIXAS",
+    "S5-THREAD-BENTO_NOGUEIRA",
+    "S5-THREAD-JOANA_NOGUEIRA",
+    "S5-THREAD-RITA_NOGUEIRA",
+    "S5-THREAD-INES_COSTA",
+    "S5-THREAD-MARINA_COSTA",
+    "S5-THREAD-VITOR_GOMES",
+    "S5-THREAD-ANDRE_GOMES",
+    "S5-THREAD-CECILIA_MOURA",
+    "S5-THREAD-MAURA"
+  ],
+  "expansao": "Aprofunda objetivo, motivação, conflito e arco de todos os personagens que participam do conto longo.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "fichas": [
+      {
+        "id": "S7-CHAR-NILO",
+        "personagem_id": "nilo",
+        "nome": "Nilo",
+        "papel": "Visitante · protagonista",
+        "historia": "Cartógrafo amador; anota o que vê e precisa aprender que registro sem escuta não cria confiança.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Aprende que um mapa organiza lugares, mas apenas a escuta constrói confiança.",
+        "derivado_de": [
+          "nilo",
+          "S5-THREAD-NILO"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S7-CHAR-LARA",
+        "personagem_id": "lara",
+        "nome": "Lara",
+        "papel": "Visitante · amiga",
+        "historia": "Registra sons e percebe pausas nas conversas que os outros tentam esconder.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Transforma a atenção aos silêncios em escuta ativa e ajuda a revelar as mudanças de rotina.",
+        "derivado_de": [
+          "lara",
+          "S5-THREAD-LARA"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S7-CHAR-BRENO",
+        "personagem_id": "breno",
+        "nome": "Breno",
+        "papel": "Visitante · amigo",
+        "historia": "Desenha percursos e percebe as ligações entre casas, cisterna e cais.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Usa seus mapas para ligar os espaços e as observações dos amigos, sem tomar a decisão por eles.",
+        "derivado_de": [
+          "breno",
+          "S5-THREAD-BRENO"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S7-CHAR-ARTUR_MARCAL",
+        "personagem_id": "artur_marcal",
+        "nome": "Artur Marçal",
+        "papel": "Morador · responsável pelo cais",
+        "historia": "Registra chegadas e partidas; é o primeiro possuído.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Depois da primeira cura, retoma o caderno sabendo que contar não basta para cuidar.",
+        "derivado_de": [
+          "artur_marcal",
+          "S5-THREAD-ARTUR_MARCAL"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-ROSA_MARCAL",
+        "personagem_id": "rosa_marcal",
+        "nome": "Rosa Marçal",
+        "papel": "Moradora · pescadora",
+        "historia": "Remenda redes, separa o pescado e demonstra afeto dividindo trabalho e comida.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "rosa_marcal",
+          "S5-THREAD-ROSA_MARCAL"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-CAIO_MARCAL",
+        "personagem_id": "caio_marcal",
+        "nome": "Caio Marçal",
+        "papel": "Morador · ajudante do cais",
+        "historia": "Ajuda nas amarrações e leva pedidos do cais ao largo.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "caio_marcal",
+          "S5-THREAD-CAIO_MARCAL"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-NUNO_PIRES",
+        "personagem_id": "nuno_pires",
+        "nome": "Nuno Pires",
+        "papel": "Morador · abastecimento",
+        "historia": "Coordena o abastecimento e combina embarques com Artur.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "nuno_pires",
+          "S5-THREAD-NUNO_PIRES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-LIDIA_PIRES",
+        "personagem_id": "lidia_pires",
+        "nome": "Lídia Pires",
+        "papel": "Moradora · abastecimento",
+        "historia": "Reúne pedidos das famílias e confere as cargas.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "lidia_pires",
+          "S5-THREAD-LIDIA_PIRES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-BIA_PIRES",
+        "personagem_id": "bia_pires",
+        "nome": "Bia Pires",
+        "papel": "Moradora · estudante",
+        "historia": "Desenha os barcos da enseada.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "bia_pires",
+          "S5-THREAD-BIA_PIRES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-TERESA_FARIA",
+        "personagem_id": "teresa_faria",
+        "nome": "Teresa Faria",
+        "papel": "Moradora · sala comunitária",
+        "historia": "Organiza a troca de livros entre as famílias.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "teresa_faria",
+          "S5-THREAD-TERESA_FARIA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-CLARA_FARIA",
+        "personagem_id": "clara_faria",
+        "nome": "Clara Faria",
+        "papel": "Moradora · cozinheira",
+        "historia": "Prepara refeições por encomenda.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "clara_faria",
+          "S5-THREAD-CLARA_FARIA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-RAUL_MARCAL",
+        "personagem_id": "raul_marcal",
+        "nome": "Raul Marçal",
+        "papel": "Morador · reparador",
+        "historia": "Repara cascos e motores no galpão do cais.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "raul_marcal",
+          "S5-THREAD-RAUL_MARCAL"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-NINA_MARCAL",
+        "personagem_id": "nina_marcal",
+        "nome": "Nina Marçal",
+        "papel": "Moradora · oficina",
+        "historia": "Cuida das ferramentas e faz pequenos reparos de madeira.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "nina_marcal",
+          "S5-THREAD-NINA_MARCAL"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-JOAQUIM_NEVES",
+        "personagem_id": "joaquim_neves",
+        "nome": "Joaquim Neves",
+        "papel": "Morador · idoso confidente",
+        "historia": "Cuida de mudas, troca sementes e é a testemunha viva de Maura.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Divide sua memória de Maura e ajuda a reunir a festa sem revelar sua finalidade aos moradores.",
+        "derivado_de": [
+          "joaquim_neves",
+          "S5-THREAD-JOAQUIM_NEVES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-ELISA_NEVES",
+        "personagem_id": "elisa_neves",
+        "nome": "Elisa Neves",
+        "papel": "Moradora · conservas",
+        "historia": "Faz conservas e abastece a venda.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "elisa_neves",
+          "S5-THREAD-ELISA_NEVES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-MAURO_NEVES",
+        "personagem_id": "mauro_neves",
+        "nome": "Mauro Neves",
+        "papel": "Morador · hortas",
+        "historia": "Mantém as hortas da encosta e distribui legumes.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "mauro_neves",
+          "S5-THREAD-MAURO_NEVES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-DUDA_NEVES",
+        "personagem_id": "duda_neves",
+        "nome": "Duda Neves",
+        "papel": "Moradora · estudante",
+        "historia": "Estuda e ajuda a colher e separar verduras.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "duda_neves",
+          "S5-THREAD-DUDA_NEVES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-AMELIA_FARIA",
+        "personagem_id": "amelia_faria",
+        "nome": "Amélia Faria",
+        "papel": "Moradora · arquivos",
+        "historia": "Cuida das chaves, fotografias e arquivos da sala comunitária.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "amelia_faria",
+          "S5-THREAD-AMELIA_FARIA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-SARA_FARIA",
+        "personagem_id": "sara_faria",
+        "nome": "Sara Faria",
+        "papel": "Moradora · professora",
+        "historia": "Dá aulas na sala comunitária.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "sara_faria",
+          "S5-THREAD-SARA_FARIA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-TOMAS_FARIA",
+        "personagem_id": "tomas_faria",
+        "nome": "Tomás Faria",
+        "papel": "Morador · estudante",
+        "historia": "Estuda na sala comunitária e joga bola no largo.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "tomas_faria",
+          "S5-THREAD-TOMAS_FARIA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-IVO_BATISTA",
+        "personagem_id": "ivo_batista",
+        "nome": "Ivo Batista",
+        "papel": "Morador · reparador",
+        "historia": "Conserta caminhos e degraus; foi marcado para partir antes do nascimento do bebê.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "ivo_batista",
+          "S5-THREAD-IVO_BATISTA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-HELENA_BATISTA",
+        "personagem_id": "helena_batista",
+        "nome": "Helena Batista",
+        "papel": "Moradora · costureira",
+        "historia": "Costura roupas e espera o segundo filho.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "helena_batista",
+          "S5-THREAD-HELENA_BATISTA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-LUANA_BATISTA",
+        "personagem_id": "luana_batista",
+        "nome": "Luana Batista",
+        "papel": "Moradora · sala comunitária",
+        "historia": "Organiza materiais e livros; é possuída no segundo dia.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "luana_batista",
+          "S5-THREAD-LUANA_BATISTA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-DALVA_SEIXAS",
+        "personagem_id": "dalva_seixas",
+        "nome": "Dalva Seixas",
+        "papel": "Moradora · criadora",
+        "historia": "Cria galinhas e vende ovos no largo.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "dalva_seixas",
+          "S5-THREAD-DALVA_SEIXAS"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-OSVALDO_SEIXAS",
+        "personagem_id": "osvaldo_seixas",
+        "nome": "Osvaldo Seixas",
+        "papel": "Morador · manutenção",
+        "historia": "Cuida das cisternas e calhas comunitárias.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "osvaldo_seixas",
+          "S5-THREAD-OSVALDO_SEIXAS"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-BENTO_NOGUEIRA",
+        "personagem_id": "bento_nogueira",
+        "nome": "Bento Nogueira",
+        "papel": "Morador · venda",
+        "historia": "Atende e administra a venda do largo.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "bento_nogueira",
+          "S5-THREAD-BENTO_NOGUEIRA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-JOANA_NOGUEIRA",
+        "personagem_id": "joana_nogueira",
+        "nome": "Joana Nogueira",
+        "papel": "Moradora · padeira",
+        "historia": "Faz pão e entrega as fornadas na venda.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "joana_nogueira",
+          "S5-THREAD-JOANA_NOGUEIRA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-RITA_NOGUEIRA",
+        "personagem_id": "rita_nogueira",
+        "nome": "Rita Nogueira",
+        "papel": "Moradora · venda",
+        "historia": "Ajuda no balcão e anota pedidos.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "rita_nogueira",
+          "S5-THREAD-RITA_NOGUEIRA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-INES_COSTA",
+        "personagem_id": "ines_costa",
+        "nome": "Inês Costa",
+        "papel": "Moradora · enfermeira",
+        "historia": "Faz visitas domiciliares e guarda materiais de atendimento.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "ines_costa",
+          "S5-THREAD-INES_COSTA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-MARINA_COSTA",
+        "personagem_id": "marina_costa",
+        "nome": "Marina Costa",
+        "papel": "Moradora · iluminação",
+        "historia": "Cuida das luminárias do cais e do largo.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "marina_costa",
+          "S5-THREAD-MARINA_COSTA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-VITOR_GOMES",
+        "personagem_id": "vitor_gomes",
+        "nome": "Vítor Gomes",
+        "papel": "Morador · pescador",
+        "historia": "Pesca perto da costa e fornece pescado à venda.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "vitor_gomes",
+          "S5-THREAD-VITOR_GOMES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-ANDRE_GOMES",
+        "personagem_id": "andre_gomes",
+        "nome": "André Gomes",
+        "papel": "Morador · pescador",
+        "historia": "Pesca com Vítor e limpa o pescado.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "andre_gomes",
+          "S5-THREAD-ANDRE_GOMES"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-CECILIA_MOURA",
+        "personagem_id": "cecilia_moura",
+        "nome": "Cecília Moura",
+        "papel": "Moradora · reuniões",
+        "historia": "Coordena as reuniões do vilarejo, avisos e mutirões.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Participa da vida da ilha e escolhe contribuir de bom grado para uma comunidade que antes o medo mantinha dividida.",
+        "derivado_de": [
+          "cecilia_moura",
+          "S5-THREAD-CECILIA_MOURA"
+        ],
+        "categoria": "canone",
+        "estado_decisao": "confirmado"
+      },
+      {
+        "id": "S7-CHAR-MAURA",
+        "personagem_id": "maura",
+        "nome": "Maura",
+        "papel": "Memória histórica · mulher perseguida",
+        "historia": "Uma mulher boa que buscou refúgio na ilha; o nome é proposta deste conto.",
+        "objetivo": "Ajudar a atravessar os três dias sem mortes e, para os moradores, recuperar a possibilidade de viver sem a maldição.",
+        "motivacao": "Proteger as pessoas próximas e compreender o medo que passou a organizar as partidas.",
+        "conflito": "Possessão, segredo histórico ou desconfiança acumulada entre famílias e gerações, conforme seu lugar na história.",
+        "mudanca": "Sua bondade e a exclusão sofrida mostram como a intolerância repetida deu origem à maldição.",
+        "derivado_de": [
+          "maura",
+          "S5-THREAD-MAURA"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      }
+    ]
+  }
+}

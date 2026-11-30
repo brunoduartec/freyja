@@ -76,7 +76,7 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["index.html", "app.js", "styles.css", "preview-scene.js",
+const staticFiles = new Set(["index.html", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js",
   "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "capture-preview.html", "capture-preview.js"]);
 
 function httpError(status, message) {
@@ -692,33 +692,44 @@ function actionRevision(document) {
 }
 function validateActionShape(document, requireRevision = false) {
   exactFields(document, ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"], ["revision"]);
-  if (document.schemaVersion !== 1) throw actionError(422, "schemaVersion", "Versão não suportada.");
+  if (![1, 2].includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
   if (!actionUuid.test(document.id ?? "")) throw actionError(422, "id", "ID inválido.");
   if (typeof document.name !== "string" || !document.name.trim()) throw actionError(422, "name", "Nome obrigatório.");
   if (!/^[a-f0-9]{32}$/.test(document.catalogGenerationId ?? "")) throw actionError(422, "catalogGenerationId", "Geração inválida.");
   identity(document.rig, "rig", ["signature"]);
   if (!/^[a-f0-9]{64}$/.test(document.rig.signature ?? "")) throw actionError(422, "rig.signature", "Assinatura inválida.");
-  if (!Array.isArray(document.segments) || document.segments.length !== 1) throw actionError(422, "segments", "Exatamente um segmento é obrigatório.");
-  const segment = document.segments[0];
-  exactFields(segment, ["id", "clip", "durationSeconds", "playback", "speed"], [], "segments[0]");
-  if (!actionUuid.test(segment.id ?? "")) throw actionError(422, "segments[0].id", "ID de segmento inválido.");
-  identity(segment.clip, "segments[0].clip");
-  if (!Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) throw actionError(422, "segments[0].durationSeconds", "Duração inválida.");
-  if (segment.playback !== "once" || segment.speed !== 1) throw actionError(422, "segments[0].playback", "Playback não suportado.");
+  const segmentCountValid = Array.isArray(document.segments) && (document.schemaVersion === 1
+    ? document.segments.length === 1 : document.segments.length >= 1 && document.segments.length <= 3);
+  if (!segmentCountValid) throw actionError(422, "segments", document.schemaVersion === 1
+    ? "Exatamente um segmento é obrigatório." : "A sequência deve conter de um a três segmentos.");
+  const segmentIds = new Set();
+  document.segments.forEach((segment, index) => {
+    const field = `segments[${index}]`;
+    exactFields(segment, ["id", "clip", "durationSeconds", "playback", "speed"], [], field);
+    if (!actionUuid.test(segment.id ?? "")) throw actionError(422, `${field}.id`, "ID de segmento inválido.");
+    if (segmentIds.has(segment.id)) throw actionError(422, `${field}.id`, "IDs de segmento devem ser únicos.");
+    segmentIds.add(segment.id);
+    identity(segment.clip, `${field}.clip`);
+    if (!Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) throw actionError(422, `${field}.durationSeconds`, "Duração inválida.");
+    if (segment.playback !== "once" || segment.speed !== 1) throw actionError(422, `${field}.playback`, "Playback não suportado.");
+  });
   if ((requireRevision || Object.hasOwn(document, "revision")) && !/^[a-f0-9]{64}$/.test(document.revision ?? "")) throw actionError(422, "revision", "Revisão inválida.");
 }
 async function validateActionCatalog(document, status = 422) {
   let catalog;
   try { catalog = await readSourceCatalog(); } catch { throw actionError(status, "catalogGenerationId", "Catálogo indisponível ou inválido."); }
   if (catalog.generationId !== document.catalogGenerationId) throw actionError(status, "catalogGenerationId", "Geração do catálogo obsoleta.");
-  const clip = document.segments[0].clip;
-  const item = catalog.items.find(entry => entry.type === "animation" && entry.id === clip.guid + ":" + clip.localFileId);
-  if (!item || item.status !== "ready" || item.sourceAsset?.guid !== clip.guid || item.sourceAsset?.localFileId !== clip.localFileId)
-    throw actionError(status, "segments[0].clip", "Animação ausente ou indisponível.");
-  if (item.loop === true) throw actionError(status, "segments[0].clip", "Animações em loop não são suportadas nesta versão.");
-  if (item.character?.guid !== document.rig.guid || item.character?.localFileId !== document.rig.localFileId || item.rigSignature !== document.rig.signature)
-    throw actionError(status, "rig", "Rig incompatível com a animação.");
-  if (item.durationSeconds !== document.segments[0].durationSeconds) throw actionError(status, "segments[0].durationSeconds", "Duração difere do catálogo.");
+  for (let index = 0; index < document.segments.length; index += 1) {
+    const segment = document.segments[index];
+    const field = `segments[${index}]`;
+    const item = catalog.items.find(entry => entry.type === "animation" && entry.id === segment.clip.guid + ":" + segment.clip.localFileId);
+    if (!item || item.status !== "ready" || item.sourceAsset?.guid !== segment.clip.guid || item.sourceAsset?.localFileId !== segment.clip.localFileId)
+      throw actionError(status, `${field}.clip`, "Animação ausente ou indisponível.");
+    if (item.loop === true) throw actionError(status, `${field}.clip`, "Animações em loop não são suportadas nesta versão.");
+    if (item.character?.guid !== document.rig.guid || item.character?.localFileId !== document.rig.localFileId || item.rigSignature !== document.rig.signature)
+      throw actionError(status, "rig", "Rig incompatível com a animação.");
+    if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
+  }
 }
 async function ensureActionsRoot() {
   await mkdir(actionsRoot, { recursive: true });
@@ -786,10 +797,18 @@ async function handleActions(req, res, url) {
     return actionLock(id, async () => {
       const current = await readAction(id);
       if (req.headers["if-match"] !== '"' + current.revision + '"') {
-        response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
+        response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
         return;
       }
-      if (document.segments[0].id !== current.segments[0].id) throw actionError(422, "segments[0].id", "ID do segmento deve permanecer estável.");
+      if (document.schemaVersion === 1 && document.segments[0].id !== current.segments[0].id)
+        throw actionError(422, "segments[0].id", "ID do segmento deve permanecer estável.");
+      const currentSegments = new Map(current.segments.map(segment => [segment.id, segment]));
+      for (let index = 0; index < document.segments.length; index += 1) {
+        const segment = document.segments[index];
+        const prior = currentSegments.get(segment.id);
+        if (prior && (prior.clip.guid !== segment.clip.guid || prior.clip.localFileId !== segment.clip.localFileId))
+          throw actionError(422, `segments[${index}].id`, "Um ID existente não pode ser associado a outro clip.");
+      }
       await validateActionCatalog(document);
       const checked = await readAction(id);
       if (checked.revision !== current.revision) throw actionError(412, "revision", "Ação mudou durante a gravação.");

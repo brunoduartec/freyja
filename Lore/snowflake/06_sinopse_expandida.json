@@ -1,0 +1,438 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "06_sinopse_expandida",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/04_sinopse_uma_pagina.json",
+    "Lore/snowflake/05_sinopses_personagens.json"
+  ],
+  "derivado_de": [
+    "S4-PAR-01",
+    "S4-PAR-02",
+    "S4-PAR-03",
+    "S4-PAR-04",
+    "S4-PAR-05",
+    "S4-PAR-06",
+    "S4-PAR-07",
+    "S4-PAR-08",
+    "S4-PAR-09",
+    "S4-PAR-10",
+    "S4-PAR-11",
+    "S4-PAR-12",
+    "S4-PAR-13",
+    "S4-PAR-14",
+    "S4-PAR-15",
+    "S5-THREAD-NILO",
+    "S5-THREAD-LARA",
+    "S5-THREAD-BRENO",
+    "S5-THREAD-ARTUR_MARCAL",
+    "S5-THREAD-ROSA_MARCAL",
+    "S5-THREAD-CAIO_MARCAL",
+    "S5-THREAD-NUNO_PIRES",
+    "S5-THREAD-LIDIA_PIRES",
+    "S5-THREAD-BIA_PIRES",
+    "S5-THREAD-TERESA_FARIA",
+    "S5-THREAD-CLARA_FARIA",
+    "S5-THREAD-RAUL_MARCAL",
+    "S5-THREAD-NINA_MARCAL",
+    "S5-THREAD-JOAQUIM_NEVES",
+    "S5-THREAD-ELISA_NEVES",
+    "S5-THREAD-MAURO_NEVES",
+    "S5-THREAD-DUDA_NEVES",
+    "S5-THREAD-AMELIA_FARIA",
+    "S5-THREAD-SARA_FARIA",
+    "S5-THREAD-TOMAS_FARIA",
+    "S5-THREAD-IVO_BATISTA",
+    "S5-THREAD-HELENA_BATISTA",
+    "S5-THREAD-LUANA_BATISTA",
+    "S5-THREAD-DALVA_SEIXAS",
+    "S5-THREAD-OSVALDO_SEIXAS",
+    "S5-THREAD-BENTO_NOGUEIRA",
+    "S5-THREAD-JOANA_NOGUEIRA",
+    "S5-THREAD-RITA_NOGUEIRA",
+    "S5-THREAD-INES_COSTA",
+    "S5-THREAD-MARINA_COSTA",
+    "S5-THREAD-VITOR_GOMES",
+    "S5-THREAD-ANDRE_GOMES",
+    "S5-THREAD-CECILIA_MOURA",
+    "S5-THREAD-MAURA"
+  ],
+  "expansao": "Expande cada movimento da sinopse e dos fios em causalidade, relações e transições, sem substituir a prosa do conto.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "movimentos": [
+      {
+        "id": "S6-MOV-01",
+        "titulo": "A ilha que cabia no caderno",
+        "resumo": "Durante as férias, Nilo, Lara e Breno percorrem as ilhas e mostram, pelas pequenas diferenças entre mapa, gravação e desenho, como cada um observa o mundo. A chegada sem aviso rompe a rotina do vilarejo e deixa claro que a vila percebe cada visitante como parte de uma conta maior.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal"
+        ],
+        "derivado_de": [
+          "S4-PAR-01",
+          "D-001-I3",
+          "D-003-I3",
+          "D-004-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-02",
+        "titulo": "Trinta e três",
+        "resumo": "Artur registra os três amigos e associa a chegada ao número 33. Seu aviso de partir antes da noite não vem acompanhado de explicação. A decisão dos visitantes de passar a noite em terra mantém a tensão: podem ir embora, mas escolhem descobrir o que o silêncio dos moradores protege.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "nuno_pires",
+          "raul_marcal"
+        ],
+        "derivado_de": [
+          "S4-PAR-02",
+          "D-001-I3",
+          "D-002-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-03",
+        "titulo": "O caderno aberto",
+        "resumo": "Ao amanhecer, Artur fala e age como se alguém estivesse prestes a desaparecer. A família dele reage de modos diferentes, enquanto a vila tenta conter a situação sem reconhecer sua causa. O primeiro mistério nasce da diferença entre o Artur conhecido por Rosa e o homem que risca nomes.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "raul_marcal",
+          "nina_marcal",
+          "ines_costa",
+          "cecilia_moura"
+        ],
+        "derivado_de": [
+          "S4-PAR-03",
+          "D-002-I3",
+          "D-009-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-04",
+        "titulo": "Antes que o sol toque o mar",
+        "resumo": "Rosa fornece o contexto da rotina, Lara observa a respiração e Breno desenha os caminhos. Nilo começa a trocar a prova numérica por perguntas. A busca compartilhada encontra uma lagarta rosa, e a cura antes do pôr do sol confirma que o perigo pode ser interrompido sem matar ninguém.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "raul_marcal",
+          "nina_marcal",
+          "osvaldo_seixas"
+        ],
+        "derivado_de": [
+          "S4-PAR-04",
+          "D-004-I3",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-05",
+        "titulo": "O que fica depois da cura",
+        "resumo": "Com Artur recuperado, Nuno revela a impossibilidade de os moradores atravessarem a enseada sem serem escolhidos. A tira azul transforma uma regra abstrata numa despedida visível. Os visitantes compreendem que a ilha não os mantém presos do mesmo modo, embora sua presença conte para outro limite.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "nuno_pires"
+        ],
+        "derivado_de": [
+          "S4-PAR-05",
+          "D-008-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-06",
+        "titulo": "A sala onde os livros trocam de casa",
+        "resumo": "Na sala comunitária, Teresa e Amélia permitem que o grupo examine registros incompletos. A fotografia da cisterna confirma que uma mulher chamada Maura esteve ali, e Osvaldo distingue reformas sucessivas. As provas levantam perguntas, mas não entregam uma versão pronta do passado.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "osvaldo_seixas",
+          "maura"
+        ],
+        "derivado_de": [
+          "S4-PAR-06",
+          "D-008-I3",
+          "D-008-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-07",
+        "titulo": "O menino que lembrava das estações",
+        "resumo": "Joaquim reconhece Maura e recorda um episódio em que ela ajudou a recuperar a cisterna durante uma estiagem. A comunidade aceitou seu trabalho, mas discutiu o acesso à água e a excluiu da mesa por ser estrangeira. O costume de repetir essa exclusão entre gerações acendeu a ira que originou a maldição.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "joaquim_neves",
+          "maura"
+        ],
+        "derivado_de": [
+          "S4-PAR-07",
+          "D-006-I3",
+          "D-007-I3",
+          "D-013-I3",
+          "D-008-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-08",
+        "titulo": "A regra dos trinta",
+        "resumo": "Joaquim explica que o número de pessoas em terra ao amanhecer determina a possessão; visitantes contam, mas não podem ser escolhidos, e ele próprio está fora do sorteio. A condição de encerramento traz o dilema central: os moradores precisam contribuir voluntariamente para uma festa sem conhecer o propósito contra a maldição.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "joaquim_neves",
+          "maura"
+        ],
+        "derivado_de": [
+          "S4-PAR-08",
+          "D-005-I3",
+          "D-006-I3",
+          "D-009-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-09",
+        "titulo": "A segunda manhã",
+        "resumo": "Luana é possuída no segundo amanhecer. Sara, Helena e os amigos reconhecem mudanças que distorcem sua atenção às pessoas e aos livros. O grupo combina memória, gravação e mapa para procurar a lagarta rosa, que chega a Luana antes do pôr do sol e a devolve à família.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "sara_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista"
+        ],
+        "derivado_de": [
+          "S4-PAR-09",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-10",
+        "titulo": "A pergunta que não podia ser feita",
+        "resumo": "Nilo considera revelar o segredo da festa para obter adesão. Lara e Breno apontam o custo dessa escolha: uma oferta feita para comprar proteção não satisfaria a condição. Nilo decide manter a finalidade em segredo, mas procura conversas honestas sobre gratidão e convivência.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "joaquim_neves",
+          "sara_faria",
+          "luana_batista"
+        ],
+        "derivado_de": [
+          "S4-PAR-10",
+          "D-003-I3",
+          "D-010-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-11",
+        "titulo": "O terceiro amanhecer",
+        "resumo": "Ivo é possuído no terceiro amanhecer. Sua marca azul e o nascimento iminente do bebê de Helena concentram nele o medo de partir. A família ajuda a separar a possessão da personalidade de Ivo, enquanto os três visitantes percebem que a escuta precisa acompanhar a procura física pela cura.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "cecilia_moura"
+        ],
+        "derivado_de": [
+          "S4-PAR-11",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-12",
+        "titulo": "O que os três aprenderam",
+        "resumo": "Nilo, Lara e Breno combinam seus métodos sem dar poder sobrenatural às ferramentas: observam rotinas, cruzam registros e percorrem caminhos. A terceira lagarta cura Ivo antes do pôr do sol. As três pessoas possuídas permanecem vivas e o prazo da investigação não se estende.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "nuno_pires",
+          "bia_pires",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "ivo_batista",
+          "luana_batista",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "cecilia_moura",
+          "maura"
+        ],
+        "derivado_de": [
+          "S4-PAR-12",
+          "D-003-I3",
+          "D-004-I3",
+          "D-010-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-13",
+        "titulo": "Convites sem cobrança",
+        "resumo": "Os protagonistas ajudam Joaquim a propor uma mesa aberta, e Cecília evita que o aviso pareça ordem. Conversas em casas e espaços comuns permitem que cada pessoa escolha o que agradecer, sem ouvir que aquele gesto encerrará a maldição.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "nuno_pires",
+          "lidia_pires",
+          "bia_pires",
+          "teresa_faria",
+          "clara_faria",
+          "raul_marcal",
+          "nina_marcal",
+          "joaquim_neves",
+          "elisa_neves",
+          "mauro_neves",
+          "duda_neves",
+          "amelia_faria",
+          "sara_faria",
+          "tomas_faria",
+          "dalva_seixas",
+          "osvaldo_seixas",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "ines_costa",
+          "marina_costa",
+          "vitor_gomes",
+          "andre_gomes",
+          "cecilia_moura"
+        ],
+        "derivado_de": [
+          "S4-PAR-13",
+          "D-010-I3",
+          "D-014-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-14",
+        "titulo": "A mesa dos trinta",
+        "resumo": "Os 30 moradores vivos presentes comparecem e contribuem de bom grado. O texto distribui seus nomes e atividades pela cena para mostrar que a resposta pertence ao conjunto da ilha. Joaquim conhece a finalidade; os outros não, e os visitantes não são obrigações da festa.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "nuno_pires",
+          "lidia_pires",
+          "bia_pires",
+          "teresa_faria",
+          "clara_faria",
+          "raul_marcal",
+          "nina_marcal",
+          "joaquim_neves",
+          "elisa_neves",
+          "mauro_neves",
+          "duda_neves",
+          "amelia_faria",
+          "sara_faria",
+          "tomas_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "dalva_seixas",
+          "osvaldo_seixas",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "ines_costa",
+          "marina_costa",
+          "vitor_gomes",
+          "andre_gomes",
+          "cecilia_moura",
+          "maura"
+        ],
+        "derivado_de": [
+          "S4-PAR-14",
+          "D-010-I3",
+          "D-014-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      },
+      {
+        "id": "S6-MOV-15",
+        "titulo": "O livro do que se reparte",
+        "resumo": "A maldição termina durante uma conversa e um gesto cotidiano. A história não apaga a exclusão de Maura nem decide o futuro de Ivo, cuja partida marcada continua sendo uma questão familiar. O retorno dos barcos à passagem normal confirma a mudança, enquanto Nilo transforma a última página do caderno numa mesa compartilhada.",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "joaquim_neves",
+          "duda_neves",
+          "amelia_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "maura"
+        ],
+        "derivado_de": [
+          "S4-PAR-15",
+          "D-010-I3",
+          "D-011-I3"
+        ],
+        "expansao": "Expande a sinopse em motivação, conflito, reação e passagem para o capítulo seguinte."
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { mapSequenceTime, sequenceDuration } from "./action-sequence-state.js";
 
 function assetUrl(path) {
   return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
@@ -33,6 +34,10 @@ export class PreviewScene {
     this.viewPreset = "context";
     this._assetKey = null;
     this._assetLoadToken = 0;
+    this.sequenceMode = false;
+    this.sequenceEntries = null;
+    this.sequenceTime = 0;
+    this.sequenceIndex = -1;
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -111,9 +116,105 @@ export class PreviewScene {
     this.clip = null;
     this.duration = 0;
     this.boneObject = null;
+    this.sequenceMode = false;
+    this.sequenceEntries = null;
+    this.sequenceTime = 0;
+    this.sequenceIndex = -1;
     this._assetKey = assetKey;
     this.frameContext();
     return true;
+  }
+
+  async loadSequence(items) {
+    if (!Array.isArray(items) || items.length < 1 || items.length > 3) {
+      throw new TypeError("A sequência precisa ter de um a três clips.");
+    }
+    const key = "sequence:" + items.map((item) => `${item.id}@${item.previewPath}`).join("|");
+    if (key === this._assetKey && this.sequenceMode) return false;
+    const loadToken = ++this._assetLoadToken;
+    const settled = await Promise.allSettled(items.map((item) => this.loader.loadAsync(assetUrl(item.previewPath))));
+    const gltfs = settled.filter((result) => result.status === "fulfilled").map((result) => result.value);
+    const loadError = settled.find((result) => result.status === "rejected");
+    if (loadError) {
+      for (const gltf of gltfs) this.disposeObject(gltf.scene);
+      throw loadError.reason;
+    }
+    if (loadToken !== this._assetLoadToken) {
+      for (const gltf of gltfs) this.disposeObject(gltf.scene);
+      return false;
+    }
+    let entries;
+    try {
+      entries = items.map((item, index) => {
+        const animation = gltfs[index].animations.find((candidate) => candidate.name === item.exportedName);
+        if (!animation) throw new Error("O GLB não contém o clip " + item.exportedName + ".");
+        return { item, animation };
+      });
+    } catch (error) {
+      for (const gltf of gltfs) this.disposeObject(gltf.scene);
+      throw error;
+    }
+    const character = gltfs[0].scene;
+    for (const gltf of gltfs.slice(1)) this.disposeObject(gltf.scene);
+
+    this.transformControls.detach();
+    this.mixer?.stopAllAction();
+    this.mixer?.uncacheRoot(this.character);
+    if (this.character) {
+      this.scene.remove(this.character);
+      this.disposeObject(this.character);
+    }
+    if (this.prop) {
+      this.scene.remove(this.prop);
+      this.disposeObject(this.prop);
+    }
+    this.character = character;
+    this.characterAnimations = gltfs[0].animations;
+    this.prop = null;
+    this.propModel = null;
+    this.boneObject = null;
+    this.scene.add(this.character);
+    this.mixer = new THREE.AnimationMixer(this.character);
+    this.action = null;
+    this.animation = null;
+    this.clip = null;
+    this.loop = false;
+    this.sequenceMode = true;
+    this.sequenceEntries = entries;
+    this.sequenceTime = 0;
+    this.sequenceIndex = -1;
+    this.duration = sequenceDuration(items.map((item) => ({ id: item.id, durationSeconds: item.durationSeconds })));
+    this._assetKey = key;
+    this.frameContext();
+    this.seekSequence(0);
+    this.setPlaying(false);
+    return true;
+  }
+
+  seekSequence(absoluteTime) {
+    if (!this.sequenceMode || !this.sequenceEntries || !Number.isFinite(absoluteTime)) return 0;
+    const segments = this.sequenceEntries.map(({ item }) => ({ id: item.id, durationSeconds: item.durationSeconds }));
+    const mapped = mapSequenceTime(segments, absoluteTime);
+    if (mapped.index !== this.sequenceIndex) {
+      this.mixer.stopAllAction();
+      if (this.animation) this.mixer.uncacheClip(this.animation);
+      this.animation = this.sequenceEntries[mapped.index].animation;
+      this.clip = this.sequenceEntries[mapped.index].item;
+      this.action = this.mixer.clipAction(this.animation);
+      this.action.clampWhenFinished = true;
+      this.action.setLoop(THREE.LoopOnce, 1);
+      this.action.reset().play();
+      this.sequenceIndex = mapped.index;
+    }
+    const wasPaused = this.action.paused;
+    this.action.paused = false;
+    this.mixer.setTime(0);
+    this.mixer.setTime(mapped.localTime);
+    this.action.paused = wasPaused || !this.playing || this.transformDragging;
+    this.sequenceTime = Math.min(Math.max(absoluteTime, 0), this.duration);
+    this.character.updateMatrixWorld(true);
+    if (!this._captureInProgress) this.onFrame(this.sequenceTime, this.duration, mapped);
+    return this.sequenceTime;
   }
 
   disposeObject(root) {
@@ -161,6 +262,10 @@ export class PreviewScene {
     this.animation = animation;
     this.clip = clip;
     this.duration = animation.duration;
+    this.sequenceMode = false;
+    this.sequenceEntries = null;
+    this.sequenceIndex = -1;
+    this.sequenceTime = 0;
     this.action = this.mixer.clipAction(animation);
     this.action.clampWhenFinished = true;
     this.setLoop(loop);
@@ -178,6 +283,13 @@ export class PreviewScene {
 
   setPlaying(playing) {
     const next = Boolean(playing);
+    if (this.sequenceMode) {
+      if (next && this.sequenceTime >= this.duration - 1e-6) this.seekSequence(0);
+      this.playing = next;
+      if (this.action) this.action.paused = !this.playing || this.transformDragging;
+      this.onPlayingChange(this.playing);
+      return;
+    }
     if (next && this._loopEndPinned) {
       this._loopEndPinned = false;
       this.action.setLoop(this.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
@@ -217,6 +329,7 @@ export class PreviewScene {
   }
 
   get time() {
+    if (this.sequenceMode) return this.sequenceTime;
     if (!this.action || !this.duration) return 0;
     if (this._loopEndPinned) return this.duration;
     const current = Math.max(0, this.action.time);
@@ -479,9 +592,12 @@ export class PreviewScene {
 
   animate() {
     this.frameId = requestAnimationFrame(this.animate);
-    const delta = Math.min(this.clock.getDelta(), 0.1);
-    if (this.mixer && this.playing && !this.transformDragging) {
-      this.mixer.update(delta);
+    const delta = this.clock.getDelta();
+    if (this.sequenceMode && this.playing && !this.transformDragging) {
+      this.seekSequence(Math.min(this.sequenceTime + delta, this.duration));
+      if (this.sequenceTime >= this.duration - 1e-6) this.setPlaying(false);
+    } else if (this.mixer && this.playing && !this.transformDragging) {
+      this.mixer.update(Math.min(delta, 0.1));
       if (!this._captureInProgress) this.onFrame(this.time, this.duration);
     }
     this.controls.update();

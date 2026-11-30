@@ -1,0 +1,219 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "jornada_heroi",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/10_conto.json",
+    "GDD.md#Abertura e segredo",
+    "GDD.md#Origem da maldição e condição de encerramento"
+  ],
+  "derivado_de": [
+    "S1-PREMISE",
+    "S8-SCENE-01",
+    "S8-SCENE-07"
+  ],
+  "expansao": "Aplica os movimentos de partida, iniciação e retorno ao conto sem forçar todos os estágios tradicionais.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "protagonista_id": "nilo",
+    "movimentos": [
+      {
+        "nome": "partida",
+        "estagios": [
+          {
+            "nome": "mundo_comum",
+            "estado": "aplicavel",
+            "evento": "Nilo, Lara e Breno exploram as ilhas nas férias.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno"
+            ],
+            "cena_ids": [
+              "S8-SCENE-01"
+            ],
+            "derivado_de": [
+              "D-003-I3",
+              "D-004-I3"
+            ]
+          },
+          {
+            "nome": "chamado",
+            "estado": "aplicavel",
+            "evento": "Artur conta os visitantes até 33, fecha o caderno e pede que saiam.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno",
+              "artur_marcal"
+            ],
+            "cena_ids": [
+              "S8-SCENE-02"
+            ],
+            "derivado_de": [
+              "D-001-I3"
+            ]
+          },
+          {
+            "nome": "recusa",
+            "estado": "opcional",
+            "evento": "A partida continua possível; os visitantes permanecem a bordo antes de escolher ajudar ao amanhecer.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno"
+            ],
+            "cena_ids": [
+              "S8-SCENE-02"
+            ],
+            "derivado_de": [
+              "D-002-I3"
+            ]
+          },
+          {
+            "nome": "travessia_do_limiar",
+            "estado": "aplicavel",
+            "evento": "Nilo e os amigos escolhem ajudar Artur e iniciam a investigação.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno",
+              "artur_marcal"
+            ],
+            "cena_ids": [
+              "S8-SCENE-04"
+            ],
+            "derivado_de": [
+              "D-002-I3"
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "iniciacao",
+        "estagios": [
+          {
+            "nome": "provas_aliados_e_inimigos",
+            "estado": "aplicavel",
+            "evento": "Os amigos curam Artur, cruzam perspectivas e descobrem a história de Maura.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno",
+              "artur_marcal",
+              "joaquim_neves",
+              "maura"
+            ],
+            "cena_ids": [
+              "S8-SCENE-03",
+              "S8-SCENE-04",
+              "S8-SCENE-06",
+              "S8-SCENE-09"
+            ],
+            "derivado_de": [
+              "D-004-I3",
+              "D-008-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "nome": "aproximacao",
+            "estado": "aplicavel",
+            "evento": "Nilo entende a condição da festa e que não pode obrigar a vila a confiar.",
+            "personagem_ids": [
+              "nilo",
+              "joaquim_neves"
+            ],
+            "cena_ids": [
+              "S8-SCENE-07",
+              "S8-SCENE-08",
+              "S8-SCENE-10"
+            ],
+            "derivado_de": [
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "nome": "provação",
+            "estado": "aplicavel",
+            "evento": "Ivo é possuído no terceiro dia; Nilo escolhe escutar e convidar, não ordenar.",
+            "personagem_ids": [
+              "nilo",
+              "ivo_batista",
+              "helena_batista"
+            ],
+            "cena_ids": [
+              "S8-SCENE-11",
+              "S8-SCENE-12"
+            ],
+            "derivado_de": [
+              "D-003-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "nome": "recompensa",
+            "estado": "aplicavel",
+            "evento": "A contribuição voluntária de todos os moradores vivos presentes encerra a maldição.",
+            "personagem_ids": [
+              "nilo",
+              "joaquim_neves"
+            ],
+            "cena_ids": [
+              "S8-SCENE-14",
+              "S8-SCENE-15"
+            ],
+            "derivado_de": [
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "retorno",
+        "estagios": [
+          {
+            "nome": "caminho_de_volta",
+            "estado": "opcional",
+            "evento": "A enseada torna a permitir a passagem; os visitantes podem partir.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno"
+            ],
+            "cena_ids": [
+              "S8-SCENE-15"
+            ],
+            "derivado_de": [
+              "D-011-I3"
+            ]
+          },
+          {
+            "nome": "ressurreicao",
+            "estado": "sem_funcao",
+            "justificativa": "O conto não inclui uma segunda provação depois da solução coletiva."
+          },
+          {
+            "nome": "retorno_com_elixir",
+            "estado": "aplicavel",
+            "evento": "Nilo redesenha o registro como uma mesa com lugar para todos e leva consigo uma nova maneira de escutar.",
+            "personagem_ids": [
+              "nilo"
+            ],
+            "cena_ids": [
+              "S8-SCENE-15"
+            ],
+            "derivado_de": [
+              "D-003-I3",
+              "D-011-I3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

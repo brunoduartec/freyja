@@ -14,7 +14,9 @@ namespace Freyja.NpcAnimation.Tests
     {
         private static Type Find(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).First(t => t != null);
         private static UnityEngine.Object Asset(string guid,long id) => AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GUIDToAssetPath(guid)).First(a => AssetDatabase.TryGetGUIDAndLocalFileIdentifier(a,out string _,out long local) && local == id);
+        private static readonly BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
         private GameObject actor;
+        private AnimationClip clip;
         private ScriptableObject action;
         private Component bindings;
         private Animator animator;
@@ -24,7 +26,7 @@ namespace Freyja.NpcAnimation.Tests
         [SetUp] public void Setup()
         {
             var prefab=(GameObject)Asset("1c7454b1464f64940a8585f7c956067e",2265145618601765656L);
-            var clip=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",2857599376137209812L);
+            clip=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",2857599376137209812L);
             actor=UnityEngine.Object.Instantiate(prefab); animator=actor.GetComponentInChildren<Animator>(true);
             animator.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/_Project/Art/Animations/NpcSystemDemo/SharedResident.controller");
             type=Find("Freyja.NpcScheduling.Unity.NpcAnimatorBindings"); bindings=actor.AddComponent(type);
@@ -38,6 +40,26 @@ namespace Freyja.NpcAnimation.Tests
         [TearDown] public void Cleanup() { UnityEngine.Object.DestroyImmediate(actor); UnityEngine.Object.DestroyImmediate(action); }
         private bool Begin(string id) { var args=new object[] {action,id,null}; var result=(bool)type.GetMethod("TryBeginAction").Invoke(bindings,args); if (!result) TestContext.WriteLine("Start rejected: "+args[2]); return result; }
         private bool Cancel(string id) => (bool)type.GetMethod("CancelAction").Invoke(bindings,new object[] { id });
+        private void SetSequence(params AnimationClip[] clips)
+        {
+            var segmentType=Find("Freyja.Studio.Actions.StudioActionSegment");
+            var segments=Array.CreateInstance(segmentType,clips.Length);
+            for(var i=0;i<clips.Length;i++)
+            {
+                var segment=Activator.CreateInstance(segmentType);
+                var identity=AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clips[i],out string guid,out long localId);
+                Assert.That(identity,Is.True);
+                segmentType.GetField("segmentId",PrivateInstance).SetValue(segment,$"segment-{i}");
+                segmentType.GetField("clipGuid",PrivateInstance).SetValue(segment,guid);
+                segmentType.GetField("clipLocalFileId",PrivateInstance).SetValue(segment,localId.ToString());
+                segmentType.GetField("durationSeconds",PrivateInstance).SetValue(segment,clips[i].length);
+                segmentType.GetField("clip",PrivateInstance).SetValue(segment,clips[i]);
+                segments.SetValue(segment,i);
+            }
+            action.GetType().GetField("segments",PrivateInstance).SetValue(action,segments);
+        }
+        private void Advance(float deltaSeconds) => type.GetMethod("AdvanceAction",PrivateInstance).Invoke(bindings,new object[]{deltaSeconds});
+        private int SegmentIndex => (int)type.GetProperty("ActionSegmentIndex").GetValue(bindings);
         [UnityTest] public IEnumerator CompletionAndCancellationRestoreOwnership()
         {
             bool rootMotion=animator.applyRootMotion; var controller=animator.runtimeAnimatorController;
@@ -100,6 +122,66 @@ namespace Freyja.NpcAnimation.Tests
             Assert.That(State,Is.EqualTo("failed"));
             Assert.That(Cancel("failed"),Is.True);
             Assert.That(State,Is.EqualTo("failed"));
+        }
+
+        [UnityTest] public IEnumerator SequenceCrossesExactBoundariesAndLargeFrameDeltaInOneOperation()
+        {
+            var interact=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",-2328835098782832033L);
+            var jab=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",-7321412271681594418L);
+            SetSequence(clip,interact,jab);
+            var rootMotion=animator.applyRootMotion;
+            Assert.That(Begin("sequence"),Is.True);
+            Assert.That(SegmentIndex,Is.EqualTo(0));
+            Advance(clip.length);
+            Assert.That(SegmentIndex,Is.EqualTo(1),"an exact boundary selects the following clip");
+            Assert.That(Begin("overlap"),Is.False,"the sequence keeps one execution owner");
+            Advance(interact.length+0.1f);
+            Assert.That(SegmentIndex,Is.EqualTo(2),"a frame delta spanning a whole clip lands on the mapped segment");
+            Assert.That(State,Is.EqualTo("running"));
+            Advance(jab.length);
+            Assert.That(State,Is.EqualTo("completed"));
+            Assert.That(animator.applyRootMotion,Is.EqualTo(rootMotion));
+            Assert.That((bool)type.GetField("actionGraph",PrivateInstance).GetValue(bindings).GetType().GetMethod("IsValid").Invoke(type.GetField("actionGraph",PrivateInstance).GetValue(bindings),null),Is.False);
+            yield return null;
+        }
+
+        [UnityTest] public IEnumerator SequenceCancellationAtEachSegmentRestoresRuntimeAndCanRestart()
+        {
+            var interact=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",-2328835098782832033L);
+            var jab=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",-7321412271681594418L);
+            SetSequence(clip,interact,jab);
+            var rootMotion=animator.applyRootMotion;
+            for(var index=0;index<3;index++)
+            {
+                var execution="cancel-"+index;
+                Assert.That(Begin(execution),Is.True);
+                if(index>0) Advance(clip.length+(index==2?interact.length:0.01f));
+                Assert.That(SegmentIndex,Is.EqualTo(index));
+                Assert.That(Cancel(execution),Is.True);
+                Assert.That(Cancel(execution),Is.True,"repeated cancellation is idempotent");
+                Assert.That(State,Is.EqualTo("cancelled"));
+                Assert.That(animator.applyRootMotion,Is.EqualTo(rootMotion));
+            }
+            yield return null;
+        }
+
+        [UnityTest] public IEnumerator FailedSegmentSwitchReleasesGraphAndRestoresRootMotion()
+        {
+            var interact=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",-2328835098782832033L);
+            var jab=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",-7321412271681594418L);
+            SetSequence(clip,interact,jab);
+            var rootMotion=animator.applyRootMotion;
+            Assert.That(Begin("broken-switch"),Is.True);
+            var segments=(Array)action.GetType().GetField("segments",PrivateInstance).GetValue(action);
+            var second=segments.GetValue(1);
+            second.GetType().GetField("clip",PrivateInstance).SetValue(second,null);
+            Assert.DoesNotThrow(()=>Advance(clip.length+0.01f));
+            Assert.That(State,Is.EqualTo("failed"));
+            Assert.That(type.GetProperty("ActionFailure").GetValue(bindings).ToString(),Does.StartWith("action_segment_failed:"));
+            Assert.That(animator.applyRootMotion,Is.EqualTo(rootMotion));
+            var graph=type.GetField("actionGraph",PrivateInstance).GetValue(bindings);
+            Assert.That((bool)graph.GetType().GetMethod("IsValid").Invoke(graph,null),Is.False);
+            yield return null;
         }
     }
 }

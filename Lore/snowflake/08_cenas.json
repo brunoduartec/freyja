@@ -1,0 +1,468 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "08_cenas",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/06_sinopse_expandida.json",
+    "Lore/snowflake/07_fichas_personagens.json"
+  ],
+  "derivado_de": [
+    "S6-MOV-01",
+    "S6-MOV-02",
+    "S6-MOV-03",
+    "S6-MOV-04",
+    "S6-MOV-05",
+    "S6-MOV-06",
+    "S6-MOV-07",
+    "S6-MOV-08",
+    "S6-MOV-09",
+    "S6-MOV-10",
+    "S6-MOV-11",
+    "S6-MOV-12",
+    "S6-MOV-13",
+    "S6-MOV-14",
+    "S6-MOV-15",
+    "S7-CHAR-NILO",
+    "S7-CHAR-LARA",
+    "S7-CHAR-BRENO",
+    "S7-CHAR-ARTUR_MARCAL",
+    "S7-CHAR-ROSA_MARCAL",
+    "S7-CHAR-CAIO_MARCAL",
+    "S7-CHAR-NUNO_PIRES",
+    "S7-CHAR-LIDIA_PIRES",
+    "S7-CHAR-BIA_PIRES",
+    "S7-CHAR-TERESA_FARIA",
+    "S7-CHAR-CLARA_FARIA",
+    "S7-CHAR-RAUL_MARCAL",
+    "S7-CHAR-NINA_MARCAL",
+    "S7-CHAR-JOAQUIM_NEVES",
+    "S7-CHAR-ELISA_NEVES",
+    "S7-CHAR-MAURO_NEVES",
+    "S7-CHAR-DUDA_NEVES",
+    "S7-CHAR-AMELIA_FARIA",
+    "S7-CHAR-SARA_FARIA",
+    "S7-CHAR-TOMAS_FARIA",
+    "S7-CHAR-IVO_BATISTA",
+    "S7-CHAR-HELENA_BATISTA",
+    "S7-CHAR-LUANA_BATISTA",
+    "S7-CHAR-DALVA_SEIXAS",
+    "S7-CHAR-OSVALDO_SEIXAS",
+    "S7-CHAR-BENTO_NOGUEIRA",
+    "S7-CHAR-JOANA_NOGUEIRA",
+    "S7-CHAR-RITA_NOGUEIRA",
+    "S7-CHAR-INES_COSTA",
+    "S7-CHAR-MARINA_COSTA",
+    "S7-CHAR-VITOR_GOMES",
+    "S7-CHAR-ANDRE_GOMES",
+    "S7-CHAR-CECILIA_MOURA",
+    "S7-CHAR-MAURA"
+  ],
+  "expansao": "Converte a sinopse de quinze capítulos em quinze cenas; cada uma tem foco, objetivo e participantes.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "cenas": [
+      {
+        "id": "S8-SCENE-01",
+        "titulo": "A ilha que cabia no caderno",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Nilo desenhava ilhas como quem procura uma resposta. Primeiro o contorno, depois os caminhos, por fim os nomes. Se a linha fechava, dizia ele, o lugar estava entendido. Lara nunca concordava. Preferia ligar o gravador e ouvir aquilo que o mapa não guardava: a ",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal"
+        ],
+        "origens": [
+          "D-001-I3",
+          "D-003-I3",
+          "D-004-I3"
+        ],
+        "movimento_id": "S6-MOV-01",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-02",
+        "titulo": "Trinta e três",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Artur Marçal parou diante dos visitantes sem sorrir. “Quando vão embora?” perguntou. Não era uma saudação. Nilo respondeu que ainda não sabiam. Artur abriu o caderno e esperou os nomes. “Nilo. Lara. Breno.” Escreveu cada um numa linha. O lápis avançou, parou e",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "nuno_pires",
+          "raul_marcal"
+        ],
+        "origens": [
+          "D-001-I3",
+          "D-002-I3"
+        ],
+        "movimento_id": "S6-MOV-02",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-03",
+        "titulo": "O caderno aberto",
+        "ponto_de_vista": "nilo",
+        "objetivo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como s",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "raul_marcal",
+          "nina_marcal",
+          "ines_costa",
+          "cecilia_moura"
+        ],
+        "origens": [
+          "D-002-I3",
+          "D-009-I3"
+        ],
+        "movimento_id": "S6-MOV-03",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-04",
+        "titulo": "Antes que o sol toque o mar",
+        "ponto_de_vista": "nilo",
+        "objetivo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de A",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "raul_marcal",
+          "nina_marcal",
+          "osvaldo_seixas"
+        ],
+        "origens": [
+          "D-004-I3",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "movimento_id": "S6-MOV-04",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-05",
+        "titulo": "O que fica depois da cura",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Rosa não perguntou se Artur estava arrependido. Perguntou se sabia onde estava. Ele olhou para o galpão, depois para as mãos. “Eu risquei alguém?” “Não”, respondeu ela. “Você tentou.” Artur fechou os olhos. A lembrança que tinha era só um ruído no ouvido e a s",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "nuno_pires"
+        ],
+        "origens": [
+          "D-008-I3"
+        ],
+        "movimento_id": "S6-MOV-05",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-06",
+        "titulo": "A sala onde os livros trocam de casa",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando La",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "osvaldo_seixas",
+          "maura"
+        ],
+        "origens": [
+          "D-008-I3",
+          "D-008-I3"
+        ],
+        "movimento_id": "S6-MOV-06",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-07",
+        "titulo": "O menino que lembrava das estações",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Joaquim Neves morava sozinho numa casa pequena afastada das outras. Quando os amigos chegaram, estava separando sementes e não ergueu a cabeça. “Vocês vieram pelo caminho de baixo?” perguntou. Breno mostrou o mapa. Joaquim concordou. “Por baixo das hortas a su",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "joaquim_neves",
+          "maura"
+        ],
+        "origens": [
+          "D-006-I3",
+          "D-007-I3",
+          "D-013-I3",
+          "D-008-I3"
+        ],
+        "movimento_id": "S6-MOV-07",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-08",
+        "titulo": "A regra dos trinta",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Joaquim contou o resto quando os quatro ficaram sozinhos. A maldição respondia ao número de pessoas em terra: se ao amanhecer houvesse mais de trinta, um morador vivo elegível seria possuído. Os visitantes contavam para o limite, mas nunca podiam ser escolhido",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "joaquim_neves",
+          "maura"
+        ],
+        "origens": [
+          "D-005-I3",
+          "D-006-I3",
+          "D-009-I3"
+        ],
+        "movimento_id": "S6-MOV-08",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-09",
+        "titulo": "A segunda manhã",
+        "ponto_de_vista": "nilo",
+        "objetivo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "sara_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista"
+        ],
+        "origens": [
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "movimento_id": "S6-MOV-09",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-10",
+        "titulo": "A pergunta que não podia ser feita",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma ",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "joaquim_neves",
+          "sara_faria",
+          "luana_batista"
+        ],
+        "origens": [
+          "D-003-I3",
+          "D-010-I3"
+        ],
+        "movimento_id": "S6-MOV-10",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-11",
+        "titulo": "O terceiro amanhecer",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degr",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "cecilia_moura"
+        ],
+        "origens": [
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "movimento_id": "S6-MOV-11",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-12",
+        "titulo": "O que os três aprenderam",
+        "ponto_de_vista": "nilo",
+        "objetivo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "nuno_pires",
+          "bia_pires",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "ivo_batista",
+          "luana_batista",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "cecilia_moura",
+          "maura"
+        ],
+        "origens": [
+          "D-003-I3",
+          "D-004-I3",
+          "D-010-I3"
+        ],
+        "movimento_id": "S6-MOV-12",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-13",
+        "titulo": "Convites sem cobrança",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "nuno_pires",
+          "lidia_pires",
+          "bia_pires",
+          "teresa_faria",
+          "clara_faria",
+          "raul_marcal",
+          "nina_marcal",
+          "joaquim_neves",
+          "elisa_neves",
+          "mauro_neves",
+          "duda_neves",
+          "amelia_faria",
+          "sara_faria",
+          "tomas_faria",
+          "dalva_seixas",
+          "osvaldo_seixas",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "ines_costa",
+          "marina_costa",
+          "vitor_gomes",
+          "andre_gomes",
+          "cecilia_moura"
+        ],
+        "origens": [
+          "D-010-I3",
+          "D-014-I3"
+        ],
+        "movimento_id": "S6-MOV-13",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-14",
+        "titulo": "A mesa dos trinta",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "nuno_pires",
+          "lidia_pires",
+          "bia_pires",
+          "teresa_faria",
+          "clara_faria",
+          "raul_marcal",
+          "nina_marcal",
+          "joaquim_neves",
+          "elisa_neves",
+          "mauro_neves",
+          "duda_neves",
+          "amelia_faria",
+          "sara_faria",
+          "tomas_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "dalva_seixas",
+          "osvaldo_seixas",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "ines_costa",
+          "marina_costa",
+          "vitor_gomes",
+          "andre_gomes",
+          "cecilia_moura",
+          "maura"
+        ],
+        "origens": [
+          "D-010-I3",
+          "D-014-I3"
+        ],
+        "movimento_id": "S6-MOV-14",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S8-SCENE-15",
+        "titulo": "O livro do que se reparte",
+        "ponto_de_vista": "nilo",
+        "objetivo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem a",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "joaquim_neves",
+          "duda_neves",
+          "amelia_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "maura"
+        ],
+        "origens": [
+          "D-010-I3",
+          "D-011-I3"
+        ],
+        "movimento_id": "S6-MOV-15",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      }
+    ]
+  }
+}

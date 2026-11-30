@@ -51,6 +51,17 @@
 - A ordem do array, os IDs e todas as referências entram no conteúdo assinado da revisão. Reordenação exige revisão nova; conflito preserva o rascunho.
 - Continua uma instância escritora por raiz, com as condições documentadas em `specs/106-action-foundation/contracts/action-api.md`; esta feature não promete locking contra escritores externos não cooperantes.
 
+## Verificação do gate de entrada — 2026-11-30
+
+- A verificação inicial encontrou o Editor inacessível e o catálogo sem pasta de animações. Após o Editor voltar a responder, selecionei a pasta `Assets/ThirdParty/Quaternius/Universal Animation Library` em `Freyja/ProjectSettings/FreyjaStudioFolders.json` e preparei três clips usando o `StudioProofExporter.PublishSources` existente. O pipeline já usado para preparar itens individuais foi preservado; não alterei FBX, prefab, cena ou pipeline de exportação.
+- Geração publicada: `940f2594c01d4e5984a5ea4070ad6a1d`. Os três itens no catálogo estão `ready`, têm duração confirmada pelo Unity, `loop=false` e rig signature comum `33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48`:
+  - `Armature|PickUp_Table`: GUID `5e220a3c389264677988ae10c5482184`, local file ID `2857599376137209812`, 0.8333334 s.
+  - `Armature|Interact`: GUID `5e220a3c389264677988ae10c5482184`, local file ID `-2328835098782832033`, 2.0 s.
+  - `Armature|Punch_Jab`: GUID `5e220a3c389264677988ae10c5482184`, local file ID `-7321412271681594418`, 0.8666667 s.
+- `UAL1_Standard.fbx` é importado como Humanoid (`animationType: 3`); o README e `License.txt` declaram CC0 1.0. Os três subclips compartilham o mesmo FBX/rig e todos foram resolvidos por `AssetDatabase` como `AnimationClip` com os mesmos GUIDs e local file IDs do catálogo.
+- O Unity MCP `validate_attachment` retornou `status=200, valid=true` para cada clip na geração atual, com o prop de prova preparado. A rota de manifesto de fonte monta personagem, clip, osso e prop da mesma entrada. `PreviewScene.loadAssets` mantém uma única propriedade `character`, remove e descarta o modelo anterior quando a origem muda e cria um mixer para o modelo corrente; `selectClip` escolhe a animação desse modelo. Assim, as fontes podem ser referenciadas sucessivamente pela prévia atual sem personagem simultâneo duplicado nem nova exportação.
+- **Resultado:** T001, T002 e T003 concluídas. O Editor respondeu em 6000.3.25f1; `Ilha_Principal` estava aberta, ativa e limpa. A preparação usou cenas Preview temporárias que são fechadas pelo exportador.
+
 ## Riscos a fechar antes da implementação
 
 1. Publicar e comprovar três clips prontos, não-loop e compatíveis com o mesmo rig. O catálogo de prova 106 não satisfaz sozinho esse gate.

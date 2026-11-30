@@ -1,0 +1,521 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "00_brainstorms",
+  "estado": "completo",
+  "fontes": [
+    "GDD.md",
+    "GDD.md#Decisões em aberto",
+    "specs/111-snowflake-iterativo/research.md"
+  ],
+  "derivado_de": [
+    "GDD-canonico",
+    "D-013-I3",
+    "D-014-I3",
+    "D-016-I3"
+  ],
+  "expansao": "Registra as primeiras decisões inventadas para o conto. Em cada decisão, as duas primeiras ideias são descartadas antes de selecionar uma alternativa posterior.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "regra_aplicada": {
+      "primeiras_duas": "descartada_primeiras_duas",
+      "ideias_descartadas_nao_alimentam_etapas_seguinte": true,
+      "selecionada_permanece_proposta_ate_aprovacao": true,
+      "filtros": [
+        "não contradizer GDD.md",
+        "não repetir escolhas já selecionadas no projeto",
+        "preferir consequência humana concreta a solução de presságio ou vilão secreto"
+      ],
+      "limite_de_originalidade": "A checagem cobre o cânone de Freyja e as ideias selecionadas no projeto, não toda a ficção existente."
+    },
+    "decisoes": [
+      {
+        "id": "D-001",
+        "questao": "Que acontecimento faz os visitantes perceberem que a chegada causa medo?",
+        "limites_canonicos": [
+          "Os visitantes desembarcam sem aviso.",
+          "A vila desencoraja visitantes e teme haver mais de 30 pessoas em terra."
+        ],
+        "alternativas": [
+          {
+            "id": "D-001-I1",
+            "ordem": 1,
+            "texto": "Uma tempestade destrói o barco e prende os três à ilha.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Saída forçada contradiz a possibilidade canônica de os visitantes voltarem ao mar no próprio barco e é um recurso previsível."
+          },
+          {
+            "id": "D-001-I2",
+            "ordem": 2,
+            "texto": "O caderno do cais contém os nomes dos visitantes antes de eles chegarem.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Transforma a abertura em profecia e repete o clichê de destino escrito antes da escolha."
+          },
+          {
+            "id": "D-001-I3",
+            "ordem": 3,
+            "texto": "Ao registrar as três chegadas, Artur ouve o galo, interrompe a contagem em 33 e fecha o caderno sem explicar por quê.",
+            "estado": "selecionada",
+            "motivo": "O sinal e a reação institucional criam uma pergunta concreta ligada ao medo canônico da contagem, sem explicar o mistério cedo."
+          }
+        ],
+        "selecionada_id": "D-001-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-002",
+        "questao": "Por que os visitantes escolhem ficar quando podem partir?",
+        "limites_canonicos": [
+          "Os três visitantes podem deixar a ilha no próprio barco.",
+          "O prazo da investigação é de até três dias."
+        ],
+        "alternativas": [
+          {
+            "id": "D-002-I1",
+            "ordem": 1,
+            "texto": "O motor do barco quebra e exige três dias de reparo.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Retira a escolha dos visitantes e inventa uma barreira mecânica que não pertence ao cânone."
+          },
+          {
+            "id": "D-002-I2",
+            "ordem": 2,
+            "texto": "Artur tranca o cais e impede que saiam.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Converte moradores em carcereiros e contradiz a liberdade canônica de retorno dos visitantes."
+          },
+          {
+            "id": "D-002-I3",
+            "ordem": 3,
+            "texto": "Ao amanhecer, veem Artur possuído e decidem ajudá-lo; depois da cura, ficam por escolha própria para entender por que a mesma ameaça voltará.",
+            "estado": "selecionada",
+            "motivo": "A decisão nasce de uma vida em risco que testemunharam e preserva a agência dos protagonistas."
+          }
+        ],
+        "selecionada_id": "D-002-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-003",
+        "questao": "Quem é o protagonista e que crença precisa rever?",
+        "limites_canonicos": [
+          "O protagonista é um dos três amigos e conduz a investigação a pé, por conversa e observação."
+        ],
+        "alternativas": [
+          {
+            "id": "D-003-I1",
+            "ordem": 1,
+            "texto": "Nilo é o descendente secreto da bruxa e o único capaz de quebrar o feitiço.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Introduz sangue especial e solução de escolhido, desviando o arco da responsabilidade coletiva."
+          },
+          {
+            "id": "D-003-I2",
+            "ordem": 2,
+            "texto": "Nilo já conhece a maldição e esconde sua identidade dos amigos.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Retira do jogador a descoberta gradual e reaproveita o clichê do protagonista que sabe tudo desde o início."
+          },
+          {
+            "id": "D-003-I3",
+            "ordem": 3,
+            "texto": "Nilo, cartógrafo amador que acredita que um registro exato convence qualquer pessoa, aprende que mapear fatos não substitui escutar nem criar confiança.",
+            "estado": "selecionada",
+            "motivo": "Faz o arco nascer da investigação e o transforma em mudança de postura, não em poder sobrenatural."
+          }
+        ],
+        "selecionada_id": "D-003-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-004",
+        "questao": "Que competências e relações tornam os dois amigos úteis sem resolverem o mistério no lugar do protagonista?",
+        "limites_canonicos": [
+          "São dois amigos que chegam junto com o protagonista."
+        ],
+        "alternativas": [
+          {
+            "id": "D-004-I1",
+            "ordem": 1,
+            "texto": "Lara é especialista em ocultismo e Breno, um investigador policial aposentado.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Competências prontas demais substituem a curiosidade comum dos visitantes e não combinam com férias entre amigos."
+          },
+          {
+            "id": "D-004-I2",
+            "ordem": 2,
+            "texto": "Os amigos são apenas alívio cômico e desaparecem assim que começa o perigo.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Reduz a amizade a função decorativa e contradiz a jornada compartilhada."
+          },
+          {
+            "id": "D-004-I3",
+            "ordem": 3,
+            "texto": "Lara registra sons e percebe pausas que as pessoas escondem; Breno desenha percursos e nota como os caminhos ligam casas, cisterna e cais.",
+            "estado": "selecionada",
+            "motivo": "Dá a cada amigo um modo cotidiano de observar e oferece ao jogador perspectivas complementares."
+          }
+        ],
+        "selecionada_id": "D-004-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-005",
+        "questao": "O que mantém o conflito humano da história?",
+        "limites_canonicos": [
+          "A bruxa era boa.",
+          "A comunidade tinha preconceito, brigas entre famílias e intolerância entre gerações."
+        ],
+        "alternativas": [
+          {
+            "id": "D-005-I1",
+            "ordem": 1,
+            "texto": "Um vilão individual planejou toda a maldição para dominar a ilha.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Contradiz a origem canônica da maldição e simplifica o conflito em culpado único."
+          },
+          {
+            "id": "D-005-I2",
+            "ordem": 2,
+            "texto": "Uma sociedade secreta controla cada família e conhece todos os segredos.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Acrescenta uma organização não sustentada pelo GDD e desloca a investigação para uma conspiração previsível."
+          },
+          {
+            "id": "D-005-I3",
+            "ordem": 3,
+            "texto": "O conflito continua porque cada geração repete uma regra de escassez e suspeita, mesmo quando já não lembra quem a criou.",
+            "estado": "selecionada",
+            "motivo": "Mantém a responsabilidade espalhada na comunidade e liga a ferida antiga às relações atuais."
+          }
+        ],
+        "selecionada_id": "D-005-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-006",
+        "questao": "Qual morador existente conheceu Maura e guarda a condição de encerramento?",
+        "limites_canonicos": [
+          "O idoso deve ser um dos moradores existentes.",
+          "Ele conheceu pessoalmente a bruxa, vive afastado e sabe da festa."
+        ],
+        "alternativas": [
+          {
+            "id": "D-006-I1",
+            "ordem": 1,
+            "texto": "Criar um décimo primeiro ancião, recém-chegado do continente.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Contradiz a decisão de que o idoso pertence ao elenco existente."
+          },
+          {
+            "id": "D-006-I2",
+            "ordem": 2,
+            "texto": "Dar o segredo a Artur, que conhece a bruxa por meio de documentos.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Artur não é idoso nem testemunha direta; a ideia elimina a função de memória viva do personagem."
+          },
+          {
+            "id": "D-006-I3",
+            "ordem": 3,
+            "texto": "Joaquim Neves, 72 anos, é o idoso que conheceu Maura; como jardineiro, guarda a memória em ciclos de cultivo e mora na casa afastada que ainda precisa ser posicionada.",
+            "estado": "selecionada",
+            "motivo": "Escolhe um idoso já existente no elenco e conecta sua personalidade e trabalho à memória das estações."
+          }
+        ],
+        "selecionada_id": "D-006-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-007",
+        "questao": "Que episódio concreto tornou a intolerância da comunidade pessoal para Maura?",
+        "limites_canonicos": [
+          "Maura era boa, buscava paz e refúgio e se irou com preconceito, conflitos familiares e intolerância geracional."
+        ],
+        "alternativas": [
+          {
+            "id": "D-007-I1",
+            "ordem": 1,
+            "texto": "Maura era uma princesa que retornou para tomar o trono do vilarejo.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Importa uma intriga de poder alheia ao cenário pesqueiro e contradiz seu refúgio simples."
+          },
+          {
+            "id": "D-007-I2",
+            "ordem": 2,
+            "texto": "Um único morador destruiu a casa de Maura por ciúme e ela o amaldiçoou.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Reduz o preconceito coletivo a vingança contra uma pessoa e simplifica a causa canônica."
+          },
+          {
+            "id": "D-007-I3",
+            "ordem": 3,
+            "texto": "Durante uma estiagem, Maura abriu a cisterna que ajudara a recuperar para todas as famílias; elas disputaram quem merecia água e a expulsaram da mesa por ser de fora. A recusa repetida entre gerações despertou sua ira.",
+            "estado": "selecionada",
+            "motivo": "Concretiza a intolerância em um recurso compartilhado e permite que o final repare a relação por generosidade voluntária."
+          }
+        ],
+        "selecionada_id": "D-007-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-008",
+        "questao": "Como os visitantes podem reconstruir o passado sem uma carta que explique tudo?",
+        "limites_canonicos": [
+          "A investigação cruza pistas, registros, depoimentos e versões distintas."
+        ],
+        "alternativas": [
+          {
+            "id": "D-008-I1",
+            "ordem": 1,
+            "texto": "Uma carta intacta de Maura revela a história e a solução completas.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Concentra verdade e resposta num documento expositivo e se aproxima de um dispositivo já comum no mistério."
+          },
+          {
+            "id": "D-008-I2",
+            "ordem": 2,
+            "texto": "Um mapa secreto com símbolos mágicos conduz a um tesouro que contém o segredo.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Desvia o jogo da observação de pessoas e transforma a investigação social numa caça ao tesouro."
+          },
+          {
+            "id": "D-008-I3",
+            "ordem": 3,
+            "texto": "Nilo, Lara e Breno comparam o caderno do cais, fotografias da sala comunitária e registros de água e sementes; nenhuma fonte basta sozinha.",
+            "estado": "selecionada",
+            "motivo": "Usa o hábito de observar e cruzar evidências já previsto no jogo, e recompensa perspectivas complementares."
+          }
+        ],
+        "selecionada_id": "D-008-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-009",
+        "questao": "Que progressão concreta dá forma à urgência de três dias?",
+        "limites_canonicos": [
+          "Há no máximo três dias.",
+          "Em cada amanhecer com mais de 30 pessoas, um morador elegível pode ser possuído.",
+          "A lagarta rosa cura a possessão."
+        ],
+        "alternativas": [
+          {
+            "id": "D-009-I1",
+            "ordem": 1,
+            "texto": "Um relógio mágico conta as horas e muda de cor a cada dia.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Adiciona um mecanismo mágico redundante quando o amanhecer e o pôr do sol já estruturam a urgência."
+          },
+          {
+            "id": "D-009-I2",
+            "ordem": 2,
+            "texto": "O galo escolhe verbalmente quem será possuído e fala com os visitantes.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Transforma um sinal observado em personagem-oráculo e entrega explicações sem investigação."
+          },
+          {
+            "id": "D-009-I3",
+            "ordem": 3,
+            "texto": "Artur é possuído no primeiro amanhecer, Luana no segundo e Ivo no terceiro; os amigos precisam observar cada desvio, encontrar a lagarta rosa e curar cada pessoa antes do pôr do sol.",
+            "estado": "selecionada",
+            "motivo": "Usa personagens e regra temporal já estabelecidos, com uma escalada familiar e consequência crescente."
+          }
+        ],
+        "selecionada_id": "D-009-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-010",
+        "questao": "Como levar os moradores à contribuição final sem revelar que ela encerra a maldição?",
+        "limites_canonicos": [
+          "A festa exige contribuição voluntária dos moradores vivos presentes.",
+          "Os participantes não podem saber que a festa encerra a maldição; Joaquim é a exceção."
+        ],
+        "alternativas": [
+          {
+            "id": "D-010-I1",
+            "ordem": 1,
+            "texto": "Nilo anuncia que a festa é um ritual para quebrar a maldição.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Viola diretamente a condição canônica de desconhecimento dos participantes."
+          },
+          {
+            "id": "D-010-I2",
+            "ordem": 2,
+            "texto": "Os visitantes obrigam cada casa a entregar um prato e uma ferramenta.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Viola a condição de contribuição de bom grado e repete a lógica coercitiva que causou o conflito."
+          },
+          {
+            "id": "D-010-I3",
+            "ordem": 3,
+            "texto": "Joaquim convida Nilo a organizar uma mesa comum de agradecimentos por ajuda recebida; cada morador escolhe livremente o que oferece e a quem agradecer, sem saber da função contra a maldição.",
+            "estado": "selecionada",
+            "motivo": "Faz a união existir por relações reais, não por manipulação mágica ou informação proibida."
+          }
+        ],
+        "selecionada_id": "D-010-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-011",
+        "questao": "Que imagem dá unidade ao conto e fecha o arco de Nilo?",
+        "limites_canonicos": [
+          "O final precisa mostrar a festa e o encerramento da maldição."
+        ],
+        "alternativas": [
+          {
+            "id": "D-011-I1",
+            "ordem": 1,
+            "texto": "O vilarejo explode em luz e todos esquecem a bruxa.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Esconde a reconciliação humana atrás de um espetáculo mágico e apaga a história que o jogador descobriu."
+          },
+          {
+            "id": "D-011-I2",
+            "ordem": 2,
+            "texto": "Nilo recebe uma medalha e é declarado salvador da ilha.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Contradiz a solução coletiva e recoloca o protagonista no centro da conquista."
+          },
+          {
+            "id": "D-011-I3",
+            "ordem": 3,
+            "texto": "Na última página do caderno, Nilo desenha a mesa cheia sem numerar quem merece um lugar; ao amanhecer, os barcos atravessam a enseada e os visitantes podem partir.",
+            "estado": "selecionada",
+            "motivo": "Fecha o arco de Nilo com a mudança de olhar e mostra, de forma cotidiana, que a passagem foi aberta."
+          }
+        ],
+        "selecionada_id": "D-011-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-012",
+        "questao": "Qual título liga livro, água e generosidade sem resumir a trama?",
+        "limites_canonicos": [
+          "O título é proposta editorial e não altera fatos do jogo."
+        ],
+        "alternativas": [
+          {
+            "id": "D-012-I1",
+            "ordem": 1,
+            "texto": "A Maldição dos Trinta",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "É descritivo e repete o próprio número do GDD sem acrescentar um ponto de vista."
+          },
+          {
+            "id": "D-012-I2",
+            "ordem": 2,
+            "texto": "A Bruxa do Poço",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Reduz Maura à crença equivocada da vila e transforma o título em rótulo de lenda."
+          },
+          {
+            "id": "D-012-I3",
+            "ordem": 3,
+            "texto": "O Livro do que se Reparte",
+            "estado": "selecionada",
+            "motivo": "Une os registros que sustentam a investigação ao gesto coletivo que resolve a história."
+          }
+        ],
+        "selecionada_id": "D-012-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-013",
+        "questao": "Que nome editorial dar à bruxa boa, ainda sem nome no GDD?",
+        "limites_canonicos": [
+          "O GDD chama-a de bruxa boa e deixa sua identidade nominal aberta."
+        ],
+        "alternativas": [
+          {
+            "id": "D-013-I1",
+            "ordem": 1,
+            "texto": "Chamar a personagem de Senhora do Poço, um epíteto que repete o rótulo equivocado da vila.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Torna o nome um motivo de reconhecimento pessoal, não um novo poder ou linhagem."
+          },
+          {
+            "id": "D-013-I2",
+            "ordem": 2,
+            "texto": "Manter a personagem sem nome para não criar intimidade nem individualidade.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Preserva a ideia de que a bruxa é conhecida só pela função e reforça uma figura genérica."
+          },
+          {
+            "id": "D-013-I3",
+            "ordem": 3,
+            "texto": "Maura, nome simples usado em lembranças de Joaquim, sem mudar a verdade de que era boa.",
+            "estado": "selecionada",
+            "motivo": "Dá identidade humana à personagem e permite que Joaquim a recorde como pessoa."
+          }
+        ],
+        "selecionada_id": "D-013-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-014",
+        "questao": "Como o conto menciona todo o elenco da ilha sem transformar a investigação num catálogo?",
+        "limites_canonicos": [
+          "Os 30 moradores e as funções da tabela do GDD são fatos canônicos; a história precisa manter todos vivos e presentes na festa."
+        ],
+        "alternativas": [
+          {
+            "id": "D-014-I1",
+            "ordem": 1,
+            "texto": "Listar os nomes numa página de censo lida em voz alta, sem ligar ninguém à comunidade.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Suspende a narrativa para exposição e confunde a lista com evidência do mistério."
+          },
+          {
+            "id": "D-014-I2",
+            "ordem": 2,
+            "texto": "Fazer moradores sem fala desaparecerem da história e deixar o foco apenas no trio.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Apaga a comunidade que precisa realizar a resolução coletiva."
+          },
+          {
+            "id": "D-014-I3",
+            "ordem": 3,
+            "texto": "Usar as rotinas e relações já descritas no GDD para mostrar a participação de cada morador na investigação e na festa.",
+            "estado": "selecionada",
+            "motivo": "Mantém o foco nos protagonistas e dá presença nominal ao conjunto do elenco com tarefas já canônicas."
+          }
+        ],
+        "selecionada_id": "D-014-I3",
+        "estado_decisao": "proposta"
+      },
+      {
+        "id": "D-016",
+        "questao": "Como os três visitantes encontram a lagarta rosa e chegam a tempo de salvar cada pessoa possuída?",
+        "limites_canonicos": [
+          "A lagarta rosa cura a possessão.",
+          "A investigação cruza observação, conversa e rotina, e cada cura deve ocorrer antes do pôr do sol."
+        ],
+        "alternativas": [
+          {
+            "id": "D-016-I1",
+            "ordem": 1,
+            "texto": "Um mapa mágico aponta a lagarta assim que o possuído aparece.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Atribui ao mapa um poder que o cânone não prevê e substitui o trabalho de observação dos três amigos."
+          },
+          {
+            "id": "D-016-I2",
+            "ordem": 2,
+            "texto": "Um vendedor do continente entrega a lagarta já pronta para cada dia.",
+            "estado": "descartada_primeiras_duas",
+            "motivo": "Transforma a solução em fornecimento externo e tira dos protagonistas a investigação necessária."
+          },
+          {
+            "id": "D-016-I3",
+            "ordem": 3,
+            "texto": "Nilo compara horários e registros, Lara percebe desvios de som e rotina, e Breno mapeia os percursos de busca; juntos procuram nas áreas comuns da ilha e encontram a lagarta rosa antes do pôr do sol.",
+            "estado": "selecionada",
+            "motivo": "Distribui ações de investigação pelas habilidades cotidianas aprovadas para os três, sem inventar um objeto mágico ou dispensar a procura."
+          }
+        ],
+        "selecionada_id": "D-016-I3",
+        "estado_decisao": "proposta"
+      }
+    ]
+  }
+}

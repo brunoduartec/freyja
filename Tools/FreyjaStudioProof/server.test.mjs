@@ -859,6 +859,84 @@ async function actionRequest(path = "", method = "GET", body, headers = {}) {
     ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
 }
 
+test("ações v2 validam, preservam ordem e identidade e reabrem a revisão persistida", async () => {
+  const rig = asset("1c7454b1464f64940a8585f7c956067e", "2265145618601765656");
+  const signature = "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48";
+  const generationId = "89b4e81a9cf74efca72652905ff2dbc0";
+  const clips = [
+    asset("5e220a3c389264677988ae10c5482184", "2857599376137209812"),
+    asset("6e220a3c389264677988ae10c5482184", "2857599376137209813"),
+    asset("7e220a3c389264677988ae10c5482184", "2857599376137209814"),
+  ];
+  const durations = [0.8, 1.1, 0.9];
+  const catalog = { schemaVersion: 1, generationId, items: clips.map((clip, index) => ({
+    id: clip.guid + ":" + clip.localFileId, type: "animation", status: "ready", sourceAsset: clip,
+    character: rig, rigSignature: signature, durationSeconds: durations[index],
+  })) };
+  await writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify(catalog));
+  const id = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+  const segments = clips.map((clip, index) => ({
+    id: ["ffffffff-ffff-4fff-8fff-ffffffffffff", "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"][index],
+    clip, durationSeconds: durations[index], playback: "once", speed: 1,
+  }));
+  const draft = { schemaVersion: 2, id, name: "Sequência", catalogGenerationId: generationId,
+    rig: { ...rig, signature }, segments };
+
+  assert.equal((await actionRequest("/validate", "POST", draft)).status, 200);
+  const createdResponse = await actionRequest("", "POST", draft);
+  assert.equal(createdResponse.status, 201);
+  const created = await createdResponse.json();
+  const initialEtag = createdResponse.headers.get("etag");
+  assert.equal(initialEtag, `"${created.revision}"`);
+  assert.deepEqual(created.segments.map(segment => segment.id), segments.map(segment => segment.id));
+
+  const reordered = { ...created, segments: [created.segments[2], created.segments[0], created.segments[1]] };
+  const update = await actionRequest("/" + id, "PUT", reordered, { "if-match": initialEtag });
+  assert.equal(update.status, 200);
+  const saved = await update.json();
+  assert.notEqual(saved.revision, created.revision);
+  assert.deepEqual(saved.segments.map(segment => segment.id), [segments[2].id, segments[0].id, segments[1].id]);
+  assert.equal(saved.segments[0].clip.guid, clips[2].guid);
+  assert.equal((await actionRequest("/" + id + "/export?revision=" + created.revision)).status, 409);
+  assert.deepEqual(await (await actionRequest("/" + id + "/export?revision=" + saved.revision)).json(), saved);
+
+  const invalids = [
+    { ...saved, segments: [] },
+    { ...saved, segments: [...saved.segments, { ...saved.segments[0], id: "33333333-3333-4333-8333-333333333333" }] },
+    { ...saved, segments: [saved.segments[0], { ...saved.segments[1], id: saved.segments[0].id }] },
+    { ...saved, segments: [saved.segments[0], { ...saved.segments[1], clip: asset("a".repeat(32), "9") }] },
+    { ...saved, segments: [saved.segments[0], { ...saved.segments[1], durationSeconds: 4 }] },
+    { ...saved, rig: { ...saved.rig, signature: "b".repeat(64) } },
+    { ...saved, schemaVersion: 1 },
+  ];
+  for (const invalid of invalids) {
+    const response = await actionRequest("/" + id, "PUT", invalid, { "if-match": `"${saved.revision}"` });
+    assert.equal(response.status, 422);
+  }
+  const reboundSegments = saved.segments.map(segment => ({ ...segment }));
+  reboundSegments[0] = { ...reboundSegments[0], clip: clips[1], durationSeconds: durations[1] };
+  const rebound = await actionRequest("/" + id, "PUT", { ...saved, segments: reboundSegments }, { "if-match": `"${saved.revision}"` });
+  assert.equal(rebound.status, 422, "IDs existentes não podem migrar para outro clip");
+  assert.deepEqual(await (await actionRequest("/" + id)).json(), saved);
+
+  catalog.items[2].loop = true;
+  await writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify(catalog));
+  assert.equal((await actionRequest("/validate", "POST", saved)).status, 422, "o catálogo valida também o último segmento");
+  delete catalog.items[2].loop;
+  await writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify(catalog));
+
+  const stale = await actionRequest("/" + id, "PUT", { ...saved, name: "Rascunho antigo" }, { "if-match": initialEtag });
+  assert.equal(stale.status, 412);
+  const conflict = await stale.json();
+  assert.equal(conflict.revision, saved.revision);
+  assert.deepEqual(conflict.document, saved);
+  await stopService();
+  await startService();
+  const reopened = await actionRequest("/" + id);
+  assert.equal(reopened.headers.get("etag"), `"${saved.revision}"`);
+  assert.deepEqual(await reopened.json(), saved);
+});
+
 test("ações preservam identidade e dados em concorrência, reinício e falhas", async () => {
   const rig = asset("1c7454b1464f64940a8585f7c956067e", "2265145618601765656");
   const clip = asset("5e220a3c389264677988ae10c5482184", "2857599376137209812");
@@ -891,7 +969,7 @@ test("ações preservam identidade e dados em concorrência, reinício e falhas"
   await stopService(); await startService();
   assert.deepEqual(await (await actionRequest("/" + created.id)).json(), winning);
   const invalids = [
-    { ...winning, schemaVersion: 2 }, { ...winning, props: [] },
+    { ...winning, schemaVersion: 3 }, { ...winning, props: [] },
     { ...winning, rig: { ...winning.rig, signature: "b".repeat(64) } },
     { ...winning, segments: [{ ...winning.segments[0], clip: asset("f".repeat(32), "1") }] },
     { ...winning, segments: [{ ...winning.segments[0], clip: asset(clip.guid, "9223372036854775808") }] },

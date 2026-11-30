@@ -12,9 +12,9 @@
 
 **Purpose**: Confirmar fontes de teste e preservar compatibilidade antes de alterar contratos ou runtime.
 
-- [ ] T001 Registrar o estado inicial das rotas, schema v1, ETag e geração de catálogo em `specs/107-action-sequence-authoring/research.md`; manter fixtures de v1 existentes sem alteração semântica.
-- [ ] T002 [P] Encontrar três clips prontos, não-loop e compatíveis com o mesmo rig; registrar geração, GUID, local file ID, duração e licença em `specs/107-action-sequence-authoring/research.md`.
-- [ ] T003 Confirmar que os três clips podem ser referenciados pela prévia sem duplicar personagem nem alterar o pipeline de exportação; registrar a decisão e evidência em `specs/107-action-sequence-authoring/research.md`.
+- [X] T001 Registrar o estado inicial das rotas, schema v1, ETag e geração de catálogo em `specs/107-action-sequence-authoring/research.md`; manter fixtures de v1 existentes sem alteração semântica. Evidência de 2026-11-30: geração `51111dab716e456bab6729c6d3d6035e`, pasta de animações indisponível e zero clips no catálogo ativo.
+- [X] T002 [P] Encontrar três clips prontos, não-loop e compatíveis com o mesmo rig; registrar geração, GUID, local file ID, duração e licença em `specs/107-action-sequence-authoring/research.md`. Evidência: geração `940f2594c01d4e5984a5ea4070ad6a1d`, três itens `ready`, `loop=false`, rig signature comum e licença CC0 1.0.
+- [X] T003 Confirmar que os três clips podem ser referenciados pela prévia sem duplicar personagem nem alterar o pipeline de exportação; registrar a decisão e evidência em `specs/107-action-sequence-authoring/research.md`. Evidência: três validações Studio `200/valid=true`; `PreviewScene.loadAssets` descarta a fonte anterior e mantém um personagem/mixer ativo.
 
 **Gate**: T002 e T003 precisam passar antes de implementar histórias ou reduzir os critérios de aceite.
 
@@ -24,12 +24,12 @@
 
 **Purpose**: Definir e validar o modelo v2 compartilhado, mantendo v1 intacta. Bloqueia as histórias de autoria, preview e runtime.
 
-- [ ] T004 [P] Adicionar fixtures v2 ao `Tools/FreyjaStudioProof/server.test.mjs` e manter os casos v1 existentes como regressão de compatibilidade.
-- [ ] T005 Implementar validação de schema v2, de um a três segmentos, IDs únicos, rig, geração, referências e duração em `Tools/FreyjaStudioProof/server.mjs`.
-- [ ] T006 Atualizar canonicalização, revisão SHA-256 e leitura/gravação atômica para a ordem de segmentos v2 em `Tools/FreyjaStudioProof/server.mjs`, sem alterar a semântica v1.
-- [ ] T007 Estender criação, validação, leitura, atualização com `If-Match` e exportação existentes para v2 em `Tools/FreyjaStudioProof/server.mjs`; manter as rotas e respostas v1 compatíveis.
-- [ ] T008 Cobrir aceitação/rejeição v1/v2, limite, IDs duplicados, rig/referência inválidos, ordem na revisão, ETag e conflito concorrente em `Tools/FreyjaStudioProof/server.test.mjs`.
-- [ ] T009 Executar a suíte Node do serviço e confirmar que v1 continua válida e que os casos v2 passam; registrar comando e resultado em `specs/107-action-sequence-authoring/quickstart.md`.
+- [X] T004 [P] Adicionar fixtures v2 ao `Tools/FreyjaStudioProof/server.test.mjs` e manter os casos v1 existentes como regressão de compatibilidade.
+- [X] T005 Implementar validação de schema v2, de um a três segmentos, IDs únicos, rig, geração, referências e duração em `Tools/FreyjaStudioProof/server.mjs`.
+- [X] T006 Atualizar canonicalização, revisão SHA-256 e leitura/gravação atômica para a ordem de segmentos v2 em `Tools/FreyjaStudioProof/server.mjs`, sem alterar a semântica v1.
+- [X] T007 Estender criação, validação, leitura, atualização com `If-Match` e exportação existentes para v2 em `Tools/FreyjaStudioProof/server.mjs`; manter as rotas e respostas v1 compatíveis.
+- [X] T008 Cobrir aceitação/rejeição v1/v2, limite, IDs duplicados, rig/referência inválidos, ordem na revisão, ETag e conflito concorrente em `Tools/FreyjaStudioProof/server.test.mjs`.
+- [X] T009 Executar a suíte Node do serviço e confirmar que v1 continua válida e que os casos v2 passam; registrar comando e resultado em `specs/107-action-sequence-authoring/quickstart.md`.
 
 **Checkpoint**: API v2 validada e compatível com v1 antes da interface ou da importação Unity.
 
@@ -43,16 +43,16 @@
 
 ### Tests for User Story 1
 
-- [ ] T010 [P] [US1] Cobrir criação, reordenação, remoção, limite de três e estabilidade de IDs da lista em `Tools/FreyjaStudioProof/action-sequence-state.test.mjs`.
-- [ ] T011 [P] [US1] Cobrir carregamento, persistência após reinício, conflito `If-Match` e preservação do rascunho em `Tools/FreyjaStudioProof/server.test.mjs`.
+- [X] T010 [P] [US1] Cobrir criação, reordenação, remoção, limite de três e estabilidade de IDs da lista em `Tools/FreyjaStudioProof/action-sequence-state.test.mjs`.
+- [X] T011 [P] [US1] Cobrir carregamento, persistência após reinício, conflito `If-Match` e preservação do rascunho em `Tools/FreyjaStudioProof/server.test.mjs`.
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] Implementar modelo local de lista, operações adicionar/remover/mover e identidade estável em `Tools/FreyjaStudioProof/action-sequence-state.js`.
-- [ ] T013 [US1] Adicionar à página existente a lista de segmentos e controles de adicionar, remover e mover para cima/baixo em `Tools/FreyjaStudioProof/index.html`.
-- [ ] T014 [US1] Estilizar controles, seleção e estados de limite sem introduzir dependência de frontend em `Tools/FreyjaStudioProof/styles.css`.
-- [ ] T015 [US1] Integrar lista com catálogo, API v2, validação, salvamento otimista com revisão e recuperação de conflito em `Tools/FreyjaStudioProof/app.js`.
-- [ ] T016 [US1] Verificar uso por teclado, rótulos acessíveis, feedback de erro e preservação do rascunho na página existente; registrar passos em `specs/107-action-sequence-authoring/quickstart.md`.
+- [X] T012 [US1] Implementar modelo local de lista, operações adicionar/remover/mover e identidade estável em `Tools/FreyjaStudioProof/action-sequence-state.js`.
+- [X] T013 [US1] Adicionar à página existente a lista de segmentos e controles de adicionar, remover e mover para cima/baixo em `Tools/FreyjaStudioProof/index.html`.
+- [X] T014 [US1] Estilizar controles, seleção e estados de limite sem introduzir dependência de frontend em `Tools/FreyjaStudioProof/styles.css`.
+- [X] T015 [US1] Integrar lista com catálogo, API v2, validação, salvamento otimista com revisão e recuperação de conflito em `Tools/FreyjaStudioProof/app.js`.
+- [X] T016 [US1] Verificar uso por teclado, rótulos acessíveis, feedback de erro e preservação do rascunho na página existente; registrar passos em `specs/107-action-sequence-authoring/quickstart.md`.
 
 **Checkpoint**: Uma sequência deve poder ser editada e reaberta pela página e pelo cliente API usando o mesmo documento.
 
@@ -66,13 +66,13 @@
 
 ### Tests for User Story 2
 
-- [ ] T017 [P] [US2] Testar mapeamento absoluto/local, fronteiras exatas, fim, duração acumulada e seeks reversos em `Tools/FreyjaStudioProof/action-sequence-state.test.mjs`.
+- [X] T017 [P] [US2] Testar mapeamento absoluto/local, fronteiras exatas, fim, duração acumulada e seeks reversos em `Tools/FreyjaStudioProof/action-sequence-state.test.mjs`.
 
 ### Implementation for User Story 2
 
-- [ ] T019 [US2] Implementar função pura para mapear tempo absoluto a segmento e tempo local, incluindo regra de fronteira/fim, em `Tools/FreyjaStudioProof/action-sequence-state.js`.
-- [ ] T020 [US2] Estender a cena de prévia para carregar os clips compatíveis e selecionar deterministicamente segmento/tempo em `Tools/FreyjaStudioProof/preview-scene.js`.
-- [ ] T021 [US2] Ligar relógio acumulado, slider de busca, pausa e indicador de segmento atual à sequência em `Tools/FreyjaStudioProof/app.js`.
+- [X] T019 [US2] Implementar função pura para mapear tempo absoluto a segmento e tempo local, incluindo regra de fronteira/fim, em `Tools/FreyjaStudioProof/action-sequence-state.js`.
+- [X] T020 [US2] Estender a cena de prévia para carregar os clips compatíveis e selecionar deterministicamente segmento/tempo em `Tools/FreyjaStudioProof/preview-scene.js`.
+- [X] T021 [US2] Ligar relógio acumulado, slider de busca, pausa e indicador de segmento atual à sequência em `Tools/FreyjaStudioProof/app.js`.
 - [ ] T022 [US2] Revisar limites, playback e busca com a página no navegador e registrar evidência/limitações em `specs/107-action-sequence-authoring/quickstart.md`.
 
 **Checkpoint**: Playback e seek da sequência devem usar o mesmo mapeamento e respeitar cortes secos reproduzíveis.
@@ -87,17 +87,17 @@
 
 ### Tests for User Story 3
 
-- [ ] T023 [P] [US3] Testar importação v1/v2, ordem, referências diretas e rollback de documento inválido em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofActionImporterTests.cs`.
-- [ ] T024 [P] [US3] Testar cortes, conclusão, cancelamento em cada segmento, falha na troca, cancelamento repetido, desativação do NPC e regressão legada em `Freyja/Assets/_Project/NpcAnimation091/Tests/PlayMode/StudioActionPlaybackTests.cs`.
+- [X] T023 [P] [US3] Testar importação v1/v2, ordem, referências diretas e rollback de documento inválido em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofActionImporterTests.cs`.
+- [X] T024 [P] [US3] Testar cortes, conclusão, cancelamento em cada segmento, falha na troca, cancelamento repetido, desativação do NPC e regressão legada em `Freyja/Assets/_Project/NpcAnimation091/Tests/PlayMode/StudioActionPlaybackTests.cs`.
 
 ### Implementation for User Story 3
 
-- [ ] T025 [US3] Adicionar serialização de segmentos v2 com fallback de leitura para ações v1 em `Freyja/Assets/_Project/Studio/Actions/StudioAction.cs`.
-- [ ] T026 [US3] Atualizar importador para validar e serializar todos os clips na ordem, mantendo refs diretas e a leitura v1 em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofActionImporter.cs`.
-- [ ] T027 [US3] Implementar troca sequencial dentro da identidade e ciclo de vida já existentes, preservando ownership, root motion e limpeza em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/NpcAnimatorBindings.cs`.
-- [ ] T028 [US3] Confirmar que a porta de atividade inicia e cancela apenas uma operação por ação, sem alterar scheduler ou atividades legadas em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/NpcUnityActivityPorts.cs`.
-- [ ] T029 [US3] Executar testes Edit Mode e Play Mode no Unity; verificar Console, fronteiras, cancelamento e atividade legada; registrar evidência e bloqueios em `specs/107-action-sequence-authoring/quickstart.md`.
-- [ ] T030 [US3] Criar build Player de validação e verificar inclusão dos clips referenciados sem resolução por `AssetDatabase` em runtime; registrar resultado em `specs/107-action-sequence-authoring/quickstart.md`.
+- [X] T025 [US3] Adicionar serialização de segmentos v2 com fallback de leitura para ações v1 em `Freyja/Assets/_Project/Studio/Actions/StudioAction.cs`.
+- [X] T026 [US3] Atualizar importador para validar e serializar todos os clips na ordem, mantendo refs diretas e a leitura v1 em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofActionImporter.cs`.
+- [X] T027 [US3] Implementar troca sequencial dentro da identidade e ciclo de vida já existentes, preservando ownership, root motion e limpeza em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/NpcAnimatorBindings.cs`.
+- [X] T028 [US3] Confirmar que a porta de atividade inicia e cancela apenas uma operação por ação, sem alterar scheduler ou atividades legadas em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/NpcUnityActivityPorts.cs`.
+- [X] T029 [US3] Executar testes Edit Mode e Play Mode no Unity; verificar Console, fronteiras, cancelamento e atividade legada; registrar evidência e bloqueios em `specs/107-action-sequence-authoring/quickstart.md`.
+- [X] T030 [US3] Criar build Player de validação e verificar inclusão dos clips referenciados sem resolução por `AssetDatabase` em runtime; registrar resultado em `specs/107-action-sequence-authoring/quickstart.md`.
 
 **Checkpoint**: Ação v2 executa como uma operação completa por NPC; v1 e atividade legada continuam funcionando.
 
@@ -107,9 +107,9 @@
 
 **Purpose**: Consolidar documentação, compatibilidade e critérios de sucesso antes da revisão da entrega.
 
-- [ ] T031 [P] Atualizar guia de autoria, API e evidências de validação em `Tools/FreyjaStudioProof/README.md` e `specs/107-action-sequence-authoring/quickstart.md`.
+- [X] T031 [P] Atualizar guia de autoria, API e evidências de validação em `Tools/FreyjaStudioProof/README.md` e `specs/107-action-sequence-authoring/quickstart.md`.
 - [ ] T032 Verificar compatibilidade dos documentos v1 e v2, ordem/revisão, edição acessível, busca, importação, execução, cancelamento, build Player e limites conhecidos contra `specs/107-action-sequence-authoring/spec.md`.
-- [ ] T033 Verificar `git diff --check`, arquivos `.meta` necessários e ausência de alteração da cena principal não relacionada; registrar resultado final em `specs/107-action-sequence-authoring/quickstart.md`.
+- [X] T033 Verificar `git diff --check`, arquivos `.meta` necessários e ausência de alteração da cena principal não relacionada; registrar resultado final em `specs/107-action-sequence-authoring/quickstart.md`.
 
 ---
 

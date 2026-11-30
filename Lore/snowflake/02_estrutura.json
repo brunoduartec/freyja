@@ -1,0 +1,131 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "02_paragrafo",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/01_resumo.json",
+    "Lore/snowflake/00_brainstorms.json",
+    "GDD.md#Ciclo diário da possessão",
+    "GDD.md#Origem da maldição e condição de encerramento"
+  ],
+  "derivado_de": [
+    "S1-PREMISE",
+    "D-001-I3",
+    "D-002-I3",
+    "D-007-I3",
+    "D-008-I3",
+    "D-009-I3",
+    "D-010-I3",
+    "D-011-I3"
+  ],
+  "expansao": "Expande a frase central em cenário, arranque, três picos dramáticos e final; cada pico é uma sequência escolhida, não um detalhe improvisado depois.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "id": "S2-PARAGRAPH",
+    "cenario": {
+      "id": "S2-SETUP",
+      "texto": "A ilha pesqueira tem 30 moradores. As famílias vivem em torno do cais, do largo, da sala comunitária e de uma antiga cisterna recuperada. O mar mantém os moradores presos, mas os três visitantes podem partir em seu barco.",
+      "derivado_de": [
+        "S1-PREMISE",
+        "D-007-I3"
+      ],
+      "expansao": "Relaciona o limite populacional canônico a um espaço de convivência e à cisterna que será a memória material do conflito antigo.",
+      "categoria": "proposta",
+      "estado_decisao": "em_avaliacao",
+      "fontes": [
+        "GDD.md#Abertura e segredo",
+        "Lore/snowflake/00_brainstorms.json#D-007"
+      ]
+    },
+    "arranque": {
+      "id": "S2-INCITING",
+      "texto": "Ao desembarcarem, Nilo, Lara e Breno são contados por Artur como as pessoas 31, 32 e 33. Um galo canta; Artur fecha o caderno e pede que saiam antes de anoitecer. Os visitantes podem partir, mas passam a noite na ilha, mantendo o barco pronto para partir. Ao amanhecer, Artur está possuído e apaga nomes vivos do registro. Nilo e os amigos escolhem ajudá-lo.",
+      "derivado_de": [
+        "D-001-I3",
+        "D-002-I3"
+      ],
+      "expansao": "Transforma a frase em um evento observado, uma escolha voluntária e a urgência inicial de salvar uma pessoa.",
+      "categoria": "proposta",
+      "estado_decisao": "em_avaliacao",
+      "fontes": [
+        "Lore/snowflake/00_brainstorms.json#D-001",
+        "Lore/snowflake/00_brainstorms.json#D-002",
+        "GDD.md#Abertura e segredo"
+      ]
+    },
+    "picos_dramaticos": [
+      {
+        "id": "S2-PEAK-1",
+        "ordem": 1,
+        "texto": "Curado, Artur admite que o número 33 assusta a vila e dá acesso ao caderno do cais. Lara compara o canto do galo com as anotações; Breno percebe que as contagens mudam quando alguém é escolhido para partir. O grupo decide investigar em vez de zarpar.",
+        "derivado_de": [
+          "S2-INCITING",
+          "D-008-I3",
+          "D-009-I3"
+        ],
+        "expansao": "Da primeira cura, passa à pergunta maior sobre o padrão da ilha e à decisão do grupo de ficar por vontade própria.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "fontes": [
+          "Lore/snowflake/00_brainstorms.json#D-008",
+          "Lore/snowflake/00_brainstorms.json#D-009"
+        ]
+      },
+      {
+        "id": "S2-PEAK-2",
+        "ordem": 2,
+        "texto": "Quando Luana é possuída no segundo amanhecer, Teresa ajuda os amigos a cruzar fotografias e registros de água e sementes. Joaquim reconhece o traço de Maura, conta como as famílias a excluíram durante a estiagem e revela que a festa precisa ser sincera e desconhecida como solução. Nilo entende a regra, mas ainda tenta convencer todos por meio de uma lista de provas.",
+        "derivado_de": [
+          "D-006-I3",
+          "D-007-I3",
+          "D-008-I3",
+          "D-009-I3",
+          "D-010-I3"
+        ],
+        "expansao": "Expande a investigação em descoberta histórica, condição de vitória e um erro de abordagem do protagonista.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "fontes": [
+          "Lore/snowflake/00_brainstorms.json#D-006",
+          "Lore/snowflake/00_brainstorms.json#D-007",
+          "Lore/snowflake/00_brainstorms.json#D-010"
+        ]
+      },
+      {
+        "id": "S2-PEAK-3",
+        "ordem": 3,
+        "texto": "Ivo é possuído no terceiro amanhecer. Nilo percebe que ler a solução não cria confiança: cada família precisa escolher por si o que pode agradecer e compartilhar. Os amigos curam Ivo e convidam os moradores para uma mesa comum sem mencionar a maldição.",
+        "derivado_de": [
+          "S2-PEAK-2",
+          "D-003-I3",
+          "D-009-I3",
+          "D-010-I3"
+        ],
+        "expansao": "Converte a descoberta numa decisão moral e pessoal do protagonista diante do último prazo.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "fontes": [
+          "Lore/snowflake/00_brainstorms.json#D-003",
+          "Lore/snowflake/00_brainstorms.json#D-009",
+          "Lore/snowflake/00_brainstorms.json#D-010"
+        ]
+      }
+    ],
+    "final": {
+      "id": "S2-END",
+      "texto": "Todos os moradores vivos presentes contribuem de bom grado, cada um sem conhecer o propósito contra a maldição. Joaquim sabe a verdade e também oferece algo. A maldição termina. Na manhã seguinte, o barco dos amigos atravessa a enseada; Nilo parte com um caderno que registra agradecimentos em vez de lugares contados.",
+      "derivado_de": [
+        "S2-PEAK-3",
+        "D-010-I3",
+        "D-011-I3"
+      ],
+      "expansao": "Fecha a condição canônica, mostra um sinal cotidiano de liberdade e conclui o arco de Nilo.",
+      "categoria": "proposta",
+      "estado_decisao": "em_avaliacao",
+      "fontes": [
+        "GDD.md#Origem da maldição e condição de encerramento",
+        "Lore/snowflake/00_brainstorms.json#D-011"
+      ]
+    }
+  }
+}

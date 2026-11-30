@@ -1,0 +1,57 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "01_frase",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/00_brainstorms.json",
+    "GDD.md#Abertura e segredo",
+    "GDD.md#Origem da maldição e condição de encerramento"
+  ],
+  "derivado_de": [
+    "D-001-I3",
+    "D-002-I3",
+    "D-003-I3",
+    "D-005-I3",
+    "D-010-I3"
+  ],
+  "expansao": "Condensa o conflito escolhido em uma frase, ligando o registro de 33 pessoas, a investigação de três dias e a união voluntária que pode encerrar a maldição.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "id": "S1-PREMISE",
+    "frase": "Quando Nilo, Lara e Breno desembarcam numa ilha onde ninguém sabe explicar por que os visitantes contam como perigo, eles têm três amanheceres para curar os moradores possuídos, descobrir a ferida que deu origem à maldição e ajudar a vila inteira a escolher uma mesa comum.",
+    "categoria": "proposta",
+    "estado_decisao": "em_avaliacao",
+    "fontes": [
+      "Lore/snowflake/00_brainstorms.json#D-001",
+      "Lore/snowflake/00_brainstorms.json#D-002",
+      "Lore/snowflake/00_brainstorms.json#D-003",
+      "Lore/snowflake/00_brainstorms.json#D-010"
+    ],
+    "premissa_canonica": [
+      {
+        "texto": "A vila começa com 30 moradores; os visitantes fazem o total em terra chegar a 33.",
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "fontes": [
+          "GDD.md#Abertura e segredo"
+        ]
+      },
+      {
+        "texto": "O jogador pode encontrar e entregar uma lagarta rosa para curar o possuído.",
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "fontes": [
+          "GDD.md#Ciclo diário da possessão"
+        ]
+      },
+      {
+        "texto": "A maldição termina quando os moradores vivos presentes contribuem de bom grado para uma festa sem conhecer sua finalidade; Joaquim, o idoso, é a exceção que conhece.",
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "fontes": [
+          "GDD.md#Origem da maldição e condição de encerramento"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d45">
+  <meta name="description" content="Personagens e história de Freyja, em uma página de leitura local.">
+  <title>Freyja — Personagens e história</title>
+  <link rel="stylesheet" href="./reader.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#topo" aria-label="Freyja, início">
+        <span class="wordmark-mark" aria-hidden="true">F</span>
+        <span>FREYJA <small>caderno da ilha</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Navegação da página">
+        <a href="#elenco">Personagens</a>
+        <a href="#conto">A história</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="topo" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Uma história da ilha dos trinta</p>
+        <h1 id="page-title">Rostos, lembranças<br><em>e o que fica por dizer.</em></h1>
+        <p class="hero-intro">Conheça o elenco e leia a história completa da ilha, escrita a partir da Lore de Freyja.</p>
+        <div class="hero-links">
+          <a class="button button-primary" href="#elenco">Conhecer o elenco <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#conto">Ir direto à leitura</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="sea-line sea-line-one"></div><div class="sea-line sea-line-two"></div>
+        <div class="island island-back"></div><div class="island island-front"></div>
+        <div class="lighthouse"><i></i></div><div class="boat"><i></i></div>
+      </div>
+      <div class="hero-caption"><span class="caption-dot"></span>Uma história em vinte capítulos</div>
+    </section>
+
+    <section class="content-section cast-section" id="elenco" aria-labelledby="cast-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Quem guarda a história</p>
+          <h2 id="cast-title">Personagens</h2>
+        </div>
+        <p class="section-note">Selecione um rosto para encontrar as cenas ligadas a essa pessoa.</p>
+      </div>
+      <div id="cast-grid" class="cast-grid" aria-live="polite" aria-busy="true">
+        <p class="loading-state">Reunindo os moradores e visitantes…</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="conto" aria-labelledby="story-title">
+      <div class="story-heading">
+        <p class="eyebrow">Leitura completa · 20 capítulos</p>
+        <h2 id="story-title">A história</h2>
+        <p id="story-logline" class="story-logline"></p>
+        <div id="story-filter" class="story-filter" hidden>
+          <span id="filter-label"></span>
+          <button id="clear-filter" class="clear-filter" type="button">Mostrar o conto inteiro</button>
+        </div>
+      </div>
+      <article id="story-text" class="story-text" aria-live="polite" aria-busy="true">
+        <p class="loading-state">Abrindo o caderno da história…</p>
+      </article>
+      <p class="story-endmark" aria-hidden="true">✦</p>
+    </section>
+
+    <section id="reader-error" class="error-panel" role="alert" hidden>
+      <p class="eyebrow">Não foi possível abrir a Lore</p>
+      <h2>Os arquivos não carregaram.</h2>
+      <p id="reader-error-message"></p>
+      <p>Abra esta página por um servidor local. O guia em <code>Lore/README.md</code> mostra o comando.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><span class="footer-mark" aria-hidden="true">✦</span><span>Freyja · caderno de Lore</span></div>
+    <p>Referências visuais aprovadas e história proposta para avaliação autoral.</p>
+  </footer>
+  <script type="module" src="./reader.js"></script>
+</body>
+</html>
