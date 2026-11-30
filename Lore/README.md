@@ -1,39 +1,39 @@
 # Lore de Freyja
 
-Esta pasta organiza a autoria da história do jogo. O `GDD.md` continua sendo a fonte das decisões de Freyja; os arquivos daqui desenvolvem essas decisões em etapas, usando como referência o seu documento **Arreal – Snowflake** e adaptando o método ao jogo.
+Esta pasta contém uma proposta editorial de novela curta para Freyja. O `GDD.md` continua sendo a fonte das decisões do jogo; nada nesta Lore altera o cânone antes de aprovação. A referência de processo é o modelo **Arreal – Snowflake**, adaptado para expandir a narrativa em etapas cumulativas.
 
-## Como usar
+## Ordem Snowflake
 
-1. Leia `snowflake/00_brainstorm.json` e avance pelos arquivos numerados.
-2. Trate os JSONs como documentos editoriais em evolução. Volte a etapas anteriores quando uma decisão nova alterar o resumo, o elenco ou as cenas.
-3. Consulte `jornada_heroi.json` como mapa adaptável do arco do protagonista. Um estágio pendente não deve ser preenchido por suposição.
-4. Atualize o GDD quando uma decisão de história for aprovada; até lá, mantenha novas ideias como proposta.
+0. `snowflake/00_brainstorms.json` — para cada decisão inventada, registrar ideias em ordem estável; descartar as duas primeiras com motivo específico; selecionar uma candidata posterior como proposta.
+1. `01_resumo.json` — uma frase que apresenta protagonista, conflito, urgência e possível resolução.
+2. `02_estrutura.json` — expande a frase em cenário, arranque, três picos dramáticos e final.
+3. `03_personagens.json` — apresenta o elenco e os arcos resumidos.
+4. `04_sinopse_uma_pagina.json` — transforma cada movimento da estrutura em um parágrafo.
+5. `05_sinopses_personagens.json` — acompanha os fios dramáticos por personagem.
+6. `06_sinopse_expandida.json` — aprofunda a sequência sem introduzir decisões sem origem.
+7. `07_fichas_personagens.json` — desenvolve história, objetivo, motivação, conflito e mudança.
+8. `08_cenas.json` — organiza a sinopse em cenas.
+9. `09_cenas_detalhadas.json` — registra objetivo, conflito e virada/decisão em cada cena.
+10. `10_conto.json` — novela curta literária em quinze capítulos para leitura integral.
 
-## Categorias e decisão
+`jornada_heroi.json` é uma sobreposição da Jornada do Herói; estágios opcionais ou sem função narrativa ficam identificados, sem serem forçados.
 
-Cada afirmação preenchida aponta para uma fonte e usa uma categoria:
+## Regra de brainstorm e rastreabilidade
 
-- `canone`: decisão confirmada no GDD.
-- `crenca`: o que um personagem ou grupo acredita; não equivale necessariamente à verdade.
-- `depoimento`: informação atribuída a uma testemunha ou fonte dentro da história.
-- `hipotese`: explicação ainda não confirmada.
-- `proposta`: ideia editorial a avaliar.
-- `pendencia`: decisão que ainda não foi tomada.
+As duas primeiras ideias de cada decisão recebem `descartada_primeiras_duas` e não alimentam etapas posteriores. Somente a ideia marcada como `selecionada` pode ser expandida, sempre como `proposta` até avaliação. Cada etapa usa `derivado_de` para apontar às unidades de origem, `expansao` para dizer o que acrescenta e `estado_revisao` (`atual` ou `revisar`) para sinalizar dependências a reexaminar. Se uma decisão anterior mudar, marque as etapas dependentes como `revisar` até atualizar suas expansões.
 
-O campo `estado_decisao` aceita `confirmado`, `em_avaliacao` e `nao_definido`. Não converta proposta, crença, depoimento ou hipótese em cânone sem aprovação e atualização da fonte de decisão.
+Separe `canone`, `crenca`, `depoimento`, `hipotese`, `proposta` e `pendencia`. A crença dos moradores de que a bruxa era má não muda o fato canônico de que ela era boa. As decisões narrativas novas, o nome Maura, o protagonista e a novela são propostas; os perfis dos 30 moradores e as regras da possessão vêm de `GDD.md`.
 
-## Arquivos
+## Personagens e retratos
 
-| Arquivo | Etapa |
-|---|---|
-| `00_brainstorm.json` | Temas, imagens e sementes narrativas |
-| `01_resumo.json` | Premissa central curta |
-| `02_estrutura.json` | Cenário, arranque, três picos e final |
-| `03_personagens.json` | Elenco e papéis dramáticos |
-| `04_sinopse.json` | Síntese inicial do conto |
-| `05_fichas_personagens.json` | Objetivo, motivação, obstáculo, aprendizado e ponto de vista |
-| `06_cenas.json` | Lista de cenas |
-| `07_cenas_detalhadas.json` | Objetivo, conflito e resultado de cada cena |
-| `../jornada_heroi.json` | Movimentos e estágios da jornada |
+`03_personagens.json` inclui os 30 moradores canônicos, os três visitantes e Maura. As 16 pessoas das famílias revistas usam as poses aprovadas em `assets/referencias-familias/`; as demais usam retratos conceituais em atlas, e Maura tem um retrato conceitual individual. Os retratos aprovados preservam a revisão de diversidade em `specs/010-diversidade-visual-moradores/`; a página enquadra o rosto e identifica a origem visual de cada imagem. As seis famílias revistas seguem a especificação aprovada em `specs/010-diversidade-visual-moradores/`: Batista, Neves e Costa são negras; Pires, Seixas e Gomes têm ascendência leste-asiática. Maura, que não possui modelo de jogo, usa retrato conceitual próprio.
 
-Cada JSON usa o envelope `versao_esquema`, `etapa`, `estado`, `fontes` e `conteudo`. Afirmações narrativas incluem `texto`, `categoria`, `estado_decisao` e `fontes`, conforme `specs/110-lore-snowflake/data-model.md`.
+## Ler a novela
+
+A página `index.html` carrega os personagens e o texto diretamente de `snowflake/03_personagens.json` e `snowflake/10_conto.json`. Para abrir em navegador, sirva a raiz do repositório por HTTP (o `fetch` não funciona ao abrir diretamente como `file://`):
+
+```sh
+python3 -m http.server 8000
+```
+
+Depois acesse `http://localhost:8000/Lore/`. Clique num cartão para realçar as cenas relacionadas; use “Mostrar o conto inteiro” para voltar à leitura completa.

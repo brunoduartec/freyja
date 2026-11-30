@@ -1,0 +1,2081 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "05_sinopses_personagens",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/04_sinopse_uma_pagina.json",
+    "Lore/snowflake/03_personagens.json"
+  ],
+  "derivado_de": [
+    "S4-SYNOPSIS",
+    "nilo",
+    "lara",
+    "breno",
+    "artur_marcal",
+    "rosa_marcal",
+    "caio_marcal",
+    "nuno_pires",
+    "lidia_pires",
+    "bia_pires",
+    "teresa_faria",
+    "clara_faria",
+    "raul_marcal",
+    "nina_marcal",
+    "joaquim_neves",
+    "elisa_neves",
+    "mauro_neves",
+    "duda_neves",
+    "amelia_faria",
+    "sara_faria",
+    "tomas_faria",
+    "ivo_batista",
+    "helena_batista",
+    "luana_batista",
+    "dalva_seixas",
+    "osvaldo_seixas",
+    "bento_nogueira",
+    "joana_nogueira",
+    "rita_nogueira",
+    "ines_costa",
+    "marina_costa",
+    "vitor_gomes",
+    "andre_gomes",
+    "cecilia_moura",
+    "maura"
+  ],
+  "expansao": "Desdobra o conto pelo vínculo de cada visitante, morador e personagem histórico com a trama.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "fios": [
+      {
+        "id": "S5-THREAD-NILO",
+        "personagem_id": "nilo",
+        "nome": "Nilo",
+        "ponto_de_vista": "Cartógrafo amador; anota o que vê e precisa aprender que registro sem escuta não cria confiança.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-01",
+            "resumo": "Nilo desenhava ilhas como quem procura uma resposta. Primeiro o contorno, depois os caminhos, por fim os nomes. Se a linha fechava, dizia ele, o lugar estava entendido. Lara nunca concordava. Preferia ligar o gravador e ouvir aquilo que o mapa não guardava: a pausa antes de uma resposta, o ruído de uma janela fechada, a voz que muda quando alguém finge estar bem. Breno desenhava as rotas de memória, tortas e cheias de observações nas margens. “Você esqueceu a pedra que parece uma tartaruga”, provocou Lara. “Ela não leva a lugar nenhum”, respondeu Nilo. “Ainda”, disse Breno, sem levantar os olhos. Naquela noite, Lara perguntou a Nilo por que ele desenhava até as coisas que ainda não sabia nom",
+            "derivado_de": [
+              "S8-SCENE-01",
+              "D-001-I3",
+              "D-003-I3",
+              "D-004-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-02",
+            "resumo": "Artur Marçal parou diante dos visitantes sem sorrir. “Quando vão embora?” perguntou. Não era uma saudação. Nilo respondeu que ainda não sabiam. Artur abriu o caderno e esperou os nomes. “Nilo. Lara. Breno.” Escreveu cada um numa linha. O lápis avançou, parou e voltou ao alto da página. Um galo cantou do outro lado das casas. Artur contou os nomes em voz baixa, tocando cada marca com a ponta do lápis. “Trinta e três”, murmurou. Artur deixou o cais por um instante para falar com Raul. “Se eles ficarem, o número não muda”, disse. Raul olhou para o barco. “O número já mudou.” “Você sabe o que quero dizer.” “Não, Artur. Essa é a parte que ninguém sabe.” Nilo não ouviu o resto, mas viu o irmão de ",
+            "derivado_de": [
+              "S8-SCENE-02",
+              "D-001-I3",
+              "D-002-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-05",
+            "resumo": "Rosa não perguntou se Artur estava arrependido. Perguntou se sabia onde estava. Ele olhou para o galpão, depois para as mãos. “Eu risquei alguém?” “Não”, respondeu ela. “Você tentou.” Artur fechou os olhos. A lembrança que tinha era só um ruído no ouvido e a sensação de estar atrasado para uma partida que ninguém anunciara. Nilo observou o caderno aberto. Os números continuavam lá, mas não explicavam por que Artur tinha falado em falta. Nuno permitiu que os três olhassem as listas de abastecimento, mas ficou ao lado da mesa. Os nomes das famílias apareciam ao lado de sal, farinha, óleo e ferramentas. Nenhuma linha dizia por que a ilha não deixava seus moradores cruzarem a enseada. “Meu pai t",
+            "derivado_de": [
+              "S8-SCENE-05",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-06",
+            "resumo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.” Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “",
+            "derivado_de": [
+              "S8-SCENE-06",
+              "D-008-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-07",
+            "resumo": "Joaquim Neves morava sozinho numa casa pequena afastada das outras. Quando os amigos chegaram, estava separando sementes e não ergueu a cabeça. “Vocês vieram pelo caminho de baixo?” perguntou. Breno mostrou o mapa. Joaquim concordou. “Por baixo das hortas a subida é mais curta. As pessoas esquecem isso quando têm pressa.” As sementes estavam em envelopes com nomes de quem lhe ensinara a cultivá-las. Lara reparou que, ao dizer cada nome, Joaquim tocava a borda do papel. Joaquim começou sua lembrança por uma tarde em que Maura lhe ensinara a escolher sementes. “As boas não são as maiores”, disse ela. “São as que ainda podem virar alguma coisa.” Ele repetiu a frase como se a escutasse no quinta",
+            "derivado_de": [
+              "S8-SCENE-07",
+              "D-006-I3",
+              "D-007-I3",
+              "D-013-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-08",
+            "resumo": "Joaquim contou o resto quando os quatro ficaram sozinhos. A maldição respondia ao número de pessoas em terra: se ao amanhecer houvesse mais de trinta, um morador vivo elegível seria possuído. Os visitantes contavam para o limite, mas nunca podiam ser escolhidos. Joaquim também estava fora do sorteio; Maura o excluíra porque ele a compreendia. “Então Artur foi o primeiro porque nós chegamos”, disse Nilo. “Sim.” “E os moradores nos mandaram embora porque sabiam que podia acontecer.” “Sabiam que havia perigo. Não sabiam como evitar o que já estava começando.” Quando Joaquim explicou o limite das trinta pessoas, Lara percebeu por que os moradores sempre olhavam para os visitantes como se fossem ",
+            "derivado_de": [
+              "S8-SCENE-08",
+              "D-005-I3",
+              "D-006-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-10",
+            "resumo": "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma festa encerraria a maldição. Bastava dizer. Os moradores talvez se unissem por medo; talvez cada um levasse alguma coisa porque não queria ser responsável pela próxima possessão. A busca os levou do largo à cisterna e dali às trilhas entre as casas. Breno desenhava o caminho no verso de uma lista de livros; Lara reconhecia, no som do vento, o mesmo estalo que ouvira na véspera. Nilo perguntou a Luana, quando ela ainda conseguia ouvi-lo ",
+            "derivado_de": [
+              "S8-SCENE-10",
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "nilo"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-LARA",
+        "personagem_id": "lara",
+        "nome": "Lara",
+        "ponto_de_vista": "Registra sons e percebe pausas nas conversas que os outros tentam esconder.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-01",
+            "resumo": "Nilo desenhava ilhas como quem procura uma resposta. Primeiro o contorno, depois os caminhos, por fim os nomes. Se a linha fechava, dizia ele, o lugar estava entendido. Lara nunca concordava. Preferia ligar o gravador e ouvir aquilo que o mapa não guardava: a pausa antes de uma resposta, o ruído de uma janela fechada, a voz que muda quando alguém finge estar bem. Breno desenhava as rotas de memória, tortas e cheias de observações nas margens. “Você esqueceu a pedra que parece uma tartaruga”, provocou Lara. “Ela não leva a lugar nenhum”, respondeu Nilo. “Ainda”, disse Breno, sem levantar os olhos. Naquela noite, Lara perguntou a Nilo por que ele desenhava até as coisas que ainda não sabia nom",
+            "derivado_de": [
+              "S8-SCENE-01",
+              "D-001-I3",
+              "D-003-I3",
+              "D-004-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-02",
+            "resumo": "Artur Marçal parou diante dos visitantes sem sorrir. “Quando vão embora?” perguntou. Não era uma saudação. Nilo respondeu que ainda não sabiam. Artur abriu o caderno e esperou os nomes. “Nilo. Lara. Breno.” Escreveu cada um numa linha. O lápis avançou, parou e voltou ao alto da página. Um galo cantou do outro lado das casas. Artur contou os nomes em voz baixa, tocando cada marca com a ponta do lápis. “Trinta e três”, murmurou. Artur deixou o cais por um instante para falar com Raul. “Se eles ficarem, o número não muda”, disse. Raul olhou para o barco. “O número já mudou.” “Você sabe o que quero dizer.” “Não, Artur. Essa é a parte que ninguém sabe.” Nilo não ouviu o resto, mas viu o irmão de ",
+            "derivado_de": [
+              "S8-SCENE-02",
+              "D-001-I3",
+              "D-002-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-05",
+            "resumo": "Rosa não perguntou se Artur estava arrependido. Perguntou se sabia onde estava. Ele olhou para o galpão, depois para as mãos. “Eu risquei alguém?” “Não”, respondeu ela. “Você tentou.” Artur fechou os olhos. A lembrança que tinha era só um ruído no ouvido e a sensação de estar atrasado para uma partida que ninguém anunciara. Nilo observou o caderno aberto. Os números continuavam lá, mas não explicavam por que Artur tinha falado em falta. Nuno permitiu que os três olhassem as listas de abastecimento, mas ficou ao lado da mesa. Os nomes das famílias apareciam ao lado de sal, farinha, óleo e ferramentas. Nenhuma linha dizia por que a ilha não deixava seus moradores cruzarem a enseada. “Meu pai t",
+            "derivado_de": [
+              "S8-SCENE-05",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-06",
+            "resumo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.” Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “",
+            "derivado_de": [
+              "S8-SCENE-06",
+              "D-008-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-07",
+            "resumo": "Joaquim Neves morava sozinho numa casa pequena afastada das outras. Quando os amigos chegaram, estava separando sementes e não ergueu a cabeça. “Vocês vieram pelo caminho de baixo?” perguntou. Breno mostrou o mapa. Joaquim concordou. “Por baixo das hortas a subida é mais curta. As pessoas esquecem isso quando têm pressa.” As sementes estavam em envelopes com nomes de quem lhe ensinara a cultivá-las. Lara reparou que, ao dizer cada nome, Joaquim tocava a borda do papel. Joaquim começou sua lembrança por uma tarde em que Maura lhe ensinara a escolher sementes. “As boas não são as maiores”, disse ela. “São as que ainda podem virar alguma coisa.” Ele repetiu a frase como se a escutasse no quinta",
+            "derivado_de": [
+              "S8-SCENE-07",
+              "D-006-I3",
+              "D-007-I3",
+              "D-013-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-08",
+            "resumo": "Joaquim contou o resto quando os quatro ficaram sozinhos. A maldição respondia ao número de pessoas em terra: se ao amanhecer houvesse mais de trinta, um morador vivo elegível seria possuído. Os visitantes contavam para o limite, mas nunca podiam ser escolhidos. Joaquim também estava fora do sorteio; Maura o excluíra porque ele a compreendia. “Então Artur foi o primeiro porque nós chegamos”, disse Nilo. “Sim.” “E os moradores nos mandaram embora porque sabiam que podia acontecer.” “Sabiam que havia perigo. Não sabiam como evitar o que já estava começando.” Quando Joaquim explicou o limite das trinta pessoas, Lara percebeu por que os moradores sempre olhavam para os visitantes como se fossem ",
+            "derivado_de": [
+              "S8-SCENE-08",
+              "D-005-I3",
+              "D-006-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-10",
+            "resumo": "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma festa encerraria a maldição. Bastava dizer. Os moradores talvez se unissem por medo; talvez cada um levasse alguma coisa porque não queria ser responsável pela próxima possessão. A busca os levou do largo à cisterna e dali às trilhas entre as casas. Breno desenhava o caminho no verso de uma lista de livros; Lara reconhecia, no som do vento, o mesmo estalo que ouvira na véspera. Nilo perguntou a Luana, quando ela ainda conseguia ouvi-lo ",
+            "derivado_de": [
+              "S8-SCENE-10",
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "lara"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-BRENO",
+        "personagem_id": "breno",
+        "nome": "Breno",
+        "ponto_de_vista": "Desenha percursos e percebe as ligações entre casas, cisterna e cais.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-01",
+            "resumo": "Nilo desenhava ilhas como quem procura uma resposta. Primeiro o contorno, depois os caminhos, por fim os nomes. Se a linha fechava, dizia ele, o lugar estava entendido. Lara nunca concordava. Preferia ligar o gravador e ouvir aquilo que o mapa não guardava: a pausa antes de uma resposta, o ruído de uma janela fechada, a voz que muda quando alguém finge estar bem. Breno desenhava as rotas de memória, tortas e cheias de observações nas margens. “Você esqueceu a pedra que parece uma tartaruga”, provocou Lara. “Ela não leva a lugar nenhum”, respondeu Nilo. “Ainda”, disse Breno, sem levantar os olhos. Naquela noite, Lara perguntou a Nilo por que ele desenhava até as coisas que ainda não sabia nom",
+            "derivado_de": [
+              "S8-SCENE-01",
+              "D-001-I3",
+              "D-003-I3",
+              "D-004-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-02",
+            "resumo": "Artur Marçal parou diante dos visitantes sem sorrir. “Quando vão embora?” perguntou. Não era uma saudação. Nilo respondeu que ainda não sabiam. Artur abriu o caderno e esperou os nomes. “Nilo. Lara. Breno.” Escreveu cada um numa linha. O lápis avançou, parou e voltou ao alto da página. Um galo cantou do outro lado das casas. Artur contou os nomes em voz baixa, tocando cada marca com a ponta do lápis. “Trinta e três”, murmurou. Artur deixou o cais por um instante para falar com Raul. “Se eles ficarem, o número não muda”, disse. Raul olhou para o barco. “O número já mudou.” “Você sabe o que quero dizer.” “Não, Artur. Essa é a parte que ninguém sabe.” Nilo não ouviu o resto, mas viu o irmão de ",
+            "derivado_de": [
+              "S8-SCENE-02",
+              "D-001-I3",
+              "D-002-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-05",
+            "resumo": "Rosa não perguntou se Artur estava arrependido. Perguntou se sabia onde estava. Ele olhou para o galpão, depois para as mãos. “Eu risquei alguém?” “Não”, respondeu ela. “Você tentou.” Artur fechou os olhos. A lembrança que tinha era só um ruído no ouvido e a sensação de estar atrasado para uma partida que ninguém anunciara. Nilo observou o caderno aberto. Os números continuavam lá, mas não explicavam por que Artur tinha falado em falta. Nuno permitiu que os três olhassem as listas de abastecimento, mas ficou ao lado da mesa. Os nomes das famílias apareciam ao lado de sal, farinha, óleo e ferramentas. Nenhuma linha dizia por que a ilha não deixava seus moradores cruzarem a enseada. “Meu pai t",
+            "derivado_de": [
+              "S8-SCENE-05",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-06",
+            "resumo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.” Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “",
+            "derivado_de": [
+              "S8-SCENE-06",
+              "D-008-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-07",
+            "resumo": "Joaquim Neves morava sozinho numa casa pequena afastada das outras. Quando os amigos chegaram, estava separando sementes e não ergueu a cabeça. “Vocês vieram pelo caminho de baixo?” perguntou. Breno mostrou o mapa. Joaquim concordou. “Por baixo das hortas a subida é mais curta. As pessoas esquecem isso quando têm pressa.” As sementes estavam em envelopes com nomes de quem lhe ensinara a cultivá-las. Lara reparou que, ao dizer cada nome, Joaquim tocava a borda do papel. Joaquim começou sua lembrança por uma tarde em que Maura lhe ensinara a escolher sementes. “As boas não são as maiores”, disse ela. “São as que ainda podem virar alguma coisa.” Ele repetiu a frase como se a escutasse no quinta",
+            "derivado_de": [
+              "S8-SCENE-07",
+              "D-006-I3",
+              "D-007-I3",
+              "D-013-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-08",
+            "resumo": "Joaquim contou o resto quando os quatro ficaram sozinhos. A maldição respondia ao número de pessoas em terra: se ao amanhecer houvesse mais de trinta, um morador vivo elegível seria possuído. Os visitantes contavam para o limite, mas nunca podiam ser escolhidos. Joaquim também estava fora do sorteio; Maura o excluíra porque ele a compreendia. “Então Artur foi o primeiro porque nós chegamos”, disse Nilo. “Sim.” “E os moradores nos mandaram embora porque sabiam que podia acontecer.” “Sabiam que havia perigo. Não sabiam como evitar o que já estava começando.” Quando Joaquim explicou o limite das trinta pessoas, Lara percebeu por que os moradores sempre olhavam para os visitantes como se fossem ",
+            "derivado_de": [
+              "S8-SCENE-08",
+              "D-005-I3",
+              "D-006-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-10",
+            "resumo": "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma festa encerraria a maldição. Bastava dizer. Os moradores talvez se unissem por medo; talvez cada um levasse alguma coisa porque não queria ser responsável pela próxima possessão. A busca os levou do largo à cisterna e dali às trilhas entre as casas. Breno desenhava o caminho no verso de uma lista de livros; Lara reconhecia, no som do vento, o mesmo estalo que ouvira na véspera. Nilo perguntou a Luana, quando ela ainda conseguia ouvi-lo ",
+            "derivado_de": [
+              "S8-SCENE-10",
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "breno"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-ARTUR_MARCAL",
+        "personagem_id": "artur_marcal",
+        "nome": "Artur Marçal",
+        "ponto_de_vista": "Registra chegadas e partidas; é o primeiro possuído.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-01",
+            "resumo": "Nilo desenhava ilhas como quem procura uma resposta. Primeiro o contorno, depois os caminhos, por fim os nomes. Se a linha fechava, dizia ele, o lugar estava entendido. Lara nunca concordava. Preferia ligar o gravador e ouvir aquilo que o mapa não guardava: a pausa antes de uma resposta, o ruído de uma janela fechada, a voz que muda quando alguém finge estar bem. Breno desenhava as rotas de memória, tortas e cheias de observações nas margens. “Você esqueceu a pedra que parece uma tartaruga”, provocou Lara. “Ela não leva a lugar nenhum”, respondeu Nilo. “Ainda”, disse Breno, sem levantar os olhos. Naquela noite, Lara perguntou a Nilo por que ele desenhava até as coisas que ainda não sabia nom",
+            "derivado_de": [
+              "S8-SCENE-01",
+              "D-001-I3",
+              "D-003-I3",
+              "D-004-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-02",
+            "resumo": "Artur Marçal parou diante dos visitantes sem sorrir. “Quando vão embora?” perguntou. Não era uma saudação. Nilo respondeu que ainda não sabiam. Artur abriu o caderno e esperou os nomes. “Nilo. Lara. Breno.” Escreveu cada um numa linha. O lápis avançou, parou e voltou ao alto da página. Um galo cantou do outro lado das casas. Artur contou os nomes em voz baixa, tocando cada marca com a ponta do lápis. “Trinta e três”, murmurou. Artur deixou o cais por um instante para falar com Raul. “Se eles ficarem, o número não muda”, disse. Raul olhou para o barco. “O número já mudou.” “Você sabe o que quero dizer.” “Não, Artur. Essa é a parte que ninguém sabe.” Nilo não ouviu o resto, mas viu o irmão de ",
+            "derivado_de": [
+              "S8-SCENE-02",
+              "D-001-I3",
+              "D-002-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-05",
+            "resumo": "Rosa não perguntou se Artur estava arrependido. Perguntou se sabia onde estava. Ele olhou para o galpão, depois para as mãos. “Eu risquei alguém?” “Não”, respondeu ela. “Você tentou.” Artur fechou os olhos. A lembrança que tinha era só um ruído no ouvido e a sensação de estar atrasado para uma partida que ninguém anunciara. Nilo observou o caderno aberto. Os números continuavam lá, mas não explicavam por que Artur tinha falado em falta. Nuno permitiu que os três olhassem as listas de abastecimento, mas ficou ao lado da mesa. Os nomes das famílias apareciam ao lado de sal, farinha, óleo e ferramentas. Nenhuma linha dizia por que a ilha não deixava seus moradores cruzarem a enseada. “Meu pai t",
+            "derivado_de": [
+              "S8-SCENE-05",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-08",
+            "resumo": "Joaquim contou o resto quando os quatro ficaram sozinhos. A maldição respondia ao número de pessoas em terra: se ao amanhecer houvesse mais de trinta, um morador vivo elegível seria possuído. Os visitantes contavam para o limite, mas nunca podiam ser escolhidos. Joaquim também estava fora do sorteio; Maura o excluíra porque ele a compreendia. “Então Artur foi o primeiro porque nós chegamos”, disse Nilo. “Sim.” “E os moradores nos mandaram embora porque sabiam que podia acontecer.” “Sabiam que havia perigo. Não sabiam como evitar o que já estava começando.” Quando Joaquim explicou o limite das trinta pessoas, Lara percebeu por que os moradores sempre olhavam para os visitantes como se fossem ",
+            "derivado_de": [
+              "S8-SCENE-08",
+              "D-005-I3",
+              "D-006-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-10",
+            "resumo": "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma festa encerraria a maldição. Bastava dizer. Os moradores talvez se unissem por medo; talvez cada um levasse alguma coisa porque não queria ser responsável pela próxima possessão. A busca os levou do largo à cisterna e dali às trilhas entre as casas. Breno desenhava o caminho no verso de uma lista de livros; Lara reconhecia, no som do vento, o mesmo estalo que ouvira na véspera. Nilo perguntou a Luana, quando ela ainda conseguia ouvi-lo ",
+            "derivado_de": [
+              "S8-SCENE-10",
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "artur_marcal"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-ROSA_MARCAL",
+        "personagem_id": "rosa_marcal",
+        "nome": "Rosa Marçal",
+        "ponto_de_vista": "Remenda redes, separa o pescado e demonstra afeto dividindo trabalho e comida.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-05",
+            "resumo": "Rosa não perguntou se Artur estava arrependido. Perguntou se sabia onde estava. Ele olhou para o galpão, depois para as mãos. “Eu risquei alguém?” “Não”, respondeu ela. “Você tentou.” Artur fechou os olhos. A lembrança que tinha era só um ruído no ouvido e a sensação de estar atrasado para uma partida que ninguém anunciara. Nilo observou o caderno aberto. Os números continuavam lá, mas não explicavam por que Artur tinha falado em falta. Nuno permitiu que os três olhassem as listas de abastecimento, mas ficou ao lado da mesa. Os nomes das famílias apareciam ao lado de sal, farinha, óleo e ferramentas. Nenhuma linha dizia por que a ilha não deixava seus moradores cruzarem a enseada. “Meu pai t",
+            "derivado_de": [
+              "S8-SCENE-05",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "rosa_marcal"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-CAIO_MARCAL",
+        "personagem_id": "caio_marcal",
+        "nome": "Caio Marçal",
+        "ponto_de_vista": "Ajuda nas amarrações e leva pedidos do cais ao largo.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "caio_marcal"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-NUNO_PIRES",
+        "personagem_id": "nuno_pires",
+        "nome": "Nuno Pires",
+        "ponto_de_vista": "Coordena o abastecimento e combina embarques com Artur.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-02",
+            "resumo": "Artur Marçal parou diante dos visitantes sem sorrir. “Quando vão embora?” perguntou. Não era uma saudação. Nilo respondeu que ainda não sabiam. Artur abriu o caderno e esperou os nomes. “Nilo. Lara. Breno.” Escreveu cada um numa linha. O lápis avançou, parou e voltou ao alto da página. Um galo cantou do outro lado das casas. Artur contou os nomes em voz baixa, tocando cada marca com a ponta do lápis. “Trinta e três”, murmurou. Artur deixou o cais por um instante para falar com Raul. “Se eles ficarem, o número não muda”, disse. Raul olhou para o barco. “O número já mudou.” “Você sabe o que quero dizer.” “Não, Artur. Essa é a parte que ninguém sabe.” Nilo não ouviu o resto, mas viu o irmão de ",
+            "derivado_de": [
+              "S8-SCENE-02",
+              "D-001-I3",
+              "D-002-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-05",
+            "resumo": "Rosa não perguntou se Artur estava arrependido. Perguntou se sabia onde estava. Ele olhou para o galpão, depois para as mãos. “Eu risquei alguém?” “Não”, respondeu ela. “Você tentou.” Artur fechou os olhos. A lembrança que tinha era só um ruído no ouvido e a sensação de estar atrasado para uma partida que ninguém anunciara. Nilo observou o caderno aberto. Os números continuavam lá, mas não explicavam por que Artur tinha falado em falta. Nuno permitiu que os três olhassem as listas de abastecimento, mas ficou ao lado da mesa. Os nomes das famílias apareciam ao lado de sal, farinha, óleo e ferramentas. Nenhuma linha dizia por que a ilha não deixava seus moradores cruzarem a enseada. “Meu pai t",
+            "derivado_de": [
+              "S8-SCENE-05",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "nuno_pires"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-LIDIA_PIRES",
+        "personagem_id": "lidia_pires",
+        "nome": "Lídia Pires",
+        "ponto_de_vista": "Reúne pedidos das famílias e confere as cargas.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "lidia_pires"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-BIA_PIRES",
+        "personagem_id": "bia_pires",
+        "nome": "Bia Pires",
+        "ponto_de_vista": "Desenha os barcos da enseada.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "bia_pires"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-TERESA_FARIA",
+        "personagem_id": "teresa_faria",
+        "nome": "Teresa Faria",
+        "ponto_de_vista": "Organiza a troca de livros entre as famílias.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-06",
+            "resumo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.” Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “",
+            "derivado_de": [
+              "S8-SCENE-06",
+              "D-008-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "teresa_faria"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-CLARA_FARIA",
+        "personagem_id": "clara_faria",
+        "nome": "Clara Faria",
+        "ponto_de_vista": "Prepara refeições por encomenda.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "clara_faria"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-RAUL_MARCAL",
+        "personagem_id": "raul_marcal",
+        "nome": "Raul Marçal",
+        "ponto_de_vista": "Repara cascos e motores no galpão do cais.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-02",
+            "resumo": "Artur Marçal parou diante dos visitantes sem sorrir. “Quando vão embora?” perguntou. Não era uma saudação. Nilo respondeu que ainda não sabiam. Artur abriu o caderno e esperou os nomes. “Nilo. Lara. Breno.” Escreveu cada um numa linha. O lápis avançou, parou e voltou ao alto da página. Um galo cantou do outro lado das casas. Artur contou os nomes em voz baixa, tocando cada marca com a ponta do lápis. “Trinta e três”, murmurou. Artur deixou o cais por um instante para falar com Raul. “Se eles ficarem, o número não muda”, disse. Raul olhou para o barco. “O número já mudou.” “Você sabe o que quero dizer.” “Não, Artur. Essa é a parte que ninguém sabe.” Nilo não ouviu o resto, mas viu o irmão de ",
+            "derivado_de": [
+              "S8-SCENE-02",
+              "D-001-I3",
+              "D-002-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "raul_marcal"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-NINA_MARCAL",
+        "personagem_id": "nina_marcal",
+        "nome": "Nina Marçal",
+        "ponto_de_vista": "Cuida das ferramentas e faz pequenos reparos de madeira.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "nina_marcal"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-JOAQUIM_NEVES",
+        "personagem_id": "joaquim_neves",
+        "nome": "Joaquim Neves",
+        "ponto_de_vista": "Cuida de mudas, troca sementes e é a testemunha viva de Maura.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-06",
+            "resumo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.” Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “",
+            "derivado_de": [
+              "S8-SCENE-06",
+              "D-008-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-07",
+            "resumo": "Joaquim Neves morava sozinho numa casa pequena afastada das outras. Quando os amigos chegaram, estava separando sementes e não ergueu a cabeça. “Vocês vieram pelo caminho de baixo?” perguntou. Breno mostrou o mapa. Joaquim concordou. “Por baixo das hortas a subida é mais curta. As pessoas esquecem isso quando têm pressa.” As sementes estavam em envelopes com nomes de quem lhe ensinara a cultivá-las. Lara reparou que, ao dizer cada nome, Joaquim tocava a borda do papel. Joaquim começou sua lembrança por uma tarde em que Maura lhe ensinara a escolher sementes. “As boas não são as maiores”, disse ela. “São as que ainda podem virar alguma coisa.” Ele repetiu a frase como se a escutasse no quinta",
+            "derivado_de": [
+              "S8-SCENE-07",
+              "D-006-I3",
+              "D-007-I3",
+              "D-013-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-08",
+            "resumo": "Joaquim contou o resto quando os quatro ficaram sozinhos. A maldição respondia ao número de pessoas em terra: se ao amanhecer houvesse mais de trinta, um morador vivo elegível seria possuído. Os visitantes contavam para o limite, mas nunca podiam ser escolhidos. Joaquim também estava fora do sorteio; Maura o excluíra porque ele a compreendia. “Então Artur foi o primeiro porque nós chegamos”, disse Nilo. “Sim.” “E os moradores nos mandaram embora porque sabiam que podia acontecer.” “Sabiam que havia perigo. Não sabiam como evitar o que já estava começando.” Quando Joaquim explicou o limite das trinta pessoas, Lara percebeu por que os moradores sempre olhavam para os visitantes como se fossem ",
+            "derivado_de": [
+              "S8-SCENE-08",
+              "D-005-I3",
+              "D-006-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-10",
+            "resumo": "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma festa encerraria a maldição. Bastava dizer. Os moradores talvez se unissem por medo; talvez cada um levasse alguma coisa porque não queria ser responsável pela próxima possessão. A busca os levou do largo à cisterna e dali às trilhas entre as casas. Breno desenhava o caminho no verso de uma lista de livros; Lara reconhecia, no som do vento, o mesmo estalo que ouvira na véspera. Nilo perguntou a Luana, quando ela ainda conseguia ouvi-lo ",
+            "derivado_de": [
+              "S8-SCENE-10",
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "joaquim_neves"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-ELISA_NEVES",
+        "personagem_id": "elisa_neves",
+        "nome": "Elisa Neves",
+        "ponto_de_vista": "Faz conservas e abastece a venda.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "elisa_neves"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-MAURO_NEVES",
+        "personagem_id": "mauro_neves",
+        "nome": "Mauro Neves",
+        "ponto_de_vista": "Mantém as hortas da encosta e distribui legumes.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "mauro_neves"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-DUDA_NEVES",
+        "personagem_id": "duda_neves",
+        "nome": "Duda Neves",
+        "ponto_de_vista": "Estuda e ajuda a colher e separar verduras.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "duda_neves"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-AMELIA_FARIA",
+        "personagem_id": "amelia_faria",
+        "nome": "Amélia Faria",
+        "ponto_de_vista": "Cuida das chaves, fotografias e arquivos da sala comunitária.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-06",
+            "resumo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.” Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “",
+            "derivado_de": [
+              "S8-SCENE-06",
+              "D-008-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "amelia_faria"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-SARA_FARIA",
+        "personagem_id": "sara_faria",
+        "nome": "Sara Faria",
+        "ponto_de_vista": "Dá aulas na sala comunitária.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-10",
+            "resumo": "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma festa encerraria a maldição. Bastava dizer. Os moradores talvez se unissem por medo; talvez cada um levasse alguma coisa porque não queria ser responsável pela próxima possessão. A busca os levou do largo à cisterna e dali às trilhas entre as casas. Breno desenhava o caminho no verso de uma lista de livros; Lara reconhecia, no som do vento, o mesmo estalo que ouvira na véspera. Nilo perguntou a Luana, quando ela ainda conseguia ouvi-lo ",
+            "derivado_de": [
+              "S8-SCENE-10",
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "sara_faria"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-TOMAS_FARIA",
+        "personagem_id": "tomas_faria",
+        "nome": "Tomás Faria",
+        "ponto_de_vista": "Estuda na sala comunitária e joga bola no largo.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "tomas_faria"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-IVO_BATISTA",
+        "personagem_id": "ivo_batista",
+        "nome": "Ivo Batista",
+        "ponto_de_vista": "Conserta caminhos e degraus; foi marcado para partir antes do nascimento do bebê.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "ivo_batista"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-HELENA_BATISTA",
+        "personagem_id": "helena_batista",
+        "nome": "Helena Batista",
+        "ponto_de_vista": "Costura roupas e espera o segundo filho.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "helena_batista"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-LUANA_BATISTA",
+        "personagem_id": "luana_batista",
+        "nome": "Luana Batista",
+        "ponto_de_vista": "Organiza materiais e livros; é possuída no segundo dia.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-09",
+            "resumo": "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta. Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana",
+            "derivado_de": [
+              "S8-SCENE-09",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-10",
+            "resumo": "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma festa encerraria a maldição. Bastava dizer. Os moradores talvez se unissem por medo; talvez cada um levasse alguma coisa porque não queria ser responsável pela próxima possessão. A busca os levou do largo à cisterna e dali às trilhas entre as casas. Breno desenhava o caminho no verso de uma lista de livros; Lara reconhecia, no som do vento, o mesmo estalo que ouvira na véspera. Nilo perguntou a Luana, quando ela ainda conseguia ouvi-lo ",
+            "derivado_de": [
+              "S8-SCENE-10",
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "luana_batista"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-DALVA_SEIXAS",
+        "personagem_id": "dalva_seixas",
+        "nome": "Dalva Seixas",
+        "ponto_de_vista": "Cria galinhas e vende ovos no largo.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "dalva_seixas"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-OSVALDO_SEIXAS",
+        "personagem_id": "osvaldo_seixas",
+        "nome": "Osvaldo Seixas",
+        "ponto_de_vista": "Cuida das cisternas e calhas comunitárias.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-04",
+            "resumo": "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela. A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respond",
+            "derivado_de": [
+              "S8-SCENE-04",
+              "D-004-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-06",
+            "resumo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.” Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “",
+            "derivado_de": [
+              "S8-SCENE-06",
+              "D-008-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "osvaldo_seixas"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-BENTO_NOGUEIRA",
+        "personagem_id": "bento_nogueira",
+        "nome": "Bento Nogueira",
+        "ponto_de_vista": "Atende e administra a venda do largo.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "bento_nogueira"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-JOANA_NOGUEIRA",
+        "personagem_id": "joana_nogueira",
+        "nome": "Joana Nogueira",
+        "ponto_de_vista": "Faz pão e entrega as fornadas na venda.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "joana_nogueira"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-RITA_NOGUEIRA",
+        "personagem_id": "rita_nogueira",
+        "nome": "Rita Nogueira",
+        "ponto_de_vista": "Ajuda no balcão e anota pedidos.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "rita_nogueira"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-INES_COSTA",
+        "personagem_id": "ines_costa",
+        "nome": "Inês Costa",
+        "ponto_de_vista": "Faz visitas domiciliares e guarda materiais de atendimento.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "ines_costa"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-MARINA_COSTA",
+        "personagem_id": "marina_costa",
+        "nome": "Marina Costa",
+        "ponto_de_vista": "Cuida das luminárias do cais e do largo.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "marina_costa"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-VITOR_GOMES",
+        "personagem_id": "vitor_gomes",
+        "nome": "Vítor Gomes",
+        "ponto_de_vista": "Pesca perto da costa e fornece pescado à venda.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "vitor_gomes"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-ANDRE_GOMES",
+        "personagem_id": "andre_gomes",
+        "nome": "André Gomes",
+        "ponto_de_vista": "Pesca com Vítor e limpa o pescado.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "andre_gomes"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-CECILIA_MOURA",
+        "personagem_id": "cecilia_moura",
+        "nome": "Cecília Moura",
+        "ponto_de_vista": "Coordena as reuniões do vilarejo, avisos e mutirões.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-03",
+            "resumo": "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão. A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Q",
+            "derivado_de": [
+              "S8-SCENE-03",
+              "D-002-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-11",
+            "resumo": "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar. Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu es",
+            "derivado_de": [
+              "S8-SCENE-11",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-13",
+            "resumo": "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa. A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de que",
+            "derivado_de": [
+              "S8-SCENE-13",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "cecilia_moura"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      },
+      {
+        "id": "S5-THREAD-MAURA",
+        "personagem_id": "maura",
+        "nome": "Maura",
+        "ponto_de_vista": "Uma mulher boa que buscou refúgio na ilha; o nome é proposta deste conto.",
+        "movimentos": [
+          {
+            "secao_id": "S10-SCENE-06",
+            "resumo": "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.” Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “",
+            "derivado_de": [
+              "S8-SCENE-06",
+              "D-008-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-07",
+            "resumo": "Joaquim Neves morava sozinho numa casa pequena afastada das outras. Quando os amigos chegaram, estava separando sementes e não ergueu a cabeça. “Vocês vieram pelo caminho de baixo?” perguntou. Breno mostrou o mapa. Joaquim concordou. “Por baixo das hortas a subida é mais curta. As pessoas esquecem isso quando têm pressa.” As sementes estavam em envelopes com nomes de quem lhe ensinara a cultivá-las. Lara reparou que, ao dizer cada nome, Joaquim tocava a borda do papel. Joaquim começou sua lembrança por uma tarde em que Maura lhe ensinara a escolher sementes. “As boas não são as maiores”, disse ela. “São as que ainda podem virar alguma coisa.” Ele repetiu a frase como se a escutasse no quinta",
+            "derivado_de": [
+              "S8-SCENE-07",
+              "D-006-I3",
+              "D-007-I3",
+              "D-013-I3",
+              "D-008-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-08",
+            "resumo": "Joaquim contou o resto quando os quatro ficaram sozinhos. A maldição respondia ao número de pessoas em terra: se ao amanhecer houvesse mais de trinta, um morador vivo elegível seria possuído. Os visitantes contavam para o limite, mas nunca podiam ser escolhidos. Joaquim também estava fora do sorteio; Maura o excluíra porque ele a compreendia. “Então Artur foi o primeiro porque nós chegamos”, disse Nilo. “Sim.” “E os moradores nos mandaram embora porque sabiam que podia acontecer.” “Sabiam que havia perigo. Não sabiam como evitar o que já estava começando.” Quando Joaquim explicou o limite das trinta pessoas, Lara percebeu por que os moradores sempre olhavam para os visitantes como se fossem ",
+            "derivado_de": [
+              "S8-SCENE-08",
+              "D-005-I3",
+              "D-006-I3",
+              "D-009-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-12",
+            "resumo": "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor. Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam pa",
+            "derivado_de": [
+              "S8-SCENE-12",
+              "D-003-I3",
+              "D-004-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-14",
+            "resumo": "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom. A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.”",
+            "derivado_de": [
+              "S8-SCENE-14",
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          },
+          {
+            "secao_id": "S10-SCENE-15",
+            "resumo": "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco. A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” pergun",
+            "derivado_de": [
+              "S8-SCENE-15",
+              "D-010-I3",
+              "D-011-I3"
+            ]
+          }
+        ],
+        "derivado_de": [
+          "S4-SYNOPSIS",
+          "maura"
+        ],
+        "expansao": "Acompanha o arco e as decisões deste personagem ao longo dos quinze capítulos."
+      }
+    ]
+  }
+}

@@ -1,63 +1,721 @@
 {
-  "versao_esquema": "1.0.0",
+  "versao_esquema": "2.0.0",
   "etapa": "03_personagens",
-  "estado": "em_andamento",
-  "fontes": ["GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento", "GDD.md#Personalidade dos 30 moradores"],
+  "estado": "completo",
+  "fontes": [
+    "GDD.md#Abertura e segredo",
+    "GDD.md#Personalidade dos 30 moradores",
+    "Lore/snowflake/00_brainstorms.json"
+  ],
+  "derivado_de": [
+    "S1-PREMISE",
+    "S2-PARAGRAPH",
+    "D-013-I3",
+    "D-014-I3"
+  ],
+  "expansao": "Desdobra o elenco com resumo e arco; os 30 moradores vêm do GDD, os três amigos e a caracterização nominal de Maura são propostas.",
+  "estado_revisao": "atual",
   "conteudo": {
     "personagens": [
       {
-        "id": "protagonista",
-        "nome": null,
-        "papel": "Personagem jogável e foco da investigação.",
-        "afirmacoes": [
-          {"texto": "Chega à ilha com dois amigos e participa da investigação.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
-          {"texto": "Identidade, motivação pessoal e transformação ao longo da história ainda precisam de desenvolvimento.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]}
+        "id": "nilo",
+        "nome": "Nilo",
+        "papel": "Visitante · protagonista",
+        "resumo": "Cartógrafo amador; anota o que vê e precisa aprender que registro sem escuta não cria confiança.",
+        "portrait": {
+          "asset": "./assets/retratos-personagens.png",
+          "estado": "proposta_visual",
+          "sprite": 0,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "Lore/snowflake/00_brainstorms.json#D-003",
+          "Lore/snowflake/00_brainstorms.json#D-004"
         ]
       },
       {
-        "id": "dois_amigos_visitantes",
-        "nome": null,
-        "papel": "Companheiros do protagonista.",
-        "afirmacoes": [
-          {"texto": "São dois amigos que exploram as ilhas com o protagonista num barco pequeno.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
-          {"texto": "Nomes, personalidades e funções na investigação ainda não foram definidos.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+        "id": "lara",
+        "nome": "Lara",
+        "papel": "Visitante · amiga",
+        "resumo": "Registra sons e percebe pausas nas conversas que os outros tentam esconder.",
+        "portrait": {
+          "asset": "./assets/retratos-personagens.png",
+          "estado": "proposta_visual",
+          "sprite": 1,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "Lore/snowflake/00_brainstorms.json#D-003",
+          "Lore/snowflake/00_brainstorms.json#D-004"
+        ]
+      },
+      {
+        "id": "breno",
+        "nome": "Breno",
+        "papel": "Visitante · amigo",
+        "resumo": "Desenha percursos e percebe as ligações entre casas, cisterna e cais.",
+        "portrait": {
+          "asset": "./assets/retratos-personagens.png",
+          "estado": "proposta_visual",
+          "sprite": 2,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "Lore/snowflake/00_brainstorms.json#D-003",
+          "Lore/snowflake/00_brainstorms.json#D-004"
         ]
       },
       {
         "id": "artur_marcal",
         "nome": "Artur Marçal",
-        "papel": "Responsável pelo cais; primeiro morador que aborda os visitantes.",
-        "afirmacoes": [
-          {"texto": "Pergunta quando os visitantes vão embora e oferece ajuda para soltarem as amarras enquanto há luz.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
-          {"texto": "Sua personalidade habitual é metódica e pragmática.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Personalidade dos 30 moradores"]}
+        "papel": "Morador · responsável pelo cais",
+        "resumo": "Registra chegadas e partidas; é o primeiro possuído.",
+        "portrait": {
+          "asset": "./assets/retratos-personagens.png",
+          "estado": "proposta_visual",
+          "sprite": 3,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "rosa_marcal",
+        "nome": "Rosa Marçal",
+        "papel": "Moradora · pescadora",
+        "resumo": "Remenda redes, separa o pescado e demonstra afeto dividindo trabalho e comida.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-baixas-a.png",
+          "estado": "proposta_visual",
+          "sprite": 0,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "caio_marcal",
+        "nome": "Caio Marçal",
+        "papel": "Morador · ajudante do cais",
+        "resumo": "Ajuda nas amarrações e leva pedidos do cais ao largo.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-baixas-a.png",
+          "estado": "proposta_visual",
+          "sprite": 1,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "nuno_pires",
+        "nome": "Nuno Pires",
+        "papel": "Morador · abastecimento",
+        "resumo": "Coordena o abastecimento e combina embarques com Artur.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/nuno-pires.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "lidia_pires",
+        "nome": "Lídia Pires",
+        "papel": "Moradora · abastecimento",
+        "resumo": "Reúne pedidos das famílias e confere as cargas.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/lidia-pires.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "bia_pires",
+        "nome": "Bia Pires",
+        "papel": "Moradora · estudante",
+        "resumo": "Desenha os barcos da enseada.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/bia-pires.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "teresa_faria",
+        "nome": "Teresa Faria",
+        "papel": "Moradora · sala comunitária",
+        "resumo": "Organiza a troca de livros entre as famílias.",
+        "portrait": {
+          "asset": "./assets/retratos-personagens.png",
+          "estado": "proposta_visual",
+          "sprite": 7,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "clara_faria",
+        "nome": "Clara Faria",
+        "papel": "Moradora · cozinheira",
+        "resumo": "Prepara refeições por encomenda.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-baixas-a.png",
+          "estado": "proposta_visual",
+          "sprite": 5,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "raul_marcal",
+        "nome": "Raul Marçal",
+        "papel": "Morador · reparador",
+        "resumo": "Repara cascos e motores no galpão do cais.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-baixas-a.png",
+          "estado": "proposta_visual",
+          "sprite": 6,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "nina_marcal",
+        "nome": "Nina Marçal",
+        "papel": "Moradora · oficina",
+        "resumo": "Cuida das ferramentas e faz pequenos reparos de madeira.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-baixas-a.png",
+          "estado": "proposta_visual",
+          "sprite": 7,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "joaquim_neves",
+        "nome": "Joaquim Neves",
+        "papel": "Morador · idoso confidente",
+        "resumo": "Cuida de mudas, troca sementes e é a testemunha viva de Maura.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/joaquim-neves.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "elisa_neves",
+        "nome": "Elisa Neves",
+        "papel": "Moradora · conservas",
+        "resumo": "Faz conservas e abastece a venda.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/elisa-neves.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "mauro_neves",
+        "nome": "Mauro Neves",
+        "papel": "Morador · hortas",
+        "resumo": "Mantém as hortas da encosta e distribui legumes.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/mauro-neves.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "duda_neves",
+        "nome": "Duda Neves",
+        "papel": "Moradora · estudante",
+        "resumo": "Estuda e ajuda a colher e separar verduras.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/duda-neves.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "amelia_faria",
+        "nome": "Amélia Faria",
+        "papel": "Moradora · arquivos",
+        "resumo": "Cuida das chaves, fotografias e arquivos da sala comunitária.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-altas.png",
+          "estado": "proposta_visual",
+          "sprite": 3,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "sara_faria",
+        "nome": "Sara Faria",
+        "papel": "Moradora · professora",
+        "resumo": "Dá aulas na sala comunitária.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-altas.png",
+          "estado": "proposta_visual",
+          "sprite": 4,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "tomas_faria",
+        "nome": "Tomás Faria",
+        "papel": "Morador · estudante",
+        "resumo": "Estuda na sala comunitária e joga bola no largo.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-altas.png",
+          "estado": "proposta_visual",
+          "sprite": 5,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
         ]
       },
       {
         "id": "ivo_batista",
         "nome": "Ivo Batista",
-        "papel": "Morador escolhido para partir antes do nascimento do bebê de Helena.",
-        "afirmacoes": [
-          {"texto": "Recebeu a marca azul e sabe que voltar para conhecer o bebê custaria uma vida.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
-          {"texto": "É gentil e contido; demora a voltar para casa desde que recebeu a marca.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Personalidade dos 30 moradores"]}
+        "papel": "Morador · reparador",
+        "resumo": "Conserta caminhos e degraus; foi marcado para partir antes do nascimento do bebê.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/ivo-batista.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
         ]
       },
       {
-        "id": "bruxa",
-        "nome": null,
-        "papel": "Origem da maldição e do conflito histórico da comunidade.",
-        "afirmacoes": [
-          {"texto": "Era boa e foi à ilha buscando paz e refúgio de perseguições.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
-          {"texto": "A vila acredita que ela era má.", "categoria": "crenca", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
-          {"texto": "O nome e a história pessoal detalhada ainda não foram definidos.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+        "id": "helena_batista",
+        "nome": "Helena Batista",
+        "papel": "Moradora · costureira",
+        "resumo": "Costura roupas e espera o segundo filho.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/helena-batista.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
         ]
       },
       {
-        "id": "idoso_confidente",
-        "nome": null,
-        "papel": "Morador idoso que conheceu a bruxa e conhece a condição da festa.",
-        "afirmacoes": [
-          {"texto": "Tenta aproximar os moradores, é visto como louco e vive afastado.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
-          {"texto": "Sua identidade entre os moradores ainda está pendente.", "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+        "id": "luana_batista",
+        "nome": "Luana Batista",
+        "papel": "Moradora · sala comunitária",
+        "resumo": "Organiza materiais e livros; é possuída no segundo dia.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/luana-batista.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "dalva_seixas",
+        "nome": "Dalva Seixas",
+        "papel": "Moradora · criadora",
+        "resumo": "Cria galinhas e vende ovos no largo.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/dalva-seixas.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "osvaldo_seixas",
+        "nome": "Osvaldo Seixas",
+        "papel": "Morador · manutenção",
+        "resumo": "Cuida das cisternas e calhas comunitárias.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/osvaldo-seixas.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "bento_nogueira",
+        "nome": "Bento Nogueira",
+        "papel": "Morador · venda",
+        "resumo": "Atende e administra a venda do largo.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-leste.png",
+          "estado": "proposta_visual",
+          "sprite": 0,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "joana_nogueira",
+        "nome": "Joana Nogueira",
+        "papel": "Moradora · padeira",
+        "resumo": "Faz pão e entrega as fornadas na venda.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-leste.png",
+          "estado": "proposta_visual",
+          "sprite": 1,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "rita_nogueira",
+        "nome": "Rita Nogueira",
+        "papel": "Moradora · venda",
+        "resumo": "Ajuda no balcão e anota pedidos.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-leste.png",
+          "estado": "proposta_visual",
+          "sprite": 2,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "ines_costa",
+        "nome": "Inês Costa",
+        "papel": "Moradora · enfermeira",
+        "resumo": "Faz visitas domiciliares e guarda materiais de atendimento.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/ines-costa.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "marina_costa",
+        "nome": "Marina Costa",
+        "papel": "Moradora · iluminação",
+        "resumo": "Cuida das luminárias do cais e do largo.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/marina-costa.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "vitor_gomes",
+        "nome": "Vítor Gomes",
+        "papel": "Morador · pescador",
+        "resumo": "Pesca perto da costa e fornece pescado à venda.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/vitor-gomes.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "andre_gomes",
+        "nome": "André Gomes",
+        "papel": "Morador · pescador",
+        "resumo": "Pesca com Vítor e limpa o pescado.",
+        "portrait": {
+          "asset": "./assets/referencias-familias/andre-gomes.png",
+          "estado": "referencia_visual_aprovada"
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "cecilia_moura",
+        "nome": "Cecília Moura",
+        "papel": "Moradora · reuniões",
+        "resumo": "Coordena as reuniões do vilarejo, avisos e mutirões.",
+        "portrait": {
+          "asset": "./assets/retratos-casas-leste.png",
+          "estado": "proposta_visual",
+          "sprite": 7,
+          "columns": 4,
+          "rows": 2
+        },
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "derivado_de": [
+          "S1-PREMISE",
+          "S2-PARAGRAPH"
+        ],
+        "fontes": [
+          "GDD.md#Personalidade dos 30 moradores"
+        ]
+      },
+      {
+        "id": "maura",
+        "nome": "Maura",
+        "papel": "Memória histórica · mulher perseguida",
+        "resumo": "Uma mulher boa que buscou refúgio na ilha; o nome é proposta deste conto.",
+        "portrait": {
+          "asset": "./assets/maura.png",
+          "estado": "proposta_visual"
+        },
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "derivado_de": [
+          "D-013-I3",
+          "D-007-I3"
+        ],
+        "fontes": [
+          "Lore/snowflake/00_brainstorms.json#D-003",
+          "Lore/snowflake/00_brainstorms.json#D-004"
         ]
       }
     ]

@@ -1,0 +1,545 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "10_conto",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/09_cenas_detalhadas.json",
+    "Lore/snowflake/00_brainstorms.json",
+    "GDD.md"
+  ],
+  "derivado_de": [
+    "S8-SCENE-01",
+    "S8-SCENE-02",
+    "S8-SCENE-03",
+    "S8-SCENE-04",
+    "S8-SCENE-05",
+    "S8-SCENE-06",
+    "S8-SCENE-07",
+    "S8-SCENE-08",
+    "S8-SCENE-09",
+    "S8-SCENE-10",
+    "S8-SCENE-11",
+    "S8-SCENE-12",
+    "S8-SCENE-13",
+    "S8-SCENE-14",
+    "S8-SCENE-15",
+    "D-001-I3",
+    "D-002-I3",
+    "D-003-I3",
+    "D-004-I3",
+    "D-005-I3",
+    "D-006-I3",
+    "D-007-I3",
+    "D-008-I3",
+    "D-009-I3",
+    "D-010-I3",
+    "D-011-I3",
+    "D-012-I3",
+    "D-013-I3",
+    "D-014-I3",
+    "D-016-I3"
+  ],
+  "expansao": "Redige o conto completo em sete cenas; todos os fatos inventados permanecem propostas editoriais.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "titulo": "O Livro do que se Reparte",
+    "logline": "Quando Nilo, Lara e Breno desembarcam numa ilha onde ninguém sabe explicar por que os visitantes contam como perigo, eles têm três amanheceres para curar os moradores possuídos, descobrir a ferida que deu origem à maldição e ajudar a vila inteira a escolher uma mesa comum.",
+    "estado_editorial": "Novela curta proposta para leitura e avaliação; os fatos inventados ainda não alteram o GDD.",
+    "secoes": [
+      {
+        "id": "S10-SCENE-01",
+        "titulo": "A ilha que cabia no caderno",
+        "paragrafos": [
+          "Nilo desenhava ilhas como quem procura uma resposta. Primeiro o contorno, depois os caminhos, por fim os nomes. Se a linha fechava, dizia ele, o lugar estava entendido. Lara nunca concordava. Preferia ligar o gravador e ouvir aquilo que o mapa não guardava: a pausa antes de uma resposta, o ruído de uma janela fechada, a voz que muda quando alguém finge estar bem. Breno desenhava as rotas de memória, tortas e cheias de observações nas margens. “Você esqueceu a pedra que parece uma tartaruga”, provocou Lara. “Ela não leva a lugar nenhum”, respondeu Nilo. “Ainda”, disse Breno, sem levantar os olhos.",
+          "Naquela noite, Lara perguntou a Nilo por que ele desenhava até as coisas que ainda não sabia nomear. “Para não esquecer”, disse ele. “Você esquece o que não cabe na página?” Nilo fechou o caderno. Não gostava quando ela fazia uma pergunta que parecia pequena e ficava grande depois. Breno escutava deitado no convés, as mãos sob a cabeça. “Amanhã você vai desenhar a ilha inteira”, disse. “Se a gente não for embora.” Nilo respondeu que não estava pensando em ir. Lara ouviu no silêncio seguinte a primeira mentira dele.",
+          "O som do vilarejo mudou depois que as luzes se apagaram. Uma janela bateu duas vezes, o galo se mexeu no poleiro, e alguém atravessou a rua sem acender lamparina. Lara gravou. Breno reconheceu passos no caminho de pedra, embora não soubesse de quem. Nilo anotou o horário. Quando perguntou a Lara o que havia gravado, ela respondeu: “Ainda não sei. É por isso que gravei.”",
+          "Nas férias, os três amigos percorriam as ilhas da região num barco pequeno. Nilo levava um caderno de capa azul; Lara, o gravador; Breno, lápis e folhas dobradas. Não eram especialistas em maldições nem investigadores profissionais. Eram amigos que se conheciam o bastante para saber quando uma discussão era brincadeira e quando escondia outra coisa. Nilo gostava de ter razão. Lara gostava de fazer a pergunta que deixava a razão desconfortável. Breno tinha paciência para esperar que os dois terminassem.",
+          "A ilha apareceu no fim de uma manhã clara, uma elevação verde com casas baixas junto à enseada e caminhos subindo para o largo. “Só vamos olhar o cais”, disse Nilo, já desenhando a curva da costa. O barco tocou a madeira sem aviso. Os três amarraram depressa e desceram antes que alguém viesse perguntar quem eram. Ao pisar em terra, Breno notou que a trilha principal ligava o cais a uma praça pequena. Lara notou que as conversas nas varandas tinham parado. Nilo anotou a hora. Nenhum dos três anotou o silêncio.",
+          "Atrás deles, o barco balançou nas amarras, livre para partir. À frente, o vilarejo retomou o movimento com uma cautela que parecia ensaiada. Um homem de camisa de trabalho atravessou o cais carregando um caderno. “É o Artur”, alguém disse de uma janela. Nilo escreveu o nome. Na margem, Lara acrescentou: “ninguém perguntou de onde viemos; todos olharam para o mar”."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal"
+        ],
+        "derivado_de": [
+          "S8-SCENE-01",
+          "D-001-I3",
+          "D-003-I3",
+          "D-004-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-02",
+        "titulo": "Trinta e três",
+        "paragrafos": [
+          "Artur Marçal parou diante dos visitantes sem sorrir. “Quando vão embora?” perguntou. Não era uma saudação. Nilo respondeu que ainda não sabiam. Artur abriu o caderno e esperou os nomes. “Nilo. Lara. Breno.” Escreveu cada um numa linha. O lápis avançou, parou e voltou ao alto da página. Um galo cantou do outro lado das casas. Artur contou os nomes em voz baixa, tocando cada marca com a ponta do lápis. “Trinta e três”, murmurou.",
+          "Artur deixou o cais por um instante para falar com Raul. “Se eles ficarem, o número não muda”, disse. Raul olhou para o barco. “O número já mudou.” “Você sabe o que quero dizer.” “Não, Artur. Essa é a parte que ninguém sabe.” Nilo não ouviu o resto, mas viu o irmão de Artur baixar os olhos para o caderno. Pela primeira vez, a contagem pareceu menos um aviso e mais uma discussão antiga que os visitantes tinham interrompido.",
+          "Quando o galo cantou de novo, Artur fechou a janela do galpão. Lara perguntou se o canto marcava alguma hora. “Não”, disse ele. “Só acontece.” “Mas você sempre olha para o caderno quando ouve.” Artur demorou a responder. “Porque alguém precisa lembrar quem está aqui.” Depois afastou-se como se tivesse revelado mais do que pretendia. Nilo anotou a frase e, ao lado, a pergunta que ainda não tinha coragem de fazer: lembrar para quem?",
+          "“Trinta e três o quê?”, perguntou Lara. Artur fechou o caderno. “Pessoas em terra.” Seus olhos foram do barco às casas, depois ao rosto de cada visitante. “Voltem antes de anoitecer.” “Há uma tempestade?” perguntou Breno. “O mar está calmo.” “Então por que tanta pressa?” Artur apertou o caderno contra o peito. “Porque o dia termina mesmo quando o mar parece seguro.” Não explicou mais. Nilo registrou a resposta como se fosse uma pista. Lara registrou o tom como se fosse um pedido.",
+          "No cais, Nuno Pires conferia as amarras de um barco de abastecimento que viera do continente. A tripulação permaneceu a bordo; Nuno recebeu mantimentos e combinou com Artur os horários de embarque dos escolhidos. Nilo observou que ninguém da ilha parecia surpreso com a ordem de partir. Quando perguntou a Nuno por que os visitantes incomodavam tanto, o homem empilhou uma caixa antes de responder. “A vila aprendeu a contar”, disse. “E desaprendeu a perguntar o que os números estão fazendo com a gente.”",
+          "A tarde avançou sem que alguém tentasse expulsá-los à força. O barco continuava pronto, o mar aberto. Os três decidiram passar a noite na ilha. Não foi uma decisão heroica; foi curiosidade misturada a uma inquietação que nenhum deles queria confessar primeiro. Quando escureceu, o galo tornou a cantar. Na janela do galpão, Artur escreveu alguma coisa no caderno. Nilo viu o gesto de longe e anotou: “ele fecha o registro antes de terminar a contagem”."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "nuno_pires",
+          "raul_marcal"
+        ],
+        "derivado_de": [
+          "S8-SCENE-02",
+          "D-001-I3",
+          "D-002-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-03",
+        "titulo": "O caderno aberto",
+        "paragrafos": [
+          "O amanhecer não trouxe explicação. Trouxe Artur de volta ao cais, o caderno aberto sobre uma caixa e um lápis que riscava a página com força. Ele murmurava nomes que Nilo não conseguia ouvir. Quando Rosa Marçal se aproximou, Artur virou o rosto para ela como se não a reconhecesse. “Você tem que sair da lista”, disse. “Eu nunca estive nela”, respondeu Rosa. “Ainda.” A palavra fez Caio, filho dos dois, avançar. Raul, irmão de Artur, segurou-lhe o braço. Nina deixou as ferramentas que trazia no chão.",
+          "A fúria de Artur não era barulhenta o tempo todo. Entre uma ordem e outra, ele ficava quieto e escutava o cais como se esperasse um remo na água. Depois virava uma página e riscava mais um nome. “Quem está no caderno?” perguntou Lara. “Todos que chegam.” “E os que saem?” Artur encarou-a com uma certeza que não lhe pertencia. “Os que saem deixam um lugar vazio.” Rosa deu um passo na direção dele. “Você sabe que eu não fui embora.” Artur apertou o lápis até a ponta quebrar.",
+          "Caio quis tomar o caderno. Rosa pediu que não fizesse isso. “Ele não está olhando para nós”, disse. “Então para quem está olhando?” perguntou Caio. A mãe não respondeu. Nilo pensou na folha que Artur rasgara e no mapa que não o alcançara. Pela primeira vez, compreendeu que a pista talvez não estivesse no que Artur dizia, mas no que tentava impedir que a página mostrasse.",
+          "Artur puxou outra folha. Rosa pediu que olhasse para ela. Ele não olhou. A voz continuava sendo a dele, mas as frases pareciam vir de um lugar onde todas as despedidas já tinham acontecido. “Não deixe que chegue à noite”, disse. Nilo pegou o caderno e Artur o empurrou contra a caixa. Por um instante, o lápis ficou suspenso acima de uma lista de nomes. “O que você está vendo?” perguntou Lara. Artur respondeu: “o que vai faltar”.",
+          "Inês Costa chegou para ver se alguém estava ferido; Cecília Moura veio do largo quando ouviu a discussão. Nenhuma das duas confundiu a fúria com a personalidade de Artur. “Ele está diferente”, disse Inês. “Diferente de quando?” perguntou Lara. Rosa descreveu a rotina do marido: as perguntas curtas, a maneira de conferir as amarras, a paciência que ele tinha com Caio quando o nó escapava. “Hoje ele fala como se todos já tivessem ido embora”, concluiu. Lara apertou o botão do gravador.",
+          "Nilo quis mostrar a Artur a conta: trinta moradores e três visitantes. Escreveu os números numa página limpa e empurrou o caderno para ele. Artur repetiu: “trinta e três”, e rasgou o papel. Breno puxou Nilo para trás. “Seu mapa não está ajudando.” Nilo sentiu o rosto esquentar. “É a informação certa.” “Talvez”, disse Breno. “Mas você está falando com Artur como se ele fosse uma conta.” Pela primeira vez, Nilo guardou o lápis."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "raul_marcal",
+          "nina_marcal",
+          "ines_costa",
+          "cecilia_moura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-03",
+          "D-002-I3",
+          "D-009-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-04",
+        "titulo": "Antes que o sol toque o mar",
+        "paragrafos": [
+          "A vila se dividiu em tarefas sem que ninguém precisasse dizer que estava com medo. Caio tentou manter o pai longe do caderno. Raul procurou uma passagem livre pelo galpão. Nina espalhou as ferramentas para ninguém tropeçar. Rosa não saiu do alcance da voz de Artur, embora cada frase dele a mandasse embora. “Se eu for, quem vai ficar aqui para você encontrar quando voltar?” perguntou. Artur respondeu com um nome que não era o dela.",
+          "A procura avançou por caminhos que não apareciam iguais no papel. Breno marcou uma rota pelo lado das hortas; Lara lembrava em que trecho a gravação captara o ruído de folhas; Nilo perguntou aos moradores onde a lagarta rosa costumava se esconder. A maioria respondia com um gesto, não com uma direção. Osvaldo apontou para uma faixa de vegetação junto à cisterna. “Não procurem só onde é fácil olhar”, disse. “Ela vive onde ninguém se demora.”",
+          "Rosa ficou com eles até a sombra da encosta alcançar o caminho. “O Artur nunca perde o lápis”, contou. “Nem quando está com as mãos ocupadas. Hoje ele o segurava como se pudesse escrever uma saída.” Lara perguntou se aquilo já tinha acontecido. “Não desse jeito.” Rosa baixou a voz. “Mas há muitos anos a vila já fechava o caderno antes de saber o que estava anotando.” Nilo ergueu os olhos. “O que quer dizer?” “Que vocês chegaram a uma pergunta que nós passamos tempo demais evitando.”",
+          "Lara ouviu o gravador com fones emprestados. Entre a ordem e o silêncio, Artur respirava duas vezes; depois dizia o próximo nome. “Ele faz isso sempre?” perguntou. “Não”, disse Rosa. “Quando está preocupado, prende o ar.” Aquela respiração era outra, seca e rápida. Breno desenhou o percurso entre o cais, o largo e as casas. Nilo acompanhou os dois, anotando os lugares por onde Artur passava, mas desta vez esperou antes de perguntar. “Quando ele começou a mudar?” Rosa olhou para a enseada. “Quando vocês chegaram.”",
+          "A frase soou como acusação. Nilo quis defender-se; Lara tocou de leve seu braço. Rosa continuou: “Não estou dizendo que vocês fizeram isso. Estou dizendo que o medo começou quando Artur contou vocês.” Os três olharam para o mar. O barco de mantimentos já se afastava. A tripulação não tinha pisado na ilha. “E se o problema for o número?” perguntou Breno. Ninguém respondeu. A suspeita ainda não era uma explicação.",
+          "Eles procuraram a lagarta rosa que, segundo moradores, podia curar a possessão. Nilo conferiu o caderno e os horários; Lara escutou os desvios da rotina; Breno marcou no mapa os percursos que cruzavam as casas e a cisterna. A primeira busca levou a um canto e a uma discussão. A segunda, a um caminho estreito e às mãos de Rosa, que ainda segurava o lápis partido do marido. Antes do pôr do sol, encontraram a lagarta e a levaram a Artur. A raiva cedeu. Artur caiu sentado, assustado com a página rasgada, sem lembrar do que fizera."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "raul_marcal",
+          "nina_marcal",
+          "osvaldo_seixas"
+        ],
+        "derivado_de": [
+          "S8-SCENE-04",
+          "D-004-I3",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-05",
+        "titulo": "O que fica depois da cura",
+        "paragrafos": [
+          "Rosa não perguntou se Artur estava arrependido. Perguntou se sabia onde estava. Ele olhou para o galpão, depois para as mãos. “Eu risquei alguém?” “Não”, respondeu ela. “Você tentou.” Artur fechou os olhos. A lembrança que tinha era só um ruído no ouvido e a sensação de estar atrasado para uma partida que ninguém anunciara. Nilo observou o caderno aberto. Os números continuavam lá, mas não explicavam por que Artur tinha falado em falta.",
+          "Nuno permitiu que os três olhassem as listas de abastecimento, mas ficou ao lado da mesa. Os nomes das famílias apareciam ao lado de sal, farinha, óleo e ferramentas. Nenhuma linha dizia por que a ilha não deixava seus moradores cruzarem a enseada. “Meu pai tentou remar para fora”, contou. “Voltou ao mesmo píer antes do almoço.” “Foi escolhido?” perguntou Breno. “Não.” Nuno passou o dedo por uma anotação antiga. “Desde então, aprendi que há coisas que a vila aceita sem compreender.”",
+          "Antes de sair do cais, Nilo perguntou a Nuno por que os visitantes eram contados se podiam partir. “Porque enquanto estão aqui, fazem parte do número”, respondeu. “Mas não da escolha.” Nilo guardou essa diferença. Em seu mapa, desenhou duas margens e não as ligou. Deixou o espaço entre elas aberto, como se a distância pudesse responder mais tarde.",
+          "Nuno conversou com eles no largo. “A ilha não deixa os moradores atravessarem a enseada”, contou. “Quem tenta sem ser escolhido acaba de volta ao mesmo píer.” “Mas nós podemos sair”, disse Breno. “Vocês têm o próprio barco.” “E os trinta?” perguntou Lara. Nuno girou a caixa que carregava para que o peso se equilibrasse. “Os trinta ficam. Às vezes a vila escolhe alguém para partir. A tira azul diz quem.”",
+          "Nilo perguntou por que a chegada de três pessoas mudava alguma coisa. Nuno deu de ombros, mas havia raiva no gesto. “Isso é o que tentamos descobrir há anos.” A resposta produziu uma rachadura na hipótese de que os moradores apenas odiassem visitantes. Talvez temessem uma regra que não compreendiam. Talvez tivessem aprendido a obedecer antes de entender. Nilo anotou a frase. Lara pediu que acrescentasse quem a dissera. Ele acrescentou.",
+          "À noite, os três voltaram ao barco apenas para buscar mantas e comida. Ninguém os impediu de retornar a terra. O mar continuava a oferecer uma saída, mas as casas guardavam a pergunta que Artur deixara. Nilo desenhou uma linha do cais à cisterna e escreveu ao lado: “não contar antes de ouvir”. Breno riu. “Essa frase também vai para o mapa?” “Vai para a margem”, respondeu Nilo. Lara apertou o botão de gravar. “Agora sim.”"
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "nuno_pires"
+        ],
+        "derivado_de": [
+          "S8-SCENE-05",
+          "D-008-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-06",
+        "titulo": "A sala onde os livros trocam de casa",
+        "paragrafos": [
+          "Teresa Faria organizava livros na sala comunitária quando os três chegaram. “Se vieram pedir uma resposta pronta, não tenho”, avisou. “Se vieram devolver um livro, ponham naquela mesa.” Amélia Faria cuidava das chaves, das fotografias e dos arquivos. Quando Lara perguntou por registros antigos da cisterna, Teresa trocou um olhar com a irmã. “A cisterna é mais velha que as discussões que temos sobre ela”, disse Teresa. “As discussões é que gostam de se chamar de antigas.”",
+          "Amélia examinou a fotografia à luz da janela. Havia quatro famílias ao redor da cisterna e Maura segurava uma pedra enquanto alguém lhe passava argamassa. “O que aconteceu depois?” perguntou Breno. “Isso não está escrito.” “Você sabe?” “Eu sei o que as pessoas repetem. Não sei o que viveram.” Teresa puxou uma cadeira. “Às vezes a gente preserva uma versão porque ela cabe numa frase. A verdade costuma precisar de mais lugar.”",
+          "Lara virou a fotografia. A anotação no verso era recente em comparação com o papel: alguém escrevera o nome de Maura muito depois da imagem ter sido feita. “Quem escreveu?” perguntou. Amélia reconheceu a letra de uma geração anterior, mas não quis adivinhar o nome. Joaquim talvez pudesse reconhecê-la. Nilo anotou a pergunta, desta vez sem escrever uma resposta possível. O mistério crescia não por falta de pistas, mas porque cada pista pertencia a alguém que ainda precisava decidir se queria falar.",
+          "Amélia abriu uma caixa de fotografias. Na primeira, várias pessoas carregavam pedras. Na segunda, havia uma mulher de mangas arregaçadas, coberta de poeira clara, segurando um balde ao lado da cisterna. No verso, alguém escrevera: “Maura, no mutirão”. “A bruxa”, disse uma voz no corredor. Uma criança que passava repetiu a palavra sem parar. Amélia fechou a caixa. “É o que contam.” “E o que você conta?” perguntou Nilo. “Eu guardo as fotos. Contar é outra coisa.”",
+          "Breno abriu o mapa ao lado da fotografia. A pedra da cisterna aparecia em outra posição na imagem antiga. Osvaldo Seixas, chamado para conferir a borda, examinou a alvenaria. “Aqui foi refeita”, disse. “E aqui outra vez.” Ele mostrou diferenças que os outros confundiam com manchas. “Não é uma reforma só. São várias gerações.” Lara pediu que repetisse as datas que sabia; Osvaldo corrigiu duas, com paciência de quem não gostava de errar em público.",
+          "Teresa não acreditava que uma fotografia absolvesse uma pessoa. Amélia não acreditava que uma anotação revelasse toda a verdade. “Então o que temos?” perguntou Nilo. Amélia tornou a abrir a caixa. “Um trabalho feito em conjunto, uma mulher que estava ali e uma legenda curta demais.” Breno riscou o mapa para ligar sala, cisterna e casas. “E ainda falta saber por que ela virou bruxa.”"
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "osvaldo_seixas",
+          "maura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-06",
+          "D-008-I3",
+          "D-008-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-07",
+        "titulo": "O menino que lembrava das estações",
+        "paragrafos": [
+          "Joaquim Neves morava sozinho numa casa pequena afastada das outras. Quando os amigos chegaram, estava separando sementes e não ergueu a cabeça. “Vocês vieram pelo caminho de baixo?” perguntou. Breno mostrou o mapa. Joaquim concordou. “Por baixo das hortas a subida é mais curta. As pessoas esquecem isso quando têm pressa.” As sementes estavam em envelopes com nomes de quem lhe ensinara a cultivá-las. Lara reparou que, ao dizer cada nome, Joaquim tocava a borda do papel.",
+          "Joaquim começou sua lembrança por uma tarde em que Maura lhe ensinara a escolher sementes. “As boas não são as maiores”, disse ela. “São as que ainda podem virar alguma coisa.” Ele repetiu a frase como se a escutasse no quintal. Lara perguntou se Maura era mesmo uma bruxa. “Ela sabia cuidar de plantas, sabia remendar o que os outros quebravam e sabia quando uma pessoa tinha medo. Se isso é feitiço, eu nunca encontrei outro nome.”",
+          "A cisterna secou pouco a pouco. No começo, as famílias dividiam a água. Depois começaram as perguntas: quem gastara mais, quem tinha mais gente, quem era da ilha havia mais tempo. Maura aparecia nas fotos carregando pedra, mas não na mesa das decisões. “Uma noite, ninguém guardou um lugar para ela”, disse Joaquim. “No dia seguinte, guardaram a falta como se fosse uma regra.” Ele parou. Nilo não perguntou se Maura chorou. A resposta já estava no modo como o velho segurava o envelope de sementes.",
+          "Ele reconheceu Maura na fotografia. Conhecera-a quando era menino. “Ela me ensinou a separar semente boa de semente só bonita”, disse. “A vila chama ela de bruxa má.” “A vila chama muita coisa de simples quando não quer examinar.” Joaquim não dava datas exatas. Contava pelo tempo das chuvas, pelo tamanho das mudas, pelo dia em que a cisterna ficou rasa. Nilo teve de abandonar a ordem do caderno e escutar a ordem das estações.",
+          "Durante uma estiagem, Maura ajudou a recuperar a cisterna. Quando abriu a água para as famílias, a escassez não desapareceu; apareceu a disputa. Cada casa passou a medir o que receberia e quem tinha direito de pedir mais. Maura era de fora. As pessoas aceitaram seu trabalho e recusaram seu lugar à mesa. “Ela continuou voltando”, disse Joaquim. “Achava que, se ajudasse o bastante, deixariam de tratá-la como visita.”",
+          "“E não deixaram”, concluiu Lara. Joaquim assentiu. O ressentimento não nasceu de uma única briga, explicou; cresceu cada vez que uma família repetia a exclusão e ensinava a seguinte a chamá-la de costume. A ira de Maura deu origem à maldição que prendeu os moradores à ilha. O mesmo vilarejo que ela tentara ajudar herdou a regra e a versão de que ela era má. Nilo perguntou se Joaquim tinha prova. “Tenho lembrança. E tenho o que ela me contou.”"
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "joaquim_neves",
+          "maura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-07",
+          "D-006-I3",
+          "D-007-I3",
+          "D-013-I3",
+          "D-008-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-08",
+        "titulo": "A regra dos trinta",
+        "paragrafos": [
+          "Joaquim contou o resto quando os quatro ficaram sozinhos. A maldição respondia ao número de pessoas em terra: se ao amanhecer houvesse mais de trinta, um morador vivo elegível seria possuído. Os visitantes contavam para o limite, mas nunca podiam ser escolhidos. Joaquim também estava fora do sorteio; Maura o excluíra porque ele a compreendia. “Então Artur foi o primeiro porque nós chegamos”, disse Nilo. “Sim.” “E os moradores nos mandaram embora porque sabiam que podia acontecer.” “Sabiam que havia perigo. Não sabiam como evitar o que já estava começando.”",
+          "Quando Joaquim explicou o limite das trinta pessoas, Lara percebeu por que os moradores sempre olhavam para os visitantes como se fossem uma conta que pudesse sair do controle. “Mas por que a possessão escolhe alguém da ilha?” perguntou. “Porque a maldição não pede licença ao culpado”, respondeu Joaquim. “Ela cai sobre quem ficou.” “E você?” “Maura me deixou fora. Talvez porque eu ainda fosse menino. Talvez porque eu a ouvi.” O velho não escolheu entre as duas respostas.",
+          "Nilo perguntou se a festa poderia ser feita naquela mesma noite. Joaquim balançou a cabeça. “Não basta reunir gente. Cada um precisa trazer alguma coisa porque quer agradecer a alguém.” “E se souberem que isso acaba com a maldição?” “Então trarão para comprar a saída.” Lara apoiou as mãos na mesa. “Você quer que confiem numa festa sem saber por quê.” “Não”, disse Joaquim. “Quero que a festa não exija confiança antes de oferecer um lugar.”",
+          "Lara releu as notas que gravara: o canto do galo, a contagem, a frase de Artur, a mudança da respiração. Breno sobrepôs o mapa às fotografias da cisterna. Trinta moradores, três visitantes; mais de trinta ao amanhecer. “A contagem não escolhe quem parte”, disse. “Escolhe quem será tomado.” Nilo quase escreveu a frase como uma conclusão. Depois perguntou a Joaquim: “O que mais ela contou?”",
+          "A resposta era uma festa de ações de graças. Os moradores vivos que estivessem na ilha precisavam contribuir de bom grado, sem saber que a festa encerraria a maldição. Joaquim era a única exceção: sabia da finalidade e também precisava oferecer algo. Visitantes não eram participantes obrigatórios. Se Nilo anunciasse a condição, a oferta dos moradores deixaria de ser feita sem esse conhecimento. “Você quer que a gente esconda a verdade deles?” perguntou Lara. “Quero que não usem a verdade como ferramenta para forçar uma escolha”, respondeu Joaquim.",
+          "Nilo fechou o caderno. Ele queria reunir fatos e convencer a vila. Agora via a armadilha: se contasse a condição a todos, talvez conseguisse a festa, mas não a contribuição livre que precisava acontecer. Se ficasse calado, podia parecer que manipulava as pessoas. “Como se convida sem mentir?” perguntou. Joaquim respondeu: “Perguntando pelo que cada um agradece. Não pelo que a ilha quer cobrar.”"
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "joaquim_neves",
+          "maura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-08",
+          "D-005-I3",
+          "D-006-I3",
+          "D-009-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-09",
+        "titulo": "A segunda manhã",
+        "paragrafos": [
+          "No segundo amanhecer, Luana Batista foi possuída. Na sala comunitária, onde costumava organizar livros e materiais, começou a chamar as pessoas para fora das próprias rotinas. “Você já terminou de preparar tudo”, disse a Sara. “Não, Luana”, respondeu a mãe. “A aula nem começou.” Luana pegou um livro, abriu numa página em branco e passou o dedo por linhas que não existiam. Helena chegou depressa. Ivo, marcado com a tira azul para partir antes do nascimento do bebê, parou no primeiro degrau da encosta.",
+          "Na manhã em que Luana foi possuída, a sala comunitária parecia a mesma. As cadeiras estavam alinhadas, os livros tinham etiquetas, a luz entrava pela janela. A diferença estava nas mãos de Luana: ela passava a palma sobre cada capa e murmurava que alguém precisava sair do livro. Sara tentou interrompê-la; Luana virou-se para a mãe com uma expressão de espanto. “Você também está no lugar errado.” Sara não recuou. “Então fica aqui comigo até eu lembrar onde é o meu lugar.”",
+          "Lara ouviu o gravador do lado de fora. A voz de Luana subia no fim das frases, como quando fazia perguntas difíceis. Mas agora a pergunta não esperava resposta; já trazia uma ameaça. Teresa contou que Luana guardava os livros que as famílias trocavam e sabia quem preferia ler em voz alta. Nilo pensou que a possessão não inventava uma pessoa nova. Torcia aquilo que ela mais conhecia até fazê-lo ferir alguém.",
+          "A voz de Luana continuava familiar, mas a pergunta desaparecera. “Quem vai faltar?” repetia. A possessão transformava a atenção dela às regras e às despedidas numa certeza cruel: alguém precisava ser retirado. Sara tentou conversar como professora; Helena tentou falar como mãe. Nilo começou a dizer que sabia o motivo. Joaquim olhou para ele, e Nilo engoliu as palavras antes que saíssem.",
+          "Os três organizaram a busca. Lara escutou a gravação da manhã anterior e comparou o ritmo das falas; Breno desenhou as rotas entre a sala, o largo e a cisterna; Nilo cruzou nomes e horários, desta vez perguntando às pessoas antes de decidir o que suas anotações significavam. Teresa contou que Luana sempre percebia quando um livro voltava à estante errada. Amélia lembrou que ela própria corrigia as etiquetas sem reclamar.",
+          "A busca demorou. Cada minuto parecia dizer que o sol se movia mais depressa do que eles. No caminho, Lara ouviu um estalo de folhas onde a trilha mudava de direção. Breno conferiu se aquela curva aparecia no desenho. Nilo esperou que os dois terminassem antes de apontar o mato baixo. A lagarta rosa estava ali. Encontraram-na e levaram até Luana antes do pôr do sol. Quando a fúria cedeu, ela segurou o livro contra o peito. “Eu estava chamando alguém?” perguntou. Sara respondeu: “Estava. Agora estamos todos aqui.”"
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "sara_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista"
+        ],
+        "derivado_de": [
+          "S8-SCENE-09",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-10",
+        "titulo": "A pergunta que não podia ser feita",
+        "paragrafos": [
+          "Luana se recuperou, mas a sala comunitária ficou cheia de vozes baixas. Alguns moradores queriam saber o que os visitantes descobriram. Nilo tinha os nomes, as fotos, a regra dos trinta e a lembrança de Joaquim. Uma resposta pronta se formou na boca dele: uma festa encerraria a maldição. Bastava dizer. Os moradores talvez se unissem por medo; talvez cada um levasse alguma coisa porque não queria ser responsável pela próxima possessão.",
+          "A busca os levou do largo à cisterna e dali às trilhas entre as casas. Breno desenhava o caminho no verso de uma lista de livros; Lara reconhecia, no som do vento, o mesmo estalo que ouvira na véspera. Nilo perguntou a Luana, quando ela ainda conseguia ouvi-lo por um segundo, qual livro estava procurando. “O que não pode ser devolvido”, respondeu ela. O rosto de Nilo mudou. “Você sabe de quem é?” Luana fechou os olhos. “Não.”",
+          "Eles encontraram a lagarta rosa perto do caminho de pedra. Nilo não a ergueu de imediato. Lembrou-se do erro de querer mostrar a conta a Artur e esperou Lara confirmar o que via. Breno conferiu a posição no mapa. Só então recolheram a lagarta e a levaram à sala. Quando Luana voltou a si, pediu desculpas a Sara. “Você não precisa pedir desculpa pelo que não escolheu”, disse a mãe. “Mas quero pedir por ter te assustado”, respondeu Luana.",
+          "“Você vai contar?” perguntou Lara. “Se não contar, eles não podem escolher com conhecimento.” “A condição exige que não conheçam o propósito”, respondeu Joaquim. “Mas eles podem aceitar ou recusar o convite.” Breno guardou o mapa. “A pergunta não é se vamos esconder para ganhar. É se conseguimos convidar sem transformar as pessoas numa ferramenta.” Nilo sentiu a diferença e não gostou dela. Era mais difícil do que encontrar uma prova.",
+          "Artur passou pelo corredor com o caderno fechado. Nilo o chamou. “Você sabe por que me contou que éramos trinta e três?” Artur demorou. “Eu não sabia o que viria. Só sabia contar.” “E agora?” Artur olhou para o lápis preso à capa. “Agora sei que um número pode avisar. Não sabe cuidar de ninguém.” Nilo não escreveu a frase. Deixou que ela ficasse na conversa.",
+          "Naquela noite, os três falaram com moradores em separado. Não pediram pratos nem promessas. Perguntaram quem os ajudara durante a semana, o que sentiam falta de agradecer, se havia alguém com quem gostariam de dividir uma refeição. Alguns responderam com uma história; outros mudaram de assunto. Nilo percebeu que a confiança não surgia toda de uma vez. Breno marcou os caminhos pelos quais as respostas tinham passado. Lara guardou pausas que, pela primeira vez, não pareciam esconder uma ordem."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "joaquim_neves",
+          "sara_faria",
+          "luana_batista"
+        ],
+        "derivado_de": [
+          "S8-SCENE-10",
+          "D-003-I3",
+          "D-010-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-11",
+        "titulo": "O terceiro amanhecer",
+        "paragrafos": [
+          "Ivo Batista foi possuído no terceiro amanhecer. Ainda tinha a tira azul na manga. A marca significava que deveria partir antes do nascimento do bebê de Helena; a possessão fez aquela partida parecer já consumada e sem despedida. Ivo soltou a ferramenta no degrau e olhou para a enseada. “Não volto”, disse, embora ainda estivesse em casa. Helena se aproximou. “Você ainda está aqui.” Ele respondeu com a voz de quem já atravessara o mar.",
+          "Cecília ouviu a ideia da mesa sem aprová-la nem rejeitá-la. “A gente já faz mutirão”, disse. “Mas sempre tem uma lista e alguém conferindo.” “Desta vez, ninguém vai conferir”, respondeu Nilo. Cecília apontou para o aviso que costumava prender no largo. “Se eu escrever, vão pensar que é convocação.” “Então não escreva.” “E como vão saber?” Breno desenhou um círculo no canto do mapa. “Um fala com outro. Quem quiser, vem.” Cecília estudou o círculo. “Isso não é muito eficiente.” “Não precisa ser”, disse Lara.",
+          "Naquela tarde, Nilo passou por Rosa e Artur discutindo sobre a posição de uma cadeira. Antes, teria anotado a divergência. Agora percebeu que Rosa não queria a cadeira perto da porta porque dali Artur veria o caderno; Artur não queria a cadeira longe porque não conseguia ouvir quem entrasse. Nenhum deles disse isso. Nilo perguntou se podiam colocá-la no meio. Rosa olhou para Artur. Ele deu de ombros. A cadeira foi para o meio.",
+          "Luana reconheceu o pai, mas reconheceu também que algo nele não era dele. Helena pediu que Nilo não deixasse Ivo sozinho. O trio sabia que havia mais de trinta pessoas em terra ao amanhecer e que a regra podia se repetir. Não sabiam quanto tempo restava até o pôr do sol nem que rumo a fúria tomaria. Nilo sentiu a urgência de calcular; depois ouviu Helena falar do que Ivo dizia nos dias comuns: das escadas que consertava, do bebê que não conheceria, da filha que não queria deixar.",
+          "“Se eu tivesse uma contagem certa, talvez pudesse impedir”, disse Nilo. Helena balançou a cabeça. “Ele não está com medo de um número. Está com medo de perder a vida que esperava.” Lara voltou a gravar o que mudava na fala de Ivo. Breno desenhou os caminhos que levariam à casa e à encosta. Nilo fechou o caderno e pediu a Ivo que lhe contasse de qual degrau sentia mais orgulho. Por um instante, a resposta veio do homem que ele conhecia.",
+          "A conversa não curou a possessão. A lagarta rosa, sim. Os três seguiram o mapa, escutaram a mudança no mato e perguntaram a quem conhecia a encosta onde a busca já havia passado. Encontraram a lagarta e correram para Ivo. Antes que o sol tocasse o mar, a fúria recuou. Helena segurou o rosto do marido entre as mãos. Ivo não lembrava das palavras ditas, mas sabia que estivera perto de deixar a família sem despedida. Ninguém morrera. Pela primeira vez, os três amanheceres tinham passado sem que a vila perdesse alguém."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "cecilia_moura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-11",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-12",
+        "titulo": "O que os três aprenderam",
+        "paragrafos": [
+          "No largo, Nilo abriu o mapa no chão e chamou Lara e Breno para olhar. As rotas desenhadas por Breno ligavam as casas ao cais, mas também às conversas que Lara tinha gravado e às anotações que Nilo fizera depois de ouvir. “Eu queria que o caderno provasse tudo”, disse Nilo. “Ele provou que você estava anotando”, respondeu Lara. Breno sorriu. “É um começo.” Nilo aceitou a brincadeira sem procurar uma resposta melhor.",
+          "Lara visitou a venda e perguntou a Joana o que se podia levar a uma mesa sem ser pedido. Joana respondeu: “O que você não está cobrando de volta.” Rita anotou a frase num pedaço de papel para não esquecer. Bento leu por cima do balcão e disse que pão era bom porque todos podiam partir um pedaço. “Até quem chegou hoje?” perguntou Bia, que aparecera com o desenho do barco. “Principalmente quem chegou hoje”, respondeu Nuno, passando pela porta.",
+          "Na sala comunitária, Teresa separou livros que tinham passado por muitas casas. Amélia colocou ao lado deles a fotografia de Maura, mas não anunciou o nome. Joaquim ficou um pouco afastado, com os envelopes de sementes no bolso. Nilo percebeu o gesto. “Você vai falar com ela?” perguntou. “Com a fotografia?” “Com a lembrança.” Joaquim respondeu: “Na hora certa. Não quero que a história dela seja a única coisa sobre a mesa.”",
+          "Os três tinham ajudado Artur, Luana e Ivo. Não tinham libertado a ilha ainda. A cada amanhecer, a possessão escolhera outra pessoa; quando chegasse o próximo dia, a ameaça poderia voltar. Joaquim lembrava a condição, mas não podia transformar seu conhecimento numa ordem. O trio precisava fazer algo que os moradores pudessem aceitar por razões próprias. “Uma mesa”, disse Nilo. “Não como solução. Como convite.”",
+          "Cecília Moura organizava avisos e mutirões. Nilo foi falar com ela sem pedir que convocasse a vila. “Se eu anunciar uma festa, vão achar que é mais uma tarefa.” “Então não anuncie uma obrigação”, disse Cecília. “Diga a quem quer agradecer. Deixe cada pessoa decidir se quer aparecer.” Artur reabriu o caderno e ofereceu uma folha limpa para anotar o horário. Nilo não colocou uma lista de presença. Escreveu: “quem quiser trazer alguma coisa”.",
+          "Joaquim aceitou ajudar. Ele sabia a finalidade da festa e seria a única pessoa da ilha a conhecê-la. Nilo, Lara e Breno também sabiam, mas eram visitantes e não participantes obrigatórios. Os moradores não poderiam saber que cada gesto encerraria a maldição. O convite não podia mencionar Maura, possessão ou pagamento. “Agradecer não é pagar”, lembrou Joaquim. “Se cada pessoa escolher por quem sente gratidão, a mesa não vai pertencer a uma só família.”"
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "nuno_pires",
+          "bia_pires",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "ivo_batista",
+          "luana_batista",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "cecilia_moura",
+          "maura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-12",
+          "D-003-I3",
+          "D-004-I3",
+          "D-010-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-13",
+        "titulo": "Convites sem cobrança",
+        "paragrafos": [
+          "Nilo, Lara e Breno passaram de casa em casa. Não levaram uma frase ensaiada. Perguntavam: “Quem fez algo por você que ainda não agradeceu?” A pergunta produziu respostas diferentes. Rosa lembrou um reparo feito por Nina. Caio disse que alguém sempre segurava a outra ponta da amarra. Nuno pensou no barco que trazia mantimentos, mas não terminou a história. Lídia perguntou se a reunião tinha hora marcada; Breno respondeu que podia chegar quando quisesse. Bia quis saber se podia desenhar a mesa.",
+          "A reunião começou sem começo marcado. Dalva chegou rindo de um comentário que trouxera da rua; Osvaldo pediu que não colocassem a jarra perto da borda. Inês deixou materiais de cuidado ao alcance de quem precisasse, sem perguntar por quê. Marina acendeu as luminárias antes que escurecesse. Vítor e André trouxeram o pescado; Clara escolheu como prepará-lo. O largo ficou cheio de vozes que se interrompiam e voltavam, cada uma com um ritmo próprio.",
+          "Quando Lídia perguntou quem tinha organizado aquilo, Nilo sentiu a resposta ensaiada subir à boca. “Joaquim e nós.” Ela esperou. Nilo completou: “Mas ninguém precisa ficar. Nem trazer nada.” Lídia olhou para Bia, que mostrava o desenho da mesa a Artur. “Então talvez seja a primeira reunião em que a gente possa sair antes de acabar.” “Pode”, disse Nilo. “E pode ficar.” Lídia assentiu e puxou uma cadeira.",
+          "Teresa convidou quem gostasse de trocar livros a levar um. Clara disse que poderia preparar algo, desde que não virasse encomenda. Raul ofereceu consertar uma cadeira; Nina falou que já sabia qual parafuso faltava. Amélia abriu a sala comunitária para que a reunião tivesse lugar. Sara e Tomás chegaram juntos e discutiram se livro também contava como agradecimento. “Só se você quiser oferecer”, disse Sara. Tomás escolheu levar um desenho que fizera de um barco.",
+          "Joaquim foi até sua casa afastada e separou sementes que recebera de pessoas diferentes. Elisa preparou conservas sem perguntar quem as merecia. Mauro levou legumes da horta, e Duda escolheu verduras com uma provocação que terminou em riso. Amélia trouxe uma fotografia do mutirão; Teresa preferiu um livro. Sara trouxe um caderno de aula, Tomás o desenho. Dalva e Osvaldo combinaram de cuidar da água e da mesa. Ninguém recebeu uma lista do que deveria entregar.",
+          "Bento abriu a venda por mais tempo. Joana levou pão; Rita anotou pedidos que não eram cobrança, só lembranças do que alguém talvez quisesse provar. Inês ofereceu ajuda a quem precisasse, respeitando quem preferisse não falar. Marina verificou as luminárias do largo. Vítor e André separaram pescado para dividir. Cecília escreveu o aviso: “uma mesa de agradecimentos, para quem quiser participar”. Não escreveu “todos devem”. Nilo leu duas vezes e deixou assim."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "nuno_pires",
+          "lidia_pires",
+          "bia_pires",
+          "teresa_faria",
+          "clara_faria",
+          "raul_marcal",
+          "nina_marcal",
+          "joaquim_neves",
+          "elisa_neves",
+          "mauro_neves",
+          "duda_neves",
+          "amelia_faria",
+          "sara_faria",
+          "tomas_faria",
+          "dalva_seixas",
+          "osvaldo_seixas",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "ines_costa",
+          "marina_costa",
+          "vitor_gomes",
+          "andre_gomes",
+          "cecilia_moura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-13",
+          "D-010-I3",
+          "D-014-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-14",
+        "titulo": "A mesa dos trinta",
+        "paragrafos": [
+          "Ao entardecer, a sala comunitária e o largo começaram a se encher. Não chegaram em fila nem por convocação. Chegaram em duplas, em família, sozinhos. Artur trouxe o caderno e o deixou fechado sobre uma prateleira. Rosa colocou uma rede recém-remendada no banco, não como presente útil, mas para mostrar a Nina que lembrava do trabalho dela. Caio trouxe uma amarra curta que fizera quando ainda aprendia. Raul aceitou olhar o nó; Nina disse que já estava bom.",
+          "A fotografia de Maura ficou entre os livros e as sementes. Ninguém pediu que Joaquim contasse a história toda. Ele escolheu dizer apenas: “Ela gostava de dividir o que tinha.” Rosa olhou para a mesa, depois para Artur. “Nem sempre deixavam.” Artur passou o dedo pela borda do caderno fechado. “A gente ainda pode escolher diferente.” Não era um pedido de perdão completo, mas Rosa abriu espaço ao lado dela. Ele se sentou.",
+          "Nilo percebeu que as coisas oferecidas não apagavam o que fora dito ou feito. Uma fotografia não devolvia a Maura o lugar que lhe negaram; um prato não apagava a tira azul no braço de Ivo. A mesa não tornava a ilha justa de repente. Mas cada pessoa ali tinha escolhido um gesto que não comprava uma saída. Pela primeira vez, o mapa de Nilo não precisou mostrar para onde cada um deveria ir.",
+          "Nuno veio depois de conferir as caixas no cais. Lídia trouxe um prato para Bia, e Bia trouxe o desenho da mesa. Teresa e Amélia escolheram uma fotografia do antigo mutirão, mas não a exibiram como prova contra ninguém. Clara serviu comida que escolhera cozinhar. Joaquim pôs sementes entre os pratos. Elisa ofereceu conservas. Mauro e Duda trouxeram legumes e verduras. Sara e Tomás deixaram o caderno e o desenho perto dos livros que Teresa organizava.",
+          "Ivo chegou com Helena e Luana. A tira azul continuava em sua manga; ninguém a arrancou. Helena deixou uma peça de roupa que consertara para alguém que não pedira nada. Luana abriu espaço para os livros. Dalva trouxe ovos; Osvaldo verificou a água. Bento, Joana e Rita chegaram da venda com pão e anotações de coisas de que os vizinhos gostavam. Inês perguntou se alguém precisava sentar. Marina acendeu as luzes do largo. Vítor e André dividiram o pescado. Cecília deixou os avisos de lado.",
+          "Quando todos os trinta moradores vivos que permaneciam na ilha estavam presentes, ninguém pediu que provassem nada. Cada pessoa escolheu o que queria oferecer e a quem agradecer. Nilo, Lara e Breno estavam entre eles, mas não eram uma obrigação da festa. Joaquim sabia a condição; os demais não. A mesa ficou cheia de coisas diferentes e de histórias que não precisavam concordar sobre o passado para caber juntas. Nilo quis anotar os nomes. Em vez disso, fechou o caderno e ouviu."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "nuno_pires",
+          "lidia_pires",
+          "bia_pires",
+          "teresa_faria",
+          "clara_faria",
+          "raul_marcal",
+          "nina_marcal",
+          "joaquim_neves",
+          "elisa_neves",
+          "mauro_neves",
+          "duda_neves",
+          "amelia_faria",
+          "sara_faria",
+          "tomas_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "dalva_seixas",
+          "osvaldo_seixas",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "ines_costa",
+          "marina_costa",
+          "vitor_gomes",
+          "andre_gomes",
+          "cecilia_moura",
+          "maura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-14",
+          "D-010-I3",
+          "D-014-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      },
+      {
+        "id": "S10-SCENE-15",
+        "titulo": "O livro do que se reparte",
+        "paragrafos": [
+          "Joaquim esperou que as conversas encontrassem seu próprio ritmo. Depois agradeceu a Maura em voz baixa, sem explicar por quê. Não houve clarão nem voz vindo da cisterna. A maldição terminou no meio de uma frase comum, enquanto alguém oferecia mais pão a quem ainda não tinha comido. A possessão não tomou mais ninguém. Artur, Luana e Ivo estavam livres da fúria que os havia tomado; os outros moradores, de uma regra que os mantinha presos à ilha e fazia da chegada de visitantes um risco.",
+          "A mudança não fez barulho. O galo cantou, como em todas as manhãs, e ninguém contou até trinta e três. Artur abriu o caderno na página dos visitantes, mas não escreveu uma hora de partida. “Vocês ficam?” perguntou. Breno respondeu que ainda não sabia. Lara disse que queria ouvir a vila acordar mais uma vez. Nilo olhou para a mesa vazia e depois para o barco. “Acho que agora posso escolher.” Artur assentiu, como se aquela resposta também valesse para ele.",
+          "Ivo continuava marcado para partir antes do nascimento do bebê. A maldição acabara, mas não apagava a escolha que o vilarejo já lhe impusera. Helena conversou com ele sem prometer que tudo seria fácil. Luana ficou perto, ouvindo. Joaquim ofereceu sementes a Duda, que perguntou quantas estações demoravam para crescer. “Depende de quem cuida”, disse ele. A menina guardou uma delas no bolso, e desta vez ninguém perguntou se era para levar ou devolver.",
+          "Rosa percebeu que Artur respirava como nos dias comuns. Helena segurou a mão de Ivo. Luana disse alguma coisa sobre devolver um livro à prateleira certa. Ninguém sabia por que aquelas pequenas coisas pareciam diferentes, mas muitos notaram que podiam ficar à mesa sem contar quem faltava. Amélia colocou a fotografia de Maura de volta na caixa, desta vez sem fechar a tampa. Joaquim tocou o envelope de sementes que levara consigo.",
+          "Ao amanhecer, a enseada já não devolveu os barcos ao mesmo píer. Os moradores continuariam com suas escolhas e despedidas; a tira azul de Ivo ainda lembrava a partida que a vila lhe marcara antes do nascimento do bebê. Mas a maldição não poderia transformar a despedida em possessão. Os três amigos tinham um barco pronto. Podiam ir embora, ou podiam ficar mais um pouco. Artur perguntou a Nilo quando pretendia partir. Dessa vez, não perguntou por medo.",
+          "Nilo abriu a última página do caderno. Desenhou a mesa, sem contar as cadeiras. Lara gravou o rumor da sala quando as pessoas se levantavam. Breno desenhou os caminhos entre o cais, a cisterna, as casas e a porta aberta. “Você vai colocar nossos nomes?” perguntou Lara. “Se cada um quiser”, respondeu Nilo. Depois acrescentou os dele, os dela, o de Breno e os trinta moradores. Não para decidir quem merecia ficar. Para lembrar quem tinha escolhido repartir."
+        ],
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "joaquim_neves",
+          "duda_neves",
+          "amelia_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "maura"
+        ],
+        "derivado_de": [
+          "S8-SCENE-15",
+          "D-010-I3",
+          "D-011-I3"
+        ],
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao"
+      }
+    ],
+    "formato": "Novela curta proposta em 15 capítulos",
+    "nota_editorial": "Versão longa para leitura e avaliação. A história proposta desenvolve a origem da possessão, a investigação e as três curas, e a participação voluntária dos 30 moradores no fim da maldição; não altera o cânone até aprovação."
+  }
+}

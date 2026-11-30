@@ -1,39 +1,219 @@
 {
-  "versao_esquema": "1.0.0",
+  "versao_esquema": "2.0.0",
   "etapa": "jornada_heroi",
-  "estado": "em_andamento",
-  "modelo": "Partida, iniciação e retorno como movimentos adaptáveis da Jornada do Herói",
-  "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento"],
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/10_conto.json",
+    "GDD.md#Abertura e segredo",
+    "GDD.md#Origem da maldição e condição de encerramento"
+  ],
+  "derivado_de": [
+    "S1-PREMISE",
+    "S8-SCENE-01",
+    "S8-SCENE-07"
+  ],
+  "expansao": "Aplica os movimentos de partida, iniciação e retorno ao conto sem forçar todos os estágios tradicionais.",
+  "estado_revisao": "atual",
   "conteudo": {
-    "protagonista_id": "protagonista",
+    "protagonista_id": "nilo",
     "movimentos": [
       {
         "nome": "partida",
-        "estado": "em_andamento",
         "estagios": [
-          {"nome": "mundo_comum", "evento": "Os três amigos exploram as ilhas da região num barco pequeno.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]},
-          {"nome": "chamado_e_entrada_na_investigacao", "evento": null, "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]},
-          {"nome": "travessia_do_limiar", "evento": "Os amigos atracam sem aviso e desembarcam antes de Artur os ver.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Abertura e segredo"]}
+          {
+            "nome": "mundo_comum",
+            "estado": "aplicavel",
+            "evento": "Nilo, Lara e Breno exploram as ilhas nas férias.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno"
+            ],
+            "cena_ids": [
+              "S8-SCENE-01"
+            ],
+            "derivado_de": [
+              "D-003-I3",
+              "D-004-I3"
+            ]
+          },
+          {
+            "nome": "chamado",
+            "estado": "aplicavel",
+            "evento": "Artur conta os visitantes até 33, fecha o caderno e pede que saiam.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno",
+              "artur_marcal"
+            ],
+            "cena_ids": [
+              "S8-SCENE-02"
+            ],
+            "derivado_de": [
+              "D-001-I3"
+            ]
+          },
+          {
+            "nome": "recusa",
+            "estado": "opcional",
+            "evento": "A partida continua possível; os visitantes permanecem a bordo antes de escolher ajudar ao amanhecer.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno"
+            ],
+            "cena_ids": [
+              "S8-SCENE-02"
+            ],
+            "derivado_de": [
+              "D-002-I3"
+            ]
+          },
+          {
+            "nome": "travessia_do_limiar",
+            "estado": "aplicavel",
+            "evento": "Nilo e os amigos escolhem ajudar Artur e iniciam a investigação.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno",
+              "artur_marcal"
+            ],
+            "cena_ids": [
+              "S8-SCENE-04"
+            ],
+            "derivado_de": [
+              "D-002-I3"
+            ]
+          }
         ]
       },
       {
         "nome": "iniciacao",
-        "estado": "em_andamento",
         "estagios": [
-          {"nome": "provas_e_descobertas", "evento": "O jogador conhece os moradores, observa pistas e investiga a maldição durante um prazo de até três dias.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Como se joga", "GDD.md#Ciclo diário da possessão"]},
-          {"nome": "revelacao_sobre_a_bruxa", "evento": "Pistas revelam gradualmente que a bruxa era boa e que sua ira nasceu dos conflitos da comunidade.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
-          {"nome": "crise_e_transformacao_do_protagonista", "evento": null, "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Abertura e segredo"]}
+          {
+            "nome": "provas_aliados_e_inimigos",
+            "estado": "aplicavel",
+            "evento": "Os amigos curam Artur, cruzam perspectivas e descobrem a história de Maura.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno",
+              "artur_marcal",
+              "joaquim_neves",
+              "maura"
+            ],
+            "cena_ids": [
+              "S8-SCENE-03",
+              "S8-SCENE-04",
+              "S8-SCENE-06",
+              "S8-SCENE-09"
+            ],
+            "derivado_de": [
+              "D-004-I3",
+              "D-008-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "nome": "aproximacao",
+            "estado": "aplicavel",
+            "evento": "Nilo entende a condição da festa e que não pode obrigar a vila a confiar.",
+            "personagem_ids": [
+              "nilo",
+              "joaquim_neves"
+            ],
+            "cena_ids": [
+              "S8-SCENE-07",
+              "S8-SCENE-08",
+              "S8-SCENE-10"
+            ],
+            "derivado_de": [
+              "D-003-I3",
+              "D-010-I3"
+            ]
+          },
+          {
+            "nome": "provação",
+            "estado": "aplicavel",
+            "evento": "Ivo é possuído no terceiro dia; Nilo escolhe escutar e convidar, não ordenar.",
+            "personagem_ids": [
+              "nilo",
+              "ivo_batista",
+              "helena_batista"
+            ],
+            "cena_ids": [
+              "S8-SCENE-11",
+              "S8-SCENE-12"
+            ],
+            "derivado_de": [
+              "D-003-I3",
+              "D-009-I3",
+              "D-016-I3"
+            ]
+          },
+          {
+            "nome": "recompensa",
+            "estado": "aplicavel",
+            "evento": "A contribuição voluntária de todos os moradores vivos presentes encerra a maldição.",
+            "personagem_ids": [
+              "nilo",
+              "joaquim_neves"
+            ],
+            "cena_ids": [
+              "S8-SCENE-14",
+              "S8-SCENE-15"
+            ],
+            "derivado_de": [
+              "D-010-I3",
+              "D-014-I3"
+            ]
+          }
         ]
       },
       {
         "nome": "retorno",
-        "estado": "pendente",
         "estagios": [
-          {"nome": "resolucao_coletiva", "evento": "A festa de ações de graças encerra a maldição se os moradores vivos presentes contribuírem de bom grado sem conhecer essa finalidade; o idoso que conheceu a bruxa é a única exceção e contribui sabendo disso.", "categoria": "canone", "estado_decisao": "confirmado", "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]},
-          {"nome": "retorno_ou_elixir", "evento": null, "categoria": "pendencia", "estado_decisao": "nao_definido", "fontes": ["GDD.md#Decisões em aberto"]}
+          {
+            "nome": "caminho_de_volta",
+            "estado": "opcional",
+            "evento": "A enseada torna a permitir a passagem; os visitantes podem partir.",
+            "personagem_ids": [
+              "nilo",
+              "lara",
+              "breno"
+            ],
+            "cena_ids": [
+              "S8-SCENE-15"
+            ],
+            "derivado_de": [
+              "D-011-I3"
+            ]
+          },
+          {
+            "nome": "ressurreicao",
+            "estado": "sem_funcao",
+            "justificativa": "O conto não inclui uma segunda provação depois da solução coletiva."
+          },
+          {
+            "nome": "retorno_com_elixir",
+            "estado": "aplicavel",
+            "evento": "Nilo redesenha o registro como uma mesa com lugar para todos e leva consigo uma nova maneira de escutar.",
+            "personagem_ids": [
+              "nilo"
+            ],
+            "cena_ids": [
+              "S8-SCENE-15"
+            ],
+            "derivado_de": [
+              "D-003-I3",
+              "D-011-I3"
+            ]
+          }
         ]
       }
-    ],
-    "nota_autoral": "A associação dos eventos do GDD aos movimentos é uma organização de trabalho. O chamado, a crise pessoal e o significado do retorno ainda precisam de decisão autoral."
+    ]
   }
 }

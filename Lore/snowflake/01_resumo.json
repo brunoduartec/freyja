@@ -1,35 +1,56 @@
 {
-  "versao_esquema": "1.0.0",
-  "etapa": "01_resumo",
-  "estado": "rascunho",
-  "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento"],
+  "versao_esquema": "2.0.0",
+  "etapa": "01_frase",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/00_brainstorms.json",
+    "GDD.md#Abertura e segredo",
+    "GDD.md#Origem da maldição e condição de encerramento"
+  ],
+  "derivado_de": [
+    "D-001-I3",
+    "D-002-I3",
+    "D-003-I3",
+    "D-005-I3",
+    "D-010-I3"
+  ],
+  "expansao": "Condensa o conflito escolhido em uma frase, ligando o registro de 33 pessoas, a investigação de três dias e a união voluntária que pode encerrar a maldição.",
+  "estado_revisao": "atual",
   "conteudo": {
-    "resumo": {
-      "texto": "Três amigos desembarcam sem aviso numa ilha cujo povo teme visitantes. Enquanto investigam a maldição que ameaça a comunidade, descobrem que seu fim depende de os moradores vivos presentes se unirem para contribuir de bom grado numa festa de ações de graças; só o idoso que conheceu a bruxa pode saber a finalidade da festa.",
-      "categoria": "proposta",
-      "estado_decisao": "em_avaliacao",
-      "fontes": ["GDD.md#Visão", "GDD.md#Abertura e segredo", "GDD.md#Origem da maldição e condição de encerramento"]
-    },
-    "premissas_confirmadas": [
+    "id": "S1-PREMISE",
+    "frase": "Quando Nilo, Lara e Breno desembarcam numa ilha onde ninguém sabe explicar por que os visitantes contam como perigo, eles têm três amanheceres para curar os moradores possuídos, descobrir a ferida que deu origem à maldição e ajudar a vila inteira a escolher uma mesa comum.",
+    "categoria": "proposta",
+    "estado_decisao": "em_avaliacao",
+    "fontes": [
+      "Lore/snowflake/00_brainstorms.json#D-001",
+      "Lore/snowflake/00_brainstorms.json#D-002",
+      "Lore/snowflake/00_brainstorms.json#D-003",
+      "Lore/snowflake/00_brainstorms.json#D-010"
+    ],
+    "premissa_canonica": [
       {
-        "texto": "A partida dura no máximo três dias e o jogador pode resolver a maldição no primeiro.",
+        "texto": "A vila começa com 30 moradores; os visitantes fazem o total em terra chegar a 33.",
         "categoria": "canone",
         "estado_decisao": "confirmado",
-        "fontes": ["GDD.md#Ciclo diário da possessão"]
+        "fontes": [
+          "GDD.md#Abertura e segredo"
+        ]
       },
       {
-        "texto": "A festa encerra a maldição se os moradores vivos presentes contribuírem de bom grado sem conhecer essa finalidade; o idoso que conheceu a bruxa é a única exceção e também contribui de bom grado.",
+        "texto": "O jogador pode encontrar e entregar uma lagarta rosa para curar o possuído.",
         "categoria": "canone",
         "estado_decisao": "confirmado",
-        "fontes": ["GDD.md#Origem da maldição e condição de encerramento"]
-      }
-    ],
-    "pendencias": [
+        "fontes": [
+          "GDD.md#Ciclo diário da possessão"
+        ]
+      },
       {
-        "texto": "A motivação inicial para investigar e o motivo para os visitantes ficarem ainda precisam de desenvolvimento.",
-        "categoria": "pendencia",
-        "estado_decisao": "nao_definido",
-        "fontes": ["GDD.md#Abertura e segredo"]
+        "texto": "A maldição termina quando os moradores vivos presentes contribuem de bom grado para uma festa sem conhecer sua finalidade; Joaquim, o idoso, é a exceção que conhece.",
+        "categoria": "canone",
+        "estado_decisao": "confirmado",
+        "fontes": [
+          "GDD.md#Origem da maldição e condição de encerramento"
+        ]
       }
     ]
   }

@@ -1,0 +1,425 @@
+{
+  "versao_esquema": "2.0.0",
+  "etapa": "04_sinopse_uma_pagina",
+  "estado": "completo",
+  "fontes": [
+    "Lore/snowflake/02_estrutura.json",
+    "Lore/snowflake/00_brainstorms.json"
+  ],
+  "derivado_de": [
+    "S2-PARAGRAPH",
+    "D-001-I3",
+    "D-007-I3",
+    "D-009-I3",
+    "D-010-I3"
+  ],
+  "expansao": "Expande o parágrafo central numa sinopse editorial concisa de dez movimentos, antes da redação longa.",
+  "estado_revisao": "atual",
+  "conteudo": {
+    "id": "S4-SYNOPSIS",
+    "paragrafos": [
+      {
+        "id": "S4-PAR-01",
+        "titulo": "A ilha que cabia no caderno",
+        "resumo": "Nilo, Lara e Breno exploram as ilhas nas férias. Nilo confia nos mapas, Lara escuta o que não é dito e Breno desenha caminhos de memória. Ao desembarcarem sem aviso, os três percebem que a vila interrompeu suas conversas para observá-los.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-001-I3",
+          "D-003-I3",
+          "D-004-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal"
+        ]
+      },
+      {
+        "id": "S4-PAR-02",
+        "titulo": "Trinta e três",
+        "resumo": "Artur Marçal pergunta quando os visitantes partirão. Ao contá-los como pessoas 31, 32 e 33, revela o tamanho do medo que os moradores tentam esconder. Os amigos passam a noite em terra, embora o barco permaneça pronto.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-001-I3",
+          "D-002-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "nuno_pires",
+          "raul_marcal"
+        ]
+      },
+      {
+        "id": "S4-PAR-03",
+        "titulo": "O caderno aberto",
+        "resumo": "Com o amanhecer, Artur perde a si mesmo na tarefa de riscar nomes. Rosa, Caio, Raul e Nina tentam contê-lo, enquanto Nilo, Lara e Breno procuram entender que mudança começou com a chegada dos visitantes.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-002-I3",
+          "D-009-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "raul_marcal",
+          "nina_marcal",
+          "ines_costa",
+          "cecilia_moura"
+        ]
+      },
+      {
+        "id": "S4-PAR-04",
+        "titulo": "Antes que o sol toque o mar",
+        "resumo": "Lara reconhece o ritmo alterado de Artur, Breno desenha as rotas e Nilo aprende a perguntar a Rosa. Os três encontram uma lagarta rosa e curam Artur antes do pôr do sol.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-004-I3",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "raul_marcal",
+          "nina_marcal",
+          "osvaldo_seixas"
+        ]
+      },
+      {
+        "id": "S4-PAR-05",
+        "titulo": "O que fica depois da cura",
+        "resumo": "Depois da cura, Nuno conta que a ilha devolve os moradores ao mesmo píer quando tentam partir sem serem escolhidos. A tira azul marca quem deve embarcar; os visitantes, porém, podem sair em seu próprio barco.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-008-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "nuno_pires"
+        ]
+      },
+      {
+        "id": "S4-PAR-06",
+        "titulo": "A sala onde os livros trocam de casa",
+        "resumo": "Teresa e Amélia abrem os arquivos da sala comunitária. Uma fotografia mostra uma mulher participando da reconstrução da cisterna; Osvaldo identifica reparos de épocas diferentes e confirma que o passado deixou marcas materiais.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-008-I3",
+          "D-008-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "osvaldo_seixas",
+          "maura"
+        ]
+      },
+      {
+        "id": "S4-PAR-07",
+        "titulo": "O menino que lembrava das estações",
+        "resumo": "Joaquim reconhece a mulher como Maura, que conheceu quando menino. Durante uma estiagem, ela ajudou todas as famílias, mas foi excluída da mesa por ser de fora. A rejeição repetida transformou uma disputa por água numa ferida entre gerações.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-006-I3",
+          "D-007-I3",
+          "D-013-I3",
+          "D-008-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "joaquim_neves",
+          "maura"
+        ]
+      },
+      {
+        "id": "S4-PAR-08",
+        "titulo": "A regra dos trinta",
+        "resumo": "Joaquim revela que mais de trinta pessoas em terra ao amanhecer acionam a possessão. Os visitantes contam, mas não podem ser sorteados; ele também está excluído. A maldição só termina com uma festa voluntária cuja finalidade os moradores desconheçam.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-005-I3",
+          "D-006-I3",
+          "D-009-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "joaquim_neves",
+          "maura"
+        ]
+      },
+      {
+        "id": "S4-PAR-09",
+        "titulo": "A segunda manhã",
+        "resumo": "No segundo amanhecer, Luana é possuída. A rotina de livros e perguntas que a definia se transforma em ameaça. Os três amigos juntam observações, gravações e caminhos para encontrar outra lagarta e curá-la antes do pôr do sol.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "sara_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista"
+        ]
+      },
+      {
+        "id": "S4-PAR-10",
+        "titulo": "A pergunta que não podia ser feita",
+        "resumo": "Nilo hesita em contar a condição da festa. Percebe que revelar o segredo poderia fazer os moradores oferecerem por medo, não por gratidão. Ele escolhe continuar ouvindo e convida sem transformar a esperança em ordem.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-003-I3",
+          "D-010-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "joaquim_neves",
+          "sara_faria",
+          "luana_batista"
+        ]
+      },
+      {
+        "id": "S4-PAR-11",
+        "titulo": "O terceiro amanhecer",
+        "resumo": "Ivo é possuído no terceiro amanhecer, quando a tira azul e a partida iminente já pesam sobre a família. Helena e Luana ajudam Nilo a recordar o homem por trás da fúria; Lara e Breno orientam a investigação.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-009-I3",
+          "D-016-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "cecilia_moura"
+        ]
+      },
+      {
+        "id": "S4-PAR-12",
+        "titulo": "O que os três aprenderam",
+        "resumo": "Os três visitantes seguem pistas, comparam as rotas e encontram a terceira lagarta rosa. Curado antes do pôr do sol, Ivo sobrevive, como Artur e Luana. Nenhuma morte acompanha os três dias de investigação.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-003-I3",
+          "D-004-I3",
+          "D-010-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "nuno_pires",
+          "bia_pires",
+          "teresa_faria",
+          "joaquim_neves",
+          "amelia_faria",
+          "ivo_batista",
+          "luana_batista",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "cecilia_moura",
+          "maura"
+        ]
+      },
+      {
+        "id": "S4-PAR-13",
+        "titulo": "Convites sem cobrança",
+        "resumo": "Joaquim ajuda os amigos a propor uma mesa de agradecimentos sem explicar sua função. Cecília evita transformar o aviso numa convocação; moradores escolhem livremente se virão e o que gostariam de oferecer.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-010-I3",
+          "D-014-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "nuno_pires",
+          "lidia_pires",
+          "bia_pires",
+          "teresa_faria",
+          "clara_faria",
+          "raul_marcal",
+          "nina_marcal",
+          "joaquim_neves",
+          "elisa_neves",
+          "mauro_neves",
+          "duda_neves",
+          "amelia_faria",
+          "sara_faria",
+          "tomas_faria",
+          "dalva_seixas",
+          "osvaldo_seixas",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "ines_costa",
+          "marina_costa",
+          "vitor_gomes",
+          "andre_gomes",
+          "cecilia_moura"
+        ]
+      },
+      {
+        "id": "S4-PAR-14",
+        "titulo": "A mesa dos trinta",
+        "resumo": "Os trinta moradores chegam por vontade própria. Cada família traz algo que escolheu compartilhar, e os nomes da ilha encontram lugar em conversas, livros, comida, sementes e lembranças. Joaquim conhece o motivo; os demais, não.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-010-I3",
+          "D-014-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "caio_marcal",
+          "nuno_pires",
+          "lidia_pires",
+          "bia_pires",
+          "teresa_faria",
+          "clara_faria",
+          "raul_marcal",
+          "nina_marcal",
+          "joaquim_neves",
+          "elisa_neves",
+          "mauro_neves",
+          "duda_neves",
+          "amelia_faria",
+          "sara_faria",
+          "tomas_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "dalva_seixas",
+          "osvaldo_seixas",
+          "bento_nogueira",
+          "joana_nogueira",
+          "rita_nogueira",
+          "ines_costa",
+          "marina_costa",
+          "vitor_gomes",
+          "andre_gomes",
+          "cecilia_moura",
+          "maura"
+        ]
+      },
+      {
+        "id": "S4-PAR-15",
+        "titulo": "O livro do que se reparte",
+        "resumo": "A festa encerra a maldição sem apagar o passado ou a tira azul de Ivo. Ao amanhecer, os barcos já não retornam ao mesmo píer. Nilo desenha uma mesa sem contar os lugares, e os três amigos escolhem como partir.",
+        "derivado_de": [
+          "S2-PARAGRAPH",
+          "D-010-I3",
+          "D-011-I3"
+        ],
+        "expansao": "Resume o movimento dramático deste capítulo para a sinopse de uma página.",
+        "categoria": "proposta",
+        "estado_decisao": "em_avaliacao",
+        "personagem_ids": [
+          "nilo",
+          "lara",
+          "breno",
+          "artur_marcal",
+          "rosa_marcal",
+          "joaquim_neves",
+          "duda_neves",
+          "amelia_faria",
+          "ivo_batista",
+          "helena_batista",
+          "luana_batista",
+          "maura"
+        ]
+      }
+    ]
+  }
+}
