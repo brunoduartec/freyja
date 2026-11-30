@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 public static class AssembleTripo023
 {
-    const string Folder = "Assets/_Project/Art/Island023Tripo";
+    const string Folder = "Assets/_Project/Art/Environment/Islands/Island023Tripo";
     const string Evidence = "/Users/bruno.duartec/Documents/Projects/Freyja/Artifacts/Island023/Tripo/";
     readonly struct Placement
     {

@@ -62,19 +62,41 @@
         <section>
           <details id="sourcePanel" open>
           <summary>Biblioteca do projeto</summary>
-          <p class="hint">Escolha as pastas do projeto pelo Studio. O Unity Editor abre o seletor local.</p>
+          <p class="hint">Escolha um personagem, uma animação compatível e um prop. Os arquivos originais ficam no projeto; o Studio prepara apenas o que você marcar.</p>
           <button id="refreshSources" type="button">Atualizar biblioteca</button>
           <p id="sourceStatus" class="hint" role="status">Buscando pastas configuradas…</p>
           <div class="source-folder-picker">
-            <label class="source-folder-choice"><span>Pastas de animações</span><output id="sourceAnimationFolder">Não selecionada</output><button id="chooseAnimationFolder" type="button">Selecionar pasta…</button></label>
-            <label class="source-folder-choice"><span>Pasta de props</span><output id="sourcePropFolder">Não selecionada</output><button id="choosePropFolder" type="button">Selecionar pasta…</button></label>
+            <label class="source-folder-choice"><span>Origem das animações</span><output id="sourceAnimationFolder">Não selecionada</output><button id="chooseAnimationFolder" type="button">Escolher pasta de animações…</button></label>
+            <label class="source-folder-choice"><span>Origem dos props</span><output id="sourcePropFolder">Não selecionada</output><button id="choosePropFolder" type="button">Escolher pasta de props…</button></label>
+            <label class="source-folder-choice"><span>Saída preparada de animações</span><output id="animationOutputFolder">Carregando…</output><button id="chooseAnimationOutputFolder" type="button">Escolher destino…</button></label>
+            <label class="source-folder-choice"><span>Saída preparada de props</span><output id="propOutputFolder">Carregando…</output><button id="choosePropOutputFolder" type="button">Escolher destino…</button></label>
           </div>
           <p id="folderSelectionStatus" class="hint" role="status" aria-live="polite"></p>
+          <p class="hint">Catálogos `animations.json` e `props.json` são saídas preparadas. O encaixe salvo fica em Attachments; GLBs e índice de prévia permanecem no cache do Studio.</p>
+          <div class="source-steps">
+            <div class="source-step">
+              <h3><span>1</span> Personagem</h3>
+              <label for="sourceCharacter">Perfil disponível</label>
+              <select id="sourceCharacter"><option value="">Carregando perfis…</option></select>
+              <p id="sourceCharacterStatus" class="hint" role="status"></p>
+            </div>
+            <div class="source-step">
+              <h3><span>2</span> Animação</h3>
+              <label for="sourceClip">Escolha uma animação preparada</label>
+              <select id="sourceClip"><option value="">Nenhuma animação pronta</option></select>
+            </div>
+            <div class="source-step">
+              <h3><span>3</span> Prop</h3>
+              <label for="sourceProp">Escolha um prop preparado</label>
+              <select id="sourceProp"><option value="">Nenhum prop pronto</option></select>
+            </div>
+          </div>
+          <div class="source-preparation-heading"><strong>Arquivos encontrados</strong><span id="sourceItemCount" class="hint"></span></div>
           <div id="sourceResults" class="source-results"></div>
-          <label>Animação preparada <select id="sourceClip"><option value="">Escolha uma animação</option></select></label>
-          <label>Objeto preparado <select id="sourceProp"><option value="">Escolha um objeto</option></select></label>
+          <button id="prepareSources" type="button" disabled>Preparar selecionados no Unity</button>
+          <p id="sourcePreparationStatus" class="hint" role="status" aria-live="polite"></p>
           <p id="preparedSize" class="hint">A preparação de tamanho aparece ao escolher um objeto.</p>
-          <button id="useSourcePair" type="button" disabled>Usar na prévia</button>
+          <button id="useSourcePair" type="button" disabled>Usar combinação na prévia</button>
           </details>
         </section>
         <section>
@@ -83,7 +105,8 @@
             <option value="collect_water">Ivo · coleta de água · balde</option>
             <option value="fish">Ivo · pesca · vara nova</option>
           </select></label>
-          <button id="connectAuthoring" type="button" hidden>Conectar autoria local</button>
+          <button id="connectAuthoring" type="button" hidden>Conectar ao Studio local</button>
+          <p id="authoringAccessHelp" class="hint" role="status" hidden></p>
           <label>Encaixe <select id="attachmentDocument"><option value="">Encaixe padrão</option></select></label>
           <details class="advanced"><summary>Trazer encaixes anteriores</summary>
             <p class="hint">Copie uma revisão anterior para a pasta do projeto.</p>
@@ -157,6 +180,14 @@
           <button id="exportAttachment" type="button" disabled>Exportar revisão para Unity</button>
           <button id="save" class="primary" type="button" disabled>Salvar encaixe</button>
           <p id="saveStatus" class="hint" role="status">Nenhum documento carregado.</p>
+        </section>
+        <section id="applicationConflict" class="revision-conflict" hidden>
+          <h2>Configuração local diferente</h2>
+          <p id="applicationConflictSummary" class="hint" role="status"></p>
+          <div class="conflict-actions">
+            <button id="keepUnityAttachment" type="button">Manter configuração do Unity</button>
+            <button id="replaceUnityAttachment" type="button">Substituir pela revisão salva</button>
+          </div>
         </section>
         <section class="capture-panel">
           <details><summary>Captura de revisão</summary>

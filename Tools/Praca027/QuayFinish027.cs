@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 public static class QuayFinish027
 {
-    const string Folder = "Assets/_Project/Art/Praca027/";
+    const string Folder = "Assets/_Project/Art/Environment/Architecture/Praca027/";
     const string Evidence = "/Users/bruno.duartec/Documents/Projects/Freyja/Artifacts/Praca027/";
 
     public static object Apply()

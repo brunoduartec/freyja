@@ -15,10 +15,10 @@ namespace Freyja.Editor
     internal static class NpcAnimation091DemoAuthoring
     {
         private const string ScenePath = "Assets/_Project/Scenes/NpcAnimation_Demo.unity";
-        private const string NavMeshPath = "Assets/_Project/Art/NpcAnimation091/NpcAnimation_Demo_NavMesh.asset";
-        private const string FloorMaterialPath = "Assets/_Project/Art/NpcAnimation091/DemoFloor.mat";
+        private const string NavMeshPath = "Assets/_Project/Art/Animations/NpcSystemDemo/NpcAnimation_Demo_NavMesh.asset";
+        private const string FloorMaterialPath = "Assets/_Project/Art/Animations/NpcSystemDemo/DemoFloor.mat";
         private const string ProfilePath = "Assets/_Project/Resources/NpcAnimation091/SharedResidentProfile.asset";
-        private const string ControllerPath = "Assets/_Project/Art/NpcAnimation091/SharedResident.controller";
+        private const string ControllerPath = "Assets/_Project/Art/Animations/NpcSystemDemo/SharedResident.controller";
 
         [MenuItem("Freyja/NPC Animation 091/Create Three Resident Demo Scene")]
         private static void CreateDemoScene()

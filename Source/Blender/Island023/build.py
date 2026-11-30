@@ -1,7 +1,7 @@
 import bpy, math, random, os, json
 from pathlib import Path
 base=Path('/Users/bruno.duartec/Documents/Projects/Freyja')
-out=base/'Freyja/Assets/_Project/Art/Island023'
+out=base/'Freyja/Assets/_Project/Art/Environment/Islands/Island023'
 source=base/'.utmp/023-ilha-referencia-editor/Source/Blender/Island023'
 scene=bpy.data.scenes.new('Island023 — construções provisórias')
 bpy.context.window.scene=scene

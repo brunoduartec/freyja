@@ -26,7 +26,7 @@ namespace Freyja.NpcAnimation.Tests
             var prefab=(GameObject)Asset("1c7454b1464f64940a8585f7c956067e",2265145618601765656L);
             var clip=(AnimationClip)Asset("5e220a3c389264677988ae10c5482184",2857599376137209812L);
             actor=UnityEngine.Object.Instantiate(prefab); animator=actor.GetComponentInChildren<Animator>(true);
-            animator.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/_Project/Art/NpcAnimation091/SharedResident.controller");
+            animator.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/_Project/Art/Animations/NpcSystemDemo/SharedResident.controller");
             type=Find("Freyja.NpcScheduling.Unity.NpcAnimatorBindings"); bindings=actor.AddComponent(type);
             type.GetField("animator",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(bindings,animator);
             var actionType=Find("Freyja.Studio.Actions.StudioAction"); action=ScriptableObject.CreateInstance(actionType);

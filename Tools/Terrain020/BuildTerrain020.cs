@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 
 public static class BuildTerrain020
 {
-    const string Art="Assets/_Project/Art/Terrain020/";
+    const string Art="Assets/_Project/Art/Environment/Terrain/Terrain020/";
     const string Data="Assets/_Project/Data/Terrain020/";
     const string Prefabs="Assets/_Project/Prefabs/Terrain020/";
     const string Evidence="/Users/bruno.duartec/Documents/Projects/Freyja/.utmp/020-teste-terreno-modular/specs/020-teste-terreno-modular/evidence/";

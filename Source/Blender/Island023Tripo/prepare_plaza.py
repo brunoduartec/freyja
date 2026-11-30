@@ -19,7 +19,7 @@ def prepare_plaza(base, number):
     }[number]
     key = f'Piece{number:02}'
     source = base / 'TripoAi' / 'cenario' / f'{number} - {display_name}.glb'
-    output = base / 'Freyja/Assets/_Project/Art/Island023Tripo'
+    output = base / 'Freyja/Assets/_Project/Art/Environment/Islands/Island023Tripo'
     evidence = base / 'Artifacts/Island023/Tripo'
     scene = bpy.data.scenes.new(key)
     bpy.context.window.scene = scene

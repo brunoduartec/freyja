@@ -7,7 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 namespace Freyja.WorldBuilder.Editor {
  public static class KitPS1 {
-  public const string Art="Assets/_Project/Art/KitPS1_022", Folder="Assets/_Project/WorldBuilder/Demo022";
+  public const string Art="Assets/_Project/Art/Environment/Materials/KitPS1_022", Folder="Assets/_Project/WorldBuilder/Demo022";
   public static readonly string[] Surfaces={"Grass","Dirt","PathSand","BeachSand","Stone","Brick","Bark","Leaves","Rock"};
   public static readonly string[] Objects={"Rock_1","Rock_2","Rock_3","Nature_Pine","Nature_Common"};
   public static Material Material(string name)=>AssetDatabase.LoadAssetAtPath<Material>(Folder+"/"+name+".mat");

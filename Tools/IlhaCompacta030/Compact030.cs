@@ -14,8 +14,8 @@ public static class Compact030
     const float PlazaZ = -8f;
     const string Project = "/Users/bruno.duartec/Documents/Projects/Freyja/";
     const string Evidence = Project + "Artifacts/IlhaCompacta030/";
-    const string Original = "Assets/_Project/Art/Praca027/TerrenoDaPraca.asset";
-    const string Compact = "Assets/_Project/Art/IlhaCompacta030/TerrenoCompacto.asset";
+    const string Original = "Assets/_Project/Art/Environment/Architecture/Praca027/TerrenoDaPraca.asset";
+    const string Compact = "Assets/_Project/Art/Environment/Terrain/IlhaCompacta030/TerrenoCompacto.asset";
     const string LotsGroup = "Construções — 12 casas e 5 serviços";
     static readonly Vector3 ReviewEye = new(0, 98.139f, -170.526f);
 

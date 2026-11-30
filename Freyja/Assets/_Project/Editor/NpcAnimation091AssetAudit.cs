@@ -46,7 +46,7 @@ namespace Freyja.Editor
             }
 
             report.AppendLine("\n## Animator Controllers");
-            foreach (string guid in AssetDatabase.FindAssets("t:AnimatorController", new[] { "Assets/_Project/Art/Moradores060", "Assets/ThirdParty" })
+            foreach (string guid in AssetDatabase.FindAssets("t:AnimatorController", new[] { "Assets/_Project/Art/Characters/Residents/Moradores060", "Assets/ThirdParty" })
                          .OrderBy(x => AssetDatabase.GUIDToAssetPath(x), StringComparer.Ordinal))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);

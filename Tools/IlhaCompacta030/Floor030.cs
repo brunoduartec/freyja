@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 public static class Floor030
 {
-    const string Base = "Assets/_Project/Art/IlhaCompacta030/";
+    const string Base = "Assets/_Project/Art/Environment/Terrain/IlhaCompacta030/";
     const string Floor = Base + "Pisos/";
     const string Current = Base + "TerrenoCompacto.asset";
     const string Revised = Floor + "TerrenoPisos.asset";

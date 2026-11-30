@@ -2,7 +2,7 @@ import bpy, math, random, json
 from pathlib import Path
 from mathutils import Vector
 ROOT=Path('/Users/bruno.duartec/Documents/Projects/Freyja/.utmp/022-kit-cenario-ps1')
-SRC=ROOT/'Source/Blender/KitPS1_022';ART=ROOT/'Freyja/Assets/_Project/Art/KitPS1_022';OUT=ROOT/'Artifacts/KitPS1_022'
+SRC=ROOT/'Source/Blender/KitPS1_022';ART=ROOT/'Freyja/Assets/_Project/Art/Environment/Materials/KitPS1_022';OUT=ROOT/'Artifacts/KitPS1_022'
 for p in [SRC,ART,OUT]:p.mkdir(parents=True,exist_ok=True)
 scene=bpy.data.scenes.new('KitPS1_022');bpy.context.window.scene=scene
 scene.unit_settings.system='METRIC'

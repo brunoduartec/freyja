@@ -20,6 +20,10 @@ const legacyDocumentsRoot = resolve(dataRoot, "documents");
 const sourceFolderBridgeRoot = resolve(process.env.STUDIO_BRIDGE_ROOT ?? resolve(root, "../../Freyja/Library/FreyjaStudioBridge"));
 const sourceFolderRequestPath = join(sourceFolderBridgeRoot, "folder-selection-request.json");
 const sourceFolderResponsePath = join(sourceFolderBridgeRoot, "folder-selection-response.json");
+const sourcePreparationRequestPath = join(sourceFolderBridgeRoot, "source-preparation-request.json");
+const sourcePreparationResponsePath = join(sourceFolderBridgeRoot, "source-preparation-response.json");
+const attachmentApplyRequestPath = join(sourceFolderBridgeRoot, "attachment-apply-request.json");
+const attachmentApplyResponsePath = join(sourceFolderBridgeRoot, "attachment-apply-response.json");
 const agentToken = process.env.STUDIO_AGENT_TOKEN;
 const documentPath = resolve(dataRoot, "attachment.json");
 const unityStatusPath = resolve(process.env.STUDIO_UNITY_STATUS_PATH ?? resolve(dataRoot, "unity-application-status.json"));
@@ -38,6 +42,9 @@ const MAX_CAPTURE_BODY_BYTES = Math.ceil(MAX_CAPTURE_BYTES * 4 / 3) + 64 * 1024;
 const MAX_CAPTURE_PIXELS = 2_000_000;
 const UNITY_STATUS_TTL_MS = 5_000;
 const SOURCE_FOLDER_REQUEST_TTL_MS = 120_000;
+const SOURCE_PREPARATION_REQUEST_TTL_MS = 180_000;
+const ATTACHMENT_APPLY_REQUEST_TTL_MS = 180_000;
+const MAX_SOURCE_PREPARATION_ITEMS = 8;
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const PNG_CRC_TABLE = Uint32Array.from({ length: 256 }, (_, value) => {
   let crc = value;
@@ -910,6 +917,62 @@ async function handleManaged(req, res, url) {
     const saved = await serializeManagedWrite(() => saveManaged(draft));
     return send(201, saved.document, saved.etag);
   }
+  if (method === "POST" && /^documents\/[0-9a-f-]+\/apply$/.test(route)) {
+    const id = route.split("/")[1];
+    if (!uuid.test(id)) throw httpError(400, "ID de documento inválido.");
+    const input = await readBody(req, 2_048);
+    const saved = await readManaged(id);
+    if (input?.documentId !== id || input?.revision !== saved.document.revision ||
+        input?.sampleId !== saved.document.sampleId) {
+      throw httpError(409, "A revisão salva mudou. Salve novamente antes de aplicar.");
+    }
+    const choice = input.choice ?? "apply";
+    if (!["apply", "keep", "replace"].includes(choice)) throw httpError(400, "Escolha de aplicação inválida.");
+    if (choice !== "apply") {
+      if (typeof input.expectedStateHash !== "string" || !/^[a-f0-9]{64}$/i.test(input.expectedStateHash)) {
+        throw httpError(400, "Hash do estado local inválido.");
+      }
+      const prior = await readJsonFile(attachmentApplyResponsePath);
+      if (prior?.status !== "conflict" || prior.documentId !== id ||
+          prior.revision !== saved.document.revision || !input.expectedStateHash ||
+          prior.currentStateHash !== input.expectedStateHash) {
+        throw httpError(409, "O estado local mudou desde a confirmação do conflito. Consulte novamente e tente outra vez.");
+      }
+    }
+    if (choice === "keep") return send(200, { documentId: id, revision: saved.document.revision,
+      sampleId: saved.document.sampleId, status: "kept", diagnostic: "A configuração local foi mantida; a revisão continua salva e não aplicada." });
+    const request = {
+      requestId: randomUUID(), documentId: id, revision: saved.document.revision,
+      sampleId: saved.document.sampleId, choice,
+      expectedStateHash: choice === "replace" ? input.expectedStateHash : "",
+      createdAtUtc: new Date().toISOString(), status: "pending",
+    };
+    await serializeBridgeRequestWrite(async () => {
+      const folderPending = await hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS);
+      const preparationPending = await hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS);
+      const applicationPending = await hasPendingBridgeRequest(attachmentApplyRequestPath, attachmentApplyResponsePath, ATTACHMENT_APPLY_REQUEST_TTL_MS);
+      if (folderPending || preparationPending || applicationPending) throw httpError(409, "O Unity já está processando outra solicitação.");
+      await rm(attachmentApplyResponsePath, { force: true });
+      await writeAtomicJson(attachmentApplyRequestPath, request);
+    });
+    return send(202, { requestId: request.requestId, documentId: id, revision: request.revision, status: "pending" });
+  }
+  if (method === "GET" && /^applications\/[0-9a-f-]+$/.test(route)) {
+    const requestId = route.slice("applications/".length);
+    if (!uuid.test(requestId)) throw httpError(400, "ID de solicitação inválido.");
+    const result = await readJsonFile(attachmentApplyResponsePath);
+    if (result?.requestId === requestId) return send(200, result);
+    const current = await readJsonFile(attachmentApplyRequestPath);
+    if (current?.requestId !== requestId) throw httpError(404, "Solicitação de aplicação não encontrada.");
+    if (Date.now() - Date.parse(current.createdAtUtc) >= ATTACHMENT_APPLY_REQUEST_TTL_MS) {
+      const expired = { ...current, status: "expired", diagnostic: "O Unity Editor não confirmou a aplicação dentro do prazo." };
+      await writeAtomicJson(attachmentApplyResponsePath, expired);
+      await rm(attachmentApplyRequestPath, { force: true });
+      return send(200, expired);
+    }
+    return send(200, { requestId, documentId: current.documentId, revision: current.revision,
+      sampleId: current.sampleId, status: "pending" });
+  }
   const match = /^documents\/([^/]+)(?:\/(export))?$/.exec(route);
   if (!match) throw httpError(404, "Operação de autoria desconhecida.");
   const [, id, operation] = match;
@@ -947,6 +1010,22 @@ function authorized(req) {
   return Boolean(agentToken && req.headers.authorization === "Bearer " + agentToken);
 }
 
+let bridgeRequestWriteTail = Promise.resolve();
+async function serializeBridgeRequestWrite(action) {
+  const previous = bridgeRequestWriteTail;
+  let release;
+  bridgeRequestWriteTail = new Promise(resolvePromise => { release = resolvePromise; });
+  await previous;
+  try { return await action(); }
+  finally { release(); }
+}
+
+async function hasPendingBridgeRequest(requestPath, responsePath, ttlMs) {
+  const [request, result] = await Promise.all([readJsonFile(requestPath), readJsonFile(responsePath)]);
+  return request?.status === "pending" && result?.requestId !== request.requestId &&
+    Date.now() - Date.parse(request.createdAtUtc) < ttlMs;
+}
+
 async function handle(req, res) {
   const url = new URL(req.url, "http://127.0.0.1");
   const publicPort = Number(process.env.STUDIO_PUBLIC_PORT ?? port);
@@ -964,14 +1043,8 @@ async function handle(req, res) {
     if (!authorized(req)) return response(res, 403, { error: "Seleção de pastas requer a credencial de autoria local." });
     try {
       const input = await readBody(req, 1_024);
-      if (!new Set(["animations", "props"]).has(input?.category)) {
-        throw httpError(400, "A categoria precisa ser animations ou props.");
-      }
-      const current = await readJsonFile(sourceFolderRequestPath);
-      const previous = await readJsonFile(sourceFolderResponsePath);
-      const isPending = current?.status === "pending" && previous?.requestId !== current.requestId;
-      if (isPending && Date.now() - Date.parse(current.createdAtUtc) < SOURCE_FOLDER_REQUEST_TTL_MS) {
-        throw httpError(409, "O Editor já está aguardando outra seleção de pasta.");
+      if (!new Set(["animations", "props", "animationOutput", "propOutput"]).has(input?.category)) {
+        throw httpError(400, "Selecione uma origem ou destino de saída válido.");
       }
       const request = {
         requestId: randomUUID(),
@@ -979,11 +1052,85 @@ async function handle(req, res) {
         status: "pending",
         createdAtUtc: new Date().toISOString(),
       };
-      await writeAtomicJson(sourceFolderRequestPath, request);
-      await rm(sourceFolderResponsePath, { force: true });
+      await serializeBridgeRequestWrite(async () => {
+        const folderPending = await hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS);
+        const preparationPending = await hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS);
+        if (folderPending || preparationPending) throw httpError(409, "O Editor já está aguardando outra solicitação.");
+        await rm(sourceFolderResponsePath, { force: true });
+        await writeAtomicJson(sourceFolderRequestPath, request);
+      });
       response(res, 202, { requestId: request.requestId, status: request.status }, { "Cache-Control": "no-store" });
     } catch (error) {
       response(res, error.status ?? 400, { error: error.message }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
+  if (url.pathname === "/api/source-preparation" && req.method === "POST") {
+    if (!authorized(req)) return response(res, 403, { error: "Preparar recursos requer a credencial de autoria local." });
+    try {
+      const input = await readBody(req, 4_096);
+      if (!Array.isArray(input?.items) || input.items.length < 1 || input.items.length > MAX_SOURCE_PREPARATION_ITEMS) {
+        throw httpError(400, `Selecione de 1 a ${MAX_SOURCE_PREPARATION_ITEMS} recursos por vez.`);
+      }
+      const seen = new Set();
+      const items = input.items.map(item => {
+        if (!item || !/^[a-f0-9]{32}:-?[0-9]+$/i.test(item.id ?? "") || !["animation", "prop"].includes(item.type)) {
+          throw httpError(400, "Cada recurso precisa de identidade Unity e categoria válidas.");
+        }
+        if (seen.has(item.id)) throw httpError(400, "O pedido contém recursos duplicados.");
+        seen.add(item.id);
+        return { id: item.id, type: item.type };
+      });
+      const catalog = await readSourceCatalog();
+      if (items.some(item => item.type === "prop" && catalog.folders?.props?.path === "Assets")) {
+        throw httpError(422, "A pasta de props está ampla demais. Escolha uma pasta específica de props antes de preparar objetos.");
+      }
+      for (const item of items) {
+        const found = catalog.items.find(entry => entry.id === item.id && entry.type === item.type);
+        if (!found) throw httpError(404, "Um dos recursos não está mais no catálogo. Atualize a biblioteca.");
+        if (!["not-prepared", "failed"].includes(found.status)) {
+          throw httpError(409, found.status === "ready" ? `${found.name} já está preparado.` : `${found.name} não pode ser preparado agora.`);
+        }
+      }
+      const request = { requestId: randomUUID(), items, status: "pending", createdAtUtc: new Date().toISOString() };
+      await serializeBridgeRequestWrite(async () => {
+        const preparationPending = await hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS);
+        const folderPending = await hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS);
+        if (preparationPending || folderPending) throw httpError(409, "O Unity já está processando outra solicitação.");
+        await rm(sourcePreparationResponsePath, { force: true });
+        await writeAtomicJson(sourcePreparationRequestPath, request);
+      });
+      response(res, 202, { requestId: request.requestId, status: request.status }, { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, error.status ?? 400, { error: error.message }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
+  if (url.pathname.startsWith("/api/source-preparation/") && req.method === "GET") {
+    if (!authorized(req)) return response(res, 403, { error: "Preparar recursos requer a credencial de autoria local." });
+    const requestId = url.pathname.slice("/api/source-preparation/".length);
+    if (!uuid.test(requestId)) return response(res, 400, { error: "ID de solicitação inválido." }, { "Cache-Control": "no-store" });
+    try {
+      const result = await readJsonFile(sourcePreparationResponsePath);
+      if (result?.requestId === requestId) {
+        response(res, 200, result, { "Cache-Control": "no-store" });
+        return;
+      }
+      const current = await readJsonFile(sourcePreparationRequestPath);
+      if (current?.requestId !== requestId) {
+        response(res, 404, { error: "Solicitação de preparação não encontrada." }, { "Cache-Control": "no-store" });
+        return;
+      }
+      if (Date.now() - Date.parse(current.createdAtUtc) >= SOURCE_PREPARATION_REQUEST_TTL_MS) {
+        const expired = { requestId, status: "expired", diagnostic: "O Unity Editor não concluiu a preparação a tempo." };
+        await writeAtomicJson(sourcePreparationResponsePath, expired);
+        await rm(sourcePreparationRequestPath, { force: true });
+        response(res, 200, expired, { "Cache-Control": "no-store" });
+        return;
+      }
+      response(res, 200, { requestId, status: "pending" }, { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, 500, { error: "Não foi possível consultar a preparação: " + error.message }, { "Cache-Control": "no-store" });
     }
     return;
   }

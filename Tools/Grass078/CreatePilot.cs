@@ -8,7 +8,7 @@ using UnityEditor.SceneManagement;
 using Freyja.Environment;
 
 const string scenePath = "Assets/_Project/Scenes/Grama_Piloto_078.unity";
-const string artPath = "Assets/_Project/Art/Grass029/";
+const string artPath = "Assets/_Project/Art/Environment/Vegetation/Grass029/";
 if (Application.isPlaying || SceneManager.GetActiveScene().isDirty)
     throw new System.InvalidOperationException("Save and stop the active scene before creating the grass pilot.");
 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath))
@@ -67,7 +67,7 @@ try
     camera.fieldOfView = 55;
     camera.clearFlags = CameraClearFlags.SolidColor;
     camera.backgroundColor = new Color(0.29f, 0.38f, 0.48f);
-    camera.targetTexture = AssetDatabase.LoadAssetAtPath<RenderTexture>("Assets/_Project/Art/Ilha_Tripo_011/Mundo_480x270.renderTexture");
+    camera.targetTexture = AssetDatabase.LoadAssetAtPath<RenderTexture>("Assets/_Project/Art/Environment/Islands/Ilha_Tripo_011/Mundo_480x270.renderTexture");
 
     RenderSettings.ambientMode = AmbientMode.Trilight;
     RenderSettings.ambientSkyColor = new Color(0.55f, 0.62f, 0.67f);

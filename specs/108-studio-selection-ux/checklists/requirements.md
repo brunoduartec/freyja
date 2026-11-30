@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Seleção clara de personagens, animações e props
+# Specification Quality Checklist: Biblioteca organizada e atualização direta no Unity
 
 **Purpose**: Validar completude e qualidade da spec antes do planejamento
 **Created**: 2026-11-30
@@ -31,5 +31,5 @@
 
 ## Notes
 
-- O escopo de personagens assume os perfis que o pipeline atual consegue preparar; a inclusão de rigs arbitrários está fora desta entrega, caso o usuário não prefira ampliar esse escopo.
-- Confirmar a preferência de escopo de personagem antes de planejar; a pergunta foi enviada ao usuário em paralelo.
+- O escopo revisado inclui aplicar ao destino de gameplay as atividades já suportadas e organizar somente assets próprios em `Freyja/Assets/_Project/Art/`; novas atividades e rigs arbitrários permanecem fora do escopo.
+- O escopo revisado foi aprovado pelo usuário; `plan.md` e `tasks.md` foram gerados para avaliação antes de qualquer implementação.

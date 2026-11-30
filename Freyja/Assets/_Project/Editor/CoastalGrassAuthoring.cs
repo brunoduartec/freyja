@@ -12,7 +12,7 @@ namespace Freyja.Editor
     public static partial class CoastalGrassAuthoring
     {
         private const string ScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
-        private const string ArtPath = "Assets/_Project/Art/Grass029/";
+        private const string ArtPath = "Assets/_Project/Art/Environment/Vegetation/Grass029/";
         private const float CellSize = 8;
         private const float Spacing = 0.23f;
         private const float PathPadding = 0.28f;

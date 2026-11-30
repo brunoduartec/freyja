@@ -5,8 +5,18 @@
         "diagnostic": ""
     },
     "props": {
-        "guid": "00000000000000001000000000000000",
-        "path": "Assets",
+        "guid": "a2f928884c4e5eaabcb73a8776e92386",
+        "path": "Assets/_Project/Art/Props/Gameplay",
+        "diagnostic": ""
+    },
+    "animationOutput": {
+        "guid": "9a83c1e20a7a52ee8e6cceea081a50b4",
+        "path": "Assets/_Project/Studio/Prepared/Animations",
+        "diagnostic": ""
+    },
+    "propOutput": {
+        "guid": "8bbf25af1b7354f988242a7cb5239f7e",
+        "path": "Assets/_Project/Studio/Prepared/Props",
         "diagnostic": ""
     }
 }

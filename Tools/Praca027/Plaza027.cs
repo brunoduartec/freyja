@@ -10,8 +10,8 @@ using UnityEngine.SceneManagement;
 
 public static class Plaza027
 {
-    const string Folder = "Assets/_Project/Art/Praca027/";
-    const string Original = "Assets/_Project/Art/Island023Tripo/TerrenoComAcessos.asset";
+    const string Folder = "Assets/_Project/Art/Environment/Architecture/Praca027/";
+    const string Original = "Assets/_Project/Art/Environment/Islands/Island023Tripo/TerrenoComAcessos.asset";
     const string Base = "/Users/bruno.duartec/Documents/Projects/Freyja/Artifacts/";
     const string Evidence = Base + "Praca027/";
     const string Target = Folder + "TerrenoDaPraca.asset";
