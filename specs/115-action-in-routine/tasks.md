@@ -10,7 +10,7 @@
 
 ## Phase 2: Foundational — biblioteca e checagem de rig
 
-- [ ] T004 [P] Testes Edit Mode da biblioteca (registro no import, sem duplicata, remoção bloqueada se publicada) em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioActionPublisherTests.cs`. Parcial: 5/5 passam (registro, sem duplicata, id vazio, remoção bloqueada, remoção de não publicada); falta o teste de registro pelo `Apply` do importador (escrito o código, sem teste dedicado ainda).
+- [ ] T004 [P] Testes Edit Mode da biblioteca (registro no import, sem duplicata, remoção bloqueada se publicada) em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioActionPublisherTests.cs`. Parcial: 5/5 passam (registro, sem duplicata, id vazio, remoção bloqueada, remoção de não publicada); falta o teste de registro pelo `Apply` do importador. Os testes de importação rodam com o registro na biblioteca desligado (`StudioActionLibrarySandbox.cs`), para não deixar referências pendentes no asset real; o registro em si fica sem teste dedicado.
 - [X] T005 Criar `Freyja/Assets/_Project/Studio/Actions/StudioActionLibrary.cs` e o asset; registrar ações em `StudioProofActionImporter.cs`. Evidência: `StudioActionLibrary.cs`; asset `Assets/_Project/Studio/Actions/StudioActionLibrary.asset` (GUID 101e8f61…); `RegisterInLibrary` chamado no `Apply` após salvar; compila sem erros. Ordem: código escrito antes dos testes T004 (desvio registrado).
 - [X] T006 Resolver ação por lista local → biblioteca e exigir Avatar humanoide em `NpcUnityActivityPorts.cs` (`studio_action_not_humanoid`; rig diferente só avisa); testes Play Mode: NPC não humanoide recusado e NPC humanoide de outro rig (ex.: Teresa ou Bento) executando. Evidência: `NpcUnityActivityPorts.cs` (`ResolveStudioAction`, `HasHumanoidAvatar`); `NpcAnimatorBindings.cs` (aviso de rig); `StudioActionRoutineTests.cs` 2/2 Play Mode; regressão `StudioAction*` 18/18 Play Mode.
 
@@ -23,21 +23,21 @@
 
 ## Phase 4: US2 — Execução pela rotina (P1)
 
-- [ ] T011 [P] [US2] Testes Play Mode em `Freyja/Assets/_Project/NpcAnimation091/Tests/PlayMode/StudioActionRoutineTests.cs`: rotina sequencial, rotina com loop+prop até `schedule_end`, dois NPCs simultâneos, troca de rotina, falha, desativação, destruição, legado na mesma cena.
-- [ ] T012 [US2] Ajustes mínimos de integração que os testes revelarem em `NpcUnityActivityPorts.cs`/`NpcAnimatorBindings.cs` (sem classe por ação).
-- [ ] T013 [US2] Atribuir a biblioteca às instâncias de ports da `Ilha_Principal` (mudança única, revisar diff da cena) e rodar a atividade publicada em Play Mode na ilha; registrar capturas.
-- [ ] T014 [US2] Build Player com a cena de teste; registrar BuildReport.
+- [ ] T011 [P] [US2] Testes Play Mode em `Freyja/Assets/_Project/NpcAnimation091/Tests/PlayMode/StudioActionRoutineTests.cs`: rotina sequencial, rotina com loop+prop até `schedule_end`, dois NPCs simultâneos, troca de rotina, falha, desativação, destruição, legado na mesma cena. Parcial: 4/4 Play Mode (rotina pela `ActivityExecution` com ação só na biblioteca em dois NPCs, concluída; ação ausente falha com `studio_action_missing`; não humanoide recusado; rig diferente executa com aviso). Pendente: loop+prop até `schedule_end` na rotina (a cobertura dessa rota está no nível de porta na 114); troca de rotina; desativação e destruição com prop na rotina; legado na mesma cena.
+- [X] T012 [US2] Ajustes mínimos de integração que os testes revelarem em `NpcUnityActivityPorts.cs`/`NpcAnimatorBindings.cs` (sem classe por ação). Evidência: os ajustes necessários (resolução pela biblioteca, `HasHumanoidAvatar`, aviso de rig) foram feitos em T006; os testes de T011 passaram sem novo ajuste. Nenhuma classe por ação.
+- [ ] T013 [US2] Atribuir a biblioteca às instâncias de ports da `Ilha_Principal` (mudança única, revisar diff da cena) e rodar a atividade publicada em Play Mode na ilha; registrar capturas. Bloqueada: depende de atividade publicada de ação real (T010). A cena não foi alterada nesta entrega para não deixar a referência da biblioteca sem uso.
+- [ ] T014 [US2] Build Player com a cena de teste; registrar BuildReport. Não tentada: a cena de teste é montada em código (sem arquivo de cena) e o build depende de ação real publicada.
 
 ## Phase 5: US3 — Equivalência (P2)
 
-- [ ] T015 [US3] Amostrador Editor de mão/prop por instante (reutilizando `ShowVisualPreview.cs`/`StudioProofAttachmentApplier.cs`).
-- [ ] T016 [US3] Estender a rota de comparação do navegador em `Tools/FreyjaStudioProof/server.mjs` para ações (tempo absoluto, fase/iteração).
-- [ ] T017 [US3] Criar `Tools/FreyjaStudioProof/action-equivalence.check.mjs` que compara, aplica tolerâncias e escreve `specs/115-action-in-routine/report.md` com capturas.
+- [ ] T015 [US3] Amostrador Editor de mão/prop por instante (reutilizando `ShowVisualPreview.cs`/`StudioProofAttachmentApplier.cs`). Não iniciada nesta entrega.
+- [ ] T016 [US3] Estender a rota de comparação do navegador em `Tools/FreyjaStudioProof/server.mjs` para ações (tempo absoluto, fase/iteração). Não iniciada nesta entrega.
+- [ ] T017 [US3] Criar `Tools/FreyjaStudioProof/action-equivalence.check.mjs` que compara, aplica tolerâncias e escreve `specs/115-action-in-routine/report.md` com capturas. Não iniciada nesta entrega; tolerâncias já registradas em `quickstart.md` (T003).
 
 ## Phase 6: Polish
 
-- [ ] T018 Documentar publicação, rollback (reverter os dois JSON pelo Git ou pelo diff do publicador) e diagnóstico em `Tools/FreyjaStudioProof/README.md`.
-- [ ] T019 Conferir FR/SC, `git diff --check`, `.meta`, cena principal só com a referência da biblioteca; fechar `report.md`.
+- [X] T018 Documentar publicação, rollback (reverter os dois JSON pelo Git ou pelo diff do publicador) e diagnóstico em `Tools/FreyjaStudioProof/README.md`. Evidência: seção "Publicação como atividade · spec 115" no README.
+- [ ] T019 Conferir FR/SC, `git diff --check`, `.meta`, cena principal só com a referência da biblioteca; fechar `report.md`. Parcial: `.meta` conferidos nos arquivos novos; cena principal intacta; FR/SC e `report.md` fechados no relatório final, com as pendências declaradas.
 
 ## Dependências
 

@@ -264,3 +264,23 @@ Limitação: a interface edita escala uniforme; um documento com escala não uni
 `schemaVersion: 4` acrescenta à sequência v3 duas coisas. Cada segmento tem `phase` (`enter`, `execute` ou `exit`, em ordem contígua, com ao menos um `execute` e até três segmentos por fase, até seis no total). E o campo `repeat` define a repetição: `once` (sem contagem nem término), `count` (inteiro de 1 a 100, sem término) ou `until_stop` (sem contagem; `stop.maxWaitSeconds` em (0, 30] e `stop.onDeadline` = `cut_to_exit`). Com prop, os eventos podem repetir-se por iteração, desde que o prop fique no mesmo estado no início e no fim de cada iteração e desanexado ao fim da saída. Ler, validar ou exportar v1–v3 não muda o significado: são equivalentes a uma execução `once` sem fases. Upgrade explícito para v4 a partir de v1, v2 ou v3; rebaixamento é recusado.
 
 O preview deriva fase, iteração, segmento, tempo local e prop de `action-lifecycle-state.js` (`resolveLifecycle`). Um pedido de término (**Pedir término**, em `until_stop`) conclui a iteração corrente se ela couber no prazo; senão corta para a saída. **Simular cancelamento** oculta o prop e volta à pose inicial. No Unity, o binding usa o mesmo modelo (`StudioActionLifecycle`), e uma receita chama a ação com `play_animation` `studio:<id>` e `until: "schedule_end"`: o fim do bloco da agenda vira pedido de término, e o executor espera a saída concluir.
+
+## Publicação como atividade · spec 115
+
+Uma ação importada (v4) pode ser publicada como atividade de agenda pelo menu **Freyja > Studio Proof > Publicar ação como atividade** no Unity. A janela lista as ações da biblioteca `Assets/_Project/Studio/Actions/StudioActionLibrary.asset`, pede o ID da atividade (`studio_` + `a-z0-9_`, 3 a 40 caracteres), o modelo e, no `at_slot`, a capability do slot. Mostra o planejamento antes de gravar: `create`, `update` (com o diff da revisão), `noop` (mesma revisão, nada muda) ou bloqueio. Só **Confirmar e gravar** escreve.
+
+Modelos de receita (ver `specs/115-action-in-routine/data-model.md`):
+
+- `in_place`: `move_to target` → `play_animation studio:<id>`.
+- `at_slot`: `find_target` → `reserve_slot` → `move_to approach` → `align_to pose` → `occupy_slot` → `play_animation studio:<id>` → `release_slot`.
+- Ação `until_stop` recebe `until: "schedule_end"` só no `play_animation`.
+
+A receita gerada guarda `source` (`actionId`, `revision`, `template`, `hash`). O hash cobre a receita sem `source`. Se o hash gravado não bate com a receita atual, a edição manual é detectada e a publicação é bloqueada (`recipe_manually_edited`). A execução ignora `source`.
+
+Diagnósticos (`Plan.Reason`): `activity_id_invalid`, `action_invalid`, `template_invalid`, `capability_required`, `activity_id_in_use` (ID de outra ação ou atividade manual), `activity_kind_mismatch`, `recipe_manually_edited`, `loader_refused: <mensagem>` (o loader do jogo recusou; nada é gravado).
+
+Escrita: os dois JSON (`NpcScheduling/Data/activities.json` e `execution/recipes.json`) são gravados por arquivo temporário. Se a segunda troca falhar, o publicador restaura os dois originais antes de relançar o erro.
+
+Rollback: os dois JSON são textos versionados. Para desfazer uma publicação, reverter os dois arquivos pelo Git (`git checkout -- <arquivos>`) ou remover a entrada da atividade e da receita, identificadas por `studio_<id>`. Remover a ação da biblioteca só é aceito se nenhuma receita publicada a usa (`studio_action_in_use`).
+
+Limitação: o publicador reescreve os dois JSON com indentação padrão. O diff no Git cobre o arquivo inteiro.

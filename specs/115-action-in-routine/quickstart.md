@@ -30,3 +30,14 @@ A cena de teste não é um arquivo novo: os testes Play Mode montam os dois NPCs
 - Capturas do Schedule Editor (T010): pendentes.
 - Capturas do Game View com dois NPCs (T013): pendentes.
 - BuildReport do Player (T014): pendente.
+
+## Tolerâncias de equivalência (T003, definidas antes de medir)
+
+Valores da R1 citados na spec (US3), registrados antes de qualquer medição do preview contra o Unity:
+
+- Posição da mão e do prop: 5 mm, em espaço do personagem.
+- Rotação da mão e do prop: 1°.
+- Escala do prop: 1%.
+- Instantes: início e meio de cada fase, fronteiras entre fases e uma iteração intermediária.
+
+Nenhuma medição foi feita nesta entrega. O relatório de equivalência (US3) fica pendente.

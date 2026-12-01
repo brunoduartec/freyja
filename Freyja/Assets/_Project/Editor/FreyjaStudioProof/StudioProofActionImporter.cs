@@ -31,6 +31,8 @@ namespace Freyja.StudioProof.Editor
 
         // Biblioteca única de ações Studio (spec 115): um asset só, criado sob demanda.
         internal const string LibraryPath = "Assets/_Project/Studio/Actions/StudioActionLibrary.asset";
+        // Testes Edit Mode desligam o registro para não poluir a biblioteca real (ver StudioActionLibrarySandbox).
+        internal static bool RegisterInLibraryEnabled = true;
 
         internal static StudioActionLibrary LoadOrCreateLibrary()
         {
@@ -187,7 +189,7 @@ namespace Freyja.StudioProof.Editor
                 ApplyProp(s, d, p);
                 s.ApplyModifiedProperties();
                 s.Update(); s.FindProperty("appliedStateHash").stringValue=StateHash(asset); s.ApplyModifiedProperties();
-                EditorUtility.SetDirty(asset); BeforeSaveForTests?.Invoke(); AssetDatabase.SaveAssetIfDirty(asset); RegisterInLibrary(asset); Undo.CollapseUndoOperations(group);
+                EditorUtility.SetDirty(asset); BeforeSaveForTests?.Invoke(); AssetDatabase.SaveAssetIfDirty(asset); if (RegisterInLibraryEnabled) RegisterInLibrary(asset); Undo.CollapseUndoOperations(group);
             }
             catch { Undo.RevertAllDownToGroup(group); if (created) AssetDatabase.DeleteAsset(p.path); else if (asset && p.before != null) { EditorJsonUtility.FromJsonOverwrite(p.before,asset); EditorUtility.SetDirty(asset); } throw; }
         }
