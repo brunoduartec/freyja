@@ -4,6 +4,7 @@ export const IDENTITY_TRANSFORM = Object.freeze({
   localPosition: [0, 0, 0],
   localRotation: [0, 0, 0, 1],
   localScale: [1, 1, 1],
+  localPivot: [0, 0, 0],
 });
 
 const round = (value) => Math.round(value * 1e6) / 1e6;
@@ -33,6 +34,7 @@ export function draftFromTemplate(file, etag, document) {
     localPosition: [...document.localPosition],
     localRotation: [...document.localRotation],
     localScale: [...document.localScale],
+    localPivot: [...(document.localPivot ?? [0, 0, 0])],
   };
 }
 
@@ -47,12 +49,14 @@ export function savePayload(draft) {
     localPosition: draft.localPosition.map(round),
     localRotation: draft.localRotation.map(round),
     localScale: draft.localScale.map(round),
+    localPivot: draft.localPivot.map(round),
   };
 }
 
 export function isDirty(draft, saved) {
   if (!saved) return Boolean(draft.name.trim()) || draft.localPosition.some(Boolean) ||
-    draft.localScale.some((value) => value !== 1) || draft.localRotation[3] !== 1;
+    draft.localScale.some((value) => value !== 1) || draft.localRotation[3] !== 1 ||
+    draft.localPivot.some(Boolean);
   return JSON.stringify(savePayload(draft)) !== JSON.stringify(savePayload(saved));
 }
 
@@ -67,6 +71,8 @@ export function templateToBoneLocal(transform, handScale) {
     localPosition: transform.localPosition.map((value) => value / scale),
     localRotation: [...transform.localRotation],
     localScale: transform.localScale.map((value) => value / scale),
+    // O pivô é em metros do próprio prop, não do referencial da mão: não se divide pela escala.
+    localPivot: [...(transform.localPivot ?? [0, 0, 0])],
   };
 }
 
@@ -76,6 +82,7 @@ export function boneLocalToTemplate(transform, handScale) {
     localPosition: transform.localPosition.map((value) => value * scale),
     localRotation: [...transform.localRotation],
     localScale: transform.localScale.map((value) => value * scale),
+    localPivot: [...(transform.localPivot ?? [0, 0, 0])],
   };
 }
 

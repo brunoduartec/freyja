@@ -26,6 +26,15 @@ export class TemplateError extends Error {
   }
 }
 
+/** Pivô do prop em metros do próprio prop (referencial Unity); ausente vira zero. */
+function pivotVector(value) {
+  if (value === undefined || value === null) return [0, 0, 0];
+  if (!Array.isArray(value) || value.length !== 3 || !value.every(Number.isFinite) || value.some((item) => Math.abs(item) > 10)) {
+    throw new TemplateError(422, "O pivô precisa de 3 números, cada um de no máximo 10 m.", "localPivot");
+  }
+  return value.map((item) => Math.round(Number(item) * 1e6) / 1e6);
+}
+
 const inFolder = (item, folder) => typeof item.path === "string" && item.path.startsWith(folder + "/");
 const formatMeters = (value) => Number(value).toFixed(2).replace(".", ",");
 
@@ -105,6 +114,7 @@ export function buildTemplate(input, library, previous = null) {
       `O prop ficaria com ${meters} m, maior que o personagem (${formatMeters(library.referenceCharacterHeightMeters)} m). Tamanho máximo: ${formatMeters(max)}×.`,
       "localScale");
   }
+  const localPivot = pivotVector(input.localPivot);
   const id = previous?.id ?? (ID_PATTERN.test(input.id ?? "") ? input.id : randomUUID());
   return {
     schemaVersion: 1,
@@ -119,6 +129,7 @@ export function buildTemplate(input, library, previous = null) {
     localPosition,
     localRotation: rotation.map((value) => value / magnitude),
     localScale,
+    localPivot,
   };
 }
 
@@ -128,6 +139,7 @@ export function parseTemplate(text) {
   if (document?.kind !== TEMPLATE_KIND || document.schemaVersion !== 1) throw new TemplateError(422, "Arquivo não é um template de ferramenta.");
   return {
     ...document,
+    localPivot: document.localPivot ?? [0, 0, 0],
     animationId: `${document.animation?.guid}:${document.animation?.localFileId}`,
     propId: `${document.prop?.guid}:${document.prop?.localFileId}`,
   };
