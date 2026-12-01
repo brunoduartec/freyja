@@ -12,9 +12,9 @@
 
 - [X] T004 Evidência: `server.test.mjs` 37/37 (6 novos: listagem, duplicação, captura, importação, ponte ocupada/expirada); `action-lifecycle-state.test.mjs` 24/24; `mcp-server.test.mjs` 10/10. Testes em `Tools/FreyjaStudioProof/server.test.mjs` para captura de ação (parâmetros, revisão obsoleta, 429, 503) e import via ponte (pedido, recusas, consulta), e listagem mínima se a 117 não existir.
 - [X] T005 Evidência: captura real no Chromium do Docker (`/tmp/freyja-evidence/action-exec-0.png` contexto; `action-detail.png` detalhe com a vara anexada à mão). Implementar `POST /api/actions/{id}/capture` e `renderAction` em `server.mjs`, `capture-preview.js`, `capture-runner.mjs`.
-- [ ] T006 Implementar `POST/GET /api/actions/{id}/import` em `server.mjs` (escrita atômica do pedido, um pedido por vez na ponte).
-- [ ] T007 [P] Testes Edit Mode do processamento do pedido em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofActionImportBridgeTests.cs`.
-- [ ] T008 Processar `action-import-request.json` em `StudioProofApplicationMonitor.cs` usando `StudioProofActionImporter` sem diálogos.
+- [X] T006 Evidência: POST/GET `/api/actions/{id}/import` com `server.test.mjs` (pedido gravado, ponte ocupada, expirado) e `action-import-request.json` gravado atomicamente. Implementar `POST/GET /api/actions/{id}/import` em `server.mjs` (escrita atômica do pedido, um pedido por vez na ponte).
+- [X] T007 Evidência: `StudioProofActionImportBridgeTests.cs` 6/6 Edit Mode (sem pedido, pedido inválido, revisão antiga, destino fora de Assets/_Project, expirado, importação e já aplicada). Testes Edit Mode do processamento do pedido em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofActionImportBridgeTests.cs`.
+- [X] T008 Evidência: `StudioProofApplicationMonitor.HandleActionImportRequest` usa `StudioProofActionImporter.Prepare/Apply`, sem diálogos; Edit Mode 150/150. Processar `action-import-request.json` em `StudioProofApplicationMonitor.cs` usando `StudioProofActionImporter` sem diálogos.
 
 ## Phase 3: US1 — Ferramentas MCP (P1)
 

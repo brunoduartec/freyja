@@ -22,6 +22,7 @@ namespace Freyja.StudioProof.Editor
         private static bool folderPickerInFlight;
         private static bool preparationInFlight;
         private static bool applicationInFlight;
+        private static bool actionImportInFlight;
         private static readonly Dictionary<string, ReferenceCache> ReferenceCaches = new Dictionary<string, ReferenceCache>(StringComparer.Ordinal);
 
         static StudioProofApplicationMonitor()
@@ -53,6 +54,11 @@ namespace Freyja.StudioProof.Editor
             if (!applicationInFlight)
             {
                 try { ProcessAttachmentApplicationRequest(); }
+                catch (Exception exception) { Debug.LogException(exception); }
+            }
+            if (!actionImportInFlight)
+            {
+                try { ProcessActionImportRequest(); }
                 catch (Exception exception) { Debug.LogException(exception); }
             }
             if (EditorApplication.timeSinceStartup < nextHeartbeatAt) return;
@@ -150,6 +156,103 @@ namespace Freyja.StudioProof.Editor
             {
                 if (File.Exists(requestPath)) File.Delete(requestPath);
                 applicationInFlight = false;
+            }
+        }
+
+        // Importação de ação pela ponte (spec 116): um pedido por vez; o Editor só responde, sem diálogos.
+        private static void ProcessActionImportRequest()
+        {
+            if (!File.Exists(Path.Combine(FolderBridgeRoot, "action-import-request.json"))) return;
+            actionImportInFlight = true;
+            try
+            {
+                HandleActionImportRequest(FolderBridgeRoot, Path.Combine(StudioProofAttachmentApplier.GetToolPaths().previews, "source-catalog.json"));
+            }
+            finally
+            {
+                actionImportInFlight = false;
+            }
+        }
+
+        // Recusas (Play Mode, pedido inválido ou expirado, revisão diferente, destino fora de Assets/_Project)
+        // deixam a biblioteca e os assets como estavam. Sucesso e "já aplicada" também gravam a resposta.
+        internal static void HandleActionImportRequest(string bridgeRoot, string catalogPath)
+        {
+            var requestPath = Path.Combine(bridgeRoot, "action-import-request.json");
+            if (!File.Exists(requestPath)) return;
+            StudioActionImportRequest request = null;
+            string status, diagnostic;
+            try
+            {
+                request = JsonConvert.DeserializeObject<StudioActionImportRequest>(File.ReadAllText(requestPath));
+                ValidateActionImportRequest(request);
+                if (DateTime.TryParse(request.createdAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var createdAt) &&
+                    (DateTime.UtcNow - createdAt.ToUniversalTime()).TotalMinutes >= 3)
+                    throw new InvalidOperationException("A solicitação de importação expirou.");
+                if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode)
+                    throw new InvalidOperationException("Saia do Play Mode para importar a ação.");
+                var prepared = StudioProofActionImporter.Prepare(request.documentJson, catalogPath, request.destinationPath);
+                if ((string)prepared.document["revision"] != request.revision)
+                    throw new InvalidOperationException("A revisão solicitada não é a revisão do documento.");
+                if (prepared.alreadyApplied)
+                {
+                    status = "already-applied";
+                    diagnostic = "A mesma revisão já está importada no destino.";
+                }
+                else
+                {
+                    try { StudioProofActionImporter.Apply(prepared); }
+                    catch (Exception exception)
+                    {
+                        WriteActionImportResponse(request, "failed", exception.Message);
+                        return;
+                    }
+                    status = "applied";
+                    diagnostic = "A ação foi importada e registrada na biblioteca.";
+                }
+            }
+            catch (Exception exception)
+            {
+                status = "refused";
+                diagnostic = exception.Message;
+            }
+            finally
+            {
+                if (File.Exists(requestPath)) File.Delete(requestPath);
+            }
+            WriteActionImportResponse(request, status, diagnostic, bridgeRoot);
+        }
+
+        private static void ValidateActionImportRequest(StudioActionImportRequest request)
+        {
+            if (request == null || !Guid.TryParse(request.requestId, out _) || !Guid.TryParse(request.actionId, out _) ||
+                !System.Text.RegularExpressions.Regex.IsMatch(request.revision ?? "", "^[a-f0-9]{64}$") ||
+                string.IsNullOrEmpty(request.documentJson) || string.IsNullOrEmpty(request.destinationPath) ||
+                !request.destinationPath.StartsWith("Assets/_Project/", StringComparison.Ordinal) ||
+                !request.destinationPath.EndsWith(".asset", StringComparison.Ordinal) || request.destinationPath.Contains(".."))
+                throw new InvalidOperationException("Solicitação de importação inválida.");
+        }
+
+        private static void WriteActionImportResponse(StudioActionImportRequest request, string status, string diagnostic, string bridgeRoot = null)
+        {
+            var root = bridgeRoot ?? FolderBridgeRoot;
+            Directory.CreateDirectory(root);
+            var response = new StudioActionImportResponse
+            {
+                requestId = request?.requestId ?? "", actionId = request?.actionId ?? "", revision = request?.revision ?? "",
+                destinationPath = request?.destinationPath ?? "", status = status, diagnostic = diagnostic,
+                observedAtUtc = DateTime.UtcNow.ToString("o"),
+            };
+            var path = Path.Combine(root, "action-import-response.json");
+            var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, JsonConvert.SerializeObject(response, Formatting.Indented));
+                if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
+            }
+            finally
+            {
+                if (File.Exists(temporary)) File.Delete(temporary);
             }
         }
 
@@ -512,6 +615,8 @@ namespace Freyja.StudioProof.Editor
         [Serializable] private sealed class StudioPreparationItem { public string id; public string type; }
         [Serializable] private sealed class StudioPreparationOutcome { public string id; public string type; public string status; public string diagnostic; public string previewPath; }
         [Serializable] private sealed class StudioPreparationResponse { public string requestId; public string status; public string diagnostic; public string generationId; public StudioPreparationOutcome[] items; }
+        [Serializable] internal sealed class StudioActionImportRequest { public string requestId; public string actionId; public string revision; public string destinationPath; public string documentJson; public string createdAtUtc; public string status; }
+        [Serializable] internal sealed class StudioActionImportResponse { public string requestId; public string actionId; public string revision; public string status; public string diagnostic; public string destinationPath; public string observedAtUtc; }
         private sealed class StudioAttachmentApplyRequest { public string requestId; public string documentId; public string revision; public string sampleId; public string choice; public string expectedStateHash; public string createdAtUtc; public string status; }
         private sealed class StudioAttachmentApplyResponse { public string requestId; public string documentId; public string revision; public string sampleId; public string status; public string diagnostic; public string currentStateHash; public string observedAtUtc; public string appliedAtUtc; public StudioProofApplicationDestination destination; }
 
