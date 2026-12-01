@@ -167,31 +167,50 @@ O serviço limita o JSON a 64 KB e arquivos de preview à pasta previews/. Não 
 
 ## Docker ARM64 · Studio e MCP
 
-Execute os comandos desta seção no diretório `Tools/FreyjaStudioProof`. O Compose cria imagens para `linux/arm64`: Node 22.16.0, dependências Node de `package-lock.json` e Chromium Debian 156.0.8078.114. O Studio publica a porta somente em `127.0.0.1`; o adaptador MCP usa `studio:8009` em uma rede Docker interna e não publica portas. O Chromium headless usa SwiftShader para WebGL; uma captura sem WebGL disponível retorna erro explícito.
+Execute os comandos desta seção no diretório `Tools/FreyjaStudioProof`. O Compose cria imagens para `linux/arm64`: Node 22.16.0, dependências Node de `package-lock.json` e Chromium Debian 156.0.8078.114. O Studio publica a porta `127.0.0.1:18009`. O serviço `mcp` publica o transporte Streamable HTTP em `127.0.0.1:18010` (`/mcp`, com `/health` para diagnóstico) e fala com `studio:8009` na rede interna. Nenhuma das portas é exposta fora do loopback. Uma captura sem WebGL disponível retorna erro explícito.
 
 Crie um arquivo local de credencial com acesso restrito; ele é ignorado pelo Git:
 
 ```sh
 (umask 077; printf 'STUDIO_AGENT_TOKEN=%s\nSTUDIO_HOST_PORT=18009\n' "$(openssl rand -hex 32)" > .env.studio)
-docker compose --env-file .env.studio up -d --build studio
+docker compose --env-file .env.studio up -d --build
 ```
 
-Abra `http://127.0.0.1:18009/`. Se a porta 18009 também estiver ocupada, troque `STUDIO_HOST_PORT` no `.env.studio` por outra porta loopback e recrie o serviço. A porta entre contêineres permanece 8009.
+Abra `http://127.0.0.1:18009/`. Se a porta 18009 estiver ocupada, troque `STUDIO_HOST_PORT` no `.env.studio`; a porta do MCP muda com `STUDIO_MCP_HOST_PORT` (padrão 18010). A porta entre contêineres permanece 8009 e a do MCP 8010.
 
-O serviço monta `previews/` em leitura, `previews/captures/` e `Freyja/Assets/_Project/Studio/Attachments/` em escrita, e `data/` em leitura para o heartbeat do Unity. Se o arquivo ainda não existir, o serviço inicia e informa que o Unity está sem confirmação. Relatórios temporários ficam em `/studio-data` (tmpfs) e desaparecem quando o contêiner é removido. A árvore Unity não é montada.
+O serviço `mcp` sobe junto com o Studio e permanece no ar (`restart: unless-stopped`). Para conferir: `curl -s http://127.0.0.1:18010/health` deve responder `{"status":"ok"}`; sem credencial, `/mcp` responde 401.
 
-Configure o cliente MCP com o Compose; `-q` evita mensagens de status no stdout do protocolo stdio:
+Configure o cliente pela URL, com o token lido do ambiente. O README não traz a chave: exporte-a para a sessão a partir do arquivo local.
 
-O servidor já está registrado para este projeto em `.codex/config.toml`. O Codex inicia `mcp` sob demanda por stdio, lendo a credencial do `.env.studio`; por isso, entre as chamadas, só o serviço Studio fica em execução. Para outro cliente, use:
+```sh
+export FREYJA_STUDIO_TOKEN="$(sed -n 's/^STUDIO_AGENT_TOKEN=//p' .env.studio)"
+```
+
+Codex (`config.toml`):
+
+```toml
+[mcp_servers.freyja_studio]
+url = "http://127.0.0.1:18010/mcp"
+bearer_token_env_var = "FREYJA_STUDIO_TOKEN"
+tool_timeout_sec = 45
+```
+
+Claude Code (o cabeçalho guarda a referência `${FREYJA_STUDIO_TOKEN}`, não a chave):
+
+```sh
+claude mcp add --transport http freyja-studio http://127.0.0.1:18010/mcp --header 'Authorization: Bearer ${FREYJA_STUDIO_TOKEN}'
+```
+
+O modo stdio continua disponível como alternativa, sem o serviço permanente: o cliente inicia o contêiner sob demanda com `MCP_TRANSPORT=stdio`, e o `studio` precisa estar de pé.
 
 ```toml
 [mcp_servers.freyja_studio]
 command = "docker"
-args = ["compose", "--env-file", "/caminho/absoluto/Tools/FreyjaStudioProof/.env.studio", "-f", "/caminho/absoluto/Tools/FreyjaStudioProof/compose.yaml", "run", "-q", "--rm", "-T", "mcp"]
+args = ["compose", "--env-file", "/caminho/absoluto/Tools/FreyjaStudioProof/.env.studio", "-f", "/caminho/absoluto/Tools/FreyjaStudioProof/compose.yaml", "run", "-q", "--rm", "-T", "-e", "MCP_TRANSPORT=stdio", "mcp"]
 tool_timeout_sec = 45
 ```
 
-O cliente MCP e o serviço leem a mesma credencial do `.env.studio`. Para encerrar, execute `docker compose --env-file .env.studio down`. As definições e capturas persistem nos diretórios do projeto; o estado temporário em tmpfs não.
+Para encerrar, execute `docker compose --env-file .env.studio down`. As definições e capturas persistem nos diretórios do projeto; o estado temporário em tmpfs não.
 
 ## R5 · Autoria pelo Codex via MCP
 
