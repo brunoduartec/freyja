@@ -98,3 +98,17 @@ Branch `118-segment-timing`. Automação em 01/12: npm 171/171, Edit Mode 158/15
 - [ ] **Importar e ver no jogo**: importar a ação v5 no Unity e, em Play Mode, ver na câmera real a vara acelerada e o recorte.
 - [ ] **Decidir**: investigar a prévia do `FishingThrow01` agora ou deixar como limitação.
 - [ ] **Arquivo novo**: `Studio/Templates/Lancar_a_vara.tooluse` apareceu sem commit durante os testes (provável template criado por você na aba Template); decidir se entra no Git.
+
+## 129 · Templates no Composer e reprodução da ação
+
+Branch `129-template-in-composer`. Automação em 01/12: npm 204/204, Play Mode 41/41 (equivalência 0,00 mm / 0,000° nos dois templates), Edit Mode 161/161, smoke MCP 16/16, checks `ui-*` verdes, Player OK. Relatório: `specs/129-template-in-composer/report.md`.
+
+- [ ] **Avaliar as decisões fora do plano**, em especial a **correção do runtime** de props com pivô/rotação de raiz (ações antigas com pivô ≠ 0 mudam para o certo).
+- [ ] **Usar seus templates**: aba Ação → "Template de ferramenta" → "Pescar com vara", fase **Execução**, "Clip e prop": o encaixe aparece somente leitura; "Editar no Template" abre a aba Template com ele.
+- [ ] **Regras**: "Pescar com vara" na **Entrada** é recusado (loop só na Execução); "Pegar balde" numa ação que já tem a vara é recusado com oferta de "só o clip".
+- [ ] **Só o prop**: usar o ajuste do template sem inserir o clip e escolher onde vão Attach/Detach.
+- [ ] **Template mudou**: ajustar a posição do template na aba Template, voltar à ação → aviso com Atualizar/Manter; Atualizar reaplica, Manter só registra.
+- [ ] **Posição no jogo (a prova do seu objetivo)**: importar a ação com "Pegar balde" (mão esquerda) e com "Pescar com vara", rodar em Play Mode e comparar na câmera com a aba Template: o prop deve estar no mesmo lugar e tamanho.
+- [ ] **Tocar a ação**: abrir uma ação pela biblioteca (a prévia carrega sozinha); Reproduzir, Pausar, Parar, Repetir; clicar e arrastar na régua; espaço, Home, End.
+- [ ] **MCP**: `add_template_to_action` com `mode: clip` na Execução e `phase: enter` com "Pescar com vara" (deve recusar).
+- [ ] **Outro personagem**: o `handScale` só existe para o Ivo; preparar outro modelo e conferir.
