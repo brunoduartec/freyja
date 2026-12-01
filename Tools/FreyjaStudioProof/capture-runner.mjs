@@ -1,6 +1,16 @@
 import { chromium } from "playwright-core";
 
-export async function renderAttachment(origin, manifest, document, parameters) {
+// Captura de encaixe e de ação usam a mesma página headless; só muda a função chamada na página.
+export function renderAttachment(origin, manifest, document, parameters) {
+  return renderInPage(origin, "renderAttachment", { manifest, document, parameters });
+}
+
+// Captura de ação (spec 116): payload com ação, clips e prop publicados, instante e vista.
+export function renderAction(origin, payload) {
+  return renderInPage(origin, "renderAction", payload);
+}
+
+async function renderInPage(origin, functionName, payload) {
   const containerChromium = Boolean(process.env.STUDIO_CHROME_PATH);
   const captureOrigin = process.env.STUDIO_CAPTURE_ORIGIN ?? origin;
   const browser = await chromium.launch({
@@ -22,7 +32,7 @@ export async function renderAttachment(origin, manifest, document, parameters) {
     await page.route("**/*", route =>
       new URL(route.request().url()).origin === captureOrigin ? route.continue() : route.abort());
     await page.goto(captureOrigin + "/capture-preview.html", { timeout: 10_000 });
-    await page.waitForFunction(() => typeof window.renderAttachment === "function", { timeout: 10_000 });
+    await page.waitForFunction((name) => typeof window[name] === "function", functionName, { timeout: 10_000 });
     if (containerChromium) {
       const webglAvailable = await page.evaluate(() => {
         const canvas = document.createElement("canvas");
@@ -30,11 +40,11 @@ export async function renderAttachment(origin, manifest, document, parameters) {
       });
       if (!webglAvailable) throw new Error("WebGL indisponível no Chromium ARM64; a captura requer WebGL ou SwiftShader funcional.");
     }
-    return await page.evaluate(async request => {
+    return await page.evaluate(async ({ name, request }) => {
       let timer;
       try {
         return await Promise.race([
-          window.renderAttachment(request),
+          window[name](request),
           new Promise((_, reject) => {
             timer = setTimeout(() => reject(new Error("Tempo limite da captura.")), 12_000);
           }),
@@ -42,7 +52,7 @@ export async function renderAttachment(origin, manifest, document, parameters) {
       } finally {
         clearTimeout(timer);
       }
-    }, { manifest, document, parameters });
+    }, { name: functionName, request: payload });
   } finally {
     await browser.close();
   }

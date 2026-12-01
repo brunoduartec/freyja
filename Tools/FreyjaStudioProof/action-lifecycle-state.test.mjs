@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
+import { absoluteTimeAt, lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
 
 // Vetores de data-model.md (114): entrada 0,83 s, iteração 2 s, saída 0,87 s.
 const E = 0.83, I = 2, X = 0.87;
@@ -216,4 +216,24 @@ test("término fechado na fronteira não inicia a iteração seguinte: attach no
   assert.equal(state.propAttached, false);
   // Sem pedido, a mesma iteração fecha e a seguinte começa normalmente: o prop anexa no início da 1ª.
   assert.equal(resolveLifecycle(boundary, E + I + 0.001).propAttached, true);
+});
+
+test("absoluteTimeAt converte fase, iteração e tempo local no instante absoluto da janela", () => {
+  const options = { iterationLimit: 3 };
+  close(absoluteTimeAt(doc(), { phase: "enter", localTime: 0.4 }, options), 0.4, "entrada");
+  close(absoluteTimeAt(doc(), { phase: "execute", iteration: 0, localTime: 0 }, options), E, "início da iteração 0");
+  close(absoluteTimeAt(doc(), { phase: "execute", iteration: 2, localTime: 1 }, options), E + 2 * I + 1, "iteração 2");
+  close(absoluteTimeAt(doc(), { phase: "exit", localTime: 0.87 }, options), E + 3 * I + X, "fim da saída");
+  // Round-trip: o estado resolvido no instante calculado pertence à mesma fase e iteração.
+  const state = resolveLifecycle(doc(), absoluteTimeAt(doc(), { phase: "execute", iteration: 1, localTime: 0.5 }, options), options);
+  assert.equal(state.phase, "execute");
+  assert.equal(state.iteration, 1);
+});
+
+test("absoluteTimeAt recusa iteração fora da janela, saída sem janela finita e tempo local inválido", () => {
+  assert.throws(() => absoluteTimeAt(doc(), { phase: "execute", iteration: 3, localTime: 0 }, { iterationLimit: 3 }), RangeError);
+  assert.throws(() => absoluteTimeAt(doc(), { phase: "exit", localTime: 0 }, {}), RangeError);
+  assert.throws(() => absoluteTimeAt(doc(), { phase: "enter", localTime: E + 0.1 }, {}), RangeError);
+  assert.throws(() => absoluteTimeAt(doc(), { phase: "execute", iteration: 0, localTime: -1 }, {}), RangeError);
+  assert.throws(() => absoluteTimeAt(doc(), { phase: "walk", localTime: 0 }, {}), RangeError);
 });

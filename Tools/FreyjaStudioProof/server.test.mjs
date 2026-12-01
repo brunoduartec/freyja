@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, before, test } from "node:test";
 import { deflateSync } from "node:zlib";
+import { absoluteTimeAt } from "./action-lifecycle-state.js";
 
 const sourceDirectory = dirname(fileURLToPath(import.meta.url));
 let fixtureRoot;
@@ -99,6 +100,20 @@ async function allocatePort() {
   await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
   return address.port;
 }
+
+// Substituto do renderizador headless nos testes: o modo (ok, slow, fail) e o PNG vêm de arquivos do fixture.
+const captureRunnerStub = `import { readFile, writeFile } from "node:fs/promises";
+const base = new URL(".", import.meta.url);
+const read = (name, fallback) => readFile(new URL(name, base), "utf8").then(value => value.trim(), () => fallback);
+export async function renderAttachment() { throw new Error("stub: WebGL indisponível"); }
+export async function renderAction(origin, payload) {
+  await writeFile(new URL("runner-last.json", base), JSON.stringify(payload));
+  const mode = await read("runner-mode.txt", "ok");
+  if (mode === "fail") throw new Error("stub: WebGL indisponível");
+  if (mode === "slow") await new Promise(resolve => setTimeout(resolve, 1500));
+  return { pngBase64: await read("runner-png.txt", ""), camera: { position: [0, 1, 2], target: [0, 1, 0], fov: 30 } };
+}
+`;
 
 async function startService() {
   serviceOutput = "";
@@ -221,6 +236,8 @@ before(async () => {
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
   await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
+  await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
+  await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
   await writeManifest();
   port = await allocatePort();
   await startService();
@@ -1385,8 +1402,10 @@ async function writeV4Catalog() {
   const bones = [{ id: "right-hand", name: "Mão direita", semanticId: "RightHand", nodePath: v4.anchor.nodePath }];
   const items = [
     ...v4.clips.map((clip, index) => ({ id: clip.guid + ":" + clip.localFileId, type: "animation", status: "ready",
-      sourceAsset: clip, character: v4.rig, rigSignature: v4.signature, durationSeconds: v4.durations[index], bones })),
-    { id: v4.propAsset.guid + ":" + v4.propAsset.localFileId, type: "prop", status: "ready", sourceAsset: v4.propAsset },
+      sourceAsset: clip, character: v4.rig, rigSignature: v4.signature, durationSeconds: v4.durations[index], bones,
+      exportedName: "Clip " + index, previewPath: "animations/clip-" + index + ".glb" })),
+    { id: v4.propAsset.guid + ":" + v4.propAsset.localFileId, type: "prop", status: "ready", sourceAsset: v4.propAsset,
+      previewPath: "props/bucket.glb" },
   ];
   return writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify({ schemaVersion: 1, generationId: v4.generationId, items }));
 }
@@ -1551,4 +1570,185 @@ test("ação v2 sem prop sobe direto para v4 ao ganhar fases, e não volta a v2"
   assert.equal(saved.schemaVersion, 4);
   assert.deepEqual(saved.repeat, { mode: "count", count: 2, stop: null });
   assert.equal((await actionRequest("/" + id, "PUT", v2Doc, { "if-match": `"${saved.revision}"` })).status, 422, "v4 não volta a v2");
+});
+
+// MCP de ações (spec 116): listagem mínima, duplicação, captura por instante e pedido de importação pela ponte.
+const actionPath = (id) => "/" + id;
+const actionIdOf = (n) => uuidOf(n);
+const bridgeRequestPath = () => join(bridgeRoot, "action-import-request.json");
+// Testes de importação partem de uma ponte sem pedidos de outros fluxos (ex.: seleção de pasta pendente).
+async function clearBridgeRequests() {
+  for (const name of ["folder-selection", "source-preparation", "attachment-apply", "action-import"]) {
+    await rm(join(bridgeRoot, name + "-request.json"), { force: true });
+    await rm(join(bridgeRoot, name + "-response.json"), { force: true });
+  }
+}
+const bridgeResponsePath = () => join(bridgeRoot, "action-import-response.json");
+const runnerFile = (name) => join(fixtureRoot, name);
+
+async function createActionForTest(n, overrides = {}) {
+  const created = await actionRequest("", "POST", v4Draft({ id: actionIdOf(n), ...overrides }));
+  assert.equal(created.status, 201, await created.clone().text());
+  return created.json();
+}
+
+test("listagem de ações pagina com cursor, filtra por nome e expõe só campos essenciais", async () => {
+  await writeV4Catalog();
+  const ids = [actionIdOf(40), actionIdOf(41), actionIdOf(42)];
+  await createActionForTest(40, { name: "Pescar lago" });
+  await createActionForTest(41, { name: "Pescar rio" });
+  await createActionForTest(42, { name: "Varrer cais" });
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/actions`)).status, 403);
+  for (const query of ["?limit=0", "?limit=51", "?limit=x", "?cursor=abc"]) {
+    assert.equal((await actionRequest(query)).status, 400, query);
+  }
+  const listed = [];
+  let cursor = "";
+  for (let pages = 0; pages < 500; pages += 1) {
+    const page = await (await actionRequest(`?limit=1&query=pescar${cursor ? "&cursor=" + cursor : ""}`)).json();
+    assert.ok(page.items.length <= 1);
+    listed.push(...page.items);
+    if (!page.nextCursor) break;
+    cursor = page.nextCursor;
+  }
+  const found = listed.filter(item => ids.includes(item.id)).map(item => item.id);
+  assert.deepEqual(found.sort(), [ids[0], ids[1]].sort());
+  assert.equal(new Set(listed.map(item => item.id)).size, listed.length, "sem repetição entre páginas");
+  assert.ok(listed.every(item => item.name.toLowerCase().includes("pescar")));
+  assert.deepEqual(Object.keys(listed[0]).sort(), ["id", "name", "revision", "schemaVersion", "segmentCount"]);
+});
+
+test("duplicar ação cria nova identidade e revisão a partir da revisão atual", async () => {
+  await writeV4Catalog();
+  const original = await createActionForTest(43, { name: "Original" });
+  const duplicated = await actionRequest(actionPath(original.id) + "/duplicate", "POST", {});
+  assert.equal(duplicated.status, 201, await duplicated.clone().text());
+  const copy = await duplicated.json();
+  assert.notEqual(copy.id, original.id);
+  assert.notEqual(copy.revision, original.revision);
+  assert.equal(copy.name, "Original (cópia)");
+  assert.deepEqual(copy.segments, original.segments);
+  assert.deepEqual(copy.prop, original.prop);
+  assert.equal((await actionRequest(actionPath(actionIdOf(99)) + "/duplicate", "POST", {})).status, 404);
+  assert.equal((await actionRequest("/not-a-uuid/duplicate", "POST", {})).status, 400);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/actions${actionPath(original.id)}/duplicate`, { method: "POST" })).status, 403);
+});
+
+test("captura de ação valida revisão, instante, câmera e janela, e identifica o que foi renderizado", async () => {
+  await writeV4Catalog();
+  const action = await createActionForTest(44, { name: "Captura" });
+  await writeFile(runnerFile("runner-mode.txt"), "ok");
+  await writeFile(runnerFile("runner-png.txt"), makePng(640, 480).toString("base64"));
+  const url = "/" + action.id + "/capture";
+  const body = (overrides = {}) => ({ revision: action.revision, point: { phase: "execute", iteration: 1, localTime: 0.25 },
+    iterationLimit: 3, cameraPreset: "context", width: 640, height: 480, ...overrides });
+
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/actions${url}`, { method: "POST" })).status, 403);
+  assert.equal((await actionRequest(url, "POST", body({ revision: "0".repeat(64) }))).status, 409);
+  assert.equal((await actionRequest(url, "POST", body({ cameraPreset: "top" }))).status, 400);
+  assert.equal((await actionRequest(url, "POST", body({ width: 200 }))).status, 400);
+  assert.equal((await actionRequest(url, "POST", body({ timeSeconds: 0.5 }))).status, 400, "ponto e tempo são exclusivos");
+  assert.equal((await actionRequest(url, "POST", body({ point: { phase: "execute", iteration: 3, localTime: 0 } }))).status, 422);
+  assert.equal((await actionRequest(url, "POST", body({ point: { phase: "exit", localTime: 0 }, iterationLimit: undefined }))).status, 422);
+  assert.equal((await actionRequest(url, "POST", body({ iterationLimit: undefined }))).status, 422, "until_stop exige janela");
+  assert.equal((await actionRequest(url, "POST", body({ point: { phase: "execute", iteration: 0, localTime: 0 }, cameraPreset: "detail" }))).status, 201);
+
+  const expected = absoluteTimeAt(action, { phase: "execute", iteration: 1, localTime: 0.25 }, { iterationLimit: 3 });
+  const response = await actionRequest(url, "POST", body());
+  assert.equal(response.status, 201, await response.clone().text());
+  const captured = await response.json();
+  assert.equal(captured.actionId, action.id);
+  assert.equal(captured.revision, action.revision);
+  assert.deepEqual(captured.point, { phase: "execute", iteration: 1, localTime: 0.25 });
+  assert.equal(captured.resolved.phase, "execute");
+  assert.equal(captured.resolved.iteration, 1);
+  assert.ok(Math.abs(captured.timeSeconds - expected) < 1e-9);
+  assert.equal(captured.cameraPreset, "context");
+  assert.equal(captured.width, 640);
+  assert.equal(captured.height, 480);
+  assert.equal(Buffer.from(captured.pngBase64, "base64").subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.ok(captured.pngPath.startsWith("captures/action-"));
+  assert.ok(await readFile(join(previewRoot, captured.pngPath)));
+  const sent = JSON.parse(await readFile(runnerFile("runner-last.json"), "utf8"));
+  assert.equal(sent.items.length, 4, "um item de catálogo por segmento");
+  assert.equal(sent.propPlan.previewPath, "props/bucket.glb");
+  assert.equal(sent.propPlan.segments.length, 4);
+  assert.equal(sent.iterationLimit, 3);
+  assert.ok(Math.abs(sent.timeSeconds - expected) < 1e-9);
+});
+
+test("captura de ação recusa vista de detalhe sem prop, renderizador indisponível e captura concorrente", async () => {
+  await writeV4Catalog();
+  const onlyWork = await createActionForTest(45, { name: "Sem prop", prop: null, events: [],
+    segments: [{ ...v4Draft().segments[1], phase: "execute" }], repeat: { mode: "once", count: null, stop: null } });
+  const url = "/" + onlyWork.id + "/capture";
+  const body = { revision: onlyWork.revision, point: { phase: "execute", iteration: 0, localTime: 0 }, cameraPreset: "detail", width: 640, height: 480 };
+  assert.equal((await actionRequest(url, "POST", body)).status, 422, "detalhe exige prop");
+
+  const action = await createActionForTest(46, { name: "Concorrência" });
+  const capture = { revision: action.revision, point: { phase: "enter", localTime: 0 }, iterationLimit: 2, cameraPreset: "context", width: 640, height: 480 };
+  await writeFile(runnerFile("runner-mode.txt"), "fail");
+  assert.equal((await actionRequest("/" + action.id + "/capture", "POST", capture)).status, 503);
+  await writeFile(runnerFile("runner-mode.txt"), "slow");
+  const first = actionRequest("/" + action.id + "/capture", "POST", capture);
+  await new Promise(resolve => setTimeout(resolve, 300));
+  const second = await actionRequest("/" + action.id + "/capture", "POST", capture);
+  assert.equal(second.status, 429);
+  assert.equal((await first).status, 201);
+  await writeFile(runnerFile("runner-mode.txt"), "ok");
+});
+
+test("pedido de importação grava a ação na ponte, consulta o resultado e recusa pedidos concorrentes", async () => {
+  await writeV4Catalog();
+  await clearBridgeRequests();
+  const action = await createActionForTest(47, { name: "Importar" });
+  const url = "/" + action.id + "/import";
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/actions${url}`, { method: "POST" })).status, 403);
+  assert.equal((await actionRequest(url, "POST", { revision: "0".repeat(64) })).status, 409, "revisão antiga");
+  assert.equal((await actionRequest(url, "POST", { revision: action.revision, destinationPath: "../Fora.asset" })).status, 422);
+  assert.equal((await actionRequest(url, "POST", { revision: action.revision, destinationPath: "Assets/Outro/x.asset" })).status, 422);
+
+  const accepted = await actionRequest(url, "POST", { revision: action.revision });
+  assert.equal(accepted.status, 202, await accepted.clone().text());
+  const pending = await accepted.json();
+  assert.match(pending.requestId, /^[0-9a-f-]{36}$/);
+  assert.equal(pending.status, "pending");
+  const request = JSON.parse(await readFile(bridgeRequestPath(), "utf8"));
+  assert.equal(request.requestId, pending.requestId);
+  assert.equal(request.actionId, action.id);
+  assert.equal(request.revision, action.revision);
+  assert.equal(request.destinationPath, `Assets/_Project/Studio/Actions/Definitions/${action.id}.asset`);
+  assert.deepEqual(JSON.parse(request.documentJson), action);
+
+  assert.equal((await actionRequest(url, "POST", { revision: action.revision })).status, 409, "um pedido por vez");
+  const status = await (await actionRequest(url + "/" + pending.requestId)).json();
+  assert.equal(status.status, "pending");
+  assert.equal((await actionRequest(url + "/" + actionIdOf(98))).status, 404);
+
+  await writeFile(bridgeResponsePath(), JSON.stringify({ requestId: pending.requestId, actionId: action.id,
+    revision: action.revision, status: "applied", diagnostic: "ok", destinationPath: request.destinationPath }));
+  const finished = await (await actionRequest(url + "/" + pending.requestId)).json();
+  assert.equal(finished.status, "applied");
+  await rm(bridgeRequestPath(), { force: true });
+  await rm(bridgeResponsePath(), { force: true });
+});
+
+test("pedido de importação é recusado enquanto a ponte aplica encaixe e expira sem resposta do Unity", async () => {
+  await writeV4Catalog();
+  await clearBridgeRequests();
+  const action = await createActionForTest(48, { name: "Ponte ocupada" });
+  const applyRequest = join(bridgeRoot, "attachment-apply-request.json");
+  await writeFile(applyRequest, JSON.stringify({ requestId: actionIdOf(97), documentId: actionIdOf(96), revision: action.revision,
+    sampleId: "collect_water", choice: "apply", status: "pending", createdAtUtc: new Date().toISOString() }));
+  assert.equal((await actionRequest("/" + action.id + "/import", "POST", { revision: action.revision })).status, 409);
+  await rm(applyRequest, { force: true });
+
+  const accepted = await (await actionRequest("/" + action.id + "/import", "POST", { revision: action.revision })).json();
+  const stale = { ...JSON.parse(await readFile(bridgeRequestPath(), "utf8")), createdAtUtc: new Date(Date.now() - 4 * 60_000).toISOString() };
+  await writeFile(bridgeRequestPath(), JSON.stringify(stale));
+  const expired = await (await actionRequest("/" + action.id + "/import/" + accepted.requestId)).json();
+  assert.equal(expired.status, "expired");
+  assert.equal(await readFile(bridgeResponsePath(), "utf8").then(() => true, () => false), true);
+  await rm(bridgeRequestPath(), { force: true });
+  await rm(bridgeResponsePath(), { force: true });
 });

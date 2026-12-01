@@ -4,14 +4,14 @@
 
 ## Phase 1: Setup e gates
 
-- [ ] T001 Confirmar 115 aceita; registrar versão do contrato de ação vigente (v4 ou posterior) em `specs/116-action-mcp-e2e/quickstart.md`.
-- [ ] T002 Reconstruir `studio` e `mcp` (`docker compose --env-file .env.studio build`) e rodar o smoke MCP atual (9 ferramentas de encaixe) como linha de base.
+- [X] T001 Confirmar 115 aceita; evidência: `quickstart.md` (gate, v4); registrar versão do contrato de ação vigente (v4 ou posterior) em `specs/116-action-mcp-e2e/quickstart.md`.
+- [X] T002 Evidência: 9 ferramentas listadas e 4 leituras ok no smoke de linha de base (`/tmp/freyja-116/baseline-smoke.mjs`, fora do Git). Reconstruir `studio` e `mcp` (`docker compose --env-file .env.studio build`) e rodar o smoke MCP atual (9 ferramentas de encaixe) como linha de base.
 - [ ] T003 Confirmar que o cliente MCP real do usuário abre `image/png`; se não, registrar bloqueio e alternativa.
 
 ## Phase 2: Foundational — rotas do serviço
 
-- [ ] T004 [P] Testes em `Tools/FreyjaStudioProof/server.test.mjs` para captura de ação (parâmetros, revisão obsoleta, 429, 503) e import via ponte (pedido, recusas, consulta), e listagem mínima se a 117 não existir.
-- [ ] T005 Implementar `POST /api/actions/{id}/capture` e `renderAction` em `server.mjs`, `capture-preview.js`, `capture-runner.mjs`.
+- [X] T004 Evidência: `server.test.mjs` 37/37 (6 novos: listagem, duplicação, captura, importação, ponte ocupada/expirada); `action-lifecycle-state.test.mjs` 24/24; `mcp-server.test.mjs` 10/10. Testes em `Tools/FreyjaStudioProof/server.test.mjs` para captura de ação (parâmetros, revisão obsoleta, 429, 503) e import via ponte (pedido, recusas, consulta), e listagem mínima se a 117 não existir.
+- [X] T005 Evidência: captura real no Chromium do Docker (`/tmp/freyja-evidence/action-exec-0.png` contexto; `action-detail.png` detalhe com a vara anexada à mão). Implementar `POST /api/actions/{id}/capture` e `renderAction` em `server.mjs`, `capture-preview.js`, `capture-runner.mjs`.
 - [ ] T006 Implementar `POST/GET /api/actions/{id}/import` em `server.mjs` (escrita atômica do pedido, um pedido por vez na ponte).
 - [ ] T007 [P] Testes Edit Mode do processamento do pedido em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofActionImportBridgeTests.cs`.
 - [ ] T008 Processar `action-import-request.json` em `StudioProofApplicationMonitor.cs` usando `StudioProofActionImporter` sem diálogos.

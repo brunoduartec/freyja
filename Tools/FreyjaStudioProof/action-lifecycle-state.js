@@ -199,3 +199,40 @@ export function lifecycleSpan(document, options = {}) {
     totalSeconds: iterations === null ? null : model.E + model.N * model.I + model.X,
   };
 }
+
+/**
+ * Converte um ponto de fase em tempo absoluto da janela (spec 116, captura de ação).
+ * `localTime` é relativo ao início da fase (enter, exit) ou da iteração (execute); `iteration` é 0-based.
+ * Para exit exige janela finita: `iterationLimit` em until_stop, ou once/count.
+ */
+export function absoluteTimeAt(document, point, options = {}) {
+  const span = lifecycleSpan(document, options);
+  const { phase, iteration = 0, localTime } = point ?? {};
+  if (!Number.isFinite(localTime) || localTime < 0) throw new RangeError("O tempo local deve ser finito e não negativo.");
+  if (phase === "enter") {
+    if (localTime > span.enterSeconds + EPS) throw new RangeError("Tempo local fora da entrada.");
+    return localTime;
+  }
+  if (phase === "execute") {
+    if (!Number.isInteger(iteration) || iteration < 0 || (span.iterations !== null && iteration >= span.iterations)) {
+      throw new RangeError("Iteração fora da janela da ação.");
+    }
+    if (localTime > span.iterationSeconds + EPS) throw new RangeError("Tempo local fora da iteração.");
+    return span.enterSeconds + iteration * span.iterationSeconds + localTime;
+  }
+  if (phase === "exit") {
+    if (span.iterations === null) throw new RangeError("A saída exige uma janela finita de iterações.");
+    if (localTime > span.exitSeconds + EPS) throw new RangeError("Tempo local fora da saída.");
+    return span.enterSeconds + span.iterations * span.iterationSeconds + localTime;
+  }
+  throw new RangeError("Fase desconhecida.");
+}
+
+/** Documento de ciclo a partir de uma ação salva (mesma forma usada pela prévia do Studio). */
+export function lifecycleDocumentOf(action) {
+  return {
+    segments: action.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute" })),
+    events: action.events ?? [],
+    repeat: action.repeat ?? { mode: "once", count: null, stop: null },
+  };
+}

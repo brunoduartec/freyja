@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { after, before, test } from "node:test";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { deflateSync } from "node:zlib";
+
+// Estúdio falso em loopback: registra cada chamada e responde conforme a rota. O adaptador real roda por stdio.
+const here = dirname(fileURLToPath(import.meta.url));
+const token = "mcp-test-token";
+const revision = "a".repeat(64);
+const id = "b1111111-1111-4111-8111-111111111111";
+let calls = [];
+let responder = () => ({ status: 200, body: {} });
+let studio, client;
+
+function png(width, height) {
+  const chunk = (type, data) => {
+    const length = Buffer.alloc(4); length.writeUInt32BE(data.length);
+    return Buffer.concat([length, Buffer.from(type), data, Buffer.alloc(4)]);
+  };
+  const header = Buffer.alloc(13); header.writeUInt32BE(width, 0); header.writeUInt32BE(height, 4); header[8] = 8; header[9] = 6;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", header),
+    chunk("IDAT", deflateSync(Buffer.alloc((width * 4 + 1) * height))), chunk("IEND", Buffer.alloc(0))]);
+}
+
+before(async () => {
+  studio = createServer((req, res) => {
+    let raw = "";
+    req.on("data", chunk => { raw += chunk; });
+    req.on("end", () => {
+      const record = { method: req.method, url: req.url, auth: req.headers.authorization, ifMatch: req.headers["if-match"] ?? null,
+        body: raw ? JSON.parse(raw) : null };
+      calls.push(record);
+      const answer = responder(record);
+      res.writeHead(answer.status, { "content-type": "application/json", ...(answer.etag ? { etag: answer.etag } : {}) });
+      res.end(JSON.stringify(answer.body));
+    });
+  });
+  await new Promise(resolve => studio.listen(0, "127.0.0.1", resolve));
+  const { port } = studio.address();
+  const transport = new StdioClientTransport({ command: process.execPath, args: [join(here, "mcp-server.mjs")],
+    env: { ...process.env, STUDIO_URL: `http://127.0.0.1:${port}`, STUDIO_AGENT_TOKEN: token }, stderr: "ignore" });
+  client = new Client({ name: "mcp-server-test", version: "1.0.0" });
+  await client.connect(transport);
+});
+
+after(async () => {
+  await client?.close();
+  await new Promise(resolve => studio?.close(resolve));
+});
+
+const text = result => JSON.parse(result.content.find(item => item.type === "text").text);
+async function call(name, args) {
+  calls = [];
+  return client.callTool({ name, arguments: args }).catch(error => ({ isError: true, content: [{ type: "text", text: error.message }] }));
+}
+
+test("o adaptador expõe as 9 ferramentas de encaixe e as 11 de ação, com readOnlyHint correto", async () => {
+  const { tools } = await client.listTools();
+  const names = tools.map(tool => tool.name);
+  for (const name of ["search_catalog", "search_assets", "inspect_sample", "get_attachment", "validate_attachment",
+    "create_attachment", "update_attachment", "export_attachment", "capture_attachment"]) assert.ok(names.includes(name), name);
+  const actions = ["search_action_sources", "list_actions", "get_action", "validate_action", "create_action", "update_action",
+    "duplicate_action", "export_action", "capture_action", "request_action_import", "get_action_import"];
+  for (const name of actions) assert.ok(names.includes(name), name);
+  assert.equal(tools.length, 20);
+  const readOnly = Object.fromEntries(tools.map(tool => [tool.name, tool.annotations.readOnlyHint]));
+  assert.equal(readOnly.get_action, true);
+  assert.equal(readOnly.list_actions, true);
+  assert.equal(readOnly.export_action, true);
+  assert.equal(readOnly.validate_action, true);
+  assert.equal(readOnly.create_action, false);
+  assert.equal(readOnly.capture_action, false);
+  assert.ok(tools.every(tool => tool.annotations.destructiveHint === false));
+});
+
+test("entrada inválida é recusada pelo schema e não chega ao estúdio", async () => {
+  responder = () => ({ status: 200, body: {} });
+  const badRevision = await call("capture_action", { id, revision: "xyz", cameraPreset: "context", width: 640, height: 480,
+    point: { phase: "enter", localTime: 0 } });
+  assert.equal(badRevision.isError, true);
+  const badRequest = await call("get_action_import", { id, requestId: "não-é-uuid" });
+  assert.equal(badRequest.isError, true);
+  const badPage = await call("list_actions", { limit: 500 });
+  assert.equal(badPage.isError, true);
+  assert.equal(calls.length, 0, "nenhuma chamada ao estúdio");
+});
+
+test("listagem envia filtro e paginação à rota de ações e devolve o cursor", async () => {
+  responder = () => ({ status: 200, body: { items: [{ id, name: "Pescar", revision, schemaVersion: 4, segmentCount: 4 }], nextCursor: "1" } });
+  const result = await call("list_actions", { query: "Pescar", limit: 1, cursor: "0" });
+  assert.notEqual(result.isError, true);
+  assert.equal(calls[0].method, "GET");
+  assert.equal(calls[0].url, "/api/actions?query=Pescar&limit=1&cursor=0");
+  assert.equal(calls[0].auth, "Bearer " + token);
+  assert.equal(text(result).nextCursor, "1");
+});
+
+test("atualização com ETag obsoleta devolve código estável e a revisão atual", async () => {
+  responder = () => ({ status: 412, body: { error: "Revisão obsoleta.", field: "If-Match", revision } });
+  const result = await call("update_action", { id, etag: revision, document: { name: "Nova" } });
+  assert.equal(calls[0].method, "PUT");
+  assert.equal(calls[0].ifMatch, `"${revision}"`, "ETag sem aspas recebe aspas");
+  assert.equal(result.isError, true);
+  assert.equal(text(result).code, "stale_etag");
+  assert.equal(text(result).field, "If-Match");
+});
+
+test("criação inválida preserva o campo do erro do estúdio", async () => {
+  responder = () => ({ status: 422, body: { error: "Animação ausente ou indisponível.", field: "segments[0].clip" } });
+  const result = await call("create_action", { document: { schemaVersion: 4 } });
+  assert.equal(calls[0].url, "/api/actions");
+  assert.equal(result.isError, true);
+  assert.equal(text(result).code, "invalid_reference");
+  assert.equal(text(result).field, "segments[0].clip");
+});
+
+test("captura de ação devolve a imagem PNG e os metadados sem repetir o base64 no texto", async () => {
+  const image = png(640, 480).toString("base64");
+  responder = () => ({ status: 201, body: { actionId: id, revision, timeSeconds: 0.9, pngPath: "captures/x.png", pngBase64: image } });
+  const result = await call("capture_action", { id, revision, point: { phase: "execute", iteration: 1, localTime: 0.25 },
+    iterationLimit: 3, cameraPreset: "context", width: 640, height: 480 });
+  assert.equal(calls[0].url, `/api/actions/${id}/capture`);
+  assert.equal(calls[0].body.id, undefined, "o id vai na rota, não no corpo");
+  assert.equal(calls[0].body.point.iteration, 1);
+  const image0 = result.content.find(item => item.type === "image");
+  assert.equal(image0.mimeType, "image/png");
+  assert.equal(image0.data, image);
+  assert.equal(text(result).pngBase64, undefined);
+  assert.equal(text(result).pngPath, "captures/x.png");
+});
+
+test("captura ocupada e renderizador indisponível viram códigos específicos", async () => {
+  responder = () => ({ status: 429, body: { error: "Já existe uma captura em andamento." } });
+  let result = await call("capture_action", { id, revision, timeSeconds: 0.5, cameraPreset: "context", width: 640, height: 480 });
+  assert.equal(text(result).code, "capture_busy");
+  responder = () => ({ status: 503, body: { error: "Renderização indisponível" } });
+  result = await call("capture_action", { id, revision, timeSeconds: 0.5, cameraPreset: "context", width: 640, height: 480 });
+  assert.equal(text(result).code, "render_unavailable");
+});
+
+test("importação pede a ponte e consulta o resultado pela rota de ações", async () => {
+  responder = () => ({ status: 202, body: { requestId: "c2222222-2222-4222-8222-222222222222", status: "pending" } });
+  let result = await call("request_action_import", { id, revision });
+  assert.equal(calls[0].url, `/api/actions/${id}/import`);
+  assert.equal(text(result).status, 202);
+  assert.equal(text(result).resultStatus, "pending");
+  responder = () => ({ status: 200, body: { requestId: "c2222222-2222-4222-8222-222222222222", status: "applied" } });
+  result = await call("get_action_import", { id, requestId: "c2222222-2222-4222-8222-222222222222" });
+  assert.equal(calls[0].url, `/api/actions/${id}/import/c2222222-2222-4222-8222-222222222222`);
+  assert.equal(text(result).resultStatus, "applied");
+});
+
+test("busca de fontes filtra prontos por tipo, pagina e resume os campos", async () => {
+  const items = [
+    { id: "x:1", type: "animation", name: "Pescar", path: "a.anim", status: "ready", durationSeconds: 1, rigSignature: "r", sourceAsset: { guid: "x", localFileId: "1" }, bones: [{ semanticId: "RightHand" }], previewPath: "p.glb", hash: "h" },
+    { id: "x:2", type: "animation", name: "Pescar 2", path: "b.anim", status: "ready", durationSeconds: 2, rigSignature: "r", sourceAsset: { guid: "x", localFileId: "2" }, bones: [] },
+    { id: "y:3", type: "prop", name: "Vara", path: "v.prefab", status: "ready", sourceAsset: { guid: "y", localFileId: "3" } },
+    { id: "z:4", type: "animation", name: "Quebrado", path: "q.anim", status: "failed" },
+  ];
+  responder = () => ({ status: 200, body: { generationId: "g".repeat(32), items } });
+  const first = text(await call("search_action_sources", { type: "animation", limit: 1 }));
+  assert.equal(calls[0].url, "/api/authoring/sources");
+  assert.equal(first.items.length, 1);
+  assert.equal(first.nextCursor, "1");
+  assert.equal(first.items[0].previewPath, undefined, "campos internos não entram no resumo");
+  assert.ok(Array.isArray(first.items[0].bones));
+  const second = text(await call("search_action_sources", { type: "animation", limit: 1, cursor: "1" }));
+  assert.equal(second.items[0].id, "x:2");
+  assert.equal(second.nextCursor, null);
+  const props = text(await call("search_action_sources", { type: "prop", limit: 5 }));
+  assert.deepEqual(props.items.map(item => item.id), ["y:3"]);
+});
+
+test("ferramentas de encaixe continuam chamando /api/authoring", async () => {
+  responder = () => ({ status: 200, body: { samples: [] } });
+  await call("search_catalog", {});
+  assert.equal(calls[0].url, "/api/authoring/catalog");
+});

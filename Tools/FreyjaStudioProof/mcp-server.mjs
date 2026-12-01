@@ -30,9 +30,19 @@ const selection = {
 const composeInput = { sampleId, generationId: z.string().max(128), sourceCatalog: z.boolean().optional(), ...selection, ...transform };
 const encode = encodeURIComponent;
 const asText = value => ({ type: "text", text: JSON.stringify(value) });
+// Ações (spec 116) usam a mesma credencial e o mesmo serviço; o documento é validado só pelo Studio.
+const actionRevision = z.string().regex(/^[a-f0-9]{64}$/);
+const actionDocument = z.looseObject({});
+const actionPoint = z.object({
+  phase: z.enum(["enter", "execute", "exit"]),
+  iteration: z.number().int().min(0).max(99).optional(),
+  localTime: z.number().min(0).max(120),
+});
+const pageInput = { limit: z.number().int().min(1).max(50).default(20), cursor: z.string().regex(/^[0-9]{1,6}$/).optional() };
+const etagInput = z.string().regex(/^"?[a-f0-9]{64}"?$/);
 
-async function request(route, { method = "GET", body, etag } = {}) {
-  const response = await fetch(new URL("/api/authoring/" + route, origin), {
+async function request(route, { method = "GET", body, etag, base = "/api/authoring/" } = {}) {
+  const response = await fetch(new URL(base + route, origin), {
     method,
     redirect: "error",
     signal: AbortSignal.timeout(45_000),
@@ -46,9 +56,10 @@ async function request(route, { method = "GET", body, etag } = {}) {
   return { status: response.status, etag: response.headers.get("etag"), result: await response.json() };
 }
 
-const readOnly = new Set(["search_assets", "search_catalog", "inspect_sample", "get_attachment", "validate_attachment", "export_attachment"]);
+const readOnly = new Set(["search_assets", "search_catalog", "inspect_sample", "get_attachment", "validate_attachment", "export_attachment",
+  "search_action_sources", "list_actions", "get_action", "validate_action", "export_action", "get_action_import"]);
 const errors = { 400: "invalid_input", 403: "access_denied", 404: "not_found", 409: "stale_revision_or_generation",
-  413: "payload_limit", 422: "invalid_reference", 429: "capture_busy", 503: "render_unavailable" };
+  412: "stale_etag", 413: "payload_limit", 422: "invalid_reference", 428: "etag_required", 429: "capture_busy", 503: "render_unavailable" };
 
 function tool(name, description, inputSchema, handler) {
   server.registerTool(name, { description, inputSchema, annotations: { readOnlyHint: readOnly.has(name),
@@ -60,9 +71,12 @@ function tool(name, description, inputSchema, handler) {
       console.error(JSON.stringify({ tool: name, status: answer.status,
         id: value.id ?? value.document?.id ?? input.id,
         revision: value.revision ?? value.document?.revision ?? input.revision }));
+      // "status" é o HTTP; um status do próprio corpo (ex.: importação pending/applied) vai para "resultStatus".
+      const { status: bodyStatus, ...rest } = value;
       return { isError: failed, content: [
         ...(pngBase64 ? [{ type: "image", mimeType: "image/png", data: pngBase64 }] : []),
-        asText({ status: answer.status, etag: answer.etag, ...value,
+        asText({ status: answer.status, etag: answer.etag, ...rest,
+          ...(bodyStatus !== undefined ? { resultStatus: bodyStatus } : {}),
           ...(failed ? { code: errors[answer.status] ?? "studio_error" } : {}) }),
       ] };
     } catch (error) {
@@ -194,5 +208,63 @@ tool("capture_attachment", "Renderiza o mesmo preview do Studio e retorna um PNG
   }
   return request("capture", { method: "POST", body });
 });
+
+// Ferramentas de ação (spec 116): adaptador fino sobre /api/actions. Nenhuma regra de validação aqui.
+const actionRoute = (id = "") => "/" + encode(id);
+// Lista de fontes para composição: clips e props publicados, com o rig e a âncora que a ação precisa.
+function sourceSummary(item) {
+  return { id: item.id, type: item.type, name: item.name, path: item.path, status: item.status,
+    durationSeconds: item.durationSeconds ?? null, rigSignature: item.rigSignature ?? null,
+    sourceAsset: item.sourceAsset, character: item.character ?? null,
+    ...(item.type === "animation" ? { bones: item.bones ?? [] } : {}) };
+}
+tool("search_action_sources", "Lista clips e props publicados para compor ações, paginados. Filtre por tipo ou texto.", {
+  query: z.string().max(120).default(""), type: z.enum(["animation", "prop"]).optional(), ...pageInput,
+}, async input => {
+  const answer = await request("sources");
+  if (answer.status !== 200) return answer;
+  const query = input.query.trim().toLocaleLowerCase("pt-BR");
+  const matching = answer.result.items.filter(item => item.status === "ready" && (!input.type || item.type === input.type) &&
+    (item.name + " " + item.path).toLocaleLowerCase("pt-BR").includes(query));
+  const offset = Number(input.cursor ?? 0);
+  return { ...answer, result: { generationId: answer.result.generationId, items: matching.slice(offset, offset + input.limit).map(sourceSummary),
+    nextCursor: offset + input.limit < matching.length ? String(offset + input.limit) : null } };
+});
+tool("list_actions", "Lista ações salvas (id, nome, revisão, versão e número de segmentos), filtradas por nome e paginadas.", {
+  query: z.string().max(120).default(""), ...pageInput,
+}, input => {
+  const params = new URLSearchParams({ query: input.query, limit: String(input.limit) });
+  if (input.cursor) params.set("cursor", input.cursor);
+  return request("?" + params, { base: "/api/actions" });
+});
+tool("get_action", "Lê uma ação salva e a ETag da revisão atual.", { id }, input => request(actionRoute(input.id), { base: "/api/actions" }));
+tool("validate_action", "Valida uma ação sem gravar. Recusas trazem código e campo.", { document: actionDocument }, input =>
+  request("/validate", { method: "POST", body: input.document, base: "/api/actions" }));
+tool("create_action", "Cria uma ação v4 (ou anterior) a partir do JSON do Studio. Sem id, o Studio gera um.", { document: actionDocument }, input =>
+  request("", { method: "POST", body: input.document, base: "/api/actions" }));
+tool("update_action", "Atualiza uma ação se a ETag ainda for a atual (If-Match). Conflito volta com a revisão atual.", {
+  id, etag: etagInput, document: actionDocument,
+}, input => request(actionRoute(input.id), { method: "PUT", etag: input.etag.startsWith('"') ? input.etag : '"' + input.etag + '"',
+  body: input.document, base: "/api/actions" }));
+tool("duplicate_action", "Cria uma cópia com nova identidade a partir da revisão atual.", { id }, input =>
+  request(actionRoute(input.id) + "/duplicate", { method: "POST", body: {}, base: "/api/actions" }));
+tool("export_action", "Retorna o JSON de uma revisão de ação para o importador Unity.", { id, revision: actionRevision }, input =>
+  request(actionRoute(input.id) + "/export?revision=" + encode(input.revision), { base: "/api/actions" }));
+tool("capture_action", "Renderiza a ação salva num instante (fase, iteração, tempo local) e câmera; devolve PNG e metadados.", {
+  id, revision: actionRevision, point: actionPoint.optional(), timeSeconds: z.number().min(0).max(600).optional(),
+  iterationLimit: z.number().int().min(1).max(10).optional(),
+  cameraPreset: z.enum(["detail", "context"]), width: z.number().int().min(320).max(1920), height: z.number().int().min(320).max(1080),
+}, input => {
+  const { id: actionId, ...body } = input;
+  return request(actionRoute(actionId) + "/capture", { method: "POST", body, base: "/api/actions" });
+});
+tool("request_action_import", "Pede ao Unity a importação da revisão atual pela ponte (só em Edit Mode, sem diálogos).", {
+  id, revision: actionRevision, destinationPath: z.string().max(200).optional(),
+}, input => {
+  const { id: actionId, ...body } = input;
+  return request(actionRoute(actionId) + "/import", { method: "POST", body, base: "/api/actions" });
+});
+tool("get_action_import", "Consulta o resultado de um pedido de importação.", { id, requestId: z.string().uuid() }, input =>
+  request(actionRoute(input.id) + "/import/" + encode(input.requestId), { base: "/api/actions" }));
 
 await server.connect(new StdioServerTransport());

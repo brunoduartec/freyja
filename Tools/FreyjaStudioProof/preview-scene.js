@@ -150,8 +150,8 @@ export class PreviewScene {
   }
 
   async loadSequence(items) {
-    if (!Array.isArray(items) || items.length < 1 || items.length > 3) {
-      throw new TypeError("A sequência precisa ter de um a três clips.");
+    if (!Array.isArray(items) || items.length < 1 || items.length > 6) {
+      throw new TypeError("A sequência precisa ter de um a seis clips.");
     }
     const key = "sequence:" + items.map((item) => `${item.id}@${item.previewPath}`).join("|");
     if (key === this._assetKey && this.sequenceMode) return false;
@@ -528,6 +528,30 @@ export class PreviewScene {
       throw new Error("O instante da captura excede a duração do clip carregado.");
     }
 
+    return this._renderView({ width, height, cameraPreset, restoreClip: true,
+      prepare: () => { this.selectClip(clip, clip.loop); this.setPlaying(false); this.seek(timeSeconds); } });
+  }
+
+  // Captura de sequência de ação (spec 116): mesmo núcleo de render, com o tempo absoluto da sequência.
+  async captureSequence({ timeSeconds, cameraPreset, width, height }) {
+    if (!this.sequenceMode || !this.character || !this.mixer || !this.action) {
+      throw new Error("Carregue a sequência antes de capturar.");
+    }
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 320 || height < 320 ||
+        width > 1920 || height > 1080 || width * height > 2_000_000) {
+      throw new Error("A resolução precisa ficar entre 320×320 e 1920×1080, com até 2 megapixels.");
+    }
+    if (!Number.isFinite(timeSeconds) || timeSeconds < 0 || timeSeconds > this.duration + 1e-9) {
+      throw new Error("O instante da captura está fora da janela da ação.");
+    }
+    if (cameraPreset !== "detail" && cameraPreset !== "context") throw new TypeError("A vista precisa ser detail ou context.");
+    if (cameraPreset === "detail" && !this.boneObject) throw new Error("A vista de detalhe exige um prop anexado.");
+    return this._renderView({ width, height, cameraPreset, restoreClip: false,
+      prepare: () => { this.seekSequence(timeSeconds); } });
+  }
+
+  // Núcleo de render compartilhado por encaixe e ação: snapshot, preparo do instante, PNG e restauração.
+  async _renderView({ width, height, cameraPreset, restoreClip, prepare }) {
     const original = {
       clip: this.clip,
       loop: this.loop,
@@ -566,14 +590,11 @@ export class PreviewScene {
       this.controls.autoRotate = false;
       this.controls.update();
       this.setPlaying(false);
-      this.selectClip(clip, clip.loop);
-      this.setPlaying(false);
-      this.seek(timeSeconds);
+      prepare();
       this.setViewPreset(cameraPreset);
       this.camera.aspect = width / height;
       this.camera.updateProjectionMatrix();
       this.controls.update();
-
       const camera = {
         position: this.camera.position.toArray(),
         target: this.controls.target.toArray(),
@@ -628,7 +649,7 @@ export class PreviewScene {
       this._captureInProgress = false;
 
       this.playing = false;
-      if (original.clip) {
+      if (restoreClip && original.clip) {
         this.selectClip(original.clip, original.loop);
         this.seek(original.time);
         this.setPlaying(original.playing);

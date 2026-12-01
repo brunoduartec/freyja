@@ -4,6 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs";
+import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const workspace = await realpath(resolve(process.env.STUDIO_WORKSPACE ?? root));
@@ -28,6 +29,8 @@ const sourcePreparationRequestPath = join(sourceFolderBridgeRoot, "source-prepar
 const sourcePreparationResponsePath = join(sourceFolderBridgeRoot, "source-preparation-response.json");
 const attachmentApplyRequestPath = join(sourceFolderBridgeRoot, "attachment-apply-request.json");
 const attachmentApplyResponsePath = join(sourceFolderBridgeRoot, "attachment-apply-response.json");
+const actionImportRequestPath = join(sourceFolderBridgeRoot, "action-import-request.json");
+const actionImportResponsePath = join(sourceFolderBridgeRoot, "action-import-response.json");
 const agentToken = process.env.STUDIO_AGENT_TOKEN;
 const documentPath = resolve(dataRoot, "attachment.json");
 const unityStatusPath = resolve(process.env.STUDIO_UNITY_STATUS_PATH ?? resolve(dataRoot, "unity-application-status.json"));
@@ -48,6 +51,7 @@ const UNITY_STATUS_TTL_MS = 5_000;
 const SOURCE_FOLDER_REQUEST_TTL_MS = 120_000;
 const SOURCE_PREPARATION_REQUEST_TTL_MS = 180_000;
 const ATTACHMENT_APPLY_REQUEST_TTL_MS = 180_000;
+const ACTION_IMPORT_REQUEST_TTL_MS = 180_000;
 const MAX_SOURCE_PREPARATION_ITEMS = 8;
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const PNG_CRC_TABLE = Uint32Array.from({ length: 256 }, (_, value) => {
@@ -945,6 +949,17 @@ async function saveAction(document) {
 async function handleActions(req, res, url) {
   const send = (status, value) => response(res, status, value, { "Cache-Control": "no-store", ...(value?.revision ? { ETag: '"' + value.revision + '"' } : {}) });
   const route = url.pathname.slice("/api/actions".length);
+  if (req.method === "GET" && route === "") return send(200, await listActions(url.searchParams));
+  const operation = route.match(/^\/([^/]+)\/(duplicate|capture|import)(?:\/([^/]+))?$/);
+  if (operation) {
+    const [, id, name, requestId] = operation;
+    if (!actionUuid.test(id)) throw actionError(400, "id", "ID inválido.");
+    if (req.method === "POST" && name === "duplicate" && !requestId) return send(201, await duplicateAction(id));
+    if (req.method === "POST" && name === "capture" && !requestId) return send(201, await renderActionCapture(id, await readBody(req, 4_096)));
+    if (req.method === "POST" && name === "import" && !requestId) return send(202, await requestActionImport(id, await readBody(req, 2_048)));
+    if (req.method === "GET" && name === "import" && requestId) return send(200, await actionImportStatus(id, requestId));
+    throw actionError(404, "operation", "Operação desconhecida.");
+  }
   if (req.method === "POST" && (route === "" || route === "/validate")) {
     const input = await readBody(req);
     const document = { ...input, id: input?.id ?? randomUUID() };
@@ -1008,6 +1023,182 @@ async function handleActions(req, res, url) {
     });
   }
   throw actionError(404, "operation", "Operação desconhecida.");
+}
+
+// Listagem mínima (spec 116; a UI de listagem é da 117): paginação por offset opaco, filtro por nome, campos essenciais.
+async function listActions(params) {
+  const limitText = params.get("limit") ?? "20";
+  const cursorText = params.get("cursor") ?? "0";
+  const query = (params.get("query") ?? "").trim().toLocaleLowerCase("pt-BR");
+  if (!/^[0-9]{1,3}$/.test(limitText) || Number(limitText) < 1 || Number(limitText) > 50) throw actionError(400, "limit", "Limite deve ser de 1 a 50.");
+  if (!/^[0-9]{1,6}$/.test(cursorText)) throw actionError(400, "cursor", "Cursor inválido.");
+  if (query.length > 120) throw actionError(400, "query", "Busca com mais de 120 caracteres.");
+  await ensureActionsRoot();
+  const names = (await readdir(actionsRoot)).filter(name => name.endsWith(".json") && actionUuid.test(name.slice(0, -5)));
+  const documents = [];
+  for (const name of names) {
+    try { documents.push(await readAction(name.slice(0, -5))); }
+    catch (error) { console.error(JSON.stringify({ tool: "list_actions", skipped: name.slice(0, -5), status: error.status ?? 500 })); }
+  }
+  const matching = documents
+    .filter(document => document.name.toLocaleLowerCase("pt-BR").includes(query))
+    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR") || a.id.localeCompare(b.id));
+  const offset = Number(cursorText), limit = Number(limitText);
+  return {
+    items: matching.slice(offset, offset + limit).map(document => ({
+      id: document.id, name: document.name, revision: document.revision,
+      schemaVersion: document.schemaVersion, segmentCount: document.segments.length,
+    })),
+    nextCursor: offset + limit < matching.length ? String(offset + limit) : null,
+  };
+}
+
+// Cópia com nova identidade: passa pela mesma validação e pelo catálogo atual antes de gravar.
+async function duplicateAction(id) {
+  return actionLock(id, async () => {
+    const source = await readAction(id);
+    const copy = { ...source, id: randomUUID(), name: source.name + " (cópia)" };
+    delete copy.revision;
+    validateActionShape(copy);
+    await validateActionCatalog(copy);
+    normalizeActionProp(copy);
+    copy.revision = actionRevision(copy);
+    await saveAction(copy);
+    return copy;
+  });
+}
+
+const captureFields = ["revision", "point", "timeSeconds", "iterationLimit", "cameraPreset", "width", "height"];
+// Captura de ação: ponto por fase/iteração/tempo local (ou tempo absoluto), janela de iterações opcional.
+function parseActionCapture(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).some(key => !captureFields.includes(key))) {
+    throw actionError(400, "document", "Campos de captura ausentes ou não suportados.");
+  }
+  if (!/^[a-f0-9]{64}$/.test(input.revision ?? "")) throw actionError(400, "revision", "Revisão inválida.");
+  if ((input.point === undefined) === (input.timeSeconds === undefined)) throw actionError(400, "point", "Informe point ou timeSeconds, não ambos.");
+  if (input.point !== undefined) {
+    const { phase, iteration = 0, localTime } = input.point ?? {};
+    if (!["enter", "execute", "exit"].includes(phase) || !Number.isFinite(localTime) || localTime < 0 || !Number.isInteger(iteration) || iteration < 0) {
+      throw actionError(400, "point", "Ponto inválido: fase, iteração inteira e tempo local finito são obrigatórios.");
+    }
+  } else if (!Number.isFinite(input.timeSeconds) || input.timeSeconds < 0) throw actionError(400, "timeSeconds", "Tempo inválido.");
+  if (input.iterationLimit !== undefined && (!Number.isInteger(input.iterationLimit) || input.iterationLimit < 1 || input.iterationLimit > 10)) {
+    throw actionError(400, "iterationLimit", "Janela de iterações deve ser de 1 a 10.");
+  }
+  if (!["detail", "context"].includes(input.cameraPreset)) throw actionError(400, "cameraPreset", "Vista deve ser detail ou context.");
+  if (!Number.isInteger(input.width) || !Number.isInteger(input.height) || input.width < 320 || input.height < 320 ||
+      input.width > 1920 || input.height > 1080 || input.width * input.height > MAX_CAPTURE_PIXELS) {
+    throw actionError(400, "width", "Tamanho deve ficar entre 320×320 e 1920×1080, com até 2 megapixels.");
+  }
+  return input;
+}
+
+async function renderActionCapture(id, input) {
+  if (rendering) throw httpError(429, "Já existe uma captura em andamento.");
+  rendering = true;
+  try {
+    const request = parseActionCapture(input);
+    const action = await readAction(id);
+    if (request.revision !== action.revision) throw actionError(409, "revision", "A revisão solicitada não é a atual.");
+    await validateActionCatalog(action, 409);
+    // until_stop sem janela não tem duração finita; a captura exige a janela de iterações.
+    if (action.repeat?.mode === "until_stop" && !request.iterationLimit) {
+      throw actionError(422, "iterationLimit", "Ação até o término exige a janela de iterações da captura.");
+    }
+    const options = request.iterationLimit ? { iterationLimit: request.iterationLimit } : {};
+    let timeSeconds;
+    try {
+      timeSeconds = request.point ? absoluteTimeAt(action, request.point, options) : request.timeSeconds;
+      resolveLifecycle(action, timeSeconds, options);
+    } catch (error) { throw actionError(422, "point", error.message); }
+    if (request.cameraPreset === "detail" && !action.prop) throw actionError(422, "cameraPreset", "A vista de detalhe exige um prop anexado.");
+    const state = resolveLifecycle(action, timeSeconds, options);
+    const catalog = await readSourceCatalog().catch(() => { throw actionError(409, "catalogGenerationId", "Catálogo indisponível."); });
+    if (catalog.generationId !== action.catalogGenerationId) throw actionError(409, "catalogGenerationId", "Geração do catálogo obsoleta.");
+    const items = action.segments.map((segment, index) => {
+      const item = catalog.items.find(entry => entry.type === "animation" && entry.id === segment.clip.guid + ":" + segment.clip.localFileId);
+      if (!item?.previewPath || item.status !== "ready") throw actionError(422, `segments[${index}].clip`, "Clip sem prévia publicada na geração atual.");
+      return item;
+    });
+    let propPlan = null;
+    if (action.prop) {
+      const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === action.prop.asset.guid + ":" + action.prop.asset.localFileId);
+      if (!propItem?.previewPath) throw actionError(422, "prop.asset", "Prop sem prévia publicada na geração atual.");
+      propPlan = { previewPath: propItem.previewPath, fit: action.prop.fit, anchor: action.prop.anchor,
+        segments: action.segments.map(segment => ({ id: segment.id, durationSeconds: segment.durationSeconds })), events: action.events ?? [] };
+    }
+    const payload = { action, items, propPlan, timeSeconds, iterationLimit: request.iterationLimit ?? null,
+      cameraPreset: request.cameraPreset, width: request.width, height: request.height };
+    const rendered = await import("./capture-runner.mjs").then(({ renderAction }) => renderAction("http://127.0.0.1:" + port, payload))
+      .catch(error => { throw httpError(503, "Renderização indisponível: " + error.message); });
+    const png = Buffer.from(rendered.pngBase64 ?? "", "base64");
+    let dimensions;
+    try { dimensions = pngDimensions(png); }
+    catch (error) { throw httpError(503, "Renderização devolveu PNG inválido: " + error.message); }
+    if (dimensions.width !== request.width || dimensions.height !== request.height) throw httpError(503, "Renderização devolveu outro tamanho.");
+    const captureDirectory = join(previewRoot, "captures");
+    await mkdir(captureDirectory, { recursive: true });
+    if (await realpath(captureDirectory) !== captureDirectory) throw httpError(403, "Raiz de capturas inválida.");
+    const stem = `action-${action.id}-${action.revision.slice(0, 12)}-${Math.round(timeSeconds * 1000)}ms-${request.cameraPreset}-${request.width}x${request.height}`;
+    const metadata = {
+      schemaVersion: 1, actionId: action.id, revision: action.revision, catalogGenerationId: action.catalogGenerationId,
+      point: request.point ?? null, timeSeconds, iterationLimit: request.iterationLimit ?? null,
+      resolved: { phase: state.phase, iteration: state.iteration, segmentId: state.segmentId, segmentLocalTime: state.localTime },
+      cameraPreset: request.cameraPreset, width: request.width, height: request.height, camera: rendered.camera ?? null,
+      pngPath: "captures/" + stem + ".png", metadataPath: "captures/" + stem + ".json", capturedAtUtc: new Date().toISOString(),
+    };
+    await writeFile(join(previewRoot, metadata.pngPath), png);
+    await writeAtomicJson(join(previewRoot, metadata.metadataPath), metadata);
+    return { ...metadata, pngBase64: png.toString("base64") };
+  } finally {
+    rendering = false;
+  }
+}
+
+// Pedido de importação pela ponte (um por vez). O Unity revalida o JSON que o servidor validou.
+async function requestActionImport(id, input) {
+  if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).some(key => !["revision", "destinationPath"].includes(key))) {
+    throw actionError(400, "document", "Campos de importação ausentes ou não suportados.");
+  }
+  return actionLock(id, async () => {
+    const action = await readAction(id);
+    if (input.revision !== action.revision) throw actionError(409, "revision", "A revisão solicitada não é a atual.");
+    await validateActionCatalog(action, 409);
+    const destinationPath = input.destinationPath ?? `Assets/_Project/Studio/Actions/Definitions/${id}.asset`;
+    if (typeof destinationPath !== "string" || destinationPath.includes("..") ||
+        !/^Assets\/_Project\/[A-Za-z0-9_\/-]+\.asset$/.test(destinationPath)) {
+      throw actionError(422, "destinationPath", "Destino deve ser um asset em Assets/_Project/.");
+    }
+    const request = { requestId: randomUUID(), actionId: id, revision: action.revision, destinationPath,
+      documentJson: JSON.stringify(action), createdAtUtc: new Date().toISOString(), status: "pending" };
+    await serializeBridgeRequestWrite(async () => {
+      const pending = await Promise.all([
+        hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS),
+        hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS),
+        hasPendingBridgeRequest(attachmentApplyRequestPath, attachmentApplyResponsePath, ATTACHMENT_APPLY_REQUEST_TTL_MS),
+        hasPendingBridgeRequest(actionImportRequestPath, actionImportResponsePath, ACTION_IMPORT_REQUEST_TTL_MS),
+      ]);
+      if (pending.some(Boolean)) throw httpError(409, "O Unity já está processando outra solicitação.");
+      await rm(actionImportResponsePath, { force: true });
+      await writeAtomicJson(actionImportRequestPath, request);
+    });
+    return { requestId: request.requestId, actionId: id, revision: action.revision, destinationPath, status: "pending" };
+  });
+}
+
+async function actionImportStatus(id, requestId) {
+  if (!actionUuid.test(requestId) && !/^[0-9a-f-]{36}$/.test(requestId)) throw actionError(400, "requestId", "ID de solicitação inválido.");
+  const result = await readJsonFile(actionImportResponsePath);
+  if (result?.requestId === requestId && result.actionId === id) return result;
+  const current = await readJsonFile(actionImportRequestPath);
+  if (current?.requestId !== requestId || current.actionId !== id) throw actionError(404, "requestId", "Solicitação de importação não encontrada.");
+  if (Date.now() - Date.parse(current.createdAtUtc) >= ACTION_IMPORT_REQUEST_TTL_MS) {
+    const expired = { ...current, status: "expired", diagnostic: "O Unity Editor não confirmou a importação dentro do prazo." };
+    await writeAtomicJson(actionImportResponsePath, expired);
+    await rm(actionImportRequestPath, { force: true });
+    return expired;
+  }
+  return { requestId, actionId: id, revision: current.revision, destinationPath: current.destinationPath, status: "pending" };
 }
 
 let rendering = false;
@@ -1159,7 +1350,8 @@ async function handleManaged(req, res, url) {
       const folderPending = await hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS);
       const preparationPending = await hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS);
       const applicationPending = await hasPendingBridgeRequest(attachmentApplyRequestPath, attachmentApplyResponsePath, ATTACHMENT_APPLY_REQUEST_TTL_MS);
-      if (folderPending || preparationPending || applicationPending) throw httpError(409, "O Unity já está processando outra solicitação.");
+      const actionImportPending = await hasPendingBridgeRequest(actionImportRequestPath, actionImportResponsePath, ACTION_IMPORT_REQUEST_TTL_MS);
+      if (folderPending || preparationPending || applicationPending || actionImportPending) throw httpError(409, "O Unity já está processando outra solicitação.");
       await rm(attachmentApplyResponsePath, { force: true });
       await writeAtomicJson(attachmentApplyRequestPath, request);
     });
