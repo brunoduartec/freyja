@@ -751,28 +751,114 @@ function validateEventsShape(document, segmentTimes) {
   if (attach > detach) throw actionError(422, "events", "O attach deve preceder o detach na sequência.");
 }
 function normalizeActionProp(document) {
-  if (document.schemaVersion !== 3 || !document.prop) return;
+  if (document.schemaVersion < 3 || !document.prop) return;
   const rotation = document.prop.fit.localRotation;
   const length = Math.hypot(...rotation);
   document.prop.fit.localRotation = rotation.map(value => value / length);
 }
+// Schema v4 (spec 114): fases por segmento, repetição e eventos repetidos por iteração.
+const lifecyclePhaseRank = { enter: 0, execute: 1, exit: 2 };
+const lifecycleMaxSegments = 6;
+const lifecycleMaxPerPhase = 3;
+const lifecycleMaxCount = 100;
+const lifecycleMaxWaitSeconds = 30;
+function validateRepeat(repeat) {
+  exactFields(repeat, ["mode", "count", "stop"], [], "repeat");
+  if (repeat.mode === "once") {
+    if (repeat.count !== null || repeat.stop !== null) throw actionError(422, "repeat", "Repetição once não aceita contagem nem término.");
+    return;
+  }
+  if (repeat.mode === "count") {
+    if (!Number.isInteger(repeat.count) || repeat.count < 1 || repeat.count > lifecycleMaxCount)
+      throw actionError(422, "repeat.count", "Contagem deve ser inteiro de 1 a 100.");
+    if (repeat.stop !== null) throw actionError(422, "repeat.stop", "Repetição count não aceita política de término.");
+    return;
+  }
+  if (repeat.mode !== "until_stop") throw actionError(422, "repeat.mode", "Modo de repetição deve ser once, count ou until_stop.");
+  if (repeat.count !== null) throw actionError(422, "repeat.count", "until_stop não aceita contagem.");
+  exactFields(repeat.stop, ["maxWaitSeconds", "onDeadline"], [], "repeat.stop");
+  const maxWait = repeat.stop.maxWaitSeconds;
+  if (!Number.isFinite(maxWait) || maxWait <= 0 || maxWait > lifecycleMaxWaitSeconds)
+    throw actionError(422, "repeat.stop.maxWaitSeconds", "Prazo máximo de término deve estar em (0, 30] segundos.");
+  if (repeat.stop.onDeadline !== "cut_to_exit") throw actionError(422, "repeat.stop.onDeadline", "Regra de corte não suportada nesta versão.");
+}
+function validateLifecyclePhases(segments) {
+  let last = 0;
+  const counts = [0, 0, 0];
+  segments.forEach((segment, index) => {
+    const rank = lifecyclePhaseRank[segment.phase];
+    if (rank === undefined) throw actionError(422, `segments[${index}].phase`, "Fase deve ser enter, execute ou exit.");
+    if (rank < last) throw actionError(422, `segments[${index}].phase`, "As fases devem ser contíguas e ordenadas: enter, execute, exit.");
+    last = rank;
+    counts[rank] += 1;
+    if (counts[rank] > lifecycleMaxPerPhase) throw actionError(422, `segments[${index}].phase`, "Cada fase aceita no máximo três segmentos.");
+  });
+  if (counts[1] === 0) throw actionError(422, "segments", "A execução precisa de ao menos um segmento.");
+}
+// Eventos v4: por fase, em ordem de segmento e tempo local; o estado do prop no início de cada iteração
+// deve ser igual ao do fim dela, e a saída termina desanexada (mesma regra do estado de ciclo).
+function validateLifecycleEvents(document) {
+  const { prop, events, segments } = document;
+  if (!Array.isArray(events)) throw actionError(422, "events", "Lista de eventos obrigatória.");
+  const segmentIndex = new Map(segments.map((segment, index) => [segment.id, { index, segment }]));
+  const ids = new Set();
+  const parsed = events.map((event, index) => {
+    const field = `events[${index}]`;
+    exactFields(event, ["id", "propInstanceId", "type", "segmentId", "localTimeSeconds"], [], field);
+    if (!actionUuid.test(event.id ?? "") || ids.has(event.id)) throw actionError(422, `${field}.id`, "ID de evento inválido ou repetido.");
+    ids.add(event.id);
+    if (event.propInstanceId !== prop.id) throw actionError(422, `${field}.propInstanceId`, "Evento referencia outra instância de prop.");
+    if (!actionEventTypes.includes(event.type)) throw actionError(422, `${field}.type`, "Tipo de evento não suportado.");
+    const found = segmentIndex.get(event.segmentId);
+    if (!found) throw actionError(422, `${field}.segmentId`, "O segmento do evento não existe na sequência.");
+    if (!Number.isFinite(event.localTimeSeconds) || event.localTimeSeconds < 0 || event.localTimeSeconds > found.segment.durationSeconds)
+      throw actionError(422, `${field}.localTimeSeconds`, "Tempo local fora da duração do segmento.");
+    return { type: event.type, index: found.index, local: event.localTimeSeconds, phase: found.segment.phase, field };
+  });
+  const byPhase = { enter: [], execute: [], exit: [] };
+  for (const item of parsed) byPhase[item.phase].push(item);
+  for (const list of Object.values(byPhase)) {
+    list.sort((a, b) => a.index - b.index || a.local - b.local);
+    for (let i = 1; i < list.length; i += 1) {
+      if (list[i].index === list[i - 1].index && Math.abs(list[i].local - list[i - 1].local) < 1e-9)
+        throw actionError(422, list[i].field, "Dois eventos não podem ocupar o mesmo tempo no mesmo segmento.");
+    }
+  }
+  const step = (attached, item) => {
+    if (item.type === "attach") {
+      if (attached) throw actionError(422, item.field, "Attach com prop já anexado.");
+      return true;
+    }
+    if (!attached) throw actionError(422, item.field, "Detach sem prop anexado.");
+    return false;
+  };
+  let state = false;
+  for (const item of byPhase.enter) state = step(state, item);
+  const iterationStart = state;
+  for (const item of byPhase.execute) state = step(state, item);
+  if (state !== iterationStart) throw actionError(422, "events", "Eventos de execução devem deixar o prop no estado inicial de cada iteração; anexo sem detach na mesma iteração acumularia.");
+  for (const item of byPhase.exit) state = step(state, item);
+  if (state) throw actionError(422, "events", "Ao fim da saída o prop deve estar desanexado.");
+}
 function validateActionShape(document, requireRevision = false) {
   const baseFields = ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"];
-  exactFields(document, document.schemaVersion === 3 ? [...baseFields, "prop", "events"] : baseFields, ["revision"]);
-  if (![1, 2, 3].includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
+  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"] };
+  if (!Object.hasOwn(versionFields, document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
+  exactFields(document, [...baseFields, ...versionFields[document.schemaVersion]], ["revision"]);
   if (!actionUuid.test(document.id ?? "")) throw actionError(422, "id", "ID inválido.");
   if (typeof document.name !== "string" || !document.name.trim()) throw actionError(422, "name", "Nome obrigatório.");
   if (!/^[a-f0-9]{32}$/.test(document.catalogGenerationId ?? "")) throw actionError(422, "catalogGenerationId", "Geração inválida.");
   identity(document.rig, "rig", ["signature"]);
   if (!/^[a-f0-9]{64}$/.test(document.rig.signature ?? "")) throw actionError(422, "rig.signature", "Assinatura inválida.");
+  const maxSegments = document.schemaVersion === 4 ? lifecycleMaxSegments : 3;
   const segmentCountValid = Array.isArray(document.segments) && (document.schemaVersion === 1
-    ? document.segments.length === 1 : document.segments.length >= 1 && document.segments.length <= 3);
+    ? document.segments.length === 1 : document.segments.length >= 1 && document.segments.length <= maxSegments);
   if (!segmentCountValid) throw actionError(422, "segments", document.schemaVersion === 1
-    ? "Exatamente um segmento é obrigatório." : "A sequência deve conter de um a três segmentos.");
+    ? "Exatamente um segmento é obrigatório." : `A sequência deve conter de um a ${maxSegments} segmentos.`);
   const segmentIds = new Set();
   document.segments.forEach((segment, index) => {
     const field = `segments[${index}]`;
-    exactFields(segment, ["id", "clip", "durationSeconds", "playback", "speed"], [], field);
+    exactFields(segment, document.schemaVersion === 4 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase"] : ["id", "clip", "durationSeconds", "playback", "speed"], [], field);
     if (!actionUuid.test(segment.id ?? "")) throw actionError(422, `${field}.id`, "ID de segmento inválido.");
     if (segmentIds.has(segment.id)) throw actionError(422, `${field}.id`, "IDs de segmento devem ser únicos.");
     segmentIds.add(segment.id);
@@ -780,7 +866,11 @@ function validateActionShape(document, requireRevision = false) {
     if (!Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) throw actionError(422, `${field}.durationSeconds`, "Duração inválida.");
     if (segment.playback !== "once" || segment.speed !== 1) throw actionError(422, `${field}.playback`, "Playback não suportado.");
   });
-  if (document.schemaVersion === 3) {
+  if (document.schemaVersion === 4) {
+    validateLifecyclePhases(document.segments);
+    validateRepeat(document.repeat);
+  }
+  if (document.schemaVersion >= 3) {
     const segmentTimes = new Map();
     let cursor = 0;
     for (const segment of document.segments) {
@@ -790,7 +880,8 @@ function validateActionShape(document, requireRevision = false) {
     validatePropShape(document);
     if (document.prop === null) {
       if (!Array.isArray(document.events) || document.events.length) throw actionError(422, "events", "Eventos exigem um prop.");
-    } else validateEventsShape(document, segmentTimes);
+    } else if (document.schemaVersion === 4) validateLifecycleEvents(document);
+    else validateEventsShape(document, segmentTimes);
   }
   if ((requireRevision || Object.hasOwn(document, "revision")) && !/^[a-f0-9]{64}$/.test(document.revision ?? "")) throw actionError(422, "revision", "Revisão inválida.");
 }
@@ -888,8 +979,8 @@ async function handleActions(req, res, url) {
         response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
         return;
       }
-      // Upgrades are explicit (v1->v2 as before, v2->v3 to add a prop); downgrades and skips are refused.
-      const upgrades = { 1: [1, 2], 2: [2, 3], 3: [3] };
+      // Upgrades are explicit (v1->v2, v2->v3 for a prop, v3->v4 for phases and repeat); downgrades and skips are refused.
+      const upgrades = { 1: [1, 2], 2: [2, 3], 3: [3, 4], 4: [4] };
       if (!upgrades[current.schemaVersion]?.includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Não é possível rebaixar nem pular versões da ação.");
       if (current.prop && document.prop && document.prop.id !== current.prop.id)
         throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");

@@ -1331,3 +1331,182 @@ test("ação v2 sobe para v3 apenas por atualização explícita e não rebaixa"
   assert.equal(downgrade.status, 422, "v3 não volta a v2");
   assert.deepEqual(await (await actionRequest("/" + id)).json(), saved);
 });
+
+// Schema v4 (spec 114): fases enter/execute/exit por segmento e política de repetição.
+const v4 = {
+  rig: v3.rig,
+  signature: v3.signature,
+  generationId: v3.generationId,
+  propAsset: v3.propAsset,
+  anchor: v3.anchor,
+  fit: v3.fit,
+  clips: [
+    asset("7e220a3c389264677988ae10c5482184", "2857599376137209814"),
+    asset("8e220a3c389264677988ae10c5482184", "2857599376137209815"),
+    asset("9e220a3c389264677988ae10c5482184", "2857599376137209816"),
+    asset("ae220a3c389264677988ae10c5482184", "2857599376137209817"),
+  ],
+  durations: [0.8, 1.1, 0.9, 1.3],
+  segmentIds: [
+    "f1111111-1111-4111-8111-111111111111",
+    "f2222222-2222-4222-8222-222222222222",
+    "f3333333-3333-4333-8333-333333333333",
+    "f4444444-4444-4444-8444-444444444444",
+  ],
+  propId: "c4444444-4444-4444-8444-444444444444",
+  attachId: "e1111111-1111-4111-8111-111111111111",
+  detachId: "e2222222-2222-4222-8222-222222222222",
+  actionId: "b1111111-1111-4111-8111-111111111111",
+};
+// IDs de teste derivados de um número: formato UUID v4 válido e estável.
+const uuidOf = (n) => `00000000-0000-4000-8000-0000000000${String(n).padStart(2, "0")}`;
+
+async function writeV4Catalog() {
+  const bones = [{ id: "right-hand", name: "Mão direita", semanticId: "RightHand", nodePath: v4.anchor.nodePath }];
+  const items = [
+    ...v4.clips.map((clip, index) => ({ id: clip.guid + ":" + clip.localFileId, type: "animation", status: "ready",
+      sourceAsset: clip, character: v4.rig, rigSignature: v4.signature, durationSeconds: v4.durations[index], bones })),
+    { id: v4.propAsset.guid + ":" + v4.propAsset.localFileId, type: "prop", status: "ready", sourceAsset: v4.propAsset },
+  ];
+  return writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify({ schemaVersion: 1, generationId: v4.generationId, items }));
+}
+
+// Fases: entrada, dois segmentos de execução e saída; prop anexado e removido dentro da mesma iteração.
+function v4Draft(overrides = {}) {
+  const phases = ["enter", "execute", "execute", "exit"];
+  const segments = v4.clips.map((clip, index) => ({ id: v4.segmentIds[index], clip, durationSeconds: v4.durations[index], playback: "once", speed: 1, phase: phases[index] }));
+  return {
+    schemaVersion: 4, id: v4.actionId, name: "Varrer o cais", catalogGenerationId: v4.generationId,
+    rig: { ...v4.rig, signature: v4.signature }, segments,
+    prop: { id: v4.propId, asset: v4.propAsset, anchor: v4.anchor, fit: v4.fit },
+    events: [
+      { id: v4.attachId, propInstanceId: v4.propId, type: "attach", segmentId: v4.segmentIds[1], localTimeSeconds: 0.2 },
+      { id: v4.detachId, propInstanceId: v4.propId, type: "detach", segmentId: v4.segmentIds[2], localTimeSeconds: 0.3 },
+    ],
+    repeat: { mode: "until_stop", count: null, stop: { maxWaitSeconds: 5, onDeadline: "cut_to_exit" } },
+    ...overrides,
+  };
+}
+
+test("ação v4 com entrada, execução em until_stop e saída valida, reabre após reinício e exporta igual", async () => {
+  await writeV4Catalog();
+  const draft = v4Draft({ id: uuidOf(2) });
+  assert.equal((await actionRequest("/validate", "POST", draft)).status, 200);
+  const createdResponse = await actionRequest("", "POST", draft);
+  assert.equal(createdResponse.status, 201, await createdResponse.clone().text());
+  const created = await createdResponse.json();
+  assert.equal(created.schemaVersion, 4);
+  assert.deepEqual(created.segments.map(segment => segment.phase), ["enter", "execute", "execute", "exit"]);
+  assert.deepEqual(created.repeat, draft.repeat);
+
+  await stopService();
+  await startService();
+  const reopened = await actionRequest("/" + draft.id);
+  assert.deepEqual(await reopened.json(), created);
+  assert.deepEqual(await (await actionRequest("/" + draft.id + "/export?revision=" + created.revision)).json(), created);
+});
+
+test("ação v4 aceita once e count sem fases artificiais quando só há execução", async () => {
+  await writeV4Catalog();
+  const onlyWork = v4Draft({
+    id: uuidOf(3),
+    segments: [{ ...v4Draft().segments[1], phase: "execute" }],
+    prop: null, events: [], repeat: { mode: "once", count: null, stop: null },
+  });
+  assert.equal((await actionRequest("", "POST", onlyWork)).status, 201);
+  const counted = { ...onlyWork, id: uuidOf(4), repeat: { mode: "count", count: 3, stop: null } };
+  const response = await actionRequest("", "POST", counted);
+  assert.equal(response.status, 201, await response.clone().text());
+  assert.equal((await response.json()).repeat.count, 3);
+});
+
+test("ação v4 recusa fases, repetição e eventos inválidos sem substituir a última revisão válida", async () => {
+  await writeV4Catalog();
+  const base = v4Draft({ id: uuidOf(5) });
+  const saved = await (await actionRequest("", "POST", base)).json();
+  const [enter, work1, work2, exit] = base.segments;
+  const attach = base.events[0], detach = base.events[1];
+  const withSegments = (list) => ({ ...base, segments: list });
+  const withPhases = (phases) => withSegments(base.segments.map((s, i) => ({ ...s, phase: phases[i] })));
+  const withRepeat = (repeat) => ({ ...base, repeat });
+  const withEvents = (events) => ({ ...base, events });
+  const extraSegment = (n, phase) => ({ ...work1, id: uuidOf(n), clip: work1.clip, phase });
+  const invalidDocuments = {
+    "fase fora de ordem": withPhases(["enter", "exit", "execute", "execute"]),
+    "execução vazia": withSegments([enter, exit].map((s, i) => ({ ...s, phase: ["enter", "exit"][i] }))),
+    "sem fase": withSegments(base.segments.map(({ phase, ...rest }) => rest)),
+    "fase desconhecida": withPhases(["enter", "loop", "execute", "exit"]),
+    "sete segmentos": withSegments([...base.segments, extraSegment(41, "exit"), extraSegment(42, "exit"), extraSegment(43, "exit")]),
+    "quatro segmentos de execução": withSegments([enter, work1, { ...work1, id: uuidOf(51) }, { ...work1, id: uuidOf(52) }, { ...work1, id: uuidOf(53) }, exit].map((s, i) => ({ ...s, phase: ["enter", "execute", "execute", "execute", "execute", "exit"][i] }))),
+    "count zero": withRepeat({ mode: "count", count: 0, stop: null }),
+    "count 101": withRepeat({ mode: "count", count: 101, stop: null }),
+    "count com stop": withRepeat({ mode: "count", count: 3, stop: { maxWaitSeconds: 5, onDeadline: "cut_to_exit" } }),
+    "modo desconhecido": withRepeat({ mode: "forever", count: null, stop: null }),
+    "until_stop sem prazo": withRepeat({ mode: "until_stop", count: null, stop: null }),
+    "prazo zero": withRepeat({ mode: "until_stop", count: null, stop: { maxWaitSeconds: 0, onDeadline: "cut_to_exit" } }),
+    "prazo acima de 30 s": withRepeat({ mode: "until_stop", count: null, stop: { maxWaitSeconds: 31, onDeadline: "cut_to_exit" } }),
+    "corte desconhecido": withRepeat({ mode: "until_stop", count: null, stop: { maxWaitSeconds: 5, onDeadline: "wait" } }),
+    "repetição ausente": (() => { const { repeat, ...rest } = base; return rest; })(),
+    "campo extra em repeat": withRepeat({ mode: "once", count: null, stop: null, speed: 2 }),
+    "attach acumulado na execução": withEvents([attach]),
+    "detach sem attach": withEvents([{ ...detach, localTimeSeconds: 0.5 }]),
+    "attach na entrada e detach na execução": withEvents([{ ...attach, segmentId: enter.id, localTimeSeconds: 0.1 }, detach]),
+    "prop sem detach na saída": withEvents([{ ...attach, segmentId: exit.id, localTimeSeconds: 0.1 }]),
+    "attach repetido no mesmo estado": withEvents([attach, { ...attach, id: uuidOf(61), localTimeSeconds: 0.25 }, detach]),
+    "tempo local repetido": withEvents([attach, { ...detach, segmentId: work1.id, localTimeSeconds: 0.2 }]),
+    "evento de outro prop": withEvents([{ ...attach, propInstanceId: uuidOf(62) }, detach]),
+  };
+  for (const [label, invalid] of Object.entries(invalidDocuments)) {
+    const response = await actionRequest("/validate", "POST", invalid);
+    assert.equal(response.status, 422, `validação deve recusar: ${label}`);
+    const update = await actionRequest("/" + base.id, "PUT", invalid, { "if-match": `"${saved.revision}"` });
+    assert.equal(update.status, 422, `gravação deve recusar: ${label}`);
+  }
+  assert.deepEqual(await (await actionRequest("/" + base.id)).json(), saved);
+});
+
+test("ação v4 com prop anexado na entrada e removido na saída é válida", async () => {
+  await writeV4Catalog();
+  const held = v4Draft({
+    id: uuidOf(6),
+    events: [
+      { id: v4.attachId, propInstanceId: v4.propId, type: "attach", segmentId: v4.segmentIds[0], localTimeSeconds: 0.1 },
+      { id: v4.detachId, propInstanceId: v4.propId, type: "detach", segmentId: v4.segmentIds[3], localTimeSeconds: 0.5 },
+    ],
+  });
+  const response = await actionRequest("", "POST", held);
+  assert.equal(response.status, 201, await response.clone().text());
+});
+
+test("ação v3 sobe para v4 só por atualização explícita, sem fases implícitas, e não volta a v3", async () => {
+  await writeV4Catalog();
+  const id = uuidOf(7);
+  // Mesmos segmentos e prop, em documento v3 (sem fase nem repetição).
+  const v3Doc = {
+    schemaVersion: 3, id, name: "Varrer o cais", catalogGenerationId: v4.generationId,
+    rig: { ...v4.rig, signature: v4.signature },
+    segments: [0, 1, 3].map(i => ({ id: v4.segmentIds[i], clip: v4.clips[i], durationSeconds: v4.durations[i], playback: "once", speed: 1 })),
+    prop: { id: v4.propId, asset: v4.propAsset, anchor: v4.anchor, fit: v4.fit },
+    events: [
+      { id: v4.attachId, propInstanceId: v4.propId, type: "attach", segmentId: v4.segmentIds[1], localTimeSeconds: 0.2 },
+      { id: v4.detachId, propInstanceId: v4.propId, type: "detach", segmentId: v4.segmentIds[1], localTimeSeconds: 0.9 },
+    ],
+  };
+  assert.equal((await actionRequest("/validate", "POST", { ...v3Doc, repeat: { mode: "once", count: null, stop: null } })).status, 422, "v3 não aceita repeat");
+  const v3Saved = await (await actionRequest("", "POST", v3Doc)).json();
+  assert.equal(v3Saved.schemaVersion, 3);
+
+  const upgraded = {
+    ...v3Doc, schemaVersion: 4,
+    segments: v3Doc.segments.map((s, i) => ({ ...s, phase: ["enter", "execute", "exit"][i] })),
+    repeat: { mode: "until_stop", count: null, stop: { maxWaitSeconds: 5, onDeadline: "cut_to_exit" } },
+  };
+  const response = await actionRequest("/" + id, "PUT", upgraded, { "if-match": `"${v3Saved.revision}"` });
+  assert.equal(response.status, 200, await response.clone().text());
+  const saved = await response.json();
+  assert.equal(saved.schemaVersion, 4);
+  assert.equal(saved.prop.id, v4.propId);
+  const downgrade = await actionRequest("/" + id, "PUT", v3Doc, { "if-match": `"${saved.revision}"` });
+  assert.equal(downgrade.status, 422, "v4 não volta a v3");
+  assert.deepEqual(await (await actionRequest("/" + id)).json(), saved);
+});
