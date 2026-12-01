@@ -10,12 +10,15 @@ namespace Freyja.Studio.Actions
         [SerializeField] private string segmentId, clipGuid, clipLocalFileId;
         [SerializeField] private float durationSeconds;
         [SerializeField] private AnimationClip clip;
+        // v4 (spec 114): "enter", "execute" ou "exit". Vazio em v1–v3, tratado como execução.
+        [SerializeField] private string phase;
 
         public string Id => segmentId;
         public string ClipGuid => clipGuid;
         public string ClipLocalFileId => clipLocalFileId;
         public float DurationSeconds => durationSeconds;
         public AnimationClip Clip => clip;
+        public string Phase => string.IsNullOrEmpty(phase) ? "execute" : phase;
 
         public StudioActionSegment() { }
 
@@ -29,20 +32,32 @@ namespace Freyja.Studio.Actions
         }
     }
 
-    // Schema v3 (spec 109): evento attach/detach com tempo global já calculado na importação.
+    // Evento attach/detach. v3: tempo global já calculado na importação. v4: tempo local ao segmento (repetível por iteração).
     [Serializable]
     public sealed class StudioActionEvent
     {
         [SerializeField] private string eventId, propInstanceId, eventType, segmentId;
         [SerializeField] private float globalTimeSeconds;
+        [SerializeField] private float localTimeSeconds;
 
         public string Id => eventId;
         public string PropInstanceId => propInstanceId;
         public string Type => eventType;
         public string SegmentId => segmentId;
         public float GlobalTimeSeconds => globalTimeSeconds;
+        public float LocalTimeSeconds => localTimeSeconds;
 
         public StudioActionEvent() { }
+
+        // Evento sintético (corte de iteração que desanexa o prop); não existe no asset.
+        public StudioActionEvent(string id, string propInstance, string type, string segment, float localTime)
+        {
+            eventId = id;
+            propInstanceId = propInstance;
+            eventType = type;
+            segmentId = segment;
+            localTimeSeconds = localTime;
+        }
     }
 
     // Definition only: execution state belongs to the actor, never to this asset.
@@ -62,6 +77,11 @@ namespace Freyja.Studio.Actions
         [SerializeField] private Vector3 propLocalScale = Vector3.one;
         [SerializeField] private Quaternion propLocalRotation = Quaternion.identity;
         [SerializeField] private StudioActionEvent[] events = Array.Empty<StudioActionEvent>();
+        // v4 (spec 114): versão do documento importado e política de repetição. v1–v3 ficam com 0 ou 3.
+        [SerializeField] private int schemaVersion;
+        [SerializeField] private string repeatMode;
+        [SerializeField] private int repeatCount;
+        [SerializeField] private float stopMaxWaitSeconds;
 
         public bool HasProp => !string.IsNullOrEmpty(propInstanceId) && propPrefab != null;
         public GameObject PropPrefab => propPrefab;
@@ -77,6 +97,12 @@ namespace Freyja.Studio.Actions
         public string ActionId => actionId;
         public string Revision => revision;
         public string RigSignature => rigSignature;
+        public int SchemaVersion => schemaVersion;
+        // Ação com fases e repetição (v4): o binding usa o ciclo em vez da sequência linear.
+        public bool IsLifecycle => schemaVersion == 4;
+        public string RepeatMode => string.IsNullOrEmpty(repeatMode) ? "once" : repeatMode;
+        public int RepeatCount => repeatCount;
+        public float StopMaxWaitSeconds => stopMaxWaitSeconds;
         public int SegmentCount => segments != null && segments.Length > 0 ? segments.Length : clip ? 1 : 0;
         public float DurationSeconds
         {

@@ -122,4 +122,16 @@ namespace Freyja.NpcScheduling.Execution
 
     /// <summary>Optional cleanup for execution-owned props that outlive a Smart Object reservation.</summary>
     public interface IActivityExecutionCleanup { void CleanupExecution(string npcId, string executionId); }
+
+    /// <summary>
+    /// Optional (spec 114): play_animation with until "schedule_end" on a Studio action that ends by stop request.
+    /// The schedule end becomes a stop request (a finish through the action's exit), never a cancellation.
+    /// </summary>
+    public interface IActivityStopPorts
+    {
+        /// <summary>True when the animation is a Studio action with repeat until_stop and therefore needs until "schedule_end".</summary>
+        bool RequiresScheduleEnd(string animation);
+        /// <summary>Asks the running operation to finish at its next safe point. Repeated calls are no-ops and return true.</summary>
+        bool RequestStop(ActivityOperation operation, string npcId, string executionId, double nowSeconds);
+    }
 }

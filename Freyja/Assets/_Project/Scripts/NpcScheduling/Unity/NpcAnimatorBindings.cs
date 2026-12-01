@@ -68,6 +68,9 @@ namespace Freyja.NpcScheduling.Unity
         private int actionSegmentIndex = -1;
         private bool actionRootMotion, actionCleanupPending;
         private int actionEventCursor;
+        // v4 (spec 114): ciclo de fases e repetição; null para ações v1–v3, que seguem o caminho linear.
+        private StudioActionLifecycle actionLifecycle;
+        private double lifecycleElapsed;
         // Recebe cada evento attach/detach cruzado na ordem do tempo global; retorna motivo de falha ou null.
         public Func<StudioActionEvent,string> ActionEventSink { get; set; }
         public string ActionState { get; private set; } = "idle";
@@ -79,7 +82,7 @@ namespace Freyja.NpcScheduling.Unity
             reason = null;
             if (!isActiveAndEnabled || !animator || !animator.isActiveAndEnabled) { reason="animator_unavailable"; return false; }
             if (activeTicket != null || poseHoldOwner != null || actionGraph.IsValid() || actionCleanupPending) { reason="animation_operation_in_progress"; return false; }
-            if (!action || string.IsNullOrWhiteSpace(executionId) || action.SegmentCount < 1 || action.SegmentCount > 3)
+            if (!action || string.IsNullOrWhiteSpace(executionId) || action.SegmentCount < 1 || action.SegmentCount > (action.IsLifecycle ? 6 : 3))
             { reason="action_invalid"; return false; }
             if (!animator.isHuman || RigSignature(animator.transform) != action.RigSignature)
             { reason="action_rig_incompatible"; return false; }
@@ -93,22 +96,29 @@ namespace Freyja.NpcScheduling.Unity
                 {reason="action_segment_invalid";return false;}
                 totalDuration+=segment.DurationSeconds;
             }
+            StudioActionLifecycle lifecycle = null;
+            if (action.IsLifecycle)
+            {
+                try { lifecycle = BuildLifecycle(action); }
+                catch (ArgumentException) { reason="action_invalid"; return false; }
+            }
             try
             {
                 actionRootMotion=animator.applyRootMotion;
                 actionCleanupPending=true;
                 actionExecutionId=executionId;
                 activeStudioAction=action;
+                actionLifecycle=lifecycle; lifecycleElapsed=0;
                 actionDuration=totalDuration; actionElapsed=0; actionSegmentIndex=-1;
                 actionGraph=PlayableGraph.Create("Freyja action " + executionId);
                 actionGraph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
                 actionOutput=AnimationPlayableOutput.Create(actionGraph,"Action",animator);
-                SetActionSegment(0,0f);
+                SetActionSegment(lifecycle != null ? lifecycle.Resolve(0).SegmentIndex : 0, 0f);
                 animator.applyRootMotion=false;
                 SetAnimationOperationActive(true);
                 ActionFailure=null; ActionState="running";
                 actionEventCursor=0;
-                if(!DeliverActionEvents(0f)){reason=ActionFailure;return false;}
+                if(!(lifecycle != null ? DeliverLifecycle(0d) : DeliverActionEvents(0f))){reason=ActionFailure;return false;}
                 actionGraph.Play();
                 return true;
             }
@@ -118,6 +128,16 @@ namespace Freyja.NpcScheduling.Unity
                 EndAction("failed",reason);
                 return false;
             }
+        }
+
+        // Pedido de término (spec 114): o primeiro vale; repetidos são no-op. Não cancela nem interrompe a saída.
+        public bool RequestActionStop(string executionId)
+        {
+            if (executionId != actionExecutionId) return false;
+            if (ActionState != "running") return true;
+            if (actionLifecycle == null) return false;
+            actionLifecycle.RequestStop(lifecycleElapsed);
+            return true;
         }
 
         public bool CancelAction(string executionId)
@@ -141,6 +161,7 @@ namespace Freyja.NpcScheduling.Unity
             if(ActionState!="running" || activeStudioAction==null)return;
             if(float.IsNaN(deltaSeconds)||float.IsInfinity(deltaSeconds)||deltaSeconds<0f)
             {EndAction("failed","action_time_invalid");return;}
+            if(actionLifecycle!=null){AdvanceLifecycle(deltaSeconds);return;}
             var nextElapsed=actionElapsed+deltaSeconds;
             if(nextElapsed>=actionDuration)
             {
@@ -169,6 +190,57 @@ namespace Freyja.NpcScheduling.Unity
                 segmentStart=segmentEnd;
             }
             EndAction("failed","action_segment_unavailable");
+        }
+
+        // Ciclo v4: tempo da animação em precisão dupla; segmento pelo cursor; eventos entregues na ordem devida.
+        private void AdvanceLifecycle(float deltaSeconds)
+        {
+            lifecycleElapsed += deltaSeconds;
+            if(!DeliverLifecycle(lifecycleElapsed)) return;
+            var cursor=actionLifecycle.Resolve(lifecycleElapsed);
+            if(cursor.Finished){EndAction("completed",null);return;}
+            try
+            {
+                if(cursor.SegmentIndex!=actionSegmentIndex)SetActionSegment(cursor.SegmentIndex,cursor.LocalTime);
+                else actionClip.SetTime(cursor.LocalTime);
+            }
+            catch(Exception e){EndAction("failed","action_segment_failed: "+e.Message);}
+        }
+
+        private bool DeliverLifecycle(double now)
+        {
+            while(actionLifecycle.NextDelivery(now,out StudioActionLifecycle.Delivery delivery))
+            {
+                // Desanexo sintético do corte não existe no asset: usa o prop da ação com tipo detach.
+                var ev=delivery.EventIndex>=0?activeStudioAction.Events[delivery.EventIndex]
+                    :new StudioActionEvent("cut-detach",activeStudioAction.PropInstanceId,"detach",null,0f);
+                var failure=ActionEventSink?.Invoke(ev);
+                if(failure!=null){EndAction("failed",failure);return false;}
+            }
+            return true;
+        }
+
+        private static StudioActionLifecycle BuildLifecycle(StudioAction action)
+        {
+            var count=action.SegmentCount;
+            var durations=new double[count]; var phases=new int[count];
+            var index=new Dictionary<string,int>(StringComparer.Ordinal);
+            for(var i=0;i<count;i++)
+            {
+                var segment=action.GetSegment(i);
+                durations[i]=segment.DurationSeconds;
+                phases[i]=segment.Phase=="enter"?StudioActionLifecycle.Enter:segment.Phase=="exit"?StudioActionLifecycle.Exit:StudioActionLifecycle.Execute;
+                index[segment.Id ?? string.Empty]=i;
+            }
+            var events=new List<StudioActionLifecycle.EventSpec>();
+            foreach(var ev in action.Events)
+            {
+                if(!index.TryGetValue(ev.SegmentId ?? string.Empty,out int segmentIndex)) throw new ArgumentException("evento sem segmento");
+                events.Add(new StudioActionLifecycle.EventSpec{SegmentIndex=segmentIndex,Attach=ev.Type=="attach",LocalSeconds=ev.LocalTimeSeconds});
+            }
+            var untilStop=action.RepeatMode=="until_stop";
+            var natural=action.RepeatMode=="count"?action.RepeatCount:action.RepeatMode=="once"?1:-1;
+            return new StudioActionLifecycle(durations,phases,events.ToArray(),untilStop,natural,action.StopMaxWaitSeconds);
         }
 
         // Entrega, em ordem, os eventos com tempo global até upTo; cada evento ocorre uma única vez por execução.
@@ -206,6 +278,7 @@ namespace Freyja.NpcScheduling.Unity
 
         private bool EndAction(string state,string failure)
         {
+            actionLifecycle=null;
             try
             {
                 if (actionGraph.IsValid()) actionGraph.Destroy();

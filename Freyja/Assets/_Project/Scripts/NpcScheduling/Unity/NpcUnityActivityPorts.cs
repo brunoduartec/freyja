@@ -11,7 +11,7 @@ using UnityEngine.AI;
 namespace Freyja.NpcScheduling.Unity
 {
     [DisallowMultipleComponent]
-    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup
+    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts
     {
         [SerializeField] private StudioAction[] studioActions = Array.Empty<StudioAction>();
         [SerializeField,Min(0.01f)] private float moveTimeoutSeconds = 90f;
@@ -55,6 +55,8 @@ namespace Freyja.NpcScheduling.Unity
             public long MoveTicket;
             public NpcAnimationTicket AnimationTicket;
             public string StudioActionToken;
+            // spec 114: ação até o término não tem prazo de tempo limite; termina pela saída ou por cancelamento.
+            public bool UntilStop;
             public OperationStatus Status;
             public string Reason;
         }
@@ -232,7 +234,7 @@ namespace Freyja.NpcScheduling.Unity
             if(active.Status==OperationStatus.Succeeded)return SucceedAndForget(active);
             if(HasOwnedClaim(executionId)&&!IsOwnedClaimValid(executionId))
                 return active.Value.Action=="move_to"?FailMovementAndForget(active,"reservation_invalid"):FailOperation(active,"reservation_invalid");
-            if(nowSeconds-active.Value.StartedAt>moveTimeoutSeconds)
+            if(nowSeconds-active.Value.StartedAt>moveTimeoutSeconds&&!active.UntilStop)
                 return active.Value.Action=="move_to"?FailMovementAndForget(active,"operation_timeout"):FailOperation(active,"operation_timeout");
 
             if(active.Value.Action=="move_to")
@@ -338,6 +340,7 @@ namespace Freyja.NpcScheduling.Unity
                 string token=operation.ExecutionId+"/"+operation.Value.Id;
                 string executionId=operation.ExecutionId;
                 animations.ActionEventSink=ev=>ApplyActionEvent(token,executionId,selected,ev);
+                operation.UntilStop=selected.IsLifecycle&&selected.RepeatMode=="until_stop";
                 if(!animations.TryBeginAction(selected,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
                 operation.StudioActionToken=token;
                 return;
@@ -408,6 +411,28 @@ namespace Freyja.NpcScheduling.Unity
             DestroyEquippedProp(prop);
             equippedProps.Remove(operation.ExecutionId);
             operation.Status=OperationStatus.Succeeded;
+        }
+
+        // spec 114: play_animation de ação Studio até o término exige until "schedule_end" na receita.
+        public bool RequiresScheduleEnd(string animation)
+        {
+            const string prefix="studio:";
+            if(animation==null||!animation.StartsWith(prefix,StringComparison.Ordinal))return false;
+            string id=animation.Substring(prefix.Length);
+            StudioAction selected=null;
+            foreach(var candidate in studioActions ?? Array.Empty<StudioAction>())
+            {
+                if(!candidate||candidate.ActionId!=id)continue;
+                if(selected)return false;
+                selected=candidate;
+            }
+            return selected!=null&&selected.IsLifecycle&&selected.RepeatMode=="until_stop";
+        }
+
+        public bool RequestStop(ActivityOperation operation,string requestedNpcId,string executionId,double nowSeconds)
+        {
+            if(!TryGetOperation(operation,requestedNpcId,executionId,out Operation active)||active.StudioActionToken==null)return false;
+            return animations!=null&&animations.RequestActionStop(active.StudioActionToken);
         }
 
         public void CleanupExecution(string requestedNpcId,string executionId)

@@ -51,6 +51,10 @@ namespace Freyja.NpcScheduling.Execution
             if((step.Action=="play_animation"||step.Action=="hold_animation")&&String.IsNullOrWhiteSpace(step.Animation))throw new InvalidDataException(prefix+"animation obrigatória");
             if(step.Action=="wait"&&(step.Until!="schedule_end"&&step.Until!="duration"))throw new InvalidDataException(prefix+"until deve ser schedule_end ou duration");
             if(step.Action=="wait"&&step.Until=="duration"&&step.DurationSeconds<=0)throw new InvalidDataException(prefix+"durationSeconds deve ser positivo");
+            // spec 114: play_animation de ação Studio pode terminar pela agenda (pedido de término); nenhum outro passo aceita until.
+            if(!String.IsNullOrEmpty(step.Until)&&step.Action!="wait"&&step.Action!="play_animation")throw new InvalidDataException(prefix+"until só é aceito em wait e play_animation");
+            if(step.Action=="play_animation"&&!String.IsNullOrEmpty(step.Until)&&(step.Until!="schedule_end"||String.IsNullOrWhiteSpace(step.Animation)||!step.Animation.StartsWith("studio:",StringComparison.Ordinal)))
+                throw new InvalidDataException(prefix+"until em play_animation exige schedule_end e animação studio:<id>");
         }
         private static void ValidateOrder(ActivityRecipe recipe)
         {

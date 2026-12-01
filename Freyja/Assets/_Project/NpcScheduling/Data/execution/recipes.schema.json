@@ -27,7 +27,13 @@
                 "animation": { "type": "string", "minLength": 1 },
                 "until": { "enum": ["schedule_end", "duration"] },
                 "durationSeconds": { "type": "integer", "exclusiveMinimum": 0 }
-              }
+              },
+              "allOf": [
+                {
+                  "if": { "properties": { "action": { "const": "play_animation" } }, "required": ["until"] },
+                  "then": { "properties": { "until": { "const": "schedule_end" }, "animation": { "pattern": "^studio:" } }, "required": ["animation"] }
+                }
+              ]
             }
           }
         }

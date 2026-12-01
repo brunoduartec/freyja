@@ -19,7 +19,8 @@ namespace Freyja.NpcScheduling.Execution
         private int candidateIndex, waypointIndex, stepIndex;
         private double lastOperationalSeconds, stepStartedSeconds, startedSeconds;
         private int lastGameMinute;
-        private bool initialized, occupied, waitStarted, scheduleEndedNormally, operationCancelPending;
+        private bool initialized, occupied, waitStarted, scheduleEndedNormally, operationCancelPending, stopRequested;
+        private readonly IActivityStopPorts stopPorts;
         private string reason, effectiveTarget;
         private readonly int maxTransitionsPerTick;
 
@@ -39,6 +40,7 @@ namespace Freyja.NpcScheduling.Execution
             ExecutionId=executionId; this.intent=intent; this.recipe=recipe; IsFallback=fallback;
             IntendedActivityId=intent.ActivityId; ExecutedActivityId=recipe.ActivityId;
             this.ports=ports; this.sink=sink; this.maxTransitionsPerTick=maxTransitionsPerTick; State=ActivityState.Pending;
+            stopPorts=ports as IActivityStopPorts;
         }
 
         public bool IsTerminal { get { return State==ActivityState.Completed || State==ActivityState.Cancelled || State==ActivityState.Failed; } }
@@ -62,7 +64,11 @@ namespace Freyja.NpcScheduling.Execution
 
             bool expired=HasExpired(intent,gameTime);
             bool scheduleWait=stepIndex<recipe.Steps.Count && recipe.Steps[stepIndex].Action=="wait" && recipe.Steps[stepIndex].Until=="schedule_end";
-            if(expired && !scheduleWait && !scheduleEndedNormally){ Cancel("schedule_expired",operationalSeconds,gameTime); return Snapshot; }
+            // spec 114: play_animation até schedule_end pede término (saída) em vez de cancelar.
+            bool scheduleStop=IsScheduleStopStep(stepIndex);
+            if(expired && !scheduleWait && !scheduleStop && !scheduleEndedNormally){ Cancel("schedule_expired",operationalSeconds,gameTime); return Snapshot; }
+            if(expired && scheduleStop && !stopRequested && operation!=null && stopPorts!=null)
+                stopRequested=stopPorts.RequestStop(operation,intent.NpcId,ExecutionId,operationalSeconds);
 
             for(int transitions=0;transitions<maxTransitionsPerTick&&!IsTerminal;transitions++)
             {
@@ -158,13 +164,22 @@ namespace Freyja.NpcScheduling.Execution
                         }
                     }
                     if(step.Action=="align_to")point=candidate==null?step.Point:candidate.PosePoint;
+                    if(step.Action=="play_animation"&&step.Until!="schedule_end"&&stopPorts!=null&&stopPorts.RequiresScheduleEnd(step.Animation))
+                    {reason="studio_action_needs_schedule_end";return OperationStatus.Failed;}
                     operation=ports.Begin(step.Action,intent.NpcId,ExecutionId,target,point,step.Animation,now);
                     if(operation==null){reason="operation_not_started";return OperationStatus.Failed;}
                     State=step.Action=="move_to"?ActivityState.Moving:ActivityState.Executing;
+                    if(IsScheduleStopStep(stepIndex)&&HasExpired(intent,gameTime)&&!stopRequested&&stopPorts!=null)
+                        stopRequested=stopPorts.RequestStop(operation,intent.NpcId,ExecutionId,now);
                 }
                 var result=ports.Poll(operation,intent.NpcId,ExecutionId,now);
                 if(result==null){reason="operation_invalid_result";return OperationStatus.Failed;}
-                if(result.Status==OperationStatus.Succeeded){if(result.EffectiveTargetId!=null)effectiveTarget=result.EffectiveTargetId;operation=null;return OperationStatus.Succeeded;}
+                if(result.Status==OperationStatus.Succeeded){
+                    if(result.EffectiveTargetId!=null)effectiveTarget=result.EffectiveTargetId;
+                    // Término pela agenda concluído: o restante da receita segue como limpeza normal.
+                    if(IsScheduleStopStep(stepIndex)&&HasExpired(intent,gameTime))scheduleEndedNormally=true;
+                    operation=null;return OperationStatus.Succeeded;
+                }
                 if(result.Status==OperationStatus.Failed){reason=result.ReasonCode??(step.Action=="move_to"?"path_failed":step.Action=="play_animation"?"animation_rejected":"alignment_failed");return OperationStatus.Failed;}
                 if(result.Status==OperationStatus.Cancelled){reason="operation_cancelled";operation=null;return OperationStatus.Cancelled;}
                 return OperationStatus.Running;
@@ -231,6 +246,8 @@ namespace Freyja.NpcScheduling.Execution
             if(all&&(reason=="cleanup_failed"||reason=="operation_cancel_failed"))reason="cleanup_recovered";
             return all;
         }
+        private bool IsScheduleStopStep(int index)
+        {return index<recipe.Steps.Count&&recipe.Steps[index].Action=="play_animation"&&recipe.Steps[index].Until=="schedule_end";}
         private string CurrentToken(){return resources.Count==0?null:resources[resources.Count-1];}
         private OperationStatus PollPoseRestore(double now)
         {
