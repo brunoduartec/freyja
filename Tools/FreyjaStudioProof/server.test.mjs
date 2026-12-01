@@ -1919,6 +1919,53 @@ function v5Draft(overrides = {}) {
 }
 const withSegment = (doc, index, patch) => ({ ...doc, segments: doc.segments.map((s, i) => (i === index ? { ...s, ...patch } : s)) });
 
+// Spec 129: clip em loop só na fase Execução da v5; origem de template (source) opcional na v5, no segmento e no prop.
+async function setCatalogLoop(index, loop) {
+  const path = join(previewRoot, "source-catalog.json");
+  const catalog = JSON.parse(await readFile(path, "utf8"));
+  const clip = v4.clips[index];
+  catalog.items.find(item => item.id === clip.guid + ":" + clip.localFileId).loop = loop;
+  await writeFile(path, JSON.stringify(catalog));
+}
+const templateSource = (n) => ({ kind: "tooluse", templateId: uuidOf(n), revision: uuidOf(n + 1) });
+
+test("clip em loop é aceito na fase Execução da v5 e recusado em Entrada, Saída e versões antigas", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  await setCatalogLoop(1, true);
+  await setCatalogLoop(2, true);
+  assert.equal((await actionRequest("/validate", "POST", v5Draft({ id: uuidOf(77) }))).status, 200, "loop na Execução aceito");
+  assert.equal((await actionRequest("/validate", "POST", v4Draft({ id: uuidOf(78) }))).status, 422, "v4 não aceita loop");
+
+  await setCatalogLoop(1, false);
+  await setCatalogLoop(2, false);
+  await setCatalogLoop(0, true);
+  const refusedEnter = await actionRequest("/validate", "POST", v5Draft({ id: uuidOf(79) }));
+  assert.equal(refusedEnter.status, 422);
+  const enterBody = await refusedEnter.json();
+  assert.equal(enterBody.field, "segments[0].clip");
+  assert.match(enterBody.error, /Execução/);
+  await setCatalogLoop(0, false);
+});
+
+test("origem de template é aceita na v5 no segmento e no prop, com forma estrita", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const onSegment = withSegment(v5Draft({ id: uuidOf(90) }), 1, { source: templateSource(92) });
+  assert.equal((await actionRequest("/validate", "POST", onSegment)).status, 200, "origem no segmento");
+  const onProp = v5Draft({ id: uuidOf(94), prop: { id: v4.propId, asset: v4.propAsset, anchor: v4.anchor, fit: v4.fit, source: templateSource(95) } });
+  assert.equal((await actionRequest("/validate", "POST", onProp)).status, 200, "origem no prop");
+  const badKind = await actionRequest("/validate", "POST", withSegment(v5Draft({ id: uuidOf(97) }), 1, { source: { ...templateSource(98), kind: "outro" } }));
+  assert.equal(badKind.status, 422);
+  assert.equal((await badKind.json()).field, "segments[1].source.kind");
+  const badId = await actionRequest("/validate", "POST", withSegment(v5Draft({ id: uuidOf(99) }), 1, { source: { ...templateSource(100), templateId: "x" } }));
+  assert.equal(badId.status, 422);
+  const extra = await actionRequest("/validate", "POST", withSegment(v5Draft({ id: uuidOf(101) }), 1, { source: { ...templateSource(102), extra: 1 } }));
+  assert.equal(extra.status, 422);
+  const inV4 = await actionRequest("/validate", "POST", withSegment(v4Draft({ id: uuidOf(103) }), 0, { source: templateSource(104) }));
+  assert.equal(inV4.status, 422, "v4 não aceita origem");
+});
+
 test("ação v5 com velocidade recusa sem capacidade aprovada e aceita com a capacidade aprovada", async () => {
   await writeV4Catalog();
   await writeTimingCapabilities({ enabled: [] });

@@ -10,8 +10,8 @@
 
 ## Phase 2: Foundational
 
-- [ ] T002 [P] Testes Node da conversão template→fit (vetores: mão direita/esquerda, escala, pivô) e da regra de loop só na Execução.
-- [ ] T003 Extrair `template-fit.js` e usá-lo na tela Template (sem mudar comportamento) e na Ação; validação de `source` e loop no `server.mjs`.
+- [X] T002 [P] Testes Node da conversão template→fit (vetores: mão direita/esquerda, escala, pivô) e da regra de loop só na Execução. Evidência: `template-fit.test.mjs` (9 testes: vetores mão direita 100, esquerda, escala não uniforme, pivô intacto, escala inválida, ida e volta, loop, origem, estado); `npm test` 182/182.
+- [ ] T003 Extrair `template-fit.js` e usá-lo na tela Template (sem mudar comportamento) e na Ação; validação de `source` e loop no `server.mjs`. Parcial: módulo extraído e usado por `templates.js` (tela Template); validação de `source` (v5, segmento e prop) e loop só em `execute` na v5 no `server.mjs` com 2 testes novos (`server.test.mjs`). Falta o uso na Ação, que vem com T005. Importador Unity ainda não aceita `source` nem loop (ver T004/T005).
 - [ ] T004 [P] Teste Edit Mode: mesma conversão em C# com os vetores do T002.
 
 ## Phase 3: US1 — Template como passo (P1)

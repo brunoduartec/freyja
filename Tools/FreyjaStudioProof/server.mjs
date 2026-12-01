@@ -729,7 +729,9 @@ function validatePropShape(document) {
     if (!Array.isArray(events) || events.length) throw actionError(422, "events", "Eventos exigem um prop.");
     return;
   }
-  exactFields(prop, ["id", "asset", "anchor", "fit"], [], "prop");
+  // Spec 129: origem de template (source) só existe na v5 e é opcional.
+  exactFields(prop, ["id", "asset", "anchor", "fit"], document.schemaVersion === 5 ? ["source"] : [], "prop");
+  if (prop.source !== undefined) validateTemplateSource(prop.source, "prop.source");
   if (!actionUuid.test(prop.id ?? "")) throw actionError(422, "prop.id", "ID de prop inválido.");
   identity(prop.asset, "prop.asset");
   exactFields(prop.anchor, ["semanticId", "nodePath"], [], "prop.anchor");
@@ -900,6 +902,14 @@ function validateLifecycleEvents(document) {
   for (const item of byPhase.exit) state = step(state, item);
   if (state) throw actionError(422, "events", "Ao fim da saída o prop deve estar desanexado.");
 }
+// Spec 129: cópia do ajuste de um template (.tooluse). Só guarda de onde veio; o template não é lido aqui.
+const anyUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function validateTemplateSource(source, field) {
+  exactFields(source, ["kind", "templateId", "revision"], [], field);
+  if (source.kind !== "tooluse") throw actionError(422, `${field}.kind`, "Origem desconhecida.");
+  if (!anyUuid.test(source.templateId ?? "")) throw actionError(422, `${field}.templateId`, "ID de template inválido.");
+  if (!anyUuid.test(source.revision ?? "")) throw actionError(422, `${field}.revision`, "Revisão de template inválida.");
+}
 function validateActionShape(document, requireRevision = false) {
   const baseFields = ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"];
   const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"], 5: ["prop", "events", "repeat"] };
@@ -920,7 +930,8 @@ function validateActionShape(document, requireRevision = false) {
     const field = `segments[${index}]`;
     const segmentFields = document.schemaVersion === 5 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase", "clipIn", "clipOut", "transitionIn"]
       : document.schemaVersion === 4 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase"] : ["id", "clip", "durationSeconds", "playback", "speed"];
-    exactFields(segment, segmentFields, [], field);
+    exactFields(segment, segmentFields, document.schemaVersion === 5 ? ["source"] : [], field);
+    if (segment.source !== undefined) validateTemplateSource(segment.source, `${field}.source`);
     if (!actionUuid.test(segment.id ?? "")) throw actionError(422, `${field}.id`, "ID de segmento inválido.");
     if (segmentIds.has(segment.id)) throw actionError(422, `${field}.id`, "IDs de segmento devem ser únicos.");
     segmentIds.add(segment.id);
@@ -970,7 +981,11 @@ async function validateActionCatalog(document, status = 422) {
     const item = catalog.items.find(entry => entry.type === "animation" && entry.id === segment.clip.guid + ":" + segment.clip.localFileId);
     if (!item || item.status !== "ready" || item.sourceAsset?.guid !== segment.clip.guid || item.sourceAsset?.localFileId !== segment.clip.localFileId)
       throw actionError(status, `${field}.clip`, "Animação ausente ou indisponível.");
-    if (item.loop === true) throw actionError(status, `${field}.clip`, "Animações em loop não são suportadas nesta versão.");
+    // Spec 129: clip em loop só na v5 e só na fase Execução (cada iteração toca o clip uma vez).
+    if (item.loop === true && document.schemaVersion !== 5)
+      throw actionError(status, `${field}.clip`, "Animações em loop não são suportadas nesta versão.");
+    if (item.loop === true && segment.phase !== "execute")
+      throw actionError(status, `${field}.clip`, "Animação em loop só é aceita na fase Execução: ela toca uma vez por iteração.");
     if (item.character?.guid !== document.rig.guid || item.character?.localFileId !== document.rig.localFileId || item.rigSignature !== document.rig.signature)
       throw actionError(status, "rig", "Rig incompatível com a animação.");
     if (document.schemaVersion === 5) {
