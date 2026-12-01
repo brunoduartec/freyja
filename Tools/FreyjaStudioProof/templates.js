@@ -1,4 +1,5 @@
 import { PreviewScene } from "./preview-scene.js";
+import { mountStudioShell } from "./studio-shell.js";
 import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
 import { previewTransformToUnity } from "./attachment-transform.js";
 import { IDENTITY_TRANSFORM, boneLocalToTemplate, canSave, draftFromTemplate, emptyDraft, handBone, isDirty, savePayload, templateToBoneLocal } from "./tool-template-state.js";
@@ -235,6 +236,16 @@ async function start() {
     $("loading").textContent = error.message;
   }
 }
+
+mountStudioShell({ active: "template" });
+// Depois de preparar itens pelo painel, recarrega as listas mantendo o rascunho atual.
+window.addEventListener("studio:catalog-updated", async () => {
+  try {
+    state.library = await api("/api/tools");
+    renderForm();
+    await syncPreview();
+  } catch (error) { setStatus(error.message, true); }
+});
 
 window.freyjaTemplates = { state, preview };
 start();

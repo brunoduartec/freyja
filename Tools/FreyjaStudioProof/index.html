@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Freyja Studio · prova de encaixe</title>
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./studio-shell.css">
     <script type="importmap">
       {
         "imports": {
@@ -29,7 +30,7 @@
         </div>
       </div>
     </header>
-    <div class="workspace-tabs" role="tablist" aria-label="Área do Studio">
+    <div class="workspace-tabs" role="tablist" aria-label="Área do Studio" hidden>
       <button id="tabLibrary" role="tab" type="button" data-workspace="library" aria-controls="panelLibrary" aria-selected="false" tabindex="-1">Biblioteca</button>
       <button id="tabAttachment" role="tab" type="button" data-workspace="attachment" aria-controls="panelAttachment" aria-selected="true" tabindex="0">Encaixe do prop<span class="unsaved-dot" hidden><span class="sr-only"> · não salvo</span></span></button>
       <button id="tabAction" role="tab" type="button" data-workspace="action" aria-controls="panelAction" aria-selected="false" tabindex="-1">Ação<span class="unsaved-dot" hidden><span class="sr-only"> · não salvo</span></span></button>
@@ -144,6 +145,7 @@
         </section>
         </div>
         <div id="panelAttachment" class="workspace-panel" role="tabpanel" aria-labelledby="tabAttachment" data-workspace="attachment">
+        <p class="studio-advanced-note" role="note">Tela avançada: posiciona o prop só para o Ivo e aplica direto na cena principal. Para templates reutilizáveis, use <a href="/">Template</a>.</p>
         <p id="attachmentEmpty" class="workspace-empty" hidden>Nenhuma combinação pronta para encaixar. <button type="button" data-go-workspace="library">Ir para a Biblioteca</button></p>
         <section>
           <h2>Escolha o que ajustar</h2>

@@ -1,5 +1,9 @@
-// Verificação das áreas do Studio (spec 113) contra um Studio em execução.
+// Verificação da navegação e das telas do Freyja Studio (spec 124) contra um Studio em execução.
+// Cobre: barra comum (Template · Ação), painel de Configurações nas duas telas, rascunho
+// da Ação (marcador não salvo, prévia, troca de tela) e os atalhos #acao, #biblioteca, #encaixe.
 // Uso: node ui-workspaces.check.mjs [url] [pastaDeCapturas]
+//   url padrão: http://127.0.0.1:18009/ (a tela /avancado é derivada da mesma origem).
+//   pastaDeCapturas é opcional; se informada, salva as capturas da tela de Ação.
 // Chrome: STUDIO_CHROME_PATH ou o Google Chrome do sistema (macOS).
 import { chromium } from "playwright-core";
 import { existsSync } from "node:fs";
@@ -7,140 +11,144 @@ import { join } from "node:path";
 
 const url = process.argv[2] ?? "http://127.0.0.1:18009/";
 const shots = process.argv[3] ?? null;
+const origin = new URL(url).origin;
+const templatesUrl = origin + "/";
+const advancedUrl = origin + "/avancado";
 const executablePath = process.env.STUDIO_CHROME_PATH ??
   ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/chromium", "/usr/bin/google-chrome"].find(existsSync);
 
-const owners = {
-  library: ["#panelLibrary", "#sourcePanel", "#chooseModelFolder", "#prepareSources"],
-  attachment: [".transform-toolbar", "#modeTranslate", "#panelAttachment", "#save", "#positionX", "#activitySample"],
-  action: ["#panelAction", "#actionComposer", "#addActionClip", "#saveAction"],
-};
-const shared = ["#viewport", "#playbackToggle", "#authoringButton", ".workspace-tabs"];
 const results = [];
-const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); };
+const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), detail });
 
-const browser = await chromium.launch({ executablePath, headless: true });
+const browser = await chromium.launch({ executablePath, headless: true, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
 const errors = [];
-page.on("pageerror", error => errors.push(error.message));
-const visible = selector => page.locator(selector).first().isVisible();
-const active = () => page.$eval("main", main => main.dataset.activeWorkspace);
+page.on("pageerror", (error) => errors.push(error.message));
 
-await page.goto(url);
-await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace);
-check("área inicial resolvida", Boolean(await active()), await active());
+const activeWorkspace = () => page.$eval("main", (main) => main.dataset.activeWorkspace);
+const currentLink = () => page.textContent(".studio-nav a[aria-current=page]");
+const dialogOpen = () => page.$eval("#studioSettings", (dialog) => dialog.open);
+const waitWorkspace = (name) => page.waitForFunction((target) => document.querySelector("main").dataset.activeWorkspace === target, name, { timeout: 15000 })
+  .then(() => true, () => false);
 
-for (const area of ["library", "attachment", "action"]) {
-  await page.click(`.workspace-tabs [data-workspace="${area}"]`);
-  const own = await Promise.all(owners[area].map(visible));
-  const foreign = [];
-  for (const [other, selectors] of Object.entries(owners)) {
-    if (other === area) continue;
-    for (const selector of selectors) if (await visible(selector)) foreign.push(selector);
-  }
-  const sharedOk = (await Promise.all(shared.map(visible))).every(Boolean);
-  check(`SC-001 ${area}: só controles da área`, own.every(Boolean) && foreign.length === 0 && sharedOk,
-    foreign.length ? "visíveis de outra área: " + foreign.join(", ") : `próprios ${own.filter(Boolean).length}/${own.length}, compartilhados ${sharedOk ? "ok" : "faltando"}`);
-  check(`hash ${area}`, (await page.evaluate(() => location.hash)) === { library: "#biblioteca", attachment: "#encaixe", action: "#acao" }[area]);
-  check(`título ${area}`, (await page.textContent("#workspaceTitle")).length > 0, await page.textContent("#workspaceTitle"));
-  if (shots) await page.screenshot({ path: join(shots, `workspace-${area}.png`) });
+// Abre e fecha o painel de Configurações de três jeitos: Escape, botão Fechar e clique no fundo.
+async function settingsCycle(label) {
+  await page.click("#studioSettingsButton");
+  await page.waitForFunction(() => document.getElementById("studioSettings").open, null, { timeout: 5000 }).catch(() => {});
+  check(`${label}: ⚙ abre Configurações`, await dialogOpen());
+
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  check(`${label}: Escape fecha Configurações`, !(await dialogOpen()));
+
+  await page.click("#studioSettingsButton");
+  await page.waitForFunction(() => document.getElementById("studioSettings").open, null, { timeout: 5000 }).catch(() => {});
+  await page.click("#studioSettingsClose");
+  await page.waitForTimeout(150);
+  check(`${label}: botão Fechar fecha Configurações`, !(await dialogOpen()));
+
+  await page.click("#studioSettingsButton");
+  await page.waitForFunction(() => document.getElementById("studioSettings").open, null, { timeout: 5000 }).catch(() => {});
+  // Clique fora do conteúdo (fundo): escolhe um ponto fora da caixa do painel, que fica à direita.
+  const box = await page.locator("#studioSettings").boundingBox();
+  const outside = box && box.x > 20 ? { x: 10, y: 10 } : { x: 1430, y: 890 };
+  await page.mouse.click(outside.x, outside.y);
+  await page.waitForTimeout(150);
+  check(`${label}: clique no fundo fecha Configurações`, !(await dialogOpen()), `ponto ${outside.x},${outside.y}`);
 }
 
-// Teclado: a partir da Ação, → volta à Biblioteca; End vai à Ação; Home à Biblioteca.
-await page.focus("#tabAction");
-await page.keyboard.press("ArrowRight");
-check("teclado →", await active() === "library" && await page.evaluate(() => document.activeElement.id) === "tabLibrary");
-await page.keyboard.press("End");
-check("teclado End", await active() === "action");
-await page.keyboard.press("Home");
-check("teclado Home", await active() === "library");
+// 1. Barra comum na tela de Templates.
+await page.goto(templatesUrl);
+await page.waitForFunction(() => document.querySelector("#studioSettingsButton"));
+check("Templates: link atual é Template", (await currentLink()) === "Template", await currentLink());
 
-// Persistência e hash.
-await page.click("#tabAction");
-await page.reload();
-await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace);
-check("recarregar mantém a área", await active() === "action");
-await page.goto(url.replace(/#.*$/, "") + "#encaixe");
-await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "attachment");
-check("#encaixe abre o Encaixe", true);
-await page.evaluate(() => { location.hash = "#biblioteca"; });
-await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "library");
-check("hashchange troca a área", true);
-await page.goto(url.replace(/#.*$/, "") + "#nada");
-await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace);
-check("hash inválido cai no salvo/padrão", ["library", "attachment", "action"].includes(await active()), await active());
+// Rascunho de nome na tela de Templates sobrevive a abrir/fechar Configurações.
+await page.fill("#name", "Rascunho de teste");
+await settingsCycle("Templates");
+check("Templates: rascunho do nome mantido após Configurações", (await page.inputValue("#name")) === "Rascunho de teste",
+  await page.inputValue("#name"));
 
-// Não salvo: adicionar um clip marca a aba Ação e sobrevive à troca de área.
-await page.click("#tabAction");
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 10000 }).catch(() => {});
-const clipOptions = await page.$$eval("#actionClip option", options => options.filter(option => !option.disabled).map(option => option.value).filter(Boolean));
-if (clipOptions.length) {
-  await page.selectOption("#actionClip", clipOptions[0]);
+await page.click('.studio-nav a:has-text("Ação")');
+const toAction = await page.waitForURL(/\/avancado#acao$/, { timeout: 15000 }).then(() => true, () => false);
+check("Templates → Ação: navega para /avancado#acao", toAction, page.url());
+check("Ação: workspace action ativo", await waitWorkspace("action"));
+check("Ação: link atual é Ação", (await currentLink()) === "Ação", await currentLink());
+
+await page.click('.studio-nav a:has-text("Template")');
+const backToTemplates = await page.waitForURL((u) => u.pathname === "/", { timeout: 15000 }).then(() => true, () => false);
+check("Ação → Template: volta para /", backToTemplates, page.url());
+check("Templates de volta: link atual é Template", (await currentLink()) === "Template", await currentLink());
+
+// 2. Tela avançada: sem hash, #biblioteca e #encaixe.
+await page.goto(advancedUrl);
+await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace, null, { timeout: 15000 });
+check("/avancado sem hash: workspace action", (await activeWorkspace()) === "action", await activeWorkspace());
+check("/avancado: link atual é Ação", (await currentLink()) === "Ação", await currentLink());
+check("/avancado: Configurações fechadas sem hash", !(await dialogOpen()));
+
+await page.goto(advancedUrl + "#biblioteca");
+await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action", null, { timeout: 15000 });
+await page.waitForFunction(() => document.getElementById("studioSettings").open, null, { timeout: 10000 }).catch(() => {});
+check("/avancado#biblioteca: workspace action e Configurações abertas", (await activeWorkspace()) === "action" && (await dialogOpen()),
+  `workspace ${await activeWorkspace()}, dialog ${await dialogOpen()}`);
+await page.keyboard.press("Escape");
+await page.waitForTimeout(150);
+
+await page.goto(advancedUrl + "#encaixe");
+await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "attachment", null, { timeout: 15000 }).catch(() => {});
+check("/avancado#encaixe: workspace attachment", (await activeWorkspace()) === "attachment", await activeWorkspace());
+const note = page.locator(".studio-advanced-note").first();
+check("/avancado#encaixe: aviso .studio-advanced-note visível", await note.isVisible());
+const noteLink = await note.locator("a").first().getAttribute("href").catch(() => null);
+check("/avancado#encaixe: aviso leva para /", noteLink === "/" || noteLink === origin + "/", String(noteLink));
+
+// Estrutura nova: abas antigas ocultas, biblioteca fora do alcance.
+// Atenção: styles.css define display:flex em .workspace-tabs, o que sobrepõe o atributo hidden (ver relatório).
+check(".workspace-tabs oculto", await page.locator(".workspace-tabs").first().isHidden(),
+  `display ${await page.$eval(".workspace-tabs", (el) => getComputedStyle(el).display)}`);
+check("#panelLibrary oculto", await page.locator("#panelLibrary").first().isHidden());
+for (const selector of ["#chooseModelFolder", "#sourceCharacter", "#prepareSources"]) {
+  check(`${selector} não visível para o usuário`, !(await page.locator(selector).first().isVisible()));
+}
+
+// 3. Configurações na tela avançada e autoria dentro do painel.
+await settingsCycle("Avançado");
+check("#authoringButton dentro de #studioSettings", await page.$eval("#authoringButton", (el) => Boolean(el.closest("#studioSettings"))));
+
+// 4. Rascunho da Ação: marcador não salvo, prévia e troca de tela.
+await page.goto(advancedUrl + "#acao");
+await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action", null, { timeout: 15000 });
+await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 }).catch(() => {});
+const clipValues = await page.$$eval("#actionClip option", (options) => options.filter((o) => !o.disabled && o.value).map((o) => o.value));
+if (clipValues.length) {
+  const clipValue = clipValues[0];
+  await page.selectOption("#actionClip", clipValue);
   await page.click("#addActionClip");
-  const dotAfterAdd = await page.isVisible("#tabAction .unsaved-dot");
-  await page.click("#previewSequence");
-  await page.waitForFunction(() => !document.getElementById("restoreActionPreview").hidden, null, { timeout: 10000 }).catch(() => {});
-  const previewing = await page.isVisible("#restoreActionPreview");
-  await page.click("#tabAttachment");
-  await page.waitForFunction(() => document.getElementById("restoreActionPreview").hidden, null, { timeout: 10000 }).catch(() => {});
-  const restored = await page.$eval("#restoreActionPreview", button => button.hidden);
-  await page.click("#tabAction");
-  const segments = await page.$$eval("#sequenceSegments li", items => items.length);
-  check("SC-003 marcador e rascunho da ação", dotAfterAdd && segments === 1 && await page.isVisible("#tabAction .unsaved-dot"), `marcador ${dotAfterAdd}, segmentos ${segments}`);
-  check("US2-2 prévia volta ao encaixe ao sair da Ação", previewing && restored, `pré-visualizando ${previewing}, restaurado ${restored}`);
-  await page.fill("#actionName", "Verificação de área");
-  await page.click("#saveAction");
-  const dialogOpened = await page.waitForFunction(() => document.getElementById("authoringDialog").open, null, { timeout: 5000 }).then(() => true).catch(() => false);
-  if (dialogOpened) await page.click("#cancelAuthoring");
-  check("T015 diálogo de credencial mantém a área", await active() === "action",
-    dialogOpened ? "diálogo aberto e cancelado na Ação" : "autoria já conectada; sem diálogo");
+  const dotShown = await page.$eval("#tabAction .unsaved-dot", (dot) => !dot.hidden).catch(() => false);
+  const segments = await page.$$eval("#sequenceSegments > li", (items) => items.length);
+  check("Ação: adicionar clip marca rascunho não salvo", dotShown && segments === 1, `marcador ${dotShown}, segmentos ${segments}`);
+  check("Ação: prévia habilitada com um segmento", !(await page.$eval("#previewSequence", (b) => b.disabled)));
+
+  // Sai para o Encaixe e volta pela barra: o rascunho continua.
+  await page.click('.studio-nav a:has-text("Ação")');
+  await page.waitForTimeout(200);
+  // Troca de hash na mesma página (sem recarregar), como a barra faz.
+  await page.evaluate(() => { location.hash = "#encaixe"; });
+  await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "attachment", null, { timeout: 15000 }).catch(() => {});
+  await page.evaluate(() => { location.hash = "#acao"; });
+  await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action", null, { timeout: 15000 }).catch(() => {});
+  const segmentsAfter = await page.$$eval("#sequenceSegments > li", (items) => items.length);
+  check("Ação: rascunho mantido ao sair e voltar", segmentsAfter === 1, `segmentos ${segmentsAfter}`);
+  if (shots) await page.screenshot({ path: join(shots, "workspace-action.png") });
 } else {
-  check("SC-003 marcador e rascunho da ação", false, "nenhum clip pronto para testar");
+  check("Ação: rascunho com clip", false, "nenhum clip pronto e habilitado no seletor");
 }
-
-// US3: atalhos da Biblioteca.
-await page.click("#tabLibrary");
-await page.waitForFunction(() => document.querySelectorAll("#sourceCharacter option").length > 1, null, { timeout: 10000 }).catch(() => {});
-const profileValue = await page.$$eval("#sourceCharacter option", options => options.map(option => option.value).find(Boolean) ?? "");
-if (profileValue) {
-  await page.selectOption("#sourceCharacter", profileValue);
-  const composeEnabled = await page.isEnabled("#composeWithProfile");
-  if (composeEnabled) {
-    await page.click("#composeWithProfile");
-    const clips = await page.$$eval("#actionClip option", options => options.filter(option => option.value).length);
-    check("US3 Compor ação com este modelo abre a Ação filtrada", await active() === "action" && clips > 0, `clips ${clips}`);
-  } else check("US3 Compor ação com este modelo abre a Ação filtrada", false, "botão desabilitado com perfil escolhido");
-  await page.click("#tabLibrary");
-  const clipValue = await page.$$eval("#sourceClip option", options => options.map(option => option.value).find(Boolean) ?? "");
-  const propValue = await page.$$eval("#sourceProp option", options => options.map(option => option.value).find(Boolean) ?? "");
-  if (clipValue && propValue) {
-    await page.selectOption("#sourceClip", clipValue);
-    await page.selectOption("#sourceProp", propValue);
-    page.once("dialog", dialog => dialog.dismiss());
-    await page.click("#useSourcePair");
-    await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "attachment", null, { timeout: 15000 }).catch(() => {});
-    const leaveOpen = await page.$eval("#leaveDialog", dialog => dialog.open);
-    if (leaveOpen) {
-      await page.click('#leaveDialog [data-choice="discard"]');
-      await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "attachment", null, { timeout: 15000 }).catch(() => {});
-    }
-    check("US3 Encaixar prop nesta combinação abre o Encaixe", await active() === "attachment", leaveOpen ? "após descartar rascunho" : "");
-  } else check("US3 Encaixar prop nesta combinação abre o Encaixe", false, "sem animação e prop prontos para o perfil");
-} else check("US3 atalhos da Biblioteca", false, "nenhum perfil disponível");
-
-// Tela estreita.
-await page.setViewportSize({ width: 800, height: 900 });
-await page.click("#tabAttachment");
-const narrowOk = await visible(".workspace-tabs") && await visible("#viewport") && await visible("#tabAction");
-const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-check("≤ 900 px: abas e prévia visíveis, sem rolagem horizontal", narrowOk && !overflow, `overflow ${overflow}`);
-if (shots) await page.screenshot({ path: join(shots, "workspace-narrow.png"), fullPage: false });
 
 check("sem erros de JavaScript", errors.length === 0, errors.join(" | "));
 await browser.close();
 
 for (const result of results) console.log(`${result.ok ? "ok  " : "FAIL"} ${result.name}${result.detail ? " — " + result.detail : ""}`);
-const failed = results.filter(result => !result.ok).length;
-console.log(`\n${results.length - failed}/${results.length} verificações passaram`);
+const failed = results.filter((result) => !result.ok).length;
+console.log(`\n${results.length - failed}/${results.length} verificações passaram.`);
 process.exit(failed ? 1 : 0);
