@@ -19,3 +19,4 @@
 - [x] T006 Duas execuções seguidas: **20/20** cada (as 17 anteriores mais 3 da sessão). A cena voltou ao hash do início `24e9b292…` nas duas, e o `git status` ficou limpo depois de cada uma.
 - [x] T007 Execução encerrada com `kill -9` após 6 s, com a cena alterada, um documento criado e a sessão aberta. A restauração devolveu a cena ao hash do início, apagou o documento e fechou a sessão; Git limpo e cena com `dirty=False` no Editor.
 - [x] T008 README atualizado (sessão de teste, requisitos e menus no lugar da instrução de reverter à mão); `git diff --check`; commit na branch. Integração à `main` aguarda a avaliação do usuário.
+- [x] T009 Aprovado pelo usuário; merge na `main`, conteúdo idêntico ao da branch 123.
