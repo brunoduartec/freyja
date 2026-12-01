@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mapSequenceTime, sequenceDuration } from "./action-sequence-state.js";
 import { applyAttachmentTransform } from "./attachment-preview.js";
 import { propStateAt } from "./action-event-state.js";
+import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
 
 function assetUrl(path) {
   return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
@@ -58,6 +59,9 @@ export class PreviewScene {
     this.sequenceEntries = null;
     this.sequenceTime = 0;
     this.sequenceIndex = -1;
+    // Ciclo de vida v4 (spec 114): configuração do preview; null para v1–v3 e para clips soltos.
+    this.sequenceLifecycle = null;
+    this.lastLifecycleState = null;
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -204,6 +208,8 @@ export class PreviewScene {
     this.sequenceEntries = entries;
     this.sequenceTime = 0;
     this.sequenceIndex = -1;
+    this.sequenceLifecycle = null;
+    this.lastLifecycleState = null;
     this.duration = sequenceDuration(items.map((item) => ({ id: item.id, durationSeconds: item.durationSeconds })));
     this._assetKey = key;
     this.frameContext();
@@ -215,7 +221,9 @@ export class PreviewScene {
   seekSequence(absoluteTime) {
     if (!this.sequenceMode || !this.sequenceEntries || !Number.isFinite(absoluteTime)) return 0;
     const segments = this.sequenceEntries.map(({ item }) => ({ id: item.id, durationSeconds: item.durationSeconds }));
-    const mapped = mapSequenceTime(segments, absoluteTime);
+    const mapped = this.sequenceLifecycle
+      ? this.lifecycleCursor(absoluteTime)
+      : mapSequenceTime(segments, absoluteTime);
     if (mapped.index !== this.sequenceIndex) {
       this.mixer.stopAllAction();
       if (this.animation) this.mixer.uncacheClip(this.animation);
@@ -237,6 +245,61 @@ export class PreviewScene {
     this.character.updateMatrixWorld(true);
     if (!this._captureInProgress) this.onFrame(this.sequenceTime, this.duration, mapped);
     return this.sequenceTime;
+  }
+
+  // Ciclo v4 (spec 114): fase, iteração e término derivados só do tempo e do pedido; sem efeito de jogo.
+  // config: { document, iterationLimit, stopRequestedAt, cancelledAt } (tempos em segundos da janela).
+  setSequenceLifecycle(config) {
+    if (!this.sequenceMode || !this.sequenceEntries) throw new Error("Carregue a sequência antes de definir o ciclo.");
+    if (!config) {
+      this.sequenceLifecycle = null;
+      this.lastLifecycleState = null;
+      this.duration = sequenceDuration(this.sequenceEntries.map(({ item }) => ({ id: item.id, durationSeconds: item.durationSeconds })));
+      this.seekSequence(Math.min(this.sequenceTime, this.duration));
+      return null;
+    }
+    const span = lifecycleSpan(config.document, { iterationLimit: config.iterationLimit });
+    this.sequenceLifecycle = { document: config.document, iterationLimit: config.iterationLimit, stopRequestedAt: null, cancelledAt: null };
+    this.duration = span.totalSeconds;
+    this.seekSequence(Math.min(this.sequenceTime, this.duration));
+    return span;
+  }
+
+  // Primeiro pedido de término vale; repetido é no-op. Não tem efeito depois de cancelado ou fora de until_stop.
+  requestSequenceStop() {
+    const lifecycle = this.sequenceLifecycle;
+    if (!lifecycle || lifecycle.cancelledAt !== null || lifecycle.document.repeat?.mode !== "until_stop") return false;
+    if (lifecycle.stopRequestedAt === null) lifecycle.stopRequestedAt = this.sequenceTime;
+    this.seekSequence(this.sequenceTime);
+    return true;
+  }
+
+  // Cancelamento simulado: a partir do instante, prop oculto e pose inicial da sequência (sem animação de saída).
+  simulateSequenceCancel() {
+    const lifecycle = this.sequenceLifecycle;
+    if (!lifecycle || lifecycle.cancelledAt !== null) return false;
+    lifecycle.cancelledAt = this.sequenceTime;
+    this.seekSequence(this.sequenceTime);
+    return true;
+  }
+
+  lifecycleCursor(absoluteTime) {
+    const { document, cancelledAt, stopRequestedAt, iterationLimit } = this.sequenceLifecycle;
+    const duration = this.duration;
+    const time = Math.min(Math.max(absoluteTime, 0), duration);
+    if (cancelledAt !== null && time >= cancelledAt - 1e-9) {
+      this.lastLifecycleState = { cancelled: true, phase: null, iteration: null, segmentId: null, localTime: 0, propAttached: false, finished: false };
+      return { index: 0, segmentId: null, localTime: 0, totalDuration: duration, lifecycle: this.lastLifecycleState };
+    }
+    const state = resolveLifecycle(document, time, { stopRequestedAt, iterationLimit });
+    this.lastLifecycleState = { ...state, cancelled: false };
+    let index = document.segments.findIndex((segment) => segment.id === state.segmentId);
+    let localTime = state.localTime;
+    if (index < 0) {
+      index = document.segments.length - 1;
+      localTime = document.segments[index].durationSeconds;
+    }
+    return { index, segmentId: state.segmentId, localTime, totalDuration: duration, lifecycle: this.lastLifecycleState };
   }
 
   // Prop da sequência (spec 109): o estado vem só do tempo global; não há efeitos de jogo nem histórico.
@@ -283,7 +346,9 @@ export class PreviewScene {
 
   applySequencePropState(absoluteTime) {
     const { segments, events, boneObject } = this.sequenceProp;
-    const state = propStateAt(segments, events, absoluteTime);
+    const state = this.sequenceLifecycle
+      ? { attached: Boolean(this.lastLifecycleState?.propAttached), lastEventId: null, time: absoluteTime }
+      : propStateAt(segments, events, absoluteTime);
     if (state.attached) {
       if (this.prop.parent !== boneObject) boneObject.add(this.prop);
     } else if (this.prop.parent) {

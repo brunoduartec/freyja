@@ -88,7 +88,12 @@ const preview = new PreviewScene($("viewport"), {
       $("time").max = String(duration);
       $("time").value = String(time);
       $("timeLabel").textContent = time.toFixed(3) + " s";
-      if (sequencePosition && state.actionDraft?.segments?.[sequencePosition.index]) {
+      if (sequencePosition?.lifecycle) {
+        $("sequenceCurrent").textContent = lifecycleLabel(sequencePosition.lifecycle, sequencePosition.index);
+        const lifecycle = sequencePosition.lifecycle;
+        $("propState").textContent = !preview.sequenceProp ? "Sem prop" : lifecycle.cancelled ? "Oculto" : lifecycle.propAttached ? "Anexado" : "Solto";
+        renderLifecycleControls(state.actionDraft);
+      } else if (sequencePosition && state.actionDraft?.segments?.[sequencePosition.index]) {
         const segment = state.actionDraft.segments[sequencePosition.index];
         const clip = sourceCatalog?.items.find((item) => item.id === `${segment.clip.guid}:${segment.clip.localFileId}`);
         $("sequenceCurrent").textContent = `${sequencePosition.index + 1}/${state.actionDraft.segments.length} · ${clip?.name ?? "Clip"}`;
@@ -342,6 +347,69 @@ function actionCatalogClip(segment) {
     item.id === `${segment.clip.guid}:${segment.clip.localFileId}`) ?? null;
 }
 
+// Ciclo de vida (spec 114): fases e repetição. Ação v1–v3 só vira v4 quando o autor edita fases ou repetição.
+const lifecyclePhaseLabels = { enter: "Entrada", execute: "Execução", exit: "Saída" };
+const legacySequenceSegments = 3;
+const maxSequenceSegments = 6;
+
+function wantsLifecycle(draft) {
+  return Boolean(draft) && (draft.schemaVersion === 4 || draft.lifecycleEdited === true);
+}
+
+function enableLifecycle(draft) {
+  draft.lifecycleEdited = true;
+  draft.repeat = draft.repeat ?? { mode: "once", count: null, stop: null };
+  for (const segment of draft.segments ?? []) segment.phase = segment.phase ?? "execute";
+}
+
+// Campo numérico vazio vira NaN, que a API recusa com diagnóstico (mesma convenção do prop).
+function readRepeatForm() {
+  const mode = $("repeatMode").value;
+  const numberOf = (id) => (($(id).value ?? "").trim() === "" ? NaN : Number($(id).value));
+  if (mode === "count") return { mode, count: numberOf("repeatCount"), stop: null };
+  if (mode === "until_stop") return { mode, count: null, stop: { maxWaitSeconds: numberOf("repeatMaxWait"), onDeadline: "cut_to_exit" } };
+  return { mode: "once", count: null, stop: null };
+}
+
+function lifecycleDocument(draft) {
+  return {
+    segments: draft.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute" })),
+    events: draft.events ?? [],
+    repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
+  };
+}
+
+function lifecycleWindow() {
+  const value = Math.round(Number($("previewIterations").value));
+  return Number.isFinite(value) ? Math.min(Math.max(value, 1), 10) : 3;
+}
+
+function lifecycleLabel(lifecycle, segmentIndex) {
+  if (lifecycle.cancelled) return "Cancelado · prop oculto e pose inicial";
+  const phase = lifecyclePhaseLabels[lifecycle.phase] ?? "Saída";
+  const iteration = lifecycle.phase === "execute" ? ` · iteração ${lifecycle.iteration + 1}` : "";
+  const finished = lifecycle.phase === "exit" && lifecycle.finished ? " · concluída" : "";
+  const cut = lifecycle.cutByDeadline ? " · corte pelo prazo" : "";
+  return `${phase}${iteration} · segmento ${segmentIndex + 1}${finished}${cut}`;
+}
+
+function renderLifecycleControls(draft) {
+  const repeat = draft?.repeat ?? { mode: "once", count: null, stop: null };
+  const active = Boolean(draft) && state.sequencePreviewActive && wantsLifecycle(draft);
+  const lifecycle = preview.sequenceLifecycle;
+  const writeValue = (id, value) => { if (document.activeElement !== $(id)) $(id).value = value; };
+  $("repeatMode").disabled = !draft;
+  $("repeatCount").disabled = !draft;
+  $("repeatMaxWait").disabled = !draft;
+  writeValue("repeatMode", repeat.mode);
+  writeValue("repeatCount", String(Number.isFinite(repeat.count) ? repeat.count : 3));
+  writeValue("repeatMaxWait", String(repeat.stop?.maxWaitSeconds ?? 5));
+  $("repeatCountLabel").hidden = repeat.mode !== "count";
+  $("repeatWaitLabel").hidden = repeat.mode !== "until_stop";
+  $("requestStop").disabled = !(active && repeat.mode === "until_stop" && lifecycle && lifecycle.stopRequestedAt === null && lifecycle.cancelledAt === null);
+  $("simulateCancel").disabled = !(active && lifecycle && lifecycle.cancelledAt === null);
+}
+
 function sequenceRigMatches(draft, clip) {
   return draft.catalogGenerationId === sourceCatalog?.generationId &&
     draft.rig.guid === clip.character?.guid && draft.rig.localFileId === clip.character?.localFileId &&
@@ -357,7 +425,7 @@ function renderActionComposer() {
     : state.actionProfileFilter ? allReady.filter((item) => animationMatchesProfile(item, state.actionProfileFilter)) : allReady;
   fillSelect(clipSelect, [{ id: "", name: compatible.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
     ...compatible.map((item) => ({ ...item, name: `${item.name} · ${item.durationSeconds.toFixed(3)} s` }))], "name", selectedClip);
-  $("addActionClip").disabled = !clipSelect.value || segments.length >= 3;
+  $("addActionClip").disabled = !clipSelect.value || segments.length >= maxSequenceSegments;
   $("previewSequence").disabled = !state.actionDraft || segments.length < 1;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
   if (sourceCatalog && $("actionComposerStatus").textContent === "Aguardando catálogo de animações.") {
@@ -378,6 +446,15 @@ function renderActionComposer() {
     label.append(name, detail);
     const controls = document.createElement("div");
     controls.className = "sequence-segment-controls";
+    const phase = document.createElement("select");
+    phase.setAttribute("aria-label", `Fase de ${name.textContent}`);
+    phase.append(...Object.entries(lifecyclePhaseLabels).map(([value, label]) => new Option(label, value)));
+    phase.value = segment.phase ?? "execute";
+    phase.addEventListener("change", () => {
+      enableLifecycle(state.actionDraft);
+      segment.phase = phase.value;
+      renderActionComposer();
+    });
     const up = document.createElement("button");
     up.type = "button";
     up.textContent = "Subir";
@@ -404,11 +481,12 @@ function renderActionComposer() {
       state.actionDraft.segments = removeSequenceSegment(state.actionDraft.segments, segment.id);
       renderActionComposer();
     });
-    controls.append(up, down, remove);
+    controls.append(phase, up, down, remove);
     item.append(label, controls);
     return item;
   }));
   $("sequenceDuration").textContent = segments.length ? `${sequenceDuration(segments).toFixed(3)} s` : "0.000 s";
+  renderLifecycleControls(state.actionDraft);
   if (!state.sequencePreviewActive) {
     $("sequenceCurrent").textContent = "Nenhum";
     $("propState").textContent = "Nenhum";
@@ -438,7 +516,10 @@ function normalizeActionEvents(draft) {
   const segments = draft.segments ?? [];
   if (!segments.length) return;
   const byId = new Map(segments.map((segment) => [segment.id, segment]));
-  const fallbacks = { attach: { segment: segments[0], time: 0 }, detach: { segment: segments.at(-1), time: segments.at(-1).durationSeconds } };
+  // Sem fases ou com execução, attach e detach padrão ficam na execução (mesma iteração).
+  const work = segments.filter((segment) => (segment.phase ?? "execute") === "execute");
+  const pool = work.length ? work : segments;
+  const fallbacks = { attach: { segment: pool[0], time: 0 }, detach: { segment: pool.at(-1), time: pool.at(-1).durationSeconds } };
   draft.events = ["attach", "detach"].map((type) => {
     const current = (draft.events ?? []).find((event) => event.type === type);
     if (current && byId.has(current.segmentId)) return { ...current, propInstanceId: draft.prop.id };
@@ -448,7 +529,8 @@ function normalizeActionEvents(draft) {
       propInstanceId: draft.prop.id,
       type,
       segmentId: fallback.segment.id,
-      localTimeSeconds: current ? Math.min(Math.max(current.localTimeSeconds ?? 0, 0), fallback.segment.durationSeconds) : fallback.time,
+      localTimeSeconds: current && Number.isFinite(current.localTimeSeconds)
+      ? Math.min(Math.max(current.localTimeSeconds, 0), fallback.segment.durationSeconds) : fallback.time,
     };
   });
 }
@@ -591,7 +673,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Abrir ações salvas exige a chave de autoria.", () => openActionDefinition());
       throw new Error(result.error || "Não foi possível abrir a ação.");
     }
-    if (![1, 2, 3].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
+    if (![1, 2, 3, 4].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
     state.actionEtag = response.headers.get("ETag");
@@ -612,9 +694,21 @@ async function persistActionDefinition() {
   const draft = state.actionDraft;
   if (!draft) return;
   readActionPropForm();
-  // Sem prop, a ação continua em v2 (ou v1 convertida); com prop, ou uma ação v3 já existente, grava v3.
+  if (wantsLifecycle(draft)) draft.repeat = readRepeatForm();
+  // Com fases ou repetição grava v4; sem elas, sem prop continua v2 (ou v1 convertida) e com prop, ou v3 já existente, v3.
+  const lifecycle = wantsLifecycle(draft);
   const useV3 = Boolean(draft.prop) || draft.schemaVersion === 3;
-  const document = {
+  const document = lifecycle ? {
+    schemaVersion: 4,
+    id: draft.id,
+    name: $("actionName").value.trim(),
+    catalogGenerationId: draft.catalogGenerationId,
+    rig: draft.rig,
+    segments: draft.segments.map((segment) => ({ ...segment, phase: segment.phase ?? "execute" })),
+    prop: draft.prop ?? null,
+    events: draft.prop ? draft.events : [],
+    repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
+  } : {
     schemaVersion: useV3 ? 3 : 2,
     id: draft.id,
     name: $("actionName").value.trim(),
@@ -673,6 +767,7 @@ async function previewActionSequence() {
     setActionComposerStatus("Carregando a prévia da sequência…");
     const loaded = await preview.loadSequence(items);
     if (loaded === false && !preview.sequenceMode) return;
+    preview.setSequenceLifecycle(wantsLifecycle(draft) ? { document: lifecycleDocument(draft), iterationLimit: lifecycleWindow() } : null);
     await preview.setSequenceProp(sequencePropPlan(draft));
     state.sequencePreviewActive = true;
     $("restoreActionPreview").hidden = false;
@@ -841,7 +936,7 @@ $("actionName").addEventListener("input", () => {
   renderActionComposer();
 });
 $("actionClip").addEventListener("change", () => {
-  $("addActionClip").disabled = !$("actionClip").value || (state.actionDraft?.segments.length ?? 0) >= 3;
+  $("addActionClip").disabled = !$("actionClip").value || (state.actionDraft?.segments.length ?? 0) >= maxSequenceSegments;
 });
 $("addActionClip").addEventListener("click", () => {
   const item = sourceCatalog?.items.find((candidate) => candidate.id === $("actionClip").value && candidate.type === "animation");
@@ -869,7 +964,10 @@ $("addActionClip").addEventListener("click", () => {
     return;
   }
   try {
-    state.actionDraft.segments = addSequenceSegment(state.actionDraft.segments, item);
+    if (state.actionDraft.segments.length >= legacySequenceSegments) enableLifecycle(state.actionDraft);
+    const previousPhase = state.actionDraft.segments.at(-1)?.phase;
+    state.actionDraft.segments = addSequenceSegment(state.actionDraft.segments, item, undefined, maxSequenceSegments);
+    if (wantsLifecycle(state.actionDraft)) state.actionDraft.segments.at(-1).phase = previousPhase ?? "execute";
     renderActionComposer();
     setActionComposerStatus("Segmento adicionado. A ordem da lista será a ordem de reprodução.", "success");
   } catch (error) {
@@ -881,6 +979,38 @@ $("actionIdInput").addEventListener("keydown", (event) => {
   if (event.key === "Enter") openActionDefinition();
 });
 $("saveAction").addEventListener("click", persistActionDefinition);
+$("repeatMode").addEventListener("change", () => {
+  if (!state.actionDraft) return;
+  enableLifecycle(state.actionDraft);
+  state.actionDraft.repeat = readRepeatForm();
+  renderActionComposer();
+  if (state.sequencePreviewActive) preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+});
+for (const id of ["repeatCount", "repeatMaxWait"]) {
+  $(id).addEventListener("change", () => {
+    if (!state.actionDraft) return;
+    enableLifecycle(state.actionDraft);
+    state.actionDraft.repeat = readRepeatForm();
+    renderActionComposer();
+    if (state.sequencePreviewActive) preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+  });
+}
+$("previewIterations").addEventListener("change", () => {
+  if (state.sequencePreviewActive && wantsLifecycle(state.actionDraft)) {
+    preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+  }
+  renderActionComposer();
+});
+$("requestStop").addEventListener("click", () => {
+  if (!preview.requestSequenceStop()) setActionComposerStatus("Pedido de término indisponível: a ação precisa estar em repetição até o término e não cancelada.", "warning");
+  else setActionComposerStatus(`Término pedido em ${preview.sequenceTime.toFixed(3)} s. A ação conclui a iteração, se o prazo permitir, e toca a saída.`, "success");
+  renderActionComposer();
+});
+$("simulateCancel").addEventListener("click", () => {
+  if (!preview.simulateSequenceCancel()) setActionComposerStatus("Cancelamento simulado indisponível nesta prévia.", "warning");
+  else setActionComposerStatus(`Cancelamento simulado em ${preview.sequenceTime.toFixed(3)} s: prop oculto e pose inicial.`, "success");
+  renderActionComposer();
+});
 $("previewSequence").addEventListener("click", previewActionSequence);
 $("restoreActionPreview").addEventListener("click", restoreAttachmentPreview);
 const rememberedActionId = sessionStorage.getItem(lastActionKey);

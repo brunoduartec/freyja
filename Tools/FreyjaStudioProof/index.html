@@ -136,6 +136,18 @@
             <span>Segmento atual</span><output id="sequenceCurrent" role="status">Nenhum</output>
             <span>Estado do prop</span><output id="propState" role="status">Nenhum</output>
           </div>
+          <fieldset id="actionLifecycle" class="action-lifecycle">
+            <legend>Ciclo de vida</legend>
+            <p class="hint">Cada segmento pertence a uma fase: entrada toca uma vez, execução repete conforme a repetição e saída toca ao fim. Sem fases, a ação segue como uma execução única.</p>
+            <label for="repeatMode">Repetição <select id="repeatMode" disabled><option value="once">Uma vez</option><option value="count">Contagem</option><option value="until_stop">Até o término</option></select></label>
+            <label id="repeatCountLabel" for="repeatCount" hidden>Iterações <input id="repeatCount" type="number" min="1" max="100" step="1" value="3" disabled></label>
+            <label id="repeatWaitLabel" for="repeatMaxWait" hidden>Prazo máximo do término (s) <input id="repeatMaxWait" type="number" min="0.001" max="30" step="0.1" value="5" disabled></label>
+            <label for="previewIterations">Janela do preview (iterações, 1 a 10) <input id="previewIterations" type="number" min="1" max="10" step="1" value="3"></label>
+            <div class="lifecycle-actions">
+              <button id="requestStop" type="button" disabled>Pedir término</button>
+              <button id="simulateCancel" type="button" disabled>Simular cancelamento</button>
+            </div>
+          </fieldset>
           <fieldset id="actionPropFieldset" class="action-prop">
             <legend>Prop e eventos</legend>
             <p class="hint">Uma ação aceita no máximo um prop. Attach prende o prop na âncora e detach o solta. Os tempos são locais ao segmento escolhido.</p>

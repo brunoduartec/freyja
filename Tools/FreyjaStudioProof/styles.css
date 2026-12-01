@@ -249,6 +249,22 @@ main[data-active-workspace="library"] aside { grid-column: 2; }
   gap: 0.5rem;
   margin-bottom: 0.5rem;
 }
+/* Ciclo de vida (spec 114): fases por segmento, repetição e controles de término/cancelamento. */
+.action-lifecycle {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+  padding: 0.7rem;
+  border: 1px solid #2c3d40;
+  border-radius: 5px;
+}
+.action-lifecycle > legend { font-weight: 600; padding: 0 0.3rem; }
+.action-lifecycle select:disabled,
+.action-lifecycle input:disabled,
+.action-lifecycle button:disabled { opacity: 0.55; }
+.action-lifecycle input[type="number"] { width: 100%; min-width: 0; }
+.lifecycle-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.lifecycle-actions button { min-height: 30px; }
 .action-prop select:disabled,
 .action-prop input:disabled {
   opacity: 0.55;
