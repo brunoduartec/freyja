@@ -4,6 +4,7 @@ import { previewTransformToUnity } from "./attachment-transform.js";
 import { PreviewScene } from "./preview-scene.js?v=4";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 import { animationMatchesProfile, animationsForProfile, buildPreparationRequest, folderRowState, identityKey, sourceCharacterProfiles as deriveCharacterProfiles } from "./source-library-state.js";
+import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 
 const $ = (id) => document.getElementById(id);
@@ -49,6 +50,8 @@ const state = {
   applicationSnapshot: null,
   actionDraft: null,
   actionEtag: null,
+  actionSavedSnapshot: null,
+  actionProfileFilter: null,
   sequencePreviewActive: false,
 };
 const sampleQuery = () => "?sample=" + encodeURIComponent(state.sampleId);
@@ -117,9 +120,15 @@ function setTransformMode(mode) {
 }
 
 function setTransformControlsEnabled(enabled) {
+  state.transformControlsWanted = Boolean(enabled);
   for (const button of Object.values(modeButtons)) button.disabled = !enabled;
   $("uniformScale").disabled = !enabled;
-  preview.setTransformControlsEnabled(enabled);
+  applyTransformControlsVisibility();
+}
+
+/** As alças de manipulação do prop só aparecem na área Encaixe do prop. */
+function applyTransformControlsVisibility() {
+  preview.setTransformControlsEnabled(Boolean(state.transformControlsWanted) && activeWorkspace === "attachment");
 }
 
 for (const [mode, button] of Object.entries(modeButtons)) {
@@ -209,6 +218,69 @@ let sourceCatalog = null;
 const selectedSourceIds = new Set();
 let sourcePreparationRunning = false;
 let pendingAuthoringAction = null;
+let activeWorkspace = null;
+
+function readStoredWorkspace() {
+  try { return localStorage.getItem(WORKSPACE_STORAGE_KEY); } catch { return null; }
+}
+
+function setWorkspace(next, { focusTab = false, updateHash = true } = {}) {
+  if (!isWorkspace(next)) return;
+  const previous = activeWorkspace;
+  if (previous === "action" && next !== "action" && state.sequencePreviewActive) {
+    restoreAttachmentPreview().catch(error => showError(error.message));
+  }
+  activeWorkspace = next;
+  document.querySelector("main").dataset.activeWorkspace = next;
+  for (const element of document.querySelectorAll("main [data-workspace]")) element.hidden = element.dataset.workspace !== next;
+  for (const name of WORKSPACE_ORDER) {
+    const tab = $(WORKSPACES[name].tab);
+    tab.setAttribute("aria-selected", String(name === next));
+    tab.tabIndex = name === next ? 0 : -1;
+  }
+  $("workspaceTitle").textContent = WORKSPACES[next].title;
+  document.title = `${WORKSPACES[next].label} · Freyja Studio`;
+  try { localStorage.setItem(WORKSPACE_STORAGE_KEY, next); } catch { /* preferência só desta visita */ }
+  if (updateHash && location.hash !== WORKSPACES[next].hash) history.replaceState(null, "", WORKSPACES[next].hash);
+  if (focusTab) $(WORKSPACES[next].tab).focus();
+  if (previous && previous !== next) window.dispatchEvent(new Event("resize"));
+  applyTransformControlsVisibility();
+  updateWorkspaceChrome();
+}
+
+function updateWorkspaceChrome() {
+  const attachmentDirty = Boolean(state.authoring?.isDirty || state.sourceNew);
+  const actionDirty = isActionDirty(state.actionDraft, state.actionSavedSnapshot);
+  $("tabAttachment").querySelector(".unsaved-dot").hidden = !attachmentDirty;
+  $("tabAction").querySelector(".unsaved-dot").hidden = !actionDirty;
+  $("attachmentEmpty").hidden = Boolean(state.manifest);
+  $("actionEmpty").hidden = (sourceCatalog?.items ?? []).some(item => item.type === "animation" && item.status === "ready");
+}
+
+{
+  const hashWorkspace = workspaceFromHash(location.hash);
+  const storedWorkspace = readStoredWorkspace();
+  if (hashWorkspace || isWorkspace(storedWorkspace)) setWorkspace(resolveWorkspace({ hash: location.hash, stored: storedWorkspace }));
+  else for (const element of document.querySelectorAll("main [data-workspace]")) element.hidden = true;
+  const tablist = document.querySelector(".workspace-tabs");
+  tablist.addEventListener("click", event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) setWorkspace(tab.dataset.workspace);
+  });
+  tablist.addEventListener("keydown", event => {
+    const next = nextWorkspaceForKey(activeWorkspace, event.key);
+    if (!next) return;
+    event.preventDefault();
+    setWorkspace(next, { focusTab: true });
+  });
+  for (const button of document.querySelectorAll("[data-go-workspace]")) {
+    button.addEventListener("click", () => setWorkspace(button.dataset.goWorkspace));
+  }
+  window.addEventListener("hashchange", () => {
+    const next = workspaceFromHash(location.hash);
+    if (next && next !== activeWorkspace) setWorkspace(next, { updateHash: false });
+  });
+}
 
 let folderSelection = null;
 const sourceFolderRows = {
@@ -280,12 +352,17 @@ function renderActionComposer() {
   const clipSelect = $("actionClip");
   const selectedClip = clipSelect.value;
   const allReady = (sourceCatalog?.items ?? []).filter((item) => item.type === "animation" && item.status === "ready");
-  const compatible = state.actionDraft ? allReady.filter((item) => sequenceRigMatches(state.actionDraft, item)) : allReady;
+  const compatible = state.actionDraft ? allReady.filter((item) => sequenceRigMatches(state.actionDraft, item))
+    : state.actionProfileFilter ? allReady.filter((item) => animationMatchesProfile(item, state.actionProfileFilter)) : allReady;
   fillSelect(clipSelect, [{ id: "", name: compatible.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
     ...compatible.map((item) => ({ ...item, name: `${item.name} · ${item.durationSeconds.toFixed(3)} s` }))], "name", selectedClip);
   $("addActionClip").disabled = !clipSelect.value || segments.length >= 3;
   $("previewSequence").disabled = !state.actionDraft || segments.length < 1;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
+  if (sourceCatalog && $("actionComposerStatus").textContent === "Aguardando catálogo de animações.") {
+    setActionComposerStatus(compatible.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
+  }
+  updateWorkspaceChrome();
   const list = $("sequenceSegments");
   list.replaceChildren(...segments.map((segment, index) => {
     const item = document.createElement("li");
@@ -350,6 +427,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
     state.actionEtag = response.headers.get("ETag");
+    state.actionSavedSnapshot = canonicalAction(draft);
     $("actionName").value = draft.name;
     $("actionIdInput").value = draft.id;
     sessionStorage.setItem(lastActionKey, draft.id);
@@ -396,6 +474,7 @@ async function persistActionDefinition() {
     }
     state.actionDraft = result;
     state.actionEtag = response.headers.get("ETag");
+    state.actionSavedSnapshot = canonicalAction(result);
     $("actionIdInput").value = result.id;
     sessionStorage.setItem(lastActionKey, result.id);
     renderActionComposer();
@@ -479,6 +558,7 @@ function renderSourceCatalog() {
       : "Escolha um modelo para filtrar as animações compatíveis.";
 
   const { compatible: readyAnimations, otherModel } = animationsForProfile(items, currentProfile);
+  $("composeWithProfile").disabled = !currentProfile || readyAnimations.length === 0;
   const readyProps = broadPropsFolder ? [] : items.filter(item => item.type === "prop" && item.status === "ready");
   fillSelect($("sourceClip"), [{ id: "", name: readyAnimations.length ? "Escolha uma animação" : "Nenhuma animação pronta para este modelo" },
     ...readyAnimations.map(item => ({ ...item, name: `${item.name} · ${item.path}` }))], "name", $("sourceClip").value);
@@ -579,6 +659,7 @@ async function refreshSourceCatalog() {
   } catch (error) {
     $("sourceStatus").textContent = error.message;
   }
+  if (!activeWorkspace) setWorkspace(resolveWorkspace({ hasReadyResources: hasReadyResources(sourceCatalog?.items ?? []) }));
 }
 
 $("actionName").addEventListener("input", () => {
@@ -605,6 +686,7 @@ $("addActionClip").addEventListener("click", () => {
       segments: [],
     };
     state.actionEtag = null;
+    state.actionSavedSnapshot = null;
     $("actionName").value = state.actionDraft.name;
     $("actionIdInput").value = state.actionDraft.id;
   }
@@ -843,9 +925,19 @@ $("useSourcePair").addEventListener("click", async () => {
     await loadScene();
     refreshDraft();
     $("saveStatus").textContent = "Novo encaixe para " + state.sampleId + " · salve para criar no projeto.";
-    $("sourcePanel").open = false;
+    setWorkspace("attachment");
     showError(null);
   } catch (error) { showError(error.message); }
+});
+$("composeWithProfile").addEventListener("click", () => {
+  const profile = selectedSourceProfile();
+  if (!profile) return;
+  state.actionProfileFilter = profile;
+  setWorkspace("action");
+  renderActionComposer();
+  setActionComposerStatus(state.actionDraft
+    ? "A ação aberta mantém o rig dela; crie uma nova ação para usar os clips de " + profile.name + "."
+    : `Mostrando os clips prontos para ${profile.name}. Adicione-os à sequência.`, state.actionDraft ? "warning" : "success");
 });
 $("refreshSources").addEventListener("click", refreshSourceCatalog);
 $("chooseModelFolder").addEventListener("click", () => requestSourceFolder("models"));
@@ -1236,6 +1328,7 @@ function updateSaveAvailability() {
   $("save").disabled = !state.manifest || !state.authoring || !state.connected || state.invalidInput ||
     state.documentStale || Boolean(state.pendingExternal);
   updateCaptureAvailability();
+  updateWorkspaceChrome();
 }
 
 function setConnection(connected, message = null) {

@@ -79,6 +79,18 @@ Em execução com STUDIO_WORKSPACE, o serviço usa a raiz isolada data/documents
 
 No visualizador, os botões **Mover**, **Girar** e **Tamanho** alternam o TransformControls em espaço local. Eles ficam na barra acima da prévia, fora do painel de configuração que rola. A barra continua acessível em janela estreita. Arrastar sincroniza os campos numéricos e mantém o TRS Unity por meio da conversão de base usada pelo GLB. Durante o arraste, a animação pausa e os controles de órbita e scrub ficam suspensos; ao soltar, o estado anterior é restaurado. Escala permanece positiva e a opção de manter proporções fica na mesma barra.
 
+### Áreas do Studio
+
+O Studio tem três abas abaixo do cabeçalho:
+
+- **Biblioteca:** pastas, arquivos encontrados e preparação no Unity. Também traz os atalhos **Encaixar prop nesta combinação** e **Compor ação com este modelo**.
+- **Encaixe do prop:** barra Mover/Girar/Tamanho/Pivot, escolha do encaixe e da amostra, ajuste do objeto, salvar/aplicar e captura. As alças de manipulação aparecem só aqui.
+- **Ação:** sequência de clips, pré-visualização e salvar ação.
+
+A prévia 3D e a linha do tempo são compartilhadas entre as abas. A aba ativa fica no endereço (`#biblioteca`, `#encaixe`, `#acao`) e é lembrada ao recarregar. Um ponto amarelo na aba indica alteração não salva; trocar de aba não descarta rascunhos. Sair da Ação durante a pré-visualização de uma sequência devolve a prévia ao encaixe.
+
+Para verificar as abas no navegador, com o Studio rodando, execute `node ui-workspaces.check.mjs http://127.0.0.1:18009/ [pastaDeCapturas]` nesta pasta. O script usa `STUDIO_CHROME_PATH` ou o Chrome do sistema.
+
 ### Pastas de origem, saídas preparadas e pivot
 
 As pastas de arte do projeto separam personagens em Freyja/Assets/_Project/Art/Characters/, animações próprias em Art/Animations/, props seguráveis em Art/Props/Gameplay/ e templates de ambiente em Art/Environment/Templates/{Walls,Floors,Ceilings}/. O grupo antigo de moradores e o prefab-fonte de Ivo foram movidos com seus .meta; as referências serializadas continuam usando os mesmos GUIDs. Pastas de fornecedor permanecem fora da taxonomia do projeto.
