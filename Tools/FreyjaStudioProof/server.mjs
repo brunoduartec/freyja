@@ -698,9 +698,68 @@ function actionRevision(document) {
   const { revision, ...content } = document;
   return createHash("sha256").update(canonical(content)).digest("hex");
 }
+// Schema v3 (spec 109): prop opcional e eventos attach/detach ancorados a segmentos.
+const actionEventTypes = ["attach", "detach"];
+const propAnchorSemanticIds = ["RightHand", "LeftHand"];
+function validateVector(value, length, field, positive = false) {
+  if (!Array.isArray(value) || value.length !== length || value.some(component => !Number.isFinite(component)))
+    throw actionError(422, field, "Vetor inválido: são esperados números finitos.");
+  if (positive && value.some(component => component <= 0)) throw actionError(422, field, "A escala deve ser positiva.");
+}
+function validatePropShape(document) {
+  const { prop, events } = document;
+  if (prop === null) {
+    if (!Array.isArray(events) || events.length) throw actionError(422, "events", "Eventos exigem um prop.");
+    return;
+  }
+  exactFields(prop, ["id", "asset", "anchor", "fit"], [], "prop");
+  if (!actionUuid.test(prop.id ?? "")) throw actionError(422, "prop.id", "ID de prop inválido.");
+  identity(prop.asset, "prop.asset");
+  exactFields(prop.anchor, ["semanticId", "nodePath"], [], "prop.anchor");
+  if (!propAnchorSemanticIds.includes(prop.anchor.semanticId) || typeof prop.anchor.nodePath !== "string" || !prop.anchor.nodePath.trim())
+    throw actionError(422, "prop.anchor", "A âncora deve ser RightHand ou LeftHand e incluir o caminho do osso.");
+  exactFields(prop.fit, ["localPosition", "localRotation", "localScale", "localPivot"], [], "prop.fit");
+  validateVector(prop.fit.localPosition, 3, "prop.fit.localPosition");
+  validateVector(prop.fit.localRotation, 4, "prop.fit.localRotation");
+  validateVector(prop.fit.localScale, 3, "prop.fit.localScale", true);
+  validateVector(prop.fit.localPivot, 3, "prop.fit.localPivot");
+  if (Math.hypot(...prop.fit.localRotation) < 1e-8) throw actionError(422, "prop.fit.localRotation", "Quaternion nulo.");
+}
+function validateEventsShape(document, segmentTimes) {
+  const { prop, events } = document;
+  if (!Array.isArray(events)) throw actionError(422, "events", "Lista de eventos obrigatória.");
+  if (events.length !== 2) throw actionError(422, "events", "Com prop, a ação exige exatamente um attach e um detach.");
+  const ids = new Set(), types = new Set(), globals = new Map();
+  events.forEach((event, index) => {
+    const field = `events[${index}]`;
+    exactFields(event, ["id", "propInstanceId", "type", "segmentId", "localTimeSeconds"], [], field);
+    if (!actionUuid.test(event.id ?? "") || ids.has(event.id)) throw actionError(422, `${field}.id`, "ID de evento inválido ou repetido.");
+    ids.add(event.id);
+    if (event.propInstanceId !== prop.id) throw actionError(422, `${field}.propInstanceId`, "Evento referencia outra instância de prop.");
+    if (!actionEventTypes.includes(event.type)) throw actionError(422, `${field}.type`, "Tipo de evento não suportado.");
+    if (types.has(event.type)) throw actionError(422, `${field}.type`, "Cada tipo de evento aparece uma vez nesta versão.");
+    types.add(event.type);
+    const segment = segmentTimes.get(event.segmentId);
+    if (!segment) throw actionError(422, `${field}.segmentId`, "O segmento do evento não existe na sequência.");
+    if (!Number.isFinite(event.localTimeSeconds) || event.localTimeSeconds < 0 || event.localTimeSeconds > segment.duration)
+      throw actionError(422, `${field}.localTimeSeconds`, "Tempo local fora da duração do segmento.");
+    globals.set(event.type, segment.start + event.localTimeSeconds);
+  });
+  if (!types.has("attach") || !types.has("detach")) throw actionError(422, "events", "A ação exige um attach e um detach.");
+  const attach = globals.get("attach"), detach = globals.get("detach");
+  if (Math.abs(attach - detach) < 1e-9) throw actionError(422, "events", "Attach e detach não podem ocupar o mesmo tempo global.");
+  if (attach > detach) throw actionError(422, "events", "O attach deve preceder o detach na sequência.");
+}
+function normalizeActionProp(document) {
+  if (document.schemaVersion !== 3 || !document.prop) return;
+  const rotation = document.prop.fit.localRotation;
+  const length = Math.hypot(...rotation);
+  document.prop.fit.localRotation = rotation.map(value => value / length);
+}
 function validateActionShape(document, requireRevision = false) {
-  exactFields(document, ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"], ["revision"]);
-  if (![1, 2].includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
+  const baseFields = ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"];
+  exactFields(document, document.schemaVersion === 3 ? [...baseFields, "prop", "events"] : baseFields, ["revision"]);
+  if (![1, 2, 3].includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
   if (!actionUuid.test(document.id ?? "")) throw actionError(422, "id", "ID inválido.");
   if (typeof document.name !== "string" || !document.name.trim()) throw actionError(422, "name", "Nome obrigatório.");
   if (!/^[a-f0-9]{32}$/.test(document.catalogGenerationId ?? "")) throw actionError(422, "catalogGenerationId", "Geração inválida.");
@@ -721,6 +780,18 @@ function validateActionShape(document, requireRevision = false) {
     if (!Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) throw actionError(422, `${field}.durationSeconds`, "Duração inválida.");
     if (segment.playback !== "once" || segment.speed !== 1) throw actionError(422, `${field}.playback`, "Playback não suportado.");
   });
+  if (document.schemaVersion === 3) {
+    const segmentTimes = new Map();
+    let cursor = 0;
+    for (const segment of document.segments) {
+      segmentTimes.set(segment.id, { start: cursor, duration: segment.durationSeconds });
+      cursor += segment.durationSeconds;
+    }
+    validatePropShape(document);
+    if (document.prop === null) {
+      if (!Array.isArray(document.events) || document.events.length) throw actionError(422, "events", "Eventos exigem um prop.");
+    } else validateEventsShape(document, segmentTimes);
+  }
   if ((requireRevision || Object.hasOwn(document, "revision")) && !/^[a-f0-9]{64}$/.test(document.revision ?? "")) throw actionError(422, "revision", "Revisão inválida.");
 }
 async function validateActionCatalog(document, status = 422) {
@@ -737,6 +808,14 @@ async function validateActionCatalog(document, status = 422) {
     if (item.character?.guid !== document.rig.guid || item.character?.localFileId !== document.rig.localFileId || item.rigSignature !== document.rig.signature)
       throw actionError(status, "rig", "Rig incompatível com a animação.");
     if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
+    if (document.prop && !item.bones?.some(bone => bone.semanticId === document.prop.anchor.semanticId && bone.nodePath === document.prop.anchor.nodePath))
+      throw actionError(status, "prop.anchor", "A âncora do prop não existe no rig da ação.");
+  }
+  if (document.prop) {
+    const { asset } = document.prop;
+    const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === asset.guid + ":" + asset.localFileId);
+    if (!propItem || propItem.status !== "ready" || propItem.sourceAsset?.guid !== asset.guid || propItem.sourceAsset?.localFileId !== asset.localFileId)
+      throw actionError(status, "prop.asset", "Prop ausente ou indisponível no catálogo.");
   }
 }
 async function ensureActionsRoot() {
@@ -781,6 +860,7 @@ async function handleActions(req, res, url) {
       catch (error) { if (error.status !== 404) throw error; }
       await validateActionCatalog(document);
       delete document.revision;
+      normalizeActionProp(document);
       document.revision = actionRevision(document);
       await saveAction(document);
       return send(201, document);
@@ -808,6 +888,9 @@ async function handleActions(req, res, url) {
         response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
         return;
       }
+      if (document.schemaVersion !== current.schemaVersion) throw actionError(422, "schemaVersion", "A versão do documento não muda por atualização.");
+      if (current.prop && document.prop && document.prop.id !== current.prop.id)
+        throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");
       if (document.schemaVersion === 1 && document.segments[0].id !== current.segments[0].id)
         throw actionError(422, "segments[0].id", "ID do segmento deve permanecer estável.");
       const currentSegments = new Map(current.segments.map(segment => [segment.id, segment]));
@@ -821,6 +904,7 @@ async function handleActions(req, res, url) {
       const checked = await readAction(id);
       if (checked.revision !== current.revision) throw actionError(412, "revision", "Ação mudou durante a gravação.");
       delete document.revision;
+      normalizeActionProp(document);
       document.revision = actionRevision(document);
       await saveAction(document);
       return send(200, document);

@@ -1175,3 +1175,140 @@ test("salvar e aplicar usa a revisão persistida, autentica o pedido e revalida 
   assert.equal(replaceRequest.documentId, saved.id);
   assert.equal(replaceRequest.revision, saved.revision);
 });
+
+// Schema v3 (spec 109): sequência v2 com prop opcional e eventos attach/detach.
+const v3 = {
+  rig: asset("1c7454b1464f64940a8585f7c956067e", "2265145618601765656"),
+  signature: "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+  generationId: "89b4e81a9cf74efca72652905ff2dbc0",
+  propAsset: asset("a9f6c24c6df9c4116935f548b73be357", "2304344848807131956"),
+  anchor: { semanticId: "RightHand", nodePath: "IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand" },
+  fit: {
+    localPosition: [-0.008573725644355039, 0.0032758753144814176, 0.005139662147735586],
+    localRotation: [-0.6528224140890101, 0.49950522826170035, -0.5657408705574186, 0.06522798466270506],
+    localScale: [0.015, 0.015, 0.015],
+    localPivot: [0, 0, 0],
+  },
+  clips: [asset("5e220a3c389264677988ae10c5482184", "2857599376137209812"), asset("6e220a3c389264677988ae10c5482184", "2857599376137209813")],
+  durations: [0.8, 1.1],
+  segmentIds: ["b1111111-1111-4111-8111-111111111111", "b2222222-2222-4222-8222-222222222222"],
+  propId: "c1111111-1111-4111-8111-111111111111",
+  attachId: "d1111111-1111-4111-8111-111111111111",
+  detachId: "d2222222-2222-4222-8222-222222222222",
+  actionId: "a1111111-1111-4111-8111-111111111111",
+};
+
+function writeV3Catalog(overrides = {}) {
+  const bones = [{ id: "right-hand", name: "Mão direita", semanticId: "RightHand", nodePath: v3.anchor.nodePath }];
+  const items = [
+    ...v3.clips.map((clip, index) => ({ id: clip.guid + ":" + clip.localFileId, type: "animation", status: "ready",
+      sourceAsset: clip, character: v3.rig, rigSignature: v3.signature, durationSeconds: v3.durations[index], bones })),
+    { id: v3.propAsset.guid + ":" + v3.propAsset.localFileId, type: "prop", status: "ready", sourceAsset: v3.propAsset },
+  ];
+  const catalog = { schemaVersion: 1, generationId: v3.generationId, items, ...overrides };
+  return writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify(catalog));
+}
+
+function v3Draft(overrides = {}) {
+  const segments = v3.clips.map((clip, index) => ({ id: v3.segmentIds[index], clip, durationSeconds: v3.durations[index], playback: "once", speed: 1 }));
+  return {
+    schemaVersion: 3, id: v3.actionId, name: "Usar ferramenta", catalogGenerationId: v3.generationId,
+    rig: { ...v3.rig, signature: v3.signature }, segments,
+    prop: { id: v3.propId, asset: v3.propAsset, anchor: v3.anchor, fit: v3.fit },
+    events: [
+      { id: v3.attachId, propInstanceId: v3.propId, type: "attach", segmentId: v3.segmentIds[0], localTimeSeconds: 0.4 },
+      { id: v3.detachId, propInstanceId: v3.propId, type: "detach", segmentId: v3.segmentIds[1], localTimeSeconds: 0.5 },
+    ],
+    ...overrides,
+  };
+}
+
+test("ações v3 sem prop e com prop validam eventos, preservam identidade e reabrem após reinício", async () => {
+  await writeV3Catalog();
+  const withoutProp = { ...v3Draft({ prop: null, events: [], id: "a2222222-2222-4222-8222-222222222222" }) };
+  const noPropResponse = await actionRequest("", "POST", withoutProp);
+  assert.equal(noPropResponse.status, 201, await noPropResponse.clone().text());
+  assert.equal((await noPropResponse.json()).prop, null);
+
+  const draft = v3Draft();
+  assert.equal((await actionRequest("/validate", "POST", draft)).status, 200);
+  const createdResponse = await actionRequest("", "POST", draft);
+  assert.equal(createdResponse.status, 201, await createdResponse.clone().text());
+  const created = await createdResponse.json();
+  assert.deepEqual(created.events.map(event => event.id), [v3.attachId, v3.detachId]);
+  assert.equal(created.prop.id, v3.propId);
+  assert.deepEqual(created.prop.asset, v3.propAsset);
+
+  await stopService();
+  await startService();
+  const reopened = await actionRequest("/" + v3.actionId);
+  assert.equal(reopened.headers.get("etag"), `"${created.revision}"`);
+  assert.deepEqual(await reopened.json(), created);
+  assert.deepEqual(await (await actionRequest("/" + v3.actionId + "/export?revision=" + created.revision)).json(), created);
+});
+
+test("ações v3 recusam prop e eventos inválidos sem substituir a última revisão válida", async () => {
+  await writeV3Catalog();
+  const base = v3Draft({ id: "a5555555-5555-4555-8555-555555555555" });
+  const saved = await (await actionRequest("", "POST", base)).json();
+  const attach = base.events[0], detach = base.events[1];
+  const withEvents = (events) => ({ ...base, events });
+  const invalidDocuments = {
+    "dois props": { ...base, props: [base.prop, { ...base.prop, id: "c2222222-2222-4222-8222-222222222222" }] },
+    "terceiro evento": withEvents([attach, detach, { ...attach, id: "d3333333-3333-4333-8333-333333333333", localTimeSeconds: 0.1 }]),
+    "ID de evento repetido": withEvents([attach, { ...detach, id: attach.id }]),
+    "detach antes de attach": withEvents([{ ...attach, segmentId: v3.segmentIds[1], localTimeSeconds: 0.5 }, { ...detach, segmentId: v3.segmentIds[0], localTimeSeconds: 0.2 }]),
+    "tempo acima da duração": withEvents([{ ...attach, localTimeSeconds: 0.9 }, detach]),
+    "tempo negativo": withEvents([{ ...attach, localTimeSeconds: -0.1 }, detach]),
+    "segmento inexistente": withEvents([{ ...attach, segmentId: "e1111111-1111-4111-8111-111111111111" }, detach]),
+    "colisão global na fronteira": withEvents([{ ...attach, localTimeSeconds: 0.8 }, { ...detach, localTimeSeconds: 0 }]),
+    "instância divergente": withEvents([{ ...attach, propInstanceId: "c3333333-3333-4333-8333-333333333333" }, detach]),
+    "sem detach": withEvents([attach]),
+    "evento sem prop": { ...base, prop: null },
+    "tipo desconhecido": withEvents([{ ...attach, type: "drop" }, detach]),
+    "asset fora do catálogo": { ...base, prop: { ...base.prop, asset: asset("f".repeat(32), "1") } },
+    "anchor fora do rig": { ...base, prop: { ...base.prop, anchor: { semanticId: "RightHand", nodePath: "Outro/Osso" } } },
+    "anchor não humano de mão": { ...base, prop: { ...base.prop, anchor: { semanticId: "Head", nodePath: v3.anchor.nodePath } } },
+    "escala não positiva": { ...base, prop: { ...base.prop, fit: { ...v3.fit, localScale: [0, 1, 1] } } },
+    "quaternion nulo": { ...base, prop: { ...base.prop, fit: { ...v3.fit, localRotation: [0, 0, 0, 0] } } },
+    "troca de identidade do prop": { ...base, prop: { ...base.prop, id: "c2222222-2222-4222-8222-222222222222" } },
+  };
+  for (const [label, invalid] of Object.entries(invalidDocuments)) {
+    const response = await actionRequest("/validate", "POST", invalid);
+    assert.equal(response.status, 422, `validação deve recusar: ${label}`);
+    const update = await actionRequest("/" + base.id, "PUT", invalid, { "if-match": `"${saved.revision}"` });
+    assert.equal(update.status, 422, `gravação deve recusar: ${label}`);
+  }
+  assert.deepEqual(await (await actionRequest("/" + base.id)).json(), saved);
+});
+
+test("ações v3 recalculam ordem global ao reordenar, rejeitam ETag obsoleto e aceitam ajuste válido", async () => {
+  await writeV3Catalog();
+  const base = v3Draft({ id: "a3333333-3333-4333-8333-333333333333" });
+  const saved = await (await actionRequest("", "POST", base)).json();
+  const reversed = { ...saved, segments: [saved.segments[1], saved.segments[0]] };
+  const reorderRejected = await actionRequest("/" + base.id, "PUT", reversed, { "if-match": `"${saved.revision}"` });
+  assert.equal(reorderRejected.status, 422, "reordenar não pode inverter attach e detach no tempo global");
+
+  const stale = await actionRequest("/" + base.id, "PUT", { ...saved, name: "Antigo" }, { "if-match": `"${"0".repeat(64)}"` });
+  assert.equal(stale.status, 412);
+  assert.deepEqual((await stale.json()).document, saved);
+
+  const adjusted = { ...saved, events: saved.events.map(event => event.type === "detach" ? { ...event, localTimeSeconds: 0.6 } : event) };
+  const update = await actionRequest("/" + base.id, "PUT", adjusted, { "if-match": `"${saved.revision}"` });
+  assert.equal(update.status, 200, await update.clone().text());
+  const updated = await update.json();
+  assert.notEqual(updated.revision, saved.revision);
+  assert.deepEqual(updated.events.map(event => event.id), [v3.attachId, v3.detachId]);
+  assert.equal(updated.prop.id, v3.propId);
+});
+
+test("ações v1 e v2 continuam sem campos de prop e não aceitam os campos v3", async () => {
+  await writeV3Catalog();
+  const v2 = { ...v3Draft({ id: "a4444444-4444-4444-8444-444444444444", schemaVersion: 2 }) };
+  delete v2.prop;
+  delete v2.events;
+  assert.equal((await actionRequest("", "POST", v2)).status, 201);
+  assert.equal((await actionRequest("/validate", "POST", { ...v2, prop: null })).status, 422, "v2 não aceita campo prop");
+  assert.equal((await actionRequest("/validate", "POST", { ...v2, events: [] })).status, 422, "v2 não aceita campo events");
+});

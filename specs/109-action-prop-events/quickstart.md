@@ -33,3 +33,8 @@ Esperado: somente a execução dona altera seu prop; nenhum prop, claim, grafo o
 Construir Player com a fixture que referencia os assets originais e confirmar resolução sem `AssetDatabase` em runtime. Registrar revisão, IDs, geração, resultados da API/preview, Console, Edit Mode/Play Mode, build, cena de teste e limitações em `report.md`.
 
 Não executar este roteiro até aprovação da implementação e liberação dos gates anteriores.
+
+## Evidência de contrato v3 — T006
+
+- `cd Tools/FreyjaStudioProof && npm test`: **52/52** (linha de base antes da 109: 48/48). Os 4 casos novos cobrem: v3 sem prop (`prop: null`, `events: []`) e com prop validado, salvo, reiniciado e reaberto com a mesma identidade; 22 documentos inválidos recusados na validação e na gravação sem alterar a última revisão (dois props, evento repetido, detach antes de attach, tempo fora da duração, colisão na fronteira, segmento/instância inexistentes, asset fora do catálogo, anchor fora do rig, escala/quaternion inválidos, troca de identidade); reordenação que inverte attach/detach rejeitada; ETag obsoleto retorna 412 com o documento atual; ajuste válido gera nova revisão; v1 e v2 continuam estritas e recusam os campos `prop`/`events`.
+- Limitação: a validação de API cobre o contrato; UI, preview, Unity e navegador ainda não foram verificados nesta etapa.

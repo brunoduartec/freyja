@@ -23,10 +23,10 @@
 
 **Purpose**: Definir compatibilidade v1/v2/v3, persistência, revisão e validação de eventos. Bloqueia todas as histórias.
 
-- [ ] T003 Adicionar primeiro casos de contrato v3 para sem/com prop, eventos válidos/inválidos, colisão global, identidade estável e revisão/ETag em `Tools/FreyjaStudioProof/server.test.mjs`, preservando os casos v1 existentes.
-- [ ] T004 Implementar validação schema v3 de prop, anchor, fit e eventos em `Tools/FreyjaStudioProof/server.mjs`, validando referências do catálogo e segmentos v2 sem relaxar regras de v1/v2.
-- [ ] T005 Estender canonicalização, criação, leitura, atualização `If-Match`, validação e exportação para incluir prop e eventos v3 em `Tools/FreyjaStudioProof/server.mjs`; erros não podem substituir a última revisão válida.
-- [ ] T006 Executar `npm test` em `Tools/FreyjaStudioProof/` e registrar comando/resultado, incluindo regressão v1/v2 e validação v3, em `specs/109-action-prop-events/quickstart.md`.
+- [X] T003 Adicionar primeiro casos de contrato v3 para sem/com prop, eventos válidos/inválidos, colisão global, identidade estável e revisão/ETag em `Tools/FreyjaStudioProof/server.test.mjs`, preservando os casos v1 existentes.
+- [X] T004 Implementar validação schema v3 de prop, anchor, fit e eventos em `Tools/FreyjaStudioProof/server.mjs`, validando referências do catálogo e segmentos v2 sem relaxar regras de v1/v2.
+- [X] T005 Estender canonicalização, criação, leitura, atualização `If-Match`, validação e exportação para incluir prop e eventos v3 em `Tools/FreyjaStudioProof/server.mjs`; erros não podem substituir a última revisão válida.
+- [X] T006 Executar `npm test` em `Tools/FreyjaStudioProof/` e registrar comando/resultado, incluindo regressão v1/v2 e validação v3, em `specs/109-action-prop-events/quickstart.md`.
 
 **Checkpoint**: API mantém v1/v2 e aceita v3 somente quando identidade, geração, rig, segmentos, encaixe e transições são válidos.
 
@@ -144,3 +144,6 @@
 
 - T001 [X]: 107 integrada à `main` (merge `07f2966`) e validada em 01/12/2026. 108: T019 parcial, T020 pendente e não bloqueante por decisão do responsável; ver `research.md`.
 - T002 [X]: FishingRod (`a9f6c24c6df9c4116935f548b73be357:2304344848807131956`), anchor RightHand do rig Ivo validado no encaixe 098/101; ver `research.md`.
+- T003 [X]: testes v3 em `Tools/FreyjaStudioProof/server.test.mjs` (4 casos novos: sem/com prop, 22 recusas, reordenação/ETag, regressão v1/v2), escritos antes da implementação e vermelhos inicialmente.
+- T004/T005 [X]: `server.mjs` aceita `schemaVersion: 3` com `prop` e `events` estritos; valida catálogo (prop `ready`, anchor em `bones` do clip), identidade estável, tempos globais, colisão e ordem; normaliza quaternion antes da revisão; v1/v2 permanecem estritas.
+- T006 [X]: `npm test` 52/52 (linha de base 48/48); ver `quickstart.md`.
