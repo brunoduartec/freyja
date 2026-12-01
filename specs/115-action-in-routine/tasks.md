@@ -4,9 +4,9 @@
 
 ## Phase 1: Setup e gates
 
-- [ ] T001 Confirmar 114 implementada, aceita e integrada; senão interromper.
-- [ ] T002 Inventariar assets para os casos reais (clip/prop de loop — vassoura ou substituto —, balde, NPCs humanoides com ports) e registrar em `specs/115-action-in-routine/quickstart.md`.
-- [ ] T003 Criar/registrar a cena de teste com dois NPCs humanoides — de preferência de rigs diferentes, como Ivo e Teresa/Bento (fora da `Ilha_Principal`) — e as tolerâncias de equivalência antes de medir.
+- [X] T001 Confirmar 114 implementada, aceita e integrada; senão interromper. Evidência: commit baf5d2e (merge da main na 114) é ancestral de HEAD; aceite registrado pelo usuário para seguir; validações manuais da 114 ficam para depois.
+- [X] T002 Inventariar assets para os casos reais (clip/prop de loop — vassoura ou substituto —, balde, NPCs humanoides com ports) e registrar em `specs/115-action-in-routine/quickstart.md`. Evidência: `quickstart.md` seção de inventário; vassoura e clip de varrer ausentes, substituto `Fishing01_Loop` + `FishingRod`.
+- [ ] T003 Criar/registrar a cena de teste com dois NPCs humanoides — de preferência de rigs diferentes, como Ivo e Teresa/Bento (fora da `Ilha_Principal`) — e as tolerâncias de equivalência antes de medir. Parcial: cena de arquivo não criada; NPCs de teste serão montados em código (ver `quickstart.md`). Tolerâncias de equivalência ainda não registradas (pendente).
 
 ## Phase 2: Foundational — biblioteca e checagem de rig
 
