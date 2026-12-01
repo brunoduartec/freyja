@@ -99,10 +99,11 @@ namespace Freyja.StudioProof.Tests
                 var folders = catalog.GetMethod("LoadFolders", Flags).Invoke(null, new object[] { path });
                 var models = folders.GetType().GetField("models", Flags).GetValue(folders);
                 Assert.That(models, Is.Not.Null);
-                Assert.That(Field<string>(models, "path"), Is.EqualTo("Assets/_Project/Art/Characters/Residents"), "origem nunca escolhida recebe o padrão do projeto");
-                Assert.That(Field<string>(models, "guid"), Is.EqualTo(AssetDatabase.AssetPathToGUID("Assets/_Project/Art/Characters/Residents")));
+                var defaultModels = (string)catalog.GetField("DefaultModelsFolder", Flags).GetValue(null);
+                Assert.That(Field<string>(models, "path"), Is.EqualTo(defaultModels), "origem nunca escolhida recebe o padrão do projeto");
+                Assert.That(Field<string>(models, "guid"), Is.EqualTo(AssetDatabase.AssetPathToGUID(defaultModels)));
                 var props = folders.GetType().GetField("props", Flags).GetValue(folders);
-                Assert.That(Field<string>(props, "path"), Is.EqualTo("Assets/_Project/Art/Props/Gameplay"));
+                Assert.That(Field<string>(props, "path"), Is.EqualTo((string)catalog.GetField("DefaultPropsFolder", Flags).GetValue(null)));
             }
             finally { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
         }

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6047434136404541890}
   m_Layer: 0
-  m_Name: StudioFishingRod
+  m_Name: FishingRod
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

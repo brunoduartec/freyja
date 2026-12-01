@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Templates de ferramenta · Freyja Studio</title>
+    <link rel="stylesheet" href="./templates.css">
+    <link rel="stylesheet" href="./studio-shell.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">FREYJA STUDIO</p>
+        <h1>Templates de ferramenta</h1>
+      </div>
+    </header>
+    <main>
+      <section class="stage" aria-label="Prévia">
+        <div class="toolbar" role="toolbar" aria-label="Ajustar o prop">
+          <button type="button" data-mode="translate" aria-pressed="true">Mover</button>
+          <button type="button" data-mode="rotate" aria-pressed="false">Girar</button>
+          <button type="button" data-mode="scale" aria-pressed="false">Tamanho</button>
+          <button type="button" data-mode="pivot" aria-pressed="false">Ajustar pivot</button>
+          <span class="toolbar-gap"></span>
+          <button type="button" id="viewHand">Mão</button>
+          <button type="button" id="viewBody">Corpo</button>
+        </div>
+        <div id="viewport"><p id="loading">Carregando…</p></div>
+        <div class="playback">
+          <button type="button" id="play" aria-label="Reproduzir">▶</button>
+          <input id="timeline" type="range" min="0" max="1" step="0.001" value="0" aria-label="Instante da animação">
+          <output id="time">0.00 s</output>
+        </div>
+      </section>
+
+      <aside>
+        <label class="field">
+          <span>Template</span>
+          <select id="templateFile"></select>
+        </label>
+        <label class="field">
+          <span>Nome</span>
+          <input id="name" type="text" maxlength="80" placeholder="Ex.: Carregar balde" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Animação</span>
+          <select id="animation"></select>
+        </label>
+        <label class="field">
+          <span>Prop</span>
+          <select id="prop"></select>
+        </label>
+        <div class="field">
+          <span>Mão</span>
+          <div class="segmented" role="radiogroup" aria-label="Mão">
+            <button type="button" role="radio" data-hand="RightHand" aria-checked="true">Direita</button>
+            <button type="button" role="radio" data-hand="LeftHand" aria-checked="false">Esquerda</button>
+          </div>
+        </div>
+        <p class="hint">Arraste as alças do prop na prévia. A animação pausa enquanto você ajusta.</p>
+        <div class="actions">
+          <button type="button" id="reset">Restaurar</button>
+          <button type="button" id="save" class="primary">Salvar</button>
+        </div>
+        <p id="status" role="status" class="status"></p>
+        <details>
+          <summary>Valores</summary>
+          <dl id="values"></dl>
+          <p class="hint" id="folders"></p>
+        </details>
+      </aside>
+    </main>
+    <script type="module" src="./templates.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+# Tasks: Velocidade, trecho e transição de segmento
+
+**Input**: `specs/118-segment-timing/`. **Status**: planejado; não iniciar sem autorização, sem a 114 aceita e sem um caso real que precise.
+
+## Phase 1: Setup e gates
+
+- [ ] T001 Confirmar 114 (e 115, para o relatório) aceitas; registrar o caso real que motiva a entrega em `quickstart.md`.
+- [ ] T002 Criar `Freyja/Assets/_Project/Studio/Actions/timing-capabilities.json` com tudo desabilitado e o formato de evidência.
+
+## Phase 2: Foundational — v5 e tempo efetivo
+
+- [ ] T003 [P] Testes Node de conversão efetivo↔clip, duração com sobreposição, fronteira lógica, evento fora do trecho, evento na janela de crossfade, velocidade/trecho inválidos (módulos de tempo + `server.test.mjs`).
+- [ ] T004 Implementar v5 nas funções puras de tempo/ciclo/eventos.
+- [ ] T005 Implementar validação v5 e leitura de capacidades em `server.mjs`; recusa `unsupported_timing_capability`.
+
+## Phase 3: US1 — Velocidade e trecho (P1)
+
+- [ ] T006 [US1] Controles de velocidade e in/out por segmento (`app.js`, `index.html`, `styles.css`); conversão explícita para v5 com prévia dos eventos.
+- [ ] T007 [US1] Preview com `timeScale`/tempo inicial por segmento em `preview-scene.js`.
+- [ ] T008 [P] [US1] Testes Edit Mode do importador v5 e Play Mode `StudioActionTimingTests.cs` (fronteiras ≤ 1 quadro, eventos no mesmo quadro do clip, root motion com speed ≠ 1).
+- [ ] T009 [US1] Importador e runtime (`StudioAction.cs`, `StudioProofActionImporter.cs`, `NpcAnimatorBindings.cs`).
+- [ ] T010 [US1] Gate velocidade: comparação preview × Unity; registrar evidência e habilitar `speed` no arquivo de capacidades.
+- [ ] T011 [US1] Gate trecho: idem para `trim`.
+
+## Phase 4: US2 — Crossfade (P2)
+
+- [ ] T012 [US2] Preview com pesos de mistura e runtime com `AnimationMixerPlayable` de dois inputs; testes Play Mode no meio da janela.
+- [ ] T013 [US2] Gate crossfade: comparação com capturas; habilitar só se dentro da tolerância, senão registrar recusa e manter desabilitado.
+
+## Phase 5: Polish
+
+- [ ] T014 Build Player, regressão v1–v4, README, `git diff --check`, `report.md`.

@@ -1,5 +1,35 @@
 # Freyja Studio Proof
 
+## Templates de ferramenta (tela principal)
+
+Abra `http://127.0.0.1:18009/` (Docker) ou `http://127.0.0.1:8009/` (`npm start`). A tela tem só template, nome, animação, prop, mão, as alças **Mover/Girar/Tamanho**, **Restaurar** e **Salvar**.
+
+- **Pastas fixas, sem seleção:** props em `Freyja/Assets/_Project/Art/Props/Tools/`, animações em `Freyja/Assets/_Project/Art/Animations/Tools/` (cópias `.anim`; os FBX de terceiros não mudam), modelo de prévia apenas Ivo. Coloque um prop ou clip humanoide nessas pastas e o Unity prepara a prévia sozinho; também existe o menu **Freyja › Studio › Preparar ferramentas para o Studio**.
+- **Arquivo:** **Salvar** grava `Freyja/Assets/_Project/Studio/Templates/<Nome>.tooluse` (JSON `kind: freyja.tooluse`). O Unity importa como `ToolUseTemplate`, sem diálogo. Reabra pelo seletor **Template** ou por `/?template=<arquivo>.tooluse`.
+- **Unidades:** posição em metros e tamanho com 1 = tamanho real, no referencial do osso da mão. Os ossos Mixamo têm escala ~100 em relação ao personagem; Studio e Unity convertem pela escala medida, então o mesmo arquivo serve para qualquer humanoide.
+- **Tamanho máximo (spec 125):** o prop nunca fica maior que o personagem. A conta é a diagonal da caixa do prop × escala ≤ altura do Ivo (1,77 m); na vara, isso dá no máximo cerca de 1,92×. A alça Tamanho trava no limite, o painel Valores mostra o tamanho em cm e em % da altura, e o servidor recusa salvar acima disso. No Unity, `ToolUseTemplate.AttachProp` avisa no Console quando o template é aplicado a um personagem mais baixo e o prop passa da altura dele.
+- **Pivô (spec 126):** o botão **Ajustar pivot** move o ponto de giro do prop sem mexer no mesh, como no Encaixe. O pivô é gravado em `localPivot` (metros do próprio prop; ausente = zero). O Unity aplica o mesmo, com um contêiner no osso e o modelo deslocado por −pivô, e a origem bate com a da prévia.
+- **No jogo:** adicione `ToolUseTemplatePlayer` ao Animator humanoide e escolha o template; ele prende o prop na mão e toca o clip (Playables).
+- **API:** `GET /api/tools`, `GET/POST /api/templates`, `GET/PUT /api/templates/<arquivo>` (`If-Match`). Não exige chave de autoria; o servidor já restringe Host, Origin e Fetch-Site ao loopback.
+
+### Telas e configurações (spec 124)
+
+- **Duas telas, na barra do topo:** **Template** (`/`) e **Ação** (`/avancado#acao`). A tela atual fica marcada, e a barra é a mesma nas duas.
+- **⚙ Configurações** (topo, à direita) abre um painel lateral por cima da tela, que fecha no ✕, no Esc ou clicando fora. Ele mostra:
+  - **Pastas:** as pastas fixas;
+  - **Itens:** o estado de cada animação e prop, com **Preparar pendentes no Unity** quando há algo pendente;
+  - **Conexão:** serviço, Unity e chave de autoria;
+  - **Avançado:** link **Encaixe no Ivo da cena**.
+- A antiga tela **Encaixe do prop** continua em `/avancado#encaixe`. Ela posiciona o prop só para o Ivo e aplica direto na cena principal. `/avancado#biblioteca` abre a Ação com o painel de configurações aberto.
+- O servidor manda `Cache-Control: no-cache` nos arquivos da página: depois de atualizar o Studio, basta recarregar.
+- **Testes de navegador**, com o Studio rodando:
+  - `node ui-workspaces.check.mjs http://127.0.0.1:18009/`: barra, painel e rotas;
+  - `node ui-shell.check.mjs http://127.0.0.1:18009/ [pastaDeCapturas]`: conteúdo do painel e capturas;
+  - `node ui-sequence-playback.check.mjs http://127.0.0.1:18009/avancado`: sequência da Ação;
+  - `ui-save-apply.check.mjs`: veja abaixo.
+
+`ui-save-apply.check.mjs` aplica encaixes de verdade na `Ilha_Principal` pelo Unity, dentro de uma **sessão de teste**: o Unity guarda uma cópia da cena antes e a restaura no fim, e os documentos criados pelo teste são apagados. Ele exige o Editor aberto, fora do Play Mode, só com a cena principal carregada e sem alterações não salvas. Se o teste for interrompido no meio, use **Freyja › Studio › Restaurar cena do teste** (ou **Descartar cópia do teste** para manter a cena como está).
+
 Viewer local descartável para comparar um rig e um prop com um manifesto gerado pelo Unity Editor. Depende do exportador e de um manifesto válido para exibir a amostra.
 
 ## Executar
@@ -79,9 +109,11 @@ Em execução com STUDIO_WORKSPACE, o serviço usa a raiz isolada data/documents
 
 No visualizador, os botões **Mover**, **Girar** e **Tamanho** alternam o TransformControls em espaço local. Eles ficam na barra acima da prévia, fora do painel de configuração que rola. A barra continua acessível em janela estreita. Arrastar sincroniza os campos numéricos e mantém o TRS Unity por meio da conversão de base usada pelo GLB. Durante o arraste, a animação pausa e os controles de órbita e scrub ficam suspensos; ao soltar, o estado anterior é restaurado. Escala permanece positiva e a opção de manter proporções fica na mesma barra.
 
-### Áreas do Studio
+### Áreas do Studio (histórico)
 
-O Studio tem três abas abaixo do cabeçalho:
+> Desde a spec 124, a navegação visível é Template · Ação com o painel ⚙ (ver "Telas e configurações" no topo). As abas abaixo continuam no código de `/avancado`; a Biblioteca não aparece mais (virou o painel) e o Encaixe só abre por `#encaixe`. Os seletores de pasta descritos mais abaixo não têm efeito desde a 120, pois as pastas são fixas.
+
+Até a spec 123, o Studio tinha três abas abaixo do cabeçalho:
 
 - **Biblioteca:** pastas, arquivos encontrados e preparação no Unity. Também traz os atalhos **Encaixar prop nesta combinação** e **Compor ação com este modelo**.
 - **Encaixe do prop:** barra Mover/Girar/Tamanho/Pivot, escolha do encaixe e da amostra, ajuste do objeto, salvar/aplicar e captura. As alças de manipulação aparecem só aqui.
@@ -89,7 +121,7 @@ O Studio tem três abas abaixo do cabeçalho:
 
 A prévia 3D e a linha do tempo são compartilhadas entre as abas. A aba ativa fica no endereço (`#biblioteca`, `#encaixe`, `#acao`) e é lembrada ao recarregar. Um ponto amarelo na aba indica alteração não salva; trocar de aba não descarta rascunhos. Sair da Ação durante a pré-visualização de uma sequência devolve a prévia ao encaixe.
 
-Para verificar as abas no navegador, com o Studio rodando, execute `node ui-workspaces.check.mjs http://127.0.0.1:18009/ [pastaDeCapturas]` nesta pasta. O script usa `STUDIO_CHROME_PATH` ou o Chrome do sistema.
+Os testes de navegador usam `STUDIO_CHROME_PATH` ou o Chrome do sistema.
 
 ### Pastas de origem, saídas preparadas e pivot
 

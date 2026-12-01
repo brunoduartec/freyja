@@ -185,7 +185,7 @@ namespace Freyja.StudioProof.Tests
             var prepared = PreparePropJson(PropJson);
             var prefab = (GameObject)FieldOf(prepared,"propPrefab");
             Assert.That(prefab,Is.Not.Null);
-            Assert.That(prefab.name,Is.EqualTo("StudioFishingRod"));
+            Assert.That(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefab)),Is.EqualTo("a9f6c24c6df9c4116935f548b73be357"), "prefab resolvido pela identidade, não pelo nome");
             var times = (double[])FieldOf(prepared,"eventTimes");
             Assert.That(times[0],Is.EqualTo(0.2).Within(1e-9), "attach no 1º segmento");
             Assert.That(times[1],Is.EqualTo(0.8333333730697632 + 0.5).Within(1e-9), "detach no 2º segmento");

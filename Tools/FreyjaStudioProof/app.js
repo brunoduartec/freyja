@@ -4,6 +4,7 @@ import { previewTransformToUnity } from "./attachment-transform.js";
 import { PreviewScene } from "./preview-scene.js?v=4";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 import { animationMatchesProfile, animationsForProfile, buildPreparationRequest, folderRowState, identityKey, sourceCharacterProfiles as deriveCharacterProfiles } from "./source-library-state.js";
+import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 
@@ -213,6 +214,7 @@ function fillSelect(select, values, label, selectedId) {
     const option = document.createElement("option");
     option.value = item.id;
     option.textContent = item[label] ?? item.name ?? item.id;
+    option.disabled = Boolean(item.disabled);
     return option;
   }));
   if (selectedId && values.some((item) => item.id === selectedId)) select.value = selectedId;
@@ -226,12 +228,16 @@ let sourcePreparationRunning = false;
 let pendingAuthoringAction = null;
 let activeWorkspace = null;
 
-function readStoredWorkspace() {
-  try { return localStorage.getItem(WORKSPACE_STORAGE_KEY); } catch { return null; }
-}
+// Barra comum Template · Ação e painel de configurações (spec 124). O status de conexão vai para o painel.
+const studioShell = mountStudioShell({ active: "action", moveIntoConnection: [document.querySelector(".header-status")] });
 
 function setWorkspace(next, { focusTab = false, updateHash = true } = {}) {
   if (!isWorkspace(next)) return;
+  // A Biblioteca virou o painel de configurações: abre o painel sobre a Ação.
+  if (next === "library") {
+    studioShell.open();
+    next = "action";
+  }
   const previous = activeWorkspace;
   if (previous === "action" && next !== "action" && state.sequencePreviewActive) {
     restoreAttachmentPreview().catch(error => showError(error.message));
@@ -265,9 +271,8 @@ function updateWorkspaceChrome() {
 
 {
   const hashWorkspace = workspaceFromHash(location.hash);
-  const storedWorkspace = readStoredWorkspace();
-  if (hashWorkspace || isWorkspace(storedWorkspace)) setWorkspace(resolveWorkspace({ hash: location.hash, stored: storedWorkspace }));
-  else for (const element of document.querySelectorAll("main [data-workspace]")) element.hidden = true;
+  // Sem hash (ou hash desconhecido) abre a Ação; #encaixe e #biblioteca continuam funcionando.
+  setWorkspace(hashWorkspace ?? "action");
   const tablist = document.querySelector(".workspace-tabs");
   tablist.addEventListener("click", event => {
     const tab = event.target.closest('[role="tab"]');
@@ -423,8 +428,12 @@ function renderActionComposer() {
   const allReady = (sourceCatalog?.items ?? []).filter((item) => item.type === "animation" && item.status === "ready");
   const compatible = state.actionDraft ? allReady.filter((item) => sequenceRigMatches(state.actionDraft, item))
     : state.actionProfileFilter ? allReady.filter((item) => animationMatchesProfile(item, state.actionProfileFilter)) : allReady;
-  fillSelect(clipSelect, [{ id: "", name: compatible.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
-    ...compatible.map((item) => ({ ...item, name: `${item.name} · ${item.durationSeconds.toFixed(3)} s` }))], "name", selectedClip);
+  // Sequências não aceitam clips em loop: eles aparecem desabilitados em vez de falhar só depois do clique.
+  const accepted = compatible.filter((item) => !item.loop);
+  const keep = accepted.some((item) => item.id === selectedClip) ? selectedClip : accepted[0]?.id ?? "";
+  fillSelect(clipSelect, [{ id: "", name: accepted.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
+    ...compatible.map((item) => ({ ...item, disabled: Boolean(item.loop),
+      name: `${item.name} · ${item.durationSeconds.toFixed(3)} s${item.loop ? " · loop · não aceito" : ""}` }))], "name", keep);
   $("addActionClip").disabled = !clipSelect.value || segments.length >= maxSequenceSegments;
   $("previewSequence").disabled = !state.actionDraft || segments.length < 1;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
@@ -916,6 +925,9 @@ function updatePreparationControls() {
     : "Preparar selecionados no Unity";
 }
 
+window.addEventListener("studio:catalog-updated", () => { refreshSourceCatalog(); });
+$("authoringButton").addEventListener("click", () => studioShell.close(), { capture: true });
+
 async function refreshSourceCatalog() {
   $("sourceStatus").textContent = "Atualizando biblioteca…";
   try {
@@ -1227,6 +1239,14 @@ $("useSourcePair").addEventListener("click", async () => {
     fillSelect($("bone"), manifest.bones, "name", bone.id);
     fillSelect($("captureClip"), manifest.clips, "name", clip.id);
     await loadScene();
+    // Ossos Mixamo têm escala ~100 em relação ao personagem: sem compensar, o prop nasce 100× maior.
+    const handScale = preview.boneObject && preview.character
+      ? preview.boneObject.getWorldScale(new THREE.Vector3()).x / (preview.character.getWorldScale(new THREE.Vector3()).x || 1) : 1;
+    if (handScale > 1.5 || handScale < 0.67) {
+      for (const transform of [draft.baselineTransform, draft]) transform.localScale = transform.localScale.map(value => value / handScale);
+      state.authoring = createAuthoringState(draft);
+      applyTransform(draft);
+    }
     refreshDraft();
     $("saveStatus").textContent = "Novo encaixe para " + state.sampleId + " · salve para criar no projeto.";
     setWorkspace("attachment");
@@ -1737,6 +1757,8 @@ function rebaseDraftOnExternal() {
 
 async function pollDocument() {
   const url = documentUrl();
+  // Encaixe ainda não salvo: não há o que acompanhar até a primeira gravação (evita 404 a cada segundo).
+  if (state.missingDocumentUrl === url && !state.etag) return;
   const headers = {};
   if (state.etag) headers["If-None-Match"] = state.etag;
   const response = await authoringFetch(url, { headers, cache: "no-store" });
@@ -1761,8 +1783,9 @@ async function pollDocument() {
       updateSaveAvailability();
       return;
     }
+    const hadSavedRevision = Boolean(state.authoring?.getSavedSnapshot().revision || state.etag);
+    if (!hadSavedRevision) state.missingDocumentUrl = url;
     if (!state.authoring) return;
-    const hadSavedRevision = Boolean(state.authoring.getSavedSnapshot().revision || state.etag);
     if (hadSavedRevision && state.authoring.isDirty) {
       showRevisionConflict(null, null, { deleted: true });
     } else if (hadSavedRevision) {
@@ -2894,6 +2917,7 @@ $("captureButton").addEventListener("click", async () => {
   }
 });
 
+window.freyjaStudio = { state, preview }; // inspeção e testes de navegador
 try {
   await loadSampleDocument();
   listDocuments().catch(error => showError(error.message));

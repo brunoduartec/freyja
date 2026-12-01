@@ -1,0 +1,44 @@
+# Tasks: Ação do Studio na rotina do NPC
+
+**Input**: `specs/115-action-in-routine/`. **Status**: planejado; não iniciar sem autorização e sem a 114 aceita.
+
+## Phase 1: Setup e gates
+
+- [ ] T001 Confirmar 114 implementada, aceita e integrada; senão interromper.
+- [ ] T002 Inventariar assets para os casos reais (clip/prop de loop — vassoura ou substituto —, balde, NPCs humanoides com ports) e registrar em `specs/115-action-in-routine/quickstart.md`.
+- [ ] T003 Criar/registrar a cena de teste com dois NPCs compatíveis (fora da `Ilha_Principal`) e as tolerâncias de equivalência antes de medir.
+
+## Phase 2: Foundational — biblioteca e checagem de rig
+
+- [ ] T004 [P] Testes Edit Mode da biblioteca (registro no import, sem duplicata, remoção bloqueada se publicada) em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioActionPublisherTests.cs`.
+- [ ] T005 Criar `Freyja/Assets/_Project/Studio/Actions/StudioActionLibrary.cs` e o asset; registrar ações em `StudioProofActionImporter.cs`.
+- [ ] T006 Resolver ação por lista local → biblioteca e checar `RigSignature` em `NpcUnityActivityPorts.cs` (`studio_action_rig_mismatch`); teste Play Mode do mismatch.
+
+## Phase 3: US1 — Publicar como atividade (P1)
+
+- [ ] T007 [P] [US1] Testes Edit Mode do publicador: modelos `in_place`/`at_slot`, idempotência, diff, edição manual, ID em uso, loader recusando, rollback sem escrita parcial.
+- [ ] T008 [US1] Ignorar `source` em `ActivityRecipeLoader.cs` e no schema `recipes.schema.json`; teste de regressão das receitas existentes.
+- [ ] T009 [US1] Implementar `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioActionPublisher.cs` (menu + janela mínima: ID, alvo, modelo, capability, diff, confirmar).
+- [ ] T010 [US1] Abrir o Schedule Editor e validar a atividade publicada; registrar captura em `quickstart.md`.
+
+## Phase 4: US2 — Execução pela rotina (P1)
+
+- [ ] T011 [P] [US2] Testes Play Mode em `Freyja/Assets/_Project/NpcAnimation091/Tests/PlayMode/StudioActionRoutineTests.cs`: rotina sequencial, rotina com loop+prop até `schedule_end`, dois NPCs simultâneos, troca de rotina, falha, desativação, destruição, legado na mesma cena.
+- [ ] T012 [US2] Ajustes mínimos de integração que os testes revelarem em `NpcUnityActivityPorts.cs`/`NpcAnimatorBindings.cs` (sem classe por ação).
+- [ ] T013 [US2] Atribuir a biblioteca às instâncias de ports da `Ilha_Principal` (mudança única, revisar diff da cena) e rodar a atividade publicada em Play Mode na ilha; registrar capturas.
+- [ ] T014 [US2] Build Player com a cena de teste; registrar BuildReport.
+
+## Phase 5: US3 — Equivalência (P2)
+
+- [ ] T015 [US3] Amostrador Editor de mão/prop por instante (reutilizando `ShowVisualPreview.cs`/`StudioProofAttachmentApplier.cs`).
+- [ ] T016 [US3] Estender a rota de comparação do navegador em `Tools/FreyjaStudioProof/server.mjs` para ações (tempo absoluto, fase/iteração).
+- [ ] T017 [US3] Criar `Tools/FreyjaStudioProof/action-equivalence.check.mjs` que compara, aplica tolerâncias e escreve `specs/115-action-in-routine/report.md` com capturas.
+
+## Phase 6: Polish
+
+- [ ] T018 Documentar publicação, rollback (reverter os dois JSON pelo Git ou pelo diff do publicador) e diagnóstico em `Tools/FreyjaStudioProof/README.md`.
+- [ ] T019 Conferir FR/SC, `git diff --check`, `.meta`, cena principal só com a referência da biblioteca; fechar `report.md`.
+
+## Dependências
+
+Gate → Phase 2 → US1 → US2; US3 pode começar após T005 em paralelo a US2.

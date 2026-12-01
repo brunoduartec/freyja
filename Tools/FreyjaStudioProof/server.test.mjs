@@ -219,6 +219,8 @@ before(async () => {
   await mkdir(previewRoot, { recursive: true });
   await mkdir(dataRoot, { recursive: true });
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
+  await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
+  await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await writeManifest();
   port = await allocatePort();
   await startService();
@@ -859,6 +861,24 @@ test("documentos R5 isolam IDs e conferem ETag na gravação e revisão na expor
   assert.equal((await managed("capture", "POST", { ...capture, generationId: "old" })).status, 409);
   assert.equal((await managed("capture", "POST", { ...capture, timeSeconds: 100 })).status, 400);
   assert.equal((await managed("capture", "POST", capture)).status, 503);
+});
+
+test("salvar o encaixe sem mudança mantém revisão e ETag; mudança gera revisão nova (spec 122)", async () => {
+  const manifest = await writeManifest();
+  const created = await managed("documents", "POST", { sampleId: "collect_water", document: makeDocument(manifest) });
+  assert.equal(created.status, 201);
+  const original = await created.json();
+  const etag = created.headers.get("etag");
+  const same = await managed("documents/" + original.id, "PUT", original, { "if-match": etag });
+  assert.equal(same.status, 200);
+  assert.equal((await same.json()).revision, original.revision);
+  assert.equal(same.headers.get("etag"), etag);
+  const changed = await managed("documents/" + original.id, "PUT",
+    { ...original, localPosition: [0.02, 0, 0] }, { "if-match": etag });
+  assert.equal(changed.status, 200);
+  assert.notEqual((await changed.json()).revision, original.revision);
+  const stale = await managed("documents/" + original.id, "PUT", original, { "if-match": etag });
+  assert.equal(stale.status, 409);
 });
 
 test("R5 recusa origem, agente sem credencial e arquivo que escapa da raiz", async () => {

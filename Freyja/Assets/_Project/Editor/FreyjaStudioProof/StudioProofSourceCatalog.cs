@@ -39,9 +39,10 @@ namespace Freyja.StudioProof.Editor
         }
         [Serializable] internal sealed class Manifest { public int schemaVersion; public string generationId; public float referenceCharacterHeightMeters; public Folders folders; public Item[] items; }
 
-        internal const string DefaultModelsFolder = "Assets/_Project/Art/Characters/Residents";
-        internal const string DefaultAnimationsFolder = "Assets/ThirdParty/Quaternius/Universal Animation Library";
-        internal const string DefaultPropsFolder = "Assets/_Project/Art/Props/Gameplay";
+        // Pastas fixas dos templates de ferramenta (spec 120): o Studio não pede mais para escolher pastas.
+        internal const string DefaultModelsFolder = "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista";
+        internal const string DefaultAnimationsFolder = "Assets/_Project/Art/Animations/Tools";
+        internal const string DefaultPropsFolder = "Assets/_Project/Art/Props/Tools";
 
         internal static string SettingsPath => Path.GetFullPath(Path.Combine(Application.dataPath, "../ProjectSettings/FreyjaStudioFolders.json"));
         internal static Folders LoadFolders(string path = null)
@@ -57,22 +58,20 @@ namespace Freyja.StudioProof.Editor
                 result.props ??= new Folder();
                 result.animationOutput ??= new Folder();
                 result.propOutput ??= new Folder();
-                ApplySourceDefault(result.models, DefaultModelsFolder);
-                ApplySourceDefault(result.animations, DefaultAnimationsFolder);
-                ApplySourceDefault(result.props, DefaultPropsFolder);
+                ApplyFixedFolder(result.models, DefaultModelsFolder);
+                ApplyFixedFolder(result.animations, DefaultAnimationsFolder);
+                ApplyFixedFolder(result.props, DefaultPropsFolder);
                 EnsureOutputFolder(result.animationOutput, "Assets/_Project/Studio/Prepared/Animations");
                 EnsureOutputFolder(result.propOutput, "Assets/_Project/Studio/Prepared/Props");
                 return result;
             }
             catch (Exception ex) { Debug.LogWarning("Configuração de pastas do Studio indisponível: " + ex.Message); return new Folders(); }
         }
-        /// <summary>Preenche uma origem nunca escolhida com a pasta padrão do projeto, quando ela existe.</summary>
-        private static void ApplySourceDefault(Folder folder, string defaultPath)
+        /// <summary>Aponta a origem para a pasta fixa do projeto, ignorando escolhas antigas.</summary>
+        private static void ApplyFixedFolder(Folder folder, string fixedPath)
         {
-            if (!string.IsNullOrEmpty(folder.guid) || !string.IsNullOrEmpty(folder.path)) return;
-            if (!AssetDatabase.IsValidFolder(defaultPath)) return;
-            folder.path = defaultPath;
-            folder.guid = AssetDatabase.AssetPathToGUID(defaultPath);
+            folder.path = fixedPath;
+            folder.guid = AssetDatabase.IsValidFolder(fixedPath) ? AssetDatabase.AssetPathToGUID(fixedPath) : "";
             folder.diagnostic = "";
         }
 
