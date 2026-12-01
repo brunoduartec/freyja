@@ -1066,6 +1066,9 @@ async function handle(req, res) {
       (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"]))) {
     return response(res, 403, { error: "Origem local inválida." });
   }
+  if (url.pathname === "/api/authoring-status" && req.method === "GET") {
+    return response(res, 200, { configured: Boolean(agentToken), authorized: authorized(req) }, { "Cache-Control": "no-store" });
+  }
   if (url.pathname === "/api/source-folders/select" && req.method === "POST") {
     if (!authorized(req)) return response(res, 403, { error: "Seleção de pastas requer a credencial de autoria local." });
     try {

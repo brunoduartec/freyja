@@ -56,3 +56,17 @@ Resultados:
   A lógica está coberta por testes EditMode e pela ponte simulada; falta a checagem visual no Editor (quickstart, passos 1–5).
 - **Aplicação no Unity de um encaixe salvo antes da mudança (SC-004):** a reabertura e a migração pelo servidor estão cobertas por `server.test.mjs` ("fonte preparada permite criar, reabrir e migrar encaixe…"). A aplicação na cena não foi refeita.
 - **Rebuild do container Docker:** o serviço em `18009` só passa a ter esta versão depois de `docker compose up -d --build` em `Tools/FreyjaStudioProof`.
+
+## Ajuste da credencial de autoria (T035) — validado no Docker
+
+Container recriado com `docker compose --env-file .env.studio up -d --build studio` e verificado em `http://127.0.0.1:18009/` com Chrome headless. A chave foi lida do `.env.studio` pelo script, sem ser impressa.
+
+1. Ao abrir a página, o cabeçalho mostra "Autoria desconectada · só leitura" e o botão **Conectar**.
+2. **Escolher pasta de modelos…** sem chave abre o diálogo com o motivo "Escolher a pasta de modelos exige a chave de autoria.". A linha da pasta não fica com erro.
+3. Com a chave errada, o diálogo mostra "Chave recusada pelo serviço local…" e continua aberto.
+4. Com a chave correta no mesmo diálogo, a escolha de pasta é retomada sozinha (linha "Aguardando o Unity…"). A seleção foi cancelada em seguida para não deixar pedido pendente na ponte.
+5. **Mostrar** alterna o campo para texto. **Agora não** fecha o diálogo e descarta a ação pendente.
+6. Conectar pelo cabeçalho mostra "Autoria conectada" e o botão **Desconectar**.
+7. Uma nova aba com "Lembrar" marcado abre já conectada. **Desconectar** remove a chave salva.
+8. Nenhum erro de JavaScript.
+

@@ -23,6 +23,10 @@
       <div class="header-status">
         <div id="connection" role="status">Conectando…</div>
         <div id="applicationStatus" role="status">Unity sem confirmação.</div>
+        <div class="authoring-access">
+          <span id="authoringStatus" data-state="unknown" role="status">Autoria: verificando…</span>
+          <button id="authoringButton" type="button">Conectar</button>
+        </div>
       </div>
     </header>
     <main>
@@ -132,8 +136,6 @@
             <option value="collect_water">Ivo · coleta de água · balde</option>
             <option value="fish">Ivo · pesca · vara nova</option>
           </select></label>
-          <button id="connectAuthoring" type="button" hidden>Conectar ao Studio local</button>
-          <p id="authoringAccessHelp" class="hint" role="status" hidden></p>
           <label>Encaixe <select id="attachmentDocument"><option value="">Encaixe padrão</option></select></label>
           <details class="advanced"><summary>Trazer encaixes anteriores</summary>
             <p class="hint">Copie uma revisão anterior para a pasta do projeto.</p>
@@ -262,6 +264,31 @@
         <button type="button" data-choice="save" class="primary">Salvar e trocar</button>
       </div>
     </dialog>
-    <script type="module" src="./app.js?v=104a"></script>
+    <dialog id="authoringDialog" aria-labelledby="authoringTitle">
+      <form id="authoringForm" method="dialog">
+        <h2 id="authoringTitle">Conectar autoria</h2>
+        <p id="authoringReason">Salvar encaixes e ações, escolher pastas e preparar recursos no Unity exige a chave do serviço local.</p>
+        <label for="authoringToken">Chave de autoria (<code>STUDIO_AGENT_TOKEN</code>)</label>
+        <div class="token-field">
+          <input id="authoringToken" type="password" autocomplete="off" spellcheck="false" placeholder="Cole a chave aqui">
+          <button id="toggleAuthoringToken" type="button" aria-pressed="false">Mostrar</button>
+        </div>
+        <details class="authoring-where" open>
+          <summary>Onde encontro a chave?</summary>
+          <p>Ela está em <code>Tools/FreyjaStudioProof/.env.studio</code>. Na raiz do repositório, este comando copia a chave para a área de transferência:</p>
+          <div class="copy-command">
+            <code id="authoringCommand">grep STUDIO_AGENT_TOKEN Tools/FreyjaStudioProof/.env.studio | cut -d= -f2 | tr -d '\n' | pbcopy</code>
+            <button id="copyAuthoringCommand" type="button">Copiar comando</button>
+          </div>
+        </details>
+        <label class="remember"><input id="rememberAuthoring" type="checkbox" checked> Lembrar neste navegador</label>
+        <p id="authoringError" class="error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button id="submitAuthoring" type="submit" class="primary">Conectar</button>
+          <button id="cancelAuthoring" type="button">Agora não</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./app.js?v=112b"></script>
   </body>
 </html>

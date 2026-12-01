@@ -339,6 +339,19 @@ test("preparação seletiva valida identidade, exige credencial e consulta resul
   assert.equal(broadProps.status, 422);
 });
 
+test("status de autoria informa se a credencial enviada é aceita sem expor a chave", async () => {
+  const url = `http://127.0.0.1:${port}/api/authoring-status`;
+  const anonymous = await fetch(url);
+  assert.equal(anonymous.status, 200);
+  assert.deepEqual(await anonymous.json(), { configured: true, authorized: false });
+  const wrong = await fetch(url, { headers: { Authorization: "Bearer errada" } });
+  assert.equal((await wrong.json()).authorized, false);
+  const valid = await fetch(url, { headers: { Authorization: "Bearer test-fixture-token" } });
+  const body = await valid.json();
+  assert.deepEqual(body, { configured: true, authorized: true });
+  assert.equal(valid.headers.get("cache-control"), "no-store");
+});
+
 test("pasta de modelos usa a ponte e a seleção pendente pode ser cancelada sem alterar a pasta anterior", async () => {
   const requestPath = join(bridgeRoot, "folder-selection-request.json");
   const responsePath = join(bridgeRoot, "folder-selection-response.json");

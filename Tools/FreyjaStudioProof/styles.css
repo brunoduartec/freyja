@@ -183,3 +183,22 @@ details.advanced summary { font-size: .8rem; }
 #prepareSources { width: 100%; margin-top: 8px; }
 #sourcePreparationStatus { overflow-wrap: anywhere; }
 #authoringAccessHelp { padding: 9px; border-left: 3px solid #e3b65d; background: #302b1f; }
+
+/* Acesso de autoria */
+.authoring-access { display: flex; align-items: center; gap: 8px; }
+#authoringStatus { font-size: .8rem; padding: 3px 10px; border-radius: 999px; border: 1px solid #57736d; color: #d1e0db; }
+#authoringStatus[data-state="connected"] { color: #10201a; background: #9bc9ae; border-color: #9bc9ae; }
+#authoringStatus[data-state="disconnected"] { color: #f2d48a; border-color: #8a7444; }
+#authoringButton { padding: 4px 12px; font-size: .8rem; }
+#authoringDialog form { display: grid; gap: 10px; }
+#authoringDialog h2 { margin: 0; }
+#authoringDialog p { margin: 0; }
+.token-field { display: flex; gap: 6px; }
+.token-field input { flex: 1 1 auto; min-width: 0; font-family: ui-monospace, Menlo, monospace; }
+.authoring-where { border: 1px solid #344847; border-radius: 6px; padding: 8px 10px; font-size: .82rem; color: #afc4bc; }
+.authoring-where summary { cursor: pointer; color: #d1e0db; }
+.authoring-where p { margin-top: 8px !important; }
+.copy-command { display: grid; gap: 6px; margin-top: 8px; }
+.copy-command code { display: block; padding: 8px; background: #101818; border-radius: 4px; color: #e8eeee; font-size: .74rem; overflow-wrap: anywhere; }
+.remember { display: flex !important; align-items: center; gap: 8px; font-size: .85rem; }
+

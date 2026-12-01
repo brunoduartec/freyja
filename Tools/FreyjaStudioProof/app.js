@@ -34,6 +34,7 @@ const state = {
   numericGestureGroup: null,
   invalidInput: false,
   connected: false,
+  authorized: false,
   pendingExternal: null,
   documentStale: false,
   pollTimer: null,
@@ -56,16 +57,12 @@ const documentUrl = () => state.documentId ? "/api/authoring/documents/" + encod
 const credentialKey = "freyja-studio-authoring";
 function authoringFetch(url, options = {}) {
   const headers = new Headers(options.headers);
-  const token = sessionStorage.getItem(credentialKey);
+  const token = readAuthoringToken();
   if (token) {
     headers.set("Authorization", "Bearer " + token);
   }
   return fetch(url, { ...options, headers }).then(response => {
-    if (response.status === 401 || response.status === 403) {
-      $("connectAuthoring").hidden = false;
-      $("authoringAccessHelp").hidden = false;
-      $("authoringAccessHelp").textContent = "Esta ação precisa de acesso ao serviço Freyja Studio local para salvar ou preparar recursos. Use STUDIO_AGENT_TOKEN da configuração local (no Docker, Tools/FreyjaStudioProof/.env.studio). A chave fica nesta sessão do navegador.";
-    }
+    if (response.status === 401 || response.status === 403) setAuthoringState(false);
     return response;
   });
 }
@@ -346,7 +343,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
     const response = await authoringFetch("/api/actions/" + encodeURIComponent(id), { cache: "no-store" });
     const result = await response.json();
     if (!response.ok) {
-      if ([401, 403].includes(response.status)) $("connectAuthoring").hidden = false;
+      if ([401, 403].includes(response.status)) openAuthoringDialog("Abrir ações salvas exige a chave de autoria.", () => openActionDefinition());
       throw new Error(result.error || "Não foi possível abrir a ação.");
     }
     if (![1, 2].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
@@ -394,7 +391,7 @@ async function persistActionDefinition() {
       return;
     }
     if (!response.ok) {
-      if ([401, 403].includes(response.status)) $("connectAuthoring").hidden = false;
+      if ([401, 403].includes(response.status)) openAuthoringDialog("Salvar a ação exige a chave de autoria.", () => persistActionDefinition());
       throw new Error(result.error || "Não foi possível salvar a ação.");
     }
     state.actionDraft = result;
@@ -660,9 +657,13 @@ async function requestSourceFolder(category, resumeRequestId = null) {
     renderFolderRows();
     await pollSourceFolder(category, requestId);
   } catch (error) {
-    if (error.status === 401 || error.status === 403) pendingAuthoringAction = () => requestSourceFolder(category, resumeRequestId || error.requestId);
-    folderRowMessages[category] = { state: "error", text: error.message + " A pasta anterior foi mantida." };
-    status.textContent = error.message;
+    if (error.status === 401 || error.status === 403) {
+      openAuthoringDialog(`Escolher a pasta de ${label} exige a chave de autoria.`, () => requestSourceFolder(category, resumeRequestId || error.requestId));
+      status.textContent = "Conecte a autoria para escolher a pasta.";
+    } else {
+      folderRowMessages[category] = { state: "error", text: error.message + " A pasta anterior foi mantida." };
+      status.textContent = error.message;
+    }
   } finally {
     folderSelection = null;
     renderFolderRows();
@@ -736,8 +737,10 @@ async function prepareSelectedSources(resumeRequestId = null) {
     }
     await pollSourcePreparation(requestId);
   } catch (error) {
-    if (error.status === 401 || error.status === 403) pendingAuthoringAction = () => prepareSelectedSources(resumeRequestId || error.requestId);
-    $("sourcePreparationStatus").textContent = error.message;
+    if (error.status === 401 || error.status === 403) {
+      openAuthoringDialog("Preparar recursos no Unity exige a chave de autoria.", () => prepareSelectedSources(resumeRequestId || error.requestId));
+      $("sourcePreparationStatus").textContent = "Conecte a autoria para preparar os recursos.";
+    } else $("sourcePreparationStatus").textContent = error.message;
   } finally {
     sourcePreparationRunning = false;
     if (sourceCatalog) renderSourceCatalog(); else updatePreparationControls();
@@ -1143,7 +1146,7 @@ function showDocument(document, etag) {
 async function loadDocument() {
   const response = await authoringFetch(documentUrl(), { cache: "no-store" });
   if (state.documentId && !response.ok) {
-    if (response.status === 403) $("connectAuthoring").hidden = false;
+    if (response.status === 403) openAuthoringDialog("Abrir este encaixe exige a chave de autoria.", () => window.location.reload());
     throw new Error((await response.json()).error);
   }
   state.connected = true;
@@ -2229,12 +2232,13 @@ $("prop").addEventListener("change", async () => {
 });
 async function listDocuments() {
   const response = await authoringFetch("/api/authoring/documents" + sampleQuery(), { cache: "no-store" });
-  $("connectAuthoring").hidden = response.status !== 403;
   if (response.status === 403) {
+    setAuthoringState(false);
     if (state.documentId) throw new Error("Conecte a autoria para abrir este encaixe.");
     return;
   }
   if (!response.ok) throw new Error((await response.json()).error);
+  setAuthoringState(true);
   const { documents } = await response.json();
   const options = [{ id: "", label: "Encaixe padrão" }, ...documents.map(item => {
     const prop = state.manifest?.props?.find(value => value.id === item.propId)?.name ??
@@ -2344,25 +2348,117 @@ $("importLegacy").addEventListener("click", async () => {
   } catch (error) { $("legacyStatus").textContent = error.message; }
 });
 
-$("connectAuthoring").addEventListener("click", async () => {
-  const token = window.prompt("Digite a credencial de autoria do serviço local.");
-  if (!token?.trim()) return;
-  sessionStorage.setItem(credentialKey, token.trim());
+function readAuthoringToken() {
+  try { return sessionStorage.getItem(credentialKey) || localStorage.getItem(credentialKey) || ""; }
+  catch { return ""; }
+}
+
+function storeAuthoringToken(token, remember) {
   try {
-    await listDocuments();
-    if (!$("connectAuthoring").hidden) throw new Error("Credencial recusada pelo serviço local.");
-    if (state.documentId && !state.document) window.location.reload();
-    $("authoringAccessHelp").hidden = true;
+    sessionStorage.setItem(credentialKey, token);
+    if (remember) localStorage.setItem(credentialKey, token); else localStorage.removeItem(credentialKey);
+  } catch { /* armazenamento indisponível: a chave vale só até recarregar */ }
+}
+
+function clearAuthoringToken() {
+  try { sessionStorage.removeItem(credentialKey); localStorage.removeItem(credentialKey); } catch { /* ignorado */ }
+}
+
+function setAuthoringState(authorized, detail = "") {
+  state.authorized = authorized;
+  const status = $("authoringStatus");
+  status.dataset.state = authorized ? "connected" : "disconnected";
+  status.textContent = authorized ? "Autoria conectada" : detail || "Autoria desconectada · só leitura";
+  $("authoringButton").textContent = authorized ? "Desconectar" : "Conectar";
+}
+
+async function checkAuthoring() {
+  try {
+    const response = await authoringFetch("/api/authoring-status", { cache: "no-store" });
+    const result = await response.json();
+    if (!result.configured) setAuthoringState(false, "Autoria indisponível · serviço sem STUDIO_AGENT_TOKEN");
+    else setAuthoringState(Boolean(result.authorized));
+    return Boolean(result.authorized);
+  } catch {
+    setAuthoringState(false, "Autoria: serviço indisponível");
+    return false;
+  }
+}
+
+function openAuthoringDialog(reason = "", action = null) {
+  if (action) pendingAuthoringAction = action;
+  const dialog = $("authoringDialog");
+  $("authoringReason").textContent = reason ||
+    "Salvar encaixes e ações, escolher pastas e preparar recursos no Unity exige a chave do serviço local.";
+  $("authoringError").hidden = true;
+  $("authoringToken").value = "";
+  if (!dialog.open) dialog.showModal();
+  $("authoringToken").focus();
+}
+
+$("authoringButton").addEventListener("click", () => {
+  if (state.authorized) {
+    clearAuthoringToken();
+    setAuthoringState(false);
+    listDocuments().catch(() => {});
+    return;
+  }
+  openAuthoringDialog();
+});
+$("toggleAuthoringToken").addEventListener("click", () => {
+  const input = $("authoringToken");
+  const reveal = input.type === "password";
+  input.type = reveal ? "text" : "password";
+  $("toggleAuthoringToken").textContent = reveal ? "Ocultar" : "Mostrar";
+  $("toggleAuthoringToken").setAttribute("aria-pressed", String(reveal));
+});
+$("copyAuthoringCommand").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("authoringCommand").textContent);
+    $("copyAuthoringCommand").textContent = "Copiado";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($("authoringCommand"));
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    $("copyAuthoringCommand").textContent = "Selecionado · use Cmd+C";
+  }
+  setTimeout(() => { $("copyAuthoringCommand").textContent = "Copiar comando"; }, 2000);
+});
+$("cancelAuthoring").addEventListener("click", () => {
+  pendingAuthoringAction = null;
+  $("authoringDialog").close();
+});
+$("authoringForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const token = $("authoringToken").value.trim();
+  const error = $("authoringError");
+  if (!token) {
+    error.textContent = "Cole a chave de autoria para continuar.";
+    error.hidden = false;
+    return;
+  }
+  $("submitAuthoring").disabled = true;
+  storeAuthoringToken(token, $("rememberAuthoring").checked);
+  try {
+    if (!await checkAuthoring()) throw new Error("Chave recusada pelo serviço local. Confira se copiou a chave inteira do .env.studio.");
+    $("authoringDialog").close();
     showError(null);
+    await listDocuments().catch(() => {});
+    if (state.documentId && !state.document) window.location.reload();
     const action = pendingAuthoringAction;
     pendingAuthoringAction = null;
     if (action) await action();
-  } catch (error) {
-    sessionStorage.removeItem(credentialKey);
-    $("authoringAccessHelp").hidden = false;
-    showError(error.message);
+  } catch (failure) {
+    clearAuthoringToken();
+    setAuthoringState(false);
+    error.textContent = failure.message;
+    error.hidden = false;
+  } finally {
+    $("submitAuthoring").disabled = false;
   }
 });
+checkAuthoring();
 $("activitySample").addEventListener("change", event => selectAttachment(event.target.value, ""));
 $("attachmentDocument").addEventListener("focus", () => {
   if (!state.switching) listDocuments().catch(error => showError(error.message));

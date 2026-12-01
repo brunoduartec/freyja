@@ -79,6 +79,10 @@ Caminhos: `E/` = `Freyja/Assets/_Project/Editor/FreyjaStudioProof/`; `S/` = `Too
 - [ ] T033 Regressão SC-004: reabrir e aplicar um encaixe e uma sequência de ação salvos antes da mudança; registrar em `specs/112-studio-folder-pickers/report.md` — Parcial: reabertura/migração de encaixe antigo coberta por `server.test.mjs`; aplicação na cena não refeita.
 - [x] T034 Rodar `npm test` e EditMode completos e conferir o Console limpo; executar todo o `specs/112-studio-folder-pickers/quickstart.md` e marcar as tarefas com evidência — Evidência: `npm test` 43/43, EditMode 46/46, sem `error CS`; quickstart manual no Editor pendente.
 
+## Phase 7: Ajuste solicitado durante a entrega — acesso à credencial
+
+- [x] T035 Tornar a credencial de autoria visível e fácil: indicador "Autoria" com Conectar/Desconectar no cabeçalho, diálogo próprio (campo de senha com Mostrar, comando para copiar a chave do `.env.studio`, "Lembrar neste navegador"), abertura automática com o motivo quando uma ação recebe 401/403 e retomada da ação após conectar; `GET /api/authoring-status`, em `Tools/FreyjaStudioProof/index.html`, `app.js`, `styles.css`, `server.mjs` — Evidência: teste "status de autoria…" (`npm test` 44/44) e validação no Docker (`127.0.0.1:18009`) em report.md.
+
 ## Dependencies & Execution Order
 
 - **Setup (T001)** → **Foundational (T002–T007)** → histórias.
