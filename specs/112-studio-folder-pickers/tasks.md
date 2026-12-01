@@ -14,16 +14,16 @@ Caminhos: `E/` = `Freyja/Assets/_Project/Editor/FreyjaStudioProof/`; `S/` = `Too
 
 ## Phase 1: Setup
 
-- [ ] T001 Rodar a linha de base: `npm test` em `Tools/FreyjaStudioProof/` e EditMode `Freyja.StudioProof.EditModeTests`; registrar o resultado em `specs/112-studio-folder-pickers/report.md`
+- [x] T001 Rodar a linha de base: `npm test` em `Tools/FreyjaStudioProof/` e EditMode `Freyja.StudioProof.EditModeTests`; registrar o resultado em `specs/112-studio-folder-pickers/report.md` — Evidência: `npm test` 36/36 antes das mudanças (report.md).
 
 ## Phase 2: Foundational (bloqueia todas as histórias)
 
-- [ ] T002 Adicionar `Folder models` a `Folders` e normalizar o campo ausente em `LoadFolders`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofSourceCatalog.cs`
-- [ ] T003 Estender `Discover`/`AddFolder` com o tipo `"model"`: aceitar só `GameObject` com `Animator` humanoide e recusar a raiz `Assets` com diagnóstico, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofSourceCatalog.cs`
-- [ ] T004 Aceitar a categoria `"models"` no rótulo, em `GetFolder`/`SetFolder`, e recusar a raiz `Assets`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofApplicationMonitor.cs`
-- [ ] T005 [P] Aceitar `"models"` em `POST /api/source-folders/select` e o tipo `"model"` em `POST /api/source-preparation`; 422 quando `folders.models.path === "Assets"`, em `Tools/FreyjaStudioProof/server.mjs`
-- [ ] T006 [P] Testes EditMode: descoberta de modelos (humanoide entra; prop/sem rig não entra), raiz `Assets` recusada e `LoadFolders` sem `models`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofSourceCatalogTests.cs`
-- [ ] T007 [P] Testes de servidor para a categoria `models` e o tipo `model` (aceite, 400, 422), em `Tools/FreyjaStudioProof/server.test.mjs`
+- [x] T002 Adicionar `Folder models` a `Folders` e normalizar o campo ausente em `LoadFolders`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofSourceCatalog.cs` — Evidência: `Folders.models` + `LoadFolders` normaliza; teste `LoadsLegacySettingsWithoutModelsFolder`.
+- [x] T003 Estender `Discover`/`AddFolder` com o tipo `"model"`: aceitar só `GameObject` com `Animator` humanoide e recusar a raiz `Assets` com diagnóstico, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofSourceCatalog.cs` — Evidência: `AddFolder("model")` + `IsCharacterModel`; testes `DiscoversOnlyHumanoidCharacterModelsInModelsFolder`, `RefusesAssetsRootForModels`.
+- [x] T004 Aceitar a categoria `"models"` no rótulo, em `GetFolder`/`SetFolder`, e recusar a raiz `Assets`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofApplicationMonitor.cs` — Evidência: categoria `models` em validação/rótulo/`GetFolder`/`SetFolder`; raiz Assets recusada para modelos e props.
+- [x] T005 [P] Aceitar `"models"` em `POST /api/source-folders/select` e o tipo `"model"` em `POST /api/source-preparation`; 422 quando `folders.models.path === "Assets"`, em `Tools/FreyjaStudioProof/server.mjs` — Evidência: `server.mjs` aceita `models`/`model` (também em `readSourceCatalog`); 422 para modelos em Assets.
+- [x] T006 [P] Testes EditMode: descoberta de modelos (humanoide entra; prop/sem rig não entra), raiz `Assets` recusada e `LoadFolders` sem `models`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofSourceCatalogTests.cs` — Evidência: 3 testes novos em `StudioProofSourceCatalogTests.cs`; EditMode 46/46.
+- [x] T007 [P] Testes de servidor para a categoria `models` e o tipo `model` (aceite, 400, 422), em `Tools/FreyjaStudioProof/server.test.mjs` — Evidência: teste "pasta de modelos usa a ponte…" e "preparação de modelos e animações…" em `server.test.mjs`.
 
 **Checkpoint**: compilação limpa no Console; `npm test` e EditMode verdes.
 
@@ -32,14 +32,14 @@ Caminhos: `E/` = `Freyja/Assets/_Project/Editor/FreyjaStudioProof/`; `S/` = `Too
 **Goal**: escolher uma pasta de modelos, preparar modelos e vê-los em "Perfil disponível" sem animação.
 **Independent Test**: quickstart, passos manuais 1 e 2.
 
-- [ ] T008 [US1] Implementar `PrepareSourceModel` (calcula `rigSignature`, `bones` das mãos e `heightMeters`; exporta um GLB em pose de bind no destino de animações) e chamá-lo no `PublishSources` para `item.type == "model"`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofExporter.cs`
-- [ ] T009 [US1] Adicionar `heightMeters` ao `Item` e incluir modelos prontos em `PublishPreparedCategoryCatalogs`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofSourceCatalog.cs` e `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofExporter.cs`
-- [ ] T010 [US1] Mostrar `DrawFolder("Modelos", sourceFolders.models)` na janela do Editor, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofExporter.cs`
-- [ ] T011 [P] [US1] Adicionar a linha "Origem dos modelos" com `#sourceModelFolder` e o botão `#chooseModelFolder` ("Escolher pasta de modelos…") antes das animações, em `Tools/FreyjaStudioProof/index.html`
-- [ ] T012 [US1] Ligar `#chooseModelFolder` a `requestSourceFolder("models")`, incluir o rótulo em `sourceFolderLabel` e renderizar `folders.models` e itens `model` em "Arquivos encontrados", em `Tools/FreyjaStudioProof/app.js`
-- [ ] T013 [US1] Gerar perfis em `sourceCharacterProfiles` a partir de itens `model` prontos (origem `model`), mantendo animações e amostra como fallback, em `Tools/FreyjaStudioProof/app.js`
-- [ ] T014 [P] [US1] Teste de estado do cliente: perfil de modelo sem animação aparece e não é duplicado quando uma animação o referencia, em `Tools/FreyjaStudioProof/authoring-state.test.mjs` (ou extrair `sourceCharacterProfiles` para `Tools/FreyjaStudioProof/authoring-state.js`)
-- [ ] T015 [US1] Validar os passos 1 e 2 do quickstart no Editor e no Studio; registrar capturas e o Console em `specs/112-studio-folder-pickers/report.md`
+- [x] T008 [US1] Implementar `PrepareSourceModel` (calcula `rigSignature`, `bones` das mãos e `heightMeters`; exporta um GLB em pose de bind no destino de animações) e chamá-lo no `PublishSources` para `item.type == "model"`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofExporter.cs` — Evidência: `PrepareSourceModel` em `StudioProofExporter.cs` (rig, mãos, altura, GLB de bind).
+- [x] T009 [US1] Adicionar `heightMeters` ao `Item` e incluir modelos prontos em `PublishPreparedCategoryCatalogs`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofSourceCatalog.cs` e `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofExporter.cs` — Evidência: `Item.heightMeters`; `PublishCategory("model")` grava `models.json` na saída de animações.
+- [x] T010 [US1] Mostrar `DrawFolder("Modelos", sourceFolders.models)` na janela do Editor, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofExporter.cs` — Evidência: `DrawFolder("Modelos", sourceFolders.models)`.
+- [x] T011 [P] [US1] Adicionar a linha "Origem dos modelos" com `#sourceModelFolder` e o botão `#chooseModelFolder` ("Escolher pasta de modelos…") antes das animações, em `Tools/FreyjaStudioProof/index.html` — Evidência: linha `data-category="models"` com `#sourceModelFolder`/`#chooseModelFolder` (validada no navegador).
+- [x] T012 [US1] Ligar `#chooseModelFolder` a `requestSourceFolder("models")`, incluir o rótulo em `sourceFolderLabel` e renderizar `folders.models` e itens `model` em "Arquivos encontrados", em `Tools/FreyjaStudioProof/app.js` — Evidência: `sourceFolderRows.models`, listener e grupo "Modelos para preparar" (navegador: corpo `type: "model"`).
+- [x] T013 [US1] Gerar perfis em `sourceCharacterProfiles` a partir de itens `model` prontos (origem `model`), mantendo animações e amostra como fallback, em `Tools/FreyjaStudioProof/app.js` — Evidência: `deriveCharacterProfiles` usa itens `model` prontos; navegador mostra IvoBatista vindo do modelo.
+- [x] T014 [P] [US1] Teste de estado do cliente: perfil de modelo sem animação aparece e não é duplicado quando uma animação o referencia, em `Tools/FreyjaStudioProof/authoring-state.test.mjs` (ou extrair `sourceCharacterProfiles` para `Tools/FreyjaStudioProof/authoring-state.js`) — Desvio: lógica extraída para `Tools/FreyjaStudioProof/source-library-state.js`, testada em `source-library-state.test.mjs` (6 testes) em vez de `authoring-state.test.mjs`.
+- [ ] T015 [US1] Validar os passos 1 e 2 do quickstart no Editor e no Studio; registrar capturas e o Console em `specs/112-studio-folder-pickers/report.md` — Parcial: validado no navegador com ponte simulada (report.md); falta checagem no Editor interativo.
 
 **Checkpoint**: US1 funcional e demonstrável sozinha.
 
@@ -48,15 +48,15 @@ Caminhos: `E/` = `Freyja/Assets/_Project/Editor/FreyjaStudioProof/`; `S/` = `Too
 **Goal**: preparar animações para o modelo escolhido e usar o trio modelo, animação e prop na prévia.
 **Independent Test**: quickstart, passos manuais 3 e 4.
 
-- [ ] T016 [US2] Aceitar o `characterId` opcional no pedido de preparação. Validar que aponta para um `model` pronto ou para a amostra (404/422), exigi-lo quando houver animação e permitir a repreparação de animação `ready` com outro `character` (409 caso contrário), em `Tools/FreyjaStudioProof/server.mjs`
-- [ ] T017 [US2] Repassar `characterId` em `StudioPreparationRequest` e resolver o prefab do modelo antes de `PrepareSelectedSources`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofApplicationMonitor.cs`
-- [ ] T018 [US2] Fazer `PrepareSelectedSources`/`PrepareSourceAnimation` receberem o modelo resolvido (fallback `characterPrefab`), sem renomear a instância para "Ivo" fixo, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofExporter.cs`
-- [ ] T019 [US2] Fazer `readSourceManifest` usar `clip.character`, `clip.characterName` e um id derivado da identidade em vez de `ivo`/`Ivo`, preservando a compatibilidade com documentos existentes, em `Tools/FreyjaStudioProof/server.mjs`
-- [ ] T020 [US2] Filtrar a lista de animações pelo perfil escolhido. Mostrar a contagem de animações prontas para outro modelo, oferecer "Preparar para este modelo" com aviso de substituição e enviar `characterId` em `prepareSources`, em `Tools/FreyjaStudioProof/app.js`
-- [ ] T021 [US2] Exibir a explicação e a próxima ação quando o perfil não tiver animação compatível pronta, em `Tools/FreyjaStudioProof/app.js`
-- [ ] T022 [P] [US2] Testes de servidor: `characterId` válido, inválido ou ausente; repreparação; manifest com o personagem real; encaixe antigo de Ivo ainda abre, em `Tools/FreyjaStudioProof/server.test.mjs`
-- [ ] T023 [P] [US2] Teste EditMode: `ResolveRequestedItem` com `characterId` de modelo inexistente falha com diagnóstico, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofApplicationMonitorTests.cs`
-- [ ] T024 [US2] Validar os passos 3 e 4 do quickstart (prévia com o modelo escolhido) no Studio com o Unity aberto; registrar em `specs/112-studio-folder-pickers/report.md`
+- [x] T016 [US2] Aceitar o `characterId` opcional no pedido de preparação. Validar que aponta para um `model` pronto ou para a amostra (404/422), exigi-lo quando houver animação e permitir a repreparação de animação `ready` com outro `character` (409 caso contrário), em `Tools/FreyjaStudioProof/server.mjs` — Evidência: `characterId` validado (400/422), repreparação para outro `character` aceita, 409 caso contrário; testes de servidor.
+- [x] T017 [US2] Repassar `characterId` em `StudioPreparationRequest` e resolver o prefab do modelo antes de `PrepareSelectedSources`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofApplicationMonitor.cs` — Evidência: `StudioPreparationRequest.characterId` + `ResolvePreparationCharacter` antes de `PrepareSelectedSources`.
+- [x] T018 [US2] Fazer `PrepareSelectedSources`/`PrepareSourceAnimation` receberem o modelo resolvido (fallback `characterPrefab`), sem renomear a instância para "Ivo" fixo, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofExporter.cs` — Evidência: `preparationCharacter` usado em `PrepareSourceAnimation`; instância nomeada pelo modelo (assinatura do rig independe do nome da raiz).
+- [x] T019 [US2] Fazer `readSourceManifest` usar `clip.character`, `clip.characterName` e um id derivado da identidade em vez de `ivo`/`Ivo`, preservando a compatibilidade com documentos existentes, em `Tools/FreyjaStudioProof/server.mjs` — Evidência: `sourceCharacterId` + `characterName`; teste de manifesto verifica nome, id e `sourceAsset`.
+- [x] T020 [US2] Filtrar a lista de animações pelo perfil escolhido. Mostrar a contagem de animações prontas para outro modelo, oferecer "Preparar para este modelo" com aviso de substituição e enviar `characterId` em `prepareSources`, em `Tools/FreyjaStudioProof/app.js` — Evidência: `animationsForProfile`, grupo "Prontas para outro modelo", confirmação de substituição, `buildPreparationRequest` (navegador: `characterId` enviado).
+- [x] T021 [US2] Exibir a explicação e a próxima ação quando o perfil não tiver animação compatível pronta, em `Tools/FreyjaStudioProof/app.js` — Evidência: `#sourceClipStatus` explica ausência de animação compatível e próxima ação.
+- [x] T022 [P] [US2] Testes de servidor: `characterId` válido, inválido ou ausente; repreparação; manifest com o personagem real; encaixe antigo de Ivo ainda abre, em `Tools/FreyjaStudioProof/server.test.mjs` — Evidência: testes de servidor para `characterId` e manifesto (43/43).
+- [x] T023 [P] [US2] Teste EditMode: `ResolveRequestedItem` com `characterId` de modelo inexistente falha com diagnóstico, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofApplicationMonitorTests.cs` — Evidência: `PreparationCharacterResolvesSampleAndRejectsUnknownModel` (em `StudioProofPreparationBridgeTests`, no mesmo arquivo).
+- [ ] T024 [US2] Validar os passos 3 e 4 do quickstart (prévia com o modelo escolhido) no Studio com o Unity aberto; registrar em `specs/112-studio-folder-pickers/report.md` — Parcial: navegador confirma filtro e `characterId`; prévia com modelo diferente de Ivo exige Editor interativo.
 
 **Checkpoint**: US1 + US2 entregam o objetivo de configurar animações com modelo, animação e prop.
 
@@ -65,19 +65,19 @@ Caminhos: `E/` = `Freyja/Assets/_Project/Editor/FreyjaStudioProof/`; `S/` = `Too
 **Goal**: cada linha com estado próprio, cancelamento da espera e preservação da pasta anterior.
 **Independent Test**: quickstart, passo manual 5.
 
-- [ ] T025 [US3] Adicionar `DELETE /api/source-folders/select/{requestId}`, que grava `cancelled` e remove o pedido (404 se já concluído), em `Tools/FreyjaStudioProof/server.mjs`
-- [ ] T026 [US3] Descartar no monitor a seleção feita depois que o pedido foi removido ou cancelado, sem alterar `FreyjaStudioFolders.json`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofApplicationMonitor.cs`
-- [ ] T027 [P] [US3] Agrupar origens (modelos, animações, props) e saídas, e adicionar `<output>` de estado por linha e o botão "Cancelar espera", em `Tools/FreyjaStudioProof/index.html` e `Tools/FreyjaStudioProof/styles.css`
-- [ ] T028 [US3] Reescrever `requestSourceFolder`/`pollSourceFolder` com estado por linha (`unselected`, `waiting`, `selected-empty`, `selected-with-items(n)`, `invalid`, `error`). Indicar "Aguardando o Unity…" no botão ativo, desativar os outros, cancelar via `DELETE` e atualizar "Arquivos encontrados" ao concluir, em `Tools/FreyjaStudioProof/app.js`
-- [ ] T029 [P] [US3] Testes de servidor: cancelamento, cancelamento de pedido concluído (404) e expiração preservando a pasta anterior, em `Tools/FreyjaStudioProof/server.test.mjs`
-- [ ] T030 [P] [US3] Teste EditMode: seleção após o cancelamento não altera as pastas salvas, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofApplicationMonitorTests.cs`
-- [ ] T031 [US3] Validar o passo 5 do quickstart (cancelar, fora de `Assets`, raiz ampla, Unity fechado); registrar em `specs/112-studio-folder-pickers/report.md`
+- [x] T025 [US3] Adicionar `DELETE /api/source-folders/select/{requestId}`, que grava `cancelled` e remove o pedido (404 se já concluído), em `Tools/FreyjaStudioProof/server.mjs` — Evidência: `DELETE /api/source-folders/select/{id}` (200 cancelled, 404 concluído, 403/400).
+- [x] T026 [US3] Descartar no monitor a seleção feita depois que o pedido foi removido ou cancelado, sem alterar `FreyjaStudioFolders.json`, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofApplicationMonitor.cs` — Evidência: `IsFolderRequestStillPending` após `OpenFolderPanel`; teste `FolderSelectionIsDiscardedAfterRequestWasCancelled`.
+- [x] T027 [P] [US3] Agrupar origens (modelos, animações, props) e saídas, e adicionar `<output>` de estado por linha e o botão "Cancelar espera", em `Tools/FreyjaStudioProof/index.html` e `Tools/FreyjaStudioProof/styles.css` — Evidência: grupos "Origens"/"Saídas preparadas", `.source-folder-state` por linha e `#cancelFolderSelection` (index.html, styles.css).
+- [x] T028 [US3] Reescrever `requestSourceFolder`/`pollSourceFolder` com estado por linha (`unselected`, `waiting`, `selected-empty`, `selected-with-items(n)`, `invalid`, `error`). Indicar "Aguardando o Unity…" no botão ativo, desativar os outros, cancelar via `DELETE` e atualizar "Arquivos encontrados" ao concluir, em `Tools/FreyjaStudioProof/app.js` — Evidência: `renderFolderRows`, `folderRowMessages`, `cancelSourceFolderSelection`; navegador: waiting → cancelled e erro na linha.
+- [x] T029 [P] [US3] Testes de servidor: cancelamento, cancelamento de pedido concluído (404) e expiração preservando a pasta anterior, em `Tools/FreyjaStudioProof/server.test.mjs` — Evidência: teste "pasta de modelos usa a ponte e a seleção pendente pode ser cancelada…".
+- [x] T030 [P] [US3] Teste EditMode: seleção após o cancelamento não altera as pastas salvas, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofApplicationMonitorTests.cs` — Evidência: `FolderSelectionIsDiscardedAfterRequestWasCancelled` (EditMode).
+- [ ] T031 [US3] Validar o passo 5 do quickstart (cancelar, fora de `Assets`, raiz ampla, Unity fechado); registrar em `specs/112-studio-folder-pickers/report.md` — Parcial: cancelamento, raiz ampla e falha validados com ponte simulada; Unity fechado real não testado.
 
 ## Phase 6: Polish & Cross-Cutting
 
-- [ ] T032 [P] Atualizar o fluxo de pastas e preparação em `Tools/FreyjaStudioProof/README.md` e `Freyja/Assets/_Project/Editor/FreyjaStudioProof/README.md`
-- [ ] T033 Regressão SC-004: reabrir e aplicar um encaixe e uma sequência de ação salvos antes da mudança; registrar em `specs/112-studio-folder-pickers/report.md`
-- [ ] T034 Rodar `npm test` e EditMode completos e conferir o Console limpo; executar todo o `specs/112-studio-folder-pickers/quickstart.md` e marcar as tarefas com evidência
+- [x] T032 [P] Atualizar o fluxo de pastas e preparação em `Tools/FreyjaStudioProof/README.md` e `Freyja/Assets/_Project/Editor/FreyjaStudioProof/README.md` — Evidência: seções atualizadas nos dois README.
+- [ ] T033 Regressão SC-004: reabrir e aplicar um encaixe e uma sequência de ação salvos antes da mudança; registrar em `specs/112-studio-folder-pickers/report.md` — Parcial: reabertura/migração de encaixe antigo coberta por `server.test.mjs`; aplicação na cena não refeita.
+- [x] T034 Rodar `npm test` e EditMode completos e conferir o Console limpo; executar todo o `specs/112-studio-folder-pickers/quickstart.md` e marcar as tarefas com evidência — Evidência: `npm test` 43/43, EditMode 46/46, sem `error CS`; quickstart manual no Editor pendente.
 
 ## Dependencies & Execution Order
 

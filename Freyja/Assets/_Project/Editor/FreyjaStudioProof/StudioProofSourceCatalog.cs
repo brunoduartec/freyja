@@ -15,6 +15,7 @@ namespace Freyja.StudioProof.Editor
         [Serializable] internal sealed class Folder { public string guid = ""; public string path = ""; public string diagnostic = ""; }
         [Serializable] internal sealed class Folders
         {
+            public Folder models = new();
             public Folder animations = new();
             public Folder props = new();
             public Folder animationOutput = new();
@@ -28,7 +29,7 @@ namespace Freyja.StudioProof.Editor
             public Identity sourceAsset, character;
             public string characterName, characterPath;
             public string exportedName, rigSignature;
-            public float durationSeconds;
+            public float durationSeconds, heightMeters;
             public float preparedScaleFactor = 1f;
             public bool loop, scaleProfileApplied;
             public Bone[] bones;
@@ -47,6 +48,7 @@ namespace Freyja.StudioProof.Editor
                 var result = File.Exists(path)
                     ? JsonUtility.FromJson<Folders>(File.ReadAllText(path)) ?? new Folders()
                     : new Folders();
+                result.models ??= new Folder();
                 result.animations ??= new Folder();
                 result.props ??= new Folder();
                 result.animationOutput ??= new Folder();
@@ -124,6 +126,7 @@ namespace Freyja.StudioProof.Editor
         internal static List<Item> Discover(Folders folders)
         {
             var result = new List<Item>();
+            AddFolder(folders.models, "model", result);
             AddFolder(folders.animations, "animation", result);
             AddFolder(folders.props, "prop", result);
             return result.OrderBy(item => item.name, StringComparer.OrdinalIgnoreCase).ThenBy(item => item.path, StringComparer.Ordinal).ThenBy(item => item.id, StringComparer.Ordinal).ToList();
@@ -132,9 +135,9 @@ namespace Freyja.StudioProof.Editor
         {
             var root = ResolveFolder(folder);
             if (string.IsNullOrEmpty(root)) return;
-            if (type == "prop" && string.Equals(root, "Assets", StringComparison.OrdinalIgnoreCase))
+            if (type != "animation" && string.Equals(root, "Assets", StringComparison.OrdinalIgnoreCase))
             {
-                folder.diagnostic = "A raiz Assets é ampla demais para props; selecione uma pasta dedicada.";
+                folder.diagnostic = "A raiz Assets é ampla demais para " + (type == "model" ? "modelos" : "props") + "; selecione uma pasta dedicada.";
                 return;
             }
             try
@@ -150,6 +153,7 @@ namespace Freyja.StudioProof.Editor
                         var normalizedPath = path.Replace('\\', '/');
                         if (type == "prop" && IsNonHandheldArtPath(normalizedPath)) continue;
                         if (type == "prop" && IsRiggedCharacter(asset as GameObject)) continue;
+                        if (type == "model" && !IsCharacterModel(asset as GameObject)) continue;
                         var identity = Identify(asset);
                         if (result.Any(item => item.type == type && item.guid == identity.guid && item.localFileId == identity.localFileId)) continue;
                         result.Add(new Item { id = identity.guid + ":" + identity.localFileId, guid = identity.guid, localFileId = identity.localFileId,
@@ -161,10 +165,15 @@ namespace Freyja.StudioProof.Editor
             catch (Exception ex) { folder.diagnostic = "Falha ao ler pasta: " + ex.Message; }
         }
 
-        private static bool IsRiggedCharacter(GameObject asset)
+        internal static bool IsRiggedCharacter(GameObject asset)
         {
             if (!asset) return false;
             return asset.GetComponentsInChildren<Animator>(true).Any(animator => animator && animator.isHuman);
+        }
+
+        internal static bool IsCharacterModel(GameObject asset)
+        {
+            return IsRiggedCharacter(asset) && asset.GetComponentsInChildren<SkinnedMeshRenderer>(true).Any(renderer => renderer && renderer.sharedMesh);
         }
 
         private static bool IsNonHandheldArtPath(string path)

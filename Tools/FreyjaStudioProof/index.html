@@ -62,20 +62,24 @@
         <section>
           <details id="sourcePanel" open>
           <summary>Biblioteca do projeto</summary>
-          <p class="hint">Escolha um personagem, uma animação compatível e um prop. Os arquivos originais ficam no projeto; o Studio prepara apenas o que você marcar.</p>
+          <p class="hint">Escolha um modelo de personagem, uma animação compatível e um prop. Os arquivos originais ficam no projeto; o Studio prepara apenas o que você marcar.</p>
           <button id="refreshSources" type="button">Atualizar biblioteca</button>
           <p id="sourceStatus" class="hint" role="status">Buscando pastas configuradas…</p>
           <div class="source-folder-picker">
-            <label class="source-folder-choice"><span>Origem das animações</span><output id="sourceAnimationFolder">Não selecionada</output><button id="chooseAnimationFolder" type="button">Escolher pasta de animações…</button></label>
-            <label class="source-folder-choice"><span>Origem dos props</span><output id="sourcePropFolder">Não selecionada</output><button id="choosePropFolder" type="button">Escolher pasta de props…</button></label>
-            <label class="source-folder-choice"><span>Saída preparada de animações</span><output id="animationOutputFolder">Carregando…</output><button id="chooseAnimationOutputFolder" type="button">Escolher destino…</button></label>
-            <label class="source-folder-choice"><span>Saída preparada de props</span><output id="propOutputFolder">Carregando…</output><button id="choosePropOutputFolder" type="button">Escolher destino…</button></label>
+            <h3 class="source-folder-group">Origens</h3>
+            <div class="source-folder-choice" data-category="models"><span>Origem dos modelos</span><output id="sourceModelFolder">Não selecionada</output><output id="sourceModelFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="chooseModelFolder" type="button">Escolher pasta de modelos…</button></div>
+            <div class="source-folder-choice" data-category="animations"><span>Origem das animações</span><output id="sourceAnimationFolder">Não selecionada</output><output id="sourceAnimationFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="chooseAnimationFolder" type="button">Escolher pasta de animações…</button></div>
+            <div class="source-folder-choice" data-category="props"><span>Origem dos props</span><output id="sourcePropFolder">Não selecionada</output><output id="sourcePropFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="choosePropFolder" type="button">Escolher pasta de props…</button></div>
+            <h3 class="source-folder-group">Saídas preparadas</h3>
+            <div class="source-folder-choice" data-category="animationOutput"><span>Saída preparada de animações e modelos</span><output id="animationOutputFolder">Carregando…</output><output id="animationOutputFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="chooseAnimationOutputFolder" type="button">Escolher destino…</button></div>
+            <div class="source-folder-choice" data-category="propOutput"><span>Saída preparada de props</span><output id="propOutputFolder">Carregando…</output><output id="propOutputFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="choosePropOutputFolder" type="button">Escolher destino…</button></div>
           </div>
+          <button id="cancelFolderSelection" type="button" hidden>Cancelar espera</button>
           <p id="folderSelectionStatus" class="hint" role="status" aria-live="polite"></p>
-          <p class="hint">Catálogos `animations.json` e `props.json` são saídas preparadas. O encaixe salvo fica em Attachments; GLBs e índice de prévia permanecem no cache do Studio.</p>
+          <p class="hint">Catálogos `models.json`, `animations.json` e `props.json` são saídas preparadas. O encaixe salvo fica em Attachments; GLBs e índice de prévia permanecem no cache do Studio.</p>
           <div class="source-steps">
             <div class="source-step">
-              <h3><span>1</span> Personagem</h3>
+              <h3><span>1</span> Modelo</h3>
               <label for="sourceCharacter">Perfil disponível</label>
               <select id="sourceCharacter"><option value="">Carregando perfis…</option></select>
               <p id="sourceCharacterStatus" class="hint" role="status"></p>
@@ -84,6 +88,7 @@
               <h3><span>2</span> Animação</h3>
               <label for="sourceClip">Escolha uma animação preparada</label>
               <select id="sourceClip"><option value="">Nenhuma animação pronta</option></select>
+              <p id="sourceClipStatus" class="hint" role="status"></p>
             </div>
             <div class="source-step">
               <h3><span>3</span> Prop</h3>

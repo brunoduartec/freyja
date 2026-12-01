@@ -35,3 +35,8 @@ Known limits from the local smoke export:
 - The source bucket's material reference is missing in this worktree. The exporter assigns a temporary neutral Built-in Standard material to the preview instance so its mesh remains visible; it does not create or modify a material asset.
 - This is an export proof, not the Unity-side pose measurement or attachment round trip. It does not validate visual fidelity, root-motion equivalence, or the saved adjustment against an instance in a scene.
 - The fishing preview uses `HumanF@Fishing01 - Loop` from the existing Kevin Iglesias animation asset, authorized for the local Studio preview. The Ivo world schedule currently has no `fish` entry, so normal Play Mode does not enter fishing for this NPC; the saved prop override is exercised by the importer and the fish activity selector is covered by Edit Mode tests.
+
+## Pastas do Studio e modelos
+
+`FreyjaStudioFolders.json` guarda as origens `models`, `animations` e `props` e as saídas `animationOutput` e `propOutput` (configurações antigas sem `models` continuam válidas). A ponte (`StudioProofApplicationMonitor`) aceita a categoria `models` e recusa a raiz `Assets` para modelos e props. Pedidos de preparação com animações trazem `characterId`; `StudioProofExporter.ResolvePreparationCharacter` resolve o modelo pela pasta de modelos ou pelo prefab de Ivo da amostra, e `PrepareSourceAnimation` exporta o clip com esse modelo. `PrepareSourceModel` grava assinatura do rig, mãos, altura e um GLB em pose de bind; o catálogo `models.json` é publicado na saída de animações. Uma seleção de pasta cancelada no Studio é descartada quando o painel nativo fecha.
+

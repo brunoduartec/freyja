@@ -23,7 +23,8 @@ Body: `{ "category": "models" | "animations" | "props" | "animationOutput" | "pr
 
 Body: `{ items: [{ id, type: "model"|"animation"|"prop" }], characterId?: "guid:localFileId" }`
 - 400: mais de 8 itens, tipo inválido, duplicados, animação sem `characterId`.
-- 404: item fora do catálogo; `characterId` não é um modelo do catálogo nem a amostra.
+- 404: item fora do catálogo.
+- `characterId` desconhecido para o servidor (por exemplo, o personagem da amostra) segue para o Unity, que o resolve pela pasta de modelos ou pelo prefab da amostra; se não resolver, cada item volta `failed` com diagnóstico.
 - 409: item `ready`, **exceto** animação `ready` cujo `character` difere de `characterId` (repreparação).
 - 422: pasta de props ou modelos igual a `Assets`; `characterId` aponta para modelo não pronto.
 

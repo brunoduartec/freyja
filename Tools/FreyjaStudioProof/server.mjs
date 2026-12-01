@@ -77,7 +77,7 @@ async function safePath(base, requested) {
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const staticFiles = new Set(["index.html", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js",
-  "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "capture-preview.html", "capture-preview.js"]);
+  "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "capture-preview.html", "capture-preview.js"]);
 
 function httpError(status, message) {
   return Object.assign(new Error(message), { status });
@@ -223,7 +223,7 @@ async function readSourceCatalog() {
       !/^[a-f0-9]{32}$/.test(catalog.generationId)) throw new Error("Catálogo de pastas inválido.");
   for (const item of catalog.items) {
     if (!/^[a-f0-9]{32}:-?[0-9]+$/i.test(item.id ?? "") ||
-        !["animation", "prop"].includes(item.type)) throw new Error("Identidade de recurso inválida.");
+        !["model", "animation", "prop"].includes(item.type)) throw new Error("Identidade de recurso inválida.");
   }
   return catalog;
 }
@@ -236,6 +236,14 @@ async function publishedSourceFile(requested) {
   const path = await safePath(previewRoot, requested);
   if (sha256(await readFile(path)) !== item.hash) throw new Error("A prévia não corresponde ao recurso publicado.");
   return path;
+}
+
+function identityKey(identity) {
+  return identity?.guid && identity?.localFileId !== undefined ? `${identity.guid}:${identity.localFileId}`.toLowerCase() : "";
+}
+
+function sourceCharacterId(identity) {
+  return identity?.guid ? `character-${identity.guid}-${identity.localFileId}`.toLowerCase() : "character";
 }
 
 async function readSourceManifest(clipId, propId) {
@@ -253,8 +261,8 @@ async function readSourceManifest(clipId, propId) {
     schemaVersion: 1,
     generationId: catalog.generationId,
     referenceCharacterHeightMeters: catalog.referenceCharacterHeightMeters,
-    character: { id: "ivo", name: "Ivo", sourceAsset: clip.character,
-      previewPath: clip.previewPath, rigSignature: clip.rigSignature },
+    character: { id: sourceCharacterId(clip.character), name: clip.characterName || "Personagem preparado",
+      sourceAsset: clip.character, previewPath: clip.previewPath, rigSignature: clip.rigSignature },
     clips: [clip], bones: clip.bones, props: [prop],
     exporter: { name: "UnityGLTF", version: "2.25.1" },
   };
@@ -1062,7 +1070,7 @@ async function handle(req, res) {
     if (!authorized(req)) return response(res, 403, { error: "Seleção de pastas requer a credencial de autoria local." });
     try {
       const input = await readBody(req, 1_024);
-      if (!new Set(["animations", "props", "animationOutput", "propOutput"]).has(input?.category)) {
+      if (!new Set(["models", "animations", "props", "animationOutput", "propOutput"]).has(input?.category)) {
         throw httpError(400, "Selecione uma origem ou destino de saída válido.");
       }
       const request = {
@@ -1093,25 +1101,41 @@ async function handle(req, res) {
       }
       const seen = new Set();
       const items = input.items.map(item => {
-        if (!item || !/^[a-f0-9]{32}:-?[0-9]+$/i.test(item.id ?? "") || !["animation", "prop"].includes(item.type)) {
+        if (!item || !/^[a-f0-9]{32}:-?[0-9]+$/i.test(item.id ?? "") || !["model", "animation", "prop"].includes(item.type)) {
           throw httpError(400, "Cada recurso precisa de identidade Unity e categoria válidas.");
         }
         if (seen.has(item.id)) throw httpError(400, "O pedido contém recursos duplicados.");
         seen.add(item.id);
         return { id: item.id, type: item.type };
       });
+      const hasAnimation = items.some(item => item.type === "animation");
+      const characterId = input?.characterId ?? null;
+      if (characterId !== null && !/^[a-f0-9]{32}:-?[0-9]+$/i.test(characterId)) {
+        throw httpError(400, "O modelo escolhido precisa de identidade Unity válida.");
+      }
+      if (hasAnimation && !characterId) throw httpError(400, "Escolha um modelo de personagem antes de preparar animações.");
       const catalog = await readSourceCatalog();
       if (items.some(item => item.type === "prop" && catalog.folders?.props?.path === "Assets")) {
         throw httpError(422, "A pasta de props está ampla demais. Escolha uma pasta específica de props antes de preparar objetos.");
       }
+      if (items.some(item => item.type === "model" && catalog.folders?.models?.path === "Assets")) {
+        throw httpError(422, "A pasta de modelos está ampla demais. Escolha uma pasta específica de modelos.");
+      }
+      const characterModel = characterId
+        ? catalog.items.find(entry => entry.type === "model" && entry.id.toLowerCase() === characterId.toLowerCase()) : null;
+      if (hasAnimation && characterModel && characterModel.status !== "ready") {
+        throw httpError(422, `Prepare o modelo ${characterModel.name} antes de preparar animações para ele.`);
+      }
       for (const item of items) {
         const found = catalog.items.find(entry => entry.id === item.id && entry.type === item.type);
         if (!found) throw httpError(404, "Um dos recursos não está mais no catálogo. Atualize a biblioteca.");
-        if (!["not-prepared", "failed"].includes(found.status)) {
+        const preparedForOtherCharacter = found.type === "animation" && found.status === "ready" &&
+          characterId && identityKey(found.character) !== characterId.toLowerCase();
+        if (!["not-prepared", "failed"].includes(found.status) && !preparedForOtherCharacter) {
           throw httpError(409, found.status === "ready" ? `${found.name} já está preparado.` : `${found.name} não pode ser preparado agora.`);
         }
       }
-      const request = { requestId: randomUUID(), items, status: "pending", createdAtUtc: new Date().toISOString() };
+      const request = { requestId: randomUUID(), items, ...(characterId ? { characterId } : {}), status: "pending", createdAtUtc: new Date().toISOString() };
       await serializeBridgeRequestWrite(async () => {
         const preparationPending = await hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS);
         const folderPending = await hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS);
@@ -1150,6 +1174,26 @@ async function handle(req, res) {
       response(res, 200, { requestId, status: "pending" }, { "Cache-Control": "no-store" });
     } catch (error) {
       response(res, 500, { error: "Não foi possível consultar a preparação: " + error.message }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
+  if (url.pathname.startsWith("/api/source-folders/select/") && req.method === "DELETE") {
+    if (!authorized(req)) return response(res, 403, { error: "Seleção de pastas requer a credencial de autoria local." });
+    const requestId = url.pathname.slice("/api/source-folders/select/".length);
+    if (!uuid.test(requestId)) return response(res, 400, { error: "ID de solicitação inválido." }, { "Cache-Control": "no-store" });
+    try {
+      let cancelled = null;
+      await serializeBridgeRequestWrite(async () => {
+        const [current, result] = await Promise.all([readJsonFile(sourceFolderRequestPath), readJsonFile(sourceFolderResponsePath)]);
+        if (current?.requestId !== requestId || result?.requestId === requestId) return;
+        cancelled = { requestId, status: "cancelled", diagnostic: "Seleção cancelada no Studio; a pasta anterior foi mantida." };
+        await writeAtomicJson(sourceFolderResponsePath, cancelled);
+        await rm(sourceFolderRequestPath, { force: true });
+      });
+      if (!cancelled) return response(res, 404, { error: "Solicitação já concluída ou inexistente." }, { "Cache-Control": "no-store" });
+      response(res, 200, cancelled, { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, 500, { error: "Não foi possível cancelar a seleção: " + error.message }, { "Cache-Control": "no-store" });
     }
     return;
   }

@@ -216,7 +216,11 @@ namespace Freyja.StudioProof.Editor
                 }
                 if (requested.Count > 0)
                 {
-                    try { outcomes.AddRange(ToPreparationOutcomes(StudioProofExporter.PrepareSelectedSources(requested))); }
+                    try
+                    {
+                        var character = StudioProofExporter.ResolvePreparationCharacter(request.characterId, discovered);
+                        outcomes.AddRange(ToPreparationOutcomes(StudioProofExporter.PrepareSelectedSources(requested, character)));
+                    }
                     catch (Exception exception)
                     {
                         outcomes.AddRange(requested.Select(item => new StudioPreparationOutcome
@@ -259,9 +263,11 @@ namespace Freyja.StudioProof.Editor
             if (DateTime.TryParse(request.createdAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var createdAt) &&
                 (DateTime.UtcNow - createdAt.ToUniversalTime()).TotalMinutes >= 3)
                 throw new InvalidOperationException("A solicitação de preparação expirou.");
-            if (request.items.Any(item => item == null || (item.type != "animation" && item.type != "prop") ||
+            if (request.items.Any(item => item == null || (item.type != "animation" && item.type != "prop" && item.type != "model") ||
                 !IsStableIdentity(item.id)) || request.items.GroupBy(item => item.id + ":" + item.type).Any(group => group.Count() > 1))
                 throw new InvalidOperationException("A solicitação contém categoria ou identidade inválida.");
+            if (request.items.Any(item => item.type == "animation") && !IsStableIdentity(request.characterId))
+                throw new InvalidOperationException("Escolha um modelo de personagem antes de preparar animações.");
         }
 
         private static bool IsStableIdentity(string value)
@@ -328,7 +334,7 @@ namespace Freyja.StudioProof.Editor
             if (!File.Exists(requestPath)) return;
             var request = JsonUtility.FromJson<StudioFolderSelectionRequest>(File.ReadAllText(requestPath));
             if (request == null || !Guid.TryParse(request.requestId, out _) ||
-                (request.category != "animations" && request.category != "props" &&
+                (request.category != "models" && request.category != "animations" && request.category != "props" &&
                  request.category != "animationOutput" && request.category != "propOutput"))
             {
                 WriteFolderSelectionResult(new StudioFolderSelectionResult
@@ -363,6 +369,7 @@ namespace Freyja.StudioProof.Editor
             {
                 var label = request.category switch
                 {
+                    "models" => "modelos",
                     "animations" => "animações",
                     "props" => "props",
                     "animationOutput" => "saída preparada de animações",
@@ -373,6 +380,7 @@ namespace Freyja.StudioProof.Editor
                 var start = StudioProofSourceCatalog.ResolveFolder(currentFolder);
                 if (string.IsNullOrEmpty(start)) start = Application.dataPath;
                 var selectedPath = EditorUtility.OpenFolderPanel("Selecionar pasta de " + label, start, "");
+                if (!IsFolderRequestStillPending(requestPath, request.requestId)) return;
                 if (string.IsNullOrEmpty(selectedPath))
                 {
                     WriteFolderSelectionResult(new StudioFolderSelectionResult { requestId = request.requestId, status = "cancelled" });
@@ -388,6 +396,8 @@ namespace Freyja.StudioProof.Editor
                 var assetPath = "Assets" + fullPath.Substring(assetsRoot.Length).Replace('\\', '/');
                 if (request.category.EndsWith("Output", StringComparison.Ordinal) && assetPath == "Assets")
                     throw new InvalidOperationException("Escolha uma subpasta de Assets para o destino do catálogo.");
+                if ((request.category == "models" || request.category == "props") && assetPath == "Assets")
+                    throw new InvalidOperationException("A raiz Assets é ampla demais para " + label + "; escolha uma subpasta dedicada.");
                 if (!AssetDatabase.IsValidFolder(assetPath)) throw new InvalidOperationException("A pasta escolhida não existe no projeto Unity.");
                 var guid = AssetDatabase.AssetPathToGUID(assetPath);
                 if (string.IsNullOrEmpty(guid)) throw new InvalidOperationException("A pasta não possui um GUID de asset válido.");
@@ -431,6 +441,7 @@ namespace Freyja.StudioProof.Editor
         {
             return category switch
             {
+                "models" => folders.models,
                 "animations" => folders.animations,
                 "props" => folders.props,
                 "animationOutput" => folders.animationOutput,
@@ -443,12 +454,24 @@ namespace Freyja.StudioProof.Editor
         {
             switch (category)
             {
+                case "models": folders.models = folder; break;
                 case "animations": folders.animations = folder; break;
                 case "props": folders.props = folder; break;
                 case "animationOutput": folders.animationOutput = folder; break;
                 case "propOutput": folders.propOutput = folder; break;
                 default: throw new InvalidOperationException("Categoria de pasta inválida.");
             }
+        }
+
+        internal static bool IsFolderRequestStillPending(string requestPath, string requestId)
+        {
+            try
+            {
+                if (!File.Exists(requestPath)) return false;
+                var current = JsonUtility.FromJson<StudioFolderSelectionRequest>(File.ReadAllText(requestPath));
+                return current != null && string.Equals(current.requestId, requestId, StringComparison.Ordinal);
+            }
+            catch { return false; }
         }
 
         private static void WriteFolderSelectionResult(StudioFolderSelectionResult result)
@@ -485,7 +508,7 @@ namespace Freyja.StudioProof.Editor
             public string diagnostic;
         }
 
-        [Serializable] private sealed class StudioPreparationRequest { public string requestId; public string createdAtUtc; public StudioPreparationItem[] items; }
+        [Serializable] private sealed class StudioPreparationRequest { public string requestId; public string createdAtUtc; public string characterId; public StudioPreparationItem[] items; }
         [Serializable] private sealed class StudioPreparationItem { public string id; public string type; }
         [Serializable] private sealed class StudioPreparationOutcome { public string id; public string type; public string status; public string diagnostic; public string previewPath; }
         [Serializable] private sealed class StudioPreparationResponse { public string requestId; public string status; public string diagnostic; public string generationId; public StudioPreparationOutcome[] items; }

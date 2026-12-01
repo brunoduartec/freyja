@@ -44,5 +44,60 @@ namespace Freyja.StudioProof.Tests
             discover.Invoke(null, new[] { folders });
             Assert.That((string)folder.GetType().GetField("diagnostic", Flags).GetValue(folder), Does.Contain("indisponível"));
         }
+
+        [Test] public void DiscoversOnlyHumanoidCharacterModelsInModelsFolder()
+        {
+            const string ivo = "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab";
+            Assert.That(AssetDatabase.CopyAsset(ivo, Root + "/Nested/Character.prefab"), Is.True);
+            var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            try { PrefabUtility.SaveAsPrefabAsset(cube, Root + "/Nested/Crate.prefab"); }
+            finally { UnityEngine.Object.DestroyImmediate(cube); }
+            var rigless = new GameObject("RiglessAnimator", typeof(Animator));
+            try { PrefabUtility.SaveAsPrefabAsset(rigless, Root + "/Nested/RiglessAnimator.prefab"); }
+            finally { UnityEngine.Object.DestroyImmediate(rigless); }
+
+            var folders = CreateFolders("models", Root + "/Nested");
+            var entries = Discover(folders);
+            Assert.That(entries.Select(e => Field<string>(e, "type")), Is.All.EqualTo("model"));
+            Assert.That(entries.Select(e => Field<string>(e, "path")), Is.EqualTo(new[] { Root + "/Nested/Character.prefab" }));
+            Assert.That(entries.Single().GetType().GetField("status", Flags).GetValue(entries.Single()), Is.EqualTo("not-prepared"));
+        }
+
+        [Test] public void RefusesAssetsRootForModels()
+        {
+            var folders = CreateFolders("models", "Assets");
+            var entries = Discover(folders);
+            Assert.That(entries.Any(e => Field<string>(e, "type") == "model"), Is.False);
+            var folder = folders.GetType().GetField("models", Flags).GetValue(folders);
+            Assert.That(Field<string>(folder, "diagnostic"), Does.Contain("ampla demais"));
+        }
+
+        [Test] public void LoadsLegacySettingsWithoutModelsFolder()
+        {
+            var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "freyja-folders-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                System.IO.File.WriteAllText(path, "{\"animations\":{\"guid\":\"\",\"path\":\"\",\"diagnostic\":\"\"}}");
+                var folders = catalog.GetMethod("LoadFolders", Flags).Invoke(null, new object[] { path });
+                var models = folders.GetType().GetField("models", Flags).GetValue(folders);
+                Assert.That(models, Is.Not.Null);
+                Assert.That(Field<string>(models, "path"), Is.Empty);
+            }
+            finally { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
+        }
+
+        private object CreateFolders(string category, string path)
+        {
+            var folders = Activator.CreateInstance(catalog.GetNestedType("Folders", Flags), true);
+            var folder = folders.GetType().GetField(category, Flags).GetValue(folders);
+            folder.GetType().GetField("guid", Flags).SetValue(folder, AssetDatabase.AssetPathToGUID(path));
+            folder.GetType().GetField("path", Flags).SetValue(folder, path);
+            return folders;
+        }
+
+        private object[] Discover(object folders) =>
+            ((IEnumerable)catalog.GetMethod("Discover", Flags).Invoke(null, new[] { folders })).Cast<object>().ToArray();
+
+        private static T Field<T>(object target, string name) => (T)target.GetType().GetField(name, Flags).GetValue(target);
     }
 }
