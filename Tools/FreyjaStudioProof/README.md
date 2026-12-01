@@ -12,7 +12,7 @@ Abra `http://127.0.0.1:18009/` (Docker) ou `http://127.0.0.1:8009/` (`npm start`
 
 O Studio completo anterior (Biblioteca, Encaixe e Ação) continua em `/avancado`. Para conferir o atalho **Encaixar prop nesta combinação**, rode `node ui-library-shortcut.check.mjs http://127.0.0.1:18009/ [pastaDeCapturas]` (5 rodadas, sem alterar o projeto). O servidor manda `Cache-Control: no-cache` nos arquivos da página, então depois de atualizar o Studio basta recarregar.
 
-**Atenção:** `ui-save-apply.check.mjs` grava encaixes e os aplica na cena `Ilha_Principal` pelo Unity. Rode só quando quiser essa mudança, ou reverta depois.
+`ui-save-apply.check.mjs` aplica encaixes de verdade na `Ilha_Principal` pelo Unity, dentro de uma **sessão de teste**: o Unity guarda uma cópia da cena antes e a restaura no fim, e os documentos criados pelo teste são apagados. Ele exige o Editor aberto, fora do Play Mode, só com a cena principal carregada e sem alterações não salvas. Se o teste for interrompido no meio, use **Freyja › Studio › Restaurar cena do teste** (ou **Descartar cópia do teste** para manter a cena como está).
 
 Viewer local descartável para comparar um rig e um prop com um manifesto gerado pelo Unity Editor. Depende do exportador e de um manifesto válido para exibir a amostra.
 
