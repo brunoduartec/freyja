@@ -92,6 +92,7 @@ const preview = new PreviewScene($("viewport"), {
         const segment = state.actionDraft.segments[sequencePosition.index];
         const clip = sourceCatalog?.items.find((item) => item.id === `${segment.clip.guid}:${segment.clip.localFileId}`);
         $("sequenceCurrent").textContent = `${sequencePosition.index + 1}/${state.actionDraft.segments.length} · ${clip?.name ?? "Clip"}`;
+        $("propState").textContent = propStateLabel(preview.sequenceProp?.state);
       }
     }
   },
@@ -408,7 +409,10 @@ function renderActionComposer() {
     return item;
   }));
   $("sequenceDuration").textContent = segments.length ? `${sequenceDuration(segments).toFixed(3)} s` : "0.000 s";
-  if (!state.sequencePreviewActive) $("sequenceCurrent").textContent = "Nenhum";
+  if (!state.sequencePreviewActive) {
+    $("sequenceCurrent").textContent = "Nenhum";
+    $("propState").textContent = "Nenhum";
+  }
 }
 
 // Prop e eventos (spec 109): um prop por ação; attach/detach ancorados a segmentos.
@@ -490,6 +494,37 @@ function renderActionProp() {
   for (const id of ["attachSegment", "attachTime", "detachSegment", "detachTime"]) $(id).disabled = !hasProp;
 }
 
+// Plano do prop para a prévia: referências do catálogo, encaixe e eventos do rascunho; sem efeito de jogo.
+function sequencePropPlan(draft) {
+  if (!draft?.prop) return null;
+  const item = propCatalogItems().find((candidate) => candidate.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`);
+  if (!item?.previewPath) throw new Error("O prop escolhido não tem prévia publicada na geração atual.");
+  return {
+    previewPath: item.previewPath,
+    fit: draft.prop.fit,
+    anchor: draft.prop.anchor,
+    segments: draft.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
+    events: draft.events,
+  };
+}
+
+function propStateLabel(propState) {
+  if (!propState) return "Sem prop";
+  if (propState.attached) return "Anexado";
+  const event = state.actionDraft?.events?.find((item) => item.id === propState.lastEventId);
+  return event?.type === "detach" ? "Solto" : "Solto · antes do attach";
+}
+
+async function refreshSequenceProp() {
+  if (!state.sequencePreviewActive) return;
+  try {
+    await preview.setSequenceProp(sequencePropPlan(state.actionDraft));
+    preview.seekSequence(preview.sequenceTime);
+  } catch (error) {
+    setActionComposerStatus(error.message, "error");
+  }
+}
+
 // Lê o formulário para o rascunho. Valores vazios viram NaN, que a API recusa com diagnóstico.
 function readActionPropForm() {
   const draft = state.actionDraft;
@@ -537,6 +572,7 @@ function wireActionPropControls() {
     control.addEventListener("change", () => {
       sync();
       renderActionProp();
+      refreshSequenceProp();
     });
   }
 }
@@ -637,6 +673,7 @@ async function previewActionSequence() {
     setActionComposerStatus("Carregando a prévia da sequência…");
     const loaded = await preview.loadSequence(items);
     if (loaded === false && !preview.sequenceMode) return;
+    await preview.setSequenceProp(sequencePropPlan(draft));
     state.sequencePreviewActive = true;
     $("restoreActionPreview").hidden = false;
     $("time").disabled = false;

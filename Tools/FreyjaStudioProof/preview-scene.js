@@ -3,9 +3,29 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mapSequenceTime, sequenceDuration } from "./action-sequence-state.js";
+import { applyAttachmentTransform } from "./attachment-preview.js";
+import { propStateAt } from "./action-event-state.js";
 
 function assetUrl(path) {
   return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
+}
+
+// O GLB de cada clip tem uma raiz própria (ex.: "IvoBatista_1"), então o caminho do catálogo não casa inteiro.
+// O trecho esquelético (a partir de "mixamorig*") é o mesmo nos dois; a busca exige correspondência exata nele.
+function findSkeletonBone(root, nodePath) {
+  const parts = nodePath.split("/").filter(Boolean).map((part) => part.replaceAll(":", ""));
+  const start = parts.findIndex((part) => part.startsWith("mixamorig"));
+  const skeleton = start >= 0 ? parts.slice(start) : parts.slice(-1);
+  const matches = [];
+  root.traverse((candidate) => {
+    const chain = [];
+    for (let current = candidate; current && current !== root; current = current.parent) chain.unshift(current.name.replaceAll(":", ""));
+    if (chain.length < skeleton.length) return;
+    const offset = chain.length - skeleton.length;
+    if (skeleton.every((part, index) => chain[offset + index] === part)) matches.push(candidate);
+  });
+  if (matches.length !== 1) throw new Error("A âncora do prop não corresponde a um único osso no GLB da sequência: " + nodePath);
+  return matches[0];
 }
 
 export class PreviewScene {
@@ -173,6 +193,7 @@ export class PreviewScene {
     this.prop = null;
     this.propModel = null;
     this.boneObject = null;
+    this.sequenceProp = null;
     this.scene.add(this.character);
     this.mixer = new THREE.AnimationMixer(this.character);
     this.action = null;
@@ -212,9 +233,64 @@ export class PreviewScene {
     this.mixer.setTime(mapped.localTime);
     this.action.paused = wasPaused || !this.playing || this.transformDragging;
     this.sequenceTime = Math.min(Math.max(absoluteTime, 0), this.duration);
+    if (this.sequenceProp) this.applySequencePropState(this.sequenceTime);
     this.character.updateMatrixWorld(true);
     if (!this._captureInProgress) this.onFrame(this.sequenceTime, this.duration, mapped);
     return this.sequenceTime;
+  }
+
+  // Prop da sequência (spec 109): o estado vem só do tempo global; não há efeitos de jogo nem histórico.
+  async setSequenceProp(plan) {
+    if (!this.sequenceMode || !this.character) throw new Error("Carregue a sequência antes de definir o prop.");
+    this.clearSequenceProp();
+    if (!plan) {
+      this.seekSequence(this.sequenceTime);
+      return false;
+    }
+    const gltf = await this.loader.loadAsync(assetUrl(plan.previewPath));
+    if (!this.sequenceMode || !this.character) {
+      this.disposeObject(gltf.scene);
+      return false;
+    }
+    let bone;
+    try {
+      bone = findSkeletonBone(this.character, plan.anchor.nodePath);
+    } catch (error) {
+      this.disposeObject(gltf.scene);
+      throw error;
+    }
+    this.prop = new THREE.Group();
+    this.prop.name = "FreyjaSequenceProp";
+    this.propModel = gltf.scene;
+    this.prop.add(this.propModel);
+    this.boneObject = bone;
+    applyAttachmentTransform(this, plan.fit);
+    this.sequenceProp = { segments: plan.segments, events: plan.events, boneObject: bone };
+    this.seekSequence(this.sequenceTime);
+    return true;
+  }
+
+  clearSequenceProp() {
+    if (this.prop) {
+      this.prop.removeFromParent();
+      this.disposeObject(this.prop);
+    }
+    this.prop = null;
+    this.propModel = null;
+    this.boneObject = null;
+    this.sequenceProp = null;
+  }
+
+  applySequencePropState(absoluteTime) {
+    const { segments, events, boneObject } = this.sequenceProp;
+    const state = propStateAt(segments, events, absoluteTime);
+    if (state.attached) {
+      if (this.prop.parent !== boneObject) boneObject.add(this.prop);
+    } else if (this.prop.parent) {
+      this.prop.removeFromParent();
+    }
+    this.sequenceProp.state = state;
+    return state;
   }
 
   disposeObject(root) {

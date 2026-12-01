@@ -57,14 +57,14 @@
 
 ### Tests for User Story 2
 
-- [ ] T011 [P] [US2] Testar estado inicial, attach/detach, tempo zero/fim, fronteiras entre segmentos, seek reverso, repetição e eventos inválidos em `Tools/FreyjaStudioProof/action-event-state.test.mjs`.
+- [X] T011 [P] [US2] Testar estado inicial, attach/detach, tempo zero/fim, fronteiras entre segmentos, seek reverso, repetição e eventos inválidos em `Tools/FreyjaStudioProof/action-event-state.test.mjs`.
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] Implementar cálculo puro do estado por tempo global, mapeando eventos por ID de segmento, duração e tempo local em `Tools/FreyjaStudioProof/action-event-state.js`.
-- [ ] T013 [US2] Estender preview para prender/ocultar o único prop conforme o estado calculado e posicionar no anchor/fit salvo em `Tools/FreyjaStudioProof/preview-scene.js`.
-- [ ] T014 [US2] Conectar relógio da sequência, pausa, seek e estado/evento corrente do prop na página em `Tools/FreyjaStudioProof/app.js`.
-- [ ] T015 [US2] Validar playback, buscas em ambos os sentidos, fronteiras, estado inicial/final e regressão de ação sem prop no navegador; registrar resultados em `specs/109-action-prop-events/report.md`.
+- [X] T012 [US2] Implementar cálculo puro do estado por tempo global, mapeando eventos por ID de segmento, duração e tempo local em `Tools/FreyjaStudioProof/action-event-state.js`.
+- [X] T013 [US2] Estender preview para prender/ocultar o único prop conforme o estado calculado e posicionar no anchor/fit salvo em `Tools/FreyjaStudioProof/preview-scene.js`.
+- [X] T014 [US2] Conectar relógio da sequência, pausa, seek e estado/evento corrente do prop na página em `Tools/FreyjaStudioProof/app.js`.
+- [X] T015 [US2] Validar playback, buscas em ambos os sentidos, fronteiras, estado inicial/final e regressão de ação sem prop no navegador; registrar resultados em `specs/109-action-prop-events/report.md`.
 
 **Checkpoint**: O mesmo instante sempre resulta no mesmo estado visual, sem executar efeitos de gameplay nem acumular instâncias.
 
@@ -149,3 +149,6 @@
 - T006 [X]: `npm test` 52/52 (linha de base 48/48); ver `quickstart.md`.
 - T007/T008/T009 [X]: `index.html` (fieldset "Prop e eventos"), `styles.css` (`.action-prop`), `app.js` (`renderActionProp`, `readActionPropForm`, `normalizeActionEvents`, salvamento v2/v3 e diagnóstico com campo); `workspace-state.js` passa a incluir prop e eventos na detecção de alteração.
 - T010 [X]: `ui-action-prop-events.check.mjs` contra o Studio Docker (127.0.0.1:18009): 13/13 (rótulos, foco do prop para a âncora, salvar v3, reabrir pelo ID com prop e tempos, detach antes de attach recusado com diagnóstico sem alterar a revisão, remoção do prop, sem erros de página). Ações de teste removidas de `Studio/Actions/Definitions`.
+- T011/T012 [X]: `action-event-state.test.mjs` (9 casos: sem prop, estado inicial, attach/detach exatos, último evento, busca em ordens diferentes, fronteira e colisão, limites, eventos inválidos) e `action-event-state.js` (`propStateAt`, função pura com tolerância de 1e-9 para somas de durações). `npm test`: 62/62.
+- T013/T014 [X]: `preview-scene.js` (`setSequenceProp`, `applySequencePropState` dentro de `seekSequence`, osso resolvido por sufixo `mixamorig*` porque o GLB do clip tem raiz `IvoBatista_1`); `app.js` (`sequencePropPlan`, `propStateLabel`, atualização ao editar com a prévia aberta); `index.html` (`#propState`); `server.mjs` (`action-event-state.js` na lista de estáticos).
+- T015 [X]: `ui-action-prop-preview.check.mjs` contra o Studio Docker: 22/22 (sem prop: "Sem prop"; estados antes/no/entre/depois de attach e detach; busca inversa com mesma pose; imagens anexado x solto diferentes; reprodução termina solto; sem erros de página). Ações de teste removidas.
