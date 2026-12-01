@@ -66,6 +66,14 @@
           <output id="timeLabel">0.000 s</output>
           <label class="loop"><input id="loop" type="checkbox" checked> Loop</label>
         </div>
+            <section id="actionTimeline" class="action-timeline" data-workspace="action" aria-label="Timeline da ação">
+              <div class="timeline-toolbar">
+                <button id="timelineStop" type="button">Parar</button>
+                <span class="hint">Arraste um clip ou use ← e → com o clip focado. Marcadores: arraste ou digite o tempo local no inspetor.</span>
+              </div>
+              <div id="timelineLanes" class="timeline-lanes"></div>
+              <p id="timelineInspector" class="timeline-inspector" aria-live="polite"></p>
+            </section>
       </section>
       <aside>
         <p id="error" class="error" role="alert" hidden></p>
@@ -142,14 +150,6 @@
           </details>
           <label for="actionClip">Clip preparado <select id="actionClip"><option value="">Escolha um clip compatível</option></select></label>
           <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
-          <section id="actionTimeline" class="action-timeline" aria-label="Timeline da ação" hidden>
-            <div class="timeline-toolbar">
-              <button id="timelineStop" type="button">Parar</button>
-              <span class="hint">Arraste um clip ou use ← e → com o clip focado. Marcadores: arraste ou digite o tempo local no inspetor.</span>
-            </div>
-            <div id="timelineLanes" class="timeline-lanes"></div>
-            <p id="timelineInspector" class="timeline-inspector" aria-live="polite"></p>
-          </section>
           <ol id="sequenceSegments" class="sequence-segments" aria-label="Ordem dos segmentos"></ol>
           <div class="sequence-summary">
             <span>Duração total</span><output id="sequenceDuration">0.000 s</output>

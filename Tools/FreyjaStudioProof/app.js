@@ -1341,7 +1341,8 @@ function timelineMarkerBlock(marker, timeline) {
   element.type = "button";
   element.className = `timeline-marker ${marker.type}` + (marker.editable ? "" : " readonly faded");
   element.dataset.eventId = marker.eventId;
-  element.textContent = marker.label;
+  // Iterações seguintes: só o losango pequeno, sem rótulo, para não sobrepor a 1ª iteração (mockup).
+  element.textContent = marker.editable ? marker.label : "";
   element.setAttribute("aria-label", `${marker.label}, tempo global ${marker.timeSeconds.toFixed(3)} s${marker.editable ? "" : ", repetição: só leitura"}`);
   placeOnTrack(element, marker.leftRatio);
   if (state.actionDraft && timelineState.selection?.id === marker.eventId) element.classList.add("selected");
@@ -1436,13 +1437,13 @@ function renderActionTimeline() {
   const container = $("actionTimeline");
   const lanes = $("timelineLanes");
   const draft = state.actionDraft;
+  // Vazia: some por classe, não por hidden, porque hidden é controlado pela troca de área (data-workspace).
+  container.classList.toggle("empty", !draft?.segments?.length);
   if (!draft?.segments?.length) {
-    container.hidden = true;
     lanes.replaceChildren();
     $("timelineInspector").textContent = "";
     return;
   }
-  container.hidden = false;
   const stopRequestedAt = state.sequencePreviewActive ? (preview.sequenceLifecycle?.stopRequestedAt ?? null) : null;
   const propItem = draft.prop ? sourceCatalog?.items.find((item) => item.type === "prop" && item.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`) : null;
   let timeline;

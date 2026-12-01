@@ -320,3 +320,18 @@ main[data-active-workspace="library"] aside { grid-column: 2; }
 .timeline-stop-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #e85d5d; pointer-events: none; z-index: 1; }
 .timeline-inspector { margin: 0; color: #c7d3d4; font-size: 0.9em; }
 .timeline-inspector input { width: 9ch; margin: 0 4px; padding: 2px 4px; color: #e8eeee; background: #111719; border: 1px solid #4a5b5d; border-radius: 4px; font: inherit; }
+
+/* Ajuste visual (spec 117, T008): timeline na coluna da prévia, abaixo da reprodução, sem rolagem em telas largas. */
+.action-timeline { margin: 14px 0 0; }
+.action-timeline.empty { display: none; }
+.action-timeline[data-workspace][hidden] { display: none !important; }
+main[data-active-workspace="action"] .preview { position: static; }
+.timeline-row { grid-template-columns: 84px minmax(0, 1fr); }
+.timeline-track { min-width: 480px; }
+.timeline-marker.faded { width: 12px; height: 12px; padding: 0; border-radius: 2px; opacity: 0.55; transform: translate(-50%, -50%) rotate(45deg); }
+/* Lista de segmentos na coluna lateral: rótulo em linha própria (antes os controles espremiam o nome). */
+.sequence-segment { grid-template-columns: minmax(0, 1fr); }
+.sequence-segment-controls { justify-content: start; }
+/* Marcadores editáveis por cima dos esmaecidos da iteração seguinte, que coincidem no mesmo instante. */
+.timeline-marker { z-index: 1; }
+.timeline-marker.faded { z-index: 0; }
