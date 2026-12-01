@@ -4,6 +4,7 @@ import { previewTransformToUnity } from "./attachment-transform.js";
 import { PreviewScene } from "./preview-scene.js?v=4";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 import { animationMatchesProfile, animationsForProfile, buildPreparationRequest, folderRowState, identityKey, sourceCharacterProfiles as deriveCharacterProfiles } from "./source-library-state.js";
+import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 
@@ -221,12 +222,16 @@ let sourcePreparationRunning = false;
 let pendingAuthoringAction = null;
 let activeWorkspace = null;
 
-function readStoredWorkspace() {
-  try { return localStorage.getItem(WORKSPACE_STORAGE_KEY); } catch { return null; }
-}
+// Barra comum Template · Ação e painel de configurações (spec 124). O status de conexão vai para o painel.
+const studioShell = mountStudioShell({ active: "action", moveIntoConnection: [document.querySelector(".header-status")] });
 
 function setWorkspace(next, { focusTab = false, updateHash = true } = {}) {
   if (!isWorkspace(next)) return;
+  // A Biblioteca virou o painel de configurações: abre o painel sobre a Ação.
+  if (next === "library") {
+    studioShell.open();
+    next = "action";
+  }
   const previous = activeWorkspace;
   if (previous === "action" && next !== "action" && state.sequencePreviewActive) {
     restoreAttachmentPreview().catch(error => showError(error.message));
@@ -260,9 +265,8 @@ function updateWorkspaceChrome() {
 
 {
   const hashWorkspace = workspaceFromHash(location.hash);
-  const storedWorkspace = readStoredWorkspace();
-  if (hashWorkspace || isWorkspace(storedWorkspace)) setWorkspace(resolveWorkspace({ hash: location.hash, stored: storedWorkspace }));
-  else for (const element of document.querySelectorAll("main [data-workspace]")) element.hidden = true;
+  // Sem hash (ou hash desconhecido) abre a Ação; #encaixe e #biblioteca continuam funcionando.
+  setWorkspace(hashWorkspace ?? "action");
   const tablist = document.querySelector(".workspace-tabs");
   tablist.addEventListener("click", event => {
     const tab = event.target.closest('[role="tab"]');
@@ -651,6 +655,9 @@ function updatePreparationControls() {
     ? `Preparar ${selectedSourceIds.size} selecionado${selectedSourceIds.size === 1 ? "" : "s"} no Unity`
     : "Preparar selecionados no Unity";
 }
+
+window.addEventListener("studio:catalog-updated", () => { refreshSourceCatalog(); });
+$("authoringButton").addEventListener("click", () => studioShell.close(), { capture: true });
 
 async function refreshSourceCatalog() {
   $("sourceStatus").textContent = "Atualizando biblioteca…";

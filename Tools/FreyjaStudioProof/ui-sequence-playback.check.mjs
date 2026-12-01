@@ -12,12 +12,13 @@ const url = (process.argv[2] ?? "http://127.0.0.1:18009/").replace(/#.*$/, "");
 const shots = process.argv[3] ?? null;
 const executablePath = process.env.STUDIO_CHROME_PATH ??
   ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/chromium", "/usr/bin/google-chrome"].find(existsSync);
-const wanted = ["Armature|PickUp_Table", "Armature|Interact", "Armature|Punch_Jab"];
+// Clips preparados sem loop (o Fishing01_Loop tem loop e não entra em sequências).
+const wanted = ["PickUp_Table", "Interact", "FishingThrow01"];
 const results = [];
 const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), detail });
 
 const catalog = await (await fetch(new URL("/api/source-catalog", url))).json();
-const clips = wanted.map(name => catalog.items.find(item => item.type === "animation" && item.name === name && item.status === "ready"));
+const clips = wanted.map(name => catalog.items.find(item => item.type === "animation" && item.name === name && item.status === "ready" && !item.loop));
 if (clips.some(clip => !clip)) {
   console.log("BLOQUEIO: faltam clips prontos:", wanted.filter((_, i) => !clips[i]).join(", "));
   process.exit(2);

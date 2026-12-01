@@ -9,7 +9,6 @@ body { margin: 0; min-width: 320px; }
 header { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid #354144; }
 h1 { margin: 2px 0 0; font-size: 1.2rem; font-weight: 600; }
 .eyebrow { margin: 0; color: #9eb4b1; font-size: .68rem; letter-spacing: .1em; }
-.advanced-link { color: #9eb4b1; font-size: .8rem; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; padding: 18px; max-width: 1500px; margin: auto; }
 .stage { min-width: 0; display: grid; gap: 10px; }
 .toolbar { display: flex; gap: 6px; }
