@@ -12,8 +12,8 @@
 
 **Purpose**: Comprovar bases aprovadas antes de ampliar o documento e preparar uma fonte de prop real.
 
-- [ ] T001 Antes de iniciar qualquer implementação, verificar que 08.2/107 foi implementada, aceita e integrada, registrando os commits e evidência em `specs/107-action-sequence-authoring/quickstart.md`; verificar também conclusão/aceite de T019/T020 da 108 em `specs/108-studio-selection-ux/tasks.md` e `specs/108-studio-selection-ux/report.md`. Se algum gate faltar, interromper 109 sem alterar código.
-- [ ] T002 Identificar um prop pronto e autorizado na geração do catálogo da ação; confirmar que o anchor existe no rig e que o fit é válido; registrar tipo, GUID, local file ID, geração, prefab e evidência de compatibilidade em `specs/109-action-prop-events/research.md`.
+- [X] T001 Antes de iniciar qualquer implementação, verificar que 08.2/107 foi implementada, aceita e integrada, registrando os commits e evidência em `specs/107-action-sequence-authoring/quickstart.md`; verificar também conclusão/aceite de T019/T020 da 108 em `specs/108-studio-selection-ux/tasks.md` e `specs/108-studio-selection-ux/report.md`. Se algum gate faltar, interromper 109 sem alterar código.
+- [X] T002 Identificar um prop pronto e autorizado na geração do catálogo da ação; confirmar que o anchor existe no rig e que o fit é válido; registrar tipo, GUID, local file ID, geração, prefab e evidência de compatibilidade em `specs/109-action-prop-events/research.md`.
 
 **Gate**: T001 e T002 precisam passar antes de tarefas de contrato, UI, preview ou Unity.
 
@@ -139,3 +139,8 @@
 - Tarefas de teste são parte do aceite previsto; nenhuma suíte foi executada ao criar este plano.
 - Não alterar a cena principal para fixtures; versionar `.meta` quando arquivos Unity forem adicionados.
 - A revisão da spec/plano continua sujeita à aprovação antes de iniciar a implementação.
+
+## Registro de execução
+
+- T001 [X]: 107 integrada à `main` (merge `07f2966`) e validada em 01/12/2026. 108: T019 parcial, T020 pendente e não bloqueante por decisão do responsável; ver `research.md`.
+- T002 [X]: FishingRod (`a9f6c24c6df9c4116935f548b73be357:2304344848807131956`), anchor RightHand do rig Ivo validado no encaixe 098/101; ver `research.md`.
