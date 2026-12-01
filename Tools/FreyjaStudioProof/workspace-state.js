@@ -38,7 +38,9 @@ export function canonicalAction(draft) {
       id: segment.id ?? "",
       clip: segment.clip ? `${segment.clip.guid}:${segment.clip.localFileId}` : "",
       durationSeconds: segment.durationSeconds ?? null,
+      phase: segment.phase ?? "execute",
     })),
+    repeat: draft.repeat ? { mode: draft.repeat.mode ?? "once", count: draft.repeat.count ?? null, stop: draft.repeat.stop ?? null } : null,
     prop: draft.prop ? {
       id: draft.prop.id ?? "",
       asset: `${draft.prop.asset?.guid ?? ""}:${draft.prop.asset?.localFileId ?? ""}`,

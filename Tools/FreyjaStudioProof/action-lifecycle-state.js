@@ -145,7 +145,6 @@ export function resolveLifecycle(document, time, options = {}) {
 
   // Eventos: tempo absoluto de cada ocorrência; execução só entra antes do início da saída (o corte impede o resto).
   const occurrences = [];
-  const limit = Math.min(time, exitStart) + EPS;
   for (const event of events) {
     const { segment, local, offset } = event;
     const rank = PHASE_RANK[segment.phase];
@@ -157,8 +156,11 @@ export function resolveLifecycle(document, time, options = {}) {
       if (at <= time + EPS) occurrences.push({ at, rank, iter: 0, index: segment.index, type: event.type });
     } else {
       for (let j = 0; Number.isFinite(N) ? j < N : true; j += 1) {
-        const at = E + j * I + offset + local;
-        if (at > limit) break;
+        // Uma iteração só conta se começou antes da saída e antes do tempo consultado; a que começa
+        // exatamente no início da saída nunca roda.
+        const iterationStart = E + j * I;
+        if (iterationStart >= exitStart - EPS || iterationStart > time + EPS) break;
+        const at = iterationStart + offset + local;
         if (at <= time + EPS && at <= exitStart + EPS) occurrences.push({ at, rank, iter: j, index: segment.index, type: event.type });
       }
     }

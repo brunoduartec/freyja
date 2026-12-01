@@ -1510,3 +1510,25 @@ test("ação v3 sobe para v4 só por atualização explícita, sem fases implíc
   assert.equal(downgrade.status, 422, "v4 não volta a v3");
   assert.deepEqual(await (await actionRequest("/" + id)).json(), saved);
 });
+
+test("ação v2 sem prop sobe direto para v4 ao ganhar fases, e não volta a v2", async () => {
+  await writeV4Catalog();
+  const id = uuidOf(8);
+  const v2Doc = {
+    schemaVersion: 2, id, name: "Pegar ferramenta", catalogGenerationId: v4.generationId,
+    rig: { ...v4.rig, signature: v4.signature },
+    segments: [0, 1].map(i => ({ id: v4.segmentIds[i], clip: v4.clips[i], durationSeconds: v4.durations[i], playback: "once", speed: 1 })),
+  };
+  const createdV2 = await (await actionRequest("", "POST", v2Doc)).json();
+  const upgraded = {
+    ...v2Doc, schemaVersion: 4,
+    segments: v2Doc.segments.map((s, i) => ({ ...s, phase: ["enter", "execute"][i] })),
+    prop: null, events: [], repeat: { mode: "count", count: 2, stop: null },
+  };
+  const response = await actionRequest("/" + id, "PUT", upgraded, { "if-match": `"${createdV2.revision}"` });
+  assert.equal(response.status, 200, await response.clone().text());
+  const saved = await response.json();
+  assert.equal(saved.schemaVersion, 4);
+  assert.deepEqual(saved.repeat, { mode: "count", count: 2, stop: null });
+  assert.equal((await actionRequest("/" + id, "PUT", v2Doc, { "if-match": `"${saved.revision}"` })).status, 422, "v4 não volta a v2");
+});

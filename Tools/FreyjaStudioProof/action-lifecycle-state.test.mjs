@@ -203,3 +203,17 @@ test("entradas inválidas são recusadas", () => {
   assert.throws(() => resolveLifecycle(doc({ mode: "count", count: 101 }), 0), RangeError);
   assert.throws(() => resolveLifecycle(doc(), 0, { stopRequestedAt: NaN }), RangeError);
 });
+
+test("término fechado na fronteira não inicia a iteração seguinte: attach no início dela não ocorre", () => {
+  // Attach e detach na execução cobrem a iteração inteira (0 → I). Pedido em E + 0,5 com folga conclui a
+  // iteração 0 em E + I; a iteração 1 nunca começa, então o attach dela (também em E + I) não pode ocorrer.
+  const boundary = doc({ events: [
+    { id: "a", propInstanceId: "p", type: "attach", segmentId: "work", localTimeSeconds: 0 },
+    { id: "d", propInstanceId: "p", type: "detach", segmentId: "work", localTimeSeconds: I },
+  ] });
+  const state = resolveLifecycle(boundary, E + I + 0.5, { stopRequestedAt: E + 0.5 });
+  assert.equal(state.phase, "exit");
+  assert.equal(state.propAttached, false);
+  // Sem pedido, a mesma iteração fecha e a seguinte começa normalmente: o prop anexa no início da 1ª.
+  assert.equal(resolveLifecycle(boundary, E + I + 0.001).propAttached, true);
+});

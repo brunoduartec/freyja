@@ -76,7 +76,7 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["index.html", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js",
+const staticFiles = new Set(["index.html", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js",
   "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js"]);
 
 function httpError(status, message) {
@@ -979,8 +979,8 @@ async function handleActions(req, res, url) {
         response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
         return;
       }
-      // Upgrades are explicit (v1->v2, v2->v3 for a prop, v3->v4 for phases and repeat); downgrades and skips are refused.
-      const upgrades = { 1: [1, 2], 2: [2, 3], 3: [3, 4], 4: [4] };
+      // Upgrades are explicit (v1->v2, v2->v3 for a prop, v2/v1->v4 and v3->v4 for phases and repeat); downgrades are refused.
+      const upgrades = { 1: [1, 2, 4], 2: [2, 3, 4], 3: [3, 4], 4: [4] };
       if (!upgrades[current.schemaVersion]?.includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Não é possível rebaixar nem pular versões da ação.");
       if (current.prop && document.prop && document.prop.id !== current.prop.id)
         throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");

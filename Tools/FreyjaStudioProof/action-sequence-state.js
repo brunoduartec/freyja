@@ -1,8 +1,10 @@
+// Até três segmentos em v1–v3; até seis em v4 (spec 114). A adição usa o limite pedido pelo chamador.
 const MAX_SEGMENTS = 3;
+const MAX_LIFECYCLE_SEGMENTS = 6;
 
 function assertSequence(segments) {
-  if (!Array.isArray(segments) || segments.length < 1 || segments.length > MAX_SEGMENTS) {
-    throw new TypeError("A sequência deve conter de um a três segmentos.");
+  if (!Array.isArray(segments) || segments.length < 1 || segments.length > MAX_LIFECYCLE_SEGMENTS) {
+    throw new TypeError("A sequência deve conter de um a seis segmentos.");
   }
   for (const [index, segment] of segments.entries()) {
     if (!segment || typeof segment.id !== "string" || !segment.id ||
@@ -33,9 +35,9 @@ export function createSequenceSegment(clip, id = globalThis.crypto?.randomUUID?.
   };
 }
 
-export function addSequenceSegment(segments, clip, id = globalThis.crypto?.randomUUID?.()) {
+export function addSequenceSegment(segments, clip, id = globalThis.crypto?.randomUUID?.(), limit = MAX_SEGMENTS) {
   if (!Array.isArray(segments)) throw new TypeError("A sequência deve ser uma lista.");
-  if (segments.length >= MAX_SEGMENTS) throw new RangeError("O limite é de três segmentos.");
+  if (segments.length >= limit) throw new RangeError("O limite é de três segmentos.");
   const segment = createSequenceSegment(clip, id);
   if (segments.some((item) => item.id === segment.id)) throw new TypeError("O ID do segmento deve ser único.");
   return [...segments, segment];
