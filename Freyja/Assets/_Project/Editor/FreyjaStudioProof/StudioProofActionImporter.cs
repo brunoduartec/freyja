@@ -116,8 +116,9 @@ namespace Freyja.StudioProof.Editor
             for (var i = 0; i < segments.Count; i++)
             {
                 if (!(segments[i] is JObject segment)) throw new InvalidOperationException($"Segmento {i + 1} inválido.");
-                Fields(segment, schemaVersion == 5 ? "id,clip,durationSeconds,playback,speed,phase,clipIn,clipOut,transitionIn"
-                    : schemaVersion == 4 ? "id,clip,durationSeconds,playback,speed,phase" : "id,clip,durationSeconds,playback,speed"); Uuid(segment["id"]);
+                FieldsWithOptional(segment, schemaVersion == 5 ? "id,clip,durationSeconds,playback,speed,phase,clipIn,clipOut,transitionIn"
+                    : schemaVersion == 4 ? "id,clip,durationSeconds,playback,speed,phase" : "id,clip,durationSeconds,playback,speed", schemaVersion == 5 ? "source" : ""); Uuid(segment["id"]);
+                TemplateSource(segment["source"]);
                 if (!segmentIds.Add((string)segment["id"])) throw new InvalidOperationException("IDs de segmento devem ser únicos.");
                 var clipId = segment["clip"] as JObject; Fields(clipId,"guid,localFileId"); Identity(clipId);
                 if (!Number(segment["speed"], out var speed) || (schemaVersion != 5 && speed != 1) ||
@@ -131,7 +132,10 @@ namespace Freyja.StudioProof.Editor
                 if (matches.Length != 1) throw new InvalidOperationException($"Clip ausente ou duplicado no catálogo no segmento {i + 1}.");
                 var item = matches[0];
                 catalogItems[i] = item; durations[i] = duration;
-                if ((string)item["status"] != "ready" || (bool?)item["loop"] != false ||
+                // Spec 129: clip em loop só na v5 e só na fase execute; nas demais o catálogo precisa dizer false.
+                var loop = (bool?)item["loop"];
+                var loopAllowed = loop == true && schemaVersion == 5 && (string)segment["phase"] == "execute";
+                if ((string)item["status"] != "ready" || (loop != false && !loopAllowed) ||
                     (string)item["sourceAsset"]?["guid"] != (string)clipId["guid"] || (string)item["sourceAsset"]?["localFileId"] != (string)clipId["localFileId"] ||
                     (string)item["character"]?["guid"] != (string)rig["guid"] || (string)item["character"]?["localFileId"] != (string)rig["localFileId"] ||
                     (string)item["rigSignature"] != (string)rig["signature"] || !Number(item["durationSeconds"], out var catalogDuration) ||
@@ -139,7 +143,7 @@ namespace Freyja.StudioProof.Editor
                     throw new InvalidOperationException($"Catálogo, rig ou duração incompatíveis no segmento {i + 1}.");
                 var clip = Resolve(clipId) as AnimationClip;
                 var clipOk = schemaVersion == 5
-                    ? clip && clip.isHumanMotion && !AnimationUtility.GetAnimationClipSettings(clip).loopTime && clip.length + 1e-4 >= clipOut
+                    ? clip && clip.isHumanMotion && AnimationUtility.GetAnimationClipSettings(clip).loopTime == (loop == true) && clip.length + 1e-4 >= clipOut
                     : clip && clip.isHumanMotion && !AnimationUtility.GetAnimationClipSettings(clip).loopTime && Math.Abs(clip.length - duration) <= 0.00001;
                 if (!clipOk)
                     throw new InvalidOperationException($"Clip original indisponível ou incompatível no segmento {i + 1}.");
@@ -273,7 +277,8 @@ namespace Freyja.StudioProof.Editor
                 return (null, Array.Empty<double>());
             }
             var prop = doc["prop"] as JObject;
-            Fields(prop, "id,asset,anchor,fit"); Uuid(prop["id"]);
+            FieldsWithOptional(prop, "id,asset,anchor,fit", schemaVersion == 5 ? "source" : ""); Uuid(prop["id"]);
+            TemplateSource(prop["source"]);
             var propAsset = prop["asset"] as JObject; Fields(propAsset, "guid,localFileId"); Identity(propAsset);
             var anchor = prop["anchor"] as JObject; Fields(anchor, "semanticId,nodePath");
             var semantic = (string)anchor["semanticId"];
@@ -510,6 +515,25 @@ namespace Freyja.StudioProof.Editor
         private static string RigSignature(Transform root) => Hash(string.Join("\n",root.GetComponentsInChildren<Transform>(true).Select(t => { var parts=new System.Collections.Generic.Stack<string>(); for(var c=t;c && c!=root;c=c.parent) parts.Push(c.name); return string.Join("/",parts); })));
         private static string Hash(string value) { using var sha=SHA256.Create(); return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(value))).Replace("-", "").ToLowerInvariant(); }
         private static void Fields(JObject o,string fields) { if (o == null || !o.Properties().Select(p=>p.Name).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(fields.Split(',').OrderBy(x=>x,StringComparer.Ordinal))) throw new InvalidOperationException("Campos ausentes ou não suportados."); }
+        // Spec 129: campos obrigatórios e opcionais (o opcional pode faltar, mas nenhum outro é aceito).
+        private static void FieldsWithOptional(JObject o, string required, string optional)
+        {
+            if (o == null) throw new InvalidOperationException("Campos ausentes ou não suportados.");
+            var names = o.Properties().Select(p => p.Name).ToArray();
+            var requiredNames = required.Split(',');
+            var allowed = requiredNames.Concat(optional.Split(',').Where(x => x.Length > 0)).ToArray();
+            if (requiredNames.Any(x => !names.Contains(x)) || names.Any(x => !allowed.Contains(x)))
+                throw new InvalidOperationException("Campos ausentes ou não suportados.");
+        }
+        // Spec 129: origem do template (kind/templateId/revision). Ausente é válido; presente precisa ser exato.
+        private static void TemplateSource(JToken source)
+        {
+            if (source == null) return;
+            var o = source as JObject;
+            FieldsWithOptional(o, "kind,templateId,revision", "");
+            if ((string)o["kind"] != "tooluse") throw new InvalidOperationException("Origem desconhecida.");
+            Uuid(o["templateId"]); Uuid(o["revision"]);
+        }
         private static void Str(JToken t) { if (t?.Type != JTokenType.String || string.IsNullOrWhiteSpace((string)t)) throw new InvalidOperationException("Texto inválido."); }
         private static void Hex(JToken t,int length) { Str(t); if (!Regex.IsMatch((string)t,"^[a-f0-9]{"+length+"}$")) throw new InvalidOperationException("Identidade inválida."); }
         private static void Uuid(JToken t) { Str(t); if (!Guid.TryParseExact((string)t,"D",out _)) throw new InvalidOperationException("UUID inválido."); }
