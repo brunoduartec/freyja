@@ -16,9 +16,9 @@
 ## Phase 3: US1 — Velocidade e trecho (P1)
 
 - [ ] T006 [US1] Velocidade e in/out no inspetor da timeline da 117 e na lista lateral (`app.js`, `index.html`, `styles.css`, `action-timeline.js`): largura do bloco = duração efetiva; conversão explícita para v5 com prévia dos eventos; check de navegador `ui-segment-timing.check.mjs` em `/avancado`.
-- [ ] T007 [US1] Preview com `timeScale`/tempo inicial por segmento em `preview-scene.js`.
-- [ ] T008 [P] [US1] Testes Edit Mode do importador v5 e Play Mode `StudioActionTimingTests.cs` (fronteiras ≤ 1 quadro, eventos no mesmo quadro do clip, root motion com speed ≠ 1).
-- [ ] T009 [US1] Importador e runtime (`StudioAction.cs`, `StudioProofActionImporter.cs`, `NpcAnimatorBindings.cs`).
+- [ ] T007 [US1] Preview com `timeScale`/tempo inicial por segmento em `preview-scene.js`. Parcial: implementado (`setSequenceTiming` em `preview-scene.js`: tempo do clip = clipIn + t·speed com `effectiveToClipTime`, durações efetivas em `sequenceSegments`; `app.js` repassa trecho e velocidade pela `sequenceTimingsOf`, e o prop usa tempo efetivo). Imagem Docker reconstruída. Não verificado no navegador: depende do T006 para criar um rascunho v5 pela UI.
+- [X] T008 [P] [US1] Testes Edit Mode do importador v5 e Play Mode `StudioActionTimingTests.cs` (fronteiras ≤ 1 quadro, eventos no mesmo quadro do clip, root motion com speed ≠ 1). Evidência: Edit Mode `StudioProofTimingImporterTests` 8/8 (recusa por capacidade, geração/rig, velocidade fora de faixa, duração, crossfade, nada gravado em recusa); Play Mode `StudioActionTimingTests` 3/3 (velocidade 2: erro 0,5 ms; trecho 0,3 s: erro 0,2 ms; attach/detach em tempo de clip: 0,3 ms e 0,2 ms; tolerância 1/30 s). Root motion com speed ≠ 1: não aplicável, porque o root motion fica desligado durante a ação.
+- [X] T009 [US1] Importador e runtime (`StudioAction.cs`, `StudioProofActionImporter.cs`, `NpcAnimatorBindings.cs`). Evidência: runtime aplica `SetSpeed` e `clipIn + t·speed`; importador valida v5, checa capacidade por geração e rig (espelha a API) e recusa crossfade; Edit Mode 158/158 e Play Mode 39/39, sem regressão (daf184c e commit seguinte). Importação real (Apply) não testada: o teste cobre Prepare e recusa sem escrita.
 - [ ] T010 [US1] Gate velocidade: comparação preview × Unity; registrar evidência e habilitar `speed` no arquivo de capacidades.
 - [ ] T011 [US1] Gate trecho: idem para `trim`.
 

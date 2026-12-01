@@ -125,7 +125,7 @@ namespace Freyja.StudioProof.Editor
                     throw new InvalidOperationException($"Playback ou duração inválidos no segmento {i + 1}.");
                 // v5 (spec 118): trecho e velocidade; a duração é efetiva, (fim − início) / velocidade.
                 double clipIn = 0, clipOut = 0;
-                if (schemaVersion == 5) ValidateTimingV5(segment, speed, duration, i + 1, out clipIn, out clipOut);
+                if (schemaVersion == 5) ValidateTimingV5(segment, speed, duration, i + 1, (string)doc["catalogGenerationId"], (string)rig["signature"], out clipIn, out clipOut);
                 var matches = items.OfType<JObject>().Where(item => (string)item["type"] == "animation" &&
                     (string)item["guid"] == (string)clipId["guid"] && (string)item["localFileId"] == (string)clipId["localFileId"]).ToArray();
                 if (matches.Length != 1) throw new InvalidOperationException($"Clip ausente ou duplicado no catálogo no segmento {i + 1}.");
@@ -143,7 +143,7 @@ namespace Freyja.StudioProof.Editor
                     : clip && clip.isHumanMotion && !AnimationUtility.GetAnimationClipSettings(clip).loopTime && Math.Abs(clip.length - duration) <= 0.00001;
                 if (!clipOk)
                     throw new InvalidOperationException($"Clip original indisponível ou incompatível no segmento {i + 1}.");
-                if (schemaVersion == 5 && (clipIn > 0 || clipOut < catalogDuration - 1e-4)) RequireCapability("trim", i + 1);
+                if (schemaVersion == 5 && (clipIn > 0 || clipOut < catalogDuration - 1e-4)) RequireCapability("trim", i + 1, (string)doc["catalogGenerationId"], (string)rig["signature"]);
                 clips[i] = clip;
             }
             if (schemaVersion >= 4) { ValidatePhases(segments); ValidateRepeat(doc["repeat"]); }
@@ -332,7 +332,9 @@ namespace Freyja.StudioProof.Editor
 
         // v5 (spec 118): recusa velocidade, trecho e transição sem capacidade aprovada e mantém a Unity como autoridade.
         private static readonly string TimingCapabilitiesPath = Path.Combine(Application.dataPath, "_Project/Studio/Actions/timing-capabilities.json");
-        private static void ValidateTimingV5(JObject segment, double speed, double duration, int number, out double clipIn, out double clipOut)
+        // Testes Edit Mode apontam para um arquivo de fixture; em uso normal é nulo.
+        internal static string TimingCapabilitiesOverride;
+        private static void ValidateTimingV5(JObject segment, double speed, double duration, int number, string generationId, string rigSignature, out double clipIn, out double clipOut)
         {
             if (!Number(segment["clipIn"], out clipIn) || !Number(segment["clipOut"], out clipOut)) throw new InvalidOperationException($"Trecho inválido no segmento {number}.");
             if (speed < 0.25 - 1e-9 || speed > 4 + 1e-9) throw new InvalidOperationException($"Velocidade fora de 0,25–4 no segmento {number}.");
@@ -342,14 +344,17 @@ namespace Freyja.StudioProof.Editor
             var kind = (string)transition?["kind"];
             if (kind == "crossfade") throw new InvalidOperationException($"Crossfade no segmento {number}: runtime de mistura ainda não implementado (capacidade não aprovada).");
             if (kind != "cut") throw new InvalidOperationException("Transição deve ser cut ou crossfade.");
-            if (speed != 1) RequireCapability("speed", number);
+            if (speed != 1) RequireCapability("speed", number, generationId, rigSignature);
         }
-        private static void RequireCapability(string name, int number)
+        private static void RequireCapability(string name, int number, string generationId, string rigSignature)
         {
-            if (!File.Exists(TimingCapabilitiesPath)) throw new InvalidOperationException("Capacidades de tempo ausentes.");
-            var caps = ParseObject(File.ReadAllText(TimingCapabilitiesPath));
+            var path = TimingCapabilitiesOverride ?? TimingCapabilitiesPath;
+            if (!File.Exists(path)) throw new InvalidOperationException("Capacidades de tempo ausentes.");
+            var caps = ParseObject(File.ReadAllText(path));
             var entry = (caps["capabilities"] as JObject)?[name] as JObject;
-            if ((bool?)entry?["enabled"] != true) throw new InvalidOperationException($"Capacidade de tempo \"{name}\" não aprovada no segmento {number}.");
+            var sameGeneration = (string)caps["generationId"] == generationId && (string)caps["rigSignature"] == rigSignature;
+            if ((bool?)entry?["enabled"] != true || !sameGeneration)
+                throw new InvalidOperationException($"Capacidade de tempo \"{name}\" não aprovada para esta geração e rig no segmento {number}.");
         }
         private static double ClipToEffective(JObject segment, double clipTime)
         {

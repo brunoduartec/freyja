@@ -8,6 +8,7 @@ import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 import { buildActionTimeline, moveEventLocalTime } from "./action-timeline.js";
+import { normalizeTimingDocument } from "./action-timing-state.js";
 
 // Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
 function reorderSequenceSegment(segmentId, targetIndex) {
@@ -373,7 +374,37 @@ const legacySequenceSegments = 3;
 const maxSequenceSegments = 6;
 
 function wantsLifecycle(draft) {
-  return Boolean(draft) && (draft.schemaVersion === 4 || draft.lifecycleEdited === true);
+  return Boolean(draft) && (draft.schemaVersion >= 4 || draft.lifecycleEdited === true);
+}
+
+// Trecho e velocidade por segmento para a prévia (spec 118). v1–v4 tocam o clip inteiro (null).
+function sequenceTimingsOf(draft) {
+  if (!draft || draft.schemaVersion !== 5) return null;
+  return draft.segments.map((segment) => ({ speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut }));
+}
+
+// Documento do ciclo para a prévia: v5 com duração efetiva e campos de trecho; falha de validação vira mensagem.
+function lifecycleDocument(draft) {
+  let segments = draft.segments;
+  if (draft.schemaVersion === 5) {
+    try { segments = normalizeTimingDocument(draft).segments; }
+    catch (error) { setActionComposerStatus(error.message, "error"); }
+  }
+  return {
+    schemaVersion: draft.schemaVersion,
+    segments: segments.map((segment) => ({
+      id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute",
+      ...(draft.schemaVersion === 5 ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
+    })),
+    events: draft.events ?? [],
+    repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
+  };
+}
+
+// Aplica trecho e ciclo juntos: o ciclo usa a duração efetiva que o trecho define.
+function refreshSequenceLifecycle() {
+  preview.setSequenceTiming(sequenceTimingsOf(state.actionDraft));
+  preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
 }
 
 function enableLifecycle(draft) {
@@ -391,13 +422,7 @@ function readRepeatForm() {
   return { mode: "once", count: null, stop: null };
 }
 
-function lifecycleDocument(draft) {
-  return {
-    segments: draft.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute" })),
-    events: draft.events ?? [],
-    repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
-  };
-}
+
 
 function lifecycleWindow() {
   const value = Math.round(Number($("previewIterations").value));
@@ -604,12 +629,13 @@ function sequencePropPlan(draft) {
   if (!draft?.prop) return null;
   const item = propCatalogItems().find((candidate) => candidate.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`);
   if (!item?.previewPath) throw new Error("O prop escolhido não tem prévia publicada na geração atual.");
+  const timed = draft.schemaVersion === 5 ? normalizeTimingDocument(draft) : draft;
   return {
     previewPath: item.previewPath,
     fit: draft.prop.fit,
     anchor: draft.prop.anchor,
-    segments: draft.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
-    events: draft.events,
+    segments: timed.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
+    events: timed.events ?? draft.events,
   };
 }
 
@@ -791,6 +817,7 @@ async function previewActionSequence() {
     setActionComposerStatus("Carregando a prévia da sequência…");
     const loaded = await preview.loadSequence(items);
     if (loaded === false && !preview.sequenceMode) return;
+    preview.setSequenceTiming(sequenceTimingsOf(draft));
     preview.setSequenceLifecycle(wantsLifecycle(draft) ? { document: lifecycleDocument(draft), iterationLimit: lifecycleWindow() } : null);
     await preview.setSequenceProp(sequencePropPlan(draft));
     state.sequencePreviewActive = true;
@@ -1011,7 +1038,7 @@ $("repeatMode").addEventListener("change", () => {
   enableLifecycle(state.actionDraft);
   state.actionDraft.repeat = readRepeatForm();
   renderActionComposer();
-  if (state.sequencePreviewActive) preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+  if (state.sequencePreviewActive) refreshSequenceLifecycle();
 });
 for (const id of ["repeatCount", "repeatMaxWait"]) {
   $(id).addEventListener("change", () => {
@@ -1019,12 +1046,12 @@ for (const id of ["repeatCount", "repeatMaxWait"]) {
     enableLifecycle(state.actionDraft);
     state.actionDraft.repeat = readRepeatForm();
     renderActionComposer();
-    if (state.sequencePreviewActive) preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+    if (state.sequencePreviewActive) refreshSequenceLifecycle();
   });
 }
 $("previewIterations").addEventListener("change", () => {
   if (state.sequencePreviewActive && wantsLifecycle(state.actionDraft)) {
-    preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+    refreshSequenceLifecycle();
   }
   renderActionComposer();
 });
