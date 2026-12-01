@@ -9,13 +9,15 @@
 ## Phase 2: Foundational — rotas
 
 - [ ] T002 [P] Testes em `Tools/FreyjaStudioProof/server.test.mjs`: lista paginada/filtrada, ação obsoleta marcada, duplicação com IDs novos e vínculos preservados, duplicação inválida não grava.
-- [ ] T003 Implementar `GET /api/actions` e `POST /api/actions/{id}/duplicate` em `server.mjs`.
+- [ ] T003 Ampliar o resumo de `GET /api/actions` (rig, repetição, data, obsoleta) e conferir `POST /api/actions/{id}/duplicate` (já criados na 116) em `server.mjs`.
+- [ ] T003a [P] Testes de exclusão em `server.test.mjs`: sem `If-Match` 428, revisão antiga 412, publicada 409, importada 409, sucesso remove JSON e `.meta`, listar não mostra mais.
+- [ ] T003b Implementar `DELETE /api/actions/{id}` em `server.mjs` e ferramenta MCP `delete_action` em `mcp-server.mjs` (+ teste em `mcp-server.test.mjs`); ajustar `compose.yaml` se precisar montar `recipes.json` somente leitura.
 - [ ] T004 [P] Teste e generalização de `moveSequenceSegment` para índice alvo em `action-sequence-state.js` (+ teste), respeitando contiguidade de fases.
 
 ## Phase 3: US1 — Lista, busca, duplicar (P1)
 
 - [ ] T005 [US1] Lista, busca, abrir e duplicar na área Ação (`index.html`, `app.js`, `styles.css`), substituindo "Abrir por ID" como caminho principal (mantê-lo como avançado).
-- [ ] T006 [US1] Diálogo de rascunho pendente ao trocar de ação (reusar `leaveDialog`).
+- [ ] T006 [US1] Diálogo de rascunho pendente ao trocar de ação (reusar `leaveDialog`) e botão Excluir com confirmação e mensagem clara quando a ação está publicada/importada.
 
 ## Phase 4: US2 — Timeline (P2)
 
@@ -26,7 +28,7 @@
 
 ## Phase 5: Polish
 
-- [ ] T011 Regressão: `npm test`, checks 107/114 no navegador, Edit Mode rápido; `git diff --check`; README; `report.md`.
+- [ ] T011 Regressão: `npm test`, checks `ui-*.check.mjs` em `/avancado`, smoke MCP (`mcp-actions.smoke.mjs`, agora limpando suas ações com `delete_action`), Edit Mode; `git diff --check`; README; `report.md`.
 
 ## Dependências
 

@@ -50,8 +50,9 @@ Segmentos aparecem proporcionais à duração, agrupados por fase, com playhead 
 
 ### Functional Requirements
 
-- **FR-001**: `GET /api/actions?query=&cursor=&limit=` devolve resumo paginado (id, nome, versão, segmentos, rig, repetição, revisão, obsoleta?).
-- **FR-002**: `POST /api/actions/{id}/duplicate` cria cópia com IDs novos de ação, segmentos e eventos, preservando vínculos.
+- **FR-001**: `GET /api/actions?query=&cursor=&limit=` (já criado na 116, versão mínima) passa a devolver também rig, modo de repetição, data da revisão e marca de referência obsoleta.
+- **FR-002**: `POST /api/actions/{id}/duplicate` (criado na 116) é usado pela UI; confirmar que gera IDs novos de ação, segmentos, prop e eventos, preservando vínculos.
+- **FR-002a**: Excluir ação: `DELETE /api/actions/{id}` com `If-Match` da revisão atual; recusa (409) se a ação estiver publicada como atividade (receita com `source.actionId`) ou importada como asset no Unity; remove o JSON e seu `.meta`. Ferramenta MCP `delete_action` com a mesma regra. UI pede confirmação.
 - **FR-003**: Lista, busca e duplicação disponíveis na UI e (via 116) no MCP com a mesma rota.
 - **FR-004**: Timeline proporcional por fase, playhead único sincronizado com preview, Parar.
 - **FR-005**: Reordenação por arrastar e por teclado usam a mesma operação de modelo; contiguidade das fases é preservada.
@@ -71,4 +72,5 @@ Segmentos aparecem proporcionais à duração, agrupados por fase, com playhead 
 ## Assumptions
 
 - Sem nova biblioteca de drag-and-drop: Pointer Events nativos.
+- O Composer fica em `/avancado` (desde a 124); lista e timeline entram lá.
 - Velocidade/trim (118) e vários props (119) só serão exibidos quando existirem.
