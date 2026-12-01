@@ -36,4 +36,4 @@
 - [x] T017b `ToolUseTemplatePlayer.Play()` avisa no Console quando não há template, em vez de lançar NullReferenceException.
 - [~] T018 Studio anterior (`/avancado`), parcial. Causas encontradas: (1) osso não encontrado por causa do nome deduplicado `IvoBatista_1`, corrigido em `findNode`; (2) prop 100× maior no encaixe novo, corrigido (tamanho inicial ÷ escala da mão; o campo mostra 0,01). **Pendente:** a prévia do `/avancado` ainda aparece gigante após o atalho, com carregamentos concorrentes abortados (`ivo.glb` da amostra carrega no meio). Não resolvido nesta entrega; a tela antiga saiu do fluxo principal.
 - [x] T019a README do Studio com a seção "Templates de ferramenta"; `git diff --check` sem problemas; `node --test` 54/54; Unity compila sem erros.
-- [ ] T019b Avaliação do usuário, commit e integração à `main`.
+- [x] T019b Aprovado pelo usuário; commit `858ff96` e merge `fc467c3` na `main` (leva junto 112, 113 e as specs 114–119, com confirmação do usuário). Conteúdo da `main` idêntico ao da branch 120.
