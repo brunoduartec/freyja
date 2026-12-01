@@ -4,8 +4,8 @@
 
 ## Phase 1: Setup e gates
 
-- [ ] T001 Confirmar 114 (e 115, para o relatório) aceitas; registrar o caso real que motiva a entrega em `quickstart.md`.
-- [ ] T002 Criar `Freyja/Assets/_Project/Studio/Actions/timing-capabilities.json` com tudo desabilitado e o formato de evidência.
+- [X] T001 Confirmar 114 (e 115, para o relatório) aceitas; registrar o caso real que motiva a entrega em `quickstart.md`. Evidência: `quickstart.md` criado; 114 implementada com relatório e autorização do usuário; caso real a6d89b19 (Interact 2 s, FishingThrow01 1,3 s) registrado.
+- [X] T002 Criar `Freyja/Assets/_Project/Studio/Actions/timing-capabilities.json` com tudo desabilitado e o formato de evidência. Evidência: arquivo + `.meta` criados; `speed`, `trim`, `crossfade` com `enabled: false`; rigSignature do rig de autoria.
 
 ## Phase 2: Foundational — v5 e tempo efetivo
 

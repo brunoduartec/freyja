@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "generationId": "5ff25ade84c9423eb80485164a934338",
+  "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+  "capabilities": {
+    "speed": { "enabled": false, "evidence": null },
+    "trim": { "enabled": false, "evidence": null },
+    "crossfade": { "enabled": false, "evidence": null }
+  },
+  "notes": "Todas as capacidades começam desabilitadas. Habilitar só após medição preview x Unity registrada em evidence (spec 118). Formato de evidence: { reportPath, measuredAt, toleranceBoundarySeconds, toleranceHandMeters, toleranceHandDegrees, maxBoundaryErrorSeconds, maxHandErrorMeters, maxHandErrorDegrees, samples }."
+}
