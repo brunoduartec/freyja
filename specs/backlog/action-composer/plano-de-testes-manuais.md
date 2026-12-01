@@ -71,3 +71,16 @@ Branch `116-action-mcp-e2e`. Automação verificada em 01/12: npm 133/133, Edit 
 - [ ] **Aceite T015**: publicar a ação manual e a do agente como atividades, colocar na agenda de um NPC (mesmo item da 115) e ver as duas em Play Mode.
 - [ ] **Limpeza**: apagar ações de teste em `Freyja/Assets/_Project/Studio/Actions/Definitions/` (não há exclusão pela API).
 - [ ] **Decidir**: incluir exclusão de ações (API/MCP) na 117.
+
+## 117 · Biblioteca de ações e timeline
+
+Branch `117-action-library-timeline`. Automação verificada em 01/12: npm 150/150, `ui-action-timeline` 18/18, smoke MCP 12/12. Relatório: `specs/117-action-library-timeline/report.md`.
+
+- [ ] **Avaliar as 6 decisões fora do plano** no `report.md`.
+- [ ] **Biblioteca**: buscar por nome, Abrir, Duplicar (abrir a cópia), "Carregar mais" com muitas ações.
+- [ ] **Excluir**: excluir uma cópia (confirmação, some da lista); tentar excluir "Pescar: lançar a vara" → mensagem de publicada, nada apagado.
+- [ ] **Rascunho**: alterar uma ação e trocar para outra → Continuar / Descartar / Salvar funcionam.
+- [ ] **Timeline com mouse**: arrastar clips dentro da fase (fora da fase é recusado); arrastar Attach/Detach (fora do clip mostra "Recusado").
+- [ ] **Timeline só com teclado**: Tab até um clip, ←/→ reordena e o leitor de tela anuncia; marcadores pelo campo numérico do inspetor.
+- [ ] **Parar**: durante a reprodução volta ao início, pausa e mantém o rascunho.
+- [ ] **Visual**: comparar com `docs/freyja-studio/action-timeline-mockup.html` em telas de 1280 e 1600 px.
