@@ -38,3 +38,4 @@
   - `node --test` **60/60**; `ui-workspaces` **32/32**; `ui-shell` **17/17**; `ui-sequence-playback` **39/39**.
   - Limitação: o arraste foi simulado por evento (escala da prévia × 10 + `objectChange`), não com o mouse.
 - [x] T007 README (regra de tamanho máximo); `git diff --check`; commit na branch. Integração à `main` aguarda a avaliação do usuário.
+- [x] T008 Aprovado pelo usuário; merge na `main`, conteúdo idêntico ao da branch 125.
