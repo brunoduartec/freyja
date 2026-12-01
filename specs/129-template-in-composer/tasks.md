@@ -6,7 +6,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirmar 117 e 118 na `main`; reler a conversão de `tool-template-state.js` e `ToolUseTemplatePlayer.cs`; registrar templates de teste ("Pegar balde", "Pescar com vara") em `quickstart.md`.
+- [X] T001 Confirmar 117 e 118 na `main`; reler a conversão de `tool-template-state.js` e `ToolUseTemplatePlayer.cs`; registrar templates de teste ("Pegar balde", "Pescar com vara") em `quickstart.md`. Evidência: 117 (`77f1ec7`…`b672cd0`) e 118 (`c1e9c23`…`1cbdab7`) estão em `main`; `npm test` 171/171; `specs/129-template-in-composer/quickstart.md` criado com os 3 templates do autor (só leitura).
 
 ## Phase 2: Foundational
 
