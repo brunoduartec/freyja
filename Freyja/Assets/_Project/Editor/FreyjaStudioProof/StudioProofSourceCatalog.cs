@@ -163,7 +163,7 @@ namespace Freyja.StudioProof.Editor
                 {
                     var path = AssetDatabase.GUIDToAssetPath(guid);
                     if (AssetDatabase.IsValidFolder(path)) continue;
-                    var assets = type == "animation" ? AssetDatabase.LoadAllAssetsAtPath(path).Where(a => a is AnimationClip) :
+                    var assets = type == "animation" ? AssetDatabase.LoadAllAssetsAtPath(path).Where(a => a is AnimationClip && !IsImporterPreviewClip(a)) :
                         new UnityEngine.Object[] { AssetDatabase.LoadAssetAtPath<GameObject>(path) }.Where(a => a);
                     foreach (var asset in assets)
                     {
@@ -194,6 +194,10 @@ namespace Freyja.StudioProof.Editor
             }
             result.RemoveAll(item => item.type == "model" && sources.Contains(item.path));
         }
+
+        /// <summary>O importador de modelos cria cópias "__preview__" de cada clip só para a janela de prévia do Unity.</summary>
+        internal static bool IsImporterPreviewClip(UnityEngine.Object asset) =>
+            asset && asset.name.StartsWith("__preview__", StringComparison.Ordinal);
 
         internal static bool IsRiggedCharacter(GameObject asset)
         {

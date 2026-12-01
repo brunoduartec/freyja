@@ -70,6 +70,17 @@ namespace Freyja.StudioProof.Tests
             Assert.That(entries.Select(e => Field<string>(e, "path")), Is.EqualTo(new[] { folder + "/IvoBatista.prefab" }));
         }
 
+        [Test] public void IgnoresImporterPreviewClips()
+        {
+            var real = new AnimationClip { name = "Wave" };
+            var preview = new AnimationClip { name = "__preview__Wave" };
+            AssetDatabase.CreateAsset(real, Root + "/Nested/Wave.asset");
+            AssetDatabase.AddObjectToAsset(preview, real);
+            AssetDatabase.SaveAssets();
+            var entries = Discover(CreateFolders("animations", Root + "/Nested"));
+            Assert.That(entries.Select(e => Field<string>(e, "name")), Is.EqualTo(new[] { "Wave" }));
+        }
+
         [Test] public void RefusesAssetsRootForModels()
         {
             var folders = CreateFolders("models", "Assets");
