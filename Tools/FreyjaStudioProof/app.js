@@ -809,7 +809,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Abrir ações salvas exige a chave de autoria.", () => openActionDefinition());
       throw new Error(result.error || "Não foi possível abrir a ação.");
     }
-    if (![1, 2, 3, 4].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
+    if (![1, 2, 3, 4, 5].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
     state.actionEtag = response.headers.get("ETag");

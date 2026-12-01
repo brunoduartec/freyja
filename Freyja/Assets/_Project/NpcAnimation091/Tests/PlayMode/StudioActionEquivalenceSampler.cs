@@ -45,12 +45,13 @@ namespace Freyja.NpcAnimation.Tests
                 new Seg { Guid = InteractGuid, Phase = "execute", Speed = 2f, ClipIn = 0f, ClipOut = 2.0f },
                 new Seg { Guid = ThrowGuid, Phase = "exit", Speed = 1f, ClipIn = 0f, ClipOut = 1.3000000715255737f } },
                 new[] { 0.3f, 0.9f, 1.5f, 2.2f, 3.0f }),
-            // Diagnóstico: mesmo caso speed, com o primeiro instante pedido já na saída (sem caminho anterior).
-            ("speedjump", new[] {
+            // Base do critério relativo (decisão do usuário, 01/12): velocidade 1, sem trecho, nos mesmos pontos do clip.
+            // Instante efetivo = entrada 0,8333 + clip; saída começa em 2,8333 (entrada + execução 2,0 s).
+            ("base", new[] {
                 new Seg { Guid = PickGuid, Phase = "enter", Speed = 1f, ClipIn = 0f, ClipOut = 0.8333333730697632f },
-                new Seg { Guid = InteractGuid, Phase = "execute", Speed = 2f, ClipIn = 0f, ClipOut = 2.0f },
+                new Seg { Guid = InteractGuid, Phase = "execute", Speed = 1f, ClipIn = 0f, ClipOut = 2.0f },
                 new Seg { Guid = ThrowGuid, Phase = "exit", Speed = 1f, ClipIn = 0f, ClipOut = 1.3000000715255737f } },
-                new[] { 2.2f }),
+                new[] { 0.3f, 0.9f, 0.9667f, 2.0f, 2.1667f, 3.2f, 4.0f }),
             ("trim", new[] {
                 new Seg { Guid = PickGuid, Phase = "enter", Speed = 1f, ClipIn = 0f, ClipOut = 0.8333333730697632f },
                 new Seg { Guid = InteractGuid, Phase = "execute", Speed = 1f, ClipIn = 0f, ClipOut = 2.0f },

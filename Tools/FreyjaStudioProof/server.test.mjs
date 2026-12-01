@@ -1978,7 +1978,7 @@ test("ação v5 valida velocidade fora de 0,25–4 e transição inválida sem c
   assert.equal((await actionRequest("/validate", "POST", firstOfPhase)).status, 422);
 });
 
-test("ação v5 com crossfade só é aceita com capacidade aprovada e recusa evento dentro da janela", async () => {
+test("ação v5 com crossfade é recusada (backlog) e a regra de evento na janela continua na forma", async () => {
   await writeV4Catalog();
   const fade = withSegment(v5Draft({ id: uuidOf(77) }), 2, { transitionIn: { kind: "crossfade", durationSeconds: 0.2 } });
   await writeTimingCapabilities({ enabled: [] });
@@ -1986,8 +1986,11 @@ test("ação v5 com crossfade só é aceita com capacidade aprovada e recusa eve
   assert.equal(refused.status, 422);
   assert.equal((await refused.json()).code, "unsupported_timing_capability");
 
+  // Crossfade segue recusado mesmo com a capacidade no arquivo: o runtime de mistura é backlog.
   await writeTimingCapabilities({ enabled: ["crossfade"] });
-  assert.equal((await actionRequest("/validate", "POST", fade)).status, 200);
+  const adiado = await actionRequest("/validate", "POST", fade);
+  assert.equal(adiado.status, 422);
+  assert.equal((await adiado.json()).code, "unsupported_timing_capability");
   // Detach em 0,1 s do clip cai nos primeiros 0,2 s do segmento, dentro da janela de mistura.
   const inWindow = { ...fade, events: [fade.events[0], { ...fade.events[1], clipTimeSeconds: 0.1 }] };
   const response = await actionRequest("/validate", "POST", inWindow);

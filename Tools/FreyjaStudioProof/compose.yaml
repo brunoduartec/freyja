@@ -17,6 +17,7 @@ services:
       STUDIO_PUBLIC_PORT: "${STUDIO_HOST_PORT:-8009}"
       STUDIO_UNITY_STATUS_PATH: /unity-data/unity-application-status.json
       STUDIO_RECIPES_PATH: /studio-unity/execution/recipes.json
+      STUDIO_TIMING_CAPABILITIES_PATH: /studio-unity/actions/timing-capabilities.json
       STUDIO_IMPORTED_ACTIONS_ROOT: /studio-unity/actions
       STUDIO_INTERNAL_HOST: studio:8009
       STUDIO_CHROME_PATH: /usr/bin/chromium

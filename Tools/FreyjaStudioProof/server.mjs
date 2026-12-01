@@ -975,10 +975,12 @@ async function validateActionCatalog(document, status = 422) {
       throw actionError(status, "rig", "Rig incompatível com a animação.");
     if (document.schemaVersion === 5) {
       if (segment.clipOut > item.durationSeconds + 1e-4) throw actionError(status, `${field}.clipOut`, "O fim do trecho passa da duração do clip no catálogo.");
+      // Crossfade adiado para o backlog (decisão 01/12/2026): recusado sempre, mesmo com capacidade no arquivo.
+      if (segment.transitionIn?.kind === "crossfade")
+        throw actionError(status, `${field}.transitionIn`, "Crossfade adiado: o runtime de mistura ainda não existe (backlog).", "unsupported_timing_capability");
       const uses = [
         ["speed", segment.speed !== 1],
         ["trim", segment.clipIn > 0 || segment.clipOut < item.durationSeconds - 1e-4],
-        ["crossfade", segment.transitionIn?.kind === "crossfade"],
       ];
       for (const [name, used] of uses) if (used) await requireTimingCapability(name, document, status, `${field}.${name}`);
     } else if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
