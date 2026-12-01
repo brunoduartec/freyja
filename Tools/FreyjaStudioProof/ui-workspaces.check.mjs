@@ -74,7 +74,7 @@ check("hash inválido cai no salvo/padrão", ["library", "attachment", "action"]
 // Não salvo: adicionar um clip marca a aba Ação e sobrevive à troca de área.
 await page.click("#tabAction");
 await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 10000 }).catch(() => {});
-const clipOptions = await page.$$eval("#actionClip option", options => options.map(option => option.value).filter(Boolean));
+const clipOptions = await page.$$eval("#actionClip option", options => options.filter(option => !option.disabled).map(option => option.value).filter(Boolean));
 if (clipOptions.length) {
   await page.selectOption("#actionClip", clipOptions[0]);
   await page.click("#addActionClip");

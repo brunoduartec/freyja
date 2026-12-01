@@ -207,6 +207,7 @@ function fillSelect(select, values, label, selectedId) {
     const option = document.createElement("option");
     option.value = item.id;
     option.textContent = item[label] ?? item.name ?? item.id;
+    option.disabled = Boolean(item.disabled);
     return option;
   }));
   if (selectedId && values.some((item) => item.id === selectedId)) select.value = selectedId;
@@ -354,8 +355,12 @@ function renderActionComposer() {
   const allReady = (sourceCatalog?.items ?? []).filter((item) => item.type === "animation" && item.status === "ready");
   const compatible = state.actionDraft ? allReady.filter((item) => sequenceRigMatches(state.actionDraft, item))
     : state.actionProfileFilter ? allReady.filter((item) => animationMatchesProfile(item, state.actionProfileFilter)) : allReady;
-  fillSelect(clipSelect, [{ id: "", name: compatible.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
-    ...compatible.map((item) => ({ ...item, name: `${item.name} · ${item.durationSeconds.toFixed(3)} s` }))], "name", selectedClip);
+  // Sequências não aceitam clips em loop: eles aparecem desabilitados em vez de falhar só depois do clique.
+  const accepted = compatible.filter((item) => !item.loop);
+  const keep = accepted.some((item) => item.id === selectedClip) ? selectedClip : accepted[0]?.id ?? "";
+  fillSelect(clipSelect, [{ id: "", name: accepted.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
+    ...compatible.map((item) => ({ ...item, disabled: Boolean(item.loop),
+      name: `${item.name} · ${item.durationSeconds.toFixed(3)} s${item.loop ? " · loop · não aceito" : ""}` }))], "name", keep);
   $("addActionClip").disabled = !clipSelect.value || segments.length >= 3;
   $("previewSequence").disabled = !state.actionDraft || segments.length < 1;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
