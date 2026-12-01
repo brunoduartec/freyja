@@ -62,8 +62,70 @@ namespace Freyja.Studio.ToolUse
             var handScale = HandScale(animator.transform, bone);
             instance.transform.SetLocalPositionAndRotation(localPosition / handScale, localRotation);
             instance.transform.localScale = EffectiveLocalScale / handScale;
+            WarnIfLargerThanCharacter(animator, instance);
             return instance;
         }
+
+        /// <summary>
+        /// Spec 125: o Studio garante prop ≤ altura do Ivo; num personagem mais baixo o mesmo template pode passar.
+        /// Só avisa (o template não muda). Compara a diagonal dos bounds do prop com a altura dos renderers do personagem.
+        /// </summary>
+        private void WarnIfLargerThanCharacter(Animator animator, GameObject propInstance)
+        {
+            var propSize = PropDiagonalMeters(propInstance.transform);
+            var height = CharacterHeightMeters(animator);
+            if (propSize <= 0f || height <= 0f) return;
+            if (IsLargerThanCharacter(propSize, height))
+                Debug.LogWarning($"Template {name}: o prop {prop.name} fica com {propSize:0.00} m, maior que {animator.name} ({height:0.00} m). " +
+                                 "Reduza o tamanho no Studio ou use outro template para este personagem.", propInstance);
+        }
+
+        /// <summary>
+        /// Diagonal do prop no próprio espaço local (sem a rotação da mão), em metros de mundo — o mesmo referencial
+        /// das dimensões preparadas que o Studio usa. Bounds de mundo cresceriam com a inclinação do prop.
+        /// </summary>
+        public static float PropDiagonalMeters(Transform propRoot)
+        {
+            var hasBounds = false;
+            var local = new Bounds();
+            foreach (var renderer in propRoot.GetComponentsInChildren<Renderer>())
+            {
+                var b = renderer.localBounds;
+                for (var i = 0; i < 8; i++)
+                {
+                    var corner = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                    var point = propRoot.InverseTransformPoint(renderer.transform.TransformPoint(corner));
+                    if (!hasBounds) { local = new Bounds(point, Vector3.zero); hasBounds = true; } else local.Encapsulate(point);
+                }
+            }
+            return hasBounds ? Vector3.Scale(local.size, propRoot.lossyScale).magnitude : 0f;
+        }
+
+        /// <summary>
+        /// Altura do personagem pela malha em pose de repouso (limites da sharedMesh no espaço da raiz), a mesma base
+        /// que o catálogo do Studio usa para referenceCharacterHeightMeters. Não depende da pose animada.
+        /// </summary>
+        public static float CharacterHeightMeters(Animator animator)
+        {
+            var root = animator.transform;
+            var hasBounds = false;
+            var local = new Bounds();
+            foreach (var skinned in root.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                if (!skinned.sharedMesh) continue;
+                var b = skinned.sharedMesh.bounds;
+                for (var i = 0; i < 8; i++)
+                {
+                    var corner = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                    var point = root.InverseTransformPoint(skinned.transform.TransformPoint(corner));
+                    if (!hasBounds) { local = new Bounds(point, Vector3.zero); hasBounds = true; } else local.Encapsulate(point);
+                }
+            }
+            return hasBounds ? local.size.y * Mathf.Abs(root.lossyScale.y) : 0f;
+        }
+
+        public static bool IsLargerThanCharacter(float propDiagonalMeters, float characterHeightMeters) =>
+            characterHeightMeters > 0f && propDiagonalMeters > characterHeightMeters + 1e-4f;
 
         /// <summary>Escala do osso em relação à raiz do personagem.</summary>
         public static float HandScale(Transform characterRoot, Transform bone)

@@ -220,6 +220,7 @@ before(async () => {
   await mkdir(dataRoot, { recursive: true });
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
   await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
+  await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await writeManifest();
   port = await allocatePort();
   await startService();
