@@ -1,7 +1,7 @@
 {
   "name": "Freyja.StudioProof.EditModeTests",
   "rootNamespace": "Freyja.StudioProof.Tests",
-  "references": ["Freyja.Studio.Actions"],
+  "references": ["Freyja.Studio.Actions", "Freyja.Studio.ToolUse"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
