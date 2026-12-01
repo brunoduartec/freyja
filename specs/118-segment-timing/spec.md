@@ -6,6 +6,8 @@
 
 **Status**: Draft — planejada; implementação aguarda autorização explícita do usuário
 
+**Nota (01/12/2026):** crossfade fora desta entrega (User Story 2 e FR-006 de mistura). Vai para o backlog: `specs/backlog/action-composer/backlog-crossfade.md`. A API e o importador continuam recusando crossfade. Velocidade e trecho entregues com o critério relativo do gate (ver `quickstart.md`).
+
 **Input**: Autorizada pelo usuário em 01/12/2026 ("pode seguir para a próxima, que acho que é a 118"). Parte adiada do prompt 08.2 (velocidade positiva, trecho in/out, transição opcional, crossfade só se verificável no runtime); rascunho AC-5. Depende da 114. Pós-MVP: entra quando um caso real precisar.
 
 ## User Scenarios & Testing

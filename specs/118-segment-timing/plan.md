@@ -4,6 +4,9 @@
 
 ## Summary
 
+**Nota (01/12/2026):** crossfade (decisões 2 e 5 de Architecture, runtime de mistura e pesos na prévia) fica fora desta entrega e vai para o backlog `specs/backlog/action-composer/backlog-crossfade.md`. A capacidade `crossfade` segue desligada e recusada.
+
+
 Schema **v5** acrescenta `speed`, `clipIn`, `clipOut` e `transitionIn` ao segmento. A função pura de tempo (107) e o estado de ciclo (114) passam a converter tempo efetivo ↔ tempo de clip; eventos (109) passam a ser armazenados em tempo de clip a partir da v5. No Unity, `NpcAnimatorBindings` aplica `SetSpeed`, `SetTime(clipIn)` e, para crossfade, um `AnimationMixerPlayable` de dois inputs. Um arquivo de capacidades por geração/rig controla o que a API aceita, e cada capacidade só é habilitada após um teste de equivalência registrado.
 
 ## Technical Context
