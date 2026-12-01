@@ -1,12 +1,12 @@
 # Tasks: Templates no Composer e reprodução da ação
 
-**Input**: `specs/129-template-in-composer/`. **Status**: planejado; última das specs de ação. Não iniciar sem autorização e sem 117, 118 e 119 integradas.
+**Input**: `specs/129-template-in-composer/`. **Status**: planejado; logo depois da 118. Não iniciar sem autorização e sem 117 e 118 integradas.
 
 **Regra de progresso**: marcar cada task `[X]` com evidência curta assim que concluída.
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirmar 117–119 na `main`; reler a conversão de `tool-template-state.js` e `ToolUseTemplatePlayer.cs`; registrar templates de teste ("Pegar balde", "Pescar com vara") em `quickstart.md`.
+- [ ] T001 Confirmar 117 e 118 na `main`; reler a conversão de `tool-template-state.js` e `ToolUseTemplatePlayer.cs`; registrar templates de teste ("Pegar balde", "Pescar com vara") em `quickstart.md`.
 
 ## Phase 2: Foundational
 
@@ -16,7 +16,8 @@
 
 ## Phase 3: US1 — Template como passo (P1)
 
-- [ ] T005 [US1] "Adicionar template" na aba Ação: seletor de templates, inserção na fase escolhida, prop/mão/ajuste e Attach/Detach nas bordas; recusa clara para prop diferente (até a 119) e loop fora da Execução.
+- [ ] T005 [US1] "Adicionar template" na aba Ação: seletor de templates, opção "clip e prop" ou "só o prop", inserção na fase escolhida, prop/mão/ajuste e Attach/Detach nas bordas (ou escolhidos no inspetor, no caso "só o prop"); recusa clara para prop diferente (até a 119) e loop fora da Execução.
+- [ ] T005a [US1] Encaixe somente leitura quando há `source`, com "Editar no Template" (`/?template=<arquivo>`); editor numérico só para ações sem template; teste no navegador.
 - [ ] T006 [US1] Aviso de template desatualizado com Atualizar/Manter.
 - [ ] T007 [US1] MCP: adicionar template à ação pelo mesmo caminho; smoke.
 - [ ] T008 [US1] Play Mode: prop da ação importada vs `ToolUseTemplatePlayer` ≤ 5 mm/1°.

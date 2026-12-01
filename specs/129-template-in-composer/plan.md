@@ -24,7 +24,7 @@ Duas melhorias na aba Ação (`/avancado`): (1) **Adicionar template** converte 
 | Unity como autoridade | Equivalência medida contra `ToolUseTemplatePlayer` em Play Mode. |
 | Simplicidade | Reusa conversão da 120, timeline da 117, ciclo da 114. |
 
-**Gate**: 117, 118 e 119 integradas (posição na fila definida pelo usuário).
+**Gate**: 117 e 118 integradas (posição na fila definida pelo usuário: logo depois da 118).
 
 ## Architecture Decisions
 
@@ -32,6 +32,9 @@ Duas melhorias na aba Ação (`/avancado`): (1) **Adicionar template** converte 
 2. **Origem**: `segment.source = { kind: "tooluse", templateId, revision }`; na abertura, comparar com `/api/templates` e mostrar aviso; "Atualizar" reaplica clip/prop/fit e reposiciona Attach/Detach só se estavam nas bordas do segmento.
 3. **Clip em loop**: relaxar a recusa de loop apenas para segmentos `execute`; o runtime já toca cada segmento uma vez por iteração (114).
 4. **Transporte**: `action-timeline.js` ganha estado de transporte puro (tocando, pausado, repetir, término simulado); `app.js` carrega a prévia ao abrir/alterar a ação (debounce) e remove `#previewSequence`; régua com Pointer Events e teclado.
+
+5. **Encaixe somente leitura vindo de template**: a UI mostra posição/rotação/tamanho em texto e "Editar no Template"; a aba Template aceita `?template=<arquivo>` (já suportado pela 120). O editor numérico antigo continua só para ações sem `source`.
+6. **Só o prop**: a ação recebe `prop` com mão e ajuste do template e `source`; o autor escolhe segmentos de Attach/Detach no inspetor da timeline.
 
 ## Project Structure
 
