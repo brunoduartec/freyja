@@ -126,3 +126,39 @@ test("template em metros converte para o osso com escala 100 e volta", async () 
   assert.deepEqual(bone.localPosition, [0.0005, -0.0002, 0.001]);
   assert.deepEqual(boneLocalToTemplate(bone, 100).localScale, [1, 1, 1]);
 });
+
+test("pivô do prop é salvo, reaberto e validado (spec 126)", async () => {
+  const { parseTemplate } = await import("./tool-templates.mjs");
+  const root = await mkdtemp(join(tmpdir(), "tooluse-pivot-"));
+  try {
+    const store = new TemplateStore(root);
+    const library = toolLibrary(catalog);
+    const draft = { ...emptyDraft(library), name: "Pivo", localPivot: [0.05, -0.1, 0.2] };
+    const created = await store.save(savePayload(draft), library);
+    assert.deepEqual(created.document.localPivot, [0.05, -0.1, 0.2]);
+    const reopened = await store.read(created.file);
+    assert.deepEqual(reopened.document.localPivot, [0.05, -0.1, 0.2]);
+    // Arquivo antigo, sem o campo, lê como zeros.
+    const legacy = JSON.parse(await readFile(join(root, created.file), "utf8"));
+    delete legacy.localPivot;
+    assert.deepEqual(parseTemplate(JSON.stringify(legacy)).localPivot, [0, 0, 0]);
+    // Ausente no corpo da gravação também vira zeros.
+    const { localPivot, ...withoutPivot } = savePayload(draft);
+    assert.deepEqual(buildTemplate(withoutPivot, library).localPivot, [0, 0, 0]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("pivô inválido é recusado com 422 apontando localPivot", () => {
+  const library = toolLibrary(catalog);
+  const draft = { ...emptyDraft(library), name: "Balde" };
+  for (const localPivot of [[0, 0, 0, 0], [0, NaN, 0], [11, 0, 0], [0, 0, -10.5]]) {
+    assert.throws(() => buildTemplate({ ...savePayload(draft), localPivot }, library), (error) => {
+      assert.equal(error.status, 422);
+      assert.equal(error.field, "localPivot");
+      return true;
+    }, JSON.stringify(localPivot));
+  }
+  assert.doesNotThrow(() => buildTemplate({ ...savePayload(draft), localPivot: [10, -10, 0] }, library));
+});

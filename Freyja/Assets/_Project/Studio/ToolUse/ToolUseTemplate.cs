@@ -18,6 +18,8 @@ namespace Freyja.Studio.ToolUse
         [SerializeField] private Quaternion localRotation = Quaternion.identity;
         [SerializeField] private Vector3 localScale = Vector3.one;
         [SerializeField] private float preparedScaleFactor = 1f;
+        // Spec 126: ponto de giro do prop, em metros do próprio prop (sem a escala da mão). Zero = origem do modelo.
+        [SerializeField] private Vector3 localPivot = Vector3.zero;
 
         public string TemplateId => templateId;
         public string DisplayName => displayName;
@@ -29,11 +31,13 @@ namespace Freyja.Studio.ToolUse
         public Quaternion LocalRotation => localRotation;
         /// <summary>Tamanho do prop no referencial da mão (1 = tamanho real) × fator de preparação.</summary>
         public Vector3 EffectiveLocalScale => localScale * preparedScaleFactor;
+        public Vector3 LocalPivot => localPivot;
 
         public bool IsValid => clip && prop && (hand == HumanBodyBones.RightHand || hand == HumanBodyBones.LeftHand);
 
         public static ToolUseTemplate Create(string id, string name, string revision, AnimationClip clip, GameObject prop,
-            HumanBodyBones hand, Vector3 position, Quaternion rotation, Vector3 scale, float preparedScaleFactor)
+            HumanBodyBones hand, Vector3 position, Quaternion rotation, Vector3 scale, float preparedScaleFactor,
+            Vector3 pivot = default)
         {
             var template = CreateInstance<ToolUseTemplate>();
             template.templateId = id;
@@ -46,24 +50,37 @@ namespace Freyja.Studio.ToolUse
             template.localRotation = rotation;
             template.localScale = scale;
             template.preparedScaleFactor = preparedScaleFactor > 0f ? preparedScaleFactor : 1f;
+            template.localPivot = pivot;
             return template;
         }
 
-        /// <summary>Instancia o prop preso à mão do animator. Quem chama é dono da instância e deve destruí-la.</summary>
+        /// <summary>
+        /// Instancia o prop preso à mão do animator. Espelha a prévia do Studio (applyAttachmentTransform):
+        /// contêiner no osso com a origem do pivô, e o modelo deslocado por -pivô dentro dele.
+        /// Quem chama é dono da instância (o contêiner) e deve destruí-la.
+        /// </summary>
         public GameObject AttachProp(Animator animator)
         {
             if (!IsValid) throw new System.InvalidOperationException("Template de ferramenta incompleto: " + name);
             if (!animator || !animator.isHuman) throw new System.ArgumentException("O personagem precisa de Animator humanoide.");
             var bone = animator.GetBoneTransform(hand);
             if (!bone) throw new System.InvalidOperationException("O rig não tem o osso " + hand + ".");
-            var instance = Instantiate(prop, bone, false);
-            instance.name = prop.name + " (" + displayName + ")";
             // O template está em metros no referencial da mão; ossos Mixamo costumam ter escala ~100.
             var handScale = HandScale(animator.transform, bone);
-            instance.transform.SetLocalPositionAndRotation(localPosition / handScale, localRotation);
-            instance.transform.localScale = EffectiveLocalScale / handScale;
-            WarnIfLargerThanCharacter(animator, instance);
-            return instance;
+            var scale = EffectiveLocalScale / handScale;
+            var rotation = localRotation;
+            // Mesma conta do Studio: a origem do contêiner fica em posição + rotação·(pivô ⊙ escala).
+            var pivotOffset = rotation * Vector3.Scale(localPivot, scale);
+            var container = new GameObject(name + " (pivô)");
+            container.transform.SetParent(bone, false);
+            container.transform.SetLocalPositionAndRotation((localPosition / handScale) + pivotOffset, rotation);
+            container.transform.localScale = scale;
+            var instance = Instantiate(prop, container.transform, false);
+            instance.name = prop.name + " (" + displayName + ")";
+            instance.transform.SetLocalPositionAndRotation(-localPivot, Quaternion.identity);
+            instance.transform.localScale = Vector3.one;
+            WarnIfLargerThanCharacter(animator, container);
+            return container;
         }
 
         /// <summary>

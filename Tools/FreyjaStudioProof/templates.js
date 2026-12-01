@@ -1,3 +1,4 @@
+import * as THREE from "three";
 import { PreviewScene } from "./preview-scene.js";
 import { mountStudioShell } from "./studio-shell.js";
 import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
@@ -8,6 +9,7 @@ import { clampTemplateScale, maxTemplateScale, propSizeReport } from "./prop-siz
 const $ = (id) => document.getElementById(id);
 const NEW = "";
 const state = { library: null, templates: [], draft: null, saved: null, loading: 0 };
+let transformMode = "translate";
 const OVERSIZE_MESSAGE = "Tamanho reduzido ao limite: o prop ficava maior que o personagem. Salve para gravar.";
 
 const preview = new PreviewScene($("viewport"), {
@@ -91,7 +93,8 @@ function renderDirty() {
   const fmt = (values) => values.map((value) => value.toFixed(3)).join(", ");
   $("values").innerHTML = "";
   for (const [label, value] of [["Arquivo", d.file ?? "(novo)"], ["Posição", fmt(d.localPosition)],
-    ["Rotação (quat.)", fmt(d.localRotation)], ["Tamanho", fmt(d.localScale)], ["Tamanho do prop", propSizeText()]]) {
+    ["Rotação (quat.)", fmt(d.localRotation)], ["Tamanho", fmt(d.localScale)], ["Pivot", fmt(d.localPivot ?? [0, 0, 0])],
+    ["Tamanho do prop", propSizeText()]]) {
     $("values").append(Object.assign(document.createElement("dt"), { textContent: label }),
       Object.assign(document.createElement("dd"), { textContent: value }));
   }
@@ -123,7 +126,7 @@ async function syncPreview({ keepTime = true } = {}) {
     }
     const bone = handBone(animation, state.draft.hand);
     preview.setBone(findNode(preview.character, bone?.nodePath));
-    applyAttachmentTransform(preview, { ...templateToBoneLocal(state.draft, handScale()), localPivot: [0, 0, 0] });
+    applyAttachmentTransform(preview, { ...templateToBoneLocal(state.draft, handScale()), localPivot: state.draft.localPivot ?? [0, 0, 0] });
     preview.setTransformControlsEnabled(true);
     if (reloaded) preview.setViewPreset("context");
   } catch (error) {
@@ -202,30 +205,46 @@ controls.addEventListener("objectChange", () => {
     const ratio = ratios.reduce((best, value) => (Math.abs(value - 1) > Math.abs(best - 1) ? value : best), 1);
     preview.prop.scale.copy(scaleAtDragStart).multiplyScalar(Math.max(ratio, 0.001));
   }
-  const transform = previewTransformToUnity(preview.prop.position, preview.prop.quaternion, preview.prop.scale);
-  const next = boneLocalToTemplate({ localPosition: transform.position, localRotation: transform.quaternion, localScale: transform.scale }, handScale());
+  // Ajuste de pivô (port do app.js): o deslocamento do prop vira pivô no referencial do prop, em Unity.
+  let localPivot = state.draft.localPivot ?? [0, 0, 0];
+  if (transformMode === "pivot" && pivotDragStart) {
+    const localDelta = preview.prop.position.clone().sub(pivotDragStart.position)
+      .applyQuaternion(preview.prop.quaternion.clone().invert()).divide(preview.prop.scale);
+    const pivotPreview = new THREE.Vector3(...pivotDragStart.pivotPreview).add(localDelta);
+    localPivot = [-pivotPreview.x, pivotPreview.y, pivotPreview.z];
+    preview.setPivot(pivotPreview.toArray());
+    updateDraft({ localPivot });
+  }
+  const transform = previewTransformToUnity(preview.prop.position, preview.prop.quaternion, preview.prop.scale, localPivot);
+  const next = boneLocalToTemplate({ localPosition: transform.position, localRotation: transform.quaternion, localScale: transform.scale, localPivot }, handScale());
+  // Arrastar o pivô não muda o tamanho: pula o limite do spec 125.
+  if (transformMode === "pivot" && pivotDragStart) return updateDraft(next);
   // Spec 125: o gizmo não pode passar do limite; trava o rascunho e reaplica a prévia.
   const limited = limitedScale(next.localScale, state.draft.propId);
   if (!limited) return updateDraft(next);
   next.localScale = limited;
   updateDraft(next);
-  applyAttachmentTransform(preview, { ...templateToBoneLocal(state.draft, handScale()), localPivot: [0, 0, 0] });
+  applyAttachmentTransform(preview, { ...templateToBoneLocal(state.draft, handScale()), localPivot: state.draft.localPivot ?? [0, 0, 0] });
   setStatus("Tamanho limitado: o prop não pode ficar maior que o personagem.", true);
 });
 let scaleAtDragStart = null;
+let pivotDragStart = null;
 controls.addEventListener("dragging-changed", (event) => {
   preview.controls.enabled = !event.value;
   if (event.value) {
     scaleAtDragStart = preview.prop?.scale.clone() ?? null;
+    pivotDragStart = preview.prop ? { position: preview.prop.position.clone(), pivotPreview: preview.localPivot.toArray() } : null;
     preview.beginTransformDrag();
   } else {
     scaleAtDragStart = null;
+    pivotDragStart = null;
     preview.endTransformDrag();
   }
 });
 
 for (const button of document.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => {
+    transformMode = button.dataset.mode;
     preview.setTransformMode(button.dataset.mode);
     for (const other of document.querySelectorAll("[data-mode]")) other.setAttribute("aria-pressed", String(other === button));
   });
@@ -252,7 +271,7 @@ $("prop").addEventListener("change", () => {
 $("templateFile").addEventListener("change", () => openTemplate($("templateFile").value).catch((error) => setStatus(error.message, true)));
 $("reset").addEventListener("click", () => {
   const base = state.saved ?? IDENTITY_TRANSFORM;
-  updateDraft(structuredClone({ localPosition: base.localPosition, localRotation: base.localRotation, localScale: base.localScale }), { preview: true });
+  updateDraft(structuredClone({ localPosition: base.localPosition, localRotation: base.localRotation, localScale: base.localScale, localPivot: base.localPivot ?? [0, 0, 0] }), { preview: true });
 });
 $("save").addEventListener("click", save);
 window.addEventListener("beforeunload", (event) => {

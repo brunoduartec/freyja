@@ -34,7 +34,7 @@ namespace Freyja.StudioProof.Editor
             var template = ToolUseTemplate.Create(data.id, data.name, data.revision, clip, prop,
                 data.hand == "LeftHand" ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand,
                 ToVector3(data.localPosition), ToQuaternion(data.localRotation), ToVector3(data.localScale),
-                data.prop?.preparedScaleFactor ?? 1f);
+                data.prop?.preparedScaleFactor ?? 1f, ToVector3(data.localPivot));
             template.name = string.IsNullOrEmpty(data.name) ? Path.GetFileNameWithoutExtension(ctx.assetPath) : data.name;
             ctx.AddObjectToAsset("template", template);
             ctx.SetMainObject(template);
@@ -71,6 +71,8 @@ namespace Freyja.StudioProof.Editor
             public float[] localPosition;
             public float[] localRotation;
             public float[] localScale;
+            // Spec 126: opcional; arquivos sem o campo têm pivô zero.
+            public float[] localPivot;
         }
 
         internal static Data Parse(string json)
