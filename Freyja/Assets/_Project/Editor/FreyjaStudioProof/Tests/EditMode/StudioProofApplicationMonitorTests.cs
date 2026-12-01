@@ -58,4 +58,51 @@ namespace Freyja.StudioProof.Tests
             Assert.That(status.GetType().GetField("appliedStateHash", Flags).GetValue(status), Is.EqualTo(hash));
         }
     }
+
+    public sealed class StudioProofPreparationBridgeTests
+    {
+        private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+        private const string IvoPath = "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab";
+        private Type monitor, exporter, item;
+
+        [SetUp] public void SetUp()
+        {
+            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            monitor = assemblies.Select(a => a.GetType("Freyja.StudioProof.Editor.StudioProofApplicationMonitor")).First(t => t != null);
+            exporter = assemblies.Select(a => a.GetType("Freyja.StudioProof.Editor.StudioProofExporter")).First(t => t != null);
+            item = assemblies.Select(a => a.GetType("Freyja.StudioProof.Editor.StudioProofSourceCatalog+Item")).First(t => t != null);
+        }
+
+        private object ResolveCharacter(string characterId)
+        {
+            var list = (System.Collections.IList)Activator.CreateInstance(typeof(System.Collections.Generic.List<>).MakeGenericType(item));
+            try { return exporter.GetMethod("ResolvePreparationCharacter", Flags).Invoke(null, new object[] { characterId, list }); }
+            catch (TargetInvocationException exception) { throw exception.InnerException; }
+        }
+
+        [Test] public void PreparationCharacterResolvesSampleAndRejectsUnknownModel()
+        {
+            Assert.That(ResolveCharacter(null), Is.Null);
+            Assert.That(() => ResolveCharacter("0123456789abcdef0123456789abcdef:1"),
+                Throws.InvalidOperationException.With.Message.Contains("pasta de modelos"));
+            var ivo = AssetDatabase.LoadAssetAtPath<GameObject>(IvoPath);
+            Assert.That(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(ivo, out string guid, out long localId), Is.True);
+            Assert.That(ResolveCharacter(guid + ":" + localId), Is.EqualTo(ivo));
+        }
+
+        [Test] public void FolderSelectionIsDiscardedAfterRequestWasCancelled()
+        {
+            var method = monitor.GetMethod("IsFolderRequestStillPending", Flags);
+            var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "freyja-folder-request-" + Guid.NewGuid().ToString("N") + ".json");
+            var requestId = Guid.NewGuid().ToString();
+            try
+            {
+                Assert.That((bool)method.Invoke(null, new object[] { path, requestId }), Is.False, "pedido removido pelo cancelamento");
+                System.IO.File.WriteAllText(path, "{\"requestId\":\"" + requestId + "\",\"category\":\"models\"}");
+                Assert.That((bool)method.Invoke(null, new object[] { path, requestId }), Is.True);
+                Assert.That((bool)method.Invoke(null, new object[] { path, Guid.NewGuid().ToString() }), Is.False, "outro pedido substituiu o anterior");
+            }
+            finally { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
+        }
+    }
 }

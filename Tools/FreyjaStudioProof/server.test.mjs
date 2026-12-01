@@ -219,6 +219,7 @@ before(async () => {
   await mkdir(previewRoot, { recursive: true });
   await mkdir(dataRoot, { recursive: true });
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
+  await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
   await writeManifest();
   port = await allocatePort();
   await startService();
@@ -279,7 +280,8 @@ test("preparação seletiva valida identidade, exige credencial e consulta resul
     ],
   }));
   const url = `http://127.0.0.1:${port}/api/source-preparation`;
-  const body = { items: [{ id: clipId, type: "animation" }, { id: propId, type: "prop" }] };
+  const characterId = "abababababababababababababababab:100100";
+  const body = { items: [{ id: clipId, type: "animation" }, { id: propId, type: "prop" }], characterId };
   const unauthorized = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   assert.equal(unauthorized.status, 403);
 
@@ -293,6 +295,7 @@ test("preparação seletiva valida identidade, exige credencial e consulta resul
   assert.equal(request.status, "pending");
   const saved = JSON.parse(await readFile(join(bridgeRoot, "source-preparation-request.json"), "utf8"));
   assert.deepEqual(saved.items, body.items);
+  assert.equal(saved.characterId, characterId);
 
   const statusUrl = `${url}/${request.requestId}`;
   const unauthorizedStatus = await fetch(statusUrl);
@@ -335,6 +338,102 @@ test("preparação seletiva valida identidade, exige credencial e consulta resul
     body: JSON.stringify({ items: [{ id: propId, type: "prop" }] }),
   });
   assert.equal(broadProps.status, 422);
+});
+
+test("status de autoria informa se a credencial enviada é aceita sem expor a chave", async () => {
+  const url = `http://127.0.0.1:${port}/api/authoring-status`;
+  const anonymous = await fetch(url);
+  assert.equal(anonymous.status, 200);
+  assert.deepEqual(await anonymous.json(), { configured: true, authorized: false });
+  const wrong = await fetch(url, { headers: { Authorization: "Bearer errada" } });
+  assert.equal((await wrong.json()).authorized, false);
+  const valid = await fetch(url, { headers: { Authorization: "Bearer test-fixture-token" } });
+  const body = await valid.json();
+  assert.deepEqual(body, { configured: true, authorized: true });
+  assert.equal(valid.headers.get("cache-control"), "no-store");
+});
+
+test("pasta de modelos usa a ponte e a seleção pendente pode ser cancelada sem alterar a pasta anterior", async () => {
+  const requestPath = join(bridgeRoot, "folder-selection-request.json");
+  const responsePath = join(bridgeRoot, "folder-selection-response.json");
+  await rm(requestPath, { force: true });
+  await rm(responsePath, { force: true });
+  await rm(join(bridgeRoot, "source-preparation-request.json"), { force: true });
+  const url = `http://127.0.0.1:${port}/api/source-folders/select`;
+  const auth = { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" };
+  const created = await fetch(url, { method: "POST", headers: auth, body: JSON.stringify({ category: "models" }) });
+  assert.equal(created.status, 202);
+  const { requestId } = await created.json();
+  assert.equal(JSON.parse(await readFile(requestPath, "utf8")).category, "models");
+
+  assert.equal((await fetch(`${url}/${requestId}`, { method: "DELETE" })).status, 403);
+  assert.equal((await fetch(`${url}/not-a-uuid`, { method: "DELETE", headers: auth })).status, 400);
+  const cancelled = await fetch(`${url}/${requestId}`, { method: "DELETE", headers: auth });
+  assert.equal(cancelled.status, 200);
+  assert.equal((await cancelled.json()).status, "cancelled");
+  await assert.rejects(readFile(requestPath, "utf8"));
+  const status = await fetch(`${url}/${requestId}`, { headers: auth });
+  assert.equal((await status.json()).status, "cancelled");
+  assert.equal((await fetch(`${url}/${requestId}`, { method: "DELETE", headers: auth })).status, 404);
+
+  const next = await fetch(url, { method: "POST", headers: auth, body: JSON.stringify({ category: "animations" }) });
+  assert.equal(next.status, 202, "uma seleção cancelada não bloqueia a próxima");
+  const nextRequest = await next.json();
+  const selected = { requestId: nextRequest.requestId, status: "selected", folder: { path: "Assets/Chars", guid: "c".repeat(32) } };
+  await writeFile(responsePath, JSON.stringify(selected));
+  await rm(requestPath, { force: true });
+  assert.equal((await fetch(`${url}/${nextRequest.requestId}`, { method: "DELETE", headers: auth })).status, 404);
+  assert.deepEqual(JSON.parse(await readFile(responsePath, "utf8")), selected, "cancelar depois de concluir preserva o resultado");
+  await rm(responsePath, { force: true });
+});
+
+test("preparação de modelos e animações exige modelo pronto e permite repreparar para outro modelo", async () => {
+  const requestPath = join(bridgeRoot, "source-preparation-request.json");
+  const responsePath = join(bridgeRoot, "source-preparation-response.json");
+  await rm(join(bridgeRoot, "folder-selection-request.json"), { force: true });
+  const readyModel = "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1:400";
+  const pendingModel = "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2:400";
+  const otherCharacter = { guid: "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3", localFileId: "400" };
+  const preparedClip = "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4:7400000";
+  const freshClip = "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5:7400000";
+  const catalog = {
+    schemaVersion: 1, generationId: "33333333333333333333333333333333",
+    folders: { models: { path: "Assets/_Project/Art/Characters" }, animations: { path: "Assets/_Project/Art/Animations" }, props: { path: "Assets/_Project/Art/Props" } },
+    items: [
+      { id: readyModel, type: "model", name: "Maria", status: "ready" },
+      { id: pendingModel, type: "model", name: "Joao", status: "not-prepared" },
+      { id: preparedClip, type: "animation", name: "Wave", status: "ready", character: otherCharacter },
+      { id: freshClip, type: "animation", name: "Sit", status: "not-prepared" },
+    ],
+  };
+  await writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify(catalog));
+  const url = `http://127.0.0.1:${port}/api/source-preparation`;
+  const post = body => fetch(url, { method: "POST", headers: { Authorization: "Bearer test-fixture-token", "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const clear = async () => { await rm(requestPath, { force: true }); await rm(responsePath, { force: true }); };
+  await clear();
+
+  assert.equal((await post({ items: [{ id: freshClip, type: "animation" }] })).status, 400, "animação sem modelo");
+  assert.equal((await post({ items: [{ id: freshClip, type: "animation" }], characterId: "../x" })).status, 400);
+  const notReady = await post({ items: [{ id: freshClip, type: "animation" }], characterId: pendingModel });
+  assert.equal(notReady.status, 422, await notReady.clone().text());
+  assert.equal((await post({ items: [{ id: preparedClip, type: "animation" }], characterId: `${otherCharacter.guid}:${otherCharacter.localFileId}` })).status, 409);
+
+  const model = await post({ items: [{ id: pendingModel, type: "model" }] });
+  assert.equal(model.status, 202, "modelo pode ser preparado sem characterId");
+  assert.equal(JSON.parse(await readFile(requestPath, "utf8")).characterId, undefined);
+  await clear();
+
+  const reprepare = await post({ items: [{ id: preparedClip, type: "animation" }, { id: freshClip, type: "animation" }], characterId: readyModel });
+  assert.equal(reprepare.status, 202, await reprepare.clone().text());
+  const saved = JSON.parse(await readFile(requestPath, "utf8"));
+  assert.equal(saved.characterId, readyModel);
+  assert.deepEqual(saved.items.map(item => item.id), [preparedClip, freshClip]);
+  await clear();
+
+  catalog.folders.models.path = "Assets";
+  await writeFile(join(previewRoot, "source-catalog.json"), JSON.stringify(catalog));
+  assert.equal((await post({ items: [{ id: pendingModel, type: "model" }] })).status, 422, "pasta de modelos ampla demais");
+  await clear();
 });
 
 after(async () => {
@@ -811,7 +910,7 @@ test("fonte preparada permite criar, reabrir e migrar encaixe mantendo identidad
   await writeFile(join(folder, "prop.glb"), propFile);
   const itemPath = "generations/sources/" + sourceGeneration + "/";
   const catalog = { schemaVersion: 1, generationId: sourceGeneration, folders: {}, items: [
-    { ...clip, id: clipId, type: "animation", status: "ready", character: original.character.sourceAsset,
+    { ...clip, id: clipId, type: "animation", status: "ready", character: original.character.sourceAsset, characterName: "IvoBatista",
       rigSignature: "a".repeat(64), bones: original.bones, previewPath: itemPath + "ivo.glb", hash: sha256(character) },
     { ...prop, id: propId, type: "prop", status: "ready", previewPath: itemPath + "prop.glb", hash: sha256(propFile),
       baselineTransform: { localPosition: [0,0,0], localRotation: [0,0,0,1], localScale: [1,1,1] } },
@@ -821,6 +920,9 @@ test("fonte preparada permite criar, reabrir e migrar encaixe mantendo identidad
   const source = await fetch(`http://127.0.0.1:${port}/api/source-manifest?clip=${encodeURIComponent(clipId)}&prop=${encodeURIComponent(propId)}`);
   assert.equal(source.status, 200);
   const manifest = await source.json();
+  assert.equal(manifest.character.name, "IvoBatista");
+  assert.equal(manifest.character.id, `character-${original.character.sourceAsset.guid}-${original.character.sourceAsset.localFileId}`.toLowerCase());
+  assert.deepEqual(manifest.character.sourceAsset, original.character.sourceAsset);
   const document = { ...makeDocument(manifest), clip: { ...clip.sourceAsset, id: clipId },
     prop: { ...prop.sourceAsset, id: propId }, sourceCatalog: true, rigSignature: "a".repeat(64) };
   const saved = await managed("documents", "POST", { sampleId: "collect_water", document });
@@ -1028,6 +1130,10 @@ test("salvar e aplicar usa a revisão persistida, autentica o pedido e revalida 
   });
   assert.equal(first.status, 202);
   const request = await first.json();
+  // A página acompanha a aplicação comparando documento, revisão e amostra com a resposta 202.
+  assert.equal(request.documentId, saved.id);
+  assert.equal(request.revision, saved.revision);
+  assert.equal(request.sampleId, "collect_water");
   const requestPath = join(bridgeRoot, "attachment-apply-request.json");
   const responsePath = join(bridgeRoot, "attachment-apply-response.json");
   const bridgeRequest = JSON.parse(await readFile(requestPath, "utf8"));

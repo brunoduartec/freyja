@@ -1,6 +1,14 @@
 import * as THREE from "three";
 import { unityPositionToPreview, unityQuaternionToPreview, unityVectorToPreview } from "./attachment-transform.js";
 
+// GLTFLoader also makes duplicated names unique ("IvoBatista" under a root
+// "IvoBatista" becomes "IvoBatista_1"), so accept that numeric suffix too.
+function sameNodeName(loaded, registered) {
+  if (loaded === registered) return true;
+  const deduplicated = /^(.*)_\d+$/.exec(loaded ?? "");
+  return Boolean(deduplicated) && deduplicated[1] === registered;
+}
+
 export function findNode(root, path) {
   if (!path) return null;
   const exact = root.getObjectByName(path);
@@ -21,7 +29,7 @@ export function findNode(root, path) {
     sameNameCandidates.push(chain.join("/"));
     const offset = chain.length - segments.length;
     if (offset < 0) return;
-    if (segments.every((segment, index) => chain[offset + index] === segment)) matches.push(candidate);
+    if (segments.every((segment, index) => sameNodeName(chain[offset + index], segment))) matches.push(candidate);
   });
   if (matches.length > 1) throw new Error("O caminho do osso é ambíguo no GLB: " + path);
   if (matches.length === 0 && sameNameCandidates.length) {

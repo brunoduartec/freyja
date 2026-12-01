@@ -18,8 +18,8 @@ namespace Freyja.StudioProof.Editor
     internal sealed class StudioProofExporter : EditorWindow
     {
         private const string IvoPath = "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab";
-        private const string BucketPath = "Assets/_Project/Art/Props/Gameplay/CollectWater/WaterBucket.prefab";
-        private const string FishingRodPath = "Assets/_Project/Art/Props/Gameplay/Fishing/StudioFishingRod.prefab";
+        private const string BucketPath = "Assets/_Project/Art/Props/Tools/WaterBucket.prefab";
+        private const string FishingRodPath = "Assets/_Project/Art/Props/Tools/FishingRod.prefab";
         private const string FishingLoopPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Loop.fbx";
         private const float DimensionColumnWidth = 148f;
 
@@ -42,6 +42,7 @@ namespace Freyja.StudioProof.Editor
         private List<StudioProofSourceCatalog.Item> sourceItems = new();
         private readonly HashSet<string> selectedSources = new();
         private string sourceMessage;
+        [NonSerialized] private GameObject preparationCharacter;
 
         [MenuItem("Freyja/Studio Proof/Export sample")]
         private static void Open() => GetWindow<StudioProofExporter>("Studio Proof Export");
@@ -146,7 +147,7 @@ namespace Freyja.StudioProof.Editor
         }
 
         internal static List<StudioProofSourceCatalog.Item> PrepareSelectedSources(
-            IEnumerable<StudioProofSourceCatalog.Item> requested)
+            IEnumerable<StudioProofSourceCatalog.Item> requested, GameObject character = null)
         {
             var requestedItems = requested?.ToList() ?? new List<StudioProofSourceCatalog.Item>();
             if (requestedItems.Count == 0) throw new InvalidOperationException("Nenhum recurso foi solicitado.");
@@ -159,17 +160,40 @@ namespace Freyja.StudioProof.Editor
                 window.RefreshSources();
                 window.selectedSources.Clear();
                 foreach (var item in requestedItems) window.selectedSources.Add(item.id);
+                window.preparationCharacter = character;
                 window.PublishSources(prepareSelected: true);
                 return window.sourceItems.Where(item => requestedItems.Any(requestedItem =>
                     requestedItem.id == item.id && requestedItem.type == item.type)).ToList();
             }
-            finally { if (temporary) DestroyImmediate(window); }
+            finally
+            {
+                window.preparationCharacter = null;
+                if (temporary) DestroyImmediate(window);
+            }
+        }
+
+        internal static GameObject ResolvePreparationCharacter(string characterId, IEnumerable<StudioProofSourceCatalog.Item> discovered)
+        {
+            if (string.IsNullOrEmpty(characterId)) return null;
+            var model = discovered?.FirstOrDefault(item => item.type == "model" && item.id == characterId);
+            var asset = model != null ? StudioProofSourceCatalog.Resolve(model) as GameObject : null;
+            if (!asset)
+            {
+                var sample = AssetDatabase.LoadAssetAtPath<GameObject>(IvoPath);
+                if (sample && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sample, out string guid, out long localId) &&
+                    string.Equals(guid + ":" + localId.ToString(System.Globalization.CultureInfo.InvariantCulture), characterId, StringComparison.OrdinalIgnoreCase))
+                    asset = sample;
+            }
+            if (!asset) throw new InvalidOperationException("O modelo escolhido não está na pasta de modelos; atualize a biblioteca.");
+            if (!StudioProofSourceCatalog.IsRiggedCharacter(asset)) throw new InvalidOperationException("O modelo escolhido não possui rig humanoide.");
+            return asset;
         }
 
         private void DrawSourceCatalog()
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Pastas do Studio", EditorStyles.boldLabel);
+            DrawFolder("Modelos", sourceFolders.models);
             DrawFolder("Animações", sourceFolders.animations);
             DrawFolder("Props", sourceFolders.props);
             EditorGUILayout.LabelField("Destinos dos catálogos preparados", EditorStyles.boldLabel);
@@ -275,6 +299,7 @@ namespace Freyja.StudioProof.Editor
                             item.preparedDimensionsMeters = new[] { preparedDimensions.x, preparedDimensions.y, preparedDimensions.z };
                             item.baselineTransform = new StudioProofSourceCatalog.TransformData { localPosition = new[] { 0f, 0f, 0f }, localRotation = new[] { 0f, 0f, 0f, 1f }, localScale = new[] { 1f, 1f, 1f } };
                         }
+                        else if (item.type == "model") PrepareSourceModel((GameObject)asset, item, output, filename);
                         else PrepareSourceAnimation((AnimationClip)asset, item, output, filename);
                         var file = Path.Combine(output, filename + ".glb");
                         item.previewPath = relative + "/" + filename + ".glb";
@@ -307,6 +332,7 @@ namespace Freyja.StudioProof.Editor
             var folders = StudioProofSourceCatalog.LoadFolders();
             PublishCategory("animation", folders.animationOutput.path, items.Where(item => item.type == "animation" && item.status == "ready"), generation);
             PublishCategory("prop", folders.propOutput.path, items.Where(item => item.type == "prop" && item.status == "ready"), generation);
+            PublishCategory("model", folders.animationOutput.path, items.Where(item => item.type == "model" && item.status == "ready"), generation);
             AssetDatabase.Refresh();
         }
 
@@ -327,12 +353,12 @@ namespace Freyja.StudioProof.Editor
                 {
                     id = item.id, name = item.name, sourcePath = item.path, sourceAsset = item.sourceAsset,
                     preparedScaleFactor = item.preparedScaleFactor, preparedDimensionsMeters = item.preparedDimensionsMeters,
-                    durationSeconds = item.durationSeconds, rigSignature = item.rigSignature,
+                    durationSeconds = item.durationSeconds, heightMeters = item.heightMeters, rigSignature = item.rigSignature,
                     character = item.character, characterName = item.characterName, characterPath = item.characterPath,
                     previewPath = item.previewPath, previewHash = item.hash
                 }).ToArray()
             };
-            var filename = category == "animation" ? "animations.json" : "props.json";
+            var filename = category == "animation" ? "animations.json" : category == "model" ? "models.json" : "props.json";
             WriteCatalogAtomically(Path.Combine(outputPath, filename), JsonUtility.ToJson(catalog, true) + "\n");
         }
 
@@ -346,7 +372,7 @@ namespace Freyja.StudioProof.Editor
         {
             public string id, name, sourcePath, previewPath, previewHash, rigSignature, characterName, characterPath;
             public StudioProofSourceCatalog.Identity sourceAsset, character;
-            public float preparedScaleFactor, durationSeconds;
+            public float preparedScaleFactor, durationSeconds, heightMeters;
             public float[] preparedDimensionsMeters;
         }
 
@@ -365,6 +391,39 @@ namespace Freyja.StudioProof.Editor
             finally { if (instance) DestroyImmediate(instance); if (scene.IsValid()) EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        private void PrepareSourceModel(GameObject model, StudioProofSourceCatalog.Item item, string output, string filename)
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            GameObject instance = null;
+            try
+            {
+                instance = PrefabUtility.InstantiatePrefab(model, scene) as GameObject;
+                if (!instance) throw new InvalidOperationException("Não foi possível instanciar o modelo.");
+                instance.name = model.name;
+                instance.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                var animator = instance.GetComponentInChildren<Animator>(true);
+                if (!animator || !animator.isHuman) throw new InvalidOperationException("O modelo não possui rig humanoide.");
+                animator.runtimeAnimatorController = null;
+                var right = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                if (!right) throw new InvalidOperationException("O modelo não possui mão direita humanoide.");
+                var bones = new List<StudioProofSourceCatalog.Bone> { new StudioProofSourceCatalog.Bone { id = "right-hand", name = "Mão direita", semanticId = "RightHand", nodePath = GetRelativePath(instance.transform, right) } };
+                var left = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                if (left) bones.Add(new StudioProofSourceCatalog.Bone { id = "left-hand", name = "Mão esquerda", semanticId = "LeftHand", nodePath = GetRelativePath(instance.transform, left) });
+                ExportRoot(instance.transform, GLTFSettings.GetOrCreateSettings(), output, filename);
+                item.character = StudioProofSourceCatalog.Identify(model);
+                item.characterName = model.name;
+                item.characterPath = AssetDatabase.GetAssetPath(model);
+                item.rigSignature = CreateRigSignature(animator.transform);
+                item.bones = bones.ToArray();
+                item.heightMeters = StudioProofPropScale.Measure(model, true).y;
+            }
+            finally
+            {
+                if (instance) DestroyImmediate(instance);
+                if (scene.IsValid()) EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
         private void PrepareSourceAnimation(AnimationClip clip, StudioProofSourceCatalog.Item item, string output, string filename)
         {
             var scene = EditorSceneManager.NewPreviewScene();
@@ -372,9 +431,11 @@ namespace Freyja.StudioProof.Editor
             string controllerPath = null;
             try
             {
-                instance = PrefabUtility.InstantiatePrefab(characterPrefab, scene) as GameObject;
+                var character = preparationCharacter ? preparationCharacter : characterPrefab;
+                if (!character) throw new InvalidOperationException("Escolha um modelo de personagem antes de preparar animações.");
+                instance = PrefabUtility.InstantiatePrefab(character, scene) as GameObject;
                 if (!instance) throw new InvalidOperationException("Não foi possível instanciar o personagem.");
-                instance.name = "Ivo";
+                instance.name = character.name;
                 var animator = instance.GetComponentInChildren<Animator>(true);
                 if (!animator || !animator.isHuman || !clip.isHumanMotion)
                     throw new InvalidOperationException("A animação ou o personagem não é compatível com o rig humanoide.");
@@ -389,9 +450,9 @@ namespace Freyja.StudioProof.Editor
                 var left = animator.GetBoneTransform(HumanBodyBones.LeftHand);
                 if (left) bones.Add(new StudioProofSourceCatalog.Bone { id = "left-hand", name = "Mão esquerda", semanticId = "LeftHand", nodePath = GetRelativePath(instance.transform, left) });
                 ExportRoot(instance.transform, GLTFSettings.GetOrCreateSettings(), output, filename);
-                item.character = StudioProofSourceCatalog.Identify(characterPrefab);
-                item.characterName = characterPrefab.name;
-                item.characterPath = AssetDatabase.GetAssetPath(characterPrefab);
+                item.character = StudioProofSourceCatalog.Identify(character);
+                item.characterName = character.name;
+                item.characterPath = AssetDatabase.GetAssetPath(character);
                 item.rigSignature = CreateRigSignature(animator.transform);
                 item.bones = bones.ToArray();
                 item.exportedName = clip.name;

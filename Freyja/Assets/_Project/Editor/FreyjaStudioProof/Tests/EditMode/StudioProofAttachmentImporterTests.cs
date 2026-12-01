@@ -353,6 +353,57 @@ namespace Freyja.StudioProof.Tests
             }
         }
 
+        [Test]
+        public void SuccessfulApplyLeavesSavedSceneClean()
+        {
+            const string folder = "Assets/_Project/__StudioProofApplyTest";
+            const string scenePath = folder + "/ApplyCleanScene.unity";
+            Scene scene = default;
+            try
+            {
+                if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets/_Project", "__StudioProofApplyTest");
+                scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                var actor = new GameObject("StudioProofImporterCleanSaveTest");
+                SceneManager.MoveGameObjectToScene(actor, scene);
+                var ports = actor.AddComponent(FindType(PortsName));
+                Assert.That(EditorSceneManager.SaveScene(scene, scenePath), Is.True);
+                var bucket = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(BucketGuid));
+                Assert.That(bucket, Is.Not.Null, "The WaterBucket test asset must resolve by its project GUID.");
+
+                var hand = HumanBodyBones.RightHand;
+                var position = new Vector3(0.01f, 0.02f, 0.03f);
+                var euler = new Vector3(10f, 20f, 30f);
+                var scale = new Vector3(0.02f, 0.02f, 0.02f);
+                var hash = (string)Invoke(FindType(AttachmentStateName), "ComputeStateHash", hand, position, euler, scale,
+                    (string)Invoke(FindType(AttachmentStateName), "GetAssetIdentity", bucket));
+                var prepared = Activator.CreateInstance(Importer.GetNestedType("PreparedImport", NestedFlags), true);
+                SetField(prepared, "ports", ports);
+                SetField(prepared, "scene", scene);
+                SetField(prepared, "sampleId", "collect_water");
+                var document = ReadFixture("attachment-document.json", Applier.GetNestedType("AttachmentDocument", NestedFlags));
+                SetField(document, "revision", "clean-save-test-revision");
+                SetField(prepared, "document", document);
+                SetField(prepared, "nextPrefab", bucket);
+                SetField(prepared, "nextHand", hand);
+                SetField(prepared, "nextPosition", position);
+                SetField(prepared, "nextEuler", euler);
+                SetField(prepared, "nextScale", scale);
+                SetField(prepared, "nextStateHash", hash);
+
+                Invoke(Importer, "ApplyPrepared", prepared);
+
+                Assert.That(scene.isDirty, Is.False, "A cena aplicada deve terminar salva, para que a próxima aplicação idempotente não seja recusada.");
+                Assert.That(new SerializedObject(ports).FindProperty("collectWaterBucketAppliedRevision").stringValue,
+                    Is.EqualTo("clean-save-test-revision"));
+            }
+            finally
+            {
+                Undo.ClearAll();
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                AssetDatabase.DeleteAsset(folder);
+            }
+        }
+
         private static object[] CaptureState(UnityEngine.Object target)
         {
             var serialized = new SerializedObject(target);

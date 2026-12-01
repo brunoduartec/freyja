@@ -1,4 +1,9 @@
 {
+    "models": {
+        "guid": "8173b15bf29459e3970f4dfa5515d286",
+        "path": "Assets/_Project/Art/Characters/Residents",
+        "diagnostic": ""
+    },
     "animations": {
         "guid": "a0545995f6bdc40828a17c2fc90c27df",
         "path": "Assets/ThirdParty/Quaternius/Universal Animation Library",

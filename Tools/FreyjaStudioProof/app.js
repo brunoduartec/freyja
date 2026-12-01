@@ -3,6 +3,8 @@ import * as THREE from "three";
 import { previewTransformToUnity } from "./attachment-transform.js";
 import { PreviewScene } from "./preview-scene.js?v=4";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
+import { animationMatchesProfile, animationsForProfile, buildPreparationRequest, folderRowState, identityKey, sourceCharacterProfiles as deriveCharacterProfiles } from "./source-library-state.js";
+import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 
 const $ = (id) => document.getElementById(id);
@@ -33,6 +35,7 @@ const state = {
   numericGestureGroup: null,
   invalidInput: false,
   connected: false,
+  authorized: false,
   pendingExternal: null,
   documentStale: false,
   pollTimer: null,
@@ -47,6 +50,8 @@ const state = {
   applicationSnapshot: null,
   actionDraft: null,
   actionEtag: null,
+  actionSavedSnapshot: null,
+  actionProfileFilter: null,
   sequencePreviewActive: false,
 };
 const sampleQuery = () => "?sample=" + encodeURIComponent(state.sampleId);
@@ -55,16 +60,12 @@ const documentUrl = () => state.documentId ? "/api/authoring/documents/" + encod
 const credentialKey = "freyja-studio-authoring";
 function authoringFetch(url, options = {}) {
   const headers = new Headers(options.headers);
-  const token = sessionStorage.getItem(credentialKey);
+  const token = readAuthoringToken();
   if (token) {
     headers.set("Authorization", "Bearer " + token);
   }
   return fetch(url, { ...options, headers }).then(response => {
-    if (response.status === 401 || response.status === 403) {
-      $("connectAuthoring").hidden = false;
-      $("authoringAccessHelp").hidden = false;
-      $("authoringAccessHelp").textContent = "Esta ação precisa de acesso ao serviço Freyja Studio local para salvar ou preparar recursos. Use STUDIO_AGENT_TOKEN da configuração local (no Docker, Tools/FreyjaStudioProof/.env.studio). A chave fica nesta sessão do navegador.";
-    }
+    if (response.status === 401 || response.status === 403) setAuthoringState(false);
     return response;
   });
 }
@@ -119,9 +120,15 @@ function setTransformMode(mode) {
 }
 
 function setTransformControlsEnabled(enabled) {
+  state.transformControlsWanted = Boolean(enabled);
   for (const button of Object.values(modeButtons)) button.disabled = !enabled;
   $("uniformScale").disabled = !enabled;
-  preview.setTransformControlsEnabled(enabled);
+  applyTransformControlsVisibility();
+}
+
+/** As alças de manipulação do prop só aparecem na área Encaixe do prop. */
+function applyTransformControlsVisibility() {
+  preview.setTransformControlsEnabled(Boolean(state.transformControlsWanted) && activeWorkspace === "attachment");
 }
 
 for (const [mode, button] of Object.entries(modeButtons)) {
@@ -211,37 +218,107 @@ let sourceCatalog = null;
 const selectedSourceIds = new Set();
 let sourcePreparationRunning = false;
 let pendingAuthoringAction = null;
+let activeWorkspace = null;
 
-function identityKey(identity) {
-  return identity?.guid && identity?.localFileId !== undefined
-    ? `${identity.guid}:${identity.localFileId}`.toLowerCase() : "";
+function readStoredWorkspace() {
+  try { return localStorage.getItem(WORKSPACE_STORAGE_KEY); } catch { return null; }
 }
 
+function setWorkspace(next, { focusTab = false, updateHash = true } = {}) {
+  if (!isWorkspace(next)) return;
+  const previous = activeWorkspace;
+  if (previous === "action" && next !== "action" && state.sequencePreviewActive) {
+    restoreAttachmentPreview().catch(error => showError(error.message));
+  }
+  activeWorkspace = next;
+  document.querySelector("main").dataset.activeWorkspace = next;
+  for (const element of document.querySelectorAll("main [data-workspace]")) element.hidden = element.dataset.workspace !== next;
+  for (const name of WORKSPACE_ORDER) {
+    const tab = $(WORKSPACES[name].tab);
+    tab.setAttribute("aria-selected", String(name === next));
+    tab.tabIndex = name === next ? 0 : -1;
+  }
+  $("workspaceTitle").textContent = WORKSPACES[next].title;
+  document.title = `${WORKSPACES[next].label} · Freyja Studio`;
+  try { localStorage.setItem(WORKSPACE_STORAGE_KEY, next); } catch { /* preferência só desta visita */ }
+  if (updateHash && location.hash !== WORKSPACES[next].hash) history.replaceState(null, "", WORKSPACES[next].hash);
+  if (focusTab) $(WORKSPACES[next].tab).focus();
+  if (previous && previous !== next) window.dispatchEvent(new Event("resize"));
+  applyTransformControlsVisibility();
+  updateWorkspaceChrome();
+}
+
+function updateWorkspaceChrome() {
+  const attachmentDirty = Boolean(state.authoring?.isDirty || state.sourceNew);
+  const actionDirty = isActionDirty(state.actionDraft, state.actionSavedSnapshot);
+  $("tabAttachment").querySelector(".unsaved-dot").hidden = !attachmentDirty;
+  $("tabAction").querySelector(".unsaved-dot").hidden = !actionDirty;
+  $("attachmentEmpty").hidden = Boolean(state.manifest);
+  $("actionEmpty").hidden = (sourceCatalog?.items ?? []).some(item => item.type === "animation" && item.status === "ready");
+}
+
+{
+  const hashWorkspace = workspaceFromHash(location.hash);
+  const storedWorkspace = readStoredWorkspace();
+  if (hashWorkspace || isWorkspace(storedWorkspace)) setWorkspace(resolveWorkspace({ hash: location.hash, stored: storedWorkspace }));
+  else for (const element of document.querySelectorAll("main [data-workspace]")) element.hidden = true;
+  const tablist = document.querySelector(".workspace-tabs");
+  tablist.addEventListener("click", event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) setWorkspace(tab.dataset.workspace);
+  });
+  tablist.addEventListener("keydown", event => {
+    const next = nextWorkspaceForKey(activeWorkspace, event.key);
+    if (!next) return;
+    event.preventDefault();
+    setWorkspace(next, { focusTab: true });
+  });
+  for (const button of document.querySelectorAll("[data-go-workspace]")) {
+    button.addEventListener("click", () => setWorkspace(button.dataset.goWorkspace));
+  }
+  window.addEventListener("hashchange", () => {
+    const next = workspaceFromHash(location.hash);
+    if (next && next !== activeWorkspace) setWorkspace(next, { updateHash: false });
+  });
+}
+
+let folderSelection = null;
+const sourceFolderRows = {
+  models: { label: "modelos", path: "sourceModelFolder", state: "sourceModelFolderState", button: "chooseModelFolder", idle: "Escolher pasta de modelos…" },
+  animations: { label: "animações", path: "sourceAnimationFolder", state: "sourceAnimationFolderState", button: "chooseAnimationFolder", idle: "Escolher pasta de animações…" },
+  props: { label: "props", path: "sourcePropFolder", state: "sourcePropFolderState", button: "choosePropFolder", idle: "Escolher pasta de props…" },
+  animationOutput: { label: "saída preparada de animações e modelos", path: "animationOutputFolder", state: "animationOutputFolderState", button: "chooseAnimationOutputFolder", idle: "Escolher destino…" },
+  propOutput: { label: "saída preparada de props", path: "propOutputFolder", state: "propOutputFolderState", button: "choosePropOutputFolder", idle: "Escolher destino…" },
+};
+const folderRowMessages = {};
+
 function sourceCharacterProfiles(items) {
-  const profiles = new Map();
-  for (const item of items.filter(value => value.type === "animation")) {
-    const characterIdentity = identityKey(item.character);
-    if (!characterIdentity) continue;
-    const rigSignature = item.rigSignature || "";
-    const key = `${characterIdentity}|${rigSignature.toLowerCase()}`;
-    const profile = {
-      id: key,
-      characterIdentity,
-      name: item.characterName || "Personagem preparado",
-      path: item.characterPath || "",
-      rigSignature,
-    };
-    const existing = profiles.get(key);
-    if (!existing || (profile.path && !existing.path)) profiles.set(key, profile);
+  return deriveCharacterProfiles(items, state.manifest?.character);
+}
+
+function selectedSourceProfile() {
+  return sourceCharacterProfiles(sourceCatalog?.items ?? []).find(profile => profile.id === $("sourceCharacter").value) ?? null;
+}
+
+function renderFolderRows() {
+  const folders = sourceCatalog?.folders ?? {};
+  const items = sourceCatalog?.items ?? [];
+  for (const [category, row] of Object.entries(sourceFolderRows)) {
+    const folder = folders[category];
+    $(row.path).textContent = folder?.path || (category.endsWith("Output") ? "Destino não configurado" : "Não selecionada");
+    const waiting = folderSelection?.category === category;
+    const message = folderRowMessages[category];
+    const computed = folderRowState(category, folder, items);
+    const shown = waiting ? { state: "waiting", text: "Aguardando o Unity… escolha a pasta na janela do Editor." } : message ?? computed;
+    $(row.state).dataset.state = shown.state;
+    $(row.state).textContent = shown.text;
+    const button = $(row.button);
+    button.textContent = waiting ? "Aguardando o Unity…" : row.idle;
+    button.disabled = Boolean(folderSelection);
+    button.setAttribute("aria-busy", waiting ? "true" : "false");
   }
-  const active = state.manifest?.character;
-  const activeIdentity = identityKey(active?.sourceAsset);
-  const activeKey = activeIdentity ? `${activeIdentity}|${(active?.rigSignature || "").toLowerCase()}` : "";
-  if (activeKey && !profiles.has(activeKey)) {
-    profiles.set(activeKey, { id: activeKey, characterIdentity: activeIdentity, name: active.name,
-      path: active.sourceAssetPath || "Perfil da amostra ativa", rigSignature: active.rigSignature || "" });
-  }
-  return [...profiles.values()].sort((a, b) => a.name.localeCompare(b.name, "pt-BR") || a.path.localeCompare(b.path, "pt-BR"));
+  $("cancelFolderSelection").hidden = !folderSelection;
+  $("cancelFolderSelection").disabled = !folderSelection?.requestId || folderSelection?.cancelling;
 }
 
 function itemStatusLabel(item) {
@@ -275,12 +352,17 @@ function renderActionComposer() {
   const clipSelect = $("actionClip");
   const selectedClip = clipSelect.value;
   const allReady = (sourceCatalog?.items ?? []).filter((item) => item.type === "animation" && item.status === "ready");
-  const compatible = state.actionDraft ? allReady.filter((item) => sequenceRigMatches(state.actionDraft, item)) : allReady;
+  const compatible = state.actionDraft ? allReady.filter((item) => sequenceRigMatches(state.actionDraft, item))
+    : state.actionProfileFilter ? allReady.filter((item) => animationMatchesProfile(item, state.actionProfileFilter)) : allReady;
   fillSelect(clipSelect, [{ id: "", name: compatible.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
     ...compatible.map((item) => ({ ...item, name: `${item.name} · ${item.durationSeconds.toFixed(3)} s` }))], "name", selectedClip);
   $("addActionClip").disabled = !clipSelect.value || segments.length >= 3;
   $("previewSequence").disabled = !state.actionDraft || segments.length < 1;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
+  if (sourceCatalog && $("actionComposerStatus").textContent === "Aguardando catálogo de animações.") {
+    setActionComposerStatus(compatible.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
+  }
+  updateWorkspaceChrome();
   const list = $("sequenceSegments");
   list.replaceChildren(...segments.map((segment, index) => {
     const item = document.createElement("li");
@@ -338,13 +420,14 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
     const response = await authoringFetch("/api/actions/" + encodeURIComponent(id), { cache: "no-store" });
     const result = await response.json();
     if (!response.ok) {
-      if ([401, 403].includes(response.status)) $("connectAuthoring").hidden = false;
+      if ([401, 403].includes(response.status)) openAuthoringDialog("Abrir ações salvas exige a chave de autoria.", () => openActionDefinition());
       throw new Error(result.error || "Não foi possível abrir a ação.");
     }
     if (![1, 2].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
     state.actionEtag = response.headers.get("ETag");
+    state.actionSavedSnapshot = canonicalAction(draft);
     $("actionName").value = draft.name;
     $("actionIdInput").value = draft.id;
     sessionStorage.setItem(lastActionKey, draft.id);
@@ -386,11 +469,12 @@ async function persistActionDefinition() {
       return;
     }
     if (!response.ok) {
-      if ([401, 403].includes(response.status)) $("connectAuthoring").hidden = false;
+      if ([401, 403].includes(response.status)) openAuthoringDialog("Salvar a ação exige a chave de autoria.", () => persistActionDefinition());
       throw new Error(result.error || "Não foi possível salvar a ação.");
     }
     state.actionDraft = result;
     state.actionEtag = response.headers.get("ETag");
+    state.actionSavedSnapshot = canonicalAction(result);
     $("actionIdInput").value = result.id;
     sessionStorage.setItem(lastActionKey, result.id);
     renderActionComposer();
@@ -454,91 +538,108 @@ async function restoreAttachmentPreview() {
 function renderSourceCatalog() {
   const container = $("sourceResults");
   const items = sourceCatalog?.items ?? [];
-  const animationFolder = sourceCatalog?.folders?.animations;
-  const propsFolder = sourceCatalog?.folders?.props;
-  const animationOutputFolder = sourceCatalog?.folders?.animationOutput;
-  const propOutputFolder = sourceCatalog?.folders?.propOutput;
-  const broadPropsFolder = propsFolder?.path === "Assets";
+  const folders = sourceCatalog?.folders ?? {};
+  const broadPropsFolder = folders.props?.path === "Assets";
+  const broadModelsFolder = folders.models?.path === "Assets";
   const profiles = sourceCharacterProfiles(items);
   const activeCharacter = state.manifest?.character;
   const activeIdentity = identityKey(activeCharacter?.sourceAsset);
+  const preferredProfile = profiles.find(profile => profile.source === "model") ?? profiles[0];
   const selectedProfileId = $("sourceCharacter").value || (activeIdentity
-    ? `${activeIdentity}|${(activeCharacter?.rigSignature || "").toLowerCase()}` : "");
-  fillSelect($("sourceCharacter"), [{ id: "", name: "Nenhum perfil de personagem preparado" }, ...profiles.map(profile => ({
+    ? `${activeIdentity}|${(activeCharacter?.rigSignature || "").toLowerCase()}` : preferredProfile?.id ?? "");
+  fillSelect($("sourceCharacter"), [{ id: "", name: profiles.length ? "Escolha um modelo" : "Nenhum modelo preparado" }, ...profiles.map(profile => ({
     ...profile, name: `${profile.name}${profile.rigSignature ? " · rig " + profile.rigSignature.slice(0, 8) : ""}${profile.path ? " · " + profile.path : ""}`,
   }))], "name", selectedProfileId);
-  const currentProfile = profiles.find(profile => profile.id === $("sourceCharacter").value);
+  const currentProfile = profiles.find(profile => profile.id === $("sourceCharacter").value) ?? null;
   $("sourceCharacterStatus").textContent = currentProfile
-    ? `${currentProfile.name} · selecione animações compatíveis com este rig.`
+    ? `${currentProfile.name}${currentProfile.source === "sample" ? " (amostra ativa)" : ""} · animações filtradas por este rig.`
     : profiles.length === 0
-      ? "Nenhum perfil disponível. Selecione uma pasta de animações e prepare um clip pelo Studio."
-      : "Escolha um perfil para filtrar as animações compatíveis.";
+      ? "Nenhum modelo disponível. Escolha a pasta de modelos, marque um personagem e prepare-o no Unity."
+      : "Escolha um modelo para filtrar as animações compatíveis.";
 
-  const readyAnimations = items.filter(item => item.type === "animation" && item.status === "ready" && currentProfile &&
-    identityKey(item.character) === currentProfile.characterIdentity &&
-    (!currentProfile.rigSignature || !item.rigSignature || item.rigSignature === currentProfile.rigSignature));
+  const { compatible: readyAnimations, otherModel } = animationsForProfile(items, currentProfile);
+  $("composeWithProfile").disabled = !currentProfile || readyAnimations.length === 0;
   const readyProps = broadPropsFolder ? [] : items.filter(item => item.type === "prop" && item.status === "ready");
-  fillSelect($("sourceClip"), [{ id: "", name: readyAnimations.length ? "Escolha uma animação" : "Nenhuma animação pronta para este perfil" },
+  fillSelect($("sourceClip"), [{ id: "", name: readyAnimations.length ? "Escolha uma animação" : "Nenhuma animação pronta para este modelo" },
     ...readyAnimations.map(item => ({ ...item, name: `${item.name} · ${item.path}` }))], "name", $("sourceClip").value);
   fillSelect($("sourceProp"), [{ id: "", name: readyProps.length ? "Escolha um prop" : "Nenhum prop pronto" },
     ...readyProps.map(item => ({ ...item, name: `${item.name} · ${item.path}` }))], "name", $("sourceProp").value);
+  const unpreparedAnimations = items.filter(item => item.type === "animation" && item.status !== "ready").length;
+  $("sourceClipStatus").textContent = !currentProfile ? "Escolha um modelo para ver as animações compatíveis."
+    : readyAnimations.length
+      ? (otherModel.length ? `${otherModel.length} animação(ões) pronta(s) para outro modelo foram ocultadas; marque-as abaixo para preparar para ${currentProfile.name}.` : "")
+      : otherModel.length || unpreparedAnimations
+        ? `Nenhuma animação pronta para ${currentProfile.name}. Marque animações em “Arquivos encontrados” e prepare-as para este modelo.`
+        : "Nenhuma animação encontrada. Escolha a pasta de animações.";
 
-  $("sourceAnimationFolder").textContent = animationFolder?.path || "Não selecionada";
-  $("sourcePropFolder").textContent = propsFolder?.path || "Não selecionada";
-  $("animationOutputFolder").textContent = animationOutputFolder?.path || "Destino não configurado";
-  $("propOutputFolder").textContent = propOutputFolder?.path || "Destino não configurado";
-  const orderedItems = [...items].sort((a, b) => a.type.localeCompare(b.type) || a.path.localeCompare(b.path, "pt-BR") || a.name.localeCompare(b.name, "pt-BR"));
-  const candidates = orderedItems.filter(item => item.status !== "ready" && !(broadPropsFolder && item.type === "prop"));
+  renderFolderRows();
+  const typeOrder = { model: 0, animation: 1, prop: 2 };
+  const orderedItems = [...items].sort((a, b) => (typeOrder[a.type] ?? 9) - (typeOrder[b.type] ?? 9) || a.path.localeCompare(b.path, "pt-BR") || a.name.localeCompare(b.name, "pt-BR"));
+  const candidates = orderedItems.filter(item => item.status !== "ready" &&
+    !(broadPropsFolder && item.type === "prop") && !(broadModelsFolder && item.type === "model"));
+  const groups = [
+    { type: "model", title: "Modelos para preparar", list: candidates.filter(item => item.type === "model") },
+    { type: "animation", title: "Animações para preparar", list: candidates.filter(item => item.type === "animation") },
+    { type: "animation", title: currentProfile ? `Prontas para outro modelo · preparar para ${currentProfile.name}` : "", list: currentProfile ? otherModel : [], replace: true },
+    { type: "prop", title: "Props para preparar", list: candidates.filter(item => item.type === "prop") },
+  ];
+  const typeLabel = { model: "Modelo", animation: "Animação", prop: "Prop" };
   const rows = [];
-  for (const type of ["animation", "prop"]) {
-    const group = candidates.filter(item => item.type === type);
-    if (!group.length) continue;
+  for (const group of groups) {
+    if (!group.list.length) continue;
     const heading = document.createElement("h4");
     heading.className = "source-group-heading";
-    heading.textContent = type === "animation" ? `Animações para preparar (${group.length})` : `Props para preparar (${group.length})`;
-    rows.push(heading, ...group.map(item => {
-    const row = document.createElement("label");
-    row.className = "source-item";
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = selectedSourceIds.has(item.id);
-    checkbox.disabled = sourcePreparationRunning || !["not-prepared", "failed"].includes(item.status);
-    checkbox.addEventListener("change", () => {
-      if (checkbox.checked) selectedSourceIds.add(item.id); else selectedSourceIds.delete(item.id);
-      updatePreparationControls();
-    });
-    const details = document.createElement("span");
-    details.className = "source-item-details";
-    const name = document.createElement("strong");
-    name.textContent = `${item.type === "animation" ? "Animação" : "Prop"} · ${item.name}`;
-    const path = document.createElement("span");
-    path.textContent = item.path;
-    const status = document.createElement("span");
-    status.className = item.status === "failed" ? "source-item-status failed" : "source-item-status";
-    status.textContent = itemStatusLabel(item);
-    details.append(name, path, status);
-    row.append(checkbox, details);
-    return row;
+    heading.textContent = `${group.title} (${group.list.length})`;
+    rows.push(heading, ...group.list.map(item => {
+      const row = document.createElement("label");
+      row.className = "source-item";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = selectedSourceIds.has(item.id);
+      checkbox.disabled = sourcePreparationRunning || (!group.replace && !["not-prepared", "failed"].includes(item.status));
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) selectedSourceIds.add(item.id); else selectedSourceIds.delete(item.id);
+        updatePreparationControls();
+      });
+      const details = document.createElement("span");
+      details.className = "source-item-details";
+      const name = document.createElement("strong");
+      name.textContent = `${typeLabel[item.type] ?? item.type} · ${item.name}`;
+      const path = document.createElement("span");
+      path.textContent = item.path;
+      const status = document.createElement("span");
+      status.className = item.status === "failed" ? "source-item-status failed" : "source-item-status";
+      status.textContent = group.replace
+        ? `Pronta para ${item.characterName || "outro modelo"} · preparar substitui essa versão`
+        : itemStatusLabel(item);
+      details.append(name, path, status);
+      row.append(checkbox, details);
+      return row;
     }));
   }
   container.replaceChildren(...rows);
-  $("sourceItemCount").textContent = `${items.filter(item => item.type === "animation").length} animações · ${broadPropsFolder ? 0 : items.filter(item => item.type === "prop").length} props`;
+  const count = type => items.filter(item => item.type === type).length;
+  $("sourceItemCount").textContent = `${broadModelsFolder ? 0 : count("model")} modelos · ${count("animation")} animações · ${broadPropsFolder ? 0 : count("prop")} props`;
 
   const messages = [];
-  if (!animationFolder?.path) messages.push("Escolha a pasta que contém os clips de animação.");
-  else if (animationFolder.diagnostic) messages.push(animationFolder.diagnostic);
-  if (!propsFolder?.path) messages.push("Escolha uma pasta específica que contenha somente props.");
-  else if (broadPropsFolder) messages.push("A pasta de props está ampla demais: Assets inclui personagens e cenário. Escolha Assets/_Project/Art/Props ou uma subpasta específica.");
-  else if (propsFolder.diagnostic) messages.push(propsFolder.diagnostic);
+  if (!folders.models?.path && !profiles.length) messages.push("Escolha a pasta que contém os modelos de personagem.");
+  if (!folders.animations?.path) messages.push("Escolha a pasta que contém os clips de animação.");
+  if (!folders.props?.path) messages.push("Escolha uma pasta específica que contenha somente props.");
   const readyCount = readyAnimations.length + readyProps.length;
-  const unpreparedCount = candidates.length;
-  $("sourceStatus").textContent = `${readyCount} prontos para prévia · ${unpreparedCount} encontrados para preparar. ${messages.join(" ")}`.trim();
+  $("sourceStatus").textContent = `${readyCount} prontos para prévia · ${candidates.length} encontrados para preparar. ${messages.join(" ")}`.trim();
   updateSourceChoice();
   updatePreparationControls();
 }
 
+function preparableSourceItems() {
+  const items = sourceCatalog?.items ?? [];
+  const profile = selectedSourceProfile();
+  const otherModel = profile ? animationsForProfile(items, profile).otherModel : [];
+  return items.filter(item => ["not-prepared", "failed"].includes(item.status) || otherModel.includes(item));
+}
+
 function updatePreparationControls() {
-  const allowed = new Set((sourceCatalog?.items ?? []).filter(item => ["not-prepared", "failed"].includes(item.status)).map(item => item.id));
+  const allowed = new Set(preparableSourceItems().map(item => item.id));
   for (const id of [...selectedSourceIds]) if (!allowed.has(id)) selectedSourceIds.delete(id);
   $("prepareSources").disabled = sourcePreparationRunning || selectedSourceIds.size === 0;
   $("prepareSources").textContent = selectedSourceIds.size
@@ -558,6 +659,7 @@ async function refreshSourceCatalog() {
   } catch (error) {
     $("sourceStatus").textContent = error.message;
   }
+  if (!activeWorkspace) setWorkspace(resolveWorkspace({ hasReadyResources: hasReadyResources(sourceCatalog?.items ?? []) }));
 }
 
 $("actionName").addEventListener("input", () => {
@@ -584,6 +686,7 @@ $("addActionClip").addEventListener("click", () => {
       segments: [],
     };
     state.actionEtag = null;
+    state.actionSavedSnapshot = null;
     $("actionName").value = state.actionDraft.name;
     $("actionIdInput").value = state.actionDraft.id;
   }
@@ -611,17 +714,16 @@ if (rememberedActionId) $("actionIdInput").value = rememberedActionId;
 renderActionComposer();
 
 function sourceFolderLabel(category) {
-  return ({ animations: "animações", props: "props", animationOutput: "saída preparada de animações",
-    propOutput: "saída preparada de props" })[category] || "pasta";
+  return sourceFolderRows[category]?.label || "pasta";
 }
 
 async function requestSourceFolder(category, resumeRequestId = null) {
+  if (folderSelection && !resumeRequestId) return;
   const label = sourceFolderLabel(category);
   const status = $("folderSelectionStatus");
-  $("chooseAnimationFolder").disabled = true;
-  $("choosePropFolder").disabled = true;
-  $("chooseAnimationOutputFolder").disabled = true;
-  $("choosePropOutputFolder").disabled = true;
+  delete folderRowMessages[category];
+  folderSelection = { category, requestId: resumeRequestId, cancelling: false };
+  renderFolderRows();
   status.textContent = `Aguardando o Unity abrir a pasta de ${label}…`;
   try {
     let requestId = resumeRequestId;
@@ -633,15 +735,37 @@ async function requestSourceFolder(category, resumeRequestId = null) {
       if (!created.ok) throw Object.assign(new Error(request.error || "Não foi possível solicitar a seleção da pasta."), { status: created.status });
       requestId = request.requestId;
     }
+    folderSelection.requestId = requestId;
+    renderFolderRows();
     await pollSourceFolder(category, requestId);
   } catch (error) {
-    if (error.status === 401 || error.status === 403) pendingAuthoringAction = () => requestSourceFolder(category, resumeRequestId || error.requestId);
-    status.textContent = error.message;
+    if (error.status === 401 || error.status === 403) {
+      openAuthoringDialog(`Escolher a pasta de ${label} exige a chave de autoria.`, () => requestSourceFolder(category, resumeRequestId || error.requestId));
+      status.textContent = "Conecte a autoria para escolher a pasta.";
+    } else {
+      folderRowMessages[category] = { state: "error", text: error.message + " A pasta anterior foi mantida." };
+      status.textContent = error.message;
+    }
   } finally {
-    $("chooseAnimationFolder").disabled = false;
-    $("choosePropFolder").disabled = false;
-    $("chooseAnimationOutputFolder").disabled = false;
-    $("choosePropOutputFolder").disabled = false;
+    folderSelection = null;
+    renderFolderRows();
+  }
+}
+
+async function cancelSourceFolderSelection() {
+  if (!folderSelection?.requestId || folderSelection.cancelling) return;
+  folderSelection.cancelling = true;
+  renderFolderRows();
+  try {
+    const response = await authoringFetch(`/api/source-folders/select/${encodeURIComponent(folderSelection.requestId)}`, { method: "DELETE" });
+    if (!response.ok && response.status !== 404) {
+      const result = await response.json().catch(() => ({}));
+      throw new Error(result.error || "Não foi possível cancelar a espera.");
+    }
+  } catch (error) {
+    $("folderSelectionStatus").textContent = error.message;
+    if (folderSelection) folderSelection.cancelling = false;
+    renderFolderRows();
   }
 }
 
@@ -658,9 +782,13 @@ async function pollSourceFolder(category, requestId) {
     if (result.status === "selected") {
       status.textContent = `Pasta de ${label} selecionada: ${result.folder.path}.` +
         (category.endsWith("Output") ? " Os próximos catálogos serão gravados neste destino." : " Os arquivos encontrados aparecem abaixo para preparação.");
+      folderSelection = null;
       await refreshSourceCatalog();
-    } else if (result.status === "cancelled") status.textContent = "Seleção cancelada. A pasta atual foi mantida.";
-    else throw new Error(result.diagnostic || result.error || "A solicitação do seletor expirou.");
+    } else if (result.status === "cancelled") {
+      const text = result.diagnostic || "Seleção cancelada. A pasta anterior foi mantida.";
+      folderRowMessages[category] = { state: "cancelled", text };
+      status.textContent = text;
+    } else throw new Error(result.diagnostic || result.error || "A solicitação do seletor expirou.");
     return;
   }
   throw new Error("O Unity não respondeu em 2 minutos. Confirme que o Editor está aberto e tente novamente.");
@@ -668,11 +796,14 @@ async function pollSourceFolder(category, requestId) {
 
 async function prepareSelectedSources(resumeRequestId = null) {
   if (sourcePreparationRunning || selectedSourceIds.size === 0) return;
-  const items = [...selectedSourceIds].map(id => {
-    const item = sourceCatalog?.items.find(value => value.id === id);
-    return item ? { id: item.id, type: item.type } : null;
-  }).filter(Boolean);
-  if (!items.length) return;
+  const selectedItems = [...selectedSourceIds].map(id => sourceCatalog?.items.find(value => value.id === id)).filter(Boolean);
+  if (!selectedItems.length) return;
+  const profile = selectedSourceProfile();
+  let body;
+  try { body = buildPreparationRequest(selectedItems, profile); }
+  catch (error) { $("sourcePreparationStatus").textContent = error.message; return; }
+  const replacing = profile ? selectedItems.filter(item => item.type === "animation" && item.status === "ready" && !animationMatchesProfile(item, profile)) : [];
+  if (replacing.length && !window.confirm(`${replacing.length} animação(ões) já preparada(s) para outro modelo serão substituída(s) pela versão de ${profile.name}. Continuar?`)) return;
   sourcePreparationRunning = true;
   updatePreparationControls();
   $("sourcePreparationStatus").textContent = "Enviando seleção para o Unity Editor… Confirme que está aberto em Edit Mode.";
@@ -680,7 +811,7 @@ async function prepareSelectedSources(resumeRequestId = null) {
     let requestId = resumeRequestId;
     if (!requestId) {
       const created = await authoringFetch("/api/source-preparation", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
       });
       const request = await created.json();
       if (!created.ok) throw Object.assign(new Error(request.error || "Não foi possível iniciar a preparação."), { status: created.status });
@@ -688,11 +819,13 @@ async function prepareSelectedSources(resumeRequestId = null) {
     }
     await pollSourcePreparation(requestId);
   } catch (error) {
-    if (error.status === 401 || error.status === 403) pendingAuthoringAction = () => prepareSelectedSources(resumeRequestId || error.requestId);
-    $("sourcePreparationStatus").textContent = error.message;
+    if (error.status === 401 || error.status === 403) {
+      openAuthoringDialog("Preparar recursos no Unity exige a chave de autoria.", () => prepareSelectedSources(resumeRequestId || error.requestId));
+      $("sourcePreparationStatus").textContent = "Conecte a autoria para preparar os recursos.";
+    } else $("sourcePreparationStatus").textContent = error.message;
   } finally {
     sourcePreparationRunning = false;
-    updatePreparationControls();
+    if (sourceCatalog) renderSourceCatalog(); else updatePreparationControls();
   }
 }
 
@@ -721,10 +854,9 @@ async function pollSourcePreparation(requestId) {
   throw new Error("O Unity não concluiu em 3 minutos. O pedido expirou; atualize a biblioteca e tente novamente.");
 }
 function updateSourceChoice() {
-  const selectedProfile = sourceCharacterProfiles(sourceCatalog?.items ?? []).find(item => item.id === $("sourceCharacter").value);
+  const selectedProfile = selectedSourceProfile();
   const clip = sourceCatalog?.items.find(item => item.id === $("sourceClip").value && item.type === "animation");
-  const compatible = Boolean(selectedProfile && clip && identityKey(clip.character) === selectedProfile.characterIdentity &&
-    (!selectedProfile.rigSignature || !clip.rigSignature || selectedProfile.rigSignature === clip.rigSignature));
+  const compatible = animationMatchesProfile(clip, selectedProfile);
   $("useSourcePair").disabled = !compatible || !$("sourceProp").value;
   if (selectedProfile && $("sourceClip").value && !compatible) {
     $("sourceCharacterStatus").textContent = "Esta animação não corresponde ao perfil selecionado. Escolha outro clip ou personagem.";
@@ -738,7 +870,7 @@ function updateSourceChoice() {
   const format = value => (value * 100).toFixed(1) + " cm";
   const largest = Math.max(...dimensions);
   const ratio = sourceCatalog.referenceCharacterHeightMeters > 0
-    ? " · " + (100 * largest / sourceCatalog.referenceCharacterHeightMeters).toFixed(0) + "% da altura de Ivo"
+    ? " · " + (100 * largest / sourceCatalog.referenceCharacterHeightMeters).toFixed(0) + "% da altura do personagem de referência"
     : "";
   const profile = prop.scaleProfileApplied ? "Tabela de escala ×" : "Fator padrão ×";
   $("preparedSize").textContent = "Modelo preparado: " + dimensions.map(format).join(" × ") + ratio +
@@ -791,18 +923,38 @@ $("useSourcePair").addEventListener("click", async () => {
     fillSelect($("bone"), manifest.bones, "name", bone.id);
     fillSelect($("captureClip"), manifest.clips, "name", clip.id);
     await loadScene();
+    // Ossos Mixamo têm escala ~100 em relação ao personagem: sem compensar, o prop nasce 100× maior.
+    const handScale = preview.boneObject && preview.character
+      ? preview.boneObject.getWorldScale(new THREE.Vector3()).x / (preview.character.getWorldScale(new THREE.Vector3()).x || 1) : 1;
+    if (handScale > 1.5 || handScale < 0.67) {
+      for (const transform of [draft.baselineTransform, draft]) transform.localScale = transform.localScale.map(value => value / handScale);
+      state.authoring = createAuthoringState(draft);
+      applyTransform(draft);
+    }
     refreshDraft();
     $("saveStatus").textContent = "Novo encaixe para " + state.sampleId + " · salve para criar no projeto.";
-    $("sourcePanel").open = false;
+    setWorkspace("attachment");
     showError(null);
   } catch (error) { showError(error.message); }
 });
+$("composeWithProfile").addEventListener("click", () => {
+  const profile = selectedSourceProfile();
+  if (!profile) return;
+  state.actionProfileFilter = profile;
+  setWorkspace("action");
+  renderActionComposer();
+  setActionComposerStatus(state.actionDraft
+    ? "A ação aberta mantém o rig dela; crie uma nova ação para usar os clips de " + profile.name + "."
+    : `Mostrando os clips prontos para ${profile.name}. Adicione-os à sequência.`, state.actionDraft ? "warning" : "success");
+});
 $("refreshSources").addEventListener("click", refreshSourceCatalog);
+$("chooseModelFolder").addEventListener("click", () => requestSourceFolder("models"));
 $("chooseAnimationFolder").addEventListener("click", () => requestSourceFolder("animations"));
 $("choosePropFolder").addEventListener("click", () => requestSourceFolder("props"));
 $("chooseAnimationOutputFolder").addEventListener("click", () => requestSourceFolder("animationOutput"));
 $("choosePropOutputFolder").addEventListener("click", () => requestSourceFolder("propOutput"));
-$("prepareSources").addEventListener("click", prepareSelectedSources);
+$("cancelFolderSelection").addEventListener("click", cancelSourceFolderSelection);
+$("prepareSources").addEventListener("click", () => prepareSelectedSources());
 refreshSourceCatalog();
 
 function renderSampleSearch() {
@@ -1094,7 +1246,7 @@ function showDocument(document, etag) {
 async function loadDocument() {
   const response = await authoringFetch(documentUrl(), { cache: "no-store" });
   if (state.documentId && !response.ok) {
-    if (response.status === 403) $("connectAuthoring").hidden = false;
+    if (response.status === 403) openAuthoringDialog("Abrir este encaixe exige a chave de autoria.", () => window.location.reload());
     throw new Error((await response.json()).error);
   }
   state.connected = true;
@@ -1184,6 +1336,7 @@ function updateSaveAvailability() {
   $("save").disabled = !state.manifest || !state.authoring || !state.connected || state.invalidInput ||
     state.documentStale || Boolean(state.pendingExternal);
   updateCaptureAvailability();
+  updateWorkspaceChrome();
 }
 
 function setConnection(connected, message = null) {
@@ -1288,6 +1441,8 @@ function rebaseDraftOnExternal() {
 
 async function pollDocument() {
   const url = documentUrl();
+  // Encaixe ainda não salvo: não há o que acompanhar até a primeira gravação (evita 404 a cada segundo).
+  if (state.missingDocumentUrl === url && !state.etag) return;
   const headers = {};
   if (state.etag) headers["If-None-Match"] = state.etag;
   const response = await authoringFetch(url, { headers, cache: "no-store" });
@@ -1312,8 +1467,9 @@ async function pollDocument() {
       updateSaveAvailability();
       return;
     }
+    const hadSavedRevision = Boolean(state.authoring?.getSavedSnapshot().revision || state.etag);
+    if (!hadSavedRevision) state.missingDocumentUrl = url;
     if (!state.authoring) return;
-    const hadSavedRevision = Boolean(state.authoring.getSavedSnapshot().revision || state.etag);
     if (hadSavedRevision && state.authoring.isDirty) {
       showRevisionConflict(null, null, { deleted: true });
     } else if (hadSavedRevision) {
@@ -2180,12 +2336,13 @@ $("prop").addEventListener("change", async () => {
 });
 async function listDocuments() {
   const response = await authoringFetch("/api/authoring/documents" + sampleQuery(), { cache: "no-store" });
-  $("connectAuthoring").hidden = response.status !== 403;
   if (response.status === 403) {
+    setAuthoringState(false);
     if (state.documentId) throw new Error("Conecte a autoria para abrir este encaixe.");
     return;
   }
   if (!response.ok) throw new Error((await response.json()).error);
+  setAuthoringState(true);
   const { documents } = await response.json();
   const options = [{ id: "", label: "Encaixe padrão" }, ...documents.map(item => {
     const prop = state.manifest?.props?.find(value => value.id === item.propId)?.name ??
@@ -2295,25 +2452,117 @@ $("importLegacy").addEventListener("click", async () => {
   } catch (error) { $("legacyStatus").textContent = error.message; }
 });
 
-$("connectAuthoring").addEventListener("click", async () => {
-  const token = window.prompt("Digite a credencial de autoria do serviço local.");
-  if (!token?.trim()) return;
-  sessionStorage.setItem(credentialKey, token.trim());
+function readAuthoringToken() {
+  try { return sessionStorage.getItem(credentialKey) || localStorage.getItem(credentialKey) || ""; }
+  catch { return ""; }
+}
+
+function storeAuthoringToken(token, remember) {
   try {
-    await listDocuments();
-    if (!$("connectAuthoring").hidden) throw new Error("Credencial recusada pelo serviço local.");
-    if (state.documentId && !state.document) window.location.reload();
-    $("authoringAccessHelp").hidden = true;
+    sessionStorage.setItem(credentialKey, token);
+    if (remember) localStorage.setItem(credentialKey, token); else localStorage.removeItem(credentialKey);
+  } catch { /* armazenamento indisponível: a chave vale só até recarregar */ }
+}
+
+function clearAuthoringToken() {
+  try { sessionStorage.removeItem(credentialKey); localStorage.removeItem(credentialKey); } catch { /* ignorado */ }
+}
+
+function setAuthoringState(authorized, detail = "") {
+  state.authorized = authorized;
+  const status = $("authoringStatus");
+  status.dataset.state = authorized ? "connected" : "disconnected";
+  status.textContent = authorized ? "Autoria conectada" : detail || "Autoria desconectada · só leitura";
+  $("authoringButton").textContent = authorized ? "Desconectar" : "Conectar";
+}
+
+async function checkAuthoring() {
+  try {
+    const response = await authoringFetch("/api/authoring-status", { cache: "no-store" });
+    const result = await response.json();
+    if (!result.configured) setAuthoringState(false, "Autoria indisponível · serviço sem STUDIO_AGENT_TOKEN");
+    else setAuthoringState(Boolean(result.authorized));
+    return Boolean(result.authorized);
+  } catch {
+    setAuthoringState(false, "Autoria: serviço indisponível");
+    return false;
+  }
+}
+
+function openAuthoringDialog(reason = "", action = null) {
+  if (action) pendingAuthoringAction = action;
+  const dialog = $("authoringDialog");
+  $("authoringReason").textContent = reason ||
+    "Salvar encaixes e ações, escolher pastas e preparar recursos no Unity exige a chave do serviço local.";
+  $("authoringError").hidden = true;
+  $("authoringToken").value = "";
+  if (!dialog.open) dialog.showModal();
+  $("authoringToken").focus();
+}
+
+$("authoringButton").addEventListener("click", () => {
+  if (state.authorized) {
+    clearAuthoringToken();
+    setAuthoringState(false);
+    listDocuments().catch(() => {});
+    return;
+  }
+  openAuthoringDialog();
+});
+$("toggleAuthoringToken").addEventListener("click", () => {
+  const input = $("authoringToken");
+  const reveal = input.type === "password";
+  input.type = reveal ? "text" : "password";
+  $("toggleAuthoringToken").textContent = reveal ? "Ocultar" : "Mostrar";
+  $("toggleAuthoringToken").setAttribute("aria-pressed", String(reveal));
+});
+$("copyAuthoringCommand").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("authoringCommand").textContent);
+    $("copyAuthoringCommand").textContent = "Copiado";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($("authoringCommand"));
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    $("copyAuthoringCommand").textContent = "Selecionado · use Cmd+C";
+  }
+  setTimeout(() => { $("copyAuthoringCommand").textContent = "Copiar comando"; }, 2000);
+});
+$("cancelAuthoring").addEventListener("click", () => {
+  pendingAuthoringAction = null;
+  $("authoringDialog").close();
+});
+$("authoringForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const token = $("authoringToken").value.trim();
+  const error = $("authoringError");
+  if (!token) {
+    error.textContent = "Cole a chave de autoria para continuar.";
+    error.hidden = false;
+    return;
+  }
+  $("submitAuthoring").disabled = true;
+  storeAuthoringToken(token, $("rememberAuthoring").checked);
+  try {
+    if (!await checkAuthoring()) throw new Error("Chave recusada pelo serviço local. Confira se copiou a chave inteira do .env.studio.");
+    $("authoringDialog").close();
     showError(null);
+    await listDocuments().catch(() => {});
+    if (state.documentId && !state.document) window.location.reload();
     const action = pendingAuthoringAction;
     pendingAuthoringAction = null;
     if (action) await action();
-  } catch (error) {
-    sessionStorage.removeItem(credentialKey);
-    $("authoringAccessHelp").hidden = false;
-    showError(error.message);
+  } catch (failure) {
+    clearAuthoringToken();
+    setAuthoringState(false);
+    error.textContent = failure.message;
+    error.hidden = false;
+  } finally {
+    $("submitAuthoring").disabled = false;
   }
 });
+checkAuthoring();
 $("activitySample").addEventListener("change", event => selectAttachment(event.target.value, ""));
 $("attachmentDocument").addEventListener("focus", () => {
   if (!state.switching) listDocuments().catch(error => showError(error.message));

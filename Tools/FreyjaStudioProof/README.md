@@ -1,5 +1,17 @@
 # Freyja Studio Proof
 
+## Templates de ferramenta (tela principal)
+
+Abra `http://127.0.0.1:18009/` (Docker) ou `http://127.0.0.1:8009/` (`npm start`). A tela tem só template, nome, animação, prop, mão, as alças **Mover/Girar/Tamanho**, **Restaurar** e **Salvar**.
+
+- **Pastas fixas, sem seleção:** props em `Freyja/Assets/_Project/Art/Props/Tools/`, animações em `Freyja/Assets/_Project/Art/Animations/Tools/` (cópias `.anim`; os FBX de terceiros não mudam), modelo de prévia apenas Ivo. Coloque um prop ou clip humanoide nessas pastas e o Unity prepara a prévia sozinho; também existe o menu **Freyja › Studio › Preparar ferramentas para o Studio**.
+- **Arquivo:** **Salvar** grava `Freyja/Assets/_Project/Studio/Templates/<Nome>.tooluse` (JSON `kind: freyja.tooluse`). O Unity importa como `ToolUseTemplate`, sem diálogo. Reabra pelo seletor **Template** ou por `/?template=<arquivo>.tooluse`.
+- **Unidades:** posição em metros e tamanho com 1 = tamanho real, no referencial do osso da mão. Os ossos Mixamo têm escala ~100 em relação ao personagem; Studio e Unity convertem pela escala medida, então o mesmo arquivo serve para qualquer humanoide.
+- **No jogo:** adicione `ToolUseTemplatePlayer` ao Animator humanoide e escolha o template; ele prende o prop na mão e toca o clip (Playables).
+- **API:** `GET /api/tools`, `GET/POST /api/templates`, `GET/PUT /api/templates/<arquivo>` (`If-Match`). Não exige chave de autoria; o servidor já restringe Host, Origin e Fetch-Site ao loopback.
+
+O Studio completo anterior (Biblioteca, Encaixe e Ação) continua em `/avancado`.
+
 Viewer local descartável para comparar um rig e um prop com um manifesto gerado pelo Unity Editor. Depende do exportador e de um manifesto válido para exibir a amostra.
 
 ## Executar
@@ -79,13 +91,25 @@ Em execução com STUDIO_WORKSPACE, o serviço usa a raiz isolada data/documents
 
 No visualizador, os botões **Mover**, **Girar** e **Tamanho** alternam o TransformControls em espaço local. Eles ficam na barra acima da prévia, fora do painel de configuração que rola. A barra continua acessível em janela estreita. Arrastar sincroniza os campos numéricos e mantém o TRS Unity por meio da conversão de base usada pelo GLB. Durante o arraste, a animação pausa e os controles de órbita e scrub ficam suspensos; ao soltar, o estado anterior é restaurado. Escala permanece positiva e a opção de manter proporções fica na mesma barra.
 
+### Áreas do Studio
+
+O Studio tem três abas abaixo do cabeçalho:
+
+- **Biblioteca:** pastas, arquivos encontrados e preparação no Unity. Também traz os atalhos **Encaixar prop nesta combinação** e **Compor ação com este modelo**.
+- **Encaixe do prop:** barra Mover/Girar/Tamanho/Pivot, escolha do encaixe e da amostra, ajuste do objeto, salvar/aplicar e captura. As alças de manipulação aparecem só aqui.
+- **Ação:** sequência de clips, pré-visualização e salvar ação.
+
+A prévia 3D e a linha do tempo são compartilhadas entre as abas. A aba ativa fica no endereço (`#biblioteca`, `#encaixe`, `#acao`) e é lembrada ao recarregar. Um ponto amarelo na aba indica alteração não salva; trocar de aba não descarta rascunhos. Sair da Ação durante a pré-visualização de uma sequência devolve a prévia ao encaixe.
+
+Para verificar as abas no navegador, com o Studio rodando, execute `node ui-workspaces.check.mjs http://127.0.0.1:18009/ [pastaDeCapturas]` nesta pasta. O script usa `STUDIO_CHROME_PATH` ou o Chrome do sistema.
+
 ### Pastas de origem, saídas preparadas e pivot
 
 As pastas de arte do projeto separam personagens em Freyja/Assets/_Project/Art/Characters/, animações próprias em Art/Animations/, props seguráveis em Art/Props/Gameplay/ e templates de ambiente em Art/Environment/Templates/{Walls,Floors,Ceilings}/. O grupo antigo de moradores e o prefab-fonte de Ivo foram movidos com seus .meta; as referências serializadas continuam usando os mesmos GUIDs. Pastas de fornecedor permanecem fora da taxonomia do projeto.
 
-Na Biblioteca, escolha as origens de animações e props e, separadamente, os destinos de saída para animations.json e props.json. O Unity Editor abre o seletor nativo e aceita destinos dentro de Assets/; cancelar mantém a pasta anterior. A configuração fica em Freyja/ProjectSettings/FreyjaStudioFolders.json, distinguindo origem e saída. Os defaults são Assets/_Project/Studio/Prepared/Animations/ e Assets/_Project/Studio/Prepared/Props/. Os GLBs e source-catalog.json do viewer seguem no cache Tools/FreyjaStudioProof/previews/; documentos de encaixe continuam em Studio/Attachments/. O container não monta a árvore Unity.
+Na Biblioteca, escolha as origens de modelos, animações e props e, separadamente, os destinos de saída (models.json e animations.json vão para a saída de animações; props.json para a de props). O Unity Editor abre o seletor nativo e aceita destinos dentro de Assets/; a raiz Assets é recusada para modelos, props e saídas. Cada linha mostra caminho, contagem e estado próprios; durante a espera, **Cancelar espera** descarta a seleção e uma escolha feita depois no painel do Unity é ignorada. Cancelar ou falhar mantém a pasta anterior. A configuração fica em Freyja/ProjectSettings/FreyjaStudioFolders.json, distinguindo origem e saída. Origens nunca escolhidas recebem os padrões do projeto: modelos em `Assets/_Project/Art/Characters/Residents` (moradores humanoides; quando há prefab feito a partir de um FBX, só o prefab aparece), animações em `Assets/ThirdParty/Quaternius/Universal Animation Library` (clips humanoides; as de pesca ficam em `Assets/Kevin Iglesias/Human Animations/Animations`) e props em `Assets/_Project/Art/Props/Gameplay`. Os defaults são Assets/_Project/Studio/Prepared/Animations/ e Assets/_Project/Studio/Prepared/Props/. Os GLBs e source-catalog.json do viewer seguem no cache Tools/FreyjaStudioProof/previews/; documentos de encaixe continuam em Studio/Attachments/. O container não monta a árvore Unity.
 
-A Biblioteca separa a escolha em personagem/perfil compatível, animação e prop. Pastas não exportam todos os assets: recursos encontrados aparecem com categoria, caminho e estado. Marque somente clips e props desejados e use **Preparar selecionados no Unity**; mantenha o Editor em Edit Mode. O pedido é limitado a oito identidades Unity por vez, preparado pelo Editor sem o container ler Assets. Status pendente e resultados parciais aparecem na página, que atualiza o catálogo sem reload. Cada categoria publica seu catálogo JSON atomicamente no destino configurado; previews continuam em cache. Apenas itens prontos e clips do perfil compatível podem ser usados na prévia. Em timeout ou falha, atualize a Biblioteca, confira o diagnóstico e tente novamente os itens que falharam.
+A Biblioteca separa a escolha em modelo (perfil), animação e prop. A origem de modelos lista apenas prefabs/modelos com Animator humanoide e malha com skin; um modelo preparado vira perfil mesmo sem animação. Animações são preparadas com o modelo escolhido em **Perfil disponível** (o pedido envia `characterId`) e a lista de animações mostra só as prontas para esse modelo; as prontas para outro modelo aparecem em **Arquivos encontrados** e prepará-las substitui a versão anterior, após confirmação. Sem pasta de modelos, o perfil da amostra ativa continua disponível. Pastas não exportam todos os assets: recursos encontrados aparecem com categoria, caminho e estado. Marque somente clips e props desejados e use **Preparar selecionados no Unity**; mantenha o Editor em Edit Mode. O pedido é limitado a oito identidades Unity por vez, preparado pelo Editor sem o container ler Assets. Status pendente e resultados parciais aparecem na página, que atualiza o catálogo sem reload. Cada categoria publica seu catálogo JSON atomicamente no destino configurado; previews continuam em cache. Apenas itens prontos e clips do perfil compatível podem ser usados na prévia. Em timeout ou falha, atualize a Biblioteca, confira o diagnóstico e tente novamente os itens que falharam.
 
 Na barra de modos da prévia, **Ajustar pivot** permite mover o ponto de giro/escala do prop. O mesh permanece no mesmo lugar durante o reposicionamento do pivot; posições, rotações e escalas seguintes usam o ponto novo. O valor é guardado no documento do encaixe, e documentos antigos sem pivot são tratados como zero. O asset fonte não é modificado. `localPosition` continua representando a posição efetiva que o Unity aplica.
 
@@ -179,7 +203,7 @@ Exemplo de pedido para uma amostra autorizada:
 
 > Inspecione a amostra de coleta, crie um encaixe do balde em Ivo na mão direita e capture o detalhe da pega no meio do clipe. Abra a imagem que voltou pelo MCP, descreva a posição da alça em relação à mão e corrija o desvio que observar. Salve com a ETag mais recente e capture de novo com os mesmos parâmetros. Informe o ID e a revisão.
 
-No Studio, clique em **Conectar autoria local** e informe a credencial do serviço. Em seguida, selecione a atividade e o ID em **Encaixe**. A lista atualiza ao focar o seletor. Revise a pega, salve sua alteração e escolha **Exportar revisão para Unity**. No Unity, selecione o binding de Ivo e use **Freyja → Studio Proof → Apply exported attachment to selected Ivo**. Abra o JSON exportado, confira o diff e confirme o destino e a revisão.
+No Studio, use **Conectar** ao lado do indicador **Autoria** no cabeçalho (o diálogo também abre sozinho quando uma ação exige a chave) e cole o `STUDIO_AGENT_TOKEN` do `.env.studio`; o próprio diálogo oferece um comando para copiar a chave. Com **Lembrar neste navegador**, a chave fica no armazenamento local desta origem até você usar **Desconectar**; sem a opção, vale só para a aba. Depois de conectar, a ação que pediu a chave continua sozinha. `GET /api/authoring-status` informa se a chave enviada é aceita, sem revelá-la. Em seguida, selecione a atividade e o ID em **Encaixe**. A lista atualiza ao focar o seletor. Revise a pega, salve sua alteração e escolha **Exportar revisão para Unity**. No Unity, selecione o binding de Ivo e use **Freyja → Studio Proof → Apply exported attachment to selected Ivo**. Abra o JSON exportado, confira o diff e confirme o destino e a revisão.
 
 - **Serviço indisponível ou acesso recusado.** Confira a porta, `STUDIO_URL` e a credencial nos dois processos.
 - **Conflito de revisão ou geração.** Releia o documento e confirme os dados publicados antes de tentar gravar ou exportar outra vez.

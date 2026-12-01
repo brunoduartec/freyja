@@ -73,7 +73,7 @@
 - [X] T019 [US2] Implementar função pura para mapear tempo absoluto a segmento e tempo local, incluindo regra de fronteira/fim, em `Tools/FreyjaStudioProof/action-sequence-state.js`.
 - [X] T020 [US2] Estender a cena de prévia para carregar os clips compatíveis e selecionar deterministicamente segmento/tempo em `Tools/FreyjaStudioProof/preview-scene.js`.
 - [X] T021 [US2] Ligar relógio acumulado, slider de busca, pausa e indicador de segmento atual à sequência em `Tools/FreyjaStudioProof/app.js`.
-- [ ] T022 [US2] Revisar limites, playback e busca com a página no navegador e registrar evidência/limitações em `specs/107-action-sequence-authoring/quickstart.md`.
+- [X] T022 [US2] Revisar limites, playback e busca com a página no navegador e registrar evidência/limitações em `specs/107-action-sequence-authoring/quickstart.md`. — 01/12: `ui-sequence-playback.check.mjs` 39/39 (ver quickstart).
 
 **Checkpoint**: Playback e seek da sequência devem usar o mesmo mapeamento e respeitar cortes secos reproduzíveis.
 
@@ -108,7 +108,7 @@
 **Purpose**: Consolidar documentação, compatibilidade e critérios de sucesso antes da revisão da entrega.
 
 - [X] T031 [P] Atualizar guia de autoria, API e evidências de validação em `Tools/FreyjaStudioProof/README.md` e `specs/107-action-sequence-authoring/quickstart.md`.
-- [ ] T032 Verificar compatibilidade dos documentos v1 e v2, ordem/revisão, edição acessível, busca, importação, execução, cancelamento, build Player e limites conhecidos contra `specs/107-action-sequence-authoring/spec.md`.
+- [X] T032 Verificar compatibilidade dos documentos v1 e v2, ordem/revisão, edição acessível, busca, importação, execução, cancelamento, build Player e limites conhecidos contra `specs/107-action-sequence-authoring/spec.md`. — 01/12: API 17/17, importação real idempotente, Edit Mode 89/89, Play Mode 17/17; build Player da T030 reaproveitado (ver quickstart).
 - [X] T033 Verificar `git diff --check`, arquivos `.meta` necessários e ausência de alteração da cena principal não relacionada; registrar resultado final em `specs/107-action-sequence-authoring/quickstart.md`.
 
 ---

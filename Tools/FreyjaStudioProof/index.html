@@ -18,15 +18,24 @@
     <header>
       <div>
           <p class="eyebrow">FREYJA STUDIO</p>
-        <h1>Encaixe de objetos</h1>
+        <h1 id="workspaceTitle">Encaixe do prop</h1>
       </div>
       <div class="header-status">
         <div id="connection" role="status">Conectando…</div>
         <div id="applicationStatus" role="status">Unity sem confirmação.</div>
+        <div class="authoring-access">
+          <span id="authoringStatus" data-state="unknown" role="status">Autoria: verificando…</span>
+          <button id="authoringButton" type="button">Conectar</button>
+        </div>
       </div>
     </header>
-    <main>
-      <nav class="transform-toolbar" aria-label="Modo de ajuste">
+    <div class="workspace-tabs" role="tablist" aria-label="Área do Studio">
+      <button id="tabLibrary" role="tab" type="button" data-workspace="library" aria-controls="panelLibrary" aria-selected="false" tabindex="-1">Biblioteca</button>
+      <button id="tabAttachment" role="tab" type="button" data-workspace="attachment" aria-controls="panelAttachment" aria-selected="true" tabindex="0">Encaixe do prop<span class="unsaved-dot" hidden><span class="sr-only"> · não salvo</span></span></button>
+      <button id="tabAction" role="tab" type="button" data-workspace="action" aria-controls="panelAction" aria-selected="false" tabindex="-1">Ação<span class="unsaved-dot" hidden><span class="sr-only"> · não salvo</span></span></button>
+    </div>
+    <main data-active-workspace="attachment">
+      <nav class="transform-toolbar" aria-label="Modo de ajuste" data-workspace="attachment">
         <div class="gizmo-modes" role="group" aria-label="Modo de manipulação do prop">
           <button id="modeTranslate" type="button" aria-pressed="true" disabled>Mover</button>
           <button id="modeRotate" type="button" aria-pressed="false" disabled>Girar</button>
@@ -59,23 +68,28 @@
       </section>
       <aside>
         <p id="error" class="error" role="alert" hidden></p>
+        <div id="panelLibrary" class="workspace-panel" role="tabpanel" aria-labelledby="tabLibrary" data-workspace="library" hidden>
         <section>
-          <details id="sourcePanel" open>
-          <summary>Biblioteca do projeto</summary>
-          <p class="hint">Escolha um personagem, uma animação compatível e um prop. Os arquivos originais ficam no projeto; o Studio prepara apenas o que você marcar.</p>
+          <div id="sourcePanel">
+          <h2>Biblioteca do projeto</h2>
+          <p class="hint">Escolha um modelo de personagem, uma animação compatível e um prop. Os arquivos originais ficam no projeto; o Studio prepara apenas o que você marcar.</p>
           <button id="refreshSources" type="button">Atualizar biblioteca</button>
           <p id="sourceStatus" class="hint" role="status">Buscando pastas configuradas…</p>
           <div class="source-folder-picker">
-            <label class="source-folder-choice"><span>Origem das animações</span><output id="sourceAnimationFolder">Não selecionada</output><button id="chooseAnimationFolder" type="button">Escolher pasta de animações…</button></label>
-            <label class="source-folder-choice"><span>Origem dos props</span><output id="sourcePropFolder">Não selecionada</output><button id="choosePropFolder" type="button">Escolher pasta de props…</button></label>
-            <label class="source-folder-choice"><span>Saída preparada de animações</span><output id="animationOutputFolder">Carregando…</output><button id="chooseAnimationOutputFolder" type="button">Escolher destino…</button></label>
-            <label class="source-folder-choice"><span>Saída preparada de props</span><output id="propOutputFolder">Carregando…</output><button id="choosePropOutputFolder" type="button">Escolher destino…</button></label>
+            <h3 class="source-folder-group">Origens</h3>
+            <div class="source-folder-choice" data-category="models"><span>Origem dos modelos</span><output id="sourceModelFolder">Não selecionada</output><output id="sourceModelFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="chooseModelFolder" type="button">Escolher pasta de modelos…</button></div>
+            <div class="source-folder-choice" data-category="animations"><span>Origem das animações</span><output id="sourceAnimationFolder">Não selecionada</output><output id="sourceAnimationFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="chooseAnimationFolder" type="button">Escolher pasta de animações…</button></div>
+            <div class="source-folder-choice" data-category="props"><span>Origem dos props</span><output id="sourcePropFolder">Não selecionada</output><output id="sourcePropFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="choosePropFolder" type="button">Escolher pasta de props…</button></div>
+            <h3 class="source-folder-group">Saídas preparadas</h3>
+            <div class="source-folder-choice" data-category="animationOutput"><span>Saída preparada de animações e modelos</span><output id="animationOutputFolder">Carregando…</output><output id="animationOutputFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="chooseAnimationOutputFolder" type="button">Escolher destino…</button></div>
+            <div class="source-folder-choice" data-category="propOutput"><span>Saída preparada de props</span><output id="propOutputFolder">Carregando…</output><output id="propOutputFolderState" class="source-folder-state" data-state="unselected" aria-live="polite"></output><button id="choosePropOutputFolder" type="button">Escolher destino…</button></div>
           </div>
+          <button id="cancelFolderSelection" type="button" hidden>Cancelar espera</button>
           <p id="folderSelectionStatus" class="hint" role="status" aria-live="polite"></p>
-          <p class="hint">Catálogos `animations.json` e `props.json` são saídas preparadas. O encaixe salvo fica em Attachments; GLBs e índice de prévia permanecem no cache do Studio.</p>
+          <p class="hint">Catálogos `models.json`, `animations.json` e `props.json` são saídas preparadas. O encaixe salvo fica em Attachments; GLBs e índice de prévia permanecem no cache do Studio.</p>
           <div class="source-steps">
             <div class="source-step">
-              <h3><span>1</span> Personagem</h3>
+              <h3><span>1</span> Modelo</h3>
               <label for="sourceCharacter">Perfil disponível</label>
               <select id="sourceCharacter"><option value="">Carregando perfis…</option></select>
               <p id="sourceCharacterStatus" class="hint" role="status"></p>
@@ -84,6 +98,7 @@
               <h3><span>2</span> Animação</h3>
               <label for="sourceClip">Escolha uma animação preparada</label>
               <select id="sourceClip"><option value="">Nenhuma animação pronta</option></select>
+              <p id="sourceClipStatus" class="hint" role="status"></p>
             </div>
             <div class="source-step">
               <h3><span>3</span> Prop</h3>
@@ -96,11 +111,17 @@
           <button id="prepareSources" type="button" disabled>Preparar selecionados no Unity</button>
           <p id="sourcePreparationStatus" class="hint" role="status" aria-live="polite"></p>
           <p id="preparedSize" class="hint">A preparação de tamanho aparece ao escolher um objeto.</p>
-          <button id="useSourcePair" type="button" disabled>Usar combinação na prévia</button>
-          </details>
+          <div class="library-next" role="group" aria-label="Próximo passo">
+            <button id="useSourcePair" type="button" disabled>Encaixar prop nesta combinação</button>
+            <button id="composeWithProfile" type="button" disabled>Compor ação com este modelo</button>
+          </div>
+          </div>
         </section>
+        </div>
+        <div id="panelAction" class="workspace-panel" role="tabpanel" aria-labelledby="tabAction" data-workspace="action" hidden>
+        <p id="actionEmpty" class="workspace-empty" hidden>Nenhum clip preparado ainda. <button type="button" data-go-workspace="library">Ir para a Biblioteca</button></p>
         <section id="actionComposer" aria-labelledby="actionComposerTitle">
-          <h2 id="actionComposerTitle">Action Composer</h2>
+          <h2 id="actionComposerTitle">Sequência de clips</h2>
           <p class="hint">Componha uma ação com até três clips completos do mesmo rig. A sequência usa a API de ações e o preview atual.</p>
           <label for="actionName">Nome da ação <input id="actionName" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: Pegar e guardar"></label>
           <div class="action-load-row">
@@ -121,14 +142,15 @@
           </div>
           <p id="actionComposerStatus" class="hint" role="status" aria-live="polite">Aguardando catálogo de animações.</p>
         </section>
+        </div>
+        <div id="panelAttachment" class="workspace-panel" role="tabpanel" aria-labelledby="tabAttachment" data-workspace="attachment">
+        <p id="attachmentEmpty" class="workspace-empty" hidden>Nenhuma combinação pronta para encaixar. <button type="button" data-go-workspace="library">Ir para a Biblioteca</button></p>
         <section>
           <h2>Escolha o que ajustar</h2>
           <label>Atividade <select id="activitySample">
             <option value="collect_water">Ivo · coleta de água · balde</option>
             <option value="fish">Ivo · pesca · vara nova</option>
           </select></label>
-          <button id="connectAuthoring" type="button" hidden>Conectar ao Studio local</button>
-          <p id="authoringAccessHelp" class="hint" role="status" hidden></p>
           <label>Encaixe <select id="attachmentDocument"><option value="">Encaixe padrão</option></select></label>
           <details class="advanced"><summary>Trazer encaixes anteriores</summary>
             <p class="hint">Copie uma revisão anterior para a pasta do projeto.</p>
@@ -245,7 +267,7 @@
           </div>
           </details>
         </section>
-
+        </div>
       </aside>
     </main>
     <dialog id="leaveDialog" aria-labelledby="leaveTitle">
@@ -257,6 +279,31 @@
         <button type="button" data-choice="save" class="primary">Salvar e trocar</button>
       </div>
     </dialog>
-    <script type="module" src="./app.js?v=104a"></script>
+    <dialog id="authoringDialog" aria-labelledby="authoringTitle">
+      <form id="authoringForm" method="dialog">
+        <h2 id="authoringTitle">Conectar autoria</h2>
+        <p id="authoringReason">Salvar encaixes e ações, escolher pastas e preparar recursos no Unity exige a chave do serviço local.</p>
+        <label for="authoringToken">Chave de autoria (<code>STUDIO_AGENT_TOKEN</code>)</label>
+        <div class="token-field">
+          <input id="authoringToken" type="password" autocomplete="off" spellcheck="false" placeholder="Cole a chave aqui">
+          <button id="toggleAuthoringToken" type="button" aria-pressed="false">Mostrar</button>
+        </div>
+        <details class="authoring-where" open>
+          <summary>Onde encontro a chave?</summary>
+          <p>Ela está em <code>Tools/FreyjaStudioProof/.env.studio</code>. Na raiz do repositório, este comando copia a chave para a área de transferência:</p>
+          <div class="copy-command">
+            <code id="authoringCommand">grep STUDIO_AGENT_TOKEN Tools/FreyjaStudioProof/.env.studio | cut -d= -f2 | tr -d '\n' | pbcopy</code>
+            <button id="copyAuthoringCommand" type="button">Copiar comando</button>
+          </div>
+        </details>
+        <label class="remember"><input id="rememberAuthoring" type="checkbox" checked> Lembrar neste navegador</label>
+        <p id="authoringError" class="error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button id="submitAuthoring" type="submit" class="primary">Conectar</button>
+          <button id="cancelAuthoring" type="button">Agora não</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./app.js?v=113a"></script>
   </body>
 </html>
