@@ -283,4 +283,4 @@ Escrita: os dois JSON (`NpcScheduling/Data/activities.json` e `execution/recipes
 
 Rollback: os dois JSON são textos versionados. Para desfazer uma publicação, reverter os dois arquivos pelo Git (`git checkout -- <arquivos>`) ou remover a entrada da atividade e da receita, identificadas por `studio_<id>`. Remover a ação da biblioteca só é aceito se nenhuma receita publicada a usa (`studio_action_in_use`).
 
-Limitação: o publicador reescreve os dois JSON com indentação padrão. O diff no Git cobre o arquivo inteiro.
+Formato: o publicador insere ou substitui só a entrada publicada, no estilo do arquivo (um passo por linha, entradas de quatro espaços). Publicar muda só as linhas da atividade e da receita, mais a vírgula do fecho anterior; o resto do arquivo fica igual.

@@ -99,17 +99,15 @@ namespace Freyja.StudioProof.Editor
                 return plan;
             }
 
-            var newActivities = (JObject)activities.DeepClone();
-            var newRecipes = (JObject)recipesDoc.DeepClone();
-            var newActivityList = (JArray)newActivities["activities"];
-            var newRecipeList = (JArray)newRecipes["recipes"];
-            if (existingActivity == null)
-                newActivityList.Add(new JObject { ["id"] = activityId, ["targetKind"] = targetKind, ["label"] = "Studio: " + source.ActionId });
-            if (existingRecipe == null) newRecipeList.Add(recipe);
-            else newRecipeList[recipeIndex] = recipe;
-
-            plan.ActivitiesJson = newActivities.ToString(Formatting.Indented) + "\n";
-            plan.RecipesJson = newRecipes.ToString(Formatting.Indented) + "\n";
+            // Escrita por linhas: só a entrada publicada muda; o resto do arquivo mantém o estilo original.
+            string activityBlock = FormatActivity(activityId, targetKind, "Studio: " + source.ActionId);
+            plan.ActivitiesJson = existingActivity == null
+                ? InsertEntry(activitiesJson, "activities", activityBlock)
+                : activitiesJson;
+            string recipeBlock = FormatRecipe(recipe);
+            plan.RecipesJson = existingRecipe == null
+                ? InsertEntry(recipesJson, "recipes", recipeBlock)
+                : ReplaceEntry(recipesJson, "activityId", activityId, recipeBlock);
             try { ValidateWithGameLoaders(plan.ActivitiesJson, plan.RecipesJson); }
             catch (Exception e) { return Reject(plan, "loader_refused: " + e.Message); }
 
@@ -117,6 +115,71 @@ namespace Freyja.StudioProof.Editor
             plan.Reason = existingRecipe == null ? "new" : "new_revision";
             plan.Diff = Diff(existingRecipe, recipe, existingActivity == null, activityId, source);
             return plan;
+        }
+
+        // ---- formatação no estilo dos arquivos do repositório (uma linha por passo, entradas de quatro espaços) ----
+
+        private static string Line(JToken token) => token.ToString(Formatting.None);
+
+        private static string FormatActivity(string id, string targetKind, string label) => string.Join("\n", new[]
+        {
+            "    {",
+            "      \"id\": " + Line(new JValue(id)) + ",",
+            "      \"targetKind\": " + Line(new JValue(targetKind)) + ",",
+            "      \"label\": " + Line(new JValue(label)),
+            "    }"
+        });
+
+        private static string FormatRecipe(JObject recipe)
+        {
+            var lines = new List<string> { "    {", "      \"activityId\": " + Line(recipe["activityId"]) + "," };
+            var source = (JObject)recipe["source"];
+            lines.Add("      \"source\": { " + string.Join(", ", source.Properties().Select(p => "\"" + p.Name + "\": " + Line(p.Value))) + " },");
+            lines.Add("      \"steps\": [");
+            var steps = ((JArray)recipe["steps"]).OfType<JObject>().ToList();
+            for (int i = 0; i < steps.Count; i++)
+            {
+                string step = "{ " + string.Join(", ", steps[i].Properties().Select(p => "\"" + p.Name + "\": " + Line(p.Value))) + " }";
+                lines.Add("        " + step + (i < steps.Count - 1 ? "," : ""));
+            }
+            lines.Add("      ]");
+            lines.Add("    }");
+            return string.Join("\n", lines);
+        }
+
+        // Insere a entrada no fim do array: a última entrada ganha vírgula e a nova fica sem.
+        internal static string InsertEntry(string text, string arrayKey, string block)
+        {
+            var lines = text.Replace("\r\n", "\n").Split('\n').ToList();
+            int start = lines.FindIndex(l => l.TrimStart().StartsWith("\"" + arrayKey + "\": [", StringComparison.Ordinal));
+            if (start < 0) throw new InvalidOperationException("array ausente: " + arrayKey);
+            int close = lines.FindIndex(start + 1, l => l == "  ]");
+            if (close < 0) throw new InvalidOperationException("fim do array ausente: " + arrayKey);
+            int previous = close - 1;
+            while (previous > start && lines[previous].Trim() == "") previous--;
+            if (previous > start && !lines[previous].EndsWith(",", StringComparison.Ordinal)) lines[previous] += ",";
+            lines.InsertRange(close, block.Split('\n'));
+            return string.Join("\n", lines);
+        }
+
+        // Substitui só o bloco da entrada cujo campo-chave tem o ID; mantém a vírgula final original.
+        internal static string ReplaceEntry(string text, string keyField, string id, string block)
+        {
+            var lines = text.Replace("\r\n", "\n").Split('\n').ToList();
+            string key = "\"" + keyField + "\": \"" + id + "\"";
+            int at = lines.FindIndex(l => l.Trim().StartsWith(key, StringComparison.Ordinal) &&
+                (l.Trim() == key || l.Trim() == key + ","));
+            if (at < 0) throw new InvalidOperationException("entrada ausente: " + id);
+            int first = at;
+            while (first > 0 && lines[first] != "    {") first--;
+            int last = at;
+            while (last < lines.Count - 1 && lines[last] != "    }" && lines[last] != "    },") last++;
+            bool comma = lines[last] == "    },";
+            var replacement = block.Split('\n').ToList();
+            if (comma) replacement[replacement.Count - 1] += ",";
+            lines.RemoveRange(first, last - first + 1);
+            lines.InsertRange(first, replacement);
+            return string.Join("\n", lines);
         }
 
         // Dois modelos fixos (spec 115 plano, decisão 2). Sem `equip_prop`: o prop vem dos eventos da ação.

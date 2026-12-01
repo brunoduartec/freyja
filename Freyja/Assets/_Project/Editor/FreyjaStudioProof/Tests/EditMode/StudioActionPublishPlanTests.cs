@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -199,6 +200,38 @@ namespace Freyja.StudioProof.Tests
             Assert.That(File.ReadAllText(activities), Is.EqualTo(beforeActivities), "atividades restauradas, sem escrita parcial");
             Assert.That(File.ReadAllText(recipes), Is.EqualTo(beforeRecipes));
             Assert.That(File.Exists(activities + ".tmp"), Is.False);
+        }
+
+        // Publicar muda só as linhas da entrada nova e a vírgula da última entrada, no estilo do arquivo.
+        [Test] public void PublishChangesOnlyTheNewEntryLines()
+        {
+            var plan = Create();
+            Assert.That(Str(plan, "Status"), Is.EqualTo("create"), Str(plan, "Reason"));
+            AssertOnlyEntryAdded(activitiesOriginal, Str(plan, "ActivitiesJson"), "activities", 5, "\"id\": \"" + Id + "\"");
+            AssertOnlyEntryAdded(recipesOriginal, Str(plan, "RecipesJson"), "recipes", 8, "\"activityId\": \"" + Id + "\"");
+            Assert.That(Str(plan, "RecipesJson"), Does.Contain("        { \"action\": \"move_to\", \"point\": \"target\" },"),
+                "passo no estilo de uma linha, como no arquivo");
+        }
+
+        // Compara linha a linha: o original deve aparecer igual, exceto a vírgula do fecho da última entrada,
+        // e o bloco novo (blockLines linhas) entra antes do fecho do array.
+        private static void AssertOnlyEntryAdded(string original, string updated, string arrayKey, int blockLines, string idLine)
+        {
+            var before = original.Replace("\r\n", "\n").Split('\n').ToList();
+            var after = updated.Replace("\r\n", "\n").Split('\n').ToList();
+            int arrayAt = before.FindIndex(l => l.TrimStart().StartsWith("\"" + arrayKey + "\": [", StringComparison.Ordinal));
+            int close = before.FindIndex(arrayAt + 1, l => l == "  ]");
+            int last = close - 1;
+            while (before[last].Trim() == "") last--;
+            Assert.That(after.Count - before.Count, Is.EqualTo(blockLines), "linhas acrescentadas: só o bloco da entrada nova");
+            for (int i = 0; i < last; i++) Assert.That(after[i], Is.EqualTo(before[i]), "linha " + i + " mudou");
+            Assert.That(after[last], Is.EqualTo(before[last] + ","), "fecho da última entrada ganha vírgula");
+            var block = after.Skip(last + 1).Take(blockLines).ToList();
+            Assert.That(block.Any(l => l.Contains(idLine)), Is.True, "bloco contém a entrada publicada");
+            Assert.That(block.First(), Is.EqualTo("    {"));
+            Assert.That(block.Last(), Is.EqualTo("    }"));
+            for (int i = last + 1; i < before.Count; i++)
+                Assert.That(after[i + blockLines], Is.EqualTo(before[i]), "linha original " + i + " mudou");
         }
 
         private static void Apply(object plan, string activities, string recipes) =>
