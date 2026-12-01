@@ -24,3 +24,4 @@
   - Na revisão, troquei uma verificação do `ui-shell` que sempre passava (com itens pendentes) por uma que confere o botão oculto e o aviso para conectar a autoria.
 - [x] T007 Resultados, reexecutados pelo orquestrador depois do subagente: `node --test` **55/55**; `ui-workspaces` **32/32**; `ui-shell` **17/17**; `ui-sequence-playback` **39/39**; `ui-save-apply` **20/20**, com a cena restaurada e o Git limpo. Capturas `templates.png`, `acao.png` e `painel.png` em `Artifacts/124-studio-simplify/`, inspecionadas.
 - [x] T008 README com a seção "Telas e configurações (spec 124)" e a antiga "Áreas do Studio" marcada como histórico; `git diff --check`; commit na branch. Integração à `main` aguarda a avaliação do usuário.
+- [x] T009 Aprovado pelo usuário; merge na `main`, conteúdo idêntico ao da branch 124.
