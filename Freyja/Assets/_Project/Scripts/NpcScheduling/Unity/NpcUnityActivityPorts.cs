@@ -116,6 +116,13 @@ namespace Freyja.NpcScheduling.Unity
 
         private void OnDestroy(){CleanupEquippedProps();}
 
+        // spec 115 (FR-009): desativar o NPC libera os props da ação; nenhum fica para voltar com a reativação.
+        private void OnDisable()
+        {
+            foreach(GameObject prop in actionProps.Values)DestroyEquippedProp(prop);
+            actionProps.Clear();
+        }
+
         private void CleanupEquippedProps()
         {
             foreach(GameObject prop in equippedProps.Values)DestroyEquippedProp(prop);
@@ -562,7 +569,9 @@ namespace Freyja.NpcScheduling.Unity
             if(ev.Type=="attach")
             {
                 if(actionProps.ContainsKey(token)) return "prop_already_attached";
-                if(!HasOwnedClaim(executionId)||!IsOwnedClaimValid(executionId)) return "prop_requires_owned_reservation";
+                // spec 115 (decisão fora do plano): modelo in_place não reserva objeto. Sem reserva, o prop pertence
+                // só ao ExecutionId e sai em CleanupExecution; com reserva, ela tem de estar válida e ser da execução.
+                if(HasOwnedClaim(executionId)&&!IsOwnedClaimValid(executionId)) return "prop_requires_owned_reservation";
                 var hand=animations.ResolveHumanBone(String.Equals(action.PropAnchorSemanticId,"LeftHand",StringComparison.Ordinal)?HumanBodyBones.LeftHand:HumanBodyBones.RightHand);
                 if(!hand) return "prop_hand_unavailable";
                 var root=new GameObject("FreyjaActionProp");
