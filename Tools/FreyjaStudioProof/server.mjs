@@ -1487,7 +1487,8 @@ async function handle(req, res) {
       const path = await safePath(root, requested);
       const body = await readFile(path);
       const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8" };
-      res.writeHead(200, { "Content-Type": types[extname(path)] ?? "application/octet-stream" });
+      // no-cache: o navegador revalida a cada carga e não roda JS antigo depois de atualizar o Studio.
+      res.writeHead(200, { "Content-Type": types[extname(path)] ?? "application/octet-stream", "Cache-Control": "no-cache" });
       res.end(body);
     } catch {
       response(res, 404, { error: "Arquivo não encontrado." });

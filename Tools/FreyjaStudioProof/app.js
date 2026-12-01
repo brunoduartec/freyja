@@ -2601,6 +2601,7 @@ $("captureButton").addEventListener("click", async () => {
   }
 });
 
+window.freyjaStudio = { state, preview }; // inspeção e testes de navegador
 try {
   await loadSampleDocument();
   listDocuments().catch(error => showError(error.message));
