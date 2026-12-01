@@ -84,3 +84,15 @@ Branch `117-action-library-timeline`. Automação verificada em 01/12: npm 150/1
 - [ ] **Timeline só com teclado**: Tab até um clip, ←/→ reordena e o leitor de tela anuncia; marcadores pelo campo numérico do inspetor.
 - [ ] **Parar**: durante a reprodução volta ao início, pausa e mantém o rascunho.
 - [ ] **Visual**: comparar com `docs/freyja-studio/action-timeline-mockup.html` em telas de 1280 e 1600 px.
+
+## 118 · Velocidade, trecho e transição
+
+Branch `118-segment-timing`. Automação em 01/12: npm 171/171; velocidade e trecho **desligados** (gate de equivalência não passou em um clip). Relatório: `specs/118-segment-timing/report.md`.
+
+- [ ] **Decidir o gate**: aceitar critério relativo (a 118 não acrescenta erro: mesmo desvio de 8,4 mm do `FishingThrow01` sem velocidade/trecho) ou investigar a prévia desse clip antes de ligar `speed`/`trim`.
+- [ ] **Conversão para v5**: abrir "Pescar: lançar a vara" em `/avancado`, clicar "Velocidade e trecho (converter para v5)" e conferir a prévia dos eventos.
+- [ ] **Recusa**: com `speed` desligado, salvar com `Interact` a 2× → mensagem de capacidade não aprovada.
+- [ ] **Trecho**: início de `FishingThrow01` em 0,2 s → duração total 2,933 s e bloco da timeline 1,100 s.
+- [ ] **Evento fora do trecho**: mover o início do trecho depois de um evento → aviso de ação inválida e salvamento recusado.
+- [ ] **Prévia**: o tempo máximo bate com a duração total; mover o marcador mantém o quadro certo.
+- [ ] **Visual no jogo (depois de ligar)**: ver no Game View a vara acelerada e o recorte.
