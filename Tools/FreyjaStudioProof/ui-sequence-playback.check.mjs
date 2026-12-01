@@ -44,8 +44,8 @@ check("três segmentos no rascunho", await page.locator("#sequenceSegments > li"
 const durationText = await page.textContent("#sequenceDuration");
 check("duração total = soma", Math.abs(parseFloat(durationText) - total) < 0.0015, `${durationText} · esperado ${total.toFixed(3)} s`);
 
-await page.click("#previewSequence");
-await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 });
+await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
+await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 check("prévia pronta", true, await page.textContent("#actionComposerStatus"));
 check("loop desativado na sequência", await page.$eval("#loop", el => el.disabled && !el.checked));
 check("slider cobre a sequência", Math.abs(Number(await page.$eval("#time", el => el.max)) - total) < 1e-6);

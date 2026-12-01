@@ -7,7 +7,7 @@ import { animationMatchesProfile, animationsForProfile, buildPreparationRequest,
 import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
-import { buildActionTimeline, moveEventLocalTime } from "./action-timeline.js";
+import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { clipLoopAllowed, createTemplateSource, keepTemplateSource, planTemplateAddition, templateSourceStatus } from "./template-fit.js";
 
@@ -124,6 +124,9 @@ const preview = new PreviewScene($("viewport"), {
   },
   onPlayingChange(playing) {
     $("playbackToggle").textContent = playing ? "Pausar" : "Reproduzir";
+    $("timelinePlay").textContent = playing ? "Pausar" : "Reproduzir";
+    // Repetir (spec 129, T012): ao terminar a ação, recomeça do início enquanto o botão estiver ligado.
+    if (!playing && state.transportRepeat && preview.sequenceMode && transportRepeat(preview.sequenceTime, preview.duration, true)) preview.setPlaying(true);
   },
   onContextLost() {
     showError("O preview perdeu o contexto WebGL. Recarregue a página.");
@@ -559,7 +562,6 @@ function renderActionComposer() {
     ...compatible.map((item) => ({ ...item, disabled: Boolean(item.loop),
       name: `${item.name} · ${item.durationSeconds.toFixed(3)} s${item.loop ? " · loop · não aceito" : ""}` }))], "name", keep);
   $("addActionClip").disabled = !clipSelect.value || segments.length >= maxSequenceSegments;
-  $("previewSequence").disabled = !state.actionDraft || segments.length < 1;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
   if (sourceCatalog && $("actionComposerStatus").textContent === "Aguardando catálogo de animações.") {
     setActionComposerStatus(compatible.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
@@ -568,6 +570,12 @@ function renderActionComposer() {
   renderActionProp();
   renderTemplateControls();
   renderTemplateNotices();
+  const previewSignature = segments.length ? previewSignatureOf(state.actionDraft) : null;
+  if (previewSignature && previewSignature !== state.previewSignature) {
+    state.previewSignature = previewSignature;
+    scheduleActionPreview();
+  }
+  updateTimelineTransport();
   const list = $("sequenceSegments");
   list.replaceChildren(...segments.map((segment, index) => {
     const item = document.createElement("li");
@@ -923,7 +931,19 @@ async function persistActionDefinition() {
   }
 }
 
-async function previewActionSequence() {
+// Carregar a prévia recarrega o preview: o transporte fica desabilitado até terminar (spec 129, T012).
+async function previewActionSequence({ quiet = false } = {}) {
+  state.previewLoading = true;
+  updateTimelineTransport();
+  try {
+    return await loadActionPreview({ quiet });
+  } finally {
+    state.previewLoading = false;
+    updateTimelineTransport();
+  }
+}
+
+async function loadActionPreview({ quiet = false } = {}) {
   const draft = state.actionDraft;
   if (!draft?.segments?.length) return;
   const items = draft.segments.map(actionCatalogClip);
@@ -936,13 +956,14 @@ async function previewActionSequence() {
     return;
   }
   try {
-    setActionComposerStatus("Carregando a prévia da sequência…");
+    if (!quiet) setActionComposerStatus("Carregando a prévia da sequência…");
     const loaded = await preview.loadSequence(items);
     if (loaded === false && !preview.sequenceMode) return;
     preview.setSequenceTiming(sequenceTimingsOf(draft));
     preview.setSequenceLifecycle(wantsLifecycle(draft) ? { document: lifecycleDocument(draft), iterationLimit: lifecycleWindow() } : null);
     await preview.setSequenceProp(sequencePropPlan(draft));
     state.sequencePreviewActive = true;
+    state.previewSignature = previewSignatureOf(draft);
     $("restoreActionPreview").hidden = false;
     $("time").disabled = false;
     $("playbackToggle").disabled = false;
@@ -952,8 +973,11 @@ async function previewActionSequence() {
     $("viewDetail").disabled = true;
     $("viewContext").disabled = true;
     setTransformControlsEnabled(false);
-    renderActionComposer();
-    setActionComposerStatus("Prévia pronta. O indicador usa tempo absoluto e identifica o segmento ativo.", "success");
+    // Recarga silenciosa não redesenha a timeline: o foco de teclado do clip continua no lugar.
+    if (quiet) updateTimelineTransport();
+    else renderActionComposer();
+    // Recarga automática (quiet) não troca a mensagem da última ação do autor (ex.: recusa de fase).
+    if (!quiet) setActionComposerStatus("Prévia pronta. O indicador usa tempo absoluto e identifica o segmento ativo.", "success");
   } catch (error) {
     setActionComposerStatus(error.message, "error");
   }
@@ -1452,11 +1476,74 @@ $("templateNotices").addEventListener("click", (event) => {
   if (button.dataset.templateAction === "update") updateTemplateSources(button.dataset.templateId);
   else keepTemplateChoice(button.dataset.templateId);
 });
+// Prévia da ação (spec 129, T011): abrir ou alterar a ação carrega a prévia sozinha, sem botão.
+function previewSignatureOf(draft) {
+  return JSON.stringify({ v: draft.schemaVersion, segments: draft.segments, prop: draft.prop ?? null, events: draft.events ?? [], repeat: draft.repeat ?? null });
+}
+
+let actionPreviewTimer = null;
+function scheduleActionPreview() {
+  clearTimeout(actionPreviewTimer);
+  // Pendente já conta como carregando: o transporte não toca uma prévia que vai ser trocada.
+  state.previewLoading = true;
+  updateTimelineTransport();
+  actionPreviewTimer = setTimeout(async () => {
+    const time = state.sequencePreviewActive ? preview.sequenceTime : 0;
+    await previewActionSequence({ quiet: true });
+    if (state.sequencePreviewActive && time > 0) preview.seekSequence(Math.min(time, preview.duration));
+  }, 300);
+}
+
+// Transporte da timeline (spec 129, T012): Reproduzir/Pausar, Parar, Repetir, régua e teclado. Um cursor só: o da prévia.
+function updateTimelineTransport() {
+  const ready = Boolean(state.sequencePreviewActive && preview.sequenceMode && !state.previewLoading);
+  for (const id of ["timelinePlay", "timelineStop", "timelineRepeat"]) $(id).disabled = !ready;
+}
+
+$("timelinePlay").addEventListener("click", () => {
+  if (state.sequencePreviewActive) preview.togglePlaying();
+});
+$("timelineRepeat").addEventListener("click", () => {
+  state.transportRepeat = !state.transportRepeat;
+  $("timelineRepeat").setAttribute("aria-pressed", String(state.transportRepeat));
+});
+let timelineScrubbing = false;
+function scrubTimelineTo(event) {
+  const rect = $("timelineRuler").getBoundingClientRect();
+  preview.seekSequence(transportSeek(rulerSeconds(event.clientX, rect.left, rect.width, timelineState.totalSeconds), preview.duration));
+}
+// A régua tem um cursor só (o da prévia), espelhado nas faixas pelo mesmo setTimelinePlayhead.
+const rulerPlayhead = document.createElement("div");
+rulerPlayhead.className = "timeline-playhead";
+$("timelineRuler").append(rulerPlayhead);
+$("timelineRuler").addEventListener("pointerdown", (event) => {
+  if (!state.sequencePreviewActive || event.button !== 0) return;
+  $("timelineRuler").setPointerCapture(event.pointerId);
+  timelineScrubbing = true;
+  preview.setPlaying(false);
+  scrubTimelineTo(event);
+});
+$("timelineRuler").addEventListener("pointermove", (event) => {
+  if (timelineScrubbing) scrubTimelineTo(event);
+});
+for (const type of ["pointerup", "pointercancel"]) {
+  $("timelineRuler").addEventListener(type, () => { timelineScrubbing = false; });
+}
+$("actionTimeline").addEventListener("keydown", (event) => {
+  if (!state.sequencePreviewActive || event.target.closest("input, select, textarea")) return;
+  // Com um clip focado, ← e → continuam movendo o clip (comportamento da 117); o transporte fica com espaço, Home e End.
+  if (event.target.matches("button.timeline-clip") && event.key !== " " && event.key !== "Home" && event.key !== "End") return;
+  const command = keyboardTransport(event.key, preview.sequenceTime, preview.duration);
+  if (!command) return;
+  event.preventDefault();
+  if (command.type === "toggle") preview.togglePlaying();
+  else preview.seekSequence(command.seconds);
+});
+
 $("addActionTemplate").addEventListener("click", () => addActionTemplate());
 $("offerClipOnly").addEventListener("click", () => addActionTemplate("clip"));
 loadTemplateChoices();
 
-$("previewSequence").addEventListener("click", previewActionSequence);
 $("restoreActionPreview").addEventListener("click", restoreAttachmentPreview);
 // Biblioteca de ações (spec 117, T005/T006): lista e busca pela API de ações; abrir, duplicar e excluir.
 const actionLibraryState = { cursor: null, query: "", token: 0 };
@@ -1912,7 +1999,7 @@ function renderActionTimeline() {
 // Playhead único, sincronizado com o preview por onFrame (posição da sequência).
 function setTimelinePlayhead(seconds) {
   timelineState.playhead = seconds;
-  for (const playhead of document.querySelectorAll("#timelineLanes .timeline-playhead")) {
+  for (const playhead of document.querySelectorAll("#actionTimeline .timeline-playhead")) {
     placeOnTrack(playhead, timelineState.totalSeconds > 0 ? seconds / timelineState.totalSeconds : 0);
   }
 }

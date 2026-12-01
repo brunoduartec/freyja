@@ -56,7 +56,7 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 900 
 await context.addInitScript(value => { sessionStorage.setItem("freyja-studio-authoring", value); }, token);
 const page = await context.newPage();
 const errors = [];
-page.on("pageerror", error => errors.push(error.message));
+page.on("pageerror", error => errors.push(error.stack ?? error.message));
 
 const status = () => page.textContent("#actionComposerStatus");
 const waitStatus = (prefix) => page.waitForFunction(text => document.querySelector("#actionComposerStatus").textContent.startsWith(text), prefix, { timeout: 15000 });
@@ -147,8 +147,7 @@ try {
   check("marcador arrastado para dentro do clip é gravado", (await status()).startsWith("Marcador movido"));
 
   // Parar: volta ao início, pausa e mantém o rascunho.
-  await page.click("#previewSequence");
-  await waitStatus("Prévia pronta");
+  await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
   await page.waitForTimeout(400);
   await page.click("#timelineStop");
   await waitStatus("Parado no início");
@@ -159,7 +158,7 @@ try {
   const editableMarkers = await page.locator('.timeline-track[data-lane="events"] button.timeline-marker:not(.faded)').count();
   check("eventos preservados após reordenar, duplicar e mover (attach e detach)", editableMarkers === 2 && (await order()).length === 4, `${editableMarkers} marcadores`);
 } catch (error) {
-  check("execução sem exceção", false, error.message.replace(/\x1b\[[0-9;]*m/g, "").split("\n").slice(0, 20).join(" | "));
+  check("execução sem exceção", false, error.message.replace(/\x1b\[[0-9;]*m/g, "").split("\n").slice(0, 20).join(" | ") + " | estado: " + await page.textContent("#actionComposerStatus").catch(() => "?") + " | id: " + await page.inputValue("#actionIdInput").catch(() => "?"));
 } finally {
   check("sem erros de JavaScript na página", errors.length === 0, errors.slice(0, 2).join(" | "));
   await browser.close();

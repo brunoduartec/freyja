@@ -67,8 +67,8 @@ await page.fill("#detachTime", String(work));
 await page.dispatchEvent("#detachTime", "change");
 await page.waitForTimeout(150);
 
-await page.click("#previewSequence");
-await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 });
+await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
+await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 check("botão de término habilitado em until_stop", await page.isEnabled("#requestStop"));
 
 const atEnter = await seek(enter / 2);

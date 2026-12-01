@@ -66,11 +66,14 @@
           <output id="timeLabel">0.000 s</output>
           <label class="loop"><input id="loop" type="checkbox" checked> Loop</label>
         </div>
-            <section id="actionTimeline" class="action-timeline" data-workspace="action" aria-label="Timeline da ação">
+            <section id="actionTimeline" class="action-timeline" data-workspace="action" aria-label="Timeline da ação" tabindex="0">
               <div class="timeline-toolbar">
-                <button id="timelineStop" type="button">Parar</button>
+                <button id="timelinePlay" type="button" disabled>Reproduzir</button>
+                <button id="timelineStop" type="button" disabled>Parar</button>
+                <button id="timelineRepeat" type="button" aria-pressed="false" disabled>Repetir</button>
                 <span class="hint">Arraste um clip ou use ← e → com o clip focado. Marcadores: arraste ou digite o tempo local no inspetor.</span>
               </div>
+              <div id="timelineRuler" class="timeline-ruler" aria-hidden="true"></div>
               <div id="timelineLanes" class="timeline-lanes"></div>
               <p id="timelineInspector" class="timeline-inspector" aria-live="polite"></p>
             </section>
@@ -212,7 +215,6 @@
             </fieldset>
           </fieldset>
           <div class="sequence-actions">
-            <button id="previewSequence" type="button" disabled>Pré-visualizar sequência</button>
             <button id="restoreActionPreview" type="button" hidden>Voltar ao preview atual</button>
             <button id="saveAction" class="primary" type="button" disabled>Salvar ação</button>
           </div>

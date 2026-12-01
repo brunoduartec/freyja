@@ -62,7 +62,7 @@ page.on("dialog", dialog => dialog.accept());
 const waitStatus = (prefix) => page.waitForFunction(text => document.querySelector("#actionComposerStatus").textContent.startsWith(text), prefix, { timeout: 15000 });
 const setField = (label, value) => page.$eval(`input[aria-label="${label}"]`, (el, v) => { el.value = String(v); el.dispatchEvent(new Event("change")); }, value);
 const previewAt = async (name) => {
-  await page.click("#previewSequence");
+  await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
   await page.waitForFunction(total => Math.abs(Number(document.querySelector("#time").max) - total) < 0.002, TOTAL[name], { timeout: 30000 });
   const max = Number(await page.$eval("#time", el => el.max));
   const samples = await page.evaluate(([times, path]) => window.freyja118Probe.sample(times, path), [TIMES[name], handPath]);

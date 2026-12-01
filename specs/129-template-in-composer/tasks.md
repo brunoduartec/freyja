@@ -25,10 +25,10 @@
 
 ## Phase 4: US2 — Tocar a ação (P1)
 
-- [ ] T010 [P] [US2] Testes do estado de transporte em `action-timeline.test.mjs` (tocar, pausar, parar, repetir, seek pela régua, término simulado).
-- [ ] T011 [US2] Prévia carregada ao abrir/alterar a ação; remover "Pré-visualizar sequência".
-- [ ] T012 [US2] Controles na timeline, régua clicável/arrastável, atalhos (espaço, ←/→, Home/End), cursor único.
-- [ ] T013 [US2] `ui-action-playback.check.mjs`: abrir e tocar com 2 cliques; régua e prévia no mesmo instante; repetir; término simulado.
+- [X] T010 [P] [US2] Testes do estado de transporte em `action-timeline.test.mjs` (tocar, pausar, parar, repetir, seek pela régua, término simulado). Evidência: `action-timeline.js` ganhou transporte puro (`transportPlay/Pause/Stop/AfterFrame/Repeat/Seek`, `rulerSeconds`, `keyboardTransport`); `action-timeline.test.mjs` 17/17 (tocar, pausar, parar, término, repetir, seek, régua, teclado).
+- [X] T011 [US2] Prévia carregada ao abrir/alterar a ação; remover "Pré-visualizar sequência". Evidência: botão 'Pré-visualizar sequência' removido do `index.html`; prévia carrega ao abrir e recarrega com debounce (300 ms) ao mudar a ação, preservando a posição; recarga silenciosa não troca a mensagem do autor. Checks que clicavam no botão passaram a esperar a prévia automática.
+- [X] T012 [US2] Controles na timeline, régua clicável/arrastável, atalhos (espaço, ←/→, Home/End), cursor único. Evidência: timeline com Reproduzir/Pausar, Parar, Repetir; régua dedicada `#timelineRuler` com Pointer Events (clique e arraste) sobre o mesmo cursor da prévia; teclado (espaço, Home, End; ←/→ só fora de clip focado para não quebrar a 117). `ui-action-timeline` 18/18.
+- [X] T013 [US2] `ui-action-playback.check.mjs`: abrir e tocar com 2 cliques; régua e prévia no mesmo instante; repetir; término simulado. Evidência: `ui-action-playback.check.mjs` 17/17: prévia sozinha, tocar e pausar, régua no mesmo instante que `#time`, arraste, teclado, término, repetir, parar; limpa ações e definições de teste.
 
 ## Phase 5: Polish
 

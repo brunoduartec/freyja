@@ -99,7 +99,7 @@ try {
   await setField(interactLabel, 2);
   await page.waitForFunction(() => document.querySelector("#sequenceDuration").textContent === "2.933 s");
 
-  await page.click("#previewSequence");
+  await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
   await page.waitForFunction(() => Math.abs(Number(document.querySelector("#time").max) - 2.933) < 0.002, null, { timeout: 30000 });
   const previewMax = Number(await page.$eval("#time", el => el.max));
   check("prévia usa a duração efetiva (tempo máximo 2,933 s)", Math.abs(previewMax - 2.933) < 0.001, `max=${previewMax}`);

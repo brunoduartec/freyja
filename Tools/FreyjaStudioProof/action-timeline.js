@@ -162,3 +162,55 @@ export function moveEventLocalTime(document, eventId, localTimeSeconds) {
   return document.events.map((item) => (item.id === eventId
     ? { ...item, localTimeSeconds: Math.min(rounded, segment.durationSeconds) } : item));
 }
+
+// Transporte da timeline (spec 129, T010). Puro: o preview aplica o resultado; nada aqui toca o DOM.
+const TRANSPORT_EPSILON = 1e-6;
+const clampTime = (seconds, total) => Math.min(Math.max(seconds, 0), Math.max(total, 0));
+
+export function transportSeek(seconds, totalSeconds) {
+  if (!Number.isFinite(seconds)) throw new TypeError("O tempo deve ser finito.");
+  return clampTime(seconds, totalSeconds);
+}
+
+/** Reproduzir: a partir do fim, recomeça do início. */
+export function transportPlay(time, totalSeconds) {
+  const start = time >= totalSeconds - TRANSPORT_EPSILON ? 0 : clampTime(time, totalSeconds);
+  return { playing: true, time: start };
+}
+
+export function transportPause(time) {
+  return { playing: false, time };
+}
+
+export function transportStop() {
+  return { playing: false, time: 0 };
+}
+
+/** Quadro de reprodução: ao chegar ao fim, para no fim e marca o término (sem repetir). */
+export function transportAfterFrame(time, totalSeconds, playing) {
+  if (time >= totalSeconds - TRANSPORT_EPSILON) return { playing: false, time: totalSeconds, ended: true };
+  return { playing, time, ended: false };
+}
+
+/** Repetir: só recomeça quando a ação chegou ao término e a repetição está ligada. */
+export function transportRepeat(time, totalSeconds, repeat) {
+  if (!repeat || time < totalSeconds - TRANSPORT_EPSILON) return null;
+  return { playing: true, time: 0 };
+}
+
+/** Clique ou arraste na régua: fração da largura da linha, convertida para segundos. */
+export function rulerSeconds(clientX, rectLeft, rectWidth, totalSeconds) {
+  if (!(rectWidth > 0)) return 0;
+  const fraction = Math.min(Math.max((clientX - rectLeft) / rectWidth, 0), 1);
+  return fraction * Math.max(totalSeconds, 0);
+}
+
+/** Teclado: espaço alterna; setas andam `step` s; Home e End vão aos extremos. Outras teclas: null. */
+export function keyboardTransport(key, time, totalSeconds, step = 0.05) {
+  if (key === " ") return { type: "toggle" };
+  if (key === "ArrowLeft") return { type: "seek", seconds: clampTime(time - step, totalSeconds) };
+  if (key === "ArrowRight") return { type: "seek", seconds: clampTime(time + step, totalSeconds) };
+  if (key === "Home") return { type: "seek", seconds: 0 };
+  if (key === "End") return { type: "seek", seconds: Math.max(totalSeconds, 0) };
+  return null;
+}

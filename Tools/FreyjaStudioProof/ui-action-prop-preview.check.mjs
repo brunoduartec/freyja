@@ -41,7 +41,7 @@ await page.waitForFunction(() => document.querySelectorAll("#actionClip option")
 // Ação sem prop: a prévia continua a da 08.2 e o estado do prop fica "Sem prop".
 await page.fill("#actionName", "Sequência sem prop 109");
 for (const clip of clips) { await page.selectOption("#actionClip", clip.id); await page.click("#addActionClip"); }
-await page.click("#previewSequence");
+await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 })
   .catch(async () => { console.log("diagnostico previa sem prop: " + await page.textContent("#actionComposerStatus") + " | " + errors.join(" | ")); });
 await page.$eval("#time", el => { el.step = "any"; });
@@ -72,7 +72,7 @@ await page.waitForFunction(() => document.querySelector("#actionComposerStatus")
 const actionId = await page.inputValue("#actionIdInput");
 created.push(actionId);
 
-await page.click("#previewSequence");
+await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 })
   .catch(async () => { console.log("diagnostico previa com prop: " + await page.textContent("#actionComposerStatus") + " | " + errors.join(" | ")); });
 check("prévia com prop pronta", await page.textContent("#propState") !== "Nenhum");

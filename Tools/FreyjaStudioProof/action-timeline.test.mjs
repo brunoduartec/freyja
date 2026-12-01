@@ -140,3 +140,47 @@ test("marcador movido fica preso ao segmento, com precisão de 1 ms, e fora dele
   assert.throws(() => moveEventLocalTime(doc, "att", -0.001), /Fora do segmento/);
   assert.throws(() => moveEventLocalTime(doc, "nao-existe", 0.1), /não existe/);
 });
+
+// Spec 129 (T010): estado de transporte puro (tocar, pausar, parar, repetir, régua, teclado, término).
+import { keyboardTransport, rulerSeconds, transportAfterFrame, transportPause, transportPlay, transportRepeat, transportSeek, transportStop } from "./action-timeline.js";
+
+test("tocar a partir do começo, pausar mantém a posição e parar volta ao início", () => {
+  assert.deepEqual(transportPlay(0, 4), { playing: true, time: 0 });
+  assert.deepEqual(transportPause(1.5), { playing: false, time: 1.5 });
+  assert.deepEqual(transportStop(), { playing: false, time: 0 });
+});
+
+test("tocar no fim recomeça do início", () => {
+  assert.deepEqual(transportPlay(4, 4), { playing: true, time: 0 });
+});
+
+test("seek é limitado ao intervalo e recusa valor não finito", () => {
+  assert.equal(transportSeek(-1, 4), 0);
+  assert.equal(transportSeek(9, 4), 4);
+  assert.equal(transportSeek(2.25, 4), 2.25);
+  assert.throws(() => transportSeek(Number.NaN, 4), TypeError);
+});
+
+test("término: ao chegar ao fim sem repetir, para no fim; com repetir, recomeça", () => {
+  assert.deepEqual(transportAfterFrame(4.2, 4, true), { playing: false, time: 4, ended: true });
+  assert.deepEqual(transportAfterFrame(2, 4, true), { playing: true, time: 2, ended: false });
+  assert.equal(transportRepeat(4, 4, false), null);
+  assert.deepEqual(transportRepeat(4, 4, true), { playing: true, time: 0 });
+  assert.equal(transportRepeat(2, 4, true), null, "só recomeça ao terminar");
+});
+
+test("régua: clique e arraste convertem a posição do ponteiro em segundos, limitados à linha", () => {
+  assert.equal(rulerSeconds(150, 100, 200, 4), 1);
+  assert.equal(rulerSeconds(50, 100, 200, 4), 0);
+  assert.equal(rulerSeconds(400, 100, 200, 4), 4);
+  assert.equal(rulerSeconds(150, 100, 0, 4), 0, "régua sem largura não move o cursor");
+});
+
+test("teclado: espaço alterna, setas andam 0,05 s, Home e End vão aos extremos", () => {
+  assert.deepEqual(keyboardTransport(" ", 1, 4), { type: "toggle" });
+  assert.deepEqual(keyboardTransport("ArrowRight", 1, 4), { type: "seek", seconds: 1.05 });
+  assert.deepEqual(keyboardTransport("ArrowLeft", 0.02, 4), { type: "seek", seconds: 0 });
+  assert.deepEqual(keyboardTransport("Home", 1, 4), { type: "seek", seconds: 0 });
+  assert.deepEqual(keyboardTransport("End", 1, 4), { type: "seek", seconds: 4 });
+  assert.equal(keyboardTransport("a", 1, 4), null);
+});
