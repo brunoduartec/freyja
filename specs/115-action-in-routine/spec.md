@@ -55,7 +55,7 @@ O autor gera um relatório que compara, em instantes correspondentes, a pose da 
 ## Edge Cases
 
 - Ação removida ou renomeada depois de publicada; atividade publicada sem a ação no NPC.
-- NPC com rig diferente do da ação (rig signature divergente).
+- NPC sem Avatar humanoide válido; NPC humanoide com rig diferente do de autoria (Ivo).
 - Atividade em slot sem objeto/slot compatível na cena.
 - Duas publicações concorrentes da mesma ação; edição manual de `recipes.json` entre publicações.
 - Bloco de agenda mais curto que a entrada + uma iteração + saída.
@@ -70,7 +70,7 @@ O autor gera um relatório que compara, em instantes correspondentes, a pose da 
 - **FR-003**: Os NPCs encontram ações publicadas por uma biblioteca única de ações Studio, sem precisar listar a ação em cada NPC manualmente.
 - **FR-004**: O Schedule Editor existente lista e valida a atividade publicada sem mudanças de fluxo.
 - **FR-005**: Execução usa assets originais (nunca GLB de preview), estado por NPC, e reaproveita navegação, reserva e alinhamento existentes.
-- **FR-006**: NPC com rig incompatível falha a atividade com motivo estável, sem tocar o Animator.
+- **FR-006**: Qualquer NPC com Avatar humanoide válido pode executar a ação (clips Humanoid são retargetados, como nos templates da 120); NPC sem Avatar humanoide falha a atividade com motivo estável (`studio_action_not_humanoid`), sem tocar o Animator. Rig diferente do de autoria só gera aviso no log.
 - **FR-007**: Edição manual da receita gerada é detectada por hash e exige reconciliação na próxima publicação.
 - **FR-008**: O relatório de equivalência registra tolerâncias definidas antes, valores medidos, pior instante e capturas.
 - **FR-009**: Evidência de Edit Mode, Play Mode com dois NPCs, legado e Player; bloqueios declarados.
@@ -95,3 +95,5 @@ O autor gera um relatório que compara, em instantes correspondentes, a pose da 
 - Casos reais escolhidos na implementação conforme assets presentes: coletar água (pegar/segurar/soltar) e um loop com prop (varrer se houver vassoura e clip; senão substituto presente, registrado). Pesca real e deslocamento fonte→casa não são declarados prontos.
 - A atividade legada `collect_water` continua existindo; a publicada usa ID próprio.
 - Interaction Point Editor e migração do Schedule Editor ficam fora (backlog da 116).
+- Os templates `.tooluse` da 120 (um clip + um prop) são um caminho separado e continuam fora das rotinas; publicá-los como atividade pode reutilizar esta infraestrutura numa spec futura.
+- Após a 124, o Composer de ações fica em `/avancado` no Studio.

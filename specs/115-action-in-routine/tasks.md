@@ -6,13 +6,13 @@
 
 - [ ] T001 Confirmar 114 implementada, aceita e integrada; senão interromper.
 - [ ] T002 Inventariar assets para os casos reais (clip/prop de loop — vassoura ou substituto —, balde, NPCs humanoides com ports) e registrar em `specs/115-action-in-routine/quickstart.md`.
-- [ ] T003 Criar/registrar a cena de teste com dois NPCs compatíveis (fora da `Ilha_Principal`) e as tolerâncias de equivalência antes de medir.
+- [ ] T003 Criar/registrar a cena de teste com dois NPCs humanoides — de preferência de rigs diferentes, como Ivo e Teresa/Bento (fora da `Ilha_Principal`) — e as tolerâncias de equivalência antes de medir.
 
 ## Phase 2: Foundational — biblioteca e checagem de rig
 
 - [ ] T004 [P] Testes Edit Mode da biblioteca (registro no import, sem duplicata, remoção bloqueada se publicada) em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioActionPublisherTests.cs`.
 - [ ] T005 Criar `Freyja/Assets/_Project/Studio/Actions/StudioActionLibrary.cs` e o asset; registrar ações em `StudioProofActionImporter.cs`.
-- [ ] T006 Resolver ação por lista local → biblioteca e checar `RigSignature` em `NpcUnityActivityPorts.cs` (`studio_action_rig_mismatch`); teste Play Mode do mismatch.
+- [ ] T006 Resolver ação por lista local → biblioteca e exigir Avatar humanoide em `NpcUnityActivityPorts.cs` (`studio_action_not_humanoid`; rig diferente só avisa); testes Play Mode: NPC não humanoide recusado e NPC humanoide de outro rig (ex.: Teresa ou Bento) executando.
 
 ## Phase 3: US1 — Publicar como atividade (P1)
 

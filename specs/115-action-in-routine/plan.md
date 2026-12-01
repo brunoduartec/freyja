@@ -41,7 +41,7 @@ Fechar Studio → Unity → NPC sem nova classe por ação: (1) um comando de Ed
    Prop vem dos eventos da ação (109), não de `equip_prop`.
 3. **Origem rastreável**: receita gerada guarda `source: { actionId, revision, template, hash }`; o loader ignora `source`; o publicador recalcula o hash para detectar edição manual.
 4. **Biblioteca única**: `StudioActionLibrary` (ScriptableObject) com as ações importadas; `NpcUnityActivityPorts` consulta primeiro sua lista local (compatibilidade) e depois a biblioteca. Importar uma ação a registra na biblioteca.
-5. **Compatibilidade de rig**: antes de `TryBeginAction`, comparar `RigSignature` da ação com a do Animator do NPC; divergência → `studio_action_rig_mismatch`.
+5. **Compatibilidade de NPC**: antes de `TryBeginAction`, exigir `Animator.isHuman` com Avatar válido (`studio_action_not_humanoid` caso contrário). `RigSignature` diferente do de autoria só registra aviso, porque os clips são Humanoid e retargetam (mesma premissa dos templates da 120). Âncora do prop resolvida por `HumanBodyBones`.
 6. **Equivalência**: amostrador Editor reaproveita `ShowVisualPreview.cs`/`StudioProofAttachmentApplier` para gravar transformações da mão e do prop por instante; o lado navegador usa a rota de comparação existente estendida para ações; script Node compara e gera `report.md` com capturas.
 
 ## Project Structure
