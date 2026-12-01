@@ -8,7 +8,7 @@ import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 import { buildActionTimeline, moveEventLocalTime } from "./action-timeline.js";
-import { normalizeTimingDocument } from "./action-timing-state.js";
+import { effectiveDuration, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 
 // Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
 function reorderSequenceSegment(segmentId, targetIndex) {
@@ -98,6 +98,9 @@ function showError(message) {
   $("error").textContent = message ?? "";
 }
 
+// Diagnóstico do gate da spec 118: só com ?probe=118 na URL; sem ele a página não expõe nada.
+// Declarado depois de `preview` (ver abaixo).
+const probe118 = new URLSearchParams(location.search).get("probe") === "118";
 const preview = new PreviewScene($("viewport"), {
   onFrame(time, duration, sequencePosition = null) {
     if (!state.draggingTransform && duration > 0) {
@@ -386,9 +389,10 @@ function sequenceTimingsOf(draft) {
 // Documento do ciclo para a prévia: v5 com duração efetiva e campos de trecho; falha de validação vira mensagem.
 function lifecycleDocument(draft) {
   let segments = draft.segments;
+  let events = draft.events ?? [];
   if (draft.schemaVersion === 5) {
-    try { segments = normalizeTimingDocument(draft).segments; }
-    catch (error) { setActionComposerStatus(error.message, "error"); }
+    try { const timed = normalizeTimingDocument(draft); segments = timed.segments; events = timed.events; }
+    catch (error) { setActionComposerStatus("Ação inválida: " + error.message, "warning"); }
   }
   return {
     schemaVersion: draft.schemaVersion,
@@ -396,7 +400,7 @@ function lifecycleDocument(draft) {
       id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute",
       ...(draft.schemaVersion === 5 ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
     })),
-    events: draft.events ?? [],
+    events,
     repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
   };
 }
@@ -459,6 +463,85 @@ function sequenceRigMatches(draft, clip) {
   return draft.catalogGenerationId === sourceCatalog?.generationId &&
     draft.rig.guid === clip.character?.guid && draft.rig.localFileId === clip.character?.localFileId &&
     draft.rig.signature === clip.rigSignature;
+}
+
+// Campos de tempo v5 de um clip inteiro, sem velocidade nem trecho.
+function timingFieldsFor(clip) {
+  return { speed: 1, clipIn: 0, clipOut: clip.durationSeconds, transitionIn: { kind: "cut" } };
+}
+
+// Conversão explícita de uma ação v4 (com fases) para v5, com prévia dos eventos antes de gravar.
+// Eventos mudam de tempo local para tempo do clip; com velocidade 1 e trecho inteiro os valores são iguais.
+function convertDraftToV5() {
+  const draft = state.actionDraft;
+  if (!draft || draft.schemaVersion === 5) return;
+  const preview = (draft.events ?? []).map((event) => {
+    const index = draft.segments.findIndex((segment) => segment.id === event.segmentId);
+    return `${event.type === "attach" ? "anexar" : "soltar"} em ${event.localTimeSeconds.toFixed(3)} s do segmento ${index + 1}`;
+  });
+  const message = "Converter a ação para a v5 (velocidade e trecho)?\n" +
+    (preview.length ? "Eventos (tempo do clip, igual ao efetivo nesta conversão):\n- " + preview.join("\n- ") : "Sem eventos.");
+  if (!window.confirm(message)) return;
+  for (const segment of draft.segments) {
+    const clip = actionCatalogClip(segment);
+    Object.assign(segment, { speed: 1, clipIn: 0, clipOut: clip?.durationSeconds ?? segment.durationSeconds, transitionIn: { kind: "cut" } });
+  }
+  draft.events = (draft.events ?? []).map(({ localTimeSeconds, ...event }) => ({ ...event, clipTimeSeconds: localTimeSeconds }));
+  draft.schemaVersion = 5;
+  setActionComposerStatus("Ação convertida para v5. Ajuste velocidade e trecho; salve para gravar.");
+  renderActionComposer();
+}
+
+// Edita velocidade ou trecho de um segmento v5. Valor inválido é recusado e mantido o anterior;
+// evento que sai do trecho deixa a ação inválida com aviso, sem descartar o evento.
+function setSegmentTiming(segment, patch) {
+  const draft = state.actionDraft;
+  const previous = { ...segment };
+  const clip = actionCatalogClip(segment);
+  Object.assign(segment, patch);
+  try {
+    validateSegmentTiming(segment, clip?.durationSeconds ?? null);
+    segment.durationSeconds = effectiveDuration(segment);
+  } catch (error) {
+    Object.assign(segment, previous);
+    setActionComposerStatus(error.message, "error");
+    renderActionComposer();
+    return;
+  }
+  try {
+    normalizeTimingDocument(draft);
+    setActionComposerStatus("Velocidade e trecho atualizados.");
+  } catch (error) {
+    setActionComposerStatus("Ação inválida até corrigir o evento: " + error.message, "warning");
+  }
+  renderActionComposer();
+  if (state.sequencePreviewActive) refreshSequenceLifecycle();
+}
+
+// Controles v5 de um segmento: velocidade (0,25–4) e início/fim do trecho em segundos do clip.
+function timingControlsFor(segment, label) {
+  const row = document.createElement("div");
+  row.className = "sequence-segment-timing";
+  const field = (text, value, min, max, step, key) => {
+    const wrapper = document.createElement("label");
+    wrapper.textContent = text;
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = String(min);
+    input.max = String(max);
+    input.step = String(step);
+    input.value = String(value);
+    input.setAttribute("aria-label", `${text} de ${label}`);
+    input.addEventListener("change", () => setSegmentTiming(segment, { [key]: Number(input.value) }));
+    wrapper.append(input);
+    return wrapper;
+  };
+  row.append(
+    field("Velocidade", segment.speed, 0.25, 4, 0.05, "speed"),
+    field("Início do trecho (s)", segment.clipIn, 0, 600, 0.001, "clipIn"),
+    field("Fim do trecho (s)", segment.clipOut, 0, 600, 0.001, "clipOut"),
+  );
+  return row;
 }
 
 function renderActionComposer() {
@@ -530,9 +613,12 @@ function renderActionComposer() {
     });
     controls.append(phase, up, down, remove);
     item.append(label, controls);
+    if (state.actionDraft.schemaVersion === 5) item.append(timingControlsFor(segment, name.textContent));
     return item;
   }));
   $("sequenceDuration").textContent = segments.length ? `${sequenceDuration(segments).toFixed(3)} s` : "0.000 s";
+  const convertButton = $("convertActionV5");
+  if (convertButton) convertButton.hidden = !(state.actionDraft && state.actionDraft.schemaVersion !== 5 && wantsLifecycle(state.actionDraft));
   renderLifecycleControls(state.actionDraft);
   renderActionTimeline();
   if (!state.sequencePreviewActive) {
@@ -748,15 +834,21 @@ async function persistActionDefinition() {
   // Com fases ou repetição grava v4; sem elas, sem prop continua v2 (ou v1 convertida) e com prop, ou v3 já existente, v3.
   const lifecycle = wantsLifecycle(draft);
   const useV3 = Boolean(draft.prop) || draft.schemaVersion === 3;
+  const timed = lifecycle && draft.schemaVersion === 5;
   const document = lifecycle ? {
-    schemaVersion: 4,
+    schemaVersion: timed ? 5 : 4,
     id: draft.id,
     name: $("actionName").value.trim(),
     catalogGenerationId: draft.catalogGenerationId,
     rig: draft.rig,
-    segments: draft.segments.map((segment) => ({ ...segment, phase: segment.phase ?? "execute" })),
+    segments: draft.segments.map((segment) => (timed
+      ? { id: segment.id, clip: segment.clip, durationSeconds: segment.durationSeconds, playback: "once", speed: segment.speed,
+        phase: segment.phase ?? "execute", clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn }
+      : { ...segment, phase: segment.phase ?? "execute" })),
     prop: draft.prop ?? null,
-    events: draft.prop ? draft.events : [],
+    events: draft.prop ? draft.events.map((event) => (timed
+      ? { id: event.id, propInstanceId: event.propInstanceId, type: event.type, segmentId: event.segmentId, clipTimeSeconds: event.clipTimeSeconds }
+      : event)) : [],
     repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
   } : {
     schemaVersion: useV3 ? 3 : 2,
@@ -787,7 +879,8 @@ async function persistActionDefinition() {
     if (!response.ok) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Salvar a ação exige a chave de autoria.", () => persistActionDefinition());
       const where = result.field && result.field !== "document" ? ` Campo: ${result.field}.` : "";
-      throw new Error((result.error || "Não foi possível salvar a ação.") + where);
+      const capability = result.code === "unsupported_timing_capability" ? "Velocidade ou trecho não aprovados para esta geração e rig. " : "";
+      throw new Error(capability + (result.error || "Não foi possível salvar a ação.") + where);
     }
     state.actionDraft = result;
     state.actionEtag = response.headers.get("ETag");
@@ -992,6 +1085,7 @@ $("actionName").addEventListener("input", () => {
 $("actionClip").addEventListener("change", () => {
   $("addActionClip").disabled = !$("actionClip").value || (state.actionDraft?.segments.length ?? 0) >= maxSequenceSegments;
 });
+$("convertActionV5").addEventListener("click", convertDraftToV5);
 $("addActionClip").addEventListener("click", () => {
   const item = sourceCatalog?.items.find((candidate) => candidate.id === $("actionClip").value && candidate.type === "animation");
   if (!item) return;
@@ -1021,6 +1115,7 @@ $("addActionClip").addEventListener("click", () => {
     if (state.actionDraft.segments.length >= legacySequenceSegments) enableLifecycle(state.actionDraft);
     const previousPhase = state.actionDraft.segments.at(-1)?.phase;
     state.actionDraft.segments = addSequenceSegment(state.actionDraft.segments, item, undefined, maxSequenceSegments);
+    if (state.actionDraft.schemaVersion === 5) Object.assign(state.actionDraft.segments.at(-1), timingFieldsFor(item));
     if (wantsLifecycle(state.actionDraft)) state.actionDraft.segments.at(-1).phase = previousPhase ?? "execute";
     renderActionComposer();
     setActionComposerStatus("Segmento adicionado. A ordem da lista será a ordem de reprodução.", "success");
@@ -1417,6 +1512,15 @@ function setEventLocalTime(eventId, localTimeSeconds) {
   const draft = state.actionDraft;
   try {
     draft.events = moveEventLocalTime({ segments: draft.segments, events: draft.events }, eventId, localTimeSeconds);
+    if (draft.schemaVersion === 5) {
+      // v5 guarda o evento em tempo do clip: clipIn + t · speed do segmento (spec 118).
+      draft.events = draft.events.map((event) => {
+        if (event.id !== eventId) return event;
+        const segment = draft.segments.find((candidate) => candidate.id === event.segmentId);
+        const { localTimeSeconds: moved, ...rest } = event;
+        return { ...rest, clipTimeSeconds: segment.clipIn + moved * segment.speed };
+      });
+    }
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;
     setActionComposerStatus(error.message, "warning");
@@ -3435,4 +3539,8 @@ try {
 } catch (error) {
   $("loading").textContent = error.message;
   $("assetStatus").textContent = error.message;
+}
+
+if (probe118) {
+  window.freyja118Probe = { sample: (times, nodePath) => times.map((t) => preview.sampleSequenceBone(t, nodePath)) };
 }

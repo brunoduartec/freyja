@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mapSequenceTime, sequenceDuration } from "./action-sequence-state.js";
-import { applyAttachmentTransform } from "./attachment-preview.js";
+import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
 import { propStateAt } from "./action-event-state.js";
 import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
 import { effectiveDuration, effectiveToClipTime, validateSegmentTiming } from "./action-timing-state.js";
@@ -237,6 +237,18 @@ export class PreviewScene {
     this.duration = sequenceDuration(this.sequenceSegments());
     this.seekSequence(Math.min(this.sequenceTime, this.duration));
     return this.duration;
+  }
+
+  // Diagnóstico do gate da spec 118: posição e rotação de um osso em espaço do personagem, no tempo absoluto
+  // da sequência. Não altera o estado de jogo; só posiciona a pose como o playback faria.
+  sampleSequenceBone(absoluteTime, nodePath) {
+    this.seekSequence(absoluteTime);
+    const bone = findNode(this.character, nodePath);
+    if (!bone) throw new Error("Osso ausente na prévia: " + nodePath);
+    this.character.updateMatrixWorld(true);
+    const position = this.character.worldToLocal(bone.getWorldPosition(new THREE.Vector3()));
+    const rotation = this.character.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(bone.getWorldQuaternion(new THREE.Quaternion()));
+    return { t: this.sequenceTime, pos: position.toArray(), rot: rotation.toArray() };
   }
 
   // Segmentos da sequência com duração efetiva (ou a do clip inteiro, sem trecho).
