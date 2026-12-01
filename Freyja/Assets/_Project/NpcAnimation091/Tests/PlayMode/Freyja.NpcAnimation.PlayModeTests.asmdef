@@ -1,7 +1,7 @@
 {
   "name": "Freyja.NpcAnimation.PlayModeTests",
   "rootNamespace": "Freyja.NpcAnimation.Tests",
-  "references": ["Freyja.NpcAnimation.Runtime", "Freyja.SmartObjects.Runtime"],
+  "references": ["Freyja.NpcAnimation.Runtime", "Freyja.SmartObjects.Runtime", "Freyja.Studio.Actions"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

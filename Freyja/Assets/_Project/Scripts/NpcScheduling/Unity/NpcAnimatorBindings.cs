@@ -73,6 +73,8 @@ namespace Freyja.NpcScheduling.Unity
         private double lifecycleElapsed;
         // Recebe cada evento attach/detach cruzado na ordem do tempo global; retorna motivo de falha ou null.
         public Func<StudioActionEvent,string> ActionEventSink { get; set; }
+        // spec 115: leitura do Avatar humanoide válido do animator deste NPC; não altera o Animator.
+        public bool HasHumanoidAvatar => animator && animator.avatar && animator.avatar.isValid && animator.isHuman;
         public string ActionState { get; private set; } = "idle";
         public string ActionFailure { get; private set; }
         public int ActionSegmentIndex => actionSegmentIndex;
@@ -84,8 +86,11 @@ namespace Freyja.NpcScheduling.Unity
             if (activeTicket != null || poseHoldOwner != null || actionGraph.IsValid() || actionCleanupPending) { reason="animation_operation_in_progress"; return false; }
             if (!action || string.IsNullOrWhiteSpace(executionId) || action.SegmentCount < 1 || action.SegmentCount > (action.IsLifecycle ? 6 : 3))
             { reason="action_invalid"; return false; }
-            if (!animator.isHuman || RigSignature(animator.transform) != action.RigSignature)
-            { reason="action_rig_incompatible"; return false; }
+            // spec 115 (FR-006): sem Avatar humanoide a ação é recusada; rig diferente do de autoria só avisa,
+            // porque os clips são Humanoid e retargetam.
+            if (!animator.isHuman) { reason="studio_action_not_humanoid"; return false; }
+            if (RigSignature(animator.transform) != action.RigSignature)
+                Debug.LogWarning("Ação Studio '"+action.ActionId+"' foi autorada em outro rig; executando por retarget humanoide.", this);
             var totalDuration=0f;
             for(var i=0;i<action.SegmentCount;i++)
             {

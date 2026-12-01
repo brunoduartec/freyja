@@ -10,9 +10,9 @@
 
 ## Phase 2: Foundational — biblioteca e checagem de rig
 
-- [ ] T004 [P] Testes Edit Mode da biblioteca (registro no import, sem duplicata, remoção bloqueada se publicada) em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioActionPublisherTests.cs`.
-- [ ] T005 Criar `Freyja/Assets/_Project/Studio/Actions/StudioActionLibrary.cs` e o asset; registrar ações em `StudioProofActionImporter.cs`.
-- [ ] T006 Resolver ação por lista local → biblioteca e exigir Avatar humanoide em `NpcUnityActivityPorts.cs` (`studio_action_not_humanoid`; rig diferente só avisa); testes Play Mode: NPC não humanoide recusado e NPC humanoide de outro rig (ex.: Teresa ou Bento) executando.
+- [ ] T004 [P] Testes Edit Mode da biblioteca (registro no import, sem duplicata, remoção bloqueada se publicada) em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioActionPublisherTests.cs`. Parcial: 5/5 passam (registro, sem duplicata, id vazio, remoção bloqueada, remoção de não publicada); falta o teste de registro pelo `Apply` do importador (escrito o código, sem teste dedicado ainda).
+- [X] T005 Criar `Freyja/Assets/_Project/Studio/Actions/StudioActionLibrary.cs` e o asset; registrar ações em `StudioProofActionImporter.cs`. Evidência: `StudioActionLibrary.cs`; asset `Assets/_Project/Studio/Actions/StudioActionLibrary.asset` (GUID 101e8f61…); `RegisterInLibrary` chamado no `Apply` após salvar; compila sem erros. Ordem: código escrito antes dos testes T004 (desvio registrado).
+- [X] T006 Resolver ação por lista local → biblioteca e exigir Avatar humanoide em `NpcUnityActivityPorts.cs` (`studio_action_not_humanoid`; rig diferente só avisa); testes Play Mode: NPC não humanoide recusado e NPC humanoide de outro rig (ex.: Teresa ou Bento) executando. Evidência: `NpcUnityActivityPorts.cs` (`ResolveStudioAction`, `HasHumanoidAvatar`); `NpcAnimatorBindings.cs` (aviso de rig); `StudioActionRoutineTests.cs` 2/2 Play Mode; regressão `StudioAction*` 18/18 Play Mode.
 
 ## Phase 3: US1 — Publicar como atividade (P1)
 

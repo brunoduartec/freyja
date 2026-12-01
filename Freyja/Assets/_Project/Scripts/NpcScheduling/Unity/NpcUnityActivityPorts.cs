@@ -14,6 +14,8 @@ namespace Freyja.NpcScheduling.Unity
     public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts
     {
         [SerializeField] private StudioAction[] studioActions = Array.Empty<StudioAction>();
+        // spec 115: biblioteca única de ações Studio, consultada depois da lista local.
+        [SerializeField] private StudioActionLibrary studioActionLibrary;
         [SerializeField,Min(0.01f)] private float moveTimeoutSeconds = 90f;
         [SerializeField,Min(0.01f)] private float arrivalTolerance = 0.3f;
         [SerializeField,Min(0.01f)] private float alignmentTolerance = 1.35f;
@@ -329,14 +331,10 @@ namespace Freyja.NpcScheduling.Unity
             if(animationId != null && animationId.StartsWith(prefix,StringComparison.Ordinal))
             {
                 string id=animationId.Substring(prefix.Length);
-                StudioAction selected=null;
-                foreach(var candidate in studioActions ?? Array.Empty<StudioAction>())
-                {
-                    if(!candidate || candidate.ActionId!=id)continue;
-                    if(selected) { SetFailed(operation,"studio_action_duplicate"); return; }
-                    selected=candidate;
-                }
-                if(!selected) { SetFailed(operation,"studio_action_missing"); return; }
+                StudioAction selected=ResolveStudioAction(id,out string resolveReason);
+                if(!selected) { SetFailed(operation,resolveReason); return; }
+                // spec 115: Avatar humanoide válido é exigido antes de qualquer toque no Animator.
+                if(!HasHumanoidAvatar()) { SetFailed(operation,"studio_action_not_humanoid"); return; }
                 string token=operation.ExecutionId+"/"+operation.Value.Id;
                 string executionId=operation.ExecutionId;
                 animations.ActionEventSink=ev=>ApplyActionEvent(token,executionId,selected,ev);
@@ -419,15 +417,29 @@ namespace Freyja.NpcScheduling.Unity
             const string prefix="studio:";
             if(animation==null||!animation.StartsWith(prefix,StringComparison.Ordinal))return false;
             string id=animation.Substring(prefix.Length);
+            StudioAction selected=ResolveStudioAction(id,out _);
+            return selected!=null&&selected.IsLifecycle&&selected.RepeatMode=="until_stop";
+        }
+
+        // spec 115: lista local primeiro (compatibilidade com 109/114); depois a biblioteca única. Duplicata local é recusada.
+        private StudioAction ResolveStudioAction(string id,out string reason)
+        {
+            reason=null;
             StudioAction selected=null;
             foreach(var candidate in studioActions ?? Array.Empty<StudioAction>())
             {
                 if(!candidate||candidate.ActionId!=id)continue;
-                if(selected)return false;
+                if(selected){reason="studio_action_duplicate";return null;}
                 selected=candidate;
             }
-            return selected!=null&&selected.IsLifecycle&&selected.RepeatMode=="until_stop";
+            if(selected)return selected;
+            selected=studioActionLibrary!=null?studioActionLibrary.Find(id):null;
+            if(!selected)reason="studio_action_missing";
+            return selected;
         }
+
+        // Avatar humanoide válido no NPC (spec 115 FR-006). Rig diferente do de autoria não entra aqui: só avisa.
+        private bool HasHumanoidAvatar()=>animations!=null&&animations.HasHumanoidAvatar;
 
         public bool RequestStop(ActivityOperation operation,string requestedNpcId,string executionId,double nowSeconds)
         {

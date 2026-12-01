@@ -29,6 +29,28 @@ namespace Freyja.StudioProof.Editor
 
         internal static Action BeforeSaveForTests;
 
+        // Biblioteca única de ações Studio (spec 115): um asset só, criado sob demanda.
+        internal const string LibraryPath = "Assets/_Project/Studio/Actions/StudioActionLibrary.asset";
+
+        internal static StudioActionLibrary LoadOrCreateLibrary()
+        {
+            var library = AssetDatabase.LoadAssetAtPath<StudioActionLibrary>(LibraryPath);
+            if (library) return library;
+            library = ScriptableObject.CreateInstance<StudioActionLibrary>();
+            AssetDatabase.CreateAsset(library, LibraryPath);
+            return library;
+        }
+
+        // Registra a ação importada na biblioteca; idempotente pelo ActionId.
+        internal static void RegisterInLibrary(StudioAction asset)
+        {
+            var library = LoadOrCreateLibrary();
+            if (!library.TryRegister(asset, out string reason))
+                throw new InvalidOperationException("Biblioteca de ações: " + reason);
+            EditorUtility.SetDirty(library);
+            AssetDatabase.SaveAssetIfDirty(library);
+        }
+
         [MenuItem("Freyja/Studio Proof/Import action")]
         private static void Import()
         {
@@ -165,7 +187,7 @@ namespace Freyja.StudioProof.Editor
                 ApplyProp(s, d, p);
                 s.ApplyModifiedProperties();
                 s.Update(); s.FindProperty("appliedStateHash").stringValue=StateHash(asset); s.ApplyModifiedProperties();
-                EditorUtility.SetDirty(asset); BeforeSaveForTests?.Invoke(); AssetDatabase.SaveAssetIfDirty(asset); Undo.CollapseUndoOperations(group);
+                EditorUtility.SetDirty(asset); BeforeSaveForTests?.Invoke(); AssetDatabase.SaveAssetIfDirty(asset); RegisterInLibrary(asset); Undo.CollapseUndoOperations(group);
             }
             catch { Undo.RevertAllDownToGroup(group); if (created) AssetDatabase.DeleteAsset(p.path); else if (asset && p.before != null) { EditorJsonUtility.FromJsonOverwrite(p.before,asset); EditorUtility.SetDirty(asset); } throw; }
         }
