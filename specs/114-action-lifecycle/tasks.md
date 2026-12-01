@@ -51,7 +51,7 @@
 ## Phase 6: Polish
 
 - [X] T024 Atualizar `Tools/FreyjaStudioProof/README.md` (fases, repetição, receita com `until`). — Evidência: Tools/FreyjaStudioProof/README.md, seção "Ciclo de vida da ação · API v4 (spec 114)".
-- [ ] T025 Conferir FR/SC, `git diff --check`, `.meta` de novos arquivos, cena principal intacta; criar `specs/114-action-lifecycle/report.md`. — Pendente: checagens feitas (git diff --check ok, .meta dos 3 arquivos novos, cena principal fora do diff, npm test 90/90); report.md não gravado porque a política do harness exige devolver o relatório como texto. Conteúdo entregue na resposta final.
+- [X] T025 Conferir FR/SC, `git diff --check`, `.meta` de novos arquivos, cena principal intacta; criar `specs/114-action-lifecycle/report.md`. — 01/12: `report.md` gravado pela coordenação após reexecutar npm 90/90, Edit Mode 113/113, Play Mode 27/27; diff limpo; `.meta` versionados; cena fora do diff.
 
 ## Dependências
 

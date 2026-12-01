@@ -11,7 +11,7 @@
 
 ## 107 · Sequência simples — fechada em 01/12 (automação)
 
-- [ ] **Catálogo atual**: as pastas de origem foram trocadas durante a 109 (`Art/Animations/Tools`, sem `Punch_Jab`). Decidir se volta a pasta da UAL ou se adapta `ui-sequence-playback.check.mjs` e `api-actions.check.mjs` para os clips atuais.
+- [ ] **Catálogo atual**: as pastas de origem foram trocadas durante a 109 (`Art/Animations/Tools`, sem `Punch_Jab`) e o catálogo preparado aponta para `.anim` que não existem mais no projeto. Escolher a pasta de animações certa na Biblioteca, preparar de novo e então rodar `ui-sequence-playback.check.mjs` e `api-actions.check.mjs` (adaptando nomes de clip se necessário).
 
 ## 108 · Biblioteca e aplicação
 
@@ -25,7 +25,7 @@
 
 - [ ] **Visual no jogo**: importar uma ação v3 com a vara (FishingRod) e ver no Game View, câmera real, se a vara aparece na mão no attach e some no detach, com pivô/encaixe iguais à prévia.
 - [ ] **Escala não uniforme**: decidir se a página deve editar escala por eixo (hoje regrava uniforme ao salvar).
-- [ ] **Porta de atividade (T021/T022)**: execução por receita com prop e reserva por `ExecutionId`, `schedule_end`, interrupção com prop anexado, dois NPCs. Coberto pelos testes Play Mode da 114 se ela passar; senão vira tarefa automatizada pendente.
+- [x] **Porta de atividade (T021/T022)**: coberta pelos testes Play Mode da 114 em 01/12 (receita com `schedule_end`, posse por `ExecutionId`, dois NPCs, interrupção com prop). Resta sem teste: falha e desativação **com prop anexado**; e o caminho `find_target`/`reserve_slot` com NavMesh.
 
 ## 112 · Seletores de pasta
 
@@ -35,4 +35,14 @@
 
 ## 114 · Ciclo de vida da ação
 
-_Preenchido após a implementação._
+Branch `114-action-lifecycle`. Automação verificada em 01/12: npm 90/90, Edit Mode 113/113, Play Mode 27/27, navegador 16/16, Player OK. Relatório: `specs/114-action-lifecycle/report.md`.
+
+- [ ] **Avaliar as 8 decisões fora do plano** listadas no `report.md` (principalmente: desanexo automático no corte; pedido de término ignorado em `once`/`count`; v4 aceita vários pares attach/detach mas a UI edita um).
+- [ ] **Preview — término**: no Composer, abrir/criar ação com Entrada, Execução `até a agenda pedir término` e Saída; reproduzir 3 iterações; clicar "Pedir término" no meio de uma iteração com prazo 5 s → a saída começa no fim da iteração; repetir com prazo 0,5 s → corte imediato para a saída.
+- [ ] **Preview — cancelamento**: "Simular cancelamento" com o prop na mão → prop some e volta à pose inicial.
+- [ ] **Preview — busca**: buscar instantes em cada fase e iteração e voltar; a imagem e o indicador fase/iteração devem coincidir.
+- [ ] **Conflito 412 (T011)**: abrir a mesma ação em duas abas, salvar numa e depois na outra → a segunda mostra conflito sem perder o rascunho.
+- [ ] **Compatibilidade**: abrir e salvar uma ação v1, v2 e v3 sem mexer em fases → continua na mesma versão.
+- [ ] **Game View — agenda**: importar a ação v4, montar uma receita `play_animation studio:<id>` com `until: "schedule_end"` numa atividade de teste, rodar Play Mode até o fim do bloco → o NPC termina a iteração, toca a saída inteira e encerra a atividade, sem prop no ar.
+- [ ] **Game View — prop**: durante as iterações a ferramenta fica na mão (pivô/encaixe corretos) e não duplica após várias iterações; some no corte e na saída.
+- [ ] **Legado**: depois da ação v4, coleta de água e pesca continuam funcionando no Play Mode.
