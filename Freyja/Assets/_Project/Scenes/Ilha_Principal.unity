@@ -42961,6 +42961,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
   studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
@@ -48810,6 +48811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
   studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
@@ -88055,6 +88057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
   studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
