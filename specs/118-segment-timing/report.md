@@ -2,7 +2,7 @@
 
 Data: 2026-12-01 · Branch: `118-segment-timing` (a partir da `main` @ 6b867b4) · Implementado por subagente (Haiku), verificado pela sessão coordenadora (Sonnet).
 
-**Estado: parcial.** Schema v5, API, importador, runtime, prévia e controles de interface prontos e testados. As três capacidades continuam **desabilitadas**: `speed` e `trim` não passaram no gate de equivalência (num único clip) e o crossfade não foi implementado.
+**Estado (fechamento, 01/12/2026): entrega concluída sem crossfade.** Schema v5, API, importador, runtime, prévia e controles de interface prontos e testados. `speed` e `trim` **habilitados** pelo critério relativo do gate (abaixo). `crossfade` **adiado para o backlog** (`specs/backlog/action-composer/backlog-crossfade.md`) e recusado sempre pela API e pelo importador.
 
 ## Commits
 
@@ -42,8 +42,29 @@ O erro aparece no **mesmo instante do clip** com ou sem velocidade/trecho, e a a
 7. Hook `?probe=118` só com a query, para o gate.
 8. Bug achado e corrigido: `action-timing-state.js` fora da allowlist estática derrubava a página.
 
+## Atualização do gate (01/12/2026, decisão do usuário)
+
+O erro-base de 8,4 mm/1,4° do `FishingThrow01` a 0,367 s é da prévia (rig/GLB), não da 118. O critério passou a medir o **acréscimo** da capacidade sobre o caso base (velocidade 1, sem trecho, mesmo ponto do clip):
+
+- acréscimo ≤ 2 mm e ≤ 0,5° em todo instante; fronteira ≤ 1 quadro (1/30 s);
+- erro absoluto ≤ 5 mm e ≤ 1° só onde o base também cabe na tolerância.
+
+Resultado: `speed` e `trim` **passam**, com acréscimo máximo 0,000 mm e 0,001°, e fronteira 0,033 ms. Ambos habilitados em `timing-capabilities.json` com a evidência e a limitação conhecida ("preview de FishingThrow01 desvia 8,4 mm/1,4° do Unity, independente de velocidade e trecho"). Detalhes no `quickstart.md`.
+
+## Fechamento
+
+| Suíte | Resultado |
+|---|---|
+| `npm test` | 171/171 |
+| Unity Edit Mode | 158/158 |
+| Unity Play Mode | 39/39 |
+| `ui-action-timeline` · `ui-action-lifecycle` · `ui-action-prop-preview` · `ui-action-prop-events` · `ui-workspaces` · `ui-shell` | 18 · 16 · 22 · 13 · 32 · 17 |
+| `ui-segment-timing` (salva v5, reabre, exporta, importa pela ponte do Unity: applied) | 14/14 |
+| Smoke MCP | 12/12 (fluxo v4; v5 coberta pelos testes do servidor) |
+
+Correções achadas no fechamento: a API lia o arquivo de capacidades sem `STUDIO_TIMING_CAPABILITIES_PATH` no Docker (corrigido em `compose.yaml`), e o editor recusava abrir ações v5 (corrigido em `app.js`).
+
 ## Pendências
 
-- Decisão sobre o gate de `speed`/`trim` (critério relativo ao erro-base, ou investigar o `FishingThrow01` no GLB).
-- T012/T013: crossfade (runtime e prévia) não implementado.
+- T012/T013: crossfade adiado para o backlog (sobreposição no ciclo, mixer, pesos na prévia e medição).
 - Smoke MCP só cobre v4; v5 coberta pelos testes do servidor.
