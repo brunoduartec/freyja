@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "1d216243-c7a5-4153-b284-a0cb7e45d94f",
+  "name": "Pescar com vara",
+  "revision": "cb4ecb53-6064-4fe1-8ca5-60b247dd85f7",
+  "animation": {
+    "guid": "594d029f9dcf844f196258ad05f9aea8",
+    "localFileId": "7400000",
+    "name": "Fishing01_Loop"
+  },
+  "prop": {
+    "guid": "a9f6c24c6df9c4116935f548b73be357",
+    "localFileId": "2304344848807131956",
+    "name": "FishingRod",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0,
+    0
+  ],
+  "localRotation": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ]
+}

@@ -923,6 +923,14 @@ $("useSourcePair").addEventListener("click", async () => {
     fillSelect($("bone"), manifest.bones, "name", bone.id);
     fillSelect($("captureClip"), manifest.clips, "name", clip.id);
     await loadScene();
+    // Ossos Mixamo têm escala ~100 em relação ao personagem: sem compensar, o prop nasce 100× maior.
+    const handScale = preview.boneObject && preview.character
+      ? preview.boneObject.getWorldScale(new THREE.Vector3()).x / (preview.character.getWorldScale(new THREE.Vector3()).x || 1) : 1;
+    if (handScale > 1.5 || handScale < 0.67) {
+      for (const transform of [draft.baselineTransform, draft]) transform.localScale = transform.localScale.map(value => value / handScale);
+      state.authoring = createAuthoringState(draft);
+      applyTransform(draft);
+    }
     refreshDraft();
     $("saveStatus").textContent = "Novo encaixe para " + state.sampleId + " · salve para criar no projeto.";
     setWorkspace("attachment");
@@ -1433,6 +1441,8 @@ function rebaseDraftOnExternal() {
 
 async function pollDocument() {
   const url = documentUrl();
+  // Encaixe ainda não salvo: não há o que acompanhar até a primeira gravação (evita 404 a cada segundo).
+  if (state.missingDocumentUrl === url && !state.etag) return;
   const headers = {};
   if (state.etag) headers["If-None-Match"] = state.etag;
   const response = await authoringFetch(url, { headers, cache: "no-store" });
@@ -1457,8 +1467,9 @@ async function pollDocument() {
       updateSaveAvailability();
       return;
     }
+    const hadSavedRevision = Boolean(state.authoring?.getSavedSnapshot().revision || state.etag);
+    if (!hadSavedRevision) state.missingDocumentUrl = url;
     if (!state.authoring) return;
-    const hadSavedRevision = Boolean(state.authoring.getSavedSnapshot().revision || state.etag);
     if (hadSavedRevision && state.authoring.isDirty) {
       showRevisionConflict(null, null, { deleted: true });
     } else if (hadSavedRevision) {

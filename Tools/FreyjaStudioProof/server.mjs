@@ -3,6 +3,7 @@ import { mkdir, open, readFile, readdir, realpath, rename, rm, stat, writeFile }
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const workspace = await realpath(resolve(process.env.STUDIO_WORKSPACE ?? root));
@@ -16,6 +17,9 @@ const documentsRoot = process.env.STUDIO_DOCUMENTS_ROOT
   : resolve(root, "../../Freyja/Assets/_Project/Studio/Attachments");
 const actionsRoot = resolve(process.env.STUDIO_ACTIONS_ROOT ?? (process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "actions") : resolve(root, "../../Freyja/Assets/_Project/Studio/Actions/Definitions")));
+const templatesRoot = resolve(process.env.STUDIO_TEMPLATES_ROOT ?? (process.env.STUDIO_WORKSPACE
+  ? resolve(dataRoot, "templates") : resolve(root, "../../Freyja/Assets/_Project/Studio/Templates")));
+const templateStore = new TemplateStore(templatesRoot);
 const legacyDocumentsRoot = resolve(dataRoot, "documents");
 const sourceFolderBridgeRoot = resolve(process.env.STUDIO_BRIDGE_ROOT ?? resolve(root, "../../Freyja/Library/FreyjaStudioBridge"));
 const sourceFolderRequestPath = join(sourceFolderBridgeRoot, "folder-selection-request.json");
@@ -76,7 +80,7 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["index.html", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js",
+const staticFiles = new Set(["index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js",
   "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js"]);
 
 function httpError(status, message) {
@@ -1034,6 +1038,32 @@ async function handleManaged(req, res, url) {
   throw httpError(404, "Operação de autoria desconhecida.");
 }
 
+async function handleTemplates(req, res, url) {
+  const noStore = { "Cache-Control": "no-store" };
+  if (url.pathname === "/api/tools" && req.method === "GET") {
+    return response(res, 200, toolLibrary(await readSourceCatalog()), noStore);
+  }
+  if (url.pathname === "/api/templates" && req.method === "GET") {
+    return response(res, 200, { folder: "Assets/_Project/Studio/Templates", templates: await templateStore.list() }, noStore);
+  }
+  if (url.pathname === "/api/templates" && req.method === "POST") {
+    const library = toolLibrary(await readSourceCatalog());
+    const saved = await templateStore.save(await readBody(req), library);
+    return response(res, 201, saved, { ...noStore, ETag: saved.etag });
+  }
+  const file = decodeURIComponent(url.pathname.slice("/api/templates/".length));
+  if (req.method === "GET") {
+    const { document, etag } = await templateStore.read(file);
+    return response(res, 200, { file, document, etag }, { ...noStore, ETag: etag });
+  }
+  if (req.method === "PUT") {
+    const library = toolLibrary(await readSourceCatalog());
+    const saved = await templateStore.save(await readBody(req), library, { file, ifMatch: req.headers["if-match"] ?? null });
+    return response(res, 200, saved, { ...noStore, ETag: saved.etag });
+  }
+  throw new TemplateError(405, "Operação de template indisponível.");
+}
+
 function authorized(req) {
   return Boolean(agentToken && req.headers.authorization === "Bearer " + agentToken);
 }
@@ -1066,6 +1096,17 @@ async function handle(req, res) {
       (req.headers.origin && req.headers.origin !== "http://" + req.headers.host) ||
       (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"]))) {
     return response(res, 403, { error: "Origem local inválida." });
+  }
+  if (url.pathname === "/api/tools" || url.pathname === "/api/templates" || url.pathname.startsWith("/api/templates/")) {
+    // Templates de ferramenta: a origem já é restrita ao loopback acima, então não pedimos a chave de autoria.
+    try { await handleTemplates(req, res, url); }
+    catch (error) {
+      const status = error instanceof TemplateError ? error.status : error instanceof SyntaxError ? 400 : error.code === "ENOENT" ? 404 : 500;
+      response(res, status, { error: status === 404 && !(error instanceof TemplateError)
+        ? "Prévia das ferramentas indisponível: abra o Unity e use Freyja › Studio › Preparar ferramentas para o Studio."
+        : error.message, field: error.field ?? "template" }, { "Cache-Control": "no-store" });
+    }
+    return;
   }
   if (url.pathname === "/api/authoring-status" && req.method === "GET") {
     return response(res, 200, { configured: Boolean(agentToken), authorized: authorized(req) }, { "Cache-Control": "no-store" });
@@ -1437,7 +1478,8 @@ async function handle(req, res) {
     return;
   }
   if (req.method === "GET") {
-    const requested = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+    // A tela simples de templates é a entrada; o Studio completo continua em /avancado.
+    const requested = url.pathname === "/" ? "templates.html" : url.pathname === "/avancado" ? "index.html" : url.pathname.slice(1);
     try {
       if (!staticFiles.has(requested) && !/^node_modules\/three\/(build|examples\/jsm)\/.+\.js$/.test(requested)) {
         throw new Error("Recurso estático indisponível.");

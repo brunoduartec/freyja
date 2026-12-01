@@ -1,5 +1,17 @@
 # Freyja Studio Proof
 
+## Templates de ferramenta (tela principal)
+
+Abra `http://127.0.0.1:18009/` (Docker) ou `http://127.0.0.1:8009/` (`npm start`). A tela tem só template, nome, animação, prop, mão, as alças **Mover/Girar/Tamanho**, **Restaurar** e **Salvar**.
+
+- **Pastas fixas, sem seleção:** props em `Freyja/Assets/_Project/Art/Props/Tools/`, animações em `Freyja/Assets/_Project/Art/Animations/Tools/` (cópias `.anim`; os FBX de terceiros não mudam), modelo de prévia apenas Ivo. Coloque um prop ou clip humanoide nessas pastas e o Unity prepara a prévia sozinho; também existe o menu **Freyja › Studio › Preparar ferramentas para o Studio**.
+- **Arquivo:** **Salvar** grava `Freyja/Assets/_Project/Studio/Templates/<Nome>.tooluse` (JSON `kind: freyja.tooluse`). O Unity importa como `ToolUseTemplate`, sem diálogo. Reabra pelo seletor **Template** ou por `/?template=<arquivo>.tooluse`.
+- **Unidades:** posição em metros e tamanho com 1 = tamanho real, no referencial do osso da mão. Os ossos Mixamo têm escala ~100 em relação ao personagem; Studio e Unity convertem pela escala medida, então o mesmo arquivo serve para qualquer humanoide.
+- **No jogo:** adicione `ToolUseTemplatePlayer` ao Animator humanoide e escolha o template; ele prende o prop na mão e toca o clip (Playables).
+- **API:** `GET /api/tools`, `GET/POST /api/templates`, `GET/PUT /api/templates/<arquivo>` (`If-Match`). Não exige chave de autoria; o servidor já restringe Host, Origin e Fetch-Site ao loopback.
+
+O Studio completo anterior (Biblioteca, Encaixe e Ação) continua em `/avancado`.
+
 Viewer local descartável para comparar um rig e um prop com um manifesto gerado pelo Unity Editor. Depende do exportador e de um manifesto válido para exibir a amostra.
 
 ## Executar

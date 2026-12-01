@@ -18,8 +18,8 @@ namespace Freyja.StudioProof.Editor
     internal sealed class StudioProofExporter : EditorWindow
     {
         private const string IvoPath = "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab";
-        private const string BucketPath = "Assets/_Project/Art/Props/Gameplay/CollectWater/WaterBucket.prefab";
-        private const string FishingRodPath = "Assets/_Project/Art/Props/Gameplay/Fishing/StudioFishingRod.prefab";
+        private const string BucketPath = "Assets/_Project/Art/Props/Tools/WaterBucket.prefab";
+        private const string FishingRodPath = "Assets/_Project/Art/Props/Tools/FishingRod.prefab";
         private const string FishingLoopPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Loop.fbx";
         private const float DimensionColumnWidth = 148f;
 
