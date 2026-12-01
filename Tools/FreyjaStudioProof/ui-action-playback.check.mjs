@@ -62,7 +62,13 @@ try {
   check("Pausar volta o rótulo para Reproduzir", await page.textContent("#timelinePlay") === "Reproduzir");
 
   // Régua: clicar no meio leva cursor e prévia ao mesmo instante.
-  const lanes = await page.$eval("#timelineRuler", el => { const r = el.getBoundingClientRect(); return { left: r.left, width: r.width, top: r.top, height: r.height }; });
+  // A régua é medida logo antes de cada clique: a linha de status da prévia pode mudar a altura da timeline.
+  // Rola a régua para a vista (o autor também rola): fora da janela o clique não chega ao elemento.
+  const rulerBox = async () => {
+    await page.$eval("#timelineRuler", el => el.scrollIntoView({ block: "center" }));
+    return page.$eval("#timelineRuler", el => { const r = el.getBoundingClientRect(); return { left: r.left, width: r.width, top: r.top, height: r.height }; });
+  };
+  let lanes = await rulerBox();
   await page.mouse.click(lanes.left + lanes.width * 0.5, lanes.top + lanes.height * 0.5);
   await page.waitForTimeout(150);
   const middle = await playheadPercent(), seconds = await previewSeconds(), max = await previewMax();
@@ -71,6 +77,7 @@ try {
     `cursor ${middle.toFixed(2)}% · prévia ${seconds.toFixed(3)} de ${max.toFixed(3)} s`);
 
   // Arrastar: o cursor acompanha o ponteiro.
+  lanes = await rulerBox();
   await page.mouse.move(lanes.left + lanes.width * 0.5, lanes.top + lanes.height * 0.5);
   await page.mouse.down();
   await page.mouse.move(lanes.left + lanes.width * 0.8, lanes.top + lanes.height * 0.5, { steps: 6 });

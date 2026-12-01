@@ -894,14 +894,23 @@ async function persistActionDefinition() {
   }
 }
 
+// Mensagens da prévia têm linha própria: a prévia automática não sobrescreve as mensagens das ações do autor.
+function setPreviewStatus(message, stateName = "") {
+  const node = $("previewStatus");
+  node.textContent = message;
+  node.dataset.state = stateName;
+}
+
 // Carregar a prévia recarrega o preview: o transporte fica desabilitado até terminar (spec 129, T012).
 async function previewActionSequence({ quiet = false } = {}) {
+  // Só a recarga mais recente libera o transporte: uma recarga antiga que termina não pode liberá-lo com a prévia velha.
+  const run = (state.previewRun = (state.previewRun ?? 0) + 1);
   state.previewLoading = true;
   updateTimelineTransport();
   try {
     return await loadActionPreview({ quiet });
   } finally {
-    state.previewLoading = false;
+    if (run === state.previewRun) state.previewLoading = false;
     updateTimelineTransport();
   }
 }
@@ -911,15 +920,15 @@ async function loadActionPreview({ quiet = false } = {}) {
   if (!draft?.segments?.length) return;
   const items = draft.segments.map(actionCatalogClip);
   if (items.some((item) => !item || item.status !== "ready") || draft.catalogGenerationId !== sourceCatalog?.generationId) {
-    setActionComposerStatus("Um clip não está pronto na geração atual. O rascunho foi mantido.", "error");
+    setPreviewStatus("Um clip não está pronto na geração atual. O rascunho foi mantido.", "error");
     return;
   }
   if (items.some((item) => !sequenceRigMatches(draft, item))) {
-    setActionComposerStatus("Os clips não pertencem ao mesmo rig e à mesma geração.", "error");
+    setPreviewStatus("Os clips não pertencem ao mesmo rig e à mesma geração.", "error");
     return;
   }
   try {
-    if (!quiet) setActionComposerStatus("Carregando a prévia da sequência…");
+    setPreviewStatus("Carregando a prévia da sequência…");
     const loaded = await preview.loadSequence(items);
     if (loaded === false && !preview.sequenceMode) return;
     preview.setSequenceTiming(sequenceTimingsOf(draft));
@@ -940,9 +949,9 @@ async function loadActionPreview({ quiet = false } = {}) {
     if (quiet) updateTimelineTransport();
     else renderActionComposer();
     // Recarga automática (quiet) não troca a mensagem da última ação do autor (ex.: recusa de fase).
-    if (!quiet) setActionComposerStatus("Prévia pronta. O indicador usa tempo absoluto e identifica o segmento ativo.", "success");
+    setPreviewStatus("Prévia pronta. O indicador usa tempo absoluto e identifica o segmento ativo.", "success");
   } catch (error) {
-    setActionComposerStatus(error.message, "error");
+    setPreviewStatus(error.message, "error");
   }
 }
 
@@ -1443,10 +1452,11 @@ let actionPreviewTimer = null;
 function scheduleActionPreview() {
   clearTimeout(actionPreviewTimer);
   // Pendente já conta como carregando: o transporte não toca uma prévia que vai ser trocada.
-  state.previewLoading = true;
+  state.previewPending = true;
   updateTimelineTransport();
   actionPreviewTimer = setTimeout(async () => {
     const time = state.sequencePreviewActive ? preview.sequenceTime : 0;
+    state.previewPending = false;
     await previewActionSequence({ quiet: true });
     if (state.sequencePreviewActive && time > 0) preview.seekSequence(Math.min(time, preview.duration));
   }, 300);
@@ -1454,7 +1464,7 @@ function scheduleActionPreview() {
 
 // Transporte da timeline (spec 129, T012): Reproduzir/Pausar, Parar, Repetir, régua e teclado. Um cursor só: o da prévia.
 function updateTimelineTransport() {
-  const ready = Boolean(state.sequencePreviewActive && preview.sequenceMode && !state.previewLoading);
+  const ready = Boolean(state.sequencePreviewActive && preview.sequenceMode && !state.previewLoading && !state.previewPending);
   for (const id of ["timelinePlay", "timelineStop", "timelineRepeat"]) $(id).disabled = !ready;
 }
 

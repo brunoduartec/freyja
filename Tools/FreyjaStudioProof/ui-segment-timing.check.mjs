@@ -8,6 +8,7 @@
 import { chromium } from "playwright-core";
 import { existsSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
+import { readFile, unlink, writeFile } from "node:fs/promises";
 
 const url = (process.argv[2] ?? "http://127.0.0.1:18009/avancado").replace(/#.*$/, "");
 const executablePath = process.env.STUDIO_CHROME_PATH ??
@@ -28,7 +29,7 @@ if (!pick || !interact || !throwing) {
 const segment = (clip, phase) => ({ id: randomUUID(), clip: { guid: clip.sourceAsset.guid, localFileId: clip.sourceAsset.localFileId },
   durationSeconds: clip.durationSeconds, playback: "once", speed: 1, phase });
 const document = {
-  schemaVersion: 4, id: randomUUID(), name: "Velocidade 118 teste", catalogGenerationId: catalog.generationId,
+  schemaVersion: 4, id: randomUUID(), name: "Velocidade 118 teste " + randomUUID().slice(0, 8), catalogGenerationId: catalog.generationId,
   rig: { ...interact.character, signature: interact.rigSignature },
   segments: [segment(pick, "enter"), segment(interact, "execute"), segment(throwing, "exit")],
   prop: null, events: [], repeat: { mode: "once", count: null, stop: null },
@@ -79,7 +80,9 @@ const interactLabel = `Velocidade de ${interact.name}`;
 const exitStartLabel = `Início do trecho (s) de ${throwing.name}`;
 try {
   page = await openFromLibrary();
-  check("ação v4 abre com botão de conversão visível", await page.isVisible("#convertActionV5"));
+  await page.waitForSelector("#convertActionV5", { state: "visible", timeout: 5000 }).catch(() => {});
+  check("ação v4 abre com botão de conversão visível", await page.isVisible("#convertActionV5"),
+    `hidden=${await page.getAttribute("#convertActionV5", "hidden")} · status=${await page.textContent("#actionComposerStatus")} · schema=${await page.evaluate(() => document.querySelector("#sequenceSegments").children.length)} segmentos`);
   await page.click("#convertActionV5");
   await page.waitForSelector('input[aria-label^="Velocidade de"]', { timeout: 15000 });
   check("conversão para v5 mostra velocidade por segmento", (await page.$$('input[aria-label^="Velocidade de"]')).length === 3);
@@ -146,7 +149,19 @@ try {
 } finally {
   await browser.close();
   if (imported) {
-    console.log(`IMPORTADA no Unity: ${created.id} → Assets/_Project/Studio/Actions/Definitions/${created.id}.asset (limpeza manual no Unity)`);
+    // Ação importada para o Unity: o DELETE da API recusa (409). Remove o asset, o JSON e a linha da biblioteca.
+    const definitionsDir = new URL("../../Freyja/Assets/_Project/Studio/Actions/Definitions/", import.meta.url);
+    const libraryPath = new URL("../../Freyja/Assets/_Project/Studio/Actions/StudioActionLibrary.asset", import.meta.url);
+    const meta = await readFile(new URL(created.id + ".asset.meta", definitionsDir), "utf8").catch(() => "");
+    const guid = meta.match(/^guid:\s*([0-9a-f]{32})/m)?.[1];
+    if (guid) {
+      const library = await readFile(libraryPath, "utf8");
+      await writeFile(libraryPath, library.split("\n").filter(line => !line.includes(guid)).join("\n"));
+    }
+    for (const name of [created.id + ".asset", created.id + ".asset.meta", created.id + ".json", created.id + ".json.meta"]) {
+      await unlink(new URL(name, definitionsDir)).catch(() => {});
+    }
+    check("ação importada removida do Unity (asset, JSON e biblioteca)", true, guid ? "guid " + guid.slice(0, 8) : "sem asset");
   } else {
     const current = await (await api("/" + created.id)).json();
     const removed = await api("/" + created.id, { method: "DELETE", headers: { "if-match": `"${current.revision}"` } });

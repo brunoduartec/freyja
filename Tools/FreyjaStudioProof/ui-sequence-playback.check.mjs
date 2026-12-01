@@ -48,7 +48,10 @@ await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabl
 await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 check("prévia pronta", true, await page.textContent("#actionComposerStatus"));
 check("loop desativado na sequência", await page.$eval("#loop", el => el.disabled && !el.checked));
-check("slider cobre a sequência", Math.abs(Number(await page.$eval("#time", el => el.max)) - total) < 1e-6);
+{
+  const sliderMax = Number(await page.$eval("#time", el => el.max));
+  check("slider cobre a sequência", Math.abs(sliderMax - total) < 1e-6, `slider ${sliderMax} · soma ${total}`);
+}
 
 // Reprodução: o tempo avança e o indicador muda de segmento sem repetir.
 await page.click("#playbackToggle");

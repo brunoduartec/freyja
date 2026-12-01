@@ -5,6 +5,7 @@
 // Confere fase/iteração na prévia, pedido de término, cancelamento simulado, salvar/reabrir e recusa
 // de prazo inválido sem substituir a revisão salva. Apaga as ações de teste ao final.
 import { chromium } from "playwright-core";
+import { removeTestActions } from "./check-cleanup.mjs";
 import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -137,9 +138,7 @@ check("sem erros de página", errors.length === 0, errors.join(" | "));
 await browser.close();
 
 // Limpeza: remove somente as ações criadas por esta verificação.
-for (const item of created.filter(Boolean)) {
-  try { unlinkSync(join(definitions, item + ".json")); } catch { /* já removida */ }
-}
+for (const line of await removeTestActions(new URL(url).origin, token, created)) console.log("limpeza:", line);
 const failed = results.filter(r => !r.ok).length;
 console.log(`\n${results.length - failed}/${results.length} verificações passaram. Ações de teste: ${created.filter(Boolean).join(", ")}`);
 process.exit(failed ? 1 : 0);

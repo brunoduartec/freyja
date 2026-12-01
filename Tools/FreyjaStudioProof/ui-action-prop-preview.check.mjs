@@ -4,6 +4,7 @@
 // pré-visualiza e busca em ordem direta e inversa. Confere o estado do prop, o estado visual do canvas
 // e a regressão de uma ação sem prop. Apaga as ações de teste ao final.
 import { chromium } from "playwright-core";
+import { removeTestActions } from "./check-cleanup.mjs";
 import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -42,7 +43,7 @@ await page.waitForFunction(() => document.querySelectorAll("#actionClip option")
 await page.fill("#actionName", "Sequência sem prop 109");
 for (const clip of clips) { await page.selectOption("#actionClip", clip.id); await page.click("#addActionClip"); }
 await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
-await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 })
+await page.waitForFunction(() => document.querySelector("#previewStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 })
   .catch(async () => { console.log("diagnostico previa sem prop: " + await page.textContent("#actionComposerStatus") + " | " + errors.join(" | ")); });
 await page.$eval("#time", el => { el.step = "any"; });
 await page.$eval("#time", el => { el.value = "1"; el.dispatchEvent(new Event("input", { bubbles: true })); });
@@ -73,7 +74,7 @@ const actionId = await page.inputValue("#actionIdInput");
 created.push(actionId);
 
 await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
-await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 })
+await page.waitForFunction(() => document.querySelector("#previewStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 })
   .catch(async () => { console.log("diagnostico previa com prop: " + await page.textContent("#actionComposerStatus") + " | " + errors.join(" | ")); });
 check("prévia com prop pronta", await page.textContent("#propState") !== "Nenhum");
 await page.$eval("#time", el => { el.step = "any"; });
@@ -127,9 +128,7 @@ await browser.close();
 
 // Limpeza das ações de teste: remove apenas os arquivos criados por esta verificação.
 const definitions = join(process.cwd(), "..", "..", "Freyja", "Assets", "_Project", "Studio", "Actions", "Definitions");
-for (const id of created.filter(Boolean)) {
-  try { unlinkSync(join(definitions, id + ".json")); } catch { /* já removida ou fora deste host */ }
-}
+for (const line of await removeTestActions(new URL(url).origin, token, created)) console.log("limpeza:", line);
 const failed = results.filter(r => !r.ok).length;
 console.log(`\n${results.length - failed}/${results.length} verificações passaram. Ações de teste: ${created.filter(Boolean).join(", ")}`);
 process.exit(failed ? 1 : 0);

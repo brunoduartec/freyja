@@ -576,13 +576,16 @@ namespace Freyja.NpcScheduling.Unity
                 if(!hand) return "prop_hand_unavailable";
                 var root=new GameObject("FreyjaActionProp");
                 root.transform.SetParent(hand,false);
-                root.transform.localPosition=action.PropLocalPosition;
                 root.transform.localRotation=action.PropLocalRotation;
                 root.transform.localScale=action.PropLocalScale;
+                // Spec 129 (T008): mesma conta do ToolUseTemplate.AttachProp e da prévia do Studio. O pivô desloca a raiz
+                // por R*(pivô*escala); o modelo fica com identidade e escala 1 (sem a rotação de raiz do prefab).
+                root.transform.localPosition=action.PropLocalPosition+action.PropLocalRotation*Vector3.Scale(action.PropLocalPivot,action.PropLocalScale);
                 var instance=Instantiate(action.PropPrefab,root.transform,false);
                 if(instance==null){DestroyEquippedProp(root);return "prop_instantiation_failed";}
-                // O pivot desloca o modelo dentro da raiz, como na prévia: efeito equivalente a pos - R*(pivot*escala).
-                instance.transform.localPosition=-action.PropLocalPivot;
+                // O modelo fica deslocado por -pivô dentro da raiz, com identidade e escala 1, como no Player de template.
+                instance.transform.SetLocalPositionAndRotation(-action.PropLocalPivot,Quaternion.identity);
+                instance.transform.localScale=Vector3.one;
                 actionProps[token]=root;
                 return null;
             }
