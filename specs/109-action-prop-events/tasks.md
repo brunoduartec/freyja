@@ -98,8 +98,8 @@
 
 **Purpose**: Fechar documentação, critérios e evidência integrados.
 
-- [ ] T024 Atualizar instruções do fluxo de ação com prop/eventos, versões e limites em `Tools/FreyjaStudioProof/README.md` e `specs/109-action-prop-events/quickstart.md`.
-- [ ] T025 Comparar resultados e limitações com FR/SC da spec; verificar `git diff --check`, metadados Unity de novos assets e ausência de alteração incidental da cena principal em `specs/109-action-prop-events/report.md`.
+- [X] T024 Atualizar instruções do fluxo de ação com prop/eventos, versões e limites em `Tools/FreyjaStudioProof/README.md` e `specs/109-action-prop-events/quickstart.md`.
+- [ ] T025 (pendente: relatório entregue na resposta final; o arquivo report.md não foi gravado por restrição do ambiente) Comparar resultados e limitações com FR/SC da spec; verificar `git diff --check`, metadados Unity de novos assets e ausência de alteração incidental da cena principal em `specs/109-action-prop-events/report.md`.
 
 ---
 
@@ -160,3 +160,4 @@
 - T021 [ ] implementado, não verificado: `NpcUnityActivityPorts` cria o prop sob o osso Humanoid da âncora, por token; libera em sucesso, falha, cancelamento e `CleanupExecution`. Falta validar claims e cleanup em Play Mode.
 - T022 [ ] parcial: Edit Mode `StudioProof*`/`NpcAnimation` sem falhas novas; suíte completa com 98 testes e 6 falhas em `WorldBuilder.IntegrationTests` (área não alterada; não investigadas). Console sem erros novos além do ruído conhecido do UnityGLTF.
 - T023 [X]: build Player macOS `Succeeded` (BuildReport: 30 erros = ruído UnityGLTF, 349 avisos, 138.9 MB) com fixture temporária: asset da ação, `StudioFishingRod.prefab` (malha, material, textura) e clip `UAL1_Standard.fbx` incluídos por referência direta. Fixture e build removidos.
+- T024 [X]: `Tools/FreyjaStudioProof/README.md` com contrato v3, limites e estado derivado. `quickstart.md` com evidência T006.

@@ -213,3 +213,16 @@ No Unity, **Freyja → Studio Proof → Import action** solicita o JSON exportad
 `schemaVersion: 2` permite uma sequência de 1 a 3 segmentos, na ordem do documento, com IDs únicos, mesmo rig e mesma geração do catálogo. A ordem entra na revisão SHA-256 e no ETag; as rotas `/api/actions` são as mesmas da v1, e `PUT` continua exigindo `If-Match` (412 em conflito, sem sobrescrever). Na página, adicione, remova e mova segmentos; reproduza, pause e busque pela duração acumulada. Na fronteira exata ativa-se o segmento seguinte em zero, e o fim seleciona o último clip.
 
 No Unity, **Import action** importa todos os clips por referência direta e é idempotente por revisão. Em runtime, `NpcAnimatorBindings` troca os segmentos dentro de uma única operação por NPC. Cancelamento, falha de troca ou desativação liberam o grafo e restauram o root motion.
+
+## Prop e eventos da ação · API v3 (spec 109)
+
+`schemaVersion: 3` acrescenta à sequência v2 os campos obrigatórios `prop` (`null` ou um único objeto) e `events` (lista vazia sem prop). Um prop tem ID UUID estável, `asset` (GUID e localFileId do prefab publicado como item `prop` `ready`), `anchor` (`RightHand` ou `LeftHand` com o caminho do osso presente nos `bones` de todos os clips) e `fit` (posição, quaternion, escala positiva e pivot). Com prop, `events` tem exatamente um `attach` e um `detach`, cada um com ID único, `propInstanceId` igual ao do prop, `segmentId` existente e `localTimeSeconds` dentro da duração do segmento. O tempo global é a soma das durações anteriores mais o tempo local; `attach` deve ocorrer antes de `detach`, e dois eventos não podem ocupar o mesmo tempo global.
+
+- Documentos v1 e v2 continuam estritos: campos `prop` e `events` são recusados neles.
+- Upgrade explícito: v1 → v2 (como antes) e v2 → v3 ao adicionar um prop. Rebaixamento ou pulo de versão é recusado.
+- Um prop por ação. Trocar a identidade do prop numa revisão existente é recusado.
+- Reordenar segmentos recalcula o tempo global; uma ordem que inverta attach e detach é recusada.
+
+O preview deriva o estado do prop do tempo global (`action-event-state.js`): desanexado antes do attach, anexado de `attach` até `detach` (inclusive no attach e exclusivo no detach), desanexado depois. A busca não depende de histórico e nenhum efeito de jogo é executado. No Unity, o importador grava referências diretas ao prefab e ao osso Humanoid; o binding entrega cada evento uma vez, na ordem do tempo global, e a porta de atividade cria e destrói o prop por execução.
+
+Limitação: a interface edita escala uniforme; um documento com escala não uniforme é normalizado ao primeiro salvamento pela página.
