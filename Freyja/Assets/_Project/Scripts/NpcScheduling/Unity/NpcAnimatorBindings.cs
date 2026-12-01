@@ -97,7 +97,7 @@ namespace Freyja.NpcScheduling.Unity
                 var segment=action.GetSegment(i);
                 if(segment==null || !segment.Clip || !segment.Clip.isHumanMotion ||
                     float.IsNaN(segment.DurationSeconds) || float.IsInfinity(segment.DurationSeconds) || segment.DurationSeconds<=0 ||
-                    Math.Abs(segment.Clip.length-segment.DurationSeconds)>0.0001f)
+                    !SegmentTimingValid(action,segment))
                 {reason="action_segment_invalid";return false;}
                 totalDuration+=segment.DurationSeconds;
             }
@@ -187,7 +187,7 @@ namespace Freyja.NpcScheduling.Unity
                     try
                     {
                         if(i!=actionSegmentIndex)SetActionSegment(i,actionElapsed-segmentStart);
-                        else actionClip.SetTime(actionElapsed-segmentStart);
+                        else actionClip.SetTime(activeStudioAction.GetSegment(i).ClipTimeAt(actionElapsed-segmentStart));
                     }
                     catch(Exception e) { EndAction("failed","action_segment_failed: "+e.Message); }
                     return;
@@ -207,7 +207,7 @@ namespace Freyja.NpcScheduling.Unity
             try
             {
                 if(cursor.SegmentIndex!=actionSegmentIndex)SetActionSegment(cursor.SegmentIndex,cursor.LocalTime);
-                else actionClip.SetTime(cursor.LocalTime);
+                else actionClip.SetTime(activeStudioAction.GetSegment(cursor.SegmentIndex).ClipTimeAt(cursor.LocalTime));
             }
             catch(Exception e){EndAction("failed","action_segment_failed: "+e.Message);}
         }
@@ -223,6 +223,15 @@ namespace Freyja.NpcScheduling.Unity
                 if(failure!=null){EndAction("failed",failure);return false;}
             }
             return true;
+        }
+
+        // v5 (spec 118): o trecho precisa caber no clip e a duração efetiva deve ser (fim − início) / velocidade.
+        private static bool SegmentTimingValid(StudioAction action,StudioActionSegment segment)
+        {
+            if(action.SchemaVersion<5) return Math.Abs(segment.Clip.length-segment.DurationSeconds)<=0.0001f;
+            if(segment.Speed<0.25f-1e-6f||segment.Speed>4f+1e-6f) return false;
+            if(segment.ClipIn<0f||segment.ClipOut<=segment.ClipIn||segment.ClipOut>segment.Clip.length+0.0001f) return false;
+            return Math.Abs(segment.DurationSeconds-(segment.ClipOut-segment.ClipIn)/segment.Speed)<=0.0001f;
         }
 
         private static StudioActionLifecycle BuildLifecycle(StudioAction action)
@@ -274,7 +283,9 @@ namespace Freyja.NpcScheduling.Unity
             var previous=actionClip;
             var next=AnimationClipPlayable.Create(actionGraph,segment.Clip);
             if(!next.IsValid())throw new InvalidOperationException("playable_invalid:"+index);
-            next.SetApplyFootIK(false); next.SetApplyPlayableIK(false); next.SetTime(localTime);
+            next.SetApplyFootIK(false); next.SetApplyPlayableIK(false);
+            // v5: velocidade do Playable e tempo inicial do trecho; v1–v4 têm velocidade 1 e trecho inteiro.
+            next.SetSpeed(segment.Speed); next.SetTime(segment.ClipTimeAt(localTime));
             actionOutput.SetSourcePlayable(next);
             actionClip=next;
             actionSegmentIndex=index;
