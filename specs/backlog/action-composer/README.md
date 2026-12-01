@@ -1,32 +1,51 @@
-# Backlog · Action Composer (fase 08)
+# Action Composer (fase 08) · roteiro de implementação
 
-**Criado:** 01/12/2026 · **Estado:** propostas para avaliação; nenhuma spec numerada, branch ou plano reservado.
+**Atualizado:** 01/12/2026 · **Estado:** todas as etapas especificadas, planejadas e com tasks; **nenhuma implementação iniciada**. Começar somente quando o usuário autorizar.
 
-Fonte: `freyja-action-composer-prompts.zip` (SHA-256 `ac0d3a53…eb74689f7`, o mesmo avaliado em [ACTION_COMPOSER_ARCHITECTURE_REVIEW.md](../../../docs/freyja-studio/ACTION_COMPOSER_ARCHITECTURE_REVIEW.md)), confrontado com o que as specs 106, 107 e 109 já entregaram ou especificaram. Cada item abaixo vira uma spec numerada pelo fluxo do Spec Kit (`create-new-feature.sh` + branch própria) somente quando for a próxima entrega aprovada. Até lá, estes textos são rascunhos de escopo: podem ser cortados, fundidos ou reordenados pela evidência da entrega anterior.
+Fonte: `freyja-action-composer-prompts.zip` (SHA-256 `ac0d3a53…eb74689f7`), avaliado em [ACTION_COMPOSER_ARCHITECTURE_REVIEW.md](../../../docs/freyja-studio/ACTION_COMPOSER_ARCHITECTURE_REVIEW.md). Os rascunhos `01-…`–`06-…` desta pasta foram promovidos às specs numeradas abaixo e ficam como histórico.
 
-## O que o ZIP pediu e onde está
+## Specs e cobertura do ZIP
 
-| Prompt | Já coberto | Pendente → spec proposta |
+| Ordem | Spec | Prompt | Schema | Depende de | Branch |
+|---|---|---|---|---|---|
+| ✔ | [106 · Action Foundation](../../106-action-foundation/spec.md) | 08.1 | v1 | — | entregue |
+| ✔ | [107 · Sequência simples](../../107-action-sequence-authoring/spec.md) | 08.2 (parte) | v2 | 106 | entregue, validada 01/12 |
+| 1 | [109 · Prop e eventos](../../109-action-prop-events/spec.md) | 08.3 + 08.4 (parte) | v3 | 107 | `109-action-prop-events` |
+| 2 | [114 · Ciclo de vida](../../114-action-lifecycle/spec.md) | 08.4 | v4 | 109 | `114-action-lifecycle` |
+| 3 | [115 · Ação na rotina](../../115-action-in-routine/spec.md) | 08.5 | — | 114 | `115-action-in-routine` |
+| 4 | [116 · MCP e aceite ponta a ponta](../../116-action-mcp-e2e/spec.md) | 08.6 | — | 115 | `116-action-mcp-e2e` |
+| 5 | [117 · Biblioteca e timeline](../../117-action-library-timeline/spec.md) | 08.1/08.2/08.3 (adiados) | — | 114 | `117-action-library-timeline` |
+| 6 | [118 · Tempo do segmento](../../118-segment-timing/spec.md) | 08.2 (adiado) | v5 | 114 (+115) | `118-segment-timing` |
+| 7 | [119 · Vários props](../../119-multiple-props/spec.md) | 08.3 (adiado) | v6 | 109, 114 | `119-multiple-props` |
+
+**MVP do composer** = 109 → 114 → 115 → 116. As 117–119 fecham os itens que o ZIP pediu e o roadmap adiou; 117 pode ser antecipada (só depende da 114) se a falta de lista de ações atrapalhar.
+
+As branches 114→119 foram criadas em cadeia a partir da 113; cada uma contém os documentos das anteriores. Ao implementar, atualizar a branch da vez a partir da `main` integrada (rebase/merge) antes do T001.
+
+## Como orquestrar cada etapa
+
+1. Usuário autoriza a etapa.
+2. Selecionar a branch, atualizar com a `main`, conferir `.specify/feature.json` (`specs/<NNN>-…`).
+3. Executar o T001 (gate). Se falhar, parar e reportar sem alterar código.
+4. Executar `tasks.md` na ordem das fases, marcando cada tarefa com evidência (arquivo, teste, captura).
+5. Validar no Unity (Edit Mode, Play Mode, Player quando houver referência nova) e no navegador (`ui-*.check.mjs` contra o Studio Docker); MCP no Docker quando a etapa tocar o contrato.
+6. Criar `report.md`, apresentar para avaliação, integrar à `main` após aprovação e só então seguir para a próxima.
+
+## Versões do documento de ação
+
+| Versão | Acrescenta | Spec |
 |---|---|---|
-| 08.1 Foundation | 106: contrato v1, API CRUD/validate/export, ETag, importação de um clip, Play Mode e Player | Listar/pesquisar/duplicar ações pela API → [AC-4](04-biblioteca-e-timeline/spec.md) |
-| 08.2 Sequencer | 107: até três clips, cortes secos, ordem por teclado, playback/seek, importação e execução | Lista de ações, drag-and-drop, stop → [AC-4](04-biblioteca-e-timeline/spec.md); velocidade, trim, crossfade → [AC-5](05-tempo-do-segmento/spec.md) |
-| 08.3 Attachment & events | 109 (spec aprovada, não implementada): um prop, attach/detach, seek determinístico | Vários props, transferência entre sockets, marcadores movíveis → [AC-6](06-varios-props/spec.md), [AC-4](04-biblioteca-e-timeline/spec.md) |
-| 08.4 Lifecycle | 109: só término normal e cancelamento imediato | Fases Enter/Execute/Exit, repetição, saída no próximo limite seguro → [AC-1](01-ciclo-de-vida/spec.md) |
-| 08.5 Runtime | 106/107/109: execução por fixture/teste, não por rotina | Atribuição pelo Schedule Editor, rotina real, dois NPCs, equivalência preview/Unity → [AC-2](02-acao-na-rotina/spec.md) |
-| 08.6 MCP & E2E | 103: MCP de encaixes e captura | Ferramentas MCP de ações, captura por instante/fase, aceite ponta a ponta → [AC-3](03-mcp-ponta-a-ponta/spec.md) |
+| 1 | um segmento | 106 |
+| 2 | 1–3 segmentos ordenados | 107 |
+| 3 | um prop, attach/detach | 109 |
+| 4 | fases e repetição; até 6 segmentos | 114 |
+| 5 | velocidade, trecho, transição; eventos em tempo de clip | 118 |
+| 6 | vários props, transfer | 119 |
 
-## Ordem proposta
+Todas as versões anteriores continuam válidas e com o mesmo significado. Se 118 e 119 forem implementadas fora de ordem, a numeração v5/v6 segue a ordem de entrega e esta tabela deve ser atualizada.
 
-1. **109 · Prop e eventos** — já especificada; é a próxima a implementar (vertical C).
-2. **AC-1 · Ciclo de vida da ação** — depende da 109.
-3. **AC-2 · Ação na rotina do NPC** — depende de AC-1; fecha a ida Studio → Unity → NPC.
-4. **AC-3 · MCP e aceite ponta a ponta** — depende de AC-2; fecha o MVP do composer (vertical D).
-5. Pós-MVP, em qualquer ordem decidida pelo uso real: **AC-4** (biblioteca e timeline), **AC-5** (tempo do segmento), **AC-6** (vários props).
+## Pendências herdadas que afetam o início
 
-AC-4 pode ser antecipada em paralelo à AC-1 se a falta de lista de ações atrapalhar a autoria; AC-5 e AC-6 só entram com um caso real que precise delas, conforme a regra de continuidade do roadmap.
-
-## Regras herdadas
-
-- Cada spec é curta, aprovada antes de plan/tasks/implement e validada no Unity (Edit Mode, Play Mode e, quando houver referência nova de asset, Player).
-- Preview não substitui o Unity; agenda, alvos, reservas e efeitos continuam no jogo; eventos são tipados, nunca código.
-- Uma capacidade sem prova no runtime não é persistida como suportada: é rejeitada com diagnóstico pela API.
+- **109 T001** exige 107 aceita (validada em 01/12) e T019/T020 da 108. T020 (cinco participantes) depende do usuário; decidir se ela bloqueia a 109 ou fica registrada como pendência de UX.
+- **108**: cada "Salvar" de encaixe gera revisão nova mesmo sem mudança (registrado em `specs/108-studio-selection-ux/tasks.md`).
+- **112 T015/T031**: seletor de pasta nativo e teste com Unity fechado precisam de interação humana.
