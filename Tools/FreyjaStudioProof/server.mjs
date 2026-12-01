@@ -5,6 +5,7 @@ import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
+import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const workspace = await realpath(resolve(process.env.STUDIO_WORKSPACE ?? root));
@@ -21,6 +22,8 @@ const actionsRoot = resolve(process.env.STUDIO_ACTIONS_ROOT ?? (process.env.STUD
 // Exclusão de ação (spec 117) confere receitas publicadas e assets importados no Unity, somente leitura.
 const recipesPath = resolve(process.env.STUDIO_RECIPES_PATH ?? resolve(root, "../../Freyja/Assets/_Project/NpcScheduling/Data/execution/recipes.json"));
 const importedActionsRoot = resolve(process.env.STUDIO_IMPORTED_ACTIONS_ROOT ?? resolve(root, "../../Freyja/Assets/_Project/Studio/Actions"));
+// Capacidades de tempo (spec 118): arquivo versionado, lido pela API a cada validação. No Docker é montado em /studio-unity/actions.
+const timingCapabilitiesPath = resolve(process.env.STUDIO_TIMING_CAPABILITIES_PATH ?? resolve(root, "../../Freyja/Assets/_Project/Studio/Actions/timing-capabilities.json"));
 const templatesRoot = resolve(process.env.STUDIO_TEMPLATES_ROOT ?? (process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "templates") : resolve(root, "../../Freyja/Assets/_Project/Studio/Templates")));
 const templateStore = new TemplateStore(templatesRoot);
@@ -677,8 +680,11 @@ function actionLock(id, operation) {
   tail.then(() => { if (actionQueues.get(id) === tail) actionQueues.delete(id); });
   return result;
 }
-function actionError(status, field, message) {
-  return Object.assign(httpError(status, message), { field });
+function actionError(status, field, message, code = null) {
+  return Object.assign(httpError(status, message), { field, ...(code ? { code } : {}) });
+}
+async function readTimingCapabilities() {
+  try { return JSON.parse(await readFile(timingCapabilitiesPath, "utf8")); } catch { return null; }
 }
 function exactFields(value, required, optional = [], field = "document") {
   if (!value || typeof value !== "object" || Array.isArray(value) ||
@@ -806,6 +812,40 @@ function validateLifecyclePhases(segments) {
   });
   if (counts[1] === 0) throw actionError(422, "segments", "A execução precisa de ao menos um segmento.");
 }
+// Schema v5 (spec 118): velocidade, trecho e transição por segmento. Regras de forma; capacidades são checadas no catálogo.
+function validateV5Segment(segment, field) {
+  exactFields(segment.transitionIn ?? {}, segment.transitionIn?.kind === "crossfade" ? ["kind", "durationSeconds"] : ["kind"], [], `${field}.transitionIn`);
+  try { validateSegmentTiming(segment); }
+  catch (error) {
+    const sub = /Velocidade/.test(error.message) ? "speed" : /transi|Crossfade|Corte/i.test(error.message) ? "transitionIn" : "clipIn";
+    throw actionError(422, `${field}.${sub}`, error.message);
+  }
+  const expected = (segment.clipOut - segment.clipIn) / segment.speed;
+  if (!Number.isFinite(segment.durationSeconds) || Math.abs(segment.durationSeconds - expected) > 1e-6)
+    throw actionError(422, `${field}.durationSeconds`, "Duração efetiva difere de (fim − início) / velocidade.");
+}
+// Layout de transições v5: crossfade só entre segmentos da mesma fase, nunca no primeiro segmento da fase,
+// e nenhum evento dentro da janela de mistura.
+function validateV5Transitions(document) {
+  const phaseStart = new Set();
+  document.segments.forEach((segment, index) => {
+    if (index === 0 || segment.phase !== document.segments[index - 1].phase) phaseStart.add(index);
+  });
+  document.segments.forEach((segment, index) => {
+    if (segment.transitionIn?.kind !== "crossfade") return;
+    if (phaseStart.has(index)) throw actionError(422, `segments[${index}].transitionIn`, "Crossfade não cruza fases nem a primeira iteração.");
+  });
+  let layout;
+  try { layout = layoutSequence(document.segments.map(segment => ({ durationSeconds: segment.durationSeconds, transitionIn: segment.transitionIn ?? { kind: "cut" } }))); }
+  catch (error) { throw actionError(422, "segments", error.message); }
+  const starts = layout.starts;
+  document.events.forEach((event, eventIndex) => {
+    const index = document.segments.findIndex(segment => segment.id === event.segmentId);
+    const local = clipTimeToEffective(document.segments[index], event.clipTimeSeconds);
+    if (eventInCrossfadeWindow(layout, starts[index] + local))
+      throw actionError(422, `events[${eventIndex}].clipTimeSeconds`, "Evento dentro da janela de crossfade não é aceito nesta versão.");
+  });
+}
 // Eventos v4: por fase, em ordem de segmento e tempo local; o estado do prop no início de cada iteração
 // deve ser igual ao do fim dela, e a saída termina desanexada (mesma regra do estado de ciclo).
 function validateLifecycleEvents(document) {
@@ -815,16 +855,25 @@ function validateLifecycleEvents(document) {
   const ids = new Set();
   const parsed = events.map((event, index) => {
     const field = `events[${index}]`;
-    exactFields(event, ["id", "propInstanceId", "type", "segmentId", "localTimeSeconds"], [], field);
+    const v5 = document.schemaVersion === 5;
+    exactFields(event, ["id", "propInstanceId", "type", "segmentId", v5 ? "clipTimeSeconds" : "localTimeSeconds"], [], field);
     if (!actionUuid.test(event.id ?? "") || ids.has(event.id)) throw actionError(422, `${field}.id`, "ID de evento inválido ou repetido.");
     ids.add(event.id);
     if (event.propInstanceId !== prop.id) throw actionError(422, `${field}.propInstanceId`, "Evento referencia outra instância de prop.");
     if (!actionEventTypes.includes(event.type)) throw actionError(422, `${field}.type`, "Tipo de evento não suportado.");
     const found = segmentIndex.get(event.segmentId);
     if (!found) throw actionError(422, `${field}.segmentId`, "O segmento do evento não existe na sequência.");
-    if (!Number.isFinite(event.localTimeSeconds) || event.localTimeSeconds < 0 || event.localTimeSeconds > found.segment.durationSeconds)
-      throw actionError(422, `${field}.localTimeSeconds`, "Tempo local fora da duração do segmento.");
-    return { type: event.type, index: found.index, local: event.localTimeSeconds, phase: found.segment.phase, field };
+    let local;
+    if (v5) {
+      // v5 (spec 118): o evento é guardado em tempo do clip; fora do trecho o documento é recusado, nunca descartado.
+      try { local = clipTimeToEffective(found.segment, event.clipTimeSeconds); }
+      catch (error) { throw actionError(422, `${field}.clipTimeSeconds`, error.message); }
+    } else {
+      if (!Number.isFinite(event.localTimeSeconds) || event.localTimeSeconds < 0 || event.localTimeSeconds > found.segment.durationSeconds)
+        throw actionError(422, `${field}.localTimeSeconds`, "Tempo local fora da duração do segmento.");
+      local = event.localTimeSeconds;
+    }
+    return { type: event.type, index: found.index, local, phase: found.segment.phase, field };
   });
   const byPhase = { enter: [], execute: [], exit: [] };
   for (const item of parsed) byPhase[item.phase].push(item);
@@ -853,7 +902,7 @@ function validateLifecycleEvents(document) {
 }
 function validateActionShape(document, requireRevision = false) {
   const baseFields = ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"];
-  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"] };
+  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"], 5: ["prop", "events", "repeat"] };
   if (!Object.hasOwn(versionFields, document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
   exactFields(document, [...baseFields, ...versionFields[document.schemaVersion]], ["revision"]);
   if (!actionUuid.test(document.id ?? "")) throw actionError(422, "id", "ID inválido.");
@@ -861,7 +910,7 @@ function validateActionShape(document, requireRevision = false) {
   if (!/^[a-f0-9]{32}$/.test(document.catalogGenerationId ?? "")) throw actionError(422, "catalogGenerationId", "Geração inválida.");
   identity(document.rig, "rig", ["signature"]);
   if (!/^[a-f0-9]{64}$/.test(document.rig.signature ?? "")) throw actionError(422, "rig.signature", "Assinatura inválida.");
-  const maxSegments = document.schemaVersion === 4 ? lifecycleMaxSegments : 3;
+  const maxSegments = document.schemaVersion >= 4 ? lifecycleMaxSegments : 3;
   const segmentCountValid = Array.isArray(document.segments) && (document.schemaVersion === 1
     ? document.segments.length === 1 : document.segments.length >= 1 && document.segments.length <= maxSegments);
   if (!segmentCountValid) throw actionError(422, "segments", document.schemaVersion === 1
@@ -869,15 +918,19 @@ function validateActionShape(document, requireRevision = false) {
   const segmentIds = new Set();
   document.segments.forEach((segment, index) => {
     const field = `segments[${index}]`;
-    exactFields(segment, document.schemaVersion === 4 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase"] : ["id", "clip", "durationSeconds", "playback", "speed"], [], field);
+    const segmentFields = document.schemaVersion === 5 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase", "clipIn", "clipOut", "transitionIn"]
+      : document.schemaVersion === 4 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase"] : ["id", "clip", "durationSeconds", "playback", "speed"];
+    exactFields(segment, segmentFields, [], field);
     if (!actionUuid.test(segment.id ?? "")) throw actionError(422, `${field}.id`, "ID de segmento inválido.");
     if (segmentIds.has(segment.id)) throw actionError(422, `${field}.id`, "IDs de segmento devem ser únicos.");
     segmentIds.add(segment.id);
     identity(segment.clip, `${field}.clip`);
     if (!Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) throw actionError(422, `${field}.durationSeconds`, "Duração inválida.");
-    if (segment.playback !== "once" || segment.speed !== 1) throw actionError(422, `${field}.playback`, "Playback não suportado.");
+    if (segment.playback !== "once") throw actionError(422, `${field}.playback`, "Playback não suportado.");
+    if (document.schemaVersion !== 5 && segment.speed !== 1) throw actionError(422, `${field}.speed`, "Velocidade só existe a partir da v5.");
+    if (document.schemaVersion === 5) validateV5Segment(segment, field);
   });
-  if (document.schemaVersion === 4) {
+  if (document.schemaVersion >= 4) {
     validateLifecyclePhases(document.segments);
     validateRepeat(document.repeat);
   }
@@ -891,10 +944,21 @@ function validateActionShape(document, requireRevision = false) {
     validatePropShape(document);
     if (document.prop === null) {
       if (!Array.isArray(document.events) || document.events.length) throw actionError(422, "events", "Eventos exigem um prop.");
-    } else if (document.schemaVersion === 4) validateLifecycleEvents(document);
+    } else if (document.schemaVersion >= 4) {
+      validateLifecycleEvents(document);
+      if (document.schemaVersion === 5) validateV5Transitions(document);
+    }
     else validateEventsShape(document, segmentTimes);
   }
   if ((requireRevision || Object.hasOwn(document, "revision")) && !/^[a-f0-9]{64}$/.test(document.revision ?? "")) throw actionError(422, "revision", "Revisão inválida.");
+}
+// Gate Unity por capacidade (spec 118): só aceita o que o arquivo versionado aprova para esta geração e rig.
+async function requireTimingCapability(name, document, status, field) {
+  const capabilities = await readTimingCapabilities();
+  const entry = capabilities?.capabilities?.[name];
+  const sameGeneration = capabilities?.generationId === document.catalogGenerationId && capabilities?.rigSignature === document.rig.signature;
+  if (!entry?.enabled || !sameGeneration)
+    throw actionError(status, field, `Capacidade de tempo "${name}" não aprovada para esta geração e rig (medição preview × Unity pendente).`, "unsupported_timing_capability");
 }
 async function validateActionCatalog(document, status = 422) {
   let catalog;
@@ -909,7 +973,15 @@ async function validateActionCatalog(document, status = 422) {
     if (item.loop === true) throw actionError(status, `${field}.clip`, "Animações em loop não são suportadas nesta versão.");
     if (item.character?.guid !== document.rig.guid || item.character?.localFileId !== document.rig.localFileId || item.rigSignature !== document.rig.signature)
       throw actionError(status, "rig", "Rig incompatível com a animação.");
-    if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
+    if (document.schemaVersion === 5) {
+      if (segment.clipOut > item.durationSeconds + 1e-4) throw actionError(status, `${field}.clipOut`, "O fim do trecho passa da duração do clip no catálogo.");
+      const uses = [
+        ["speed", segment.speed !== 1],
+        ["trim", segment.clipIn > 0 || segment.clipOut < item.durationSeconds - 1e-4],
+        ["crossfade", segment.transitionIn?.kind === "crossfade"],
+      ];
+      for (const [name, used] of uses) if (used) await requireTimingCapability(name, document, status, `${field}.${name}`);
+    } else if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
     if (document.prop && !item.bones?.some(bone => bone.semanticId === document.prop.anchor.semanticId && bone.nodePath === document.prop.anchor.nodePath))
       throw actionError(status, "prop.anchor", "A âncora do prop não existe no rig da ação.");
   }
@@ -1021,7 +1093,7 @@ async function handleActions(req, res, url) {
         return;
       }
       // Upgrades are explicit (v1->v2, v2->v3 for a prop, v2/v1->v4 and v3->v4 for phases and repeat); downgrades are refused.
-      const upgrades = { 1: [1, 2, 4], 2: [2, 3, 4], 3: [3, 4], 4: [4] };
+      const upgrades = { 1: [1, 2, 4, 5], 2: [2, 3, 4, 5], 3: [3, 4, 5], 4: [4, 5], 5: [5] };
       if (!upgrades[current.schemaVersion]?.includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Não é possível rebaixar nem pular versões da ação.");
       if (current.prop && document.prop && document.prop.id !== current.prop.id)
         throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");
@@ -1238,8 +1310,9 @@ async function renderActionCapture(id, input) {
     if (action.prop) {
       const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === action.prop.asset.guid + ":" + action.prop.asset.localFileId);
       if (!propItem?.previewPath) throw actionError(422, "prop.asset", "Prop sem prévia publicada na geração atual.");
+      const timed = normalizeTimingDocument(action);
       propPlan = { previewPath: propItem.previewPath, fit: action.prop.fit, anchor: action.prop.anchor,
-        segments: action.segments.map(segment => ({ id: segment.id, durationSeconds: segment.durationSeconds })), events: action.events ?? [] };
+        segments: timed.segments.map(segment => ({ id: segment.id, durationSeconds: segment.durationSeconds })), events: timed.events ?? [] };
     }
     const payload = { action, items, propPlan, timeSeconds, iterationLimit: request.iterationLimit ?? null,
       cameraPreset: request.cameraPreset, width: request.width, height: request.height };
@@ -1763,7 +1836,7 @@ async function handle(req, res) {
   if (url.pathname === "/api/actions" || url.pathname.startsWith("/api/actions/")) {
     if (!authorized(req)) return response(res, 403, { error: "Ações requerem a credencial do serviço local." });
     try { await handleActions(req, res, url); }
-    catch (error) { response(res, error.status ?? (error instanceof SyntaxError ? 400 : 500), { error: error.status ? error.message : "Falha ao processar ação.", field: error.field ?? "document" }, { "Cache-Control": "no-store" }); }
+    catch (error) { response(res, error.status ?? (error instanceof SyntaxError ? 400 : 500), { error: error.status ? error.message : "Falha ao processar ação.", field: error.field ?? "document", ...(error.code ? { code: error.code } : {}) }, { "Cache-Control": "no-store" }); }
     return;
   }
   if (url.pathname.startsWith("/api/authoring/")) {

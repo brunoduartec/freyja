@@ -121,7 +121,8 @@ async function startService() {
     cwd: fixtureRoot,
     env: { ...process.env, PORT: String(port), STUDIO_AGENT_TOKEN: "test-fixture-token", STUDIO_WORKSPACE: fixtureRoot, STUDIO_BRIDGE_ROOT: bridgeRoot,
       STUDIO_RECIPES_PATH: join(fixtureRoot, "unity", "execution", "recipes.json"),
-      STUDIO_IMPORTED_ACTIONS_ROOT: join(fixtureRoot, "unity", "actions") },
+      STUDIO_IMPORTED_ACTIONS_ROOT: join(fixtureRoot, "unity", "actions"),
+      STUDIO_TIMING_CAPABILITIES_PATH: join(fixtureRoot, "timing-capabilities.json") },
     stdio: ["ignore", "pipe", "pipe"],
   });
   service.stdout.on("data", (chunk) => { serviceOutput += chunk.toString(); });
@@ -243,6 +244,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
+  await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
   await writeManifest();
   port = await allocatePort();
@@ -1886,4 +1888,137 @@ test("exclusão exige If-Match, recusa revisão antiga, publicada e importada, f
   assert.equal((await remove(unverifiable, ifMatch(unverifiable))).status, 503, "sem receitas legíveis recusa");
   await rename(movedRecipes, recipesPath());
   assert.equal((await actionRequest("/" + unverifiable.id)).status, 200);
+});
+
+// Spec 118 (v5): velocidade, trecho e transição. Capacidades vêm de um arquivo de fixture, lido a cada pedido.
+async function writeTimingCapabilities({ enabled = [], generationId = v4.generationId, rigSignature = v4.signature } = {}) {
+  const entry = (name) => ({ enabled: enabled.includes(name), evidence: enabled.includes(name) ? { measured: "teste" } : null });
+  await writeFile(join(fixtureRoot, "timing-capabilities.json"), JSON.stringify({
+    schemaVersion: 1, generationId, rigSignature,
+    capabilities: { speed: entry("speed"), trim: entry("trim"), crossfade: entry("crossfade") },
+  }));
+}
+// Base v5: mesmos segmentos da v4 (enter, execute, execute, exit), sem velocidade nem trecho, eventos em tempo de clip.
+function v5Draft(overrides = {}) {
+  const phases = ["enter", "execute", "execute", "exit"];
+  const segments = v4.clips.map((clip, index) => ({
+    id: v4.segmentIds[index], clip, durationSeconds: v4.durations[index], playback: "once", speed: 1, phase: phases[index],
+    clipIn: 0, clipOut: v4.durations[index], transitionIn: { kind: "cut" },
+  }));
+  return {
+    schemaVersion: 5, id: v4.actionId, name: "Varrer o cais", catalogGenerationId: v4.generationId,
+    rig: { ...v4.rig, signature: v4.signature }, segments,
+    prop: { id: v4.propId, asset: v4.propAsset, anchor: v4.anchor, fit: v4.fit },
+    events: [
+      { id: v4.attachId, propInstanceId: v4.propId, type: "attach", segmentId: v4.segmentIds[1], clipTimeSeconds: 0.2 },
+      { id: v4.detachId, propInstanceId: v4.propId, type: "detach", segmentId: v4.segmentIds[2], clipTimeSeconds: 0.3 },
+    ],
+    repeat: { mode: "until_stop", count: null, stop: { maxWaitSeconds: 5, onDeadline: "cut_to_exit" } },
+    ...overrides,
+  };
+}
+const withSegment = (doc, index, patch) => ({ ...doc, segments: doc.segments.map((s, i) => (i === index ? { ...s, ...patch } : s)) });
+
+test("ação v5 com velocidade recusa sem capacidade aprovada e aceita com a capacidade aprovada", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const fast = withSegment(v5Draft({ id: uuidOf(71) }), 1, { speed: 2, durationSeconds: v4.durations[1] / 2 });
+  const refused = await actionRequest("", "POST", fast);
+  assert.equal(refused.status, 422);
+  const body = await refused.json();
+  assert.equal(body.code, "unsupported_timing_capability");
+  assert.equal(body.field, "segments[1].speed");
+
+  await writeTimingCapabilities({ enabled: ["speed"] });
+  const created = await actionRequest("", "POST", fast);
+  assert.equal(created.status, 201, await created.clone().text());
+  const saved = await created.json();
+  assert.equal(saved.schemaVersion, 5);
+  assert.equal(saved.segments[1].speed, 2);
+  assert.ok(Math.abs(saved.segments[1].durationSeconds - v4.durations[1] / 2) < 1e-9);
+});
+
+test("ação v5 com trecho exige capacidade trim e recusa duração que não bate com o trecho", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const trimmed = withSegment(v5Draft({ id: uuidOf(72) }), 3, { clipIn: 0.2, clipOut: 1.3, durationSeconds: 1.1 });
+  const refused = await actionRequest("/validate", "POST", trimmed);
+  assert.equal(refused.status, 422);
+  assert.equal((await refused.json()).code, "unsupported_timing_capability");
+
+  await writeTimingCapabilities({ enabled: ["trim"] });
+  assert.equal((await actionRequest("/validate", "POST", trimmed)).status, 200);
+  const wrongDuration = withSegment(trimmed, 3, { durationSeconds: 1.3 });
+  const response = await actionRequest("/validate", "POST", wrongDuration);
+  assert.equal(response.status, 422);
+  assert.equal((await response.json()).field, "segments[3].durationSeconds");
+});
+
+test("ação v5 recusa evento fora do trecho com diagnóstico e não o descarta", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: ["trim"] });
+  // Trecho começa em 0,5 s do clip; o detach em 0,3 s fica fora.
+  const cut = withSegment(v5Draft({ id: uuidOf(73) }), 2, { clipIn: 0.5, clipOut: v4.durations[2], durationSeconds: (v4.durations[2] - 0.5) });
+  const response = await actionRequest("/validate", "POST", cut);
+  assert.equal(response.status, 422);
+  const body = await response.json();
+  assert.equal(body.field, "events[1].clipTimeSeconds");
+  assert.match(body.error, /fora do trecho/);
+});
+
+test("ação v5 valida velocidade fora de 0,25–4 e transição inválida sem capacidade", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: ["speed", "crossfade"] });
+  const tooFast = withSegment(v5Draft({ id: uuidOf(74) }), 1, { speed: 4.5, durationSeconds: v4.durations[1] / 4.5 });
+  assert.equal((await actionRequest("/validate", "POST", tooFast)).status, 422);
+  const emptyFade = withSegment(v5Draft({ id: uuidOf(75) }), 2, { transitionIn: { kind: "crossfade", durationSeconds: 0 } });
+  assert.equal((await actionRequest("/validate", "POST", emptyFade)).status, 422);
+  // Crossfade no primeiro segmento da fase de execução: recusado pela forma.
+  const firstOfPhase = withSegment(v5Draft({ id: uuidOf(76) }), 1, { transitionIn: { kind: "crossfade", durationSeconds: 0.2 } });
+  assert.equal((await actionRequest("/validate", "POST", firstOfPhase)).status, 422);
+});
+
+test("ação v5 com crossfade só é aceita com capacidade aprovada e recusa evento dentro da janela", async () => {
+  await writeV4Catalog();
+  const fade = withSegment(v5Draft({ id: uuidOf(77) }), 2, { transitionIn: { kind: "crossfade", durationSeconds: 0.2 } });
+  await writeTimingCapabilities({ enabled: [] });
+  const refused = await actionRequest("/validate", "POST", fade);
+  assert.equal(refused.status, 422);
+  assert.equal((await refused.json()).code, "unsupported_timing_capability");
+
+  await writeTimingCapabilities({ enabled: ["crossfade"] });
+  assert.equal((await actionRequest("/validate", "POST", fade)).status, 200);
+  // Detach em 0,1 s do clip cai nos primeiros 0,2 s do segmento, dentro da janela de mistura.
+  const inWindow = { ...fade, events: [fade.events[0], { ...fade.events[1], clipTimeSeconds: 0.1 }] };
+  const response = await actionRequest("/validate", "POST", inWindow);
+  assert.equal(response.status, 422);
+  assert.match((await response.json()).error, /janela de crossfade/);
+});
+
+test("capacidade de outra geração ou rig não vale para a ação", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: ["speed"], generationId: "0".repeat(32) });
+  const fast = withSegment(v5Draft({ id: uuidOf(78) }), 1, { speed: 2, durationSeconds: v4.durations[1] / 2 });
+  const response = await actionRequest("/validate", "POST", fast);
+  assert.equal(response.status, 422);
+  assert.equal((await response.json()).code, "unsupported_timing_capability");
+});
+
+test("ação v4 sobe para v5 por atualização explícita e não volta a v4", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const id = uuidOf(79);
+  const v4Doc = v4Draft({ id });
+  const saved = await (await actionRequest("", "POST", v4Doc)).json();
+  const v5Doc = v5Draft({ id, events: [
+    { ...v4Doc.events[0], clipTimeSeconds: 0.2 },
+    { ...v4Doc.events[1], clipTimeSeconds: 0.3 },
+  ] }); // localTimeSeconds → clipTimeSeconds; os segmentos têm trecho inteiro e velocidade 1
+  delete v5Doc.events.forEach((e) => delete e.localTimeSeconds);
+  const upgraded = await actionRequest("/" + id, "PUT", v5Doc, { "if-match": `"${saved.revision}"` });
+  assert.equal(upgraded.status, 200, await upgraded.clone().text());
+  const current = await upgraded.json();
+  assert.equal(current.schemaVersion, 5);
+  const downgrade = await actionRequest("/" + id, "PUT", v4Doc, { "if-match": `"${current.revision}"` });
+  assert.equal(downgrade.status, 422, "v5 não volta a v4");
 });

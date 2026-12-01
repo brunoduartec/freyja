@@ -9,9 +9,9 @@
 
 ## Phase 2: Foundational — v5 e tempo efetivo
 
-- [ ] T003 [P] Testes Node de conversão efetivo↔clip, duração com sobreposição, fronteira lógica, evento fora do trecho, evento na janela de crossfade, velocidade/trecho inválidos (módulos de tempo + `server.test.mjs`).
-- [ ] T004 Implementar v5 nas funções puras de tempo/ciclo/eventos.
-- [ ] T005 Implementar validação v5 e leitura de capacidades em `server.mjs`; recusa `unsupported_timing_capability`.
+- [X] T003 [P] Testes Node de conversão efetivo↔clip, duração com sobreposição, fronteira lógica, evento fora do trecho, evento na janela de crossfade, velocidade/trecho inválidos (módulos de tempo + `server.test.mjs`). Evidência: `action-timing-state.test.mjs` 13/13; `action-lifecycle-state.test.mjs` +1 (v5); `server.test.mjs` +7 (v5). Ordem: o módulo de tempo foi escrito antes dos testes (decisão fora do plano, registrada no relatório).
+- [X] T004 Implementar v5 nas funções puras de tempo/ciclo/eventos. Evidência: `action-lifecycle-state.js` normaliza v5 via `normalizeTimingDocument`; `lifecycleDocumentOf` leva trecho e velocidade; teste v5 do ciclo com velocidade 2 e trecho.
+- [X] T005 Implementar validação v5 e leitura de capacidades em `server.mjs`; recusa `unsupported_timing_capability`. Evidência: `readTimingCapabilities`/`requireTimingCapability`, código no JSON de erro; `npm test` 171/171.
 
 ## Phase 3: US1 — Velocidade e trecho (P1)
 

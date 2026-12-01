@@ -237,3 +237,30 @@ test("absoluteTimeAt recusa iteração fora da janela, saída sem janela finita 
   assert.throws(() => absoluteTimeAt(doc(), { phase: "execute", iteration: 0, localTime: -1 }, {}), RangeError);
   assert.throws(() => absoluteTimeAt(doc(), { phase: "walk", localTime: 0 }, {}), RangeError);
 });
+
+// Spec 118 (v5): o ciclo usa tempo efetivo; o evento é guardado em tempo do clip.
+test("v5: velocidade e trecho alteram a duração efetiva da iteração e o evento segue o quadro do clip", () => {
+  const v5 = {
+    schemaVersion: 5,
+    segments: [
+      // Execução: clip de 2 s, trecho 0,5–2,5 s a velocidade 2 → 1 s efetivo.
+      { id: "work", durationSeconds: 99, phase: "execute", speed: 2, clipIn: 0.5, clipOut: 2.5, transitionIn: { kind: "cut" } },
+      // Saída: clip de 1,3 s recortado de 0,2 a 1,3 s a velocidade 1 → 1,1 s efetivo.
+      { id: "exit", durationSeconds: 99, phase: "exit", speed: 1, clipIn: 0.2, clipOut: 1.3, transitionIn: { kind: "cut" } },
+    ],
+    // attach no clip 1,5 s = (1,5−0,5)/2 = 0,5 s efetivo; detach no clip 2,0 s = 0,75 s efetivo.
+    events: [
+      { id: "11111111-1111-4111-8111-111111111111", segmentId: "work", clipTimeSeconds: 1.5, type: "attach" },
+      { id: "22222222-2222-4222-8222-222222222222", segmentId: "work", clipTimeSeconds: 2.0, type: "detach" },
+    ],
+    repeat: { mode: "count", count: 2, stop: null },
+  };
+  const span = lifecycleSpan(v5);
+  close(span.iterationSeconds, 1, "iteração efetiva");
+  close(span.exitSeconds, 1.1, "saída efetiva");
+  close(span.totalSeconds, 3.1, "total efetivo");
+  // Dentro da segunda iteração (t = 1 + 0,5): o prop está anexado; em t = 1 + 0,75 já saiu.
+  assert.equal(resolveLifecycle(v5, 1.5).propAttached, true);
+  assert.equal(resolveLifecycle(v5, 1.8).propAttached, false);
+  assert.equal(resolveLifecycle(v5, 0.6).propAttached, true);
+});

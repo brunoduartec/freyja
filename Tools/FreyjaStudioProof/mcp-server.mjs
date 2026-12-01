@@ -247,7 +247,7 @@ function createServer() {
   tool("get_action", "Lê uma ação salva e a ETag da revisão atual.", { id }, input => request(actionRoute(input.id), { base: "/api/actions" }));
   tool("validate_action", "Valida uma ação sem gravar. Recusas trazem código e campo.", { document: actionDocument }, input =>
     request("/validate", { method: "POST", body: input.document, base: "/api/actions" }));
-  tool("create_action", "Cria uma ação v4 (ou anterior) a partir do JSON do Studio. Sem id, o Studio gera um.", { document: actionDocument }, input =>
+  tool("create_action", "Cria uma ação v5 (ou anterior) a partir do JSON do Studio. Sem id, o Studio gera um.", { document: actionDocument }, input =>
     request("", { method: "POST", body: input.document, base: "/api/actions" }));
   tool("update_action", "Atualiza uma ação se a ETag ainda for a atual (If-Match). Conflito volta com a revisão atual.", {
     id, etag: etagInput, document: actionDocument,
