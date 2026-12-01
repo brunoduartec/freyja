@@ -112,6 +112,8 @@ check("arquivo salvo é schema v4 com fases e repetição", saved?.schemaVersion
 
 await page.reload();
 await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+// "Abrir por ID" é o caminho avançado (spec 117): o bloco começa fechado.
+await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
 await page.fill("#actionIdInput", id);
 await page.click("#loadAction");
 await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Ação aberta"), null, { timeout: 20000 });

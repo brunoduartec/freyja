@@ -125,12 +125,31 @@
           <h2 id="actionComposerTitle">Sequência de clips</h2>
           <p class="hint">Componha uma ação com até três clips completos do mesmo rig. A sequência usa a API de ações e o preview atual.</p>
           <label for="actionName">Nome da ação <input id="actionName" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: Pegar e guardar"></label>
-          <div class="action-load-row">
-            <label for="actionIdInput">Abrir ação por ID <input id="actionIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="UUID da ação"></label>
-            <button id="loadAction" type="button">Abrir</button>
-          </div>
+          <section id="actionLibrary" class="action-library" aria-labelledby="actionLibraryTitle">
+            <h3 id="actionLibraryTitle">Ações salvas</h3>
+            <label for="actionLibraryQuery">Buscar por nome <input id="actionLibraryQuery" type="search" maxlength="120" autocomplete="off" placeholder="Ex.: pescar"></label>
+            <ul id="actionLibraryList" class="action-library-list" aria-label="Ações salvas encontradas"></ul>
+            <p id="actionLibraryEmpty" class="hint" hidden>Nenhuma ação encontrada.</p>
+            <button id="actionLibraryMore" type="button" hidden>Carregar mais</button>
+            <p id="actionLibraryStatus" class="hint" role="status" aria-live="polite"></p>
+          </section>
+          <details id="actionAdvanced" class="action-advanced">
+            <summary>Avançado: abrir por ID</summary>
+            <div class="action-load-row">
+              <label for="actionIdInput">Abrir ação por ID <input id="actionIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="UUID da ação"></label>
+              <button id="loadAction" type="button">Abrir</button>
+            </div>
+          </details>
           <label for="actionClip">Clip preparado <select id="actionClip"><option value="">Escolha um clip compatível</option></select></label>
           <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
+          <section id="actionTimeline" class="action-timeline" aria-label="Timeline da ação" hidden>
+            <div class="timeline-toolbar">
+              <button id="timelineStop" type="button">Parar</button>
+              <span class="hint">Arraste um clip ou use ← e → com o clip focado. Marcadores: arraste ou digite o tempo local no inspetor.</span>
+            </div>
+            <div id="timelineLanes" class="timeline-lanes"></div>
+            <p id="timelineInspector" class="timeline-inspector" aria-live="polite"></p>
+          </section>
           <ol id="sequenceSegments" class="sequence-segments" aria-label="Ordem dos segmentos"></ol>
           <div class="sequence-summary">
             <span>Duração total</span><output id="sequenceDuration">0.000 s</output>
@@ -315,6 +334,14 @@
         </div>
       </aside>
     </main>
+    <dialog id="actionDeleteDialog" aria-labelledby="actionDeleteTitle">
+      <h2 id="actionDeleteTitle">Excluir ação</h2>
+      <p id="actionDeleteMessage">Confirme a exclusão.</p>
+      <div class="dialog-actions">
+        <button type="button" data-choice="cancel">Cancelar</button>
+        <button type="button" data-choice="delete" class="primary">Excluir ação</button>
+      </div>
+    </dialog>
     <dialog id="leaveDialog" aria-labelledby="leaveTitle">
       <h2 id="leaveTitle">Alterações ainda não salvas</h2>
       <p id="leaveMessage">Escolha como continuar antes de trocar de encaixe.</p>

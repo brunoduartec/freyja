@@ -71,6 +71,8 @@ check("eventos salvos com IDs e tempos locais",
 // Reabre pelo ID na mesma página e compara os valores.
 await page.reload();
 await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+// "Abrir por ID" é o caminho avançado (spec 117): o bloco começa fechado.
+await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
 await page.fill("#actionIdInput", actionId);
 await page.click("#loadAction");
 await page.waitForFunction(() => document.querySelector("#actionProp").value !== "", null, { timeout: 20000 }).catch(async () => {

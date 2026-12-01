@@ -7,6 +7,7 @@ import { animationMatchesProfile, animationsForProfile, buildPreparationRequest,
 import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
+import { buildActionTimeline, moveEventLocalTime } from "./action-timeline.js";
 
 // Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
 function reorderSequenceSegment(segmentId, targetIndex) {
@@ -102,6 +103,7 @@ const preview = new PreviewScene($("viewport"), {
       $("time").max = String(duration);
       $("time").value = String(time);
       $("timeLabel").textContent = time.toFixed(3) + " s";
+      if (sequencePosition) setTimelinePlayhead(time);
       if (sequencePosition?.lifecycle) {
         $("sequenceCurrent").textContent = lifecycleLabel(sequencePosition.lifecycle, sequencePosition.index);
         const lifecycle = sequencePosition.lifecycle;
@@ -507,6 +509,7 @@ function renderActionComposer() {
   }));
   $("sequenceDuration").textContent = segments.length ? `${sequenceDuration(segments).toFixed(3)} s` : "0.000 s";
   renderLifecycleControls(state.actionDraft);
+  renderActionTimeline();
   if (!state.sequencePreviewActive) {
     $("sequenceCurrent").textContent = "Nenhum";
     $("propState").textContent = "Nenhum";
@@ -685,6 +688,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
     setActionComposerStatus("Informe o ID da ação para abri-la.", "warning");
     return;
   }
+  if (!(await leaveActionDraft())) return;
   setActionComposerStatus("Abrindo ação…");
   try {
     const response = await authoringFetch("/api/actions/" + encodeURIComponent(id), { cache: "no-store" });
@@ -1036,8 +1040,468 @@ $("simulateCancel").addEventListener("click", () => {
 });
 $("previewSequence").addEventListener("click", previewActionSequence);
 $("restoreActionPreview").addEventListener("click", restoreAttachmentPreview);
+// Biblioteca de ações (spec 117, T005/T006): lista e busca pela API de ações; abrir, duplicar e excluir.
+const actionLibraryState = { cursor: null, query: "", token: 0 };
+const repeatLabels = { once: "uma vez", count: "contagem", until_stop: "até parar" };
+const libraryDateFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
+
+function setActionLibraryStatus(message, stateName = "") {
+  const status = $("actionLibraryStatus");
+  status.textContent = message;
+  status.dataset.state = stateName;
+}
+
+function libraryButton(label, accessibleName, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.setAttribute("aria-label", accessibleName);
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function actionLibraryItem(item) {
+  const row = document.createElement("li");
+  row.className = "action-library-item";
+  row.dataset.actionId = item.id;
+  const title = document.createElement("strong");
+  title.textContent = item.name;
+  const detail = document.createElement("span");
+  detail.className = "hint";
+  const updated = Number.isNaN(Date.parse(item.updatedAt)) ? "" : " · revisada " + libraryDateFormat.format(new Date(item.updatedAt));
+  detail.textContent = `${item.segmentCount} segmento(s) · ${item.rig.name ?? "rig " + item.rig.guid.slice(0, 8)} · ${repeatLabels[item.repeatMode] ?? item.repeatMode} · v${item.schemaVersion}${updated}`;
+  row.append(title, detail);
+  if (item.stale) {
+    const stale = document.createElement("span");
+    stale.className = "action-library-stale";
+    stale.textContent = "Referência obsoleta: a geração do catálogo mudou.";
+    row.append(stale);
+  }
+  const controls = document.createElement("div");
+  controls.className = "action-library-controls";
+  controls.append(
+    libraryButton("Abrir", `Abrir ${item.name}`, () => openActionDefinition(item.id)),
+    libraryButton("Duplicar", `Duplicar ${item.name}`, () => duplicateLibraryAction(item)),
+    libraryButton("Excluir", `Excluir ${item.name}`, () => deleteLibraryAction(item)),
+  );
+  row.append(controls);
+  return row;
+}
+
+async function loadActionLibrary({ append = false } = {}) {
+  const token = ++actionLibraryState.token;
+  const params = new URLSearchParams({ limit: "20", query: actionLibraryState.query });
+  if (append && actionLibraryState.cursor) params.set("cursor", actionLibraryState.cursor);
+  setActionLibraryStatus("Carregando ações…");
+  try {
+    const response = await authoringFetch("/api/actions?" + params, { cache: "no-store" });
+    const result = await response.json();
+    if (token !== actionLibraryState.token) return;
+    if (!response.ok) {
+      setActionLibraryStatus(response.status === 401 || response.status === 403
+        ? "Listar ações exige a chave de autoria. Use Avançado: abrir por ID ou informe a chave."
+        : result.error || "Não foi possível listar as ações.", "error");
+      return;
+    }
+    const list = $("actionLibraryList");
+    if (!append) list.replaceChildren();
+    for (const item of result.items) list.append(actionLibraryItem(item));
+    actionLibraryState.cursor = result.nextCursor;
+    $("actionLibraryMore").hidden = !result.nextCursor;
+    $("actionLibraryEmpty").hidden = list.children.length > 0;
+    setActionLibraryStatus(`${list.children.length} ação(ões) exibida(s)${result.nextCursor ? "; há mais." : "."}`);
+  } catch (error) {
+    if (token === actionLibraryState.token) setActionLibraryStatus(error.message, "error");
+  }
+}
+
+// Rascunho pendente ao trocar de ação: continuar, descartar ou salvar antes (reusa o diálogo de saída).
+async function leaveActionDraft() {
+  const draft = state.actionDraft;
+  if (!draft || !isActionDirty(draft, state.actionSavedSnapshot)) return true;
+  const choice = await confirmLeave({ title: "Alterações da ação não salvas",
+    message: "Esta ação tem alterações não salvas. Escolha como continuar antes de abrir outra." });
+  if (choice === "stay") return false;
+  if (choice === "save") {
+    await persistActionDefinition();
+    return !(state.actionDraft && isActionDirty(state.actionDraft, state.actionSavedSnapshot));
+  }
+  state.actionDraft = null;
+  state.actionEtag = null;
+  state.actionSavedSnapshot = null;
+  renderActionComposer();
+  return true;
+}
+
+async function duplicateLibraryAction(item) {
+  if (!(await leaveActionDraft())) return;
+  setActionLibraryStatus("Duplicando ação…");
+  try {
+    const response = await authoringFetch("/api/actions/" + encodeURIComponent(item.id) + "/duplicate", { method: "POST" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Não foi possível duplicar a ação.");
+    setActionLibraryStatus(`Cópia criada: ${result.name}.`, "success");
+    await loadActionLibrary();
+    await openActionDefinition(result.id);
+  } catch (error) {
+    setActionLibraryStatus(error.message, "error");
+  }
+}
+
+function confirmActionDelete(name) {
+  return new Promise(resolve => {
+    const dialog = $("actionDeleteDialog");
+    $("actionDeleteMessage").textContent = `Excluir “${name}”? Ações publicadas como atividade ou importadas no Unity não podem ser excluídas.`;
+    const finish = confirmed => {
+      dialog.close();
+      dialog.removeEventListener("click", onClick);
+      dialog.removeEventListener("cancel", onCancel);
+      resolve(confirmed);
+    };
+    const onClick = event => {
+      const choice = event.target.closest("[data-choice]")?.dataset.choice;
+      if (choice) finish(choice === "delete");
+    };
+    const onCancel = event => { event.preventDefault(); finish(false); };
+    dialog.addEventListener("click", onClick);
+    dialog.addEventListener("cancel", onCancel);
+    dialog.showModal();
+  });
+}
+
+async function deleteLibraryAction(item) {
+  if (!(await confirmActionDelete(item.name))) return;
+  setActionLibraryStatus("Excluindo ação…");
+  try {
+    const response = await authoringFetch("/api/actions/" + encodeURIComponent(item.id), {
+      method: "DELETE", headers: { "If-Match": `"${item.revision}"` },
+    });
+    const result = await response.json().catch(() => ({}));
+    if (response.status === 412) {
+      setActionLibraryStatus("A ação mudou em outra sessão. Atualize a lista antes de excluir.", "warning");
+      return;
+    }
+    if (!response.ok) throw new Error(result.error || "Não foi possível excluir a ação.");
+    if (state.actionDraft?.id === item.id) {
+      state.actionDraft = null;
+      state.actionEtag = null;
+      state.actionSavedSnapshot = null;
+      $("actionName").value = "";
+      $("actionIdInput").value = "";
+      renderActionComposer();
+    }
+    setActionLibraryStatus(`Ação “${item.name}” excluída.`, "success");
+    await loadActionLibrary();
+  } catch (error) {
+    setActionLibraryStatus(error.message, "error");
+  }
+}
+
+let actionLibraryTimer = 0;
+$("actionLibraryQuery").addEventListener("input", () => {
+  clearTimeout(actionLibraryTimer);
+  actionLibraryTimer = setTimeout(() => {
+    actionLibraryState.query = $("actionLibraryQuery").value.trim();
+    actionLibraryState.cursor = null;
+    loadActionLibrary();
+  }, 250);
+});
+$("actionLibraryMore").addEventListener("click", () => loadActionLibrary({ append: true }));
+
+// Timeline em faixas (spec 117, US2/T008–T009; estudo ACTION_TIMELINE_VISUAL_STUDY.md, nível 1).
+// Arrastar (Pointer Events) e teclado chamam a mesma operação do modelo: reorderSequenceSegment para clips,
+// moveEventLocalTime para marcadores. Só a 1ª iteração é editável; as seguintes são só leitura.
+const timelineState = { playhead: 0, totalSeconds: 0, selection: null, focusSegmentId: null };
+const timelineLabelOf = (draft) => Object.fromEntries(draft.segments.map((segment) => [segment.id, actionCatalogClip(segment)?.name ?? "Clip indisponível"]));
+const timelinePhaseName = { enter: "Entrada", execute: "Loop", exit: "Saída" };
+
+function timelineSegmentIndex(draft, segmentId) {
+  return draft.segments.findIndex((segment) => segment.id === segmentId);
+}
+
+function placeOnTrack(element, leftRatio, widthRatio) {
+  element.style.left = `${leftRatio * 100}%`;
+  if (widthRatio !== undefined) element.style.width = `${widthRatio * 100}%`;
+}
+
+function timelineRow(label, lane, children, stop) {
+  const row = document.createElement("div");
+  row.className = "timeline-row";
+  const name = document.createElement("span");
+  name.className = "timeline-row-label";
+  name.textContent = label;
+  const track = document.createElement("div");
+  track.className = "timeline-track";
+  track.dataset.lane = lane;
+  const playhead = document.createElement("div");
+  playhead.className = "timeline-playhead";
+  placeOnTrack(playhead, timelineState.playhead / (timelineState.totalSeconds || 1));
+  track.append(...children, playhead);
+  if (stop) {
+    const line = document.createElement("div");
+    line.className = "timeline-stop-line";
+    line.title = stop.text;
+    placeOnTrack(line, stop.leftRatio);
+    track.append(line);
+  }
+  row.append(name, track);
+  return row;
+}
+
+function timelinePhaseBlock(block) {
+  const element = document.createElement("div");
+  element.className = `timeline-phase timeline-phase-${block.phase}`;
+  element.textContent = block.badge ? `${block.label} · ${block.badge}` : block.label;
+  placeOnTrack(element, block.leftRatio, block.widthRatio);
+  return element;
+}
+
+// Clip da 1ª iteração: botão focável (teclado) e arrastável (Pointer Events). As repetições são só leitura.
+function timelineClipBlock(block, draft) {
+  const index = timelineSegmentIndex(draft, block.segmentId);
+  const element = document.createElement(block.editable ? "button" : "div");
+  element.className = "timeline-clip" + (block.faded ? " faded" : "") + (block.editable ? "" : " readonly");
+  element.textContent = `${block.label} · ${block.durationSeconds.toFixed(3)} s`;
+  if (!block.editable) element.setAttribute("aria-label", `${block.label}, repetição ${block.iteration + 1}, só leitura`);
+  placeOnTrack(element, block.leftRatio, block.widthRatio);
+  if (!block.editable) return element;
+  element.type = "button";
+  element.dataset.segmentId = block.segmentId;
+  element.setAttribute("aria-label", `${block.label}, ${block.durationSeconds.toFixed(3)} s, posição ${index + 1} de ${draft.segments.length}. Setas movem.`);
+  if (timelineState.selection?.id === block.segmentId) element.classList.add("selected");
+  element.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    moveClipTo(block.segmentId, index + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  element.addEventListener("pointerdown", (event) => startClipDrag(event, block.segmentId));
+  return element;
+}
+
+// Mesma operação do teclado: reorderSequenceSegment recusa o que quebra a ordem das fases.
+function moveClipTo(segmentId, targetIndex) {
+  const draft = state.actionDraft;
+  if (!draft || targetIndex < 0 || targetIndex >= draft.segments.length) return false;
+  // O foco é marcado antes: a reordenação redesenha a timeline e o clip movido recebe o foco de novo.
+  timelineState.focusSegmentId = segmentId;
+  if (!reorderSequenceSegment(segmentId, targetIndex)) {
+    timelineState.focusSegmentId = null;
+    return false;
+  }
+  timelineState.selection = { kind: "segment", id: segmentId };
+  const label = timelineLabelOf(state.actionDraft)[segmentId] ?? "Clip";
+  setActionComposerStatus(`${label} movido para a posição ${targetIndex + 1} de ${state.actionDraft.segments.length}.`, "success");
+  return true;
+}
+
+function startClipDrag(event, segmentId) {
+  if (event.button !== 0) return;
+  const element = event.currentTarget;
+  const track = element.closest(".timeline-track");
+  const originIndex = timelineSegmentIndex(state.actionDraft, segmentId);
+  const startX = event.clientX;
+  let moved = false;
+  element.setPointerCapture(event.pointerId);
+  const onMove = (move) => {
+    const dx = move.clientX - startX;
+    if (Math.abs(dx) > 3) moved = true;
+    if (moved) element.style.transform = `translateX(${dx}px)`;
+  };
+  const finish = (end, cancelled) => {
+    element.removeEventListener("pointermove", onMove);
+    element.removeEventListener("pointerup", onUp);
+    element.removeEventListener("pointercancel", onCancel);
+    element.style.transform = "";
+    if (cancelled) return;
+    if (!moved) {
+      timelineState.selection = { kind: "segment", id: segmentId };
+      renderActionTimeline();
+      return;
+    }
+    // Destino = clip de 1ª iteração cujo centro está mais perto do ponteiro.
+    let target = originIndex, best = Infinity;
+    for (const candidate of track.querySelectorAll("button.timeline-clip[data-segment-id]")) {
+      const rect = candidate.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - end.clientX);
+      if (distance < best) { best = distance; target = timelineSegmentIndex(state.actionDraft, candidate.dataset.segmentId); }
+    }
+    if (target !== originIndex) moveClipTo(segmentId, target);
+    else renderActionTimeline();
+  };
+  const onUp = (end) => finish(end, false);
+  const onCancel = () => finish(null, true);
+  element.addEventListener("pointermove", onMove);
+  element.addEventListener("pointerup", onUp);
+  element.addEventListener("pointercancel", onCancel);
+}
+
+// Marcador: arrastar dentro do clip da 1ª iteração ou digitar o tempo local no inspetor (mesma operação).
+function timelineMarkerBlock(marker, timeline) {
+  const element = document.createElement("button");
+  element.type = "button";
+  element.className = `timeline-marker ${marker.type}` + (marker.editable ? "" : " readonly faded");
+  element.dataset.eventId = marker.eventId;
+  element.textContent = marker.label;
+  element.setAttribute("aria-label", `${marker.label}, tempo global ${marker.timeSeconds.toFixed(3)} s${marker.editable ? "" : ", repetição: só leitura"}`);
+  placeOnTrack(element, marker.leftRatio);
+  if (state.actionDraft && timelineState.selection?.id === marker.eventId) element.classList.add("selected");
+  if (!marker.editable) { element.disabled = true; return element; }
+  element.addEventListener("click", () => {
+    timelineState.selection = { kind: "event", id: marker.eventId };
+    renderActionTimeline();
+  });
+  element.addEventListener("pointerdown", (event) => startMarkerDrag(event, marker, timeline));
+  return element;
+}
+
+function startMarkerDrag(event, marker, timeline) {
+  if (event.button !== 0) return;
+  const element = event.currentTarget;
+  const track = element.closest(".timeline-track");
+  const clip = timeline.lanes.animation.find((item) => item.segmentId === marker.segmentId && item.editable);
+  element.setPointerCapture(event.pointerId);
+  const timeAt = (clientX) => {
+    const rect = track.getBoundingClientRect();
+    return Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1) * timeline.totalSeconds;
+  };
+  const onMove = (move) => {
+    const inside = clip && timeAt(move.clientX) >= clip.startSeconds - 1e-9 && timeAt(move.clientX) <= clip.endSeconds + 1e-9;
+    element.classList.toggle("refused", !inside);
+  };
+  const onUp = (end) => {
+    element.removeEventListener("pointermove", onMove);
+    element.removeEventListener("pointerup", onUp);
+    element.classList.remove("refused");
+    const at = timeAt(end.clientX);
+    if (!clip || at < clip.startSeconds - 1e-9 || at > clip.endSeconds + 1e-9) {
+      setActionComposerStatus("Recusado: o marcador fica dentro do clip do próprio evento. Solte sobre o bloco do clip.", "warning");
+      renderActionTimeline();
+      return;
+    }
+    setEventLocalTime(marker.eventId, at - clip.startSeconds);
+  };
+  element.addEventListener("pointermove", onMove);
+  element.addEventListener("pointerup", onUp);
+}
+
+// Tempo local digitado ou arrastado: a mesma função valida o segmento e arredonda a 1 ms.
+function setEventLocalTime(eventId, localTimeSeconds) {
+  const draft = state.actionDraft;
+  try {
+    draft.events = moveEventLocalTime({ segments: draft.segments, events: draft.events }, eventId, localTimeSeconds);
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    setActionComposerStatus(error.message, "warning");
+    renderActionTimeline();
+    return false;
+  }
+  timelineState.selection = { kind: "event", id: eventId };
+  renderActionComposer();
+  setActionComposerStatus("Marcador movido. O tempo local foi gravado com precisão de 1 ms.", "success");
+  return true;
+}
+
+function renderTimelineInspector(timeline, draft) {
+  const inspector = $("timelineInspector");
+  inspector.replaceChildren();
+  const selection = timelineState.selection;
+  if (!selection) {
+    inspector.textContent = "Selecione um clip ou um marcador para ver os valores exatos.";
+    return;
+  }
+  if (selection.kind === "segment") {
+    const block = timeline.lanes.animation.find((item) => item.segmentId === selection.id && !item.faded);
+    const index = timelineSegmentIndex(draft, selection.id);
+    const segment = draft.segments[index];
+    inspector.textContent = block
+      ? `${timelineLabelOf(draft)[selection.id]} · fase ${timelinePhaseName[segment.phase ?? "execute"]} · início ${block.startSeconds.toFixed(3)} s · duração ${block.durationSeconds.toFixed(3)} s · posição ${index + 1} de ${draft.segments.length}.`
+      : "Clip não encontrado na sequência atual.";
+    return;
+  }
+  const marker = timeline.lanes.events.find((item) => item.eventId === selection.id && !item.faded);
+  const event = draft.events.find((item) => item.id === selection.id);
+  if (!marker || !event) { inspector.textContent = "Marcador não encontrado."; return; }
+  inspector.append(`${marker.label} · ${timelineLabelOf(draft)[event.segmentId] ?? "clip"} · tempo local `);
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = "0";
+  input.step = "0.001";
+  input.value = event.localTimeSeconds.toFixed(3);
+  input.setAttribute("aria-label", `Tempo local do ${marker.label} em segundos`);
+  input.addEventListener("change", () => setEventLocalTime(event.id, Number(input.value)));
+  inspector.append(input, ` s · tempo global ${marker.timeSeconds.toFixed(3)} s.`);
+}
+
+function renderActionTimeline() {
+  const container = $("actionTimeline");
+  const lanes = $("timelineLanes");
+  const draft = state.actionDraft;
+  if (!draft?.segments?.length) {
+    container.hidden = true;
+    lanes.replaceChildren();
+    $("timelineInspector").textContent = "";
+    return;
+  }
+  container.hidden = false;
+  const stopRequestedAt = state.sequencePreviewActive ? (preview.sequenceLifecycle?.stopRequestedAt ?? null) : null;
+  const propItem = draft.prop ? sourceCatalog?.items.find((item) => item.type === "prop" && item.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`) : null;
+  let timeline;
+  try {
+    timeline = buildActionTimeline({ ...lifecycleDocument(draft), prop: draft.prop ?? null }, {
+      iterationLimit: lifecycleWindow(), stopRequestedAt, playheadSeconds: timelineState.playhead,
+      segmentLabels: timelineLabelOf(draft), propName: propItem?.name ?? "Prop",
+    });
+  } catch (error) {
+    lanes.replaceChildren();
+    $("timelineInspector").textContent = "Linha do tempo indisponível: " + error.message;
+    return;
+  }
+  timelineState.totalSeconds = timeline.totalSeconds;
+  const stop = timeline.stop;
+  const rows = [
+    timelineRow("Fase", "phase", timeline.lanes.phases.map(timelinePhaseBlock), stop),
+    timelineRow("Animação", "animation", timeline.lanes.animation.map((block) => timelineClipBlock(block, draft)), stop),
+  ];
+  if (timeline.lanes.prop) {
+    const intervals = timeline.lanes.prop.intervals.map((interval) => {
+      const bar = document.createElement("div");
+      bar.className = "timeline-prop" + (interval.faded ? " faded" : "") + (interval.syntheticDetach ? " synthetic" : "");
+      bar.textContent = interval.syntheticDetach ? `${timeline.lanes.prop.label} · desanexo no corte` : timeline.lanes.prop.label;
+      placeOnTrack(bar, interval.leftRatio, interval.widthRatio);
+      return bar;
+    });
+    rows.push(timelineRow("Prop", "prop", intervals, stop));
+  }
+  rows.push(timelineRow("Eventos", "events", timeline.lanes.events.map((marker) => timelineMarkerBlock(marker, timeline)), stop));
+  lanes.replaceChildren(...rows);
+  renderTimelineInspector(timeline, draft);
+  if (timelineState.focusSegmentId) {
+    lanes.querySelector(`button.timeline-clip[data-segment-id="${timelineState.focusSegmentId}"]`)?.focus();
+    timelineState.focusSegmentId = null;
+  }
+}
+
+// Playhead único, sincronizado com o preview por onFrame (posição da sequência).
+function setTimelinePlayhead(seconds) {
+  timelineState.playhead = seconds;
+  for (const playhead of document.querySelectorAll("#timelineLanes .timeline-playhead")) {
+    placeOnTrack(playhead, timelineState.totalSeconds > 0 ? seconds / timelineState.totalSeconds : 0);
+  }
+}
+
+$("timelineStop").addEventListener("click", () => {
+  if (state.sequencePreviewActive) {
+    preview.setPlaying(false);
+    preview.seekSequence(0);
+  }
+  timelineState.playhead = 0;
+  setTimelinePlayhead(0);
+  setActionComposerStatus("Parado no início. O rascunho foi mantido.", "success");
+});
+
 const rememberedActionId = sessionStorage.getItem(lastActionKey);
 if (rememberedActionId) $("actionIdInput").value = rememberedActionId;
+loadActionLibrary();
 renderActionComposer();
 
 function sourceFolderLabel(category) {
@@ -1492,9 +1956,12 @@ window.addEventListener("beforeunload", event => {
   event.returnValue = "";
 });
 
-function confirmLeave() {
+// Diálogo de troca com rascunho pendente: encaixe (padrão) ou ação (spec 117, T006).
+function confirmLeave({ title = "Alterações ainda não salvas", message = "Escolha como continuar antes de trocar de encaixe." } = {}) {
   return new Promise(resolve => {
     const dialog = $("leaveDialog");
+    $("leaveTitle").textContent = title;
+    $("leaveMessage").textContent = message;
     const finish = choice => {
       dialog.close();
       dialog.removeEventListener("click", onClick);

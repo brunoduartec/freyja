@@ -1863,8 +1863,13 @@ test("exclusão exige If-Match, recusa revisão antiga, publicada e importada, f
   const stale = await remove(target, { "If-Match": '"' + "0".repeat(64) + '"' });
   assert.equal(stale.status, 412, "revisão antiga");
   assert.equal((await stale.json()).revision, target.revision);
-  assert.equal((await remove(target, ifMatch(target))).status === 200, true);
+  await writeFile(join(actionsDirectory(), target.id + ".json.meta"), "fileFormatVersion: 2\n");
+  assert.equal((await remove(target, ifMatch(target))).status, 200, "sucesso");
   assert.equal((await actionRequest("/" + target.id)).status, 404);
+  assert.ok(!(await actionFileNames()).includes(target.id + ".json"), "JSON removido");
+  assert.equal(await readFile(join(actionsDirectory(), target.id + ".json.meta"), "utf8").catch(() => null), null, ".meta removido");
+  const listedAfter = await (await actionRequest("?limit=50")).json();
+  assert.ok(!listedAfter.items.some((item) => item.id === target.id), "listagem não mostra mais");
 
   const refusedPublished = await remove(published, ifMatch(published));
   assert.equal(refusedPublished.status, 409);
