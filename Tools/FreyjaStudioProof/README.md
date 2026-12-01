@@ -339,3 +339,15 @@ Formato: o publicador insere ou substitui só a entrada publicada, no estilo do 
 **Timeline** (área Ação, abaixo do Composer). Faixas Fase, Animação, Prop e Eventos, com posição proporcional ao tempo (`action-timeline.js`, função pura). A primeira iteração é editável e as seguintes são só leitura e esmaecidas. O playhead e a linha de pedido de término atravessam as faixas. Clips são reordenados por arrastar (Pointer Events) ou por ← e → com o clip focado; a mesma operação recusa o que quebra a ordem das fases. Marcadores são arrastados dentro do próprio clip ou têm o tempo local digitado no inspetor, com precisão de 1 ms. **Parar** volta ao início, pausa e mantém o rascunho.
 
 **Verificação.** `npm test` cobre rotas, duplicação, exclusão, MCP, reordenação e o layout da timeline. `ui-action-timeline.check.mjs` roda no navegador contra o Docker e apaga as ações que cria.
+
+## Velocidade, trecho e transição · API v5 (spec 118)
+
+Schema v5 acrescenta por segmento `speed` (0,25–4), `clipIn`/`clipOut` (segundos do clip, `0 ≤ in < out ≤ duração do clip`, pelo menos um quadro) e `transitionIn` (`{ "kind": "cut" }` ou `{ "kind": "crossfade", "durationSeconds": d }`). A duração do segmento é a efetiva, `(clipOut − clipIn) / speed`. Eventos da v5 guardam `clipTimeSeconds` (tempo do clip) e têm de cair dentro do trecho; fora dele o documento é recusado com diagnóstico, nunca descartado. A conversão de uma ação v4 para v5 é explícita, pelo botão "Velocidade e trecho (converter para v5)", com prévia dos eventos.
+
+**Capacidades.** `Freyja/Assets/_Project/Studio/Actions/timing-capabilities.json` diz o que a API aceita por geração e rig. Hoje `speed`, `trim` e `crossfade` estão desabilitados: a API recusa com `code: "unsupported_timing_capability"` e o importador Unity recusa do mesmo jeito. Habilitar exige medição preview × Unity registrada.
+
+**Gate de equivalência (medido, não habilitado).** `gate-118-equivalence.check.mjs` mede a mão direita em 5 instantes por caso, no preview (`/avancado?probe=118`) e no Unity (`StudioActionEquivalenceSampler`, Play Mode, `include-explicit`). Tolerância: 5 mm e 1°, com fronteira em 1 quadro (1/30 s). Resultado: velocidade e trecho nos instantes do `Interact` batem a 0 mm; o instante 0,367 s do clip `FishingThrow01` diverge 8,4 mm nos dois casos, e isso não vem da velocidade. Por isso as capacidades continuam desabilitadas.
+
+**Limitações.** Crossfade é aceito como forma e recusado pela capacidade; o mixer de dois inputs e a modelagem de sobreposição no ciclo não existem. Root motion não se aplica, porque fica desligado durante a ação.
+
+**Checks.** `ui-segment-timing.check.mjs` (conversão, velocidade, trecho, prévia, recusa por capacidade) roda em `/avancado`.

@@ -24,9 +24,9 @@
 
 ## Phase 4: US2 — Crossfade (P2)
 
-- [ ] T012 [US2] Preview com pesos de mistura e runtime com `AnimationMixerPlayable` de dois inputs; testes Play Mode no meio da janela.
-- [ ] T013 [US2] Gate crossfade: comparação com capturas; habilitar só se dentro da tolerância, senão registrar recusa e manter desabilitado.
+- [ ] T012 [US2] Preview com pesos de mistura e runtime com `AnimationMixerPlayable` de dois inputs; testes Play Mode no meio da janela. NÃO implementado: o ciclo (`action-lifecycle-state.js`, `StudioActionLifecycle.cs`) não modela sobreposição de segmentos (fases, offsets e janela de eventos supõem sequência sem sobreposição). Um mixer sem essa modelagem daria fronteira errada. A API e o importador recusam crossfade com `unsupported_timing_capability` e "runtime de mistura", respectivamente.
+- [ ] T013 [US2] Gate crossfade: comparação com capturas; habilitar só se dentro da tolerância, senão registrar recusa e manter desabilitado. Não medido (depende de T012). `crossfade` fica desabilitado em `timing-capabilities.json`.
 
 ## Phase 5: Polish
 
-- [ ] T014 Build Player, regressão v1–v4, schema MCP aceita v5 (smoke `mcp-actions.smoke.mjs`), checks `ui-*.check.mjs` em `/avancado`, README, `git diff --check`, `report.md` com "Para o plano de testes manuais".
+- [ ] T014 Build Player, regressão v1–v4, schema MCP aceita v5 (smoke `mcp-actions.smoke.mjs`), checks `ui-*.check.mjs` em `/avancado`, README, `git diff --check`, `report.md` com "Para o plano de testes manuais". Evidência: Build Player macOS Succeeded, 0 erros, 349 avisos (build com o código v5; sem asset v5 de fixture). Regressão: `npm test` 171/171; Edit Mode 158/158; Play Mode 39/39; `ui-action-timeline` 18/18, `ui-action-lifecycle` 16/16, `ui-action-prop-preview` 22/22, `ui-action-prop-events` 13/13, `ui-workspaces` 32/32, `ui-shell` 17/17, `ui-segment-timing` 10/10 (todos em `/avancado`); smoke MCP 12/12 (fluxo v4; a passagem de v5 pelo MCP é coberta pelos testes do servidor, não pelo smoke). README com seção 118. `git diff --check` limpo, exceto espaço no fim de `userData:` nos `.meta` gerados pelo Unity (formato do próprio Unity). Pendente: T012/T013 (crossfade) e `report.md` (ver resposta).
