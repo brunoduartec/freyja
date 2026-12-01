@@ -173,5 +173,68 @@ namespace Freyja.StudioProof.Tests
             Assert.Throws<TargetInvocationException>(()=>Prepare(bad));
             Assert.That(EditorJsonUtility.ToJson(asset),Is.EqualTo(before));
         }
+
+        // Schema v3 (spec 109): prop único, âncora Humanoid e eventos attach/detach.
+        private string PropJson => WithRevision(File.ReadAllText(Fixture("action-prop-document.json")));
+        private object PreparePropJson(string json) => Importer.GetMethod("Prepare",Flags).Invoke(null,new object[] { json, Fixture("action-prop-catalog.json"), Destination });
+        private static object FieldOf(object target,string name) => target.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(target);
+        private static object PropertyOf(object target,string name) => target.GetType().GetProperty(name).GetValue(target);
+
+        [Test] public void V3PropPreparesPrefabAndGlobalEventTimes()
+        {
+            var prepared = PreparePropJson(PropJson);
+            var prefab = (GameObject)FieldOf(prepared,"propPrefab");
+            Assert.That(prefab,Is.Not.Null);
+            Assert.That(prefab.name,Is.EqualTo("StudioFishingRod"));
+            var times = (double[])FieldOf(prepared,"eventTimes");
+            Assert.That(times[0],Is.EqualTo(0.2).Within(1e-9), "attach no 1º segmento");
+            Assert.That(times[1],Is.EqualTo(0.8333333730697632 + 0.5).Within(1e-9), "detach no 2º segmento");
+        }
+
+        [Test] public void V3ApplyWritesDirectPrefabAnchorAndEvents()
+        {
+            Apply(PreparePropJson(PropJson));
+            var asset = AssetDatabase.LoadAssetAtPath<ScriptableObject>(Destination);
+            Assert.That(asset,Is.Not.Null);
+            Assert.That((bool)PropertyOf(asset,"HasProp"),Is.True);
+            Assert.That(PropertyOf(asset,"PropAnchorSemanticId"),Is.EqualTo("RightHand"));
+            Assert.That(PropertyOf(asset,"PropPrefab"),Is.Not.Null);
+            var events = ((System.Collections.IEnumerable)PropertyOf(asset,"Events")).Cast<object>().ToList();
+            Assert.That(events.Count,Is.EqualTo(2));
+            Assert.That(PropertyOf(events[0],"Type"),Is.EqualTo("attach"));
+            Assert.That((float)PropertyOf(events[0],"GlobalTimeSeconds"),Is.EqualTo(0.2f).Within(1e-5f));
+            Assert.That(PropertyOf(events[1],"Type"),Is.EqualTo("detach"));
+            Assert.That((float)PropertyOf(events[1],"GlobalTimeSeconds"),Is.EqualTo(1.3333334f).Within(1e-5f));
+        }
+
+        [TestCase("\"semanticId\": \"RightHand\"", "\"semanticId\": \"Head\"", "âncora não é mão")]
+        [TestCase("\"localTimeSeconds\": 0.2", "\"localTimeSeconds\": 5", "tempo fora da duração")]
+        [TestCase("\"schemaVersion\": 3", "\"schemaVersion\": 2", "v2 com campos v3")]
+        [TestCase("\"schemaVersion\": 3", "\"schemaVersion\": 7", "versão desconhecida")]
+        public void InvalidV3DocumentIsRejectedAndNothingIsWritten(string from, string to, string label)
+        {
+            var json = File.ReadAllText(Fixture("action-prop-document.json")).Replace(from, to);
+            Assert.That(json,Does.Contain(to), label + ": substituição aplicada");
+            Assert.Throws<TargetInvocationException>(() => PreparePropJson(WithRevision(json)), label);
+            Assert.That(AssetDatabase.LoadMainAssetAtPath(Destination),Is.Null, label);
+        }
+
+        [Test] public void AttachAtSegmentEndAndDetachAtNextStartIsRejected()
+        {
+            var json = File.ReadAllText(Fixture("action-prop-document.json"))
+                .Replace("\"localTimeSeconds\": 0.2", "\"localTimeSeconds\": 0.8333333730697632")
+                .Replace("\"localTimeSeconds\": 0.5", "\"localTimeSeconds\": 0");
+            Assert.Throws<TargetInvocationException>(() => PreparePropJson(WithRevision(json)), "colisão global na fronteira");
+            Assert.That(AssetDatabase.LoadMainAssetAtPath(Destination),Is.Null);
+        }
+
+        [Test] public void AttachAfterDetachIsRejected()
+        {
+            var json = File.ReadAllText(Fixture("action-prop-document.json"))
+                .Replace("\"segmentId\": \"dc4d748b-2c2e-4db3-a6c8-a15993c52567\"", "\"segmentId\": \"71b0a195-c2f4-4b2b-9a5d-f750696915da\"")
+                .Replace("\"localTimeSeconds\": 0.2", "\"localTimeSeconds\": 0.9");
+            Assert.Throws<TargetInvocationException>(() => PreparePropJson(WithRevision(json)), "attach depois do detach");
+            Assert.That(AssetDatabase.LoadMainAssetAtPath(Destination),Is.Null);
+        }
     }
 }

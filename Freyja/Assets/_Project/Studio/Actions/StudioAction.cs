@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Freyja.Studio.Actions
@@ -28,6 +29,22 @@ namespace Freyja.Studio.Actions
         }
     }
 
+    // Schema v3 (spec 109): evento attach/detach com tempo global já calculado na importação.
+    [Serializable]
+    public sealed class StudioActionEvent
+    {
+        [SerializeField] private string eventId, propInstanceId, eventType, segmentId;
+        [SerializeField] private float globalTimeSeconds;
+
+        public string Id => eventId;
+        public string PropInstanceId => propInstanceId;
+        public string Type => eventType;
+        public string SegmentId => segmentId;
+        public float GlobalTimeSeconds => globalTimeSeconds;
+
+        public StudioActionEvent() { }
+    }
+
     // Definition only: execution state belongs to the actor, never to this asset.
     public sealed class StudioAction : ScriptableObject
     {
@@ -38,6 +55,24 @@ namespace Freyja.Studio.Actions
         [SerializeField] private AnimationClip clip;
         [SerializeField] private StudioActionSegment[] segments = Array.Empty<StudioActionSegment>();
         [SerializeField] private string appliedStateHash;
+        // v3: prop único com referência direta ao prefab original, âncora Humanoid e ajuste local.
+        [SerializeField] private string propInstanceId, propAnchorSemanticId, propAnchorNodePath;
+        [SerializeField] private GameObject propPrefab;
+        [SerializeField] private Vector3 propLocalPosition, propLocalPivot;
+        [SerializeField] private Vector3 propLocalScale = Vector3.one;
+        [SerializeField] private Quaternion propLocalRotation = Quaternion.identity;
+        [SerializeField] private StudioActionEvent[] events = Array.Empty<StudioActionEvent>();
+
+        public bool HasProp => !string.IsNullOrEmpty(propInstanceId) && propPrefab != null;
+        public GameObject PropPrefab => propPrefab;
+        public string PropInstanceId => propInstanceId;
+        public string PropAnchorSemanticId => propAnchorSemanticId;
+        public string PropAnchorNodePath => propAnchorNodePath;
+        public Vector3 PropLocalPosition => propLocalPosition;
+        public Quaternion PropLocalRotation => propLocalRotation;
+        public Vector3 PropLocalScale => propLocalScale;
+        public Vector3 PropLocalPivot => propLocalPivot;
+        public IReadOnlyList<StudioActionEvent> Events => events ?? Array.Empty<StudioActionEvent>();
 
         public string ActionId => actionId;
         public string Revision => revision;

@@ -63,6 +63,8 @@ namespace Freyja.NpcScheduling.Unity
         private readonly Dictionary<string,Transform> smartObjectPoints=new Dictionary<string,Transform>(StringComparer.Ordinal);
         private readonly Dictionary<string,Claim> claims=new Dictionary<string,Claim>(StringComparer.Ordinal);
         private readonly Dictionary<string,GameObject> equippedProps=new Dictionary<string,GameObject>(StringComparer.Ordinal);
+        // Props de ações v3, chaveados pelo token da operação (executionId/operationId).
+        private readonly Dictionary<string,GameObject> actionProps=new Dictionary<string,GameObject>(StringComparer.Ordinal);
         private readonly Dictionary<string,Operation> operations=new Dictionary<string,Operation>(StringComparer.Ordinal);
         private readonly ConditionalWeakTable<ActivityOperation,TerminalOperation> terminalOperations =
             new ConditionalWeakTable<ActivityOperation,TerminalOperation>();
@@ -114,6 +116,8 @@ namespace Freyja.NpcScheduling.Unity
         {
             foreach(GameObject prop in equippedProps.Values)DestroyEquippedProp(prop);
             equippedProps.Clear();
+            foreach(GameObject prop in actionProps.Values)DestroyEquippedProp(prop);
+            actionProps.Clear();
         }
 
         public bool TryGetTargetlessPoint(string activityId,string action,string requestedNpcId,out string pointId)
@@ -274,6 +278,7 @@ namespace Freyja.NpcScheduling.Unity
             if(active.StudioActionToken!=null)
             {
                 if(!animations.CancelAction(active.StudioActionToken))return false;
+                ReleaseActionProp(active);
                 active.Status=OperationStatus.Cancelled; operations.Remove(active.Value.Id); RememberTerminal(active); return true;
             }
             if(active.Status!=OperationStatus.Running)
@@ -331,6 +336,8 @@ namespace Freyja.NpcScheduling.Unity
                 }
                 if(!selected) { SetFailed(operation,"studio_action_missing"); return; }
                 string token=operation.ExecutionId+"/"+operation.Value.Id;
+                string executionId=operation.ExecutionId;
+                animations.ActionEventSink=ev=>ApplyActionEvent(token,executionId,selected,ev);
                 if(!animations.TryBeginAction(selected,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
                 operation.StudioActionToken=token;
                 return;
@@ -406,6 +413,13 @@ namespace Freyja.NpcScheduling.Unity
         public void CleanupExecution(string requestedNpcId,string executionId)
         {
             if(!String.Equals(npcId,requestedNpcId,StringComparison.Ordinal)||String.IsNullOrWhiteSpace(executionId))return;
+            foreach(string token in new List<string>(actionProps.Keys))
+            {
+                if(!token.StartsWith(executionId+"/",StringComparison.Ordinal))continue;
+                animations?.CancelAction(token);
+                DestroyEquippedProp(actionProps[token]);
+                actionProps.Remove(token);
+            }
             if(!equippedProps.TryGetValue(executionId,out GameObject prop))return;
             DestroyEquippedProp(prop);
             equippedProps.Remove(executionId);
@@ -501,8 +515,49 @@ namespace Freyja.NpcScheduling.Unity
         private ActivityOperationResult FailAndForgetAfterSet(Operation operation,string reason)
         {SetFailed(operation,reason);return FailAndForget(operation,reason);}
         private ActivityOperationResult FailAndForget(Operation operation,string reason)
-        { operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Failed(reason??"operation_failed"); }
+        { ReleaseActionProp(operation); operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Failed(reason??"operation_failed"); }
         private ActivityOperationResult SucceedAndForget(Operation operation)
-        { operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Succeeded(operation.Value.Target); }
+        { ReleaseActionProp(operation); operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Succeeded(operation.Value.Target); }
+
+        private string ApplyActionEvent(string token,string executionId,StudioAction action,StudioActionEvent ev)
+        {
+            if(!action.HasProp) return "prop_missing";
+            if(ev.Type=="attach")
+            {
+                if(actionProps.ContainsKey(token)) return "prop_already_attached";
+                if(!HasOwnedClaim(executionId)||!IsOwnedClaimValid(executionId)) return "prop_requires_owned_reservation";
+                var hand=animations.ResolveHumanBone(String.Equals(action.PropAnchorSemanticId,"LeftHand",StringComparison.Ordinal)?HumanBodyBones.LeftHand:HumanBodyBones.RightHand);
+                if(!hand) return "prop_hand_unavailable";
+                var root=new GameObject("FreyjaActionProp");
+                root.transform.SetParent(hand,false);
+                root.transform.localPosition=action.PropLocalPosition;
+                root.transform.localRotation=action.PropLocalRotation;
+                root.transform.localScale=action.PropLocalScale;
+                var instance=Instantiate(action.PropPrefab,root.transform,false);
+                if(instance==null){DestroyEquippedProp(root);return "prop_instantiation_failed";}
+                // O pivot desloca o modelo dentro da raiz, como na prévia: efeito equivalente a pos - R*(pivot*escala).
+                instance.transform.localPosition=-action.PropLocalPivot;
+                actionProps[token]=root;
+                return null;
+            }
+            if(ev.Type=="detach")
+            {
+                if(!actionProps.TryGetValue(token,out GameObject prop)) return "prop_not_attached";
+                DestroyEquippedProp(prop);
+                actionProps.Remove(token);
+                return null;
+            }
+            return "prop_event_invalid";
+        }
+
+        private void ReleaseActionProp(Operation operation)
+        {
+            if(operation?.StudioActionToken==null)return;
+            if(actionProps.TryGetValue(operation.StudioActionToken,out GameObject prop))
+            {
+                DestroyEquippedProp(prop);
+                actionProps.Remove(operation.StudioActionToken);
+            }
+        }
     }
 }

@@ -10,6 +10,20 @@ using UnityEngine.TestTools;
 
 namespace Freyja.NpcAnimation.Tests
 {
+    // Coleta os eventos entregues pelo binding; falha no tipo indicado para testar a propagação do motivo.
+    public sealed class ActionEventRecorder
+    {
+        public readonly System.Collections.Generic.List<string> Delivered = new System.Collections.Generic.List<string>();
+        public string FailOnType;
+        public string Handle(object ev)
+        {
+            var type = ev.GetType().GetProperty("Type").GetValue(ev) as string;
+            var time = (float)ev.GetType().GetProperty("GlobalTimeSeconds").GetValue(ev);
+            Delivered.Add(type + "@" + time.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture));
+            return type == FailOnType ? "prop_fail" : null;
+        }
+    }
+
     public sealed class StudioActionPlaybackTests
     {
         private static Type Find(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).First(t => t != null);
@@ -37,7 +51,7 @@ namespace Freyja.NpcAnimation.Tests
             actionType.GetField("durationSeconds",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(action,clip.length);
             actionType.GetField("rigSignature",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(action,"33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48");
         }
-        [TearDown] public void Cleanup() { UnityEngine.Object.DestroyImmediate(actor); UnityEngine.Object.DestroyImmediate(action); }
+        [TearDown] public void Cleanup() { UnityEngine.Object.DestroyImmediate(actor); UnityEngine.Object.DestroyImmediate(action); if(testProp) UnityEngine.Object.DestroyImmediate(testProp); }
         private bool Begin(string id) { var args=new object[] {action,id,null}; var result=(bool)type.GetMethod("TryBeginAction").Invoke(bindings,args); if (!result) TestContext.WriteLine("Start rejected: "+args[2]); return result; }
         private bool Cancel(string id) => (bool)type.GetMethod("CancelAction").Invoke(bindings,new object[] { id });
         private void SetSequence(params AnimationClip[] clips)
@@ -182,6 +196,99 @@ namespace Freyja.NpcAnimation.Tests
             var graph=type.GetField("actionGraph",PrivateInstance).GetValue(bindings);
             Assert.That((bool)graph.GetType().GetMethod("IsValid").Invoke(graph,null),Is.False);
             yield return null;
+        }
+
+        // Schema v3 (spec 109): eventos attach/detach entregues pelo relógio da ação, uma única vez por execução.
+        private GameObject testProp;
+        private ActionEventRecorder recorder;
+
+        private void SetProp(params (string type, float globalTime)[] events)
+        {
+            testProp = new GameObject("TestActionProp");
+            var actionType = action.GetType();
+            actionType.GetField("propInstanceId",PrivateInstance).SetValue(action,"c1111111-1111-4111-8111-111111111111");
+            actionType.GetField("propAnchorSemanticId",PrivateInstance).SetValue(action,"RightHand");
+            actionType.GetField("propPrefab",PrivateInstance).SetValue(action,testProp);
+            var eventType = Find("Freyja.Studio.Actions.StudioActionEvent");
+            var array = Array.CreateInstance(eventType, events.Length);
+            for (var i = 0; i < events.Length; i++)
+            {
+                var ev = Activator.CreateInstance(eventType);
+                eventType.GetField("eventId",PrivateInstance).SetValue(ev,"event-" + i);
+                eventType.GetField("propInstanceId",PrivateInstance).SetValue(ev,"c1111111-1111-4111-8111-111111111111");
+                eventType.GetField("eventType",PrivateInstance).SetValue(ev,events[i].type);
+                eventType.GetField("segmentId",PrivateInstance).SetValue(ev,"segment-0");
+                eventType.GetField("globalTimeSeconds",PrivateInstance).SetValue(ev,events[i].globalTime);
+                array.SetValue(ev,i);
+            }
+            actionType.GetField("events",PrivateInstance).SetValue(action,array);
+        }
+
+        private void UseRecorder(string failOnType = null)
+        {
+            recorder = new ActionEventRecorder { FailOnType = failOnType };
+            var eventType = Find("Freyja.Studio.Actions.StudioActionEvent");
+            var sinkType = typeof(Func<,>).MakeGenericType(eventType, typeof(string));
+            var parameter = System.Linq.Expressions.Expression.Parameter(eventType, "ev");
+            var call = System.Linq.Expressions.Expression.Call(System.Linq.Expressions.Expression.Constant(recorder), typeof(ActionEventRecorder).GetMethod("Handle"), parameter);
+            var sink = System.Linq.Expressions.Expression.Lambda(sinkType, call, parameter).Compile();
+            type.GetProperty("ActionEventSink").SetValue(bindings, sink);
+        }
+
+        [Test] public void EventsDeliverOnceInOrderAcrossAdvancesAndCompletion()
+        {
+            SetSequence(clip);
+            var length = clip.length;
+            Assert.That(length, Is.GreaterThan(0.6f), "o detach de 0,5 s precisa ocorrer antes do fim do clip");
+            SetProp(("attach", 0f), ("detach", 0.5f));
+            UseRecorder();
+            Assert.That(Begin("events-once"), Is.True);
+            Assert.That(recorder.Delivered, Is.EqualTo(new[] { "attach@0.000" }), "attach em zero entregue no início");
+            Advance(0.2f);
+            Assert.That(recorder.Delivered.Count, Is.EqualTo(1), "nenhum evento antes do instante do detach");
+            Advance(0.4f);
+            Assert.That(recorder.Delivered, Is.EqualTo(new[] { "attach@0.000", "detach@0.500" }));
+            Advance(length);
+            Assert.That(State, Is.EqualTo("completed"));
+            Assert.That(recorder.Delivered.Count, Is.EqualTo(2), "conclusão não duplica eventos");
+            Assert.That(type.GetProperty("ActionEventSink").GetValue(bindings), Is.Null, "sink liberado no término");
+        }
+
+        [Test] public void OneFrameCrossingSeveralEventsDeliversAllInOrder()
+        {
+            SetSequence(clip);
+            SetProp(("attach", 0.1f), ("detach", 0.3f));
+            UseRecorder();
+            Assert.That(Begin("events-frame"), Is.True);
+            Assert.That(recorder.Delivered.Count, Is.EqualTo(0));
+            Advance(0.5f);
+            Assert.That(recorder.Delivered.Count, Is.EqualTo(2), "um quadro que cruza os dois eventos entrega ambos");
+            Assert.That(recorder.Delivered[0].StartsWith("attach@"), Is.True);
+            Assert.That(recorder.Delivered[1].StartsWith("detach@"), Is.True);
+            Cancel("events-frame");
+        }
+
+        [Test] public void FailureFromPropEventStopsActionAndReportsReason()
+        {
+            SetSequence(clip);
+            SetProp(("attach", 0f), ("detach", 0.4f));
+            UseRecorder("attach");
+            Assert.That(Begin("events-fail"), Is.False, "falha no attach de zero impede o início");
+            Assert.That(State, Is.EqualTo("failed"));
+            Assert.That(type.GetProperty("ActionFailure").GetValue(bindings).ToString(), Is.EqualTo("prop_fail"));
+            Assert.That(type.GetProperty("ActionEventSink").GetValue(bindings), Is.Null);
+            var graph = type.GetField("actionGraph",PrivateInstance).GetValue(bindings);
+            Assert.That((bool)graph.GetType().GetMethod("IsValid").Invoke(graph,null),Is.False, "grafo liberado após falha");
+        }
+
+        [Test] public void ActionWithoutPropDeliversNoEvents()
+        {
+            SetSequence(clip);
+            UseRecorder();
+            Assert.That(Begin("no-prop"), Is.True);
+            Advance(clip.length + 0.1f);
+            Assert.That(recorder.Delivered.Count, Is.EqualTo(0));
+            Assert.That(State, Is.EqualTo("completed"));
         }
     }
 }

@@ -78,17 +78,17 @@
 
 ### Tests for User Story 3
 
-- [ ] T016 [P] [US3] Acrescentar testes de importação v1/v2/v3, resolução de prefab/anchor, validação dos eventos e rollback da revisão inválida em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofActionImporterTests.cs`.
-- [ ] T017 [P] [US3] Acrescentar testes de Play Mode para entrega no instante, evento cruzado por delta de frame, ordem, claim, isolamento de duas execuções, cleanup terminal e atividade legada em `Freyja/Assets/_Project/NpcAnimation091/Tests/PlayMode/StudioActionPlaybackTests.cs`.
+- [X] T016 [P] [US3] Acrescentar testes de importação v1/v2/v3, resolução de prefab/anchor, validação dos eventos e rollback da revisão inválida em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofActionImporterTests.cs`.
+- [ ] T017 (parcial) [P] [US3] Acrescentar testes de Play Mode para entrega no instante, evento cruzado por delta de frame, ordem, claim, isolamento de duas execuções, cleanup terminal e atividade legada em `Freyja/Assets/_Project/NpcAnimation091/Tests/PlayMode/StudioActionPlaybackTests.cs`.
 
 ### Implementation for User Story 3
 
-- [ ] T018 [US3] Estender `StudioAction` para serializar prop, anchor/fit e eventos v3, preservando leitura dos campos legados v1/v2 em `Freyja/Assets/_Project/Studio/Actions/StudioAction.cs`.
-- [ ] T019 [US3] Atualizar importador para validar todos os segmentos/eventos, resolver prop e anchor por identidade Unity, gravar referências diretas e reverter falha sem escrita parcial em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofActionImporter.cs`.
-- [ ] T020 [US3] Integrar cursor temporal e entrega ordenada de eventos à operação sequencial existente, preservando identidade, root motion e cancelamento em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/NpcAnimatorBindings.cs`.
-- [ ] T021 [US3] Fazer a porta da atividade manter uma instância de prop e claim por `ExecutionId`, aplicar attach/detach recebidos e limpar prop/reserva em conclusão, `schedule_end`, falha, cancelamento e desativação em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/NpcUnityActivityPorts.cs`.
-- [ ] T022 [US3] Executar Edit Mode e Play Mode no Unity, inspecionar Console e registrar resultado dos eventos, fronteiras, claims, cleanup, concorrência e regressão em `specs/109-action-prop-events/report.md`.
-- [ ] T023 [US3] Criar build Player da fixture que referencia prefab/rig/clips originais e confirmar que runtime não resolve asset por `AssetDatabase`; registrar BuildReport e limitações em `specs/109-action-prop-events/report.md`.
+- [X] T018 [US3] Estender `StudioAction` para serializar prop, anchor/fit e eventos v3, preservando leitura dos campos legados v1/v2 em `Freyja/Assets/_Project/Studio/Actions/StudioAction.cs`.
+- [X] T019 [US3] Atualizar importador para validar todos os segmentos/eventos, resolver prop e anchor por identidade Unity, gravar referências diretas e reverter falha sem escrita parcial em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioProofActionImporter.cs`.
+- [X] T020 [US3] Integrar cursor temporal e entrega ordenada de eventos à operação sequencial existente, preservando identidade, root motion e cancelamento em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/NpcAnimatorBindings.cs`.
+- [ ] T021 (implementado; não verificado) [US3] Fazer a porta da atividade manter uma instância de prop e claim por `ExecutionId`, aplicar attach/detach recebidos e limpar prop/reserva em conclusão, `schedule_end`, falha, cancelamento e desativação em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/NpcUnityActivityPorts.cs`.
+- [ ] T022 (parcial) [US3] Executar Edit Mode e Play Mode no Unity, inspecionar Console e registrar resultado dos eventos, fronteiras, claims, cleanup, concorrência e regressão em `specs/109-action-prop-events/report.md`.
+- [X] T023 [US3] Criar build Player da fixture que referencia prefab/rig/clips originais e confirmar que runtime não resolve asset por `AssetDatabase`; registrar BuildReport e limitações em `specs/109-action-prop-events/report.md`.
 
 **Checkpoint**: Uma ação v3 completa o ciclo no jogo sem objeto compartilhado, reserva perdida, operação pendente ou regressão do fluxo legado.
 
@@ -152,3 +152,11 @@
 - T011/T012 [X]: `action-event-state.test.mjs` (9 casos: sem prop, estado inicial, attach/detach exatos, último evento, busca em ordens diferentes, fronteira e colisão, limites, eventos inválidos) e `action-event-state.js` (`propStateAt`, função pura com tolerância de 1e-9 para somas de durações). `npm test`: 62/62.
 - T013/T014 [X]: `preview-scene.js` (`setSequenceProp`, `applySequencePropState` dentro de `seekSequence`, osso resolvido por sufixo `mixamorig*` porque o GLB do clip tem raiz `IvoBatista_1`); `app.js` (`sequencePropPlan`, `propStateLabel`, atualização ao editar com a prévia aberta); `index.html` (`#propState`); `server.mjs` (`action-event-state.js` na lista de estáticos).
 - T015 [X]: `ui-action-prop-preview.check.mjs` contra o Studio Docker: 22/22 (sem prop: "Sem prop"; estados antes/no/entre/depois de attach e detach; busca inversa com mesma pose; imagens anexado x solto diferentes; reprodução termina solto; sem erros de página). Ações de teste removidas.
+- T016 [X]: `StudioProofActionImporterTests` 26/26 (inclui 5 casos v3: prefab direto, tempos globais, Apply com referências, e 4 recusas + 2 colisão/ordem com nenhuma escrita). Fixtures `action-prop-document.json` e `action-prop-catalog.json`.
+- T017 [ ] parcial: `StudioActionPlaybackTests` 12/12 em Play Mode (8 originais, incluindo atividade legada, e 4 novos: entrega única em ordem, quadro cruzando dois eventos, falha do sink propagada com grafo liberado, ação sem prop). Não cobertos: claims reais com dois NPCs e cleanup por `schedule_end` pela porta.
+- T018 [X]: `StudioAction` serializa prop (prefab direto, âncora, fit) e eventos com tempo global; campos legados preservados.
+- T019 [X]: importador valida v3 (campos estritos, âncora nos `bones` do clip, prefab resolvido, eventos, colisão, ordem) e grava sem escrita parcial; hash de estado inclui prop e eventos.
+- T020 [X]: `NpcAnimatorBindings` entrega eventos por (anterior, atual], tempo zero no início e fim antes de `completed`, via `ActionEventSink`; cursor único por execução.
+- T021 [ ] implementado, não verificado: `NpcUnityActivityPorts` cria o prop sob o osso Humanoid da âncora, por token; libera em sucesso, falha, cancelamento e `CleanupExecution`. Falta validar claims e cleanup em Play Mode.
+- T022 [ ] parcial: Edit Mode `StudioProof*`/`NpcAnimation` sem falhas novas; suíte completa com 98 testes e 6 falhas em `WorldBuilder.IntegrationTests` (área não alterada; não investigadas). Console sem erros novos além do ruído conhecido do UnityGLTF.
+- T023 [X]: build Player macOS `Succeeded` (BuildReport: 30 erros = ruído UnityGLTF, 349 avisos, 138.9 MB) com fixture temporária: asset da ação, `StudioFishingRod.prefab` (malha, material, textura) e clip `UAL1_Standard.fbx` incluídos por referência direta. Fixture e build removidos.

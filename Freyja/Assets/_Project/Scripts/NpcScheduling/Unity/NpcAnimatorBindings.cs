@@ -67,6 +67,9 @@ namespace Freyja.NpcScheduling.Unity
         private float actionElapsed, actionDuration;
         private int actionSegmentIndex = -1;
         private bool actionRootMotion, actionCleanupPending;
+        private int actionEventCursor;
+        // Recebe cada evento attach/detach cruzado na ordem do tempo global; retorna motivo de falha ou null.
+        public Func<StudioActionEvent,string> ActionEventSink { get; set; }
         public string ActionState { get; private set; } = "idle";
         public string ActionFailure { get; private set; }
         public int ActionSegmentIndex => actionSegmentIndex;
@@ -104,6 +107,8 @@ namespace Freyja.NpcScheduling.Unity
                 animator.applyRootMotion=false;
                 SetAnimationOperationActive(true);
                 ActionFailure=null; ActionState="running";
+                actionEventCursor=0;
+                if(!DeliverActionEvents(0f)){reason=ActionFailure;return false;}
                 actionGraph.Play();
                 return true;
             }
@@ -140,10 +145,12 @@ namespace Freyja.NpcScheduling.Unity
             if(nextElapsed>=actionDuration)
             {
                 actionElapsed=actionDuration;
+                if(!DeliverActionEvents(actionDuration)) return;
                 EndAction("completed",null);
                 return;
             }
             actionElapsed=nextElapsed;
+            if(!DeliverActionEvents(actionElapsed)) return;
             var segmentStart=0f;
             for(var i=0;i<activeStudioAction.SegmentCount;i++)
             {
@@ -162,6 +169,25 @@ namespace Freyja.NpcScheduling.Unity
                 segmentStart=segmentEnd;
             }
             EndAction("failed","action_segment_unavailable");
+        }
+
+        // Entrega, em ordem, os eventos com tempo global até upTo; cada evento ocorre uma única vez por execução.
+        private bool DeliverActionEvents(float upTo)
+        {
+            var events=activeStudioAction.Events;
+            while(actionEventCursor<events.Count && events[actionEventCursor].GlobalTimeSeconds<=upTo+0.00001f)
+            {
+                var ev=events[actionEventCursor];
+                actionEventCursor++;
+                var failure=ActionEventSink?.Invoke(ev);
+                if(failure!=null){EndAction("failed",failure);return false;}
+            }
+            return true;
+        }
+
+        public Transform ResolveHumanBone(HumanBodyBones bone)
+        {
+            return animator && animator.isHuman ? animator.GetBoneTransform(bone) : null;
         }
 
         private void SetActionSegment(int index,float localTime)
@@ -187,6 +213,8 @@ namespace Freyja.NpcScheduling.Unity
                 SetAnimationOperationActive(false);
                 activeStudioAction=null;
                 actionSegmentIndex=-1;
+                actionEventCursor=0;
+                ActionEventSink=null;
                 actionCleanupPending=false;
                 ActionFailure=failure; ActionState=state;
                 return true;

@@ -23,6 +23,8 @@ namespace Freyja.StudioProof.Editor
             internal StudioAction destination;
             internal string path, before, destinationGuid, catalogPath, catalogHash, json;
             internal bool divergent, alreadyApplied;
+            internal GameObject propPrefab;
+            internal double[] eventTimes = Array.Empty<double>();
         }
 
         internal static Action BeforeSaveForTests;
@@ -59,8 +61,11 @@ namespace Freyja.StudioProof.Editor
             var existing = AssetDatabase.LoadMainAssetAtPath(path);
             if (existing && !(existing is StudioAction)) throw new InvalidOperationException("Destino ocupado por outro tipo de asset.");
             var doc = ParseObject(json);
-            Fields(doc, "schemaVersion,id,name,catalogGenerationId,rig,segments,revision");
-            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] != 1 && (int)doc["schemaVersion"] != 2)) throw new InvalidOperationException("Schema inválido.");
+            var declaredVersion = doc["schemaVersion"]?.Type == JTokenType.Integer ? (int)doc["schemaVersion"] : 0;
+            Fields(doc, declaredVersion == 3
+                ? "schemaVersion,id,name,catalogGenerationId,rig,segments,prop,events,revision"
+                : "schemaVersion,id,name,catalogGenerationId,rig,segments,revision");
+            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] != 1 && (int)doc["schemaVersion"] != 2 && (int)doc["schemaVersion"] != 3)) throw new InvalidOperationException("Schema inválido.");
             var schemaVersion = (int)doc["schemaVersion"];
             Uuid(doc["id"]); Str(doc["name"]); Hex(doc["revision"], 64); Hex(doc["catalogGenerationId"], 32);
             var rig = doc["rig"] as JObject; Fields(rig, "guid,localFileId,signature"); Identity(rig); Hex(rig["signature"],64);
@@ -80,6 +85,8 @@ namespace Freyja.StudioProof.Editor
             if (!animator || !animator.isHuman || RigSignature(animator.transform) != (string)rig["signature"])
                 throw new InvalidOperationException("A hierarquia do rig original mudou.");
             var clips = new AnimationClip[segments.Count];
+            var catalogItems = new JObject[segments.Count];
+            var durations = new double[segments.Count];
             for (var i = 0; i < segments.Count; i++)
             {
                 if (!(segments[i] is JObject segment)) throw new InvalidOperationException($"Segmento {i + 1} inválido.");
@@ -93,6 +100,7 @@ namespace Freyja.StudioProof.Editor
                     (string)item["guid"] == (string)clipId["guid"] && (string)item["localFileId"] == (string)clipId["localFileId"]).ToArray();
                 if (matches.Length != 1) throw new InvalidOperationException($"Clip ausente ou duplicado no catálogo no segmento {i + 1}.");
                 var item = matches[0];
+                catalogItems[i] = item; durations[i] = duration;
                 if ((string)item["status"] != "ready" || (bool?)item["loop"] != false ||
                     (string)item["sourceAsset"]?["guid"] != (string)clipId["guid"] || (string)item["sourceAsset"]?["localFileId"] != (string)clipId["localFileId"] ||
                     (string)item["character"]?["guid"] != (string)rig["guid"] || (string)item["character"]?["localFileId"] != (string)rig["localFileId"] ||
@@ -103,6 +111,9 @@ namespace Freyja.StudioProof.Editor
                     throw new InvalidOperationException($"Clip original indisponível ou incompatível no segmento {i + 1}.");
                 clips[i] = clip;
             }
+            GameObject propPrefab = null;
+            var eventTimes = Array.Empty<double>();
+            if (schemaVersion == 3) (propPrefab, eventTimes) = ValidateProp(doc, items, catalogItems, durations);
             var asset = existing as StudioAction;
             if (asset && !string.IsNullOrEmpty(asset.ActionId) && asset.ActionId != (string)doc["id"]) throw new InvalidOperationException("O destino pertence a outra ação.");
             var before = asset ? EditorJsonUtility.ToJson(asset) : null;
@@ -111,7 +122,8 @@ namespace Freyja.StudioProof.Editor
             var actual = asset ? StateHash(asset) : null;
             return new Prepared { document=doc, clips=clips, destination=asset, path=path, before=before, json=json,
                 destinationGuid=asset ? AssetDatabase.AssetPathToGUID(path) : null, catalogPath=catalogPath, catalogHash=Hash(catalogJson), divergent=asset && stored != actual,
-                alreadyApplied=asset && stored == actual && asset.Revision == (string)doc["revision"] };
+                alreadyApplied=asset && stored == actual && asset.Revision == (string)doc["revision"],
+                propPrefab=propPrefab, eventTimes=eventTimes };
         }
 
         internal static void Apply(Prepared p)
@@ -141,6 +153,7 @@ namespace Freyja.StudioProof.Editor
                     target.FindPropertyRelative("durationSeconds").floatValue=(float)(double)source["durationSeconds"];
                     target.FindPropertyRelative("clip").objectReferenceValue=p.clips[i];
                 }
+                ApplyProp(s, d, p);
                 s.ApplyModifiedProperties();
                 s.Update(); s.FindProperty("appliedStateHash").stringValue=StateHash(asset); s.ApplyModifiedProperties();
                 EditorUtility.SetDirty(asset); BeforeSaveForTests?.Invoke(); AssetDatabase.SaveAssetIfDirty(asset); Undo.CollapseUndoOperations(group);
@@ -172,7 +185,134 @@ namespace Freyja.StudioProof.Editor
                 if (legacy && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(legacy,out string guid,out long id)) values.Add(guid+":"+id.ToString(CultureInfo.InvariantCulture));
                 else values.Add(legacy ? "unstable-reference" : "missing-reference");
             }
+            var propPrefabValue=s.FindProperty("propPrefab").objectReferenceValue;
+            values.Add("prop="+(s.FindProperty("propInstanceId").stringValue ?? ""));
+            values.Add(s.FindProperty("propAnchorSemanticId").stringValue ?? "");
+            values.Add(s.FindProperty("propAnchorNodePath").stringValue ?? "");
+            if (propPrefabValue && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(propPrefabValue,out string propGuid,out long propLocal)) values.Add(propGuid+":"+propLocal.ToString(CultureInfo.InvariantCulture));
+            else values.Add(propPrefabValue ? "unstable-reference" : "missing-reference");
+            var pos=s.FindProperty("propLocalPosition").vector3Value; var rot=s.FindProperty("propLocalRotation").quaternionValue;
+            var scale=s.FindProperty("propLocalScale").vector3Value; var pivot=s.FindProperty("propLocalPivot").vector3Value;
+            values.Add(string.Join(",",new[]{pos.x,pos.y,pos.z,rot.x,rot.y,rot.z,rot.w,scale.x,scale.y,scale.z,pivot.x,pivot.y,pivot.z}
+                .Select(v=>v.ToString("R",CultureInfo.InvariantCulture))));
+            var eventsProperty=s.FindProperty("events");
+            for(var i=0;i<eventsProperty.arraySize;i++)
+            {
+                var ev=eventsProperty.GetArrayElementAtIndex(i);
+                values.Add(string.Join("|",ev.FindPropertyRelative("eventId").stringValue ?? "",ev.FindPropertyRelative("propInstanceId").stringValue ?? "",
+                    ev.FindPropertyRelative("eventType").stringValue ?? "",ev.FindPropertyRelative("segmentId").stringValue ?? "",
+                    ev.FindPropertyRelative("globalTimeSeconds").floatValue.ToString("R",CultureInfo.InvariantCulture)));
+            }
             return Hash(JsonConvert.SerializeObject(values));
+        }
+
+        // Schema v3: um prop, âncora Humanoid presente em todo clip, referência direta ao prefab e dois eventos.
+        private static (GameObject prefab, double[] eventTimes) ValidateProp(JObject doc, JArray items, JObject[] catalogItems, double[] durations)
+        {
+            var eventsToken = doc["events"] as JArray;
+            if (eventsToken == null) throw new InvalidOperationException("Lista de eventos obrigatória.");
+            if (doc["prop"] == null || doc["prop"].Type == JTokenType.Null)
+            {
+                if (eventsToken.Count != 0) throw new InvalidOperationException("Eventos exigem um prop.");
+                return (null, Array.Empty<double>());
+            }
+            var prop = doc["prop"] as JObject;
+            Fields(prop, "id,asset,anchor,fit"); Uuid(prop["id"]);
+            var propAsset = prop["asset"] as JObject; Fields(propAsset, "guid,localFileId"); Identity(propAsset);
+            var anchor = prop["anchor"] as JObject; Fields(anchor, "semanticId,nodePath");
+            var semantic = (string)anchor["semanticId"];
+            if (semantic != "RightHand" && semantic != "LeftHand") throw new InvalidOperationException("A âncora deve ser RightHand ou LeftHand.");
+            Str(anchor["nodePath"]);
+            var fit = prop["fit"] as JObject; Fields(fit, "localPosition,localRotation,localScale,localPivot");
+            Vector(fit["localPosition"], 3, false, "posição"); Vector(fit["localRotation"], 4, false, "rotação");
+            Vector(fit["localScale"], 3, true, "escala"); Vector(fit["localPivot"], 3, false, "pivot");
+            var rotation = fit["localRotation"].Select(v => (double)v).ToArray();
+            if (Math.Sqrt(rotation.Sum(v => v * v)) < 1e-8) throw new InvalidOperationException("Quaternion nulo.");
+            foreach (var item in catalogItems)
+            {
+                var bones = item["bones"] as JArray;
+                if (bones == null || !bones.OfType<JObject>().Any(b => (string)b["semanticId"] == semantic && (string)b["nodePath"] == (string)anchor["nodePath"]))
+                    throw new InvalidOperationException("A âncora do prop não existe no rig da ação.");
+            }
+            var propItems = items.OfType<JObject>().Where(item => (string)item["type"] == "prop" &&
+                (string)item["guid"] == (string)propAsset["guid"] && (string)item["localFileId"] == (string)propAsset["localFileId"]).ToArray();
+            if (propItems.Length != 1 || (string)propItems[0]["status"] != "ready")
+                throw new InvalidOperationException("Prop ausente, duplicado ou indisponível no catálogo.");
+            var prefab = Resolve(propAsset) as GameObject;
+            if (!prefab) throw new InvalidOperationException("Prefab original do prop indisponível.");
+
+            var starts = new System.Collections.Generic.Dictionary<string,(double start, double duration)>(StringComparer.Ordinal);
+            var segments = (JArray)doc["segments"];
+            double cursor = 0;
+            for (var i = 0; i < segments.Count; i++) { starts[(string)segments[i]["id"]] = (cursor, durations[i]); cursor += durations[i]; }
+            if (eventsToken.Count != 2) throw new InvalidOperationException("Com prop, a ação exige exatamente um attach e um detach.");
+            var propId = (string)prop["id"];
+            var ids = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            var times = new double[2];
+            var byType = new System.Collections.Generic.Dictionary<string,double>(StringComparer.Ordinal);
+            for (var i = 0; i < 2; i++)
+            {
+                var ev = eventsToken[i] as JObject;
+                Fields(ev, "id,propInstanceId,type,segmentId,localTimeSeconds"); Uuid(ev["id"]);
+                if (!ids.Add((string)ev["id"])) throw new InvalidOperationException("ID de evento repetido.");
+                if ((string)ev["propInstanceId"] != propId) throw new InvalidOperationException("Evento referencia outra instância de prop.");
+                var type = (string)ev["type"];
+                if (type != "attach" && type != "detach") throw new InvalidOperationException("Tipo de evento não suportado.");
+                if (byType.ContainsKey(type)) throw new InvalidOperationException("Cada tipo de evento aparece uma vez nesta versão.");
+                if (!starts.TryGetValue((string)ev["segmentId"], out var segment)) throw new InvalidOperationException("O segmento do evento não existe na sequência.");
+                if (!Number(ev["localTimeSeconds"], out var local) || local < 0 || local > segment.duration)
+                    throw new InvalidOperationException("Tempo local fora da duração do segmento.");
+                times[i] = segment.start + local;
+                byType[type] = times[i];
+            }
+            if (!byType.ContainsKey("attach") || !byType.ContainsKey("detach")) throw new InvalidOperationException("A ação exige um attach e um detach.");
+            var attach = byType["attach"]; var detach = byType["detach"];
+            if (Math.Abs(attach - detach) < 1e-9) throw new InvalidOperationException("Attach e detach não podem ocupar o mesmo tempo global.");
+            if (attach > detach) throw new InvalidOperationException("O attach deve preceder o detach na sequência.");
+            return (prefab, times);
+        }
+
+        private static void Vector(JToken token, int length, bool positive, string field)
+        {
+            if (!(token is JArray array) || array.Count != length) throw new InvalidOperationException("Vetor de " + field + " inválido.");
+            foreach (var value in array)
+            {
+                if (!Number(value, out var n)) throw new InvalidOperationException("Vetor de " + field + " inválido.");
+                if (positive && n <= 0) throw new InvalidOperationException("A escala deve ser positiva.");
+            }
+        }
+
+        private static void ApplyProp(SerializedObject s, JObject d, Prepared p)
+        {
+            var prop = d["prop"] as JObject;
+            var fit = prop?["fit"] as JObject;
+            s.FindProperty("propInstanceId").stringValue = prop != null ? (string)prop["id"] : "";
+            s.FindProperty("propAnchorSemanticId").stringValue = prop != null ? (string)prop["anchor"]["semanticId"] : "";
+            s.FindProperty("propAnchorNodePath").stringValue = prop != null ? (string)prop["anchor"]["nodePath"] : "";
+            s.FindProperty("propPrefab").objectReferenceValue = p.propPrefab;
+            s.FindProperty("propLocalPosition").vector3Value = fit != null ? Vec3(fit["localPosition"]) : Vector3.zero;
+            s.FindProperty("propLocalRotation").quaternionValue = fit != null ? Quat(fit["localRotation"]) : Quaternion.identity;
+            s.FindProperty("propLocalScale").vector3Value = fit != null ? Vec3(fit["localScale"]) : Vector3.one;
+            s.FindProperty("propLocalPivot").vector3Value = fit != null ? Vec3(fit["localPivot"]) : Vector3.zero;
+            var events = (d["events"] as JArray) ?? new JArray();
+            var serialized = s.FindProperty("events");
+            serialized.arraySize = prop != null ? events.Count : 0;
+            for (var i = 0; prop != null && i < events.Count; i++)
+            {
+                var source = (JObject)events[i]; var target = serialized.GetArrayElementAtIndex(i);
+                target.FindPropertyRelative("eventId").stringValue = (string)source["id"];
+                target.FindPropertyRelative("propInstanceId").stringValue = (string)source["propInstanceId"];
+                target.FindPropertyRelative("eventType").stringValue = (string)source["type"];
+                target.FindPropertyRelative("segmentId").stringValue = (string)source["segmentId"];
+                target.FindPropertyRelative("globalTimeSeconds").floatValue = (float)p.eventTimes[i];
+            }
+        }
+
+        private static Vector3 Vec3(JToken t) { var a = (JArray)t; return new Vector3((float)(double)a[0], (float)(double)a[1], (float)(double)a[2]); }
+        private static Quaternion Quat(JToken t)
+        {
+            var a = (JArray)t;
+            return Quaternion.Normalize(new Quaternion((float)(double)a[0], (float)(double)a[1], (float)(double)a[2], (float)(double)a[3]));
         }
         private static UnityEngine.Object Resolve(JObject id) => StudioProofSourceCatalog.Resolve(new StudioProofSourceCatalog.Item { guid=(string)id["guid"], localFileId=(string)id["localFileId"] });
         private static string RigSignature(Transform root) => Hash(string.Join("\n",root.GetComponentsInChildren<Transform>(true).Select(t => { var parts=new System.Collections.Generic.Stack<string>(); for(var c=t;c && c!=root;c=c.parent) parts.Push(c.name); return string.Join("/",parts); })));
