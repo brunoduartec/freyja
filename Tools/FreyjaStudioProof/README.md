@@ -351,3 +351,11 @@ Schema v5 acrescenta por segmento `speed` (0,25–4), `clipIn`/`clipOut` (segund
 **Limitações.** Crossfade adiado para o backlog. Root motion não se aplica, porque fica desligado durante a ação. A exportação e a importação foram verificadas pela ponte do Unity (`applied`), mas a fixture importada é apagada manualmente no Unity, porque a rota DELETE recusa ação importada.
 
 **Checks.** `ui-segment-timing.check.mjs` (conversão, velocidade, trecho, prévia, salvar v5, reabrir, exportar e importar pela ponte do Unity) roda em `/avancado`. Ele pede o Unity aberto em Edit Mode para a importação.
+
+## Templates na aba Ação e reprodução (spec 129)
+
+- Na aba Ação, **Template de ferramenta** adiciona um template salvo como clip e prop, ou só o prop. O encaixe vindo de template fica somente leitura, com **Editar no Template** (`/?template=<arquivo>`).
+- A ação guarda uma cópia do ajuste com `source { kind: "tooluse", templateId, revision }` (v5, no segmento e no prop). Quando o template muda, o aviso oferece **Atualizar** ou **Manter**; nada muda sozinho.
+- Clip em loop só é aceito na fase Execução (v5). Prop diferente do já existente é recusado com a oferta de usar só o clip (até a spec 119).
+- A prévia carrega ao abrir a ação e recarrega ao mudar; a timeline tem Reproduzir/Pausar, Parar, Repetir, régua clicável e arrastável, e teclado (espaço, Home, End; ←/→ quando a timeline tem o foco e nenhum clip está focado).
+- Checks: `ui-template-in-action.check.mjs` (cria e apaga um template de teste) e `ui-action-playback.check.mjs`. Ambos limpam as ações e as definições que criam.
