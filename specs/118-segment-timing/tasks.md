@@ -15,7 +15,7 @@
 
 ## Phase 3: US1 — Velocidade e trecho (P1)
 
-- [ ] T006 [US1] Controles de velocidade e in/out por segmento (`app.js`, `index.html`, `styles.css`); conversão explícita para v5 com prévia dos eventos.
+- [ ] T006 [US1] Velocidade e in/out no inspetor da timeline da 117 e na lista lateral (`app.js`, `index.html`, `styles.css`, `action-timeline.js`): largura do bloco = duração efetiva; conversão explícita para v5 com prévia dos eventos; check de navegador `ui-segment-timing.check.mjs` em `/avancado`.
 - [ ] T007 [US1] Preview com `timeScale`/tempo inicial por segmento em `preview-scene.js`.
 - [ ] T008 [P] [US1] Testes Edit Mode do importador v5 e Play Mode `StudioActionTimingTests.cs` (fronteiras ≤ 1 quadro, eventos no mesmo quadro do clip, root motion com speed ≠ 1).
 - [ ] T009 [US1] Importador e runtime (`StudioAction.cs`, `StudioProofActionImporter.cs`, `NpcAnimatorBindings.cs`).
@@ -29,4 +29,4 @@
 
 ## Phase 5: Polish
 
-- [ ] T014 Build Player, regressão v1–v4, README, `git diff --check`, `report.md`.
+- [ ] T014 Build Player, regressão v1–v4, schema MCP aceita v5 (smoke `mcp-actions.smoke.mjs`), checks `ui-*.check.mjs` em `/avancado`, README, `git diff --check`, `report.md` com "Para o plano de testes manuais".

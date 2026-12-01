@@ -6,7 +6,7 @@
 
 **Status**: Draft — planejada; implementação aguarda autorização explícita do usuário
 
-**Input**: Parte adiada do prompt 08.2 (velocidade positiva, trecho in/out, transição opcional, crossfade só se verificável no runtime); rascunho AC-5. Depende da 114. Pós-MVP: entra quando um caso real precisar.
+**Input**: Autorizada pelo usuário em 01/12/2026 ("pode seguir para a próxima, que acho que é a 118"). Parte adiada do prompt 08.2 (velocidade positiva, trecho in/out, transição opcional, crossfade só se verificável no runtime); rascunho AC-5. Depende da 114. Pós-MVP: entra quando um caso real precisar.
 
 ## User Scenarios & Testing
 
@@ -67,3 +67,5 @@ O autor escolhe corte seco (padrão) ou crossfade com duração limitada entre d
 
 - Gates aprovados ficam num arquivo versionado de capacidades por geração/rig (`Studio/Actions/timing-capabilities.json`), alterado só após medição registrada.
 - Curvas de velocidade, keyframes, layers e blend trees ficam fora.
+- A edição usa a timeline em faixas da 117 (largura do bloco = duração efetiva) e o inspetor; o MCP (116) aceita os campos novos pelo mesmo schema, sem ferramenta nova.
+- O passo goto (128) ainda não existe; se for implementado depois, usa a versão seguinte de schema e reaproveita o tempo efetivo desta spec.
