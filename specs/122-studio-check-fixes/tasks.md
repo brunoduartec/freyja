@@ -17,3 +17,4 @@
 - [x] T005 Container recriado. `ui-workspaces.check.mjs` **24/24**; `ui-save-apply.check.mjs` **17/17** (2º Salvar mantém a revisão em `collect_water` e `fish`); `ui-library-shortcut.check.mjs` **35/35**.
 - [x] T006 Efeitos do `ui-save-apply` revertidos: `Ilha_Principal.unity` por `git checkout` (diff de 8 linhas do encaixe de teste), 2 documentos de teste apagados de `Studio/Attachments/`, cena recarregada no Editor com `dirty=False`.
 - [x] T007 `git diff --check` sem problemas; commit na branch. Integração à `main` aguarda a avaliação do usuário.
+- [x] T008 Aprovado pelo usuário; merge na `main`, conteúdo idêntico ao da branch 122.
