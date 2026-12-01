@@ -56,7 +56,7 @@ Caminhos: `E/` = `Freyja/Assets/_Project/Editor/FreyjaStudioProof/`; `S/` = `Too
 - [x] T021 [US2] Exibir a explicação e a próxima ação quando o perfil não tiver animação compatível pronta, em `Tools/FreyjaStudioProof/app.js` — Evidência: `#sourceClipStatus` explica ausência de animação compatível e próxima ação.
 - [x] T022 [P] [US2] Testes de servidor: `characterId` válido, inválido ou ausente; repreparação; manifest com o personagem real; encaixe antigo de Ivo ainda abre, em `Tools/FreyjaStudioProof/server.test.mjs` — Evidência: testes de servidor para `characterId` e manifesto (43/43).
 - [x] T023 [P] [US2] Teste EditMode: `ResolveRequestedItem` com `characterId` de modelo inexistente falha com diagnóstico, em `Freyja/Assets/_Project/Editor/FreyjaStudioProof/Tests/EditMode/StudioProofApplicationMonitorTests.cs` — Evidência: `PreparationCharacterResolvesSampleAndRejectsUnknownModel` (em `StudioProofPreparationBridgeTests`, no mesmo arquivo).
-- [ ] T024 [US2] Validar os passos 3 e 4 do quickstart (prévia com o modelo escolhido) no Studio com o Unity aberto; registrar em `specs/112-studio-folder-pickers/report.md` — Parcial: navegador confirma filtro e `characterId`; prévia com modelo diferente de Ivo exige Editor interativo.
+- [X] T024 [US2] Validar os passos 3 e 4 do quickstart (prévia com o modelo escolhido) no Studio com o Unity aberto; registrar em `specs/112-studio-folder-pickers/report.md` — 01/12: `ui-other-model.check.mjs` 10/10 com Unity real: perfil Bento, aviso de animações de outro modelo, aviso de substituição, preparação no Unity (1/0), `Punch_Jab` pronta para Bento e prévia mostrando Bento (captura). Limitações: balde em escala de Ivo (gigante em Bento), Bento sem textura no preview, perfil de amostra não prepara animação sem preparar `IvoBatista` antes.
 
 **Checkpoint**: US1 + US2 entregam o objetivo de configurar animações com modelo, animação e prop.
 
@@ -76,7 +76,7 @@ Caminhos: `E/` = `Freyja/Assets/_Project/Editor/FreyjaStudioProof/`; `S/` = `Too
 ## Phase 6: Polish & Cross-Cutting
 
 - [x] T032 [P] Atualizar o fluxo de pastas e preparação em `Tools/FreyjaStudioProof/README.md` e `Freyja/Assets/_Project/Editor/FreyjaStudioProof/README.md` — Evidência: seções atualizadas nos dois README.
-- [ ] T033 Regressão SC-004: reabrir e aplicar um encaixe e uma sequência de ação salvos antes da mudança; registrar em `specs/112-studio-folder-pickers/report.md` — Parcial: reabertura/migração de encaixe antigo coberta por `server.test.mjs`; aplicação na cena não refeita.
+- [ ] T033 Regressão SC-004: reabrir e aplicar um encaixe e uma sequência de ação salvos antes da mudança; registrar em `specs/112-studio-folder-pickers/report.md` — Parcial 01/12: encaixes água/pesca aplicados na cena real pelo Studio (após as correções da 108) e ação v2 importada no Editor; porém os documentos foram criados nesta validação — não havia encaixe/sequência salvos antes da 112 na pasta do projeto para reabrir. Cena restaurada pelo Git.
 - [x] T034 Rodar `npm test` e EditMode completos e conferir o Console limpo; executar todo o `specs/112-studio-folder-pickers/quickstart.md` e marcar as tarefas com evidência — Evidência: `npm test` 43/43, EditMode 46/46, sem `error CS`; quickstart manual no Editor pendente.
 
 ## Phase 7: Ajuste solicitado durante a entrega — acesso à credencial
