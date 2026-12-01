@@ -4,6 +4,7 @@
 // Compõe a ação, salva, reabre e confere origem, encaixe somente leitura e recusas. Apaga a ação de teste ao fim.
 import { chromium } from "playwright-core";
 import { existsSync, readFileSync } from "node:fs";
+import { unlink } from "node:fs/promises";
 
 const url = (process.argv[2] ?? "http://127.0.0.1:18009/avancado").replace(/#.*$/, "");
 const origin = new URL(url).origin;
@@ -27,6 +28,7 @@ await context.addInitScript(value => { sessionStorage.setItem("freyja-studio-aut
 const page = await context.newPage();
 const errors = [];
 page.on("pageerror", error => errors.push(error.message));
+const created = [];
 let savedId = null, savedRevision = null;
 
 try {
@@ -78,6 +80,7 @@ try {
   savedId = await page.inputValue("#actionIdInput");
   const saved = await (await fetch(new URL(`/api/actions/${savedId}`, origin), { headers: { Authorization: `Bearer ${token}` } })).json();
   savedRevision = saved.revision;
+  created.push({ id: savedId, revision: savedRevision });
   check("ação salva guarda origem nos segmentos e no prop", saved.segments.every(segment => segment.source?.kind === "tooluse") &&
     saved.prop?.source?.templateId === fishing.id, `schemaVersion ${saved.schemaVersion}`);
   await page.reload();
@@ -88,13 +91,68 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("#sequenceSegments li").length === 2, null, { timeout: 30000 });
   check("ação reaberta mantém o encaixe somente leitura", await page.$eval("#fitScale", el => el.disabled));
 
+  // T006: template de teste (criado e apagado pelo check) muda de revisão; a ação mostra o aviso e Atualizar aplica a nova.
+  const testFile = "Teste_129_aviso.tooluse";
+  const templatesDir = new URL("../../Freyja/Assets/_Project/Studio/Templates/", import.meta.url);
+  const { existsSync: exists } = await import("node:fs");
+  const testPath = new URL(testFile, templatesDir);
+  const base = (await (await fetch(new URL("/api/templates/" + encodeURIComponent(fishing.file), origin))).json()).document;
+  const input = (overrides = {}) => ({ name: "Teste 129 aviso", animationId: `${base.animation.guid}:${base.animation.localFileId}`,
+    propId: `${base.prop.guid}:${base.prop.localFileId}`, hand: "RightHand", localPosition: base.localPosition, localRotation: base.localRotation,
+    localScale: base.localScale, localPivot: base.localPivot, ...overrides });
+  if (exists(testPath)) await unlink(testPath);
+  const createdTemplate = await fetch(new URL("/api/templates", origin), { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(input()) });
+  check("template de teste criado para o aviso", createdTemplate.status === 201, `status ${createdTemplate.status}`);
+  const createdBody = await createdTemplate.json();
+  try {
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
+    await page.waitForFunction(() => document.querySelectorAll("#actionTemplate option").length > 1, null, { timeout: 20000 });
+    await page.selectOption("#actionTemplate", testFile);
+    await page.waitForFunction(() => !document.querySelector("#addActionTemplate").disabled, null, { timeout: 60000 });
+    await page.selectOption("#actionTemplatePhase", "execute");
+    await page.click("#addActionTemplate");
+    await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success", null, { timeout: 20000 });
+    await page.click("#saveAction");
+    await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Salvo"), null, { timeout: 20000 });
+    const reopenedId = await page.inputValue("#actionIdInput");
+    savedId = reopenedId;
+    savedRevision = (await (await fetch(new URL(`/api/actions/${reopenedId}`, origin), { headers: { Authorization: `Bearer ${token}` } })).json()).revision;
+    created.push({ id: reopenedId, revision: savedRevision });
+    // Muda o template: nova revisão, ajuste diferente.
+    const changed = await fetch(new URL("/api/templates/" + encodeURIComponent(testFile), origin), { method: "PUT",
+      headers: { "Content-Type": "application/json", "If-Match": createdBody.etag, Authorization: `Bearer ${token}` },
+      body: JSON.stringify(input({ localPosition: base.localPosition.map((value, index) => (index === 0 ? value + 0.05 : value)) })) });
+    check("template de teste alterado (nova revisão)", changed.status === 200, `status ${changed.status}`);
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
+    await page.click("#actionAdvanced summary");
+    await page.fill("#actionIdInput", reopenedId);
+    await page.click("#loadAction");
+    await page.waitForFunction(() => document.querySelectorAll("#templateNotices li").length === 1, null, { timeout: 30000 });
+    const notice = await page.textContent("#templateNotices");
+    check("aviso de template mudou com Atualizar e Manter", /mudou desde que foi usado/.test(notice) &&
+      await page.$("#templateNotices button[data-template-action=update]") !== null, notice.slice(0, 80));
+    const fitBefore = await page.inputValue("#fitPositionX");
+    await page.click("#templateNotices button[data-template-action=update]");
+    await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success" || document.querySelector("#actionTemplateStatus").dataset.state === "warning" || document.querySelector("#actionTemplateStatus").dataset.state === "error", null, { timeout: 60000 });
+    check("atualizar aplica o ajuste da revisão nova", await page.$eval("#templateNotices", el => el.children.length) === 0 &&
+      (await page.inputValue("#fitPositionX")) !== fitBefore, `${fitBefore} → ${await page.inputValue("#fitPositionX")}`);
+  } finally {
+    await unlink(testPath).catch(() => {});
+  }
+
   check("nenhum erro de página", errors.length === 0, errors.join(" | "));
 } catch (error) {
   check("execução do check", false, error.message);
 } finally {
-  if (savedId && savedRevision) {
-    const removal = await fetch(new URL(`/api/actions/${savedId}`, origin), { method: "DELETE", headers: { "If-Match": `"${savedRevision}"`, Authorization: `Bearer ${token}` } });
+  for (const { id, revision } of created) {
+    const removal = await fetch(new URL(`/api/actions/${id}`, origin), { method: "DELETE", headers: { "If-Match": `"${revision}"`, Authorization: `Bearer ${token}` } });
     console.log(`limpeza: ação de teste removida (${removal.status})`);
+    // A gravação também escreve a definição na pasta de ações do Unity; remove a cópia de teste.
+    for (const ext of [".json", ".json.meta"]) {
+      await unlink(new URL(`../../Freyja/Assets/_Project/Studio/Actions/Definitions/${id}${ext}`, import.meta.url)).catch(() => {});
+    }
   }
   await browser.close();
 }

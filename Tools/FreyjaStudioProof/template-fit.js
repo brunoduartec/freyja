@@ -82,3 +82,8 @@ export function planTemplateAddition({ template, animation, draftProp, mode, pha
   } : null;
   return { ok: true, clip: wantsClip ? { phase } : null, prop, source };
 }
+
+/** "Manter": a cópia continua como está e passa a ser a revisão atual do template (spec 129, T006). */
+export function keepTemplateSource(source, template) {
+  return { ...source, revision: template.revision };
+}

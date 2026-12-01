@@ -5,6 +5,7 @@ import {
   clipLoopAllowed,
   createTemplateSource,
   handScaleOf,
+  keepTemplateSource,
   planTemplateAddition,
   templateSourceStatus,
   templateToFit,
@@ -149,4 +150,21 @@ test("escala da mão medida pela razão de escala mundial do osso e do corpo", (
   assert.equal(handScaleOf(100, 1), 100);
   assert.equal(handScaleOf(50, 0), 50);
   assert.equal(handScaleOf(0.01, 0.01), 1);
+});
+
+// Spec 129 (T006): "Atualizar" e "Manter" mudam só o que o autor escolheu.
+test("manter registra a revisão atual sem mexer no ajuste copiado", () => {
+  const source = { kind: "tooluse", templateId: TEMPLATE.id, revision: "rev-antiga" };
+  const kept = keepTemplateSource(source, { id: TEMPLATE.id, revision: "rev-nova" });
+  assert.deepEqual(kept, { kind: "tooluse", templateId: TEMPLATE.id, revision: "rev-nova" });
+  assert.equal(templateSourceStatus(kept, { id: TEMPLATE.id, revision: "rev-nova" }), "current");
+  assert.notEqual(kept, source, "não altera o objeto original");
+});
+
+test("atualizar usa o plano novo do template: ajuste e origem da revisão nova", () => {
+  const updated = { ...TEMPLATE, revision: "rev-nova", localPosition: [0.1, 0.2, 0.3] };
+  const plan = planTemplateAddition({ template: updated, animation: CLIP, draftProp: PROP_SAME, mode: "prop", phase: null, handScale: 100 });
+  assert.equal(plan.ok, true);
+  assert.deepEqual(plan.prop.fit.localPosition, [0.001, 0.002, 0.003]);
+  assert.equal(plan.source.revision, "rev-nova");
 });

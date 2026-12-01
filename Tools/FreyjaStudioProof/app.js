@@ -9,7 +9,7 @@ import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, ha
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 import { buildActionTimeline, moveEventLocalTime } from "./action-timeline.js";
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
-import { planTemplateAddition, templateSourceStatus } from "./template-fit.js";
+import { clipLoopAllowed, createTemplateSource, keepTemplateSource, planTemplateAddition, templateSourceStatus } from "./template-fit.js";
 
 // Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
 function reorderSequenceSegment(segmentId, targetIndex) {
@@ -567,6 +567,7 @@ function renderActionComposer() {
   updateWorkspaceChrome();
   renderActionProp();
   renderTemplateControls();
+  renderTemplateNotices();
   const list = $("sequenceSegments");
   list.replaceChildren(...segments.map((segment, index) => {
     const item = document.createElement("li");
@@ -838,6 +839,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
     if (![1, 2, 3, 4, 5].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
+    loadTemplateChoices().then(() => renderActionComposer());
     state.actionEtag = response.headers.get("ETag");
     state.actionSavedSnapshot = canonicalAction(draft);
     $("actionName").value = draft.name;
@@ -1349,6 +1351,106 @@ $("actionTemplate").addEventListener("change", async () => {
     setTemplateStatus(error.message, "error");
   }
   renderTemplateControls();
+});
+// Aviso de template desatualizado (spec 129, T006). Nada muda sozinho: Atualizar e Manter são escolhas do autor.
+function templateSourcesOf(draft) {
+  return [...(draft?.segments ?? []).map((segment) => segment.source), draft?.prop?.source].filter(Boolean);
+}
+
+function renderTemplateNotices() {
+  const seen = new Set();
+  const items = [];
+  for (const source of templateSourcesOf(state.actionDraft)) {
+    const status = templateSourceStatus(source, templateChoiceFor(source.templateId));
+    if (status === "none" || status === "current" || seen.has(source.templateId)) continue;
+    seen.add(source.templateId);
+    const item = document.createElement("li");
+    const text = document.createElement("span");
+    item.append(text);
+    if (status === "missing") {
+      text.textContent = "Template apagado ou fora da pasta: a cópia continua nesta ação.";
+    } else {
+      text.textContent = `${templateChoiceFor(source.templateId).name} mudou desde que foi usado nesta ação. `;
+      for (const [label, action] of [["Atualizar", "update"], ["Manter", "keep"]]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.dataset.templateAction = action;
+        button.dataset.templateId = source.templateId;
+        item.append(button);
+      }
+    }
+    items.push(item);
+  }
+  $("templateNotices").replaceChildren(...items);
+}
+
+// Atualizar: clip, prop e ajuste das origens deste template passam à revisão atual; os demais segmentos não mudam.
+async function updateTemplateSources(templateId) {
+  const draft = state.actionDraft;
+  const choice = templateChoiceFor(templateId);
+  if (!draft || !choice) return;
+  try {
+    const document = await fetchTemplateDocument(choice.file);
+    const animation = animationForTemplate(document);
+    if (!animation || animation.status !== "ready") return setTemplateStatus("O clip deste template não está pronto na geração atual.", "error");
+    const owned = draft.segments.filter((segment) => segment.source?.templateId === templateId);
+    const clipChanged = owned.some((segment) => segment.clip.guid !== animation.sourceAsset.guid || segment.clip.localFileId !== animation.sourceAsset.localFileId);
+    if (clipChanged) {
+      if (!sequenceRigMatches(draft, animation)) return setTemplateStatus("O clip atual do template é de outro rig desta ação.", "warning");
+      const blocked = owned.find((segment) => !clipLoopAllowed(animation.loop, segment.phase));
+      if (blocked) return setTemplateStatus("O clip atual do template está em loop e não cabe na fase deste segmento.", "warning");
+    }
+    const ownsProp = draft.prop?.source?.templateId === templateId;
+    let handScale = null;
+    if (ownsProp) {
+      await ensureTemplatePreview(choice.file);
+      const bone = animation.bones?.find((item) => item.semanticId === document.hand);
+      if (!bone) return setTemplateStatus("A animação deste template não tem a mão escolhida.", "warning");
+      handScale = preview.handScaleAt(bone.nodePath);
+      if (!(handScale > 0)) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
+    }
+    const next = createTemplateSource(document);
+    for (const segment of owned) {
+      if (segment.clip.guid !== animation.sourceAsset.guid || segment.clip.localFileId !== animation.sourceAsset.localFileId) {
+        segment.clip = { guid: animation.sourceAsset.guid, localFileId: animation.sourceAsset.localFileId };
+        segment.durationSeconds = animation.durationSeconds;
+        Object.assign(segment, timingFieldsFor(animation));
+      }
+      segment.source = next;
+    }
+    if (ownsProp) {
+      const plan = planTemplateAddition({ template: document, animation, draftProp: null, mode: "prop", phase: null, handScale });
+      draft.prop = { ...draft.prop, asset: plan.prop.asset, anchor: plan.prop.anchor, fit: plan.prop.fit, source: plan.source };
+      normalizeActionEvents(draft);
+    }
+    renderActionComposer();
+    if (state.sequencePreviewActive) await refreshSequenceProp();
+    setTemplateStatus("Template atualizado nesta ação. Salve para gravar a mudança.", "success");
+  } catch (error) {
+    setTemplateStatus(error.message, "error");
+  }
+}
+
+// Manter: registra a revisão atual do template e mantém a cópia do ajuste como está.
+function keepTemplateChoice(templateId) {
+  const choice = templateChoiceFor(templateId);
+  if (!state.actionDraft || !choice) return;
+  for (const segment of state.actionDraft.segments) {
+    if (segment.source?.templateId === templateId) segment.source = keepTemplateSource(segment.source, choice);
+  }
+  if (state.actionDraft.prop?.source?.templateId === templateId) {
+    state.actionDraft.prop.source = keepTemplateSource(state.actionDraft.prop.source, choice);
+  }
+  renderActionComposer();
+  setTemplateStatus("Mantido: a cópia segue como está nesta ação.", "success");
+}
+
+$("templateNotices").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-template-action]");
+  if (!button) return;
+  if (button.dataset.templateAction === "update") updateTemplateSources(button.dataset.templateId);
+  else keepTemplateChoice(button.dataset.templateId);
 });
 $("addActionTemplate").addEventListener("click", () => addActionTemplate());
 $("offerClipOnly").addEventListener("click", () => addActionTemplate("clip"));

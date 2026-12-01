@@ -18,10 +18,10 @@
 
 - [X] T005 [US1] "Adicionar template" na aba Ação: seletor de templates, opção "clip e prop" ou "só o prop", inserção na fase escolhida, prop/mão/ajuste e Attach/Detach nas bordas (ou escolhidos no inspetor, no caso "só o prop"); recusa clara para prop diferente (até a 119) e loop fora da Execução. Evidência: `ui-template-in-action.check.mjs` 11/11 em `/avancado` (loop recusado na Entrada, prop diferente recusado com oferta de só o clip, clip e prop adicionados, salvar e reabrir com origem). Ver `index.html` (bloco Template de ferramenta) e `app.js` (`addActionTemplate`). Os 9 checks `ui-*` existentes também passaram.
 - [X] T005a [US1] Encaixe somente leitura quando há `source`, com "Editar no Template" (`/?template=<arquivo>`); editor numérico só para ações sem template; teste no navegador. Evidência: encaixe com `#actionProp`, `#actionAnchor` e `#fit*` desabilitados quando há `prop.source`; link `#editTemplateLink` com `/?template=<arquivo>`; verificado no check acima.
-- [ ] T006 [US1] Aviso de template desatualizado com Atualizar/Manter.
+- [X] T006 [US1] Aviso de template desatualizado com Atualizar/Manter. Evidência: aviso na abertura e ao mudar revisão (`#templateNotices`), Atualizar reaplica clip/prop/ajuste só das origens do template, Manter registra a revisão; `ui-template-in-action.check.mjs` 15/15 (criou e apagou um template de teste para mudar a revisão).
 - [ ] T007 [US1] MCP: adicionar template à ação pelo mesmo caminho; smoke.
 - [ ] T008 [US1] Play Mode: prop da ação importada vs `ToolUseTemplatePlayer` ≤ 5 mm/1°.
-- [ ] T009 [US1] `ui-template-in-action.check.mjs` (compor com 2 templates, salvar, reabrir, desatualizar, atualizar).
+- [X] T009 [US1] `ui-template-in-action.check.mjs` (compor com 2 templates, salvar, reabrir, desatualizar, atualizar). Evidência: `ui-template-in-action.check.mjs` 15/15: dois templates do autor e um de teste, salvar, reabrir, aviso, atualizar, recusas e limpeza.
 
 ## Phase 4: US2 — Tocar a ação (P1)
 
