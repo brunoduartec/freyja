@@ -8,7 +8,8 @@ import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 import { buildActionTimeline, moveEventLocalTime } from "./action-timeline.js";
-import { effectiveDuration, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
+import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
+import { planTemplateAddition, templateSourceStatus } from "./template-fit.js";
 
 // Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
 function reorderSequenceSegment(segmentId, targetIndex) {
@@ -565,6 +566,7 @@ function renderActionComposer() {
   }
   updateWorkspaceChrome();
   renderActionProp();
+  renderTemplateControls();
   const list = $("sequenceSegments");
   list.replaceChildren(...segments.map((segment, index) => {
     const item = document.createElement("li");
@@ -574,7 +576,8 @@ function renderActionComposer() {
     const name = document.createElement("strong");
     name.textContent = actionCatalogClip(segment)?.name ?? "Clip indisponível";
     const detail = document.createElement("span");
-    detail.textContent = `${segment.durationSeconds.toFixed(3)} s · segmento ${index + 1}`;
+    detail.textContent = `${segment.durationSeconds.toFixed(3)} s · segmento ${index + 1}` +
+      (segment.source ? ` · de template: ${templateChoiceFor(segment.source.templateId)?.name ?? "template indisponível"}` : "");
     label.append(name, detail);
     const controls = document.createElement("div");
     controls.className = "sequence-segment-controls";
@@ -642,6 +645,19 @@ function propAnchorOptions(draft) {
 }
 
 // Mantém um attach e um detach ligados a segmentos existentes; referências órfãs são reancoradas explicitamente.
+// Tempo dos eventos (spec 118/129): a v5 guarda `clipTimeSeconds`; a UI trabalha em tempo local ao segmento.
+function localTimeOf(draft, event) {
+  if (!Number.isFinite(event?.clipTimeSeconds)) return event?.localTimeSeconds;
+  const segment = draft.segments.find((item) => item.id === event.segmentId);
+  return segment ? clipTimeToEffective(segment, event.clipTimeSeconds) : event.localTimeSeconds;
+}
+function timeFieldsFor(draft, segmentId, localTimeSeconds) {
+  if (draft.schemaVersion !== 5) return { localTimeSeconds };
+  const segment = draft.segments.find((item) => item.id === segmentId);
+  const clipTimeSeconds = segment && Number.isFinite(localTimeSeconds) ? effectiveToClipTime(segment, localTimeSeconds) : NaN;
+  return { clipTimeSeconds };
+}
+
 function normalizeActionEvents(draft) {
   if (!draft.prop) {
     draft.events = [];
@@ -658,13 +674,14 @@ function normalizeActionEvents(draft) {
     const current = (draft.events ?? []).find((event) => event.type === type);
     if (current && byId.has(current.segmentId)) return { ...current, propInstanceId: draft.prop.id };
     const fallback = fallbacks[type];
+    const local = current && Number.isFinite(localTimeOf(draft, current))
+      ? Math.min(Math.max(localTimeOf(draft, current), 0), fallback.segment.durationSeconds) : fallback.time;
     return {
       id: current?.id ?? crypto.randomUUID(),
       propInstanceId: draft.prop.id,
       type,
       segmentId: fallback.segment.id,
-      localTimeSeconds: current && Number.isFinite(current.localTimeSeconds)
-      ? Math.min(Math.max(current.localTimeSeconds, 0), fallback.segment.durationSeconds) : fallback.time,
+      ...timeFieldsFor(draft, fallback.segment.id, local),
     };
   });
 }
@@ -691,22 +708,29 @@ function renderActionProp() {
     "name",
     propKey,
   );
-  $("actionProp").disabled = segments.length === 0;
+  const locked = Boolean(draft?.prop?.source);
+  $("actionProp").disabled = segments.length === 0 || locked;
   const anchorOptions = propAnchorOptions(draft);
   const anchorKey = hasProp ? `${draft.prop.anchor.semanticId}|${draft.prop.anchor.nodePath}` : "";
   fillSelect($("actionAnchor"), anchorOptions.length ? anchorOptions : [{ id: "", name: "Nenhuma âncora de mão no rig" }], "name", anchorKey);
-  $("actionAnchor").disabled = !hasProp || anchorOptions.length === 0;
+  $("actionAnchor").disabled = !hasProp || anchorOptions.length === 0 || locked;
   const fit = hasProp ? draft.prop.fit : { localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1] };
   [["fitPositionX", fit.localPosition[0]], ["fitPositionY", fit.localPosition[1]], ["fitPositionZ", fit.localPosition[2]],
     ["fitRotationX", fit.localRotation[0]], ["fitRotationY", fit.localRotation[1]], ["fitRotationZ", fit.localRotation[2]],
     ["fitRotationW", fit.localRotation[3]], ["fitScale", fit.localScale[0]]].forEach(([id, value]) => { $(id).value = String(value); });
-  for (const id of ["fitPositionX", "fitPositionY", "fitPositionZ", "fitScale", "fitRotationX", "fitRotationY", "fitRotationZ", "fitRotationW"]) $(id).disabled = !hasProp;
+  for (const id of ["fitPositionX", "fitPositionY", "fitPositionZ", "fitScale", "fitRotationX", "fitRotationY", "fitRotationZ", "fitRotationW"]) $(id).disabled = !hasProp || locked;
+  $("templateLockNote").hidden = !locked;
+  if (locked) {
+    const choice = templateChoiceFor(draft.prop.source.templateId);
+    $("editTemplateLink").hidden = !choice;
+    if (choice) $("editTemplateLink").href = "/?template=" + encodeURIComponent(choice.file);
+  }
   const events = draft?.events ?? [];
   const attach = events.find((event) => event.type === "attach"), detach = events.find((event) => event.type === "detach");
   fillSegmentSelect($("attachSegment"), segments, attach?.segmentId);
   fillSegmentSelect($("detachSegment"), segments, detach?.segmentId);
-  $("attachTime").value = attach ? String(attach.localTimeSeconds) : "";
-  $("detachTime").value = detach ? String(detach.localTimeSeconds) : "";
+  $("attachTime").value = attach ? String(localTimeOf(draft, attach)) : "";
+  $("detachTime").value = detach ? String(localTimeOf(draft, detach)) : "";
   for (const id of ["attachSegment", "attachTime", "detachSegment", "detachTime"]) $(id).disabled = !hasProp;
 }
 
@@ -757,6 +781,7 @@ function readActionPropForm() {
   const anchorValue = $("actionAnchor").value || propAnchorOptions(draft)[0]?.id || "";
   const separator = anchorValue.indexOf("|");
   const sameAsset = draft.prop && draft.prop.asset.guid === item.sourceAsset.guid && draft.prop.asset.localFileId === item.sourceAsset.localFileId;
+  if (sameAsset && draft.prop.source) return;
   const scale = number("fitScale");
   const previousEvents = draft.events ?? [];
   draft.prop = {
@@ -771,9 +796,10 @@ function readActionPropForm() {
     },
   };
   const eventId = (type) => previousEvents.find((event) => event.type === type)?.id ?? crypto.randomUUID();
+  const attachSegment = $("attachSegment").value, detachSegment = $("detachSegment").value;
   draft.events = [
-    { id: eventId("attach"), propInstanceId: draft.prop.id, type: "attach", segmentId: $("attachSegment").value, localTimeSeconds: number("attachTime") },
-    { id: eventId("detach"), propInstanceId: draft.prop.id, type: "detach", segmentId: $("detachSegment").value, localTimeSeconds: number("detachTime") },
+    { id: eventId("attach"), propInstanceId: draft.prop.id, type: "attach", segmentId: attachSegment, ...timeFieldsFor(draft, attachSegment, number("attachTime")) },
+    { id: eventId("detach"), propInstanceId: draft.prop.id, type: "detach", segmentId: detachSegment, ...timeFieldsFor(draft, detachSegment, number("detachTime")) },
   ];
 }
 
@@ -843,7 +869,8 @@ async function persistActionDefinition() {
     rig: draft.rig,
     segments: draft.segments.map((segment) => (timed
       ? { id: segment.id, clip: segment.clip, durationSeconds: segment.durationSeconds, playback: "once", speed: segment.speed,
-        phase: segment.phase ?? "execute", clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn }
+        phase: segment.phase ?? "execute", clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn,
+        ...(segment.source ? { source: segment.source } : {}) }
       : { ...segment, phase: segment.phase ?? "execute" })),
     prop: draft.prop ?? null,
     events: draft.prop ? draft.events.map((event) => (timed
@@ -1160,6 +1187,173 @@ $("simulateCancel").addEventListener("click", () => {
   else setActionComposerStatus(`Cancelamento simulado em ${preview.sequenceTime.toFixed(3)} s: prop oculto e pose inicial.`, "success");
   renderActionComposer();
 });
+// Template de ferramenta na aba Ação (spec 129, T005/T005a). O encaixe vem do template, como cópia com origem.
+let templateChoices = [];
+const templatePhaseRank = { enter: 0, execute: 1, exit: 2 };
+const templatePhaseLabels = { enter: "Entrada", execute: "Execução", exit: "Saída" };
+
+async function fetchTemplateDocument(file) {
+  const response = await fetch("/api/templates/" + encodeURIComponent(file), { cache: "no-store" });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error ?? "Template indisponível.");
+  return body.document;
+}
+
+function templateChoiceFor(id) {
+  return templateChoices.find((item) => item.id === id) ?? null;
+}
+
+function setTemplateStatus(message, stateName = "") {
+  const node = $("actionTemplateStatus");
+  node.textContent = message;
+  node.dataset.state = stateName;
+}
+
+function previewReadyForTemplates() {
+  return Boolean(preview.character && preview.sequenceMode);
+}
+
+function renderTemplateControls() {
+  $("addActionTemplate").disabled = !$("actionTemplate").value || !previewReadyForTemplates();
+}
+
+async function loadTemplateChoices() {
+  try {
+    const response = await fetch("/api/templates", { cache: "no-store" });
+    const body = await response.json();
+    templateChoices = (body.templates ?? []).filter((item) => !item.error);
+  } catch {
+    templateChoices = [];
+  }
+  fillSelect($("actionTemplate"), [{ id: "", name: templateChoices.length ? "Escolha um template" : "Nenhum template salvo" },
+    ...templateChoices.map((item) => ({ id: item.file, name: item.name }))], "name", $("actionTemplate").value);
+  renderTemplateControls();
+}
+
+function animationForTemplate(document) {
+  return sourceCatalog?.items.find((item) => item.type === "animation" &&
+    item.id === `${document.animation?.guid}:${document.animation?.localFileId}`) ?? null;
+}
+
+// Prévia do personagem: o composer carrega com a ação (se houver clips) ou com o clip do template escolhido.
+async function ensureTemplatePreview(file) {
+  if (previewReadyForTemplates()) return true;
+  if (state.actionDraft?.segments?.length) {
+    await previewActionSequence();
+    return previewReadyForTemplates();
+  }
+  const animation = animationForTemplate(await fetchTemplateDocument(file));
+  if (!animation || animation.status !== "ready") return false;
+  await preview.loadSequence([animation]);
+  return previewReadyForTemplates();
+}
+
+function insertIndexForPhase(segments, phase) {
+  const rank = templatePhaseRank[phase];
+  const later = segments.findIndex((segment) => (templatePhaseRank[segment.phase ?? "execute"] ?? 1) > rank);
+  return later < 0 ? segments.length : later;
+}
+
+function createTemplateDraft(animation) {
+  return {
+    schemaVersion: 5, id: crypto.randomUUID(), name: $("actionName").value.trim() || "Nova ação",
+    catalogGenerationId: sourceCatalog.generationId, rig: { ...animation.character, signature: animation.rigSignature }, segments: [],
+  };
+}
+
+// Aplica o plano ao rascunho. Devolve false (com motivo na tela) quando a ação não pode virar v5.
+function applyTemplateToDraft(draft, plan, animation) {
+  state.actionDraft = draft;
+  if (draft.schemaVersion !== 5) {
+    if (draft.segments.length) convertDraftToV5();
+    else draft.schemaVersion = 5;
+    if (draft.schemaVersion !== 5) {
+      setTemplateStatus("Converta a ação para a v5 (velocidade e trecho) antes de usar templates.", "warning");
+      return false;
+    }
+  }
+  enableLifecycle(draft);
+  if (plan.clip) {
+    if (draft.segments.length >= maxSequenceSegments) {
+      setTemplateStatus(`A ação já tem ${maxSequenceSegments} segmentos.`, "warning");
+      return false;
+    }
+    const segment = {
+      id: crypto.randomUUID(), clip: { guid: animation.sourceAsset.guid, localFileId: animation.sourceAsset.localFileId },
+      durationSeconds: animation.durationSeconds, playback: "once", ...timingFieldsFor(animation),
+      phase: plan.clip.phase, source: plan.source,
+    };
+    const index = insertIndexForPhase(draft.segments, plan.clip.phase);
+    draft.segments = [...draft.segments.slice(0, index), segment, ...draft.segments.slice(index)];
+  }
+  if (plan.prop) {
+    draft.prop = { id: draft.prop?.id ?? crypto.randomUUID(), asset: plan.prop.asset, anchor: plan.prop.anchor, fit: plan.prop.fit, source: plan.prop.source };
+    normalizeActionEvents(draft);
+  }
+  return true;
+}
+
+async function addActionTemplate(modeOverride) {
+  const file = $("actionTemplate").value;
+  if (!templateChoices.some((item) => item.file === file)) return setTemplateStatus("Escolha um template.", "warning");
+  const mode = typeof modeOverride === "string" ? modeOverride : $("actionTemplateMode").value;
+  const phase = $("actionTemplatePhase").value;
+  $("offerClipOnly").hidden = true;
+  try {
+    const document = await fetchTemplateDocument(file);
+    const animation = animationForTemplate(document);
+    if (!animation || animation.status !== "ready") return setTemplateStatus("O clip deste template não está pronto na geração atual.", "error");
+    if (state.actionDraft && !sequenceRigMatches(state.actionDraft, animation)) return setTemplateStatus("O clip deste template é de outro rig desta ação.", "warning");
+    if (!(await ensureTemplatePreview(file))) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
+    const bone = animation.bones?.find((item) => item.semanticId === document.hand);
+    if (!bone) return setTemplateStatus("A animação deste template não tem a mão escolhida.", "warning");
+    const handScale = preview.handScaleAt(bone.nodePath);
+    if (!(handScale > 0)) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
+    const isNew = !state.actionDraft;
+    const draft = state.actionDraft ?? createTemplateDraft(animation);
+    const plan = planTemplateAddition({ template: document, animation, draftProp: draft.prop, mode, phase, handScale });
+    if (!plan.ok) {
+      setTemplateStatus(plan.message, "warning");
+      $("offerClipOnly").hidden = !plan.offerClipOnly;
+      return;
+    }
+    if (!applyTemplateToDraft(draft, plan, animation)) {
+      if (isNew) state.actionDraft = null;
+      return;
+    }
+    if (isNew) {
+      state.actionEtag = null;
+      state.actionSavedSnapshot = null;
+      $("actionName").value = draft.name;
+      $("actionIdInput").value = draft.id;
+    }
+    renderActionComposer();
+    if (state.sequencePreviewActive) await refreshSequenceProp();
+    const what = plan.clip && plan.prop ? "clip e prop" : plan.clip ? "clip" : "prop";
+    setTemplateStatus(`Template adicionado: ${what}. O encaixe fica somente leitura nesta ação; edite no template.`, "success");
+  } catch (error) {
+    setTemplateStatus(error.message, "error");
+  }
+}
+
+$("actionTemplate").addEventListener("change", async () => {
+  const file = $("actionTemplate").value;
+  $("offerClipOnly").hidden = true;
+  renderTemplateControls();
+  if (!file) return setTemplateStatus("");
+  setTemplateStatus("Preparando a prévia do personagem…");
+  try {
+    const ready = await ensureTemplatePreview(file);
+    setTemplateStatus(ready ? "" : "Aguardando a prévia do personagem. O clip deste template precisa estar pronto na geração atual.", ready ? "" : "warning");
+  } catch (error) {
+    setTemplateStatus(error.message, "error");
+  }
+  renderTemplateControls();
+});
+$("addActionTemplate").addEventListener("click", () => addActionTemplate());
+$("offerClipOnly").addEventListener("click", () => addActionTemplate("clip"));
+loadTemplateChoices();
+
 $("previewSequence").addEventListener("click", previewActionSequence);
 $("restoreActionPreview").addEventListener("click", restoreAttachmentPreview);
 // Biblioteca de ações (spec 117, T005/T006): lista e busca pela API de ações; abrir, duplicar e excluir.

@@ -4,7 +4,7 @@ import { mountStudioShell } from "./studio-shell.js";
 import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
 import { previewTransformToUnity } from "./attachment-transform.js";
 import { IDENTITY_TRANSFORM, canSave, draftFromTemplate, emptyDraft, handBone, isDirty, savePayload } from "./tool-template-state.js";
-import { boneLocalToTemplate, templateToFit as templateToBoneLocal } from "./template-fit.js";
+import { boneLocalToTemplate, handScaleOf, templateToFit as templateToBoneLocal } from "./template-fit.js";
 import { clampTemplateScale, maxTemplateScale, propSizeReport } from "./prop-size.js";
 
 const $ = (id) => document.getElementById(id);
@@ -45,7 +45,7 @@ function handScale() {
   if (!preview.boneObject || !preview.character) return 1;
   const hand = preview.boneObject.getWorldScale(preview.prop.position.clone());
   const body = preview.character.getWorldScale(preview.prop.position.clone());
-  return hand.x / (body.x || 1);
+  return handScaleOf(hand.x, body.x);
 }
 
 const animationById = (id) => state.library?.animations.find((item) => item.id === id);

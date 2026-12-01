@@ -44,3 +44,41 @@ export function templateSourceStatus(source, template) {
   if (!template) return "missing";
   return template.revision === source.revision ? "current" : "changed";
 }
+
+/**
+ * Escala da mão relativa ao personagem: escala mundial X do osso dividida pela do corpo (spec 129).
+ * Mesma conta usada pela tela Template; o Studio mede na prévia já carregada.
+ */
+export function handScaleOf(boneWorldScaleX, bodyWorldScaleX) {
+  return boneWorldScaleX / (bodyWorldScaleX || 1);
+}
+
+/**
+ * Planeja "Adicionar template" na aba Ação. Puro: não lê a prévia nem a API.
+ * mode: "clip-prop" (segmento + prop), "prop" (só o prop) ou "clip" (só o clip, usado na recusa de prop diferente).
+ * Devolve { ok:false, message, offerClipOnly? } ou { ok:true, clip, prop, source }.
+ */
+export function planTemplateAddition({ template, animation, draftProp, mode, phase, handScale }) {
+  const wantsClip = mode !== "prop";
+  const wantsProp = mode !== "clip";
+  const source = createTemplateSource(template);
+  if (wantsClip && !clipLoopAllowed(animation.loop, phase)) {
+    return { ok: false, message: "Animação em loop só é aceita na fase Execução: ela toca uma vez por iteração." };
+  }
+  const propId = `${template.prop.guid}:${template.prop.localFileId}`;
+  if (wantsProp && draftProp && `${draftProp.asset.guid}:${draftProp.asset.localFileId}` !== propId) {
+    return {
+      ok: false, offerClipOnly: true,
+      message: "A ação já tem outro prop. Até a 119 cada ação aceita um prop: use só o clip deste template.",
+    };
+  }
+  const nodePath = animation.bones?.find((bone) => bone.semanticId === template.hand)?.nodePath;
+  if (wantsProp && !nodePath) return { ok: false, message: "A animação deste template não tem a mão escolhida." };
+  const prop = wantsProp ? {
+    asset: { guid: template.prop.guid, localFileId: template.prop.localFileId },
+    anchor: { semanticId: template.hand, nodePath },
+    fit: templateToFit(template, handScale),
+    source,
+  } : null;
+  return { ok: true, clip: wantsClip ? { phase } : null, prop, source };
+}

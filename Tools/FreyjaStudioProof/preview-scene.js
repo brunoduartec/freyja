@@ -7,6 +7,7 @@ import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
 import { propStateAt } from "./action-event-state.js";
 import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
 import { effectiveDuration, effectiveToClipTime, validateSegmentTiming } from "./action-timing-state.js";
+import { handScaleOf } from "./template-fit.js";
 
 function assetUrl(path) {
   return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
@@ -420,6 +421,14 @@ export class PreviewScene {
     for (const texture of textures) texture.dispose();
     for (const material of materials) material.dispose();
     for (const geometry of geometries) geometry.dispose();
+  }
+
+  /** Escala relativa da mão (osso ÷ corpo) no personagem carregado; null antes do personagem (spec 129). */
+  handScaleAt(nodePath) {
+    if (!this.character) return null;
+    this.character.updateMatrixWorld(true);
+    const bone = findSkeletonBone(this.character, nodePath);
+    return handScaleOf(bone.getWorldScale(new THREE.Vector3()).x, this.character.getWorldScale(new THREE.Vector3()).x);
   }
 
   setBone(boneObject) {

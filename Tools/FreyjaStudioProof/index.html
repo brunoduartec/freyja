@@ -151,6 +151,16 @@
           <label for="actionClip">Clip preparado <select id="actionClip"><option value="">Escolha um clip compatível</option></select></label>
           <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
           <ol id="sequenceSegments" class="sequence-segments" aria-label="Ordem dos segmentos"></ol>
+          <fieldset id="actionTemplateFieldset" class="action-template">
+            <legend>Template de ferramenta</legend>
+            <p class="hint">Use um template salvo na aba Template. O encaixe do prop vem do template e é uma cópia: edite no template.</p>
+            <label for="actionTemplate">Template <select id="actionTemplate"><option value="">Nenhum template salvo</option></select></label>
+            <label for="actionTemplateMode">O que adicionar <select id="actionTemplateMode"><option value="clip-prop">Clip e prop</option><option value="prop">Só o prop</option></select></label>
+            <label for="actionTemplatePhase">Fase do clip <select id="actionTemplatePhase"><option value="enter">Entrada</option><option value="execute" selected>Execução</option><option value="exit">Saída</option></select></label>
+            <button id="addActionTemplate" type="button" disabled>Adicionar template</button>
+            <button id="offerClipOnly" type="button" hidden>Usar só o clip deste template</button>
+            <p id="actionTemplateStatus" class="hint" role="status"></p>
+          </fieldset>
           <button id="convertActionV5" type="button" hidden>Velocidade e trecho (converter para v5)</button>
           <div class="sequence-summary">
             <span>Duração total</span><output id="sequenceDuration">0.000 s</output>
@@ -172,6 +182,7 @@
           <fieldset id="actionPropFieldset" class="action-prop">
             <legend>Prop e eventos</legend>
             <p class="hint">Uma ação aceita no máximo um prop. Attach prende o prop na âncora e detach o solta. Os tempos são locais ao segmento escolhido.</p>
+            <p id="templateLockNote" class="hint" hidden>Encaixe vindo de template: somente leitura. <a id="editTemplateLink" href="/">Editar no Template</a></p>
             <label for="actionProp">Prop preparado <select id="actionProp"><option value="">Nenhum prop</option></select></label>
             <label for="actionAnchor">Âncora da mão <select id="actionAnchor" disabled><option value="">Escolha um prop</option></select></label>
             <fieldset class="action-fit">

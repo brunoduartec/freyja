@@ -4,6 +4,8 @@ import {
   boneLocalToTemplate,
   clipLoopAllowed,
   createTemplateSource,
+  handScaleOf,
+  planTemplateAddition,
   templateSourceStatus,
   templateToFit,
 } from "./template-fit.js";
@@ -76,4 +78,75 @@ test("estado da origem: atual, mudou ou sumiu", () => {
   assert.equal(templateSourceStatus(source, { id: "t1", revision: "rev-2" }), "changed");
   assert.equal(templateSourceStatus(source, null), "missing");
   assert.equal(templateSourceStatus(null, null), "none");
+});
+
+// Spec 129 (T005): planejamento puro de "Adicionar template" na aba Ação.
+const TEMPLATE = {
+  id: "11111111-2222-4333-8444-555555555555",
+  revision: "ef2e9686-afe3-4a65-9abc-cbb4c3f5e5c1",
+  animation: { guid: "a".repeat(32), localFileId: "7400000" },
+  prop: { guid: "b".repeat(32), localFileId: "2304344848807131956" },
+  hand: "RightHand",
+  localPosition: [0.5, 0.2, -0.1],
+  localRotation: [0, 0, 0, 1],
+  localScale: [1, 1, 1],
+  localPivot: [0.05, -0.1, 0.2],
+};
+const CLIP = { id: `${"a".repeat(32)}:7400000`, loop: false, bones: [{ semanticId: "RightHand", nodePath: "Ivo/Rig/RightHand" }] };
+const PROP_SAME = { id: "p1", asset: { guid: "b".repeat(32), localFileId: "2304344848807131956" } };
+const PROP_OTHER = { id: "p2", asset: { guid: "c".repeat(32), localFileId: "1" } };
+
+test("clip e prop: segmento com origem, prop com ajuste convertido, mão e nodePath do clip", () => {
+  const plan = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProp: null, mode: "clip-prop", phase: "enter", handScale: 100 });
+  assert.equal(plan.ok, true);
+  assert.deepEqual(plan.source, { kind: "tooluse", templateId: TEMPLATE.id, revision: TEMPLATE.revision });
+  assert.deepEqual(plan.clip, { phase: "enter" });
+  assert.deepEqual(plan.prop.fit, templateToFit(TEMPLATE, 100));
+  assert.deepEqual(plan.prop.anchor, { semanticId: "RightHand", nodePath: "Ivo/Rig/RightHand" });
+  assert.deepEqual(plan.prop.asset, TEMPLATE.prop);
+  assert.deepEqual(plan.prop.source, plan.source);
+});
+
+test("clip em loop é recusado fora da Execução com motivo, e aceito na Execução", () => {
+  const loop = { ...CLIP, loop: true };
+  const refused = planTemplateAddition({ template: TEMPLATE, animation: loop, draftProp: null, mode: "clip-prop", phase: "exit", handScale: 100 });
+  assert.equal(refused.ok, false);
+  assert.match(refused.message, /Execução/);
+  assert.equal(refused.offerClipOnly, undefined);
+  const accepted = planTemplateAddition({ template: TEMPLATE, animation: loop, draftProp: null, mode: "clip-prop", phase: "execute", handScale: 100 });
+  assert.equal(accepted.ok, true);
+});
+
+test("prop diferente do já existente é recusado e oferece só o clip", () => {
+  const refused = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProp: PROP_OTHER, mode: "clip-prop", phase: "enter", handScale: 100 });
+  assert.equal(refused.ok, false);
+  assert.equal(refused.offerClipOnly, true);
+  const clipOnly = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProp: PROP_OTHER, mode: "clip", phase: "enter", handScale: 100 });
+  assert.equal(clipOnly.ok, true);
+  assert.equal(clipOnly.prop, null);
+});
+
+test("prop igual ao já existente é reaproveitado", () => {
+  const plan = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProp: PROP_SAME, mode: "clip-prop", phase: "enter", handScale: 100 });
+  assert.equal(plan.ok, true);
+});
+
+test("só o prop: sem segmento, com ajuste e origem", () => {
+  const plan = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProp: null, mode: "prop", phase: null, handScale: 100 });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.clip, null);
+  assert.deepEqual(plan.prop.source, plan.source);
+});
+
+test("mão sem osso no clip é recusada com motivo", () => {
+  const noHand = { ...CLIP, bones: [{ semanticId: "LeftHand", nodePath: "Ivo/Rig/LeftHand" }] };
+  const refused = planTemplateAddition({ template: TEMPLATE, animation: noHand, draftProp: null, mode: "clip-prop", phase: "enter", handScale: 100 });
+  assert.equal(refused.ok, false);
+  assert.match(refused.message, /mão/);
+});
+
+test("escala da mão medida pela razão de escala mundial do osso e do corpo", () => {
+  assert.equal(handScaleOf(100, 1), 100);
+  assert.equal(handScaleOf(50, 0), 50);
+  assert.equal(handScaleOf(0.01, 0.01), 1);
 });

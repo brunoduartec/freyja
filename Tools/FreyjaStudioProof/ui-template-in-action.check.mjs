@@ -1,0 +1,104 @@
+// Verificação de template na aba Ação (spec 129, T005/T005a/T009) contra um Studio em execução.
+// Uso: node ui-template-in-action.check.mjs [url]
+// Usa os templates do autor "Pescar com vara" (clip em loop) e "Pegar balde" somente para leitura.
+// Compõe a ação, salva, reabre e confere origem, encaixe somente leitura e recusas. Apaga a ação de teste ao fim.
+import { chromium } from "playwright-core";
+import { existsSync, readFileSync } from "node:fs";
+
+const url = (process.argv[2] ?? "http://127.0.0.1:18009/avancado").replace(/#.*$/, "");
+const origin = new URL(url).origin;
+const executablePath = process.env.STUDIO_CHROME_PATH ??
+  ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/chromium", "/usr/bin/google-chrome"].find(existsSync);
+const results = [];
+const check = (name, ok, detail = "") => { results.push({ name, ok: Boolean(ok), detail }); console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? " — " + detail : ""}`); };
+
+const templates = (await (await fetch(new URL("/api/templates", origin))).json()).templates ?? [];
+const fishing = templates.find(item => item.file === "Pescar_com_vara.tooluse");
+const bucket = templates.find(item => item.file === "Pegar_balde.tooluse");
+if (!fishing || !bucket) {
+  console.log("BLOQUEIO: faltam os templates Pescar_com_vara.tooluse e/ou Pegar_balde.tooluse em /api/templates.");
+  process.exit(2);
+}
+
+const token = process.env.STUDIO_AGENT_TOKEN ?? readFileSync(new URL("./.env.studio", import.meta.url), "utf8").match(/^STUDIO_AGENT_TOKEN=(.*)$/m)?.[1]?.trim();
+const browser = await chromium.launch({ executablePath, headless: true, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+await context.addInitScript(value => { sessionStorage.setItem("freyja-studio-authoring", value); }, token);
+const page = await context.newPage();
+const errors = [];
+page.on("pageerror", error => errors.push(error.message));
+let savedId = null, savedRevision = null;
+
+try {
+  await page.goto(url + "#acao");
+  await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelectorAll("#actionTemplate option").length > 1, null, { timeout: 20000 });
+  check("botão de adicionar template começa desabilitado sem template escolhido", await page.$eval("#addActionTemplate", el => el.disabled));
+
+  // Pescar com vara: clip em loop. Na Entrada deve ser recusado com motivo; na Execução aceito.
+  await page.selectOption("#actionTemplate", fishing.file);
+  await page.waitForFunction(() => !document.querySelector("#addActionTemplate").disabled, null, { timeout: 60000 });
+  await page.fill("#actionName", "Pescar e lançar 129");
+  await page.selectOption("#actionTemplatePhase", "enter");
+  await page.click("#addActionTemplate");
+  await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "warning", null, { timeout: 20000 });
+  const loopRefusal = await page.textContent("#actionTemplateStatus");
+  check("clip em loop recusado na Entrada com motivo", /Execução/.test(loopRefusal), loopRefusal);
+  check("nenhum segmento criado na recusa", (await page.$$("#sequenceSegments li")).length === 0);
+
+  await page.selectOption("#actionTemplatePhase", "execute");
+  await page.click("#addActionTemplate");
+  await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success", null, { timeout: 20000 });
+  check("clip e prop do template adicionados na Execução", (await page.$$("#sequenceSegments li")).length === 1);
+  check("encaixe vindo de template fica somente leitura", await page.$eval("#actionProp", el => el.disabled) &&
+    await page.$eval("#fitScale", el => el.disabled) && await page.$eval("#fitPositionX", el => el.disabled));
+  check("nota e link 'Editar no Template' visíveis", !(await page.$eval("#templateLockNote", el => el.hidden)) &&
+    (await page.getAttribute("#editTemplateLink", "href")) === "/?template=" + encodeURIComponent(fishing.file));
+
+  // Pegar balde tem outro prop: recusa com oferta de só o clip.
+  await page.selectOption("#actionTemplate", bucket.file);
+  await page.waitForFunction(() => !document.querySelector("#addActionTemplate").disabled, null, { timeout: 60000 });
+  await page.selectOption("#actionTemplatePhase", "enter");
+  await page.click("#addActionTemplate");
+  await page.waitForFunction(() => !document.querySelector("#offerClipOnly").hidden, null, { timeout: 20000 });
+  check("prop diferente recusado com oferta de só o clip", /outro prop/.test(await page.textContent("#actionTemplateStatus")));
+  await page.click("#offerClipOnly");
+  await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success", null, { timeout: 20000 });
+  const segmentLabels = await page.$$eval("#sequenceSegments li", items => items.map(item => item.textContent));
+  check("só o clip de Pegar balde entra na Entrada, antes da Execução", segmentLabels.length === 2 &&
+    /de template: Pegar balde/.test(segmentLabels[0]) && /de template: Pescar com vara/.test(segmentLabels[1]), segmentLabels.join(" | "));
+
+  // Salvar, reabrir e conferir a origem.
+  await page.click("#saveAction");
+  try {
+    await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Salvo"), null, { timeout: 20000 });
+  } catch {
+    throw new Error("salvar não confirmou: " + await page.textContent("#actionComposerStatus"));
+  }
+  savedId = await page.inputValue("#actionIdInput");
+  const saved = await (await fetch(new URL(`/api/actions/${savedId}`, origin), { headers: { Authorization: `Bearer ${token}` } })).json();
+  savedRevision = saved.revision;
+  check("ação salva guarda origem nos segmentos e no prop", saved.segments.every(segment => segment.source?.kind === "tooluse") &&
+    saved.prop?.source?.templateId === fishing.id, `schemaVersion ${saved.schemaVersion}`);
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
+  await page.click("#actionAdvanced summary");
+  await page.fill("#actionIdInput", savedId);
+  await page.click("#loadAction");
+  await page.waitForFunction(() => document.querySelectorAll("#sequenceSegments li").length === 2, null, { timeout: 30000 });
+  check("ação reaberta mantém o encaixe somente leitura", await page.$eval("#fitScale", el => el.disabled));
+
+  check("nenhum erro de página", errors.length === 0, errors.join(" | "));
+} catch (error) {
+  check("execução do check", false, error.message);
+} finally {
+  if (savedId && savedRevision) {
+    const removal = await fetch(new URL(`/api/actions/${savedId}`, origin), { method: "DELETE", headers: { "If-Match": `"${savedRevision}"`, Authorization: `Bearer ${token}` } });
+    console.log(`limpeza: ação de teste removida (${removal.status})`);
+  }
+  await browser.close();
+}
+
+const failed = results.filter(item => !item.ok).length;
+console.log(`\n${results.length - failed}/${results.length} verificações passaram`);
+process.exit(failed ? 1 : 0);
