@@ -16,6 +16,7 @@ Fonte: `freyja-action-composer-prompts.zip` (SHA-256 `ac0d3a53…eb74689f7`), av
 | 4 | [116 · MCP e aceite ponta a ponta](../../116-action-mcp-e2e/spec.md) | 08.6 | — | 115 | `116-action-mcp-e2e` |
 | 5 | [117 · Biblioteca e timeline](../../117-action-library-timeline/spec.md) | 08.1/08.2/08.3 (adiados) | — | 114 | `117-action-library-timeline` |
 | 6 | [118 · Tempo do segmento](../../118-segment-timing/spec.md) | 08.2 (adiado) | v5 | 114 (+115) | `118-segment-timing` |
+| — | [128 · Passo de deslocamento (goto)](../../128-action-goto/spec.md) | pedido do usuário (01/12) | próxima livre | 114, 115, 117 | `128-action-goto` |
 | 7 | [119 · Vários props](../../119-multiple-props/spec.md) | 08.3 (adiado) | v6 | 109, 114 | `119-multiple-props` |
 
 **MVP do composer** = 109 → 114 → 115 → 116. As 117–119 fecham os itens que o ZIP pediu e o roadmap adiou; 117 pode ser antecipada (só depende da 114) se a falta de lista de ações atrapalhar.
