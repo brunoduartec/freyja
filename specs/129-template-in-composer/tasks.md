@@ -1,0 +1,34 @@
+# Tasks: Templates no Composer e reprodução da ação
+
+**Input**: `specs/129-template-in-composer/`. **Status**: planejado; última das specs de ação. Não iniciar sem autorização e sem 117, 118 e 119 integradas.
+
+**Regra de progresso**: marcar cada task `[X]` com evidência curta assim que concluída.
+
+## Phase 1: Setup
+
+- [ ] T001 Confirmar 117–119 na `main`; reler a conversão de `tool-template-state.js` e `ToolUseTemplatePlayer.cs`; registrar templates de teste ("Pegar balde", "Pescar com vara") em `quickstart.md`.
+
+## Phase 2: Foundational
+
+- [ ] T002 [P] Testes Node da conversão template→fit (vetores: mão direita/esquerda, escala, pivô) e da regra de loop só na Execução.
+- [ ] T003 Extrair `template-fit.js` e usá-lo na tela Template (sem mudar comportamento) e na Ação; validação de `source` e loop no `server.mjs`.
+- [ ] T004 [P] Teste Edit Mode: mesma conversão em C# com os vetores do T002.
+
+## Phase 3: US1 — Template como passo (P1)
+
+- [ ] T005 [US1] "Adicionar template" na aba Ação: seletor de templates, inserção na fase escolhida, prop/mão/ajuste e Attach/Detach nas bordas; recusa clara para prop diferente (até a 119) e loop fora da Execução.
+- [ ] T006 [US1] Aviso de template desatualizado com Atualizar/Manter.
+- [ ] T007 [US1] MCP: adicionar template à ação pelo mesmo caminho; smoke.
+- [ ] T008 [US1] Play Mode: prop da ação importada vs `ToolUseTemplatePlayer` ≤ 5 mm/1°.
+- [ ] T009 [US1] `ui-template-in-action.check.mjs` (compor com 2 templates, salvar, reabrir, desatualizar, atualizar).
+
+## Phase 4: US2 — Tocar a ação (P1)
+
+- [ ] T010 [P] [US2] Testes do estado de transporte em `action-timeline.test.mjs` (tocar, pausar, parar, repetir, seek pela régua, término simulado).
+- [ ] T011 [US2] Prévia carregada ao abrir/alterar a ação; remover "Pré-visualizar sequência".
+- [ ] T012 [US2] Controles na timeline, régua clicável/arrastável, atalhos (espaço, ←/→, Home/End), cursor único.
+- [ ] T013 [US2] `ui-action-playback.check.mjs`: abrir e tocar com 2 cliques; régua e prévia no mesmo instante; repetir; término simulado.
+
+## Phase 5: Polish
+
+- [ ] T014 Regressão (`npm test`, checks `ui-*` em `/avancado`, smoke MCP, Edit/Play Mode), README, `report.md` com "Para o plano de testes manuais", `git diff --check`.
