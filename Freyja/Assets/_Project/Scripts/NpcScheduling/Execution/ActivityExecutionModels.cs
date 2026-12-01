@@ -29,6 +29,17 @@ namespace Freyja.NpcScheduling.Execution
         public string ActivityId { get; set; }
         public List<ActivityStep> Steps { get; set; }
         public string CleanupAnimation { get; set; }
+        // spec 115: origem da receita publicada pelo Studio. Metadado para publicação e detecção de edição manual;
+        // a execução não lê este campo.
+        public ActivityRecipeSource Source { get; set; }
+    }
+
+    public sealed class ActivityRecipeSource
+    {
+        public string ActionId { get; set; }
+        public string Revision { get; set; }
+        public string Template { get; set; }
+        public string Hash { get; set; }
     }
 
     public sealed class ActivitySnapshot

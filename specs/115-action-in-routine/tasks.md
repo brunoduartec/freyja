@@ -16,10 +16,10 @@
 
 ## Phase 3: US1 — Publicar como atividade (P1)
 
-- [ ] T007 [P] [US1] Testes Edit Mode do publicador: modelos `in_place`/`at_slot`, idempotência, diff, edição manual, ID em uso, loader recusando, rollback sem escrita parcial.
-- [ ] T008 [US1] Ignorar `source` em `ActivityRecipeLoader.cs` e no schema `recipes.schema.json`; teste de regressão das receitas existentes.
-- [ ] T009 [US1] Implementar `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioActionPublisher.cs` (menu + janela mínima: ID, alvo, modelo, capability, diff, confirmar).
-- [ ] T010 [US1] Abrir o Schedule Editor e validar a atividade publicada; registrar captura em `quickstart.md`.
+- [X] T007 [P] [US1] Testes Edit Mode do publicador: modelos `in_place`/`at_slot`, idempotência, diff, edição manual, ID em uso, loader recusando, rollback sem escrita parcial. Evidência: `Tests/EditMode/StudioActionPublishPlanTests.cs` 15/15 Edit Mode (cópias temporárias dos JSON reais; sem gravar no repositório).
+- [X] T008 [US1] Ignorar `source` em `ActivityRecipeLoader.cs` e no schema `recipes.schema.json`; teste de regressão das receitas existentes. Evidência: `ActivityRecipe.Source` (`ActivityExecutionModels.cs`) e schema com `source` estrito; `Tests/EditMode/RecipeSourceLoaderTests.cs` 3/3 (receitas existentes carregam; source válido aceito; campo extra recusado). O `ActivityRecipeLoader.cs` não precisou de código novo: o campo passa a existir no modelo que o `StrictJson` preenche.
+- [X] T009 [US1] Implementar `Freyja/Assets/_Project/Editor/FreyjaStudioProof/StudioActionPublisher.cs` (menu + janela mínima: ID, alvo, modelo, capability, diff, confirmar). Evidência: `StudioActionPublisher.cs` (Plan/Apply/validação pelo loader), `StudioActionPublisherWindow.cs` (menu `Freyja/Studio Proof/Publicar ação como atividade`); compila sem erros. Parcial na prática: a janela não foi exercitada com ação real porque a biblioteca está vazia. Limitação: publicação recusa e não grava a validação do `ScheduleDataLoader` (só o `ActivityRecipeLoader` e o catálogo de IDs/tipos).
+- [ ] T010 [US1] Abrir o Schedule Editor e validar a atividade publicada; registrar captura em `quickstart.md`. Bloqueada: não há ação importada na biblioteca (`Studio/Actions/Definitions/` vazia). Depende de importar uma ação v4 real pelo Composer/Studio.
 
 ## Phase 4: US2 — Execução pela rotina (P1)
 
