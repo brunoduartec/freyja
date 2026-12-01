@@ -57,3 +57,17 @@ Branch `115-action-in-routine`. Automação verificada em 01/12: npm 109/109, Ed
 - [ ] **Agenda real (pendência T013)**: escolher um bloco da agenda de um NPC (ex.: Ivo, em `NpcScheduling/Data/npcs`) e trocá-lo por `studio_pescar_lancar` com um local compatível; rodar a ilha em Play Mode e ver o NPC: entrada, interagir em loop com a vara na mão, saída ao fim do bloco, e seguir para a próxima atividade.
 - [ ] **Outro humanoide**: atribuir a atividade a um NPC que não seja o Ivo (Teresa/Bento) → executa; no Console aparece o aviso de rig diferente.
 - [ ] **Decidir US3**: a comparação preview × Unity (T015–T017) não foi feita. Manter como pendência desta spec ou mover para backlog.
+
+## 116 · MCP de ações e ponta a ponta
+
+Branch `116-action-mcp-e2e`. Automação verificada em 01/12: npm 133/133, Edit Mode 150/150, smoke MCP HTTP 8/8 (ações) e 7/7 (encaixes), containers `studio` e `mcp` healthy. Relatório: `specs/116-action-mcp-e2e/report.md`.
+
+- [ ] **Subir tudo**: `cd Tools/FreyjaStudioProof && docker compose --env-file .env.studio up -d` → `docker compose ps` mostra `studio` e `mcp` healthy.
+- [ ] **Conectar seu cliente**: configurar Claude Code e/ou Codex pela URL `http://127.0.0.1:18010/mcp` com o header Bearer (instrução no README); listar ferramentas (20).
+- [ ] **Agente cria ação**: pedir com o prompt curto do README uma ação com entrada/loop/saída e a vara; abrir em `http://127.0.0.1:18009/avancado` (campo "Abrir ação por ID").
+- [ ] **Agente vê**: pedir `capture_action` em 3 instantes e nas câmeras contexto/detalhe; confirmar que o cliente mostra a imagem. Pedir correção de um evento e nova captura.
+- [ ] **Conflito**: editar a mesma ação na página e pelo agente; o segundo a salvar recebe conflito.
+- [ ] **Importar pelo agente**: `request_action_import` com o Unity aberto → asset criado e na biblioteca; com Unity em Play Mode → recusa; com Unity fechado → pendente/expirado sem alteração.
+- [ ] **Aceite T015**: publicar a ação manual e a do agente como atividades, colocar na agenda de um NPC (mesmo item da 115) e ver as duas em Play Mode.
+- [ ] **Limpeza**: apagar ações de teste em `Freyja/Assets/_Project/Studio/Actions/Definitions/` (não há exclusão pela API).
+- [ ] **Decidir**: incluir exclusão de ações (API/MCP) na 117.
