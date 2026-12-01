@@ -10,7 +10,9 @@ Abra `http://127.0.0.1:18009/` (Docker) ou `http://127.0.0.1:8009/` (`npm start`
 - **No jogo:** adicione `ToolUseTemplatePlayer` ao Animator humanoide e escolha o template; ele prende o prop na mão e toca o clip (Playables).
 - **API:** `GET /api/tools`, `GET/POST /api/templates`, `GET/PUT /api/templates/<arquivo>` (`If-Match`). Não exige chave de autoria; o servidor já restringe Host, Origin e Fetch-Site ao loopback.
 
-O Studio completo anterior (Biblioteca, Encaixe e Ação) continua em `/avancado`.
+O Studio completo anterior (Biblioteca, Encaixe e Ação) continua em `/avancado`. Para conferir o atalho **Encaixar prop nesta combinação**, rode `node ui-library-shortcut.check.mjs http://127.0.0.1:18009/ [pastaDeCapturas]` (5 rodadas, sem alterar o projeto). O servidor manda `Cache-Control: no-cache` nos arquivos da página, então depois de atualizar o Studio basta recarregar.
+
+**Atenção:** `ui-save-apply.check.mjs` grava encaixes e os aplica na cena `Ilha_Principal` pelo Unity. Rode só quando quiser essa mudança, ou reverta depois.
 
 Viewer local descartável para comparar um rig e um prop com um manifesto gerado pelo Unity Editor. Depende do exportador e de um manifesto válido para exibir a amostra.
 
