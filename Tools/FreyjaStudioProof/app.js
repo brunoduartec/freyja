@@ -363,6 +363,7 @@ function renderActionComposer() {
     setActionComposerStatus(compatible.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
   }
   updateWorkspaceChrome();
+  renderActionProp();
   const list = $("sequenceSegments");
   list.replaceChildren(...segments.map((segment, index) => {
     const item = document.createElement("li");
@@ -410,6 +411,137 @@ function renderActionComposer() {
   if (!state.sequencePreviewActive) $("sequenceCurrent").textContent = "Nenhum";
 }
 
+// Prop e eventos (spec 109): um prop por ação; attach/detach ancorados a segmentos.
+const actionPropControls = ["actionProp", "actionAnchor", "fitPositionX", "fitPositionY", "fitPositionZ", "fitScale",
+  "fitRotationX", "fitRotationY", "fitRotationZ", "fitRotationW", "attachSegment", "attachTime", "detachSegment", "detachTime"];
+
+function propCatalogItems() {
+  return (sourceCatalog?.items ?? []).filter((item) => item.type === "prop" && item.status === "ready");
+}
+
+function propAnchorOptions(draft) {
+  const clip = draft?.segments?.length ? actionCatalogClip(draft.segments[0]) : null;
+  return (clip?.bones ?? []).filter((bone) => ["RightHand", "LeftHand"].includes(bone.semanticId))
+    .map((bone) => ({ id: `${bone.semanticId}|${bone.nodePath}`, name: `${bone.semanticId} · ${bone.name ?? bone.nodePath.split("/").at(-1)}` }));
+}
+
+// Mantém um attach e um detach ligados a segmentos existentes; referências órfãs são reancoradas explicitamente.
+function normalizeActionEvents(draft) {
+  if (!draft.prop) {
+    draft.events = [];
+    return;
+  }
+  const segments = draft.segments ?? [];
+  if (!segments.length) return;
+  const byId = new Map(segments.map((segment) => [segment.id, segment]));
+  const fallbacks = { attach: { segment: segments[0], time: 0 }, detach: { segment: segments.at(-1), time: segments.at(-1).durationSeconds } };
+  draft.events = ["attach", "detach"].map((type) => {
+    const current = (draft.events ?? []).find((event) => event.type === type);
+    if (current && byId.has(current.segmentId)) return { ...current, propInstanceId: draft.prop.id };
+    const fallback = fallbacks[type];
+    return {
+      id: current?.id ?? crypto.randomUUID(),
+      propInstanceId: draft.prop.id,
+      type,
+      segmentId: fallback.segment.id,
+      localTimeSeconds: current ? Math.min(Math.max(current.localTimeSeconds ?? 0, 0), fallback.segment.durationSeconds) : fallback.time,
+    };
+  });
+}
+
+function fillSegmentSelect(select, segments, selectedId) {
+  select.replaceChildren(...segments.map((segment, index) => {
+    const option = document.createElement("option");
+    option.value = segment.id;
+    option.textContent = `${index + 1} · ${actionCatalogClip(segment)?.name ?? "Clip"} (${segment.durationSeconds.toFixed(3)} s)`;
+    return option;
+  }));
+  if (selectedId && segments.some((segment) => segment.id === selectedId)) select.value = selectedId;
+}
+
+function renderActionProp() {
+  const draft = state.actionDraft;
+  const segments = draft?.segments ?? [];
+  if (draft) normalizeActionEvents(draft);
+  const hasProp = Boolean(draft?.prop);
+  const propKey = hasProp ? `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}` : "";
+  fillSelect(
+    $("actionProp"),
+    [{ id: "", name: "Nenhum prop" }, ...propCatalogItems().map((item) => ({ id: item.id, name: item.name ?? item.id }))],
+    "name",
+    propKey,
+  );
+  $("actionProp").disabled = segments.length === 0;
+  const anchorOptions = propAnchorOptions(draft);
+  const anchorKey = hasProp ? `${draft.prop.anchor.semanticId}|${draft.prop.anchor.nodePath}` : "";
+  fillSelect($("actionAnchor"), anchorOptions.length ? anchorOptions : [{ id: "", name: "Nenhuma âncora de mão no rig" }], "name", anchorKey);
+  $("actionAnchor").disabled = !hasProp || anchorOptions.length === 0;
+  const fit = hasProp ? draft.prop.fit : { localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1] };
+  [["fitPositionX", fit.localPosition[0]], ["fitPositionY", fit.localPosition[1]], ["fitPositionZ", fit.localPosition[2]],
+    ["fitRotationX", fit.localRotation[0]], ["fitRotationY", fit.localRotation[1]], ["fitRotationZ", fit.localRotation[2]],
+    ["fitRotationW", fit.localRotation[3]], ["fitScale", fit.localScale[0]]].forEach(([id, value]) => { $(id).value = String(value); });
+  for (const id of ["fitPositionX", "fitPositionY", "fitPositionZ", "fitScale", "fitRotationX", "fitRotationY", "fitRotationZ", "fitRotationW"]) $(id).disabled = !hasProp;
+  const events = draft?.events ?? [];
+  const attach = events.find((event) => event.type === "attach"), detach = events.find((event) => event.type === "detach");
+  fillSegmentSelect($("attachSegment"), segments, attach?.segmentId);
+  fillSegmentSelect($("detachSegment"), segments, detach?.segmentId);
+  $("attachTime").value = attach ? String(attach.localTimeSeconds) : "";
+  $("detachTime").value = detach ? String(detach.localTimeSeconds) : "";
+  for (const id of ["attachSegment", "attachTime", "detachSegment", "detachTime"]) $(id).disabled = !hasProp;
+}
+
+// Lê o formulário para o rascunho. Valores vazios viram NaN, que a API recusa com diagnóstico.
+function readActionPropForm() {
+  const draft = state.actionDraft;
+  if (!draft) return;
+  const propKey = $("actionProp").value;
+  const item = propCatalogItems().find((candidate) => candidate.id === propKey);
+  if (!item) {
+    draft.prop = null;
+    draft.events = [];
+    return;
+  }
+  const number = (id) => (($(id).value ?? "").trim() === "" ? NaN : Number($(id).value));
+  const anchorValue = $("actionAnchor").value || propAnchorOptions(draft)[0]?.id || "";
+  const separator = anchorValue.indexOf("|");
+  const sameAsset = draft.prop && draft.prop.asset.guid === item.sourceAsset.guid && draft.prop.asset.localFileId === item.sourceAsset.localFileId;
+  const scale = number("fitScale");
+  const previousEvents = draft.events ?? [];
+  draft.prop = {
+    id: sameAsset ? draft.prop.id : crypto.randomUUID(),
+    asset: { guid: item.sourceAsset.guid, localFileId: item.sourceAsset.localFileId },
+    anchor: { semanticId: anchorValue.slice(0, separator), nodePath: anchorValue.slice(separator + 1) },
+    fit: {
+      localPosition: [number("fitPositionX"), number("fitPositionY"), number("fitPositionZ")],
+      localRotation: [number("fitRotationX"), number("fitRotationY"), number("fitRotationZ"), number("fitRotationW")],
+      localScale: [scale, scale, scale],
+      localPivot: draft.prop?.fit?.localPivot ?? [0, 0, 0],
+    },
+  };
+  const eventId = (type) => previousEvents.find((event) => event.type === type)?.id ?? crypto.randomUUID();
+  draft.events = [
+    { id: eventId("attach"), propInstanceId: draft.prop.id, type: "attach", segmentId: $("attachSegment").value, localTimeSeconds: number("attachTime") },
+    { id: eventId("detach"), propInstanceId: draft.prop.id, type: "detach", segmentId: $("detachSegment").value, localTimeSeconds: number("detachTime") },
+  ];
+}
+
+function wireActionPropControls() {
+  for (const id of actionPropControls) {
+    const control = $(id);
+    const sync = () => {
+      if (!state.actionDraft) return;
+      readActionPropForm();
+      updateWorkspaceChrome();
+    };
+    control.addEventListener("input", sync);
+    control.addEventListener("change", () => {
+      sync();
+      renderActionProp();
+    });
+  }
+}
+wireActionPropControls();
+
 async function openActionDefinition(id = $("actionIdInput").value.trim()) {
   if (!id) {
     setActionComposerStatus("Informe o ID da ação para abri-la.", "warning");
@@ -423,7 +555,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Abrir ações salvas exige a chave de autoria.", () => openActionDefinition());
       throw new Error(result.error || "Não foi possível abrir a ação.");
     }
-    if (![1, 2].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
+    if (![1, 2, 3].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
     state.actionEtag = response.headers.get("ETag");
@@ -443,13 +575,17 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
 async function persistActionDefinition() {
   const draft = state.actionDraft;
   if (!draft) return;
+  readActionPropForm();
+  // Sem prop, a ação continua em v2 (ou v1 convertida); com prop, ou uma ação v3 já existente, grava v3.
+  const useV3 = Boolean(draft.prop) || draft.schemaVersion === 3;
   const document = {
-    schemaVersion: 2,
+    schemaVersion: useV3 ? 3 : 2,
     id: draft.id,
     name: $("actionName").value.trim(),
     catalogGenerationId: draft.catalogGenerationId,
     rig: draft.rig,
     segments: draft.segments,
+    ...(useV3 ? { prop: draft.prop ?? null, events: draft.prop ? draft.events : [] } : {}),
   };
   if (!document.name) {
     setActionComposerStatus("Informe o nome da ação.", "warning");
@@ -470,7 +606,8 @@ async function persistActionDefinition() {
     }
     if (!response.ok) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Salvar a ação exige a chave de autoria.", () => persistActionDefinition());
-      throw new Error(result.error || "Não foi possível salvar a ação.");
+      const where = result.field && result.field !== "document" ? ` Campo: ${result.field}.` : "";
+      throw new Error((result.error || "Não foi possível salvar a ação.") + where);
     }
     state.actionDraft = result;
     state.actionEtag = response.headers.get("ETag");

@@ -888,7 +888,9 @@ async function handleActions(req, res, url) {
         response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
         return;
       }
-      if (document.schemaVersion !== current.schemaVersion) throw actionError(422, "schemaVersion", "A versão do documento não muda por atualização.");
+      // Upgrades are explicit (v1->v2 as before, v2->v3 to add a prop); downgrades and skips are refused.
+      const upgrades = { 1: [1, 2], 2: [2, 3], 3: [3] };
+      if (!upgrades[current.schemaVersion]?.includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Não é possível rebaixar nem pular versões da ação.");
       if (current.prop && document.prop && document.prop.id !== current.prop.id)
         throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");
       if (document.schemaVersion === 1 && document.segments[0].id !== current.segments[0].id)

@@ -1312,3 +1312,22 @@ test("ações v1 e v2 continuam sem campos de prop e não aceitam os campos v3",
   assert.equal((await actionRequest("/validate", "POST", { ...v2, prop: null })).status, 422, "v2 não aceita campo prop");
   assert.equal((await actionRequest("/validate", "POST", { ...v2, events: [] })).status, 422, "v2 não aceita campo events");
 });
+
+test("ação v2 sobe para v3 apenas por atualização explícita e não rebaixa", async () => {
+  await writeV3Catalog();
+  const id = "a6666666-6666-4666-8666-666666666666";
+  const v2 = { ...v3Draft({ id, schemaVersion: 2 }) };
+  delete v2.prop;
+  delete v2.events;
+  const createdV2 = await (await actionRequest("", "POST", v2)).json();
+  const upgraded = { ...v3Draft({ id }), revision: undefined };
+  delete upgraded.revision;
+  const response = await actionRequest("/" + id, "PUT", upgraded, { "if-match": `"${createdV2.revision}"` });
+  assert.equal(response.status, 200, await response.clone().text());
+  const saved = await response.json();
+  assert.equal(saved.schemaVersion, 3);
+  assert.equal(saved.prop.id, v3.propId);
+  const downgrade = await actionRequest("/" + id, "PUT", { ...v2 }, { "if-match": `"${saved.revision}"` });
+  assert.equal(downgrade.status, 422, "v3 não volta a v2");
+  assert.deepEqual(await (await actionRequest("/" + id)).json(), saved);
+});

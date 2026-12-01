@@ -135,6 +135,36 @@
             <span>Duração total</span><output id="sequenceDuration">0.000 s</output>
             <span>Segmento atual</span><output id="sequenceCurrent" role="status">Nenhum</output>
           </div>
+          <fieldset id="actionPropFieldset" class="action-prop">
+            <legend>Prop e eventos</legend>
+            <p class="hint">Uma ação aceita no máximo um prop. Attach prende o prop na âncora e detach o solta. Os tempos são locais ao segmento escolhido.</p>
+            <label for="actionProp">Prop preparado <select id="actionProp"><option value="">Nenhum prop</option></select></label>
+            <label for="actionAnchor">Âncora da mão <select id="actionAnchor" disabled><option value="">Escolha um prop</option></select></label>
+            <fieldset class="action-fit">
+              <legend>Encaixe local</legend>
+              <div class="action-fit-grid">
+                <label>Posição X <input id="fitPositionX" type="number" step="0.0001" value="0"></label>
+                <label>Posição Y <input id="fitPositionY" type="number" step="0.0001" value="0"></label>
+                <label>Posição Z <input id="fitPositionZ" type="number" step="0.0001" value="0"></label>
+                <label>Escala <input id="fitScale" type="number" step="0.0001" min="0.0001" value="1"></label>
+                <label>Rotação X <input id="fitRotationX" type="number" step="0.0001" value="0"></label>
+                <label>Rotação Y <input id="fitRotationY" type="number" step="0.0001" value="0"></label>
+                <label>Rotação Z <input id="fitRotationZ" type="number" step="0.0001" value="0"></label>
+                <label>Rotação W <input id="fitRotationW" type="number" step="0.0001" value="1"></label>
+              </div>
+            </fieldset>
+            <fieldset class="action-events">
+              <legend>Eventos</legend>
+              <div class="action-event-row">
+                <label>Attach · segmento <select id="attachSegment" disabled></select></label>
+                <label>Attach · tempo local (s) <input id="attachTime" type="number" step="0.001" min="0" disabled></label>
+              </div>
+              <div class="action-event-row">
+                <label>Detach · segmento <select id="detachSegment" disabled></select></label>
+                <label>Detach · tempo local (s) <input id="detachTime" type="number" step="0.001" min="0" disabled></label>
+              </div>
+            </fieldset>
+          </fieldset>
           <div class="sequence-actions">
             <button id="previewSequence" type="button" disabled>Pré-visualizar sequência</button>
             <button id="restoreActionPreview" type="button" hidden>Voltar ao preview atual</button>

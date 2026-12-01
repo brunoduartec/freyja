@@ -40,10 +40,10 @@
 
 ### Implementation for User Story 1
 
-- [ ] T007 [P] [US1] Adicionar no formulário da página existente controles de prop, anchor, fit, lista de eventos e tempo local em `Tools/FreyjaStudioProof/index.html`.
-- [ ] T008 [P] [US1] Estilizar o editor do prop e eventos com estados de referência inválida, conflito e limite de uma instância em `Tools/FreyjaStudioProof/styles.css`.
-- [ ] T009 [US1] Integrar catálogo/API v3, IDs estáveis, atualização de eventos ancorados a segmentos, validação, revisão e recuperação de conflito no editor existente em `Tools/FreyjaStudioProof/app.js`.
-- [ ] T010 [US1] Verificar teclado, rótulos acessíveis, seleção de prop pronto, validações e persistência/reabertura seguindo `specs/109-action-prop-events/quickstart.md`; registrar evidências em `specs/109-action-prop-events/report.md`.
+- [X] T007 [P] [US1] Adicionar no formulário da página existente controles de prop, anchor, fit, lista de eventos e tempo local em `Tools/FreyjaStudioProof/index.html`.
+- [X] T008 [P] [US1] Estilizar o editor do prop e eventos com estados de referência inválida, conflito e limite de uma instância em `Tools/FreyjaStudioProof/styles.css`.
+- [X] T009 [US1] Integrar catálogo/API v3, IDs estáveis, atualização de eventos ancorados a segmentos, validação, revisão e recuperação de conflito no editor existente em `Tools/FreyjaStudioProof/app.js`.
+- [X] T010 [US1] Verificar teclado, rótulos acessíveis, seleção de prop pronto, validações e persistência/reabertura seguindo `specs/109-action-prop-events/quickstart.md`; registrar evidências em `specs/109-action-prop-events/report.md`.
 
 **Checkpoint**: A página e cliente API representam a mesma ação v3; não há edição silenciosa ou perda de revisão em conflito.
 
@@ -147,3 +147,5 @@
 - T003 [X]: testes v3 em `Tools/FreyjaStudioProof/server.test.mjs` (4 casos novos: sem/com prop, 22 recusas, reordenação/ETag, regressão v1/v2), escritos antes da implementação e vermelhos inicialmente.
 - T004/T005 [X]: `server.mjs` aceita `schemaVersion: 3` com `prop` e `events` estritos; valida catálogo (prop `ready`, anchor em `bones` do clip), identidade estável, tempos globais, colisão e ordem; normaliza quaternion antes da revisão; v1/v2 permanecem estritas.
 - T006 [X]: `npm test` 52/52 (linha de base 48/48); ver `quickstart.md`.
+- T007/T008/T009 [X]: `index.html` (fieldset "Prop e eventos"), `styles.css` (`.action-prop`), `app.js` (`renderActionProp`, `readActionPropForm`, `normalizeActionEvents`, salvamento v2/v3 e diagnóstico com campo); `workspace-state.js` passa a incluir prop e eventos na detecção de alteração.
+- T010 [X]: `ui-action-prop-events.check.mjs` contra o Studio Docker (127.0.0.1:18009): 13/13 (rótulos, foco do prop para a âncora, salvar v3, reabrir pelo ID com prop e tempos, detach antes de attach recusado com diagnóstico sem alterar a revisão, remoção do prop, sem erros de página). Ações de teste removidas de `Studio/Actions/Definitions`.

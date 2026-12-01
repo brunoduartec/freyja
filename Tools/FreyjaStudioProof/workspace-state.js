@@ -39,6 +39,17 @@ export function canonicalAction(draft) {
       clip: segment.clip ? `${segment.clip.guid}:${segment.clip.localFileId}` : "",
       durationSeconds: segment.durationSeconds ?? null,
     })),
+    prop: draft.prop ? {
+      id: draft.prop.id ?? "",
+      asset: `${draft.prop.asset?.guid ?? ""}:${draft.prop.asset?.localFileId ?? ""}`,
+      anchor: `${draft.prop.anchor?.semanticId ?? ""}|${draft.prop.anchor?.nodePath ?? ""}`,
+      fit: [...(draft.prop.fit?.localPosition ?? []), ...(draft.prop.fit?.localRotation ?? []),
+        ...(draft.prop.fit?.localScale ?? []), ...(draft.prop.fit?.localPivot ?? [])],
+    } : null,
+    events: (draft.events ?? []).map(event => ({
+      id: event.id ?? "", type: event.type ?? "", segmentId: event.segmentId ?? "",
+      localTimeSeconds: event.localTimeSeconds ?? null,
+    })),
   });
 }
 
