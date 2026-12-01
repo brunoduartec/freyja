@@ -46,3 +46,14 @@ Branch `114-action-lifecycle`. Automação verificada em 01/12: npm 90/90, Edit 
 - [ ] **Game View — agenda**: importar a ação v4, montar uma receita `play_animation studio:<id>` com `until: "schedule_end"` numa atividade de teste, rodar Play Mode até o fim do bloco → o NPC termina a iteração, toca a saída inteira e encerra a atividade, sem prop no ar.
 - [ ] **Game View — prop**: durante as iterações a ferramenta fica na mão (pivô/encaixe corretos) e não duplica após várias iterações; some no corte e na saída.
 - [ ] **Legado**: depois da ação v4, coleta de água e pesca continuam funcionando no Play Mode.
+
+## 115 · Ação na rotina do NPC
+
+Branch `115-action-in-routine`. Automação verificada em 01/12: npm 109/109, Edit Mode 144/144, Play Mode 36/36, Player OK. Relatório: `specs/115-action-in-routine/report.md`.
+
+- [ ] **Avaliar as 6 decisões fora do plano** no `report.md` (principal: prop sem reserva de objeto no modelo "no local").
+- [ ] **Publicador**: no Unity, `Freyja › Studio Proof › Publicar ação como atividade`; publicar de novo `studio_pescar_lancar` → "noop"; `git diff` dos JSON não muda.
+- [ ] **Schedule Editor**: abrir e ver `studio_pescar_lancar` listada e válida (captura).
+- [ ] **Agenda real (pendência T013)**: escolher um bloco da agenda de um NPC (ex.: Ivo, em `NpcScheduling/Data/npcs`) e trocá-lo por `studio_pescar_lancar` com um local compatível; rodar a ilha em Play Mode e ver o NPC: entrada, interagir em loop com a vara na mão, saída ao fim do bloco, e seguir para a próxima atividade.
+- [ ] **Outro humanoide**: atribuir a atividade a um NPC que não seja o Ivo (Teresa/Bento) → executa; no Console aparece o aviso de rig diferente.
+- [ ] **Decidir US3**: a comparação preview × Unity (T015–T017) não foi feita. Manter como pendência desta spec ou mover para backlog.
