@@ -10,6 +10,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using Freyja.Studio.ToolUse;
 using UnityEngine.SceneManagement;
 using UnityGLTF;
 
@@ -406,8 +407,11 @@ namespace Freyja.StudioProof.Editor
                 animator.runtimeAnimatorController = null;
                 var right = animator.GetBoneTransform(HumanBodyBones.RightHand);
                 if (!right) throw new InvalidOperationException("O modelo não possui mão direita humanoide.");
+                // Spec 129 (T007): a mesma conta que o ToolUseTemplate usa na equivalência (osso da mão ÷ raiz).
+                item.handScale = ToolUseTemplate.HandScale(animator.transform, right);
                 var bones = new List<StudioProofSourceCatalog.Bone> { new StudioProofSourceCatalog.Bone { id = "right-hand", name = "Mão direita", semanticId = "RightHand", nodePath = GetRelativePath(instance.transform, right) } };
                 var left = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                if (left) item.leftHandScale = ToolUseTemplate.HandScale(animator.transform, left);
                 if (left) bones.Add(new StudioProofSourceCatalog.Bone { id = "left-hand", name = "Mão esquerda", semanticId = "LeftHand", nodePath = GetRelativePath(instance.transform, left) });
                 ExportRoot(instance.transform, GLTFSettings.GetOrCreateSettings(), output, filename);
                 item.character = StudioProofSourceCatalog.Identify(model);

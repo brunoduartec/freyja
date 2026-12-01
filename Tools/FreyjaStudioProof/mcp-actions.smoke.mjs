@@ -47,6 +47,25 @@ check("exportar revisão atual", exported.id === newId && exported.revision === 
 const listed = payload(await call("list_actions", { query: "Smoke MCP 116", limit: 50 }));
 check("listar encontra as ações de teste", listed.items.some(item => item.id === newId) && listed.items.some(item => item.id === duplicated.id));
 
+// Spec 129 (T007): adicionar template pelo MCP. A ação de referência é v4; convertemos a cópia para v5 (sem prop)
+// e adicionamos o clip "Pescar com vara" (loop) na Execução, pelo mesmo caminho da aba Ação.
+const templateId = randomUUID();
+const v5Copy = { ...current, id: templateId, name: "Smoke MCP 129 template", schemaVersion: 5, prop: null, events: [],
+  segments: current.segments.map(segment => ({ ...segment, phase: segment.phase ?? "execute", speed: 1, clipIn: 0, clipOut: segment.durationSeconds, transitionIn: { kind: "cut" } })) };
+const made = payload(await call("create_action", { document: v5Copy }));
+check("criar cópia v5 sem prop para o template", made.status === 201, `status ${made.status}`);
+const madeEtag = payload(await call("get_action", { id: templateId })).etag;
+const before = payload(await call("get_action", { id: templateId })).segments.length;
+const added = payload(await call("add_template_to_action", { id: templateId, etag: madeEtag, template: "Pescar_com_vara.tooluse", mode: "clip", phase: "execute" }));
+check("adicionar template (clip na Execução) pelo MCP", added.status === 200 && added.segments.length === before + 1 && added.segments.some(s => s.source?.kind === "tooluse"),
+  added.error ? added.error : `segmentos ${before} → ${added.segments?.length}`);
+const etagNow = payload(await call("get_action", { id: templateId })).etag;
+const refusedPhase = payload(await call("add_template_to_action", { id: templateId, etag: etagNow, template: "Pescar_com_vara.tooluse", mode: "clip", phase: "enter" }));
+check("loop fora da Execução é recusado pelo MCP com motivo", refusedPhase.status === 422 && /Execução/.test(refusedPhase.error ?? ""), refusedPhase.error ?? `status ${refusedPhase.status}`);
+const cleanEtag = payload(await call("get_action", { id: templateId })).etag;
+const removedTemplate = payload(await call("delete_action", { id: templateId, etag: cleanEtag }));
+check("apagar ação do template de teste", removedTemplate.status === 200, `status ${removedTemplate.status}`);
+
 // Guarda de exclusão (spec 117): a ação real é publicada e importada, então a exclusão precisa ser recusada.
 const realEtag = payload(await call("get_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964" })).etag;
 const refused = payload(await call("delete_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964", etag: realEtag }));

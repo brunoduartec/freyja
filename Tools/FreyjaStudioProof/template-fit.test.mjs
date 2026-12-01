@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   boneLocalToTemplate,
+  catalogHandScale,
   clipLoopAllowed,
   createTemplateSource,
   handScaleOf,
@@ -167,4 +168,17 @@ test("atualizar usa o plano novo do template: ajuste e origem da revisão nova",
   assert.equal(plan.ok, true);
   assert.deepEqual(plan.prop.fit.localPosition, [0.001, 0.002, 0.003]);
   assert.equal(plan.source.revision, "rev-nova");
+});
+
+// Spec 129 (T007): escala exportada pelo catálogo do Unity por modelo.
+test("escala da mão vem do modelo do catálogo, por mão; ausente vira null", () => {
+  const items = [
+    { type: "model", status: "ready", guid: "g1", localFileId: "1", handScale: 100.000015, leftHandScale: 100 },
+    { type: "model", status: "ready", guid: "g2", localFileId: "1" },
+    { type: "animation", status: "ready", guid: "g1", localFileId: "1", handScale: 5 },
+  ];
+  assert.equal(catalogHandScale(items, { guid: "g1", localFileId: "1" }, "RightHand"), 100.000015);
+  assert.equal(catalogHandScale(items, { guid: "g1", localFileId: "1" }, "LeftHand"), 100);
+  assert.equal(catalogHandScale(items, { guid: "g2", localFileId: "1" }, "RightHand"), null, "catálogo antigo");
+  assert.equal(catalogHandScale(items, { guid: "zz", localFileId: "1" }, "RightHand"), null);
 });

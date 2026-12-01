@@ -13,6 +13,7 @@ const executablePath = process.env.STUDIO_CHROME_PATH ??
 const results = [];
 const check = (name, ok, detail = "") => { results.push({ name, ok: Boolean(ok), detail }); console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? " — " + detail : ""}`); };
 
+const catalog = await (await fetch(new URL("/api/source-catalog", origin))).json();
 const templates = (await (await fetch(new URL("/api/templates", origin))).json()).templates ?? [];
 const fishing = templates.find(item => item.file === "Pescar_com_vara.tooluse");
 const bucket = templates.find(item => item.file === "Pegar_balde.tooluse");
@@ -52,6 +53,11 @@ try {
   await page.click("#addActionTemplate");
   await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success", null, { timeout: 20000 });
   check("clip e prop do template adicionados na Execução", (await page.$$("#sequenceSegments li")).length === 1);
+  // Spec 129 (T007): a escala exportada pelo catálogo do Unity coincide com a medida na prévia (handScaleAt), ≤ 1e-3.
+  const measuredScale = Number(await page.getAttribute("#actionTemplateStatus", "data-hand-scale-measured"));
+  const exportedScale = catalog.items.find(item => item.type === "model" && item.status === "ready")?.handScale;
+  check("escala da mão do catálogo coincide com a medida no navegador (≤ 1e-3)", Number.isFinite(measuredScale) && Number.isFinite(exportedScale) &&
+    Math.abs(measuredScale - exportedScale) <= 1e-3, `catálogo ${exportedScale} · navegador ${measuredScale}`);
   check("encaixe vindo de template fica somente leitura", await page.$eval("#actionProp", el => el.disabled) &&
     await page.$eval("#fitScale", el => el.disabled) && await page.$eval("#fitPositionX", el => el.disabled));
   check("nota e link 'Editar no Template' visíveis", !(await page.$eval("#templateLockNote", el => el.hidden)) &&

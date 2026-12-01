@@ -253,6 +253,13 @@ function createServer() {
     id, etag: etagInput, document: actionDocument,
   }, input => request(actionRoute(input.id), { method: "PUT", etag: input.etag.startsWith('"') ? input.etag : '"' + input.etag + '"',
     body: input.document, base: "/api/actions" }));
+  // Spec 129 (T007): mesma regra da aba Ação (planTemplateAddition + applyTemplateAddition), pela rota da API.
+  tool("add_template_to_action", "Adiciona um template .tooluse à ação (v5): clip e prop (mode clip-prop) ou só o prop (mode prop). " +
+    "Exige a ETag atual. O clip do template precisa estar pronto na geração; clip em loop só na fase execute; prop diferente do existente é recusado.", {
+    id, etag: etagInput, template: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.tooluse$/),
+    mode: z.enum(["clip-prop", "prop", "clip"]).default("clip-prop"), phase: z.enum(["enter", "execute", "exit"]).optional(),
+  }, input => request(actionRoute(input.id) + "/templates", { method: "POST", etag: input.etag.startsWith('"') ? input.etag : '"' + input.etag + '"',
+    body: { template: input.template, mode: input.mode, phase: input.phase ?? null }, base: "/api/actions" }));
   tool("duplicate_action", "Cria uma cópia com nova identidade a partir da revisão atual.", { id }, input =>
     request(actionRoute(input.id) + "/duplicate", { method: "POST", body: {}, base: "/api/actions" }));
   // Mesma regra da rota DELETE: exige a revisão atual (If-Match) e recusa ação publicada ou importada (409).

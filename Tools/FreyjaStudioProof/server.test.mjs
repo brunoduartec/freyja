@@ -245,6 +245,8 @@ before(async () => {
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
   await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));
+  await copyFile(join(sourceDirectory, "template-action.js"), join(fixtureRoot, "template-action.js"));
+  await copyFile(join(sourceDirectory, "template-fit.js"), join(fixtureRoot, "template-fit.js"));
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
   await writeManifest();
   port = await allocatePort();
@@ -1964,6 +1966,56 @@ test("origem de template é aceita na v5 no segmento e no prop, com forma estrit
   assert.equal(extra.status, 422);
   const inV4 = await actionRequest("/validate", "POST", withSegment(v4Draft({ id: uuidOf(103) }), 0, { source: templateSource(104) }));
   assert.equal(inV4.status, 422, "v4 não aceita origem");
+});
+
+// Spec 129 (T007): adicionar template à ação pela API usa a mesma regra da aba Ação; a escala vem do catálogo.
+test("API de ação: adicionar template com clip e prop, só o prop e recusas de If-Match e escala ausente", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  const withModel = async (handScale) => {
+    const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+    catalog.items = catalog.items.filter(item => item.type !== "model");
+    catalog.items.push({ id: v4.rig.guid + ":" + v4.rig.localFileId, type: "model", status: "ready", guid: v4.rig.guid,
+      localFileId: v4.rig.localFileId, sourceAsset: v4.rig, name: "Ivo", ...(handScale ? { handScale, leftHandScale: handScale } : {}) });
+    await writeFile(catalogPath, JSON.stringify(catalog));
+  };
+  await withModel(100.000015);
+  const templatesDir = join(dataRoot, "templates");
+  await mkdir(templatesDir, { recursive: true });
+  const templateId = "7e129e00-0000-4000-8000-000000000129", templateRevision = "7e129e00-0000-4000-8000-000000000130";
+  await writeFile(join(templatesDir, "Teste_api_129.tooluse"), JSON.stringify({
+    schemaVersion: 1, kind: "freyja.tooluse", id: templateId, name: "Teste API 129", revision: templateRevision,
+    animation: { guid: v4.clips[1].guid, localFileId: v4.clips[1].localFileId, name: "Clip 1" },
+    prop: { guid: v4.propAsset.guid, localFileId: v4.propAsset.localFileId, name: "Balde", preparedScaleFactor: 1 },
+    hand: "RightHand", localPosition: [0.5, 0.2, -0.1], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1], localPivot: [0, 0, 0.1],
+  }));
+  const created = await actionRequest("", "POST", v5Draft({ id: "5e129e00-0000-4000-8000-000000000129", prop: null, events: [] }));
+  assert.equal(created.status, 201, await created.clone().text());
+  const etag = created.headers.get("etag");
+  const id = "5e129e00-0000-4000-8000-000000000129";
+  assert.equal((await actionRequest(`/${id}/templates`, "POST", { template: "Teste_api_129.tooluse", mode: "clip-prop", phase: "execute" })).status, 428, "If-Match obrigatório");
+  const added = await actionRequest(`/${id}/templates`, "POST", { template: "Teste_api_129.tooluse", mode: "clip-prop", phase: "execute" }, { "if-match": etag });
+  assert.equal(added.status, 200, await added.clone().text());
+  const next = await added.json();
+  const source = { kind: "tooluse", templateId, revision: templateRevision };
+  const sourced = next.segments.filter(segment => segment.source);
+  assert.equal(sourced.length, 1);
+  assert.deepEqual(sourced[0].source, source);
+  assert.equal(sourced[0].phase, "execute");
+  assert.deepEqual(next.prop.source, source);
+  assert.equal(next.events.length, 2, "attach e detach padrão");
+  assert.ok(Math.abs(next.prop.fit.localPosition[0] - 0.5 / 100.000015) < 1e-6, "ajuste convertido pela escala do catálogo");
+  assert.equal(next.revision.length, 64);
+
+  await withModel(null);
+  const missing = await actionRequest(`/${id}/templates`, "POST", { template: "Teste_api_129.tooluse", mode: "prop" }, { "if-match": `"${next.revision}"` });
+  assert.equal(missing.status, 422);
+  assert.equal((await missing.json()).code, "hand_scale_unavailable");
+  await withModel(100.000015);
+  const stale = await actionRequest(`/${id}/templates`, "POST", { template: "Teste_api_129.tooluse", mode: "prop" }, { "if-match": etag });
+  assert.equal(stale.status, 412, "revisão obsoleta");
+  await rm(join(templatesDir, "Teste_api_129.tooluse"), { force: true });
 });
 
 test("ação v5 com velocidade recusa sem capacidade aprovada e aceita com a capacidade aprovada", async () => {

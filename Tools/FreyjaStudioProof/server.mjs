@@ -4,6 +4,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs";
+import { applyTemplateAddition } from "./template-action.js";
+import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 
@@ -90,7 +92,7 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
+const staticFiles = new Set(["index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
   "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js"]);
 
 function httpError(status, message) {
@@ -1038,6 +1040,27 @@ async function saveAction(document) {
     await rename(temporary, path);
   } finally { await rm(temporary, { force: true }); }
 }
+// Spec 129 (T007): decide e monta a ação com o template. Recusas trazem campo e motivo; a escala vem do catálogo.
+async function planActionTemplate(current, body) {
+  if (!body || typeof body !== "object") throw actionError(400, "body", "Corpo inválido.");
+  if (!["clip-prop", "prop", "clip"].includes(body.mode)) throw actionError(422, "mode", "Modo: clip-prop, prop ou clip.");
+  if (body.mode !== "prop" && !["enter", "execute", "exit"].includes(body.phase)) throw actionError(422, "phase", "Escolha a fase: enter, execute ou exit.");
+  let template;
+  try { template = (await templateStore.read(body.template)).document; }
+  catch (error) { throw actionError(error instanceof TemplateError ? error.status : 422, "template", error.message); }
+  const catalog = await readSourceCatalog();
+  if (catalog.generationId !== current.catalogGenerationId) throw actionError(422, "catalogGenerationId", "Geração do catálogo obsoleta: a ação precisa de outra geração.");
+  const animation = catalog.items.find(item => item.type === "animation" && item.id === template.animation.guid + ":" + template.animation.localFileId);
+  if (!animation || animation.status !== "ready") throw actionError(422, "template.animation", "O clip deste template não está pronto na geração atual.");
+  if (animation.character?.guid !== current.rig.guid || animation.character?.localFileId !== current.rig.localFileId || animation.rigSignature !== current.rig.signature)
+    throw actionError(422, "rig", "O clip do template é de outro rig desta ação.");
+  const handScale = catalogHandScale(catalog.items, animation.character, template.hand);
+  if (!(handScale > 0)) throw actionError(422, "handScale", "Escala da mão ausente no catálogo deste modelo: prepare o personagem de novo.", "hand_scale_unavailable");
+  const plan = planTemplateAddition({ template, animation, draftProp: current.prop, mode: body.mode, phase: body.phase ?? null, handScale });
+  if (!plan.ok) throw actionError(422, "template", plan.message, plan.offerClipOnly ? "prop_conflict" : "template_refused");
+  try { return applyTemplateAddition(current, plan, animation, { maxSegments: lifecycleMaxSegments }); }
+  catch (error) { if (error instanceof RangeError) throw actionError(422, "segments", error.message); throw error; }
+}
 async function handleActions(req, res, url) {
   const send = (status, value) => response(res, status, value, { "Cache-Control": "no-store", ...(value?.revision ? { ETag: '"' + value.revision + '"' } : {}) });
   const route = url.pathname.slice("/api/actions".length);
@@ -1085,6 +1108,28 @@ async function handleActions(req, res, url) {
       await rm(join(actionsRoot, id + ".json"), { force: true });
       await rm(join(actionsRoot, id + ".json.meta"), { force: true });
       return send(200, { id, deleted: true });
+    });
+  }
+  // Spec 129 (T007): adicionar template à ação pela mesma regra da aba Ação (planTemplateAddition + applyTemplateAddition).
+  const templateAddition = route.match(/^\/([^/]+)\/templates$/);
+  if (req.method === "POST" && templateAddition) {
+    if (!actionUuid.test(templateAddition[1])) throw actionError(400, "id", "ID inválido.");
+    if (!req.headers["if-match"]) throw actionError(428, "If-Match", "If-Match é obrigatório.");
+    const addId = templateAddition[1];
+    return actionLock(addId, async () => {
+      const current = await readAction(addId);
+      if (req.headers["if-match"] !== '"' + current.revision + '"') {
+        response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
+        return;
+      }
+      const next = await planActionTemplate(current, await readBody(req));
+      validateActionShape(next);
+      await validateActionCatalog(next);
+      delete next.revision;
+      normalizeActionProp(next);
+      next.revision = actionRevision(next);
+      await saveAction(next);
+      return send(200, next);
     });
   }
   const match = route.match(/^\/([^/]+)(\/export)?$/);

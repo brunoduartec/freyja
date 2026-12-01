@@ -66,7 +66,8 @@ test("o adaptador expõe as 9 ferramentas de encaixe e as 11 de ação, com read
   const actions = ["search_action_sources", "list_actions", "get_action", "validate_action", "create_action", "update_action",
     "duplicate_action", "delete_action", "export_action", "capture_action", "request_action_import", "get_action_import"];
   for (const name of actions) assert.ok(names.includes(name), name);
-  assert.equal(tools.length, 21);
+  assert.ok(names.includes("add_template_to_action"), "adicionar template à ação (spec 129)");
+  assert.equal(tools.length, 22);
   const readOnly = Object.fromEntries(tools.map(tool => [tool.name, tool.annotations.readOnlyHint]));
   assert.equal(readOnly.get_action, true);
   assert.equal(readOnly.list_actions, true);

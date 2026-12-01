@@ -87,3 +87,14 @@ export function planTemplateAddition({ template, animation, draftProp, mode, pha
 export function keepTemplateSource(source, template) {
   return { ...source, revision: template.revision };
 }
+
+/**
+ * Escala da mão do rig, exportada pelo catálogo do Unity (spec 129, T007). null se o modelo não tiver o campo
+ * (catálogo antigo): nesse caso o navegador usa a medição da prévia como reserva.
+ */
+export function catalogHandScale(items, character, hand) {
+  const model = (items ?? []).find((item) => item.type === "model" && item.status === "ready" &&
+    item.guid === character?.guid && item.localFileId === character?.localFileId);
+  const value = hand === "LeftHand" ? model?.leftHandScale : model?.handScale;
+  return Number(value) > 0 ? Number(value) : null;
+}

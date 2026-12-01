@@ -10,6 +10,8 @@ import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenc
 import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { clipLoopAllowed, createTemplateSource, keepTemplateSource, planTemplateAddition, templateSourceStatus } from "./template-fit.js";
+import { applyTemplateAddition, localTimeOf, normalizeActionEvents, timeFieldsFor } from "./template-action.js";
+import { catalogHandScale } from "./template-fit.js";
 
 // Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
 function reorderSequenceSegment(segmentId, targetIndex) {
@@ -654,46 +656,7 @@ function propAnchorOptions(draft) {
 }
 
 // Mantém um attach e um detach ligados a segmentos existentes; referências órfãs são reancoradas explicitamente.
-// Tempo dos eventos (spec 118/129): a v5 guarda `clipTimeSeconds`; a UI trabalha em tempo local ao segmento.
-function localTimeOf(draft, event) {
-  if (!Number.isFinite(event?.clipTimeSeconds)) return event?.localTimeSeconds;
-  const segment = draft.segments.find((item) => item.id === event.segmentId);
-  return segment ? clipTimeToEffective(segment, event.clipTimeSeconds) : event.localTimeSeconds;
-}
-function timeFieldsFor(draft, segmentId, localTimeSeconds) {
-  if (draft.schemaVersion !== 5) return { localTimeSeconds };
-  const segment = draft.segments.find((item) => item.id === segmentId);
-  const clipTimeSeconds = segment && Number.isFinite(localTimeSeconds) ? effectiveToClipTime(segment, localTimeSeconds) : NaN;
-  return { clipTimeSeconds };
-}
 
-function normalizeActionEvents(draft) {
-  if (!draft.prop) {
-    draft.events = [];
-    return;
-  }
-  const segments = draft.segments ?? [];
-  if (!segments.length) return;
-  const byId = new Map(segments.map((segment) => [segment.id, segment]));
-  // Sem fases ou com execução, attach e detach padrão ficam na execução (mesma iteração).
-  const work = segments.filter((segment) => (segment.phase ?? "execute") === "execute");
-  const pool = work.length ? work : segments;
-  const fallbacks = { attach: { segment: pool[0], time: 0 }, detach: { segment: pool.at(-1), time: pool.at(-1).durationSeconds } };
-  draft.events = ["attach", "detach"].map((type) => {
-    const current = (draft.events ?? []).find((event) => event.type === type);
-    if (current && byId.has(current.segmentId)) return { ...current, propInstanceId: draft.prop.id };
-    const fallback = fallbacks[type];
-    const local = current && Number.isFinite(localTimeOf(draft, current))
-      ? Math.min(Math.max(localTimeOf(draft, current), 0), fallback.segment.durationSeconds) : fallback.time;
-    return {
-      id: current?.id ?? crypto.randomUUID(),
-      propInstanceId: draft.prop.id,
-      type,
-      segmentId: fallback.segment.id,
-      ...timeFieldsFor(draft, fallback.segment.id, local),
-    };
-  });
-}
 
 function fillSegmentSelect(select, segments, selectedId) {
   select.replaceChildren(...segments.map((segment, index) => {
@@ -1274,11 +1237,6 @@ async function ensureTemplatePreview(file) {
   return previewReadyForTemplates();
 }
 
-function insertIndexForPhase(segments, phase) {
-  const rank = templatePhaseRank[phase];
-  const later = segments.findIndex((segment) => (templatePhaseRank[segment.phase ?? "execute"] ?? 1) > rank);
-  return later < 0 ? segments.length : later;
-}
 
 function createTemplateDraft(animation) {
   return {
@@ -1289,6 +1247,7 @@ function createTemplateDraft(animation) {
 
 // Aplica o plano ao rascunho. Devolve false (com motivo na tela) quando a ação não pode virar v5.
 function applyTemplateToDraft(draft, plan, animation) {
+  // Conversão v2–v4 → v5 continua sendo escolha do autor (confirmação). Depois, a mesma regra do servidor.
   state.actionDraft = draft;
   if (draft.schemaVersion !== 5) {
     if (draft.segments.length) convertDraftToV5();
@@ -1298,25 +1257,24 @@ function applyTemplateToDraft(draft, plan, animation) {
       return false;
     }
   }
-  enableLifecycle(draft);
-  if (plan.clip) {
-    if (draft.segments.length >= maxSequenceSegments) {
-      setTemplateStatus(`A ação já tem ${maxSequenceSegments} segmentos.`, "warning");
-      return false;
-    }
-    const segment = {
-      id: crypto.randomUUID(), clip: { guid: animation.sourceAsset.guid, localFileId: animation.sourceAsset.localFileId },
-      durationSeconds: animation.durationSeconds, playback: "once", ...timingFieldsFor(animation),
-      phase: plan.clip.phase, source: plan.source,
-    };
-    const index = insertIndexForPhase(draft.segments, plan.clip.phase);
-    draft.segments = [...draft.segments.slice(0, index), segment, ...draft.segments.slice(index)];
+  try {
+    const next = applyTemplateAddition(draft, plan, animation, { maxSegments: maxSequenceSegments });
+    Object.assign(draft, next);
+    state.actionDraft = draft;
+    return true;
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    setTemplateStatus(error.message, "warning");
+    return false;
   }
-  if (plan.prop) {
-    draft.prop = { id: draft.prop?.id ?? crypto.randomUUID(), asset: plan.prop.asset, anchor: plan.prop.anchor, fit: plan.prop.fit, source: plan.prop.source };
-    normalizeActionEvents(draft);
-  }
-  return true;
+}
+
+// Escala da mão (spec 129, T007): o catálogo do Unity por modelo tem prioridade; sem o campo, a medição da prévia.
+// A medição fica também no status (data-hand-scale-measured) para o check comparar as duas.
+function templateHandScale(animation, hand, nodePath) {
+  const measured = preview.handScaleAt(nodePath);
+  $("actionTemplateStatus").dataset.handScaleMeasured = String(measured);
+  return catalogHandScale(sourceCatalog?.items, animation.character, hand) ?? measured;
 }
 
 async function addActionTemplate(modeOverride) {
@@ -1333,7 +1291,7 @@ async function addActionTemplate(modeOverride) {
     if (!(await ensureTemplatePreview(file))) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
     const bone = animation.bones?.find((item) => item.semanticId === document.hand);
     if (!bone) return setTemplateStatus("A animação deste template não tem a mão escolhida.", "warning");
-    const handScale = preview.handScaleAt(bone.nodePath);
+    const handScale = templateHandScale(animation, document.hand, bone.nodePath);
     if (!(handScale > 0)) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
     const isNew = !state.actionDraft;
     const draft = state.actionDraft ?? createTemplateDraft(animation);
@@ -1431,7 +1389,7 @@ async function updateTemplateSources(templateId) {
       await ensureTemplatePreview(choice.file);
       const bone = animation.bones?.find((item) => item.semanticId === document.hand);
       if (!bone) return setTemplateStatus("A animação deste template não tem a mão escolhida.", "warning");
-      handScale = preview.handScaleAt(bone.nodePath);
+      handScale = templateHandScale(animation, document.hand, bone.nodePath);
       if (!(handScale > 0)) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
     }
     const next = createTemplateSource(document);
