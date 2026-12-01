@@ -1,6 +1,8 @@
 // Barra comum (Template · Ação) e painel de configurações do Freyja Studio (spec 124).
 // Usado por templates.html (/) e index.html (/avancado).
 
+import { propDiagonalMeters } from "./prop-size.js";
+
 const CREDENTIAL_KEY = "freyja-studio-authoring";
 const MAX_BATCH = 8;
 const PREPARATION_TIMEOUT_MS = 180_000;
@@ -92,10 +94,16 @@ export function mountStudioShell({ active, header = document.querySelector("head
     }));
     const listed = catalog.items.filter((item) => (item.type === "animation" && inFolder(item, f.animations?.path)) ||
       (item.type === "prop" && inFolder(item, f.props?.path)));
-    items.replaceChildren(...listed.map((item) => element("li", { "data-status": item.status },
-      element("span", { class: "studio-item-name", text: `${item.type === "prop" ? "Prop" : "Animação"} · ${item.name}` }),
-      element("span", { class: "studio-item-state", text: STATUS_LABEL[item.status] ?? item.status }),
-      item.status !== "ready" && item.diagnostic ? element("small", { text: item.diagnostic }) : null)));
+    const height = catalog.referenceCharacterHeightMeters;
+    items.replaceChildren(...listed.map((item) => {
+      // Spec 125: prop maior que o personagem (diagonal da caixa) tem a escala limitada nos templates.
+      const oversize = item.type === "prop" && height > 0 && propDiagonalMeters(item.preparedDimensionsMeters) > height;
+      return element("li", { "data-status": item.status },
+        element("span", { class: "studio-item-name", text: `${item.type === "prop" ? "Prop" : "Animação"} · ${item.name}` }),
+        element("span", { class: "studio-item-state", text: STATUS_LABEL[item.status] ?? item.status }),
+        item.status !== "ready" && item.diagnostic ? element("small", { text: item.diagnostic }) : null,
+        oversize ? element("small", { class: "studio-oversize", text: "maior que o personagem · escala limitada nos templates" }) : null);
+    }));
     if (!listed.length) items.append(element("li", { text: "Nenhum item nas pastas fixas." }));
     const pending = listed.filter((item) => item.status !== "ready");
     const hasToken = Boolean(readToken());

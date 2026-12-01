@@ -5,11 +5,13 @@ import { join } from "node:path";
 import test from "node:test";
 import { TemplateStore, buildTemplate, templateFileName, toolLibrary } from "./tool-templates.mjs";
 import { canSave, emptyDraft, isDirty, savePayload } from "./tool-template-state.js";
+import { maxTemplateScale, propDiagonalMeters } from "./prop-size.js";
 
 const ivo = { guid: "1c7454b1464f64940a8585f7c956067e", localFileId: "2265145618601765656" };
 const bones = [{ semanticId: "RightHand", nodePath: "Ivo/Hand.R" }, { semanticId: "LeftHand", nodePath: "Ivo/Hand.L" }];
 const catalog = {
   generationId: "a".repeat(32),
+  referenceCharacterHeightMeters: 1.77,
   items: [
     { type: "model", status: "ready", id: `${ivo.guid}:${ivo.localFileId}`, ...ivo, name: "IvoBatista", previewPath: "m.glb",
       path: "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab" },
@@ -20,7 +22,8 @@ const catalog = {
       name: "Other", path: "Assets/_Project/Art/Animations/Tools/Other.anim", previewPath: "o.glb",
       character: { guid: "d".repeat(32), localFileId: "1" }, bones },
     { type: "prop", status: "ready", id: "e".repeat(32) + ":100", guid: "e".repeat(32), localFileId: "100",
-      name: "WaterBucket", path: "Assets/_Project/Art/Props/Tools/WaterBucket.prefab", previewPath: "p.glb", preparedScaleFactor: 1.5 },
+      name: "WaterBucket", path: "Assets/_Project/Art/Props/Tools/WaterBucket.prefab", previewPath: "p.glb", preparedScaleFactor: 1.5,
+      preparedDimensionsMeters: [0.15, 0.14, 0.2] },
     { type: "prop", status: "ready", id: "f".repeat(32) + ":100", guid: "f".repeat(32), localFileId: "100",
       name: "Outside", path: "Assets/_Project/Art/Props/Gameplay/Outside.prefab", previewPath: "x.glb" },
     { type: "prop", status: "not-prepared", id: "9".repeat(32) + ":100", guid: "9".repeat(32), localFileId: "100",
@@ -89,6 +92,30 @@ test("estado da tela detecta alteração e bloqueia salvar sem nome", () => {
   assert.equal(isDirty(draft, saved), false);
   draft.localScale = [1.2, 1.2, 1.2];
   assert.equal(isDirty(draft, saved), true);
+});
+
+test("prop não passa do tamanho do personagem (spec 125)", () => {
+  const library = toolLibrary(catalog);
+  assert.equal(library.referenceCharacterHeightMeters, 1.77);
+  assert.deepEqual(library.props[0].preparedDimensionsMeters, [0.15, 0.14, 0.2]);
+  const max = maxTemplateScale([0.15, 0.14, 0.2], 1.77);
+  assert.ok(Math.abs(max - 1.77 / propDiagonalMeters([0.15, 0.14, 0.2])) < 1e-9);
+  const draft = { ...emptyDraft(library), name: "Balde" };
+  // No limite exato, aceita.
+  assert.doesNotThrow(() => buildTemplate({ ...savePayload(draft), localScale: [max, max, max] }, library));
+  // 1% acima, rejeita com 422 apontando localScale.
+  const tooBig = max * 1.01;
+  assert.throws(() => buildTemplate({ ...savePayload(draft), localScale: [tooBig, tooBig, tooBig] }, library), (error) => {
+    assert.equal(error.status, 422);
+    assert.equal(error.field, "localScale");
+    assert.match(error.message, /maior que o personagem \(1,77 m\)/);
+    return true;
+  });
+  // Prop sem dimensões não é limitado.
+  const unmeasured = toolLibrary({ ...catalog, items: catalog.items.map((item) =>
+    item.name === "WaterBucket" ? { ...item, preparedDimensionsMeters: undefined } : item) });
+  assert.equal(unmeasured.props[0].preparedDimensionsMeters, null);
+  assert.doesNotThrow(() => buildTemplate({ ...savePayload(draft), localScale: [50, 50, 50] }, unmeasured));
 });
 
 test("template em metros converte para o osso com escala 100 e volta", async () => {

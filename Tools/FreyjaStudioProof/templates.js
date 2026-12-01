@@ -3,10 +3,12 @@ import { mountStudioShell } from "./studio-shell.js";
 import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
 import { previewTransformToUnity } from "./attachment-transform.js";
 import { IDENTITY_TRANSFORM, boneLocalToTemplate, canSave, draftFromTemplate, emptyDraft, handBone, isDirty, savePayload, templateToBoneLocal } from "./tool-template-state.js";
+import { clampTemplateScale, maxTemplateScale, propSizeReport } from "./prop-size.js";
 
 const $ = (id) => document.getElementById(id);
 const NEW = "";
 const state = { library: null, templates: [], draft: null, saved: null, loading: 0 };
+const OVERSIZE_MESSAGE = "Tamanho reduzido ao limite: o prop ficava maior que o personagem. Salve para gravar.";
 
 const preview = new PreviewScene($("viewport"), {
   onFrame(time, duration) {
@@ -46,6 +48,17 @@ function handScale() {
 const animationById = (id) => state.library?.animations.find((item) => item.id === id);
 const propById = (id) => state.library?.props.find((item) => item.id === id);
 
+/** Maior escala de template para o prop (spec 125); Infinity quando o prop não tem medidas. */
+function scaleLimit(propId = state.draft?.propId) {
+  return maxTemplateScale(propById(propId)?.preparedDimensionsMeters, state.library?.referenceCharacterHeightMeters);
+}
+
+/** Escala travada no limite, ou null se já estava dentro dele. */
+function limitedScale(scale, propId) {
+  const limit = scaleLimit(propId);
+  return Math.max(...scale) > limit + 1e-6 ? clampTemplateScale(scale, limit) : null;
+}
+
 function fillSelect(select, items, selected, label = (item) => item.name) {
   select.replaceChildren(...items.map((item) => new Option(label(item), item.id ?? item.file, false, (item.id ?? item.file) === selected)));
 }
@@ -78,10 +91,19 @@ function renderDirty() {
   const fmt = (values) => values.map((value) => value.toFixed(3)).join(", ");
   $("values").innerHTML = "";
   for (const [label, value] of [["Arquivo", d.file ?? "(novo)"], ["Posição", fmt(d.localPosition)],
-    ["Rotação (quat.)", fmt(d.localRotation)], ["Tamanho", fmt(d.localScale)]]) {
+    ["Rotação (quat.)", fmt(d.localRotation)], ["Tamanho", fmt(d.localScale)], ["Tamanho do prop", propSizeText()]]) {
     $("values").append(Object.assign(document.createElement("dt"), { textContent: label }),
       Object.assign(document.createElement("dd"), { textContent: value }));
   }
+}
+
+/** "62 cm · 35% da altura do Ivo" para o rascunho atual, ou "—" sem medidas. */
+function propSizeText() {
+  const prop = propById(state.draft.propId);
+  const height = state.library?.referenceCharacterHeightMeters;
+  if (!prop?.preparedDimensionsMeters || !(height > 0)) return "—";
+  const report = propSizeReport(prop.preparedDimensionsMeters, state.draft.localScale, height);
+  return `${Math.round(report.meters * 100)} cm · ${Math.round(report.percent)}% da altura do Ivo`;
 }
 
 /** Carrega a combinação animação + prop do rascunho na prévia e prende o prop na mão. */
@@ -121,15 +143,21 @@ async function openTemplate(file) {
     const previous = state.draft;
     state.draft = emptyDraft(state.library);
     if (previous) Object.assign(state.draft, { animationId: previous.animationId, propId: previous.propId, hand: previous.hand });
+    const limited = limitedScale(state.draft.localScale, state.draft.propId);
+    if (limited) state.draft.localScale = limited;
     state.saved = null;
-    setStatus("");
+    setStatus(limited ? OVERSIZE_MESSAGE : "", Boolean(limited));
   } else {
     const { document: template, etag } = await api("/api/templates/" + encodeURIComponent(file));
     state.draft = draftFromTemplate(file, etag, template);
     state.saved = structuredClone(state.draft);
+    // Template antigo acima do limite: trava no rascunho, mas o salvo fica igual para aparecer como alterado.
+    const limited = limitedScale(state.draft.localScale, state.draft.propId);
+    if (limited) state.draft.localScale = limited;
     const missing = [!animationById(template.animationId) && `animação ${template.animation?.name}`,
       !propById(template.propId) && `prop ${template.prop?.name}`].filter(Boolean);
-    setStatus(missing.length ? `Fora das pastas de ferramentas: ${missing.join(" e ")}.` : `Aberto: ${file}`, missing.length > 0);
+    if (limited) setStatus(OVERSIZE_MESSAGE, true);
+    else setStatus(missing.length ? `Fora das pastas de ferramentas: ${missing.join(" e ")}.` : `Aberto: ${file}`, missing.length > 0);
   }
   renderTemplates();
   renderForm();
@@ -175,7 +203,14 @@ controls.addEventListener("objectChange", () => {
     preview.prop.scale.copy(scaleAtDragStart).multiplyScalar(Math.max(ratio, 0.001));
   }
   const transform = previewTransformToUnity(preview.prop.position, preview.prop.quaternion, preview.prop.scale);
-  updateDraft(boneLocalToTemplate({ localPosition: transform.position, localRotation: transform.quaternion, localScale: transform.scale }, handScale()));
+  const next = boneLocalToTemplate({ localPosition: transform.position, localRotation: transform.quaternion, localScale: transform.scale }, handScale());
+  // Spec 125: o gizmo não pode passar do limite; trava o rascunho e reaplica a prévia.
+  const limited = limitedScale(next.localScale, state.draft.propId);
+  if (!limited) return updateDraft(next);
+  next.localScale = limited;
+  updateDraft(next);
+  applyAttachmentTransform(preview, { ...templateToBoneLocal(state.draft, handScale()), localPivot: [0, 0, 0] });
+  setStatus("Tamanho limitado: o prop não pode ficar maior que o personagem.", true);
 });
 let scaleAtDragStart = null;
 controls.addEventListener("dragging-changed", (event) => {
@@ -208,7 +243,12 @@ $("timeline").addEventListener("input", () => { timelineDragging = true; preview
 $("timeline").addEventListener("change", () => { timelineDragging = false; });
 $("name").addEventListener("input", () => updateDraft({ name: $("name").value }));
 $("animation").addEventListener("change", () => updateDraft({ animationId: $("animation").value }, { preview: true }));
-$("prop").addEventListener("change", () => updateDraft({ propId: $("prop").value }, { preview: true }));
+$("prop").addEventListener("change", () => {
+  const propId = $("prop").value;
+  const limited = limitedScale(state.draft.localScale, propId);
+  updateDraft({ propId, ...(limited ? { localScale: limited } : {}) }, { preview: true });
+  if (limited) setStatus(OVERSIZE_MESSAGE, true);
+});
 $("templateFile").addEventListener("change", () => openTemplate($("templateFile").value).catch((error) => setStatus(error.message, true)));
 $("reset").addEventListener("click", () => {
   const base = state.saved ?? IDENTITY_TRANSFORM;

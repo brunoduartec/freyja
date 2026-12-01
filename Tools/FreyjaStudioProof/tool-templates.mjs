@@ -4,6 +4,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { maxTemplateScale, propDiagonalMeters } from "./prop-size.js";
 
 export const TEMPLATE_KIND = "freyja.tooluse";
 export const TEMPLATE_EXTENSION = ".tooluse";
@@ -26,6 +27,7 @@ export class TemplateError extends Error {
 }
 
 const inFolder = (item, folder) => typeof item.path === "string" && item.path.startsWith(folder + "/");
+const formatMeters = (value) => Number(value).toFixed(2).replace(".", ",");
 
 /** Lista Ivo, as animações prontas para Ivo e os props prontos das pastas fixas. */
 export function toolLibrary(catalog) {
@@ -47,6 +49,7 @@ export function toolLibrary(catalog) {
     .map((item) => ({
       id: item.id, name: item.name, path: item.path, previewPath: item.previewPath,
       preparedScaleFactor: Number(item.preparedScaleFactor) > 0 ? Number(item.preparedScaleFactor) : 1,
+      preparedDimensionsMeters: Array.isArray(item.preparedDimensionsMeters) ? item.preparedDimensionsMeters : null,
       sourceAsset: { guid: item.guid, localFileId: item.localFileId },
     }));
   const pending = items.filter((item) => item.status !== "ready" &&
@@ -58,6 +61,7 @@ export function toolLibrary(catalog) {
     character: character && { id: character.id, name: character.name, path: character.path },
     animations: animations.sort((a, b) => a.name.localeCompare(b.name)),
     props: props.sort((a, b) => a.name.localeCompare(b.name)),
+    referenceCharacterHeightMeters: catalog?.referenceCharacterHeightMeters ?? null,
     pending,
   };
 }
@@ -93,6 +97,14 @@ export function buildTemplate(input, library, previous = null) {
   if (magnitude < 1e-6) throw new TemplateError(422, "Rotação inválida.", "localRotation");
   const localScale = finiteArray(input.localScale, 3, "localScale");
   if (localScale.some((value) => value <= 0 || value > 100)) throw new TemplateError(422, "Tamanho precisa ser positivo.", "localScale");
+  // Spec 125: o prop nunca fica maior que o personagem.
+  const max = maxTemplateScale(prop.preparedDimensionsMeters, library.referenceCharacterHeightMeters);
+  if (Math.max(...localScale) > max + 1e-6) {
+    const meters = prop.preparedDimensionsMeters ? formatMeters(propDiagonalMeters(prop.preparedDimensionsMeters) * Math.max(...localScale)) : "";
+    throw new TemplateError(422,
+      `O prop ficaria com ${meters} m, maior que o personagem (${formatMeters(library.referenceCharacterHeightMeters)} m). Tamanho máximo: ${formatMeters(max)}×.`,
+      "localScale");
+  }
   const id = previous?.id ?? (ID_PATTERN.test(input.id ?? "") ? input.id : randomUUID());
   return {
     schemaVersion: 1,
