@@ -862,6 +862,24 @@ test("documentos R5 isolam IDs e conferem ETag na gravação e revisão na expor
   assert.equal((await managed("capture", "POST", capture)).status, 503);
 });
 
+test("salvar o encaixe sem mudança mantém revisão e ETag; mudança gera revisão nova (spec 122)", async () => {
+  const manifest = await writeManifest();
+  const created = await managed("documents", "POST", { sampleId: "collect_water", document: makeDocument(manifest) });
+  assert.equal(created.status, 201);
+  const original = await created.json();
+  const etag = created.headers.get("etag");
+  const same = await managed("documents/" + original.id, "PUT", original, { "if-match": etag });
+  assert.equal(same.status, 200);
+  assert.equal((await same.json()).revision, original.revision);
+  assert.equal(same.headers.get("etag"), etag);
+  const changed = await managed("documents/" + original.id, "PUT",
+    { ...original, localPosition: [0.02, 0, 0] }, { "if-match": etag });
+  assert.equal(changed.status, 200);
+  assert.notEqual((await changed.json()).revision, original.revision);
+  const stale = await managed("documents/" + original.id, "PUT", original, { "if-match": etag });
+  assert.equal(stale.status, 409);
+});
+
 test("R5 recusa origem, agente sem credencial e arquivo que escapa da raiz", async () => {
   assert.equal((await managed("catalog", "GET", undefined, { authorization: "", "sec-fetch-site": "same-origin" })).status, 403);
   assert.equal((await fetch(`http://127.0.0.1:${port}/api/document`, { method: "PUT", body: "{}" })).status, 403);

@@ -1014,6 +1014,9 @@ async function handleManaged(req, res, url) {
       const current = await readManaged(id);
       if (req.headers["if-match"] !== current.etag) return { ...current, conflict: true };
       const checked = await validateManaged(draft, current.document.sampleId, id);
+      // Salvar sem mudança não cria revisão: o Unity responde "já aplicado" e a cena não muda (spec 122).
+      const withoutRevision = ({ revision, ...rest }) => canonical(rest);
+      if (withoutRevision(checked) === withoutRevision(current.document)) return current;
       return saveManaged(checked);
     });
     return send(result.conflict ? 409 : 200, result.conflict
