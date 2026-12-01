@@ -4,67 +4,197 @@
     {
       "activityId": "idle",
       "steps": [
-        { "action": "move_to", "point": "target" },
-        { "action": "wait", "until": "schedule_end" }
+        {
+          "action": "move_to",
+          "point": "target"
+        },
+        {
+          "action": "wait",
+          "until": "schedule_end"
+        }
       ]
     },
     {
       "activityId": "wander",
       "steps": [
-        { "action": "find_waypoints" },
-        { "action": "move_to", "point": "next" },
-        { "action": "wait", "until": "duration", "durationSeconds": 3600 }
+        {
+          "action": "find_waypoints"
+        },
+        {
+          "action": "move_to",
+          "point": "next"
+        },
+        {
+          "action": "wait",
+          "until": "duration",
+          "durationSeconds": 3600
+        }
       ]
     },
     {
       "activityId": "sit",
       "steps": [
-        { "action": "find_target", "capability": "sit", "target": "intent_target" },
-        { "action": "reserve_slot" },
-        { "action": "move_to", "point": "approach" },
-        { "action": "align_to", "point": "pose" },
-        { "action": "occupy_slot" },
-        { "action": "play_animation", "animation": "sit_down" },
-        { "action": "wait", "until": "schedule_end" },
-        { "action": "play_animation", "animation": "stand_up" },
-        { "action": "move_to", "point": "approach" },
-        { "action": "release_slot" }
+        {
+          "action": "find_target",
+          "capability": "sit",
+          "target": "intent_target"
+        },
+        {
+          "action": "reserve_slot"
+        },
+        {
+          "action": "move_to",
+          "point": "approach"
+        },
+        {
+          "action": "align_to",
+          "point": "pose"
+        },
+        {
+          "action": "occupy_slot"
+        },
+        {
+          "action": "play_animation",
+          "animation": "sit_down"
+        },
+        {
+          "action": "wait",
+          "until": "schedule_end"
+        },
+        {
+          "action": "play_animation",
+          "animation": "stand_up"
+        },
+        {
+          "action": "move_to",
+          "point": "approach"
+        },
+        {
+          "action": "release_slot"
+        }
       ]
     },
     {
       "activityId": "fish",
       "cleanupAnimation": "fish_stop",
       "steps": [
-        { "action": "find_target", "capability": "fish", "target": "intent_target" },
-        { "action": "reserve_slot" },
-        { "action": "move_to", "point": "approach" },
-        { "action": "align_to", "point": "pose" },
-        { "action": "occupy_slot" },
-        { "action": "equip_prop" },
-        { "action": "play_animation", "animation": "fish_begin" },
-        { "action": "hold_animation", "animation": "fish_loop" },
-        { "action": "wait", "until": "schedule_end" },
-        { "action": "play_animation", "animation": "fish_stop" },
-        { "action": "unequip_prop" },
-        { "action": "move_to", "point": "approach" },
-        { "action": "release_slot" }
+        {
+          "action": "find_target",
+          "capability": "fish",
+          "target": "intent_target"
+        },
+        {
+          "action": "reserve_slot"
+        },
+        {
+          "action": "move_to",
+          "point": "approach"
+        },
+        {
+          "action": "align_to",
+          "point": "pose"
+        },
+        {
+          "action": "occupy_slot"
+        },
+        {
+          "action": "equip_prop"
+        },
+        {
+          "action": "play_animation",
+          "animation": "fish_begin"
+        },
+        {
+          "action": "hold_animation",
+          "animation": "fish_loop"
+        },
+        {
+          "action": "wait",
+          "until": "schedule_end"
+        },
+        {
+          "action": "play_animation",
+          "animation": "fish_stop"
+        },
+        {
+          "action": "unequip_prop"
+        },
+        {
+          "action": "move_to",
+          "point": "approach"
+        },
+        {
+          "action": "release_slot"
+        }
       ]
     },
     {
       "activityId": "collect_water",
       "steps": [
-        { "action": "find_target", "capability": "collect_water", "target": "intent_target" },
-        { "action": "reserve_slot" },
-        { "action": "equip_prop" },
-        { "action": "move_to", "point": "approach" },
-        { "action": "align_to", "point": "pose" },
-        { "action": "occupy_slot" },
-        { "action": "play_animation", "animation": "water_collect" },
-        { "action": "move_to", "point": "approach" },
-        { "action": "release_slot" },
-        { "action": "find_waypoints", "target": "delivery_target" },
-        { "action": "move_to", "point": "next" },
-        { "action": "unequip_prop" }
+        {
+          "action": "find_target",
+          "capability": "collect_water",
+          "target": "intent_target"
+        },
+        {
+          "action": "reserve_slot"
+        },
+        {
+          "action": "equip_prop"
+        },
+        {
+          "action": "move_to",
+          "point": "approach"
+        },
+        {
+          "action": "align_to",
+          "point": "pose"
+        },
+        {
+          "action": "occupy_slot"
+        },
+        {
+          "action": "play_animation",
+          "animation": "water_collect"
+        },
+        {
+          "action": "move_to",
+          "point": "approach"
+        },
+        {
+          "action": "release_slot"
+        },
+        {
+          "action": "find_waypoints",
+          "target": "delivery_target"
+        },
+        {
+          "action": "move_to",
+          "point": "next"
+        },
+        {
+          "action": "unequip_prop"
+        }
+      ]
+    },
+    {
+      "activityId": "studio_pescar_lancar",
+      "source": {
+        "actionId": "a6d89b19-2376-4715-9bde-2bd8d20c3964",
+        "revision": "d48c68501529a69e2009c93e66d7a48d6155eeed5abd8f3082edc229dd8eed12",
+        "template": "in_place",
+        "hash": "79a6c73d3c63092cd8f4c1dc1c30a554004ebcc68e51757d519187b2218c263f"
+      },
+      "steps": [
+        {
+          "action": "move_to",
+          "point": "target"
+        },
+        {
+          "action": "play_animation",
+          "animation": "studio:a6d89b19-2376-4715-9bde-2bd8d20c3964",
+          "until": "schedule_end"
+        }
       ]
     }
   ]

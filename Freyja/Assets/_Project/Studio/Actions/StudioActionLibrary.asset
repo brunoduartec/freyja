@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d5ead0a3fa7a43b0a5b155a0b00f55b, type: 3}
   m_Name: StudioActionLibrary
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioActionLibrary
-  actions: []
+  actions:
+  - {fileID: 11400000, guid: e1d9f845a48c343e9a5e9bcefe5fb031, type: 2}

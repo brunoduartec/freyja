@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 4,
+  "name": "Pescar: lançar a vara (caso real 115)",
+  "catalogGenerationId": "5ff25ade84c9423eb80485164a934338",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "536e6908-5095-45ca-80f3-ff077a955d5b",
+      "clip": {
+        "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 0.8333333730697632,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter"
+    },
+    {
+      "id": "92e609ea-a959-497b-bf8d-5874947b1a48",
+      "clip": {
+        "guid": "264a8d7bf87f14746a0ae4631e369ae6",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 2,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute"
+    },
+    {
+      "id": "55fbd9ac-db83-4ad4-b8f2-9826eca9595a",
+      "clip": {
+        "guid": "c0b5dc44defdb45769a32163b0f49e09",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 1.3000000715255737,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit"
+    }
+  ],
+  "prop": {
+    "id": "6a2b68a4-1ca6-4317-8e04-78ef49cbf8e3",
+    "asset": {
+      "guid": "a9f6c24c6df9c4116935f548b73be357",
+      "localFileId": "2304344848807131956"
+    },
+    "anchor": {
+      "semanticId": "RightHand",
+      "nodePath": "IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand"
+    },
+    "fit": {
+      "localPosition": [
+        0,
+        0,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "localPivot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "96dbbe3d-27db-4777-a5c2-861c11be2db7",
+      "propInstanceId": "6a2b68a4-1ca6-4317-8e04-78ef49cbf8e3",
+      "type": "attach",
+      "segmentId": "92e609ea-a959-497b-bf8d-5874947b1a48",
+      "localTimeSeconds": 0
+    },
+    {
+      "id": "313cd3bd-105d-4b0e-bd2f-df08da30fc90",
+      "propInstanceId": "6a2b68a4-1ca6-4317-8e04-78ef49cbf8e3",
+      "type": "detach",
+      "segmentId": "92e609ea-a959-497b-bf8d-5874947b1a48",
+      "localTimeSeconds": 2
+    }
+  ],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "a6d89b19-2376-4715-9bde-2bd8d20c3964",
+  "revision": "d48c68501529a69e2009c93e66d7a48d6155eeed5abd8f3082edc229dd8eed12"
+}

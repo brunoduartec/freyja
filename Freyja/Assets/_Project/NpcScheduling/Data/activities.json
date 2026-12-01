@@ -80,6 +80,11 @@
       "id": "secret_meeting",
       "targetKind": "location",
       "label": "Demo secret meeting"
+    },
+    {
+      "id": "studio_pescar_lancar",
+      "targetKind": "location",
+      "label": "Studio: a6d89b19-2376-4715-9bde-2bd8d20c3964"
     }
   ]
 }
