@@ -19,6 +19,6 @@
 
 ## Phase 4: Validação e entrega
 
-- [x] T007 Origem do prop no osso, em coordenadas locais do osso (pose-independente), com pivô (0,1; 0,05; 0) m: Studio (0,001; 0,0005; 0) e Unity (0,001; 0,0005; 0), idênticos. Sem pivô, zero nos dois. O mesh fica no mesmo lugar nos dois casos. Verificação numérica Studio × Unity (tolerância 5 mm) com um pivot não nulo.
-- [x] T008 Navegador: botão Ajustar pivot ativo, arraste altera o pivô (o valor fica em Valores), mesh não se mexe (0 m). Regressão: `node --test` **67/67**, `ui-workspaces` **32/32**, `ui-shell` **17/17**, `ui-sequence-playback` **39/39**. Templates salvos intocados. Navegador: ajustar pivot, salvar, reabrir; regressão `node --test`, `ui-workspaces`, `ui-shell`, `ui-sequence-playback`.
-- [x] T009 README; commit na branch. Integração à `main` aguarda a avaliação do usuário. README; `git diff --check`; commit na branch; aguardar avaliação antes da integração à `main`.
+- [x] T007 Origem do prop no osso, em coordenadas locais do osso (pose-independente), com pivô (0,1; 0,05; 0) m: Studio (0,001; 0,0005; 0) e Unity (0,001; 0,0005; 0), idênticos. Sem pivô, zero nos dois. O mesh fica no mesmo lugar nos dois casos.
+- [x] T008 Navegador: botão Ajustar pivot ativo, arraste altera o pivô (o valor fica em Valores), mesh não se mexe (0 m). Regressão: `node --test` **67/67**, `ui-workspaces` **32/32**, `ui-shell` **17/17**, `ui-sequence-playback` **39/39**. Templates salvos intocados.
+- [x] T009 README; commit na branch. Integração à `main` aguarda a avaliação do usuário.
