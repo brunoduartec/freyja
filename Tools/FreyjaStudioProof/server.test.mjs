@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmod, copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -119,7 +119,9 @@ async function startService() {
   serviceOutput = "";
   service = spawn(process.execPath, [join(fixtureRoot, "server.mjs")], {
     cwd: fixtureRoot,
-    env: { ...process.env, PORT: String(port), STUDIO_AGENT_TOKEN: "test-fixture-token", STUDIO_WORKSPACE: fixtureRoot, STUDIO_BRIDGE_ROOT: bridgeRoot },
+    env: { ...process.env, PORT: String(port), STUDIO_AGENT_TOKEN: "test-fixture-token", STUDIO_WORKSPACE: fixtureRoot, STUDIO_BRIDGE_ROOT: bridgeRoot,
+      STUDIO_RECIPES_PATH: join(fixtureRoot, "unity", "execution", "recipes.json"),
+      STUDIO_IMPORTED_ACTIONS_ROOT: join(fixtureRoot, "unity", "actions") },
     stdio: ["ignore", "pipe", "pipe"],
   });
   service.stdout.on("data", (chunk) => { serviceOutput += chunk.toString(); });
@@ -233,6 +235,10 @@ before(async () => {
   bridgeRoot = join(fixtureRoot, "bridge");
   await mkdir(previewRoot, { recursive: true });
   await mkdir(dataRoot, { recursive: true });
+  // Espelho mínimo do projeto Unity para a guarda de exclusão (spec 117): receitas e assets importados.
+  await mkdir(join(fixtureRoot, "unity", "execution"), { recursive: true });
+  await mkdir(join(fixtureRoot, "unity", "actions", "Definitions"), { recursive: true });
+  await writeFile(join(fixtureRoot, "unity", "execution", "recipes.json"), JSON.stringify({ schemaVersion: 1, recipes: [] }));
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
   await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
@@ -1615,7 +1621,7 @@ test("listagem de ações pagina com cursor, filtra por nome e expõe só campos
   assert.deepEqual(found.sort(), [ids[0], ids[1]].sort());
   assert.equal(new Set(listed.map(item => item.id)).size, listed.length, "sem repetição entre páginas");
   assert.ok(listed.every(item => item.name.toLowerCase().includes("pescar")));
-  assert.deepEqual(Object.keys(listed[0]).sort(), ["id", "name", "revision", "schemaVersion", "segmentCount"]);
+  assert.deepEqual(Object.keys(listed[0]).sort(), ["id", "name", "repeatMode", "revision", "rig", "schemaVersion", "segmentCount", "stale", "updatedAt"]);
 });
 
 test("duplicar ação cria nova identidade e revisão a partir da revisão atual", async () => {
@@ -1627,8 +1633,9 @@ test("duplicar ação cria nova identidade e revisão a partir da revisão atual
   assert.notEqual(copy.id, original.id);
   assert.notEqual(copy.revision, original.revision);
   assert.equal(copy.name, "Original (cópia)");
-  assert.deepEqual(copy.segments, original.segments);
-  assert.deepEqual(copy.prop, original.prop);
+  assert.deepEqual(copy.segments.map(({ id, ...rest }) => rest), original.segments.map(({ id, ...rest }) => rest));
+  assert.deepEqual(copy.prop.asset, original.prop.asset);
+  assert.notEqual(copy.prop.id, original.prop.id);
   assert.equal((await actionRequest(actionPath(actionIdOf(99)) + "/duplicate", "POST", {})).status, 404);
   assert.equal((await actionRequest("/not-a-uuid/duplicate", "POST", {})).status, 400);
   assert.equal((await fetch(`http://127.0.0.1:${port}/api/actions${actionPath(original.id)}/duplicate`, { method: "POST" })).status, 403);
@@ -1751,4 +1758,127 @@ test("pedido de importação é recusado enquanto a ponte aplica encaixe e expir
   assert.equal(await readFile(bridgeResponsePath(), "utf8").then(() => true, () => false), true);
   await rm(bridgeRequestPath(), { force: true });
   await rm(bridgeResponsePath(), { force: true });
+});
+
+// Spec 117 (T002, T003a): lista ampliada, duplicação com novas identidades e exclusão com guarda.
+const actionsDirectory = () => join(dataRoot, "actions");
+const recipesPath = () => join(fixtureRoot, "unity", "execution", "recipes.json");
+const importedActionsRoot = () => join(fixtureRoot, "unity", "actions");
+const actionFileNames = async () => (await readdir(actionsDirectory())).filter((name) => name.endsWith(".json"));
+
+// Troca a geração do catálogo para tornar as ações existentes obsoletas.
+async function writeCatalogGeneration(generationId) {
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+  catalog.generationId = generationId;
+  await writeFile(catalogPath, JSON.stringify(catalog));
+}
+
+test("listagem traz rig, modo de repetição, data e marca de obsolescência, e pagina por nome", async () => {
+  await writeV4Catalog();
+  const until = await createActionForTest(60, { name: "Lista até parar" });
+  const counted = await createActionForTest(61, { name: "Lista contagem", prop: null, events: [], repeat: { mode: "count", count: 2, stop: null } });
+  const once = await createActionForTest(62, { name: "Lista uma vez", prop: null, events: [], repeat: { mode: "once", count: null, stop: null } });
+  const ids = [until.id, counted.id, once.id];
+  const page = async (extra) => (await actionRequest("?query=lista" + extra)).json();
+
+  const all = await page("&limit=50");
+  const byId = Object.fromEntries(all.items.map((item) => [item.id, item]));
+  assert.equal(byId[until.id].repeatMode, "until_stop");
+  assert.equal(byId[counted.id].repeatMode, "count");
+  assert.equal(byId[once.id].repeatMode, "once");
+  assert.equal(byId[until.id].segmentCount, 4);
+  assert.equal(byId[until.id].rig.guid, v4.rig.guid);
+  assert.equal(byId[until.id].stale, false);
+  assert.match(byId[until.id].updatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+  const names = all.items.map((item) => item.name);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "pt-BR")));
+
+  const collected = [];
+  let cursor = "";
+  for (let pages = 0; pages < 20; pages += 1) {
+    const result = await page("&limit=1" + (cursor ? "&cursor=" + encodeURIComponent(cursor) : ""));
+    assert.ok(result.items.length <= 1);
+    collected.push(...result.items.map((item) => item.id));
+    if (!result.nextCursor) break;
+    cursor = result.nextCursor;
+  }
+  assert.deepEqual(collected.filter((id) => ids.includes(id)).sort(), [...ids].sort());
+  assert.equal(new Set(collected).size, collected.length, "sem repetição entre páginas");
+
+  await writeCatalogGeneration("e".repeat(32));
+  const stale = await page("&limit=50");
+  assert.ok(stale.items.filter((item) => ids.includes(item.id)).every((item) => item.stale === true));
+  await writeV4Catalog();
+  assert.equal((await page("&limit=50")).items.find((item) => item.id === until.id).stale, false);
+});
+
+test("duplicar gera IDs novos de segmentos, prop e eventos, preserva vínculos, resolve conflito de nome e não grava cópia inválida", async () => {
+  await writeV4Catalog();
+  const original = await createActionForTest(63, { name: "Duplicar" });
+  const snapshot = await (await actionRequest("/" + original.id)).json();
+
+  const first = await actionRequest("/" + original.id + "/duplicate", "POST", {});
+  assert.equal(first.status, 201, await first.clone().text());
+  const copy = await first.json();
+  assert.notEqual(copy.id, original.id);
+  assert.equal(copy.name, "Duplicar (cópia)");
+  const originalSegments = new Set(original.segments.map((segment) => segment.id));
+  assert.ok(copy.segments.every((segment) => !originalSegments.has(segment.id)));
+  assert.equal(new Set(copy.segments.map((segment) => segment.id)).size, copy.segments.length);
+  assert.notEqual(copy.prop.id, original.prop.id);
+  assert.deepEqual(copy.prop.asset, original.prop.asset);
+  assert.ok(copy.events.every((event) => !original.events.some((item) => item.id === event.id)));
+  assert.ok(copy.events.every((event) => event.propInstanceId === copy.prop.id));
+  original.events.forEach((event, index) => {
+    const segmentIndex = original.segments.findIndex((segment) => segment.id === event.segmentId);
+    assert.equal(copy.events[index].segmentId, copy.segments[segmentIndex].id, "evento acompanha o segmento copiado");
+    assert.equal(copy.events[index].type, event.type);
+    assert.equal(copy.events[index].localTimeSeconds, event.localTimeSeconds);
+  });
+  assert.deepEqual(copy.segments.map(({ id, ...rest }) => rest), original.segments.map(({ id, ...rest }) => rest));
+
+  const second = await (await actionRequest("/" + original.id + "/duplicate", "POST", {})).json();
+  assert.equal(second.name, "Duplicar (cópia 2)");
+  assert.deepEqual(await (await actionRequest("/" + original.id)).json(), snapshot, "original inalterada");
+
+  const countBefore = (await actionFileNames()).length;
+  await writeCatalogGeneration("e".repeat(32));
+  assert.equal((await actionRequest("/" + original.id + "/duplicate", "POST", {})).status, 422);
+  assert.equal((await actionFileNames()).length, countBefore, "cópia inválida não é gravada");
+  await writeV4Catalog();
+});
+
+test("exclusão exige If-Match, recusa revisão antiga, publicada e importada, falha fechada sem conferência e remove JSON e .meta", async () => {
+  await writeV4Catalog();
+  const target = await createActionForTest(64, { name: "Excluir sem uso" });
+  const published = await createActionForTest(65, { name: "Excluir publicada" });
+  const imported = await createActionForTest(66, { name: "Excluir importada" });
+  await writeFile(recipesPath(), JSON.stringify({ schemaVersion: 1, recipes: [{ id: "receita", source: { actionId: published.id, revision: published.revision } }] }));
+  await writeFile(join(importedActionsRoot(), "Definitions", "Importada.asset"), `MonoBehaviour:\n  actionId: ${imported.id}\n`);
+  const remove = (action, headers = {}) => actionRequest("/" + action.id, "DELETE", undefined, headers);
+  const ifMatch = (action) => ({ "If-Match": '"' + action.revision + '"' });
+
+  assert.equal((await remove(target)).status, 428, "sem If-Match");
+  const stale = await remove(target, { "If-Match": '"' + "0".repeat(64) + '"' });
+  assert.equal(stale.status, 412, "revisão antiga");
+  assert.equal((await stale.json()).revision, target.revision);
+  assert.equal((await remove(target, ifMatch(target))).status === 200, true);
+  assert.equal((await actionRequest("/" + target.id)).status, 404);
+
+  const refusedPublished = await remove(published, ifMatch(published));
+  assert.equal(refusedPublished.status, 409);
+  assert.equal((await refusedPublished.json()).field, "published");
+  const refusedImported = await remove(imported, ifMatch(imported));
+  assert.equal(refusedImported.status, 409);
+  assert.equal((await refusedImported.json()).field, "imported");
+  assert.equal((await actionRequest("/" + published.id)).status, 200, "publicada continua existindo");
+  assert.equal((await actionRequest("/" + imported.id)).status, 200, "importada continua existindo");
+
+  const unverifiable = await createActionForTest(67, { name: "Excluir sem conferência" });
+  const movedRecipes = recipesPath() + ".moved";
+  await rename(recipesPath(), movedRecipes);
+  assert.equal((await remove(unverifiable, ifMatch(unverifiable))).status, 503, "sem receitas legíveis recusa");
+  await rename(movedRecipes, recipesPath());
+  assert.equal((await actionRequest("/" + unverifiable.id)).status, 200);
 });

@@ -47,11 +47,37 @@ test("rejects unprepared, looping, or invalid clips", () => {
   assert.throws(() => createSequenceSegment({ ...clip("a"), sourceAsset: null }, "a"), /identidade/);
 });
 
-test("moves segments without changing their identities", () => {
+test("move por índice alvo reordena sem mudar identidades e recusa índice fora da lista", () => {
   const segments = [segment("a"), segment("b"), segment("c")];
-  assert.deepEqual(moveSequenceSegment(segments, "c", -1).map((item) => item.id), ["a", "c", "b"]);
-  assert.deepEqual(moveSequenceSegment(segments, "a", 1).map((item) => item.id), ["b", "a", "c"]);
-  assert.deepEqual(moveSequenceSegment(segments, "a", -1), segments);
+  assert.deepEqual(moveSequenceSegment(segments, "c", 0).map((item) => item.id), ["c", "a", "b"]);
+  assert.deepEqual(moveSequenceSegment(segments, "a", 2).map((item) => item.id), ["b", "c", "a"]);
+  assert.deepEqual(moveSequenceSegment(segments, "b", 1), segments);
+  assert.equal(moveSequenceSegment(segments, "a", 2)[2], segments[0], "mesmo objeto de segmento");
+  assert.throws(() => moveSequenceSegment(segments, "a", 3), RangeError);
+  assert.throws(() => moveSequenceSegment(segments, "a", -1), RangeError);
+  assert.throws(() => moveSequenceSegment(segments, "a", 1.5), TypeError);
+  assert.throws(() => moveSequenceSegment(segments, "zz", 0), RangeError);
+});
+
+test("arrastar e teclado chegam à mesma sequência pela mesma operação", () => {
+  const segments = [segment("a"), segment("b"), segment("c"), segment("d")];
+  const byKeyboard = [1, 2].reduce((current, step) => moveSequenceSegment(current, "a", step), segments);
+  const byDrag = moveSequenceSegment(segments, "a", 2);
+  assert.deepEqual(byKeyboard, byDrag);
+});
+
+test("move recusa quebrar a ordem das fases e aceita reordenar dentro da mesma fase", () => {
+  const phased = [
+    { ...segment("e1"), phase: "enter" },
+    { ...segment("x1"), phase: "execute" },
+    { ...segment("x2"), phase: "execute" },
+    { ...segment("o1"), phase: "exit" },
+  ];
+  assert.deepEqual(moveSequenceSegment(phased, "x2", 1).map((item) => item.id), ["e1", "x2", "x1", "o1"]);
+  assert.throws(() => moveSequenceSegment(phased, "x1", 0), /fase/);
+  assert.throws(() => moveSequenceSegment(phased, "e1", 1), /fase/);
+  assert.throws(() => moveSequenceSegment(phased, "o1", 2), /fase/);
+  assert.throws(() => moveSequenceSegment(phased, "o1", 0), /fase/);
 });
 
 test("removes only the selected segment", () => {

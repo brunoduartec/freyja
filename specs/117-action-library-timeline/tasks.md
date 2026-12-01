@@ -8,11 +8,11 @@
 
 ## Phase 2: Foundational — rotas
 
-- [ ] T002 [P] Testes em `Tools/FreyjaStudioProof/server.test.mjs`: lista paginada/filtrada, ação obsoleta marcada, duplicação com IDs novos e vínculos preservados, duplicação inválida não grava.
-- [ ] T003 Ampliar o resumo de `GET /api/actions` (rig, repetição, data, obsoleta) e conferir `POST /api/actions/{id}/duplicate` (já criados na 116) em `server.mjs`.
-- [ ] T003a [P] Testes de exclusão em `server.test.mjs`: sem `If-Match` 428, revisão antiga 412, publicada 409, importada 409, sucesso remove JSON e `.meta`, listar não mostra mais.
+- [X] T002 [P] Testes em `Tools/FreyjaStudioProof/server.test.mjs`: lista paginada/filtrada, ação obsoleta marcada, duplicação com IDs novos e vínculos preservados, duplicação inválida não grava. Evidência: 3 testes novos escritos, vermelhos antes da implementação e verdes depois (server.test.mjs 40/40).
+- [X] T003 Ampliar o resumo de `GET /api/actions` (rig, repetição, data, obsoleta) e conferir `POST /api/actions/{id}/duplicate` (já criados na 116) em `server.mjs`. Evidência: resumo com `rig`, `repeatMode`, `updatedAt` (mtime), `stale`; cursor keyset por nome+id; duplicação remapeia IDs de ação, segmentos, prop e eventos e resolve "(cópia 2)"; cópia inválida não grava (server.test.mjs 40/40).
+- [X] T003a [P] Testes de exclusão em `server.test.mjs`: sem `If-Match` 428, revisão antiga 412, publicada 409, importada 409, sucesso remove JSON e `.meta`, listar não mostra mais. Evidência: teste "exclusão exige If-Match..." incluindo 503 sem receitas legíveis; verde.
 - [ ] T003b Implementar `DELETE /api/actions/{id}` em `server.mjs` e ferramenta MCP `delete_action` em `mcp-server.mjs` (+ teste em `mcp-server.test.mjs`); ajustar `compose.yaml` se precisar montar `recipes.json` somente leitura.
-- [ ] T004 [P] Teste e generalização de `moveSequenceSegment` para índice alvo em `action-sequence-state.js` (+ teste), respeitando contiguidade de fases.
+- [X] T004 [P] Teste e generalização de `moveSequenceSegment` para índice alvo em `action-sequence-state.js` (+ teste), respeitando contiguidade de fases. Evidência: `action-sequence-state.test.mjs` 12/12 (índice alvo, equivalência de operação, recusa de quebra de fase); botões de app.js usam `reorderSequenceSegment`.
 
 ## Phase 3: US1 — Lista, busca, duplicar (P1)
 

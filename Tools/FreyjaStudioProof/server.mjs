@@ -18,6 +18,9 @@ const documentsRoot = process.env.STUDIO_DOCUMENTS_ROOT
   : resolve(root, "../../Freyja/Assets/_Project/Studio/Attachments");
 const actionsRoot = resolve(process.env.STUDIO_ACTIONS_ROOT ?? (process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "actions") : resolve(root, "../../Freyja/Assets/_Project/Studio/Actions/Definitions")));
+// Exclusão de ação (spec 117) confere receitas publicadas e assets importados no Unity, somente leitura.
+const recipesPath = resolve(process.env.STUDIO_RECIPES_PATH ?? resolve(root, "../../Freyja/Assets/_Project/NpcScheduling/Data/execution/recipes.json"));
+const importedActionsRoot = resolve(process.env.STUDIO_IMPORTED_ACTIONS_ROOT ?? resolve(root, "../../Freyja/Assets/_Project/Studio/Actions"));
 const templatesRoot = resolve(process.env.STUDIO_TEMPLATES_ROOT ?? (process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "templates") : resolve(root, "../../Freyja/Assets/_Project/Studio/Templates")));
 const templateStore = new TemplateStore(templatesRoot);
@@ -976,6 +979,25 @@ async function handleActions(req, res, url) {
       return send(201, document);
     });
   }
+  const removal = route.match(/^\/([^/]+)$/);
+  if (req.method === "DELETE" && removal) {
+    const id = removal[1];
+    if (!actionUuid.test(id)) throw actionError(400, "id", "ID inválido.");
+    if (!req.headers["if-match"]) throw actionError(428, "If-Match", "If-Match é obrigatório.");
+    return actionLock(id, async () => {
+      const current = await readAction(id);
+      if (req.headers["if-match"] !== '"' + current.revision + '"') {
+        response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
+        return;
+      }
+      const reference = await actionReferences(id);
+      if (reference === "published") throw actionError(409, "published", "Ação publicada como atividade: a receita ainda a referencia. Não é possível excluir.");
+      if (reference === "imported") throw actionError(409, "imported", "Ação importada como asset no Unity. Não é possível excluir.");
+      await rm(join(actionsRoot, id + ".json"), { force: true });
+      await rm(join(actionsRoot, id + ".json.meta"), { force: true });
+      return send(200, { id, deleted: true });
+    });
+  }
   const match = route.match(/^\/([^/]+)(\/export)?$/);
   if (!match || !actionUuid.test(match[1])) throw actionError(400, "id", "ID ou operação inválidos.");
   const id = match[1];
@@ -1025,40 +1047,100 @@ async function handleActions(req, res, url) {
   throw actionError(404, "operation", "Operação desconhecida.");
 }
 
-// Listagem mínima (spec 116; a UI de listagem é da 117): paginação por offset opaco, filtro por nome, campos essenciais.
-async function listActions(params) {
-  const limitText = params.get("limit") ?? "20";
-  const cursorText = params.get("cursor") ?? "0";
-  const query = (params.get("query") ?? "").trim().toLocaleLowerCase("pt-BR");
-  if (!/^[0-9]{1,3}$/.test(limitText) || Number(limitText) < 1 || Number(limitText) > 50) throw actionError(400, "limit", "Limite deve ser de 1 a 50.");
-  if (!/^[0-9]{1,6}$/.test(cursorText)) throw actionError(400, "cursor", "Cursor inválido.");
-  if (query.length > 120) throw actionError(400, "query", "Busca com mais de 120 caracteres.");
-  await ensureActionsRoot();
-  const names = (await readdir(actionsRoot)).filter(name => name.endsWith(".json") && actionUuid.test(name.slice(0, -5)));
-  const documents = [];
-  for (const name of names) {
-    try { documents.push(await readAction(name.slice(0, -5))); }
-    catch (error) { console.error(JSON.stringify({ tool: "list_actions", skipped: name.slice(0, -5), status: error.status ?? 500 })); }
+// Ordem da lista e do cursor: nome (pt-BR) e, em empate, id. O cursor guarda a última ação da página.
+function actionOrder(a, b) {
+  return a.name.localeCompare(b.name, "pt-BR") || a.id.localeCompare(b.id);
+}
+function encodeActionCursor(document) {
+  return Buffer.from(JSON.stringify([document.name, document.id])).toString("base64url");
+}
+function decodeActionCursor(text) {
+  let value = null;
+  try { value = JSON.parse(Buffer.from(text, "base64url").toString("utf8")); } catch { value = null; }
+  if (!Array.isArray(value) || value.length !== 2 || typeof value[0] !== "string" || !actionUuid.test(value[1] ?? "")) {
+    throw actionError(400, "cursor", "Cursor inválido.");
   }
-  const matching = documents
-    .filter(document => document.name.toLocaleLowerCase("pt-BR").includes(query))
-    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR") || a.id.localeCompare(b.id));
-  const offset = Number(cursorText), limit = Number(limitText);
+  return { name: value[0], id: value[1] };
+}
+// Obsoleta: geração do catálogo diferente, ou clip/prop sem prévia pronta na geração atual.
+function isActionStale(document, catalog) {
+  if (!catalog || catalog.generationId !== document.catalogGenerationId) return true;
+  const ready = (type, asset) => catalog.items.some(entry => entry.type === type && entry.id === asset.guid + ":" + asset.localFileId && entry.status === "ready");
+  return document.segments.some(segment => !ready("animation", segment.clip)) || Boolean(document.prop && !ready("prop", document.prop.asset));
+}
+function actionSummary(document, catalog, updatedAt) {
+  const rig = catalog?.items.find(entry => entry.type === "model" && entry.id === document.rig.guid + ":" + document.rig.localFileId);
   return {
-    items: matching.slice(offset, offset + limit).map(document => ({
-      id: document.id, name: document.name, revision: document.revision,
-      schemaVersion: document.schemaVersion, segmentCount: document.segments.length,
-    })),
-    nextCursor: offset + limit < matching.length ? String(offset + limit) : null,
+    id: document.id, name: document.name, revision: document.revision, schemaVersion: document.schemaVersion,
+    segmentCount: document.segments.length, repeatMode: document.repeat?.mode ?? "once",
+    rig: { guid: document.rig.guid, localFileId: document.rig.localFileId, name: rig?.name ?? null },
+    updatedAt: updatedAt.toISOString(), stale: isActionStale(document, catalog),
   };
 }
 
-// Cópia com nova identidade: passa pela mesma validação e pelo catálogo atual antes de gravar.
+// Lista (spec 116, ampliada na 117): busca por nome, paginação por cursor de nome e id, resumo para a UI e o MCP.
+async function listActions(params) {
+  const limitText = params.get("limit") ?? "20";
+  const cursorText = params.get("cursor");
+  const query = (params.get("query") ?? "").trim().toLocaleLowerCase("pt-BR");
+  if (!/^[0-9]{1,3}$/.test(limitText) || Number(limitText) < 1 || Number(limitText) > 50) throw actionError(400, "limit", "Limite deve ser de 1 a 50.");
+  if (query.length > 120) throw actionError(400, "query", "Busca com mais de 120 caracteres.");
+  const after = cursorText === null ? null : decodeActionCursor(cursorText);
+  await ensureActionsRoot();
+  const catalog = await readSourceCatalog().catch(() => null);
+  const names = (await readdir(actionsRoot)).filter(name => name.endsWith(".json") && actionUuid.test(name.slice(0, -5)));
+  const found = [];
+  for (const name of names) {
+    try {
+      const document = await readAction(name.slice(0, -5));
+      if (!document.name.toLocaleLowerCase("pt-BR").includes(query)) continue;
+      const { mtime } = await stat(join(actionsRoot, name));
+      found.push({ document, updatedAt: mtime });
+    } catch (error) { console.error(JSON.stringify({ tool: "list_actions", skipped: name.slice(0, -5), status: error.status ?? 500 })); }
+  }
+  found.sort((a, b) => actionOrder(a.document, b.document));
+  const eligible = after ? found.filter(item => actionOrder(item.document, after) > 0) : found;
+  const limit = Number(limitText);
+  const page = eligible.slice(0, limit);
+  return {
+    items: page.map(({ document, updatedAt }) => actionSummary(document, catalog, updatedAt)),
+    nextCursor: eligible.length > limit ? encodeActionCursor(page.at(-1).document) : null,
+  };
+}
+
+// Nomes em uso: a cópia recebe "(cópia)" e, se ocupado, "(cópia 2)", "(cópia 3)"...
+async function uniqueCopyName(sourceName) {
+  const taken = new Set();
+  for (const name of await readdir(actionsRoot)) {
+    if (!name.endsWith(".json") || !actionUuid.test(name.slice(0, -5))) continue;
+    try { taken.add((await readAction(name.slice(0, -5))).name); }
+    catch { /* ação ilegível não ocupa nome */ }
+  }
+  const first = sourceName + " (cópia)";
+  if (!taken.has(first)) return first;
+  for (let number = 2; ; number += 1) {
+    const candidate = `${sourceName} (cópia ${number})`;
+    if (!taken.has(candidate)) return candidate;
+  }
+}
+
+// Cópia com novas identidades (ação, segmentos, prop e eventos); os eventos seguem os novos segmentos.
+// Passa pela mesma validação e pelo catálogo atual antes de gravar: se falhar, nada é gravado.
 async function duplicateAction(id) {
   return actionLock(id, async () => {
     const source = await readAction(id);
-    const copy = { ...source, id: randomUUID(), name: source.name + " (cópia)" };
+    const copy = structuredClone(source);
     delete copy.revision;
+    copy.id = randomUUID();
+    copy.name = await uniqueCopyName(source.name);
+    const segmentIds = new Map(copy.segments.map(segment => [segment.id, randomUUID()]));
+    copy.segments = copy.segments.map(segment => ({ ...segment, id: segmentIds.get(segment.id) }));
+    if (copy.prop) {
+      const propId = randomUUID();
+      copy.prop = { ...copy.prop, id: propId };
+      copy.events = copy.events.map(event => ({ ...event, id: randomUUID(), propInstanceId: propId,
+        segmentId: segmentIds.get(event.segmentId) ?? event.segmentId }));
+    }
     validateActionShape(copy);
     await validateActionCatalog(copy);
     normalizeActionProp(copy);
@@ -1066,6 +1148,38 @@ async function duplicateAction(id) {
     await saveAction(copy);
     return copy;
   });
+}
+
+// Exclusão (spec 117): recusa se a receita publicada ou o asset importado ainda referenciam a ação.
+// Falha fechada: se a conferência não é possível, a exclusão também é recusada.
+function referencesActionId(value, id) {
+  if (Array.isArray(value)) return value.some(item => referencesActionId(item, id));
+  if (!value || typeof value !== "object") return false;
+  if (value.source?.actionId === id) return true;
+  return Object.values(value).some(item => referencesActionId(item, id));
+}
+async function assetFiles(directory) {
+  const files = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await assetFiles(path));
+    else if (entry.name.endsWith(".asset")) files.push(path);
+  }
+  return files;
+}
+async function actionReferences(id) {
+  let recipes;
+  try { recipes = JSON.parse(await readFile(recipesPath, "utf8")); }
+  catch { throw httpError(503, "Não foi possível conferir as receitas publicadas; a exclusão foi recusada."); }
+  if (referencesActionId(recipes, id)) return "published";
+  let files;
+  try { files = await assetFiles(importedActionsRoot); }
+  catch { throw httpError(503, "Não foi possível conferir os assets importados; a exclusão foi recusada."); }
+  for (const file of files) {
+    const text = await readFile(file, "utf8").catch(() => { throw httpError(503, "Não foi possível ler um asset importado; a exclusão foi recusada."); });
+    if (text.split(/\r?\n/).some(line => line.trim() === "actionId: " + id)) return "imported";
+  }
+  return null;
 }
 
 const captureFields = ["revision", "point", "timeSeconds", "iterationLimit", "cameraPreset", "width", "height"];

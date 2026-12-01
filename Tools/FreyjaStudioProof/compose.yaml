@@ -16,6 +16,8 @@ services:
       STUDIO_BRIDGE_ROOT: /studio-bridge
       STUDIO_PUBLIC_PORT: "${STUDIO_HOST_PORT:-8009}"
       STUDIO_UNITY_STATUS_PATH: /unity-data/unity-application-status.json
+      STUDIO_RECIPES_PATH: /studio-unity/execution/recipes.json
+      STUDIO_IMPORTED_ACTIONS_ROOT: /studio-unity/actions
       STUDIO_INTERNAL_HOST: studio:8009
       STUDIO_CHROME_PATH: /usr/bin/chromium
       STUDIO_CAPTURE_ORIGIN: http://studio:8009
@@ -39,6 +41,16 @@ services:
       - type: bind
         source: ${STUDIO_ACTIONS_HOST:-../../Freyja/Assets/_Project/Studio/Actions/Definitions}
         target: /studio-actions
+      # Somente leitura: receitas publicadas (exclusão recusa ação publicada) e assets importados no Unity.
+      # Monta-se o diretório de execução, não o arquivo, para não prender o inode de recipes.json.
+      - type: bind
+        source: ${STUDIO_RECIPES_HOST:-../../Freyja/Assets/_Project/NpcScheduling/Data/execution}
+        target: /studio-unity/execution
+        read_only: true
+      - type: bind
+        source: ${STUDIO_IMPORTED_ACTIONS_HOST:-../../Freyja/Assets/_Project/Studio/Actions}
+        target: /studio-unity/actions
+        read_only: true
       - type: bind
         source: ${STUDIO_TEMPLATES_HOST:-../../Freyja/Assets/_Project/Studio/Templates}
         target: /studio-templates

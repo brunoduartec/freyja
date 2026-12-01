@@ -8,6 +8,19 @@ import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
 
+// Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
+function reorderSequenceSegment(segmentId, targetIndex) {
+  try {
+    state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segmentId, targetIndex);
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    document.getElementById("actionComposerStatus").textContent = error.message;
+    return false;
+  }
+  renderActionComposer();
+  return true;
+}
+
 const $ = (id) => document.getElementById(id);
 const locationParams = new URLSearchParams(window.location.search);
 const requestedSample = locationParams.get("sample");
@@ -470,8 +483,7 @@ function renderActionComposer() {
     up.setAttribute("aria-label", `Mover ${name.textContent} para cima`);
     up.disabled = index === 0;
     up.addEventListener("click", () => {
-      state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segment.id, -1);
-      renderActionComposer();
+      reorderSequenceSegment(segment.id, index - 1);
     });
     const down = document.createElement("button");
     down.type = "button";
@@ -479,8 +491,7 @@ function renderActionComposer() {
     down.setAttribute("aria-label", `Mover ${name.textContent} para baixo`);
     down.disabled = index === segments.length - 1;
     down.addEventListener("click", () => {
-      state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segment.id, 1);
-      renderActionComposer();
+      reorderSequenceSegment(segment.id, index + 1);
     });
     const remove = document.createElement("button");
     remove.type = "button";

@@ -88,7 +88,7 @@ test("Host ou Origin fora de loopback são recusados com 403 mesmo com credencia
   assert.equal((await raw({ port, headers: jsonHeaders({ ...auth, origin: "null" }), body: initialize })).status, 403);
 });
 
-test("initialize e tools/list funcionam por HTTP com o cliente SDK e expõem as 20 ferramentas", async () => {
+test("initialize e tools/list funcionam por HTTP com o cliente SDK e expõem as 21 ferramentas", async () => {
   const { base } = await startServer();
   const transport = new StreamableHTTPClientTransport(new URL(base + "/mcp"), {
     requestInit: { headers: { authorization: "Bearer " + token } },
@@ -96,7 +96,7 @@ test("initialize e tools/list funcionam por HTTP com o cliente SDK e expõem as 
   const client = new Client({ name: "http-test", version: "1.0.0" });
   await client.connect(transport);
   const { tools } = await client.listTools();
-  assert.equal(tools.length, 20);
+  assert.equal(tools.length, 21);
   assert.ok(tools.some(tool => tool.name === "capture_action"));
   await client.close();
 });

@@ -1,5 +1,5 @@
 // Smoke das ferramentas de ação pelo serviço mcp do Docker (stdio, cliente SDK real).
-// Cria duas ações de teste em Studio/Actions/Definitions: a limpeza é manual (não há ferramenta de exclusão).
+// Cria duas ações de teste em Studio/Actions/Definitions e as apaga ao final com delete_action (spec 117).
 import { randomUUID } from "node:crypto";
 import { connectMcp } from "./mcp-connect.mjs";
 
@@ -47,7 +47,20 @@ check("exportar revisão atual", exported.id === newId && exported.revision === 
 const listed = payload(await call("list_actions", { query: "Smoke MCP 116", limit: 50 }));
 check("listar encontra as ações de teste", listed.items.some(item => item.id === newId) && listed.items.some(item => item.id === duplicated.id));
 
-console.log("\nCriadas nesta execução (limpeza manual):", newId, duplicated.id);
+// Guarda de exclusão (spec 117): a ação real é publicada e importada, então a exclusão precisa ser recusada.
+const realEtag = payload(await call("get_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964" })).etag;
+const refused = payload(await call("delete_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964", etag: realEtag }));
+check("excluir ação publicada e importada é recusado (409)", refused.status === 409 && refused.field === "published", `campo ${refused.field}`);
+
+// Limpeza: as ações deste smoke são apagadas pelo próprio MCP com a revisão atual.
+for (const [label, target] of [["cópia", duplicated.id], ["original", newId]]) {
+  const etag = payload(await call("get_action", { id: target })).etag;
+  const removed = payload(await call("delete_action", { id: target, etag }));
+  check(`apagar ${label} de teste`, removed.status === 200 && removed.deleted === true, `status ${removed.status}`);
+}
+const remaining = payload(await call("list_actions", { query: "Smoke MCP 116", limit: 50 }));
+check("listagem não mostra mais as ações de teste", !remaining.items.some(item => item.id === newId || item.id === duplicated.id));
+
 await client.close();
 const failed = results.filter(result => !result.ok).length;
 console.log(`${results.length - failed}/${results.length} verificações ok`);
