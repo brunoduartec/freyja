@@ -64,6 +64,7 @@ Uma ação criada à mão no Studio e outra criada pelo agente passam por valida
 
 ### Functional Requirements
 
+- **FR-000**: O MCP sobe no Docker junto com o Studio, como serviço permanente do `compose.yaml` (`docker compose up -d` sobe `studio` e `mcp`), com transporte Streamable HTTP publicado só em `127.0.0.1` (porta configurável, padrão 18010), healthcheck, autenticação pela mesma chave de autoria (`Authorization: Bearer`) e recusa de Host/Origin fora do loopback. O modo stdio (`docker compose run -T mcp`) continua disponível como alternativa.
 - **FR-001**: Estender `mcp-server.mjs` (mesmo serviço Docker) com ferramentas de ação: pesquisar clips/props compatíveis, listar, ler, criar, atualizar (ETag), duplicar, validar, exportar e capturar ações.
 - **FR-002**: Ferramentas chamam somente a API do Studio; nenhuma regra de validação duplicada no MCP.
 - **FR-003**: Schemas de entrada pequenos, respostas filtradas/paginadas, erros com código estável e campo.
@@ -90,6 +91,6 @@ Uma ação criada à mão no Studio e outra criada pelo agente passam por valida
 
 ## Assumptions
 
-- O serviço `mcp` continua stdio via `docker compose run -T mcp`, falando com `studio:8009` na rede interna.
+- O serviço `mcp` fica de pé como o Studio (Streamable HTTP em `http://127.0.0.1:18010/mcp`), falando com `studio:8009` na rede interna; clientes (Codex, Claude Code) se conectam pela URL com o Bearer. O stdio por `docker compose run` permanece como alternativa.
 - A captura de ação usa a mesma página de preview do Studio (mesma lógica de ciclo da 114).
 - Interaction Point Editor e migração do Schedule Editor não são criados aqui.
