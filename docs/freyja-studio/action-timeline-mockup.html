@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estudo · timeline de ação e rotina do NPC</title>
+<style>
+  :root { --bg:#2b2b2e; --lane:#38383c; --text:#ececf0; --muted:#a4a4ad; --grid:#4a4a50;
+    --enter:#8b93a7; --loop:#4f9b5b; --exit:#8b93a7; --clip:#4b6fe0; --prop:#c98a2e; --event:#3fa596; --stop:#e0574f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.3 -apple-system, "Segoe UI", sans-serif; padding:20px 24px; width:1280px; }
+  h1 { font-size:16px; margin:0 0 2px; } h2 { font-size:14px; margin:28px 0 8px; color:var(--muted); font-weight:600; }
+  .sub { color:var(--muted); font-size:12px; margin-bottom:12px; }
+  .tl { display:grid; grid-template-columns:150px 1fr; row-gap:8px; }
+  .label { align-self:center; color:var(--muted); font-size:13px; }
+  .lane { position:relative; height:44px; background:var(--lane); border-radius:6px; }
+  .ruler { height:22px; background:none; border-bottom:1px solid var(--grid); }
+  .tick { position:absolute; bottom:0; font-size:10px; color:var(--muted); transform:translateX(-50%); }
+  .tick::after { content:""; position:absolute; left:50%; bottom:-1px; height:5px; border-left:1px solid var(--grid); }
+  .blk { position:absolute; top:5px; bottom:5px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    font-weight:600; font-size:13px; border:2px solid; white-space:nowrap; overflow:hidden; }
+  .phase.enter,.phase.exit { border-color:var(--enter); background:#3d3f46; }
+  .phase.loop { border-color:var(--loop); background:#36493a; overflow:visible; }
+  .badge { top:-11px; }
+  .clip { border-color:var(--clip); background:#3a4366; }
+  .ghost { opacity:.38; border-style:dashed; }
+  .prop { border-color:var(--prop); background:#4e4234; }
+  .prop.cut { border-style:dashed; }
+  .badge { position:absolute; top:-9px; right:8px; font-size:11px; background:var(--loop); color:#fff; border-radius:9px; padding:1px 7px; font-weight:600; }
+  .diamond { position:absolute; top:50%; width:16px; height:16px; background:var(--event); transform:translate(-50%,-50%) rotate(45deg); border-radius:2px; }
+  .evlabel { position:absolute; top:46px; font-size:11px; color:var(--muted); transform:translateX(-50%); white-space:nowrap; }
+  .playhead { position:absolute; top:-6px; bottom:-6px; width:2px; background:#fff; box-shadow:0 0 0 1px #0006; }
+  .playhead::before { content:""; position:absolute; top:-6px; left:-5px; border:6px solid transparent; border-top-color:#fff; }
+  .stop { position:absolute; top:-4px; bottom:-4px; border-left:2px dashed var(--stop); }
+  .stop span { position:absolute; top:12px; left:6px; background:var(--bg); padding:0 4px; border-radius:3px; font-size:11px; color:var(--stop); white-space:nowrap; }
+  .overlay { position:absolute; inset:0; pointer-events:none; }
+  .labels { display:flex; flex-direction:column; gap:8px; } .labels .label { height:44px; display:flex; align-items:center; }
+  .tracks { position:relative; display:flex; flex-direction:column; gap:8px; }
+  .inspector { margin-top:14px; display:flex; gap:18px; font-size:12px; color:var(--muted); background:#323236; padding:10px 12px; border-radius:6px; }
+  .inspector b { color:var(--text); font-weight:600; }
+  /* Rotina */
+  .day { display:grid; grid-template-columns:150px 1fr; row-gap:8px; }
+  .act { position:absolute; top:6px; bottom:6px; border-radius:5px; font-size:12px; display:flex; align-items:center; padding:0 8px; overflow:hidden; white-space:nowrap; border:1px solid #0004; }
+  .act.legacy { background:#4a4a52; color:#ddd; }
+  .act.studio { background:#36493a; border:2px solid var(--loop); padding:0; }
+  .mini { display:flex; width:100%; height:100%; align-items:stretch; }
+  .mini i { display:block; height:100%; }
+  .mini .e { width:10%; background:#3d3f46; } .mini .l { flex:1; background:repeating-linear-gradient(90deg,#36493a 0 18px,#2f3f33 18px 20px); } .mini .x { width:10%; background:#3d3f46; }
+  .act.studio span { position:absolute; left:8px; font-weight:600; }
+  .act.conflict { background:#5a3333; border:2px solid var(--stop); }
+  .now { position:absolute; top:-4px; bottom:-4px; border-left:2px solid #fff; }
+  .legend { display:flex; gap:16px; font-size:11px; color:var(--muted); margin-top:10px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:5px; }
+</style>
+</head>
+<body>
+  <h1 style="margin-bottom:14px">Nível 1 · Timeline da ação — “Pescar e lançar” (v4)</h1>
+  <div class="sub">Janela de prévia: 3 iterações. A 1ª iteração é editável e as seguintes aparecem esmaecidas. O pedido de término e o corte ficam marcados sobre todas as faixas.</div>
+  <div class="tl" id="action">
+    <div></div><div class="lane ruler" id="ruler"></div>
+    <div class="labels">
+      <div class="label">Fase</div><div class="label">Animação</div><div class="label">Vara de pesca</div><div class="label">Eventos</div>
+    </div>
+    <div class="tracks" id="tracks">
+      <div class="lane" id="lanePhase"></div>
+      <div class="lane" id="laneClip"></div>
+      <div class="lane" id="laneProp"></div>
+      <div class="lane" id="laneEvents" style="margin-bottom:16px"></div>
+    </div>
+  </div>
+  <div class="inspector">
+    <div><b>Selecionado:</b> Interact (Loop, iteração 1)</div><div>Duração <b>2,000 s</b></div><div>Repetição <b>até o fim da agenda</b> · prazo de término <b>5 s</b></div><div>Evento: <b>Attach</b> em <b>0,000 s</b> deste segmento</div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#3a4366;border:2px solid var(--clip)"></i>clip</span>
+    <span><i style="background:#3a4366;border:2px dashed var(--clip);opacity:.5"></i>iteração repetida (só leitura)</span>
+    <span><i style="background:#4e4234;border:2px solid var(--prop)"></i>prop anexado</span>
+    <span><i style="background:var(--event);transform:rotate(45deg)"></i>evento</span>
+    <span><i style="border-left:2px dashed var(--stop);border-radius:0;width:2px"></i>pedido de término</span>
+  </div>
+
+  <h2>Nível 2 · Rotina do dia (agenda dos NPCs)</h2>
+  <div class="sub">Uma linha por NPC e as 24 h na horizontal. Atividades publicadas pelo Studio mostram a miniatura das fases (entrada · repetições · saída). Ao clicar, abre o Nível 1. Sobreposição e falta de local aparecem em vermelho.</div>
+  <div class="day" id="day">
+    <div></div><div class="lane ruler" id="dayRuler"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#4a4a52"></i>atividade existente</span>
+    <span><i style="background:#36493a;border:2px solid var(--loop)"></i>ação do Studio</span>
+    <span><i style="background:#5a3333;border:2px solid var(--stop)"></i>conflito / destino não resolvido</span>
+    <span><i style="border-left:2px solid #fff;border-radius:0;width:2px"></i>hora atual (Play Mode)</span>
+  </div>
+
+<script>
+  const E = 0.833, I = 2.0, X = 0.867, N = 3, total = E + N * I + X;
+  const pct = t => (t / total * 100) + "%";
+  const el = (parent, cls, style, text) => { const d = document.createElement("div"); d.className = cls; Object.assign(d.style, style); if (text) d.innerHTML = text; parent.appendChild(d); return d; };
+  const ruler = document.getElementById("ruler");
+  for (let t = 0; t <= total + 1e-6; t += 1) el(ruler, "tick", { left: pct(t) }, t.toFixed(0) + " s");
+  const P = document.getElementById("lanePhase");
+  el(P, "blk phase enter", { left: pct(0), width: `calc(${pct(E)} - 4px)` }, "Entrada");
+  const loop = el(P, "blk phase loop", { left: pct(E), width: `calc(${pct(N * I)} - 4px)` }, "Loop");
+  el(loop, "badge", {}, "↻ até o término · ×3 na prévia");
+  el(P, "blk phase exit", { left: pct(E + N * I), width: `calc(${pct(X)} - 4px)` }, "Saída");
+  const C = document.getElementById("laneClip");
+  el(C, "blk clip", { left: pct(0), width: `calc(${pct(E)} - 4px)` }, "PickUp_Table");
+  for (let k = 0; k < N; k++) el(C, "blk clip" + (k ? " ghost" : ""), { left: pct(E + k * I), width: `calc(${pct(I)} - 4px)` }, "Interact" + (k ? ` · ${k + 1}` : ""));
+  el(C, "blk clip", { left: pct(E + N * I), width: `calc(${pct(X)} - 4px)` }, "FishingThrow01");
+  const R = document.getElementById("laneProp");
+  for (let k = 0; k < N; k++) el(R, "blk prop" + (k ? " ghost" : ""), { left: pct(E + k * I + 0.05), width: `calc(${pct(I - 0.1)} - 4px)` }, k ? "" : "FishingRod · mão direita");
+  const V = document.getElementById("laneEvents");
+  for (let k = 0; k < N; k++) {
+    const a = E + k * I + 0.05, d = E + (k + 1) * I - 0.05;
+    el(V, "diamond", { left: pct(a), opacity: k ? .4 : 1 }); el(V, "diamond", { left: pct(d), opacity: k ? .4 : 1 });
+    if (!k) { el(V, "evlabel", { left: pct(a) }, "Attach"); el(V, "evlabel", { left: pct(d) }, "Detach"); }
+  }
+  const ov = el(document.getElementById("tracks"), "overlay", { bottom: "16px" });
+  el(ov, "playhead", { left: pct(E + 0.9) });
+  const s = el(ov, "stop", { left: pct(E + I + 1.3) }); s.innerHTML = "<span>pedido de término · termina a iteração</span>";
+
+  const npcs = [
+    ["Ivo Batista", [[6,7.5,"legacy","Acordar · casa"],[7.5,11,"studio","Pescar e lançar"],[11,12,"legacy","Coletar água"],[12,13.5,"legacy","Comer"],[13.5,18,"studio","Pescar e lançar"],[18,22,"legacy","Descansar"]]],
+    ["Teresa", [[7,9,"legacy","Varrer praça"],[9,12,"legacy","Venda"],[11.5,13,"conflict","Coletar água · sobrepõe Venda"],[13,19,"legacy","Venda"]]],
+    ["Bento", [[6,8,"legacy","Abrir venda"],[8,17,"legacy","Venda"],[17,19,"studio","Pescar e lançar"],[19,23,"legacy","Taverna"]]],
+  ];
+  const day = document.getElementById("day"), dr = document.getElementById("dayRuler");
+  const hp = h => ((h - 5) / 19 * 100) + "%";
+  for (let h = 5; h <= 24; h += 2) el(dr, "tick", { left: hp(h) }, String(h).padStart(2, "0") + "h");
+  for (const [name, acts] of npcs) {
+    el(day, "label", {}, name);
+    const lane = el(day, "lane", {});
+    for (const [a, b, kind, text] of acts) {
+      const blk = el(lane, "act " + kind, { left: hp(a), width: `calc(${(b - a) / 19 * 100}% - 3px)` });
+      if (kind === "studio") { blk.innerHTML = '<div class="mini"><i class="e"></i><i class="l"></i><i class="x"></i></div>'; el(blk, "", { position: "absolute", left: "8px", fontWeight: 600 }, text); }
+      else blk.textContent = text;
+    }
+    if (name === "Ivo Batista") el(lane, "now", { left: hp(9.25) });
+  }
+</script>
+</body>
+</html>

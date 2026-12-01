@@ -4,7 +4,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirmar 114 aceita; criar 5 ações de fixture (v1–v4) via API e registrar em `specs/117-action-library-timeline/quickstart.md`.
+- [X] T001 Confirmar 114 aceita; criar 5 ações de fixture (v1–v4) via API e registrar em `specs/117-action-library-timeline/quickstart.md`. Evidência: gate confirmado pelo usuário (114 aceita e integrada); 5 fixtures criadas com HTTP 201 (v1, v2, v3, v4 contagem, v4 balde até parar), IDs em `quickstart.md`.
 
 ## Phase 2: Foundational — rotas
 
@@ -21,8 +21,8 @@
 
 ## Phase 4: US2 — Timeline (P2)
 
-- [ ] T007 [P] [US2] Criar `Tools/FreyjaStudioProof/action-timeline.js` + `.test.mjs` (larguras, posição do playhead, faixas por fase, presença do prop via estado de eventos/ciclo).
-- [ ] T008 [US2] Renderizar timeline com DnD por Pointer Events e teclado (mesma operação), anúncios `aria-live`.
+- [ ] T007 [P] [US2] Criar `Tools/FreyjaStudioProof/action-timeline.js` + `.test.mjs`: layout puro das faixas Fase/Animação/Prop/Eventos (larguras, iterações esmaecidas na janela, intervalos de presença do prop incluindo desanexo sintético no corte, posição do playhead e da linha de término), seguindo `docs/freyja-studio/ACTION_TIMELINE_VISUAL_STUDY.md`.
+- [ ] T008 [US2] Renderizar as faixas em DOM (referência visual: `docs/freyja-studio/action-timeline-mockup.html`), com DnD de clips por Pointer Events e teclado (mesma operação; só a 1ª iteração é editável), inspetor do item selecionado e anúncios `aria-live`.
 - [ ] T009 [US2] Marcadores de evento arrastáveis/numéricos com recusa fora do segmento; botão Parar.
 - [ ] T010 [US2] Criar `Tools/FreyjaStudioProof/ui-action-timeline.check.mjs` (lista ≤3 interações, duplicar, DnD = teclado, marcador, Parar, eventos preservados) e registrar resultado.
 
