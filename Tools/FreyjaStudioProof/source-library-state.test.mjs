@@ -45,7 +45,7 @@ test("animações são filtradas pelo modelo e as de outro modelo são contadas 
 
 test("estado da linha de pasta distingue não selecionada, vazia, com itens e inválida", () => {
   assert.equal(folderRowState("models", { path: "" }, items).state, "unselected");
-  assert.equal(folderRowState("animationOutput", {}, items).text, "Destino não configurado");
+  assert.equal(folderRowState("animationOutput", {}, items).text, "Escolha onde gravar o catálogo preparado.");
   assert.deepEqual(folderRowState("models", { path: "Assets/Chars" }, items),
     { state: "selected-with-items", count: 2, text: "2 encontrados · 1 pronto" });
   assert.equal(folderRowState("props", { path: "Assets/Props", diagnostic: "Nenhum recurso encontrado nesta pasta." }, items).state, "selected-empty");

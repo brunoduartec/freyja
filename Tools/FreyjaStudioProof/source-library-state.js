@@ -63,7 +63,7 @@ export function animationsForProfile(items = [], profile = null) {
 /** Estado exibido em cada linha de pasta (origens e saídas). */
 export function folderRowState(category, folder, items = []) {
   const type = ORIGIN_TYPES[category];
-  if (!folder?.path) return { state: "unselected", text: type ? "Não selecionada" : "Destino não configurado" };
+  if (!folder?.path) return { state: "unselected", text: type ? "Escolha uma pasta para listar os recursos." : "Escolha onde gravar o catálogo preparado." };
   if ((category === "models" || category === "props") && folder.path === "Assets") {
     return { state: "invalid", text: `A raiz Assets é ampla demais para ${category === "models" ? "modelos" : "props"}; escolha uma subpasta dedicada.` };
   }
