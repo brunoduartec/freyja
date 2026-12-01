@@ -1129,6 +1129,10 @@ test("salvar e aplicar usa a revisão persistida, autentica o pedido e revalida 
   });
   assert.equal(first.status, 202);
   const request = await first.json();
+  // A página acompanha a aplicação comparando documento, revisão e amostra com a resposta 202.
+  assert.equal(request.documentId, saved.id);
+  assert.equal(request.revision, saved.revision);
+  assert.equal(request.sampleId, "collect_water");
   const requestPath = join(bridgeRoot, "attachment-apply-request.json");
   const responsePath = join(bridgeRoot, "attachment-apply-response.json");
   const bridgeRequest = JSON.parse(await readFile(requestPath, "utf8"));

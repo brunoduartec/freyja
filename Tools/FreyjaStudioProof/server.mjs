@@ -982,7 +982,8 @@ async function handleManaged(req, res, url) {
       await rm(attachmentApplyResponsePath, { force: true });
       await writeAtomicJson(attachmentApplyRequestPath, request);
     });
-    return send(202, { requestId: request.requestId, documentId: id, revision: request.revision, status: "pending" });
+    return send(202, { requestId: request.requestId, documentId: id, revision: request.revision,
+      sampleId: request.sampleId, status: "pending" });
   }
   if (method === "GET" && /^applications\/[0-9a-f-]+$/.test(route)) {
     const requestId = route.slice("applications/".length);

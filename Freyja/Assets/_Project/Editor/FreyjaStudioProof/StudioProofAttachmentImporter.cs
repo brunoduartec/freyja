@@ -259,11 +259,13 @@ namespace Freyja.StudioProof.Editor
                     (!string.IsNullOrEmpty(fields.overrideEnabled) && !RequireProperty(verification, fields.overrideEnabled).boolValue))
                     throw new InvalidOperationException("A configuração gravada não corresponde à revisão validada.");
 
+                // Colapsar antes de salvar: o colapso publica as modificações de Undo e marcaria
+                // a cena como suja depois do save, recusando a próxima aplicação idempotente.
+                Undo.CollapseUndoOperations(group);
                 EditorUtility.SetDirty(prepared.ports);
                 EditorSceneManager.MarkSceneDirty(prepared.scene);
                 if (!EditorSceneManager.SaveScene(prepared.scene))
                     throw new InvalidOperationException("O Unity não conseguiu salvar a cena após a aplicação.");
-                Undo.CollapseUndoOperations(group);
             }
             catch
             {
