@@ -83,6 +83,8 @@ Caminhos: `E/` = `Freyja/Assets/_Project/Editor/FreyjaStudioProof/`; `S/` = `Too
 
 - [x] T035 Tornar a credencial de autoria visível e fácil: indicador "Autoria" com Conectar/Desconectar no cabeçalho, diálogo próprio (campo de senha com Mostrar, comando para copiar a chave do `.env.studio`, "Lembrar neste navegador"), abertura automática com o motivo quando uma ação recebe 401/403 e retomada da ação após conectar; `GET /api/authoring-status`, em `Tools/FreyjaStudioProof/index.html`, `app.js`, `styles.css`, `server.mjs` — Evidência: teste "status de autoria…" (`npm test` 44/44) e validação no Docker (`127.0.0.1:18009`) em report.md.
 
+- [x] T036 Deixar as origens selecionadas por padrão com as pastas do projeto: modelos `Assets/_Project/Art/Characters/Residents`, animações `Assets/ThirdParty/Quaternius/Universal Animation Library`, props `Assets/_Project/Art/Props/Gameplay`; listar só o prefab quando ele é feito de um FBX da mesma pasta, em `StudioProofSourceCatalog.cs` e `Freyja/ProjectSettings/FreyjaStudioFolders.json` — Evidência: `ListsPrefabInsteadOfItsSourceModel` e `LoadsLegacySettingsWithoutModelsFolder` (EditMode 47/47 no Editor aberto, Console sem erros); catálogo republicado no Editor; Studio no Docker mostra 16 modelos, 86 animações e 9 props.
+
 ## Dependencies & Execution Order
 
 - **Setup (T001)** → **Foundational (T002–T007)** → histórias.

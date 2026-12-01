@@ -63,6 +63,13 @@ namespace Freyja.StudioProof.Tests
             Assert.That(entries.Single().GetType().GetField("status", Flags).GetValue(entries.Single()), Is.EqualTo("not-prepared"));
         }
 
+        [Test] public void ListsPrefabInsteadOfItsSourceModel()
+        {
+            const string folder = "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista";
+            var entries = Discover(CreateFolders("models", folder));
+            Assert.That(entries.Select(e => Field<string>(e, "path")), Is.EqualTo(new[] { folder + "/IvoBatista.prefab" }));
+        }
+
         [Test] public void RefusesAssetsRootForModels()
         {
             var folders = CreateFolders("models", "Assets");
@@ -77,11 +84,14 @@ namespace Freyja.StudioProof.Tests
             var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "freyja-folders-" + Guid.NewGuid().ToString("N") + ".json");
             try
             {
-                System.IO.File.WriteAllText(path, "{\"animations\":{\"guid\":\"\",\"path\":\"\",\"diagnostic\":\"\"}}");
+                System.IO.File.WriteAllText(path, "{\"animations\":{\"guid\":\"a0545995f6bdc40828a17c2fc90c27df\",\"path\":\"Assets/ThirdParty/Quaternius/Universal Animation Library\",\"diagnostic\":\"\"}}");
                 var folders = catalog.GetMethod("LoadFolders", Flags).Invoke(null, new object[] { path });
                 var models = folders.GetType().GetField("models", Flags).GetValue(folders);
                 Assert.That(models, Is.Not.Null);
-                Assert.That(Field<string>(models, "path"), Is.Empty);
+                Assert.That(Field<string>(models, "path"), Is.EqualTo("Assets/_Project/Art/Characters/Residents"), "origem nunca escolhida recebe o padrão do projeto");
+                Assert.That(Field<string>(models, "guid"), Is.EqualTo(AssetDatabase.AssetPathToGUID("Assets/_Project/Art/Characters/Residents")));
+                var props = folders.GetType().GetField("props", Flags).GetValue(folders);
+                Assert.That(Field<string>(props, "path"), Is.EqualTo("Assets/_Project/Art/Props/Gameplay"));
             }
             finally { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
         }

@@ -39,6 +39,10 @@ namespace Freyja.StudioProof.Editor
         }
         [Serializable] internal sealed class Manifest { public int schemaVersion; public string generationId; public float referenceCharacterHeightMeters; public Folders folders; public Item[] items; }
 
+        internal const string DefaultModelsFolder = "Assets/_Project/Art/Characters/Residents";
+        internal const string DefaultAnimationsFolder = "Assets/ThirdParty/Quaternius/Universal Animation Library";
+        internal const string DefaultPropsFolder = "Assets/_Project/Art/Props/Gameplay";
+
         internal static string SettingsPath => Path.GetFullPath(Path.Combine(Application.dataPath, "../ProjectSettings/FreyjaStudioFolders.json"));
         internal static Folders LoadFolders(string path = null)
         {
@@ -53,12 +57,25 @@ namespace Freyja.StudioProof.Editor
                 result.props ??= new Folder();
                 result.animationOutput ??= new Folder();
                 result.propOutput ??= new Folder();
+                ApplySourceDefault(result.models, DefaultModelsFolder);
+                ApplySourceDefault(result.animations, DefaultAnimationsFolder);
+                ApplySourceDefault(result.props, DefaultPropsFolder);
                 EnsureOutputFolder(result.animationOutput, "Assets/_Project/Studio/Prepared/Animations");
                 EnsureOutputFolder(result.propOutput, "Assets/_Project/Studio/Prepared/Props");
                 return result;
             }
             catch (Exception ex) { Debug.LogWarning("Configuração de pastas do Studio indisponível: " + ex.Message); return new Folders(); }
         }
+        /// <summary>Preenche uma origem nunca escolhida com a pasta padrão do projeto, quando ela existe.</summary>
+        private static void ApplySourceDefault(Folder folder, string defaultPath)
+        {
+            if (!string.IsNullOrEmpty(folder.guid) || !string.IsNullOrEmpty(folder.path)) return;
+            if (!AssetDatabase.IsValidFolder(defaultPath)) return;
+            folder.path = defaultPath;
+            folder.guid = AssetDatabase.AssetPathToGUID(defaultPath);
+            folder.diagnostic = "";
+        }
+
         private static void EnsureOutputFolder(Folder folder, string defaultPath)
         {
             var isDefault = string.IsNullOrEmpty(folder.path);
@@ -160,9 +177,22 @@ namespace Freyja.StudioProof.Editor
                             sourceAsset = identity, name = asset.name, path = path, type = type, status = "not-prepared", diagnostic = "" });
                     }
                 }
+                if (type == "model") RemoveModelSourcesWithPrefab(result);
                 if (!result.Any(item => item.type == type)) folder.diagnostic = "Nenhum recurso encontrado nesta pasta.";
             }
             catch (Exception ex) { folder.diagnostic = "Falha ao ler pasta: " + ex.Message; }
+        }
+
+        /// <summary>Quando um prefab de personagem foi criado a partir de um FBX da mesma pasta, lista só o prefab.</summary>
+        private static void RemoveModelSourcesWithPrefab(List<Item> result)
+        {
+            var sources = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var model in result.Where(item => item.type == "model" && item.path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase)))
+            {
+                foreach (var dependency in AssetDatabase.GetDependencies(model.path, false))
+                    if (dependency != model.path && !dependency.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase)) sources.Add(dependency);
+            }
+            result.RemoveAll(item => item.type == "model" && sources.Contains(item.path));
         }
 
         internal static bool IsRiggedCharacter(GameObject asset)

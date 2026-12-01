@@ -70,3 +70,31 @@ Container recriado com `docker compose --env-file .env.studio up -d --build stud
 7. Uma nova aba com "Lembrar" marcado abre já conectada. **Desconectar** remove a chave salva.
 8. Nenhum erro de JavaScript.
 
+## Pastas padrão do projeto (T036)
+
+Levantamento em `Freyja/Assets` (tipo de rig lido do `.meta` de cada FBX):
+
+| Origem | Pasta padrão | Por quê |
+|---|---|---|
+| Modelos | `Assets/_Project/Art/Characters/Residents` | 15 moradores com rig Humanoid (`animationType: 3`), incluindo o prefab de Ivo. Ficam de fora Player004, Player_Provisorio e Gaivota, que usam rig Generic. |
+| Animações | `Assets/ThirdParty/Quaternius/Universal Animation Library` | `UAL1_Standard.fbx` é Humanoid e tem 86 clips; 3 já estão prontos para Ivo. Alternativa: `Assets/Kevin Iglesias/Human Animations/Animations`, com 9 FBX de pesca. |
+| Props | `Assets/_Project/Art/Props/Gameplay` | Balde, varas de pesca e acessórios de pesca. O catálogo publicado antes apontava para `Assets` inteira, com 272 itens. |
+| Saídas | `Assets/_Project/Studio/Prepared/{Animations,Props}` | Padrões já existentes. |
+
+Aplicação:
+1. A pasta de modelos foi gravada em `ProjectSettings/FreyjaStudioFolders.json`. As demais já estavam lá.
+2. `LoadFolders` passou a preencher origens vazias com esses padrões.
+3. O catálogo foi republicado no Editor aberto com `unity command script run`, chamando `StudioProofExporter.RefreshPublishedSourceCatalog`.
+
+Resultado no Studio do Docker:
+
+| Linha | Itens encontrados | Prontos |
+|---|---|---|
+| Modelos | 16 | 0 |
+| Animações | 86 | 3 |
+| Props | 9 | 1 |
+
+Na primeira republicação apareceram 17 modelos, com Ivo listado duas vezes (FBX e prefab). Agora só o prefab aparece. Não houve erros de JavaScript.
+
+Os catálogos gerados em `Assets/_Project/Studio/Prepared/*/*.json` mudam a cada publicação e continuam fora do Git, como nas entregas anteriores.
+
