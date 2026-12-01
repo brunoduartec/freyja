@@ -36,15 +36,15 @@
 
 ## Phase 5: US3 — Aceite integrado (P1)
 
-- [ ] T015 [US3] Ação manual no Studio + ação via MCP percorrem validar → importar (menu e ponte) → publicar (115) → atribuir no Schedule Editor → Play Mode; capturas e Console.
-- [ ] T016 [US3] Recusas da ponte: Unity fechado, Play Mode, revisão antiga.
-- [ ] T017 [US3] Concorrência: duas ações em paralelo e conflito na mesma ação (agente × humano).
+- [ ] T015 [US3] Parcial: validação e importação pela ponte da ação MCP não foram feitas num Unity com publicação; publicação (`StudioActionPublisher`), atribuição numa agenda real e Play Mode com as duas ações dependem de escolher o bloco de agenda (item manual da 115). Ação manual no Studio e ação MCP percorrem validar → importar (menu e ponte) → publicar (115) → atribuir no Schedule Editor → Play Mode; capturas e Console.
+- [ ] T016 [US3] Parcial: Play Mode recusado ao vivo (`refused`, "Saia do Play Mode para importar a ação."); revisão antiga recusada ao vivo (`stale_revision_or_generation`); Unity fechado não testado (não fechei o Editor): coberto só pelo teste de expiração do servidor. Recusas da ponte: Unity fechado, Play Mode, revisão antiga.
+- [X] T017 [US3] Evidência: concorrência ao vivo com `mcp-bridge.smoke.mjs` (dois pedidos de importação simultâneos → `202, 409`); conflito de ETag entre duas gravações (`server.test.mjs`, teste de concorrência existente) e de agente × humano pela ETag (`mcp-actions.smoke.mjs`, `stale_etag`). Concorrência: duas ações em paralelo e conflito na mesma ação (agente × humano).
 
 ## Phase 6: Polish
 
-- [ ] T018 Documentar pipeline, prompts curtos e diagnóstico em `Tools/FreyjaStudioProof/README.md`.
-- [ ] T019 Criar `specs/116-action-mcp-e2e/report.md` (executado/pendente/bloqueado) e backlog do Interaction Point Editor/Schedule Editor em `specs/backlog/`.
-- [ ] T020 `git diff --check`, `.meta`, cena principal intacta.
+- [X] T018 Evidência: `Tools/FreyjaStudioProof/README.md`, seção "MCP de ações e aceite · spec 116" (pipeline, ferramentas, captura, ponte, códigos de erro, prompts curtos, diagnóstico, smokes, limitações). Documentar pipeline, prompts curtos e diagnóstico em `Tools/FreyjaStudioProof/README.md`.
+- [ ] T019 Parcial: backlog em `specs/backlog/action-composer/backlog-interaction-point-schedule-editor.md` gravado. `report.md` recusado pelo ambiente de escrita de subagente; texto completo devolvido na resposta final. Criar `specs/116-action-mcp-e2e/report.md` (executado/pendente/bloqueado) e backlog do Interaction Point Editor/Schedule Editor em `specs/backlog/`.
+- [X] T020 Evidência: `git diff --check` sem erros; `StudioProofActionImportBridgeTests.cs.meta` presente; `Ilha_Principal.unity` sem alteração e não suja; `Studio/Actions` só com a referência e o caso real. `git diff --check`, `.meta`, cena principal intacta.
 
 ## Dependências
 

@@ -303,3 +303,27 @@ Escrita: os dois JSON (`NpcScheduling/Data/activities.json` e `execution/recipes
 Rollback: os dois JSON são textos versionados. Para desfazer uma publicação, reverter os dois arquivos pelo Git (`git checkout -- <arquivos>`) ou remover a entrada da atividade e da receita, identificadas por `studio_<id>`. Remover a ação da biblioteca só é aceito se nenhuma receita publicada a usa (`studio_action_in_use`).
 
 Formato: o publicador insere ou substitui só a entrada publicada, no estilo do arquivo (um passo por linha, entradas de quatro espaços). Publicar muda só as linhas da atividade e da receita, mais a vírgula do fecho anterior; o resto do arquivo fica igual.
+
+## MCP de ações e aceite · spec 116
+
+**Pipeline** (cada passo tem sua ferramenta; o Studio valida tudo): pacote de animação → catálogo de fontes (`search_action_sources`) → preparar recursos no Unity → compor a ação (`create_action` / `update_action`, com ETag) → validar (`validate_action`) → capturar para revisar (`capture_action`) → importar no Unity pela ponte (`request_action_import`, depois `get_action_import`) → publicar como atividade (menu da 115) → atribuir na agenda (Schedule Editor, manual) → Play Mode.
+
+**Ferramentas de ação** (serviço `mcp`, mesma credencial do Studio): `search_action_sources`, `list_actions`, `get_action`, `validate_action`, `create_action`, `update_action`, `duplicate_action`, `export_action`, `capture_action`, `request_action_import`, `get_action_import`. As nove de encaixe continuam como antes. O MCP não valida nada por conta própria: os erros vêm do Studio com `code` e `field`.
+
+**Captura de ação.** `capture_action` recebe `revision` (a atual) e um ponto `{phase, iteration, localTime}`, em que `localTime` é relativo ao início da fase (ou da iteração em `execute`) e `iteration` começa em 0. Também aceita `timeSeconds` absoluto, mas não os dois juntos. Ações com repetição `until_stop` exigem `iterationLimit` (1 a 10). Vistas: `context` e `detail`; `detail` exige prop anexado. A resposta traz o PNG e `resolved` (fase, iteração, segmento), e o arquivo fica em `previews/captures/action-*.png` com um `.json` de metadados.
+
+**Importação pela ponte.** `request_action_import` grava `action-import-request.json` em `Freyja/Library/FreyjaStudioBridge` com o JSON validado da revisão. Um pedido por vez (também contra o encaixe). O Editor do Unity processa em Edit Mode, sem diálogos, com `StudioProofActionImporter.Prepare/Apply`, e responde `action-import-response.json`. Estados: `applied` (importada e registrada na biblioteca), `already-applied` (mesma revisão já no destino), `refused` (com o motivo: Play Mode, pedido inválido, revisão diferente, destino fora de `Assets/_Project/`, pedido expirado), `failed` (erro durante a gravação, com rollback) e `expired` (o Unity não respondeu em 3 minutos). Nada é alterado nas recusas.
+
+**Códigos de erro do MCP.** `stale_etag` (412, ETag obsoleta em `update_action`), `stale_revision_or_generation` (409, revisão ou geração mudou), `invalid_reference` (422, com `field`), `invalid_input` (400), `not_found` (404), `capture_busy` (429, captura em andamento), `render_unavailable` (503, WebGL ou Chromium indisponível), `payload_limit` (413), `studio_unavailable` (o Studio não respondeu).
+
+**Prompts curtos para um agente**
+
+- "Liste os clips de animação de Ivo com `search_action_sources` e monte uma ação com entrada, execução e saída. Valide antes de salvar e informe o ID e a revisão."
+- "Capture a ação salva em três instantes (entrada, iteração 2 no meio, saída) nas vistas contexto e detalhe. Abra as imagens e diga se a vara está na mão."
+- "Peça a importação da revisão atual pela ponte e consulte o resultado até ter um estado final."
+
+**Diagnóstico.** `curl -s http://127.0.0.1:18010/health` (serviço MCP) e `curl -s http://127.0.0.1:18009/` (Studio). Se a importação fica `pending`, confira se o Unity está aberto em Edit Mode e se a cena não está em Play Mode; o pedido expira sozinho em 3 minutos. Se a captura responde `render_unavailable`, confira o Chromium e repita com `STUDIO_CAPTURE_VISIBLE=1` (ver R5). Os logs do serviço `mcp` mostram uma linha JSON por operação, com o código de status.
+
+**Smokes** (com `docker compose --env-file .env.studio up -d`): `node mcp-attachments.smoke.mjs` (encaixe, por HTTP; `--transport=stdio` para o modo sob demanda), `node mcp-actions.smoke.mjs` (ciclo de ação; cria duas ações de teste que devem ser removidas à mão, pois não há ferramenta de exclusão), `node mcp-capture.smoke.mjs` (captura e correção), `node mcp-bridge.smoke.mjs` (importação pela ponte, com o Unity aberto).
+
+**Limitações da entrega.** A prévia da sequência aceita até seis segmentos, como o contrato v4. A importação só acontece com o Unity aberto em Edit Mode. A listagem é mínima, sem interface (é da 117). Não há ferramenta de exclusão. O MCP também tem acesso de saída pela rede do Docker, porque o serviço entra em `studio-host` para publicar a porta.
