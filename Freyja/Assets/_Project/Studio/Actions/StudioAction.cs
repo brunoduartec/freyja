@@ -14,7 +14,15 @@ namespace Freyja.Studio.Actions
         [SerializeField] private string phase;
         // v5 (spec 118): velocidade e trecho do clip. v1–v4 deixam 1, 0 e 0 (clipOut 0 = clip inteiro).
         [SerializeField] private float speed = 1f, clipIn, clipOut;
+        // v6 (spec 128): deslocamento "Ir até". kind "goto" não tem clip; destino por papel OU local; prévia só na timeline.
+        [SerializeField] private string kind, destinationRole, destinationLocation;
+        [SerializeField] private float previewSeconds;
 
+        public bool IsGoto => kind == "goto";
+        public string Kind => IsGoto ? "goto" : "clip";
+        public string DestinationRole => destinationRole;
+        public string DestinationLocation => destinationLocation;
+        public float PreviewSeconds => previewSeconds;
         public string Id => segmentId;
         public string ClipGuid => clipGuid;
         public string ClipLocalFileId => clipLocalFileId;
@@ -64,6 +72,18 @@ namespace Freyja.Studio.Actions
             eventType = type;
             segmentId = segment;
             localTimeSeconds = localTime;
+        }
+    }
+
+    // Passo da rota compilada (spec 128): "goto" leva a um destino (papel ou local); "play" toca o trecho `Piece`.
+    public sealed class StudioActionRouteStep
+    {
+        public string Kind, Role, LocationId;
+        public int Piece = -1;
+
+        public StudioActionRouteStep(string kind, string role, string locationId, int piece)
+        {
+            Kind = kind; Role = role; LocationId = locationId; Piece = piece;
         }
     }
 
@@ -122,6 +142,58 @@ namespace Freyja.Studio.Actions
             }
         }
         public AnimationClip Clip => GetSegmentCount() > 0 ? GetSegment(0).Clip : clip;
+
+        // v6 (spec 128): há deslocamentos. Ação com deslocamento só toca por trecho (`studio:<id>#k`).
+        public bool HasGoto
+        {
+            get
+            {
+                if (segments == null) return false;
+                foreach (var segment in segments) if (segment != null && segment.IsGoto) return true;
+                return false;
+            }
+        }
+
+        // Trechos derivados: índices de segmento de clip contíguos entre deslocamentos, em ordem (k começa em 0).
+        public int PieceCount => Pieces().Count;
+        public int[] PieceSegmentIndices(int piece) => piece >= 0 && piece < PieceCount ? Pieces()[piece] : Array.Empty<int>();
+        public bool IsLastPiece(int piece) => piece == PieceCount - 1;
+
+        // Rota compilada pelo publicador: deslocamentos e, no início de cada trecho, o passo de tocar o trecho.
+        public IReadOnlyList<StudioActionRouteStep> Route()
+        {
+            var route = new List<StudioActionRouteStep>();
+            if (segments == null) return route;
+            var piece = -1; var inPiece = false;
+            foreach (var segment in segments)
+            {
+                if (segment == null) continue;
+                if (segment.IsGoto)
+                {
+                    route.Add(new StudioActionRouteStep("goto", segment.DestinationRole, segment.DestinationLocation, -1));
+                    inPiece = false;
+                    continue;
+                }
+                if (!inPiece) { piece++; route.Add(new StudioActionRouteStep("play", null, null, piece)); inPiece = true; }
+            }
+            return route;
+        }
+
+        private List<int[]> Pieces()
+        {
+            var pieces = new List<int[]>();
+            if (segments == null) return pieces;
+            var current = new List<int>();
+            for (var i = 0; i < segments.Length; i++)
+            {
+                var segment = segments[i];
+                if (segment == null) continue;
+                if (segment.IsGoto) { if (current.Count > 0) { pieces.Add(current.ToArray()); current.Clear(); } continue; }
+                current.Add(i);
+            }
+            if (current.Count > 0) pieces.Add(current.ToArray());
+            return pieces;
+        }
 
         public StudioActionSegment GetSegment(int index)
         {

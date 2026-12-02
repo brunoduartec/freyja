@@ -57,6 +57,9 @@ namespace Freyja.NpcScheduling.Unity
             public long MoveTicket;
             public NpcAnimationTicket AnimationTicket;
             public string StudioActionToken;
+            // spec 128: chave do prop da ação na execução (ExecutionId/studio/<actionId>) e se o prop sobrevive ao trecho.
+            public string PropKey;
+            public bool KeepsProp;
             // spec 114: ação até o término não tem prazo de tempo limite; termina pela saída ou por cancelamento.
             public bool UntilStop;
             public OperationStatus Status;
@@ -297,6 +300,8 @@ namespace Freyja.NpcScheduling.Unity
             if(active.Value.Action=="move_to")
             {
                 if(!walker.CancelMove(active.MoveTicket))return false;
+                // spec 128: cancelar no caminho entre trechos solta o prop da execução na hora.
+                ReleaseExecutionActionProps(executionId);
                 active.Status=OperationStatus.Cancelled; operations.Remove(active.Value.Id); RememberTerminal(active); return true;
             }
             if(active.Value.Action=="play_animation")
@@ -337,16 +342,20 @@ namespace Freyja.NpcScheduling.Unity
             const string prefix="studio:";
             if(animationId != null && animationId.StartsWith(prefix,StringComparison.Ordinal))
             {
-                string id=animationId.Substring(prefix.Length);
+                if(!TryParseStudioReference(animationId,out string id,out int piece)){SetFailed(operation,"studio_action_piece_invalid");return;}
                 StudioAction selected=ResolveStudioAction(id,out string resolveReason);
                 if(!selected) { SetFailed(operation,resolveReason); return; }
                 // spec 115: Avatar humanoide válido é exigido antes de qualquer toque no Animator.
                 if(!HasHumanoidAvatar()) { SetFailed(operation,"studio_action_not_humanoid"); return; }
                 string token=operation.ExecutionId+"/"+operation.Value.Id;
                 string executionId=operation.ExecutionId;
-                animations.ActionEventSink=ev=>ApplyActionEvent(token,executionId,selected,ev);
-                operation.UntilStop=selected.IsLifecycle&&selected.RepeatMode=="until_stop";
-                if(!animations.TryBeginAction(selected,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
+                // spec 128: o prop e a reserva pertencem à execução e à ação, não à operação: atravessam os trechos.
+                string propKey=executionId+"/studio/"+selected.ActionId;
+                animations.ActionEventSink=ev=>ApplyActionEvent(propKey,executionId,selected,ev);
+                operation.UntilStop=selected.IsLifecycle&&selected.RepeatMode=="until_stop"&&(!selected.HasGoto||piece>=0&&selected.IsLastPiece(piece));
+                operation.PropKey=propKey;
+                operation.KeepsProp=selected.HasGoto&&piece>=0&&!selected.IsLastPiece(piece);
+                if(!animations.TryBeginActionPiece(selected,piece,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
                 operation.StudioActionToken=token;
                 return;
             }
@@ -423,9 +432,22 @@ namespace Freyja.NpcScheduling.Unity
         {
             const string prefix="studio:";
             if(animation==null||!animation.StartsWith(prefix,StringComparison.Ordinal))return false;
-            string id=animation.Substring(prefix.Length);
+            if(!TryParseStudioReference(animation,out string id,out int piece))return false;
             StudioAction selected=ResolveStudioAction(id,out _);
-            return selected!=null&&selected.IsLifecycle&&selected.RepeatMode=="until_stop";
+            if(selected==null||!selected.IsLifecycle||selected.RepeatMode!="until_stop")return false;
+            // spec 128: com deslocamento, só o trecho final de repetição termina pela agenda.
+            return !selected.HasGoto||piece>=0&&selected.IsLastPiece(piece);
+        }
+
+        // studio:<id> ou studio:<id>#k (spec 128). Sem '#', o trecho é -1 (ação inteira).
+        private static bool TryParseStudioReference(string animationId,out string id,out int piece)
+        {
+            const string prefix="studio:";
+            string rest=animationId.Substring(prefix.Length);
+            int hash=rest.IndexOf('#');
+            id=hash<0?rest:rest.Substring(0,hash); piece=-1;
+            if(hash<0)return true;
+            return Int32.TryParse(rest.Substring(hash+1),System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out piece);
         }
 
         // spec 115: lista local primeiro (compatibilidade com 109/114); depois a biblioteca única. Duplicata local é recusada.
@@ -558,10 +580,12 @@ namespace Freyja.NpcScheduling.Unity
         }
         private ActivityOperationResult FailAndForgetAfterSet(Operation operation,string reason)
         {SetFailed(operation,reason);return FailAndForget(operation,reason);}
+        // Falha encerra a execução: o prop da execução inteira sai (spec 128), não só o da operação.
         private ActivityOperationResult FailAndForget(Operation operation,string reason)
-        { ReleaseActionProp(operation); operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Failed(reason??"operation_failed"); }
+        { ReleaseExecutionActionProps(operation.ExecutionId); operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Failed(reason??"operation_failed"); }
+        // Trecho que não é o último mantém o prop (ele atravessa o deslocamento seguinte).
         private ActivityOperationResult SucceedAndForget(Operation operation)
-        { ReleaseActionProp(operation); operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Succeeded(operation.Value.Target); }
+        { if(!operation.KeepsProp)ReleaseActionProp(operation); operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Succeeded(operation.Value.Target); }
 
         private string ApplyActionEvent(string token,string executionId,StudioAction action,StudioActionEvent ev)
         {
@@ -601,11 +625,24 @@ namespace Freyja.NpcScheduling.Unity
 
         private void ReleaseActionProp(Operation operation)
         {
-            if(operation?.StudioActionToken==null)return;
-            if(actionProps.TryGetValue(operation.StudioActionToken,out GameObject prop))
+            if(operation?.PropKey==null)return;
+            if(actionProps.TryGetValue(operation.PropKey,out GameObject prop))
             {
                 DestroyEquippedProp(prop);
-                actionProps.Remove(operation.StudioActionToken);
+                actionProps.Remove(operation.PropKey);
+            }
+        }
+
+        // Props de ações da execução (qualquer ação Studio dela). Usado em falha e cancelamento, inclusive entre trechos.
+        private void ReleaseExecutionActionProps(string executionId)
+        {
+            if(String.IsNullOrWhiteSpace(executionId))return;
+            string prefix=executionId+"/studio/";
+            foreach(string key in new List<string>(actionProps.Keys))
+            {
+                if(!key.StartsWith(prefix,StringComparison.Ordinal))continue;
+                DestroyEquippedProp(actionProps[key]);
+                actionProps.Remove(key);
             }
         }
     }

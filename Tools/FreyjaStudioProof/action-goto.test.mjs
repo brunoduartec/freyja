@@ -13,6 +13,7 @@ const fixture = JSON.parse(await readFile(join(here, "fixtures/locations/locatio
 const index = locationIndex(fixture);
 
 const clip = (id, phase = "execute") => ({ id, kind: "clip", phase, clip: { guid: "a".repeat(32), localFileId: "1" }, durationSeconds: 1 });
+const gotoInLoopExit = () => {};
 const goto = (id, destination, phase = "execute", previewSeconds = 3) => ({ id, kind: "goto", phase, destination, previewSeconds });
 
 function rule(fn, field, code) {
@@ -44,12 +45,12 @@ test("gotos adjacentes são recusados; com um clip entre eles passam", () => {
   assert.equal(validateGotoSequence([clip("c1"), goto("g1", { role: "delivery_target" }), clip("c2")]), true);
 });
 
-test("goto na Execução com until_stop ou count é recusado; na entrada/saída não", () => {
+test("goto na Execução com until_stop ou count é recusado; na entrada não, e na saída só sem repetição", () => {
   const until = { mode: "until_stop", count: null, stop: { maxWaitSeconds: 5, onDeadline: "cut_to_exit" } };
   rule(() => validateGotoSequence([clip("c1"), goto("g1", { role: "target" })], { repeat: until }), "segments[1].phase", "goto_in_loop");
   rule(() => validateGotoSequence([clip("c1"), goto("g1", { role: "target" })], { repeat: { mode: "count", count: 2 } }), "segments[1].phase", "goto_in_loop");
   assert.equal(validateGotoSequence([goto("g1", { role: "target" }, "enter"), clip("c1")], { repeat: until }), true);
-  assert.equal(validateGotoSequence([clip("c1"), goto("g1", { role: "target" }, "exit")], { repeat: { mode: "count", count: 2 } }), true);
+  assert.equal(validateGotoSequence([clip("c1"), goto("g1", { role: "target" }, "exit"), clip("c2", "exit")]), true);
 });
 
 test("pose exige aproximação antes na mesma ação", () => {
@@ -131,4 +132,8 @@ test("prop anexado na entrada continua na mão durante o deslocamento e sai na s
   }
   assert.equal(resolveLifecycle(document, 1.5).segmentId, "g1");
   assert.equal(resolveLifecycle(document, 4.6).propAttached, false);
+});
+
+test("com repetição, deslocamento na Saída também é recusado (regra espelhada na Unity)", () => {
+  assert.throws(() => validateGotoSequence([clip("c1"), goto("g1", { role: "target" }, "exit"), clip("c2", "exit")], { repeat: { mode: "until_stop" } }), (error) => error.code === "goto_in_loop" || /Entrada/.test(error.message));
 });

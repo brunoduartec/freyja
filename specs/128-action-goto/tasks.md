@@ -30,14 +30,14 @@
 
 ## Phase 4: US2 — Publicar (P1)
 
-- [ ] T010 [P] [US2] Testes Edit Mode do publicador: receita esperada para cada papel e para local; trecho `until_stop` com `schedule_end`; no-op; diff.
-- [ ] T011 [US2] `StudioAction.cs` + importador: segmento goto e trechos.
-- [ ] T012 [US2] `StudioActionPublisher.cs`: compilação em trechos e passos de receita; `ActivityRecipeLoader.cs` e `recipes.schema.json` aceitam `studio:<id>#k`.
+- [X] T010 [P] [US2] Testes Edit Mode do publicador: receita esperada para cada papel e para local; trecho `until_stop` com `schedule_end`; no-op; diff. Evidência: `StudioActionPublisherGotoTests.cs` (12 testes: alvo, aproximação, pose, entrega, local, dois trechos com `schedule_end` só no final, no-op, diff, recusas `pose_without_approach` e `approach_requires_at_slot`); Edit Mode completo 195/195 aprovados.
+- [X] T011 [US2] `StudioAction.cs` + importador: segmento goto e trechos. Evidência: `StudioAction.cs` (`HasGoto`, `Route()`, `PieceSegmentIndices`, campos goto); `StudioProofActionImporter.cs` aceita schema 6 com goto (destino por papel ou local contra `previews/locations.json`, prévia 0,5–30, sem adjacência, sem goto em repetição, pose exige aproximação, evento de prop só em clip); v1–v5 pelos testes existentes. Limitações: sem teste de importação v6 dedicado; regra extra da Unity (com repetição, a Execução vem após o último deslocamento) a conciliar com o Node.
+- [X] T012 [US2] `StudioActionPublisher.cs`: compilação em trechos e passos de receita; `ActivityRecipeLoader.cs` e `recipes.schema.json` aceitam `studio:<id>#k`. Evidência: `BuildRoutedRecipe` e `ValidateRoute` (publicador); `StudioActionPublisherWindow.cs` passa a rota; loader valida sufixo `#k` decimal e relaxa a ordem do primeiro `move_to` só em receitas roteadas; publicação real da fixture (`studio_goto_prova`: play#0 → move_to pier → play#1) feita e revertida.
 
 ## Phase 5: US3 — Executar (P1)
 
-- [ ] T013 [P] [US3] Testes Play Mode: "buscar água" completa com prop na mão durante `move_to`; cancelamento e desativação no caminho; destino inalcançável; legados `collect_water` e `fish`.
-- [ ] T014 [US3] `NpcUnityActivityPorts.cs` (`#k` no `BeginAnimation`; `BeginMove` já resolve pontos) e `NpcAnimatorBindings.cs` (tocar só o trecho, prop da execução preservado entre trechos).
+- [X] T013 [P] [US3] Testes Play Mode: "buscar água" completa com prop na mão durante `move_to`; cancelamento e desativação no caminho; destino inalcançável; legados `collect_water` e `fish`. Evidência: `StudioActionGotoPlaybackTests.cs`, 4/4 (prop atravessa o `move_to` e sai no fim; cancelamento no caminho solta o prop na hora; destino inexistente falha com limpeza; balde até `well_water`), com NavMesh real no Ivo da `Ilha_Principal`; Play Mode completo 46/46. Limitações: desativação no caminho não tem teste próprio; `collect_water` e `fish` cobertos só pela suíte existente, sem teste novo.
+- [X] T014 [US3] `NpcUnityActivityPorts.cs` (`#k` no `BeginAnimation`; `BeginMove` já resolve pontos) e `NpcAnimatorBindings.cs` (tocar só o trecho, prop da execução preservado entre trechos). Evidência: `NpcAnimatorBindings.cs` (`TryBeginActionPiece`, índices e eventos do trecho, ciclo só no último trecho); `NpcUnityActivityPorts.cs` (prop por `ExecutionId/studio/<actionId>`, `KeepsProp` até o último trecho, liberação em falha e cancelamento de `move_to`); Play Mode 46/46.
 - [ ] T015 [US3] Build Player com a fixture.
 
 ## Phase 5b: US5 — Moradores andando pelo mapa

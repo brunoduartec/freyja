@@ -116,8 +116,8 @@ export function validateGotoSequence(segments, { repeat = { mode: "once" }, inde
     validateGotoSegmentShape(segment, field);
     if (previousGoto) throw new GotoRuleError(field, "Dois deslocamentos seguidos não são aceitos: deixe um clip entre eles.", "adjacent_goto");
     previousGoto = true;
-    if (segment.phase === "execute" && (repeat.mode === "until_stop" || repeat.mode === "count")) {
-      throw new GotoRuleError(`${field}.phase`, "Deslocamento não pode ficar na Execução com repetição \"até o término\" ou contagem.", "goto_in_loop");
+    if ((segment.phase === "execute" || segment.phase === "exit") && (repeat.mode === "until_stop" || repeat.mode === "count")) {
+      throw new GotoRuleError(`${field}.phase`, "Com repetição \"até o término\" ou contagem, o deslocamento só pode ficar na Entrada (antes da Execução).", "goto_in_loop");
     }
     validateDestination(segment.destination, index, `${field}.destination`);
     if (segment.destination.role === "pose" && !approachSeen) {

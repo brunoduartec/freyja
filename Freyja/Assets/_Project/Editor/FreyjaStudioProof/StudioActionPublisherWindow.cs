@@ -41,7 +41,8 @@ namespace Freyja.StudioProof.Editor
             if (GUILayout.Button("Planejar"))
             {
                 StudioAction action = actions[actionIndex];
-                var source = new PublishSource { ActionId = action.ActionId, Revision = action.Revision, UntilStop = action.IsLifecycle && action.RepeatMode == "until_stop" };
+                var source = new PublishSource { ActionId = action.ActionId, Revision = action.Revision, UntilStop = action.IsLifecycle && action.RepeatMode == "until_stop",
+                    Route = action.HasGoto ? new System.Collections.Generic.List<Freyja.Studio.Actions.StudioActionRouteStep>(action.Route()) : null };
                 string activities = System.IO.File.ReadAllText(StudioActionPublisher.ActivitiesPath);
                 string recipes = System.IO.File.ReadAllText(StudioActionPublisher.RecipesPath);
                 plan = StudioActionPublisher.Plan(activities, recipes, source, activityId, Templates[templateIndex], capability);

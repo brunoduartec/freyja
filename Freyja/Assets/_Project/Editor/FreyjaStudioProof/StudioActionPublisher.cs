@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Newtonsoft.Json;
+using Freyja.Studio.Actions;
 using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace Freyja.StudioProof.Editor
     {
         public string ActionId, Revision;
         public bool UntilStop;
+        // v6 (spec 128): rota compilada da ação (deslocamentos e trechos). Nula ou sem deslocamento = ação legada.
+        public List<StudioActionRouteStep> Route;
     }
 
     // Resultado do planejamento. Nada é gravado até Apply; status "noop" e "blocked_manual_edit" não escrevem.
@@ -48,6 +51,8 @@ namespace Freyja.StudioProof.Editor
                 return Reject(plan, "action_invalid");
             if (template != "in_place" && template != "at_slot") return Reject(plan, "template_invalid");
             if (template == "at_slot" && string.IsNullOrWhiteSpace(capability)) return Reject(plan, "capability_required");
+            string routeReason = IsRouted(source) ? ValidateRoute(source, template) : null;
+            if (routeReason != null) return Reject(plan, routeReason);
 
             JObject activities, recipesDoc;
             try
@@ -182,9 +187,90 @@ namespace Freyja.StudioProof.Editor
             return string.Join("\n", lines);
         }
 
+        // v6 (spec 128): rota com deslocamento. Sem deslocamento, a ação segue o caminho legado abaixo.
+        internal static bool IsRouted(PublishSource source) => source?.Route != null && source.Route.Any(s => s.Kind == "goto");
+
+        // Recusas da rota antes de compilar: pose sem aproximação, aproximação repetida, aproximação fora do modelo de slot,
+        // ação sem trecho. Devolve o motivo ou null.
+        internal static string ValidateRoute(PublishSource source, string template)
+        {
+            if (!source.Route.Any(s => s.Kind == "play")) return "route_without_piece";
+            bool approachSeen = false;
+            foreach (var element in source.Route)
+            {
+                if (element.Kind != "goto" || element.LocationId != null) continue;
+                if (element.Role == "approach")
+                {
+                    if (approachSeen) return "approach_repeated";
+                    if (template != "at_slot") return "approach_requires_at_slot";
+                    approachSeen = true;
+                }
+                else if (element.Role == "pose" && !approachSeen) return "pose_without_approach";
+            }
+            return null;
+        }
+
+        // Rota compilada (spec 128, tabela do data-model): cada trecho vira `studio:<id>#k`; o último recebe schedule_end
+        // quando a repetição é "até o término"; release_slot ao fim quando houve reserva.
+        private static JObject BuildRoutedRecipe(string activityId, PublishSource source, string template, string capability)
+        {
+            var steps = new JArray();
+            bool reserved = false;
+            int lastPiece = source.Route.Where(s => s.Kind == "play").Select(s => s.Piece).Max();
+            foreach (var element in source.Route)
+            {
+                if (element.Kind == "play")
+                {
+                    var play = new JObject { ["action"] = "play_animation", ["animation"] = "studio:" + source.ActionId + "#" + element.Piece };
+                    if (source.UntilStop && element.Piece == lastPiece) play["until"] = "schedule_end";
+                    steps.Add(play);
+                    continue;
+                }
+                if (element.LocationId != null)
+                {
+                    steps.Add(new JObject { ["action"] = "move_to", ["point"] = element.LocationId });
+                    continue;
+                }
+                switch (element.Role)
+                {
+                    case "target":
+                        steps.Add(new JObject { ["action"] = "move_to", ["point"] = "target" });
+                        break;
+                    case "approach":
+                        steps.Add(new JObject { ["action"] = "find_target", ["capability"] = capability, ["target"] = "intent_target" });
+                        steps.Add(new JObject { ["action"] = "reserve_slot" });
+                        steps.Add(new JObject { ["action"] = "move_to", ["point"] = "approach" });
+                        reserved = true;
+                        break;
+                    case "pose":
+                        steps.Add(new JObject { ["action"] = "align_to", ["point"] = "pose" });
+                        steps.Add(new JObject { ["action"] = "occupy_slot" });
+                        break;
+                    case "delivery_target":
+                        steps.Add(new JObject { ["action"] = "find_waypoints", ["target"] = "delivery_target" });
+                        steps.Add(new JObject { ["action"] = "move_to", ["point"] = "next" });
+                        break;
+                }
+            }
+            if (reserved) steps.Add(new JObject { ["action"] = "release_slot" });
+            return new JObject
+            {
+                ["activityId"] = activityId,
+                ["source"] = new JObject
+                {
+                    ["actionId"] = source.ActionId,
+                    ["revision"] = source.Revision,
+                    ["template"] = template,
+                    ["hash"] = ""
+                },
+                ["steps"] = steps
+            };
+        }
+
         // Dois modelos fixos (spec 115 plano, decisão 2). Sem `equip_prop`: o prop vem dos eventos da ação.
         internal static JObject BuildRecipe(string activityId, PublishSource source, string template, string capability)
         {
+            if (IsRouted(source)) return BuildRoutedRecipe(activityId, source, template, capability);
             var steps = new JArray();
             if (template == "in_place")
             {

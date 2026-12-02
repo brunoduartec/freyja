@@ -19,7 +19,7 @@ namespace Freyja.StudioProof.Editor
         {
             internal JObject document;
             internal AnimationClip[] clips;
-            internal AnimationClip clip => clips != null && clips.Length > 0 ? clips[0] : null;
+            internal AnimationClip clip => clips != null ? clips.FirstOrDefault(c => c != null) : null;
             internal StudioAction destination;
             internal string path, before, destinationGuid, catalogPath, catalogHash, json;
             internal bool divergent, alreadyApplied;
@@ -68,7 +68,7 @@ namespace Freyja.StudioProof.Editor
                 if (prepared.alreadyApplied) { EditorUtility.DisplayDialog("Ação", "Revisão já aplicada sem alterações locais.", "OK"); return; }
                 var summary = "Destino: " + destination + "\nAção: " + (string)prepared.document["id"] +
                     "\nRevisão: " + old + " → " + (string)prepared.document["revision"] +
-                    "\nClip(s): " + string.Join(" → ", prepared.clips.Select(clip => clip.name)) + "\nRig: " + (string)prepared.document["rig"]["signature"] +
+                    "\nClip(s): " + string.Join(" → ", prepared.clips.Where(clip => clip != null).Select(clip => clip.name)) + "\nRig: " + (string)prepared.document["rig"]["signature"] +
                     (prepared.divergent ? "\n\nO destino contém alterações locais; confirmar substituição." : "");
                 if (!EditorUtility.DisplayDialog("Prévia da ação", summary, "Aplicar", "Cancelar")) return;
                 if (File.ReadAllText(source) != prepared.json) throw new InvalidOperationException("O documento mudou após a prévia.");
@@ -91,7 +91,7 @@ namespace Freyja.StudioProof.Editor
                 : declaredVersion == 3
                 ? "schemaVersion,id,name,catalogGenerationId,rig,segments,prop,events,revision"
                 : "schemaVersion,id,name,catalogGenerationId,rig,segments,revision");
-            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] < 1 || (int)doc["schemaVersion"] > 5)) throw new InvalidOperationException("Schema inválido.");
+            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] < 1 || (int)doc["schemaVersion"] > 6)) throw new InvalidOperationException("Schema inválido.");
             var schemaVersion = (int)doc["schemaVersion"];
             Uuid(doc["id"]); Str(doc["name"]); Hex(doc["revision"], 64); Hex(doc["catalogGenerationId"], 32);
             var rig = doc["rig"] as JObject; Fields(rig, "guid,localFileId,signature"); Identity(rig); Hex(rig["signature"],64);
@@ -116,17 +116,26 @@ namespace Freyja.StudioProof.Editor
             for (var i = 0; i < segments.Count; i++)
             {
                 if (!(segments[i] is JObject segment)) throw new InvalidOperationException($"Segmento {i + 1} inválido.");
-                FieldsWithOptional(segment, schemaVersion == 5 ? "id,clip,durationSeconds,playback,speed,phase,clipIn,clipOut,transitionIn"
-                    : schemaVersion == 4 ? "id,clip,durationSeconds,playback,speed,phase" : "id,clip,durationSeconds,playback,speed", schemaVersion == 5 ? "source" : ""); Uuid(segment["id"]);
+                // v6 (spec 128): deslocamento não tem clip; só entra na sequência e é validado pelas regras de goto.
+                if ((string)segment["kind"] == "goto")
+                {
+                    if (schemaVersion < 6) throw new InvalidOperationException("Deslocamento exige a versão 6 da ação.");
+                    ValidateGotoSegment(segment, i + 1, segmentIds);
+                    continue;
+                }
+                FieldsWithOptional(segment, schemaVersion >= 5 ? "id,clip,durationSeconds,playback,speed,phase,clipIn,clipOut,transitionIn"
+                    : schemaVersion == 4 ? "id,clip,durationSeconds,playback,speed,phase" : "id,clip,durationSeconds,playback,speed",
+                    (schemaVersion >= 5 ? "source" : "") + (schemaVersion >= 6 ? ",kind" : "")); Uuid(segment["id"]);
+                if (segment["kind"] != null && (string)segment["kind"] != "clip") throw new InvalidOperationException($"Tipo de segmento desconhecido no segmento {i + 1}.");
                 TemplateSource(segment["source"]);
                 if (!segmentIds.Add((string)segment["id"])) throw new InvalidOperationException("IDs de segmento devem ser únicos.");
                 var clipId = segment["clip"] as JObject; Fields(clipId,"guid,localFileId"); Identity(clipId);
-                if (!Number(segment["speed"], out var speed) || (schemaVersion != 5 && speed != 1) ||
+                if (!Number(segment["speed"], out var speed) || (schemaVersion < 5 && speed != 1) ||
                     (string)segment["playback"] != "once" || !Number(segment["durationSeconds"], out var duration) || duration <= 0)
                     throw new InvalidOperationException($"Playback ou duração inválidos no segmento {i + 1}.");
                 // v5 (spec 118): trecho e velocidade; a duração é efetiva, (fim − início) / velocidade.
                 double clipIn = 0, clipOut = 0;
-                if (schemaVersion == 5) ValidateTimingV5(segment, speed, duration, i + 1, (string)doc["catalogGenerationId"], (string)rig["signature"], out clipIn, out clipOut);
+                if (schemaVersion >= 5) ValidateTimingV5(segment, speed, duration, i + 1, (string)doc["catalogGenerationId"], (string)rig["signature"], out clipIn, out clipOut);
                 var matches = items.OfType<JObject>().Where(item => (string)item["type"] == "animation" &&
                     (string)item["guid"] == (string)clipId["guid"] && (string)item["localFileId"] == (string)clipId["localFileId"]).ToArray();
                 if (matches.Length != 1) throw new InvalidOperationException($"Clip ausente ou duplicado no catálogo no segmento {i + 1}.");
@@ -134,23 +143,24 @@ namespace Freyja.StudioProof.Editor
                 catalogItems[i] = item; durations[i] = duration;
                 // Spec 129: clip em loop só na v5 e só na fase execute; nas demais o catálogo precisa dizer false.
                 var loop = (bool?)item["loop"];
-                var loopAllowed = loop == true && schemaVersion == 5 && (string)segment["phase"] == "execute";
+                var loopAllowed = loop == true && schemaVersion >= 5 && (string)segment["phase"] == "execute";
                 if ((string)item["status"] != "ready" || (loop != false && !loopAllowed) ||
                     (string)item["sourceAsset"]?["guid"] != (string)clipId["guid"] || (string)item["sourceAsset"]?["localFileId"] != (string)clipId["localFileId"] ||
                     (string)item["character"]?["guid"] != (string)rig["guid"] || (string)item["character"]?["localFileId"] != (string)rig["localFileId"] ||
                     (string)item["rigSignature"] != (string)rig["signature"] || !Number(item["durationSeconds"], out var catalogDuration) ||
-                    (schemaVersion != 5 && catalogDuration != duration) || (schemaVersion == 5 && clipOut > catalogDuration + 1e-4))
+                    (schemaVersion < 5 && catalogDuration != duration) || (schemaVersion >= 5 && clipOut > catalogDuration + 1e-4))
                     throw new InvalidOperationException($"Catálogo, rig ou duração incompatíveis no segmento {i + 1}.");
                 var clip = Resolve(clipId) as AnimationClip;
-                var clipOk = schemaVersion == 5
+                var clipOk = schemaVersion >= 5
                     ? clip && clip.isHumanMotion && AnimationUtility.GetAnimationClipSettings(clip).loopTime == (loop == true) && clip.length + 1e-4 >= clipOut
                     : clip && clip.isHumanMotion && !AnimationUtility.GetAnimationClipSettings(clip).loopTime && Math.Abs(clip.length - duration) <= 0.00001;
                 if (!clipOk)
                     throw new InvalidOperationException($"Clip original indisponível ou incompatível no segmento {i + 1}.");
-                if (schemaVersion == 5 && (clipIn > 0 || clipOut < catalogDuration - 1e-4)) RequireCapability("trim", i + 1, (string)doc["catalogGenerationId"], (string)rig["signature"]);
+                if (schemaVersion >= 5 && (clipIn > 0 || clipOut < catalogDuration - 1e-4)) RequireCapability("trim", i + 1, (string)doc["catalogGenerationId"], (string)rig["signature"]);
                 clips[i] = clip;
             }
             if (schemaVersion >= 4) { ValidatePhases(segments); ValidateRepeat(doc["repeat"]); }
+            if (schemaVersion >= 6) ValidateGotoSequence(segments, (JObject)doc["repeat"]);
             GameObject propPrefab = null;
             var eventTimes = Array.Empty<double>();
             if (schemaVersion >= 3) (propPrefab, eventTimes) = ValidateProp(doc, items, catalogItems, durations, schemaVersion);
@@ -178,7 +188,9 @@ namespace Freyja.StudioProof.Editor
             {
                 if (!asset) { asset = ScriptableObject.CreateInstance<StudioAction>(); AssetDatabase.CreateAsset(asset,p.path); created=true; Undo.RegisterCreatedObjectUndo(asset,"Import action"); }
                 else Undo.RecordObject(asset,"Import action");
-                var s = new SerializedObject(asset); var d=p.document; var rig=d["rig"]; var seg=(JObject)d["segments"][0];
+                var s = new SerializedObject(asset); var d=p.document; var rig=d["rig"];
+                // v6: o primeiro segmento de clip é o representante legado (id, clip e duração da ação).
+                var seg=(JObject)d["segments"].First(t => (string)t["kind"] != "goto"); var firstClip=p.clips.First(c => c != null);
                 Set(s,"actionId",d["id"]); Set(s,"actionName",d["name"]); Set(s,"revision",d["revision"]); Set(s,"catalogGenerationId",d["catalogGenerationId"]);
                 Set(s,"rigGuid",rig["guid"]); Set(s,"rigLocalFileId",rig["localFileId"]); Set(s,"rigSignature",rig["signature"]);
                 Set(s,"segmentId",seg["id"]); Set(s,"clipGuid",seg["clip"]["guid"]); Set(s,"clipLocalFileId",seg["clip"]["localFileId"]);
@@ -187,20 +199,41 @@ namespace Freyja.StudioProof.Editor
                 s.FindProperty("repeatMode").stringValue=repeat==null?"once":(string)repeat["mode"];
                 s.FindProperty("repeatCount").intValue=repeat!=null&&repeat["count"]?.Type==JTokenType.Integer?(int)repeat["count"]:0;
                 s.FindProperty("stopMaxWaitSeconds").floatValue=repeat!=null&&repeat["stop"] is JObject stop?(float)(double)stop["maxWaitSeconds"]:0f;
-                s.FindProperty("durationSeconds").floatValue=(float)(double)seg["durationSeconds"]; s.FindProperty("clip").objectReferenceValue=p.clip;
+                s.FindProperty("durationSeconds").floatValue=(float)(double)seg["durationSeconds"]; s.FindProperty("clip").objectReferenceValue=firstClip;
                 var serializedSegments=s.FindProperty("segments"); serializedSegments.arraySize=((JArray)d["segments"]).Count;
                 for(var i=0;i<serializedSegments.arraySize;i++)
                 {
                     var source=(JObject)d["segments"][i]; var target=serializedSegments.GetArrayElementAtIndex(i);
                     target.FindPropertyRelative("segmentId").stringValue=(string)source["id"];
+                    target.FindPropertyRelative("kind").stringValue=(string)source["kind"]=="goto"?"goto":"clip";
+                    if ((string)source["kind"]=="goto")
+                    {
+                        // Deslocamento: sem clip nem duração de jogo; destino e prévia só para a timeline e a rota.
+                        var destination=(JObject)source["destination"];
+                        target.FindPropertyRelative("clipGuid").stringValue="";
+                        target.FindPropertyRelative("clipLocalFileId").stringValue="";
+                        target.FindPropertyRelative("durationSeconds").floatValue=0f;
+                        target.FindPropertyRelative("clip").objectReferenceValue=null;
+                        target.FindPropertyRelative("phase").stringValue=(string)source["phase"];
+                        target.FindPropertyRelative("speed").floatValue=1f;
+                        target.FindPropertyRelative("clipIn").floatValue=0f;
+                        target.FindPropertyRelative("clipOut").floatValue=0f;
+                        target.FindPropertyRelative("destinationRole").stringValue=(string)destination["role"]??"";
+                        target.FindPropertyRelative("destinationLocation").stringValue=(string)destination["location"]??"";
+                        target.FindPropertyRelative("previewSeconds").floatValue=(float)(double)source["previewSeconds"];
+                        continue;
+                    }
                     target.FindPropertyRelative("clipGuid").stringValue=(string)source["clip"]["guid"];
                     target.FindPropertyRelative("clipLocalFileId").stringValue=(string)source["clip"]["localFileId"];
                     target.FindPropertyRelative("durationSeconds").floatValue=(float)(double)source["durationSeconds"];
                     target.FindPropertyRelative("clip").objectReferenceValue=p.clips[i];
                     target.FindPropertyRelative("phase").stringValue=version>=4?(string)source["phase"]:"execute";
-                    target.FindPropertyRelative("speed").floatValue=version==5?(float)(double)source["speed"]:1f;
-                    target.FindPropertyRelative("clipIn").floatValue=version==5?(float)(double)source["clipIn"]:0f;
-                    target.FindPropertyRelative("clipOut").floatValue=version==5?(float)(double)source["clipOut"]:(float)(double)source["durationSeconds"];
+                    target.FindPropertyRelative("speed").floatValue=version>=5?(float)(double)source["speed"]:1f;
+                    target.FindPropertyRelative("clipIn").floatValue=version>=5?(float)(double)source["clipIn"]:0f;
+                    target.FindPropertyRelative("clipOut").floatValue=version>=5?(float)(double)source["clipOut"]:(float)(double)source["durationSeconds"];
+                    target.FindPropertyRelative("destinationRole").stringValue="";
+                    target.FindPropertyRelative("destinationLocation").stringValue="";
+                    target.FindPropertyRelative("previewSeconds").floatValue=0f;
                 }
                 ApplyProp(s, d, p);
                 s.ApplyModifiedProperties();
@@ -225,7 +258,11 @@ namespace Freyja.StudioProof.Editor
                 values.Add(segment.FindPropertyRelative("clipGuid").stringValue ?? "");
                 values.Add(segment.FindPropertyRelative("clipLocalFileId").stringValue ?? "");
                 values.Add(segment.FindPropertyRelative("durationSeconds").floatValue.ToString("R",CultureInfo.InvariantCulture));
-                if (s.FindProperty("schemaVersion").intValue==5)
+                // v6 (spec 128): tipo e destino do deslocamento entram na identidade do estado aplicado.
+                if (s.FindProperty("schemaVersion").intValue>=6)
+                    values.Add("v6|"+segment.FindPropertyRelative("kind").stringValue+"|"+segment.FindPropertyRelative("destinationRole").stringValue+"|"+
+                        segment.FindPropertyRelative("destinationLocation").stringValue+"|"+segment.FindPropertyRelative("previewSeconds").floatValue.ToString("R",CultureInfo.InvariantCulture));
+                if (s.FindProperty("schemaVersion").intValue>=5)
                     values.Add("v5|"+segment.FindPropertyRelative("speed").floatValue.ToString("R",CultureInfo.InvariantCulture)+"|"+
                         segment.FindPropertyRelative("clipIn").floatValue.ToString("R",CultureInfo.InvariantCulture)+"|"+
                         segment.FindPropertyRelative("clipOut").floatValue.ToString("R",CultureInfo.InvariantCulture));
@@ -277,7 +314,7 @@ namespace Freyja.StudioProof.Editor
                 return (null, Array.Empty<double>());
             }
             var prop = doc["prop"] as JObject;
-            FieldsWithOptional(prop, "id,asset,anchor,fit", schemaVersion == 5 ? "source" : ""); Uuid(prop["id"]);
+            FieldsWithOptional(prop, "id,asset,anchor,fit", schemaVersion >= 5 ? "source" : ""); Uuid(prop["id"]);
             TemplateSource(prop["source"]);
             var propAsset = prop["asset"] as JObject; Fields(propAsset, "guid,localFileId"); Identity(propAsset);
             var anchor = prop["anchor"] as JObject; Fields(anchor, "semanticId,nodePath");
@@ -289,7 +326,8 @@ namespace Freyja.StudioProof.Editor
             Vector(fit["localScale"], 3, true, "escala"); Vector(fit["localPivot"], 3, false, "pivot");
             var rotation = fit["localRotation"].Select(v => (double)v).ToArray();
             if (Math.Sqrt(rotation.Sum(v => v * v)) < 1e-8) throw new InvalidOperationException("Quaternion nulo.");
-            foreach (var item in catalogItems)
+            // Deslocamentos (v6) não têm clip nem ossos: só os trechos de clip entram na conferência da âncora.
+            foreach (var item in catalogItems.Where(entry => entry != null))
             {
                 var bones = item["bones"] as JArray;
                 if (bones == null || !bones.OfType<JObject>().Any(b => (string)b["semanticId"] == semantic && (string)b["nodePath"] == (string)anchor["nodePath"]))
@@ -303,7 +341,7 @@ namespace Freyja.StudioProof.Editor
             if (!prefab) throw new InvalidOperationException("Prefab original do prop indisponível.");
 
             var segments = (JArray)doc["segments"];
-            if (schemaVersion >= 4) return (prefab, ValidateLifecycleEventsFor((string)prop["id"], eventsToken, segments, durations, schemaVersion == 5));
+            if (schemaVersion >= 4) return (prefab, ValidateLifecycleEventsFor((string)prop["id"], eventsToken, segments, durations, schemaVersion >= 5));
 
             var starts = new System.Collections.Generic.Dictionary<string,(double start, double duration)>(StringComparer.Ordinal);
             double cursor = 0;
@@ -366,6 +404,75 @@ namespace Freyja.StudioProof.Editor
             Number(segment["clipIn"], out var clipIn); Number(segment["clipOut"], out var clipOut); Number(segment["speed"], out var speed);
             if (clipTime < clipIn - 1e-9 || clipTime > clipOut + 1e-9) throw new InvalidOperationException("Evento fora do trecho do segmento: reancore ou remova o evento.");
             return Math.Min(Math.Max((clipTime - clipIn) / speed, 0), (clipOut - clipIn) / speed);
+        }
+
+        // v6 (spec 128): mesmas regras de action-goto.js (validateGotoSegmentShape/validateGotoSequence/validateDestination).
+        internal static string LocationsPathOverride;
+        private static readonly string[] GotoRoles = { "target", "approach", "pose", "delivery_target" };
+        private static void ValidateGotoSegment(JObject segment, int number, System.Collections.Generic.HashSet<string> segmentIds)
+        {
+            FieldsWithOptional(segment, "id,kind,phase,destination,previewSeconds", "");
+            Uuid(segment["id"]);
+            if (!segmentIds.Add((string)segment["id"])) throw new InvalidOperationException("IDs de segmento devem ser únicos.");
+            var phase = (string)segment["phase"];
+            if (phase != "enter" && phase != "execute" && phase != "exit") throw new InvalidOperationException($"Fase deve ser enter, execute ou exit no deslocamento {number}.");
+            if (!Number(segment["previewSeconds"], out var seconds) || seconds < 0.5 - 1e-9 || seconds > 30 + 1e-9)
+                throw new InvalidOperationException($"Duração de prévia deve estar entre 0,5 e 30 segundos no deslocamento {number}.");
+            var destination = segment["destination"] as JObject;
+            if (destination == null || destination.Count != 1) throw new InvalidOperationException($"Destino inválido no deslocamento {number}: escolha um papel ou um local (exatamente um).");
+            var role = destination["role"];
+            var location = destination["location"];
+            if (role != null && role.Type == JTokenType.String)
+            {
+                if (!GotoRoles.Contains((string)role)) throw new InvalidOperationException($"Papel de destino desconhecido no deslocamento {number}.");
+            }
+            else if (location != null && location.Type == JTokenType.String)
+            {
+                var id = (string)location;
+                if (string.IsNullOrWhiteSpace(id)) throw new InvalidOperationException($"Local de destino obrigatório no deslocamento {number}.");
+                ValidateLocation(id, number);
+            }
+            else throw new InvalidOperationException($"Destino inválido no deslocamento {number}: escolha um papel ou um local (exatamente um).");
+        }
+
+        // Local nomeado: precisa ser um ponto de previews/locations.json (região é recusada). Sem a lista, recusa.
+        private static void ValidateLocation(string id, int number)
+        {
+            var path = LocationsPathOverride ?? Path.Combine(StudioProofAttachmentApplier.GetToolPaths().previews, "locations.json");
+            if (!File.Exists(path)) throw new InvalidOperationException($"Lista de locais indisponível: exporte os locais pela cena antes de publicar o deslocamento {number}.");
+            var locations = (ParseObject(File.ReadAllText(path))["locations"] as JArray ?? new JArray()).OfType<JObject>().ToList();
+            if (locations.Any(l => (string)l["id"] == id)) return;
+            if (locations.Any(l => (string)l["regionId"] == id)) throw new InvalidOperationException($"Deslocamento {number}: \"{id}\" é uma região, não um ponto. Escolha um local dentro dela.");
+            throw new InvalidOperationException($"Deslocamento {number}: local \"{id}\" não existe na lista exportada da cena.");
+        }
+
+        // Regras de sequência: sem deslocamentos adjacentes, nada de deslocamento na Execução com repetição, pose
+        // precedida de aproximação, ao menos um clip. Extensão Unity: com repetição, a Execução vem após o último
+        // deslocamento (o laço não deixa chegar a um deslocamento posterior).
+        private static void ValidateGotoSequence(JArray segments, JObject repeat)
+        {
+            var mode = (string)repeat?["mode"] ?? "once";
+            var loops = mode == "until_stop" || mode == "count";
+            bool previousGoto = false, approachSeen = false, anyClip = false, executeSeen = false;
+            for (var i = 0; i < segments.Count; i++)
+            {
+                var segment = (JObject)segments[i];
+                var phase = (string)segment["phase"];
+                if ((string)segment["kind"] != "goto")
+                {
+                    anyClip = true; previousGoto = false;
+                    if (phase == "execute") executeSeen = true;
+                    continue;
+                }
+                if (previousGoto) throw new InvalidOperationException("Dois deslocamentos seguidos não são aceitos: deixe um clip entre eles.");
+                previousGoto = true;
+                if (phase == "execute" && loops) throw new InvalidOperationException("Deslocamento não pode ficar na Execução com repetição \"até o término\" ou contagem.");
+                if (loops && executeSeen) throw new InvalidOperationException("Com repetição \"até o término\" ou contagem, a Execução precisa vir depois do último deslocamento.");
+                var role = (string)(segment["destination"] as JObject)?["role"];
+                if (role == "pose" && !approachSeen) throw new InvalidOperationException("Pose do slot exige um deslocamento para a Aproximação antes dele na mesma ação.");
+                if (role == "approach") approachSeen = true;
+            }
+            if (!anyClip) throw new InvalidOperationException("A ação precisa de ao menos um clip de animação.");
         }
 
         // v4 (spec 114): fases contíguas, até três segmentos por fase, ao menos uma execução.
@@ -431,6 +538,8 @@ namespace Freyja.StudioProof.Editor
                 var type = (string)ev["type"];
                 if (type != "attach" && type != "detach") throw new InvalidOperationException("Tipo de evento não suportado.");
                 if (!index.TryGetValue((string)ev["segmentId"], out var si)) throw new InvalidOperationException("O segmento do evento não existe na sequência.");
+                // v6 (spec 128): eventos de prop só ancoram em segmentos de clip; o prop atravessa o deslocamento.
+                if ((string)segments[si]["kind"] == "goto") throw new InvalidOperationException("Evento de prop só pode ficar em segmento de clip.");
                 double local;
                 if (v5)
                 {

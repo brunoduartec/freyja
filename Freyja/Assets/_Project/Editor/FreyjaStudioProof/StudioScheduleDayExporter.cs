@@ -290,7 +290,12 @@ namespace Freyja.StudioProof.Editor
             if (recipe == null || recipe.Steps == null) return null;
             foreach (ActivityStep step in recipe.Steps)
                 if (step.Action == "play_animation" && step.Animation != null && step.Animation.StartsWith(prefix, StringComparison.Ordinal))
-                    return step.Animation.Substring(prefix.Length);
+                {
+                    // spec 128: studio:<id>#k referencia o trecho k da mesma ação; o ID é a parte antes de '#'.
+                    string id = step.Animation.Substring(prefix.Length);
+                    int hash = id.IndexOf('#');
+                    return hash >= 0 ? id.Substring(0, hash) : id;
+                }
             return null;
         }
 
