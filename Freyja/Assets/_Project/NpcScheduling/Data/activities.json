@@ -85,6 +85,11 @@
       "id": "studio_pescar_lancar",
       "targetKind": "location",
       "label": "Studio: 00d01a44-e3a4-4ae1-804e-c5349822e788"
+    },
+    {
+      "id": "stroll_to_point",
+      "targetKind": "location",
+      "label": "Caminhar até um ponto"
     }
   ]
 }

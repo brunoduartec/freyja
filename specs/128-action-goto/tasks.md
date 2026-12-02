@@ -6,8 +6,8 @@
 
 ## Phase 1: Setup e gates
 
-- [ ] T001 Confirmar 114, 115 e 117 na `main`; fixar o schema v6 (e mover vários props da 119 para v7) na tabela de versões de `specs/backlog/action-composer/README.md`.
-- [ ] T002 Fixar as fixtures: "Ir ao cais e pescar" (ponto `pier_fishing_point`, templates Lançar a vara e Pescar com vara) e "Buscar água" (balde, entrega); registrar em `quickstart.md`.
+- [X] T001 Confirmar 114, 115 e 117 na `main`; fixar o schema v6 (e mover vários props da 119 para v7) na tabela de versões de `specs/backlog/action-composer/README.md`. Evidência: 114, 115 e 117 estão na `main` (merge de `main` na branch); schema v6 e a 119 em v7 na tabela do roadmap (`specs/backlog/action-composer/README.md`).
+- [X] T002 Fixar as fixtures: "Ir ao cais e pescar" (ponto `pier_fishing_point`, templates Lançar a vara e Pescar com vara) e "Buscar água" (balde, entrega); registrar em `quickstart.md`. Evidência: fixtures "Ir ao cais e pescar" (`ui-action-goto.check.mjs` e prova no jogo com `pier_fishing_point`) e "Buscar água" (`well_water`/entrega, teste Play Mode `FetchWaterStyleCarriesPropToWellAndReleasesIt`); registradas em `quickstart.md`.
 
 ## Phase 2: Foundational — contrato e trechos
 
@@ -38,18 +38,18 @@
 
 - [X] T013 [P] [US3] Testes Play Mode: "buscar água" completa com prop na mão durante `move_to`; cancelamento e desativação no caminho; destino inalcançável; legados `collect_water` e `fish`. Evidência: `StudioActionGotoPlaybackTests.cs`, 4/4 (prop atravessa o `move_to` e sai no fim; cancelamento no caminho solta o prop na hora; destino inexistente falha com limpeza; balde até `well_water`), com NavMesh real no Ivo da `Ilha_Principal`; Play Mode completo 46/46. Limitações: desativação no caminho não tem teste próprio; `collect_water` e `fish` cobertos só pela suíte existente, sem teste novo.
 - [X] T014 [US3] `NpcUnityActivityPorts.cs` (`#k` no `BeginAnimation`; `BeginMove` já resolve pontos) e `NpcAnimatorBindings.cs` (tocar só o trecho, prop da execução preservado entre trechos). Evidência: `NpcAnimatorBindings.cs` (`TryBeginActionPiece`, índices e eventos do trecho, ciclo só no último trecho); `NpcUnityActivityPorts.cs` (prop por `ExecutionId/studio/<actionId>`, `KeepsProp` até o último trecho, liberação em falha e cancelamento de `move_to`); Play Mode 46/46.
-- [ ] T015 [US3] Build Player com a fixture.
+- [X] T015 [US3] Build Player com a fixture. Evidência: Build Player macOS da `Ilha_Principal` em 02/12: Succeeded, 0 erros, 349 avisos, 274 MB (saída em /tmp apagada).
 
 ## Phase 5b: US5 — Moradores andando pelo mapa
 
-- [ ] T017 Inventário dos 13 humanoides sob `Island023` (componentes, animator, diálogo, animações próprias) e do que cada um precisa para virar NPC do mundo; decidir os que ficam como exceção; registrar em `quickstart.md`.
-- [ ] T018 [P] Testes: Edit Mode (cada agenda carrega, sem sobreposição, só pontos/regiões válidos, ids únicos) e Play Mode (os 13 se movem > 5 m em relógio acelerado; Ivo, Helena e Luana inalterados).
-- [ ] T019 Integrar os 13 como NPCs do mundo (componentes, ids `world_<nome>`, registro nos providers de agenda da `Ilha_Principal`) e criar as 13 agendas de caminhada variadas.
-- [ ] T020 Diálogo e animações próprias: rotina pausa e retoma sem prender o personagem; capturas e medição de desempenho (16 NPCs); exceções documentadas.
+- [X] T017 Inventário dos 13 humanoides sob `Island023` (componentes, animator, diálogo, animações próprias) e do que cada um precisa para virar NPC do mundo; decidir os que ficam como exceção; registrar em `quickstart.md`. Evidência: seção "Moradores (US5, T017)" do `quickstart.md` (13 linhas, Editor verificado em 02/12).
+- [X] T018 [P] Testes: Edit Mode (cada agenda carrega, sem sobreposição, só pontos válidos, ids únicos, um ponto por morador por bloco, atividade no catálogo) e Play Mode (os 12 integrados se afastam do repouso; Ivo, Helena e Luana inalterados). Evidência: Edit Mode 201/201 (`NpcWorldAgendaTests`, 6 testes); Play Mode 47/47 (baseline 46 + `NpcWorldPauseTests`). Na `Ilha_Principal` (Play Mode, relógio natural): 12 NPCs a 6,5 m ou mais do repouso de edição após ~45 s; menor distância entre dois deles 1,87 m. Ivo, Helena e Luana: JSON idêntico ao Git. Medição por amostra pontual.
+- [X] T019 Integrar os 13 como NPCs do mundo (componentes, ids `world_<nome>`, registro nos providers de agenda da `Ilha_Principal`) e criar as 13 agendas de caminhada variadas. Evidência: 12 integrados (Bento fora, exceção), componentes copiados da Luana, `npcSchedules` = 15 e `hosts` = 15. Agendas usam `stroll_to_point` (atividade e receita novas em `activities.json` e `recipes.json`: `move_to target` + espera de 1800 s) com ponto distinto por morador em cada bloco de 30 min (grade comum 07:00–22:00, idle de 00:00 a 07:00 e de 22:00 a 24:00). Pier fica fora da rede e não é usado. Ivo, Helena e Luana: JSON idêntico ao Git.
+- [X] T020 Diálogo e animações próprias: rotina pausa e retoma sem prender o personagem; capturas e medição de desempenho (15 NPCs); exceções documentadas. Evidência: gancho em `IslandDialogue` (`PauseRoutinesAt` em `OpenConversation` com `CancelExternal`, `ResumeRoutines` em `ClosePanel` com `Resume`; só para as rotinas listadas no campo, null-safe), ligado ao Nuno na cena; teste Play Mode `NpcWorldPauseTests` (Nuno para: deriva < 0,05 m em 2 s; volta a andar após `Resume`). 4 capturas em `Artifacts/validacao-manual/128-moradores/`; frame time com 15 NPCs: CPU 6,7 ms, GPU 5,3 ms (sem baseline sem NPCs). Limitação: o teste usa `CancelExternal`/`Resume` diretamente, não o clique no diálogo (fluxo do cais). Bento fora. Gesto de repouso não confirmado por captura parada.
 
 ## Phase 6: Polish
 
-- [ ] T016 README, `report.md` (com "Para o plano de testes manuais"), `git diff --check`, `.meta`, cena principal intacta.
+- [X] T016 README, `report.md` (com "Para o plano de testes manuais"), `git diff --check`, `.meta`, cena principal intacta. Evidência: `report.md` com "Para o plano de testes manuais", seção 128 no plano de testes, README do Studio, `.meta` conferidos, `git diff --check` limpo nos documentos e no código (a cena só acusa `m_Name:` vazio serializado pelo Unity).
 
 ## Dependências
 

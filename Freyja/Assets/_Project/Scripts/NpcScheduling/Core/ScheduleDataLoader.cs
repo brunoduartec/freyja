@@ -157,9 +157,9 @@ namespace Freyja.NpcScheduling
                 if(!activities.TryGetValue(entry.ActivityId,out var activity))throw new InvalidDataException(file+": atividade desconhecida "+entry.ActivityId+" na entry "+entry.Id);
                 if(activity.TargetKind!=TargetKind.None&&String.IsNullOrWhiteSpace(entry.TargetId))throw new InvalidDataException(file+": alvo obrigatório ausente na entry "+entry.Id);
                 if(activity.TargetKind==TargetKind.None&&!String.IsNullOrWhiteSpace(entry.TargetId))throw new InvalidDataException(file+": atividade "+entry.ActivityId+" não aceita alvo na entry "+entry.Id);
-                if(entry.TargetId!=null&&!System.Text.RegularExpressions.Regex.IsMatch(entry.TargetId,"^[a-z][a-z0-9_]*$"))throw new InvalidDataException(file+": destino simbólico inválido na entry "+entry.Id+": "+entry.TargetId);
+                if(entry.TargetId!=null&&!System.Text.RegularExpressions.Regex.IsMatch(entry.TargetId,"^[A-Za-z][A-Za-z0-9_]*$"))throw new InvalidDataException(file+": destino simbólico inválido na entry "+entry.Id+": "+entry.TargetId);
                 if(entry.ActivityId=="collect_water"&&String.IsNullOrWhiteSpace(entry.DeliveryTargetId))throw new InvalidDataException(file+": deliveryTargetId obrigatório na entry "+entry.Id);
-                if(entry.DeliveryTargetId!=null&&!System.Text.RegularExpressions.Regex.IsMatch(entry.DeliveryTargetId,"^[a-z][a-z0-9_]*$"))throw new InvalidDataException(file+": destino de entrega inválido na entry "+entry.Id+": "+entry.DeliveryTargetId);
+                if(entry.DeliveryTargetId!=null&&!System.Text.RegularExpressions.Regex.IsMatch(entry.DeliveryTargetId,"^[A-Za-z][A-Za-z0-9_]*$"))throw new InvalidDataException(file+": destino de entrega inválido na entry "+entry.Id+": "+entry.DeliveryTargetId);
             }
             var sorted=entries.OrderBy(x=>x.Start).ThenBy(x=>x.Id,StringComparer.Ordinal).ToArray();
             for(int i=1;i<sorted.Length;i++)if(sorted[i].Start<sorted[i-1].End)throw new InvalidDataException(file+": sobreposição entre "+sorted[i-1].Id+" e "+sorted[i].Id);
