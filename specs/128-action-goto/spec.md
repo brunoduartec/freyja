@@ -68,6 +68,21 @@ Em Play Mode, o NPC executa o primeiro trecho, anda até o destino com o prop na
 2. **Given** cancelamento, falha de caminho ou desativação durante o deslocamento, **When** ocorre, **Then** prop e reservas são liberados imediatamente.
 3. **Given** atividades legadas (`collect_water`, `fish`), **When** executadas, **Then** não mudam.
 
+### User Story 5 — Moradores andando pelo mapa (Priority: P1, última entrega da spec)
+
+Ao final desta spec, todos os personagens humanoides do mapa **exceto Ivo, Helena e Luana** (e exceto o Protagonista, que é o jogador) têm uma rotina de **ficar andando pelo mapa**: caminham entre pontos e regiões (praça, frentes de construção, praia, cais, poço) e param um tempo em cada um. Hoje são 13, estáticos na cena sob `Island023`: Duda Neves, Elisa Neves, Sara Faria, Nuno Pires, Teresa, Tomas Faria, Amiga Coral, Bento, Amélia Faria, Amigo Verde, Mauro Neves, Joaquim Neves e Artur.
+
+**Why this priority**: A ilha só parece viva se os moradores se movem; o goto, os pontos de frente e o publicador entregam a base para isso.
+
+**Independent Test**: Em Play Mode, deixar o relógio correr: os 13 personagens se movem pela NavMesh entre pontos diferentes, sem atravessar construções, sem ficar parados no lugar e sem colidir de forma travada; Ivo, Helena e Luana mantêm as agendas atuais.
+
+**Acceptance Scenarios**:
+
+1. **Given** a `Ilha_Principal` em Play Mode, **When** o relógio avança, **Then** cada um dos 13 personagens alterna entre andar até um ponto (praça, frente de construção, praia, cais, poço) e esperar alguns segundos, repetidamente durante o dia.
+2. **Given** agendas distintas por personagem, **When** observadas, **Then** os trajetos não são idênticos (pontos e esperas variam por personagem) e respeitam a região de moradia/trabalho quando houver.
+3. **Given** um personagem com papel de cena (Bento na venda, Nuno e os amigos no cais, diálogos), **When** o diálogo ou a animação própria dele é acionado, **Then** a rotina pausa e retoma sem deixá-lo preso nem em posição errada (ou, se o sistema de diálogo não permitir, o personagem é registrado como exceção justificada em `report.md`).
+4. **Given** Ivo, Helena e Luana, **When** o jogo roda, **Then** suas agendas e comportamentos não mudam.
+
 ## Edge Cases
 
 - Construção sem porta identificável no prefab: o ponto cai na frente da bounding box e o validador marca "revisar posição".
@@ -96,6 +111,10 @@ Em Play Mode, o NPC executa o primeiro trecho, anda até o destino com o prop na
 - **FR-008**: Pontos de frente: uma ferramenta de Editor cria/atualiza, para cada construção em "Construções — 12 casas e 5 serviços", um ponto `front_<id>` (porta detectada pelo prefab ou ajustada à mão; fallback: frente da bounding box), amostrado na NavMesh, filho da rede de waypoints (exigência do registro) e registrado com região própria (`home_<id>`/`service_<id>`); pontos de praia `beach_west`, `beach_center` e `beach_east` (o `beach_east_path` atual permanece) e `well_water`, ao lado do poço (`StoneWell_CollectWater`, na posição da aproximação do slot, em torno de (-3,5; 7,0; -3,0)), para levar o personagem até o poço buscar água; o trecho "buscar água" continua podendo usar o papel `approach`/`pose` do slot quando precisar do posicionamento exato do balde. Idempotente e preservando ajustes manuais.
 - **FR-009**: Validador (Edit Mode, também chamado pelo Schedule Editor): toda construção tem ponto `front_*`, todo ponto está na NavMesh, é filho da rede de waypoints e tem caminho a partir de `square_largo`.
 
+- **FR-010**: Os 13 personagens humanoides restantes ganham integração de NPC (controlador de atividade, portas Unity, locomoção, `NavMeshAgent`, id `world_<nome>`) e um arquivo de agenda em `NpcScheduling/Data/npcs/world_integration/` com a atividade de caminhar entre pontos registrados (usando as receitas existentes de `wander` por região e/ou ações Studio com goto para pontos, conforme o que for mais estável), com esperas e variação por personagem; Ivo, Helena e Luana e o Protagonista não mudam.
+- **FR-011**: Pausa/retomada com diálogo e com as animações próprias (Bento animado, cena do cais): a rotina cede e retoma; exceções ficam documentadas.
+- **FR-012**: Desempenho: 16 NPCs ativos sem queda perceptível de quadros (medir com o profiler do Editor e registrar).
+
 ### Key Entities
 
 - **Deslocamento**: segmento sem clip, com destino (papel ou local) e duração estimada de prévia.
@@ -110,6 +129,7 @@ Em Play Mode, o NPC executa o primeiro trecho, anda até o destino com o prop na
 - **SC-002**: Em Play Mode, o prop fica anexado durante 100% do deslocamento e é liberado no fim e em cancelamento no meio do caminho.
 - **SC-003**: Definições inválidas (goto em loop, gotos seguidos, `pose` sem `approach`, local inexistente) recusadas sem alterar a revisão salva.
 - **SC-005**: As 17 construções, o poço e 3 trechos de praia têm ponto válido (NavMesh, rede, caminho); em Play Mode o NPC chega à frente da Igreja, da Venda, de uma casa e do poço.
+- **SC-006**: Em Play Mode por pelo menos 3 min de relógio acelerado, os 13 personagens se movem (deslocamento > 5 m cada), nenhum fica preso ou atravessa construções, e as agendas de Ivo, Helena e Luana ficam iguais.
 - **SC-004**: Legados e ações v1–v4 continuam passando.
 
 ## Assumptions

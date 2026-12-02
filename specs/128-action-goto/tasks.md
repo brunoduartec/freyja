@@ -40,10 +40,17 @@
 - [ ] T014 [US3] `NpcUnityActivityPorts.cs` (`#k` no `BeginAnimation`; `BeginMove` já resolve pontos) e `NpcAnimatorBindings.cs` (tocar só o trecho, prop da execução preservado entre trechos).
 - [ ] T015 [US3] Build Player com a fixture.
 
+## Phase 5b: US5 — Moradores andando pelo mapa
+
+- [ ] T017 Inventário dos 13 humanoides sob `Island023` (componentes, animator, diálogo, animações próprias) e do que cada um precisa para virar NPC do mundo; decidir os que ficam como exceção; registrar em `quickstart.md`.
+- [ ] T018 [P] Testes: Edit Mode (cada agenda carrega, sem sobreposição, só pontos/regiões válidos, ids únicos) e Play Mode (os 13 se movem > 5 m em relógio acelerado; Ivo, Helena e Luana inalterados).
+- [ ] T019 Integrar os 13 como NPCs do mundo (componentes, ids `world_<nome>`, registro nos providers de agenda da `Ilha_Principal`) e criar as 13 agendas de caminhada variadas.
+- [ ] T020 Diálogo e animações próprias: rotina pausa e retoma sem prender o personagem; capturas e medição de desempenho (16 NPCs); exceções documentadas.
+
 ## Phase 6: Polish
 
 - [ ] T016 README, `report.md` (com "Para o plano de testes manuais"), `git diff --check`, `.meta`, cena principal intacta.
 
 ## Dependências
 
-Gate → Phase 2 → US1 e US2 (paralelas após T004) → US3 (após T012).
+Gate → Phase 2 → US1 e US2 (paralelas após T004) → US3 (após T012) → US5 (após T014 e T005c).

@@ -38,6 +38,8 @@ Novo tipo de segmento `goto` no documento de ação (**schema v6**). No Studio, 
 
 8. **Pontos de frente**: ferramenta `Freyja/NPC/Criar pontos de frente das construções` (Editor) lê as 17 construções (`Construções — 12 casas e 5 serviços`), procura a porta (filho "Porta"/"Door" ou frente do prefab), amostra a NavMesh, cria `Ponto - frente <id>` sob a rede de waypoints e registra `front_<id>` no `NpcLocationRegistry`; pontos de praia `beach_west/center/east` por amostragem na linha da costa e `well_water` junto ao poço `StoneWell_CollectWater`. Cena salva uma vez; ajustes manuais preservados (idempotente por id). Validador reaproveitado pelo Schedule Editor.
 
+9. **Moradores andando (US5)**: os 13 humanoides sob `Island023` ganham o mesmo conjunto de componentes usado por `Ivo Batista`/`Helena Batista`/`Luana Batista` (verificar o prefab/objeto de cada um para copiar a configuração: controlador, portas, animator de locomoção, `NavMeshAgent`), id `world_<nome>` e um JSON de agenda por personagem. A rotina de caminhar usa `wander` (região) ou uma ação Studio com goto entre pontos; esperas e pontos variam por personagem. A integração com diálogo e animações próprias é verificada personagem a personagem; os que não puderem ser integrados ficam como exceção documentada. Execução por último, depois do publicador e do runtime.
+
 ## Project Structure
 
 ```text
