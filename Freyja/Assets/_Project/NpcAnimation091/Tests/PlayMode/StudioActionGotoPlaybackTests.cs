@@ -29,8 +29,8 @@ namespace Freyja.NpcAnimation.Tests
 
         private readonly List<GameObject> spawned = new List<GameObject>();
         private readonly List<StudioAction> fixtures = new List<StudioAction>();
-        private Component controller;
-        private bool controllerWasEnabled;
+        private Component controller, worldDriver;
+        private bool controllerWasEnabled, worldDriverWasEnabled;
 
         // O runner de Play Mode começa numa cena de inicialização: carrega a Ilha_Principal antes de cada teste.
         [UnitySetUp] public IEnumerator LoadIsland()
@@ -47,6 +47,8 @@ namespace Freyja.NpcAnimation.Tests
         {
             if (controller) ((Behaviour)controller).enabled = controllerWasEnabled;
             controller = null;
+            if (worldDriver) ((Behaviour)worldDriver).enabled = worldDriverWasEnabled;
+            worldDriver = null;
             foreach (var go in spawned) if (go) UnityEngine.Object.DestroyImmediate(go);
             spawned.Clear();
             foreach (var asset in fixtures) if (asset) UnityEngine.Object.DestroyImmediate(asset);
@@ -68,6 +70,9 @@ namespace Freyja.NpcAnimation.Tests
             Assert.That(go, Is.Not.Null, "Ivo Batista na Ilha_Principal");
             var ctrl = go.GetComponent(Find("Freyja.NpcScheduling.Unity.NpcActivityController"));
             if (ctrl) { controller = ctrl; controllerWasEnabled = ((Behaviour)ctrl).enabled; ((Behaviour)ctrl).enabled = false; }
+            // O driver do mundo tickaria o Ivo com a própria execução e disputaria a mesma reserva (teste instável após outros testes).
+            var driver = UnityEngine.Object.FindFirstObjectByType(Find("Freyja.NpcScheduling.Unity.NpcWorldRuntimeDriver")) as Component;
+            if (driver) { worldDriver = driver; worldDriverWasEnabled = ((Behaviour)driver).enabled; ((Behaviour)driver).enabled = false; }
             var ports = go.GetComponent(Find("Freyja.NpcScheduling.Unity.NpcUnityActivityPorts"));
             var bindings = go.GetComponentInChildren(Find("Freyja.NpcScheduling.Unity.NpcAnimatorBindings"), true);
             // Sem o controlador, os portos podem não ter sido inicializados: inicializa com o mesmo contrato do jogo.

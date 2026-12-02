@@ -13,7 +13,7 @@ const call = (name, args) => client.callTool({ name, arguments: args }).catch(er
 const evidence = "/tmp/freyja-evidence/mcp-capture";
 mkdirSync(evidence, { recursive: true });
 
-const reference = payload(await call("get_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964" }));
+const reference = payload(await call("get_action", { id: "00d01a44-e3a4-4ae1-804e-c5349822e788" }));
 const { status: _s, etag: _e, resultStatus: _r, ...doc } = reference;
 const id = randomUUID();
 const created = payload(await call("create_action", { document: { ...doc, id, name: "Captura MCP 116 (teste)" } }));

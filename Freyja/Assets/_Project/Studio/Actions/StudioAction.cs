@@ -47,13 +47,47 @@ namespace Freyja.Studio.Actions
         }
     }
 
-    // Evento attach/detach. v3: tempo global já calculado na importação. v4: tempo local ao segmento (repetível por iteração).
+    // Instância de prop (spec 119, v7): encaixe snapshot na ação. Mesma conta de encaixe da v3 (spec 109/129).
+    [Serializable]
+    public sealed class StudioActionProp
+    {
+        [SerializeField] private string instanceId, anchorSemanticId, anchorNodePath;
+        [SerializeField] private GameObject prefab;
+        [SerializeField] private Vector3 localPosition, localPivot;
+        [SerializeField] private Vector3 localScale = Vector3.one;
+        [SerializeField] private Quaternion localRotation = Quaternion.identity;
+
+        public string InstanceId => instanceId;
+        public string AnchorSemanticId => anchorSemanticId;
+        public string AnchorNodePath => anchorNodePath;
+        public GameObject Prefab => prefab;
+        public Vector3 LocalPosition => localPosition;
+        public Quaternion LocalRotation => localRotation;
+        public Vector3 LocalScale => localScale;
+        public Vector3 LocalPivot => localPivot;
+
+        public StudioActionProp() { }
+
+        internal StudioActionProp(string id, string semanticId, string nodePath, GameObject source,
+            Vector3 position, Quaternion rotation, Vector3 scale, Vector3 pivot)
+        {
+            instanceId = id; anchorSemanticId = semanticId; anchorNodePath = nodePath; prefab = source;
+            localPosition = position; localRotation = rotation; localScale = scale; localPivot = pivot;
+        }
+    }
+
+    // Evento attach/detach/transfer. v3: tempo global já calculado na importação. v4: tempo local ao segmento (repetível por iteração).
+    // v7 (spec 119): cada evento referencia uma instância; transfer leva a instância a outro encaixe (toAnchor/toFit).
     [Serializable]
     public sealed class StudioActionEvent
     {
         [SerializeField] private string eventId, propInstanceId, eventType, segmentId;
         [SerializeField] private float globalTimeSeconds;
         [SerializeField] private float localTimeSeconds;
+        [SerializeField] private string toAnchorSemanticId, toAnchorNodePath;
+        [SerializeField] private Vector3 toLocalPosition, toLocalPivot;
+        [SerializeField] private Vector3 toLocalScale = Vector3.one;
+        [SerializeField] private Quaternion toLocalRotation = Quaternion.identity;
 
         public string Id => eventId;
         public string PropInstanceId => propInstanceId;
@@ -61,6 +95,12 @@ namespace Freyja.Studio.Actions
         public string SegmentId => segmentId;
         public float GlobalTimeSeconds => globalTimeSeconds;
         public float LocalTimeSeconds => localTimeSeconds;
+        public string ToAnchorSemanticId => toAnchorSemanticId;
+        public string ToAnchorNodePath => toAnchorNodePath;
+        public Vector3 ToLocalPosition => toLocalPosition;
+        public Quaternion ToLocalRotation => toLocalRotation;
+        public Vector3 ToLocalScale => toLocalScale;
+        public Vector3 ToLocalPivot => toLocalPivot;
 
         public StudioActionEvent() { }
 
@@ -110,7 +150,35 @@ namespace Freyja.Studio.Actions
         [SerializeField] private int repeatCount;
         [SerializeField] private float stopMaxWaitSeconds;
 
-        public bool HasProp => !string.IsNullOrEmpty(propInstanceId) && propPrefab != null;
+        // v7 (spec 119): instâncias de prop (2 a 3). Vazio em v1–v6, que usam o campo único acima.
+        [SerializeField] private StudioActionProp[] props = Array.Empty<StudioActionProp>();
+
+        // Instâncias da ação: `props` na v7; na v1–v6, o prop único vira uma instância de mesmo id.
+        public IReadOnlyList<StudioActionProp> Props
+        {
+            get
+            {
+                if (props != null && props.Length > 0) return props;
+                if (string.IsNullOrEmpty(propInstanceId)) return Array.Empty<StudioActionProp>();
+                return new[] { new StudioActionProp(propInstanceId, propAnchorSemanticId, propAnchorNodePath, propPrefab,
+                    propLocalPosition, propLocalRotation, propLocalScale, propLocalPivot) };
+            }
+        }
+        public StudioActionProp FindProp(string instanceId)
+        {
+            foreach (var prop in Props) if (prop.InstanceId == instanceId) return prop;
+            return null;
+        }
+        public bool HasProp
+        {
+            get
+            {
+                var all = Props;
+                if (all.Count == 0) return false;
+                foreach (var prop in all) if (prop.Prefab == null) return false;
+                return true;
+            }
+        }
         public GameObject PropPrefab => propPrefab;
         public string PropInstanceId => propInstanceId;
         public string PropAnchorSemanticId => propAnchorSemanticId;

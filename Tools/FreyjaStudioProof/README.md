@@ -356,7 +356,7 @@ Schema v5 acrescenta por segmento `speed` (0,25–4), `clipIn`/`clipOut` (segund
 
 - Na aba Ação, **Template de ferramenta** adiciona um template salvo como clip e prop, ou só o prop. O encaixe vindo de template fica somente leitura, com **Editar no Template** (`/?template=<arquivo>`).
 - A ação guarda uma cópia do ajuste com `source { kind: "tooluse", templateId, revision }` (v5, no segmento e no prop). Quando o template muda, o aviso oferece **Atualizar** ou **Manter**; nada muda sozinho.
-- Clip em loop só é aceito na fase Execução (v5). Prop diferente do já existente é recusado com a oferta de usar só o clip (até a spec 119).
+- Clip em loop só é aceito na fase Execução (v5). Vários props (spec 119, schema v7): cada instância tem uma mão; um template de outra mão entra como nova instância (até três, em `props`) e prop diferente na mesma mão é recusado com a oferta de usar só o clip. Transfer entre mãos só é aceito com a capacidade `transfer` aprovada em `timing-capabilities.json` (hoje desabilitada).
 - A prévia carrega ao abrir a ação e recarrega ao mudar; a timeline tem Reproduzir/Pausar, Parar, Repetir, régua clicável e arrastável, e teclado (espaço, Home, End; ←/→ quando a timeline tem o foco e nenhum clip está focado).
 - Checks: `ui-template-in-action.check.mjs` (cria e apaga um template de teste) e `ui-action-playback.check.mjs`. Ambos limpam as ações e as definições que criam.
 - Escala da mão: o catálogo do Unity exporta `handScale` e `leftHandScale` por modelo (medidos com a mesma conta de `ToolUseTemplate.HandScale`). O navegador usa esse valor e mantém a medição da prévia como reserva.

@@ -12,13 +12,14 @@ window.renderAttachment = async ({ manifest, document, parameters }) => {
 };
 
 // Captura de ação salva (spec 116): mesma sequência, ciclo e prop da prévia do Studio, em tempo absoluto.
-window.renderAction = async ({ action, items, propPlan, timeSeconds, iterationLimit, cameraPreset, width, height }) => {
+window.renderAction = async ({ action, items, propPlan, propPlans, timeSeconds, iterationLimit, cameraPreset, width, height }) => {
   const preview = new PreviewScene(window.document.getElementById("viewport"));
   try {
     await preview.loadSequence(items);
     preview.setSequenceLifecycle(action.schemaVersion === 4
       ? { document: lifecycleDocumentOf(action), iterationLimit: iterationLimit ?? undefined } : null);
-    await preview.setSequenceProp(propPlan);
+    // Spec 119: uma prévia por instância (v7); v3–v6 seguem com uma só.
+    await preview.setSequenceProp(propPlans ?? propPlan);
     return await preview.captureSequence({ timeSeconds, cameraPreset, width, height });
   } finally {
     preview.dispose();

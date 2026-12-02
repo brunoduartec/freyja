@@ -148,6 +148,18 @@ Branch `128-action-goto`. Automação em 02/12: npm 245/245, Edit Mode 201/201, 
 - [ ] **Diálogo do Nuno**: abrir a conversa com o Nuno e ver a rotina dele pausar e retomar ao fechar.
 - [ ] **Decidir**: Bento (rotina de balcão x NavMesh), gestos de repouso perdidos, pôr pesca na agenda do Ivo.
 
+## 119 · Vários props
+
+Branch `119-multiple-props`. Automação em 02/12: npm 273/273, Edit Mode 222/222, Play Mode 57/57, `ui-action-multiprop` 16/16, smoke MCP 21/21. Relatório: `specs/119-multiple-props/report.md`. Evidência: `Artifacts/validacao-manual/119-props/`.
+
+- [ ] **Avaliar as decisões fora do plano** no `report.md` (transfer recusado, desempate no mesmo instante).
+- [ ] **Montar "Buscar água e pescar"** na aba Ação: adicionar "Pescar com vara" e depois "Pegar balde" (a segunda entra como nova instância); salvar, reabrir, ver "2 props", confirmar o upgrade para v7.
+- [ ] **Regras**: terceira instância ok, quarta recusada; mesma mão ao mesmo tempo recusada com oferta "só o clip"; remover uma instância volta a ação para v5.
+- [ ] **Preview**: tocar e buscar instantes; as duas props aparecem juntas nas mãos e o rótulo mostra "N de M anexados"; repetir não acumula.
+- [ ] **No jogo**: publicar a ação e pôr na agenda do Ivo (destino `pier_fishing_point`); ver as duas props na mão, repetindo sem acumular (reimporte o JSON da agenda antes do Play Mode).
+- [ ] **Aviso de template mudou**: editar o template de uma instância e ver o aviso com o botão Atualizar.
+- [ ] **Decidir**: habilitar o `transfer` (precisa de UI e medição preview × Unity) ou deixar no backlog.
+
 ## Defeitos encontrados na validação de 01/12 (a corrigir)
 
 - [ ] **Ação com fases + template exige confirmar conversão para v5** por um `window.confirm`; sem aceitar o diálogo o prop não entra (`114-ciclo` / 129). Avaliar se a conversão deve ser mais clara na interface.

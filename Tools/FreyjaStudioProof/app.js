@@ -1,7 +1,7 @@
 import { findNode, applyAttachmentTransform, captureAttachment } from "./attachment-preview.js";
 import * as THREE from "three";
 import { previewTransformToUnity } from "./attachment-transform.js";
-import { PreviewScene } from "./preview-scene.js?v=4";
+import { PreviewScene } from "./preview-scene.js?v=5";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 import { animationMatchesProfile, animationsForProfile, buildPreparationRequest, folderRowState, identityKey, sourceCharacterProfiles as deriveCharacterProfiles } from "./source-library-state.js";
 import { mountStudioShell } from "./studio-shell.js";
@@ -11,7 +11,8 @@ import { GOTO_ROLES, GOTO_ROLE_HELP, GOTO_ROLE_LABELS, GotoRuleError, PREVIEW_MA
 import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { clipLoopAllowed, createTemplateSource, keepTemplateSource, planTemplateAddition, templateSourceStatus } from "./template-fit.js";
-import { applyTemplateAddition, localTimeOf, normalizeActionEvents, timeFieldsFor } from "./template-action.js";
+import { applyTemplateAddition, localTimeOf, normalizeInstanceEvents, propInstancesOf, timeFieldsFor } from "./template-action.js";
+import { canAddInstance, describeInstances, handLabel, needsV7Upgrade, setPropInstances } from "./prop-instances-state.js";
 import { catalogHandScale } from "./template-fit.js";
 
 // Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
@@ -115,7 +116,9 @@ const preview = new PreviewScene($("viewport"), {
       if (sequencePosition?.lifecycle) {
         $("sequenceCurrent").textContent = lifecycleLabel(sequencePosition.lifecycle, sequencePosition.index);
         const lifecycle = sequencePosition.lifecycle;
-        $("propState").textContent = !preview.sequenceProp ? "Sem prop" : lifecycle.cancelled ? "Oculto" : lifecycle.propAttached ? "Anexado" : "Solto";
+        const several = preview.sequenceProp?.state?.total > 1;
+        $("propState").textContent = !preview.sequenceProp ? "Sem prop" : lifecycle.cancelled ? "Oculto"
+          : several ? propStateLabel(preview.sequenceProp.state) : lifecycle.propAttached ? "Anexado" : "Solto";
         renderLifecycleControls(state.actionDraft);
       } else if (sequencePosition && state.actionDraft?.segments?.[sequencePosition.index]) {
         const segment = state.actionDraft.segments[sequencePosition.index];
@@ -374,7 +377,8 @@ function setActionComposerStatus(message, stateName = "") {
 
 // Spec 128: v6 usa os mesmos campos de clip da v5; o deslocamento é o único segmento sem clip.
 const isClipSegment = (segment) => !isGotoSegment(segment);
-const isV5Plus = (draft) => draft?.schemaVersion === 5 || draft?.schemaVersion === 6;
+// v5 ou posterior (v6 com deslocamento, v7 com várias instâncias de prop; spec 119).
+const isV5Plus = (draft) => draft?.schemaVersion >= 5;
 
 function actionCatalogClip(segment) {
   if (!segment?.clip) return null;
@@ -688,7 +692,9 @@ function fillSegmentSelect(select, allSegments, selectedId) {
 function renderActionProp() {
   const draft = state.actionDraft;
   const segments = draft?.segments ?? [];
-  if (draft) normalizeActionEvents(draft);
+  if (draft) normalizeInstanceEvents(draft);
+  // Spec 119: com duas ou três instâncias o formulário de um prop fica desabilitado; cada instância aparece na lista.
+  const multi = propInstancesOf(draft).length > 1;
   const hasProp = Boolean(draft?.prop);
   const propKey = hasProp ? `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}` : "";
   fillSelect(
@@ -721,25 +727,103 @@ function renderActionProp() {
   $("attachTime").value = attach ? String(localTimeOf(draft, attach)) : "";
   $("detachTime").value = detach ? String(localTimeOf(draft, detach)) : "";
   for (const id of ["attachSegment", "attachTime", "detachSegment", "detachTime"]) $(id).disabled = !hasProp;
+  if (multi) for (const id of actionPropControls) $(id).disabled = true;
+  $("propMultiNote").hidden = !multi;
+  renderPropInstances();
 }
 
-// Plano do prop para a prévia: referências do catálogo, encaixe e eventos do rascunho; sem efeito de jogo.
+// Lista de instâncias (spec 119): mão, eventos e origem de cada prop; remover e atualizar pela origem do template.
+function propNameOf(instance) {
+  return propCatalogItems().find((item) => item.id === `${instance.asset.guid}:${instance.asset.localFileId}`)?.name ?? "Prop";
+}
+
+function renderPropInstances() {
+  const draft = state.actionDraft;
+  const instances = propInstancesOf(draft);
+  const rows = instances.map((instance, index) => {
+    const row = describeInstances(draft)[index];
+    const item = document.createElement("li");
+    item.className = "prop-instance";
+    const title = document.createElement("strong");
+    title.textContent = `${index + 1} · ${propNameOf(instance)} · mão ${handLabel(instance.anchor?.semanticId).toLowerCase()}`;
+    const summary = document.createElement("span");
+    summary.className = "hint";
+    summary.textContent = row.summary;
+    item.append(title, summary);
+    if (instance.source) {
+      const choice = templateChoiceFor(instance.source.templateId);
+      const status = templateSourceStatus(instance.source, choice);
+      const origin = document.createElement("span");
+      origin.className = "hint";
+      origin.textContent = status === "missing" ? "Origem: template apagado ou fora da pasta; a cópia continua nesta ação."
+        : `Origem: ${choice?.name ?? "template"}${status === "changed" ? " · revisão nova disponível" : ""}. Encaixe somente leitura.`;
+      item.append(origin);
+      if (status === "changed") {
+        const update = document.createElement("button");
+        update.type = "button";
+        update.textContent = "Atualizar";
+        update.dataset.propAction = "update";
+        update.dataset.templateId = instance.source.templateId;
+        item.append(update);
+      }
+      if (choice) {
+        const edit = document.createElement("a");
+        edit.href = "/?template=" + encodeURIComponent(choice.file);
+        edit.textContent = "Editar no Template";
+        item.append(edit);
+      }
+    }
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remover instância";
+    remove.dataset.propAction = "remove";
+    remove.dataset.instanceId = instance.id;
+    item.append(remove);
+    return item;
+  });
+  $("propInstanceList").replaceChildren(...rows);
+  $("propInstanceEmpty").hidden = instances.length > 0;
+}
+
+function removePropInstance(instanceId) {
+  const draft = state.actionDraft;
+  if (!draft) return;
+  setPropInstances(draft, propInstancesOf(draft).filter((prop) => prop.id !== instanceId));
+  renderActionComposer();
+  setActionComposerStatus("Instância removida. Salve a ação para gravar a mudança.", "success");
+  refreshSequenceProp();
+}
+
+$("propInstanceList").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-prop-action]");
+  if (!button) return;
+  if (button.dataset.propAction === "update") updateTemplateSources(button.dataset.templateId);
+  else removePropInstance(button.dataset.instanceId);
+});
+
+// Plano de cada prop para a prévia (uma entrada por instância, spec 119): referências do catálogo, encaixe e
+// eventos do rascunho; sem efeito de jogo. Lista vazia limpa a prévia.
 function sequencePropPlan(draft) {
-  if (!draft?.prop) return null;
-  const item = propCatalogItems().find((candidate) => candidate.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`);
-  if (!item?.previewPath) throw new Error("O prop escolhido não tem prévia publicada na geração atual.");
+  const instances = propInstancesOf(draft);
+  if (!instances.length) return null;
   const timed = isV5Plus(draft) ? normalizeTimingDocument(draft) : draft;
-  return {
-    previewPath: item.previewPath,
-    fit: draft.prop.fit,
-    anchor: draft.prop.anchor,
-    segments: timed.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
-    events: timed.events ?? draft.events,
-  };
+  return instances.map((instance) => {
+    const item = propCatalogItems().find((candidate) => candidate.id === `${instance.asset.guid}:${instance.asset.localFileId}`);
+    if (!item?.previewPath) throw new Error("O prop escolhido não tem prévia publicada na geração atual.");
+    return {
+      instanceId: instance.id,
+      previewPath: item.previewPath,
+      fit: instance.fit,
+      anchor: instance.anchor,
+      segments: timed.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
+      events: timed.events ?? draft.events,
+    };
+  });
 }
 
 function propStateLabel(propState) {
   if (!propState) return "Sem prop";
+  if (propState.total > 1) return `${propState.attachedCount} de ${propState.total} anexados`;
   if (propState.attached) return "Anexado";
   const event = state.actionDraft?.events?.find((item) => item.id === propState.lastEventId);
   return event?.type === "detach" ? "Solto" : "Solto · antes do attach";
@@ -759,6 +843,8 @@ async function refreshSequenceProp() {
 function readActionPropForm() {
   const draft = state.actionDraft;
   if (!draft) return;
+  // Com várias instâncias (v7) o formulário de um prop não se aplica: não pode apagar as instâncias.
+  if (propInstancesOf(draft).length > 1) return;
   const propKey = $("actionProp").value;
   const item = propCatalogItems().find((candidate) => candidate.id === propKey);
   if (!item) {
@@ -824,7 +910,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Abrir ações salvas exige a chave de autoria.", () => openActionDefinition());
       throw new Error(result.error || "Não foi possível abrir a ação.");
     }
-    if (![1, 2, 3, 4, 5, 6].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
+    if (![1, 2, 3, 4, 5, 6, 7].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
     loadTemplateChoices().then(() => renderActionComposer());
@@ -861,9 +947,11 @@ async function persistActionDefinition() {
     segments: draft.segments.map((segment) => (timed
       ? timedSegmentForSave(segment)
       : { ...segment, phase: segment.phase ?? "execute" })),
-    prop: draft.prop ?? null,
-    events: draft.prop ? draft.events.map((event) => (timed
-      ? { id: event.id, propInstanceId: event.propInstanceId, type: event.type, segmentId: event.segmentId, clipTimeSeconds: event.clipTimeSeconds }
+    // Spec 119: a v7 grava `props` (sem `prop`); eventos `transfer` levam o destino.
+    ...(draft.schemaVersion === 7 ? { props: draft.props } : { prop: draft.prop ?? null }),
+    events: (draft.schemaVersion === 7 || draft.prop) ? draft.events.map((event) => (timed
+      ? { id: event.id, propInstanceId: event.propInstanceId, type: event.type, segmentId: event.segmentId, clipTimeSeconds: event.clipTimeSeconds,
+        ...(event.type === "transfer" ? { toAnchor: event.toAnchor, toFit: event.toFit } : {}) }
       : event)) : [],
     repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
   } : {
@@ -1306,6 +1394,8 @@ function applyTemplateToDraft(draft, plan, animation) {
   }
   try {
     const next = applyTemplateAddition(draft, plan, animation, { maxSegments: maxSequenceSegments });
+    // Substitui o rascunho inteiro: a subida para v7 remove `prop` e Object.assign não apagaria a chave.
+    for (const key of Object.keys(draft)) delete draft[key];
     Object.assign(draft, next);
     state.actionDraft = draft;
     return true;
@@ -1324,12 +1414,13 @@ function templateHandScale(animation, hand, nodePath) {
   return catalogHandScale(sourceCatalog?.items, animation.character, hand) ?? measured;
 }
 
-async function addActionTemplate(modeOverride) {
+async function addActionTemplate(modeOverride, { confirmedV7 = false } = {}) {
   const file = $("actionTemplate").value;
   if (!templateChoices.some((item) => item.file === file)) return setTemplateStatus("Escolha um template.", "warning");
   const mode = typeof modeOverride === "string" ? modeOverride : $("actionTemplateMode").value;
   const phase = $("actionTemplatePhase").value;
   $("offerClipOnly").hidden = true;
+  $("propV7Confirm").hidden = true;
   try {
     const document = await fetchTemplateDocument(file);
     const animation = animationForTemplate(document);
@@ -1342,10 +1433,16 @@ async function addActionTemplate(modeOverride) {
     if (!(handScale > 0)) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
     const isNew = !state.actionDraft;
     const draft = state.actionDraft ?? createTemplateDraft(animation);
-    const plan = planTemplateAddition({ template: document, animation, draftProp: draft.prop, mode, phase, handScale });
+    const plan = planTemplateAddition({ template: document, animation, draftProps: propInstancesOf(draft), mode, phase, handScale });
     if (!plan.ok) {
       setTemplateStatus(plan.message, "warning");
       $("offerClipOnly").hidden = !plan.offerClipOnly;
+      return;
+    }
+    // Spec 119: uma segunda instância numa ação v5/v6 pede confirmação inline antes de subir a ação para v7.
+    if (needsV7Upgrade(draft, plan) && !confirmedV7) {
+      setTemplateStatus("Adicionar outra instância de prop leva esta ação à versão 7. A instância atual continua como está.", "warning");
+      $("propV7Confirm").hidden = false;
       return;
     }
     if (!applyTemplateToDraft(draft, plan, animation)) {
@@ -1361,7 +1458,8 @@ async function addActionTemplate(modeOverride) {
     renderActionComposer();
     if (state.sequencePreviewActive) await refreshSequenceProp();
     const what = plan.clip && plan.prop ? "clip e prop" : plan.clip ? "clip" : "prop";
-    setTemplateStatus(`Template adicionado: ${what}. O encaixe fica somente leitura nesta ação; edite no template.`, "success");
+    const instanceNote = plan.instance?.newInstance ? ` Nova instância: ${propInstancesOf(draft).length} de 3.` : "";
+    setTemplateStatus(`Template adicionado: ${what}.${instanceNote} O encaixe fica somente leitura nesta ação; edite no template.`, "success");
   } catch (error) {
     setTemplateStatus(error.message, "error");
   }
@@ -1383,7 +1481,7 @@ $("actionTemplate").addEventListener("change", async () => {
 });
 // Aviso de template desatualizado (spec 129, T006). Nada muda sozinho: Atualizar e Manter são escolhas do autor.
 function templateSourcesOf(draft) {
-  return [...(draft?.segments ?? []).map((segment) => segment.source), draft?.prop?.source].filter(Boolean);
+  return [...(draft?.segments ?? []).map((segment) => segment.source), ...propInstancesOf(draft).map((prop) => prop.source)].filter(Boolean);
 }
 
 function renderTemplateNotices() {
@@ -1430,7 +1528,9 @@ async function updateTemplateSources(templateId) {
       const blocked = owned.find((segment) => !clipLoopAllowed(animation.loop, segment.phase));
       if (blocked) return setTemplateStatus("O clip atual do template está em loop e não cabe na fase deste segmento.", "warning");
     }
-    const ownsProp = draft.prop?.source?.templateId === templateId;
+    // Spec 119: cada instância copiada deste template é atualizada pela própria mão (sem trocar de instância).
+    const ownedProps = propInstancesOf(draft).filter((prop) => prop.source?.templateId === templateId);
+    const ownsProp = ownedProps.length > 0;
     let handScale = null;
     if (ownsProp) {
       await ensureTemplatePreview(choice.file);
@@ -1448,11 +1548,14 @@ async function updateTemplateSources(templateId) {
       }
       segment.source = next;
     }
-    if (ownsProp) {
-      const plan = planTemplateAddition({ template: document, animation, draftProp: null, mode: "prop", phase: null, handScale });
-      draft.prop = { ...draft.prop, asset: plan.prop.asset, anchor: plan.prop.anchor, fit: plan.prop.fit, source: plan.source };
-      normalizeActionEvents(draft);
+    for (const instance of ownedProps) {
+      // A instância atualizada não conta como ocupante da própria mão; as outras não podem perder a mão.
+      const others = propInstancesOf(draft).filter((prop) => prop !== instance);
+      const plan = planTemplateAddition({ template: document, animation, draftProps: others, mode: "prop", phase: null, handScale });
+      if (!plan.ok) return setTemplateStatus(plan.message, "warning");
+      Object.assign(instance, { asset: plan.prop.asset, anchor: plan.prop.anchor, fit: plan.prop.fit, source: plan.source });
     }
+    if (ownsProp) normalizeInstanceEvents(draft);
     renderActionComposer();
     if (state.sequencePreviewActive) await refreshSequenceProp();
     setTemplateStatus("Template atualizado nesta ação. Salve para gravar a mudança.", "success");
@@ -1468,8 +1571,8 @@ function keepTemplateChoice(templateId) {
   for (const segment of state.actionDraft.segments) {
     if (segment.source?.templateId === templateId) segment.source = keepTemplateSource(segment.source, choice);
   }
-  if (state.actionDraft.prop?.source?.templateId === templateId) {
-    state.actionDraft.prop.source = keepTemplateSource(state.actionDraft.prop.source, choice);
+  for (const instance of propInstancesOf(state.actionDraft)) {
+    if (instance.source?.templateId === templateId) instance.source = keepTemplateSource(instance.source, choice);
   }
   renderActionComposer();
   setTemplateStatus("Mantido: a cópia segue como está nesta ação.", "success");
@@ -1483,7 +1586,7 @@ $("templateNotices").addEventListener("click", (event) => {
 });
 // Prévia da ação (spec 129, T011): abrir ou alterar a ação carrega a prévia sozinha, sem botão.
 function previewSignatureOf(draft) {
-  return JSON.stringify({ v: draft.schemaVersion, segments: draft.segments, prop: draft.prop ?? null, events: draft.events ?? [], repeat: draft.repeat ?? null });
+  return JSON.stringify({ v: draft.schemaVersion, segments: draft.segments, prop: draft.prop ?? null, props: draft.props ?? null, events: draft.events ?? [], repeat: draft.repeat ?? null });
 }
 
 let actionPreviewTimer = null;
@@ -1548,6 +1651,11 @@ $("actionTimeline").addEventListener("keydown", (event) => {
 
 $("addActionTemplate").addEventListener("click", () => addActionTemplate());
 $("offerClipOnly").addEventListener("click", () => addActionTemplate("clip"));
+$("propV7ConfirmBtn").addEventListener("click", () => addActionTemplate(undefined, { confirmedV7: true }));
+$("propV7CancelBtn").addEventListener("click", () => {
+  $("propV7Confirm").hidden = true;
+  setTemplateStatus("Nenhuma instância adicionada. A ação segue como está.");
+});
 loadTemplateChoices();
 
 $("restoreActionPreview").addEventListener("click", restoreAttachmentPreview);
@@ -2161,13 +2269,17 @@ function renderActionTimeline() {
     return;
   }
   const stopRequestedAt = state.sequencePreviewActive ? (preview.sequenceLifecycle?.stopRequestedAt ?? null) : null;
-  const propItem = draft.prop ? sourceCatalog?.items.find((item) => item.type === "prop" && item.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`) : null;
-  let timeline;
+  // Spec 119: uma faixa de prop por instância (com os eventos só dela); régua, fases e eventos são comuns.
+  const instances = propInstancesOf(draft);
+  const lifecycleDoc = lifecycleDocument(draft);
+  const timelineOptions = { iterationLimit: lifecycleWindow(), stopRequestedAt, playheadSeconds: timelineState.playhead, segmentLabels: timelineLabelOf(draft) };
+  let timeline, propLanes;
   try {
-    timeline = buildActionTimeline({ ...lifecycleDocument(draft), prop: draft.prop ?? null }, {
-      iterationLimit: lifecycleWindow(), stopRequestedAt, playheadSeconds: timelineState.playhead,
-      segmentLabels: timelineLabelOf(draft), propName: propItem?.name ?? "Prop",
-    });
+    timeline = buildActionTimeline({ ...lifecycleDoc, prop: null }, { ...timelineOptions, propName: "Prop" });
+    propLanes = instances.map((instance) => buildActionTimeline(
+      { ...lifecycleDoc, prop: instance, events: lifecycleDoc.events.filter((event) => event.propInstanceId === instance.id) },
+      { ...timelineOptions, propName: propNameOf(instance) },
+    ).lanes.prop);
   } catch (error) {
     lanes.replaceChildren();
     $("timelineInspector").textContent = "Linha do tempo indisponível: " + error.message;
@@ -2179,11 +2291,11 @@ function renderActionTimeline() {
     timelineRow("Fase", "phase", timeline.lanes.phases.map(timelinePhaseBlock), stop),
     timelineRow("Animação", "animation", timeline.lanes.animation.map((block) => timelineClipBlock(block, draft)), stop),
   ];
-  if (timeline.lanes.prop) {
-    const intervals = timeline.lanes.prop.intervals.map((interval) => {
+  for (const lane of propLanes) {
+    const intervals = lane.intervals.map((interval) => {
       const bar = document.createElement("div");
       bar.className = "timeline-prop" + (interval.faded ? " faded" : "") + (interval.syntheticDetach ? " synthetic" : "");
-      bar.textContent = interval.syntheticDetach ? `${timeline.lanes.prop.label} · desanexo no corte` : timeline.lanes.prop.label;
+      bar.textContent = interval.syntheticDetach ? `${lane.label} · desanexo no corte` : lane.label;
       placeOnTrack(bar, interval.leftRatio, interval.widthRatio);
       return bar;
     });

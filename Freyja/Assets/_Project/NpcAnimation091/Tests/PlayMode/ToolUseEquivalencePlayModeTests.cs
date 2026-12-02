@@ -73,6 +73,8 @@ namespace Freyja.NpcAnimation.Tests
                 SetField(ports, "animations", bindings);
                 var attach = Activator.CreateInstance(Find("Freyja.Studio.Actions.StudioActionEvent"));
                 SetField(attach, "eventType", "attach");
+                // spec 119 (v7): cada evento referencia a instância de prop que ele move.
+                SetField(attach, "propInstanceId", "teste-129");
                 var error = (string)portsType.GetMethod("ApplyActionEvent", PrivateInstance)
                     .Invoke(ports, new object[] { "token-teste-129", "execucao-teste-129", action, attach });
                 Assert.That(error, Is.Null, "o encaixe da ação aconteceu: " + error);

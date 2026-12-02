@@ -75,6 +75,11 @@
       "enabled": false,
       "evidence": null,
       "note": "Adiado para o backlog (01/12/2026): runtime de mistura e sobreposição no ciclo não existem."
+    },
+    "transfer": {
+      "enabled": false,
+      "evidence": null,
+      "note": "Spec 119 (T011): transfer fica recusado até o gate de equivalência preview x Unity ser registrado aqui."
     }
   },
   "notes": "speed e trim habilitados após o gate relativo de 01/12/2026 (ver evidence). crossfade desligado e recusado pela API e pelo importador (backlog)."

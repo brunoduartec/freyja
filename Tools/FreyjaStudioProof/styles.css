@@ -225,6 +225,22 @@ main[data-active-workspace="library"] aside { grid-column: 2; }
   main[data-active-workspace="library"] aside { grid-column: auto; }
 }
 
+/* Instâncias de prop da ação (spec 119): uma linha por prop, com mão, eventos, origem e remoção */
+.prop-instance-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prop-instance {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border, #3a3f4a);
+  border-radius: 6px;
+}
+
 /* Prop e eventos da ação (spec 109) */
 .action-prop {
   display: grid;

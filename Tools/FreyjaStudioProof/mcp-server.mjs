@@ -247,7 +247,7 @@ function createServer() {
   tool("get_action", "Lê uma ação salva e a ETag da revisão atual.", { id }, input => request(actionRoute(input.id), { base: "/api/actions" }));
   tool("validate_action", "Valida uma ação sem gravar. Recusas trazem código e campo.", { document: actionDocument }, input =>
     request("/validate", { method: "POST", body: input.document, base: "/api/actions" }));
-  tool("create_action", "Cria uma ação a partir do JSON do Studio. Sem id, o Studio gera um. Deslocamento \"Ir até\" (spec 128): segmento com kind \"goto\", phase, destination ({role} ou {location}, exatamente um) e previewSeconds (0,5–30); exige schemaVersion 6 e não pode ficar seguido de outro deslocamento nem na Execução com repetição até o término ou contagem.", { document: actionDocument }, input =>
+  tool("create_action", "Cria uma ação a partir do JSON do Studio. Sem id, o Studio gera um. Deslocamento \"Ir até\" (spec 128): segmento com kind \"goto\", phase, destination ({role} ou {location}, exatamente um) e previewSeconds (0,5–30); exige schemaVersion 6 e não pode ficar seguido de outro deslocamento nem na Execução com repetição até o término ou contagem. Vários props (spec 119): schemaVersion 7 com \"props\" de 2 a 3 instâncias (uma por mão) e eventos com propInstanceId; transfer é recusado enquanto a capacidade estiver desabilitada.", { document: actionDocument }, input =>
     request("", { method: "POST", body: input.document, base: "/api/actions" }));
   tool("update_action", "Atualiza uma ação se a ETag ainda for a atual (If-Match). Conflito volta com a revisão atual. Aceita deslocamentos (kind \"goto\", schema v6) no mesmo formato de create_action.", {
     id, etag: etagInput, document: actionDocument,

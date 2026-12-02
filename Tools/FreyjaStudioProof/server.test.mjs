@@ -246,6 +246,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
   await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));
+  await copyFile(join(sourceDirectory, "action-event-state.js"), join(fixtureRoot, "action-event-state.js"));
   await copyFile(join(sourceDirectory, "action-goto.js"), join(fixtureRoot, "action-goto.js"));
   await copyFile(join(sourceDirectory, "template-action.js"), join(fixtureRoot, "template-action.js"));
   await copyFile(join(sourceDirectory, "template-fit.js"), join(fixtureRoot, "template-fit.js"));
@@ -1899,7 +1900,7 @@ async function writeTimingCapabilities({ enabled = [], generationId = v4.generat
   const entry = (name) => ({ enabled: enabled.includes(name), evidence: enabled.includes(name) ? { measured: "teste" } : null });
   await writeFile(join(fixtureRoot, "timing-capabilities.json"), JSON.stringify({
     schemaVersion: 1, generationId, rigSignature,
-    capabilities: { speed: entry("speed"), trim: entry("trim"), crossfade: entry("crossfade") },
+    capabilities: { speed: entry("speed"), trim: entry("trim"), crossfade: entry("crossfade"), transfer: entry("transfer") },
   }));
 }
 // Base v5: mesmos segmentos da v4 (enter, execute, execute, exit), sem velocidade nem trecho, eventos em tempo de clip.
@@ -2246,4 +2247,192 @@ test("v6 sem deslocamento é recusada na criação e volta à v5 quando o últim
   const back = await putAction({ ...withGoto, schemaVersion: 5, segments: clips, events: [], prop: null, revision: undefined });
   assert.equal(back.status, 200, await back.clone().text());
   assert.equal((await back.json()).schemaVersion, 5);
+});
+
+const uid = (n) => "00000000-0000-4000-8000-" + String(n).padStart(12, "0");
+// Spec 119 (schema v7): vários props por ação. Catálogo com osso da mão esquerda nos clips (destino de transfer).
+const LEFT_ANCHOR = { semanticId: "LeftHand", nodePath: "Ivo/Rig/LeftHand" };
+const PROP_A = "d1111111-1111-4111-8111-111111111111", PROP_B = "d2222222-2222-4222-8222-222222222222";
+async function catalogWithLeftHand() {
+  await writeV4Catalog();
+  const path = join(previewRoot, "source-catalog.json");
+  const catalog = JSON.parse(await readFile(path, "utf8"));
+  for (const item of catalog.items.filter(entry => entry.type === "animation")) {
+    item.bones = [...item.bones, { id: "left-hand", name: "Mão esquerda", semanticId: "LeftHand", nodePath: "Ivo/Rig/LeftHand" }];
+  }
+  await writeFile(path, JSON.stringify(catalog));
+}
+// Duas instâncias do mesmo prefab (mesmo asset): A na mão direita, B na esquerda; attach/detach na Execução.
+const instanceA = (overrides = {}) => ({ id: PROP_A, asset: v4.propAsset, anchor: v4.anchor, fit: v4.fit, ...overrides });
+const instanceB = (overrides = {}) => ({ id: PROP_B, asset: v4.propAsset, anchor: LEFT_ANCHOR, fit: v4.fit, ...overrides });
+function v7Draft(overrides = {}) {
+  const base = v5Draft({ id: uid(90) });
+  const { prop, ...rest } = base;
+  void prop;
+  return {
+    ...rest, schemaVersion: 7, props: [instanceA(), instanceB()],
+    events: [
+      { id: uid(91), propInstanceId: PROP_A, type: "attach", segmentId: v4.segmentIds[1], clipTimeSeconds: 0.2 },
+      { id: uid(92), propInstanceId: PROP_A, type: "detach", segmentId: v4.segmentIds[2], clipTimeSeconds: 0.3 },
+      { id: uid(93), propInstanceId: PROP_B, type: "attach", segmentId: v4.segmentIds[1], clipTimeSeconds: 0.5 },
+      { id: uid(94), propInstanceId: PROP_B, type: "detach", segmentId: v4.segmentIds[2], clipTimeSeconds: 0.6 },
+    ],
+    ...overrides,
+  };
+}
+const transferDraft = (overrides = {}) => v7Draft({
+  id: uid(95), repeat: { mode: "once", count: null, stop: null },
+  props: [instanceA(), instanceB({ anchor: v4.anchor })],
+  events: [
+    { id: uid(96), propInstanceId: PROP_A, type: "attach", segmentId: v4.segmentIds[1], clipTimeSeconds: 0.1 },
+    { id: uid(97), propInstanceId: PROP_A, type: "transfer", segmentId: v4.segmentIds[2], clipTimeSeconds: 0.1, toAnchor: LEFT_ANCHOR, toFit: { ...v4.fit, localPosition: [0.05, 0, 0] } },
+    { id: uid(98), propInstanceId: PROP_A, type: "detach", segmentId: v4.segmentIds[2], clipTimeSeconds: 0.2 },
+    { id: uid(99), propInstanceId: PROP_B, type: "attach", segmentId: v4.segmentIds[2], clipTimeSeconds: 0.5 },
+    { id: uid(100), propInstanceId: PROP_B, type: "detach", segmentId: v4.segmentIds[2], clipTimeSeconds: 0.7 },
+  ],
+  ...overrides,
+});
+
+test("v7 com duas instâncias do mesmo prefab é criada, reaberta e exportada com a mesma revisão", async () => {
+  await catalogWithLeftHand();
+  const draft = v7Draft();
+  assert.equal((await actionRequest("/validate", "POST", draft)).status, 200);
+  const created = await actionRequest("", "POST", draft);
+  assert.equal(created.status, 201, await created.clone().text());
+  const body = await created.json();
+  assert.equal(body.schemaVersion, 7);
+  assert.equal(body.prop, undefined, "v7 não grava o campo prop");
+  assert.deepEqual(body.props.map(prop => prop.id), [PROP_A, PROP_B]);
+  await stopService();
+  await startService();
+  assert.deepEqual(await (await actionRequest("/" + draft.id)).json(), body);
+  assert.deepEqual(await (await actionRequest("/" + draft.id + "/export?revision=" + body.revision)).json(), body);
+});
+
+test("v7 recusa uma, quatro, IDs repetidos e a mesma mão no mesmo instante, com campo e motivo", async () => {
+  await catalogWithLeftHand();
+  const one = await actionRequest("", "POST", v7Draft({ id: uid(101), props: [instanceA()] }));
+  assert.equal(one.status, 422);
+  assert.equal((await one.json()).field, "props");
+  const four = [instanceA(), instanceB(), instanceA({ id: uid(102) }), instanceA({ id: uid(103) })];
+  assert.equal((await actionRequest("", "POST", v7Draft({ id: uid(104), props: four }))).status, 422);
+  const repeated = await actionRequest("", "POST", v7Draft({ id: uid(105), props: [instanceA(), instanceB({ id: PROP_A })] }));
+  assert.equal(repeated.status, 422);
+  // B entra na mão direita enquanto A ainda está nela (A entra em ~1,0 s e sai em ~2,2 s): falha o attach de B.
+  const sameHand = v7Draft({ id: uid(106), props: [instanceA(), instanceB({ anchor: v4.anchor })] });
+  const refused = await actionRequest("", "POST", sameHand);
+  assert.equal(refused.status, 422);
+  const body = await refused.json();
+  assert.match(body.error ?? body.message ?? JSON.stringify(body), /mesma mão|mesma m/);
+  assert.equal(body.field, "events[2]");
+});
+
+test("v1 a v4 não aceitam o campo props; a v7 nasce ao adicionar a segunda instância à v5", async () => {
+  await catalogWithLeftHand();
+  const v4WithProps = { ...v4Draft({ id: uid(107) }), props: [instanceA(), instanceB()] };
+  assert.equal((await actionRequest("", "POST", v4WithProps)).status, 422);
+  const base = await createFrom(v5Draft({ id: uid(108), prop: instanceA(), events: v7Draft().events.filter(event => event.propInstanceId === PROP_A) }));
+  const upgraded = await putAction({ ...v7Draft({ id: uid(108) }), revision: undefined, events: v7Draft().events });
+  assert.equal(upgraded.status, 200, await upgraded.clone().text());
+  assert.equal((await upgraded.json()).schemaVersion, 7);
+  // A atual (prop de v5) precisa permanecer na v7: trocar o ID derruba a subida.
+  const dropped = await putAction({ ...v7Draft({ id: uid(108) }), props: [instanceB(), instanceA({ id: uid(109) })], revision: undefined, events: [] });
+  assert.equal(dropped.status, 422);
+  assert.equal(base.schemaVersion, 5);
+});
+
+test("v7 volta à v5 só quando resta uma instância atual, e a v5 recusa a sua saída com duas", async () => {
+  await catalogWithLeftHand();
+  const created = await createFrom(v7Draft({ id: uid(110) }));
+  const onlyA = await putAction({ ...created, schemaVersion: 5, props: undefined, prop: instanceA(), revision: undefined,
+    events: created.events.filter(event => event.propInstanceId === PROP_A) });
+  assert.equal(onlyA.status, 200, await onlyA.clone().text());
+  assert.equal((await onlyA.json()).schemaVersion, 5);
+  const created2 = await createFrom(v7Draft({ id: uid(111) }));
+  const withoutInstance = await putAction({ ...created2, schemaVersion: 5, props: undefined, prop: instanceB({ id: uid(112) }), revision: undefined, events: [] });
+  assert.equal(withoutInstance.status, 422);
+});
+
+test("transfer é recusado sem a capacidade aprovada e aceito com ela; mesma mão e destino inválido são recusados", async () => {
+  await catalogWithLeftHand();
+  await writeTimingCapabilities({ enabled: [] });
+  const refused = await actionRequest("", "POST", transferDraft());
+  assert.equal(refused.status, 422);
+  const body = await refused.json();
+  assert.equal(body.code, "unsupported_timing_capability");
+  assert.equal(body.field, "events[1].type");
+  await writeTimingCapabilities({ enabled: ["transfer"] });
+  const accepted = await actionRequest("", "POST", transferDraft({ id: uid(113) }));
+  assert.equal(accepted.status, 201, await accepted.clone().text());
+  assert.equal((await accepted.json()).events[1].type, "transfer");
+  const sameHand = transferDraft({ id: uid(114), events: transferDraft().events.map(event => event.type === "transfer" ? { ...event, toAnchor: v4.anchor } : event) });
+  const sameHandResponse = await actionRequest("", "POST", sameHand);
+  assert.equal(sameHandResponse.status, 422);
+  assert.match(JSON.stringify(await sameHandResponse.json()), /outra mão/);
+  const badBone = transferDraft({ id: uid(115), events: transferDraft().events.map(event => event.type === "transfer" ? { ...event, toAnchor: { semanticId: "LeftHand", nodePath: "Nao/Existe" } } : event) });
+  const badBoneResponse = await actionRequest("", "POST", badBone);
+  assert.equal(badBoneResponse.status, 422);
+  assert.equal((await badBoneResponse.json()).field, "events[1].toAnchor");
+  await writeTimingCapabilities({ enabled: [] });
+});
+
+test("v7 duplicada recebe IDs novos de instância e eventos, e segue válida", async () => {
+  await catalogWithLeftHand();
+  const created = await createFrom(v7Draft({ id: uid(116) }));
+  const copy = await actionRequest("/" + created.id + "/duplicate", "POST", {});
+  assert.equal(copy.status, 201, await copy.clone().text());
+  const duplicate = await copy.json();
+  assert.equal(duplicate.schemaVersion, 7);
+  const ids = duplicate.props.map(prop => prop.id);
+  assert.equal(ids.some(id => created.props.some(prop => prop.id === id)), false);
+  assert.ok(duplicate.events.every(event => ids.includes(event.propInstanceId)));
+});
+
+test("v7 com deslocamento entre clips aceita as duas instâncias atravessando o trecho; sem deslocamento também vale", async () => {
+  await withLocations(true);
+  await catalogWithLeftHand();
+  const goto = v6Draft({ id: uid(117) });
+  const withGoto = { ...goto, schemaVersion: 7, prop: undefined, props: [instanceA(), instanceB()],
+    events: [
+      { id: uid(118), propInstanceId: PROP_A, type: "attach", segmentId: gotoIds.enter, clipTimeSeconds: 0.1 },
+      { id: uid(119), propInstanceId: PROP_A, type: "detach", segmentId: gotoIds.exit, clipTimeSeconds: 0.2 },
+      { id: uid(120), propInstanceId: PROP_B, type: "attach", segmentId: gotoIds.enter, clipTimeSeconds: 0.3 },
+      { id: uid(121), propInstanceId: PROP_B, type: "detach", segmentId: gotoIds.exit, clipTimeSeconds: 0.4 },
+    ] };
+  const created = await actionRequest("", "POST", withGoto);
+  assert.equal(created.status, 201, await created.clone().text());
+  assert.equal((await created.json()).segments[1].kind, "goto");
+  const plain = await actionRequest("", "POST", v7Draft({ id: uid(122) }));
+  assert.equal(plain.status, 201);
+});
+
+test("v7 com clip de um prop e segundo prop em outra mão: template da 129 sobe a ação para v7 pela API", async () => {
+  await catalogWithLeftHand();
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+  catalog.items = catalog.items.filter(item => item.type !== "model");
+  catalog.items.push({ id: v4.rig.guid + ":" + v4.rig.localFileId, type: "model", status: "ready", guid: v4.rig.guid,
+    localFileId: v4.rig.localFileId, sourceAsset: v4.rig, name: "Ivo", handScale: 100, leftHandScale: 100 });
+  await writeFile(catalogPath, JSON.stringify(catalog));
+  const templatesDir = join(dataRoot, "templates");
+  await mkdir(templatesDir, { recursive: true });
+  const templateId = "7e119e00-0000-4000-8000-000000000119", templateRevision = "7e119e00-0000-4000-8000-000000000120";
+  await writeFile(join(templatesDir, "Mao_esquerda_119.tooluse"), JSON.stringify({
+    schemaVersion: 1, kind: "freyja.tooluse", id: templateId, name: "Balde esquerda", revision: templateRevision,
+    animation: { guid: v4.clips[1].guid, localFileId: v4.clips[1].localFileId, name: "Clip 1" },
+    prop: { guid: v4.propAsset.guid, localFileId: v4.propAsset.localFileId, name: "Balde", preparedScaleFactor: 1 },
+    hand: "LeftHand", localPosition: [0.5, 0.2, -0.1], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1], localPivot: [0, 0, 0.1],
+  }));
+  const id = uid(123);
+  const base = await createFrom(v5Draft({ id, prop: instanceA(), events: v5Draft().events.map(event => ({ ...event, propInstanceId: PROP_A })) }));
+  const added = await actionRequest(`/${id}/templates`, "POST", { template: "Mao_esquerda_119.tooluse", mode: "clip-prop", phase: "execute" },
+    { "if-match": `"${base.revision}"` });
+  assert.equal(added.status, 200, await added.clone().text());
+  const next = await added.json();
+  assert.equal(next.schemaVersion, 7);
+  assert.equal(next.props.length, 2);
+  assert.equal(next.props[1].anchor.semanticId, "LeftHand");
+  assert.deepEqual(next.props[1].source, { kind: "tooluse", templateId, revision: templateRevision });
+  assert.equal(next.props[0].id, PROP_A, "a instância atual mantém o ID");
+  await rm(join(templatesDir, "Mao_esquerda_119.tooluse"), { force: true });
 });

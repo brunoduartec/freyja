@@ -184,6 +184,13 @@
             <button id="offerClipOnly" type="button" hidden>Usar só o clip deste template</button>
             <p id="actionTemplateStatus" class="hint" role="status"></p>
             <ul id="templateNotices" class="template-notices" aria-live="polite"></ul>
+            <div id="propV7Confirm" class="goto-upgrade" hidden>
+              <p>Adicionar outra instância de prop leva esta ação à versão 7. A instância atual continua como está.</p>
+              <div class="goto-upgrade-actions">
+                <button id="propV7ConfirmBtn" type="button">Atualizar para v7 e adicionar</button>
+                <button id="propV7CancelBtn" type="button">Cancelar</button>
+              </div>
+            </div>
           </fieldset>
           <button id="convertActionV5" type="button" hidden>Velocidade e trecho (converter para v5)</button>
           <div class="sequence-summary">
@@ -205,7 +212,10 @@
           </fieldset>
           <fieldset id="actionPropFieldset" class="action-prop">
             <legend>Prop e eventos</legend>
-            <p class="hint">Uma ação aceita no máximo um prop. Attach prende o prop na âncora e detach o solta. Os tempos são locais ao segmento escolhido.</p>
+            <p class="hint">Até três props por ação, uma por mão. Attach prende o prop na âncora e detach o solta. Os tempos são locais ao segmento escolhido.</p>
+            <p id="propInstanceEmpty" class="hint">Nenhum prop nesta ação. Adicione um template com prop ou escolha um prop preparado.</p>
+            <ul id="propInstanceList" class="prop-instance-list" aria-label="Instâncias de prop"></ul>
+            <p id="propMultiNote" class="hint" hidden>Com várias instâncias, cada prop é editado na lista acima; o formulário de um prop fica desabilitado.</p>
             <p id="templateLockNote" class="hint" hidden>Encaixe vindo de template: somente leitura. <a id="editTemplateLink" href="/">Editar no Template</a></p>
             <label for="actionProp">Prop preparado <select id="actionProp"><option value="">Nenhum prop</option></select></label>
             <label for="actionAnchor">Âncora da mão <select id="actionAnchor" disabled><option value="">Escolha um prop</option></select></label>
