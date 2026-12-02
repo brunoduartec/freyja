@@ -10,7 +10,7 @@
 
 ## Diagnóstico (feito em 02/12)
 
-- O Studio lê **uma única pasta de animações**, configurada em "Origem das animações": hoje `Assets/_Project/Art/Animations/Tools`, que só tem 4 `.anim` (`Fishing01_Loop`, `FishingThrow01`, `Interact`, `PickUp_Table`). O catálogo (`previews/source-catalog.json`) e a lista do Template Editor (`toolLibrary`) mostram só o que está nessa pasta e **já preparado** (status `ready`).
+- O Studio lê **uma única pasta de animações**, e desde a spec 120 ela é **fixa no código** (`StudioProofSourceCatalog.DefaultAnimationsFolder` e `ApplyFixedFolder` sobrescrevem `ProjectSettings/FreyjaStudioFolders.json`): `Assets/_Project/Art/Animations/Tools`, que só tem 4 `.anim` (`Fishing01_Loop`, `FishingThrow01`, `Interact`, `PickUp_Table`). O catálogo (`previews/source-catalog.json`) e a lista do Template Editor (`toolLibrary`) mostram só o que está nessa pasta e **já preparado** (status `ready`).
 - Os pacotes que o projeto tem ficam fora dela: `Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE` (119 arquivos FBX: Idle, Fall, Hands, ObjectGrip etc.) e `Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing` (9 FBX de pesca: Begin, Loop, Stop, Fighting, PullOut…), além de animações usadas pelo sistema de NPCs (`NpcSystemDemo`).
 - A lista de clipes é um único `<select>` sem busca nem agrupamento, e cada clipe precisa ser **preparado** (prévia GLB) no Unity antes de aparecer pronto; hoje a preparação é por seleção de pasta única.
 - Mesmo que a pasta apontasse para os pacotes, 100+ clipes num `<select>` seriam inutilizáveis.
@@ -71,7 +71,7 @@ Qualquer clipe `ready` pode ser usado em templates (`.tooluse`) e em ações (Co
 
 ### Functional Requirements
 
-- **FR-001**: Configuração de **várias pastas de animação** (lista com ativar/desativar), preservando a pasta atual e migrando as configurações antigas sem perda; API e UI usam o mesmo modelo.
+- **FR-001**: Configuração de **várias pastas de animação** (lista com ativar/desativar), preservando a pasta atual como padrão e migrando as configurações antigas sem perda; a regra "pastas fixas" da spec 120 passa a valer só para modelos e props (animações viram lista configurável); API e UI usam o mesmo modelo.
 - **FR-002**: O catálogo do Unity (`StudioProofSourceCatalog`) varre todas as pastas ativas (recursivo), expande cada FBX em seus clipes, dedupe por GUID+fileID e registra por clipe: pacote (pasta raiz configurada ou pasta de pacote detectada), grupo/categoria (a partir do caminho), nome de exibição limpo, duração, loop, estado e diagnóstico.
 - **FR-003**: Estados do clipe: `ready`, `not-prepared`, `incompatible` (rig/Avatar/não humanoide) e `ignored`; incompatível e ignorado com motivo legível.
 - **FR-004**: Seletor de clipes do Template Editor, do Composer e do MCP (`list_*`) com busca por nome, filtros (grupo, loop, duração, estado, compatibilidade) e paginação ou virtualização; o clipe selecionado permanece visível; ordenação estável.
