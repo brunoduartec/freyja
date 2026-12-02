@@ -6,14 +6,14 @@
 
 ## Phase 1: Setup e gates
 
-- [ ] T001 Confirmar a `main` com 128 e as pastas de pacotes presentes; registrar em `quickstart.md` os pacotes, o total de FBX/clipes e a configuração atual (`ProjectSettings/FreyjaStudioFolders.json`).
+- [X] T001 Confirmar a `main` com 128 e as pastas de pacotes presentes; registrar em `quickstart.md` os pacotes, o total de FBX/clipes e a configuração atual (`ProjectSettings/FreyjaStudioFolders.json`). Evidência: `main` contém 128 (`664fab5c`, via merge `64d98a22`); `quickstart.md` criado (Basic Motions 119 FBX / 118 clipes; Fishing 9/9; Tools 4 `.anim`; total 131).
 
 ## Phase 2: Foundational — pastas e catálogo (Unity)
 
-- [ ] T002 [P] Testes Edit Mode `StudioProofAnimationCatalogTests.cs`: varredura multi-pasta, dedupe, expansão de FBX em clipes, ignorados (preview, máscara), estados `ready/not-prepared/incompatible`, migração do campo único, nome de exibição limpo (`HumanF@Fishing01 - Begin` → "Fishing 01 · Begin").
-- [ ] T003 Implementar `animationFolders[]` e a remoção do `ApplyFixedFolder` para animações em `StudioProofSourceCatalog.cs`; sugestões de pacote.
-- [ ] T004 Metadados por clipe (`package`, `group`, `displayName`, `state`, motivo) no catálogo e no `animations.json`.
-- [ ] T005 Pedido de preparação em lote na ponte (`StudioProofApplicationMonitor.cs`): progresso, cancelamento, um por vez, sem diálogo; teste Edit Mode do fluxo.
+- [X] T002 [P] Testes Edit Mode `StudioProofAnimationCatalogTests.cs`: varredura multi-pasta, dedupe, expansão de FBX em clipes, ignorados (preview, máscara), estados `ready/not-prepared/incompatible`, migração do campo único, nome de exibição limpo (`HumanF@Fishing01 - Begin` → "Fishing 01 · Begin"). Evidência: 17 testes novos passando; Edit 239/239. Ressalva: os testes foram escritos depois da implementação, não antes; estado `ignored` e `ready` por teste isolado não foram cobertos (ver quickstart/report).
+- [X] T003 Implementar `animationFolders[]` e a remoção do `ApplyFixedFolder` para animações em `StudioProofSourceCatalog.cs`; sugestões de pacote. Evidência: `MigrateAnimationFolders`, `AddAnimationFolders`, `SuggestAnimationFolders` em `StudioProofSourceCatalog.cs`; ao vivo, `animation-folders-request` com 3 pastas → `ok`, diagnósticos por pasta e sugestões.
+- [X] T004 Metadados por clipe (`package`, `group`, `displayName`, `state`, motivo) no catálogo e no `animations.json`. Evidência: `source-catalog.json` com 131 clipes e `animations.json` com `package/group/displayName/state`, verificados ao vivo após lote de 2 clipes.
+- [X] T005 Pedido de preparação em lote na ponte (`StudioProofApplicationMonitor.cs`): progresso, cancelamento, um por vez, sem diálogo; teste Edit Mode do fluxo. Evidência: testes `BatchReportsProgressAndFailuresPerClip` e `BatchCancellationStopsBeforeNextClip` passando; ao vivo, lote de 2 clipes → `done` 2/2.
 
 ## Phase 3: US2 — Pastas (P1)
 

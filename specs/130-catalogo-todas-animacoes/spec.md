@@ -90,7 +90,7 @@ Qualquer clipe `ready` pode ser usado em templates (`.tooluse`) e em ações (Co
 
 ### Measurable Outcomes
 
-- **SC-001**: Com as duas pastas de pacotes ativas, o Template Editor lista ≥ 132 clipes (hoje 4), agrupados e pesquisáveis.
+- **SC-001**: Com as duas pastas de pacotes ativas, o Template Editor lista ≥ 131 clipes (118 + 9 + 4; hoje 4), mais os do pacote Quaternius `UAL1_Standard.fbx` quando a pasta estiver ativa, agrupados e pesquisáveis.
 - **SC-002**: Um clipe de cada pacote é preparado, usado num template e numa ação e executado no Unity sem erro.
 - **SC-003**: Buscar e filtrar 150 clipes responde em < 100 ms no navegador do check; preparar 20 clipes em lote conclui sem diálogo e é cancelável.
 - **SC-004**: Templates e ações já salvos abrem e importam sem mudança de revisão.
