@@ -1,0 +1,15 @@
+{
+  "name": "Freyja.NpcLocations.EditModeTests",
+  "rootNamespace": "Freyja.NpcLocations.Tests",
+  "references": ["Freyja.NpcLocations.Editor"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": ["TestAssemblies"]
+}

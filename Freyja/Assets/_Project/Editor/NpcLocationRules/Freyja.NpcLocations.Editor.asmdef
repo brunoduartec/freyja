@@ -1,0 +1,14 @@
+{
+  "name": "Freyja.NpcLocations.Editor",
+  "rootNamespace": "Freyja.NpcLocations",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

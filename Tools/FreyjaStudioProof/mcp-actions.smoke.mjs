@@ -13,7 +13,7 @@ const payload = result => JSON.parse(result.content.find(item => item.type === "
 const call = (name, args) => client.callTool({ name, arguments: args }).catch(error => ({ isError: true, content: [{ type: "text", text: error.message }] }));
 
 // Modelo: a ação de referência da 115 (v4, prop, until_stop), lida pelo próprio MCP.
-const reference = payload(await call("get_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964" }));
+const reference = payload(await call("get_action", { id: "00d01a44-e3a4-4ae1-804e-c5349822e788" }));
 const { status: _s, etag: _e, resultStatus: _r, ...referenceDocument } = reference;
 const newId = randomUUID();
 
@@ -66,9 +66,29 @@ const cleanEtag = payload(await call("get_action", { id: templateId })).etag;
 const removedTemplate = payload(await call("delete_action", { id: templateId, etag: cleanEtag }));
 check("apagar ação do template de teste", removedTemplate.status === 200, `status ${removedTemplate.status}`);
 
+// Spec 128 (T008): deslocamento "Ir até" pelo MCP (schema v6; sem ferramenta nova). Clips da referência, goto entre eles.
+const clipOf = (segment, phase) => ({ ...segment, phase, speed: 1, clipIn: 0, clipOut: segment.durationSeconds, transitionIn: { kind: "cut" } });
+const gotoStepId = randomUUID();
+const gotoId128 = randomUUID();
+const { revision: _rev128, ...gotoBase } = current;
+const gotoDoc = { ...gotoBase, id: gotoId128, name: "Smoke MCP 128 deslocamento", schemaVersion: 6, prop: null, events: [],
+  repeat: { mode: "once", count: null, stop: null },
+  segments: [clipOf(current.segments[0], "execute"), { id: gotoStepId, kind: "goto", phase: "execute", destination: { role: "delivery_target" }, previewSeconds: 3 }, clipOf(current.segments[1], "execute")] };
+const gotoCreate = payload(await call("create_action", { document: gotoDoc }));
+check("criar ação v6 com deslocamento pelo MCP", gotoCreate.status === 201 && gotoCreate.schemaVersion === 6, `status ${gotoCreate.status}`);
+const gotoAdjacent = payload(await call("validate_action", { document: { ...gotoDoc, id: randomUUID(), segments: [gotoDoc.segments[0], gotoDoc.segments[1], { ...gotoDoc.segments[1], id: randomUUID() }] } }));
+check("dois deslocamentos seguidos recusados pelo MCP com campo", gotoAdjacent.status === 422 && gotoAdjacent.field === "segments[2]", `campo ${gotoAdjacent.field}`);
+const gotoUnknown = payload(await call("validate_action", { document: { ...gotoDoc, id: randomUUID(), segments: [gotoDoc.segments[0], { ...gotoDoc.segments[1], destination: { location: "nao_existe_128" } }, gotoDoc.segments[2]] } }));
+check("local inexistente recusado pelo MCP com campo", gotoUnknown.status === 422 && /destination/.test(gotoUnknown.field ?? ""), `campo ${gotoUnknown.field}`);
+const gotoCapture = payload(await call("capture_action", { id: gotoId128, revision: gotoCreate.revision, point: { phase: "execute", localTime: current.segments[0].durationSeconds + 1 }, cameraPreset: "context", width: 320, height: 320 }));
+check("captura num instante dentro do deslocamento", gotoCapture.status === 201, `status ${gotoCapture.status}${gotoCapture.error ? " · " + gotoCapture.error : ""}`);
+const gotoEtag = payload(await call("get_action", { id: gotoId128 })).etag;
+const gotoRemoved = payload(await call("delete_action", { id: gotoId128, etag: gotoEtag }));
+check("apagar ação do deslocamento de teste", gotoRemoved.status === 200, `status ${gotoRemoved.status}`);
+
 // Guarda de exclusão (spec 117): a ação real é publicada e importada, então a exclusão precisa ser recusada.
-const realEtag = payload(await call("get_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964" })).etag;
-const refused = payload(await call("delete_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964", etag: realEtag }));
+const realEtag = payload(await call("get_action", { id: "00d01a44-e3a4-4ae1-804e-c5349822e788" })).etag;
+const refused = payload(await call("delete_action", { id: "00d01a44-e3a4-4ae1-804e-c5349822e788", etag: realEtag }));
 check("excluir ação publicada e importada é recusado (409)", refused.status === 409 && refused.field === "published", `campo ${refused.field}`);
 
 // Limpeza: as ações deste smoke são apagadas pelo próprio MCP com a revisão atual.

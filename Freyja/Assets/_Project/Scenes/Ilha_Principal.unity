@@ -4745,6 +4745,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 81002748}
   m_Mesh: {fileID: -1837534624896009964, guid: 33d4189fd52464eeca9f31d3701ef880, type: 3}
+--- !u!1 &81441018
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 81441019}
+  m_Layer: 0
+  m_Name: Ponto - front_B3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &81441019
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81441018}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.25380012, z: -0, w: 0.9672567}
+  m_LocalPosition: {x: -35.122833, y: 9.406639, z: 1.0382979}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &81877785
 GameObject:
   m_ObjectHideFlags: 0
@@ -7170,11 +7201,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 960b96f5059ef4f76951f34bbf5d51bd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 718731797}
   m_SourcePrefab: {fileID: 100100000, guid: 960b96f5059ef4f76951f34bbf5d51bd, type: 3}
 --- !u!4 &122146122 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 960b96f5059ef4f76951f34bbf5d51bd, type: 3}
+  m_PrefabInstance: {fileID: 122146121}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &122146123 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 960b96f5059ef4f76951f34bbf5d51bd, type: 3}
   m_PrefabInstance: {fileID: 122146121}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &123270437
@@ -7489,6 +7528,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 127225636}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &127414315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 127414316}
+  m_Layer: 0
+  m_Name: Pontos de locais
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &127414316
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127414315}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1738327582}
+  - {fileID: 2124704352}
+  - {fileID: 81441019}
+  - {fileID: 1381385820}
+  - {fileID: 808792709}
+  - {fileID: 1618169585}
+  - {fileID: 808247006}
+  - {fileID: 664314667}
+  - {fileID: 1143117453}
+  - {fileID: 1678151986}
+  - {fileID: 1056254687}
+  - {fileID: 1031521367}
+  - {fileID: 1216155427}
+  - {fileID: 1602266421}
+  - {fileID: 1558969540}
+  - {fileID: 981070171}
+  - {fileID: 175350574}
+  - {fileID: 1992207041}
+  - {fileID: 1870741161}
+  - {fileID: 930146641}
+  - {fileID: 1376114317}
+  m_Father: {fileID: 1508762167}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &127756819
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9934,6 +10025,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 172734245}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &175350573
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 175350574}
+  m_Layer: 0
+  m_Name: Ponto - front_armazem_cais
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &175350574
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175350573}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.037636995, z: -0, w: 0.9992915}
+  m_LocalPosition: {x: -29.5632, y: 2.0546796, z: -41.24969}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &175731545
 GameObject:
   m_ObjectHideFlags: 0
@@ -10513,11 +10635,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d1c47e14dd9834c77b2662739b261035, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 794656373}
   m_SourcePrefab: {fileID: 100100000, guid: d1c47e14dd9834c77b2662739b261035, type: 3}
 --- !u!4 &185267784 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d1c47e14dd9834c77b2662739b261035, type: 3}
+  m_PrefabInstance: {fileID: 185267783}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &185267785 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d1c47e14dd9834c77b2662739b261035, type: 3}
   m_PrefabInstance: {fileID: 185267783}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &185643270
@@ -13755,6 +13885,8 @@ MonoBehaviour:
   luana: {fileID: 774740932}
   ivo: {fileID: 685979437}
   talkDistance: 2.5
+  routinesPausedInConversation:
+  - {fileID: 1775199303}
 --- !u!114 &227909046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41508,6 +41640,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1596664010}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &664314666
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 664314667}
+  m_Layer: 0
+  m_Name: Ponto - front_A4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &664314667
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664314666}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.20226651, z: -0, w: 0.97933054}
+  m_LocalPosition: {x: 41.369656, y: 6.92896, z: -0.75515676}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &664403505
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45081,6 +45244,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 960b96f5059ef4f76951f34bbf5d51bd, type: 3}
   m_PrefabInstance: {fileID: 122146121}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &718731797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122146123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 718731796}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1001 &720509610
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48468,10 +48646,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1580948052312367242, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 771549086}
+    - targetCorrespondingSourceObject: {fileID: 1580948052312367242, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 771549090}
+    - targetCorrespondingSourceObject: {fileID: 1580948052312367242, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 771549089}
+    - targetCorrespondingSourceObject: {fileID: 1580948052312367242, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 771549088}
+    - targetCorrespondingSourceObject: {fileID: 1580948052312367242, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 771549091}
+    - targetCorrespondingSourceObject: {fileID: 3207393636414558113, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 881239140}
   m_SourcePrefab: {fileID: 100100000, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
 --- !u!4 &771549084 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1951881973783419783, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
+  m_PrefabInstance: {fileID: 771549083}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &771549085 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3207393636414558113, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
   m_PrefabInstance: {fileID: 771549083}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &771549086
@@ -48518,6 +48716,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &771549088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633662180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_A2
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &771549089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633662180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 771549086}
+  animator: {fileID: 881239139}
+--- !u!114 &771549090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633662180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &771549091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633662180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_elisa_neves
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 771549088}
+  animatorBindings: {fileID: 881239140}
+  logTransitions: 1
 --- !u!1 &773608231
 GameObject:
   m_ObjectHideFlags: 0
@@ -50120,6 +50401,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: d1c47e14dd9834c77b2662739b261035, type: 3}
   m_PrefabInstance: {fileID: 185267783}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &794656373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185267785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 794656372}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1 &796583124
 GameObject:
   m_ObjectHideFlags: 0
@@ -51331,6 +51627,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be2705b444ec4f2ca9285a53c65a3a2, type: 3}
   m_PrefabInstance: {fileID: 808205845}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &808247005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 808247006}
+  m_Layer: 0
+  m_Name: Ponto - front_A3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &808247006
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808247005}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.06444518, z: -0, w: 0.9979213}
+  m_LocalPosition: {x: 16.070662, y: 8.11494, z: 2.8587365}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &808371069
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51393,12 +51720,63 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7918742634547682442, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1775199298}
+    - targetCorrespondingSourceObject: {fileID: 7918742634547682442, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1775199302}
+    - targetCorrespondingSourceObject: {fileID: 7918742634547682442, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1775199301}
+    - targetCorrespondingSourceObject: {fileID: 7918742634547682442, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1775199300}
+    - targetCorrespondingSourceObject: {fileID: 7918742634547682442, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1775199303}
+    - targetCorrespondingSourceObject: {fileID: 7968373603520094078, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1169726051}
   m_SourcePrefab: {fileID: 100100000, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
 --- !u!4 &808371070 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 238117484143366692, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
   m_PrefabInstance: {fileID: 808371069}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &808371071 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7968373603520094078, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
+  m_PrefabInstance: {fileID: 808371069}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &808792708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 808792709}
+  m_Layer: 0
+  m_Name: Ponto - front_A1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &808792709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808792708}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.22649151, z: -0, w: 0.97401315}
+  m_LocalPosition: {x: -15.854732, y: 14.094569, z: 20.821297}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &810085317
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56041,6 +56419,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 8154066178803437409, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
   m_PrefabInstance: {fileID: 771549083}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &881239140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771549085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 881239139}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1 &882280819
 GameObject:
   m_ObjectHideFlags: 0
@@ -59176,6 +59569,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 949154398}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &930146640
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 930146641}
+  m_Layer: 0
+  m_Name: Ponto - beach_east
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &930146641
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930146640}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.81124216, z: -0, w: 0.5847103}
+  m_LocalPosition: {x: 47, y: 1.3204052, z: -24}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &930804366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60618,10 +61042,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4457870809074463237, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1648237453}
+    - targetCorrespondingSourceObject: {fileID: 4457870809074463237, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1648237457}
+    - targetCorrespondingSourceObject: {fileID: 4457870809074463237, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1648237456}
+    - targetCorrespondingSourceObject: {fileID: 4457870809074463237, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1648237455}
+    - targetCorrespondingSourceObject: {fileID: 4457870809074463237, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1648237458}
+    - targetCorrespondingSourceObject: {fileID: 5366488767202796807, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1083168330}
   m_SourcePrefab: {fileID: 100100000, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
 --- !u!4 &947130734 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8168061655263885349, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
+  m_PrefabInstance: {fileID: 947130733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &947130735 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5366488767202796807, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
   m_PrefabInstance: {fileID: 947130733}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &948444193
@@ -62561,6 +63005,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be2705b444ec4f2ca9285a53c65a3a2, type: 3}
   m_PrefabInstance: {fileID: 980242355}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &981070170
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 981070171}
+  m_Layer: 0
+  m_Name: Ponto - front_igreja
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &981070171
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981070170}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.66, y: 15.02513, z: 25.239174}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &986570334
 GameObject:
   m_ObjectHideFlags: 0
@@ -63384,6 +63859,10 @@ GameObject:
   - component: {fileID: 1001378402}
   - component: {fileID: 1001378404}
   - component: {fileID: 1001378403}
+  - component: {fileID: 1001378407}
+  - component: {fileID: 1001378406}
+  - component: {fileID: 1001378405}
+  - component: {fileID: 1001378408}
   m_Layer: 8
   m_Name: "Artur Mar\xE7al"
   m_TagString: Untagged
@@ -63474,6 +63953,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1001378405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001378400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_L4
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1001378406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001378400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1001378403}
+  animator: {fileID: 1799703288}
+--- !u!114 &1001378407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001378400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &1001378408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001378400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_artur
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1001378405}
+  animatorBindings: {fileID: 1799703290}
+  logTransitions: 1
 --- !u!1 &1001398413
 GameObject:
   m_ObjectHideFlags: 0
@@ -66069,10 +66631,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8940506717472630901, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1079183429}
+    - targetCorrespondingSourceObject: {fileID: 8940506717472630901, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1079183433}
+    - targetCorrespondingSourceObject: {fileID: 8940506717472630901, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1079183432}
+    - targetCorrespondingSourceObject: {fileID: 8940506717472630901, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1079183431}
+    - targetCorrespondingSourceObject: {fileID: 8940506717472630901, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1079183434}
+    - targetCorrespondingSourceObject: {fileID: 9110664005815652360, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1193487341}
   m_SourcePrefab: {fileID: 100100000, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
 --- !u!4 &1028402174 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8915920085958639185, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
+  m_PrefabInstance: {fileID: 1028402173}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1028402175 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9110664005815652360, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
   m_PrefabInstance: {fileID: 1028402173}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1030859172
@@ -66172,6 +66754,37 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1031521366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1031521367}
+  m_Layer: 0
+  m_Name: Ponto - front_L4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1031521367
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1031521366}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.14026234, z: -0, w: 0.9901144}
+  m_LocalPosition: {x: -44.073277, y: 17.996777, z: 31.171268}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1032271143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68035,6 +68648,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1055242449}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1056254686
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1056254687}
+  m_Layer: 0
+  m_Name: Ponto - front_L3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1056254687
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056254686}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.10638127, z: -0, w: 0.99432546}
+  m_LocalPosition: {x: 40.539856, y: 13.542145, z: 22.424501}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1056258978
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69713,6 +70357,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1079183431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079183427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_A3
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1079183432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079183427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1079183429}
+  animator: {fileID: 1193487340}
+--- !u!114 &1079183433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079183427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &1079183434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079183427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_tomas_faria
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1079183431}
+  animatorBindings: {fileID: 1193487341}
+  logTransitions: 1
 --- !u!1 &1079368682
 GameObject:
   m_ObjectHideFlags: 0
@@ -70292,6 +71019,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 1716545878689490375, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
   m_PrefabInstance: {fileID: 947130733}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1083168330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947130735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 1083168329}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1 &1084526417
 GameObject:
   m_ObjectHideFlags: 0
@@ -74778,6 +75520,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1141240585}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1143117452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1143117453}
+  m_Layer: 0
+  m_Name: Ponto - front_L1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1143117453
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143117452}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.0036501728, z: -0, w: 0.9999933}
+  m_LocalPosition: {x: 33.23163, y: 3.6442463, z: -25.612263}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1143818057
 GameObject:
   m_ObjectHideFlags: 0
@@ -76009,6 +76782,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 3692571172767506366, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
   m_PrefabInstance: {fileID: 808371069}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1169726051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808371071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 1169726050}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1001 &1169757382
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77218,6 +78006,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 2577300183169224904, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
   m_PrefabInstance: {fileID: 1028402173}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1193487341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028402175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 1193487340}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1 &1193500137
 GameObject:
   m_ObjectHideFlags: 0
@@ -78846,6 +79649,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1213623200}
   m_Mesh: {fileID: -960934668486067687, guid: 33d4189fd52464eeca9f31d3701ef880, type: 3}
+--- !u!1 &1216155426
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1216155427}
+  m_Layer: 0
+  m_Name: Ponto - front_venda
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1216155427
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216155426}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.17690454, z: -0, w: 0.984228}
+  m_LocalPosition: {x: -7.0666685, y: 7.0569353, z: -2.1900496}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1216455995
 GameObject:
   m_ObjectHideFlags: 0
@@ -85181,10 +86015,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8328379203486134689, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1318473347}
+    - targetCorrespondingSourceObject: {fileID: 8328379203486134689, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1318473352}
+    - targetCorrespondingSourceObject: {fileID: 8328379203486134689, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1318473351}
+    - targetCorrespondingSourceObject: {fileID: 8328379203486134689, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1318473350}
+    - targetCorrespondingSourceObject: {fileID: 8328379203486134689, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1318473353}
+    - targetCorrespondingSourceObject: {fileID: 2948742855143833364, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1318473349}
   m_SourcePrefab: {fileID: 100100000, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
 --- !u!4 &1318473345 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3996936911459280260, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
+  m_PrefabInstance: {fileID: 1318473344}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1318473346 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2948742855143833364, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
   m_PrefabInstance: {fileID: 1318473344}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1318473347
@@ -85231,6 +86085,104 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1318473349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318473346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 427284726}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
+--- !u!114 &1318473350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735955503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_B3
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1318473351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735955503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1318473347}
+  animator: {fileID: 427284726}
+--- !u!114 &1318473352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735955503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &1318473353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735955503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_amelia_faria
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1318473350}
+  animatorBindings: {fileID: 1318473349}
+  logTransitions: 1
 --- !u!1 &1319152910
 GameObject:
   m_ObjectHideFlags: 0
@@ -89007,10 +89959,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 810700389992453286, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1365401325}
+    - targetCorrespondingSourceObject: {fileID: 810700389992453286, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1365401329}
+    - targetCorrespondingSourceObject: {fileID: 810700389992453286, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1365401328}
+    - targetCorrespondingSourceObject: {fileID: 810700389992453286, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1365401327}
+    - targetCorrespondingSourceObject: {fileID: 810700389992453286, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1365401330}
+    - targetCorrespondingSourceObject: {fileID: 9074598717338929496, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1546649999}
   m_SourcePrefab: {fileID: 100100000, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
 --- !u!4 &1365401323 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1663327340005646061, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
+  m_PrefabInstance: {fileID: 1365401322}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1365401324 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9074598717338929496, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
   m_PrefabInstance: {fileID: 1365401322}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1365401325
@@ -89057,6 +90029,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1365401327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104745204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_A1
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1365401328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104745204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1365401325}
+  animator: {fileID: 1546649998}
+--- !u!114 &1365401329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104745204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &1365401330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104745204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_duda_neves
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1365401327}
+  animatorBindings: {fileID: 1546649999}
+  logTransitions: 1
 --- !u!1 &1368674457
 GameObject:
   m_ObjectHideFlags: 0
@@ -89307,6 +90362,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be2705b444ec4f2ca9285a53c65a3a2, type: 3}
   m_PrefabInstance: {fileID: 1373194697}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1376114316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1376114317}
+  m_Layer: 0
+  m_Name: Ponto - well_water
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1376114317
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376114316}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -3.5, y: 6.970933, z: -3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1376513199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89582,6 +90668,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 949154398}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1381385819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1381385820}
+  m_Layer: 0
+  m_Name: Ponto - front_B4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1381385820
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1381385819}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.24621436, z: -0, w: 0.9692154}
+  m_LocalPosition: {x: -22.065556, y: 10.769856, z: 7.1395645}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1381458964
 PrefabInstance:
@@ -93751,6 +94868,18 @@ MonoBehaviour:
   - {fileID: 685979444}
   - {fileID: 1353667876}
   - {fileID: 774740936}
+  - {fileID: 1365401330}
+  - {fileID: 771549091}
+  - {fileID: 1648237458}
+  - {fileID: 1690033613}
+  - {fileID: 1318473353}
+  - {fileID: 2138917917}
+  - {fileID: 1079183434}
+  - {fileID: 1775199303}
+  - {fileID: 2063349051}
+  - {fileID: 1001378408}
+  - {fileID: 1591678897}
+  - {fileID: 1741398945}
   weather: clear
   runtimeStatus: 
 --- !u!114 &1453852830
@@ -93771,6 +94900,18 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 2019e8cc398864d8585083d372d7acc7, type: 3}
   - {fileID: 4900000, guid: 356435ecc8c51476dbb1a51eb0a99a50, type: 3}
   - {fileID: 4900000, guid: 1fb130156bcab46f58f49d2001811fa5, type: 3}
+  - {fileID: 4900000, guid: 9149f6cac3e24067a35a7b764c99d023, type: 3}
+  - {fileID: 4900000, guid: 4ef9244982334ed2906f462cb58cd3c9, type: 3}
+  - {fileID: 4900000, guid: 2b568eb1284c4a37bdfd4d6aeffee123, type: 3}
+  - {fileID: 4900000, guid: 24f0c8cb6aa249aa895f85483a5cb9ed, type: 3}
+  - {fileID: 4900000, guid: dddf62d33fbe4102a0830df589f3e058, type: 3}
+  - {fileID: 4900000, guid: 35a9e478f2384922960c920ea8e2a0f1, type: 3}
+  - {fileID: 4900000, guid: a0da52ca0d03476d81283f22f5383e75, type: 3}
+  - {fileID: 4900000, guid: 8b4c497ddaff4370aef11b91108e2d65, type: 3}
+  - {fileID: 4900000, guid: 9d21c598321d4f0aadc04fa8e0207c1b, type: 3}
+  - {fileID: 4900000, guid: 5f594bfd178e46f5890c49ada2420a07, type: 3}
+  - {fileID: 4900000, guid: 9be12b553021451b902c31efb695e113, type: 3}
+  - {fileID: 4900000, guid: 443348f2670d4c16841ecd5778aee994, type: 3}
   overrides: []
   activityRecipes: {fileID: 4900000, guid: 38ac62a08a8e14ba28de896743f1a547, type: 3}
 --- !u!114 &1453852831
@@ -93811,6 +94952,69 @@ MonoBehaviour:
   - pointId: pier_fishing_point
     regionId: pier
     point: {fileID: 1739517564}
+  - pointId: front_B1
+    regionId: home_B1
+    point: {fileID: 1738327582}
+  - pointId: front_B2
+    regionId: home_B2
+    point: {fileID: 2124704352}
+  - pointId: front_B3
+    regionId: home_B3
+    point: {fileID: 81441019}
+  - pointId: front_B4
+    regionId: home_B4
+    point: {fileID: 1381385820}
+  - pointId: front_A1
+    regionId: home_A1
+    point: {fileID: 808792709}
+  - pointId: front_A2
+    regionId: home_A2
+    point: {fileID: 1618169585}
+  - pointId: front_A3
+    regionId: home_A3
+    point: {fileID: 808247006}
+  - pointId: front_A4
+    regionId: home_A4
+    point: {fileID: 664314667}
+  - pointId: front_L1
+    regionId: home_L1
+    point: {fileID: 1143117453}
+  - pointId: front_L2
+    regionId: home_L2
+    point: {fileID: 1678151986}
+  - pointId: front_L3
+    regionId: home_L3
+    point: {fileID: 1056254687}
+  - pointId: front_L4
+    regionId: home_L4
+    point: {fileID: 1031521367}
+  - pointId: front_venda
+    regionId: service_venda
+    point: {fileID: 1216155427}
+  - pointId: front_oficina
+    regionId: service_oficina
+    point: {fileID: 1602266421}
+  - pointId: front_salao
+    regionId: service_salao
+    point: {fileID: 1558969540}
+  - pointId: front_igreja
+    regionId: service_igreja
+    point: {fileID: 981070171}
+  - pointId: front_armazem_cais
+    regionId: service_armazem_cais
+    point: {fileID: 175350574}
+  - pointId: beach_west
+    regionId: beach
+    point: {fileID: 1992207041}
+  - pointId: beach_center
+    regionId: beach
+    point: {fileID: 1870741161}
+  - pointId: beach_east
+    regionId: beach
+    point: {fileID: 930146641}
+  - pointId: well_water
+    regionId: well
+    point: {fileID: 1376114317}
 --- !u!1 &1454053981
 GameObject:
   m_ObjectHideFlags: 0
@@ -96622,6 +97826,7 @@ Transform:
   - {fileID: 681447808}
   - {fileID: 1453852828}
   - {fileID: 1739517564}
+  - {fileID: 127414316}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1509288634
@@ -99300,6 +100505,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 2325140590909344152, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
   m_PrefabInstance: {fileID: 1365401322}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1546649999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1365401324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 1546649998}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1001 &1548101880
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100003,6 +101223,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1558969539
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1558969540}
+  m_Layer: 0
+  m_Name: Ponto - front_salao
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1558969540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558969539}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.08534506, z: -0, w: 0.9963515}
+  m_LocalPosition: {x: 15.630914, y: 6.0350003, z: -8.683411}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1560684605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102011,6 +103262,10 @@ GameObject:
   - component: {fileID: 1591678891}
   - component: {fileID: 1591678893}
   - component: {fileID: 1591678892}
+  - component: {fileID: 1591678896}
+  - component: {fileID: 1591678895}
+  - component: {fileID: 1591678894}
+  - component: {fileID: 1591678897}
   m_Layer: 8
   m_Name: Amiga de coral
   m_TagString: Untagged
@@ -102101,6 +103356,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1591678894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591678889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_B1
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1591678895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591678889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1591678892}
+  animator: {fileID: 718731796}
+--- !u!114 &1591678896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591678889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &1591678897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591678889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_amiga_coral
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1591678894}
+  animatorBindings: {fileID: 718731797}
+  logTransitions: 1
 --- !u!1001 &1591691095
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102875,6 +104213,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1600410402}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1602266420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1602266421}
+  m_Layer: 0
+  m_Name: Ponto - front_oficina
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1602266421
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602266420}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.15911461, z: -0, w: 0.9872601}
+  m_LocalPosition: {x: -1.0746013, y: 7.025, z: 0.37280047}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1604741859
 GameObject:
   m_ObjectHideFlags: 0
@@ -103792,6 +105161,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1617365069}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1618169584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1618169585}
+  m_Layer: 0
+  m_Name: Ponto - front_A2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1618169585
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618169584}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.016006235, z: -0, w: 0.9998719}
+  m_LocalPosition: {x: 25.88821, y: 10.896393, z: 11.959739}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1618505072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106024,6 +107424,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1648237455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648237451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_L1
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1648237456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648237451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1648237453}
+  animator: {fileID: 1083168329}
+--- !u!114 &1648237457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648237451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &1648237458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648237451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_joaquim_neves
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1648237455}
+  animatorBindings: {fileID: 1083168330}
+  logTransitions: 1
 --- !u!1 &1648849325
 GameObject:
   m_ObjectHideFlags: 0
@@ -107345,6 +108828,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1676805549}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1678151985
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1678151986}
+  m_Layer: 0
+  m_Name: Ponto - front_L2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1678151986
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678151985}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.08609447, z: -0, w: 0.996287}
+  m_LocalPosition: {x: -5.213391, y: 2.8582642, z: -30.516209}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1678854787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -107905,10 +109419,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4608812919571851511, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1690033607}
+    - targetCorrespondingSourceObject: {fileID: 4608812919571851511, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1690033612}
+    - targetCorrespondingSourceObject: {fileID: 4608812919571851511, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1690033611}
+    - targetCorrespondingSourceObject: {fileID: 4608812919571851511, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1690033610}
+    - targetCorrespondingSourceObject: {fileID: 4608812919571851511, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1690033613}
+    - targetCorrespondingSourceObject: {fileID: 1406593443119490577, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1690033609}
   m_SourcePrefab: {fileID: 100100000, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
 --- !u!4 &1690033605 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 752162599459651158, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
+  m_PrefabInstance: {fileID: 1690033604}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1690033606 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1406593443119490577, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
   m_PrefabInstance: {fileID: 1690033604}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1690033607
@@ -107955,6 +109489,104 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1690033609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690033606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 1641880719}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
+--- !u!114 &1690033610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786830201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_L2
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1690033611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786830201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1690033607}
+  animator: {fileID: 1641880719}
+--- !u!114 &1690033612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786830201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &1690033613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786830201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_mauro_neves
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1690033610}
+  animatorBindings: {fileID: 1690033609}
+  logTransitions: 1
 --- !u!1 &1691572019
 GameObject:
   m_ObjectHideFlags: 0
@@ -110165,11 +111797,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9ca6db522a06447e5a8523d8a4645a0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1856693973}
   m_SourcePrefab: {fileID: 100100000, guid: 9ca6db522a06447e5a8523d8a4645a0b, type: 3}
 --- !u!4 &1731419821 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9ca6db522a06447e5a8523d8a4645a0b, type: 3}
+  m_PrefabInstance: {fileID: 1731419820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1731419822 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9ca6db522a06447e5a8523d8a4645a0b, type: 3}
   m_PrefabInstance: {fileID: 1731419820}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1733062908
@@ -110552,6 +112192,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 949154398}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1738327581
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1738327582}
+  m_Layer: 0
+  m_Name: Ponto - front_B1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1738327582
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738327581}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.00910647, z: -0, w: 0.9999586}
+  m_LocalPosition: {x: -25.656376, y: 3.6465428, z: -28.64188}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1739517563
 GameObject:
   m_ObjectHideFlags: 0
@@ -110731,6 +112402,10 @@ GameObject:
   - component: {fileID: 1741398942}
   - component: {fileID: 1741398944}
   - component: {fileID: 1741398943}
+  - component: {fileID: 1741398948}
+  - component: {fileID: 1741398947}
+  - component: {fileID: 1741398946}
+  - component: {fileID: 1741398945}
   m_Layer: 8
   m_Name: Amigo de verde
   m_TagString: Untagged
@@ -110821,6 +112496,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1741398945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741398940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_amigo_verde
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1741398946}
+  animatorBindings: {fileID: 794656373}
+  logTransitions: 1
+--- !u!114 &1741398946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741398940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_B2
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1741398947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741398940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1741398943}
+  animator: {fileID: 794656372}
+--- !u!114 &1741398948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741398940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
 --- !u!1001 &1742087604
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -112486,6 +114244,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1775199300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775199296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_L3
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &1775199301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775199296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 1775199298}
+  animator: {fileID: 1169726050}
+--- !u!114 &1775199302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775199296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &1775199303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775199296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_nuno_pires
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 1775199300}
+  animatorBindings: {fileID: 1169726051}
+  logTransitions: 1
 --- !u!1001 &1775235786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -114276,7 +116117,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 87b8e09ec1ee54e889c0b0571902363e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1799703290}
   m_SourcePrefab: {fileID: 100100000, guid: 87b8e09ec1ee54e889c0b0571902363e, type: 3}
 --- !u!4 &1799703287 stripped
 Transform:
@@ -114288,6 +116132,26 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 87b8e09ec1ee54e889c0b0571902363e, type: 3}
   m_PrefabInstance: {fileID: 1799703286}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1799703289 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 87b8e09ec1ee54e889c0b0571902363e, type: 3}
+  m_PrefabInstance: {fileID: 1799703286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1799703290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799703289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 1799703288}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1001 &1801135016
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -118085,6 +119949,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9ca6db522a06447e5a8523d8a4645a0b, type: 3}
   m_PrefabInstance: {fileID: 1731419820}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1856693973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731419822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 1856693972}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
 --- !u!1 &1859799296
 GameObject:
   m_ObjectHideFlags: 0
@@ -118672,6 +120551,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1870118725}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1870741160
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1870741161}
+  m_Layer: 0
+  m_Name: Ponto - beach_center
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1870741161
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870741160}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.92387956, z: -0, w: 0.38268346}
+  m_LocalPosition: {x: 36, y: 1.6889812, z: -38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1874499843
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -124869,6 +126779,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1988930366}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1992207040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1992207041}
+  m_Layer: 0
+  m_Name: Ponto - beach_west
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1992207041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992207040}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 15, y: 1.3207786, z: -41}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1994345800
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -128774,6 +130715,10 @@ GameObject:
   - component: {fileID: 2063349045}
   - component: {fileID: 2063349047}
   - component: {fileID: 2063349046}
+  - component: {fileID: 2063349050}
+  - component: {fileID: 2063349049}
+  - component: {fileID: 2063349048}
+  - component: {fileID: 2063349051}
   m_Layer: 8
   m_Name: Teresa Faria
   m_TagString: Untagged
@@ -128864,6 +130809,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &2063349048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063349043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_A4
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &2063349049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063349043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 2063349046}
+  animator: {fileID: 1856693972}
+--- !u!114 &2063349050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063349043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &2063349051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063349043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_teresa
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 2063349048}
+  animatorBindings: {fileID: 1856693973}
+  logTransitions: 1
 --- !u!1 &2064616639
 GameObject:
   m_ObjectHideFlags: 0
@@ -132055,6 +134083,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 2122991191}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2124704351
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2124704352}
+  m_Layer: 0
+  m_Name: Ponto - front_B2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2124704352
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124704351}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.26816773, z: -0, w: 0.96337223}
+  m_LocalPosition: {x: -26.877453, y: 5.909641, z: -12.9367}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2125573504
 GameObject:
   m_ObjectHideFlags: 0
@@ -132933,10 +134992,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3471844174051570434, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2138917911}
+    - targetCorrespondingSourceObject: {fileID: 3471844174051570434, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2138917916}
+    - targetCorrespondingSourceObject: {fileID: 3471844174051570434, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2138917915}
+    - targetCorrespondingSourceObject: {fileID: 3471844174051570434, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2138917914}
+    - targetCorrespondingSourceObject: {fileID: 3471844174051570434, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2138917917}
+    - targetCorrespondingSourceObject: {fileID: 2857728914970101392, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2138917913}
   m_SourcePrefab: {fileID: 100100000, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
 --- !u!4 &2138917909 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8837959689443919416, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
+  m_PrefabInstance: {fileID: 2138917908}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2138917910 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2857728914970101392, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
   m_PrefabInstance: {fileID: 2138917908}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &2138917911
@@ -132983,6 +135062,104 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &2138917913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138917910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0471c17ecddfa46fbb55f06a9aa023b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcAnimatorBindings
+  animator: {fileID: 889434964}
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  bindings: []
+--- !u!114 &2138917914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999145351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1ea4a07591d4eb8965021dbed2dc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcUnityActivityPorts
+  studioActions: []
+  studioActionLibrary: {fileID: 11400000, guid: 101e8f610d9f9453690398b7ca5c5127, type: 2}
+  moveTimeoutSeconds: 90
+  arrivalTolerance: 0.3
+  alignmentTolerance: 1.6
+  idleDestinationPointId: front_B4
+  activityPropPrefab: {fileID: 0}
+  activityPropHand: 18
+  activityPropLocalPosition: {x: 0, y: 0, z: 0}
+  activityPropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  activityPropLocalScale: {x: 1, y: 1, z: 1}
+  fishActivityPropOverrideEnabled: 0
+  fishRodPrefab: {fileID: 0}
+  fishRodHand: 18
+  fishRodLocalPosition: {x: 0, y: 0, z: 0}
+  fishRodLocalEulerAngles: {x: 0, y: 0, z: 0}
+  fishRodLocalScale: {x: 1, y: 1, z: 1}
+  fishRodAppliedRevision: 
+  fishRodAppliedStateHash: 
+  collectWaterBucketPrefab: {fileID: 0}
+  collectWaterBucketHand: 18
+  collectWaterBucketLocalPosition: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  collectWaterBucketLocalScale: {x: 1, y: 1, z: 1}
+  collectWaterBucketAppliedRevision: 
+  collectWaterBucketAppliedStateHash: 
+--- !u!114 &2138917915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999145351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66d988bf1a6479e8fcebd794f9caf6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.NpcAnimationDriver
+  profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
+  walker: {fileID: 2138917911}
+  animator: {fileID: 889434964}
+--- !u!114 &2138917916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999145351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0850000000000000000000000000006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Freyja.SmartObjects.Runtime::Freyja.SmartObjects.SmartObjectReservationOwner
+--- !u!114 &2138917917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999145351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe6091be4808418a99836278ee4024d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
+  npcId: world_sara_faria
+  dataProvider: {fileID: 1453852830}
+  locations: {fileID: 1453852831}
+  activityPorts: {fileID: 2138917914}
+  animatorBindings: {fileID: 2138917913}
+  logTransitions: 1
 --- !u!1001 &2140054209
 PrefabInstance:
   m_ObjectHideFlags: 0

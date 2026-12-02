@@ -42,7 +42,7 @@
               "allOf": [
                 {
                   "if": { "properties": { "action": { "const": "play_animation" } }, "required": ["until"] },
-                  "then": { "properties": { "until": { "const": "schedule_end" }, "animation": { "pattern": "^studio:" } }, "required": ["animation"] }
+                  "then": { "properties": { "until": { "const": "schedule_end" }, "animation": { "pattern": "^studio:[^#]+(#[0-9]{1,3})?$" } }, "required": ["animation"] }
                 }
               ]
             }

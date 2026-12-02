@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Freyja.NpcScheduling.Unity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,9 @@ namespace Freyja.Prototype
         [SerializeField] private Transform luana;
         [SerializeField] private Transform ivo;
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
+        // spec 128 (US5): rotinas de morador que pausam enquanto o residente da conversa fala com o jogador.
+        [SerializeField] private NpcActivityController[] routinesPausedInConversation = System.Array.Empty<NpcActivityController>();
+        private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
         private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture }
         private enum EntryKind { Depoimento, Observação }
@@ -164,8 +168,33 @@ namespace Freyja.Prototype
             return result;
         }
 
+        // Cancela a rotina só das rotinas listadas cujo transform é o do residente; null-safe e sem efeito nos demais.
+        private void PauseRoutinesAt(Transform anchor)
+        {
+            if (routinesPausedInConversation == null || anchor == null) return;
+            foreach (NpcActivityController routine in routinesPausedInConversation)
+            {
+                if (routine == null || !routine.isActiveAndEnabled || routine.transform != anchor) continue;
+                if (routine.CancelExternal("conversation") != null && !pausedRoutines.Contains(routine))
+                    pausedRoutines.Add(routine);
+            }
+        }
+
+        // Retoma as rotinas pausadas pela conversa (a atividade atual é retomada pelo próprio controlador).
+        private void ResumeRoutines()
+        {
+            for (int i = 0; i < pausedRoutines.Count; i++)
+            {
+                NpcActivityController routine = pausedRoutines[i];
+                if (routine != null && routine.isActiveAndEnabled && routine.CurrentIntent != null)
+                    routine.Resume(routine.CurrentIntent);
+            }
+            pausedRoutines.Clear();
+        }
+
         private void OpenConversation(Resident resident)
         {
+            PauseRoutinesAt(resident.Anchor);
             speaker = resident;
             reply = null;
             focusedChoice = -1;
@@ -175,6 +204,7 @@ namespace Freyja.Prototype
 
         private void ClosePanel()
         {
+            ResumeRoutines();
             framing?.End();
             framing = null;
             speaker = nearby = null;

@@ -233,15 +233,18 @@ export function absoluteTimeAt(document, point, options = {}) {
 
 /** Documento de ciclo a partir de uma ação salva (mesma forma usada pela prévia do Studio). */
 export function lifecycleDocumentOf(action) {
-  const v5 = action.schemaVersion === 5;
+  const v5 = action.schemaVersion === 5 || action.schemaVersion === 6;
   return {
-    schemaVersion: v5 ? 5 : undefined,
-    segments: action.segments.map((segment) => ({
-      id: segment.id,
-      durationSeconds: segment.durationSeconds,
-      phase: segment.phase ?? "execute",
-      ...(v5 ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
-    })),
+    schemaVersion: v5 ? action.schemaVersion : undefined,
+    segments: action.segments.map((segment) => (segment.kind === "goto"
+      // Deslocamento (spec 128): intervalo de prévia, sem clip.
+      ? { id: segment.id, kind: "goto", phase: segment.phase ?? "execute", previewSeconds: segment.previewSeconds, durationSeconds: segment.previewSeconds }
+      : {
+        id: segment.id,
+        durationSeconds: segment.durationSeconds,
+        phase: segment.phase ?? "execute",
+        ...(v5 ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
+      })),
     events: action.events ?? [],
     repeat: action.repeat ?? { mode: "once", count: null, stop: null },
   };

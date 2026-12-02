@@ -135,6 +135,19 @@ Branch `127-routine-day-view`. Automação em 01/12: npm 224/224, Edit Mode 170/
 - [ ] **Teclado/leitor de tela**: Tab pelos blocos e inspetor; avisos de problema anunciados.
 - [ ] **Decidir**: tratar os NPCs `demo_*` como fora de escopo ou criar receitas; pôr a pesca na agenda do Ivo (hoje ele coleta água às 10:30).
 
+## 128 · Ir até, pontos e moradores
+
+Branch `128-action-goto`. Automação em 02/12: npm 245/245, Edit Mode 201/201, Play Mode 47/47, `ui-action-goto` 21/21, smoke MCP 21/21. Relatório: `specs/128-action-goto/report.md`. Evidência: `Artifacts/validacao-manual/128-pontos/`, `128-goto/`, `128-moradores/`.
+
+- [ ] **Avaliar as decisões fora do plano** no `report.md` (regra extra de repetição, `stroll_to_point`, Bento fora, gancho do Nuno).
+- [ ] **Compor "Ir ao cais e pescar"** em `/avancado`: Ir até → local `pier_fishing_point`, depois Lançar a vara e Pescar com vara; salvar, reabrir, ver o bloco tracejado e a confirmação de upgrade para v6.
+- [ ] **Recusas**: dois "Ir até" seguidos, "Ir até" com repetição fora da Entrada, `pose` sem aproximação, região como destino (`village_square`).
+- [ ] **No jogo**: publicar a ação e pôr na agenda do Ivo com destino `pier_fishing_point`; ver o Ivo andar com a vara na mão e pescar no cais (reimporte o JSON da agenda antes do Play Mode).
+- [ ] **Pontos**: no seletor de locais aparecem as 17 frentes, a praia e o poço; o personagem para diante da porta (olhe 2 ou 3 construções).
+- [ ] **Moradores andando**: em Play Mode, deixar o relógio correr e ver os 12 moradores em pontos diferentes, sem atravessar construções; Ivo, Helena e Luana iguais.
+- [ ] **Diálogo do Nuno**: abrir a conversa com o Nuno e ver a rotina dele pausar e retomar ao fechar.
+- [ ] **Decidir**: Bento (rotina de balcão x NavMesh), gestos de repouso perdidos, pôr pesca na agenda do Ivo.
+
 ## Defeitos encontrados na validação de 01/12 (a corrigir)
 
 - [ ] **Ação com fases + template exige confirmar conversão para v5** por um `window.confirm`; sem aceitar o diálogo o prop não entra (`114-ciclo` / 129). Avaliar se a conversão deve ser mais clara na interface.

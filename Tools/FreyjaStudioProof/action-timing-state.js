@@ -67,8 +67,10 @@ export function clipTimeToEffective(segment, clipTimeSeconds) {
  * `localTimeSeconds` efetivo em cada evento. Documentos v1–v4 voltam como estão.
  */
 export function normalizeTimingDocument(document) {
-  if (!document || document.schemaVersion !== 5) return document;
+  // v6 (spec 128) = v5 para clips, mais deslocamentos: um goto ocupa `previewSeconds` e não tem clip nem velocidade.
+  if (!document || (document.schemaVersion !== 5 && document.schemaVersion !== 6)) return document;
   const segments = document.segments.map((segment) => {
+    if (segment.kind === "goto") return { ...segment, durationSeconds: segment.previewSeconds };
     validateSegmentTiming(segment);
     return { ...segment, durationSeconds: effectiveDuration(segment) };
   });
@@ -76,6 +78,7 @@ export function normalizeTimingDocument(document) {
   const events = (document.events ?? []).map((event) => {
     const segment = byId.get(event.segmentId);
     if (!segment) throw new RangeError("O segmento do evento não existe.");
+    if (segment.kind === "goto") throw new RangeError("Evento só existe em segmento de clip.");
     return { ...event, localTimeSeconds: clipTimeToEffective(segment, event.clipTimeSeconds) };
   });
   return { ...document, segments, events };

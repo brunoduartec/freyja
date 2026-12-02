@@ -336,3 +336,15 @@ main[data-active-workspace="action"] .preview { position: static; }
 /* Marcadores editáveis por cima dos esmaecidos da iteração seguinte, que coincidem no mesmo instante. */
 .timeline-marker { z-index: 1; }
 .timeline-marker.faded { z-index: 0; }
+
+/* Deslocamento "Ir até" (spec 128): bloco tracejado na timeline, mesma área de foco dos clips. */
+.timeline-clip.goto { color: #e9f1f0; background: rgba(127, 184, 216, 0.12); border: 1px dashed #7fb8d8; }
+.timeline-clip.goto:focus-visible, .timeline-clip.goto.selected { outline: 2px solid #f0c36b; outline-offset: 1px; }
+.sequence-segment.goto { border-style: dashed; }
+.action-goto { display: grid; gap: 7px; margin: 8px 0; padding: 8px; border: 1px dashed #344847; border-radius: 5px; }
+.action-goto:disabled { opacity: 0.6; }
+.action-goto > legend { font-weight: 600; padding: 0 0.3rem; }
+.goto-upgrade { display: grid; gap: 6px; padding: 8px; background: #2a2418; border: 1px solid #f0c36b; border-radius: 5px; }
+.goto-upgrade-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.goto-edit select, .goto-edit input { min-width: 0; max-width: 100%; }
+.goto-upgrade[hidden] { display: none; }

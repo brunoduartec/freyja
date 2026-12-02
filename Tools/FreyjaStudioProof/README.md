@@ -370,3 +370,7 @@ Tela somente leitura com uma linha por NPC e a régua de 24 h. O Unity resolve a
 - Rotas: `GET /api/routine/day?context=<json>` e `GET /api/routine/live`. Para o container refletir código novo: `docker compose --env-file .env.studio up -d --build studio`.
 - Limites: sem nome do NPC nem rótulo da atividade (os dados não têm); o seletor de clima só tem `clear` e `rain`; NPCs `demo_*` aparecem com `recipe_missing` porque usam atividades sem receita.
 - Check: `node ui-routine-day.check.mjs http://127.0.0.1:18009/` (35 verificações).
+
+## Passo "Ir até" (spec 128, schema v6)
+
+No Composer, "Ir até" insere um deslocamento entre clips: destino por papel (alvo, aproximação, pose, entrega) ou por local (pontos do `NpcLocationRegistry`, listados por `GET /api/locations` a partir de `previews/locations.json`, exportado pelo Unity). Só existe em v6 (a primeira inserção pede confirmação inline); com repetição, só na Entrada. Ao publicar, cada deslocamento vira `move_to` e cada trecho de animação `play_animation studio:<id>#k`. Check: `node ui-action-goto.check.mjs http://127.0.0.1:18009/avancado`.

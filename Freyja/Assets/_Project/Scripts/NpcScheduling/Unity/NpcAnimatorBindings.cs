@@ -71,6 +71,9 @@ namespace Freyja.NpcScheduling.Unity
         // v4 (spec 114): ciclo de fases e repetição; null para ações v1–v3, que seguem o caminho linear.
         private StudioActionLifecycle actionLifecycle;
         private double lifecycleElapsed;
+        // spec 128: segmentos tocados (índices no asset, na ordem do ciclo) e eventos do trecho em execução.
+        private int[] actionIndices = Array.Empty<int>();
+        private IReadOnlyList<StudioActionEvent> actionEvents = Array.Empty<StudioActionEvent>();
         // Recebe cada evento attach/detach cruzado na ordem do tempo global; retorna motivo de falha ou null.
         public Func<StudioActionEvent,string> ActionEventSink { get; set; }
         // spec 115: leitura do Avatar humanoide válido do animator deste NPC; não altera o Animator.
@@ -79,22 +82,33 @@ namespace Freyja.NpcScheduling.Unity
         public string ActionFailure { get; private set; }
         public int ActionSegmentIndex => actionSegmentIndex;
 
-        public bool TryBeginAction(StudioAction action, string executionId, out string reason)
+        // Ação sem deslocamento (v1–v5 e v6 sem goto): toca a sequência inteira.
+        public bool TryBeginAction(StudioAction action, string executionId, out string reason) =>
+            BeginCore(action, executionId, -1, out reason);
+
+        // spec 128: `studio:<id>#k` toca só o trecho k. Ação com deslocamento não toca sem trecho.
+        public bool TryBeginActionPiece(StudioAction action, int piece, string executionId, out string reason) =>
+            BeginCore(action, executionId, piece, out reason);
+
+        private bool BeginCore(StudioAction action, string executionId, int piece, out string reason)
         {
             reason = null;
             if (!isActiveAndEnabled || !animator || !animator.isActiveAndEnabled) { reason="animator_unavailable"; return false; }
             if (activeTicket != null || poseHoldOwner != null || actionGraph.IsValid() || actionCleanupPending) { reason="animation_operation_in_progress"; return false; }
             if (!action || string.IsNullOrWhiteSpace(executionId) || action.SegmentCount < 1 || action.SegmentCount > (action.IsLifecycle ? 6 : 3))
             { reason="action_invalid"; return false; }
+            if (piece < 0 && action.HasGoto) { reason="action_requires_piece"; return false; }
+            if (piece >= 0 && (!action.HasGoto || piece >= action.PieceCount)) { reason="action_piece_invalid"; return false; }
             // spec 115 (FR-006): sem Avatar humanoide a ação é recusada; rig diferente do de autoria só avisa,
             // porque os clips são Humanoid e retargetam.
             if (!animator.isHuman) { reason="studio_action_not_humanoid"; return false; }
             if (RigSignature(animator.transform) != action.RigSignature)
                 Debug.LogWarning("Ação Studio '"+action.ActionId+"' foi autorada em outro rig; executando por retarget humanoide.", this);
+            var indices = SegmentIndicesOf(action, piece);
             var totalDuration=0f;
-            for(var i=0;i<action.SegmentCount;i++)
+            foreach (var index in indices)
             {
-                var segment=action.GetSegment(i);
+                var segment=action.GetSegment(index);
                 if(segment==null || !segment.Clip || !segment.Clip.isHumanMotion ||
                     float.IsNaN(segment.DurationSeconds) || float.IsInfinity(segment.DurationSeconds) || segment.DurationSeconds<=0 ||
                     !SegmentTimingValid(action,segment))
@@ -102,9 +116,10 @@ namespace Freyja.NpcScheduling.Unity
                 totalDuration+=segment.DurationSeconds;
             }
             StudioActionLifecycle lifecycle = null;
+            var events = action.Events;
             if (action.IsLifecycle)
             {
-                try { lifecycle = BuildLifecycle(action); }
+                try { lifecycle = BuildLifecycle(action, indices, piece, out events); }
                 catch (ArgumentException) { reason="action_invalid"; return false; }
             }
             try
@@ -113,6 +128,7 @@ namespace Freyja.NpcScheduling.Unity
                 actionCleanupPending=true;
                 actionExecutionId=executionId;
                 activeStudioAction=action;
+                actionIndices=indices; actionEvents=events;
                 actionLifecycle=lifecycle; lifecycleElapsed=0;
                 actionDuration=totalDuration; actionElapsed=0; actionSegmentIndex=-1;
                 actionGraph=PlayableGraph.Create("Freyja action " + executionId);
@@ -134,6 +150,18 @@ namespace Freyja.NpcScheduling.Unity
                 return false;
             }
         }
+
+        // Índices de segmento tocados: todos (legado) ou só os de clip do trecho `piece` (spec 128).
+        private static int[] SegmentIndicesOf(StudioAction action, int piece)
+        {
+            if (piece >= 0) return action.PieceSegmentIndices(piece);
+            var all = new int[action.SegmentCount];
+            for (var i = 0; i < all.Length; i++) all[i] = i;
+            return all;
+        }
+
+        // Segmento do índice do ciclo (ou da sequência) no asset, pelo mapeamento do trecho em execução.
+        private StudioActionSegment SegmentAt(int cycleIndex) => activeStudioAction.GetSegment(actionIndices[cycleIndex]);
 
         // Pedido de término (spec 114): o primeiro vale; repetidos são no-op. Não cancela nem interrompe a saída.
         public bool RequestActionStop(string executionId)
@@ -207,7 +235,7 @@ namespace Freyja.NpcScheduling.Unity
             try
             {
                 if(cursor.SegmentIndex!=actionSegmentIndex)SetActionSegment(cursor.SegmentIndex,cursor.LocalTime);
-                else actionClip.SetTime(activeStudioAction.GetSegment(cursor.SegmentIndex).ClipTimeAt(cursor.LocalTime));
+                else actionClip.SetTime(SegmentAt(cursor.SegmentIndex).ClipTimeAt(cursor.LocalTime));
             }
             catch(Exception e){EndAction("failed","action_segment_failed: "+e.Message);}
         }
@@ -217,7 +245,7 @@ namespace Freyja.NpcScheduling.Unity
             while(actionLifecycle.NextDelivery(now,out StudioActionLifecycle.Delivery delivery))
             {
                 // Desanexo sintético do corte não existe no asset: usa o prop da ação com tipo detach.
-                var ev=delivery.EventIndex>=0?activeStudioAction.Events[delivery.EventIndex]
+                var ev=delivery.EventIndex>=0?actionEvents[delivery.EventIndex]
                     :new StudioActionEvent("cut-detach",activeStudioAction.PropInstanceId,"detach",null,0f);
                 var failure=ActionEventSink?.Invoke(ev);
                 if(failure!=null){EndAction("failed",failure);return false;}
@@ -234,33 +262,47 @@ namespace Freyja.NpcScheduling.Unity
             return Math.Abs(segment.DurationSeconds-(segment.ClipOut-segment.ClipIn)/segment.Speed)<=0.0001f;
         }
 
-        private static StudioActionLifecycle BuildLifecycle(StudioAction action)
+        // Ciclo do trecho (spec 128). Trecho sem execução roda uma vez como execução (o tempo é o mesmo da sequência).
+        // Repetição só no último trecho; os trechos anteriores tocam uma vez. Eventos fora do trecho ficam para o seu trecho.
+        private static StudioActionLifecycle BuildLifecycle(StudioAction action, int[] indices, int piece, out IReadOnlyList<StudioActionEvent> usedEvents)
         {
-            var count=action.SegmentCount;
+            var count=indices.Length;
             var durations=new double[count]; var phases=new int[count];
             var index=new Dictionary<string,int>(StringComparer.Ordinal);
+            var hasExecute=false;
             for(var i=0;i<count;i++)
             {
-                var segment=action.GetSegment(i);
+                var segment=action.GetSegment(indices[i]);
                 durations[i]=segment.DurationSeconds;
                 phases[i]=segment.Phase=="enter"?StudioActionLifecycle.Enter:segment.Phase=="exit"?StudioActionLifecycle.Exit:StudioActionLifecycle.Execute;
+                hasExecute|=phases[i]==StudioActionLifecycle.Execute;
                 index[segment.Id ?? string.Empty]=i;
             }
-            var events=new List<StudioActionLifecycle.EventSpec>();
+            var pieced=piece>=0;
+            if(pieced&&!hasExecute)for(var i=0;i<count;i++)phases[i]=StudioActionLifecycle.Execute;
+            var events=new List<StudioActionLifecycle.EventSpec>(); var used=new List<StudioActionEvent>();
             foreach(var ev in action.Events)
             {
-                if(!index.TryGetValue(ev.SegmentId ?? string.Empty,out int segmentIndex)) throw new ArgumentException("evento sem segmento");
+                if(!index.TryGetValue(ev.SegmentId ?? string.Empty,out int segmentIndex))
+                {
+                    if(pieced) continue;
+                    throw new ArgumentException("evento sem segmento");
+                }
                 events.Add(new StudioActionLifecycle.EventSpec{SegmentIndex=segmentIndex,Attach=ev.Type=="attach",LocalSeconds=ev.LocalTimeSeconds});
+                used.Add(ev);
             }
-            var untilStop=action.RepeatMode=="until_stop";
-            var natural=action.RepeatMode=="count"?action.RepeatCount:action.RepeatMode=="once"?1:-1;
+            usedEvents=used;
+            var last=!pieced||action.IsLifecycle&&action.IsLastPiece(piece);
+            var mode=!last||(pieced&&!hasExecute)?"once":action.RepeatMode;
+            var untilStop=mode=="until_stop";
+            var natural=mode=="count"?action.RepeatCount:mode=="once"?1:-1;
             return new StudioActionLifecycle(durations,phases,events.ToArray(),untilStop,natural,action.StopMaxWaitSeconds);
         }
 
         // Entrega, em ordem, os eventos com tempo global até upTo; cada evento ocorre uma única vez por execução.
         private bool DeliverActionEvents(float upTo)
         {
-            var events=activeStudioAction.Events;
+            var events=actionEvents;
             while(actionEventCursor<events.Count && events[actionEventCursor].GlobalTimeSeconds<=upTo+0.00001f)
             {
                 var ev=events[actionEventCursor];
@@ -278,7 +320,7 @@ namespace Freyja.NpcScheduling.Unity
 
         private void SetActionSegment(int index,float localTime)
         {
-            var segment=activeStudioAction.GetSegment(index);
+            var segment=SegmentAt(index);
             if(segment==null||!segment.Clip)throw new InvalidOperationException("clip_missing:"+index);
             var previous=actionClip;
             var next=AnimationClipPlayable.Create(actionGraph,segment.Clip);
@@ -301,6 +343,7 @@ namespace Freyja.NpcScheduling.Unity
                 if (animator) animator.applyRootMotion=actionRootMotion;
                 SetAnimationOperationActive(false);
                 activeStudioAction=null;
+                actionIndices=Array.Empty<int>(); actionEvents=Array.Empty<StudioActionEvent>();
                 actionSegmentIndex=-1;
                 actionEventCursor=0;
                 ActionEventSink=null;

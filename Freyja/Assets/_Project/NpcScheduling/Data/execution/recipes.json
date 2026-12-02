@@ -74,6 +74,13 @@
         { "action": "move_to", "point": "target" },
         { "action": "play_animation", "animation": "studio:00d01a44-e3a4-4ae1-804e-c5349822e788", "until": "schedule_end" }
       ]
+    },
+    {
+      "activityId": "stroll_to_point",
+      "steps": [
+        { "action": "move_to", "point": "target" },
+        { "action": "wait", "until": "duration", "durationSeconds": 1800 }
+      ]
     }
   ]
 }

@@ -55,6 +55,12 @@ namespace Freyja.NpcScheduling.Execution
             if(!String.IsNullOrEmpty(step.Until)&&step.Action!="wait"&&step.Action!="play_animation")throw new InvalidDataException(prefix+"until só é aceito em wait e play_animation");
             if(step.Action=="play_animation"&&!String.IsNullOrEmpty(step.Until)&&(step.Until!="schedule_end"||String.IsNullOrWhiteSpace(step.Animation)||!step.Animation.StartsWith("studio:",StringComparison.Ordinal)))
                 throw new InvalidDataException(prefix+"until em play_animation exige schedule_end e animação studio:<id>");
+            // spec 128: studio:<id>#k toca só o trecho k de uma ação com deslocamento; k é índice decimal.
+            if(step.Action=="play_animation"&&step.Animation!=null&&step.Animation.StartsWith("studio:",StringComparison.Ordinal)&&step.Animation.IndexOf('#')>=0)
+            {
+                string piece=step.Animation.Substring(step.Animation.IndexOf('#')+1);
+                if(!Regex.IsMatch(piece,"^[0-9]{1,3}$")||step.Animation.IndexOf('#')<=7)throw new InvalidDataException(prefix+"trecho de animação studio:<id>#k exige k decimal");
+            }
         }
         private static void ValidateOrder(ActivityRecipe recipe)
         {
@@ -67,7 +73,10 @@ namespace Freyja.NpcScheduling.Execution
             }
             if(recipe.ActivityId=="wander"&&(!actions.Contains("find_waypoints")||!actions.Contains("move_to")||!actions.Contains("wait")))throw new InvalidDataException("wander: find_waypoints, move_to e wait são obrigatórios");
             int find=actions.IndexOf("find_target"),reserve=actions.IndexOf("reserve_slot"),occupy=actions.IndexOf("occupy_slot");
-            int move=actions.IndexOf("move_to"),align=actions.IndexOf("align_to"),lastMove=actions.LastIndexOf("move_to");
+            // spec 128: receita com trechos de deslocamento pode levar ao alvo antes de buscar o slot; nesse caso a
+            // primeira saída conta a partir da busca. Outras receitas mantêm a regra anterior.
+            bool routed=recipe.Steps.Any(s=>s.Action=="play_animation"&&s.Animation!=null&&s.Animation.Contains("#"));
+            int move=routed&&find>=0?actions.IndexOf("move_to",find):actions.IndexOf("move_to"),align=actions.IndexOf("align_to"),lastMove=actions.LastIndexOf("move_to");
             int release=actions.LastIndexOf("release_slot"),equip=actions.IndexOf("equip_prop"),unequip=actions.IndexOf("unequip_prop"),hold=actions.IndexOf("hold_animation");
             bool carriesToDelivery=recipe.ActivityId=="collect_water";
             if(reserve>=0&&(find<0||find>reserve||move<reserve||occupy>=0&&align>=0&&(align<move||occupy<align)||occupy>=0&&occupy<move))throw new InvalidDataException(recipe.ActivityId+": ordem de busca/reserva/movimento/alinhamento/ocupação inválida");
