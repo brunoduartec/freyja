@@ -48,15 +48,32 @@ export function removeSequenceSegment(segments, id) {
   return segments.filter((segment) => segment.id !== id);
 }
 
-export function moveSequenceSegment(segments, id, offset) {
+// Fases da v4 (spec 114) em ordem de execução: a sequência precisa ficar não decrescente.
+const PHASE_RANK = { enter: 0, execute: 1, exit: 2 };
+
+function assertPhaseOrder(segments) {
+  let last = 0;
+  for (const segment of segments) {
+    if (segment.phase === undefined) return; // v1–v3 não têm fases
+    const rank = PHASE_RANK[segment.phase];
+    if (rank === undefined || rank < last) {
+      throw new RangeError("Mover o segmento quebraria a ordem das fases: enter, execute, exit.");
+    }
+    last = rank;
+  }
+}
+
+// Operação única de reordenação: arrastar e teclado chamam esta função com o índice final desejado.
+export function moveSequenceSegment(segments, id, targetIndex) {
   if (!Array.isArray(segments)) throw new TypeError("A sequência deve ser uma lista.");
-  if (!Number.isInteger(offset) || Math.abs(offset) !== 1) throw new TypeError("A mudança deve mover uma posição.");
+  if (!Number.isInteger(targetIndex)) throw new TypeError("O índice de destino deve ser inteiro.");
   const from = segments.findIndex((segment) => segment.id === id);
   if (from < 0) throw new RangeError("O segmento não existe.");
-  const to = from + offset;
-  if (to < 0 || to >= segments.length) return segments.slice();
+  if (targetIndex < 0 || targetIndex >= segments.length) throw new RangeError("O destino está fora da sequência.");
   const next = segments.slice();
-  [next[from], next[to]] = [next[to], next[from]];
+  const [moved] = next.splice(from, 1);
+  next.splice(targetIndex, 0, moved);
+  assertPhaseOrder(next);
   return next;
 }
 

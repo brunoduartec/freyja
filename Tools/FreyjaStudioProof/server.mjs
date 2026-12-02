@@ -4,7 +4,11 @@ import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs";
+import { applyTemplateAddition } from "./template-action.js";
+import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
+import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
+import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const workspace = await realpath(resolve(process.env.STUDIO_WORKSPACE ?? root));
@@ -18,6 +22,11 @@ const documentsRoot = process.env.STUDIO_DOCUMENTS_ROOT
   : resolve(root, "../../Freyja/Assets/_Project/Studio/Attachments");
 const actionsRoot = resolve(process.env.STUDIO_ACTIONS_ROOT ?? (process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "actions") : resolve(root, "../../Freyja/Assets/_Project/Studio/Actions/Definitions")));
+// Exclusão de ação (spec 117) confere receitas publicadas e assets importados no Unity, somente leitura.
+const recipesPath = resolve(process.env.STUDIO_RECIPES_PATH ?? resolve(root, "../../Freyja/Assets/_Project/NpcScheduling/Data/execution/recipes.json"));
+const importedActionsRoot = resolve(process.env.STUDIO_IMPORTED_ACTIONS_ROOT ?? resolve(root, "../../Freyja/Assets/_Project/Studio/Actions"));
+// Capacidades de tempo (spec 118): arquivo versionado, lido pela API a cada validação. No Docker é montado em /studio-unity/actions.
+const timingCapabilitiesPath = resolve(process.env.STUDIO_TIMING_CAPABILITIES_PATH ?? resolve(root, "../../Freyja/Assets/_Project/Studio/Actions/timing-capabilities.json"));
 const templatesRoot = resolve(process.env.STUDIO_TEMPLATES_ROOT ?? (process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "templates") : resolve(root, "../../Freyja/Assets/_Project/Studio/Templates")));
 const templateStore = new TemplateStore(templatesRoot);
@@ -38,6 +47,9 @@ const sampleDefinitions = Object.assign(Object.create(null), {
   collect_water: { activityId: "collect_water", documentPath, legacy: true },
   fish: { activityId: "fish", documentPath: resolve(dataRoot, "attachment-fish.json"), legacy: false },
 });
+// Rotina do dia (spec 127): ponte do Unity e cache do último retrato por contexto (previews/ fica fora do Git).
+const routineDay = createRoutineDayService({ bridgeRoot: sourceFolderBridgeRoot, cacheRoot: resolve(previewRoot, "schedule"),
+  timeoutMs: Number(process.env.STUDIO_ROUTINE_TIMEOUT_MS ?? 15_000) });
 const unityReportPath = resolve(previewRoot, "attachment-report.json");
 const browserReportPath = resolve(dataRoot, "browser-comparison.json");
 const port = Number(process.env.PORT ?? 8009);
@@ -84,8 +96,9 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js",
-  "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js"]);
+const staticFiles = new Set(["index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
+  "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
+  "routine.html", "routine.css", "routine.js", "routine-day-state.js"]);
 
 function httpError(status, message) {
   return Object.assign(new Error(message), { status });
@@ -674,8 +687,11 @@ function actionLock(id, operation) {
   tail.then(() => { if (actionQueues.get(id) === tail) actionQueues.delete(id); });
   return result;
 }
-function actionError(status, field, message) {
-  return Object.assign(httpError(status, message), { field });
+function actionError(status, field, message, code = null) {
+  return Object.assign(httpError(status, message), { field, ...(code ? { code } : {}) });
+}
+async function readTimingCapabilities() {
+  try { return JSON.parse(await readFile(timingCapabilitiesPath, "utf8")); } catch { return null; }
 }
 function exactFields(value, required, optional = [], field = "document") {
   if (!value || typeof value !== "object" || Array.isArray(value) ||
@@ -720,7 +736,9 @@ function validatePropShape(document) {
     if (!Array.isArray(events) || events.length) throw actionError(422, "events", "Eventos exigem um prop.");
     return;
   }
-  exactFields(prop, ["id", "asset", "anchor", "fit"], [], "prop");
+  // Spec 129: origem de template (source) só existe na v5 e é opcional.
+  exactFields(prop, ["id", "asset", "anchor", "fit"], document.schemaVersion === 5 ? ["source"] : [], "prop");
+  if (prop.source !== undefined) validateTemplateSource(prop.source, "prop.source");
   if (!actionUuid.test(prop.id ?? "")) throw actionError(422, "prop.id", "ID de prop inválido.");
   identity(prop.asset, "prop.asset");
   exactFields(prop.anchor, ["semanticId", "nodePath"], [], "prop.anchor");
@@ -803,6 +821,40 @@ function validateLifecyclePhases(segments) {
   });
   if (counts[1] === 0) throw actionError(422, "segments", "A execução precisa de ao menos um segmento.");
 }
+// Schema v5 (spec 118): velocidade, trecho e transição por segmento. Regras de forma; capacidades são checadas no catálogo.
+function validateV5Segment(segment, field) {
+  exactFields(segment.transitionIn ?? {}, segment.transitionIn?.kind === "crossfade" ? ["kind", "durationSeconds"] : ["kind"], [], `${field}.transitionIn`);
+  try { validateSegmentTiming(segment); }
+  catch (error) {
+    const sub = /Velocidade/.test(error.message) ? "speed" : /transi|Crossfade|Corte/i.test(error.message) ? "transitionIn" : "clipIn";
+    throw actionError(422, `${field}.${sub}`, error.message);
+  }
+  const expected = (segment.clipOut - segment.clipIn) / segment.speed;
+  if (!Number.isFinite(segment.durationSeconds) || Math.abs(segment.durationSeconds - expected) > 1e-6)
+    throw actionError(422, `${field}.durationSeconds`, "Duração efetiva difere de (fim − início) / velocidade.");
+}
+// Layout de transições v5: crossfade só entre segmentos da mesma fase, nunca no primeiro segmento da fase,
+// e nenhum evento dentro da janela de mistura.
+function validateV5Transitions(document) {
+  const phaseStart = new Set();
+  document.segments.forEach((segment, index) => {
+    if (index === 0 || segment.phase !== document.segments[index - 1].phase) phaseStart.add(index);
+  });
+  document.segments.forEach((segment, index) => {
+    if (segment.transitionIn?.kind !== "crossfade") return;
+    if (phaseStart.has(index)) throw actionError(422, `segments[${index}].transitionIn`, "Crossfade não cruza fases nem a primeira iteração.");
+  });
+  let layout;
+  try { layout = layoutSequence(document.segments.map(segment => ({ durationSeconds: segment.durationSeconds, transitionIn: segment.transitionIn ?? { kind: "cut" } }))); }
+  catch (error) { throw actionError(422, "segments", error.message); }
+  const starts = layout.starts;
+  document.events.forEach((event, eventIndex) => {
+    const index = document.segments.findIndex(segment => segment.id === event.segmentId);
+    const local = clipTimeToEffective(document.segments[index], event.clipTimeSeconds);
+    if (eventInCrossfadeWindow(layout, starts[index] + local))
+      throw actionError(422, `events[${eventIndex}].clipTimeSeconds`, "Evento dentro da janela de crossfade não é aceito nesta versão.");
+  });
+}
 // Eventos v4: por fase, em ordem de segmento e tempo local; o estado do prop no início de cada iteração
 // deve ser igual ao do fim dela, e a saída termina desanexada (mesma regra do estado de ciclo).
 function validateLifecycleEvents(document) {
@@ -812,16 +864,25 @@ function validateLifecycleEvents(document) {
   const ids = new Set();
   const parsed = events.map((event, index) => {
     const field = `events[${index}]`;
-    exactFields(event, ["id", "propInstanceId", "type", "segmentId", "localTimeSeconds"], [], field);
+    const v5 = document.schemaVersion === 5;
+    exactFields(event, ["id", "propInstanceId", "type", "segmentId", v5 ? "clipTimeSeconds" : "localTimeSeconds"], [], field);
     if (!actionUuid.test(event.id ?? "") || ids.has(event.id)) throw actionError(422, `${field}.id`, "ID de evento inválido ou repetido.");
     ids.add(event.id);
     if (event.propInstanceId !== prop.id) throw actionError(422, `${field}.propInstanceId`, "Evento referencia outra instância de prop.");
     if (!actionEventTypes.includes(event.type)) throw actionError(422, `${field}.type`, "Tipo de evento não suportado.");
     const found = segmentIndex.get(event.segmentId);
     if (!found) throw actionError(422, `${field}.segmentId`, "O segmento do evento não existe na sequência.");
-    if (!Number.isFinite(event.localTimeSeconds) || event.localTimeSeconds < 0 || event.localTimeSeconds > found.segment.durationSeconds)
-      throw actionError(422, `${field}.localTimeSeconds`, "Tempo local fora da duração do segmento.");
-    return { type: event.type, index: found.index, local: event.localTimeSeconds, phase: found.segment.phase, field };
+    let local;
+    if (v5) {
+      // v5 (spec 118): o evento é guardado em tempo do clip; fora do trecho o documento é recusado, nunca descartado.
+      try { local = clipTimeToEffective(found.segment, event.clipTimeSeconds); }
+      catch (error) { throw actionError(422, `${field}.clipTimeSeconds`, error.message); }
+    } else {
+      if (!Number.isFinite(event.localTimeSeconds) || event.localTimeSeconds < 0 || event.localTimeSeconds > found.segment.durationSeconds)
+        throw actionError(422, `${field}.localTimeSeconds`, "Tempo local fora da duração do segmento.");
+      local = event.localTimeSeconds;
+    }
+    return { type: event.type, index: found.index, local, phase: found.segment.phase, field };
   });
   const byPhase = { enter: [], execute: [], exit: [] };
   for (const item of parsed) byPhase[item.phase].push(item);
@@ -848,9 +909,17 @@ function validateLifecycleEvents(document) {
   for (const item of byPhase.exit) state = step(state, item);
   if (state) throw actionError(422, "events", "Ao fim da saída o prop deve estar desanexado.");
 }
+// Spec 129: cópia do ajuste de um template (.tooluse). Só guarda de onde veio; o template não é lido aqui.
+const anyUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function validateTemplateSource(source, field) {
+  exactFields(source, ["kind", "templateId", "revision"], [], field);
+  if (source.kind !== "tooluse") throw actionError(422, `${field}.kind`, "Origem desconhecida.");
+  if (!anyUuid.test(source.templateId ?? "")) throw actionError(422, `${field}.templateId`, "ID de template inválido.");
+  if (!anyUuid.test(source.revision ?? "")) throw actionError(422, `${field}.revision`, "Revisão de template inválida.");
+}
 function validateActionShape(document, requireRevision = false) {
   const baseFields = ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"];
-  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"] };
+  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"], 5: ["prop", "events", "repeat"] };
   if (!Object.hasOwn(versionFields, document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
   exactFields(document, [...baseFields, ...versionFields[document.schemaVersion]], ["revision"]);
   if (!actionUuid.test(document.id ?? "")) throw actionError(422, "id", "ID inválido.");
@@ -858,7 +927,7 @@ function validateActionShape(document, requireRevision = false) {
   if (!/^[a-f0-9]{32}$/.test(document.catalogGenerationId ?? "")) throw actionError(422, "catalogGenerationId", "Geração inválida.");
   identity(document.rig, "rig", ["signature"]);
   if (!/^[a-f0-9]{64}$/.test(document.rig.signature ?? "")) throw actionError(422, "rig.signature", "Assinatura inválida.");
-  const maxSegments = document.schemaVersion === 4 ? lifecycleMaxSegments : 3;
+  const maxSegments = document.schemaVersion >= 4 ? lifecycleMaxSegments : 3;
   const segmentCountValid = Array.isArray(document.segments) && (document.schemaVersion === 1
     ? document.segments.length === 1 : document.segments.length >= 1 && document.segments.length <= maxSegments);
   if (!segmentCountValid) throw actionError(422, "segments", document.schemaVersion === 1
@@ -866,15 +935,20 @@ function validateActionShape(document, requireRevision = false) {
   const segmentIds = new Set();
   document.segments.forEach((segment, index) => {
     const field = `segments[${index}]`;
-    exactFields(segment, document.schemaVersion === 4 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase"] : ["id", "clip", "durationSeconds", "playback", "speed"], [], field);
+    const segmentFields = document.schemaVersion === 5 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase", "clipIn", "clipOut", "transitionIn"]
+      : document.schemaVersion === 4 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase"] : ["id", "clip", "durationSeconds", "playback", "speed"];
+    exactFields(segment, segmentFields, document.schemaVersion === 5 ? ["source"] : [], field);
+    if (segment.source !== undefined) validateTemplateSource(segment.source, `${field}.source`);
     if (!actionUuid.test(segment.id ?? "")) throw actionError(422, `${field}.id`, "ID de segmento inválido.");
     if (segmentIds.has(segment.id)) throw actionError(422, `${field}.id`, "IDs de segmento devem ser únicos.");
     segmentIds.add(segment.id);
     identity(segment.clip, `${field}.clip`);
     if (!Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) throw actionError(422, `${field}.durationSeconds`, "Duração inválida.");
-    if (segment.playback !== "once" || segment.speed !== 1) throw actionError(422, `${field}.playback`, "Playback não suportado.");
+    if (segment.playback !== "once") throw actionError(422, `${field}.playback`, "Playback não suportado.");
+    if (document.schemaVersion !== 5 && segment.speed !== 1) throw actionError(422, `${field}.speed`, "Velocidade só existe a partir da v5.");
+    if (document.schemaVersion === 5) validateV5Segment(segment, field);
   });
-  if (document.schemaVersion === 4) {
+  if (document.schemaVersion >= 4) {
     validateLifecyclePhases(document.segments);
     validateRepeat(document.repeat);
   }
@@ -888,10 +962,21 @@ function validateActionShape(document, requireRevision = false) {
     validatePropShape(document);
     if (document.prop === null) {
       if (!Array.isArray(document.events) || document.events.length) throw actionError(422, "events", "Eventos exigem um prop.");
-    } else if (document.schemaVersion === 4) validateLifecycleEvents(document);
+    } else if (document.schemaVersion >= 4) {
+      validateLifecycleEvents(document);
+      if (document.schemaVersion === 5) validateV5Transitions(document);
+    }
     else validateEventsShape(document, segmentTimes);
   }
   if ((requireRevision || Object.hasOwn(document, "revision")) && !/^[a-f0-9]{64}$/.test(document.revision ?? "")) throw actionError(422, "revision", "Revisão inválida.");
+}
+// Gate Unity por capacidade (spec 118): só aceita o que o arquivo versionado aprova para esta geração e rig.
+async function requireTimingCapability(name, document, status, field) {
+  const capabilities = await readTimingCapabilities();
+  const entry = capabilities?.capabilities?.[name];
+  const sameGeneration = capabilities?.generationId === document.catalogGenerationId && capabilities?.rigSignature === document.rig.signature;
+  if (!entry?.enabled || !sameGeneration)
+    throw actionError(status, field, `Capacidade de tempo "${name}" não aprovada para esta geração e rig (medição preview × Unity pendente).`, "unsupported_timing_capability");
 }
 async function validateActionCatalog(document, status = 422) {
   let catalog;
@@ -903,10 +988,24 @@ async function validateActionCatalog(document, status = 422) {
     const item = catalog.items.find(entry => entry.type === "animation" && entry.id === segment.clip.guid + ":" + segment.clip.localFileId);
     if (!item || item.status !== "ready" || item.sourceAsset?.guid !== segment.clip.guid || item.sourceAsset?.localFileId !== segment.clip.localFileId)
       throw actionError(status, `${field}.clip`, "Animação ausente ou indisponível.");
-    if (item.loop === true) throw actionError(status, `${field}.clip`, "Animações em loop não são suportadas nesta versão.");
+    // Spec 129: clip em loop só na v5 e só na fase Execução (cada iteração toca o clip uma vez).
+    if (item.loop === true && document.schemaVersion !== 5)
+      throw actionError(status, `${field}.clip`, "Animações em loop não são suportadas nesta versão.");
+    if (item.loop === true && segment.phase !== "execute")
+      throw actionError(status, `${field}.clip`, "Animação em loop só é aceita na fase Execução: ela toca uma vez por iteração.");
     if (item.character?.guid !== document.rig.guid || item.character?.localFileId !== document.rig.localFileId || item.rigSignature !== document.rig.signature)
       throw actionError(status, "rig", "Rig incompatível com a animação.");
-    if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
+    if (document.schemaVersion === 5) {
+      if (segment.clipOut > item.durationSeconds + 1e-4) throw actionError(status, `${field}.clipOut`, "O fim do trecho passa da duração do clip no catálogo.");
+      // Crossfade adiado para o backlog (decisão 01/12/2026): recusado sempre, mesmo com capacidade no arquivo.
+      if (segment.transitionIn?.kind === "crossfade")
+        throw actionError(status, `${field}.transitionIn`, "Crossfade adiado: o runtime de mistura ainda não existe (backlog).", "unsupported_timing_capability");
+      const uses = [
+        ["speed", segment.speed !== 1],
+        ["trim", segment.clipIn > 0 || segment.clipOut < item.durationSeconds - 1e-4],
+      ];
+      for (const [name, used] of uses) if (used) await requireTimingCapability(name, document, status, `${field}.${name}`);
+    } else if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
     if (document.prop && !item.bones?.some(bone => bone.semanticId === document.prop.anchor.semanticId && bone.nodePath === document.prop.anchor.nodePath))
       throw actionError(status, "prop.anchor", "A âncora do prop não existe no rig da ação.");
   }
@@ -946,6 +1045,27 @@ async function saveAction(document) {
     await rename(temporary, path);
   } finally { await rm(temporary, { force: true }); }
 }
+// Spec 129 (T007): decide e monta a ação com o template. Recusas trazem campo e motivo; a escala vem do catálogo.
+async function planActionTemplate(current, body) {
+  if (!body || typeof body !== "object") throw actionError(400, "body", "Corpo inválido.");
+  if (!["clip-prop", "prop", "clip"].includes(body.mode)) throw actionError(422, "mode", "Modo: clip-prop, prop ou clip.");
+  if (body.mode !== "prop" && !["enter", "execute", "exit"].includes(body.phase)) throw actionError(422, "phase", "Escolha a fase: enter, execute ou exit.");
+  let template;
+  try { template = (await templateStore.read(body.template)).document; }
+  catch (error) { throw actionError(error instanceof TemplateError ? error.status : 422, "template", error.message); }
+  const catalog = await readSourceCatalog();
+  if (catalog.generationId !== current.catalogGenerationId) throw actionError(422, "catalogGenerationId", "Geração do catálogo obsoleta: a ação precisa de outra geração.");
+  const animation = catalog.items.find(item => item.type === "animation" && item.id === template.animation.guid + ":" + template.animation.localFileId);
+  if (!animation || animation.status !== "ready") throw actionError(422, "template.animation", "O clip deste template não está pronto na geração atual.");
+  if (animation.character?.guid !== current.rig.guid || animation.character?.localFileId !== current.rig.localFileId || animation.rigSignature !== current.rig.signature)
+    throw actionError(422, "rig", "O clip do template é de outro rig desta ação.");
+  const handScale = catalogHandScale(catalog.items, animation.character, template.hand);
+  if (!(handScale > 0)) throw actionError(422, "handScale", "Escala da mão ausente no catálogo deste modelo: prepare o personagem de novo.", "hand_scale_unavailable");
+  const plan = planTemplateAddition({ template, animation, draftProp: current.prop, mode: body.mode, phase: body.phase ?? null, handScale });
+  if (!plan.ok) throw actionError(422, "template", plan.message, plan.offerClipOnly ? "prop_conflict" : "template_refused");
+  try { return applyTemplateAddition(current, plan, animation, { maxSegments: lifecycleMaxSegments }); }
+  catch (error) { if (error instanceof RangeError) throw actionError(422, "segments", error.message); throw error; }
+}
 async function handleActions(req, res, url) {
   const send = (status, value) => response(res, status, value, { "Cache-Control": "no-store", ...(value?.revision ? { ETag: '"' + value.revision + '"' } : {}) });
   const route = url.pathname.slice("/api/actions".length);
@@ -976,6 +1096,47 @@ async function handleActions(req, res, url) {
       return send(201, document);
     });
   }
+  const removal = route.match(/^\/([^/]+)$/);
+  if (req.method === "DELETE" && removal) {
+    const id = removal[1];
+    if (!actionUuid.test(id)) throw actionError(400, "id", "ID inválido.");
+    if (!req.headers["if-match"]) throw actionError(428, "If-Match", "If-Match é obrigatório.");
+    return actionLock(id, async () => {
+      const current = await readAction(id);
+      if (req.headers["if-match"] !== '"' + current.revision + '"') {
+        response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
+        return;
+      }
+      const reference = await actionReferences(id);
+      if (reference === "published") throw actionError(409, "published", "Ação publicada como atividade: a receita ainda a referencia. Não é possível excluir.");
+      if (reference === "imported") throw actionError(409, "imported", "Ação importada como asset no Unity. Não é possível excluir.");
+      await rm(join(actionsRoot, id + ".json"), { force: true });
+      await rm(join(actionsRoot, id + ".json.meta"), { force: true });
+      return send(200, { id, deleted: true });
+    });
+  }
+  // Spec 129 (T007): adicionar template à ação pela mesma regra da aba Ação (planTemplateAddition + applyTemplateAddition).
+  const templateAddition = route.match(/^\/([^/]+)\/templates$/);
+  if (req.method === "POST" && templateAddition) {
+    if (!actionUuid.test(templateAddition[1])) throw actionError(400, "id", "ID inválido.");
+    if (!req.headers["if-match"]) throw actionError(428, "If-Match", "If-Match é obrigatório.");
+    const addId = templateAddition[1];
+    return actionLock(addId, async () => {
+      const current = await readAction(addId);
+      if (req.headers["if-match"] !== '"' + current.revision + '"') {
+        response(res, 412, { error: "Revisão obsoleta.", field: "If-Match", revision: current.revision, document: current }, { ETag: '"' + current.revision + '"', "Cache-Control": "no-store" });
+        return;
+      }
+      const next = await planActionTemplate(current, await readBody(req));
+      validateActionShape(next);
+      await validateActionCatalog(next);
+      delete next.revision;
+      normalizeActionProp(next);
+      next.revision = actionRevision(next);
+      await saveAction(next);
+      return send(200, next);
+    });
+  }
   const match = route.match(/^\/([^/]+)(\/export)?$/);
   if (!match || !actionUuid.test(match[1])) throw actionError(400, "id", "ID ou operação inválidos.");
   const id = match[1];
@@ -999,7 +1160,7 @@ async function handleActions(req, res, url) {
         return;
       }
       // Upgrades are explicit (v1->v2, v2->v3 for a prop, v2/v1->v4 and v3->v4 for phases and repeat); downgrades are refused.
-      const upgrades = { 1: [1, 2, 4], 2: [2, 3, 4], 3: [3, 4], 4: [4] };
+      const upgrades = { 1: [1, 2, 4, 5], 2: [2, 3, 4, 5], 3: [3, 4, 5], 4: [4, 5], 5: [5] };
       if (!upgrades[current.schemaVersion]?.includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Não é possível rebaixar nem pular versões da ação.");
       if (current.prop && document.prop && document.prop.id !== current.prop.id)
         throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");
@@ -1025,40 +1186,100 @@ async function handleActions(req, res, url) {
   throw actionError(404, "operation", "Operação desconhecida.");
 }
 
-// Listagem mínima (spec 116; a UI de listagem é da 117): paginação por offset opaco, filtro por nome, campos essenciais.
-async function listActions(params) {
-  const limitText = params.get("limit") ?? "20";
-  const cursorText = params.get("cursor") ?? "0";
-  const query = (params.get("query") ?? "").trim().toLocaleLowerCase("pt-BR");
-  if (!/^[0-9]{1,3}$/.test(limitText) || Number(limitText) < 1 || Number(limitText) > 50) throw actionError(400, "limit", "Limite deve ser de 1 a 50.");
-  if (!/^[0-9]{1,6}$/.test(cursorText)) throw actionError(400, "cursor", "Cursor inválido.");
-  if (query.length > 120) throw actionError(400, "query", "Busca com mais de 120 caracteres.");
-  await ensureActionsRoot();
-  const names = (await readdir(actionsRoot)).filter(name => name.endsWith(".json") && actionUuid.test(name.slice(0, -5)));
-  const documents = [];
-  for (const name of names) {
-    try { documents.push(await readAction(name.slice(0, -5))); }
-    catch (error) { console.error(JSON.stringify({ tool: "list_actions", skipped: name.slice(0, -5), status: error.status ?? 500 })); }
+// Ordem da lista e do cursor: nome (pt-BR) e, em empate, id. O cursor guarda a última ação da página.
+function actionOrder(a, b) {
+  return a.name.localeCompare(b.name, "pt-BR") || a.id.localeCompare(b.id);
+}
+function encodeActionCursor(document) {
+  return Buffer.from(JSON.stringify([document.name, document.id])).toString("base64url");
+}
+function decodeActionCursor(text) {
+  let value = null;
+  try { value = JSON.parse(Buffer.from(text, "base64url").toString("utf8")); } catch { value = null; }
+  if (!Array.isArray(value) || value.length !== 2 || typeof value[0] !== "string" || !actionUuid.test(value[1] ?? "")) {
+    throw actionError(400, "cursor", "Cursor inválido.");
   }
-  const matching = documents
-    .filter(document => document.name.toLocaleLowerCase("pt-BR").includes(query))
-    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR") || a.id.localeCompare(b.id));
-  const offset = Number(cursorText), limit = Number(limitText);
+  return { name: value[0], id: value[1] };
+}
+// Obsoleta: geração do catálogo diferente, ou clip/prop sem prévia pronta na geração atual.
+function isActionStale(document, catalog) {
+  if (!catalog || catalog.generationId !== document.catalogGenerationId) return true;
+  const ready = (type, asset) => catalog.items.some(entry => entry.type === type && entry.id === asset.guid + ":" + asset.localFileId && entry.status === "ready");
+  return document.segments.some(segment => !ready("animation", segment.clip)) || Boolean(document.prop && !ready("prop", document.prop.asset));
+}
+function actionSummary(document, catalog, updatedAt) {
+  const rig = catalog?.items.find(entry => entry.type === "model" && entry.id === document.rig.guid + ":" + document.rig.localFileId);
   return {
-    items: matching.slice(offset, offset + limit).map(document => ({
-      id: document.id, name: document.name, revision: document.revision,
-      schemaVersion: document.schemaVersion, segmentCount: document.segments.length,
-    })),
-    nextCursor: offset + limit < matching.length ? String(offset + limit) : null,
+    id: document.id, name: document.name, revision: document.revision, schemaVersion: document.schemaVersion,
+    segmentCount: document.segments.length, repeatMode: document.repeat?.mode ?? "once",
+    rig: { guid: document.rig.guid, localFileId: document.rig.localFileId, name: rig?.name ?? null },
+    updatedAt: updatedAt.toISOString(), stale: isActionStale(document, catalog),
   };
 }
 
-// Cópia com nova identidade: passa pela mesma validação e pelo catálogo atual antes de gravar.
+// Lista (spec 116, ampliada na 117): busca por nome, paginação por cursor de nome e id, resumo para a UI e o MCP.
+async function listActions(params) {
+  const limitText = params.get("limit") ?? "20";
+  const cursorText = params.get("cursor");
+  const query = (params.get("query") ?? "").trim().toLocaleLowerCase("pt-BR");
+  if (!/^[0-9]{1,3}$/.test(limitText) || Number(limitText) < 1 || Number(limitText) > 50) throw actionError(400, "limit", "Limite deve ser de 1 a 50.");
+  if (query.length > 120) throw actionError(400, "query", "Busca com mais de 120 caracteres.");
+  const after = cursorText === null ? null : decodeActionCursor(cursorText);
+  await ensureActionsRoot();
+  const catalog = await readSourceCatalog().catch(() => null);
+  const names = (await readdir(actionsRoot)).filter(name => name.endsWith(".json") && actionUuid.test(name.slice(0, -5)));
+  const found = [];
+  for (const name of names) {
+    try {
+      const document = await readAction(name.slice(0, -5));
+      if (!document.name.toLocaleLowerCase("pt-BR").includes(query)) continue;
+      const { mtime } = await stat(join(actionsRoot, name));
+      found.push({ document, updatedAt: mtime });
+    } catch (error) { console.error(JSON.stringify({ tool: "list_actions", skipped: name.slice(0, -5), status: error.status ?? 500 })); }
+  }
+  found.sort((a, b) => actionOrder(a.document, b.document));
+  const eligible = after ? found.filter(item => actionOrder(item.document, after) > 0) : found;
+  const limit = Number(limitText);
+  const page = eligible.slice(0, limit);
+  return {
+    items: page.map(({ document, updatedAt }) => actionSummary(document, catalog, updatedAt)),
+    nextCursor: eligible.length > limit ? encodeActionCursor(page.at(-1).document) : null,
+  };
+}
+
+// Nomes em uso: a cópia recebe "(cópia)" e, se ocupado, "(cópia 2)", "(cópia 3)"...
+async function uniqueCopyName(sourceName) {
+  const taken = new Set();
+  for (const name of await readdir(actionsRoot)) {
+    if (!name.endsWith(".json") || !actionUuid.test(name.slice(0, -5))) continue;
+    try { taken.add((await readAction(name.slice(0, -5))).name); }
+    catch { /* ação ilegível não ocupa nome */ }
+  }
+  const first = sourceName + " (cópia)";
+  if (!taken.has(first)) return first;
+  for (let number = 2; ; number += 1) {
+    const candidate = `${sourceName} (cópia ${number})`;
+    if (!taken.has(candidate)) return candidate;
+  }
+}
+
+// Cópia com novas identidades (ação, segmentos, prop e eventos); os eventos seguem os novos segmentos.
+// Passa pela mesma validação e pelo catálogo atual antes de gravar: se falhar, nada é gravado.
 async function duplicateAction(id) {
   return actionLock(id, async () => {
     const source = await readAction(id);
-    const copy = { ...source, id: randomUUID(), name: source.name + " (cópia)" };
+    const copy = structuredClone(source);
     delete copy.revision;
+    copy.id = randomUUID();
+    copy.name = await uniqueCopyName(source.name);
+    const segmentIds = new Map(copy.segments.map(segment => [segment.id, randomUUID()]));
+    copy.segments = copy.segments.map(segment => ({ ...segment, id: segmentIds.get(segment.id) }));
+    if (copy.prop) {
+      const propId = randomUUID();
+      copy.prop = { ...copy.prop, id: propId };
+      copy.events = copy.events.map(event => ({ ...event, id: randomUUID(), propInstanceId: propId,
+        segmentId: segmentIds.get(event.segmentId) ?? event.segmentId }));
+    }
     validateActionShape(copy);
     await validateActionCatalog(copy);
     normalizeActionProp(copy);
@@ -1066,6 +1287,38 @@ async function duplicateAction(id) {
     await saveAction(copy);
     return copy;
   });
+}
+
+// Exclusão (spec 117): recusa se a receita publicada ou o asset importado ainda referenciam a ação.
+// Falha fechada: se a conferência não é possível, a exclusão também é recusada.
+function referencesActionId(value, id) {
+  if (Array.isArray(value)) return value.some(item => referencesActionId(item, id));
+  if (!value || typeof value !== "object") return false;
+  if (value.source?.actionId === id) return true;
+  return Object.values(value).some(item => referencesActionId(item, id));
+}
+async function assetFiles(directory) {
+  const files = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await assetFiles(path));
+    else if (entry.name.endsWith(".asset")) files.push(path);
+  }
+  return files;
+}
+async function actionReferences(id) {
+  let recipes;
+  try { recipes = JSON.parse(await readFile(recipesPath, "utf8")); }
+  catch { throw httpError(503, "Não foi possível conferir as receitas publicadas; a exclusão foi recusada."); }
+  if (referencesActionId(recipes, id)) return "published";
+  let files;
+  try { files = await assetFiles(importedActionsRoot); }
+  catch { throw httpError(503, "Não foi possível conferir os assets importados; a exclusão foi recusada."); }
+  for (const file of files) {
+    const text = await readFile(file, "utf8").catch(() => { throw httpError(503, "Não foi possível ler um asset importado; a exclusão foi recusada."); });
+    if (text.split(/\r?\n/).some(line => line.trim() === "actionId: " + id)) return "imported";
+  }
+  return null;
 }
 
 const captureFields = ["revision", "point", "timeSeconds", "iterationLimit", "cameraPreset", "width", "height"];
@@ -1124,8 +1377,9 @@ async function renderActionCapture(id, input) {
     if (action.prop) {
       const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === action.prop.asset.guid + ":" + action.prop.asset.localFileId);
       if (!propItem?.previewPath) throw actionError(422, "prop.asset", "Prop sem prévia publicada na geração atual.");
+      const timed = normalizeTimingDocument(action);
       propPlan = { previewPath: propItem.previewPath, fit: action.prop.fit, anchor: action.prop.anchor,
-        segments: action.segments.map(segment => ({ id: segment.id, durationSeconds: segment.durationSeconds })), events: action.events ?? [] };
+        segments: timed.segments.map(segment => ({ id: segment.id, durationSeconds: segment.durationSeconds })), events: timed.events ?? [] };
     }
     const payload = { action, items, propPlan, timeSeconds, iterationLimit: request.iterationLimit ?? null,
       cameraPreset: request.cameraPreset, width: request.width, height: request.height };
@@ -1480,6 +1734,25 @@ async function handle(req, res) {
     }
     return;
   }
+  if (url.pathname === "/api/routine/day" && req.method === "GET") {
+    // Retrato da Rotina: Unity pela ponte; com o Unity fechado, o último retrato salvo deste contexto.
+    try {
+      response(res, 200, await routineDay.day(url.searchParams.get("context")), { "Cache-Control": "no-store" });
+    } catch (error) {
+      const status = error instanceof RoutineError ? error.status : 500;
+      response(res, status, { error: error instanceof RoutineError ? error.message : "Falha ao obter a rotina: " + error.message,
+        ...(error.accepted ? { accepted: error.accepted } : {}) }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
+  if (url.pathname === "/api/routine/live" && req.method === "GET") {
+    try {
+      response(res, 200, await routineDay.live(), { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, 500, { error: "Falha ao ler o estado ao vivo: " + error.message }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
   if (url.pathname === "/api/authoring-status" && req.method === "GET") {
     return response(res, 200, { configured: Boolean(agentToken), authorized: authorized(req) }, { "Cache-Control": "no-store" });
   }
@@ -1649,7 +1922,7 @@ async function handle(req, res) {
   if (url.pathname === "/api/actions" || url.pathname.startsWith("/api/actions/")) {
     if (!authorized(req)) return response(res, 403, { error: "Ações requerem a credencial do serviço local." });
     try { await handleActions(req, res, url); }
-    catch (error) { response(res, error.status ?? (error instanceof SyntaxError ? 400 : 500), { error: error.status ? error.message : "Falha ao processar ação.", field: error.field ?? "document" }, { "Cache-Control": "no-store" }); }
+    catch (error) { response(res, error.status ?? (error instanceof SyntaxError ? 400 : 500), { error: error.status ? error.message : "Falha ao processar ação.", field: error.field ?? "document", ...(error.code ? { code: error.code } : {}) }, { "Cache-Control": "no-store" }); }
     return;
   }
   if (url.pathname.startsWith("/api/authoring/")) {
@@ -1851,7 +2124,8 @@ async function handle(req, res) {
   }
   if (req.method === "GET") {
     // A tela simples de templates é a entrada; o Studio completo continua em /avancado.
-    const requested = url.pathname === "/" ? "templates.html" : url.pathname === "/avancado" ? "index.html" : url.pathname.slice(1);
+    const requested = url.pathname === "/" ? "templates.html" : url.pathname === "/avancado" ? "index.html"
+      : url.pathname === "/rotina" ? "routine.html" : url.pathname.slice(1);
     try {
       if (!staticFiles.has(requested) && !/^node_modules\/three\/(build|examples\/jsm)\/.+\.js$/.test(requested)) {
         throw new Error("Recurso estático indisponível.");

@@ -5,6 +5,7 @@
 // Confere fase/iteração na prévia, pedido de término, cancelamento simulado, salvar/reabrir e recusa
 // de prazo inválido sem substituir a revisão salva. Apaga as ações de teste ao final.
 import { chromium } from "playwright-core";
+import { removeTestActions } from "./check-cleanup.mjs";
 import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -67,8 +68,8 @@ await page.fill("#detachTime", String(work));
 await page.dispatchEvent("#detachTime", "change");
 await page.waitForTimeout(150);
 
-await page.click("#previewSequence");
-await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 });
+await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
+await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 check("botão de término habilitado em until_stop", await page.isEnabled("#requestStop"));
 
 const atEnter = await seek(enter / 2);
@@ -112,6 +113,8 @@ check("arquivo salvo é schema v4 com fases e repetição", saved?.schemaVersion
 
 await page.reload();
 await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+// "Abrir por ID" é o caminho avançado (spec 117): o bloco começa fechado.
+await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
 await page.fill("#actionIdInput", id);
 await page.click("#loadAction");
 await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Ação aberta"), null, { timeout: 20000 });
@@ -135,9 +138,7 @@ check("sem erros de página", errors.length === 0, errors.join(" | "));
 await browser.close();
 
 // Limpeza: remove somente as ações criadas por esta verificação.
-for (const item of created.filter(Boolean)) {
-  try { unlinkSync(join(definitions, item + ".json")); } catch { /* já removida */ }
-}
+for (const line of await removeTestActions(new URL(url).origin, token, created)) console.log("limpeza:", line);
 const failed = results.filter(r => !r.ok).length;
 console.log(`\n${results.length - failed}/${results.length} verificações passaram. Ações de teste: ${created.filter(Boolean).join(", ")}`);
 process.exit(failed ? 1 : 0);

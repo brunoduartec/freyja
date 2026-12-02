@@ -86,18 +86,18 @@ namespace Freyja.StudioProof.Editor
             if (existing && !(existing is StudioAction)) throw new InvalidOperationException("Destino ocupado por outro tipo de asset.");
             var doc = ParseObject(json);
             var declaredVersion = doc["schemaVersion"]?.Type == JTokenType.Integer ? (int)doc["schemaVersion"] : 0;
-            Fields(doc, declaredVersion == 4
+            Fields(doc, declaredVersion >= 4
                 ? "schemaVersion,id,name,catalogGenerationId,rig,segments,prop,events,repeat,revision"
                 : declaredVersion == 3
                 ? "schemaVersion,id,name,catalogGenerationId,rig,segments,prop,events,revision"
                 : "schemaVersion,id,name,catalogGenerationId,rig,segments,revision");
-            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] < 1 || (int)doc["schemaVersion"] > 4)) throw new InvalidOperationException("Schema inválido.");
+            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] < 1 || (int)doc["schemaVersion"] > 5)) throw new InvalidOperationException("Schema inválido.");
             var schemaVersion = (int)doc["schemaVersion"];
             Uuid(doc["id"]); Str(doc["name"]); Hex(doc["revision"], 64); Hex(doc["catalogGenerationId"], 32);
             var rig = doc["rig"] as JObject; Fields(rig, "guid,localFileId,signature"); Identity(rig); Hex(rig["signature"],64);
             var segments = doc["segments"] as JArray;
-            if (segments == null || segments.Count < 1 || segments.Count > (schemaVersion == 1 ? 1 : schemaVersion == 4 ? 6 : 3))
-                throw new InvalidOperationException(schemaVersion == 1 ? "A v1 exige exatamente um segmento." : schemaVersion == 4 ? "A v4 exige de um a seis segmentos." : "A v2 exige de um a três segmentos.");
+            if (segments == null || segments.Count < 1 || segments.Count > (schemaVersion == 1 ? 1 : schemaVersion >= 4 ? 6 : 3))
+                throw new InvalidOperationException(schemaVersion == 1 ? "A v1 exige exatamente um segmento." : schemaVersion >= 4 ? "A v4 ou v5 exige de um a seis segmentos." : "A v2 exige de um a três segmentos.");
             var segmentIds = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             var copy = (JObject)doc.DeepClone(); copy.Remove("revision");
             if (Hash(Canonical(copy)) != (string)doc["revision"]) throw new InvalidOperationException("Revisão não corresponde ao conteúdo.");
@@ -116,28 +116,41 @@ namespace Freyja.StudioProof.Editor
             for (var i = 0; i < segments.Count; i++)
             {
                 if (!(segments[i] is JObject segment)) throw new InvalidOperationException($"Segmento {i + 1} inválido.");
-                Fields(segment, schemaVersion == 4 ? "id,clip,durationSeconds,playback,speed,phase" : "id,clip,durationSeconds,playback,speed"); Uuid(segment["id"]);
+                FieldsWithOptional(segment, schemaVersion == 5 ? "id,clip,durationSeconds,playback,speed,phase,clipIn,clipOut,transitionIn"
+                    : schemaVersion == 4 ? "id,clip,durationSeconds,playback,speed,phase" : "id,clip,durationSeconds,playback,speed", schemaVersion == 5 ? "source" : ""); Uuid(segment["id"]);
+                TemplateSource(segment["source"]);
                 if (!segmentIds.Add((string)segment["id"])) throw new InvalidOperationException("IDs de segmento devem ser únicos.");
                 var clipId = segment["clip"] as JObject; Fields(clipId,"guid,localFileId"); Identity(clipId);
-                if ((string)segment["playback"] != "once" || !Number(segment["speed"], out var speed) || speed != 1 ||
-                    !Number(segment["durationSeconds"], out var duration) || duration <= 0)
+                if (!Number(segment["speed"], out var speed) || (schemaVersion != 5 && speed != 1) ||
+                    (string)segment["playback"] != "once" || !Number(segment["durationSeconds"], out var duration) || duration <= 0)
                     throw new InvalidOperationException($"Playback ou duração inválidos no segmento {i + 1}.");
+                // v5 (spec 118): trecho e velocidade; a duração é efetiva, (fim − início) / velocidade.
+                double clipIn = 0, clipOut = 0;
+                if (schemaVersion == 5) ValidateTimingV5(segment, speed, duration, i + 1, (string)doc["catalogGenerationId"], (string)rig["signature"], out clipIn, out clipOut);
                 var matches = items.OfType<JObject>().Where(item => (string)item["type"] == "animation" &&
                     (string)item["guid"] == (string)clipId["guid"] && (string)item["localFileId"] == (string)clipId["localFileId"]).ToArray();
                 if (matches.Length != 1) throw new InvalidOperationException($"Clip ausente ou duplicado no catálogo no segmento {i + 1}.");
                 var item = matches[0];
                 catalogItems[i] = item; durations[i] = duration;
-                if ((string)item["status"] != "ready" || (bool?)item["loop"] != false ||
+                // Spec 129: clip em loop só na v5 e só na fase execute; nas demais o catálogo precisa dizer false.
+                var loop = (bool?)item["loop"];
+                var loopAllowed = loop == true && schemaVersion == 5 && (string)segment["phase"] == "execute";
+                if ((string)item["status"] != "ready" || (loop != false && !loopAllowed) ||
                     (string)item["sourceAsset"]?["guid"] != (string)clipId["guid"] || (string)item["sourceAsset"]?["localFileId"] != (string)clipId["localFileId"] ||
                     (string)item["character"]?["guid"] != (string)rig["guid"] || (string)item["character"]?["localFileId"] != (string)rig["localFileId"] ||
-                    (string)item["rigSignature"] != (string)rig["signature"] || !Number(item["durationSeconds"], out var catalogDuration) || catalogDuration != duration)
+                    (string)item["rigSignature"] != (string)rig["signature"] || !Number(item["durationSeconds"], out var catalogDuration) ||
+                    (schemaVersion != 5 && catalogDuration != duration) || (schemaVersion == 5 && clipOut > catalogDuration + 1e-4))
                     throw new InvalidOperationException($"Catálogo, rig ou duração incompatíveis no segmento {i + 1}.");
                 var clip = Resolve(clipId) as AnimationClip;
-                if (!clip || !clip.isHumanMotion || AnimationUtility.GetAnimationClipSettings(clip).loopTime || Math.Abs(clip.length - duration) > 0.00001)
+                var clipOk = schemaVersion == 5
+                    ? clip && clip.isHumanMotion && AnimationUtility.GetAnimationClipSettings(clip).loopTime == (loop == true) && clip.length + 1e-4 >= clipOut
+                    : clip && clip.isHumanMotion && !AnimationUtility.GetAnimationClipSettings(clip).loopTime && Math.Abs(clip.length - duration) <= 0.00001;
+                if (!clipOk)
                     throw new InvalidOperationException($"Clip original indisponível ou incompatível no segmento {i + 1}.");
+                if (schemaVersion == 5 && (clipIn > 0 || clipOut < catalogDuration - 1e-4)) RequireCapability("trim", i + 1, (string)doc["catalogGenerationId"], (string)rig["signature"]);
                 clips[i] = clip;
             }
-            if (schemaVersion == 4) { ValidatePhases(segments); ValidateRepeat(doc["repeat"]); }
+            if (schemaVersion >= 4) { ValidatePhases(segments); ValidateRepeat(doc["repeat"]); }
             GameObject propPrefab = null;
             var eventTimes = Array.Empty<double>();
             if (schemaVersion >= 3) (propPrefab, eventTimes) = ValidateProp(doc, items, catalogItems, durations, schemaVersion);
@@ -170,7 +183,7 @@ namespace Freyja.StudioProof.Editor
                 Set(s,"rigGuid",rig["guid"]); Set(s,"rigLocalFileId",rig["localFileId"]); Set(s,"rigSignature",rig["signature"]);
                 Set(s,"segmentId",seg["id"]); Set(s,"clipGuid",seg["clip"]["guid"]); Set(s,"clipLocalFileId",seg["clip"]["localFileId"]);
                 var version=(int)d["schemaVersion"]; s.FindProperty("schemaVersion").intValue=version;
-                var repeat=version==4?(JObject)d["repeat"]:null;
+                var repeat=version>=4?(JObject)d["repeat"]:null;
                 s.FindProperty("repeatMode").stringValue=repeat==null?"once":(string)repeat["mode"];
                 s.FindProperty("repeatCount").intValue=repeat!=null&&repeat["count"]?.Type==JTokenType.Integer?(int)repeat["count"]:0;
                 s.FindProperty("stopMaxWaitSeconds").floatValue=repeat!=null&&repeat["stop"] is JObject stop?(float)(double)stop["maxWaitSeconds"]:0f;
@@ -184,7 +197,10 @@ namespace Freyja.StudioProof.Editor
                     target.FindPropertyRelative("clipLocalFileId").stringValue=(string)source["clip"]["localFileId"];
                     target.FindPropertyRelative("durationSeconds").floatValue=(float)(double)source["durationSeconds"];
                     target.FindPropertyRelative("clip").objectReferenceValue=p.clips[i];
-                    target.FindPropertyRelative("phase").stringValue=version==4?(string)source["phase"]:"execute";
+                    target.FindPropertyRelative("phase").stringValue=version>=4?(string)source["phase"]:"execute";
+                    target.FindPropertyRelative("speed").floatValue=version==5?(float)(double)source["speed"]:1f;
+                    target.FindPropertyRelative("clipIn").floatValue=version==5?(float)(double)source["clipIn"]:0f;
+                    target.FindPropertyRelative("clipOut").floatValue=version==5?(float)(double)source["clipOut"]:(float)(double)source["durationSeconds"];
                 }
                 ApplyProp(s, d, p);
                 s.ApplyModifiedProperties();
@@ -209,6 +225,10 @@ namespace Freyja.StudioProof.Editor
                 values.Add(segment.FindPropertyRelative("clipGuid").stringValue ?? "");
                 values.Add(segment.FindPropertyRelative("clipLocalFileId").stringValue ?? "");
                 values.Add(segment.FindPropertyRelative("durationSeconds").floatValue.ToString("R",CultureInfo.InvariantCulture));
+                if (s.FindProperty("schemaVersion").intValue==5)
+                    values.Add("v5|"+segment.FindPropertyRelative("speed").floatValue.ToString("R",CultureInfo.InvariantCulture)+"|"+
+                        segment.FindPropertyRelative("clipIn").floatValue.ToString("R",CultureInfo.InvariantCulture)+"|"+
+                        segment.FindPropertyRelative("clipOut").floatValue.ToString("R",CultureInfo.InvariantCulture));
                 if (clip && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clip,out string guid,out long id)) values.Add(guid+":"+id.ToString(CultureInfo.InvariantCulture));
                 else values.Add(clip ? "unstable-reference" : "missing-reference");
             }
@@ -218,7 +238,7 @@ namespace Freyja.StudioProof.Editor
                 if (legacy && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(legacy,out string guid,out long id)) values.Add(guid+":"+id.ToString(CultureInfo.InvariantCulture));
                 else values.Add(legacy ? "unstable-reference" : "missing-reference");
             }
-            var isLifecycle=s.FindProperty("schemaVersion").intValue==4;
+            var isLifecycle=s.FindProperty("schemaVersion").intValue>=4;
             if (isLifecycle)
             {
                 values.Add("v4|"+s.FindProperty("repeatMode").stringValue+"|"+s.FindProperty("repeatCount").intValue.ToString(CultureInfo.InvariantCulture)+"|"+
@@ -257,7 +277,8 @@ namespace Freyja.StudioProof.Editor
                 return (null, Array.Empty<double>());
             }
             var prop = doc["prop"] as JObject;
-            Fields(prop, "id,asset,anchor,fit"); Uuid(prop["id"]);
+            FieldsWithOptional(prop, "id,asset,anchor,fit", schemaVersion == 5 ? "source" : ""); Uuid(prop["id"]);
+            TemplateSource(prop["source"]);
             var propAsset = prop["asset"] as JObject; Fields(propAsset, "guid,localFileId"); Identity(propAsset);
             var anchor = prop["anchor"] as JObject; Fields(anchor, "semanticId,nodePath");
             var semantic = (string)anchor["semanticId"];
@@ -282,7 +303,7 @@ namespace Freyja.StudioProof.Editor
             if (!prefab) throw new InvalidOperationException("Prefab original do prop indisponível.");
 
             var segments = (JArray)doc["segments"];
-            if (schemaVersion == 4) return (prefab, ValidateLifecycleEvents((string)prop["id"], eventsToken, segments, durations));
+            if (schemaVersion >= 4) return (prefab, ValidateLifecycleEventsFor((string)prop["id"], eventsToken, segments, durations, schemaVersion == 5));
 
             var starts = new System.Collections.Generic.Dictionary<string,(double start, double duration)>(StringComparer.Ordinal);
             double cursor = 0;
@@ -312,6 +333,39 @@ namespace Freyja.StudioProof.Editor
             if (Math.Abs(attach - detach) < 1e-9) throw new InvalidOperationException("Attach e detach não podem ocupar o mesmo tempo global.");
             if (attach > detach) throw new InvalidOperationException("O attach deve preceder o detach na sequência.");
             return (prefab, times);
+        }
+
+        // v5 (spec 118): recusa velocidade, trecho e transição sem capacidade aprovada e mantém a Unity como autoridade.
+        private static readonly string TimingCapabilitiesPath = Path.Combine(Application.dataPath, "_Project/Studio/Actions/timing-capabilities.json");
+        // Testes Edit Mode apontam para um arquivo de fixture; em uso normal é nulo.
+        internal static string TimingCapabilitiesOverride;
+        private static void ValidateTimingV5(JObject segment, double speed, double duration, int number, string generationId, string rigSignature, out double clipIn, out double clipOut)
+        {
+            if (!Number(segment["clipIn"], out clipIn) || !Number(segment["clipOut"], out clipOut)) throw new InvalidOperationException($"Trecho inválido no segmento {number}.");
+            if (speed < 0.25 - 1e-9 || speed > 4 + 1e-9) throw new InvalidOperationException($"Velocidade fora de 0,25–4 no segmento {number}.");
+            if (clipIn < 0 || clipOut <= clipIn || clipOut - clipIn < 1.0 / 30 - 1e-9) throw new InvalidOperationException($"Trecho inválido no segmento {number}.");
+            if (Math.Abs(duration - (clipOut - clipIn) / speed) > 1e-4) throw new InvalidOperationException($"Duração efetiva difere do trecho no segmento {number}.");
+            var transition = segment["transitionIn"] as JObject;
+            var kind = (string)transition?["kind"];
+            if (kind == "crossfade") throw new InvalidOperationException($"Crossfade no segmento {number}: runtime de mistura ainda não implementado (capacidade não aprovada).");
+            if (kind != "cut") throw new InvalidOperationException("Transição deve ser cut ou crossfade.");
+            if (speed != 1) RequireCapability("speed", number, generationId, rigSignature);
+        }
+        private static void RequireCapability(string name, int number, string generationId, string rigSignature)
+        {
+            var path = TimingCapabilitiesOverride ?? TimingCapabilitiesPath;
+            if (!File.Exists(path)) throw new InvalidOperationException("Capacidades de tempo ausentes.");
+            var caps = ParseObject(File.ReadAllText(path));
+            var entry = (caps["capabilities"] as JObject)?[name] as JObject;
+            var sameGeneration = (string)caps["generationId"] == generationId && (string)caps["rigSignature"] == rigSignature;
+            if ((bool?)entry?["enabled"] != true || !sameGeneration)
+                throw new InvalidOperationException($"Capacidade de tempo \"{name}\" não aprovada para esta geração e rig no segmento {number}.");
+        }
+        private static double ClipToEffective(JObject segment, double clipTime)
+        {
+            Number(segment["clipIn"], out var clipIn); Number(segment["clipOut"], out var clipOut); Number(segment["speed"], out var speed);
+            if (clipTime < clipIn - 1e-9 || clipTime > clipOut + 1e-9) throw new InvalidOperationException("Evento fora do trecho do segmento: reancore ou remova o evento.");
+            return Math.Min(Math.Max((clipTime - clipIn) / speed, 0), (clipOut - clipIn) / speed);
         }
 
         // v4 (spec 114): fases contíguas, até três segmentos por fase, ao menos uma execução.
@@ -358,7 +412,10 @@ namespace Freyja.StudioProof.Editor
 
         // Mesmas regras de validateLifecycleEvents no servidor: sem posições repetidas no mesmo segmento, anexo e
         // desanexo balanceados por iteração e prop desanexado ao fim da saída. Retorna o tempo local de cada evento.
-        private static double[] ValidateLifecycleEvents(string propId, JArray eventsToken, JArray segments, double[] durations)
+        private static double[] ValidateLifecycleEvents(string propId, JArray eventsToken, JArray segments, double[] durations) =>
+            ValidateLifecycleEventsFor(propId, eventsToken, segments, durations, false);
+
+        private static double[] ValidateLifecycleEventsFor(string propId, JArray eventsToken, JArray segments, double[] durations, bool v5)
         {
             var index = new System.Collections.Generic.Dictionary<string,int>(StringComparer.Ordinal);
             for (var i = 0; i < segments.Count; i++) index[(string)segments[i]["id"]] = i;
@@ -368,13 +425,20 @@ namespace Freyja.StudioProof.Editor
             for (var i = 0; i < eventsToken.Count; i++)
             {
                 var ev = eventsToken[i] as JObject;
-                Fields(ev, "id,propInstanceId,type,segmentId,localTimeSeconds"); Uuid(ev["id"]);
+                Fields(ev, v5 ? "id,propInstanceId,type,segmentId,clipTimeSeconds" : "id,propInstanceId,type,segmentId,localTimeSeconds"); Uuid(ev["id"]);
                 if (!ids.Add((string)ev["id"])) throw new InvalidOperationException("ID de evento repetido.");
                 if ((string)ev["propInstanceId"] != propId) throw new InvalidOperationException("Evento referencia outra instância de prop.");
                 var type = (string)ev["type"];
                 if (type != "attach" && type != "detach") throw new InvalidOperationException("Tipo de evento não suportado.");
                 if (!index.TryGetValue((string)ev["segmentId"], out var si)) throw new InvalidOperationException("O segmento do evento não existe na sequência.");
-                if (!Number(ev["localTimeSeconds"], out var local) || local < 0 || local > durations[si]) throw new InvalidOperationException("Tempo local fora da duração do segmento.");
+                double local;
+                if (v5)
+                {
+                    // v5: tempo do clip; fora do trecho recusa (nunca descarta) e converte para tempo efetivo.
+                    if (!Number(ev["clipTimeSeconds"], out var clipTime)) throw new InvalidOperationException("Tempo do clip inválido.");
+                    local = ClipToEffective(segments[si] as JObject, clipTime);
+                }
+                else if (!Number(ev["localTimeSeconds"], out local) || local < 0 || local > durations[si]) throw new InvalidOperationException("Tempo local fora da duração do segmento.");
                 locals[i] = local;
                 parsed.Add((type, si, local, (string)segments[si]["phase"], i));
             }
@@ -436,7 +500,7 @@ namespace Freyja.StudioProof.Editor
                 target.FindPropertyRelative("propInstanceId").stringValue = (string)source["propInstanceId"];
                 target.FindPropertyRelative("eventType").stringValue = (string)source["type"];
                 target.FindPropertyRelative("segmentId").stringValue = (string)source["segmentId"];
-                if ((int)d["schemaVersion"] == 4) target.FindPropertyRelative("localTimeSeconds").floatValue = (float)p.eventTimes[i];
+                if ((int)d["schemaVersion"] >= 4) target.FindPropertyRelative("localTimeSeconds").floatValue = (float)p.eventTimes[i];
                 else target.FindPropertyRelative("globalTimeSeconds").floatValue = (float)p.eventTimes[i];
             }
         }
@@ -451,6 +515,25 @@ namespace Freyja.StudioProof.Editor
         private static string RigSignature(Transform root) => Hash(string.Join("\n",root.GetComponentsInChildren<Transform>(true).Select(t => { var parts=new System.Collections.Generic.Stack<string>(); for(var c=t;c && c!=root;c=c.parent) parts.Push(c.name); return string.Join("/",parts); })));
         private static string Hash(string value) { using var sha=SHA256.Create(); return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(value))).Replace("-", "").ToLowerInvariant(); }
         private static void Fields(JObject o,string fields) { if (o == null || !o.Properties().Select(p=>p.Name).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(fields.Split(',').OrderBy(x=>x,StringComparer.Ordinal))) throw new InvalidOperationException("Campos ausentes ou não suportados."); }
+        // Spec 129: campos obrigatórios e opcionais (o opcional pode faltar, mas nenhum outro é aceito).
+        private static void FieldsWithOptional(JObject o, string required, string optional)
+        {
+            if (o == null) throw new InvalidOperationException("Campos ausentes ou não suportados.");
+            var names = o.Properties().Select(p => p.Name).ToArray();
+            var requiredNames = required.Split(',');
+            var allowed = requiredNames.Concat(optional.Split(',').Where(x => x.Length > 0)).ToArray();
+            if (requiredNames.Any(x => !names.Contains(x)) || names.Any(x => !allowed.Contains(x)))
+                throw new InvalidOperationException("Campos ausentes ou não suportados.");
+        }
+        // Spec 129: origem do template (kind/templateId/revision). Ausente é válido; presente precisa ser exato.
+        private static void TemplateSource(JToken source)
+        {
+            if (source == null) return;
+            var o = source as JObject;
+            FieldsWithOptional(o, "kind,templateId,revision", "");
+            if ((string)o["kind"] != "tooluse") throw new InvalidOperationException("Origem desconhecida.");
+            Uuid(o["templateId"]); Uuid(o["revision"]);
+        }
         private static void Str(JToken t) { if (t?.Type != JTokenType.String || string.IsNullOrWhiteSpace((string)t)) throw new InvalidOperationException("Texto inválido."); }
         private static void Hex(JToken t,int length) { Str(t); if (!Regex.IsMatch((string)t,"^[a-f0-9]{"+length+"}$")) throw new InvalidOperationException("Identidade inválida."); }
         private static void Uuid(JToken t) { Str(t); if (!Guid.TryParseExact((string)t,"D",out _)) throw new InvalidOperationException("UUID inválido."); }

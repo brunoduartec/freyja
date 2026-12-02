@@ -30,6 +30,8 @@ namespace Freyja.StudioProof.Editor
             public string characterName, characterPath;
             public string exportedName, rigSignature;
             public float durationSeconds, heightMeters;
+            // Spec 129 (T007): escala da mão relativa à raiz do personagem, medida no modelo preparado (0 = não medida).
+            public float handScale, leftHandScale;
             public float preparedScaleFactor = 1f;
             public bool loop, scaleProfileApplied;
             public Bone[] bones;

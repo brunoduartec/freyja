@@ -128,7 +128,7 @@ if (clipValues.length) {
   const dotShown = await page.$eval("#tabAction .unsaved-dot", (dot) => !dot.hidden).catch(() => false);
   const segments = await page.$$eval("#sequenceSegments > li", (items) => items.length);
   check("Ação: adicionar clip marca rascunho não salvo", dotShown && segments === 1, `marcador ${dotShown}, segmentos ${segments}`);
-  check("Ação: prévia habilitada com um segmento", !(await page.$eval("#previewSequence", (b) => b.disabled)));
+  check("Ação: prévia carregada com um segmento (sem botão)", await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 }).then(() => true, () => false));
 
   // Sai para o Encaixe e volta pela barra: o rascunho continua.
   await page.click('.studio-nav a:has-text("Ação")');

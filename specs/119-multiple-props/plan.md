@@ -10,7 +10,7 @@ Schema **v6** troca `prop` (único) por `props[]` e acrescenta o evento `transfe
 
 **Language/Version**: Node.js 22, JS + Three.js, C# Unity 6000.3.25f1.
 
-**Storage**: documento v6; encaixes salvos em `Studio/Attachments/` só lidos para cópia/aviso.
+**Storage**: documento v6; templates `.tooluse` (`Studio/Templates/`, 120/129) como origem de cada instância, só lidos para cópia/aviso. Encaixes antigos de `Studio/Attachments/` não são origem nova.
 
 **Testing**: `node --test` (estado por instância, ordem estável, transfer válido/ inválido, regressão v1–v5); Edit Mode (importador v6, prefabs/ossos); Play Mode (dois props, transfer, cancelamento em cada intervalo, dois NPCs); Player; checagem no navegador.
 
@@ -28,7 +28,7 @@ Schema **v6** troca `prop` (único) por `props[]` e acrescenta o evento `transfe
 
 ## Architecture Decisions
 
-1. **Snapshot + `source` informativo**: evita que editar um encaixe compartilhado mude ações em silêncio; o editor compara `source.revision` com a revisão atual e oferece "atualizar a partir da origem".
+1. **Snapshot + `source` informativo (a origem passa a ser um template `.tooluse`, via 129)**: evita que editar um encaixe compartilhado mude ações em silêncio; o editor compara `source.revision` com a revisão atual e oferece "atualizar a partir da origem".
 2. **Ordem de eventos simultâneos**: por tipo (`detach` < `transfer` < `attach`) e depois por `propInstanceId`; documentado e testado igual no Node e no Play Mode.
 3. **Transfer**: evento com `toAnchor` e `toFit`; o estado derivado guarda o encaixe atual por instância.
 4. **Runtime**: `Dictionary<string, GameObject>` por execução em `NpcUnityActivityPorts`; o claim/reserva existente cobre o conjunto da execução; limpeza itera o mapa e é idempotente.

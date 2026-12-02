@@ -1,6 +1,8 @@
 // Estado de ciclo da ação (spec 114, schema v4): fase, iteração, segmento, tempo local e prop.
 // Função pura: o mesmo (documento, tempo, pedido de término) produz o mesmo estado, em preview e nos testes.
 // Documentos v1–v3 (sem `phase` e sem `repeat`) equivalem a uma execução `once` sem entrada nem saída.
+// Documentos v5 (spec 118) são normalizados para tempo efetivo em action-timing-state.js antes do cálculo.
+import { normalizeTimingDocument } from "./action-timing-state.js";
 
 const EPS = 1e-9;
 const PHASE_RANK = { enter: 0, execute: 1, exit: 2 };
@@ -11,7 +13,8 @@ function finiteNonNegative(value, message) {
   if (!Number.isFinite(value) || value < 0) throw new RangeError(message);
 }
 
-function buildModel(document, options) {
+function buildModel(input, options) {
+  const document = normalizeTimingDocument(input);
   if (!document || !Array.isArray(document.segments) || document.segments.length < 1) {
     throw new RangeError("A ação não tem segmentos.");
   }
@@ -230,8 +233,15 @@ export function absoluteTimeAt(document, point, options = {}) {
 
 /** Documento de ciclo a partir de uma ação salva (mesma forma usada pela prévia do Studio). */
 export function lifecycleDocumentOf(action) {
+  const v5 = action.schemaVersion === 5;
   return {
-    segments: action.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute" })),
+    schemaVersion: v5 ? 5 : undefined,
+    segments: action.segments.map((segment) => ({
+      id: segment.id,
+      durationSeconds: segment.durationSeconds,
+      phase: segment.phase ?? "execute",
+      ...(v5 ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
+    })),
     events: action.events ?? [],
     repeat: action.repeat ?? { mode: "once", count: null, stop: null },
   };

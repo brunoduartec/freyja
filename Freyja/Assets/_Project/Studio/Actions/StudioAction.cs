@@ -12,6 +12,8 @@ namespace Freyja.Studio.Actions
         [SerializeField] private AnimationClip clip;
         // v4 (spec 114): "enter", "execute" ou "exit". Vazio em v1–v3, tratado como execução.
         [SerializeField] private string phase;
+        // v5 (spec 118): velocidade e trecho do clip. v1–v4 deixam 1, 0 e 0 (clipOut 0 = clip inteiro).
+        [SerializeField] private float speed = 1f, clipIn, clipOut;
 
         public string Id => segmentId;
         public string ClipGuid => clipGuid;
@@ -19,6 +21,11 @@ namespace Freyja.Studio.Actions
         public float DurationSeconds => durationSeconds;
         public AnimationClip Clip => clip;
         public string Phase => string.IsNullOrEmpty(phase) ? "execute" : phase;
+        public float Speed => speed > 0f ? speed : 1f;
+        public float ClipIn => clipIn;
+        public float ClipOut => clipOut > 0f ? clipOut : clip ? clip.length : durationSeconds;
+        // Tempo efetivo dentro do segmento -> tempo do clip (FR-006: trecho e velocidade por execução).
+        public float ClipTimeAt(float effectiveLocal) => clipIn + effectiveLocal * Speed;
 
         public StudioActionSegment() { }
 
@@ -99,7 +106,7 @@ namespace Freyja.Studio.Actions
         public string RigSignature => rigSignature;
         public int SchemaVersion => schemaVersion;
         // Ação com fases e repetição (v4): o binding usa o ciclo em vez da sequência linear.
-        public bool IsLifecycle => schemaVersion == 4;
+        public bool IsLifecycle => schemaVersion >= 4;
         public string RepeatMode => string.IsNullOrEmpty(repeatMode) ? "once" : repeatMode;
         public int RepeatCount => repeatCount;
         public float StopMaxWaitSeconds => stopMaxWaitSeconds;

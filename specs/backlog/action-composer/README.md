@@ -16,8 +16,10 @@ Fonte: `freyja-action-composer-prompts.zip` (SHA-256 `ac0d3a53…eb74689f7`), av
 | 4 | [116 · MCP e aceite ponta a ponta](../../116-action-mcp-e2e/spec.md) | 08.6 | — | 115 | `116-action-mcp-e2e` |
 | 5 | [117 · Biblioteca e timeline](../../117-action-library-timeline/spec.md) | 08.1/08.2/08.3 (adiados) | — | 114 | `117-action-library-timeline` |
 | 6 | [118 · Tempo do segmento](../../118-segment-timing/spec.md) | 08.2 (adiado) | v5 | 114 (+115) | `118-segment-timing` |
+| 7 | [129 · Templates no Composer e reprodução da ação](../../129-template-in-composer/spec.md) | pedido do usuário (01/12) | — | 117, 118 | `129-template-in-composer` |
+| 8 | [127 · Rotina do dia no Studio](../../127-routine-day-view/spec.md) | estudo de visualização | — | 117 | `127-routine-day-view` |
 | — | [128 · Passo de deslocamento (goto)](../../128-action-goto/spec.md) | pedido do usuário (01/12) | próxima livre | 114, 115, 117 | `128-action-goto` |
-| 7 | [119 · Vários props](../../119-multiple-props/spec.md) | 08.3 (adiado) | v6 | 109, 114 | `119-multiple-props` |
+| 10 | [119 · Vários props](../../119-multiple-props/spec.md) | 08.3 (adiado) | v6 | 109, 114 | `119-multiple-props` |
 
 **MVP do composer** = 109 → 114 → 115 → 116. As 117–119 fecham os itens que o ZIP pediu e o roadmap adiou; 117 pode ser antecipada (só depende da 114) se a falta de lista de ações atrapalhar.
 
@@ -50,3 +52,11 @@ Todas as versões anteriores continuam válidas e com o mesmo significado. Se 11
 - **109 T001** exige 107 aceita (validada em 01/12) e T019/T020 da 108. T020 (cinco participantes) depende do usuário; decidir se ela bloqueia a 109 ou fica registrada como pendência de UX.
 - **108**: cada "Salvar" de encaixe gera revisão nova mesmo sem mudança (registrado em `specs/108-studio-selection-ux/tasks.md`).
 - **112 T015/T031**: seletor de pasta nativo e teste com Unity fechado precisam de interação humana.
+
+## Ordem de execução atual (01/12/2026)
+
+118 (fechando) → **129 Templates no Composer e reprodução** → 127 Rotina do dia → 128 goto → 119 Vários props. Backlog: crossfade; edição da agenda na Rotina e Interaction Point Editor. As linhas 127 e 128 da tabela estão nas suas branches e entram aqui no merge.
+
+## Próximo passo depois da 127
+
+- **Edição da agenda na Rotina**: arrastar horários, soltar uma ação num bloco, diff e gravação pelo caminho validado (hoje a tela é só leitura). Entra junto com o Interaction Point Editor (`backlog-interaction-point-schedule-editor.md`).

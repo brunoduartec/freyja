@@ -1,5 +1,5 @@
 // Smoke das ferramentas de ação pelo serviço mcp do Docker (stdio, cliente SDK real).
-// Cria duas ações de teste em Studio/Actions/Definitions: a limpeza é manual (não há ferramenta de exclusão).
+// Cria duas ações de teste em Studio/Actions/Definitions e as apaga ao final com delete_action (spec 117).
 import { randomUUID } from "node:crypto";
 import { connectMcp } from "./mcp-connect.mjs";
 
@@ -47,7 +47,39 @@ check("exportar revisão atual", exported.id === newId && exported.revision === 
 const listed = payload(await call("list_actions", { query: "Smoke MCP 116", limit: 50 }));
 check("listar encontra as ações de teste", listed.items.some(item => item.id === newId) && listed.items.some(item => item.id === duplicated.id));
 
-console.log("\nCriadas nesta execução (limpeza manual):", newId, duplicated.id);
+// Spec 129 (T007): adicionar template pelo MCP. A ação de referência é v4; convertemos a cópia para v5 (sem prop)
+// e adicionamos o clip "Pescar com vara" (loop) na Execução, pelo mesmo caminho da aba Ação.
+const templateId = randomUUID();
+const v5Copy = { ...current, id: templateId, name: "Smoke MCP 129 template", schemaVersion: 5, prop: null, events: [],
+  segments: current.segments.map(segment => ({ ...segment, phase: segment.phase ?? "execute", speed: 1, clipIn: 0, clipOut: segment.durationSeconds, transitionIn: { kind: "cut" } })) };
+const made = payload(await call("create_action", { document: v5Copy }));
+check("criar cópia v5 sem prop para o template", made.status === 201, `status ${made.status}`);
+const madeEtag = payload(await call("get_action", { id: templateId })).etag;
+const before = payload(await call("get_action", { id: templateId })).segments.length;
+const added = payload(await call("add_template_to_action", { id: templateId, etag: madeEtag, template: "Pescar_com_vara.tooluse", mode: "clip", phase: "execute" }));
+check("adicionar template (clip na Execução) pelo MCP", added.status === 200 && added.segments.length === before + 1 && added.segments.some(s => s.source?.kind === "tooluse"),
+  added.error ? added.error : `segmentos ${before} → ${added.segments?.length}`);
+const etagNow = payload(await call("get_action", { id: templateId })).etag;
+const refusedPhase = payload(await call("add_template_to_action", { id: templateId, etag: etagNow, template: "Pescar_com_vara.tooluse", mode: "clip", phase: "enter" }));
+check("loop fora da Execução é recusado pelo MCP com motivo", refusedPhase.status === 422 && /Execução/.test(refusedPhase.error ?? ""), refusedPhase.error ?? `status ${refusedPhase.status}`);
+const cleanEtag = payload(await call("get_action", { id: templateId })).etag;
+const removedTemplate = payload(await call("delete_action", { id: templateId, etag: cleanEtag }));
+check("apagar ação do template de teste", removedTemplate.status === 200, `status ${removedTemplate.status}`);
+
+// Guarda de exclusão (spec 117): a ação real é publicada e importada, então a exclusão precisa ser recusada.
+const realEtag = payload(await call("get_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964" })).etag;
+const refused = payload(await call("delete_action", { id: "a6d89b19-2376-4715-9bde-2bd8d20c3964", etag: realEtag }));
+check("excluir ação publicada e importada é recusado (409)", refused.status === 409 && refused.field === "published", `campo ${refused.field}`);
+
+// Limpeza: as ações deste smoke são apagadas pelo próprio MCP com a revisão atual.
+for (const [label, target] of [["cópia", duplicated.id], ["original", newId]]) {
+  const etag = payload(await call("get_action", { id: target })).etag;
+  const removed = payload(await call("delete_action", { id: target, etag }));
+  check(`apagar ${label} de teste`, removed.status === 200 && removed.deleted === true, `status ${removed.status}`);
+}
+const remaining = payload(await call("list_actions", { query: "Smoke MCP 116", limit: 50 }));
+check("listagem não mostra mais as ações de teste", !remaining.items.some(item => item.id === newId || item.id === duplicated.id));
+
 await client.close();
 const failed = results.filter(result => !result.ok).length;
 console.log(`${results.length - failed}/${results.length} verificações ok`);

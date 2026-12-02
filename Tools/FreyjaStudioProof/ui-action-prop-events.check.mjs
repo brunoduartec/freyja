@@ -3,6 +3,7 @@
 // Monta uma ação com o prop FishingRod (attach/detach em segmentos), salva pela página,
 // reabre pelo ID, confere os valores e tenta uma transição inválida sem alterar a revisão salva.
 import { chromium } from "playwright-core";
+import { removeTestActions } from "./check-cleanup.mjs";
 import { existsSync, readFileSync } from "node:fs";
 
 const url = (process.argv[2] ?? "http://127.0.0.1:18009/").replace(/#.*$/, "");
@@ -71,6 +72,8 @@ check("eventos salvos com IDs e tempos locais",
 // Reabre pelo ID na mesma página e compara os valores.
 await page.reload();
 await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+// "Abrir por ID" é o caminho avançado (spec 117): o bloco começa fechado.
+await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
 await page.fill("#actionIdInput", actionId);
 await page.click("#loadAction");
 await page.waitForFunction(() => document.querySelector("#actionProp").value !== "", null, { timeout: 20000 }).catch(async () => {
@@ -98,6 +101,7 @@ await page.selectOption("#actionProp", "");
 check("sem prop desabilita o encaixe", await page.$eval("#actionAnchor", el => el.disabled));
 
 check("sem erros de página", errors.length === 0, errors.join(" | "));
+await removeTestActions(new URL(url).origin, token, [typeof actionId === "string" ? actionId : null]).then(lines => lines.forEach(line => console.log("limpeza:", line))).catch(() => {});
 await browser.close();
 console.log(`\nAção de teste criada: ${actionId} (apagar do Studio/Actions/Definitions ao final)`);
 const failed = results.filter(r => !r.ok).length;

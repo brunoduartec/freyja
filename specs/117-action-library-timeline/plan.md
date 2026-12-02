@@ -28,6 +28,8 @@ Duas rotas novas no serviço (lista paginada e duplicação) e uma timeline na �
 
 ## Architecture Decisions
 
+0. **Reuso da 116**: `listActions` e `duplicate` já existem em `server.mjs` e no MCP; esta entrega só amplia o resumo, adiciona `DELETE` e usa tudo na UI de `/avancado`. A exclusão verifica publicação lendo `NpcScheduling/Data/execution/recipes.json` montado no container (somente leitura) ou, se não estiver montado, pede confirmação explícita `force=false` e recusa; importação no Unity é detectada pelo arquivo do asset na pasta de ações (`Studio/Actions/*.asset` com o mesmo `actionId`), também por leitura.
+
 1. **Resumo calculado na leitura**: lista lê os JSON da raiz (sem índice persistido), com cache por mtime; paginação por cursor = nome+id.
 2. **Duplicação no servidor**: remapeia IDs (ação, segmentos, prop, eventos) com tabela de-para; revalida antes de gravar.
 3. **Uma operação de reordenação**: `moveSequenceSegment(segments, id, targetIndex)` generalizada; DnD e teclado chamam a mesma; teste compara revisões.

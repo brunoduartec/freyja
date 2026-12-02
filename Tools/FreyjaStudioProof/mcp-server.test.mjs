@@ -64,9 +64,10 @@ test("o adaptador expõe as 9 ferramentas de encaixe e as 11 de ação, com read
   for (const name of ["search_catalog", "search_assets", "inspect_sample", "get_attachment", "validate_attachment",
     "create_attachment", "update_attachment", "export_attachment", "capture_attachment"]) assert.ok(names.includes(name), name);
   const actions = ["search_action_sources", "list_actions", "get_action", "validate_action", "create_action", "update_action",
-    "duplicate_action", "export_action", "capture_action", "request_action_import", "get_action_import"];
+    "duplicate_action", "delete_action", "export_action", "capture_action", "request_action_import", "get_action_import"];
   for (const name of actions) assert.ok(names.includes(name), name);
-  assert.equal(tools.length, 20);
+  assert.ok(names.includes("add_template_to_action"), "adicionar template à ação (spec 129)");
+  assert.equal(tools.length, 22);
   const readOnly = Object.fromEntries(tools.map(tool => [tool.name, tool.annotations.readOnlyHint]));
   assert.equal(readOnly.get_action, true);
   assert.equal(readOnly.list_actions, true);
@@ -74,7 +75,18 @@ test("o adaptador expõe as 9 ferramentas de encaixe e as 11 de ação, com read
   assert.equal(readOnly.validate_action, true);
   assert.equal(readOnly.create_action, false);
   assert.equal(readOnly.capture_action, false);
-  assert.ok(tools.every(tool => tool.annotations.destructiveHint === false));
+  assert.ok(tools.filter(tool => tool.name !== "delete_action").every(tool => tool.annotations.destructiveHint === false));
+  assert.equal(tools.find(tool => tool.name === "delete_action").annotations.destructiveHint, true);
+});
+
+test("exclusão envia If-Match com a revisão atual e devolve a recusa por publicação", async () => {
+  responder = () => ({ status: 409, body: { error: "Ação publicada como atividade.", field: "published" } });
+  const result = await call("delete_action", { id, etag: revision });
+  assert.equal(calls[0].method, "DELETE");
+  assert.equal(calls[0].url, "/api/actions/" + id);
+  assert.equal(calls[0].ifMatch, `"${revision}"`);
+  assert.equal(result.isError, true);
+  assert.equal(text(result).field, "published");
 });
 
 test("entrada inválida é recusada pelo schema e não chega ao estúdio", async () => {
@@ -91,10 +103,10 @@ test("entrada inválida é recusada pelo schema e não chega ao estúdio", async
 
 test("listagem envia filtro e paginação à rota de ações e devolve o cursor", async () => {
   responder = () => ({ status: 200, body: { items: [{ id, name: "Pescar", revision, schemaVersion: 4, segmentCount: 4 }], nextCursor: "1" } });
-  const result = await call("list_actions", { query: "Pescar", limit: 1, cursor: "0" });
+  const result = await call("list_actions", { query: "Pescar", limit: 1, cursor: "WyJQZXNjYXIiLCJiMSJd" });
   assert.notEqual(result.isError, true);
   assert.equal(calls[0].method, "GET");
-  assert.equal(calls[0].url, "/api/actions?query=Pescar&limit=1&cursor=0");
+  assert.equal(calls[0].url, "/api/actions?query=Pescar&limit=1&cursor=WyJQZXNjYXIiLCJiMSJd");
   assert.equal(calls[0].auth, "Bearer " + token);
   assert.equal(text(result).nextCursor, "1");
 });

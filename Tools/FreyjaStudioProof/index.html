@@ -66,6 +66,18 @@
           <output id="timeLabel">0.000 s</output>
           <label class="loop"><input id="loop" type="checkbox" checked> Loop</label>
         </div>
+            <section id="actionTimeline" class="action-timeline" data-workspace="action" aria-label="Timeline da ação" tabindex="0">
+              <div class="timeline-toolbar">
+                <button id="timelinePlay" type="button" disabled>Reproduzir</button>
+                <button id="timelineStop" type="button" disabled>Parar</button>
+                <button id="timelineRepeat" type="button" aria-pressed="false" disabled>Repetir</button>
+                <span class="hint">Arraste um clip ou use ← e → com o clip focado. Marcadores: arraste ou digite o tempo local no inspetor.</span>
+              </div>
+              <p id="previewStatus" class="hint" role="status" aria-live="polite"></p>
+              <div id="timelineRuler" class="timeline-ruler" aria-hidden="true"></div>
+              <div id="timelineLanes" class="timeline-lanes"></div>
+              <p id="timelineInspector" class="timeline-inspector" aria-live="polite"></p>
+            </section>
       </section>
       <aside>
         <p id="error" class="error" role="alert" hidden></p>
@@ -125,13 +137,36 @@
           <h2 id="actionComposerTitle">Sequência de clips</h2>
           <p class="hint">Componha uma ação com até três clips completos do mesmo rig. A sequência usa a API de ações e o preview atual.</p>
           <label for="actionName">Nome da ação <input id="actionName" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: Pegar e guardar"></label>
-          <div class="action-load-row">
-            <label for="actionIdInput">Abrir ação por ID <input id="actionIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="UUID da ação"></label>
-            <button id="loadAction" type="button">Abrir</button>
-          </div>
+          <section id="actionLibrary" class="action-library" aria-labelledby="actionLibraryTitle">
+            <h3 id="actionLibraryTitle">Ações salvas</h3>
+            <label for="actionLibraryQuery">Buscar por nome <input id="actionLibraryQuery" type="search" maxlength="120" autocomplete="off" placeholder="Ex.: pescar"></label>
+            <ul id="actionLibraryList" class="action-library-list" aria-label="Ações salvas encontradas"></ul>
+            <p id="actionLibraryEmpty" class="hint" hidden>Nenhuma ação encontrada.</p>
+            <button id="actionLibraryMore" type="button" hidden>Carregar mais</button>
+            <p id="actionLibraryStatus" class="hint" role="status" aria-live="polite"></p>
+          </section>
+          <details id="actionAdvanced" class="action-advanced">
+            <summary>Avançado: abrir por ID</summary>
+            <div class="action-load-row">
+              <label for="actionIdInput">Abrir ação por ID <input id="actionIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="UUID da ação"></label>
+              <button id="loadAction" type="button">Abrir</button>
+            </div>
+          </details>
           <label for="actionClip">Clip preparado <select id="actionClip"><option value="">Escolha um clip compatível</option></select></label>
           <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
           <ol id="sequenceSegments" class="sequence-segments" aria-label="Ordem dos segmentos"></ol>
+          <fieldset id="actionTemplateFieldset" class="action-template">
+            <legend>Template de ferramenta</legend>
+            <p class="hint">Use um template salvo na aba Template. O encaixe do prop vem do template e é uma cópia: edite no template.</p>
+            <label for="actionTemplate">Template <select id="actionTemplate"><option value="">Nenhum template salvo</option></select></label>
+            <label for="actionTemplateMode">O que adicionar <select id="actionTemplateMode"><option value="clip-prop">Clip e prop</option><option value="prop">Só o prop</option></select></label>
+            <label for="actionTemplatePhase">Fase do clip <select id="actionTemplatePhase"><option value="enter">Entrada</option><option value="execute" selected>Execução</option><option value="exit">Saída</option></select></label>
+            <button id="addActionTemplate" type="button" disabled>Adicionar template</button>
+            <button id="offerClipOnly" type="button" hidden>Usar só o clip deste template</button>
+            <p id="actionTemplateStatus" class="hint" role="status"></p>
+            <ul id="templateNotices" class="template-notices" aria-live="polite"></ul>
+          </fieldset>
+          <button id="convertActionV5" type="button" hidden>Velocidade e trecho (converter para v5)</button>
           <div class="sequence-summary">
             <span>Duração total</span><output id="sequenceDuration">0.000 s</output>
             <span>Segmento atual</span><output id="sequenceCurrent" role="status">Nenhum</output>
@@ -152,6 +187,7 @@
           <fieldset id="actionPropFieldset" class="action-prop">
             <legend>Prop e eventos</legend>
             <p class="hint">Uma ação aceita no máximo um prop. Attach prende o prop na âncora e detach o solta. Os tempos são locais ao segmento escolhido.</p>
+            <p id="templateLockNote" class="hint" hidden>Encaixe vindo de template: somente leitura. <a id="editTemplateLink" href="/">Editar no Template</a></p>
             <label for="actionProp">Prop preparado <select id="actionProp"><option value="">Nenhum prop</option></select></label>
             <label for="actionAnchor">Âncora da mão <select id="actionAnchor" disabled><option value="">Escolha um prop</option></select></label>
             <fieldset class="action-fit">
@@ -180,7 +216,6 @@
             </fieldset>
           </fieldset>
           <div class="sequence-actions">
-            <button id="previewSequence" type="button" disabled>Pré-visualizar sequência</button>
             <button id="restoreActionPreview" type="button" hidden>Voltar ao preview atual</button>
             <button id="saveAction" class="primary" type="button" disabled>Salvar ação</button>
           </div>
@@ -315,6 +350,14 @@
         </div>
       </aside>
     </main>
+    <dialog id="actionDeleteDialog" aria-labelledby="actionDeleteTitle">
+      <h2 id="actionDeleteTitle">Excluir ação</h2>
+      <p id="actionDeleteMessage">Confirme a exclusão.</p>
+      <div class="dialog-actions">
+        <button type="button" data-choice="cancel">Cancelar</button>
+        <button type="button" data-choice="delete" class="primary">Excluir ação</button>
+      </div>
+    </dialog>
     <dialog id="leaveDialog" aria-labelledby="leaveTitle">
       <h2 id="leaveTitle">Alterações ainda não salvas</h2>
       <p id="leaveMessage">Escolha como continuar antes de trocar de encaixe.</p>

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "context": { "dayOfWeek": "monday", "weather": "clear", "flags": [] },
+  "generatedAtUtc": "2026-12-01T12:00:00Z",
+  "dataHash": "fixture-monday-clear-0001",
+  "npcs": [
+    {
+      "npcId": "world_ivo",
+      "name": "Ivo Batista",
+      "blocks": [
+        { "entryId": "home_morning", "start": 0, "end": 450, "activityId": "idle", "targetId": "home", "origin": "template" },
+        { "entryId": "fish_morning", "start": 450, "end": 660, "activityId": "studio_pescar_lancar", "targetId": "pier", "origin": "npc",
+          "studioAction": { "actionId": "a6d89b19-3c1e-4a2b-9f0d-5e7c2a4b1d01", "revision": "d48c9e1f0a7b", "enterSeconds": 0.833,
+            "iterationSeconds": 2.0, "exitSeconds": 0.867, "repeat": "until_stop", "status": "ok" } },
+        { "entryId": "square_sit", "start": 660, "end": 780, "activityId": "sit", "targetId": "village_square", "origin": "template" },
+        { "entryId": "well_collect_water", "start": 780, "end": 900, "activityId": "collect_water", "targetId": "water_source_square", "origin": "npc" },
+        { "entryId": "beach_afternoon", "start": 900, "end": 1080, "activityId": "wander", "targetId": "beach", "origin": "template" },
+        { "entryId": "home_evening", "start": 1080, "end": 1440, "activityId": "idle", "targetId": "home", "origin": "template" }
+      ],
+      "diagnostics": []
+    },
+    {
+      "npcId": "world_helena",
+      "name": "Helena Duarte",
+      "blocks": [
+        { "entryId": "home_morning", "start": 0, "end": 480, "activityId": "idle", "targetId": "home", "origin": "template" },
+        { "entryId": "square_morning", "start": 480, "end": 660, "activityId": "wander", "targetId": "village_square", "origin": "template" },
+        { "entryId": "square_sit", "start": 660, "end": 780, "activityId": "sit", "targetId": "village_square", "origin": "template" },
+        { "entryId": "beach_afternoon", "start": 780, "end": 1140, "activityId": "wander", "targetId": "beach", "origin": "template" },
+        { "entryId": "home_evening", "start": 1140, "end": 1440, "activityId": "idle", "targetId": "home", "origin": "template" }
+      ],
+      "diagnostics": []
+    },
+    {
+      "npcId": "world_luana",
+      "name": "Luana Prado",
+      "blocks": [
+        { "entryId": "home_morning", "start": 0, "end": 420, "activityId": "idle", "targetId": "home", "origin": "template" },
+        { "entryId": "square_morning", "start": 420, "end": 660, "activityId": "wander", "targetId": "village_square", "origin": "template" },
+        { "entryId": "square_sit", "start": 660, "end": 780, "activityId": "sit", "targetId": "village_square", "origin": "template" },
+        { "entryId": "beach_afternoon", "start": 780, "end": 1020, "activityId": "wander", "targetId": "beach", "origin": "template" },
+        { "entryId": "home_evening", "start": 1020, "end": 1440, "activityId": "idle", "targetId": "home", "origin": "template" }
+      ],
+      "diagnostics": []
+    }
+  ],
+  "diagnostics": []
+}

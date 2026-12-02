@@ -40,7 +40,8 @@ const actionPoint = z.object({
   iteration: z.number().int().min(0).max(99).optional(),
   localTime: z.number().min(0).max(120),
 });
-const pageInput = { limit: z.number().int().min(1).max(50).default(20), cursor: z.string().regex(/^[0-9]{1,6}$/).optional() };
+// Cursor opaco devolvido pelo servidor (base64url de nome e id).
+const pageInput = { limit: z.number().int().min(1).max(50).default(20), cursor: z.string().regex(/^[A-Za-z0-9_-]{1,400}$/).optional() };
 const etagInput = z.string().regex(/^"?[a-f0-9]{64}"?$/);
 
 async function request(route, { method = "GET", body, etag, base = "/api/authoring/" } = {}) {
@@ -60,6 +61,7 @@ async function request(route, { method = "GET", body, etag, base = "/api/authori
 
 const readOnly = new Set(["search_assets", "search_catalog", "inspect_sample", "get_attachment", "validate_attachment", "export_attachment",
   "search_action_sources", "list_actions", "get_action", "validate_action", "export_action", "get_action_import"]);
+const destructive = new Set(["delete_action"]);
 const errors = { 400: "invalid_input", 403: "access_denied", 404: "not_found", 409: "stale_revision_or_generation",
   412: "stale_etag", 413: "payload_limit", 422: "invalid_reference", 428: "etag_required", 429: "capture_busy", 503: "render_unavailable" };
 
@@ -68,7 +70,7 @@ function createServer() {
   const server = new McpServer({ name: "freyja-studio", version: "1.0.0" });
   function tool(name, description, inputSchema, handler) {
     server.registerTool(name, { description, inputSchema, annotations: { readOnlyHint: readOnly.has(name),
-      destructiveHint: false, openWorldHint: false } }, async input => {
+      destructiveHint: destructive.has(name), openWorldHint: false } }, async input => {
       try {
         const answer = await handler(input);
         const { pngBase64, ...value } = answer.result;
@@ -235,7 +237,7 @@ function createServer() {
     return { ...answer, result: { generationId: answer.result.generationId, items: matching.slice(offset, offset + input.limit).map(sourceSummary),
       nextCursor: offset + input.limit < matching.length ? String(offset + input.limit) : null } };
   });
-  tool("list_actions", "Lista ações salvas (id, nome, revisão, versão e número de segmentos), filtradas por nome e paginadas.", {
+  tool("list_actions", "Lista ações salvas (id, nome, revisão, versão, segmentos, rig, modo de repetição, data e obsolescência), filtradas por nome e paginadas.", {
     query: z.string().max(120).default(""), ...pageInput,
   }, input => {
     const params = new URLSearchParams({ query: input.query, limit: String(input.limit) });
@@ -245,14 +247,26 @@ function createServer() {
   tool("get_action", "Lê uma ação salva e a ETag da revisão atual.", { id }, input => request(actionRoute(input.id), { base: "/api/actions" }));
   tool("validate_action", "Valida uma ação sem gravar. Recusas trazem código e campo.", { document: actionDocument }, input =>
     request("/validate", { method: "POST", body: input.document, base: "/api/actions" }));
-  tool("create_action", "Cria uma ação v4 (ou anterior) a partir do JSON do Studio. Sem id, o Studio gera um.", { document: actionDocument }, input =>
+  tool("create_action", "Cria uma ação v5 (ou anterior) a partir do JSON do Studio. Sem id, o Studio gera um.", { document: actionDocument }, input =>
     request("", { method: "POST", body: input.document, base: "/api/actions" }));
   tool("update_action", "Atualiza uma ação se a ETag ainda for a atual (If-Match). Conflito volta com a revisão atual.", {
     id, etag: etagInput, document: actionDocument,
   }, input => request(actionRoute(input.id), { method: "PUT", etag: input.etag.startsWith('"') ? input.etag : '"' + input.etag + '"',
     body: input.document, base: "/api/actions" }));
+  // Spec 129 (T007): mesma regra da aba Ação (planTemplateAddition + applyTemplateAddition), pela rota da API.
+  tool("add_template_to_action", "Adiciona um template .tooluse à ação (v5): clip e prop (mode clip-prop) ou só o prop (mode prop). " +
+    "Exige a ETag atual. O clip do template precisa estar pronto na geração; clip em loop só na fase execute; prop diferente do existente é recusado.", {
+    id, etag: etagInput, template: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.tooluse$/),
+    mode: z.enum(["clip-prop", "prop", "clip"]).default("clip-prop"), phase: z.enum(["enter", "execute", "exit"]).optional(),
+  }, input => request(actionRoute(input.id) + "/templates", { method: "POST", etag: input.etag.startsWith('"') ? input.etag : '"' + input.etag + '"',
+    body: { template: input.template, mode: input.mode, phase: input.phase ?? null }, base: "/api/actions" }));
   tool("duplicate_action", "Cria uma cópia com nova identidade a partir da revisão atual.", { id }, input =>
     request(actionRoute(input.id) + "/duplicate", { method: "POST", body: {}, base: "/api/actions" }));
+  // Mesma regra da rota DELETE: exige a revisão atual (If-Match) e recusa ação publicada ou importada (409).
+  tool("delete_action", "Exclui uma ação salva se a ETag ainda for a atual (If-Match). Recusa (409) ação publicada como atividade ou importada no Unity.", {
+    id, etag: etagInput,
+  }, input => request(actionRoute(input.id), { method: "DELETE", etag: input.etag.startsWith('"') ? input.etag : '"' + input.etag + '"',
+    base: "/api/actions" }));
   tool("export_action", "Retorna o JSON de uma revisão de ação para o importador Unity.", { id, revision: actionRevision }, input =>
     request(actionRoute(input.id) + "/export?revision=" + encode(input.revision), { base: "/api/actions" }));
   tool("capture_action", "Renderiza a ação salva num instante (fase, iteração, tempo local) e câmera; devolve PNG e metadados.", {

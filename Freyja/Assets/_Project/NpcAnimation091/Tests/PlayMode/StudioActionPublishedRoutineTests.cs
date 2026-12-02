@@ -13,14 +13,14 @@ using UnityEngine.TestTools;
 
 namespace Freyja.NpcAnimation.Tests
 {
-    // T011 (spec 115): caso real publicado (studio_pescar_lancar, ação a6d89b19…) na rotina do NPC Ivo, em Play Mode.
+    // T011 (spec 115): caso real publicado (studio_pescar_lancar, ação 00d01a44…) na rotina do NPC Ivo, em Play Mode.
     // Loop com prop até schedule_end, troca de rotina, desativação, destruição e legado na mesma cena.
     public sealed class StudioActionPublishedRoutineTests
     {
         private static Type Find(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).First(t => t != null);
         private static readonly BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
         private const string LibraryPath = "Assets/_Project/Studio/Actions/StudioActionLibrary.asset";
-        private const string ActionId = "a6d89b19-2376-4715-9bde-2bd8d20c3964";
+        private const string ActionId = "00d01a44-e3a4-4ae1-804e-c5349822e788";
         // Rig do Ivo (mesmo fixture da 114).
         private const string RigGuid = "1c7454b1464f64940a8585f7c956067e";
         private const long RigLocal = 2265145618601765656L;

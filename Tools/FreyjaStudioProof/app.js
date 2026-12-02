@@ -7,6 +7,24 @@ import { animationMatchesProfile, animationsForProfile, buildPreparationRequest,
 import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
+import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
+import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
+import { clipLoopAllowed, createTemplateSource, keepTemplateSource, planTemplateAddition, templateSourceStatus } from "./template-fit.js";
+import { applyTemplateAddition, localTimeOf, normalizeActionEvents, timeFieldsFor } from "./template-action.js";
+import { catalogHandScale } from "./template-fit.js";
+
+// Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
+function reorderSequenceSegment(segmentId, targetIndex) {
+  try {
+    state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segmentId, targetIndex);
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    document.getElementById("actionComposerStatus").textContent = error.message;
+    return false;
+  }
+  renderActionComposer();
+  return true;
+}
 
 const $ = (id) => document.getElementById(id);
 const locationParams = new URLSearchParams(window.location.search);
@@ -83,12 +101,16 @@ function showError(message) {
   $("error").textContent = message ?? "";
 }
 
+// Diagnóstico do gate da spec 118: só com ?probe=118 na URL; sem ele a página não expõe nada.
+// Declarado depois de `preview` (ver abaixo).
+const probe118 = new URLSearchParams(location.search).get("probe") === "118";
 const preview = new PreviewScene($("viewport"), {
   onFrame(time, duration, sequencePosition = null) {
     if (!state.draggingTransform && duration > 0) {
       $("time").max = String(duration);
       $("time").value = String(time);
       $("timeLabel").textContent = time.toFixed(3) + " s";
+      if (sequencePosition) setTimelinePlayhead(time);
       if (sequencePosition?.lifecycle) {
         $("sequenceCurrent").textContent = lifecycleLabel(sequencePosition.lifecycle, sequencePosition.index);
         const lifecycle = sequencePosition.lifecycle;
@@ -104,6 +126,9 @@ const preview = new PreviewScene($("viewport"), {
   },
   onPlayingChange(playing) {
     $("playbackToggle").textContent = playing ? "Pausar" : "Reproduzir";
+    $("timelinePlay").textContent = playing ? "Pausar" : "Reproduzir";
+    // Repetir (spec 129, T012): ao terminar a ação, recomeça do início enquanto o botão estiver ligado.
+    if (!playing && state.transportRepeat && preview.sequenceMode && transportRepeat(preview.sequenceTime, preview.duration, true)) preview.setPlaying(true);
   },
   onContextLost() {
     showError("O preview perdeu o contexto WebGL. Recarregue a página.");
@@ -358,7 +383,38 @@ const legacySequenceSegments = 3;
 const maxSequenceSegments = 6;
 
 function wantsLifecycle(draft) {
-  return Boolean(draft) && (draft.schemaVersion === 4 || draft.lifecycleEdited === true);
+  return Boolean(draft) && (draft.schemaVersion >= 4 || draft.lifecycleEdited === true);
+}
+
+// Trecho e velocidade por segmento para a prévia (spec 118). v1–v4 tocam o clip inteiro (null).
+function sequenceTimingsOf(draft) {
+  if (!draft || draft.schemaVersion !== 5) return null;
+  return draft.segments.map((segment) => ({ speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut }));
+}
+
+// Documento do ciclo para a prévia: v5 com duração efetiva e campos de trecho; falha de validação vira mensagem.
+function lifecycleDocument(draft) {
+  let segments = draft.segments;
+  let events = draft.events ?? [];
+  if (draft.schemaVersion === 5) {
+    try { const timed = normalizeTimingDocument(draft); segments = timed.segments; events = timed.events; }
+    catch (error) { setActionComposerStatus("Ação inválida: " + error.message, "warning"); }
+  }
+  return {
+    schemaVersion: draft.schemaVersion,
+    segments: segments.map((segment) => ({
+      id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute",
+      ...(draft.schemaVersion === 5 ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
+    })),
+    events,
+    repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
+  };
+}
+
+// Aplica trecho e ciclo juntos: o ciclo usa a duração efetiva que o trecho define.
+function refreshSequenceLifecycle() {
+  preview.setSequenceTiming(sequenceTimingsOf(state.actionDraft));
+  preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
 }
 
 function enableLifecycle(draft) {
@@ -376,13 +432,7 @@ function readRepeatForm() {
   return { mode: "once", count: null, stop: null };
 }
 
-function lifecycleDocument(draft) {
-  return {
-    segments: draft.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute" })),
-    events: draft.events ?? [],
-    repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
-  };
-}
+
 
 function lifecycleWindow() {
   const value = Math.round(Number($("previewIterations").value));
@@ -421,6 +471,85 @@ function sequenceRigMatches(draft, clip) {
     draft.rig.signature === clip.rigSignature;
 }
 
+// Campos de tempo v5 de um clip inteiro, sem velocidade nem trecho.
+function timingFieldsFor(clip) {
+  return { speed: 1, clipIn: 0, clipOut: clip.durationSeconds, transitionIn: { kind: "cut" } };
+}
+
+// Conversão explícita de uma ação v4 (com fases) para v5, com prévia dos eventos antes de gravar.
+// Eventos mudam de tempo local para tempo do clip; com velocidade 1 e trecho inteiro os valores são iguais.
+function convertDraftToV5() {
+  const draft = state.actionDraft;
+  if (!draft || draft.schemaVersion === 5) return;
+  const preview = (draft.events ?? []).map((event) => {
+    const index = draft.segments.findIndex((segment) => segment.id === event.segmentId);
+    return `${event.type === "attach" ? "anexar" : "soltar"} em ${event.localTimeSeconds.toFixed(3)} s do segmento ${index + 1}`;
+  });
+  const message = "Converter a ação para a v5 (velocidade e trecho)?\n" +
+    (preview.length ? "Eventos (tempo do clip, igual ao efetivo nesta conversão):\n- " + preview.join("\n- ") : "Sem eventos.");
+  if (!window.confirm(message)) return;
+  for (const segment of draft.segments) {
+    const clip = actionCatalogClip(segment);
+    Object.assign(segment, { speed: 1, clipIn: 0, clipOut: clip?.durationSeconds ?? segment.durationSeconds, transitionIn: { kind: "cut" } });
+  }
+  draft.events = (draft.events ?? []).map(({ localTimeSeconds, ...event }) => ({ ...event, clipTimeSeconds: localTimeSeconds }));
+  draft.schemaVersion = 5;
+  setActionComposerStatus("Ação convertida para v5. Ajuste velocidade e trecho; salve para gravar.");
+  renderActionComposer();
+}
+
+// Edita velocidade ou trecho de um segmento v5. Valor inválido é recusado e mantido o anterior;
+// evento que sai do trecho deixa a ação inválida com aviso, sem descartar o evento.
+function setSegmentTiming(segment, patch) {
+  const draft = state.actionDraft;
+  const previous = { ...segment };
+  const clip = actionCatalogClip(segment);
+  Object.assign(segment, patch);
+  try {
+    validateSegmentTiming(segment, clip?.durationSeconds ?? null);
+    segment.durationSeconds = effectiveDuration(segment);
+  } catch (error) {
+    Object.assign(segment, previous);
+    setActionComposerStatus(error.message, "error");
+    renderActionComposer();
+    return;
+  }
+  try {
+    normalizeTimingDocument(draft);
+    setActionComposerStatus("Velocidade e trecho atualizados.");
+  } catch (error) {
+    setActionComposerStatus("Ação inválida até corrigir o evento: " + error.message, "warning");
+  }
+  renderActionComposer();
+  if (state.sequencePreviewActive) refreshSequenceLifecycle();
+}
+
+// Controles v5 de um segmento: velocidade (0,25–4) e início/fim do trecho em segundos do clip.
+function timingControlsFor(segment, label) {
+  const row = document.createElement("div");
+  row.className = "sequence-segment-timing";
+  const field = (text, value, min, max, step, key) => {
+    const wrapper = document.createElement("label");
+    wrapper.textContent = text;
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = String(min);
+    input.max = String(max);
+    input.step = String(step);
+    input.value = String(value);
+    input.setAttribute("aria-label", `${text} de ${label}`);
+    input.addEventListener("change", () => setSegmentTiming(segment, { [key]: Number(input.value) }));
+    wrapper.append(input);
+    return wrapper;
+  };
+  row.append(
+    field("Velocidade", segment.speed, 0.25, 4, 0.05, "speed"),
+    field("Início do trecho (s)", segment.clipIn, 0, 600, 0.001, "clipIn"),
+    field("Fim do trecho (s)", segment.clipOut, 0, 600, 0.001, "clipOut"),
+  );
+  return row;
+}
+
 function renderActionComposer() {
   const segments = state.actionDraft?.segments ?? [];
   const clipSelect = $("actionClip");
@@ -435,13 +564,20 @@ function renderActionComposer() {
     ...compatible.map((item) => ({ ...item, disabled: Boolean(item.loop),
       name: `${item.name} · ${item.durationSeconds.toFixed(3)} s${item.loop ? " · loop · não aceito" : ""}` }))], "name", keep);
   $("addActionClip").disabled = !clipSelect.value || segments.length >= maxSequenceSegments;
-  $("previewSequence").disabled = !state.actionDraft || segments.length < 1;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
   if (sourceCatalog && $("actionComposerStatus").textContent === "Aguardando catálogo de animações.") {
     setActionComposerStatus(compatible.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
   }
   updateWorkspaceChrome();
   renderActionProp();
+  renderTemplateControls();
+  renderTemplateNotices();
+  const previewSignature = segments.length ? previewSignatureOf(state.actionDraft) : null;
+  if (previewSignature && previewSignature !== state.previewSignature) {
+    state.previewSignature = previewSignature;
+    scheduleActionPreview();
+  }
+  updateTimelineTransport();
   const list = $("sequenceSegments");
   list.replaceChildren(...segments.map((segment, index) => {
     const item = document.createElement("li");
@@ -451,7 +587,8 @@ function renderActionComposer() {
     const name = document.createElement("strong");
     name.textContent = actionCatalogClip(segment)?.name ?? "Clip indisponível";
     const detail = document.createElement("span");
-    detail.textContent = `${segment.durationSeconds.toFixed(3)} s · segmento ${index + 1}`;
+    detail.textContent = `${segment.durationSeconds.toFixed(3)} s · segmento ${index + 1}` +
+      (segment.source ? ` · de template: ${templateChoiceFor(segment.source.templateId)?.name ?? "template indisponível"}` : "");
     label.append(name, detail);
     const controls = document.createElement("div");
     controls.className = "sequence-segment-controls";
@@ -470,8 +607,7 @@ function renderActionComposer() {
     up.setAttribute("aria-label", `Mover ${name.textContent} para cima`);
     up.disabled = index === 0;
     up.addEventListener("click", () => {
-      state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segment.id, -1);
-      renderActionComposer();
+      reorderSequenceSegment(segment.id, index - 1);
     });
     const down = document.createElement("button");
     down.type = "button";
@@ -479,8 +615,7 @@ function renderActionComposer() {
     down.setAttribute("aria-label", `Mover ${name.textContent} para baixo`);
     down.disabled = index === segments.length - 1;
     down.addEventListener("click", () => {
-      state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segment.id, 1);
-      renderActionComposer();
+      reorderSequenceSegment(segment.id, index + 1);
     });
     const remove = document.createElement("button");
     remove.type = "button";
@@ -492,10 +627,14 @@ function renderActionComposer() {
     });
     controls.append(phase, up, down, remove);
     item.append(label, controls);
+    if (state.actionDraft.schemaVersion === 5) item.append(timingControlsFor(segment, name.textContent));
     return item;
   }));
   $("sequenceDuration").textContent = segments.length ? `${sequenceDuration(segments).toFixed(3)} s` : "0.000 s";
+  const convertButton = $("convertActionV5");
+  if (convertButton) convertButton.hidden = !(state.actionDraft && state.actionDraft.schemaVersion !== 5 && wantsLifecycle(state.actionDraft));
   renderLifecycleControls(state.actionDraft);
+  renderActionTimeline();
   if (!state.sequencePreviewActive) {
     $("sequenceCurrent").textContent = "Nenhum";
     $("propState").textContent = "Nenhum";
@@ -517,32 +656,7 @@ function propAnchorOptions(draft) {
 }
 
 // Mantém um attach e um detach ligados a segmentos existentes; referências órfãs são reancoradas explicitamente.
-function normalizeActionEvents(draft) {
-  if (!draft.prop) {
-    draft.events = [];
-    return;
-  }
-  const segments = draft.segments ?? [];
-  if (!segments.length) return;
-  const byId = new Map(segments.map((segment) => [segment.id, segment]));
-  // Sem fases ou com execução, attach e detach padrão ficam na execução (mesma iteração).
-  const work = segments.filter((segment) => (segment.phase ?? "execute") === "execute");
-  const pool = work.length ? work : segments;
-  const fallbacks = { attach: { segment: pool[0], time: 0 }, detach: { segment: pool.at(-1), time: pool.at(-1).durationSeconds } };
-  draft.events = ["attach", "detach"].map((type) => {
-    const current = (draft.events ?? []).find((event) => event.type === type);
-    if (current && byId.has(current.segmentId)) return { ...current, propInstanceId: draft.prop.id };
-    const fallback = fallbacks[type];
-    return {
-      id: current?.id ?? crypto.randomUUID(),
-      propInstanceId: draft.prop.id,
-      type,
-      segmentId: fallback.segment.id,
-      localTimeSeconds: current && Number.isFinite(current.localTimeSeconds)
-      ? Math.min(Math.max(current.localTimeSeconds, 0), fallback.segment.durationSeconds) : fallback.time,
-    };
-  });
-}
+
 
 function fillSegmentSelect(select, segments, selectedId) {
   select.replaceChildren(...segments.map((segment, index) => {
@@ -566,22 +680,29 @@ function renderActionProp() {
     "name",
     propKey,
   );
-  $("actionProp").disabled = segments.length === 0;
+  const locked = Boolean(draft?.prop?.source);
+  $("actionProp").disabled = segments.length === 0 || locked;
   const anchorOptions = propAnchorOptions(draft);
   const anchorKey = hasProp ? `${draft.prop.anchor.semanticId}|${draft.prop.anchor.nodePath}` : "";
   fillSelect($("actionAnchor"), anchorOptions.length ? anchorOptions : [{ id: "", name: "Nenhuma âncora de mão no rig" }], "name", anchorKey);
-  $("actionAnchor").disabled = !hasProp || anchorOptions.length === 0;
+  $("actionAnchor").disabled = !hasProp || anchorOptions.length === 0 || locked;
   const fit = hasProp ? draft.prop.fit : { localPosition: [0, 0, 0], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1] };
   [["fitPositionX", fit.localPosition[0]], ["fitPositionY", fit.localPosition[1]], ["fitPositionZ", fit.localPosition[2]],
     ["fitRotationX", fit.localRotation[0]], ["fitRotationY", fit.localRotation[1]], ["fitRotationZ", fit.localRotation[2]],
     ["fitRotationW", fit.localRotation[3]], ["fitScale", fit.localScale[0]]].forEach(([id, value]) => { $(id).value = String(value); });
-  for (const id of ["fitPositionX", "fitPositionY", "fitPositionZ", "fitScale", "fitRotationX", "fitRotationY", "fitRotationZ", "fitRotationW"]) $(id).disabled = !hasProp;
+  for (const id of ["fitPositionX", "fitPositionY", "fitPositionZ", "fitScale", "fitRotationX", "fitRotationY", "fitRotationZ", "fitRotationW"]) $(id).disabled = !hasProp || locked;
+  $("templateLockNote").hidden = !locked;
+  if (locked) {
+    const choice = templateChoiceFor(draft.prop.source.templateId);
+    $("editTemplateLink").hidden = !choice;
+    if (choice) $("editTemplateLink").href = "/?template=" + encodeURIComponent(choice.file);
+  }
   const events = draft?.events ?? [];
   const attach = events.find((event) => event.type === "attach"), detach = events.find((event) => event.type === "detach");
   fillSegmentSelect($("attachSegment"), segments, attach?.segmentId);
   fillSegmentSelect($("detachSegment"), segments, detach?.segmentId);
-  $("attachTime").value = attach ? String(attach.localTimeSeconds) : "";
-  $("detachTime").value = detach ? String(detach.localTimeSeconds) : "";
+  $("attachTime").value = attach ? String(localTimeOf(draft, attach)) : "";
+  $("detachTime").value = detach ? String(localTimeOf(draft, detach)) : "";
   for (const id of ["attachSegment", "attachTime", "detachSegment", "detachTime"]) $(id).disabled = !hasProp;
 }
 
@@ -590,12 +711,13 @@ function sequencePropPlan(draft) {
   if (!draft?.prop) return null;
   const item = propCatalogItems().find((candidate) => candidate.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`);
   if (!item?.previewPath) throw new Error("O prop escolhido não tem prévia publicada na geração atual.");
+  const timed = draft.schemaVersion === 5 ? normalizeTimingDocument(draft) : draft;
   return {
     previewPath: item.previewPath,
     fit: draft.prop.fit,
     anchor: draft.prop.anchor,
-    segments: draft.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
-    events: draft.events,
+    segments: timed.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
+    events: timed.events ?? draft.events,
   };
 }
 
@@ -631,6 +753,7 @@ function readActionPropForm() {
   const anchorValue = $("actionAnchor").value || propAnchorOptions(draft)[0]?.id || "";
   const separator = anchorValue.indexOf("|");
   const sameAsset = draft.prop && draft.prop.asset.guid === item.sourceAsset.guid && draft.prop.asset.localFileId === item.sourceAsset.localFileId;
+  if (sameAsset && draft.prop.source) return;
   const scale = number("fitScale");
   const previousEvents = draft.events ?? [];
   draft.prop = {
@@ -645,9 +768,10 @@ function readActionPropForm() {
     },
   };
   const eventId = (type) => previousEvents.find((event) => event.type === type)?.id ?? crypto.randomUUID();
+  const attachSegment = $("attachSegment").value, detachSegment = $("detachSegment").value;
   draft.events = [
-    { id: eventId("attach"), propInstanceId: draft.prop.id, type: "attach", segmentId: $("attachSegment").value, localTimeSeconds: number("attachTime") },
-    { id: eventId("detach"), propInstanceId: draft.prop.id, type: "detach", segmentId: $("detachSegment").value, localTimeSeconds: number("detachTime") },
+    { id: eventId("attach"), propInstanceId: draft.prop.id, type: "attach", segmentId: attachSegment, ...timeFieldsFor(draft, attachSegment, number("attachTime")) },
+    { id: eventId("detach"), propInstanceId: draft.prop.id, type: "detach", segmentId: detachSegment, ...timeFieldsFor(draft, detachSegment, number("detachTime")) },
   ];
 }
 
@@ -674,6 +798,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
     setActionComposerStatus("Informe o ID da ação para abri-la.", "warning");
     return;
   }
+  if (!(await leaveActionDraft())) return;
   setActionComposerStatus("Abrindo ação…");
   try {
     const response = await authoringFetch("/api/actions/" + encodeURIComponent(id), { cache: "no-store" });
@@ -682,9 +807,10 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Abrir ações salvas exige a chave de autoria.", () => openActionDefinition());
       throw new Error(result.error || "Não foi possível abrir a ação.");
     }
-    if (![1, 2, 3, 4].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
+    if (![1, 2, 3, 4, 5].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
+    loadTemplateChoices().then(() => renderActionComposer());
     state.actionEtag = response.headers.get("ETag");
     state.actionSavedSnapshot = canonicalAction(draft);
     $("actionName").value = draft.name;
@@ -707,15 +833,22 @@ async function persistActionDefinition() {
   // Com fases ou repetição grava v4; sem elas, sem prop continua v2 (ou v1 convertida) e com prop, ou v3 já existente, v3.
   const lifecycle = wantsLifecycle(draft);
   const useV3 = Boolean(draft.prop) || draft.schemaVersion === 3;
+  const timed = lifecycle && draft.schemaVersion === 5;
   const document = lifecycle ? {
-    schemaVersion: 4,
+    schemaVersion: timed ? 5 : 4,
     id: draft.id,
     name: $("actionName").value.trim(),
     catalogGenerationId: draft.catalogGenerationId,
     rig: draft.rig,
-    segments: draft.segments.map((segment) => ({ ...segment, phase: segment.phase ?? "execute" })),
+    segments: draft.segments.map((segment) => (timed
+      ? { id: segment.id, clip: segment.clip, durationSeconds: segment.durationSeconds, playback: "once", speed: segment.speed,
+        phase: segment.phase ?? "execute", clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn,
+        ...(segment.source ? { source: segment.source } : {}) }
+      : { ...segment, phase: segment.phase ?? "execute" })),
     prop: draft.prop ?? null,
-    events: draft.prop ? draft.events : [],
+    events: draft.prop ? draft.events.map((event) => (timed
+      ? { id: event.id, propInstanceId: event.propInstanceId, type: event.type, segmentId: event.segmentId, clipTimeSeconds: event.clipTimeSeconds }
+      : event)) : [],
     repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
   } : {
     schemaVersion: useV3 ? 3 : 2,
@@ -746,7 +879,8 @@ async function persistActionDefinition() {
     if (!response.ok) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Salvar a ação exige a chave de autoria.", () => persistActionDefinition());
       const where = result.field && result.field !== "document" ? ` Campo: ${result.field}.` : "";
-      throw new Error((result.error || "Não foi possível salvar a ação.") + where);
+      const capability = result.code === "unsupported_timing_capability" ? "Velocidade ou trecho não aprovados para esta geração e rig. " : "";
+      throw new Error(capability + (result.error || "Não foi possível salvar a ação.") + where);
     }
     state.actionDraft = result;
     state.actionEtag = response.headers.get("ETag");
@@ -760,25 +894,48 @@ async function persistActionDefinition() {
   }
 }
 
-async function previewActionSequence() {
+// Mensagens da prévia têm linha própria: a prévia automática não sobrescreve as mensagens das ações do autor.
+function setPreviewStatus(message, stateName = "") {
+  const node = $("previewStatus");
+  node.textContent = message;
+  node.dataset.state = stateName;
+}
+
+// Carregar a prévia recarrega o preview: o transporte fica desabilitado até terminar (spec 129, T012).
+async function previewActionSequence({ quiet = false } = {}) {
+  // Só a recarga mais recente libera o transporte: uma recarga antiga que termina não pode liberá-lo com a prévia velha.
+  const run = (state.previewRun = (state.previewRun ?? 0) + 1);
+  state.previewLoading = true;
+  updateTimelineTransport();
+  try {
+    return await loadActionPreview({ quiet });
+  } finally {
+    if (run === state.previewRun) state.previewLoading = false;
+    updateTimelineTransport();
+  }
+}
+
+async function loadActionPreview({ quiet = false } = {}) {
   const draft = state.actionDraft;
   if (!draft?.segments?.length) return;
   const items = draft.segments.map(actionCatalogClip);
   if (items.some((item) => !item || item.status !== "ready") || draft.catalogGenerationId !== sourceCatalog?.generationId) {
-    setActionComposerStatus("Um clip não está pronto na geração atual. O rascunho foi mantido.", "error");
+    setPreviewStatus("Um clip não está pronto na geração atual. O rascunho foi mantido.", "error");
     return;
   }
   if (items.some((item) => !sequenceRigMatches(draft, item))) {
-    setActionComposerStatus("Os clips não pertencem ao mesmo rig e à mesma geração.", "error");
+    setPreviewStatus("Os clips não pertencem ao mesmo rig e à mesma geração.", "error");
     return;
   }
   try {
-    setActionComposerStatus("Carregando a prévia da sequência…");
+    setPreviewStatus("Carregando a prévia da sequência…");
     const loaded = await preview.loadSequence(items);
     if (loaded === false && !preview.sequenceMode) return;
+    preview.setSequenceTiming(sequenceTimingsOf(draft));
     preview.setSequenceLifecycle(wantsLifecycle(draft) ? { document: lifecycleDocument(draft), iterationLimit: lifecycleWindow() } : null);
     await preview.setSequenceProp(sequencePropPlan(draft));
     state.sequencePreviewActive = true;
+    state.previewSignature = previewSignatureOf(draft);
     $("restoreActionPreview").hidden = false;
     $("time").disabled = false;
     $("playbackToggle").disabled = false;
@@ -788,10 +945,13 @@ async function previewActionSequence() {
     $("viewDetail").disabled = true;
     $("viewContext").disabled = true;
     setTransformControlsEnabled(false);
-    renderActionComposer();
-    setActionComposerStatus("Prévia pronta. O indicador usa tempo absoluto e identifica o segmento ativo.", "success");
+    // Recarga silenciosa não redesenha a timeline: o foco de teclado do clip continua no lugar.
+    if (quiet) updateTimelineTransport();
+    else renderActionComposer();
+    // Recarga automática (quiet) não troca a mensagem da última ação do autor (ex.: recusa de fase).
+    setPreviewStatus("Prévia pronta. O indicador usa tempo absoluto e identifica o segmento ativo.", "success");
   } catch (error) {
-    setActionComposerStatus(error.message, "error");
+    setPreviewStatus(error.message, "error");
   }
 }
 
@@ -950,6 +1110,7 @@ $("actionName").addEventListener("input", () => {
 $("actionClip").addEventListener("change", () => {
   $("addActionClip").disabled = !$("actionClip").value || (state.actionDraft?.segments.length ?? 0) >= maxSequenceSegments;
 });
+$("convertActionV5").addEventListener("click", convertDraftToV5);
 $("addActionClip").addEventListener("click", () => {
   const item = sourceCatalog?.items.find((candidate) => candidate.id === $("actionClip").value && candidate.type === "animation");
   if (!item) return;
@@ -979,6 +1140,7 @@ $("addActionClip").addEventListener("click", () => {
     if (state.actionDraft.segments.length >= legacySequenceSegments) enableLifecycle(state.actionDraft);
     const previousPhase = state.actionDraft.segments.at(-1)?.phase;
     state.actionDraft.segments = addSequenceSegment(state.actionDraft.segments, item, undefined, maxSequenceSegments);
+    if (state.actionDraft.schemaVersion === 5) Object.assign(state.actionDraft.segments.at(-1), timingFieldsFor(item));
     if (wantsLifecycle(state.actionDraft)) state.actionDraft.segments.at(-1).phase = previousPhase ?? "execute";
     renderActionComposer();
     setActionComposerStatus("Segmento adicionado. A ordem da lista será a ordem de reprodução.", "success");
@@ -996,7 +1158,7 @@ $("repeatMode").addEventListener("change", () => {
   enableLifecycle(state.actionDraft);
   state.actionDraft.repeat = readRepeatForm();
   renderActionComposer();
-  if (state.sequencePreviewActive) preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+  if (state.sequencePreviewActive) refreshSequenceLifecycle();
 });
 for (const id of ["repeatCount", "repeatMaxWait"]) {
   $(id).addEventListener("change", () => {
@@ -1004,12 +1166,12 @@ for (const id of ["repeatCount", "repeatMaxWait"]) {
     enableLifecycle(state.actionDraft);
     state.actionDraft.repeat = readRepeatForm();
     renderActionComposer();
-    if (state.sequencePreviewActive) preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+    if (state.sequencePreviewActive) refreshSequenceLifecycle();
   });
 }
 $("previewIterations").addEventListener("change", () => {
   if (state.sequencePreviewActive && wantsLifecycle(state.actionDraft)) {
-    preview.setSequenceLifecycle({ document: lifecycleDocument(state.actionDraft), iterationLimit: lifecycleWindow() });
+    refreshSequenceLifecycle();
   }
   renderActionComposer();
 });
@@ -1023,11 +1185,813 @@ $("simulateCancel").addEventListener("click", () => {
   else setActionComposerStatus(`Cancelamento simulado em ${preview.sequenceTime.toFixed(3)} s: prop oculto e pose inicial.`, "success");
   renderActionComposer();
 });
-$("previewSequence").addEventListener("click", previewActionSequence);
+// Template de ferramenta na aba Ação (spec 129, T005/T005a). O encaixe vem do template, como cópia com origem.
+let templateChoices = [];
+const templatePhaseRank = { enter: 0, execute: 1, exit: 2 };
+const templatePhaseLabels = { enter: "Entrada", execute: "Execução", exit: "Saída" };
+
+async function fetchTemplateDocument(file) {
+  const response = await fetch("/api/templates/" + encodeURIComponent(file), { cache: "no-store" });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error ?? "Template indisponível.");
+  return body.document;
+}
+
+function templateChoiceFor(id) {
+  return templateChoices.find((item) => item.id === id) ?? null;
+}
+
+function setTemplateStatus(message, stateName = "") {
+  const node = $("actionTemplateStatus");
+  node.textContent = message;
+  node.dataset.state = stateName;
+}
+
+function previewReadyForTemplates() {
+  return Boolean(preview.character && preview.sequenceMode);
+}
+
+function renderTemplateControls() {
+  $("addActionTemplate").disabled = !$("actionTemplate").value || !previewReadyForTemplates();
+}
+
+async function loadTemplateChoices() {
+  try {
+    const response = await fetch("/api/templates", { cache: "no-store" });
+    const body = await response.json();
+    templateChoices = (body.templates ?? []).filter((item) => !item.error);
+  } catch {
+    templateChoices = [];
+  }
+  fillSelect($("actionTemplate"), [{ id: "", name: templateChoices.length ? "Escolha um template" : "Nenhum template salvo" },
+    ...templateChoices.map((item) => ({ id: item.file, name: item.name }))], "name", $("actionTemplate").value);
+  renderTemplateControls();
+}
+
+function animationForTemplate(document) {
+  return sourceCatalog?.items.find((item) => item.type === "animation" &&
+    item.id === `${document.animation?.guid}:${document.animation?.localFileId}`) ?? null;
+}
+
+// Prévia do personagem: o composer carrega com a ação (se houver clips) ou com o clip do template escolhido.
+async function ensureTemplatePreview(file) {
+  if (previewReadyForTemplates()) return true;
+  if (state.actionDraft?.segments?.length) {
+    await previewActionSequence();
+    return previewReadyForTemplates();
+  }
+  const animation = animationForTemplate(await fetchTemplateDocument(file));
+  if (!animation || animation.status !== "ready") return false;
+  await preview.loadSequence([animation]);
+  return previewReadyForTemplates();
+}
+
+
+function createTemplateDraft(animation) {
+  return {
+    schemaVersion: 5, id: crypto.randomUUID(), name: $("actionName").value.trim() || "Nova ação",
+    catalogGenerationId: sourceCatalog.generationId, rig: { ...animation.character, signature: animation.rigSignature }, segments: [],
+  };
+}
+
+// Aplica o plano ao rascunho. Devolve false (com motivo na tela) quando a ação não pode virar v5.
+function applyTemplateToDraft(draft, plan, animation) {
+  // Conversão v2–v4 → v5 continua sendo escolha do autor (confirmação). Depois, a mesma regra do servidor.
+  state.actionDraft = draft;
+  if (draft.schemaVersion !== 5) {
+    if (draft.segments.length) convertDraftToV5();
+    else draft.schemaVersion = 5;
+    if (draft.schemaVersion !== 5) {
+      setTemplateStatus("Converta a ação para a v5 (velocidade e trecho) antes de usar templates.", "warning");
+      return false;
+    }
+  }
+  try {
+    const next = applyTemplateAddition(draft, plan, animation, { maxSegments: maxSequenceSegments });
+    Object.assign(draft, next);
+    state.actionDraft = draft;
+    return true;
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    setTemplateStatus(error.message, "warning");
+    return false;
+  }
+}
+
+// Escala da mão (spec 129, T007): o catálogo do Unity por modelo tem prioridade; sem o campo, a medição da prévia.
+// A medição fica também no status (data-hand-scale-measured) para o check comparar as duas.
+function templateHandScale(animation, hand, nodePath) {
+  const measured = preview.handScaleAt(nodePath);
+  $("actionTemplateStatus").dataset.handScaleMeasured = String(measured);
+  return catalogHandScale(sourceCatalog?.items, animation.character, hand) ?? measured;
+}
+
+async function addActionTemplate(modeOverride) {
+  const file = $("actionTemplate").value;
+  if (!templateChoices.some((item) => item.file === file)) return setTemplateStatus("Escolha um template.", "warning");
+  const mode = typeof modeOverride === "string" ? modeOverride : $("actionTemplateMode").value;
+  const phase = $("actionTemplatePhase").value;
+  $("offerClipOnly").hidden = true;
+  try {
+    const document = await fetchTemplateDocument(file);
+    const animation = animationForTemplate(document);
+    if (!animation || animation.status !== "ready") return setTemplateStatus("O clip deste template não está pronto na geração atual.", "error");
+    if (state.actionDraft && !sequenceRigMatches(state.actionDraft, animation)) return setTemplateStatus("O clip deste template é de outro rig desta ação.", "warning");
+    if (!(await ensureTemplatePreview(file))) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
+    const bone = animation.bones?.find((item) => item.semanticId === document.hand);
+    if (!bone) return setTemplateStatus("A animação deste template não tem a mão escolhida.", "warning");
+    const handScale = templateHandScale(animation, document.hand, bone.nodePath);
+    if (!(handScale > 0)) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
+    const isNew = !state.actionDraft;
+    const draft = state.actionDraft ?? createTemplateDraft(animation);
+    const plan = planTemplateAddition({ template: document, animation, draftProp: draft.prop, mode, phase, handScale });
+    if (!plan.ok) {
+      setTemplateStatus(plan.message, "warning");
+      $("offerClipOnly").hidden = !plan.offerClipOnly;
+      return;
+    }
+    if (!applyTemplateToDraft(draft, plan, animation)) {
+      if (isNew) state.actionDraft = null;
+      return;
+    }
+    if (isNew) {
+      state.actionEtag = null;
+      state.actionSavedSnapshot = null;
+      $("actionName").value = draft.name;
+      $("actionIdInput").value = draft.id;
+    }
+    renderActionComposer();
+    if (state.sequencePreviewActive) await refreshSequenceProp();
+    const what = plan.clip && plan.prop ? "clip e prop" : plan.clip ? "clip" : "prop";
+    setTemplateStatus(`Template adicionado: ${what}. O encaixe fica somente leitura nesta ação; edite no template.`, "success");
+  } catch (error) {
+    setTemplateStatus(error.message, "error");
+  }
+}
+
+$("actionTemplate").addEventListener("change", async () => {
+  const file = $("actionTemplate").value;
+  $("offerClipOnly").hidden = true;
+  renderTemplateControls();
+  if (!file) return setTemplateStatus("");
+  setTemplateStatus("Preparando a prévia do personagem…");
+  try {
+    const ready = await ensureTemplatePreview(file);
+    setTemplateStatus(ready ? "" : "Aguardando a prévia do personagem. O clip deste template precisa estar pronto na geração atual.", ready ? "" : "warning");
+  } catch (error) {
+    setTemplateStatus(error.message, "error");
+  }
+  renderTemplateControls();
+});
+// Aviso de template desatualizado (spec 129, T006). Nada muda sozinho: Atualizar e Manter são escolhas do autor.
+function templateSourcesOf(draft) {
+  return [...(draft?.segments ?? []).map((segment) => segment.source), draft?.prop?.source].filter(Boolean);
+}
+
+function renderTemplateNotices() {
+  const seen = new Set();
+  const items = [];
+  for (const source of templateSourcesOf(state.actionDraft)) {
+    const status = templateSourceStatus(source, templateChoiceFor(source.templateId));
+    if (status === "none" || status === "current" || seen.has(source.templateId)) continue;
+    seen.add(source.templateId);
+    const item = document.createElement("li");
+    const text = document.createElement("span");
+    item.append(text);
+    if (status === "missing") {
+      text.textContent = "Template apagado ou fora da pasta: a cópia continua nesta ação.";
+    } else {
+      text.textContent = `${templateChoiceFor(source.templateId).name} mudou desde que foi usado nesta ação. `;
+      for (const [label, action] of [["Atualizar", "update"], ["Manter", "keep"]]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.dataset.templateAction = action;
+        button.dataset.templateId = source.templateId;
+        item.append(button);
+      }
+    }
+    items.push(item);
+  }
+  $("templateNotices").replaceChildren(...items);
+}
+
+// Atualizar: clip, prop e ajuste das origens deste template passam à revisão atual; os demais segmentos não mudam.
+async function updateTemplateSources(templateId) {
+  const draft = state.actionDraft;
+  const choice = templateChoiceFor(templateId);
+  if (!draft || !choice) return;
+  try {
+    const document = await fetchTemplateDocument(choice.file);
+    const animation = animationForTemplate(document);
+    if (!animation || animation.status !== "ready") return setTemplateStatus("O clip deste template não está pronto na geração atual.", "error");
+    const owned = draft.segments.filter((segment) => segment.source?.templateId === templateId);
+    const clipChanged = owned.some((segment) => segment.clip.guid !== animation.sourceAsset.guid || segment.clip.localFileId !== animation.sourceAsset.localFileId);
+    if (clipChanged) {
+      if (!sequenceRigMatches(draft, animation)) return setTemplateStatus("O clip atual do template é de outro rig desta ação.", "warning");
+      const blocked = owned.find((segment) => !clipLoopAllowed(animation.loop, segment.phase));
+      if (blocked) return setTemplateStatus("O clip atual do template está em loop e não cabe na fase deste segmento.", "warning");
+    }
+    const ownsProp = draft.prop?.source?.templateId === templateId;
+    let handScale = null;
+    if (ownsProp) {
+      await ensureTemplatePreview(choice.file);
+      const bone = animation.bones?.find((item) => item.semanticId === document.hand);
+      if (!bone) return setTemplateStatus("A animação deste template não tem a mão escolhida.", "warning");
+      handScale = templateHandScale(animation, document.hand, bone.nodePath);
+      if (!(handScale > 0)) return setTemplateStatus("Aguardando a prévia do personagem.", "warning");
+    }
+    const next = createTemplateSource(document);
+    for (const segment of owned) {
+      if (segment.clip.guid !== animation.sourceAsset.guid || segment.clip.localFileId !== animation.sourceAsset.localFileId) {
+        segment.clip = { guid: animation.sourceAsset.guid, localFileId: animation.sourceAsset.localFileId };
+        segment.durationSeconds = animation.durationSeconds;
+        Object.assign(segment, timingFieldsFor(animation));
+      }
+      segment.source = next;
+    }
+    if (ownsProp) {
+      const plan = planTemplateAddition({ template: document, animation, draftProp: null, mode: "prop", phase: null, handScale });
+      draft.prop = { ...draft.prop, asset: plan.prop.asset, anchor: plan.prop.anchor, fit: plan.prop.fit, source: plan.source };
+      normalizeActionEvents(draft);
+    }
+    renderActionComposer();
+    if (state.sequencePreviewActive) await refreshSequenceProp();
+    setTemplateStatus("Template atualizado nesta ação. Salve para gravar a mudança.", "success");
+  } catch (error) {
+    setTemplateStatus(error.message, "error");
+  }
+}
+
+// Manter: registra a revisão atual do template e mantém a cópia do ajuste como está.
+function keepTemplateChoice(templateId) {
+  const choice = templateChoiceFor(templateId);
+  if (!state.actionDraft || !choice) return;
+  for (const segment of state.actionDraft.segments) {
+    if (segment.source?.templateId === templateId) segment.source = keepTemplateSource(segment.source, choice);
+  }
+  if (state.actionDraft.prop?.source?.templateId === templateId) {
+    state.actionDraft.prop.source = keepTemplateSource(state.actionDraft.prop.source, choice);
+  }
+  renderActionComposer();
+  setTemplateStatus("Mantido: a cópia segue como está nesta ação.", "success");
+}
+
+$("templateNotices").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-template-action]");
+  if (!button) return;
+  if (button.dataset.templateAction === "update") updateTemplateSources(button.dataset.templateId);
+  else keepTemplateChoice(button.dataset.templateId);
+});
+// Prévia da ação (spec 129, T011): abrir ou alterar a ação carrega a prévia sozinha, sem botão.
+function previewSignatureOf(draft) {
+  return JSON.stringify({ v: draft.schemaVersion, segments: draft.segments, prop: draft.prop ?? null, events: draft.events ?? [], repeat: draft.repeat ?? null });
+}
+
+let actionPreviewTimer = null;
+function scheduleActionPreview() {
+  clearTimeout(actionPreviewTimer);
+  // Pendente já conta como carregando: o transporte não toca uma prévia que vai ser trocada.
+  state.previewPending = true;
+  updateTimelineTransport();
+  actionPreviewTimer = setTimeout(async () => {
+    const time = state.sequencePreviewActive ? preview.sequenceTime : 0;
+    state.previewPending = false;
+    await previewActionSequence({ quiet: true });
+    if (state.sequencePreviewActive && time > 0) preview.seekSequence(Math.min(time, preview.duration));
+  }, 300);
+}
+
+// Transporte da timeline (spec 129, T012): Reproduzir/Pausar, Parar, Repetir, régua e teclado. Um cursor só: o da prévia.
+function updateTimelineTransport() {
+  const ready = Boolean(state.sequencePreviewActive && preview.sequenceMode && !state.previewLoading && !state.previewPending);
+  for (const id of ["timelinePlay", "timelineStop", "timelineRepeat"]) $(id).disabled = !ready;
+}
+
+$("timelinePlay").addEventListener("click", () => {
+  if (state.sequencePreviewActive) preview.togglePlaying();
+});
+$("timelineRepeat").addEventListener("click", () => {
+  state.transportRepeat = !state.transportRepeat;
+  $("timelineRepeat").setAttribute("aria-pressed", String(state.transportRepeat));
+});
+let timelineScrubbing = false;
+function scrubTimelineTo(event) {
+  const rect = $("timelineRuler").getBoundingClientRect();
+  preview.seekSequence(transportSeek(rulerSeconds(event.clientX, rect.left, rect.width, timelineState.totalSeconds), preview.duration));
+}
+// A régua tem um cursor só (o da prévia), espelhado nas faixas pelo mesmo setTimelinePlayhead.
+const rulerPlayhead = document.createElement("div");
+rulerPlayhead.className = "timeline-playhead";
+$("timelineRuler").append(rulerPlayhead);
+$("timelineRuler").addEventListener("pointerdown", (event) => {
+  if (!state.sequencePreviewActive || event.button !== 0) return;
+  $("timelineRuler").setPointerCapture(event.pointerId);
+  timelineScrubbing = true;
+  preview.setPlaying(false);
+  scrubTimelineTo(event);
+});
+$("timelineRuler").addEventListener("pointermove", (event) => {
+  if (timelineScrubbing) scrubTimelineTo(event);
+});
+for (const type of ["pointerup", "pointercancel"]) {
+  $("timelineRuler").addEventListener(type, () => { timelineScrubbing = false; });
+}
+$("actionTimeline").addEventListener("keydown", (event) => {
+  if (!state.sequencePreviewActive || event.target.closest("input, select, textarea")) return;
+  // Com um clip focado, ← e → continuam movendo o clip (comportamento da 117); o transporte fica com espaço, Home e End.
+  if (event.target.matches("button.timeline-clip") && event.key !== " " && event.key !== "Home" && event.key !== "End") return;
+  const command = keyboardTransport(event.key, preview.sequenceTime, preview.duration);
+  if (!command) return;
+  event.preventDefault();
+  if (command.type === "toggle") preview.togglePlaying();
+  else preview.seekSequence(command.seconds);
+});
+
+$("addActionTemplate").addEventListener("click", () => addActionTemplate());
+$("offerClipOnly").addEventListener("click", () => addActionTemplate("clip"));
+loadTemplateChoices();
+
 $("restoreActionPreview").addEventListener("click", restoreAttachmentPreview);
+// Biblioteca de ações (spec 117, T005/T006): lista e busca pela API de ações; abrir, duplicar e excluir.
+const actionLibraryState = { cursor: null, query: "", token: 0 };
+const repeatLabels = { once: "uma vez", count: "contagem", until_stop: "até parar" };
+const libraryDateFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
+
+function setActionLibraryStatus(message, stateName = "") {
+  const status = $("actionLibraryStatus");
+  status.textContent = message;
+  status.dataset.state = stateName;
+}
+
+function libraryButton(label, accessibleName, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.setAttribute("aria-label", accessibleName);
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function actionLibraryItem(item) {
+  const row = document.createElement("li");
+  row.className = "action-library-item";
+  row.dataset.actionId = item.id;
+  const title = document.createElement("strong");
+  title.textContent = item.name;
+  const detail = document.createElement("span");
+  detail.className = "hint";
+  const updated = Number.isNaN(Date.parse(item.updatedAt)) ? "" : " · revisada " + libraryDateFormat.format(new Date(item.updatedAt));
+  detail.textContent = `${item.segmentCount} segmento(s) · ${item.rig.name ?? "rig " + item.rig.guid.slice(0, 8)} · ${repeatLabels[item.repeatMode] ?? item.repeatMode} · v${item.schemaVersion}${updated}`;
+  row.append(title, detail);
+  if (item.stale) {
+    const stale = document.createElement("span");
+    stale.className = "action-library-stale";
+    stale.textContent = "Referência obsoleta: a geração do catálogo mudou.";
+    row.append(stale);
+  }
+  const controls = document.createElement("div");
+  controls.className = "action-library-controls";
+  controls.append(
+    libraryButton("Abrir", `Abrir ${item.name}`, () => openActionDefinition(item.id)),
+    libraryButton("Duplicar", `Duplicar ${item.name}`, () => duplicateLibraryAction(item)),
+    libraryButton("Excluir", `Excluir ${item.name}`, () => deleteLibraryAction(item)),
+  );
+  row.append(controls);
+  return row;
+}
+
+async function loadActionLibrary({ append = false } = {}) {
+  const token = ++actionLibraryState.token;
+  const params = new URLSearchParams({ limit: "20", query: actionLibraryState.query });
+  if (append && actionLibraryState.cursor) params.set("cursor", actionLibraryState.cursor);
+  setActionLibraryStatus("Carregando ações…");
+  try {
+    const response = await authoringFetch("/api/actions?" + params, { cache: "no-store" });
+    const result = await response.json();
+    if (token !== actionLibraryState.token) return;
+    if (!response.ok) {
+      setActionLibraryStatus(response.status === 401 || response.status === 403
+        ? "Listar ações exige a chave de autoria. Use Avançado: abrir por ID ou informe a chave."
+        : result.error || "Não foi possível listar as ações.", "error");
+      return;
+    }
+    const list = $("actionLibraryList");
+    if (!append) list.replaceChildren();
+    for (const item of result.items) list.append(actionLibraryItem(item));
+    actionLibraryState.cursor = result.nextCursor;
+    $("actionLibraryMore").hidden = !result.nextCursor;
+    $("actionLibraryEmpty").hidden = list.children.length > 0;
+    setActionLibraryStatus(`${list.children.length} ação(ões) exibida(s)${result.nextCursor ? "; há mais." : "."}`);
+  } catch (error) {
+    if (token === actionLibraryState.token) setActionLibraryStatus(error.message, "error");
+  }
+}
+
+// Rascunho pendente ao trocar de ação: continuar, descartar ou salvar antes (reusa o diálogo de saída).
+async function leaveActionDraft() {
+  const draft = state.actionDraft;
+  if (!draft || !isActionDirty(draft, state.actionSavedSnapshot)) return true;
+  const choice = await confirmLeave({ title: "Alterações da ação não salvas",
+    message: "Esta ação tem alterações não salvas. Escolha como continuar antes de abrir outra." });
+  if (choice === "stay") return false;
+  if (choice === "save") {
+    await persistActionDefinition();
+    return !(state.actionDraft && isActionDirty(state.actionDraft, state.actionSavedSnapshot));
+  }
+  state.actionDraft = null;
+  state.actionEtag = null;
+  state.actionSavedSnapshot = null;
+  renderActionComposer();
+  return true;
+}
+
+async function duplicateLibraryAction(item) {
+  if (!(await leaveActionDraft())) return;
+  setActionLibraryStatus("Duplicando ação…");
+  try {
+    const response = await authoringFetch("/api/actions/" + encodeURIComponent(item.id) + "/duplicate", { method: "POST" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Não foi possível duplicar a ação.");
+    setActionLibraryStatus(`Cópia criada: ${result.name}.`, "success");
+    await loadActionLibrary();
+    await openActionDefinition(result.id);
+  } catch (error) {
+    setActionLibraryStatus(error.message, "error");
+  }
+}
+
+function confirmActionDelete(name) {
+  return new Promise(resolve => {
+    const dialog = $("actionDeleteDialog");
+    $("actionDeleteMessage").textContent = `Excluir “${name}”? Ações publicadas como atividade ou importadas no Unity não podem ser excluídas.`;
+    const finish = confirmed => {
+      dialog.close();
+      dialog.removeEventListener("click", onClick);
+      dialog.removeEventListener("cancel", onCancel);
+      resolve(confirmed);
+    };
+    const onClick = event => {
+      const choice = event.target.closest("[data-choice]")?.dataset.choice;
+      if (choice) finish(choice === "delete");
+    };
+    const onCancel = event => { event.preventDefault(); finish(false); };
+    dialog.addEventListener("click", onClick);
+    dialog.addEventListener("cancel", onCancel);
+    dialog.showModal();
+  });
+}
+
+async function deleteLibraryAction(item) {
+  if (!(await confirmActionDelete(item.name))) return;
+  setActionLibraryStatus("Excluindo ação…");
+  try {
+    const response = await authoringFetch("/api/actions/" + encodeURIComponent(item.id), {
+      method: "DELETE", headers: { "If-Match": `"${item.revision}"` },
+    });
+    const result = await response.json().catch(() => ({}));
+    if (response.status === 412) {
+      setActionLibraryStatus("A ação mudou em outra sessão. Atualize a lista antes de excluir.", "warning");
+      return;
+    }
+    if (!response.ok) throw new Error(result.error || "Não foi possível excluir a ação.");
+    if (state.actionDraft?.id === item.id) {
+      state.actionDraft = null;
+      state.actionEtag = null;
+      state.actionSavedSnapshot = null;
+      $("actionName").value = "";
+      $("actionIdInput").value = "";
+      renderActionComposer();
+    }
+    setActionLibraryStatus(`Ação “${item.name}” excluída.`, "success");
+    await loadActionLibrary();
+  } catch (error) {
+    setActionLibraryStatus(error.message, "error");
+  }
+}
+
+let actionLibraryTimer = 0;
+$("actionLibraryQuery").addEventListener("input", () => {
+  clearTimeout(actionLibraryTimer);
+  actionLibraryTimer = setTimeout(() => {
+    actionLibraryState.query = $("actionLibraryQuery").value.trim();
+    actionLibraryState.cursor = null;
+    loadActionLibrary();
+  }, 250);
+});
+$("actionLibraryMore").addEventListener("click", () => loadActionLibrary({ append: true }));
+
+// Timeline em faixas (spec 117, US2/T008–T009; estudo ACTION_TIMELINE_VISUAL_STUDY.md, nível 1).
+// Arrastar (Pointer Events) e teclado chamam a mesma operação do modelo: reorderSequenceSegment para clips,
+// moveEventLocalTime para marcadores. Só a 1ª iteração é editável; as seguintes são só leitura.
+const timelineState = { playhead: 0, totalSeconds: 0, selection: null, focusSegmentId: null };
+const timelineLabelOf = (draft) => Object.fromEntries(draft.segments.map((segment) => [segment.id, actionCatalogClip(segment)?.name ?? "Clip indisponível"]));
+const timelinePhaseName = { enter: "Entrada", execute: "Loop", exit: "Saída" };
+
+function timelineSegmentIndex(draft, segmentId) {
+  return draft.segments.findIndex((segment) => segment.id === segmentId);
+}
+
+function placeOnTrack(element, leftRatio, widthRatio) {
+  element.style.left = `${leftRatio * 100}%`;
+  if (widthRatio !== undefined) element.style.width = `${widthRatio * 100}%`;
+}
+
+function timelineRow(label, lane, children, stop) {
+  const row = document.createElement("div");
+  row.className = "timeline-row";
+  const name = document.createElement("span");
+  name.className = "timeline-row-label";
+  name.textContent = label;
+  const track = document.createElement("div");
+  track.className = "timeline-track";
+  track.dataset.lane = lane;
+  const playhead = document.createElement("div");
+  playhead.className = "timeline-playhead";
+  placeOnTrack(playhead, timelineState.playhead / (timelineState.totalSeconds || 1));
+  track.append(...children, playhead);
+  if (stop) {
+    const line = document.createElement("div");
+    line.className = "timeline-stop-line";
+    line.title = stop.text;
+    placeOnTrack(line, stop.leftRatio);
+    track.append(line);
+  }
+  row.append(name, track);
+  return row;
+}
+
+function timelinePhaseBlock(block) {
+  const element = document.createElement("div");
+  element.className = `timeline-phase timeline-phase-${block.phase}`;
+  element.textContent = block.badge ? `${block.label} · ${block.badge}` : block.label;
+  placeOnTrack(element, block.leftRatio, block.widthRatio);
+  return element;
+}
+
+// Clip da 1ª iteração: botão focável (teclado) e arrastável (Pointer Events). As repetições são só leitura.
+function timelineClipBlock(block, draft) {
+  const index = timelineSegmentIndex(draft, block.segmentId);
+  const element = document.createElement(block.editable ? "button" : "div");
+  element.className = "timeline-clip" + (block.faded ? " faded" : "") + (block.editable ? "" : " readonly");
+  element.textContent = `${block.label} · ${block.durationSeconds.toFixed(3)} s`;
+  if (!block.editable) element.setAttribute("aria-label", `${block.label}, repetição ${block.iteration + 1}, só leitura`);
+  placeOnTrack(element, block.leftRatio, block.widthRatio);
+  if (!block.editable) return element;
+  element.type = "button";
+  element.dataset.segmentId = block.segmentId;
+  element.setAttribute("aria-label", `${block.label}, ${block.durationSeconds.toFixed(3)} s, posição ${index + 1} de ${draft.segments.length}. Setas movem.`);
+  if (timelineState.selection?.id === block.segmentId) element.classList.add("selected");
+  element.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    moveClipTo(block.segmentId, index + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  element.addEventListener("pointerdown", (event) => startClipDrag(event, block.segmentId));
+  return element;
+}
+
+// Mesma operação do teclado: reorderSequenceSegment recusa o que quebra a ordem das fases.
+function moveClipTo(segmentId, targetIndex) {
+  const draft = state.actionDraft;
+  if (!draft || targetIndex < 0 || targetIndex >= draft.segments.length) return false;
+  // O foco é marcado antes: a reordenação redesenha a timeline e o clip movido recebe o foco de novo.
+  timelineState.focusSegmentId = segmentId;
+  if (!reorderSequenceSegment(segmentId, targetIndex)) {
+    timelineState.focusSegmentId = null;
+    return false;
+  }
+  timelineState.selection = { kind: "segment", id: segmentId };
+  const label = timelineLabelOf(state.actionDraft)[segmentId] ?? "Clip";
+  setActionComposerStatus(`${label} movido para a posição ${targetIndex + 1} de ${state.actionDraft.segments.length}.`, "success");
+  return true;
+}
+
+function startClipDrag(event, segmentId) {
+  if (event.button !== 0) return;
+  const element = event.currentTarget;
+  const track = element.closest(".timeline-track");
+  const originIndex = timelineSegmentIndex(state.actionDraft, segmentId);
+  const startX = event.clientX;
+  let moved = false;
+  element.setPointerCapture(event.pointerId);
+  const onMove = (move) => {
+    const dx = move.clientX - startX;
+    if (Math.abs(dx) > 3) moved = true;
+    if (moved) element.style.transform = `translateX(${dx}px)`;
+  };
+  const finish = (end, cancelled) => {
+    element.removeEventListener("pointermove", onMove);
+    element.removeEventListener("pointerup", onUp);
+    element.removeEventListener("pointercancel", onCancel);
+    element.style.transform = "";
+    if (cancelled) return;
+    if (!moved) {
+      timelineState.selection = { kind: "segment", id: segmentId };
+      renderActionTimeline();
+      return;
+    }
+    // Destino = clip de 1ª iteração cujo centro está mais perto do ponteiro.
+    let target = originIndex, best = Infinity;
+    for (const candidate of track.querySelectorAll("button.timeline-clip[data-segment-id]")) {
+      const rect = candidate.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - end.clientX);
+      if (distance < best) { best = distance; target = timelineSegmentIndex(state.actionDraft, candidate.dataset.segmentId); }
+    }
+    if (target !== originIndex) moveClipTo(segmentId, target);
+    else renderActionTimeline();
+  };
+  const onUp = (end) => finish(end, false);
+  const onCancel = () => finish(null, true);
+  element.addEventListener("pointermove", onMove);
+  element.addEventListener("pointerup", onUp);
+  element.addEventListener("pointercancel", onCancel);
+}
+
+// Marcador: arrastar dentro do clip da 1ª iteração ou digitar o tempo local no inspetor (mesma operação).
+function timelineMarkerBlock(marker, timeline) {
+  const element = document.createElement("button");
+  element.type = "button";
+  element.className = `timeline-marker ${marker.type}` + (marker.editable ? "" : " readonly faded");
+  element.dataset.eventId = marker.eventId;
+  // Iterações seguintes: só o losango pequeno, sem rótulo, para não sobrepor a 1ª iteração (mockup).
+  element.textContent = marker.editable ? marker.label : "";
+  element.setAttribute("aria-label", `${marker.label}, tempo global ${marker.timeSeconds.toFixed(3)} s${marker.editable ? "" : ", repetição: só leitura"}`);
+  placeOnTrack(element, marker.leftRatio);
+  if (state.actionDraft && timelineState.selection?.id === marker.eventId) element.classList.add("selected");
+  if (!marker.editable) { element.disabled = true; return element; }
+  element.addEventListener("click", () => {
+    timelineState.selection = { kind: "event", id: marker.eventId };
+    renderActionTimeline();
+  });
+  element.addEventListener("pointerdown", (event) => startMarkerDrag(event, marker, timeline));
+  return element;
+}
+
+function startMarkerDrag(event, marker, timeline) {
+  if (event.button !== 0) return;
+  const element = event.currentTarget;
+  const track = element.closest(".timeline-track");
+  const clip = timeline.lanes.animation.find((item) => item.segmentId === marker.segmentId && item.editable);
+  element.setPointerCapture(event.pointerId);
+  const timeAt = (clientX) => {
+    const rect = track.getBoundingClientRect();
+    return Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1) * timeline.totalSeconds;
+  };
+  const onMove = (move) => {
+    const inside = clip && timeAt(move.clientX) >= clip.startSeconds - 1e-9 && timeAt(move.clientX) <= clip.endSeconds + 1e-9;
+    element.classList.toggle("refused", !inside);
+  };
+  const onUp = (end) => {
+    element.removeEventListener("pointermove", onMove);
+    element.removeEventListener("pointerup", onUp);
+    element.classList.remove("refused");
+    const at = timeAt(end.clientX);
+    if (!clip || at < clip.startSeconds - 1e-9 || at > clip.endSeconds + 1e-9) {
+      setActionComposerStatus("Recusado: o marcador fica dentro do clip do próprio evento. Solte sobre o bloco do clip.", "warning");
+      renderActionTimeline();
+      return;
+    }
+    setEventLocalTime(marker.eventId, at - clip.startSeconds);
+  };
+  element.addEventListener("pointermove", onMove);
+  element.addEventListener("pointerup", onUp);
+}
+
+// Tempo local digitado ou arrastado: a mesma função valida o segmento e arredonda a 1 ms.
+function setEventLocalTime(eventId, localTimeSeconds) {
+  const draft = state.actionDraft;
+  try {
+    draft.events = moveEventLocalTime({ segments: draft.segments, events: draft.events }, eventId, localTimeSeconds);
+    if (draft.schemaVersion === 5) {
+      // v5 guarda o evento em tempo do clip: clipIn + t · speed do segmento (spec 118).
+      draft.events = draft.events.map((event) => {
+        if (event.id !== eventId) return event;
+        const segment = draft.segments.find((candidate) => candidate.id === event.segmentId);
+        const { localTimeSeconds: moved, ...rest } = event;
+        return { ...rest, clipTimeSeconds: segment.clipIn + moved * segment.speed };
+      });
+    }
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    setActionComposerStatus(error.message, "warning");
+    renderActionTimeline();
+    return false;
+  }
+  timelineState.selection = { kind: "event", id: eventId };
+  renderActionComposer();
+  setActionComposerStatus("Marcador movido. O tempo local foi gravado com precisão de 1 ms.", "success");
+  return true;
+}
+
+function renderTimelineInspector(timeline, draft) {
+  const inspector = $("timelineInspector");
+  inspector.replaceChildren();
+  const selection = timelineState.selection;
+  if (!selection) {
+    inspector.textContent = "Selecione um clip ou um marcador para ver os valores exatos.";
+    return;
+  }
+  if (selection.kind === "segment") {
+    const block = timeline.lanes.animation.find((item) => item.segmentId === selection.id && !item.faded);
+    const index = timelineSegmentIndex(draft, selection.id);
+    const segment = draft.segments[index];
+    inspector.textContent = block
+      ? `${timelineLabelOf(draft)[selection.id]} · fase ${timelinePhaseName[segment.phase ?? "execute"]} · início ${block.startSeconds.toFixed(3)} s · duração ${block.durationSeconds.toFixed(3)} s · posição ${index + 1} de ${draft.segments.length}.`
+      : "Clip não encontrado na sequência atual.";
+    return;
+  }
+  const marker = timeline.lanes.events.find((item) => item.eventId === selection.id && !item.faded);
+  const event = draft.events.find((item) => item.id === selection.id);
+  if (!marker || !event) { inspector.textContent = "Marcador não encontrado."; return; }
+  inspector.append(`${marker.label} · ${timelineLabelOf(draft)[event.segmentId] ?? "clip"} · tempo local `);
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = "0";
+  input.step = "0.001";
+  input.value = event.localTimeSeconds.toFixed(3);
+  input.setAttribute("aria-label", `Tempo local do ${marker.label} em segundos`);
+  input.addEventListener("change", () => setEventLocalTime(event.id, Number(input.value)));
+  inspector.append(input, ` s · tempo global ${marker.timeSeconds.toFixed(3)} s.`);
+}
+
+function renderActionTimeline() {
+  const container = $("actionTimeline");
+  const lanes = $("timelineLanes");
+  const draft = state.actionDraft;
+  // Vazia: some por classe, não por hidden, porque hidden é controlado pela troca de área (data-workspace).
+  container.classList.toggle("empty", !draft?.segments?.length);
+  if (!draft?.segments?.length) {
+    lanes.replaceChildren();
+    $("timelineInspector").textContent = "";
+    return;
+  }
+  const stopRequestedAt = state.sequencePreviewActive ? (preview.sequenceLifecycle?.stopRequestedAt ?? null) : null;
+  const propItem = draft.prop ? sourceCatalog?.items.find((item) => item.type === "prop" && item.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`) : null;
+  let timeline;
+  try {
+    timeline = buildActionTimeline({ ...lifecycleDocument(draft), prop: draft.prop ?? null }, {
+      iterationLimit: lifecycleWindow(), stopRequestedAt, playheadSeconds: timelineState.playhead,
+      segmentLabels: timelineLabelOf(draft), propName: propItem?.name ?? "Prop",
+    });
+  } catch (error) {
+    lanes.replaceChildren();
+    $("timelineInspector").textContent = "Linha do tempo indisponível: " + error.message;
+    return;
+  }
+  timelineState.totalSeconds = timeline.totalSeconds;
+  const stop = timeline.stop;
+  const rows = [
+    timelineRow("Fase", "phase", timeline.lanes.phases.map(timelinePhaseBlock), stop),
+    timelineRow("Animação", "animation", timeline.lanes.animation.map((block) => timelineClipBlock(block, draft)), stop),
+  ];
+  if (timeline.lanes.prop) {
+    const intervals = timeline.lanes.prop.intervals.map((interval) => {
+      const bar = document.createElement("div");
+      bar.className = "timeline-prop" + (interval.faded ? " faded" : "") + (interval.syntheticDetach ? " synthetic" : "");
+      bar.textContent = interval.syntheticDetach ? `${timeline.lanes.prop.label} · desanexo no corte` : timeline.lanes.prop.label;
+      placeOnTrack(bar, interval.leftRatio, interval.widthRatio);
+      return bar;
+    });
+    rows.push(timelineRow("Prop", "prop", intervals, stop));
+  }
+  rows.push(timelineRow("Eventos", "events", timeline.lanes.events.map((marker) => timelineMarkerBlock(marker, timeline)), stop));
+  lanes.replaceChildren(...rows);
+  renderTimelineInspector(timeline, draft);
+  if (timelineState.focusSegmentId) {
+    lanes.querySelector(`button.timeline-clip[data-segment-id="${timelineState.focusSegmentId}"]`)?.focus();
+    timelineState.focusSegmentId = null;
+  }
+}
+
+// Playhead único, sincronizado com o preview por onFrame (posição da sequência).
+function setTimelinePlayhead(seconds) {
+  timelineState.playhead = seconds;
+  for (const playhead of document.querySelectorAll("#actionTimeline .timeline-playhead")) {
+    placeOnTrack(playhead, timelineState.totalSeconds > 0 ? seconds / timelineState.totalSeconds : 0);
+  }
+}
+
+$("timelineStop").addEventListener("click", () => {
+  if (state.sequencePreviewActive) {
+    preview.setPlaying(false);
+    preview.seekSequence(0);
+  }
+  timelineState.playhead = 0;
+  setTimelinePlayhead(0);
+  setActionComposerStatus("Parado no início. O rascunho foi mantido.", "success");
+});
+
 const rememberedActionId = sessionStorage.getItem(lastActionKey);
 if (rememberedActionId) $("actionIdInput").value = rememberedActionId;
+loadActionLibrary();
 renderActionComposer();
+// Link vindo da Rotina (spec 127): /avancado?action=<id>#acao abre a ação na timeline em faixas.
+const requestedActionId = locationParams.get("action");
+if (requestedActionId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestedActionId)) {
+  $("actionIdInput").value = requestedActionId;
+  openActionDefinition(requestedActionId);
+}
 
 function sourceFolderLabel(category) {
   return sourceFolderRows[category]?.label || "pasta";
@@ -1481,9 +2445,12 @@ window.addEventListener("beforeunload", event => {
   event.returnValue = "";
 });
 
-function confirmLeave() {
+// Diálogo de troca com rascunho pendente: encaixe (padrão) ou ação (spec 117, T006).
+function confirmLeave({ title = "Alterações ainda não salvas", message = "Escolha como continuar antes de trocar de encaixe." } = {}) {
   return new Promise(resolve => {
     const dialog = $("leaveDialog");
+    $("leaveTitle").textContent = title;
+    $("leaveMessage").textContent = message;
     const finish = choice => {
       dialog.close();
       dialog.removeEventListener("click", onClick);
@@ -2929,4 +3896,8 @@ try {
 } catch (error) {
   $("loading").textContent = error.message;
   $("assetStatus").textContent = error.message;
+}
+
+if (probe118) {
+  window.freyja118Probe = { sample: (times, nodePath) => times.map((t) => preview.sampleSequenceBone(t, nodePath)) };
 }

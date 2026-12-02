@@ -281,3 +281,58 @@ main[data-active-workspace="library"] aside { grid-column: 2; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Biblioteca de ações (spec 117, T005): lista, busca e ações por linha. */
+.action-library { display: grid; gap: 8px; margin-bottom: 12px; }
+.action-library-list { display: grid; gap: 6px; max-height: 320px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.action-library-item { display: grid; gap: 3px; padding: 8px 10px; border: 1px solid #3a4a4c; border-radius: 6px; background: #151c1e; }
+.action-library-item strong { overflow-wrap: anywhere; }
+.action-library-stale { color: #f0c36b; font-size: 0.9em; }
+.action-library-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.action-advanced { margin-top: 8px; }
+.action-advanced summary { cursor: pointer; color: #9fb3b5; }
+
+/* Timeline em faixas (spec 117, US2; referência docs/freyja-studio/action-timeline-mockup.html). */
+.action-timeline { display: grid; gap: 8px; margin: 10px 0; }
+.timeline-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* Faixas com largura mínima e rolagem horizontal: no Composer estreito, marcadores e blocos não se sobrepõem. */
+.timeline-lanes { display: grid; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.timeline-row { display: grid; grid-template-columns: 84px minmax(560px, 1fr); align-items: center; gap: 8px; }
+.timeline-row-label { color: #9fb3b5; font-size: 0.85em; }
+.timeline-track { position: relative; min-height: 34px; background: #111719; border: 1px solid #2d3b3d; border-radius: 5px; overflow: hidden; }
+.timeline-phase, .timeline-clip, .timeline-prop, .timeline-marker { position: absolute; top: 4px; bottom: 4px; box-sizing: border-box; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: inherit; font-size: 0.78em; padding: 2px 6px; border-radius: 4px; }
+.timeline-phase { color: #e8eeee; background: #3a4a4c; }
+.timeline-phase-execute { background: #3f6b4d; }
+.timeline-phase-exit { background: #5a4650; }
+.timeline-clip { color: #0d1214; background: #7fb8d8; border: 1px solid #a9d4ea; cursor: grab; touch-action: none; }
+.timeline-clip.faded { background: #7fb8d8; opacity: 0.35; }
+.timeline-clip.readonly { cursor: default; }
+.timeline-clip.selected, .timeline-clip:focus-visible { outline: 2px solid #f0c36b; outline-offset: 1px; }
+.timeline-clip.dragging { opacity: 0.8; }
+.timeline-prop { color: #1a1206; background: #e0a84a; cursor: default; }
+.timeline-prop.faded { opacity: 0.35; }
+.timeline-prop.synthetic { background: repeating-linear-gradient(45deg, #e0a84a 0 6px, #8c6a2d 6px 9px); border: 1px dashed #f0c36b; }
+.timeline-marker { top: 50%; bottom: auto; height: 22px; width: auto; padding: 0 8px; transform: translate(-50%, -50%); color: #0d1214; background: #5fd3b0; border: 1px solid #0d1214; border-radius: 11px; cursor: grab; touch-action: none; }
+.timeline-marker.faded { opacity: 0.35; cursor: default; }
+.timeline-marker.refused { background: #d9534f; }
+.timeline-marker.selected, .timeline-marker:focus-visible { outline: 2px solid #f0c36b; outline-offset: 2px; }
+.timeline-ruler { position: relative; height: 1.4rem; margin-bottom: 0.25rem; cursor: pointer; touch-action: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.timeline-playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #ffffff; pointer-events: none; z-index: 2; }
+.timeline-stop-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #e85d5d; pointer-events: none; z-index: 1; }
+.timeline-inspector { margin: 0; color: #c7d3d4; font-size: 0.9em; }
+.timeline-inspector input { width: 9ch; margin: 0 4px; padding: 2px 4px; color: #e8eeee; background: #111719; border: 1px solid #4a5b5d; border-radius: 4px; font: inherit; }
+
+/* Ajuste visual (spec 117, T008): timeline na coluna da prévia, abaixo da reprodução, sem rolagem em telas largas. */
+.action-timeline { margin: 14px 0 0; }
+.action-timeline.empty { display: none; }
+.action-timeline[data-workspace][hidden] { display: none !important; }
+main[data-active-workspace="action"] .preview { position: static; }
+.timeline-row { grid-template-columns: 84px minmax(0, 1fr); }
+.timeline-track { min-width: 480px; }
+.timeline-marker.faded { width: 12px; height: 12px; padding: 0; border-radius: 2px; opacity: 0.55; transform: translate(-50%, -50%) rotate(45deg); }
+/* Lista de segmentos na coluna lateral: rótulo em linha própria (antes os controles espremiam o nome). */
+.sequence-segment { grid-template-columns: minmax(0, 1fr); }
+.sequence-segment-controls { justify-content: start; }
+/* Marcadores editáveis por cima dos esmaecidos da iteração seguinte, que coincidem no mesmo instante. */
+.timeline-marker { z-index: 1; }
+.timeline-marker.faded { z-index: 0; }

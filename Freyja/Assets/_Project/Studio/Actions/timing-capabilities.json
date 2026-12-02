@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "generationId": "5ff25ade84c9423eb80485164a934338",
+  "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+  "capabilities": {
+    "speed": {
+      "enabled": true,
+      "evidence": {
+        "measuredAt": "2026-12-01",
+        "method": "Play Mode Unity (StudioActionEquivalenceSampler) × preview Chromium (gate-118-equivalence.check.mjs); mão direita em espaço do personagem; 5 instantes por caso",
+        "criterion": {
+          "incrementMm": 2,
+          "incrementDeg": 0.5,
+          "toleranceMm": 5,
+          "toleranceDeg": 1,
+          "boundary": "1 quadro (1/30 s)",
+          "comparedWith": "mesmo ponto do clip com velocidade 1 e sem trecho (caso base)"
+        },
+        "calibration": "espelho em x (Unity canhoto × GLB destro), resíduo de repouso 1,409 mm em t = 0,3 s",
+        "results": {
+          "speed": {
+            "instants": 5,
+            "maxIncrementMm": 0,
+            "maxIncrementDeg": 0,
+            "boundaryDiffMs": 0.033,
+            "pass": true
+          },
+          "trim": {
+            "instants": 5,
+            "maxIncrementMm": 0,
+            "maxIncrementDeg": 0.001,
+            "boundaryDiffMs": 0.033,
+            "pass": true
+          }
+        },
+        "knownLimitation": "preview de FishingThrow01 desvia 8,4 mm / 1,4° do Unity a 0,367 s do clip, independente de velocidade e trecho (presente também no caso base)",
+        "report": "/tmp/freyja-evidence/118-gate-result.json (fora do Git)"
+      }
+    },
+    "trim": {
+      "enabled": true,
+      "evidence": {
+        "measuredAt": "2026-12-01",
+        "method": "Play Mode Unity (StudioActionEquivalenceSampler) × preview Chromium (gate-118-equivalence.check.mjs); mão direita em espaço do personagem; 5 instantes por caso",
+        "criterion": {
+          "incrementMm": 2,
+          "incrementDeg": 0.5,
+          "toleranceMm": 5,
+          "toleranceDeg": 1,
+          "boundary": "1 quadro (1/30 s)",
+          "comparedWith": "mesmo ponto do clip com velocidade 1 e sem trecho (caso base)"
+        },
+        "calibration": "espelho em x (Unity canhoto × GLB destro), resíduo de repouso 1,409 mm em t = 0,3 s",
+        "results": {
+          "speed": {
+            "instants": 5,
+            "maxIncrementMm": 0,
+            "maxIncrementDeg": 0,
+            "boundaryDiffMs": 0.033,
+            "pass": true
+          },
+          "trim": {
+            "instants": 5,
+            "maxIncrementMm": 0,
+            "maxIncrementDeg": 0.001,
+            "boundaryDiffMs": 0.033,
+            "pass": true
+          }
+        },
+        "knownLimitation": "preview de FishingThrow01 desvia 8,4 mm / 1,4° do Unity a 0,367 s do clip, independente de velocidade e trecho (presente também no caso base)",
+        "report": "/tmp/freyja-evidence/118-gate-result.json (fora do Git)"
+      }
+    },
+    "crossfade": {
+      "enabled": false,
+      "evidence": null,
+      "note": "Adiado para o backlog (01/12/2026): runtime de mistura e sobreposição no ciclo não existem."
+    }
+  },
+  "notes": "speed e trim habilitados após o gate relativo de 01/12/2026 (ver evidence). crossfade desligado e recusado pela API e pelo importador (backlog)."
+}

@@ -324,6 +324,49 @@ Formato: o publicador insere ou substitui só a entrada publicada, no estilo do 
 
 **Diagnóstico.** `curl -s http://127.0.0.1:18010/health` (serviço MCP) e `curl -s http://127.0.0.1:18009/` (Studio). Se a importação fica `pending`, confira se o Unity está aberto em Edit Mode e se a cena não está em Play Mode; o pedido expira sozinho em 3 minutos. Se a captura responde `render_unavailable`, confira o Chromium e repita com `STUDIO_CAPTURE_VISIBLE=1` (ver R5). Os logs do serviço `mcp` mostram uma linha JSON por operação, com o código de status.
 
-**Smokes** (com `docker compose --env-file .env.studio up -d`): `node mcp-attachments.smoke.mjs` (encaixe, por HTTP; `--transport=stdio` para o modo sob demanda), `node mcp-actions.smoke.mjs` (ciclo de ação; cria duas ações de teste que devem ser removidas à mão, pois não há ferramenta de exclusão), `node mcp-capture.smoke.mjs` (captura e correção), `node mcp-bridge.smoke.mjs` (importação pela ponte, com o Unity aberto).
+**Smokes** (com `docker compose --env-file .env.studio up -d`): `node mcp-attachments.smoke.mjs` (encaixe, por HTTP; `--transport=stdio` para o modo sob demanda), `node mcp-actions.smoke.mjs` (ciclo de ação; cria duas ações de teste e as apaga com `delete_action` ao final), `node mcp-capture.smoke.mjs` (captura e correção), `node mcp-bridge.smoke.mjs` (importação pela ponte, com o Unity aberto).
 
-**Limitações da entrega.** A prévia da sequência aceita até seis segmentos, como o contrato v4. A importação só acontece com o Unity aberto em Edit Mode. A listagem é mínima, sem interface (é da 117). Não há ferramenta de exclusão. O MCP também tem acesso de saída pela rede do Docker, porque o serviço entra em `studio-host` para publicar a porta.
+**Limitações da entrega.** A prévia da sequência aceita até seis segmentos, como o contrato v4. A importação só acontece com o Unity aberto em Edit Mode. A exclusão recusa ação publicada ou importada (ver spec 117). O MCP também tem acesso de saída pela rede do Docker, porque o serviço entra em `studio-host` para publicar a porta.
+
+## Biblioteca de ações e timeline · spec 117
+
+**Biblioteca** (área Ação em `/avancado`). A lista vem de `GET /api/actions?query=&cursor=&limit=`, com busca por nome e paginação por cursor opaco (nome e id da última ação da página). Cada item traz `rig`, `repeatMode` (`once`, `count` ou `until_stop`), `updatedAt` (data da revisão) e `stale`, que marca referência obsoleta quando a geração do catálogo mudou ou um clip/prop não tem prévia pronta. "Abrir por ID" continua disponível em **Avançado**. Trocar de ação com rascunho pendente pede continuar, descartar ou salvar.
+
+**Duplicar** (`POST /api/actions/{id}/duplicate`) gera IDs novos para a ação, os segmentos, o prop e os eventos, e os eventos seguem os segmentos copiados. O nome ganha "(cópia)" ou "(cópia 2)", "(cópia 3)"... se já existir. Cópia que não passa na validação ou no catálogo atual não é gravada.
+
+**Excluir** (`DELETE /api/actions/{id}`) exige `If-Match` com a revisão atual (428 sem o cabeçalho, 412 se a revisão mudou). Recusa com 409 quando a ação está publicada como atividade (receita com `source.actionId` em `NpcScheduling/Data/execution/recipes.json`) ou importada como asset em `Studio/Actions/` (campo `actionId` no YAML). Se as receitas ou os assets não puderem ser lidos, a exclusão é recusada com 503 (falha fechada). A ferramenta MCP `delete_action` tem a mesma regra. O `compose.yaml` monta somente leitura `NpcScheduling/Data/execution` e `Studio/Actions` do projeto Unity, e as variáveis `STUDIO_RECIPES_PATH` e `STUDIO_IMPORTED_ACTIONS_ROOT` apontam para elas.
+
+**Timeline** (área Ação, abaixo do Composer). Faixas Fase, Animação, Prop e Eventos, com posição proporcional ao tempo (`action-timeline.js`, função pura). A primeira iteração é editável e as seguintes são só leitura e esmaecidas. O playhead e a linha de pedido de término atravessam as faixas. Clips são reordenados por arrastar (Pointer Events) ou por ← e → com o clip focado; a mesma operação recusa o que quebra a ordem das fases. Marcadores são arrastados dentro do próprio clip ou têm o tempo local digitado no inspetor, com precisão de 1 ms. **Parar** volta ao início, pausa e mantém o rascunho.
+
+**Verificação.** `npm test` cobre rotas, duplicação, exclusão, MCP, reordenação e o layout da timeline. `ui-action-timeline.check.mjs` roda no navegador contra o Docker e apaga as ações que cria.
+
+## Velocidade, trecho e transição · API v5 (spec 118)
+
+Schema v5 acrescenta por segmento `speed` (0,25–4), `clipIn`/`clipOut` (segundos do clip, `0 ≤ in < out ≤ duração do clip`, pelo menos um quadro) e `transitionIn` (`{ "kind": "cut" }` ou `{ "kind": "crossfade", "durationSeconds": d }`). A duração do segmento é a efetiva, `(clipOut − clipIn) / speed`. Eventos da v5 guardam `clipTimeSeconds` (tempo do clip) e têm de cair dentro do trecho; fora dele o documento é recusado com diagnóstico, nunca descartado. A conversão de uma ação v4 para v5 é explícita, pelo botão "Velocidade e trecho (converter para v5)", com prévia dos eventos.
+
+**Capacidades.** `Freyja/Assets/_Project/Studio/Actions/timing-capabilities.json` diz o que a API aceita por geração e rig. Hoje `speed` e `trim` estão **habilitados** (evidência no próprio arquivo). `crossfade` segue **desligado** e recusado sempre, pela API (`code: "unsupported_timing_capability"`, "Crossfade adiado") e pelo importador Unity, porque o runtime de mistura é backlog (`specs/backlog/action-composer/backlog-crossfade.md`).
+
+**Gate de equivalência (critério relativo, 01/12/2026).** `gate-118-equivalence.check.mjs` mede a mão direita em 5 instantes por caso, no preview (`/avancado?probe=118`) e no Unity (`StudioActionEquivalenceSampler`, Play Mode, `include-explicit`), em três configurações: base (velocidade 1, sem trecho), speed (Interact a 2×) e trim (saída com início em 0,2 s). Cada instante de speed e trim é comparado com o instante base de mesmo ponto do clip. O erro-base do `FishingThrow01` a 0,367 s (8,4 mm / 1,4°) é da prévia (rig e GLB) e aparece igual no caso base; por isso o critério mede o **acréscimo**: ≤ 2 mm e ≤ 0,5° em todo instante, fronteira ≤ 1 quadro (1/30 s), e erro absoluto ≤ 5 mm e ≤ 1° só onde o erro-base também cabe na tolerância. Resultado: speed e trim passam, com acréscimo de 0 mm e até 0,001°, e fronteira de 0,033 ms. Limitação conhecida: o preview de `FishingThrow01` desvia 8,4 mm / 1,4° do Unity, independente de velocidade e trecho.
+
+**Limitações.** Crossfade adiado para o backlog. Root motion não se aplica, porque fica desligado durante a ação. A exportação e a importação foram verificadas pela ponte do Unity (`applied`), mas a fixture importada é apagada manualmente no Unity, porque a rota DELETE recusa ação importada.
+
+**Checks.** `ui-segment-timing.check.mjs` (conversão, velocidade, trecho, prévia, salvar v5, reabrir, exportar e importar pela ponte do Unity) roda em `/avancado`. Ele pede o Unity aberto em Edit Mode para a importação.
+
+## Templates na aba Ação e reprodução (spec 129)
+
+- Na aba Ação, **Template de ferramenta** adiciona um template salvo como clip e prop, ou só o prop. O encaixe vindo de template fica somente leitura, com **Editar no Template** (`/?template=<arquivo>`).
+- A ação guarda uma cópia do ajuste com `source { kind: "tooluse", templateId, revision }` (v5, no segmento e no prop). Quando o template muda, o aviso oferece **Atualizar** ou **Manter**; nada muda sozinho.
+- Clip em loop só é aceito na fase Execução (v5). Prop diferente do já existente é recusado com a oferta de usar só o clip (até a spec 119).
+- A prévia carrega ao abrir a ação e recarrega ao mudar; a timeline tem Reproduzir/Pausar, Parar, Repetir, régua clicável e arrastável, e teclado (espaço, Home, End; ←/→ quando a timeline tem o foco e nenhum clip está focado).
+- Checks: `ui-template-in-action.check.mjs` (cria e apaga um template de teste) e `ui-action-playback.check.mjs`. Ambos limpam as ações e as definições que criam.
+- Escala da mão: o catálogo do Unity exporta `handScale` e `leftHandScale` por modelo (medidos com a mesma conta de `ToolUseTemplate.HandScale`). O navegador usa esse valor e mantém a medição da prévia como reserva.
+- API e MCP: `POST /api/actions/{id}/templates` (com `If-Match`) e a ferramenta `add_template_to_action` aplicam a mesma regra da aba Ação (`template-action.js` e `template-fit.js`).
+- Equivalência Play Mode (`ToolUseEquivalencePlayModeTests`): o prop do template e o prop da ação ficam no mesmo lugar da mão (≤ 5 mm e ≤ 1°), para os dois templates do autor.
+
+## Rotina do dia (`/rotina`, spec 127)
+
+Tela somente leitura com uma linha por NPC e a régua de 24 h. O Unity resolve a agenda (`ScheduleResolver`) e devolve o "retrato do dia" pela ponte (`schedule-day-request.json` / `schedule-day-response.json`); o Studio guarda o último retrato por contexto em `previews/schedule/` (fora do Git) e o mostra com data mesmo com o Unity fechado. Blocos `studio_*` mostram a miniatura das fases e abrem a ação no Composer; problemas (`recipe_missing`, sobreposição, destino, ação ausente) ficam em vermelho com o motivo. Em Play Mode a linha de hora e o estado de cada NPC vêm de `Library/FreyjaStudioBridge/schedule-live.json` (`GET /api/routine/live`); fora dele aparece "Jogo parado".
+
+- Rotas: `GET /api/routine/day?context=<json>` e `GET /api/routine/live`. Para o container refletir código novo: `docker compose --env-file .env.studio up -d --build studio`.
+- Limites: sem nome do NPC nem rótulo da atividade (os dados não têm); o seletor de clima só tem `clear` e `rain`; NPCs `demo_*` aparecem com `recipe_missing` porque usam atividades sem receita.
+- Check: `node ui-routine-day.check.mjs http://127.0.0.1:18009/` (35 verificações).

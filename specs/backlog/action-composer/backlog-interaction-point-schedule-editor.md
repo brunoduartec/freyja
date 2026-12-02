@@ -13,10 +13,7 @@ Itens deixados de fora para não misturar com o MCP de ações e o aceite. Cada 
 
 ## 2. Migração do Schedule Editor
 
-- Atribuir uma atividade publicada (`studio_*`) a um bloco de agenda real hoje é manual: a agenda do Ivo cobre o dia todo e o loader recusa sobreposição (ver `specs/115-action-in-routine/report.md`).
-- Falta uma tela ou comando que escolha o bloco a substituir, mostre o diff e grave a agenda pelo mesmo caminho validado.
-- Também falta reconciliar o Schedule Editor com a biblioteca de ações (listagem, publicação e atribuição na mesma tela).
-- A UI de listagem de ações (spec 117) é pré-requisito para a seleção de ação nessa tela.
+Promovida: a visualização virou a spec [127 · Rotina do dia no Studio](../../127-routine-day-view/spec.md) (somente leitura). A **edição da agenda na Rotina** (arrastar horário, soltar ação num bloco, diff e gravação pelo caminho validado) fica para a entrega seguinte à 127.
 
 ## 3. Pendências ligadas ao aceite da 116
 

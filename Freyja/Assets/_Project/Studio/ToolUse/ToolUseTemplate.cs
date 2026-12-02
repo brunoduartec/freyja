@@ -67,13 +67,13 @@ namespace Freyja.Studio.ToolUse
             if (!bone) throw new System.InvalidOperationException("O rig não tem o osso " + hand + ".");
             // O template está em metros no referencial da mão; ossos Mixamo costumam ter escala ~100.
             var handScale = HandScale(animator.transform, bone);
-            var scale = EffectiveLocalScale / handScale;
+            ToBoneLocal(localPosition, EffectiveLocalScale, handScale, out var bonePosition, out var scale);
             var rotation = localRotation;
             // Mesma conta do Studio: a origem do contêiner fica em posição + rotação·(pivô ⊙ escala).
             var pivotOffset = rotation * Vector3.Scale(localPivot, scale);
             var container = new GameObject(name + " (pivô)");
             container.transform.SetParent(bone, false);
-            container.transform.SetLocalPositionAndRotation((localPosition / handScale) + pivotOffset, rotation);
+            container.transform.SetLocalPositionAndRotation(bonePosition + pivotOffset, rotation);
             container.transform.localScale = scale;
             var instance = Instantiate(prop, container.transform, false);
             instance.name = prop.name + " (" + displayName + ")";
@@ -139,6 +139,18 @@ namespace Freyja.Studio.ToolUse
                 }
             }
             return hasBounds ? local.size.y * Mathf.Abs(root.lossyScale.y) : 0f;
+        }
+
+        /// <summary>
+        /// Spec 129: conversão template → osso (a mesma de templateToBoneLocal em template-fit.js do Studio).
+        /// Posição e escala são metros no referencial da mão; divide-se pela escala relativa do osso.
+        /// O pivô não entra aqui: é em metros do próprio prop.
+        /// </summary>
+        public static void ToBoneLocal(Vector3 position, Vector3 scale, float handScale, out Vector3 bonePosition, out Vector3 boneScale)
+        {
+            var divisor = handScale > 0f ? handScale : 1f;
+            bonePosition = position / divisor;
+            boneScale = scale / divisor;
         }
 
         public static bool IsLargerThanCharacter(float propDiagonalMeters, float characterHeightMeters) =>

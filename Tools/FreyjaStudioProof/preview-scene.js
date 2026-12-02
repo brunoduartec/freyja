@@ -3,9 +3,11 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mapSequenceTime, sequenceDuration } from "./action-sequence-state.js";
-import { applyAttachmentTransform } from "./attachment-preview.js";
+import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
 import { propStateAt } from "./action-event-state.js";
 import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
+import { effectiveDuration, effectiveToClipTime, validateSegmentTiming } from "./action-timing-state.js";
+import { handScaleOf } from "./template-fit.js";
 
 function assetUrl(path) {
   return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
@@ -206,11 +208,12 @@ export class PreviewScene {
     this.loop = false;
     this.sequenceMode = true;
     this.sequenceEntries = entries;
+    this.sequenceTiming = null;
     this.sequenceTime = 0;
     this.sequenceIndex = -1;
     this.sequenceLifecycle = null;
     this.lastLifecycleState = null;
-    this.duration = sequenceDuration(items.map((item) => ({ id: item.id, durationSeconds: item.durationSeconds })));
+    this.duration = sequenceDuration(this.sequenceSegments());
     this._assetKey = key;
     this.frameContext();
     this.seekSequence(0);
@@ -218,9 +221,48 @@ export class PreviewScene {
     return true;
   }
 
+  // Trecho e velocidade por segmento (spec 118, v5). `timings[i]` = { speed, clipIn, clipOut } do segmento i,
+  // ou null para tocar o clip inteiro. Duração efetiva e tempo do clip vêm de action-timing-state.js.
+  setSequenceTiming(timings) {
+    if (!this.sequenceMode || !this.sequenceEntries) throw new Error("Carregue a sequência antes de definir o trecho.");
+    if (timings === null) this.sequenceTiming = null;
+    else {
+      if (!Array.isArray(timings) || timings.length !== this.sequenceEntries.length) throw new RangeError("Um trecho por segmento.");
+      this.sequenceTiming = timings.map((timing, index) => {
+        const clipDuration = this.sequenceEntries[index].item.durationSeconds;
+        const value = timing ?? { speed: 1, clipIn: 0, clipOut: clipDuration };
+        validateSegmentTiming(value, clipDuration);
+        return value;
+      });
+    }
+    this.duration = sequenceDuration(this.sequenceSegments());
+    this.seekSequence(Math.min(this.sequenceTime, this.duration));
+    return this.duration;
+  }
+
+  // Diagnóstico do gate da spec 118: posição e rotação de um osso em espaço do personagem, no tempo absoluto
+  // da sequência. Não altera o estado de jogo; só posiciona a pose como o playback faria.
+  sampleSequenceBone(absoluteTime, nodePath) {
+    this.seekSequence(absoluteTime);
+    const bone = findNode(this.character, nodePath);
+    if (!bone) throw new Error("Osso ausente na prévia: " + nodePath);
+    this.character.updateMatrixWorld(true);
+    const position = this.character.worldToLocal(bone.getWorldPosition(new THREE.Vector3()));
+    const rotation = this.character.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(bone.getWorldQuaternion(new THREE.Quaternion()));
+    return { t: this.sequenceTime, pos: position.toArray(), rot: rotation.toArray() };
+  }
+
+  // Segmentos da sequência com duração efetiva (ou a do clip inteiro, sem trecho).
+  sequenceSegments() {
+    return this.sequenceEntries.map(({ item }, index) => ({
+      id: item.id,
+      durationSeconds: this.sequenceTiming ? effectiveDuration(this.sequenceTiming[index]) : item.durationSeconds,
+    }));
+  }
+
   seekSequence(absoluteTime) {
     if (!this.sequenceMode || !this.sequenceEntries || !Number.isFinite(absoluteTime)) return 0;
-    const segments = this.sequenceEntries.map(({ item }) => ({ id: item.id, durationSeconds: item.durationSeconds }));
+    const segments = this.sequenceSegments();
     const mapped = this.sequenceLifecycle
       ? this.lifecycleCursor(absoluteTime)
       : mapSequenceTime(segments, absoluteTime);
@@ -237,8 +279,11 @@ export class PreviewScene {
     }
     const wasPaused = this.action.paused;
     this.action.paused = false;
+    // Tempo efetivo do segmento -> tempo do clip: clipIn + t · speed (spec 118). Sem trecho, é o próprio tempo.
+    const timing = this.sequenceTiming?.[mapped.index];
+    const clipTime = timing ? effectiveToClipTime(timing, mapped.localTime) : mapped.localTime;
     this.mixer.setTime(0);
-    this.mixer.setTime(mapped.localTime);
+    this.mixer.setTime(clipTime);
     this.action.paused = wasPaused || !this.playing || this.transformDragging;
     this.sequenceTime = Math.min(Math.max(absoluteTime, 0), this.duration);
     if (this.sequenceProp) this.applySequencePropState(this.sequenceTime);
@@ -254,7 +299,7 @@ export class PreviewScene {
     if (!config) {
       this.sequenceLifecycle = null;
       this.lastLifecycleState = null;
-      this.duration = sequenceDuration(this.sequenceEntries.map(({ item }) => ({ id: item.id, durationSeconds: item.durationSeconds })));
+      this.duration = sequenceDuration(this.sequenceSegments());
       this.seekSequence(Math.min(this.sequenceTime, this.duration));
       return null;
     }
@@ -376,6 +421,14 @@ export class PreviewScene {
     for (const texture of textures) texture.dispose();
     for (const material of materials) material.dispose();
     for (const geometry of geometries) geometry.dispose();
+  }
+
+  /** Escala relativa da mão (osso ÷ corpo) no personagem carregado; null antes do personagem (spec 129). */
+  handScaleAt(nodePath) {
+    if (!this.character) return null;
+    this.character.updateMatrixWorld(true);
+    const bone = findSkeletonBone(this.character, nodePath);
+    return handScaleOf(bone.getWorldScale(new THREE.Vector3()).x, this.character.getWorldScale(new THREE.Vector3()).x);
   }
 
   setBone(boneObject) {

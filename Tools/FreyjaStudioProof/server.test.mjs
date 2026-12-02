@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmod, copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -119,7 +119,10 @@ async function startService() {
   serviceOutput = "";
   service = spawn(process.execPath, [join(fixtureRoot, "server.mjs")], {
     cwd: fixtureRoot,
-    env: { ...process.env, PORT: String(port), STUDIO_AGENT_TOKEN: "test-fixture-token", STUDIO_WORKSPACE: fixtureRoot, STUDIO_BRIDGE_ROOT: bridgeRoot },
+    env: { ...process.env, PORT: String(port), STUDIO_AGENT_TOKEN: "test-fixture-token", STUDIO_WORKSPACE: fixtureRoot, STUDIO_BRIDGE_ROOT: bridgeRoot,
+      STUDIO_RECIPES_PATH: join(fixtureRoot, "unity", "execution", "recipes.json"),
+      STUDIO_IMPORTED_ACTIONS_ROOT: join(fixtureRoot, "unity", "actions"),
+      STUDIO_TIMING_CAPABILITIES_PATH: join(fixtureRoot, "timing-capabilities.json") },
     stdio: ["ignore", "pipe", "pipe"],
   });
   service.stdout.on("data", (chunk) => { serviceOutput += chunk.toString(); });
@@ -233,10 +236,18 @@ before(async () => {
   bridgeRoot = join(fixtureRoot, "bridge");
   await mkdir(previewRoot, { recursive: true });
   await mkdir(dataRoot, { recursive: true });
+  // Espelho mínimo do projeto Unity para a guarda de exclusão (spec 117): receitas e assets importados.
+  await mkdir(join(fixtureRoot, "unity", "execution"), { recursive: true });
+  await mkdir(join(fixtureRoot, "unity", "actions", "Definitions"), { recursive: true });
+  await writeFile(join(fixtureRoot, "unity", "execution", "recipes.json"), JSON.stringify({ schemaVersion: 1, recipes: [] }));
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
   await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
+  await copyFile(join(sourceDirectory, "routine-day-service.mjs"), join(fixtureRoot, "routine-day-service.mjs"));
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
+  await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));
+  await copyFile(join(sourceDirectory, "template-action.js"), join(fixtureRoot, "template-action.js"));
+  await copyFile(join(sourceDirectory, "template-fit.js"), join(fixtureRoot, "template-fit.js"));
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
   await writeManifest();
   port = await allocatePort();
@@ -1615,7 +1626,7 @@ test("listagem de ações pagina com cursor, filtra por nome e expõe só campos
   assert.deepEqual(found.sort(), [ids[0], ids[1]].sort());
   assert.equal(new Set(listed.map(item => item.id)).size, listed.length, "sem repetição entre páginas");
   assert.ok(listed.every(item => item.name.toLowerCase().includes("pescar")));
-  assert.deepEqual(Object.keys(listed[0]).sort(), ["id", "name", "revision", "schemaVersion", "segmentCount"]);
+  assert.deepEqual(Object.keys(listed[0]).sort(), ["id", "name", "repeatMode", "revision", "rig", "schemaVersion", "segmentCount", "stale", "updatedAt"]);
 });
 
 test("duplicar ação cria nova identidade e revisão a partir da revisão atual", async () => {
@@ -1627,8 +1638,9 @@ test("duplicar ação cria nova identidade e revisão a partir da revisão atual
   assert.notEqual(copy.id, original.id);
   assert.notEqual(copy.revision, original.revision);
   assert.equal(copy.name, "Original (cópia)");
-  assert.deepEqual(copy.segments, original.segments);
-  assert.deepEqual(copy.prop, original.prop);
+  assert.deepEqual(copy.segments.map(({ id, ...rest }) => rest), original.segments.map(({ id, ...rest }) => rest));
+  assert.deepEqual(copy.prop.asset, original.prop.asset);
+  assert.notEqual(copy.prop.id, original.prop.id);
   assert.equal((await actionRequest(actionPath(actionIdOf(99)) + "/duplicate", "POST", {})).status, 404);
   assert.equal((await actionRequest("/not-a-uuid/duplicate", "POST", {})).status, 400);
   assert.equal((await fetch(`http://127.0.0.1:${port}/api/actions${actionPath(original.id)}/duplicate`, { method: "POST" })).status, 403);
@@ -1751,4 +1763,365 @@ test("pedido de importação é recusado enquanto a ponte aplica encaixe e expir
   assert.equal(await readFile(bridgeResponsePath(), "utf8").then(() => true, () => false), true);
   await rm(bridgeRequestPath(), { force: true });
   await rm(bridgeResponsePath(), { force: true });
+});
+
+// Spec 117 (T002, T003a): lista ampliada, duplicação com novas identidades e exclusão com guarda.
+const actionsDirectory = () => join(dataRoot, "actions");
+const recipesPath = () => join(fixtureRoot, "unity", "execution", "recipes.json");
+const importedActionsRoot = () => join(fixtureRoot, "unity", "actions");
+const actionFileNames = async () => (await readdir(actionsDirectory())).filter((name) => name.endsWith(".json"));
+
+// Troca a geração do catálogo para tornar as ações existentes obsoletas.
+async function writeCatalogGeneration(generationId) {
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+  catalog.generationId = generationId;
+  await writeFile(catalogPath, JSON.stringify(catalog));
+}
+
+test("listagem traz rig, modo de repetição, data e marca de obsolescência, e pagina por nome", async () => {
+  await writeV4Catalog();
+  const until = await createActionForTest(60, { name: "Lista até parar" });
+  const counted = await createActionForTest(61, { name: "Lista contagem", prop: null, events: [], repeat: { mode: "count", count: 2, stop: null } });
+  const once = await createActionForTest(62, { name: "Lista uma vez", prop: null, events: [], repeat: { mode: "once", count: null, stop: null } });
+  const ids = [until.id, counted.id, once.id];
+  const page = async (extra) => (await actionRequest("?query=lista" + extra)).json();
+
+  const all = await page("&limit=50");
+  const byId = Object.fromEntries(all.items.map((item) => [item.id, item]));
+  assert.equal(byId[until.id].repeatMode, "until_stop");
+  assert.equal(byId[counted.id].repeatMode, "count");
+  assert.equal(byId[once.id].repeatMode, "once");
+  assert.equal(byId[until.id].segmentCount, 4);
+  assert.equal(byId[until.id].rig.guid, v4.rig.guid);
+  assert.equal(byId[until.id].stale, false);
+  assert.match(byId[until.id].updatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+  const names = all.items.map((item) => item.name);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "pt-BR")));
+
+  const collected = [];
+  let cursor = "";
+  for (let pages = 0; pages < 20; pages += 1) {
+    const result = await page("&limit=1" + (cursor ? "&cursor=" + encodeURIComponent(cursor) : ""));
+    assert.ok(result.items.length <= 1);
+    collected.push(...result.items.map((item) => item.id));
+    if (!result.nextCursor) break;
+    cursor = result.nextCursor;
+  }
+  assert.deepEqual(collected.filter((id) => ids.includes(id)).sort(), [...ids].sort());
+  assert.equal(new Set(collected).size, collected.length, "sem repetição entre páginas");
+
+  await writeCatalogGeneration("e".repeat(32));
+  const stale = await page("&limit=50");
+  assert.ok(stale.items.filter((item) => ids.includes(item.id)).every((item) => item.stale === true));
+  await writeV4Catalog();
+  assert.equal((await page("&limit=50")).items.find((item) => item.id === until.id).stale, false);
+});
+
+test("duplicar gera IDs novos de segmentos, prop e eventos, preserva vínculos, resolve conflito de nome e não grava cópia inválida", async () => {
+  await writeV4Catalog();
+  const original = await createActionForTest(63, { name: "Duplicar" });
+  const snapshot = await (await actionRequest("/" + original.id)).json();
+
+  const first = await actionRequest("/" + original.id + "/duplicate", "POST", {});
+  assert.equal(first.status, 201, await first.clone().text());
+  const copy = await first.json();
+  assert.notEqual(copy.id, original.id);
+  assert.equal(copy.name, "Duplicar (cópia)");
+  const originalSegments = new Set(original.segments.map((segment) => segment.id));
+  assert.ok(copy.segments.every((segment) => !originalSegments.has(segment.id)));
+  assert.equal(new Set(copy.segments.map((segment) => segment.id)).size, copy.segments.length);
+  assert.notEqual(copy.prop.id, original.prop.id);
+  assert.deepEqual(copy.prop.asset, original.prop.asset);
+  assert.ok(copy.events.every((event) => !original.events.some((item) => item.id === event.id)));
+  assert.ok(copy.events.every((event) => event.propInstanceId === copy.prop.id));
+  original.events.forEach((event, index) => {
+    const segmentIndex = original.segments.findIndex((segment) => segment.id === event.segmentId);
+    assert.equal(copy.events[index].segmentId, copy.segments[segmentIndex].id, "evento acompanha o segmento copiado");
+    assert.equal(copy.events[index].type, event.type);
+    assert.equal(copy.events[index].localTimeSeconds, event.localTimeSeconds);
+  });
+  assert.deepEqual(copy.segments.map(({ id, ...rest }) => rest), original.segments.map(({ id, ...rest }) => rest));
+
+  const second = await (await actionRequest("/" + original.id + "/duplicate", "POST", {})).json();
+  assert.equal(second.name, "Duplicar (cópia 2)");
+  assert.deepEqual(await (await actionRequest("/" + original.id)).json(), snapshot, "original inalterada");
+
+  const countBefore = (await actionFileNames()).length;
+  await writeCatalogGeneration("e".repeat(32));
+  assert.equal((await actionRequest("/" + original.id + "/duplicate", "POST", {})).status, 422);
+  assert.equal((await actionFileNames()).length, countBefore, "cópia inválida não é gravada");
+  await writeV4Catalog();
+});
+
+test("exclusão exige If-Match, recusa revisão antiga, publicada e importada, falha fechada sem conferência e remove JSON e .meta", async () => {
+  await writeV4Catalog();
+  const target = await createActionForTest(64, { name: "Excluir sem uso" });
+  const published = await createActionForTest(65, { name: "Excluir publicada" });
+  const imported = await createActionForTest(66, { name: "Excluir importada" });
+  await writeFile(recipesPath(), JSON.stringify({ schemaVersion: 1, recipes: [{ id: "receita", source: { actionId: published.id, revision: published.revision } }] }));
+  await writeFile(join(importedActionsRoot(), "Definitions", "Importada.asset"), `MonoBehaviour:\n  actionId: ${imported.id}\n`);
+  const remove = (action, headers = {}) => actionRequest("/" + action.id, "DELETE", undefined, headers);
+  const ifMatch = (action) => ({ "If-Match": '"' + action.revision + '"' });
+
+  assert.equal((await remove(target)).status, 428, "sem If-Match");
+  const stale = await remove(target, { "If-Match": '"' + "0".repeat(64) + '"' });
+  assert.equal(stale.status, 412, "revisão antiga");
+  assert.equal((await stale.json()).revision, target.revision);
+  await writeFile(join(actionsDirectory(), target.id + ".json.meta"), "fileFormatVersion: 2\n");
+  assert.equal((await remove(target, ifMatch(target))).status, 200, "sucesso");
+  assert.equal((await actionRequest("/" + target.id)).status, 404);
+  assert.ok(!(await actionFileNames()).includes(target.id + ".json"), "JSON removido");
+  assert.equal(await readFile(join(actionsDirectory(), target.id + ".json.meta"), "utf8").catch(() => null), null, ".meta removido");
+  const listedAfter = await (await actionRequest("?limit=50")).json();
+  assert.ok(!listedAfter.items.some((item) => item.id === target.id), "listagem não mostra mais");
+
+  const refusedPublished = await remove(published, ifMatch(published));
+  assert.equal(refusedPublished.status, 409);
+  assert.equal((await refusedPublished.json()).field, "published");
+  const refusedImported = await remove(imported, ifMatch(imported));
+  assert.equal(refusedImported.status, 409);
+  assert.equal((await refusedImported.json()).field, "imported");
+  assert.equal((await actionRequest("/" + published.id)).status, 200, "publicada continua existindo");
+  assert.equal((await actionRequest("/" + imported.id)).status, 200, "importada continua existindo");
+
+  const unverifiable = await createActionForTest(67, { name: "Excluir sem conferência" });
+  const movedRecipes = recipesPath() + ".moved";
+  await rename(recipesPath(), movedRecipes);
+  assert.equal((await remove(unverifiable, ifMatch(unverifiable))).status, 503, "sem receitas legíveis recusa");
+  await rename(movedRecipes, recipesPath());
+  assert.equal((await actionRequest("/" + unverifiable.id)).status, 200);
+});
+
+// Spec 118 (v5): velocidade, trecho e transição. Capacidades vêm de um arquivo de fixture, lido a cada pedido.
+async function writeTimingCapabilities({ enabled = [], generationId = v4.generationId, rigSignature = v4.signature } = {}) {
+  const entry = (name) => ({ enabled: enabled.includes(name), evidence: enabled.includes(name) ? { measured: "teste" } : null });
+  await writeFile(join(fixtureRoot, "timing-capabilities.json"), JSON.stringify({
+    schemaVersion: 1, generationId, rigSignature,
+    capabilities: { speed: entry("speed"), trim: entry("trim"), crossfade: entry("crossfade") },
+  }));
+}
+// Base v5: mesmos segmentos da v4 (enter, execute, execute, exit), sem velocidade nem trecho, eventos em tempo de clip.
+function v5Draft(overrides = {}) {
+  const phases = ["enter", "execute", "execute", "exit"];
+  const segments = v4.clips.map((clip, index) => ({
+    id: v4.segmentIds[index], clip, durationSeconds: v4.durations[index], playback: "once", speed: 1, phase: phases[index],
+    clipIn: 0, clipOut: v4.durations[index], transitionIn: { kind: "cut" },
+  }));
+  return {
+    schemaVersion: 5, id: v4.actionId, name: "Varrer o cais", catalogGenerationId: v4.generationId,
+    rig: { ...v4.rig, signature: v4.signature }, segments,
+    prop: { id: v4.propId, asset: v4.propAsset, anchor: v4.anchor, fit: v4.fit },
+    events: [
+      { id: v4.attachId, propInstanceId: v4.propId, type: "attach", segmentId: v4.segmentIds[1], clipTimeSeconds: 0.2 },
+      { id: v4.detachId, propInstanceId: v4.propId, type: "detach", segmentId: v4.segmentIds[2], clipTimeSeconds: 0.3 },
+    ],
+    repeat: { mode: "until_stop", count: null, stop: { maxWaitSeconds: 5, onDeadline: "cut_to_exit" } },
+    ...overrides,
+  };
+}
+const withSegment = (doc, index, patch) => ({ ...doc, segments: doc.segments.map((s, i) => (i === index ? { ...s, ...patch } : s)) });
+
+// Spec 129: clip em loop só na fase Execução da v5; origem de template (source) opcional na v5, no segmento e no prop.
+async function setCatalogLoop(index, loop) {
+  const path = join(previewRoot, "source-catalog.json");
+  const catalog = JSON.parse(await readFile(path, "utf8"));
+  const clip = v4.clips[index];
+  catalog.items.find(item => item.id === clip.guid + ":" + clip.localFileId).loop = loop;
+  await writeFile(path, JSON.stringify(catalog));
+}
+const templateSource = (n) => ({ kind: "tooluse", templateId: uuidOf(n), revision: uuidOf(n + 1) });
+
+test("clip em loop é aceito na fase Execução da v5 e recusado em Entrada, Saída e versões antigas", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  await setCatalogLoop(1, true);
+  await setCatalogLoop(2, true);
+  assert.equal((await actionRequest("/validate", "POST", v5Draft({ id: uuidOf(77) }))).status, 200, "loop na Execução aceito");
+  assert.equal((await actionRequest("/validate", "POST", v4Draft({ id: uuidOf(78) }))).status, 422, "v4 não aceita loop");
+
+  await setCatalogLoop(1, false);
+  await setCatalogLoop(2, false);
+  await setCatalogLoop(0, true);
+  const refusedEnter = await actionRequest("/validate", "POST", v5Draft({ id: uuidOf(79) }));
+  assert.equal(refusedEnter.status, 422);
+  const enterBody = await refusedEnter.json();
+  assert.equal(enterBody.field, "segments[0].clip");
+  assert.match(enterBody.error, /Execução/);
+  await setCatalogLoop(0, false);
+});
+
+test("origem de template é aceita na v5 no segmento e no prop, com forma estrita", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const onSegment = withSegment(v5Draft({ id: uuidOf(90) }), 1, { source: templateSource(92) });
+  assert.equal((await actionRequest("/validate", "POST", onSegment)).status, 200, "origem no segmento");
+  const onProp = v5Draft({ id: uuidOf(94), prop: { id: v4.propId, asset: v4.propAsset, anchor: v4.anchor, fit: v4.fit, source: templateSource(95) } });
+  assert.equal((await actionRequest("/validate", "POST", onProp)).status, 200, "origem no prop");
+  const badKind = await actionRequest("/validate", "POST", withSegment(v5Draft({ id: uuidOf(97) }), 1, { source: { ...templateSource(98), kind: "outro" } }));
+  assert.equal(badKind.status, 422);
+  assert.equal((await badKind.json()).field, "segments[1].source.kind");
+  const badId = await actionRequest("/validate", "POST", withSegment(v5Draft({ id: uuidOf(99) }), 1, { source: { ...templateSource(100), templateId: "x" } }));
+  assert.equal(badId.status, 422);
+  const extra = await actionRequest("/validate", "POST", withSegment(v5Draft({ id: uuidOf(101) }), 1, { source: { ...templateSource(102), extra: 1 } }));
+  assert.equal(extra.status, 422);
+  const inV4 = await actionRequest("/validate", "POST", withSegment(v4Draft({ id: uuidOf(103) }), 0, { source: templateSource(104) }));
+  assert.equal(inV4.status, 422, "v4 não aceita origem");
+});
+
+// Spec 129 (T007): adicionar template à ação pela API usa a mesma regra da aba Ação; a escala vem do catálogo.
+test("API de ação: adicionar template com clip e prop, só o prop e recusas de If-Match e escala ausente", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  const withModel = async (handScale) => {
+    const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+    catalog.items = catalog.items.filter(item => item.type !== "model");
+    catalog.items.push({ id: v4.rig.guid + ":" + v4.rig.localFileId, type: "model", status: "ready", guid: v4.rig.guid,
+      localFileId: v4.rig.localFileId, sourceAsset: v4.rig, name: "Ivo", ...(handScale ? { handScale, leftHandScale: handScale } : {}) });
+    await writeFile(catalogPath, JSON.stringify(catalog));
+  };
+  await withModel(100.000015);
+  const templatesDir = join(dataRoot, "templates");
+  await mkdir(templatesDir, { recursive: true });
+  const templateId = "7e129e00-0000-4000-8000-000000000129", templateRevision = "7e129e00-0000-4000-8000-000000000130";
+  await writeFile(join(templatesDir, "Teste_api_129.tooluse"), JSON.stringify({
+    schemaVersion: 1, kind: "freyja.tooluse", id: templateId, name: "Teste API 129", revision: templateRevision,
+    animation: { guid: v4.clips[1].guid, localFileId: v4.clips[1].localFileId, name: "Clip 1" },
+    prop: { guid: v4.propAsset.guid, localFileId: v4.propAsset.localFileId, name: "Balde", preparedScaleFactor: 1 },
+    hand: "RightHand", localPosition: [0.5, 0.2, -0.1], localRotation: [0, 0, 0, 1], localScale: [1, 1, 1], localPivot: [0, 0, 0.1],
+  }));
+  const created = await actionRequest("", "POST", v5Draft({ id: "5e129e00-0000-4000-8000-000000000129", prop: null, events: [] }));
+  assert.equal(created.status, 201, await created.clone().text());
+  const etag = created.headers.get("etag");
+  const id = "5e129e00-0000-4000-8000-000000000129";
+  assert.equal((await actionRequest(`/${id}/templates`, "POST", { template: "Teste_api_129.tooluse", mode: "clip-prop", phase: "execute" })).status, 428, "If-Match obrigatório");
+  const added = await actionRequest(`/${id}/templates`, "POST", { template: "Teste_api_129.tooluse", mode: "clip-prop", phase: "execute" }, { "if-match": etag });
+  assert.equal(added.status, 200, await added.clone().text());
+  const next = await added.json();
+  const source = { kind: "tooluse", templateId, revision: templateRevision };
+  const sourced = next.segments.filter(segment => segment.source);
+  assert.equal(sourced.length, 1);
+  assert.deepEqual(sourced[0].source, source);
+  assert.equal(sourced[0].phase, "execute");
+  assert.deepEqual(next.prop.source, source);
+  assert.equal(next.events.length, 2, "attach e detach padrão");
+  assert.ok(Math.abs(next.prop.fit.localPosition[0] - 0.5 / 100.000015) < 1e-6, "ajuste convertido pela escala do catálogo");
+  assert.equal(next.revision.length, 64);
+
+  await withModel(null);
+  const missing = await actionRequest(`/${id}/templates`, "POST", { template: "Teste_api_129.tooluse", mode: "prop" }, { "if-match": `"${next.revision}"` });
+  assert.equal(missing.status, 422);
+  assert.equal((await missing.json()).code, "hand_scale_unavailable");
+  await withModel(100.000015);
+  const stale = await actionRequest(`/${id}/templates`, "POST", { template: "Teste_api_129.tooluse", mode: "prop" }, { "if-match": etag });
+  assert.equal(stale.status, 412, "revisão obsoleta");
+  await rm(join(templatesDir, "Teste_api_129.tooluse"), { force: true });
+});
+
+test("ação v5 com velocidade recusa sem capacidade aprovada e aceita com a capacidade aprovada", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const fast = withSegment(v5Draft({ id: uuidOf(71) }), 1, { speed: 2, durationSeconds: v4.durations[1] / 2 });
+  const refused = await actionRequest("", "POST", fast);
+  assert.equal(refused.status, 422);
+  const body = await refused.json();
+  assert.equal(body.code, "unsupported_timing_capability");
+  assert.equal(body.field, "segments[1].speed");
+
+  await writeTimingCapabilities({ enabled: ["speed"] });
+  const created = await actionRequest("", "POST", fast);
+  assert.equal(created.status, 201, await created.clone().text());
+  const saved = await created.json();
+  assert.equal(saved.schemaVersion, 5);
+  assert.equal(saved.segments[1].speed, 2);
+  assert.ok(Math.abs(saved.segments[1].durationSeconds - v4.durations[1] / 2) < 1e-9);
+});
+
+test("ação v5 com trecho exige capacidade trim e recusa duração que não bate com o trecho", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const trimmed = withSegment(v5Draft({ id: uuidOf(72) }), 3, { clipIn: 0.2, clipOut: 1.3, durationSeconds: 1.1 });
+  const refused = await actionRequest("/validate", "POST", trimmed);
+  assert.equal(refused.status, 422);
+  assert.equal((await refused.json()).code, "unsupported_timing_capability");
+
+  await writeTimingCapabilities({ enabled: ["trim"] });
+  assert.equal((await actionRequest("/validate", "POST", trimmed)).status, 200);
+  const wrongDuration = withSegment(trimmed, 3, { durationSeconds: 1.3 });
+  const response = await actionRequest("/validate", "POST", wrongDuration);
+  assert.equal(response.status, 422);
+  assert.equal((await response.json()).field, "segments[3].durationSeconds");
+});
+
+test("ação v5 recusa evento fora do trecho com diagnóstico e não o descarta", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: ["trim"] });
+  // Trecho começa em 0,5 s do clip; o detach em 0,3 s fica fora.
+  const cut = withSegment(v5Draft({ id: uuidOf(73) }), 2, { clipIn: 0.5, clipOut: v4.durations[2], durationSeconds: (v4.durations[2] - 0.5) });
+  const response = await actionRequest("/validate", "POST", cut);
+  assert.equal(response.status, 422);
+  const body = await response.json();
+  assert.equal(body.field, "events[1].clipTimeSeconds");
+  assert.match(body.error, /fora do trecho/);
+});
+
+test("ação v5 valida velocidade fora de 0,25–4 e transição inválida sem capacidade", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: ["speed", "crossfade"] });
+  const tooFast = withSegment(v5Draft({ id: uuidOf(74) }), 1, { speed: 4.5, durationSeconds: v4.durations[1] / 4.5 });
+  assert.equal((await actionRequest("/validate", "POST", tooFast)).status, 422);
+  const emptyFade = withSegment(v5Draft({ id: uuidOf(75) }), 2, { transitionIn: { kind: "crossfade", durationSeconds: 0 } });
+  assert.equal((await actionRequest("/validate", "POST", emptyFade)).status, 422);
+  // Crossfade no primeiro segmento da fase de execução: recusado pela forma.
+  const firstOfPhase = withSegment(v5Draft({ id: uuidOf(76) }), 1, { transitionIn: { kind: "crossfade", durationSeconds: 0.2 } });
+  assert.equal((await actionRequest("/validate", "POST", firstOfPhase)).status, 422);
+});
+
+test("ação v5 com crossfade é recusada (backlog) e a regra de evento na janela continua na forma", async () => {
+  await writeV4Catalog();
+  const fade = withSegment(v5Draft({ id: uuidOf(77) }), 2, { transitionIn: { kind: "crossfade", durationSeconds: 0.2 } });
+  await writeTimingCapabilities({ enabled: [] });
+  const refused = await actionRequest("/validate", "POST", fade);
+  assert.equal(refused.status, 422);
+  assert.equal((await refused.json()).code, "unsupported_timing_capability");
+
+  // Crossfade segue recusado mesmo com a capacidade no arquivo: o runtime de mistura é backlog.
+  await writeTimingCapabilities({ enabled: ["crossfade"] });
+  const adiado = await actionRequest("/validate", "POST", fade);
+  assert.equal(adiado.status, 422);
+  assert.equal((await adiado.json()).code, "unsupported_timing_capability");
+  // Detach em 0,1 s do clip cai nos primeiros 0,2 s do segmento, dentro da janela de mistura.
+  const inWindow = { ...fade, events: [fade.events[0], { ...fade.events[1], clipTimeSeconds: 0.1 }] };
+  const response = await actionRequest("/validate", "POST", inWindow);
+  assert.equal(response.status, 422);
+  assert.match((await response.json()).error, /janela de crossfade/);
+});
+
+test("capacidade de outra geração ou rig não vale para a ação", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: ["speed"], generationId: "0".repeat(32) });
+  const fast = withSegment(v5Draft({ id: uuidOf(78) }), 1, { speed: 2, durationSeconds: v4.durations[1] / 2 });
+  const response = await actionRequest("/validate", "POST", fast);
+  assert.equal(response.status, 422);
+  assert.equal((await response.json()).code, "unsupported_timing_capability");
+});
+
+test("ação v4 sobe para v5 por atualização explícita e não volta a v4", async () => {
+  await writeV4Catalog();
+  await writeTimingCapabilities({ enabled: [] });
+  const id = uuidOf(79);
+  const v4Doc = v4Draft({ id });
+  const saved = await (await actionRequest("", "POST", v4Doc)).json();
+  const v5Doc = v5Draft({ id, events: [
+    { ...v4Doc.events[0], clipTimeSeconds: 0.2 },
+    { ...v4Doc.events[1], clipTimeSeconds: 0.3 },
+  ] }); // localTimeSeconds → clipTimeSeconds; os segmentos têm trecho inteiro e velocidade 1
+  delete v5Doc.events.forEach((e) => delete e.localTimeSeconds);
+  const upgraded = await actionRequest("/" + id, "PUT", v5Doc, { "if-match": `"${saved.revision}"` });
+  assert.equal(upgraded.status, 200, await upgraded.clone().text());
+  const current = await upgraded.json();
+  assert.equal(current.schemaVersion, 5);
+  const downgrade = await actionRequest("/" + id, "PUT", v4Doc, { "if-match": `"${current.revision}"` });
+  assert.equal(downgrade.status, 422, "v5 não volta a v4");
 });

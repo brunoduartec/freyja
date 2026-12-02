@@ -60,31 +60,8 @@ export function isDirty(draft, saved) {
   return JSON.stringify(savePayload(draft)) !== JSON.stringify(savePayload(saved));
 }
 
-/**
- * O template guarda o ajuste em metros no referencial da mão (tamanho 1 = tamanho real do prop).
- * Ossos de rigs Mixamo têm escala ~100 em relação ao personagem; estas funções convertem entre
- * o template e o transform local do osso, dividindo/multiplicando pela escala relativa da mão.
- */
-export function templateToBoneLocal(transform, handScale) {
-  const scale = handScale > 0 ? handScale : 1;
-  return {
-    localPosition: transform.localPosition.map((value) => value / scale),
-    localRotation: [...transform.localRotation],
-    localScale: transform.localScale.map((value) => value / scale),
-    // O pivô é em metros do próprio prop, não do referencial da mão: não se divide pela escala.
-    localPivot: [...(transform.localPivot ?? [0, 0, 0])],
-  };
-}
-
-export function boneLocalToTemplate(transform, handScale) {
-  const scale = handScale > 0 ? handScale : 1;
-  return {
-    localPosition: transform.localPosition.map((value) => value * scale),
-    localRotation: [...transform.localRotation],
-    localScale: transform.localScale.map((value) => value * scale),
-    localPivot: [...(transform.localPivot ?? [0, 0, 0])],
-  };
-}
+// A conversão template ↔ osso mora em template-fit.js (spec 129), usada também pela aba Ação.
+export { boneLocalToTemplate, templateToFit as templateToBoneLocal } from "./template-fit.js";
 
 /** Encontra o osso da mão escolhida na animação preparada. */
 export function handBone(animation, hand) {
