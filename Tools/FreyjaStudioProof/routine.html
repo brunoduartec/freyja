@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rotina do dia · Freyja Studio</title>
+    <link rel="stylesheet" href="./routine.css">
+    <link rel="stylesheet" href="./studio-shell.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">FREYJA STUDIO</p>
+        <h1>Rotina do dia</h1>
+      </div>
+      <div class="header-status">
+        <div id="connection" role="status">Verificando o jogo…</div>
+      </div>
+    </header>
+    <main>
+      <section class="routine-board" aria-labelledby="routineBoardTitle">
+        <div class="routine-toolbar" role="toolbar" aria-label="Contexto e filtros da rotina">
+          <label class="field">
+            <span>Dia da semana</span>
+            <select id="dayOfWeek">
+              <option value="monday">Segunda-feira</option>
+              <option value="tuesday">Terça-feira</option>
+              <option value="wednesday">Quarta-feira</option>
+              <option value="thursday">Quinta-feira</option>
+              <option value="friday">Sexta-feira</option>
+              <option value="saturday">Sábado</option>
+              <option value="sunday">Domingo</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Clima</span>
+            <select id="weather">
+              <option value="clear">Sem chuva</option>
+              <option value="rain">Chuva</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Flags (separadas por vírgula)</span>
+            <input id="flags" type="text" autocomplete="off" spellcheck="false" placeholder="ex.: demo_story_event">
+          </label>
+          <button type="button" id="refreshRoutine" class="primary-small">Atualizar</button>
+          <label class="field filter">
+            <span>Filtrar NPC</span>
+            <input id="npcFilter" type="search" autocomplete="off" placeholder="Nome do NPC">
+          </label>
+        </div>
+        <div class="routine-meta">
+          <h2 id="routineBoardTitle">Agenda por NPC</h2>
+          <output id="problemSummary" role="status" aria-live="polite">0 problemas</output>
+          <span id="liveClock" class="live-clock" hidden></span>
+        </div>
+        <p id="routineNotice" role="status" class="notice"></p>
+        <details id="problemList" class="problem-list" hidden>
+          <summary>Problemas por tipo</summary>
+          <div id="problemGroups"></div>
+        </details>
+        <div id="routineGrid" class="routine-grid" aria-label="Rotina de cada NPC"></div>
+        <div class="legend" aria-label="Legenda">
+          <span><i class="swatch legacy"></i>atividade existente</span>
+          <span><i class="swatch studio"></i>ação do Studio</span>
+          <span><i class="swatch problem"></i>problema (motivo no passe do mouse)</span>
+          <span><i class="swatch now"></i>hora do jogo (Play Mode)</span>
+        </div>
+      </section>
+
+      <aside class="routine-inspector" aria-labelledby="inspectorTitle">
+        <h2 id="inspectorTitle">Inspetor</h2>
+        <div id="inspector" aria-live="polite">
+          <p class="hint">Escolha um bloco para ver a receita, o destino e os problemas. Blocos de ação abrem no Composer.</p>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="./routine.js"></script>
+  </body>
+</html>

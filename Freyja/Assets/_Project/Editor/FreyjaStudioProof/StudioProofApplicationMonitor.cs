@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Freyja.NpcScheduling.Editor;
 using Freyja.NpcScheduling.Unity;
+using Freyja.Studio.Actions;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -23,6 +26,7 @@ namespace Freyja.StudioProof.Editor
         private static bool preparationInFlight;
         private static bool applicationInFlight;
         private static bool actionImportInFlight;
+        private static bool scheduleDayInFlight;
         private static readonly Dictionary<string, ReferenceCache> ReferenceCaches = new Dictionary<string, ReferenceCache>(StringComparer.Ordinal);
 
         static StudioProofApplicationMonitor()
@@ -59,6 +63,11 @@ namespace Freyja.StudioProof.Editor
             if (!actionImportInFlight)
             {
                 try { ProcessActionImportRequest(); }
+                catch (Exception exception) { Debug.LogException(exception); }
+            }
+            if (!scheduleDayInFlight)
+            {
+                try { ProcessScheduleDayRequest(); }
                 catch (Exception exception) { Debug.LogException(exception); }
             }
             if (EditorApplication.timeSinceStartup < nextHeartbeatAt) return;
@@ -173,6 +182,127 @@ namespace Freyja.StudioProof.Editor
                 actionImportInFlight = false;
             }
         }
+
+        // Retrato da Rotina (spec 127): um pedido por vez; sem diálogos; lê os dados atuais do projeto.
+        private static void ProcessScheduleDayRequest()
+        {
+            if (!File.Exists(Path.Combine(FolderBridgeRoot, "schedule-day-request.json"))) return;
+            scheduleDayInFlight = true;
+            try
+            {
+                HandleScheduleDayRequest(FolderBridgeRoot, LoadScheduleDayInputsFromProject);
+            }
+            finally
+            {
+                scheduleDayInFlight = false;
+            }
+        }
+
+        // Status: ok | refused (contexto inválido ou dados recusados pelo loader) | expired | failed.
+        internal static void HandleScheduleDayRequest(string bridgeRoot, Func<ScheduleDayInputs> loadInputs)
+        {
+            var requestPath = Path.Combine(bridgeRoot, "schedule-day-request.json");
+            if (!File.Exists(requestPath)) return;
+            ScheduleDayRequest request = null;
+            string status = "failed", diagnostic = null;
+            JObject day = null;
+            try
+            {
+                request = JsonConvert.DeserializeObject<ScheduleDayRequest>(File.ReadAllText(requestPath));
+                if (request == null || !Guid.TryParse(request.requestId, out _) || string.IsNullOrEmpty(request.dayOfWeek))
+                    throw new ArgumentException("Solicitação de rotina inválida.");
+                if (DateTime.TryParse(request.createdAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var createdAt) &&
+                    (DateTime.UtcNow - createdAt.ToUniversalTime()).TotalMinutes >= 3)
+                {
+                    status = "expired";
+                    throw new InvalidOperationException("A solicitação de rotina expirou.");
+                }
+                var inputs = loadInputs();
+                var context = new ScheduleDayContext
+                {
+                    dayOfWeek = request.dayOfWeek, weather = request.weather, flags = request.flags?.ToList() ?? new List<string>()
+                };
+                string error;
+                if (!StudioScheduleDayExporter.TryValidateContext(inputs, context, out error))
+                {
+                    status = "refused";
+                    throw new ArgumentException(error);
+                }
+                var portrait = StudioScheduleDayExporter.Build(inputs, context, DateTime.UtcNow.ToString("o"));
+                day = JObject.Parse(StudioScheduleDayExporter.ToJson(portrait));
+                status = "ok";
+                diagnostic = "Retrato do dia gerado pelo resolvedor do Unity.";
+            }
+            catch (ArgumentException exception)
+            {
+                if (status == "failed") status = "refused";
+                diagnostic = exception.Message;
+            }
+            catch (Exception exception)
+            {
+                diagnostic = exception.Message;
+            }
+            finally
+            {
+                if (File.Exists(requestPath)) File.Delete(requestPath);
+            }
+            WriteScheduleDayResponse(bridgeRoot, new ScheduleDayResponse
+            {
+                requestId = request?.requestId ?? "", status = status, diagnostic = diagnostic ?? "",
+                observedAtUtc = DateTime.UtcNow.ToString("o"), day = day,
+            });
+        }
+
+        // Dados do projeto pelo validador do Schedule Editor: os mesmos documentos e o mesmo loader do jogo.
+        private static ScheduleDayInputs LoadScheduleDayInputsFromProject()
+        {
+            var repository = new NpcScheduleEditorRepository();
+            repository.Refresh();
+            var inputs = new ScheduleDayInputs
+            {
+                actionLibrary = AssetDatabase.LoadAssetAtPath<StudioActionLibrary>("Assets/_Project/Studio/Actions/StudioActionLibrary.asset"),
+            };
+            foreach (NpcScheduleDocument document in repository.Documents)
+            {
+                var item = new KeyValuePair<string, string>(document.AssetPath, document.Text);
+                switch (document.Kind)
+                {
+                    case NpcScheduleDocumentKind.Catalog: inputs.activitiesJson = document.Text; break;
+                    case NpcScheduleDocumentKind.Recipes: inputs.recipesJson = document.Text; break;
+                    case NpcScheduleDocumentKind.Template: inputs.templates.Add(item); break;
+                    case NpcScheduleDocumentKind.Npc: inputs.npcs.Add(item); break;
+                    case NpcScheduleDocumentKind.Override: inputs.overrides.Add(item); break;
+                }
+                if (document.ValidationStatus == "válido") continue;
+                inputs.validatorDiagnostics.Add(new ScheduleDayDiagnosticInput
+                {
+                    scope = document.Kind == NpcScheduleDocumentKind.Npc ? document.Id : "",
+                    code = document.ValidationReason.IndexOf("receita", StringComparison.Ordinal) >= 0 ? "recipe_missing"
+                        : document.ValidationReason.IndexOf("destino", StringComparison.Ordinal) >= 0 ? "target_unresolved" : "validator",
+                    message = document.AssetPath + ": " + document.ValidationReason,
+                });
+            }
+            return inputs;
+        }
+
+        private static void WriteScheduleDayResponse(string bridgeRoot, ScheduleDayResponse response)
+        {
+            Directory.CreateDirectory(bridgeRoot);
+            var path = Path.Combine(bridgeRoot, "schedule-day-response.json");
+            var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, JsonConvert.SerializeObject(response, Formatting.Indented));
+                if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
+            }
+            finally
+            {
+                if (File.Exists(temporary)) File.Delete(temporary);
+            }
+        }
+
+        [Serializable] internal sealed class ScheduleDayRequest { public string requestId; public string createdAtUtc; public string dayOfWeek; public string weather; public string[] flags; }
+        [Serializable] internal sealed class ScheduleDayResponse { public string requestId; public string status; public string diagnostic; public string observedAtUtc; public JObject day; }
 
         // Recusas (Play Mode, pedido inválido ou expirado, revisão diferente, destino fora de Assets/_Project)
         // deixam a biblioteca e os assets como estavam. Sucesso e "já aplicada" também gravam a resposta.

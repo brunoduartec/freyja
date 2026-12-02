@@ -362,3 +362,11 @@ Schema v5 acrescenta por segmento `speed` (0,25–4), `clipIn`/`clipOut` (segund
 - Escala da mão: o catálogo do Unity exporta `handScale` e `leftHandScale` por modelo (medidos com a mesma conta de `ToolUseTemplate.HandScale`). O navegador usa esse valor e mantém a medição da prévia como reserva.
 - API e MCP: `POST /api/actions/{id}/templates` (com `If-Match`) e a ferramenta `add_template_to_action` aplicam a mesma regra da aba Ação (`template-action.js` e `template-fit.js`).
 - Equivalência Play Mode (`ToolUseEquivalencePlayModeTests`): o prop do template e o prop da ação ficam no mesmo lugar da mão (≤ 5 mm e ≤ 1°), para os dois templates do autor.
+
+## Rotina do dia (`/rotina`, spec 127)
+
+Tela somente leitura com uma linha por NPC e a régua de 24 h. O Unity resolve a agenda (`ScheduleResolver`) e devolve o "retrato do dia" pela ponte (`schedule-day-request.json` / `schedule-day-response.json`); o Studio guarda o último retrato por contexto em `previews/schedule/` (fora do Git) e o mostra com data mesmo com o Unity fechado. Blocos `studio_*` mostram a miniatura das fases e abrem a ação no Composer; problemas (`recipe_missing`, sobreposição, destino, ação ausente) ficam em vermelho com o motivo. Em Play Mode a linha de hora e o estado de cada NPC vêm de `Library/FreyjaStudioBridge/schedule-live.json` (`GET /api/routine/live`); fora dele aparece "Jogo parado".
+
+- Rotas: `GET /api/routine/day?context=<json>` e `GET /api/routine/live`. Para o container refletir código novo: `docker compose --env-file .env.studio up -d --build studio`.
+- Limites: sem nome do NPC nem rótulo da atividade (os dados não têm); o seletor de clima só tem `clear` e `rain`; NPCs `demo_*` aparecem com `recipe_missing` porque usam atividades sem receita.
+- Check: `node ui-routine-day.check.mjs http://127.0.0.1:18009/` (35 verificações).

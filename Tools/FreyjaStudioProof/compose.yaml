@@ -36,6 +36,10 @@ services:
       - type: bind
         source: ${STUDIO_CAPTURE_OUTPUT_HOST:-./previews/captures}
         target: /app/previews/captures
+      # Cache do último retrato da Rotina (spec 127): gravável, fora do Git (previews/ é ignorado).
+      - type: bind
+        source: ${STUDIO_SCHEDULE_CACHE_HOST:-./previews/schedule}
+        target: /app/previews/schedule
       - type: bind
         source: ${STUDIO_ATTACHMENTS_HOST:-../../Freyja/Assets/_Project/Studio/Attachments}
         target: /studio-attachments

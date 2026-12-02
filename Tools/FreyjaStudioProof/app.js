@@ -1986,6 +1986,12 @@ const rememberedActionId = sessionStorage.getItem(lastActionKey);
 if (rememberedActionId) $("actionIdInput").value = rememberedActionId;
 loadActionLibrary();
 renderActionComposer();
+// Link vindo da Rotina (spec 127): /avancado?action=<id>#acao abre a ação na timeline em faixas.
+const requestedActionId = locationParams.get("action");
+if (requestedActionId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestedActionId)) {
+  $("actionIdInput").value = requestedActionId;
+  openActionDefinition(requestedActionId);
+}
 
 function sourceFolderLabel(category) {
   return sourceFolderRows[category]?.label || "pasta";

@@ -7,6 +7,7 @@ import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs"
 import { applyTemplateAddition } from "./template-action.js";
 import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
+import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -46,6 +47,9 @@ const sampleDefinitions = Object.assign(Object.create(null), {
   collect_water: { activityId: "collect_water", documentPath, legacy: true },
   fish: { activityId: "fish", documentPath: resolve(dataRoot, "attachment-fish.json"), legacy: false },
 });
+// Rotina do dia (spec 127): ponte do Unity e cache do último retrato por contexto (previews/ fica fora do Git).
+const routineDay = createRoutineDayService({ bridgeRoot: sourceFolderBridgeRoot, cacheRoot: resolve(previewRoot, "schedule"),
+  timeoutMs: Number(process.env.STUDIO_ROUTINE_TIMEOUT_MS ?? 15_000) });
 const unityReportPath = resolve(previewRoot, "attachment-report.json");
 const browserReportPath = resolve(dataRoot, "browser-comparison.json");
 const port = Number(process.env.PORT ?? 8009);
@@ -93,7 +97,8 @@ async function safePath(base, requested) {
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const staticFiles = new Set(["index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
-  "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js"]);
+  "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
+  "routine.html", "routine.css", "routine.js", "routine-day-state.js"]);
 
 function httpError(status, message) {
   return Object.assign(new Error(message), { status });
@@ -1729,6 +1734,25 @@ async function handle(req, res) {
     }
     return;
   }
+  if (url.pathname === "/api/routine/day" && req.method === "GET") {
+    // Retrato da Rotina: Unity pela ponte; com o Unity fechado, o último retrato salvo deste contexto.
+    try {
+      response(res, 200, await routineDay.day(url.searchParams.get("context")), { "Cache-Control": "no-store" });
+    } catch (error) {
+      const status = error instanceof RoutineError ? error.status : 500;
+      response(res, status, { error: error instanceof RoutineError ? error.message : "Falha ao obter a rotina: " + error.message,
+        ...(error.accepted ? { accepted: error.accepted } : {}) }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
+  if (url.pathname === "/api/routine/live" && req.method === "GET") {
+    try {
+      response(res, 200, await routineDay.live(), { "Cache-Control": "no-store" });
+    } catch (error) {
+      response(res, 500, { error: "Falha ao ler o estado ao vivo: " + error.message }, { "Cache-Control": "no-store" });
+    }
+    return;
+  }
   if (url.pathname === "/api/authoring-status" && req.method === "GET") {
     return response(res, 200, { configured: Boolean(agentToken), authorized: authorized(req) }, { "Cache-Control": "no-store" });
   }
@@ -2100,7 +2124,8 @@ async function handle(req, res) {
   }
   if (req.method === "GET") {
     // A tela simples de templates é a entrada; o Studio completo continua em /avancado.
-    const requested = url.pathname === "/" ? "templates.html" : url.pathname === "/avancado" ? "index.html" : url.pathname.slice(1);
+    const requested = url.pathname === "/" ? "templates.html" : url.pathname === "/avancado" ? "index.html"
+      : url.pathname === "/rotina" ? "routine.html" : url.pathname.slice(1);
     try {
       if (!staticFiles.has(requested) && !/^node_modules\/three\/(build|examples\/jsm)\/.+\.js$/.test(requested)) {
         throw new Error("Recurso estático indisponível.");

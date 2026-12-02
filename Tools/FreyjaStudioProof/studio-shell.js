@@ -34,13 +34,14 @@ const STATUS_LABEL = { ready: "pronto", failed: "falhou", "not-prepared": "pende
 const inFolder = (item, folder) => Boolean(folder) && typeof item.path === "string" && item.path.startsWith(folder + "/");
 
 /**
- * Monta a barra e o painel. `active` é "template" ou "action".
+ * Monta a barra e o painel. `active` é "template", "action" ou "routine" (spec 127).
  * `moveIntoConnection` são elementos da página (ex.: status de autoria do /avancado) levados para a seção Conexão.
  */
 export function mountStudioShell({ active, header = document.querySelector("header"), moveIntoConnection = [] } = {}) {
   const nav = element("nav", { class: "studio-nav", "aria-label": "Telas do Studio" },
     element("a", { href: "/", text: "Template", "aria-current": active === "template" ? "page" : false }),
-    element("a", { href: "/avancado#acao", text: "Ação", "aria-current": active === "action" ? "page" : false }));
+    element("a", { href: "/avancado#acao", text: "Ação", "aria-current": active === "action" ? "page" : false }),
+    element("a", { href: "/rotina", text: "Rotina", "aria-current": active === "routine" ? "page" : false }));
   const settingsButton = element("button", { type: "button", class: "studio-settings-button", id: "studioSettingsButton",
     "aria-haspopup": "dialog", "aria-label": "Configurações", title: "Configurações", text: "⚙" });
   const bar = element("div", { class: "studio-bar" }, nav, settingsButton);

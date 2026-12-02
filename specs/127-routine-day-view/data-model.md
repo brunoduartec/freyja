@@ -8,6 +8,12 @@
 
 Valores válidos vêm do próprio resolvedor (dias, climas e flags que templates/overrides referenciam). Contexto inválido → recusa com a lista aceita.
 
+## Ponte (contrato real)
+
+Pedido `schedule-day-request.json` (achatado): `{ "requestId", "createdAtUtc", "dayOfWeek", "weather", "flags": [] }`.
+Resposta `schedule-day-response.json`: `{ "requestId", "status": "ok|refused|expired|failed", "diagnostic", "observedAtUtc", "day": { ...retrato... } }`.
+O retrato real não traz `name` do NPC nem rótulo da atividade (os dados não têm); `origin` pode ser `fallback` (lacuna, com diagnóstico `gap`).
+
 ## Retrato do dia (`schedule-day.json`, v1)
 
 ```json

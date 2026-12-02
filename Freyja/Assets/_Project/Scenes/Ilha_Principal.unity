@@ -93808,6 +93808,9 @@ MonoBehaviour:
   - pointId: beach_east_access
     regionId: '"unused_access"'
     point: {fileID: 1814282928}
+  - pointId: pier_fishing_point
+    regionId: pier
+    point: {fileID: 1739517564}
 --- !u!1 &1454053981
 GameObject:
   m_ObjectHideFlags: 0
@@ -96618,6 +96621,7 @@ Transform:
   - {fileID: 949154398}
   - {fileID: 681447808}
   - {fileID: 1453852828}
+  - {fileID: 1739517564}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1509288634
@@ -110547,6 +110551,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 949154398}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1739517563
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1739517564}
+  m_Layer: 0
+  m_Name: Ponto de pesca - Cais
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1739517564
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739517563}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.00000008742278, z: -0, w: -1}
+  m_LocalPosition: {x: -36.73, y: 1.84, z: -55.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1508762167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1740760067
 PrefabInstance:

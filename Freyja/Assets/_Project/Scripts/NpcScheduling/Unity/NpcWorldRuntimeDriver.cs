@@ -1,5 +1,9 @@
 using System;
 using System.Collections.Generic;
+#if UNITY_EDITOR
+using System.IO;
+using System.Text;
+#endif
 using Freyja.Environment;
 using Freyja.NpcScheduling.Execution;
 using UnityEngine;
@@ -97,6 +101,9 @@ namespace Freyja.NpcScheduling.Unity
 
             currentTime = time;
             UpdateStatus(time);
+#if UNITY_EDITOR
+            PublishLiveStateIfDue(time);
+#endif
             for (int i = 0; i < activeHosts.Count; i++)
             {
                 NpcActivityController host = activeHosts[i];
@@ -130,6 +137,9 @@ namespace Freyja.NpcScheduling.Unity
 
         private void OnDisable()
         {
+#if UNITY_EDITOR
+            DeleteLiveState();
+#endif
             if (currentTime == null)
                 return;
 
@@ -179,6 +189,111 @@ namespace Freyja.NpcScheduling.Unity
 
             return false;
         }
+
+#if UNITY_EDITOR
+        // Estado ao vivo da Rotina (spec 127, FR-006): Library/FreyjaStudioBridge/schedule-live.json a cada 1 s.
+        // Só existe em Play Mode no Editor; some ao sair do Play Mode. Nada é inventado: sem tick, o NPC sai como idle.
+        private const string LiveStateFileName = "schedule-live.json";
+        private static readonly string[] LiveDayNames = { "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" };
+        private double nextLiveStateAt;
+        private bool liveStateFailureReported;
+
+        private void PublishLiveStateIfDue(GameTimeSnapshot time)
+        {
+            double now = Time.realtimeSinceStartupAsDouble;
+            if (now < nextLiveStateAt)
+                return;
+            nextLiveStateAt = now + 1.0;
+            try
+            {
+                WriteLiveState(time);
+            }
+            catch (Exception exception)
+            {
+                if (!liveStateFailureReported)
+                {
+                    liveStateFailureReported = true;
+                    Debug.LogWarning("Estado ao vivo da Rotina não foi gravado: " + exception.Message, this);
+                }
+            }
+        }
+
+        private void WriteLiveState(GameTimeSnapshot time)
+        {
+            var json = new StringBuilder();
+            json.Append("{\n  \"schemaVersion\": 1,\n  \"gameMinute\": ").Append(time.MinuteOfDay)
+                .Append(",\n  \"dayOfWeek\": ").Append(LiveJson(LiveDayNames[time.Weekday]))
+                .Append(",\n  \"updatedAtUtc\": ").Append(LiveJson(DateTime.UtcNow.ToString("o")))
+                .Append(",\n  \"npcs\": [");
+            bool first = true;
+            for (int i = 0; i < activeHosts.Count; i++)
+            {
+                NpcActivityController host = activeHosts[i];
+                if (host == null)
+                    continue;
+                ActivityIntent intent = host.CurrentIntent;
+                ActivitySnapshot snapshot = host.CurrentActivitySnapshot;
+                json.Append(first ? "\n" : ",\n").Append("    { \"npcId\": ").Append(LiveJson(host.NpcId))
+                    .Append(", \"entryId\": ").Append(LiveJson(intent != null ? intent.EntryId : null))
+                    .Append(", \"activityId\": ").Append(LiveJson(snapshot != null ? snapshot.IntendedActivityId ?? snapshot.ExecutedActivityId : intent != null ? intent.ActivityId : null))
+                    .Append(", \"state\": ").Append(LiveJson(LiveStateName(snapshot)))
+                    .Append(", \"reason\": ").Append(LiveJson(snapshot != null ? snapshot.ReasonCode : null)).Append(" }");
+                first = false;
+            }
+            json.Append(first ? "]\n}\n" : "\n  ]\n}\n");
+
+            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../Library/FreyjaStudioBridge"));
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, LiveStateFileName);
+            string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, json.ToString(), new UTF8Encoding(false));
+                if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
+            }
+            finally
+            {
+                if (File.Exists(temporary)) File.Delete(temporary);
+            }
+        }
+
+        private static string LiveStateName(ActivitySnapshot snapshot)
+        {
+            if (snapshot == null) return "idle";
+            switch (snapshot.State)
+            {
+                case ActivityState.Pending:
+                case ActivityState.Preparing:
+                case ActivityState.Moving: return "preparing";
+                case ActivityState.Executing: return "running";
+                case ActivityState.CleaningUp: return "exiting";
+                case ActivityState.Completed: return "completed";
+                case ActivityState.Failed: return "failed";
+                case ActivityState.Cancelled: return "cancelled";
+                default: return "idle";
+            }
+        }
+
+        private static string LiveJson(string value)
+        {
+            if (value == null) return "null";
+            return "\"" + value.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", "\\n").Replace("\r", "\\r") + "\"";
+        }
+
+        private void DeleteLiveState()
+        {
+            try
+            {
+                string path = Path.GetFullPath(Path.Combine(Application.dataPath, "../Library/FreyjaStudioBridge/" + LiveStateFileName));
+                if (File.Exists(path))
+                    File.Delete(path);
+            }
+            catch (IOException)
+            {
+                // Arquivo em uso: o próximo Play Mode o substitui; a Rotina trata um arquivo antigo como "jogo parado".
+            }
+        }
+#endif
 
         private void ValidateHosts()
         {

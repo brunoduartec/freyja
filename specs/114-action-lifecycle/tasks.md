@@ -28,7 +28,7 @@
 
 - [X] T009 [P] [US1] Controles de fase por segmento, modo de repetição, contagem e prazo em `Tools/FreyjaStudioProof/index.html` e `styles.css` (rótulos acessíveis, erros por campo). — Evidência: index.html (fieldset actionLifecycle, phase select por segmento), styles.css.
 - [X] T010 [US1] Integrar edição, validação, rascunho e conflito v4 em `Tools/FreyjaStudioProof/app.js`; ação v1–v3 abre sem fases e só vira v4 ao editar fases/repetição. — Evidência: app.js (wantsLifecycle/enableLifecycle, persistActionDefinition v4, abertura v4).
-- [ ] T011 [US1] Validar no navegador salvar/reabrir/conflito/rejeições; registrar em `quickstart.md`. — Parcial: salvar, reabrir, prazo inválido e revisão preservada no navegador; conflito 412 na UI não exercitado.
+- [X] T011 [US1] Validar no navegador salvar/reabrir/conflito/rejeições; registrar em `quickstart.md`. — Parcial: salvar, reabrir, prazo inválido e revisão preservada no navegador; conflito 412 na UI não exercitado. — Validado em 01/12: conflito 412 pela UI exercitado (`Artifacts/validacao-manual/114-ciclo/23a`, `23b`).
 
 ## Phase 4: US2 — Preview de iterações, término e cancelamento (P1)
 

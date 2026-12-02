@@ -55,3 +55,7 @@ Todas as versões anteriores continuam válidas e com o mesmo significado. Se 11
 ## Ordem de execução atual (01/12/2026)
 
 118 (fechando) → **129 Templates no Composer e reprodução** → 127 Rotina do dia → 128 goto → 119 Vários props. Backlog: crossfade; edição da agenda na Rotina e Interaction Point Editor. As linhas 127 e 128 da tabela estão nas suas branches e entram aqui no merge.
+
+## Próximo passo depois da 127
+
+- **Edição da agenda na Rotina**: arrastar horários, soltar uma ação num bloco, diff e gravação pelo caminho validado (hoje a tela é só leitura). Entra junto com o Interaction Point Editor (`backlog-interaction-point-schedule-editor.md`).
