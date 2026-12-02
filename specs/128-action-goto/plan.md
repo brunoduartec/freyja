@@ -4,7 +4,7 @@
 
 ## Summary
 
-Novo tipo de segmento `goto` no documento de ação (próxima versão de schema). No Studio, ele é editado e visto como bloco "Ir até" na timeline em faixas (117), com duração estimada só para prévia. Ao publicar (115), a ação é **compilada em receita**: cada goto vira `move_to` (com `find_target`/`reserve_slot`/`align_to` quando o destino é de slot, `find_waypoints` + `move_to next` quando é entrega, e `move_to` com `location` quando é local nomeado), e cada trecho de animação vira `play_animation studio:<id>#<k>`. O runtime toca só o trecho pedido e mantém prop/reserva por execução da atividade (já é assim desde a 115).
+Novo tipo de segmento `goto` no documento de ação (**schema v6**). No Studio, ele é editado e visto como bloco "Ir até" na timeline em faixas (117), com duração estimada só para prévia. Ao publicar (115), a ação é **compilada em receita**: cada goto vira `move_to` (com `find_target`/`reserve_slot`/`align_to` quando o destino é de slot, `find_waypoints` + `move_to next` quando é entrega, e `move_to` com `point: <id do ponto>` quando é local nomeado (sem campo novo na receita)), e cada trecho de animação vira `play_animation studio:<id>#<k>`. O runtime toca só o trecho pedido e mantém prop/reserva por execução da atividade (já é assim desde a 115).
 
 ## Technical Context
 
@@ -30,9 +30,9 @@ Novo tipo de segmento `goto` no documento de ação (próxima versão de schema)
 
 1. **Segmento `goto`**: `{ id, kind: "goto", phase, destination: { role } | { location }, previewSeconds }`; segmentos de animação ganham `kind: "clip"` implícito (ausente = clip, compatível).
 2. **Trechos**: trecho k = segmentos de clip contíguos entre gotos; IDs dos trechos derivados do índice e incluídos na revisão. Eventos continuam ancorados a segmentos de clip; prop pode atravessar goto.
-3. **Restrições** (validador único em Node e C#): sem gotos adjacentes; nenhum goto dentro de `execute` com `until_stop`/`count`; `pose` exige `approach` anterior; `location` deve existir em `locations.json` (aviso se a lista estiver indisponível; recusa definitiva no Schedule Editor).
-4. **Compilação no publicador**: papel → passos (`target` → `move_to target`; `approach` → `find_target`+`reserve_slot`+`move_to approach`; `pose` → `align_to pose`+`occupy_slot`; `delivery_target` → `find_waypoints delivery_target`+`move_to next`; `home` → `move_to home`; `location` → `move_to` com `location`). Libera slot (`release_slot`) no fim quando reservou. O trecho com `until_stop` recebe `until: schedule_end`.
-5. **Loader/runtime**: `ActivityRecipeLoader` aceita `location` em `move_to` e `studio:<id>#<k>`; `NpcUnityActivityPorts.BeginMove` resolve `location` pelo `NpcLocationRegistry`; `BeginAnimation` com `#k` toca apenas o trecho, sem limpar o prop da execução entre trechos.
+3. **Restrições** (validador único em Node e C#): sem gotos adjacentes; nenhum goto dentro de `execute` com `until_stop`/`count`; `pose` exige `approach` anterior; `location` deve ser um ponto de `locations.json` (região é recusada; aviso se a lista estiver indisponível; recusa definitiva no Schedule Editor).
+4. **Compilação no publicador**: papel → passos (`target` → `move_to target`; `approach` → `find_target`+`reserve_slot`+`move_to approach`; `pose` → `align_to pose`+`occupy_slot`; `delivery_target` → `find_waypoints delivery_target`+`move_to next`; `location` → `move_to point:<id>`). Libera slot (`release_slot`) no fim quando reservou. O trecho com `until_stop` recebe `until: schedule_end`.
+5. **Loader/runtime**: `ActivityRecipeLoader` já aceita qualquer `point` em `move_to` (nada a mudar) e passa a aceitar `studio:<id>#<k>`; `NpcUnityActivityPorts.BeginMove` já resolve ponto pelo `NpcLocationRegistry` (`TryResolvePoint`); `BeginAnimation` com `#k` toca apenas o trecho, sem limpar o prop da execução entre trechos.
 6. **Prévia**: `action-lifecycle-state.js` trata goto como intervalo de `previewSeconds`; `preview-scene.js` mantém o último quadro do trecho anterior (ou toca clip de caminhada se existir no catálogo) e o prop continua anexado; timeline desenha bloco tracejado "Ir até · destino".
 7. **Locais**: exportador do catálogo do Studio grava `locations.json` com ids e regiões do `NpcLocationRegistry` da `Ilha_Principal`.
 

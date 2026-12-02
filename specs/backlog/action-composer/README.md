@@ -18,8 +18,8 @@ Fonte: `freyja-action-composer-prompts.zip` (SHA-256 `ac0d3a53…eb74689f7`), av
 | 6 | [118 · Tempo do segmento](../../118-segment-timing/spec.md) | 08.2 (adiado) | v5 | 114 (+115) | `118-segment-timing` |
 | 7 | [129 · Templates no Composer e reprodução da ação](../../129-template-in-composer/spec.md) | pedido do usuário (01/12) | — | 117, 118 | `129-template-in-composer` |
 | 8 | [127 · Rotina do dia no Studio](../../127-routine-day-view/spec.md) | estudo de visualização | — | 117 | `127-routine-day-view` |
-| — | [128 · Passo de deslocamento (goto)](../../128-action-goto/spec.md) | pedido do usuário (01/12) | próxima livre | 114, 115, 117 | `128-action-goto` |
-| 10 | [119 · Vários props](../../119-multiple-props/spec.md) | 08.3 (adiado) | v6 | 109, 114 | `119-multiple-props` |
+| 9 | [128 · Passo de deslocamento (goto)](../../128-action-goto/spec.md) | pedido do usuário (01/12) | v6 | 114, 115, 117 | `128-action-goto` |
+| 10 | [119 · Vários props](../../119-multiple-props/spec.md) | 08.3 (adiado) | v7 | 109, 114 | `119-multiple-props` |
 
 **MVP do composer** = 109 → 114 → 115 → 116. As 117–119 fecham os itens que o ZIP pediu e o roadmap adiou; 117 pode ser antecipada (só depende da 114) se a falta de lista de ações atrapalhar.
 
@@ -43,7 +43,8 @@ As branches 114→119 foram criadas em cadeia a partir da 113; cada uma contém 
 | 3 | um prop, attach/detach | 109 |
 | 4 | fases e repetição; até 6 segmentos | 114 |
 | 5 | velocidade, trecho, transição; eventos em tempo de clip | 118 |
-| 6 | vários props, transfer | 119 |
+| 6 | passo de deslocamento (goto), trechos | 128 |
+| 7 | vários props, transfer | 119 |
 
 Todas as versões anteriores continuam válidas e com o mesmo significado. Se 118 e 119 forem implementadas fora de ordem, a numeração v5/v6 segue a ordem de entrega e esta tabela deve ser atualizada.
 

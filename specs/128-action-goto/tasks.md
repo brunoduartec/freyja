@@ -1,13 +1,13 @@
 # Tasks: Passo de deslocamento (goto) na ação
 
-**Input**: `specs/128-action-goto/`. **Status**: planejado; não iniciar sem autorização e sem 114, 115 e 117 integradas.
+**Input**: `specs/128-action-goto/`. **Status**: replanejado em 01/12 (114, 115, 117, 118, 127 e 129 na `main`); não iniciar sem autorização.
 
 **Regra de progresso**: marcar cada task `[X]` com evidência curta assim que concluída.
 
 ## Phase 1: Setup e gates
 
-- [ ] T001 Confirmar 114, 115 e 117 na `main`; definir a versão de schema livre e atualizar a tabela de versões em `specs/backlog/action-composer/README.md`.
-- [ ] T002 Escolher a fixture "buscar água" (clip de pegar, clip de soltar, `WaterBucket`, ponto de entrega existente na cena ou em fixture) e registrar em `quickstart.md`.
+- [ ] T001 Confirmar 114, 115 e 117 na `main`; fixar o schema v6 (e mover vários props da 119 para v7) na tabela de versões de `specs/backlog/action-composer/README.md`.
+- [ ] T002 Fixar as fixtures: "Ir ao cais e pescar" (ponto `pier_fishing_point`, templates Lançar a vara e Pescar com vara) e "Buscar água" (balde, entrega); registrar em `quickstart.md`.
 
 ## Phase 2: Foundational — contrato e trechos
 
@@ -26,12 +26,12 @@
 
 - [ ] T010 [P] [US2] Testes Edit Mode do publicador: receita esperada para cada papel e para local; trecho `until_stop` com `schedule_end`; no-op; diff.
 - [ ] T011 [US2] `StudioAction.cs` + importador: segmento goto e trechos.
-- [ ] T012 [US2] `StudioActionPublisher.cs`: compilação em trechos e passos de receita; `ActivityRecipeLoader.cs` e `recipes.schema.json` aceitam `location` e `studio:<id>#k`.
+- [ ] T012 [US2] `StudioActionPublisher.cs`: compilação em trechos e passos de receita; `ActivityRecipeLoader.cs` e `recipes.schema.json` aceitam `studio:<id>#k`.
 
 ## Phase 5: US3 — Executar (P1)
 
 - [ ] T013 [P] [US3] Testes Play Mode: "buscar água" completa com prop na mão durante `move_to`; cancelamento e desativação no caminho; destino inalcançável; legados `collect_water` e `fish`.
-- [ ] T014 [US3] `NpcUnityActivityPorts.cs` (`location` no `BeginMove`, `#k` no `BeginAnimation`) e `NpcAnimatorBindings.cs` (tocar só o trecho, prop da execução preservado entre trechos).
+- [ ] T014 [US3] `NpcUnityActivityPorts.cs` (`#k` no `BeginAnimation`; `BeginMove` já resolve pontos) e `NpcAnimatorBindings.cs` (tocar só o trecho, prop da execução preservado entre trechos).
 - [ ] T015 [US3] Build Player com a fixture.
 
 ## Phase 6: Polish
