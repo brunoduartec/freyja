@@ -28,13 +28,18 @@ namespace Freyja.Studio.Actions
             public int EventIndex;
             public bool Attach;
             public double At;
+            // spec 119: instância de prop do evento (ou do desanexo sintético).
+            public string Instance;
         }
 
         public struct EventSpec
         {
             public int SegmentIndex;
             public bool Attach;
+            // spec 119 (v7): transfer não muda o anexo da instância; só o encaixe, tratado no runtime.
+            public bool Transfer;
             public double LocalSeconds;
+            public string Instance;
         }
 
         private readonly double enterSeconds, iterationSeconds, exitSeconds;
@@ -47,11 +52,17 @@ namespace Freyja.Studio.Actions
         private readonly bool untilStop;
         private readonly double maxWaitSeconds;
         private double exitStart;
-        private bool cut, cutDone, attached, lastAttachExecute;
+        private bool cut, cutDone;
+        // spec 119: estado de anexo e de "último anexo na execução" por instância de prop.
+        private readonly Dictionary<string,bool> attachedBy = new Dictionary<string,bool>(StringComparer.Ordinal);
+        private readonly Dictionary<string,bool> lastExecuteBy = new Dictionary<string,bool>(StringComparer.Ordinal);
 
         public double ExitStartSeconds => exitStart;
         public bool CutByDeadline => cut;
-        public bool Attached => attached;
+        public bool Attached
+        {
+            get { foreach (var value in attachedBy.Values) if (value) return true; return false; }
+        }
 
         // naturalIterations: contagem da repetição (count), ou -1 para until_stop (sem fim natural).
         public StudioActionLifecycle(double[] durations, int[] phases, EventSpec[] events, bool untilStop, int naturalIterations, double maxWaitSeconds)
@@ -179,7 +190,7 @@ namespace Freyja.Studio.Actions
             delivery = default(Delivery);
             while (true)
             {
-                var bestAt = double.PositiveInfinity; var bestRank = 0; var bestIndex = -2; var bestEvent = -1; var bestSynthetic = false;
+                var bestAt = double.PositiveInfinity; var bestRank = 0; var bestType = 0; var bestIndex = -2; var bestEvent = -1; var bestSynthetic = false;
                 for (var e = 0; e < events.Length; e++)
                 {
                     var ev = events[e];
@@ -204,12 +215,15 @@ namespace Freyja.Studio.Actions
                         if (at > exitStart + Eps) continue;
                     }
                     if (at > now + Eps) continue;
-                    if (at < bestAt - Eps || Math.Abs(at - bestAt) <= Eps && (rank < bestRank || rank == bestRank && e < bestIndex))
+                    // Mesmo instante: fase, depois detach < transfer < attach (spec 119), depois ordem do evento. Sem isso, o attach da
+                    // próxima iteração chegava antes do detach da anterior (mesma instância, mesmo instante) e falhava com prop_already_attached.
+                    var typeRank = ev.Transfer ? 1 : ev.Attach ? 2 : 0;
+                    if (at < bestAt - Eps || Math.Abs(at - bestAt) <= Eps && (rank < bestRank || rank == bestRank && (typeRank < bestType || typeRank == bestType && e < bestIndex)))
                     {
-                        bestAt = at; bestRank = rank; bestIndex = e; bestEvent = e; bestSynthetic = false;
+                        bestAt = at; bestRank = rank; bestType = typeRank; bestIndex = e; bestEvent = e; bestSynthetic = false;
                     }
                 }
-                // Desanexo sintético do corte: entra antes dos eventos de saída no mesmo instante.
+                // Desanexo sintético do corte (um por instância anexada na execução): entra antes dos eventos de saída no mesmo instante.
                 if (cut && !cutDone && double.IsFinite(exitStart) && exitStart <= now + Eps)
                 {
                     if (bestEvent < 0 || exitStart < bestAt - Eps || Math.Abs(exitStart - bestAt) <= Eps && bestRank >= Exit)
@@ -221,24 +235,33 @@ namespace Freyja.Studio.Actions
 
                 if (bestSynthetic)
                 {
-                    cutDone = true;
-                    if (attached && lastAttachExecute)
-                    {
-                        attached = false;
-                        delivery = new Delivery { EventIndex = -1, Attach = false, At = bestAt };
-                        return true;
-                    }
-                    continue;
+                    var instance = FirstCutInstance();
+                    if (instance == null) { cutDone = true; continue; }
+                    attachedBy[instance] = false;
+                    delivery = new Delivery { EventIndex = -1, Attach = false, At = bestAt, Instance = instance };
+                    return true;
                 }
 
                 var chosen = events[bestEvent];
                 var rankOf = phases[chosen.SegmentIndex];
                 if (rankOf == Execute) nextIteration[bestEvent]++; else done[bestEvent] = true;
-                if (chosen.Attach) { attached = true; lastAttachExecute = rankOf == Execute; }
-                else { attached = false; }
-                delivery = new Delivery { EventIndex = bestEvent, Attach = chosen.Attach, At = bestAt };
+                var key = chosen.Instance ?? string.Empty;
+                if (chosen.Transfer) { }
+                else if (chosen.Attach) { attachedBy[key] = true; lastExecuteBy[key] = rankOf == Execute; }
+                else { attachedBy[key] = false; }
+                delivery = new Delivery { EventIndex = bestEvent, Attach = chosen.Attach, At = bestAt, Instance = key };
                 return true;
             }
+        }
+
+        // Primeira instância (ordem ordinal) anexada por um attach da execução e ainda sem desanexo sintético.
+        private string FirstCutInstance()
+        {
+            var keys = new List<string>(attachedBy.Keys);
+            keys.Sort(StringComparer.Ordinal);
+            foreach (var key in keys)
+                if (attachedBy[key] && lastExecuteBy.TryGetValue(key, out bool execute) && execute) return key;
+            return null;
         }
     }
 }

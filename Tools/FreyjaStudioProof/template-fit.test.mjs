@@ -96,7 +96,8 @@ const TEMPLATE = {
 };
 const CLIP = { id: `${"a".repeat(32)}:7400000`, loop: false, bones: [{ semanticId: "RightHand", nodePath: "Ivo/Rig/RightHand" }] };
 const PROP_SAME = { id: "p1", asset: { guid: "b".repeat(32), localFileId: "2304344848807131956" } };
-const PROP_OTHER = { id: "p2", asset: { guid: "c".repeat(32), localFileId: "1" } };
+const PROP_OTHER = { id: "p2", asset: { guid: "c".repeat(32), localFileId: "1" }, anchor: { semanticId: "RightHand", nodePath: "Ivo/Rig/RightHand" } };
+const PROP_LEFT = { id: "p3", asset: { guid: "d".repeat(32), localFileId: "2" }, anchor: { semanticId: "LeftHand", nodePath: "Ivo/Rig/LeftHand" } };
 
 test("clip e prop: segmento com origem, prop com ajuste convertido, mão e nodePath do clip", () => {
   const plan = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProp: null, mode: "clip-prop", phase: "enter", handScale: 100 });
@@ -119,13 +120,39 @@ test("clip em loop é recusado fora da Execução com motivo, e aceito na Execu�
   assert.equal(accepted.ok, true);
 });
 
-test("prop diferente do já existente é recusado e oferece só o clip", () => {
+test("prop diferente na mesma mão é recusado e oferece só o clip", () => {
   const refused = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProp: PROP_OTHER, mode: "clip-prop", phase: "enter", handScale: 100 });
   assert.equal(refused.ok, false);
   assert.equal(refused.offerClipOnly, true);
+  assert.match(refused.message, /mão direita/);
   const clipOnly = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProp: PROP_OTHER, mode: "clip", phase: "enter", handScale: 100 });
   assert.equal(clipOnly.ok, true);
   assert.equal(clipOnly.prop, null);
+});
+
+// Spec 119: até 3 instâncias, uma por mão; template de outra mão entra como nova instância.
+test("prop de outra mão entra como nova instância e a ação aponta para ela", () => {
+  const leftTemplate = { ...TEMPLATE, hand: "LeftHand" };
+  const bothHands = { ...CLIP, bones: [...CLIP.bones, { semanticId: "LeftHand", nodePath: "Ivo/Rig/LeftHand" }] };
+  const plan = planTemplateAddition({ template: leftTemplate, animation: bothHands, draftProps: [PROP_OTHER], mode: "clip-prop", phase: "execute", handScale: 100 });
+  assert.equal(plan.ok, true);
+  assert.deepEqual(plan.instance, { newInstance: true });
+  assert.equal(plan.prop.anchor.semanticId, "LeftHand");
+});
+
+test("mesma mão com o mesmo prop reaproveita a instância (atualiza o ajuste, mesmo ID)", () => {
+  const sameProp = { id: "p5", asset: TEMPLATE.prop, anchor: { semanticId: "RightHand", nodePath: "Ivo/Rig/RightHand" } };
+  const replaced = planTemplateAddition({ template: TEMPLATE, animation: CLIP, draftProps: [sameProp, PROP_LEFT], mode: "prop", phase: null, handScale: 100 });
+  assert.equal(replaced.ok, true);
+  assert.deepEqual(replaced.instance, { replaceId: "p5" });
+});
+
+test("a quarta instância é recusada com oferta de só o clip", () => {
+  const full = [PROP_OTHER, { ...PROP_OTHER, id: "p4" }, { ...PROP_OTHER, id: "p6" }];
+  const refused = planTemplateAddition({ template: { ...TEMPLATE, hand: "LeftHand" }, animation: CLIP, draftProps: full, mode: "clip-prop", phase: "execute", handScale: 100 });
+  assert.equal(refused.ok, false);
+  assert.equal(refused.offerClipOnly, true);
+  assert.match(refused.message, /3 props/);
 });
 
 test("prop igual ao já existente é reaproveitado", () => {

@@ -68,7 +68,8 @@ export function clipTimeToEffective(segment, clipTimeSeconds) {
  */
 export function normalizeTimingDocument(document) {
   // v6 (spec 128) = v5 para clips, mais deslocamentos: um goto ocupa `previewSeconds` e não tem clip nem velocidade.
-  if (!document || (document.schemaVersion !== 5 && document.schemaVersion !== 6)) return document;
+  // v7 (spec 119) = v6 com várias instâncias de prop (os eventos continuam em tempo de clip).
+  if (!(document?.schemaVersion >= 5)) return document;
   const segments = document.segments.map((segment) => {
     if (segment.kind === "goto") return { ...segment, durationSeconds: segment.previewSeconds };
     validateSegmentTiming(segment);

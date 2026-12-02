@@ -4,14 +4,29 @@ import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mapSequenceTime, sequenceDuration } from "./action-sequence-state.js";
 // Deslocamento "Ir até" (spec 128): entrada com `gotoStep` (sem clip); a prévia segura o último quadro do trecho anterior.
-import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
-import { propStateAt } from "./action-event-state.js";
+import { findNode } from "./attachment-preview.js";
+import { propInstanceStatesAt } from "./action-event-state.js";
+import { unityPositionToPreview, unityQuaternionToPreview, unityVectorToPreview } from "./attachment-transform.js";
 import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
 import { effectiveDuration, effectiveToClipTime, validateSegmentTiming } from "./action-timing-state.js";
 import { handScaleOf } from "./template-fit.js";
 
 function assetUrl(path) {
   return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
+}
+
+// Encaixe de uma instância no grupo dela (spec 119): mesma conta de applyAttachmentTransform, sem o estado único do
+// modo encaixe. O modelo é deslocado pelo negativo do pivô; a posição do grupo compensa o pivô já escalado e girado.
+function applyFitToGroup(group, model, fit) {
+  const pivot = unityVectorToPreview(fit.localPivot ?? [0, 0, 0]);
+  group.quaternion.copy(unityQuaternionToPreview(fit.localRotation));
+  group.scale.fromArray(fit.localScale);
+  model.position.fromArray(pivot).negate();
+  group.updateMatrix();
+  const effective = new THREE.Vector3(...unityPositionToPreview(fit.localPosition));
+  const pivotOffset = new THREE.Vector3(...pivot).multiply(group.scale).applyQuaternion(group.quaternion);
+  group.position.copy(effective).add(pivotOffset);
+  group.updateMatrix();
 }
 
 // O GLB de cada clip tem uma raiz própria (ex.: "IvoBatista_1"), então o caminho do catálogo não casa inteiro.
@@ -374,41 +389,46 @@ export class PreviewScene {
     return { index, segmentId: state.segmentId, localTime, totalDuration: duration, lifecycle: this.lastLifecycleState };
   }
 
-  // Prop da sequência (spec 109): o estado vem só do tempo global; não há efeitos de jogo nem histórico.
-  async setSequenceProp(plan) {
+  // Props da sequência (spec 109; spec 119: uma entrada de `plans` por instância). O estado vem só do tempo global
+  // (propInstanceStatesAt); cada instância tem um único objeto, criado nesta carga: buscar ou repetir não acumula.
+  async setSequenceProp(plans) {
     if (!this.sequenceMode || !this.character) throw new Error("Carregue a sequência antes de definir o prop.");
     this.clearSequenceProp();
-    if (!plan) {
+    const list = Array.isArray(plans) ? plans : plans ? [plans] : [];
+    if (!list.length) {
       this.seekSequence(this.sequenceTime);
       return false;
     }
-    const gltf = await this.loader.loadAsync(assetUrl(plan.previewPath));
-    if (!this.sequenceMode || !this.character) {
-      this.disposeObject(gltf.scene);
-      return false;
+    const instances = [];
+    const disposeAll = () => instances.forEach((entry) => this.disposeObject(entry.group));
+    for (const plan of list) {
+      const gltf = await this.loader.loadAsync(assetUrl(plan.previewPath));
+      const group = new THREE.Group();
+      group.name = "FreyjaSequenceProp";
+      group.add(gltf.scene);
+      instances.push({ id: plan.instanceId ?? "single", group, model: gltf.scene, anchor: plan.anchor, fit: plan.fit, appliedKey: null });
+      if (!this.sequenceMode || !this.character) {
+        disposeAll();
+        return false;
+      }
     }
-    let bone;
+    // Eventos das instâncias numa lista só (cada plano pode trazer só os seus); segmentos vêm do primeiro.
+    const events = [...new Map(list.flatMap((plan) => plan.events ?? []).map((event) => [event.id, event])).values()];
     try {
-      bone = findSkeletonBone(this.character, plan.anchor.nodePath);
+      for (const entry of instances) findSkeletonBone(this.character, entry.anchor.nodePath);
     } catch (error) {
-      this.disposeObject(gltf.scene);
+      disposeAll();
       throw error;
     }
-    this.prop = new THREE.Group();
-    this.prop.name = "FreyjaSequenceProp";
-    this.propModel = gltf.scene;
-    this.prop.add(this.propModel);
-    this.boneObject = bone;
-    applyAttachmentTransform(this, plan.fit);
-    this.sequenceProp = { segments: plan.segments, events: plan.events, boneObject: bone };
+    this.sequenceProp = { instances, segments: list[0].segments, events, boneCache: new Map() };
     this.seekSequence(this.sequenceTime);
     return true;
   }
 
   clearSequenceProp() {
-    if (this.prop) {
-      this.prop.removeFromParent();
-      this.disposeObject(this.prop);
+    for (const entry of this.sequenceProp?.instances ?? []) {
+      entry.group.removeFromParent();
+      this.disposeObject(entry.group);
     }
     this.prop = null;
     this.propModel = null;
@@ -416,16 +436,50 @@ export class PreviewScene {
     this.sequenceProp = null;
   }
 
+  // Osso de uma âncora, lido uma vez por carga (o transfer troca de âncora sem recarregar o modelo).
+  sequenceBone(nodePath) {
+    const cache = this.sequenceProp.boneCache;
+    if (!cache.has(nodePath)) cache.set(nodePath, findSkeletonBone(this.character, nodePath));
+    return cache.get(nodePath);
+  }
+
   applySequencePropState(absoluteTime) {
-    const { segments, events, boneObject } = this.sequenceProp;
-    const state = this.sequenceLifecycle
-      ? { attached: Boolean(this.lastLifecycleState?.propAttached), lastEventId: null, time: absoluteTime }
-      : propStateAt(segments, events, absoluteTime);
-    if (state.attached) {
-      if (this.prop.parent !== boneObject) boneObject.add(this.prop);
-    } else if (this.prop.parent) {
-      this.prop.removeFromParent();
+    const { instances, segments, events } = this.sequenceProp;
+    const lifecycle = this.lastLifecycleState;
+    const lifecycleAttached = Boolean(lifecycle?.propAttached);
+    const descriptors = instances.map((entry) => ({ id: entry.id, anchor: entry.anchor, fit: entry.fit }));
+    // Ciclo com várias instâncias: cada uma tem o próprio estado. A posição do ciclo cai no tempo da primeira
+    // iteração (o mesmo em qualquer iteração, pela regra 1 da spec 119); corte no prazo solta todas.
+    let states = null;
+    if (!this.sequenceLifecycle) {
+      states = propInstanceStatesAt(segments, descriptors, events, absoluteTime);
+    } else if (instances.length > 1 && lifecycle && !lifecycle.cancelled && segments.some((segment) => segment.id === lifecycle.segmentId)) {
+      const index = segments.findIndex((segment) => segment.id === lifecycle.segmentId);
+      const offset = segments.slice(0, index).reduce((total, segment) => total + segment.durationSeconds, 0);
+      states = propInstanceStatesAt(segments, descriptors, events, offset + (lifecycle.localTime ?? 0));
+      if (lifecycle.cutByDeadline) for (const state of states.values()) state.attached = false;
     }
+    let attachedCount = 0, lastEventId = null, firstBone = null;
+    for (const entry of instances) {
+      const state = states ? states.get(entry.id) : { attached: lifecycleAttached, anchor: entry.anchor, fit: entry.fit, lastEventId: null };
+      if (state.attached) {
+        attachedCount += 1;
+        const bone = this.sequenceBone(state.anchor.nodePath);
+        if (entry.group.parent !== bone) bone.add(entry.group);
+        const key = JSON.stringify(state.fit);
+        if (entry.appliedKey !== key) {
+          applyFitToGroup(entry.group, entry.model, state.fit);
+          entry.appliedKey = key;
+        }
+        firstBone ??= bone;
+      } else if (entry.group.parent) {
+        entry.group.removeFromParent();
+      }
+      if (state.lastEventId) lastEventId = state.lastEventId;
+    }
+    // A vista de detalhe enquadra a primeira mão com prop anexado neste instante.
+    this.boneObject = firstBone;
+    const state = { attached: attachedCount > 0, attachedCount, total: instances.length, lastEventId, time: absoluteTime };
     this.sequenceProp.state = state;
     return state;
   }
@@ -763,8 +817,10 @@ export class PreviewScene {
     this.character.updateMatrixWorld(true);
     const handPosition = this.boneObject.getWorldPosition(new THREE.Vector3());
     const framingBounds = new THREE.Box3().expandByPoint(handPosition);
-    if (this.prop) {
-      const propBounds = new THREE.Box3().setFromObject(this.prop);
+    // Enquadra a mão e os props presentes neste instante (um por instância da sequência, spec 119).
+    const mounted = [this.prop, ...(this.sequenceProp?.instances ?? []).map((entry) => entry.group)].filter((object) => object?.parent);
+    for (const object of mounted) {
+      const propBounds = new THREE.Box3().setFromObject(object);
       if (!propBounds.isEmpty()) framingBounds.union(propBounds);
     }
     const target = framingBounds.getCenter(new THREE.Vector3());
@@ -804,7 +860,7 @@ export class PreviewScene {
     this.character.updateMatrixWorld(true);
     const bounds = new THREE.Box3();
     const includeCharacterBounds = (object) => {
-      if (object === this.prop) return;
+      if (object === this.prop || (this.sequenceProp?.instances ?? []).some((entry) => entry.group === object)) return;
       if (object.isMesh || object.isLine || object.isPoints) {
         bounds.expandByObject(object);
         return;

@@ -110,6 +110,16 @@ namespace Freyja.StudioProof.Tests
             Assert.That(list.Select(d => Field<bool>(d, "Attach")).ToArray(), Is.EqualTo(new[] { true, false, true, false, true, false }));
         }
 
+        [Test] public void DetachAtIterationEndComesBeforeAttachAtNextIterationStart()
+        {
+            // Mesmo instante (fim da iteração 0 = início da 1) para a mesma instância: o detach vem antes do attach (spec 119),
+            // senão o attach falhava com prop_already_attached.
+            var model = Standard(events: new[] { (1, true, 0.0), (1, false, I) });
+            Stop(model, E + I + 0.5);
+            var list = (System.Collections.Generic.List<object>)Deliveries(model, E + 2 * I + 5, out int count);
+            Assert.That(list.Select(d => Field<bool>(d, "Attach")).Take(4).ToArray(), Is.EqualTo(new[] { true, false, true, false }));
+        }
+
         [Test] public void BoundaryStopDoesNotStartTheNextIteration()
         {
             var model = Standard(events: new[] { (1, true, 0.0), (1, false, I) });

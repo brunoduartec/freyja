@@ -41,18 +41,27 @@ export function canonicalAction(draft) {
       phase: segment.phase ?? "execute",
     })),
     repeat: draft.repeat ? { mode: draft.repeat.mode ?? "once", count: draft.repeat.count ?? null, stop: draft.repeat.stop ?? null } : null,
-    prop: draft.prop ? {
-      id: draft.prop.id ?? "",
-      asset: `${draft.prop.asset?.guid ?? ""}:${draft.prop.asset?.localFileId ?? ""}`,
-      anchor: `${draft.prop.anchor?.semanticId ?? ""}|${draft.prop.anchor?.nodePath ?? ""}`,
-      fit: [...(draft.prop.fit?.localPosition ?? []), ...(draft.prop.fit?.localRotation ?? []),
-        ...(draft.prop.fit?.localScale ?? []), ...(draft.prop.fit?.localPivot ?? [])],
-    } : null,
+    prop: draft.prop ? canonicalProp(draft.prop) : null,
+    // Spec 119 (v7): instâncias de prop na ordem da lista; eventos ligados à instância pelo ID.
+    props: draft.props ? draft.props.map(canonicalProp) : null,
     events: (draft.events ?? []).map(event => ({
       id: event.id ?? "", type: event.type ?? "", segmentId: event.segmentId ?? "",
+      propInstanceId: event.propInstanceId ?? "",
       localTimeSeconds: event.localTimeSeconds ?? null,
+      clipTimeSeconds: event.clipTimeSeconds ?? null,
+      toAnchor: event.toAnchor ? `${event.toAnchor.semanticId ?? ""}|${event.toAnchor.nodePath ?? ""}` : null,
     })),
   });
+}
+
+function canonicalProp(prop) {
+  return {
+    id: prop.id ?? "",
+    asset: `${prop.asset?.guid ?? ""}:${prop.asset?.localFileId ?? ""}`,
+    anchor: `${prop.anchor?.semanticId ?? ""}|${prop.anchor?.nodePath ?? ""}`,
+    fit: [...(prop.fit?.localPosition ?? []), ...(prop.fit?.localRotation ?? []),
+      ...(prop.fit?.localScale ?? []), ...(prop.fit?.localPivot ?? [])],
+  };
 }
 
 export function isActionDirty(draft, savedSnapshot) {

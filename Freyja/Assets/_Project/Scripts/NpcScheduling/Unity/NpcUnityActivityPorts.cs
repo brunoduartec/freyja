@@ -479,13 +479,10 @@ namespace Freyja.NpcScheduling.Unity
         public void CleanupExecution(string requestedNpcId,string executionId)
         {
             if(!String.Equals(npcId,requestedNpcId,StringComparison.Ordinal)||String.IsNullOrWhiteSpace(executionId))return;
-            foreach(string token in new List<string>(actionProps.Keys))
-            {
-                if(!token.StartsWith(executionId+"/",StringComparison.Ordinal))continue;
-                animations?.CancelAction(token);
-                DestroyEquippedProp(actionProps[token]);
-                actionProps.Remove(token);
-            }
+            // spec 119: cancela a ação Studio pelo token da operação e solta TODAS as instâncias de prop da execução.
+            foreach(Operation operation in operations.Values)
+                if(operation.ExecutionId==executionId&&operation.StudioActionToken!=null)animations?.CancelAction(operation.StudioActionToken);
+            ReleaseExecutionActionProps(executionId);
             if(!equippedProps.TryGetValue(executionId,out GameObject prop))return;
             DestroyEquippedProp(prop);
             equippedProps.Remove(executionId);
@@ -587,37 +584,61 @@ namespace Freyja.NpcScheduling.Unity
         private ActivityOperationResult SucceedAndForget(Operation operation)
         { if(!operation.KeepsProp)ReleaseActionProp(operation); operations.Remove(operation.Value.Id); RememberTerminal(operation); return ActivityOperationResult.Succeeded(operation.Value.Target); }
 
-        private string ApplyActionEvent(string token,string executionId,StudioAction action,StudioActionEvent ev)
+        // spec 119: cada instância de prop tem chave própria na execução: propKey/prop/<instanceId>.
+        private static string PropInstanceKey(string propKey,string instanceId)=>propKey+"/prop/"+instanceId;
+        private static HumanBodyBones HandFor(string semanticId)=>String.Equals(semanticId,"LeftHand",StringComparison.Ordinal)?HumanBodyBones.LeftHand:HumanBodyBones.RightHand;
+
+        // Ajuste do encaixe (spec 129, T008): mesma conta do ToolUseTemplate.AttachProp e da prévia. O pivô desloca a raiz
+        // por R*(pivô*escala); o modelo fica com identidade e escala 1 (sem a rotação de raiz do prefab).
+        private static void PlaceActionPropRoot(Transform root,Vector3 position,Quaternion rotation,Vector3 scale,Vector3 pivot)
+        {
+            root.localRotation=rotation;
+            root.localScale=scale;
+            root.localPosition=position+rotation*Vector3.Scale(pivot,scale);
+        }
+
+        // Aplica um evento de uma instância (attach cria, detach remove, transfer reparenta para o novo encaixe).
+        private string ApplyActionEvent(string propKey,string executionId,StudioAction action,StudioActionEvent ev)
         {
             if(!action.HasProp) return "prop_missing";
+            string key=PropInstanceKey(propKey,ev.PropInstanceId??string.Empty);
             if(ev.Type=="attach")
             {
-                if(actionProps.ContainsKey(token)) return "prop_already_attached";
+                StudioActionProp prop=action.FindProp(ev.PropInstanceId);
+                if(prop==null||prop.Prefab==null) return "prop_missing";
+                if(actionProps.ContainsKey(key)) return "prop_already_attached";
                 // spec 115 (decisão fora do plano): modelo in_place não reserva objeto. Sem reserva, o prop pertence
                 // só ao ExecutionId e sai em CleanupExecution; com reserva, ela tem de estar válida e ser da execução.
                 if(HasOwnedClaim(executionId)&&!IsOwnedClaimValid(executionId)) return "prop_requires_owned_reservation";
-                var hand=animations.ResolveHumanBone(String.Equals(action.PropAnchorSemanticId,"LeftHand",StringComparison.Ordinal)?HumanBodyBones.LeftHand:HumanBodyBones.RightHand);
+                var hand=animations.ResolveHumanBone(HandFor(prop.AnchorSemanticId));
                 if(!hand) return "prop_hand_unavailable";
                 var root=new GameObject("FreyjaActionProp");
                 root.transform.SetParent(hand,false);
-                root.transform.localRotation=action.PropLocalRotation;
-                root.transform.localScale=action.PropLocalScale;
-                // Spec 129 (T008): mesma conta do ToolUseTemplate.AttachProp e da prévia do Studio. O pivô desloca a raiz
-                // por R*(pivô*escala); o modelo fica com identidade e escala 1 (sem a rotação de raiz do prefab).
-                root.transform.localPosition=action.PropLocalPosition+action.PropLocalRotation*Vector3.Scale(action.PropLocalPivot,action.PropLocalScale);
-                var instance=Instantiate(action.PropPrefab,root.transform,false);
+                PlaceActionPropRoot(root.transform,prop.LocalPosition,prop.LocalRotation,prop.LocalScale,prop.LocalPivot);
+                var instance=Instantiate(prop.Prefab,root.transform,false);
                 if(instance==null){DestroyEquippedProp(root);return "prop_instantiation_failed";}
                 // O modelo fica deslocado por -pivô dentro da raiz, com identidade e escala 1, como no Player de template.
-                instance.transform.SetLocalPositionAndRotation(-action.PropLocalPivot,Quaternion.identity);
+                instance.transform.SetLocalPositionAndRotation(-prop.LocalPivot,Quaternion.identity);
                 instance.transform.localScale=Vector3.one;
-                actionProps[token]=root;
+                actionProps[key]=root;
                 return null;
             }
             if(ev.Type=="detach")
             {
-                if(!actionProps.TryGetValue(token,out GameObject prop)) return "prop_not_attached";
+                if(!actionProps.TryGetValue(key,out GameObject prop)) return "prop_not_attached";
                 DestroyEquippedProp(prop);
-                actionProps.Remove(token);
+                actionProps.Remove(key);
+                return null;
+            }
+            if(ev.Type=="transfer")
+            {
+                // spec 119 (T010): a Unity só recebe transfer aprovado pela capacidade `transfer` (importador recusa antes).
+                if(!actionProps.TryGetValue(key,out GameObject root)) return "prop_not_attached";
+                if(HasOwnedClaim(executionId)&&!IsOwnedClaimValid(executionId)) return "prop_requires_owned_reservation";
+                var hand=animations.ResolveHumanBone(HandFor(ev.ToAnchorSemanticId));
+                if(!hand) return "prop_hand_unavailable";
+                root.transform.SetParent(hand,false);
+                PlaceActionPropRoot(root.transform,ev.ToLocalPosition,ev.ToLocalRotation,ev.ToLocalScale,ev.ToLocalPivot);
                 return null;
             }
             return "prop_event_invalid";
@@ -626,18 +647,19 @@ namespace Freyja.NpcScheduling.Unity
         private void ReleaseActionProp(Operation operation)
         {
             if(operation?.PropKey==null)return;
-            if(actionProps.TryGetValue(operation.PropKey,out GameObject prop))
-            {
-                DestroyEquippedProp(prop);
-                actionProps.Remove(operation.PropKey);
-            }
+            ReleaseKeysWithPrefix(operation.PropKey+"/prop/");
         }
 
         // Props de ações da execução (qualquer ação Studio dela). Usado em falha e cancelamento, inclusive entre trechos.
         private void ReleaseExecutionActionProps(string executionId)
         {
             if(String.IsNullOrWhiteSpace(executionId))return;
-            string prefix=executionId+"/studio/";
+            ReleaseKeysWithPrefix(executionId+"/studio/");
+        }
+
+        // Remoção idempotente: destrói e esquece cada instância cuja chave tem o prefixo.
+        private void ReleaseKeysWithPrefix(string prefix)
+        {
             foreach(string key in new List<string>(actionProps.Keys))
             {
                 if(!key.StartsWith(prefix,StringComparison.Ordinal))continue;

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -24,6 +25,8 @@ namespace Freyja.StudioProof.Editor
             internal string path, before, destinationGuid, catalogPath, catalogHash, json;
             internal bool divergent, alreadyApplied;
             internal GameObject propPrefab;
+            // v7 (spec 119): prefab de cada instância, na ordem de `props`.
+            internal GameObject[] propPrefabs = Array.Empty<GameObject>();
             internal double[] eventTimes = Array.Empty<double>();
         }
 
@@ -86,12 +89,14 @@ namespace Freyja.StudioProof.Editor
             if (existing && !(existing is StudioAction)) throw new InvalidOperationException("Destino ocupado por outro tipo de asset.");
             var doc = ParseObject(json);
             var declaredVersion = doc["schemaVersion"]?.Type == JTokenType.Integer ? (int)doc["schemaVersion"] : 0;
-            Fields(doc, declaredVersion >= 4
+            Fields(doc, declaredVersion >= 7
+                ? "schemaVersion,id,name,catalogGenerationId,rig,segments,props,events,repeat,revision"
+                : declaredVersion >= 4
                 ? "schemaVersion,id,name,catalogGenerationId,rig,segments,prop,events,repeat,revision"
                 : declaredVersion == 3
                 ? "schemaVersion,id,name,catalogGenerationId,rig,segments,prop,events,revision"
                 : "schemaVersion,id,name,catalogGenerationId,rig,segments,revision");
-            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] < 1 || (int)doc["schemaVersion"] > 6)) throw new InvalidOperationException("Schema inválido.");
+            if (doc["schemaVersion"]?.Type != JTokenType.Integer || ((int)doc["schemaVersion"] < 1 || (int)doc["schemaVersion"] > 7)) throw new InvalidOperationException("Schema inválido.");
             var schemaVersion = (int)doc["schemaVersion"];
             Uuid(doc["id"]); Str(doc["name"]); Hex(doc["revision"], 64); Hex(doc["catalogGenerationId"], 32);
             var rig = doc["rig"] as JObject; Fields(rig, "guid,localFileId,signature"); Identity(rig); Hex(rig["signature"],64);
@@ -162,8 +167,10 @@ namespace Freyja.StudioProof.Editor
             if (schemaVersion >= 4) { ValidatePhases(segments); ValidateRepeat(doc["repeat"]); }
             if (schemaVersion >= 6) ValidateGotoSequence(segments, (JObject)doc["repeat"]);
             GameObject propPrefab = null;
+            GameObject[] propPrefabs = Array.Empty<GameObject>();
             var eventTimes = Array.Empty<double>();
-            if (schemaVersion >= 3) (propPrefab, eventTimes) = ValidateProp(doc, items, catalogItems, durations, schemaVersion);
+            if (schemaVersion == 7) (propPrefabs, eventTimes) = ValidatePropsV7(doc, items, catalogItems, durations);
+            else if (schemaVersion >= 3) (propPrefab, eventTimes) = ValidateProp(doc, items, catalogItems, durations, schemaVersion);
             var asset = existing as StudioAction;
             if (asset && !string.IsNullOrEmpty(asset.ActionId) && asset.ActionId != (string)doc["id"]) throw new InvalidOperationException("O destino pertence a outra ação.");
             var before = asset ? EditorJsonUtility.ToJson(asset) : null;
@@ -173,7 +180,7 @@ namespace Freyja.StudioProof.Editor
             return new Prepared { document=doc, clips=clips, destination=asset, path=path, before=before, json=json,
                 destinationGuid=asset ? AssetDatabase.AssetPathToGUID(path) : null, catalogPath=catalogPath, catalogHash=Hash(catalogJson), divergent=asset && stored != actual,
                 alreadyApplied=asset && stored == actual && asset.Revision == (string)doc["revision"],
-                propPrefab=propPrefab, eventTimes=eventTimes };
+                propPrefab=propPrefab, propPrefabs=propPrefabs, eventTimes=eventTimes };
         }
 
         internal static void Apply(Prepared p)
@@ -235,7 +242,7 @@ namespace Freyja.StudioProof.Editor
                     target.FindPropertyRelative("destinationLocation").stringValue="";
                     target.FindPropertyRelative("previewSeconds").floatValue=0f;
                 }
-                ApplyProp(s, d, p);
+                if (version >= 7) ApplyPropsV7(s, d, p); else ApplyProp(s, d, p);
                 s.ApplyModifiedProperties();
                 s.Update(); s.FindProperty("appliedStateHash").stringValue=StateHash(asset); s.ApplyModifiedProperties();
                 EditorUtility.SetDirty(asset); BeforeSaveForTests?.Invoke(); AssetDatabase.SaveAssetIfDirty(asset); if (RegisterInLibraryEnabled) RegisterInLibrary(asset); Undo.CollapseUndoOperations(group);
@@ -243,6 +250,8 @@ namespace Freyja.StudioProof.Editor
             catch { Undo.RevertAllDownToGroup(group); if (created) AssetDatabase.DeleteAsset(p.path); else if (asset && p.before != null) { EditorJsonUtility.FromJsonOverwrite(p.before,asset); EditorUtility.SetDirty(asset); } throw; }
         }
         private static void Set(SerializedObject s,string key,JToken value) => s.FindProperty(key).stringValue=(string)value;
+        private static string VectorText(Vector3 v) => string.Join(",",new[]{v.x,v.y,v.z}.Select(x=>x.ToString("R",CultureInfo.InvariantCulture)));
+        private static string VectorText(Quaternion q) => string.Join(",",new[]{q.x,q.y,q.z,q.w}.Select(x=>x.ToString("R",CultureInfo.InvariantCulture)));
         private static string StateHash(StudioAction asset)
         {
             var s = new SerializedObject(asset);
@@ -299,6 +308,27 @@ namespace Freyja.StudioProof.Editor
                 values.Add(string.Join("|",ev.FindPropertyRelative("eventId").stringValue ?? "",ev.FindPropertyRelative("propInstanceId").stringValue ?? "",
                     ev.FindPropertyRelative("eventType").stringValue ?? "",ev.FindPropertyRelative("segmentId").stringValue ?? "",
                     ev.FindPropertyRelative(isLifecycle?"localTimeSeconds":"globalTimeSeconds").floatValue.ToString("R",CultureInfo.InvariantCulture)));
+                // v7 (spec 119): destino do transfer entra na identidade do estado aplicado.
+                if (s.FindProperty("schemaVersion").intValue>=7)
+                    values.Add("v7ev|"+ev.FindPropertyRelative("toAnchorSemanticId").stringValue+"|"+ev.FindPropertyRelative("toAnchorNodePath").stringValue+"|"+
+                        VectorText(ev.FindPropertyRelative("toLocalPosition").vector3Value)+"|"+VectorText(ev.FindPropertyRelative("toLocalRotation").quaternionValue)+"|"+
+                        VectorText(ev.FindPropertyRelative("toLocalScale").vector3Value)+"|"+VectorText(ev.FindPropertyRelative("toLocalPivot").vector3Value));
+            }
+            if (s.FindProperty("schemaVersion").intValue>=7)
+            {
+                // v7 (spec 119): instâncias de prop (id, mão, prefab e encaixe) entram na identidade do estado aplicado.
+                var serializedProps=s.FindProperty("props");
+                values.Add("v7|props="+serializedProps.arraySize.ToString(CultureInfo.InvariantCulture));
+                for(var i=0;i<serializedProps.arraySize;i++)
+                {
+                    var prop=serializedProps.GetArrayElementAtIndex(i); var prefab=prop.FindPropertyRelative("prefab").objectReferenceValue;
+                    string prefabId = prefab && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(prefab,out string pfGuid,out long pfLocal) ? pfGuid+":"+pfLocal.ToString(CultureInfo.InvariantCulture)
+                        : prefab ? "unstable-reference" : "missing-reference";
+                    values.Add(string.Join("|",prop.FindPropertyRelative("instanceId").stringValue ?? "",prop.FindPropertyRelative("anchorSemanticId").stringValue ?? "",
+                        prop.FindPropertyRelative("anchorNodePath").stringValue ?? "",prefabId,VectorText(prop.FindPropertyRelative("localPosition").vector3Value),
+                        VectorText(prop.FindPropertyRelative("localRotation").quaternionValue),VectorText(prop.FindPropertyRelative("localScale").vector3Value),
+                        VectorText(prop.FindPropertyRelative("localPivot").vector3Value)));
+                }
             }
             return Hash(JsonConvert.SerializeObject(values));
         }
@@ -314,31 +344,7 @@ namespace Freyja.StudioProof.Editor
                 return (null, Array.Empty<double>());
             }
             var prop = doc["prop"] as JObject;
-            FieldsWithOptional(prop, "id,asset,anchor,fit", schemaVersion >= 5 ? "source" : ""); Uuid(prop["id"]);
-            TemplateSource(prop["source"]);
-            var propAsset = prop["asset"] as JObject; Fields(propAsset, "guid,localFileId"); Identity(propAsset);
-            var anchor = prop["anchor"] as JObject; Fields(anchor, "semanticId,nodePath");
-            var semantic = (string)anchor["semanticId"];
-            if (semantic != "RightHand" && semantic != "LeftHand") throw new InvalidOperationException("A âncora deve ser RightHand ou LeftHand.");
-            Str(anchor["nodePath"]);
-            var fit = prop["fit"] as JObject; Fields(fit, "localPosition,localRotation,localScale,localPivot");
-            Vector(fit["localPosition"], 3, false, "posição"); Vector(fit["localRotation"], 4, false, "rotação");
-            Vector(fit["localScale"], 3, true, "escala"); Vector(fit["localPivot"], 3, false, "pivot");
-            var rotation = fit["localRotation"].Select(v => (double)v).ToArray();
-            if (Math.Sqrt(rotation.Sum(v => v * v)) < 1e-8) throw new InvalidOperationException("Quaternion nulo.");
-            // Deslocamentos (v6) não têm clip nem ossos: só os trechos de clip entram na conferência da âncora.
-            foreach (var item in catalogItems.Where(entry => entry != null))
-            {
-                var bones = item["bones"] as JArray;
-                if (bones == null || !bones.OfType<JObject>().Any(b => (string)b["semanticId"] == semantic && (string)b["nodePath"] == (string)anchor["nodePath"]))
-                    throw new InvalidOperationException("A âncora do prop não existe no rig da ação.");
-            }
-            var propItems = items.OfType<JObject>().Where(item => (string)item["type"] == "prop" &&
-                (string)item["guid"] == (string)propAsset["guid"] && (string)item["localFileId"] == (string)propAsset["localFileId"]).ToArray();
-            if (propItems.Length != 1 || (string)propItems[0]["status"] != "ready")
-                throw new InvalidOperationException("Prop ausente, duplicado ou indisponível no catálogo.");
-            var prefab = Resolve(propAsset) as GameObject;
-            if (!prefab) throw new InvalidOperationException("Prefab original do prop indisponível.");
+            var prefab = ValidatePropInstance(prop, items, catalogItems, schemaVersion);
 
             var segments = (JArray)doc["segments"];
             if (schemaVersion >= 4) return (prefab, ValidateLifecycleEventsFor((string)prop["id"], eventsToken, segments, durations, schemaVersion >= 5));
@@ -371,6 +377,175 @@ namespace Freyja.StudioProof.Editor
             if (Math.Abs(attach - detach) < 1e-9) throw new InvalidOperationException("Attach e detach não podem ocupar o mesmo tempo global.");
             if (attach > detach) throw new InvalidOperationException("O attach deve preceder o detach na sequência.");
             return (prefab, times);
+        }
+
+        // Uma instância de prop (v3–v7): id, origem, âncora Humanoid presente em todo clip, encaixe e prefab por identidade.
+        private static GameObject ValidatePropInstance(JObject prop, JArray items, JObject[] catalogItems, int schemaVersion)
+        {
+            FieldsWithOptional(prop, "id,asset,anchor,fit", schemaVersion >= 5 ? "source" : ""); Uuid(prop["id"]);
+            TemplateSource(prop["source"]);
+            var propAsset = prop["asset"] as JObject; Fields(propAsset, "guid,localFileId"); Identity(propAsset);
+            var anchor = prop["anchor"] as JObject; Fields(anchor, "semanticId,nodePath");
+            var semantic = (string)anchor["semanticId"];
+            if (semantic != "RightHand" && semantic != "LeftHand") throw new InvalidOperationException("A âncora deve ser RightHand ou LeftHand.");
+            Str(anchor["nodePath"]);
+            var fit = prop["fit"] as JObject; Fields(fit, "localPosition,localRotation,localScale,localPivot");
+            Vector(fit["localPosition"], 3, false, "posição"); Vector(fit["localRotation"], 4, false, "rotação");
+            Vector(fit["localScale"], 3, true, "escala"); Vector(fit["localPivot"], 3, false, "pivot");
+            var rotation = fit["localRotation"].Select(v => (double)v).ToArray();
+            if (Math.Sqrt(rotation.Sum(v => v * v)) < 1e-8) throw new InvalidOperationException("Quaternion nulo.");
+            // Deslocamentos (v6) não têm clip nem ossos: só os trechos de clip entram na conferência da âncora.
+            foreach (var item in catalogItems.Where(entry => entry != null))
+            {
+                var bones = item["bones"] as JArray;
+                if (bones == null || !bones.OfType<JObject>().Any(b => (string)b["semanticId"] == semantic && (string)b["nodePath"] == (string)anchor["nodePath"]))
+                    throw new InvalidOperationException("A âncora do prop não existe no rig da ação.");
+            }
+            var propItems = items.OfType<JObject>().Where(item => (string)item["type"] == "prop" &&
+                (string)item["guid"] == (string)propAsset["guid"] && (string)item["localFileId"] == (string)propAsset["localFileId"]).ToArray();
+            if (propItems.Length != 1 || (string)propItems[0]["status"] != "ready")
+                throw new InvalidOperationException("Prop ausente, duplicado ou indisponível no catálogo.");
+            var prefab = Resolve(propAsset) as GameObject;
+            if (!prefab) throw new InvalidOperationException("Prefab original do prop indisponível.");
+            return prefab;
+        }
+
+        // v7 (spec 119): de duas a três instâncias de prop (id, origem e encaixe próprios). Eventos por propInstanceId:
+        // attach, detach e transfer (este só com a capacidade aprovada). Regras por instância: attach/detach balanceados
+        // por iteração, uma vez por iteração e sem acúmulo; duas instâncias não ocupam a mesma mão ao mesmo tempo;
+        // ordem estável no mesmo instante: detach < transfer < attach, depois propInstanceId (ordinal) e id.
+        private sealed class PropEventRecord
+        {
+            public JObject Json;
+            public string Id, Type, Instance, Phase, ToSemantic, ToNodePath;
+            public int Segment, Rank;
+            public double Local;
+        }
+
+        private static (GameObject[] prefabs, double[] eventTimes) ValidatePropsV7(JObject doc, JArray items, JObject[] catalogItems, double[] durations)
+        {
+            var props = doc["props"] as JArray;
+            if (props == null || props.Count < 2 || props.Count > 3) throw new InvalidOperationException("A v7 exige de duas a três instâncias de prop.");
+            var prefabs = new GameObject[props.Count];
+            var semanticOf = new Dictionary<string,string>(StringComparer.Ordinal);
+            for (var i = 0; i < props.Count; i++)
+            {
+                var prop = props[i] as JObject;
+                prefabs[i] = ValidatePropInstance(prop, items, catalogItems, 7);
+                var id = (string)prop["id"];
+                if (semanticOf.ContainsKey(id)) throw new InvalidOperationException("IDs de instância de prop devem ser únicos.");
+                semanticOf[id] = (string)prop["anchor"]["semanticId"];
+            }
+
+            var eventsToken = doc["events"] as JArray;
+            if (eventsToken == null) throw new InvalidOperationException("Lista de eventos obrigatória.");
+            var segments = (JArray)doc["segments"];
+            var segmentIndex = new Dictionary<string,int>(StringComparer.Ordinal);
+            for (var i = 0; i < segments.Count; i++) segmentIndex[(string)segments[i]["id"]] = i;
+            var records = new List<PropEventRecord>();
+            var eventIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var token in eventsToken)
+            {
+                var ev = token as JObject;
+                var type = (string)ev?["type"];
+                if (type != "attach" && type != "detach" && type != "transfer") throw new InvalidOperationException("Tipo de evento não suportado.");
+                FieldsWithOptional(ev, type == "transfer" ? "id,propInstanceId,type,segmentId,clipTimeSeconds,toAnchor,toFit" : "id,propInstanceId,type,segmentId,clipTimeSeconds", "");
+                Uuid(ev["id"]);
+                if (!eventIds.Add((string)ev["id"])) throw new InvalidOperationException("ID de evento repetido.");
+                var instance = (string)ev["propInstanceId"];
+                if (instance == null || !semanticOf.ContainsKey(instance)) throw new InvalidOperationException("Evento referencia instância de prop inexistente.");
+                if (!segmentIndex.TryGetValue((string)ev["segmentId"] ?? string.Empty, out var si)) throw new InvalidOperationException("O segmento do evento não existe na sequência.");
+                var segment = (JObject)segments[si];
+                if ((string)segment["kind"] == "goto") throw new InvalidOperationException("Evento de prop só pode ficar em segmento de clip.");
+                if (!Number(ev["clipTimeSeconds"], out var clipTime)) throw new InvalidOperationException("Tempo do clip inválido.");
+                var record = new PropEventRecord { Json = ev, Id = (string)ev["id"], Type = type, Instance = instance, Segment = si,
+                    Phase = (string)segment["phase"], Local = ClipToEffective(segment, clipTime), Rank = type == "detach" ? 0 : type == "transfer" ? 1 : 2 };
+                if (type == "transfer")
+                {
+                    var target = ValidateTransferTarget(ev, items, catalogItems);
+                    record.ToSemantic = target.semantic; record.ToNodePath = target.nodePath;
+                    RequireCapability("transfer", si + 1, (string)doc["catalogGenerationId"], (string)doc["rig"]["signature"]);
+                }
+                records.Add(record);
+            }
+            records.Sort((a, b) =>
+            {
+                var c = a.Segment.CompareTo(b.Segment); if (c != 0) return c;
+                c = a.Local.CompareTo(b.Local); if (c != 0) return c;
+                c = a.Rank.CompareTo(b.Rank); if (c != 0) return c;
+                c = string.CompareOrdinal(a.Instance, b.Instance); if (c != 0) return c;
+                return string.CompareOrdinal(a.Id, b.Id);
+            });
+            var sorted = new JArray();
+            foreach (var record in records) sorted.Add(record.Json.DeepClone());
+            doc["events"] = sorted;
+
+            // Simulação por instância: estado de anexo, mão atual e ocupação de cada mão.
+            var sameInstant = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var record in records)
+                if (!sameInstant.Add(record.Segment.ToString(CultureInfo.InvariantCulture) + "|" + record.Local.ToString("R", CultureInfo.InvariantCulture) + "|" + record.Instance))
+                    throw new InvalidOperationException("Eventos da mesma instância não podem ocupar o mesmo tempo.");
+            var attached = new Dictionary<string,bool>(StringComparer.Ordinal);
+            var anchorOf = new Dictionary<string,string>(StringComparer.Ordinal);
+            var owner = new Dictionary<string,string>(StringComparer.Ordinal);
+            foreach (var pair in semanticOf) { attached[pair.Key] = false; anchorOf[pair.Key] = pair.Value; }
+            void Step(PropEventRecord r)
+            {
+                var inst = r.Instance;
+                switch (r.Type)
+                {
+                    case "attach":
+                        if (attached[inst]) throw new InvalidOperationException("Attach com prop já anexado.");
+                        if (owner.ContainsKey(anchorOf[inst])) throw new InvalidOperationException("Duas instâncias não podem estar anexadas à mesma âncora ao mesmo tempo.");
+                        attached[inst] = true; owner[anchorOf[inst]] = inst;
+                        break;
+                    case "detach":
+                        if (!attached[inst]) throw new InvalidOperationException("Detach sem prop anexado.");
+                        attached[inst] = false; owner.Remove(anchorOf[inst]);
+                        break;
+                    default:
+                        if (!attached[inst]) throw new InvalidOperationException("Transfer exige instância anexada.");
+                        if (r.ToSemantic == anchorOf[inst]) throw new InvalidOperationException("Transfer exige mão diferente da atual.");
+                        if (owner.ContainsKey(r.ToSemantic)) throw new InvalidOperationException("Duas instâncias não podem estar anexadas à mesma âncora ao mesmo tempo.");
+                        owner.Remove(anchorOf[inst]); anchorOf[inst] = r.ToSemantic; owner[r.ToSemantic] = inst;
+                        break;
+                }
+            }
+            foreach (var record in records) if (record.Phase == "enter") Step(record);
+            var startAttached = new Dictionary<string,bool>(attached, StringComparer.Ordinal);
+            var startAnchor = new Dictionary<string,string>(anchorOf, StringComparer.Ordinal);
+            foreach (var record in records) if (record.Phase == "execute") Step(record);
+            foreach (var id in attached.Keys)
+            {
+                if (attached[id] != startAttached[id]) throw new InvalidOperationException("Eventos de execução devem deixar o prop no estado inicial de cada iteração; anexo sem detach na mesma iteração acumularia.");
+                if (anchorOf[id] != startAnchor[id]) throw new InvalidOperationException("Transfer na execução deve voltar ao encaixe inicial da iteração.");
+            }
+            foreach (var record in records) if (record.Phase == "exit") Step(record);
+            foreach (var value in attached.Values) if (value) throw new InvalidOperationException("Ao fim da saída o prop deve estar desanexado.");
+            return (prefabs, records.Select(record => record.Local).ToArray());
+        }
+
+        // transfer (spec 119): destino com mão compatível com o rig e encaixe (ajuste) válido.
+        private static (string semantic, string nodePath) ValidateTransferTarget(JObject ev, JArray items, JObject[] catalogItems)
+        {
+            var to = ev["toAnchor"] as JObject;
+            Fields(to, "semanticId,nodePath");
+            var semantic = (string)to["semanticId"];
+            if (semantic != "RightHand" && semantic != "LeftHand") throw new InvalidOperationException("O destino do transfer deve ser RightHand ou LeftHand.");
+            Str(to["nodePath"]);
+            var nodePath = (string)to["nodePath"];
+            foreach (var item in catalogItems.Where(entry => entry != null))
+            {
+                var bones = item["bones"] as JArray;
+                if (bones == null || !bones.OfType<JObject>().Any(b => (string)b["semanticId"] == semantic && (string)b["nodePath"] == nodePath))
+                    throw new InvalidOperationException("O encaixe de destino do transfer não existe no rig da ação.");
+            }
+            var fit = ev["toFit"] as JObject;
+            Fields(fit, "localPosition,localRotation,localScale,localPivot");
+            Vector(fit["localPosition"], 3, false, "posição"); Vector(fit["localRotation"], 4, false, "rotação");
+            Vector(fit["localScale"], 3, true, "escala"); Vector(fit["localPivot"], 3, false, "pivot");
+            if (Math.Sqrt(fit["localRotation"].Select(v => (double)v).Sum(v => v * v)) < 1e-8) throw new InvalidOperationException("Quaternion nulo.");
+            return (semantic, nodePath);
         }
 
         // v5 (spec 118): recusa velocidade, trecho e transição sem capacidade aprovada e mantém a Unity como autoridade.
@@ -589,6 +764,7 @@ namespace Freyja.StudioProof.Editor
 
         private static void ApplyProp(SerializedObject s, JObject d, Prepared p)
         {
+            s.FindProperty("props").arraySize = 0;
             var prop = d["prop"] as JObject;
             var fit = prop?["fit"] as JObject;
             s.FindProperty("propInstanceId").stringValue = prop != null ? (string)prop["id"] : "";
@@ -611,6 +787,49 @@ namespace Freyja.StudioProof.Editor
                 target.FindPropertyRelative("segmentId").stringValue = (string)source["segmentId"];
                 if ((int)d["schemaVersion"] >= 4) target.FindPropertyRelative("localTimeSeconds").floatValue = (float)p.eventTimes[i];
                 else target.FindPropertyRelative("globalTimeSeconds").floatValue = (float)p.eventTimes[i];
+            }
+        }
+
+        // v7 (spec 119): instâncias em `props`; eventos com propInstanceId e destino do transfer. O campo único fica vazio.
+        private static void ApplyPropsV7(SerializedObject s, JObject d, Prepared p)
+        {
+            s.FindProperty("propInstanceId").stringValue = ""; s.FindProperty("propAnchorSemanticId").stringValue = ""; s.FindProperty("propAnchorNodePath").stringValue = "";
+            s.FindProperty("propPrefab").objectReferenceValue = null;
+            s.FindProperty("propLocalPosition").vector3Value = Vector3.zero; s.FindProperty("propLocalRotation").quaternionValue = Quaternion.identity;
+            s.FindProperty("propLocalScale").vector3Value = Vector3.one; s.FindProperty("propLocalPivot").vector3Value = Vector3.zero;
+            var props = (JArray)d["props"];
+            var serializedProps = s.FindProperty("props");
+            serializedProps.arraySize = props.Count;
+            for (var i = 0; i < props.Count; i++)
+            {
+                var source = (JObject)props[i]; var target = serializedProps.GetArrayElementAtIndex(i); var fit = (JObject)source["fit"];
+                target.FindPropertyRelative("instanceId").stringValue = (string)source["id"];
+                target.FindPropertyRelative("anchorSemanticId").stringValue = (string)source["anchor"]["semanticId"];
+                target.FindPropertyRelative("anchorNodePath").stringValue = (string)source["anchor"]["nodePath"];
+                target.FindPropertyRelative("prefab").objectReferenceValue = p.propPrefabs[i];
+                target.FindPropertyRelative("localPosition").vector3Value = Vec3(fit["localPosition"]);
+                target.FindPropertyRelative("localRotation").quaternionValue = Quat(fit["localRotation"]);
+                target.FindPropertyRelative("localScale").vector3Value = Vec3(fit["localScale"]);
+                target.FindPropertyRelative("localPivot").vector3Value = Vec3(fit["localPivot"]);
+            }
+            var events = (JArray)d["events"];
+            var serialized = s.FindProperty("events");
+            serialized.arraySize = events.Count;
+            for (var i = 0; i < events.Count; i++)
+            {
+                var source = (JObject)events[i]; var target = serialized.GetArrayElementAtIndex(i);
+                target.FindPropertyRelative("eventId").stringValue = (string)source["id"];
+                target.FindPropertyRelative("propInstanceId").stringValue = (string)source["propInstanceId"];
+                target.FindPropertyRelative("eventType").stringValue = (string)source["type"];
+                target.FindPropertyRelative("segmentId").stringValue = (string)source["segmentId"];
+                target.FindPropertyRelative("localTimeSeconds").floatValue = (float)p.eventTimes[i];
+                var to = source["toAnchor"] as JObject; var toFit = source["toFit"] as JObject;
+                target.FindPropertyRelative("toAnchorSemanticId").stringValue = to != null ? (string)to["semanticId"] : "";
+                target.FindPropertyRelative("toAnchorNodePath").stringValue = to != null ? (string)to["nodePath"] : "";
+                target.FindPropertyRelative("toLocalPosition").vector3Value = toFit != null ? Vec3(toFit["localPosition"]) : Vector3.zero;
+                target.FindPropertyRelative("toLocalRotation").quaternionValue = toFit != null ? Quat(toFit["localRotation"]) : Quaternion.identity;
+                target.FindPropertyRelative("toLocalScale").vector3Value = toFit != null ? Vec3(toFit["localScale"]) : Vector3.one;
+                target.FindPropertyRelative("toLocalPivot").vector3Value = toFit != null ? Vec3(toFit["localPivot"]) : Vector3.zero;
             }
         }
 

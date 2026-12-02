@@ -4,12 +4,13 @@ import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs";
-import { applyTemplateAddition } from "./template-action.js";
+import { applyTemplateAddition, propInstancesOf } from "./template-action.js";
 import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
 import { GOTO_SCHEMA_VERSION, GotoRuleError, hasGoto, isGotoSegment, locationIndex, validateDestination, validateGotoSegmentShape, validateGotoSequence } from "./action-goto.js";
 import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
+import { checkPropEvents, PROP_HANDS, PROP_MAX_INSTANCES, PropEventError } from "./action-event-state.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const workspace = await realpath(resolve(process.env.STUDIO_WORKSPACE ?? root));
@@ -99,7 +100,7 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["action-goto.js", "index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
+const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "index.html","templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
   "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js"]);
 
@@ -739,20 +740,82 @@ function validatePropShape(document) {
     if (!Array.isArray(events) || events.length) throw actionError(422, "events", "Eventos exigem um prop.");
     return;
   }
-  // Spec 129: origem de template (source) só existe na v5 e é opcional.
-  exactFields(prop, ["id", "asset", "anchor", "fit"], document.schemaVersion === 5 ? ["source"] : [], "prop");
-  if (prop.source !== undefined) validateTemplateSource(prop.source, "prop.source");
-  if (!actionUuid.test(prop.id ?? "")) throw actionError(422, "prop.id", "ID de prop inválido.");
-  identity(prop.asset, "prop.asset");
-  exactFields(prop.anchor, ["semanticId", "nodePath"], [], "prop.anchor");
+  // Spec 129: origem de template (source) só existe na v5 (e, por instância, na v7); é opcional.
+  validatePropInstance(prop, "prop", document.schemaVersion === 5 || document.schemaVersion === 7);
+}
+// Forma de uma instância de prop (v3–v6: `prop`; v7: cada item de `props`). Spec 119 reaproveita a mesma regra.
+function validatePropInstance(prop, field, allowSource) {
+  exactFields(prop, ["id", "asset", "anchor", "fit"], allowSource ? ["source"] : [], field);
+  if (prop.source !== undefined) validateTemplateSource(prop.source, `${field}.source`);
+  if (!actionUuid.test(prop.id ?? "")) throw actionError(422, `${field}.id`, "ID de prop inválido.");
+  identity(prop.asset, `${field}.asset`);
+  exactFields(prop.anchor, ["semanticId", "nodePath"], [], `${field}.anchor`);
   if (!propAnchorSemanticIds.includes(prop.anchor.semanticId) || typeof prop.anchor.nodePath !== "string" || !prop.anchor.nodePath.trim())
-    throw actionError(422, "prop.anchor", "A âncora deve ser RightHand ou LeftHand e incluir o caminho do osso.");
-  exactFields(prop.fit, ["localPosition", "localRotation", "localScale", "localPivot"], [], "prop.fit");
-  validateVector(prop.fit.localPosition, 3, "prop.fit.localPosition");
-  validateVector(prop.fit.localRotation, 4, "prop.fit.localRotation");
-  validateVector(prop.fit.localScale, 3, "prop.fit.localScale", true);
-  validateVector(prop.fit.localPivot, 3, "prop.fit.localPivot");
-  if (Math.hypot(...prop.fit.localRotation) < 1e-8) throw actionError(422, "prop.fit.localRotation", "Quaternion nulo.");
+    throw actionError(422, `${field}.anchor`, "A âncora deve ser RightHand ou LeftHand e incluir o caminho do osso.");
+  exactFields(prop.fit, ["localPosition", "localRotation", "localScale", "localPivot"], [], `${field}.fit`);
+  validateVector(prop.fit.localPosition, 3, `${field}.fit.localPosition`);
+  validateVector(prop.fit.localRotation, 4, `${field}.fit.localRotation`);
+  validateVector(prop.fit.localScale, 3, `${field}.fit.localScale`, true);
+  validateVector(prop.fit.localPivot, 3, `${field}.fit.localPivot`);
+  if (Math.hypot(...prop.fit.localRotation) < 1e-8) throw actionError(422, `${field}.fit.localRotation`, "Quaternion nulo.");
+}
+// Schema v7 (spec 119): `props` com 2 a 3 instâncias e eventos por `propInstanceId`, incluindo transfer.
+// Regra de linha do tempo (mão, iteração, ordem) vem de checkPropEvents em action-event-state.js.
+const actionPropIdsOf = (document) => (document.schemaVersion >= 7 ? document.props : document.prop ? [document.prop] : []).map((prop) => prop.id);
+function validatePropsV7(document) {
+  const { props, events } = document;
+  if (!Array.isArray(props) || props.length < 2 || props.length > PROP_MAX_INSTANCES)
+    throw actionError(422, "props", `A versão 7 exige de 2 a ${PROP_MAX_INSTANCES} instâncias de prop; com uma só, a ação fica na versão 5 ou 6.`);
+  props.forEach((prop, index) => validatePropInstance(prop, `props[${index}]`, true));
+  if (new Set(props.map((prop) => prop.id)).size !== props.length) throw actionError(422, "props", "IDs de instância de prop devem ser únicos.");
+  if (!Array.isArray(events)) throw actionError(422, "events", "Lista de eventos obrigatória.");
+  const propIds = new Set(props.map((prop) => prop.id));
+  const ids = new Set();
+  const segmentById = new Map(document.segments.map((segment) => [segment.id, segment]));
+  const parsed = events.map((event, index) => {
+    const field = `events[${index}]`;
+    const base = ["id", "propInstanceId", "type", "segmentId", "clipTimeSeconds"];
+    exactFields(event, event?.type === "transfer" ? [...base, "toAnchor", "toFit"] : base, [], field);
+    if (!actionUuid.test(event.id ?? "") || ids.has(event.id)) throw actionError(422, `${field}.id`, "ID de evento inválido ou repetido.");
+    ids.add(event.id);
+    if (!propIds.has(event.propInstanceId)) throw actionError(422, `${field}.propInstanceId`, "Evento referencia outra instância de prop.");
+    if (!["attach", "detach", "transfer"].includes(event.type)) throw actionError(422, `${field}.type`, "Tipo de evento não suportado.");
+    const segment = segmentById.get(event.segmentId);
+    if (!segment) throw actionError(422, `${field}.segmentId`, "O segmento do evento não existe na sequência.");
+    // Spec 128: eventos de prop só se ancoram em clip (o prop atravessa o deslocamento).
+    if (isGotoSegment(segment)) throw actionError(422, `${field}.segmentId`, "Evento só existe em segmento de clip: o prop atravessa o deslocamento.");
+    let local;
+    try { local = clipTimeToEffective(segment, event.clipTimeSeconds); }
+    catch (error) { throw actionError(422, `${field}.clipTimeSeconds`, error.message); }
+    if (event.type === "transfer") {
+      exactFields(event.toAnchor, ["semanticId", "nodePath"], [], `${field}.toAnchor`);
+      if (!propAnchorSemanticIds.includes(event.toAnchor.semanticId) || typeof event.toAnchor.nodePath !== "string" || !event.toAnchor.nodePath.trim())
+        throw actionError(422, `${field}.toAnchor`, "O destino da transferência deve ser RightHand ou LeftHand com o caminho do osso.");
+      exactFields(event.toFit, ["localPosition", "localRotation", "localScale", "localPivot"], [], `${field}.toFit`);
+      validateVector(event.toFit.localPosition, 3, `${field}.toFit.localPosition`);
+      validateVector(event.toFit.localRotation, 4, `${field}.toFit.localRotation`);
+      validateVector(event.toFit.localScale, 3, `${field}.toFit.localScale`, true);
+      validateVector(event.toFit.localPivot, 3, `${field}.toFit.localPivot`);
+      if (Math.hypot(...event.toFit.localRotation) < 1e-8) throw actionError(422, `${field}.toFit.localRotation`, "Quaternion nulo.");
+    }
+    return { ...event, localTimeSeconds: local, field };
+  });
+  const effective = document.segments.map((segment) => ({
+    id: segment.id, phase: segment.phase ?? "execute", durationSeconds: isGotoSegment(segment) ? segment.previewSeconds : segment.durationSeconds,
+  }));
+  // A capacidade transfer é checada no catálogo (aceita aqui para a forma e a linha do tempo).
+  try {
+    checkPropEvents(effective, props.map((prop) => ({ id: prop.id, anchor: prop.anchor, fit: prop.fit })), parsed,
+      { transferEnabled: true, repeatOnce: document.repeat?.mode === "once" });
+  } catch (error) {
+    if (error instanceof PropEventError) throw actionError(422, error.eventIndex === null ? "events" : `events[${error.eventIndex}]`, error.message);
+    throw error;
+  }
+}
+// Spec 119: transfer exige capacidade aprovada no arquivo da geração e rig (mesmo gate da 118).
+async function checkTransferCapability(document, status) {
+  const transfers = document.events.map((event, index) => ({ event, index })).filter(({ event }) => event.type === "transfer");
+  if (transfers.length) await requireTimingCapability("transfer", document, status, `events[${transfers[0].index}].type`);
 }
 function validateEventsShape(document, segmentTimes) {
   const { prop, events } = document;
@@ -780,10 +843,11 @@ function validateEventsShape(document, segmentTimes) {
   if (attach > detach) throw actionError(422, "events", "O attach deve preceder o detach na sequência.");
 }
 function normalizeActionProp(document) {
-  if (document.schemaVersion < 3 || !document.prop) return;
-  const rotation = document.prop.fit.localRotation;
-  const length = Math.hypot(...rotation);
-  document.prop.fit.localRotation = rotation.map(value => value / length);
+  if (document.schemaVersion < 3) return;
+  const unit = (fit) => { const length = Math.hypot(...fit.localRotation); fit.localRotation = fit.localRotation.map(value => value / length); };
+  for (const prop of document.schemaVersion >= 7 ? document.props : document.prop ? [document.prop] : []) unit(prop.fit);
+  // Spec 119: o destino de cada transfer também é quaternion unitário.
+  for (const event of document.events ?? []) if (event.type === "transfer") unit(event.toFit);
 }
 // Schema v4 (spec 114): fases por segmento, repetição e eventos repetidos por iteração.
 const lifecyclePhaseRank = { enter: 0, execute: 1, exit: 2 };
@@ -934,7 +998,7 @@ async function readLocationDocument() {
 }
 function validateActionShape(document, requireRevision = false) {
   const baseFields = ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"];
-  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"], 5: ["prop", "events", "repeat"], 6: ["prop", "events", "repeat"] };
+  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"], 5: ["prop", "events", "repeat"], 6: ["prop", "events", "repeat"], 7: ["props", "events", "repeat"] };
   if (!Object.hasOwn(versionFields, document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
   exactFields(document, [...baseFields, ...versionFields[document.schemaVersion]], ["revision"]);
   if (!actionUuid.test(document.id ?? "")) throw actionError(422, "id", "ID inválido.");
@@ -977,10 +1041,16 @@ function validateActionShape(document, requireRevision = false) {
   }
   if (document.schemaVersion >= GOTO_SCHEMA_VERSION) {
     // Spec 128: a v6 existe só com ao menos um deslocamento; sem ele a ação volta à v5 (não há v6 vazia).
-    if (!hasGoto(document.segments)) throw actionError(422, "schemaVersion", "A versão 6 exige ao menos um deslocamento: sem ele, a ação fica na versão 5.");
-    try { validateGotoSequence(document.segments, { repeat: document.repeat }); } catch (error) { throw gotoError(error); }
+    // Spec 119: a v7 só existe com várias instâncias e pode ter deslocamento ou não.
+    if (document.schemaVersion === GOTO_SCHEMA_VERSION && !hasGoto(document.segments)) throw actionError(422, "schemaVersion", "A versão 6 exige ao menos um deslocamento: sem ele, a ação fica na versão 5.");
+    if (hasGoto(document.segments)) {
+      try { validateGotoSequence(document.segments, { repeat: document.repeat }); } catch (error) { throw gotoError(error); }
+    }
   }
-  if (document.schemaVersion >= 3) {
+  if (document.schemaVersion >= 7) {
+    validatePropsV7(document);
+    validateV5Transitions(document);
+  } else if (document.schemaVersion >= 3) {
     const segmentTimes = new Map();
     let cursor = 0;
     for (const segment of document.segments) {
@@ -1036,8 +1106,16 @@ async function validateActionCatalog(document, status = 422) {
       ];
       for (const [name, used] of uses) if (used) await requireTimingCapability(name, document, status, `${field}.${name}`);
     } else if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
-    if (document.prop && !item.bones?.some(bone => bone.semanticId === document.prop.anchor.semanticId && bone.nodePath === document.prop.anchor.nodePath))
-      throw actionError(status, "prop.anchor", "A âncora do prop não existe no rig da ação.");
+    for (const [propIndex, prop] of (document.schemaVersion >= 7 ? document.props : document.prop ? [document.prop] : []).entries()) {
+      if (!item.bones?.some(bone => bone.semanticId === prop.anchor.semanticId && bone.nodePath === prop.anchor.nodePath))
+        throw actionError(status, document.schemaVersion >= 7 ? `props[${propIndex}].anchor` : "prop.anchor", "A âncora do prop não existe no rig da ação.");
+    }
+    // Spec 119: o destino de transfer precisa existir no rig do clip em que o evento acontece.
+    for (const [eventIndex, event] of (document.events ?? []).entries()) {
+      if (event.type !== "transfer" || event.segmentId !== segment.id) continue;
+      if (!item.bones?.some(bone => bone.semanticId === event.toAnchor.semanticId && bone.nodePath === event.toAnchor.nodePath))
+        throw actionError(status, `events[${eventIndex}].toAnchor`, "O destino da transferência não existe no rig do clip.");
+    }
   }
   if (document.segments.some(isGotoSegment)) {
     // Spec 128: lista indisponível = aviso (no log) e aceita; lista presente = destino precisa existir como ponto.
@@ -1049,12 +1127,14 @@ async function validateActionCatalog(document, status = 422) {
       catch (error) { throw gotoError(error, status); }
     });
   }
-  if (document.prop) {
-    const { asset } = document.prop;
+  const instances = document.schemaVersion >= 7 ? document.props : document.prop ? [document.prop] : [];
+  instances.forEach(({ asset }, index) => {
+    const field = document.schemaVersion >= 7 ? `props[${index}].asset` : "prop.asset";
     const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === asset.guid + ":" + asset.localFileId);
     if (!propItem || propItem.status !== "ready" || propItem.sourceAsset?.guid !== asset.guid || propItem.sourceAsset?.localFileId !== asset.localFileId)
-      throw actionError(status, "prop.asset", "Prop ausente ou indisponível no catálogo.");
-  }
+      throw actionError(status, field, "Prop ausente ou indisponível no catálogo.");
+  });
+  if (document.schemaVersion >= 7) await checkTransferCapability(document, status);
 }
 async function ensureActionsRoot() {
   await mkdir(actionsRoot, { recursive: true });
@@ -1101,7 +1181,7 @@ async function planActionTemplate(current, body) {
     throw actionError(422, "rig", "O clip do template é de outro rig desta ação.");
   const handScale = catalogHandScale(catalog.items, animation.character, template.hand);
   if (!(handScale > 0)) throw actionError(422, "handScale", "Escala da mão ausente no catálogo deste modelo: prepare o personagem de novo.", "hand_scale_unavailable");
-  const plan = planTemplateAddition({ template, animation, draftProp: current.prop, mode: body.mode, phase: body.phase ?? null, handScale });
+  const plan = planTemplateAddition({ template, animation, draftProps: propInstancesOf(current), mode: body.mode, phase: body.phase ?? null, handScale });
   if (!plan.ok) throw actionError(422, "template", plan.message, plan.offerClipOnly ? "prop_conflict" : "template_refused");
   try { return applyTemplateAddition(current, plan, animation, { maxSegments: lifecycleMaxSegments }); }
   catch (error) { if (error instanceof RangeError) throw actionError(422, "segments", error.message); throw error; }
@@ -1201,13 +1281,20 @@ async function handleActions(req, res, url) {
       }
       // Upgrades are explicit (v1->v2, v2->v3 for a prop, v2/v1->v4 and v3->v4 for phases and repeat); downgrades are refused.
       // v6 volta à v5 só quando o último deslocamento sai (validateActionShape recusa v5 com deslocamento).
-      const upgrades = { 1: [1, 2, 4, 5], 2: [2, 3, 4, 5], 3: [3, 4, 5], 4: [4, 5], 5: [5, 6], 6: [6, 5] };
+      const upgrades = { 1: [1, 2, 4, 5], 2: [2, 3, 4, 5], 3: [3, 4, 5], 4: [4, 5], 5: [5, 6, 7], 6: [6, 5, 7], 7: [7, 6, 5] };
       if (!upgrades[current.schemaVersion]?.includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Não é possível rebaixar nem pular versões da ação.");
       // Spec 128: a v6 nasce só ao inserir o primeiro deslocamento; ação sem deslocamento continua na versão anterior.
       if (current.schemaVersion === 5 && document.schemaVersion === 6 && !hasGoto(document.segments))
         throw actionError(422, "schemaVersion", "A versão 6 só é aceita ao inserir um deslocamento.");
-      if (current.prop && document.prop && document.prop.id !== current.prop.id)
-        throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");
+      if (current.schemaVersion < 7 && document.schemaVersion < 7) {
+        if (current.prop && document.prop && document.prop.id !== current.prop.id)
+          throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");
+      }
+      // Spec 119: a v7 nasce ao adicionar a segunda instância (a atual permanece); volta à v5/v6 só com uma restante.
+      if (current.schemaVersion < 7 && document.schemaVersion === 7 && (!current.prop || !document.props.some(prop => prop.id === current.prop.id)))
+        throw actionError(422, "props", "A versão 7 nasce ao adicionar a segunda instância: a instância atual precisa permanecer.");
+      if (current.schemaVersion === 7 && document.schemaVersion < 7 && (!document.prop || !current.props.some(prop => prop.id === document.prop.id)))
+        throw actionError(422, "prop", "A ação volta à versão 5 ou 6 só quando resta uma instância de prop, que deve ser uma das atuais.");
       if (document.schemaVersion === 1 && document.segments[0].id !== current.segments[0].id)
         throw actionError(422, "segments[0].id", "ID do segmento deve permanecer estável.");
       const currentSegments = new Map(current.segments.map(segment => [segment.id, segment]));
@@ -1251,7 +1338,8 @@ function decodeActionCursor(text) {
 function isActionStale(document, catalog) {
   if (!catalog || catalog.generationId !== document.catalogGenerationId) return true;
   const ready = (type, asset) => catalog.items.some(entry => entry.type === type && entry.id === asset.guid + ":" + asset.localFileId && entry.status === "ready");
-  return document.segments.some(segment => !isGotoSegment(segment) && !ready("animation", segment.clip)) || Boolean(document.prop && !ready("prop", document.prop.asset));
+  const instances = document.schemaVersion >= 7 ? document.props : document.prop ? [document.prop] : [];
+  return document.segments.some(segment => !isGotoSegment(segment) && !ready("animation", segment.clip)) || instances.some(prop => !ready("prop", prop.asset));
 }
 function actionSummary(document, catalog, updatedAt) {
   const rig = catalog?.items.find(entry => entry.type === "model" && entry.id === document.rig.guid + ":" + document.rig.localFileId);
@@ -1320,7 +1408,13 @@ async function duplicateAction(id) {
     copy.name = await uniqueCopyName(source.name);
     const segmentIds = new Map(copy.segments.map(segment => [segment.id, randomUUID()]));
     copy.segments = copy.segments.map(segment => ({ ...segment, id: segmentIds.get(segment.id) }));
-    if (copy.prop) {
+    if (copy.schemaVersion >= 7) {
+      // Spec 119: cada instância ganha ID novo; os eventos seguem a instância e o segmento novos.
+      const propIds = new Map(copy.props.map(prop => [prop.id, randomUUID()]));
+      copy.props = copy.props.map(prop => ({ ...prop, id: propIds.get(prop.id) }));
+      copy.events = copy.events.map(event => ({ ...event, id: randomUUID(), propInstanceId: propIds.get(event.propInstanceId),
+        segmentId: segmentIds.get(event.segmentId) ?? event.segmentId }));
+    } else if (copy.prop) {
       const propId = randomUUID();
       copy.prop = { ...copy.prop, id: propId };
       copy.events = copy.events.map(event => ({ ...event, id: randomUUID(), propInstanceId: propId,
@@ -1410,7 +1504,8 @@ async function renderActionCapture(id, input) {
       timeSeconds = request.point ? absoluteTimeAt(action, request.point, options) : request.timeSeconds;
       resolveLifecycle(action, timeSeconds, options);
     } catch (error) { throw actionError(422, "point", error.message); }
-    if (request.cameraPreset === "detail" && !action.prop) throw actionError(422, "cameraPreset", "A vista de detalhe exige um prop anexado.");
+    const instances = action.schemaVersion >= 7 ? action.props : action.prop ? [action.prop] : [];
+    if (request.cameraPreset === "detail" && !instances.length) throw actionError(422, "cameraPreset", "A vista de detalhe exige um prop anexado.");
     const state = resolveLifecycle(action, timeSeconds, options);
     const catalog = await readSourceCatalog().catch(() => { throw actionError(409, "catalogGenerationId", "Catálogo indisponível."); });
     if (catalog.generationId !== action.catalogGenerationId) throw actionError(409, "catalogGenerationId", "Geração do catálogo obsoleta.");
@@ -1420,15 +1515,21 @@ async function renderActionCapture(id, input) {
       if (!item?.previewPath || item.status !== "ready") throw actionError(422, `segments[${index}].clip`, "Clip sem prévia publicada na geração atual.");
       return item;
     });
-    let propPlan = null;
-    if (action.prop) {
-      const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === action.prop.asset.guid + ":" + action.prop.asset.localFileId);
-      if (!propItem?.previewPath) throw actionError(422, "prop.asset", "Prop sem prévia publicada na geração atual.");
+    // Spec 119: uma prévia por instância; `propPlan` continua sendo a primeira (v3–v6 tem só uma).
+    const propPlans = [];
+    if (instances.length) {
       const timed = normalizeTimingDocument(action);
-      propPlan = { previewPath: propItem.previewPath, fit: action.prop.fit, anchor: action.prop.anchor,
-        segments: timed.segments.map(segment => ({ id: segment.id, durationSeconds: segment.durationSeconds })), events: timed.events ?? [] };
+      for (const prop of instances) {
+        const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === prop.asset.guid + ":" + prop.asset.localFileId);
+        const field = action.schemaVersion >= 7 ? `props[${propPlans.length}].asset` : "prop.asset";
+        if (!propItem?.previewPath) throw actionError(422, field, "Prop sem prévia publicada na geração atual.");
+        propPlans.push({ instanceId: prop.id, previewPath: propItem.previewPath, fit: prop.fit, anchor: prop.anchor,
+          segments: timed.segments.map(segment => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
+          events: (timed.events ?? []).filter(event => (event.propInstanceId ?? prop.id) === prop.id) });
+      }
     }
-    const payload = { action, items, propPlan, timeSeconds, iterationLimit: request.iterationLimit ?? null,
+    const propPlan = propPlans[0] ?? null;
+    const payload = { action, items, propPlan, propPlans, timeSeconds, iterationLimit: request.iterationLimit ?? null,
       cameraPreset: request.cameraPreset, width: request.width, height: request.height };
     const rendered = await import("./capture-runner.mjs").then(({ renderAction }) => renderAction("http://127.0.0.1:" + port, payload))
       .catch(error => { throw httpError(503, "Renderização indisponível: " + error.message); });

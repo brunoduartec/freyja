@@ -36,8 +36,13 @@ namespace Freyja.NpcScheduling.Editor
             return snapshot;
         }
 
+        private const string PointsKey = "points";
+        private static bool UsesPoints(string activityId, TargetKind targetKind) =>
+            targetKind == TargetKind.Location && (activityId == "stroll_to_point" || (activityId != null && activityId.StartsWith("studio_", StringComparison.Ordinal)));
+
         public NpcScheduleDestinationOption[] Choices(string activityId, TargetKind targetKind)
         {
+            if (UsesPoints(activityId, targetKind)) activityId = PointsKey;
             if (targetKind == TargetKind.None) return Array.Empty<NpcScheduleDestinationOption>();
             string key = Key(activityId, targetKind);
             if (!options.ContainsKey(key) && targetKind == TargetKind.Location) key = Key("location", targetKind);
@@ -46,6 +51,7 @@ namespace Freyja.NpcScheduling.Editor
 
         public string StatusFor(string activityId, TargetKind targetKind, string id)
         {
+            if (UsesPoints(activityId, targetKind)) activityId = PointsKey;
             if (targetKind == TargetKind.None) return string.IsNullOrWhiteSpace(id) ? "resolved" : "invalid_target";
             if (string.IsNullOrWhiteSpace(id)) return "invalid_target";
             string key = Key(activityId, targetKind);
@@ -57,6 +63,8 @@ namespace Freyja.NpcScheduling.Editor
         {
             var knownRegions = new HashSet<string>(StringComparer.Ordinal);
             var activeRegions = new HashSet<string>(StringComparer.Ordinal);
+            var knownPoints = new Dictionary<string, string>(StringComparer.Ordinal);
+            var activePoints = new HashSet<string>(StringComparer.Ordinal);
             foreach (NpcLocationRegistry registry in Resources.FindObjectsOfTypeAll<NpcLocationRegistry>())
             {
                 if (registry == null || EditorUtility.IsPersistent(registry) || !IsInActiveScene(registry)) continue;
@@ -69,7 +77,13 @@ namespace Freyja.NpcScheduling.Editor
                     SerializedProperty row = points.GetArrayElementAtIndex(i);
                     string region = row.FindPropertyRelative("regionId")?.stringValue;
                     Transform point = row.FindPropertyRelative("point")?.objectReferenceValue as Transform;
+                    string pointId = row.FindPropertyRelative("pointId")?.stringValue;
                     if (string.IsNullOrWhiteSpace(region) || point == null) continue;
+                    if (!string.IsNullOrWhiteSpace(pointId))
+                    {
+                        knownPoints[pointId] = region;
+                        if (registry.isActiveAndEnabled && network != null && point.IsChildOf(network) && point.gameObject.activeInHierarchy) activePoints.Add(pointId);
+                    }
                     knownRegions.Add(region);
                     if (registry.isActiveAndEnabled && network != null && point.IsChildOf(network) && point.gameObject.activeInHierarchy)
                         activeRegions.Add(region);
@@ -82,6 +96,15 @@ namespace Freyja.NpcScheduling.Editor
                 Evidence = activeRegions.Contains(id)
                     ? "Região com waypoint ativo no NpcLocationRegistry da cena capturada."
                     : "Região declarada, mas sem registry/waypoint ativo compatível na cena capturada."
+            }).ToArray());
+            // Atividades que andam até um ponto (stroll_to_point e as publicadas pelo Studio, `move_to point: target`) usam ids de PONTO, não regiões.
+            AddLocationOptions(PointsKey, knownPoints.OrderBy(x => x.Key, StringComparer.Ordinal).Select(pair => new NpcScheduleDestinationOption
+            {
+                Id = pair.Key, Label = pair.Key + " · " + pair.Value + (activePoints.Contains(pair.Key) ? "" : " · indisponível"),
+                Status = activePoints.Contains(pair.Key) ? "resolved" : "unavailable",
+                Evidence = activePoints.Contains(pair.Key)
+                    ? "Ponto ativo do NpcLocationRegistry, filho da rede de waypoints da cena capturada."
+                    : "Ponto declarado, mas inativo ou fora da rede de waypoints na cena capturada."
             }).ToArray());
             AddLocationOptions("location", knownRegions.OrderBy(x => x, StringComparer.Ordinal).Select(id => new NpcScheduleDestinationOption
             { Id = id, Label = id, Status = "unverified", Evidence = "Região conhecida; compatibilidade específica desta atividade não está exposta pelo runtime." }).ToArray());

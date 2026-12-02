@@ -125,7 +125,7 @@ try {
   await page.selectOption("#gotoDestination", "role:target");
   await page.selectOption("#gotoAfter", "1");
   await page.click("#addActionGoto");
-  check("deslocamento em loop até o término é recusado com motivo", (await status()).includes("Execução com repetição") && (await listCount()) === 3, await status());
+  check("deslocamento em loop até o término é recusado com motivo", (await status()).includes("só pode ficar na Entrada") && (await listCount()) === 3, await status());
   await page.selectOption("#repeatMode", "once");
 
   await page.selectOption("#gotoDestination", "role:pose");

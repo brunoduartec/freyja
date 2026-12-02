@@ -1,6 +1,7 @@
 // Conversão única template → ação (spec 129). Puro: sem DOM nem three.js.
 // A mesma regra do ToolUseTemplate.AttachProp (Unity) e da tela Template; os vetores estão em template-fit.test.mjs
 // e são repetidos no teste Edit Mode (T004).
+import { PROP_MAX_INSTANCES } from "./action-event-state.js";
 
 /**
  * O template guarda o ajuste em metros no referencial da mão (tamanho 1 = tamanho real do prop).
@@ -58,19 +59,31 @@ export function handScaleOf(boneWorldScaleX, bodyWorldScaleX) {
  * mode: "clip-prop" (segmento + prop), "prop" (só o prop) ou "clip" (só o clip, usado na recusa de prop diferente).
  * Devolve { ok:false, message, offerClipOnly? } ou { ok:true, clip, prop, source }.
  */
-export function planTemplateAddition({ template, animation, draftProp, mode, phase, handScale }) {
+export function planTemplateAddition({ template, animation, draftProp, draftProps, mode, phase, handScale }) {
   const wantsClip = mode !== "prop";
   const wantsProp = mode !== "clip";
   const source = createTemplateSource(template);
   if (wantsClip && !clipLoopAllowed(animation.loop, phase)) {
     return { ok: false, message: "Animação em loop só é aceita na fase Execução: ela toca uma vez por iteração." };
   }
+  // Spec 119: cada instância tem uma mão. Template de outra mão entra como nova instância (até 3); a mesma mão
+  // com o mesmo prop reaproveita a instância; a mesma mão com outro prop é recusada (oferta: só o clip).
+  const existing = draftProps ?? (draftProp ? [draftProp] : []);
   const propId = `${template.prop.guid}:${template.prop.localFileId}`;
-  if (wantsProp && draftProp && `${draftProp.asset.guid}:${draftProp.asset.localFileId}` !== propId) {
-    return {
-      ok: false, offerClipOnly: true,
-      message: "A ação já tem outro prop. Até a 119 cada ação aceita um prop: use só o clip deste template.",
-    };
+  const handName = template.hand === "LeftHand" ? "esquerda" : "direita";
+  let instance = null;
+  if (wantsProp) {
+    const sameHand = existing.find((item) => item.anchor?.semanticId === template.hand);
+    if (sameHand && `${sameHand.asset.guid}:${sameHand.asset.localFileId}` !== propId) {
+      return {
+        ok: false, offerClipOnly: true,
+        message: `A mão ${handName} já tem outro prop nesta ação: use só o clip deste template ou escolha outra mão.`,
+      };
+    }
+    if (!sameHand && existing.length >= PROP_MAX_INSTANCES) {
+      return { ok: false, offerClipOnly: true, message: `A ação já tem ${PROP_MAX_INSTANCES} props: use só o clip deste template.` };
+    }
+    instance = sameHand ? { replaceId: sameHand.id } : { newInstance: existing.length > 0 };
   }
   const nodePath = animation.bones?.find((bone) => bone.semanticId === template.hand)?.nodePath;
   if (wantsProp && !nodePath) return { ok: false, message: "A animação deste template não tem a mão escolhida." };
@@ -80,7 +93,7 @@ export function planTemplateAddition({ template, animation, draftProp, mode, pha
     fit: templateToFit(template, handScale),
     source,
   } : null;
-  return { ok: true, clip: wantsClip ? { phase } : null, prop, source };
+  return { ok: true, clip: wantsClip ? { phase } : null, prop, source, instance };
 }
 
 /** "Manter": a cópia continua como está e passa a ser a revisão atual do template (spec 129, T006). */

@@ -190,7 +190,7 @@ try {
       // Critério da SC-002 ("dados reais: 0 problemas") é informado, não forçado: o total depende dos dados do projeto.
       const worldNpcs = body.document.npcs.filter((npc) => npc.npcId.startsWith("world_"));
       const worldProblems = worldNpcs.reduce((sum, npc) => sum + (npc.diagnostics ?? []).length, 0);
-      check("retrato real: Ivo, Helena e Luana sem problemas", worldNpcs.length === 3 && worldProblems === 0, `${worldProblems} problema(s)`);
+      check("retrato real: NPCs do mundo (Ivo, Helena, Luana e os moradores) sem problemas", worldNpcs.length >= 3 && worldProblems === 0, `${worldProblems} problema(s)`);
       const byCode = {};
       for (const item of [...(body.document.diagnostics ?? []), ...body.document.npcs.flatMap((npc) => npc.diagnostics ?? [])]) byCode[item.code] = (byCode[item.code] ?? 0) + 1;
       info.push(`INFO: retrato real com ${layout.summary.total} problema(s) ${JSON.stringify(byCode)} (SC-002 pede 0 com os dados reais; ver relatório).`);

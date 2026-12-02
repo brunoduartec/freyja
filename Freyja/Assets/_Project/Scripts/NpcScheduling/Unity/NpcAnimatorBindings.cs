@@ -244,9 +244,9 @@ namespace Freyja.NpcScheduling.Unity
         {
             while(actionLifecycle.NextDelivery(now,out StudioActionLifecycle.Delivery delivery))
             {
-                // Desanexo sintético do corte não existe no asset: usa o prop da ação com tipo detach.
+                // Desanexo sintético do corte não existe no asset: um detach por instância anexada na execução (spec 119).
                 var ev=delivery.EventIndex>=0?actionEvents[delivery.EventIndex]
-                    :new StudioActionEvent("cut-detach",activeStudioAction.PropInstanceId,"detach",null,0f);
+                    :new StudioActionEvent("cut-detach",delivery.Instance,"detach",null,0f);
                 var failure=ActionEventSink?.Invoke(ev);
                 if(failure!=null){EndAction("failed",failure);return false;}
             }
@@ -288,7 +288,7 @@ namespace Freyja.NpcScheduling.Unity
                     if(pieced) continue;
                     throw new ArgumentException("evento sem segmento");
                 }
-                events.Add(new StudioActionLifecycle.EventSpec{SegmentIndex=segmentIndex,Attach=ev.Type=="attach",LocalSeconds=ev.LocalTimeSeconds});
+                events.Add(new StudioActionLifecycle.EventSpec{SegmentIndex=segmentIndex,Attach=ev.Type=="attach",Transfer=ev.Type=="transfer",LocalSeconds=ev.LocalTimeSeconds,Instance=ev.PropInstanceId??""});
                 used.Add(ev);
             }
             usedEvents=used;
