@@ -1,0 +1,14 @@
+import { openBrowser, newPage, openAction, sleep, ART, api } from "./lib.mjs";
+import { mkdirSync } from "node:fs"; mkdirSync(ART("nova-acao"),{recursive:true});
+const b = await openBrowser(); const page = await newPage(b);
+page.on("dialog", d => d.accept());
+await openAction(page);
+const add = async (file, phase) => { await page.selectOption("#actionTemplate", file); await page.selectOption("#actionTemplatePhase", phase); await page.selectOption("#actionTemplateMode","clip-prop"); await page.click("#addActionTemplate"); await sleep(2500); console.log(file, phase, "->", await page.textContent("#actionTemplateStatus"), "|", (await page.textContent("#templateNotices")).trim()); };
+await add("Lancar_a_vara.tooluse","execute");
+await add("Pescar_com_vara.tooluse","execute");
+await page.fill("#actionName","Pescar: lançar a vara e pescar");
+await page.click("#saveAction"); await sleep(2500);
+console.log("save:", await page.textContent("#actionComposerStatus"));
+await page.screenshot({path:ART("nova-acao")+"/01-nova-acao.png"});
+console.log(JSON.stringify((await api("GET","/api/actions?limit=50")).json).slice(0,500));
+await b.close();

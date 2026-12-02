@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "unity": {
+      "type": "stdio",
+      "command": "/Users/bruno.duartec/.unity/bin/unity",
+      "args": ["mcp", "--tool-groups", "--exclude-tool-groups", "build*,occlusion*,diagnostics*,package*,script_methodreload*,animation_timeline*"]
+    },
+    "blender": {
+      "type": "stdio",
+      "command": "/Users/bruno.duartec/.local/bin/blender-mcp",
+      "args": []
+    }
+  }
+}

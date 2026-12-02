@@ -1,0 +1,10 @@
+import { openBrowser, newPage, ORIGIN, sleep, ART } from "./lib.mjs";
+const b = await openBrowser(); const page = await newPage(b);
+await page.goto(ORIGIN+"/avancado?action=a6d89b19-2376-4715-9bde-2bd8d20c3964#acao");
+await page.waitForFunction(() => !document.querySelector("#timelinePlay")?.disabled && parseFloat(document.querySelector("#sequenceDuration")?.textContent) > 0, null, {timeout:60000});
+console.log("select prop value:", await page.$eval("#actionProp", e=>e.value+" | "+e.selectedOptions[0]?.textContent));
+await page.click("#timelinePlay"); await sleep(1300); await page.click("#timelinePlay");
+await page.click("text=Mão em detalhe"); await sleep(800);
+await page.screenshot({path:ART("prop-real")+"/04-detalhe.png"});
+console.log(await page.textContent("#timeLabel"), await page.textContent("#propState"));
+await b.close();

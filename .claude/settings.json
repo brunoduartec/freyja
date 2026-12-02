@@ -1,0 +1,6 @@
+{
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true",
+    "MAX_MCP_OUTPUT_TOKENS": "4000"
+  }
+}

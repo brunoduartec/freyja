@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "category": "model",
+    "generationId": "2acb73cd17d8414a91c1171fc8d7b18b",
+    "generatedAtUtc": "2026-12-02T17:09:58.4748680Z",
+    "items": [
+        {
+            "id": "1c7454b1464f64940a8585f7c956067e:2265145618601765656",
+            "name": "IvoBatista",
+            "sourcePath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "previewPath": "generations/sources/d6aee0c3de8647abbc4aac03947e6958/1c7454b1464f64940a8585f7c956067e_2265145618601765656.glb",
+            "previewHash": "ea471db3aa00e72c694ea83ab38a5ee5316c78650138881486519c7f26b963e7",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 1.769998550415039,
+            "preparedDimensionsMeters": []
+        }
+    ]
+}

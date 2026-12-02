@@ -1,0 +1,17 @@
+import { chromium } from "playwright-core";
+import { readFileSync } from "node:fs";
+import { connectMcp } from "../mcp-connect.mjs";
+const token = readFileSync(new URL("../.env.studio", import.meta.url), "utf8").match(/^STUDIO_AGENT_TOKEN=(.*)$/m)[1].trim();
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+await ctx.addInitScript(v => sessionStorage.setItem("freyja-studio-authoring", v), token);
+const page = await ctx.newPage();
+await page.goto("http://127.0.0.1:18009/avancado#acao");
+await page.waitForTimeout(3000);
+await page.screenshot({ path: "/tmp/smoke.png" });
+console.log("title:", await page.title(), "workspace:", await page.$eval("main", m => m.dataset.activeWorkspace).catch(e => "n/a"));
+await browser.close();
+const { client } = await connectMcp();
+const tools = await client.listTools();
+console.log("mcp tools:", tools.tools.length, tools.tools.map(t => t.name).join(", "));
+await client.close();

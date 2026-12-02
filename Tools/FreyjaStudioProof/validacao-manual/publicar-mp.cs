@@ -1,0 +1,32 @@
+using System;
+using System.Linq;
+using System.Reflection;
+using Freyja.Studio.Actions;
+using UnityEditor;
+using UnityEngine;
+// U2/U3 (temporário, Edit Mode): publica "ZZU vara" como studio_zz_multiprop (in_place) por reflexão nos membros internos e repete a mesma revisão (noop).
+var All = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+var pubType = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Freyja.StudioProof.Editor.StudioActionPublisher")).First(t => t != null);
+var srcType = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Freyja.StudioProof.Editor.PublishSource")).First(t => t != null);
+var impType = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Freyja.StudioProof.Editor.StudioProofActionImporter")).First(t => t != null);
+var libPath = (string)impType.GetField("LibraryPath", All).GetValue(null);
+var actPath = (string)pubType.GetField("ActivitiesPath", All).GetValue(null);
+var recPath = (string)pubType.GetField("RecipesPath", All).GetValue(null);
+var lib = AssetDatabase.LoadAssetAtPath<StudioActionLibrary>(libPath);
+if (lib == null) return "ERRO: biblioteca ausente em " + libPath;
+var action = lib.Actions.FirstOrDefault(a => a.ActionId == "36627e44-95a3-4957-864a-115b70260def");
+if (action == null) return "ERRO: ZZU vara ausente · ids=" + string.Join(",", lib.Actions.Select(a => a.ActionId));
+var src = Activator.CreateInstance(srcType);
+srcType.GetField("ActionId").SetValue(src, action.ActionId);
+srcType.GetField("Revision").SetValue(src, action.Revision);
+srcType.GetField("UntilStop").SetValue(src, true);
+var planM = pubType.GetMethods(All).First(m => m.Name == "Plan");
+var applyM = pubType.GetMethods(All).First(m => m.Name == "Apply");
+string Get(object o, string n) { var t = o.GetType(); var f = t.GetField(n, All); var v = f != null ? f.GetValue(o) : t.GetProperty(n, All).GetValue(o); return Convert.ToString(v); }
+var p1 = planM.Invoke(null, new object[] { System.IO.File.ReadAllText(actPath), System.IO.File.ReadAllText(recPath), src, "studio_zz_multiprop", "in_place", null });
+string s1 = "plano1 status=" + Get(p1, "Status") + " motivo=" + Get(p1, "Reason") + " escreve=" + Get(p1, "Writes");
+if (Get(p1, "Writes") == "True") applyM.Invoke(null, new object[] { p1, actPath, recPath });
+AssetDatabase.Refresh();
+var p2 = planM.Invoke(null, new object[] { System.IO.File.ReadAllText(actPath), System.IO.File.ReadAllText(recPath), src, "studio_zz_multiprop", "in_place", null });
+string s2 = "plano2 (mesma revisao) status=" + Get(p2, "Status") + " motivo=" + Get(p2, "Reason") + " escreve=" + Get(p2, "Writes");
+return s1 + " | " + s2 + " | acao=" + action.ActionId + " rev=" + action.Revision;

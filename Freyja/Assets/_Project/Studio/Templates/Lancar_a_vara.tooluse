@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "826f756a-9099-49cd-bba5-811281808413",
+  "name": "Lançar a vara",
+  "revision": "ef2e9686-afe3-4a65-9abc-cbb4c3f5e5c1",
+  "animation": {
+    "guid": "c0b5dc44defdb45769a32163b0f49e09",
+    "localFileId": "7400000",
+    "name": "FishingThrow01"
+  },
+  "prop": {
+    "guid": "a9f6c24c6df9c4116935f548b73be357",
+    "localFileId": "2304344848807131956",
+    "name": "FishingRod",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    -0.615703,
+    0.52415,
+    0.094879
+  ],
+  "localRotation": [
+    0.3283411011362982,
+    -0.6848672109542006,
+    0.6335311951415757,
+    -0.1476050454656083
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    -0.214249,
+    -0.087512,
+    0.736674
+  ]
+}

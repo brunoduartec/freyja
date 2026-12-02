@@ -1,0 +1,68 @@
+{
+    "schemaVersion": 1,
+    "category": "prop",
+    "generationId": "2acb73cd17d8414a91c1171fc8d7b18b",
+    "generatedAtUtc": "2026-12-02T17:09:58.4744830Z",
+    "items": [
+        {
+            "id": "a9f6c24c6df9c4116935f548b73be357:2304344848807131956",
+            "name": "FishingRod",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/FishingRod.prefab",
+            "previewPath": "generations/sources/5ff25ade84c9423eb80485164a934338/a9f6c24c6df9c4116935f548b73be357_2304344848807131956.glb",
+            "previewHash": "81e64424a4dda31406e61c93ecf5f32da4fbd1d6d4d7b35e265ebe8e0eb8a339",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "a9f6c24c6df9c4116935f548b73be357",
+                "localFileId": "2304344848807131956"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.48632824420928957,
+                0.2248077392578125,
+                0.7500002384185791
+            ]
+        },
+        {
+            "id": "826ebb9a2405a464499eea74d99b54b9:9157383773947639731",
+            "name": "WaterBucket",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/WaterBucket.prefab",
+            "previewPath": "generations/sources/5ff25ade84c9423eb80485164a934338/826ebb9a2405a464499eea74d99b54b9_9157383773947639731.glb",
+            "previewHash": "a86307f10a16ee046b6cbd597fea9ac68250fab5e530a9fce0d6b208c91757f7",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "826ebb9a2405a464499eea74d99b54b9",
+                "localFileId": "9157383773947639731"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.14861299097537995,
+                0.14167024195194245,
+                0.19843006134033204
+            ]
+        }
+    ]
+}

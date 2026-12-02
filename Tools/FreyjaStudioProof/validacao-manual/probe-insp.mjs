@@ -1,0 +1,15 @@
+import { openBrowser, newPage, ORIGIN, sleep } from "./lib.mjs";
+const b = await openBrowser(); const p = await newPage(b);
+await p.goto(ORIGIN + "/avancado#acao");
+await p.waitForFunction(() => document.querySelectorAll("#actionLibraryList li").length > 0, null, { timeout: 20000 });
+await p.fill("#actionLibraryQuery", "ZZ vara 114"); await sleep(800);
+await p.locator("#actionLibraryList li").first().locator("button", { hasText: "Abrir" }).click(); await sleep(2500);
+await p.locator("button.timeline-clip").nth(1).click(); await sleep(500);
+console.log("inspector inputs:", await p.$$eval("#timelineInspector input, #timelineInspector select", els => els.map(e => `${e.id || e.name || e.type}=${e.value}`)));
+console.log("inspector text:", (await p.$eval("#timelineInspector", e => e.innerText)).replace(/\n+/g, " / ").slice(0, 300));
+await p.locator("button.timeline-clip").nth(1).focus();
+await p.keyboard.press("ArrowRight"); await sleep(300);
+console.log("after arrow focus:", await p.evaluate(() => document.activeElement?.className + " " + document.activeElement?.textContent.slice(0,20)));
+console.log("clips left:", await p.$$eval("button.timeline-clip", els => els.map(e => e.style.left)));
+console.log("status:", await p.$$eval("#previewStatus, #actionComposerStatus", els => els.map(e => e.textContent.trim())));
+await b.close();

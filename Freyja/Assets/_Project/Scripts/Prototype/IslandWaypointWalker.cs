@@ -25,6 +25,7 @@ namespace Freyja.Prototype
 
         private NavMeshPath path;
         private NavMeshAgent agent;
+        private NavMeshObstacle stationaryObstacle;
         private RuntimeAnimatorController originalController;
         private AnimatorOverrideController walkingController;
         private bool animating;
@@ -166,6 +167,7 @@ namespace Freyja.Prototype
             }
 
             effectivePosition = end.position;
+            stationaryObstacle.enabled = false;
             agent.enabled = true;
             // A Smart Object pose can sit inside the carved footprint of a seat. Reposition the
             // disabled agent to the nearest valid NavMesh point before assigning the exit path.
@@ -203,6 +205,7 @@ namespace Freyja.Prototype
                 agent.enabled = false;
             }
 
+            if (stationaryObstacle != null) stationaryObstacle.enabled = true;
             movementDirection = Vector3.zero;
             SetWalkingAnimation(false);
         }
@@ -211,6 +214,19 @@ namespace Freyja.Prototype
         {
             if (path == null) path = new NavMeshPath();
             if (agent == null) agent = GetComponent<NavMeshAgent>();
+            if (agent == null) return;
+            if (stationaryObstacle == null)
+            {
+                stationaryObstacle = GetComponent<NavMeshObstacle>();
+                if (stationaryObstacle == null) stationaryObstacle = gameObject.AddComponent<NavMeshObstacle>();
+                var capsule = GetComponent<CapsuleCollider>();
+                stationaryObstacle.shape = NavMeshObstacleShape.Capsule;
+                stationaryObstacle.radius = capsule != null ? capsule.radius : agent.radius;
+                stationaryObstacle.height = capsule != null ? capsule.height : agent.height;
+                stationaryObstacle.center = capsule != null ? capsule.center : new Vector3(0f, agent.height * 0.5f, 0f);
+                stationaryObstacle.carving = false;
+                stationaryObstacle.enabled = !agent.enabled;
+            }
         }
 
         private void FinishMove(WaypointMoveStatus status, string reason)
