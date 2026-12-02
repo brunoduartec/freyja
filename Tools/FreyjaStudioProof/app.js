@@ -8,6 +8,7 @@ import { mountStudioShell } from "./studio-shell.js";
 import { mountAnimationPicker } from "./animation-picker.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, createGotoSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, segmentSeconds, sequenceDuration } from "./action-sequence-state.js";
+import { catalogCompatibility } from "./action-catalog-compat.js";
 import { GOTO_ROLES, GOTO_ROLE_HELP, GOTO_ROLE_LABELS, GotoRuleError, PREVIEW_MAX_SECONDS, PREVIEW_MIN_SECONDS, destinationFromValue, destinationValue, gotoLabel, isGotoSegment, locationGroups, locationIndex, validateGotoSequence } from "./action-goto.js";
 import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
@@ -481,9 +482,9 @@ function renderLifecycleControls(draft) {
   $("simulateCancel").disabled = !(active && lifecycle && lifecycle.cancelledAt === null);
 }
 
+// Spec 131: a geração gravada não restringe mais os clipes; o rig é que precisa coincidir (clipes vêm do catálogo atual).
 function sequenceRigMatches(draft, clip) {
-  return draft.catalogGenerationId === sourceCatalog?.generationId &&
-    draft.rig.guid === clip.character?.guid && draft.rig.localFileId === clip.character?.localFileId &&
+  return draft.rig.guid === clip.character?.guid && draft.rig.localFileId === clip.character?.localFileId &&
     draft.rig.signature === clip.rigSignature;
 }
 
@@ -1041,8 +1042,14 @@ async function loadActionPreview({ quiet = false } = {}) {
   const items = draft.segments.map((segment) => (isGotoSegment(segment)
     ? { gotoStep: true, id: segment.id, previewSeconds: segment.previewSeconds }
     : actionCatalogClip(segment)));
-  if (items.some((item) => !item || (!item.gotoStep && item.status !== "ready")) || draft.catalogGenerationId !== sourceCatalog?.generationId) {
+  if (items.some((item) => !item || (!item.gotoStep && item.status !== "ready"))) {
     setPreviewStatus("Um clip não está pronto na geração atual. O rascunho foi mantido.", "error");
+    return;
+  }
+  // Spec 131: geração diferente só bloqueia a prévia se rig, clipes ou props usados mudaram no catálogo.
+  const compatibility = catalogCompatibility(draft, sourceCatalog);
+  if (!compatibility.compatible) {
+    setPreviewStatus(`${compatibility.reason} O rascunho foi mantido.`, "error");
     return;
   }
   if (items.some((item) => !item.gotoStep && !sequenceRigMatches(draft, item))) {
@@ -1700,7 +1707,7 @@ function actionLibraryItem(item) {
   if (item.stale) {
     const stale = document.createElement("span");
     stale.className = "action-library-stale";
-    stale.textContent = "Referência obsoleta: a geração do catálogo mudou.";
+    stale.textContent = `Referência obsoleta: ${item.staleReason ?? "o catálogo mudou o que esta ação usa."}`;
     row.append(stale);
   }
   const controls = document.createElement("div");

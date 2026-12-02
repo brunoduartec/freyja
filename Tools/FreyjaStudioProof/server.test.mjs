@@ -249,6 +249,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));
   await copyFile(join(sourceDirectory, "action-event-state.js"), join(fixtureRoot, "action-event-state.js"));
   await copyFile(join(sourceDirectory, "action-goto.js"), join(fixtureRoot, "action-goto.js"));
+  await copyFile(join(sourceDirectory, "action-catalog-compat.js"), join(fixtureRoot, "action-catalog-compat.js"));
   await copyFile(join(sourceDirectory, "template-action.js"), join(fixtureRoot, "template-action.js"));
   await copyFile(join(sourceDirectory, "template-fit.js"), join(fixtureRoot, "template-fit.js"));
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
@@ -1629,7 +1630,7 @@ test("listagem de ações pagina com cursor, filtra por nome e expõe só campos
   assert.deepEqual(found.sort(), [ids[0], ids[1]].sort());
   assert.equal(new Set(listed.map(item => item.id)).size, listed.length, "sem repetição entre páginas");
   assert.ok(listed.every(item => item.name.toLowerCase().includes("pescar")));
-  assert.deepEqual(Object.keys(listed[0]).sort(), ["id", "name", "repeatMode", "revision", "rig", "schemaVersion", "segmentCount", "stale", "updatedAt"]);
+  assert.deepEqual(Object.keys(listed[0]).sort(), ["id", "name", "repeatMode", "revision", "rig", "schemaVersion", "segmentCount", "stale", "staleReason", "updatedAt"]);
 });
 
 test("duplicar ação cria nova identidade e revisão a partir da revisão atual", async () => {
@@ -1814,11 +1815,110 @@ test("listagem traz rig, modo de repetição, data e marca de obsolescência, e 
   assert.deepEqual(collected.filter((id) => ids.includes(id)).sort(), [...ids].sort());
   assert.equal(new Set(collected).size, collected.length, "sem repetição entre páginas");
 
+  // Spec 131: nova geração com os mesmos ativos não deixa a ação obsoleta.
+  await addRigItemToCatalog();
   await writeCatalogGeneration("e".repeat(32));
-  const stale = await page("&limit=50");
-  assert.ok(stale.items.filter((item) => ids.includes(item.id)).every((item) => item.stale === true));
+  const republished = await page("&limit=50");
+  assert.ok(republished.items.filter((item) => ids.includes(item.id)).every((item) => item.stale === false && item.staleReason === null));
   await writeV4Catalog();
+  await addRigItemToCatalog();
   assert.equal((await page("&limit=50")).items.find((item) => item.id === until.id).stale, false);
+});
+
+// Spec 131: o rig do catálogo é o item type "model" (rigSignature conferida pelo predicado).
+async function addRigItemToCatalog(signature = v4.signature) {
+  const path = join(previewRoot, "source-catalog.json");
+  const catalog = JSON.parse(await readFile(path, "utf8"));
+  catalog.items = catalog.items.filter(item => item.type !== "model");
+  catalog.items.push({ id: v4.rig.guid + ":" + v4.rig.localFileId, type: "model", status: "ready", guid: v4.rig.guid,
+    localFileId: v4.rig.localFileId, sourceAsset: v4.rig, name: "Ivo", rigSignature: signature });
+  await writeFile(path, JSON.stringify(catalog));
+}
+const REPUBLISHED_GENERATION = "f".repeat(32);
+
+test("spec 131: republicação do catálogo com os mesmos ativos mantém a ação válida, com a mesma revisão", async () => {
+  await writeV4Catalog();
+  await addRigItemToCatalog();
+  const action = await createActionForTest(80, { name: "Republicação" });
+  const before = await (await actionRequest("/" + action.id)).json();
+  await writeCatalogGeneration(REPUBLISHED_GENERATION);
+
+  const listed = await (await actionRequest("?query=Republicação&limit=50")).json();
+  const item = listed.items.find((entry) => entry.id === action.id);
+  assert.equal(item.stale, false);
+  assert.equal(item.staleReason, null);
+
+  const read = await actionRequest("/" + action.id);
+  assert.equal(read.status, 200);
+  assert.deepEqual(await read.json(), before, "o documento salvo não é reescrito");
+  assert.equal(before.catalogGenerationId, v4.generationId, "a geração gravada continua a antiga");
+  assert.equal((await actionRequest("/" + action.id + "/export?revision=" + before.revision)).status, 200);
+
+  const saved = await actionRequest("/" + action.id, "PUT", before, { "if-match": `"${before.revision}"` });
+  assert.equal(saved.status, 200, await saved.clone().text());
+  assert.equal((await saved.json()).revision, before.revision, "salvar sem mudança mantém a revisão");
+
+  const copied = await actionRequest("/" + action.id + "/duplicate", "POST", {});
+  assert.equal(copied.status, 201, await copied.clone().text());
+  assert.equal((await copied.json()).catalogGenerationId, v4.generationId);
+
+  await writeFile(runnerFile("runner-mode.txt"), "ok");
+  await writeFile(runnerFile("runner-png.txt"), makePng(640, 480).toString("base64"));
+  const captured = await actionRequest("/" + action.id + "/capture", "POST", { revision: before.revision,
+    point: { phase: "execute", iteration: 0, localTime: 0.1 }, iterationLimit: 2, cameraPreset: "context", width: 640, height: 480 });
+  assert.equal(captured.status, 201, await captured.clone().text());
+  assert.equal((await captured.json()).revision, before.revision);
+
+  await clearBridgeRequests();
+  const accepted = await actionRequest("/" + action.id + "/import", "POST", { revision: before.revision });
+  assert.equal(accepted.status, 202, await accepted.clone().text());
+  const bridged = JSON.parse(await readFile(bridgeRequestPath(), "utf8"));
+  assert.equal(JSON.parse(bridged.documentJson).catalogGenerationId, v4.generationId);
+  await clearBridgeRequests();
+});
+
+test("spec 131: clipe removido ou rig trocado deixa a ação obsoleta com o motivo em cada operação", async () => {
+  await writeV4Catalog();
+  await addRigItemToCatalog();
+  const action = await createActionForTest(88, { name: "Motivo obsoleto" });
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  const removed = v4.clips[0];
+  const withoutClip = JSON.parse(await readFile(catalogPath, "utf8"));
+  withoutClip.items = withoutClip.items.filter((item) => item.id !== removed.guid + ":" + removed.localFileId);
+  await writeFile(catalogPath, JSON.stringify(withoutClip));
+  await writeCatalogGeneration(REPUBLISHED_GENERATION);
+
+  const listed = await (await actionRequest("?query=Motivo&limit=50")).json();
+  const item = listed.items.find((entry) => entry.id === action.id);
+  assert.equal(item.stale, true);
+  assert.match(item.staleReason, /^Clipe do segmento 1 não existe mais no catálogo atual\.$/);
+
+  const exported = await actionRequest("/" + action.id + "/export?revision=" + action.revision);
+  assert.equal(exported.status, 409);
+  assert.equal((await exported.json()).field, "segments[0].clip");
+  const copy = await actionRequest("/" + action.id + "/duplicate", "POST", {});
+  assert.equal(copy.status, 422);
+  assert.equal((await copy.json()).field, "segments[0].clip");
+  const capture = await actionRequest("/" + action.id + "/capture", "POST", { revision: action.revision,
+    point: { phase: "execute", iteration: 0, localTime: 0.1 }, iterationLimit: 2, cameraPreset: "context", width: 640, height: 480 });
+  assert.equal(capture.status, 409);
+  assert.match((await capture.json()).error, /não existe mais/);
+  const imported = await actionRequest("/" + action.id + "/import", "POST", { revision: action.revision });
+  assert.equal(imported.status, 409);
+  assert.equal((await imported.json()).field, "segments[0].clip");
+
+  await writeV4Catalog();
+  await addRigItemToCatalog("9".repeat(64));
+  await writeCatalogGeneration(REPUBLISHED_GENERATION);
+  const rigChanged = (await (await actionRequest("?query=Motivo&limit=50")).json()).items.find((entry) => entry.id === action.id);
+  assert.equal(rigChanged.stale, true);
+  assert.match(rigChanged.staleReason, /O rig mudou/);
+  const rigCopy = await actionRequest("/" + action.id + "/duplicate", "POST", {});
+  assert.equal(rigCopy.status, 422);
+  assert.equal((await rigCopy.json()).field, "rig");
+
+  await writeV4Catalog();
+  await addRigItemToCatalog();
 });
 
 test("duplicar gera IDs novos de segmentos, prop e eventos, preserva vínculos, resolve conflito de nome e não grava cópia inválida", async () => {

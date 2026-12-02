@@ -9,6 +9,7 @@ import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
 import { AnimationBridgeError, AnimationFolderService, KNOWN_SUGGESTIONS, validateBatchIds } from "./animation-folders-service.mjs";
 import { GOTO_SCHEMA_VERSION, GotoRuleError, hasGoto, isGotoSegment, locationIndex, validateDestination, validateGotoSegmentShape, validateGotoSequence } from "./action-goto.js";
+import { catalogCompatibility } from "./action-catalog-compat.js";
 import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { checkPropEvents, PROP_HANDS, PROP_MAX_INSTANCES, PropEventError } from "./action-event-state.js";
@@ -104,7 +105,7 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "index.html","templates.html", "templates.js", "templates.css",
+const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "action-catalog-compat.js", "index.html","templates.html", "templates.js", "templates.css",
   "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
   "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js"]);
@@ -1085,7 +1086,9 @@ async function requireTimingCapability(name, document, status, field) {
 async function validateActionCatalog(document, status = 422) {
   let catalog;
   try { catalog = await readSourceCatalog(); } catch { throw actionError(status, "catalogGenerationId", "Catálogo indisponível ou inválido."); }
-  if (catalog.generationId !== document.catalogGenerationId) throw actionError(status, "catalogGenerationId", "Geração do catálogo obsoleta.");
+  // Spec 131: geração diferente só recusa se rig, clipes ou props usados pela ação mudaram (motivo específico).
+  const compat = catalogCompatibility(document, catalog);
+  if (!compat.compatible) throw actionError(status, compat.field, compat.reason);
   for (let index = 0; index < document.segments.length; index += 1) {
     const segment = document.segments[index];
     const field = `segments[${index}]`;
@@ -1179,7 +1182,9 @@ async function planActionTemplate(current, body) {
   try { template = (await templateStore.read(body.template)).document; }
   catch (error) { throw actionError(error instanceof TemplateError ? error.status : 422, "template", error.message); }
   const catalog = await readSourceCatalog();
-  if (catalog.generationId !== current.catalogGenerationId) throw actionError(422, "catalogGenerationId", "Geração do catálogo obsoleta: a ação precisa de outra geração.");
+  // Spec 131: a ação só recusa template se o que ela usa mudou no catálogo (mesmo predicado da validação).
+  const compat = catalogCompatibility(current, catalog);
+  if (!compat.compatible) throw actionError(422, compat.field, compat.reason);
   const animation = catalog.items.find(item => item.type === "animation" && item.id === template.animation.guid + ":" + template.animation.localFileId);
   if (!animation || animation.status !== "ready") throw actionError(422, "template.animation", "O clip deste template não está pronto na geração atual.");
   if (animation.character?.guid !== current.rig.guid || animation.character?.localFileId !== current.rig.localFileId || animation.rigSignature !== current.rig.signature)
@@ -1339,20 +1344,15 @@ function decodeActionCursor(text) {
   }
   return { name: value[0], id: value[1] };
 }
-// Obsoleta: geração do catálogo diferente, ou clip/prop sem prévia pronta na geração atual.
-function isActionStale(document, catalog) {
-  if (!catalog || catalog.generationId !== document.catalogGenerationId) return true;
-  const ready = (type, asset) => catalog.items.some(entry => entry.type === type && entry.id === asset.guid + ":" + asset.localFileId && entry.status === "ready");
-  const instances = document.schemaVersion >= 7 ? document.props : document.prop ? [document.prop] : [];
-  return document.segments.some(segment => !isGotoSegment(segment) && !ready("animation", segment.clip)) || instances.some(prop => !ready("prop", prop.asset));
-}
+// Obsoleta (spec 131): o predicado de compatibilidade decide; o motivo específico vai junto na lista.
 function actionSummary(document, catalog, updatedAt) {
   const rig = catalog?.items.find(entry => entry.type === "model" && entry.id === document.rig.guid + ":" + document.rig.localFileId);
+  const compat = catalogCompatibility(document, catalog);
   return {
     id: document.id, name: document.name, revision: document.revision, schemaVersion: document.schemaVersion,
     segmentCount: document.segments.length, repeatMode: document.repeat?.mode ?? "once",
     rig: { guid: document.rig.guid, localFileId: document.rig.localFileId, name: rig?.name ?? null },
-    updatedAt: updatedAt.toISOString(), stale: isActionStale(document, catalog),
+    updatedAt: updatedAt.toISOString(), stale: !compat.compatible, staleReason: compat.compatible ? null : compat.reason,
   };
 }
 
@@ -1513,7 +1513,8 @@ async function renderActionCapture(id, input) {
     if (request.cameraPreset === "detail" && !instances.length) throw actionError(422, "cameraPreset", "A vista de detalhe exige um prop anexado.");
     const state = resolveLifecycle(action, timeSeconds, options);
     const catalog = await readSourceCatalog().catch(() => { throw actionError(409, "catalogGenerationId", "Catálogo indisponível."); });
-    if (catalog.generationId !== action.catalogGenerationId) throw actionError(409, "catalogGenerationId", "Geração do catálogo obsoleta.");
+    const compat = catalogCompatibility(action, catalog);
+    if (!compat.compatible) throw actionError(409, compat.field, compat.reason);
     const items = action.segments.map((segment, index) => {
       if (isGotoSegment(segment)) return { gotoStep: true, id: segment.id, previewSeconds: segment.previewSeconds }; // deslocamento: sem clip; a prévia segura o último quadro
       const item = catalog.items.find(entry => entry.type === "animation" && entry.id === segment.clip.guid + ":" + segment.clip.localFileId);

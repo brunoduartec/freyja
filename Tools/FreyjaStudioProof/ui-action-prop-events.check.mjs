@@ -39,7 +39,7 @@ check("controles de prop e eventos têm rótulo", labelled);
 
 await page.fill("#actionName", "Pegar com ferramenta 109");
 for (const clip of clips) {
-  await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
+  await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
   await page.click("#addActionClip");
 }
 check("prop só fica disponível com segmentos", !(await page.$eval("#actionProp", el => el.disabled)));

@@ -108,8 +108,11 @@ namespace Freyja.StudioProof.Editor
             if (Hash(Canonical(copy)) != (string)doc["revision"]) throw new InvalidOperationException("Revisão não corresponde ao conteúdo.");
             var catalogJson = File.ReadAllText(catalogPath);
             var catalog = ParseObject(catalogJson);
-            if ((int?)catalog["schemaVersion"] != 1 || (string)catalog["generationId"] != (string)doc["catalogGenerationId"] || !(catalog["items"] is JArray items))
-                throw new InvalidOperationException("Catálogo ausente ou geração obsoleta.");
+            if ((int?)catalog["schemaVersion"] != 1 || !(catalog["items"] is JArray items))
+                throw new InvalidOperationException("Catálogo ausente ou inválido.");
+            // Spec 131: a geração pode mudar sem mudar os ativos usados; vale o predicado por ativos (mensagem diz o que mudou).
+            var compatibility = StudioActionCatalogCompatibility.Check(doc, catalog);
+            if (!compatibility.Compatible) throw new InvalidOperationException(compatibility.Reason);
             var character = Resolve(rig) as GameObject;
             if (!character) throw new InvalidOperationException("Rig original indisponível.");
             var animator = character.GetComponentInChildren<Animator>(true);
@@ -153,7 +156,7 @@ namespace Freyja.StudioProof.Editor
                     (string)item["sourceAsset"]?["guid"] != (string)clipId["guid"] || (string)item["sourceAsset"]?["localFileId"] != (string)clipId["localFileId"] ||
                     (string)item["character"]?["guid"] != (string)rig["guid"] || (string)item["character"]?["localFileId"] != (string)rig["localFileId"] ||
                     (string)item["rigSignature"] != (string)rig["signature"] || !Number(item["durationSeconds"], out var catalogDuration) ||
-                    (schemaVersion < 5 && catalogDuration != duration) || (schemaVersion >= 5 && clipOut > catalogDuration + 1e-4))
+                    (schemaVersion < 5 && Math.Abs(catalogDuration - duration) > 1e-4) || (schemaVersion >= 5 && clipOut > catalogDuration + 1e-4))
                     throw new InvalidOperationException($"Catálogo, rig ou duração incompatíveis no segmento {i + 1}.");
                 var clip = Resolve(clipId) as AnimationClip;
                 var clipOk = schemaVersion >= 5

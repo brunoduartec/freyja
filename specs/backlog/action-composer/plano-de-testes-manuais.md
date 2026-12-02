@@ -172,6 +172,15 @@ Branch `130-catalogo-todas-animacoes`. Automação em 02/12: npm 301/301, Edit M
 - [ ] **No jogo**: executar no Ivo uma ação com clipe de pacote (agenda temporária) e ver o clipe tocar.
 - [ ] **Decidir**: re-baseline automático de ações obsoletas; nomes do Quaternius (`Armature|...`); data da geração do catálogo no seletor.
 
+## 131 · Re-baseline de ações
+
+Branch `131-rebaseline-acoes`. Automação em 02/12: npm 318/318, Edit Mode 258/258, Play Mode 57/57, `ui-action-rebaseline` 9/9. Relatório: `specs/131-rebaseline-acoes/report.md`.
+
+- [ ] **Avaliar as limitações** no `report.md` (duração-base e loop não guardados em v5+; `ui-action-lifecycle` 15/16 já existente).
+- [ ] **Ações continuam válidas**: salvar uma ação, preparar outro clipe (a geração do catálogo muda) e ver que a ação não aparece como "Referência obsoleta", abre, duplica, captura e importa, com a mesma revisão.
+- [ ] **Quando fica obsoleta**: tirar do catálogo (desativar a pasta) o pacote de um clipe usado e ver a ação obsoleta com o motivo ("clipe do segmento N ausente").
+- [ ] **No jogo**: a atividade publicada continua executando depois de preparar clipes novos, sem republicar.
+
 ## Defeitos encontrados na validação de 01/12 (a corrigir)
 
 - [ ] **Ação com fases + template exige confirmar conversão para v5** por um `window.confirm`; sem aceitar o diálogo o prop não entra (`114-ciclo` / 129). Avaliar se a conversão deve ser mais clara na interface.

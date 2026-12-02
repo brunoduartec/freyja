@@ -49,7 +49,7 @@ await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .c
 
 // Montagem: três segmentos com fases contíguas, repetição até o término e prop FishingRod.
 await page.fill("#actionName", "Ciclo de vida 114 teste");
-for (const clip of clips) { await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
+for (const clip of clips) { await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
 await page.locator("#sequenceSegments select").nth(0).selectOption("enter");
 await page.locator("#sequenceSegments select").nth(1).selectOption("execute");
 await page.locator("#sequenceSegments select").nth(2).selectOption("exit");

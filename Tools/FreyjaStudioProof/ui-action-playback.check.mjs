@@ -43,7 +43,7 @@ try {
   check("botão 'Pré-visualizar sequência' removido", (await page.$("#previewSequence")) === null);
   await page.fill("#actionName", "Reproduzir 129");
   for (const clip of clips) {
-    await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
+    await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
     await page.click("#addActionClip");
   }
   await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });

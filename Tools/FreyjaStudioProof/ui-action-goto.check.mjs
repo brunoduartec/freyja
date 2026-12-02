@@ -95,7 +95,7 @@ try {
   await page.click("#addActionGoto");
   await page.click("#gotoUpgradeConfirm");
   await waitStatus('"Ir até');
-  await page.click(`#actionClipPicker .clip-option[data-id="${pescar.id}"]`);
+  await page.fill("#actionClipPicker .clip-picker-search", pescar.displayName ?? pescar.name); await page.click(`#actionClipPicker .clip-option[data-id="${pescar.id}"]`);
   await page.click("#addActionClip");
   await page.waitForFunction(() => document.querySelectorAll("#sequenceSegments > li").length === 3, null, { timeout: 15000 });
   const composed = await listText();
