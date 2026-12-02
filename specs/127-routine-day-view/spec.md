@@ -92,3 +92,4 @@ Clicar num bloco `studio_*` abre a ação na timeline em faixas (117); clicar nu
 - O retrato é gerado sob demanda pelo Unity (pedido na ponte); não há serviço de agenda novo.
 - A miniatura das fases usa a janela de 3 iterações do estudo quando a repetição é "até a agenda".
 - Interaction Point Editor continua no backlog; a edição da agenda é o próximo item após esta entrega.
+- Atualização 01/12: 117, 118 e 129 já estão na `main`; o clique em `studio_*` abre a timeline em faixas. A validação no Unity (01/12) mostrou que `studio_zzu_vara` na agenda do Ivo não executou (defeito aberto no plano de testes). A Rotina mostra o que está agendado e o estado reportado pelo jogo; se a atividade não executar, o estado ao vivo deve evidenciar isso, não escondê-lo.
