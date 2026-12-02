@@ -10,6 +10,21 @@
 
 ## User Scenarios & Testing
 
+### User Story 4 — Pontos "em frente" a toda construção e à praia (Priority: P1)
+
+O autor escolhe como destino do "Ir até" a **frente** de qualquer construção — as 12 casas (B1–B4, A1–A4, L1–L4), a Venda, a Oficina, o Salão comunitário, a Igreja e o Armazém do cais — ou pontos da **praia**, e o personagem anda até lá. Cada destino é um ponto do `NpcLocationRegistry`, com id estável (`front_<construção>`, `beach_<trecho>`), posicionado diante da porta, na NavMesh e voltado para a construção.
+
+**Why this priority**: Sem pontos, "Ir até um local" só alcança os poucos já registrados (`square_largo`, `beach_east_path`, `pier_fishing_point`, casas dos 3 NPCs).
+
+**Independent Test**: No seletor de locais aparecem os pontos de todas as construções e da praia; para cada um, um teste Edit Mode confirma que o ponto está na NavMesh, filho da rede de waypoints e com caminho desde `square_largo`; em Play Mode o Ivo anda até a frente da Igreja, da Venda e de uma casa.
+
+**Acceptance Scenarios**:
+
+1. **Given** a `Ilha_Principal`, **When** o autor abre o seletor de locais, **Then** vê um ponto "frente" para cada uma das 17 construções e pontos de praia agrupados por região.
+2. **Given** um ponto de construção, **When** o NPC chega, **Then** fica diante da porta, voltado para a construção, sem atravessar paredes.
+3. **Given** a cena aberta sem algum ponto esperado, **When** o validador roda, **Then** aponta a construção sem ponto, sem inventar posição.
+
+
 ### User Story 1 — Compor ação com deslocamento (Priority: P1)
 
 O autor adiciona à ação um passo **Ir até** entre clips e escolhe o destino: um papel (alvo da atividade, aproximação do slot, pose do slot, entrega) ou um local nomeado do mundo. Exemplo: pegar o balde → **ir até a entrega** → soltar o balde. A timeline mostra o deslocamento como bloco próprio, com duração estimada.
@@ -55,6 +70,10 @@ Em Play Mode, o NPC executa o primeiro trecho, anda até o destino com o prop na
 
 ## Edge Cases
 
+- Construção sem porta identificável no prefab: o ponto cai na frente da bounding box e o validador marca "revisar posição".
+- Casa isolada (L4) ou escada/encosta onde a NavMesh não chega até a porta: ponto no ponto navegável mais próximo, com aviso.
+- Cena aberta sem a `Ilha_Principal` (ferramenta e lista de locais indisponíveis): o seletor avisa e usa a última lista exportada.
+
 - Destino inalcançável (sem caminho na NavMesh) → falha com motivo do `move_to` e limpeza.
 - Deslocamento como primeiro ou último passo da ação.
 - "Ir até · pose" sem "aproximação" antes (exige reserva de slot).
@@ -74,6 +93,9 @@ Em Play Mode, o NPC executa o primeiro trecho, anda até o destino com o prop na
 - **FR-006**: Runtime: `studio:<id>#k` toca só o trecho k; o prop e a reserva pertencem à execução inteira da atividade e só saem no detach, no fim ou na limpeza.
 - **FR-007**: API, UI e MCP usam o mesmo documento e validação; v1–v4 inalterados.
 
+- **FR-008**: Pontos de frente: uma ferramenta de Editor cria/atualiza, para cada construção em "Construções — 12 casas e 5 serviços", um ponto `front_<id>` (porta detectada pelo prefab ou ajustada à mão; fallback: frente da bounding box), amostrado na NavMesh, filho da rede de waypoints (exigência do registro) e registrado com região própria (`home_<id>`/`service_<id>`); pontos de praia `beach_west`, `beach_center` e `beach_east` (o `beach_east_path` atual permanece). Idempotente e preservando ajustes manuais.
+- **FR-009**: Validador (Edit Mode, também chamado pelo Schedule Editor): toda construção tem ponto `front_*`, todo ponto está na NavMesh, é filho da rede de waypoints e tem caminho a partir de `square_largo`.
+
 ### Key Entities
 
 - **Deslocamento**: segmento sem clip, com destino (papel ou local) e duração estimada de prévia.
@@ -87,6 +109,7 @@ Em Play Mode, o NPC executa o primeiro trecho, anda até o destino com o prop na
 - **SC-001**: "Buscar água" composta, salva, reaberta e publicada; receita gerada aceita pelo loader e pelo Schedule Editor.
 - **SC-002**: Em Play Mode, o prop fica anexado durante 100% do deslocamento e é liberado no fim e em cancelamento no meio do caminho.
 - **SC-003**: Definições inválidas (goto em loop, gotos seguidos, `pose` sem `approach`, local inexistente) recusadas sem alterar a revisão salva.
+- **SC-005**: As 17 construções e 3 trechos de praia têm ponto válido (NavMesh, rede, caminho); em Play Mode o NPC chega à frente da Igreja, da Venda e de uma casa.
 - **SC-004**: Legados e ações v1–v4 continuam passando.
 
 ## Assumptions

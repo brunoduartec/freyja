@@ -36,6 +36,8 @@ Novo tipo de segmento `goto` no documento de ação (**schema v6**). No Studio, 
 6. **Prévia**: `action-lifecycle-state.js` trata goto como intervalo de `previewSeconds`; `preview-scene.js` mantém o último quadro do trecho anterior (ou toca clip de caminhada se existir no catálogo) e o prop continua anexado; timeline desenha bloco tracejado "Ir até · destino".
 7. **Locais**: exportador do catálogo do Studio grava `locations.json` com ids e regiões do `NpcLocationRegistry` da `Ilha_Principal`.
 
+8. **Pontos de frente**: ferramenta `Freyja/NPC/Criar pontos de frente das construções` (Editor) lê as 17 construções (`Construções — 12 casas e 5 serviços`), procura a porta (filho "Porta"/"Door" ou frente do prefab), amostra a NavMesh, cria `Ponto - frente <id>` sob a rede de waypoints e registra `front_<id>` no `NpcLocationRegistry`; pontos de praia `beach_west/center/east` por amostragem na linha da costa. Cena salva uma vez; ajustes manuais preservados (idempotente por id). Validador reaproveitado pelo Schedule Editor.
+
 ## Project Structure
 
 ```text
