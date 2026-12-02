@@ -3,7 +3,7 @@
   "kind": "freyja.tooluse",
   "id": "2f0f51b4-c4c6-436d-a088-f717756f61ba",
   "name": "Pegar balde",
-  "revision": "93f54d89-7e44-4654-ad20-59bc675d691a",
+  "revision": "4ba009b4-6b96-460d-93f8-e78a271b2f04",
   "animation": {
     "guid": "78f3864d163274d24afc2cfa04bd9fe3",
     "localFileId": "7400000",
@@ -15,21 +15,26 @@
     "name": "WaterBucket",
     "preparedScaleFactor": 1
   },
-  "hand": "RightHand",
+  "hand": "LeftHand",
   "localPosition": [
-    0,
-    0.12,
-    0
+    0.028104,
+    0.351637,
+    0.028524
   ],
   "localRotation": [
-    0,
-    0,
-    0,
-    1
+    0.06271498610803632,
+    -0.785647825971562,
+    0.6101668648422577,
+    0.08075098211289229
   ],
   "localScale": [
-    1,
-    1,
-    1
+    1.487832,
+    1.487832,
+    1.487832
+  ],
+  "localPivot": [
+    0,
+    0.002709,
+    0.176409
   ]
 }

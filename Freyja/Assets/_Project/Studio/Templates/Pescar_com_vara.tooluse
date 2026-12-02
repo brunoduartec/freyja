@@ -3,7 +3,7 @@
   "kind": "freyja.tooluse",
   "id": "1d216243-c7a5-4153-b284-a0cb7e45d94f",
   "name": "Pescar com vara",
-  "revision": "cb4ecb53-6064-4fe1-8ca5-60b247dd85f7",
+  "revision": "ecc55973-da94-444e-86e7-4c04cc35ee90",
   "animation": {
     "guid": "594d029f9dcf844f196258ad05f9aea8",
     "localFileId": "7400000",
@@ -17,19 +17,24 @@
   },
   "hand": "RightHand",
   "localPosition": [
-    0,
-    0,
-    0
+    -0.445334,
+    0.732144,
+    0.197347
   ],
   "localRotation": [
-    0,
-    0,
-    0,
-    1
+    -0.4017102211467598,
+    0.6255483443725904,
+    -0.6498213577352034,
+    -0.15827308713141597
   ],
   "localScale": [
-    1,
-    1,
-    1
+    1.087129,
+    1.087129,
+    1.087129
+  ],
+  "localPivot": [
+    -0.215516,
+    -0.082715,
+    0.720098
   ]
 }
