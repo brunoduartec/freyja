@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "exportedAtUtc": "2026-12-01T00:00:00Z",
+  "sceneName": "Ilha_Principal",
+  "locations": [
+    { "id": "front_church", "regionId": "service_church", "kind": "front", "label": "Igreja · frente" },
+    { "id": "front_B1", "regionId": "home_B1", "kind": "front", "label": "Casa B1 · frente" },
+    { "id": "front_venda", "regionId": "service_venda", "kind": "front", "label": "Venda · frente" },
+    { "id": "well_water", "regionId": "well", "kind": "well", "label": "Poço · água" },
+    { "id": "beach_west", "regionId": "beach", "kind": "beach", "label": "Praia · oeste" },
+    { "id": "beach_center", "regionId": "beach", "kind": "beach", "label": "Praia · centro" },
+    { "id": "beach_east", "regionId": "beach", "kind": "beach", "label": "Praia · leste" },
+    { "id": "pier_fishing_point", "regionId": "pier", "kind": "pier", "label": "Cais · ponto de pesca" },
+    { "id": "square_largo", "regionId": "village_square", "kind": "square", "label": "Largo da vila" }
+  ]
+}

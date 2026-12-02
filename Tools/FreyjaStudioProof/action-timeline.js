@@ -4,6 +4,7 @@
 // e a faixa de presença do prop concordam com a prévia. Só a primeira iteração é editável; as seguintes são esmaecidas.
 
 import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
+import { isGotoSegment } from "./action-goto.js";
 
 const EPS = 1e-9;
 const DEFAULT_WINDOW = 2;
@@ -27,6 +28,7 @@ function repeatBadge(repeat, iterations) {
  * @param {object} document ação (v4, ou v1–v3 tratada como execução única sem fases)
  * @param {{iterationLimit?: number, stopRequestedAt?: number|null, playheadSeconds?: number,
  *   segmentLabels?: Record<string, string>, propName?: string}} options
+ * Deslocamento (spec 128): bloco tracejado na faixa Animação, com duração = previewSeconds; não é editável aqui.
  */
 export function buildActionTimeline(document, options = {}) {
   const repeat = document.repeat ?? { mode: "once", count: null, stop: null };
@@ -59,7 +61,10 @@ export function buildActionTimeline(document, options = {}) {
   if (exitSeconds > EPS) phases.push(block(exitStart, total, { phase: "exit", label: "Saída", badge: null }));
 
   // Offsets de cada segmento dentro da sua fase (mesma convenção de action-lifecycle-state.js).
-  const segments = document.segments.map((segment) => ({ ...segment, phase: segment.phase ?? "execute" }));
+  const segments = document.segments.map((segment) => ({
+    ...segment, phase: segment.phase ?? "execute",
+    ...(isGotoSegment(segment) ? { durationSeconds: segment.previewSeconds } : {}),
+  }));
   const offsetOf = new Map();
   const cursor = { enter: 0, execute: 0, exit: 0 };
   for (const segment of segments) {
@@ -72,9 +77,11 @@ export function buildActionTimeline(document, options = {}) {
   segments.forEach((segment, index) => {
     const offset = offsetOf.get(segment.id);
     const label = options.segmentLabels?.[segment.id] ?? `Clip ${index + 1}`;
+    const goto = isGotoSegment(segment);
+    const gotoText = goto ? (options.segmentLabels?.[segment.id] ?? "Ir até") : label;
     const push = (iteration, start, end) => animation.push(block(start, end, {
       segmentId: segment.id, phase: segment.phase, iteration, faded: iteration > 0,
-      editable: iteration === 0, label,
+      editable: iteration === 0, label: gotoText, kind: goto ? "goto" : "clip", dashed: goto,
     }));
     if (segment.phase === "enter") push(0, offset, offset + segment.durationSeconds);
     else if (segment.phase === "exit") push(0, exitStart + offset, exitStart + offset + segment.durationSeconds);

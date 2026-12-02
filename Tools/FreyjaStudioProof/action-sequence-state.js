@@ -1,17 +1,31 @@
 // Até três segmentos em v1–v3; até seis em v4 (spec 114). A adição usa o limite pedido pelo chamador.
+// Deslocamento "Ir até" (spec 128): ocupa previewSeconds na sequência e não tem clip.
+import { PREVIEW_DEFAULT_SECONDS, isGotoSegment, validateGotoSegmentShape } from "./action-goto.js";
 const MAX_SEGMENTS = 3;
 const MAX_LIFECYCLE_SEGMENTS = 6;
+
+// Duração que o segmento ocupa na sequência: clip usa durationSeconds; deslocamento, previewSeconds.
+export function segmentSeconds(segment) {
+  return isGotoSegment(segment) ? segment.previewSeconds : segment.durationSeconds;
+}
 
 function assertSequence(segments) {
   if (!Array.isArray(segments) || segments.length < 1 || segments.length > MAX_LIFECYCLE_SEGMENTS) {
     throw new TypeError("A sequência deve conter de um a seis segmentos.");
   }
   for (const [index, segment] of segments.entries()) {
-    if (!segment || typeof segment.id !== "string" || !segment.id ||
-        !Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) {
+    if (!segment || typeof segment.id !== "string" || !segment.id || !Number.isFinite(segmentSeconds(segment)) || segmentSeconds(segment) <= 0) {
       throw new TypeError(`Segmento ${index + 1} tem duração ou identidade inválida.`);
     }
   }
+}
+
+/** Deslocamento novo (spec 128). A validação de forma é a mesma do servidor. */
+export function createGotoSegment({ destination, phase = "execute", previewSeconds = PREVIEW_DEFAULT_SECONDS, id = globalThis.crypto?.randomUUID?.() }) {
+  if (typeof id !== "string" || !id) throw new TypeError("O ID do segmento é obrigatório.");
+  const segment = { id, kind: "goto", phase, destination, previewSeconds };
+  validateGotoSegmentShape(segment, "segmento");
+  return segment;
 }
 
 export function createSequenceSegment(clip, id = globalThis.crypto?.randomUUID?.()) {
@@ -79,7 +93,7 @@ export function moveSequenceSegment(segments, id, targetIndex) {
 
 export function sequenceDuration(segments) {
   assertSequence(segments);
-  return segments.reduce((total, segment) => total + segment.durationSeconds, 0);
+  return segments.reduce((total, segment) => total + segmentSeconds(segment), 0);
 }
 
 export function mapSequenceTime(segments, absoluteTime) {
@@ -89,13 +103,13 @@ export function mapSequenceTime(segments, absoluteTime) {
   let start = 0;
   for (let index = 0; index < segments.length; index += 1) {
     const segment = segments[index];
-    const end = start + segment.durationSeconds;
+    const end = start + segmentSeconds(segment);
     const isLastAtEnd = index === segments.length - 1 && target >= totalDuration;
     if (target < end || isLastAtEnd) {
       return {
         index,
         segmentId: segment.id,
-        localTime: isLastAtEnd ? segment.durationSeconds : target - start,
+        localTime: isLastAtEnd ? segmentSeconds(segment) : target - start,
         totalDuration,
       };
     }

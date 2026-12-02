@@ -7,6 +7,7 @@ import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs"
 import { applyTemplateAddition } from "./template-action.js";
 import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
+import { GOTO_SCHEMA_VERSION, GotoRuleError, hasGoto, isGotoSegment, locationIndex, validateDestination, validateGotoSegmentShape, validateGotoSequence } from "./action-goto.js";
 import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 
@@ -23,6 +24,8 @@ const documentsRoot = process.env.STUDIO_DOCUMENTS_ROOT
 const actionsRoot = resolve(process.env.STUDIO_ACTIONS_ROOT ?? (process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "actions") : resolve(root, "../../Freyja/Assets/_Project/Studio/Actions/Definitions")));
 // Exclusão de ação (spec 117) confere receitas publicadas e assets importados no Unity, somente leitura.
+// Locais nomeados (spec 128): exportados pelo Unity em previews/locations.json; ausência = lista indisponível.
+const locationsPath = resolve(process.env.STUDIO_LOCATIONS_PATH ?? resolve(previewRoot, "locations.json"));
 const recipesPath = resolve(process.env.STUDIO_RECIPES_PATH ?? resolve(root, "../../Freyja/Assets/_Project/NpcScheduling/Data/execution/recipes.json"));
 const importedActionsRoot = resolve(process.env.STUDIO_IMPORTED_ACTIONS_ROOT ?? resolve(root, "../../Freyja/Assets/_Project/Studio/Actions"));
 // Capacidades de tempo (spec 118): arquivo versionado, lido pela API a cada validação. No Docker é montado em /studio-unity/actions.
@@ -96,7 +99,7 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
+const staticFiles = new Set(["action-goto.js", "index.html", "templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
   "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js"]);
 
@@ -843,9 +846,11 @@ function validateV5Transitions(document) {
   document.segments.forEach((segment, index) => {
     if (segment.transitionIn?.kind !== "crossfade") return;
     if (phaseStart.has(index)) throw actionError(422, `segments[${index}].transitionIn`, "Crossfade não cruza fases nem a primeira iteração.");
+    // Spec 128: crossfade não atravessa um deslocamento (a sobreposição precisaria de dois clips).
+    if (isGotoSegment(document.segments[index - 1])) throw actionError(422, `segments[${index}].transitionIn`, "Crossfade não cruza um deslocamento.");
   });
   let layout;
-  try { layout = layoutSequence(document.segments.map(segment => ({ durationSeconds: segment.durationSeconds, transitionIn: segment.transitionIn ?? { kind: "cut" } }))); }
+  try { layout = layoutSequence(document.segments.map(segment => ({ durationSeconds: isGotoSegment(segment) ? segment.previewSeconds : segment.durationSeconds, transitionIn: segment.transitionIn ?? { kind: "cut" } }))); }
   catch (error) { throw actionError(422, "segments", error.message); }
   const starts = layout.starts;
   document.events.forEach((event, eventIndex) => {
@@ -864,7 +869,7 @@ function validateLifecycleEvents(document) {
   const ids = new Set();
   const parsed = events.map((event, index) => {
     const field = `events[${index}]`;
-    const v5 = document.schemaVersion === 5;
+    const v5 = document.schemaVersion >= 5;
     exactFields(event, ["id", "propInstanceId", "type", "segmentId", v5 ? "clipTimeSeconds" : "localTimeSeconds"], [], field);
     if (!actionUuid.test(event.id ?? "") || ids.has(event.id)) throw actionError(422, `${field}.id`, "ID de evento inválido ou repetido.");
     ids.add(event.id);
@@ -872,6 +877,8 @@ function validateLifecycleEvents(document) {
     if (!actionEventTypes.includes(event.type)) throw actionError(422, `${field}.type`, "Tipo de evento não suportado.");
     const found = segmentIndex.get(event.segmentId);
     if (!found) throw actionError(422, `${field}.segmentId`, "O segmento do evento não existe na sequência.");
+    // Spec 128: eventos de prop só se ancoram em clip; o prop atravessa o deslocamento sem evento nele.
+    if (isGotoSegment(found.segment)) throw actionError(422, `${field}.segmentId`, "Evento só existe em segmento de clip: o prop atravessa o deslocamento.");
     let local;
     if (v5) {
       // v5 (spec 118): o evento é guardado em tempo do clip; fora do trecho o documento é recusado, nunca descartado.
@@ -917,9 +924,17 @@ function validateTemplateSource(source, field) {
   if (!anyUuid.test(source.templateId ?? "")) throw actionError(422, `${field}.templateId`, "ID de template inválido.");
   if (!anyUuid.test(source.revision ?? "")) throw actionError(422, `${field}.revision`, "Revisão de template inválida.");
 }
+// Deslocamento (spec 128): erros do módulo action-goto.js viram 422 com o mesmo campo.
+function gotoError(error, status = 422) {
+  if (error instanceof GotoRuleError) return actionError(status, error.field, error.message, error.code);
+  return error;
+}
+async function readLocationDocument() {
+  try { return JSON.parse(await readFile(locationsPath, "utf8")); } catch { return null; }
+}
 function validateActionShape(document, requireRevision = false) {
   const baseFields = ["schemaVersion", "id", "name", "catalogGenerationId", "rig", "segments"];
-  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"], 5: ["prop", "events", "repeat"] };
+  const versionFields = { 1: [], 2: [], 3: ["prop", "events"], 4: ["prop", "events", "repeat"], 5: ["prop", "events", "repeat"], 6: ["prop", "events", "repeat"] };
   if (!Object.hasOwn(versionFields, document.schemaVersion)) throw actionError(422, "schemaVersion", "Versão não suportada.");
   exactFields(document, [...baseFields, ...versionFields[document.schemaVersion]], ["revision"]);
   if (!actionUuid.test(document.id ?? "")) throw actionError(422, "id", "ID inválido.");
@@ -935,36 +950,50 @@ function validateActionShape(document, requireRevision = false) {
   const segmentIds = new Set();
   document.segments.forEach((segment, index) => {
     const field = `segments[${index}]`;
-    const segmentFields = document.schemaVersion === 5 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase", "clipIn", "clipOut", "transitionIn"]
-      : document.schemaVersion === 4 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase"] : ["id", "clip", "durationSeconds", "playback", "speed"];
-    exactFields(segment, segmentFields, document.schemaVersion === 5 ? ["source"] : [], field);
-    if (segment.source !== undefined) validateTemplateSource(segment.source, `${field}.source`);
-    if (!actionUuid.test(segment.id ?? "")) throw actionError(422, `${field}.id`, "ID de segmento inválido.");
+    if (!actionUuid.test(segment?.id ?? "")) throw actionError(422, `${field}.id`, "ID de segmento inválido.");
     if (segmentIds.has(segment.id)) throw actionError(422, `${field}.id`, "IDs de segmento devem ser únicos.");
     segmentIds.add(segment.id);
+    if (isGotoSegment(segment)) {
+      // Spec 128: deslocamento só existe a partir da v6; a regra de sequência é checada depois do laço.
+      if (document.schemaVersion < GOTO_SCHEMA_VERSION) throw actionError(422, field, "Deslocamento exige a versão 6 da ação.");
+      try { validateGotoSegmentShape(segment, field); } catch (error) { throw gotoError(error); }
+      return;
+    }
+    if (segment.kind !== undefined && segment.kind !== "clip") throw actionError(422, `${field}.kind`, "Tipo de segmento desconhecido.");
+    const v5Plus = document.schemaVersion >= 5;
+    const segmentFields = v5Plus ? ["id", "clip", "durationSeconds", "playback", "speed", "phase", "clipIn", "clipOut", "transitionIn"]
+      : document.schemaVersion === 4 ? ["id", "clip", "durationSeconds", "playback", "speed", "phase"] : ["id", "clip", "durationSeconds", "playback", "speed"];
+    exactFields(segment, segmentFields, [...(v5Plus ? ["source"] : []), ...(document.schemaVersion >= GOTO_SCHEMA_VERSION ? ["kind"] : [])], field);
+    if (segment.source !== undefined) validateTemplateSource(segment.source, `${field}.source`);
     identity(segment.clip, `${field}.clip`);
     if (!Number.isFinite(segment.durationSeconds) || segment.durationSeconds <= 0) throw actionError(422, `${field}.durationSeconds`, "Duração inválida.");
     if (segment.playback !== "once") throw actionError(422, `${field}.playback`, "Playback não suportado.");
-    if (document.schemaVersion !== 5 && segment.speed !== 1) throw actionError(422, `${field}.speed`, "Velocidade só existe a partir da v5.");
-    if (document.schemaVersion === 5) validateV5Segment(segment, field);
+    if (!v5Plus && segment.speed !== 1) throw actionError(422, `${field}.speed`, "Velocidade só existe a partir da v5.");
+    if (v5Plus) validateV5Segment(segment, field);
   });
   if (document.schemaVersion >= 4) {
     validateLifecyclePhases(document.segments);
     validateRepeat(document.repeat);
   }
+  if (document.schemaVersion >= GOTO_SCHEMA_VERSION) {
+    // Spec 128: a v6 existe só com ao menos um deslocamento; sem ele a ação volta à v5 (não há v6 vazia).
+    if (!hasGoto(document.segments)) throw actionError(422, "schemaVersion", "A versão 6 exige ao menos um deslocamento: sem ele, a ação fica na versão 5.");
+    try { validateGotoSequence(document.segments, { repeat: document.repeat }); } catch (error) { throw gotoError(error); }
+  }
   if (document.schemaVersion >= 3) {
     const segmentTimes = new Map();
     let cursor = 0;
     for (const segment of document.segments) {
-      segmentTimes.set(segment.id, { start: cursor, duration: segment.durationSeconds });
-      cursor += segment.durationSeconds;
+      const duration = isGotoSegment(segment) ? segment.previewSeconds : segment.durationSeconds;
+      segmentTimes.set(segment.id, { start: cursor, duration });
+      cursor += duration;
     }
     validatePropShape(document);
     if (document.prop === null) {
       if (!Array.isArray(document.events) || document.events.length) throw actionError(422, "events", "Eventos exigem um prop.");
     } else if (document.schemaVersion >= 4) {
       validateLifecycleEvents(document);
-      if (document.schemaVersion === 5) validateV5Transitions(document);
+      if (document.schemaVersion >= 5) validateV5Transitions(document);
     }
     else validateEventsShape(document, segmentTimes);
   }
@@ -985,17 +1014,18 @@ async function validateActionCatalog(document, status = 422) {
   for (let index = 0; index < document.segments.length; index += 1) {
     const segment = document.segments[index];
     const field = `segments[${index}]`;
+    if (isGotoSegment(segment)) continue;
     const item = catalog.items.find(entry => entry.type === "animation" && entry.id === segment.clip.guid + ":" + segment.clip.localFileId);
     if (!item || item.status !== "ready" || item.sourceAsset?.guid !== segment.clip.guid || item.sourceAsset?.localFileId !== segment.clip.localFileId)
       throw actionError(status, `${field}.clip`, "Animação ausente ou indisponível.");
     // Spec 129: clip em loop só na v5 e só na fase Execução (cada iteração toca o clip uma vez).
-    if (item.loop === true && document.schemaVersion !== 5)
+    if (item.loop === true && document.schemaVersion < 5)
       throw actionError(status, `${field}.clip`, "Animações em loop não são suportadas nesta versão.");
     if (item.loop === true && segment.phase !== "execute")
       throw actionError(status, `${field}.clip`, "Animação em loop só é aceita na fase Execução: ela toca uma vez por iteração.");
     if (item.character?.guid !== document.rig.guid || item.character?.localFileId !== document.rig.localFileId || item.rigSignature !== document.rig.signature)
       throw actionError(status, "rig", "Rig incompatível com a animação.");
-    if (document.schemaVersion === 5) {
+    if (document.schemaVersion >= 5) {
       if (segment.clipOut > item.durationSeconds + 1e-4) throw actionError(status, `${field}.clipOut`, "O fim do trecho passa da duração do clip no catálogo.");
       // Crossfade adiado para o backlog (decisão 01/12/2026): recusado sempre, mesmo com capacidade no arquivo.
       if (segment.transitionIn?.kind === "crossfade")
@@ -1008,6 +1038,16 @@ async function validateActionCatalog(document, status = 422) {
     } else if (item.durationSeconds !== segment.durationSeconds) throw actionError(status, `${field}.durationSeconds`, "Duração difere do catálogo.");
     if (document.prop && !item.bones?.some(bone => bone.semanticId === document.prop.anchor.semanticId && bone.nodePath === document.prop.anchor.nodePath))
       throw actionError(status, "prop.anchor", "A âncora do prop não existe no rig da ação.");
+  }
+  if (document.segments.some(isGotoSegment)) {
+    // Spec 128: lista indisponível = aviso (no log) e aceita; lista presente = destino precisa existir como ponto.
+    const index = locationIndex(await readLocationDocument());
+    if (!index) console.warn(JSON.stringify({ action: document.id, warning: "locations_unavailable" }));
+    else document.segments.forEach((segment, position) => {
+      if (!isGotoSegment(segment)) return;
+      try { validateDestination(segment.destination, index, `segments[${position}].destination`); }
+      catch (error) { throw gotoError(error, status); }
+    });
   }
   if (document.prop) {
     const { asset } = document.prop;
@@ -1160,8 +1200,12 @@ async function handleActions(req, res, url) {
         return;
       }
       // Upgrades are explicit (v1->v2, v2->v3 for a prop, v2/v1->v4 and v3->v4 for phases and repeat); downgrades are refused.
-      const upgrades = { 1: [1, 2, 4, 5], 2: [2, 3, 4, 5], 3: [3, 4, 5], 4: [4, 5], 5: [5] };
+      // v6 volta à v5 só quando o último deslocamento sai (validateActionShape recusa v5 com deslocamento).
+      const upgrades = { 1: [1, 2, 4, 5], 2: [2, 3, 4, 5], 3: [3, 4, 5], 4: [4, 5], 5: [5, 6], 6: [6, 5] };
       if (!upgrades[current.schemaVersion]?.includes(document.schemaVersion)) throw actionError(422, "schemaVersion", "Não é possível rebaixar nem pular versões da ação.");
+      // Spec 128: a v6 nasce só ao inserir o primeiro deslocamento; ação sem deslocamento continua na versão anterior.
+      if (current.schemaVersion === 5 && document.schemaVersion === 6 && !hasGoto(document.segments))
+        throw actionError(422, "schemaVersion", "A versão 6 só é aceita ao inserir um deslocamento.");
       if (current.prop && document.prop && document.prop.id !== current.prop.id)
         throw actionError(422, "prop.id", "A identidade do prop deve permanecer estável.");
       if (document.schemaVersion === 1 && document.segments[0].id !== current.segments[0].id)
@@ -1170,7 +1214,9 @@ async function handleActions(req, res, url) {
       for (let index = 0; index < document.segments.length; index += 1) {
         const segment = document.segments[index];
         const prior = currentSegments.get(segment.id);
-        if (prior && (prior.clip.guid !== segment.clip.guid || prior.clip.localFileId !== segment.clip.localFileId))
+        if (prior && isGotoSegment(prior) !== isGotoSegment(segment))
+          throw actionError(422, `segments[${index}].id`, "Um ID existente não pode trocar de clip para deslocamento (ou o contrário).");
+        if (prior && !isGotoSegment(segment) && (prior.clip.guid !== segment.clip.guid || prior.clip.localFileId !== segment.clip.localFileId))
           throw actionError(422, `segments[${index}].id`, "Um ID existente não pode ser associado a outro clip.");
       }
       await validateActionCatalog(document);
@@ -1205,7 +1251,7 @@ function decodeActionCursor(text) {
 function isActionStale(document, catalog) {
   if (!catalog || catalog.generationId !== document.catalogGenerationId) return true;
   const ready = (type, asset) => catalog.items.some(entry => entry.type === type && entry.id === asset.guid + ":" + asset.localFileId && entry.status === "ready");
-  return document.segments.some(segment => !ready("animation", segment.clip)) || Boolean(document.prop && !ready("prop", document.prop.asset));
+  return document.segments.some(segment => !isGotoSegment(segment) && !ready("animation", segment.clip)) || Boolean(document.prop && !ready("prop", document.prop.asset));
 }
 function actionSummary(document, catalog, updatedAt) {
   const rig = catalog?.items.find(entry => entry.type === "model" && entry.id === document.rig.guid + ":" + document.rig.localFileId);
@@ -1369,6 +1415,7 @@ async function renderActionCapture(id, input) {
     const catalog = await readSourceCatalog().catch(() => { throw actionError(409, "catalogGenerationId", "Catálogo indisponível."); });
     if (catalog.generationId !== action.catalogGenerationId) throw actionError(409, "catalogGenerationId", "Geração do catálogo obsoleta.");
     const items = action.segments.map((segment, index) => {
+      if (isGotoSegment(segment)) return { gotoStep: true, id: segment.id, previewSeconds: segment.previewSeconds }; // deslocamento: sem clip; a prévia segura o último quadro
       const item = catalog.items.find(entry => entry.type === "animation" && entry.id === segment.clip.guid + ":" + segment.clip.localFileId);
       if (!item?.previewPath || item.status !== "ready") throw actionError(422, `segments[${index}].clip`, "Clip sem prévia publicada na geração atual.");
       return item;
@@ -2011,6 +2058,15 @@ async function handle(req, res) {
       response(res, error.status ?? 422, { error: error.message }, { "Cache-Control": "no-store" });
     }
     return;
+  }
+  if (req.method === "GET" && url.pathname === "/api/locations") {
+    // Spec 128: lista de locais nomeados exportada pelo Unity. Ausente = 404 com aviso claro (a UI mostra e segue).
+    const text = await readFile(locationsPath, "utf8").catch(() => null);
+    if (text === null) return response(res, 404, { error: "Lista de locais não exportada. Exporte a cena Ilha_Principal pelo Unity (gera previews/locations.json).", code: "locations_unavailable" }, { "Cache-Control": "no-store" });
+    let document;
+    try { document = JSON.parse(text); } catch { return response(res, 409, { error: "Lista de locais inválida (JSON).", code: "locations_invalid" }, { "Cache-Control": "no-store" }); }
+    if (!locationIndex(document)) return response(res, 409, { error: "Lista de locais sem o campo locations.", code: "locations_invalid" }, { "Cache-Control": "no-store" });
+    return response(res, 200, document, { "Cache-Control": "no-store" });
   }
   if (req.method === "GET" && url.pathname === "/api/source-catalog") {
     try { response(res, 200, await readSourceCatalog(), { "Cache-Control": "no-store" }); }

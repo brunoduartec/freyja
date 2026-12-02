@@ -6,7 +6,8 @@ import { AuthoringValidationError, createAuthoringState } from "./authoring-stat
 import { animationMatchesProfile, animationsForProfile, buildPreparationRequest, folderRowState, identityKey, sourceCharacterProfiles as deriveCharacterProfiles } from "./source-library-state.js";
 import { mountStudioShell } from "./studio-shell.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
-import { addSequenceSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, sequenceDuration } from "./action-sequence-state.js";
+import { addSequenceSegment, createGotoSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, segmentSeconds, sequenceDuration } from "./action-sequence-state.js";
+import { GOTO_ROLES, GOTO_ROLE_HELP, GOTO_ROLE_LABELS, GotoRuleError, PREVIEW_MAX_SECONDS, PREVIEW_MIN_SECONDS, destinationFromValue, destinationValue, gotoLabel, isGotoSegment, locationGroups, locationIndex, validateGotoSequence } from "./action-goto.js";
 import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { clipLoopAllowed, createTemplateSource, keepTemplateSource, planTemplateAddition, templateSourceStatus } from "./template-fit.js";
@@ -371,6 +372,10 @@ function setActionComposerStatus(message, stateName = "") {
   status.dataset.state = stateName;
 }
 
+// Spec 128: v6 usa os mesmos campos de clip da v5; o deslocamento é o único segmento sem clip.
+const isClipSegment = (segment) => !isGotoSegment(segment);
+const isV5Plus = (draft) => draft?.schemaVersion === 5 || draft?.schemaVersion === 6;
+
 function actionCatalogClip(segment) {
   if (!segment?.clip) return null;
   return sourceCatalog?.items.find((item) => item.type === "animation" &&
@@ -388,24 +393,27 @@ function wantsLifecycle(draft) {
 
 // Trecho e velocidade por segmento para a prévia (spec 118). v1–v4 tocam o clip inteiro (null).
 function sequenceTimingsOf(draft) {
-  if (!draft || draft.schemaVersion !== 5) return null;
-  return draft.segments.map((segment) => ({ speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut }));
+  if (!isV5Plus(draft)) return null;
+  return draft.segments.map((segment) => (isGotoSegment(segment) ? null : { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut }));
 }
 
 // Documento do ciclo para a prévia: v5 com duração efetiva e campos de trecho; falha de validação vira mensagem.
 function lifecycleDocument(draft) {
   let segments = draft.segments;
   let events = draft.events ?? [];
-  if (draft.schemaVersion === 5) {
+  if (isV5Plus(draft)) {
     try { const timed = normalizeTimingDocument(draft); segments = timed.segments; events = timed.events; }
     catch (error) { setActionComposerStatus("Ação inválida: " + error.message, "warning"); }
   }
   return {
     schemaVersion: draft.schemaVersion,
-    segments: segments.map((segment) => ({
-      id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute",
-      ...(draft.schemaVersion === 5 ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
-    })),
+    segments: segments.map((segment) => (isGotoSegment(segment)
+      // Deslocamento: intervalo de prévia, sem clip (spec 128).
+      ? { id: segment.id, kind: "goto", phase: segment.phase ?? "execute", previewSeconds: segment.previewSeconds, durationSeconds: segment.previewSeconds }
+      : {
+        id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute",
+        ...(isV5Plus(draft) ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
+      })),
     events,
     repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
   };
@@ -480,7 +488,7 @@ function timingFieldsFor(clip) {
 // Eventos mudam de tempo local para tempo do clip; com velocidade 1 e trecho inteiro os valores são iguais.
 function convertDraftToV5() {
   const draft = state.actionDraft;
-  if (!draft || draft.schemaVersion === 5) return;
+  if (!draft || isV5Plus(draft)) return;
   const preview = (draft.events ?? []).map((event) => {
     const index = draft.segments.findIndex((segment) => segment.id === event.segmentId);
     return `${event.type === "attach" ? "anexar" : "soltar"} em ${event.localTimeSeconds.toFixed(3)} s do segmento ${index + 1}`;
@@ -585,10 +593,14 @@ function renderActionComposer() {
     const label = document.createElement("div");
     label.className = "sequence-segment-label";
     const name = document.createElement("strong");
-    name.textContent = actionCatalogClip(segment)?.name ?? "Clip indisponível";
+    const goto = isGotoSegment(segment);
+    name.textContent = goto ? gotoLabel(segment, locationLabelOf) : actionCatalogClip(segment)?.name ?? "Clip indisponível";
     const detail = document.createElement("span");
-    detail.textContent = `${segment.durationSeconds.toFixed(3)} s · segmento ${index + 1}` +
-      (segment.source ? ` · de template: ${templateChoiceFor(segment.source.templateId)?.name ?? "template indisponível"}` : "");
+    detail.textContent = goto
+      ? `${segmentSeconds(segment).toFixed(3)} s estimados (prévia) · segmento ${index + 1}`
+      : `${segment.durationSeconds.toFixed(3)} s · segmento ${index + 1}` +
+        (segment.source ? ` · de template: ${templateChoiceFor(segment.source.templateId)?.name ?? "template indisponível"}` : "");
+    item.classList.toggle("goto", goto);
     label.append(name, detail);
     const controls = document.createElement("div");
     controls.className = "sequence-segment-controls";
@@ -598,6 +610,7 @@ function renderActionComposer() {
     phase.value = segment.phase ?? "execute";
     phase.addEventListener("change", () => {
       enableLifecycle(state.actionDraft);
+      if (goto) { editGoto(segment, { phase: phase.value }); return; }
       segment.phase = phase.value;
       renderActionComposer();
     });
@@ -627,12 +640,14 @@ function renderActionComposer() {
     });
     controls.append(phase, up, down, remove);
     item.append(label, controls);
-    if (state.actionDraft.schemaVersion === 5) item.append(timingControlsFor(segment, name.textContent));
+    if (goto) item.append(gotoEditRow(segment, name.textContent));
+    else if (isV5Plus(state.actionDraft)) item.append(timingControlsFor(segment, name.textContent));
     return item;
   }));
   $("sequenceDuration").textContent = segments.length ? `${sequenceDuration(segments).toFixed(3)} s` : "0.000 s";
   const convertButton = $("convertActionV5");
-  if (convertButton) convertButton.hidden = !(state.actionDraft && state.actionDraft.schemaVersion !== 5 && wantsLifecycle(state.actionDraft));
+  if (convertButton) convertButton.hidden = !(state.actionDraft && !isV5Plus(state.actionDraft) && wantsLifecycle(state.actionDraft));
+  renderGotoControls();
   renderLifecycleControls(state.actionDraft);
   renderActionTimeline();
   if (!state.sequencePreviewActive) {
@@ -650,7 +665,7 @@ function propCatalogItems() {
 }
 
 function propAnchorOptions(draft) {
-  const clip = draft?.segments?.length ? actionCatalogClip(draft.segments[0]) : null;
+  const clip = draft?.segments?.some(isClipSegment) ? actionCatalogClip(draft.segments.find(isClipSegment)) : null;
   return (clip?.bones ?? []).filter((bone) => ["RightHand", "LeftHand"].includes(bone.semanticId))
     .map((bone) => ({ id: `${bone.semanticId}|${bone.nodePath}`, name: `${bone.semanticId} · ${bone.name ?? bone.nodePath.split("/").at(-1)}` }));
 }
@@ -658,7 +673,9 @@ function propAnchorOptions(draft) {
 // Mantém um attach e um detach ligados a segmentos existentes; referências órfãs são reancoradas explicitamente.
 
 
-function fillSegmentSelect(select, segments, selectedId) {
+function fillSegmentSelect(select, allSegments, selectedId) {
+  // Eventos de prop só se ancoram em clip (spec 128): deslocamentos não aparecem aqui.
+  const segments = allSegments.filter(isClipSegment);
   select.replaceChildren(...segments.map((segment, index) => {
     const option = document.createElement("option");
     option.value = segment.id;
@@ -711,7 +728,7 @@ function sequencePropPlan(draft) {
   if (!draft?.prop) return null;
   const item = propCatalogItems().find((candidate) => candidate.id === `${draft.prop.asset.guid}:${draft.prop.asset.localFileId}`);
   if (!item?.previewPath) throw new Error("O prop escolhido não tem prévia publicada na geração atual.");
-  const timed = draft.schemaVersion === 5 ? normalizeTimingDocument(draft) : draft;
+  const timed = isV5Plus(draft) ? normalizeTimingDocument(draft) : draft;
   return {
     previewPath: item.previewPath,
     fit: draft.prop.fit,
@@ -807,7 +824,7 @@ async function openActionDefinition(id = $("actionIdInput").value.trim()) {
       if ([401, 403].includes(response.status)) openAuthoringDialog("Abrir ações salvas exige a chave de autoria.", () => openActionDefinition());
       throw new Error(result.error || "Não foi possível abrir a ação.");
     }
-    if (![1, 2, 3, 4, 5].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
+    if (![1, 2, 3, 4, 5, 6].includes(result.schemaVersion)) throw new Error("Versão de ação não suportada pelo editor.");
     const draft = result.schemaVersion === 1 ? { ...result, schemaVersion: 2 } : result;
     state.actionDraft = draft;
     loadTemplateChoices().then(() => renderActionComposer());
@@ -833,17 +850,16 @@ async function persistActionDefinition() {
   // Com fases ou repetição grava v4; sem elas, sem prop continua v2 (ou v1 convertida) e com prop, ou v3 já existente, v3.
   const lifecycle = wantsLifecycle(draft);
   const useV3 = Boolean(draft.prop) || draft.schemaVersion === 3;
-  const timed = lifecycle && draft.schemaVersion === 5;
+  const timed = lifecycle && isV5Plus(draft);
   const document = lifecycle ? {
-    schemaVersion: timed ? 5 : 4,
+    // v6 só existe com deslocamento: sem ele, a ação grava como v5 (o servidor também aceita essa volta).
+    schemaVersion: timed ? (draft.schemaVersion === 6 && !draft.segments.some(isGotoSegment) ? 5 : draft.schemaVersion) : 4,
     id: draft.id,
     name: $("actionName").value.trim(),
     catalogGenerationId: draft.catalogGenerationId,
     rig: draft.rig,
     segments: draft.segments.map((segment) => (timed
-      ? { id: segment.id, clip: segment.clip, durationSeconds: segment.durationSeconds, playback: "once", speed: segment.speed,
-        phase: segment.phase ?? "execute", clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn,
-        ...(segment.source ? { source: segment.source } : {}) }
+      ? timedSegmentForSave(segment)
       : { ...segment, phase: segment.phase ?? "execute" })),
     prop: draft.prop ?? null,
     events: draft.prop ? draft.events.map((event) => (timed
@@ -894,6 +910,14 @@ async function persistActionDefinition() {
   }
 }
 
+// Segmento gravado na forma v5/v6: clip com trecho e velocidade, ou deslocamento sem clip (spec 128).
+function timedSegmentForSave(segment) {
+  if (isGotoSegment(segment)) return { id: segment.id, kind: "goto", phase: segment.phase ?? "execute", destination: segment.destination, previewSeconds: segment.previewSeconds };
+  return { id: segment.id, clip: segment.clip, durationSeconds: segment.durationSeconds, playback: "once", speed: segment.speed,
+    phase: segment.phase ?? "execute", clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn,
+    ...(segment.source ? { source: segment.source } : {}) };
+}
+
 // Mensagens da prévia têm linha própria: a prévia automática não sobrescreve as mensagens das ações do autor.
 function setPreviewStatus(message, stateName = "") {
   const node = $("previewStatus");
@@ -918,12 +942,14 @@ async function previewActionSequence({ quiet = false } = {}) {
 async function loadActionPreview({ quiet = false } = {}) {
   const draft = state.actionDraft;
   if (!draft?.segments?.length) return;
-  const items = draft.segments.map(actionCatalogClip);
-  if (items.some((item) => !item || item.status !== "ready") || draft.catalogGenerationId !== sourceCatalog?.generationId) {
+  const items = draft.segments.map((segment) => (isGotoSegment(segment)
+    ? { gotoStep: true, id: segment.id, previewSeconds: segment.previewSeconds }
+    : actionCatalogClip(segment)));
+  if (items.some((item) => !item || (!item.gotoStep && item.status !== "ready")) || draft.catalogGenerationId !== sourceCatalog?.generationId) {
     setPreviewStatus("Um clip não está pronto na geração atual. O rascunho foi mantido.", "error");
     return;
   }
-  if (items.some((item) => !sequenceRigMatches(draft, item))) {
+  if (items.some((item) => !item.gotoStep && !sequenceRigMatches(draft, item))) {
     setPreviewStatus("Os clips não pertencem ao mesmo rig e à mesma geração.", "error");
     return;
   }
@@ -1140,7 +1166,7 @@ $("addActionClip").addEventListener("click", () => {
     if (state.actionDraft.segments.length >= legacySequenceSegments) enableLifecycle(state.actionDraft);
     const previousPhase = state.actionDraft.segments.at(-1)?.phase;
     state.actionDraft.segments = addSequenceSegment(state.actionDraft.segments, item, undefined, maxSequenceSegments);
-    if (state.actionDraft.schemaVersion === 5) Object.assign(state.actionDraft.segments.at(-1), timingFieldsFor(item));
+    if (isV5Plus(state.actionDraft)) Object.assign(state.actionDraft.segments.at(-1), timingFieldsFor(item));
     if (wantsLifecycle(state.actionDraft)) state.actionDraft.segments.at(-1).phase = previousPhase ?? "execute";
     renderActionComposer();
     setActionComposerStatus("Segmento adicionado. A ordem da lista será a ordem de reprodução.", "success");
@@ -1153,6 +1179,18 @@ $("actionIdInput").addEventListener("keydown", (event) => {
   if (event.key === "Enter") openActionDefinition();
 });
 $("saveAction").addEventListener("click", persistActionDefinition);
+$("addActionGoto").addEventListener("click", insertGoto);
+$("gotoDestination").addEventListener("change", () => { $("gotoDestinationHelp").textContent = destinationHelpOf($("gotoDestination").value); });
+$("gotoUpgradeConfirm").addEventListener("click", () => {
+  const pending = state.pendingGoto;
+  showGotoUpgrade(false);
+  if (pending) applyGotoInsertion(pending);
+});
+$("gotoUpgradeCancel").addEventListener("click", () => {
+  showGotoUpgrade(false);
+  setActionComposerStatus("Deslocamento não inserido: a ação continua na versão atual.");
+});
+loadLocations();
 $("repeatMode").addEventListener("change", () => {
   if (!state.actionDraft) return;
   enableLifecycle(state.actionDraft);
@@ -1258,10 +1296,10 @@ function createTemplateDraft(animation) {
 function applyTemplateToDraft(draft, plan, animation) {
   // Conversão v2–v4 → v5 continua sendo escolha do autor (confirmação). Depois, a mesma regra do servidor.
   state.actionDraft = draft;
-  if (draft.schemaVersion !== 5) {
+  if (!isV5Plus(draft)) {
     if (draft.segments.length) convertDraftToV5();
     else draft.schemaVersion = 5;
-    if (draft.schemaVersion !== 5) {
+    if (!isV5Plus(draft)) {
       setTemplateStatus("Converta a ação para a v5 (velocidade e trecho) antes de usar templates.", "warning");
       return false;
     }
@@ -1685,7 +1723,203 @@ $("actionLibraryMore").addEventListener("click", () => loadActionLibrary({ appen
 // Arrastar (Pointer Events) e teclado chamam a mesma operação do modelo: reorderSequenceSegment para clips,
 // moveEventLocalTime para marcadores. Só a 1ª iteração é editável; as seguintes são só leitura.
 const timelineState = { playhead: 0, totalSeconds: 0, selection: null, focusSegmentId: null };
-const timelineLabelOf = (draft) => Object.fromEntries(draft.segments.map((segment) => [segment.id, actionCatalogClip(segment)?.name ?? "Clip indisponível"]));
+
+// Passo "Ir até" (spec 128): inserir, editar, mover e remover. Regras no action-goto.js (mesmas do servidor).
+const gotoDefaults = { destination: "role:delivery_target", seconds: 3 };
+function locationsState() {
+  state.locations ??= { doc: null, index: null, groups: [], source: null, message: "" };
+  return state.locations;
+}
+function locationLabelOf(id) {
+  return locationsState().index?.points.get(id)?.label ?? id;
+}
+
+// Lista de locais: a rota do Studio é a fonte; sem ela, a última lista lida fica em cache local (aviso na tela).
+const LOCATION_CACHE_KEY = "freyja.studio.locations.v1";
+async function loadLocations() {
+  let doc = null, source = null, message = "";
+  try {
+    const response = await fetch("/api/locations", { cache: "no-store" });
+    if (response.ok) {
+      doc = await response.json();
+      source = "scene";
+      try { localStorage.setItem(LOCATION_CACHE_KEY, JSON.stringify(doc)); } catch { /* cache é opcional */ }
+    } else {
+      message = (await response.json().catch(() => ({}))).error ?? "Lista de locais indisponível.";
+    }
+  } catch { message = "Não foi possível ler a lista de locais."; }
+  if (!doc) {
+    try {
+      const cached = localStorage.getItem(LOCATION_CACHE_KEY);
+      if (cached) { doc = JSON.parse(cached); source = "cache"; }
+    } catch { doc = null; }
+  }
+  Object.assign(locationsState(), { doc, index: locationIndex(doc), groups: locationGroups(doc), source, message });
+  renderGotoControls();
+}
+
+// Preenche o seletor de destino: papéis e locais agrupados por região. Um local salvo que sumiu da lista é mantido.
+function fillDestinationSelect(select, selected) {
+  const roles = document.createElement("optgroup");
+  roles.label = "Papel na atividade";
+  for (const role of GOTO_ROLES) roles.append(new Option(GOTO_ROLE_LABELS[role], `role:${role}`));
+  const groups = locationsState().groups.map((group) => {
+    const element = document.createElement("optgroup");
+    element.label = `Local · ${group.regionId}`;
+    for (const item of group.items) element.append(new Option(item.label, `location:${item.id}`));
+    return element;
+  });
+  select.replaceChildren(roles, ...groups);
+  if (selected && ![...select.options].some((option) => option.value === selected)) {
+    const saved = document.createElement("optgroup");
+    saved.label = "Salvo sem conferência na lista atual";
+    const value = selected.startsWith("location:") ? selected.slice("location:".length) : selected;
+    saved.append(new Option(selected.startsWith("location:") ? locationLabelOf(value) : value, selected));
+    select.append(saved);
+  }
+  if (selected) select.value = selected;
+}
+
+function destinationHelpOf(value) {
+  if (!value) return "";
+  if (value.startsWith("role:")) return GOTO_ROLE_HELP[value.slice("role:".length)] ?? "";
+  return "Local nomeado: o personagem anda até este ponto registrado na cena.";
+}
+
+function locationNoticeText() {
+  const loc = locationsState();
+  if (loc.source === "scene") return "";
+  if (loc.source === "cache") return "Lista de locais indisponível agora: usando a última lista exportada (cache neste navegador). " + loc.message;
+  return "Lista de locais indisponível: exporte a cena Ilha_Principal pelo Unity. Destinos por local não aparecem; papéis seguem disponíveis.";
+}
+
+// Atualiza o painel "Ir até": habilitação, seletores, ajuda e avisos. Chamado a cada redesenho do Composer.
+function renderGotoControls() {
+  const draft = state.actionDraft;
+  const clips = draft?.segments.filter(isClipSegment).length ?? 0;
+  const ready = Boolean(draft) && isV5Plus(draft) && clips > 0;
+  if (!draft) state.pendingGoto = null;
+  $("actionGotoFieldset").disabled = !ready;
+  $("gotoLockedNotice").textContent = !draft ? "Adicione um clip para começar a ação."
+    : !isV5Plus(draft) ? "Esta ação é anterior à versão 5. Converta para v5 (botão acima) antes de inserir um deslocamento."
+    : clips === 0 ? "A ação precisa de ao menos um clip antes de um deslocamento." : "";
+  const destination = $("gotoDestination");
+  const current = destination.value || gotoDefaults.destination;
+  fillDestinationSelect(destination, current);
+  $("gotoDestinationHelp").textContent = destinationHelpOf(destination.value);
+  $("gotoLocationsNotice").textContent = locationNoticeText();
+  const after = $("gotoAfter");
+  const previous = after.value;
+  const segments = draft?.segments ?? [];
+  after.replaceChildren(new Option("No início da ação", "-1"), ...segments.map((segment, index) =>
+    new Option(`Depois de ${index + 1} · ${isGotoSegment(segment) ? gotoLabel(segment, locationLabelOf) : actionCatalogClip(segment)?.name ?? "Clip"}`, String(index))));
+  after.value = previous && [...after.options].some((option) => option.value === previous) ? previous : String(segments.length - 1);
+  $("addActionGoto").disabled = !ready;
+  $("gotoUpgradeNotice").hidden = !state.pendingGoto;
+}
+
+function readPreviewSeconds(input) {
+  if ((input.value ?? "").trim() === "") return NaN;
+  return Number(input.value);
+}
+
+// Insere depois do segmento escolhido. Em ação v5, pede confirmação explícita antes de virar v6.
+function insertGoto() {
+  const draft = state.actionDraft;
+  if (!draft) return;
+  let destination;
+  try { destination = destinationFromValue($("gotoDestination").value); }
+  catch { setActionComposerStatus("Escolha o destino do deslocamento.", "warning"); return; }
+  const previewSeconds = readPreviewSeconds($("gotoPreviewSeconds"));
+  if (!Number.isFinite(previewSeconds) || previewSeconds < PREVIEW_MIN_SECONDS || previewSeconds > PREVIEW_MAX_SECONDS) {
+    setActionComposerStatus(`A duração de prévia deve estar entre ${PREVIEW_MIN_SECONDS} e ${PREVIEW_MAX_SECONDS} segundos.`, "warning");
+    return;
+  }
+  const after = Number($("gotoAfter").value);
+  const previous = draft.segments[after] ?? null;
+  const segment = createGotoSegment({ destination, phase: previous?.phase ?? "execute", previewSeconds });
+  const pending = { segment, position: after + 1 };
+  if (draft.schemaVersion === 5) {
+    state.pendingGoto = pending;
+    renderGotoControls();
+    $("gotoUpgradeConfirm").focus();
+    setActionComposerStatus("Confirme a atualização para a versão 6 para inserir o deslocamento.", "warning");
+    return;
+  }
+  applyGotoInsertion(pending);
+}
+
+// Única porta de entrada para inserir: valida a sequência inteira antes de tocar no rascunho.
+function applyGotoInsertion(pending) {
+  const draft = state.actionDraft;
+  const next = [...draft.segments.slice(0, pending.position), pending.segment, ...draft.segments.slice(pending.position)];
+  try {
+    validateGotoSequence(next, { repeat: draft.repeat ?? { mode: "once", count: null, stop: null }, index: locationsState().index });
+  } catch (error) {
+    if (!(error instanceof GotoRuleError)) throw error;
+    setActionComposerStatus(error.message + " Nada foi alterado.", "warning");
+    renderGotoControls();
+    return false;
+  }
+  if (draft.schemaVersion === 5) draft.schemaVersion = 6;
+  draft.segments = next;
+  state.pendingGoto = null;
+  renderActionComposer();
+  setActionComposerStatus(`"${gotoLabel(pending.segment, locationLabelOf)}" inserido. A ação está na versão 6.`, "success");
+  return true;
+}
+
+// Edição de um deslocamento existente (destino, prévia ou fase): mesma validação, sem gravar se recusar.
+function editGoto(segment, patch) {
+  const draft = state.actionDraft;
+  const candidate = draft.segments.map((item) => (item.id === segment.id ? { ...item, ...patch } : item));
+  try {
+    validateGotoSequence(candidate, { repeat: draft.repeat ?? { mode: "once", count: null, stop: null }, index: locationsState().index });
+  } catch (error) {
+    if (!(error instanceof GotoRuleError)) throw error;
+    setActionComposerStatus(error.message + " A alteração foi desfeita.", "warning");
+    renderActionComposer();
+    return false;
+  }
+  Object.assign(segment, patch);
+  setActionComposerStatus("Deslocamento atualizado.", "success");
+  renderActionComposer();
+  return true;
+}
+
+// Linha de edição de um deslocamento na lista: destino e duração estimada da prévia.
+function gotoEditRow(segment, label) {
+  const row = document.createElement("div");
+  row.className = "sequence-segment-timing goto-edit";
+  const destinationLabel = document.createElement("label");
+  destinationLabel.textContent = "Destino";
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", `Destino de ${label}`);
+  fillDestinationSelect(select, destinationValue(segment.destination));
+  select.addEventListener("change", () => editGoto(segment, { destination: destinationFromValue(select.value) }));
+  destinationLabel.append(select);
+  const secondsLabel = document.createElement("label");
+  secondsLabel.textContent = "Prévia (s)";
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = String(PREVIEW_MIN_SECONDS);
+  input.max = String(PREVIEW_MAX_SECONDS);
+  input.step = "0.5";
+  input.value = String(segment.previewSeconds);
+  input.setAttribute("aria-label", `Duração de prévia de ${label}`);
+  input.addEventListener("change", () => editGoto(segment, { previewSeconds: readPreviewSeconds(input) }));
+  secondsLabel.append(input);
+  row.append(destinationLabel, secondsLabel);
+  return row;
+}
+
+function showGotoUpgrade(pending) {
+  if (!pending) state.pendingGoto = null;
+  renderGotoControls();
+}
+
+const timelineLabelOf = (draft) => Object.fromEntries(draft.segments.map((segment) => [segment.id,
+  isGotoSegment(segment) ? gotoLabel(segment, locationLabelOf) : actionCatalogClip(segment)?.name ?? "Clip indisponível"]));
 const timelinePhaseName = { enter: "Entrada", execute: "Loop", exit: "Saída" };
 
 function timelineSegmentIndex(draft, segmentId) {
@@ -1733,14 +1967,14 @@ function timelinePhaseBlock(block) {
 function timelineClipBlock(block, draft) {
   const index = timelineSegmentIndex(draft, block.segmentId);
   const element = document.createElement(block.editable ? "button" : "div");
-  element.className = "timeline-clip" + (block.faded ? " faded" : "") + (block.editable ? "" : " readonly");
-  element.textContent = `${block.label} · ${block.durationSeconds.toFixed(3)} s`;
+  element.className = "timeline-clip" + (block.faded ? " faded" : "") + (block.editable ? "" : " readonly") + (block.kind === "goto" ? " goto" : "");
+  element.textContent = `${block.label} · ${block.durationSeconds.toFixed(3)} s${block.kind === "goto" ? " (prévia)" : ""}`;
   if (!block.editable) element.setAttribute("aria-label", `${block.label}, repetição ${block.iteration + 1}, só leitura`);
   placeOnTrack(element, block.leftRatio, block.widthRatio);
   if (!block.editable) return element;
   element.type = "button";
   element.dataset.segmentId = block.segmentId;
-  element.setAttribute("aria-label", `${block.label}, ${block.durationSeconds.toFixed(3)} s, posição ${index + 1} de ${draft.segments.length}. Setas movem.`);
+  element.setAttribute("aria-label", `${block.label}, ${block.durationSeconds.toFixed(3)} s${block.kind === "goto" ? " estimados" : ""}, posição ${index + 1} de ${draft.segments.length}. Setas movem.`);
   if (timelineState.selection?.id === block.segmentId) element.classList.add("selected");
   element.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -1863,8 +2097,8 @@ function setEventLocalTime(eventId, localTimeSeconds) {
   const draft = state.actionDraft;
   try {
     draft.events = moveEventLocalTime({ segments: draft.segments, events: draft.events }, eventId, localTimeSeconds);
-    if (draft.schemaVersion === 5) {
-      // v5 guarda o evento em tempo do clip: clipIn + t · speed do segmento (spec 118).
+    if (isV5Plus(draft)) {
+      // v5/v6 guardam o evento em tempo do clip: clipIn + t · speed do segmento (spec 118).
       draft.events = draft.events.map((event) => {
         if (event.id !== eventId) return event;
         const segment = draft.segments.find((candidate) => candidate.id === event.segmentId);

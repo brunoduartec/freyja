@@ -16,6 +16,8 @@ services:
       STUDIO_BRIDGE_ROOT: /studio-bridge
       STUDIO_PUBLIC_PORT: "${STUDIO_HOST_PORT:-8009}"
       STUDIO_UNITY_STATUS_PATH: /unity-data/unity-application-status.json
+      # Spec 128: lista de locais nomeados (exportada pelo Unity). Testes usam a fixture: STUDIO_LOCATIONS_PATH=/app/fixtures/locations/locations.json.
+      STUDIO_LOCATIONS_PATH: "${STUDIO_LOCATIONS_PATH:-/app/previews/locations.json}"
       STUDIO_RECIPES_PATH: /studio-unity/execution/recipes.json
       STUDIO_TIMING_CAPABILITIES_PATH: /studio-unity/actions/timing-capabilities.json
       STUDIO_IMPORTED_ACTIONS_ROOT: /studio-unity/actions

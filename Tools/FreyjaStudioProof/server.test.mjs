@@ -246,6 +246,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
   await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));
+  await copyFile(join(sourceDirectory, "action-goto.js"), join(fixtureRoot, "action-goto.js"));
   await copyFile(join(sourceDirectory, "template-action.js"), join(fixtureRoot, "template-action.js"));
   await copyFile(join(sourceDirectory, "template-fit.js"), join(fixtureRoot, "template-fit.js"));
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
@@ -2124,4 +2125,125 @@ test("ação v4 sobe para v5 por atualização explícita e não volta a v4", as
   assert.equal(current.schemaVersion, 5);
   const downgrade = await actionRequest("/" + id, "PUT", v4Doc, { "if-match": `"${current.revision}"` });
   assert.equal(downgrade.status, 422, "v5 não volta a v4");
+});
+
+// Spec 128 (schema v6): deslocamento "Ir até" ao lado de clips v5. Fixture de locais copiada para a prévia.
+const gotoIds = { enter: v4.segmentIds[0], goto: "f5555555-5555-4555-8555-555555555555", work: v4.segmentIds[1], exit: v4.segmentIds[3] };
+const gotoSegment = (destination, phase = "execute", previewSeconds = 3, id = gotoIds.goto) => ({ id, kind: "goto", phase, destination, previewSeconds });
+function v6Draft(overrides = {}) {
+  const clipSegment = (id, index, phase) => ({ id, clip: v4.clips[index], durationSeconds: v4.durations[index], playback: "once", speed: 1, phase,
+    clipIn: 0, clipOut: v4.durations[index], transitionIn: { kind: "cut" } });
+  return {
+    schemaVersion: 6, id: uuidOf(81), name: "Buscar água", catalogGenerationId: v4.generationId,
+    rig: { ...v4.rig, signature: v4.signature },
+    segments: [clipSegment(gotoIds.enter, 0, "enter"), gotoSegment({ role: "delivery_target" }), clipSegment(gotoIds.work, 1, "execute"), clipSegment(gotoIds.exit, 3, "exit")],
+    prop: { id: v4.propId, asset: v4.propAsset, anchor: v4.anchor, fit: v4.fit },
+    events: [
+      { id: v4.attachId, propInstanceId: v4.propId, type: "attach", segmentId: gotoIds.enter, clipTimeSeconds: 0.1 },
+      { id: v4.detachId, propInstanceId: v4.propId, type: "detach", segmentId: gotoIds.exit, clipTimeSeconds: 0.2 },
+    ],
+    repeat: { mode: "once", count: null, stop: null },
+    ...overrides,
+  };
+}
+async function withLocations(present = true) {
+  await writeV4Catalog();
+  const target = join(previewRoot, "locations.json");
+  if (present) await copyFile(join(sourceDirectory, "fixtures", "locations", "locations.json"), target);
+  else await rm(target, { force: true });
+}
+async function putAction(document) {
+  const current = await (await actionRequest("/" + document.id)).json();
+  return actionRequest("/" + document.id, "PUT", document, { "if-match": '"' + current.revision + '"' });
+}
+
+test("ação v6 com deslocamento entre clips é criada, reaberta e exportada com a mesma revisão", async () => {
+  await withLocations(true);
+  const draft = v6Draft();
+  assert.equal((await actionRequest("/validate", "POST", draft)).status, 200);
+  const created = await actionRequest("", "POST", draft);
+  assert.equal(created.status, 201, await created.clone().text());
+  const body = await created.json();
+  assert.equal(body.schemaVersion, 6);
+  assert.equal(body.segments[1].kind, "goto");
+  await stopService();
+  await startService();
+  assert.deepEqual(await (await actionRequest("/" + draft.id)).json(), body);
+  assert.deepEqual(await (await actionRequest("/" + draft.id + "/export?revision=" + body.revision)).json(), body);
+});
+
+test("deslocamento recusa destino, gotos seguidos, loop, pose sem aproximação e região sem sujar a revisão", async () => {
+  await withLocations(true);
+  const base = v6Draft({ id: uuidOf(82) });
+  const created = await createFrom(base);
+  const cases = [
+    [{ segments: [base.segments[0], gotoSegment({ role: "target" }, "execute", 3, "f6666666-6666-4666-8666-666666666666"), gotoSegment({ role: "target" }, "execute", 3, "f7777777-7777-4777-8777-777777777777"), base.segments[2], base.segments[3]] }, "segments[2]"],
+    [{ repeat: { mode: "count", count: 2, stop: null } }, "segments[1].phase"],
+    [{ segments: [base.segments[0], gotoSegment({ role: "pose" }), base.segments[2], base.segments[3]] }, "segments[1].destination"],
+    [{ segments: [base.segments[0], gotoSegment({ location: "village_square" }), base.segments[2], base.segments[3]] }, "segments[1].destination.location"],
+    [{ segments: [base.segments[0], gotoSegment({ location: "nao_existe" }), base.segments[2], base.segments[3]] }, "segments[1].destination.location"],
+    [{ segments: [base.segments[0], gotoSegment({ role: "target" }, "execute", 40), base.segments[2], base.segments[3]] }, "segments[1].previewSeconds"],
+    [{ events: [{ id: v4.attachId, propInstanceId: v4.propId, type: "attach", segmentId: gotoIds.goto, clipTimeSeconds: 0 }, base.events[1]] }, "events[0].segmentId"],
+  ];
+  for (const [change, field] of cases) {
+    const response = await putAction({ ...base, ...change, revision: undefined });
+    assert.equal(response.status, 422, field);
+    assert.equal((await response.json()).field, field);
+  }
+  const stored = await (await actionRequest("/" + base.id)).json();
+  assert.equal(stored.revision, created.revision);
+  assert.equal(stored.schemaVersion, 6);
+});
+
+async function createFrom(draft) {
+  const response = await actionRequest("", "POST", draft);
+  assert.equal(response.status, 201, await response.clone().text());
+  return response.json();
+}
+
+test("v5 sem deslocamento continua v5, deslocamento em v5 é recusado e 5→6 exige deslocamento", async () => {
+  await withLocations(true);
+  const clips = v6Draft().segments.filter((segment) => !segment.kind);
+  const v5Plain = { ...v6Draft({ id: uuidOf(83) }), schemaVersion: 5, segments: clips, events: [], prop: null };
+  const plainResponse = await actionRequest("", "POST", v5Plain);
+  assert.equal(plainResponse.status, 201, await plainResponse.clone().text());
+  const plain = await plainResponse.json();
+  assert.equal(plain.schemaVersion, 5);
+  const upgradeWithoutGoto = await putAction({ ...plain, schemaVersion: 6, revision: undefined });
+  assert.equal(upgradeWithoutGoto.status, 422);
+  const withGoto = v6Draft({ id: uuidOf(84), schemaVersion: 5 });
+  assert.equal((await actionRequest("", "POST", withGoto)).status, 422);
+});
+
+test("GET /api/locations serve a lista exportada e responde 404 com aviso quando ela não existe", async () => {
+  await withLocations(true);
+  const present = await fetch(`http://127.0.0.1:${port}/api/locations`, { headers: { authorization: "Bearer test-fixture-token" } });
+  assert.equal(present.status, 200);
+  assert.ok((await present.json()).locations.some((location) => location.id === "pier_fishing_point"));
+  await withLocations(false);
+  const absent = await fetch(`http://127.0.0.1:${port}/api/locations`, { headers: { authorization: "Bearer test-fixture-token" } });
+  assert.equal(absent.status, 404);
+  assert.equal((await absent.json()).code, "locations_unavailable");
+});
+
+test("sem lista de locais o deslocamento por local é aceito (aviso no log) e a ação v6 não muda de revisão", async () => {
+  await withLocations(false);
+  const draft = v6Draft({ id: uuidOf(85), segments: [v6Draft().segments[0], gotoSegment({ location: "qualquer_coisa" }), v6Draft().segments[2], v6Draft().segments[3]] });
+  const response = await actionRequest("", "POST", draft);
+  assert.equal(response.status, 201, await response.clone().text());
+  const body = await response.json();
+  assert.equal(body.segments[1].destination.location, "qualquer_coisa");
+  assert.equal(body.revision, (await (await actionRequest("/" + draft.id)).json()).revision);
+});
+
+test("v6 sem deslocamento é recusada na criação e volta à v5 quando o último deslocamento sai", async () => {
+  await withLocations(true);
+  const clips = v6Draft().segments.filter((segment) => !segment.kind);
+  const bare = await actionRequest("", "POST", { ...v6Draft({ id: uuidOf(86), segments: clips, events: [], prop: null }) });
+  assert.equal(bare.status, 422);
+  assert.equal((await bare.json()).field, "schemaVersion");
+  const withGoto = await createFrom(v6Draft({ id: uuidOf(87) }));
+  const back = await putAction({ ...withGoto, schemaVersion: 5, segments: clips, events: [], prop: null, revision: undefined });
+  assert.equal(back.status, 200, await back.clone().text());
+  assert.equal((await back.json()).schemaVersion, 5);
 });

@@ -4745,6 +4745,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 81002748}
   m_Mesh: {fileID: -1837534624896009964, guid: 33d4189fd52464eeca9f31d3701ef880, type: 3}
+--- !u!1 &81441018
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 81441019}
+  m_Layer: 0
+  m_Name: Ponto - front_B3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &81441019
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81441018}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.25380012, z: -0, w: 0.9672567}
+  m_LocalPosition: {x: -35.122833, y: 9.406639, z: 1.0382979}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &81877785
 GameObject:
   m_ObjectHideFlags: 0
@@ -7489,6 +7520,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 127225636}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &127414315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 127414316}
+  m_Layer: 0
+  m_Name: Pontos de locais
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &127414316
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127414315}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1738327582}
+  - {fileID: 2124704352}
+  - {fileID: 81441019}
+  - {fileID: 1381385820}
+  - {fileID: 808792709}
+  - {fileID: 1618169585}
+  - {fileID: 808247006}
+  - {fileID: 664314667}
+  - {fileID: 1143117453}
+  - {fileID: 1678151986}
+  - {fileID: 1056254687}
+  - {fileID: 1031521367}
+  - {fileID: 1216155427}
+  - {fileID: 1602266421}
+  - {fileID: 1558969540}
+  - {fileID: 981070171}
+  - {fileID: 175350574}
+  - {fileID: 1992207041}
+  - {fileID: 1870741161}
+  - {fileID: 930146641}
+  - {fileID: 1376114317}
+  m_Father: {fileID: 1508762167}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &127756819
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9934,6 +10017,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 172734245}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &175350573
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 175350574}
+  m_Layer: 0
+  m_Name: Ponto - front_armazem_cais
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &175350574
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175350573}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.037636995, z: -0, w: 0.9992915}
+  m_LocalPosition: {x: -29.5632, y: 2.0546796, z: -41.24969}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &175731545
 GameObject:
   m_ObjectHideFlags: 0
@@ -41508,6 +41622,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1596664010}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &664314666
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 664314667}
+  m_Layer: 0
+  m_Name: Ponto - front_A4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &664314667
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664314666}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.20226651, z: -0, w: 0.97933054}
+  m_LocalPosition: {x: 41.369656, y: 6.92896, z: -0.75515676}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &664403505
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51331,6 +51476,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be2705b444ec4f2ca9285a53c65a3a2, type: 3}
   m_PrefabInstance: {fileID: 808205845}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &808247005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 808247006}
+  m_Layer: 0
+  m_Name: Ponto - front_A3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &808247006
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808247005}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.06444518, z: -0, w: 0.9979213}
+  m_LocalPosition: {x: 16.070662, y: 8.11494, z: 2.8587365}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &808371069
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51399,6 +51575,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 238117484143366692, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
   m_PrefabInstance: {fileID: 808371069}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &808792708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 808792709}
+  m_Layer: 0
+  m_Name: Ponto - front_A1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &808792709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808792708}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.22649151, z: -0, w: 0.97401315}
+  m_LocalPosition: {x: -15.854732, y: 14.094569, z: 20.821297}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &810085317
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59176,6 +59383,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 949154398}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &930146640
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 930146641}
+  m_Layer: 0
+  m_Name: Ponto - beach_east
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &930146641
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930146640}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.81124216, z: -0, w: 0.5847103}
+  m_LocalPosition: {x: 47, y: 1.3204052, z: -24}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &930804366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62561,6 +62799,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be2705b444ec4f2ca9285a53c65a3a2, type: 3}
   m_PrefabInstance: {fileID: 980242355}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &981070170
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 981070171}
+  m_Layer: 0
+  m_Name: Ponto - front_igreja
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &981070171
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981070170}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.66, y: 15.02513, z: 25.239174}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &986570334
 GameObject:
   m_ObjectHideFlags: 0
@@ -66172,6 +66441,37 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1031521366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1031521367}
+  m_Layer: 0
+  m_Name: Ponto - front_L4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1031521367
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1031521366}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.14026234, z: -0, w: 0.9901144}
+  m_LocalPosition: {x: -44.073277, y: 17.996777, z: 31.171268}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1032271143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68035,6 +68335,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1055242449}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1056254686
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1056254687}
+  m_Layer: 0
+  m_Name: Ponto - front_L3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1056254687
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056254686}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.10638127, z: -0, w: 0.99432546}
+  m_LocalPosition: {x: 40.539856, y: 13.542145, z: 22.424501}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1056258978
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74778,6 +75109,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1141240585}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1143117452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1143117453}
+  m_Layer: 0
+  m_Name: Ponto - front_L1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1143117453
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143117452}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.0036501728, z: -0, w: 0.9999933}
+  m_LocalPosition: {x: 33.23163, y: 3.6442463, z: -25.612263}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1143818057
 GameObject:
   m_ObjectHideFlags: 0
@@ -78846,6 +79208,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1213623200}
   m_Mesh: {fileID: -960934668486067687, guid: 33d4189fd52464eeca9f31d3701ef880, type: 3}
+--- !u!1 &1216155426
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1216155427}
+  m_Layer: 0
+  m_Name: Ponto - front_venda
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1216155427
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216155426}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.17690454, z: -0, w: 0.984228}
+  m_LocalPosition: {x: -7.0666685, y: 7.0569353, z: -2.1900496}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1216455995
 GameObject:
   m_ObjectHideFlags: 0
@@ -89307,6 +89700,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be2705b444ec4f2ca9285a53c65a3a2, type: 3}
   m_PrefabInstance: {fileID: 1373194697}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1376114316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1376114317}
+  m_Layer: 0
+  m_Name: Ponto - well_water
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1376114317
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376114316}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -3.5, y: 6.970933, z: -3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1376513199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89582,6 +90006,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 949154398}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1381385819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1381385820}
+  m_Layer: 0
+  m_Name: Ponto - front_B4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1381385820
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1381385819}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.24621436, z: -0, w: 0.9692154}
+  m_LocalPosition: {x: -22.065556, y: 10.769856, z: 7.1395645}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1381458964
 PrefabInstance:
@@ -93811,6 +94266,69 @@ MonoBehaviour:
   - pointId: pier_fishing_point
     regionId: pier
     point: {fileID: 1739517564}
+  - pointId: front_B1
+    regionId: home_B1
+    point: {fileID: 1738327582}
+  - pointId: front_B2
+    regionId: home_B2
+    point: {fileID: 2124704352}
+  - pointId: front_B3
+    regionId: home_B3
+    point: {fileID: 81441019}
+  - pointId: front_B4
+    regionId: home_B4
+    point: {fileID: 1381385820}
+  - pointId: front_A1
+    regionId: home_A1
+    point: {fileID: 808792709}
+  - pointId: front_A2
+    regionId: home_A2
+    point: {fileID: 1618169585}
+  - pointId: front_A3
+    regionId: home_A3
+    point: {fileID: 808247006}
+  - pointId: front_A4
+    regionId: home_A4
+    point: {fileID: 664314667}
+  - pointId: front_L1
+    regionId: home_L1
+    point: {fileID: 1143117453}
+  - pointId: front_L2
+    regionId: home_L2
+    point: {fileID: 1678151986}
+  - pointId: front_L3
+    regionId: home_L3
+    point: {fileID: 1056254687}
+  - pointId: front_L4
+    regionId: home_L4
+    point: {fileID: 1031521367}
+  - pointId: front_venda
+    regionId: service_venda
+    point: {fileID: 1216155427}
+  - pointId: front_oficina
+    regionId: service_oficina
+    point: {fileID: 1602266421}
+  - pointId: front_salao
+    regionId: service_salao
+    point: {fileID: 1558969540}
+  - pointId: front_igreja
+    regionId: service_igreja
+    point: {fileID: 981070171}
+  - pointId: front_armazem_cais
+    regionId: service_armazem_cais
+    point: {fileID: 175350574}
+  - pointId: beach_west
+    regionId: beach
+    point: {fileID: 1992207041}
+  - pointId: beach_center
+    regionId: beach
+    point: {fileID: 1870741161}
+  - pointId: beach_east
+    regionId: beach
+    point: {fileID: 930146641}
+  - pointId: well_water
+    regionId: well
+    point: {fileID: 1376114317}
 --- !u!1 &1454053981
 GameObject:
   m_ObjectHideFlags: 0
@@ -96622,6 +97140,7 @@ Transform:
   - {fileID: 681447808}
   - {fileID: 1453852828}
   - {fileID: 1739517564}
+  - {fileID: 127414316}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1509288634
@@ -100003,6 +100522,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1558969539
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1558969540}
+  m_Layer: 0
+  m_Name: Ponto - front_salao
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1558969540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558969539}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.08534506, z: -0, w: 0.9963515}
+  m_LocalPosition: {x: 15.630914, y: 6.0350003, z: -8.683411}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1560684605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102875,6 +103425,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1600410402}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1602266420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1602266421}
+  m_Layer: 0
+  m_Name: Ponto - front_oficina
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1602266421
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602266420}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.15911461, z: -0, w: 0.9872601}
+  m_LocalPosition: {x: -1.0746013, y: 7.025, z: 0.37280047}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1604741859
 GameObject:
   m_ObjectHideFlags: 0
@@ -103792,6 +104373,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1617365069}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1618169584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1618169585}
+  m_Layer: 0
+  m_Name: Ponto - front_A2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1618169585
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618169584}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.016006235, z: -0, w: 0.9998719}
+  m_LocalPosition: {x: 25.88821, y: 10.896393, z: 11.959739}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1618505072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -107345,6 +107957,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1676805549}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1678151985
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1678151986}
+  m_Layer: 0
+  m_Name: Ponto - front_L2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1678151986
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678151985}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.08609447, z: -0, w: 0.996287}
+  m_LocalPosition: {x: -5.213391, y: 2.8582642, z: -30.516209}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1678854787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -110551,6 +111194,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 949154398}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1738327581
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1738327582}
+  m_Layer: 0
+  m_Name: Ponto - front_B1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1738327582
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738327581}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.00910647, z: -0, w: 0.9999586}
+  m_LocalPosition: {x: -25.656376, y: 3.6465428, z: -28.64188}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1739517563
 GameObject:
@@ -118672,6 +119346,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1870118725}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1870741160
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1870741161}
+  m_Layer: 0
+  m_Name: Ponto - beach_center
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1870741161
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870741160}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.92387956, z: -0, w: 0.38268346}
+  m_LocalPosition: {x: 36, y: 1.6889812, z: -38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1874499843
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -124869,6 +125574,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1988930366}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1992207040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1992207041}
+  m_Layer: 0
+  m_Name: Ponto - beach_west
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1992207041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992207040}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 15, y: 1.3207786, z: -41}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1994345800
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -132055,6 +132791,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 2122991191}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2124704351
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2124704352}
+  m_Layer: 0
+  m_Name: Ponto - front_B2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2124704352
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124704351}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.26816773, z: -0, w: 0.96337223}
+  m_LocalPosition: {x: -26.877453, y: 5.909641, z: -12.9367}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 127414316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2125573504
 GameObject:
   m_ObjectHideFlags: 0

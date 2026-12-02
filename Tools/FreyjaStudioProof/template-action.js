@@ -15,7 +15,7 @@ export function localTimeOf(draft, event) {
 
 /** Campo de tempo a gravar no evento: `clipTimeSeconds` na v5, `localTimeSeconds` antes dela. */
 export function timeFieldsFor(draft, segmentId, localTimeSeconds) {
-  if (draft.schemaVersion !== 5) return { localTimeSeconds };
+  if (draft.schemaVersion !== 5 && draft.schemaVersion !== 6) return { localTimeSeconds };
   const segment = draft.segments.find((item) => item.id === segmentId);
   const clipTimeSeconds = segment && Number.isFinite(localTimeSeconds) ? effectiveToClipTime(segment, localTimeSeconds) : NaN;
   return { clipTimeSeconds };
@@ -61,7 +61,7 @@ export function insertIndexForPhase(segments, phase) {
  * Lança RangeError com a mensagem para o autor quando não cabe (limite de segmentos, ação não v5).
  */
 export function applyTemplateAddition(draft, plan, animation, { maxSegments }) {
-  if (draft.schemaVersion !== 5) throw new RangeError("A ação precisa ser v5 para usar templates (velocidade e trecho).");
+  if (draft.schemaVersion !== 5 && draft.schemaVersion !== 6) throw new RangeError("A ação precisa ser v5 ou v6 para usar templates (velocidade e trecho).");
   const next = structuredClone(draft);
   next.repeat = next.repeat ?? { mode: "once", count: null, stop: null };
   for (const segment of next.segments) segment.phase = segment.phase ?? "execute";

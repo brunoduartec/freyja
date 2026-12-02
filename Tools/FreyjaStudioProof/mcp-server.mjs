@@ -247,9 +247,9 @@ function createServer() {
   tool("get_action", "Lê uma ação salva e a ETag da revisão atual.", { id }, input => request(actionRoute(input.id), { base: "/api/actions" }));
   tool("validate_action", "Valida uma ação sem gravar. Recusas trazem código e campo.", { document: actionDocument }, input =>
     request("/validate", { method: "POST", body: input.document, base: "/api/actions" }));
-  tool("create_action", "Cria uma ação v5 (ou anterior) a partir do JSON do Studio. Sem id, o Studio gera um.", { document: actionDocument }, input =>
+  tool("create_action", "Cria uma ação a partir do JSON do Studio. Sem id, o Studio gera um. Deslocamento \"Ir até\" (spec 128): segmento com kind \"goto\", phase, destination ({role} ou {location}, exatamente um) e previewSeconds (0,5–30); exige schemaVersion 6 e não pode ficar seguido de outro deslocamento nem na Execução com repetição até o término ou contagem.", { document: actionDocument }, input =>
     request("", { method: "POST", body: input.document, base: "/api/actions" }));
-  tool("update_action", "Atualiza uma ação se a ETag ainda for a atual (If-Match). Conflito volta com a revisão atual.", {
+  tool("update_action", "Atualiza uma ação se a ETag ainda for a atual (If-Match). Conflito volta com a revisão atual. Aceita deslocamentos (kind \"goto\", schema v6) no mesmo formato de create_action.", {
     id, etag: etagInput, document: actionDocument,
   }, input => request(actionRoute(input.id), { method: "PUT", etag: input.etag.startsWith('"') ? input.etag : '"' + input.etag + '"',
     body: input.document, base: "/api/actions" }));
@@ -269,7 +269,7 @@ function createServer() {
     base: "/api/actions" }));
   tool("export_action", "Retorna o JSON de uma revisão de ação para o importador Unity.", { id, revision: actionRevision }, input =>
     request(actionRoute(input.id) + "/export?revision=" + encode(input.revision), { base: "/api/actions" }));
-  tool("capture_action", "Renderiza a ação salva num instante (fase, iteração, tempo local) e câmera; devolve PNG e metadados.", {
+  tool("capture_action", "Renderiza a ação salva num instante (fase, iteração, tempo local) e câmera; devolve PNG e metadados. O instante pode cair dentro de um deslocamento (a prévia segura o último quadro do clip anterior).", {
     id, revision: actionRevision, point: actionPoint.optional(), timeSeconds: z.number().min(0).max(600).optional(),
     iterationLimit: z.number().int().min(1).max(10).optional(),
     cameraPreset: z.enum(["detail", "context"]), width: z.number().int().min(320).max(1920), height: z.number().int().min(320).max(1080),

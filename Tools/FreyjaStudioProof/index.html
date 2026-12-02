@@ -154,6 +154,25 @@
           </details>
           <label for="actionClip">Clip preparado <select id="actionClip"><option value="">Escolha um clip compatível</option></select></label>
           <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
+          <fieldset id="actionGotoFieldset" class="action-goto" disabled>
+            <legend>Ir até (deslocamento)</legend>
+            <p class="hint">O personagem anda até o destino entre dois trechos de clip, com o prop na mão quando ele estiver anexado. Não pode ficar seguido de outro deslocamento, nem na Execução com repetição.</p>
+            <p id="gotoLockedNotice" class="hint" role="status"></p>
+            <label for="gotoDestination">Destino <select id="gotoDestination"></select></label>
+            <p id="gotoDestinationHelp" class="hint"></p>
+            <label for="gotoAfter">Inserir depois de <select id="gotoAfter"></select></label>
+            <label for="gotoPreviewSeconds">Duração estimada na prévia (s) <input id="gotoPreviewSeconds" type="number" min="0.5" max="30" step="0.5" value="3"></label>
+            <button id="addActionGoto" type="button" disabled>Inserir "Ir até"</button>
+            <p id="gotoLocationsNotice" class="hint" role="status"></p>
+            <div id="gotoUpgradeNotice" class="goto-upgrade" role="alertdialog" aria-labelledby="gotoUpgradeTitle" aria-describedby="gotoUpgradeText" hidden>
+              <p id="gotoUpgradeTitle"><strong>Atualizar esta ação para a versão 6?</strong></p>
+              <p id="gotoUpgradeText">Deslocamentos existem a partir da versão 6. A ação passa para a v6 só ao inserir o deslocamento e não volta para a v5 depois. Ações sem deslocamento continuam como estão.</p>
+              <div class="goto-upgrade-actions">
+                <button id="gotoUpgradeConfirm" type="button">Atualizar para v6 e inserir</button>
+                <button id="gotoUpgradeCancel" type="button">Cancelar</button>
+              </div>
+            </div>
+          </fieldset>
           <ol id="sequenceSegments" class="sequence-segments" aria-label="Ordem dos segmentos"></ol>
           <fieldset id="actionTemplateFieldset" class="action-template">
             <legend>Template de ferramenta</legend>

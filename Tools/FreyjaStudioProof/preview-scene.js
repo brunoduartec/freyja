@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mapSequenceTime, sequenceDuration } from "./action-sequence-state.js";
+// Deslocamento "Ir até" (spec 128): entrada com `gotoStep` (sem clip); a prévia segura o último quadro do trecho anterior.
 import { applyAttachmentTransform, findNode } from "./attachment-preview.js";
 import { propStateAt } from "./action-event-state.js";
 import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
@@ -151,14 +152,17 @@ export class PreviewScene {
     return true;
   }
 
+  // items: um por segmento da ação. Clip = item de catálogo; deslocamento = { gotoStep: true, id, previewSeconds }.
   async loadSequence(items) {
     if (!Array.isArray(items) || items.length < 1 || items.length > 6) {
-      throw new TypeError("A sequência precisa ter de um a seis clips.");
+      throw new TypeError("A sequência precisa ter de um a seis segmentos.");
     }
-    const key = "sequence:" + items.map((item) => `${item.id}@${item.previewPath}`).join("|");
+    const clips = items.filter((item) => !item.gotoStep);
+    if (clips.length < 1) throw new TypeError("A sequência precisa de ao menos um clip.");
+    const key = "sequence:" + items.map((item) => item.gotoStep ? `goto@${item.id}@${item.previewSeconds}` : `${item.id}@${item.previewPath}`).join("|");
     if (key === this._assetKey && this.sequenceMode) return false;
     const loadToken = ++this._assetLoadToken;
-    const settled = await Promise.allSettled(items.map((item) => this.loader.loadAsync(assetUrl(item.previewPath))));
+    const settled = await Promise.allSettled(clips.map((item) => this.loader.loadAsync(assetUrl(item.previewPath))));
     const gltfs = settled.filter((result) => result.status === "fulfilled").map((result) => result.value);
     const loadError = settled.find((result) => result.status === "rejected");
     if (loadError) {
@@ -171,8 +175,12 @@ export class PreviewScene {
     }
     let entries;
     try {
-      entries = items.map((item, index) => {
-        const animation = gltfs[index].animations.find((candidate) => candidate.name === item.exportedName);
+      let clipIndex = 0;
+      entries = items.map((item) => {
+        if (item.gotoStep) return { goto: true, id: item.id, previewSeconds: item.previewSeconds, item: null, animation: null };
+        const gltf = gltfs[clipIndex];
+        clipIndex += 1;
+        const animation = gltf.animations.find((candidate) => candidate.name === item.exportedName);
         if (!animation) throw new Error("O GLB não contém o clip " + item.exportedName + ".");
         return { item, animation };
       });
@@ -229,6 +237,7 @@ export class PreviewScene {
     else {
       if (!Array.isArray(timings) || timings.length !== this.sequenceEntries.length) throw new RangeError("Um trecho por segmento.");
       this.sequenceTiming = timings.map((timing, index) => {
+        if (this.sequenceEntries[index].goto) return null;
         const clipDuration = this.sequenceEntries[index].item.durationSeconds;
         const value = timing ?? { speed: 1, clipIn: 0, clipOut: clipDuration };
         validateSegmentTiming(value, clipDuration);
@@ -254,18 +263,36 @@ export class PreviewScene {
 
   // Segmentos da sequência com duração efetiva (ou a do clip inteiro, sem trecho).
   sequenceSegments() {
-    return this.sequenceEntries.map(({ item }, index) => ({
-      id: item.id,
-      durationSeconds: this.sequenceTiming ? effectiveDuration(this.sequenceTiming[index]) : item.durationSeconds,
-    }));
+    return this.sequenceEntries.map((entry, index) => {
+      if (entry.goto) return { id: entry.id, durationSeconds: entry.previewSeconds };
+      return {
+        id: entry.item.id,
+        durationSeconds: this.sequenceTiming ? effectiveDuration(this.sequenceTiming[index]) : entry.item.durationSeconds,
+      };
+    });
+  }
+
+  // Deslocamento (spec 128): o personagem fica no último quadro do trecho anterior (ou no primeiro do seguinte,
+  // se o deslocamento abre a ação). O prop continua anexado porque o estado vem só do tempo global.
+  holdForGoto(mapped) {
+    const entries = this.sequenceEntries;
+    if (!entries[mapped.index]?.goto) return mapped;
+    const segments = this.sequenceSegments();
+    let previous = mapped.index - 1;
+    while (previous >= 0 && entries[previous].goto) previous -= 1;
+    if (previous >= 0) return { ...mapped, index: previous, localTime: segments[previous].durationSeconds, goto: true, gotoIndex: mapped.index };
+    let next = mapped.index + 1;
+    while (next < entries.length && entries[next].goto) next += 1;
+    if (next < entries.length) return { ...mapped, index: next, localTime: 0, goto: true, gotoIndex: mapped.index };
+    return mapped;
   }
 
   seekSequence(absoluteTime) {
     if (!this.sequenceMode || !this.sequenceEntries || !Number.isFinite(absoluteTime)) return 0;
     const segments = this.sequenceSegments();
-    const mapped = this.sequenceLifecycle
+    const mapped = this.holdForGoto(this.sequenceLifecycle
       ? this.lifecycleCursor(absoluteTime)
-      : mapSequenceTime(segments, absoluteTime);
+      : mapSequenceTime(segments, absoluteTime));
     if (mapped.index !== this.sequenceIndex) {
       this.mixer.stopAllAction();
       if (this.animation) this.mixer.uncacheClip(this.animation);
