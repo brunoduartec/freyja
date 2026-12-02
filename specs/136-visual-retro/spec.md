@@ -2,7 +2,7 @@
 
 **Branch**: `136-visual-retro`  
 **Criada**: 2026-12-02  
-**Estado**: proposta, aguardando aprovação  
+**Estado**: aprovada em 2026-12-02
 **Referência conceitual**: [Memória em fita](referencia-memoria-em-fita.png). A imagem ilustra uma intenção visual, não os modelos reais nem uma reprodução obrigatória da arquitetura.
 
 ## Cenários de uso e testes

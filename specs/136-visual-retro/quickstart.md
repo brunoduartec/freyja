@@ -1,0 +1,5 @@
+# Avaliação
+
+Abrir a cena principal no Unity correto e executar o jogo. Registrar o trecho e condições. Alternar original, retrô sutil e retrô sem pixelização; capturar o mesmo enquadramento para cada um. Caminhar, conversar e examinar um rosto, uma pista pequena e a interface em ambas as variantes. Registrar imagens e evidência de movimento, legibilidade, cintilação e limitações. Encerrar a prova restaurando o original; verificar Console. Controles específicos da alternância serão documentados na entrega.
+
+No Play Mode, use **F6** para o original (estado inicial), **F7** para retrô com pixels sutis e **F8** para retrô na resolução da área de apresentação. As duas variantes usam o mesmo acabamento de cor; a interface não passa pelo efeito. A resolução intermediária é metade da área 16:9 da apresentação. A comparação acompanha mudanças no tamanho da janela. Ao voltar a F6 ou sair do Play Mode, a câmera e a RawImage voltam à textura original de 480×270. As teclas são temporárias, apenas para esta prova.

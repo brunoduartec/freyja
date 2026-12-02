@@ -1,0 +1,19 @@
+# Validação visual parcial — 2 de dezembro de 2026
+
+Unity 6000.3.25f1, cena `Ilha_Principal`, câmera de jogo no cais. Capturas Game View de 1280×720: [original](original.png), [pixels](retro-pixels.png) e [resolução de apresentação](retro-resolucao.png). O enquadramento inicial é o mesmo; personagens e aves se deslocaram entre capturas. F7 usou alvo 523×294 e F8 1047×589 na janela observada.
+
+As duas variantes mostram luzes mais quentes, sombras azuladas e grão visível, especialmente no céu e na água; a avaliação estética final cabe ao responsável. O texto de interface e o convite para pegar o carretel estavam legíveis. As teclas F7 e F8 foram acionadas na janela e seus estados confirmados no Editor. Caminhada com W em F8 e S em F7 alterou o enquadramento: [F8](caminhada-resolucao.png), [F7](caminhada-pixels.png). Em F7, o carretel foi recolhido e apareceu no [inventário](inventario-pixels.png). Essas imagens estáticas não são vídeo nem permitem avaliar cintilação em movimento.
+
+F6 retornou ao estado original; câmera e RawImage voltaram à mesma textura `Mundo_480x270`. Console: zero erros, compilação sem falha e um aviso da Account API do Unity AI Toolkit. O Play Mode iniciado para esta verificação foi encerrado.
+
+Na segunda sessão, duas sequências registram a caminhada no cais: [F7 01](movimento-pixels-01.png), [02](movimento-pixels-02.png), [03](movimento-pixels-03.png); [F8 01](movimento-resolucao-01.png), [02](movimento-resolucao-02.png), [03](movimento-resolucao-03.png). São quadros separados durante deslocamentos, não gravação contínua; não permitem concluir sobre cintilação.
+
+Para alcançar a conversa, o jogador foi posicionado temporariamente próximo a Nuno em Play Mode; a interação foi iniciada normalmente com E. A mesma saudação e opção estão legíveis nas capturas [F7](dialogo-pixels.png) e [F8](dialogo-resolucao.png). O rosto do protagonista aparece, mas o rosto de Nuno ficou fora do enquadramento nesta condição artificial; não se pode atribuir o recorte ao efeito visual nem generalizá-lo à navegação normal. Após o diálogo, F6 restaurou `Mundo_480x270` na câmera e na RawImage; o Console tinha zero erros e um aviso. O Play Mode foi encerrado.
+
+Pendências: vídeo ou observação contínua de movimento nos três estados, avaliação de cintilação, exame de rosto do interlocutor em situação natural e exame de pista pequena nas duas variantes. A coleta e o inventário foram conferidos somente em F7; não se conclui que a pista seja identificável visualmente sem o texto.
+
+Na verificação adicional, o carretel do cais foi capturado no mesmo enquadramento em [F7](pista-comparacao-pixels.png) e [F8](pista-comparacao-resolucao.png). O aviso de interação identifica o objeto nas duas; ele é pequeno e parcialmente encoberto, portanto sua identificação visual sem o aviso permanece incerta. Outro posicionamento temporário, com diálogo iniciado pela API de teste, produziu enquadramento com ambos os rostos em [F7](rosto-pixels.png) e [F8](rosto-resolucao.png): o rosto de Nuno é identificável em ambas, com menos detalhe em F7. Isso não comprova o enquadramento durante aproximação natural.
+
+Para gravação contínua, foi verificado que o projeto não lista Unity Recorder e `ffmpeg` não está disponível no PATH; nenhuma ferramenta foi instalada. Outras opções de gravação não foram esgotadas. Segue pendente vídeo ou observação contínua adequada para avaliar cintilação. Ao fim, F6 restaurou `Mundo_480x270` na câmera e RawImage; Console com zero erros e um aviso, e Play Mode encerrado.
+
+Tentativa adicional de gravação nativa: `screencapture -v -V 15 -R 385,81,1048,589` e um teste de três segundos sem recorte retornaram código 1 sem mensagem e sem gerar arquivos. A causa, inclusive eventual permissão de gravação de tela, não foi determinada. Não há vídeo nem avaliação de cintilação decorrente dessa tentativa; o Play Mode iniciado para ela foi encerrado.
