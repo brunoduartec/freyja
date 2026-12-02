@@ -173,6 +173,54 @@ namespace Freyja.StudioProof.Editor
             }
         }
 
+        /// <summary>
+        /// Prepara um lote de clipes de animação (spec 130). Uma varredura, depois blocos de 5 clipes; cada bloco publica o catálogo.
+        /// <paramref name="onClip"/> recebe (id, ok, motivo) por clipe; <paramref name="cancelRequested"/> é checado antes de cada clipe.
+        /// </summary>
+        internal static void PrepareAnimationBatch(IList<string> ids, string characterId, Func<bool> cancelRequested,
+            Action<string, bool, string> onClip, int chunkSize = 5)
+        {
+            var window = Resources.FindObjectsOfTypeAll<StudioProofExporter>().FirstOrDefault();
+            var temporary = !window;
+            if (!window) window = CreateInstance<StudioProofExporter>();
+            try
+            {
+                window.sourceFolders = StudioProofSourceCatalog.LoadFolders();
+                window.RefreshSources();
+                var discovered = window.sourceItems;
+                if (string.IsNullOrEmpty(characterId))
+                    characterId = discovered.FirstOrDefault(item => item.type == "model" && item.status == "ready")?.id ?? discovered.FirstOrDefault(item => item.type == "model")?.id;
+                var character = ResolvePreparationCharacter(characterId, discovered);
+                var pending = new List<string>();
+                foreach (var id in ids.Distinct(StringComparer.Ordinal))
+                {
+                    var item = discovered.FirstOrDefault(candidate => candidate.type == "animation" && candidate.id == id);
+                    if (item == null) onClip(id, false, "Clipe ausente, fora das pastas ativas ou de categoria incompatível.");
+                    else if (item.state == "incompatible" || item.state == "ignored") onClip(id, false, item.diagnostic);
+                    else pending.Add(id);
+                }
+                window.preparationCharacter = character;
+                for (var offset = 0; offset < pending.Count; offset += chunkSize)
+                {
+                    if (cancelRequested != null && cancelRequested()) break;
+                    var chunk = pending.Skip(offset).Take(chunkSize).ToList();
+                    window.selectedSources.Clear();
+                    foreach (var id in chunk) window.selectedSources.Add(id);
+                    window.PublishSources(prepareSelected: true, cancelRequested: cancelRequested, onItemPrepared: item =>
+                    {
+                        if (item.type != "animation" || !chunk.Contains(item.id)) return;
+                        onClip(item.id, item.status == "ready", item.status == "ready" ? null : item.diagnostic);
+                    });
+                }
+            }
+            finally
+            {
+                window.preparationCharacter = null;
+                window.selectedSources.Clear();
+                if (temporary) DestroyImmediate(window);
+            }
+        }
+
         internal static GameObject ResolvePreparationCharacter(string characterId, IEnumerable<StudioProofSourceCatalog.Item> discovered)
         {
             if (string.IsNullOrEmpty(characterId)) return null;
@@ -195,7 +243,9 @@ namespace Freyja.StudioProof.Editor
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Pastas do Studio", EditorStyles.boldLabel);
             DrawFolder("Modelos", sourceFolders.models);
-            DrawFolder("Animações", sourceFolders.animations);
+            EditorGUILayout.LabelField("Pastas de animação (spec 130)", EditorStyles.boldLabel);
+            foreach (var entry in sourceFolders.animationFolders ?? Array.Empty<StudioProofSourceCatalog.AnimationFolder>())
+                EditorGUILayout.LabelField(entry.label + (entry.enabled ? "" : " (desativada)"), string.IsNullOrEmpty(entry.diagnostic) ? entry.path : entry.path + " — " + entry.diagnostic);
             DrawFolder("Props", sourceFolders.props);
             EditorGUILayout.LabelField("Destinos dos catálogos preparados", EditorStyles.boldLabel);
             DrawFolder("Saída de animações", sourceFolders.animationOutput);
@@ -252,7 +302,8 @@ namespace Freyja.StudioProof.Editor
             }
         }
 
-        private void PublishSources(string previewRoot = null, bool prepareSelected = true)
+        private void PublishSources(string previewRoot = null, bool prepareSelected = true,
+            Func<bool> cancelRequested = null, Action<StudioProofSourceCatalog.Item> onItemPrepared = null)
         {
             var root = previewRoot ?? Path.GetFullPath(Path.Combine(Application.dataPath, "../../Tools/FreyjaStudioProof/previews"));
             Directory.CreateDirectory(root);
@@ -275,14 +326,17 @@ namespace Freyja.StudioProof.Editor
                     var old = previous?.items?.FirstOrDefault(entry => entry.id == item.id && entry.type == item.type && !string.IsNullOrEmpty(entry.previewPath));
                     if (!prepareSelected || !selectedSources.Contains(item.id))
                     {
-                        if (old != null) { old.name = item.name; old.path = item.path; sourceItems[i] = old; }
+                        if (old != null) { old.name = item.name; old.path = item.path; CopyAnimationMetadata(item, old); sourceItems[i] = old; }
                         continue;
                     }
+                    if (cancelRequested != null && cancelRequested()) break;
                     EditorUtility.DisplayProgressBar("Freyja Studio", $"Preparando {item.name} ({i + 1}/{sourceItems.Count})", (float)i / sourceItems.Count);
                     try
                     {
                         var asset = StudioProofSourceCatalog.Resolve(item);
                         if (!asset) throw new InvalidOperationException("Recurso não encontrado; atualize a lista.");
+                        if (item.type == "animation" && (item.state == "incompatible" || item.state == "ignored"))
+                            throw new InvalidOperationException(item.diagnostic);
                         var filename = item.guid + "_" + item.localFileId;
                         if (item.type == "prop")
                         {
@@ -307,13 +361,16 @@ namespace Freyja.StudioProof.Editor
                         item.hash = HashBytes(File.ReadAllBytes(file));
                         item.status = "ready";
                         item.diagnostic = "";
+                        if (item.type == "animation") item.state = "ready";
                     }
                     catch (Exception ex)
                     {
-                        if (old != null) { old.name = item.name; old.path = item.path; item = old; sourceItems[i] = old; }
+                        if (old != null) { old.name = item.name; old.path = item.path; CopyAnimationMetadata(item, old); item = old; sourceItems[i] = old; }
                         item.status = "failed";
                         item.diagnostic = ex.Message + (old != null ? " A prévia anterior foi preservada." : "");
+                        if (item.type == "animation" && item.state != "incompatible" && item.state != "ignored") item.state = old != null ? "ready" : "not-prepared";
                     }
+                    onItemPrepared?.Invoke(item);
                 }
                 var manifest = new StudioProofSourceCatalog.Manifest { schemaVersion = 1, generationId = generation,
                     referenceCharacterHeightMeters = ivoHeightMeters, folders = sourceFolders, items = sourceItems.ToArray() };
@@ -326,6 +383,16 @@ namespace Freyja.StudioProof.Editor
                 EditorUtility.ClearProgressBar();
                 if (!preserveGeneration && Directory.Exists(output)) Directory.Delete(output, true);
             }
+        }
+
+        /// <summary>Copia os metadados atuais do catálogo (pacote, grupo, nome, estado) para uma prévia preservada do catálogo anterior.</summary>
+        private static void CopyAnimationMetadata(StudioProofSourceCatalog.Item current, StudioProofSourceCatalog.Item preserved)
+        {
+            if (current.type != "animation") return;
+            preserved.package = current.package;
+            preserved.group = current.group;
+            preserved.displayName = current.displayName;
+            preserved.state = preserved.status == "ready" ? "ready" : current.state;
         }
 
         private static void PublishPreparedCategoryCatalogs(IEnumerable<StudioProofSourceCatalog.Item> items, string generation)
@@ -356,7 +423,8 @@ namespace Freyja.StudioProof.Editor
                     preparedScaleFactor = item.preparedScaleFactor, preparedDimensionsMeters = item.preparedDimensionsMeters,
                     durationSeconds = item.durationSeconds, heightMeters = item.heightMeters, rigSignature = item.rigSignature,
                     character = item.character, characterName = item.characterName, characterPath = item.characterPath,
-                    previewPath = item.previewPath, previewHash = item.hash
+                    previewPath = item.previewPath, previewHash = item.hash,
+                    package = item.package, group = item.group, displayName = item.displayName, state = item.state
                 }).ToArray()
             };
             var filename = category == "animation" ? "animations.json" : category == "model" ? "models.json" : "props.json";
@@ -372,6 +440,7 @@ namespace Freyja.StudioProof.Editor
         [Serializable] private sealed class PreparedCategoryItem
         {
             public string id, name, sourcePath, previewPath, previewHash, rigSignature, characterName, characterPath;
+            public string package, group, displayName, state;
             public StudioProofSourceCatalog.Identity sourceAsset, character;
             public float preparedScaleFactor, durationSeconds, heightMeters;
             public float[] preparedDimensionsMeters;

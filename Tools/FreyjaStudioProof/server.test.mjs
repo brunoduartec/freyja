@@ -243,6 +243,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
   await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
   await copyFile(join(sourceDirectory, "routine-day-service.mjs"), join(fixtureRoot, "routine-day-service.mjs"));
+  await copyFile(join(sourceDirectory, "animation-folders-service.mjs"), join(fixtureRoot, "animation-folders-service.mjs"));
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
   await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));

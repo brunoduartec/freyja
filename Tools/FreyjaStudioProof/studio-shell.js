@@ -2,6 +2,7 @@
 // Usado por templates.html (/) e index.html (/avancado).
 
 import { propDiagonalMeters } from "./prop-size.js";
+import { mountAnimationFoldersPanel } from "./animation-folders-panel.js";
 
 const CREDENTIAL_KEY = "freyja-studio-authoring";
 const MAX_BATCH = 8;
@@ -59,6 +60,8 @@ export function mountStudioShell({ active, header = document.querySelector("head
       element("button", { type: "button", class: "studio-close", id: "studioSettingsClose", "aria-label": "Fechar", text: "✕" })),
     element("section", { "aria-labelledby": "studioFoldersTitle" }, element("h3", { id: "studioFoldersTitle", text: "Pastas" }),
       element("p", { class: "studio-hint", text: "Fixas. Coloque animações e props nessas pastas e o Unity prepara sozinho." }), folders),
+    // Spec 130: pastas de animação (várias, com diagnóstico). Lida do Unity só ao abrir Configurações.
+    element("section", { id: "animationFoldersPanel", "aria-labelledby": "animationFoldersTitle" }),
     element("section", { "aria-labelledby": "studioItemsTitle" }, element("h3", { id: "studioItemsTitle", text: "Itens" }), items, prepare, prepareHint),
     element("section", { "aria-labelledby": "studioConnectionTitle" }, element("h3", { id: "studioConnectionTitle", text: "Conexão" }), connection),
     element("section", { "aria-labelledby": "studioAdvancedTitle" }, element("h3", { id: "studioAdvancedTitle", text: "Avançado" }),
@@ -182,9 +185,12 @@ export function mountStudioShell({ active, header = document.querySelector("head
     await check();
   }
 
+  const animationFolders = mountAnimationFoldersPanel(dialog.querySelector("#animationFoldersPanel"), { lazy: true });
   const open = () => {
     if (!dialog.open) dialog.showModal();
     refresh();
+    // Não descarta alterações de pastas ainda não salvas ao reabrir.
+    if (!animationFolders.dirty) animationFolders.reload();
   };
   settingsButton.addEventListener("click", open);
   dialog.querySelector("#studioSettingsClose").addEventListener("click", () => dialog.close());

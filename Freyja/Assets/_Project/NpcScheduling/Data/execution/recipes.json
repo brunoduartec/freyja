@@ -69,7 +69,7 @@
     },
     {
       "activityId": "studio_pescar_lancar",
-      "source": { "actionId": "00d01a44-e3a4-4ae1-804e-c5349822e788", "revision": "b812ffb1c96da53a886cea481430c867026e3ae161e1139b340ba007e50ff724", "template": "in_place", "hash": "7a718dd4c53a4eed4c8d0415a48d07a654fab9f5023ee2f5e366a1c749f221c4" },
+      "source": { "actionId": "00d01a44-e3a4-4ae1-804e-c5349822e788", "revision": "e9e2e0dbb17f697f59df5088705a4cb5ae4cb04b38791f4f3a224bc242891270", "template": "in_place", "hash": "7a718dd4c53a4eed4c8d0415a48d07a654fab9f5023ee2f5e366a1c749f221c4" },
       "steps": [
         { "action": "move_to", "point": "target" },
         { "action": "play_animation", "animation": "studio:00d01a44-e3a4-4ae1-804e-c5349822e788", "until": "schedule_end" }

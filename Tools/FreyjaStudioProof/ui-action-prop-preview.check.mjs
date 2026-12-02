@@ -37,11 +37,11 @@ const errors = [];
 page.on("pageerror", error => errors.push(error.message));
 await page.goto(url + "#acao");
 await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action");
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 
 // Ação sem prop: a prévia continua a da 08.2 e o estado do prop fica "Sem prop".
 await page.fill("#actionName", "Sequência sem prop 109");
-for (const clip of clips) { await page.selectOption("#actionClip", clip.id); await page.click("#addActionClip"); }
+for (const clip of clips) { await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
 await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 await page.waitForFunction(() => document.querySelector("#previewStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 })
   .catch(async () => { console.log("diagnostico previa sem prop: " + await page.textContent("#actionComposerStatus") + " | " + errors.join(" | ")); });
@@ -58,9 +58,9 @@ if (plainId) created.push(plainId);
 
 // Nova ação com prop: attach no 1º segmento, detach no 2º.
 await page.reload();
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 await page.fill("#actionName", "Pegar com prop 109");
-for (const clip of clips) { await page.selectOption("#actionClip", clip.id); await page.click("#addActionClip"); }
+for (const clip of clips) { await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
 await page.selectOption("#actionProp", prop.id);
 await page.waitForFunction(() => !document.querySelector("#actionAnchor").disabled, null, { timeout: 5000 });
 const segmentIds = await page.$$eval("#attachSegment option", options => options.map(option => option.value));

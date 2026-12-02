@@ -7,6 +7,7 @@ import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs"
 import { applyTemplateAddition, propInstancesOf } from "./template-action.js";
 import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
+import { AnimationBridgeError, AnimationFolderService, KNOWN_SUGGESTIONS, validateBatchIds } from "./animation-folders-service.mjs";
 import { GOTO_SCHEMA_VERSION, GotoRuleError, hasGoto, isGotoSegment, locationIndex, validateDestination, validateGotoSegmentShape, validateGotoSequence } from "./action-goto.js";
 import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
@@ -54,6 +55,9 @@ const sampleDefinitions = Object.assign(Object.create(null), {
 // Rotina do dia (spec 127): ponte do Unity e cache do último retrato por contexto (previews/ fica fora do Git).
 const routineDay = createRoutineDayService({ bridgeRoot: sourceFolderBridgeRoot, cacheRoot: resolve(previewRoot, "schedule"),
   timeoutMs: Number(process.env.STUDIO_ROUTINE_TIMEOUT_MS ?? 15_000) });
+// Pastas de animação e lote de preparação (spec 130): ponte com o Unity; cache da última lista em dataRoot.
+const animationFolders = new AnimationFolderService({ bridgeRoot: sourceFolderBridgeRoot, dataRoot,
+  timeoutMs: Number(process.env.STUDIO_FOLDER_TIMEOUT_MS ?? 6_000), staleMs: Number(process.env.STUDIO_BATCH_STALE_MS ?? 30_000) });
 const unityReportPath = resolve(previewRoot, "attachment-report.json");
 const browserReportPath = resolve(dataRoot, "browser-comparison.json");
 const port = Number(process.env.PORT ?? 8009);
@@ -100,7 +104,8 @@ async function safePath(base, requested) {
 }
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "index.html","templates.html", "templates.js", "templates.css", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
+const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "index.html","templates.html", "templates.js", "templates.css",
+  "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
   "attachment-transform.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js"]);
 
@@ -2062,6 +2067,60 @@ async function handle(req, res) {
       response(res, 500, { error: "Não foi possível consultar a seleção: " + error.message }, { "Cache-Control": "no-store" });
     }
     return;
+  }
+  if (url.pathname === "/api/source-folders" && req.method === "GET") {
+    try {
+      const list = await animationFolders.list();
+      return response(res, 200, { ...list, knownSuggestions: KNOWN_SUGGESTIONS }, { "Cache-Control": "no-store" });
+    } catch (error) {
+      return response(res, error.status ?? 500, { error: error.message, code: error.code ?? "error" }, { "Cache-Control": "no-store" });
+    }
+  }
+  if (url.pathname === "/api/source-folders/animations" && req.method === "PUT") {
+    if (!authorized(req)) return response(res, 403, { error: "Alterar pastas requer a credencial de autoria local." }, { "Cache-Control": "no-store" });
+    try {
+      const input = await readBody(req, 16_000);
+      const saved = await animationFolders.replace(input?.animationFolders);
+      return response(res, 200, saved, { "Cache-Control": "no-store" });
+    } catch (error) {
+      const current = error.animationFolders ? { animationFolders: error.animationFolders, suggestions: error.suggestions } : {};
+      return response(res, error.status ?? 400, { error: error.message, code: error.code ?? "invalid", ...current }, { "Cache-Control": "no-store" });
+    }
+  }
+  if (url.pathname === "/api/animations/prepare" && req.method === "POST") {
+    if (!authorized(req)) return response(res, 403, { error: "Preparar animações requer a credencial de autoria local." }, { "Cache-Control": "no-store" });
+    try {
+      const ids = validateBatchIds(await readBody(req, 16_000));
+      const catalog = await readSourceCatalog();
+      const byId = new Map(catalog.items.filter((entry) => entry.type === "animation").map((entry) => [entry.id, entry]));
+      const preparable = [];
+      const skipped = [];
+      for (const id of ids) {
+        const found = byId.get(id);
+        if (!found) throw new AnimationBridgeError(404, "Uma das animações não está mais no catálogo. Atualize a biblioteca.", "not_found");
+        const state = found.state ?? (found.status === "ready" ? "ready" : "not-prepared");
+        if (state === "ready") skipped.push({ id, reason: "já preparada" });
+        else if (state === "not-prepared") preparable.push(id);
+        else throw new AnimationBridgeError(422, `${found.displayName ?? found.name} não pode ser preparada: ${found.diagnostic || state}.`, "not_preparable");
+      }
+      if (preparable.length === 0) throw new AnimationBridgeError(409, "Nenhuma animação selecionada precisa de preparação.", "nothing_to_prepare");
+      const started = await animationFolders.startBatch(preparable);
+      return response(res, 202, { ...started, skipped }, { "Cache-Control": "no-store" });
+    } catch (error) {
+      const status = error instanceof AnimationBridgeError ? error.status : error.status ?? (error instanceof SyntaxError ? 400 : 500);
+      return response(res, status, { error: error.message, code: error.code ?? "error" }, { "Cache-Control": "no-store" });
+    }
+  }
+  if (url.pathname.startsWith("/api/animations/prepare/") && (req.method === "GET" || req.method === "DELETE")) {
+    if (req.method === "DELETE" && !authorized(req)) return response(res, 403, { error: "Cancelar requer a credencial de autoria local." }, { "Cache-Control": "no-store" });
+    const requestId = url.pathname.slice("/api/animations/prepare/".length);
+    if (!uuid.test(requestId)) return response(res, 400, { error: "ID de solicitação inválido.", code: "invalid" }, { "Cache-Control": "no-store" });
+    try {
+      const result = req.method === "GET" ? await animationFolders.batchStatus(requestId) : await animationFolders.cancelBatch(requestId);
+      return response(res, req.method === "GET" ? 200 : 202, result, { "Cache-Control": "no-store" });
+    } catch (error) {
+      return response(res, error.status ?? 500, { error: error.message, code: error.code ?? "error" }, { "Cache-Control": "no-store" });
+    }
   }
   if (agentToken && req.method !== "GET" &&
       ["/api/document", "/api/captures", "/api/browser-comparison"].includes(url.pathname) && !authorized(req)) {

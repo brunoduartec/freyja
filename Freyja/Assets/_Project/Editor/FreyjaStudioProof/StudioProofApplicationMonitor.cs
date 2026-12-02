@@ -27,6 +27,8 @@ namespace Freyja.StudioProof.Editor
         private static bool applicationInFlight;
         private static bool actionImportInFlight;
         private static bool scheduleDayInFlight;
+        private static bool animationFoldersInFlight;
+        private static bool animationBatchInFlight;
         private static readonly Dictionary<string, ReferenceCache> ReferenceCaches = new Dictionary<string, ReferenceCache>(StringComparer.Ordinal);
 
         static StudioProofApplicationMonitor()
@@ -69,6 +71,20 @@ namespace Freyja.StudioProof.Editor
             {
                 try { ProcessScheduleDayRequest(); }
                 catch (Exception exception) { Debug.LogException(exception); }
+            }
+            if (!animationFoldersInFlight)
+            {
+                animationFoldersInFlight = true;
+                try { HandleAnimationFoldersRequest(FolderBridgeRoot); }
+                catch (Exception exception) { Debug.LogException(exception); }
+                finally { animationFoldersInFlight = false; }
+            }
+            if (!animationBatchInFlight)
+            {
+                animationBatchInFlight = true;
+                try { HandleAnimationPrepareBatchRequest(FolderBridgeRoot); }
+                catch (Exception exception) { Debug.LogException(exception); }
+                finally { animationBatchInFlight = false; }
             }
             if (EditorApplication.timeSinceStartup < nextHeartbeatAt) return;
             nextHeartbeatAt = EditorApplication.timeSinceStartup + 1.0;
@@ -559,6 +575,193 @@ namespace Freyja.StudioProof.Editor
                 if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
             }
             finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        }
+
+        /// <summary>Pedido da lista de pastas de animação (spec 130): substitui a lista inteira, grava, regenera o catálogo e responde com diagnósticos e sugestões.</summary>
+        internal static void HandleAnimationFoldersRequest(string bridgeRoot)
+        {
+            var requestPath = Path.Combine(bridgeRoot, "animation-folders-request.json");
+            if (!File.Exists(requestPath)) return;
+            AnimationFoldersRequest request = null;
+            var response = new AnimationFoldersResponse { status = "failed" };
+            try
+            {
+                request = JsonConvert.DeserializeObject<AnimationFoldersRequest>(File.ReadAllText(requestPath));
+                if (request == null || !Guid.TryParse(request.requestId, out _) || (request.animationFolders == null && !request.query))
+                    throw new ArgumentException("Solicitação de pastas de animação inválida.");
+                response.requestId = request.requestId;
+                if (request.query)
+                {
+                    // Leitura (GET /api/source-folders): devolve a lista atual e as sugestões sem alterar nada nem regenerar o catálogo.
+                    var currentList = StudioProofSourceCatalog.ReadPublishedAnimationFolders() ?? StudioProofSourceCatalog.LoadFolders().animationFolders;
+                    response.status = "ok";
+                    response.animationFolders = currentList;
+                    response.suggestions = StudioProofSourceCatalog.SuggestAnimationFolders(currentList).ToArray();
+                    return;
+                }
+                if (DateTime.TryParse(request.createdAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var createdAt) &&
+                    (DateTime.UtcNow - createdAt.ToUniversalTime()).TotalMinutes >= 3)
+                    throw new InvalidOperationException("A solicitação de pastas de animação expirou.");
+                if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode)
+                    throw new InvalidOperationException("Saia do Play Mode para alterar as pastas de animação.");
+                var requested = StudioProofSourceCatalog.ValidateAnimationFolderRequest(request.animationFolders
+                    .Select(entry => new StudioProofSourceCatalog.AnimationFolderRequestEntry { path = entry?.path, label = entry?.label, enabled = entry == null || entry.enabled }));
+
+                var current = StudioProofSourceCatalog.LoadFolders();
+                var previousList = current.animationFolders;
+                current.animationFolders = requested.Select(entry =>
+                {
+                    var folder = StudioProofSourceCatalog.CreateAnimationFolder(entry.path, entry.label);
+                    folder.enabled = entry.enabled;
+                    return folder;
+                }).ToArray();
+                try
+                {
+                    StudioProofSourceCatalog.SaveFolders(current);
+                    StudioProofExporter.RefreshPublishedSourceCatalog();
+                }
+                catch
+                {
+                    current.animationFolders = previousList;
+                    StudioProofSourceCatalog.SaveFolders(current);
+                    throw;
+                }
+                var applied = StudioProofSourceCatalog.ReadPublishedAnimationFolders() ?? StudioProofSourceCatalog.LoadFolders().animationFolders;
+                response.status = "ok";
+                response.animationFolders = applied;
+                response.suggestions = StudioProofSourceCatalog.SuggestAnimationFolders(applied).ToArray();
+            }
+            catch (ArgumentException exception)
+            {
+                response.status = "refused";
+                response.diagnostic = exception.Message;
+            }
+            catch (Exception exception)
+            {
+                response.status = exception.Message.IndexOf("expirou", StringComparison.OrdinalIgnoreCase) >= 0 ? "expired" : "failed";
+                response.diagnostic = exception.Message;
+            }
+            finally
+            {
+                response.observedAtUtc = DateTime.UtcNow.ToString("o");
+                WriteJsonAtomically(Path.Combine(bridgeRoot, "animation-folders-response.json"), JsonUtility.ToJson(response, true));
+                if (File.Exists(requestPath)) File.Delete(requestPath);
+            }
+        }
+
+        /// <summary>Lote de preparação de clipes (spec 130): um pedido por vez, sem diálogos, com progresso por clipe e cancelamento.</summary>
+        internal static void HandleAnimationPrepareBatchRequest(string bridgeRoot,
+            Action<IList<string>, string, Func<bool>, Action<string, bool, string>> prepare = null)
+        {
+            var requestPath = Path.Combine(bridgeRoot, "animation-prepare-batch-request.json");
+            if (!File.Exists(requestPath)) return;
+            var cancelPath = Path.Combine(bridgeRoot, "animation-prepare-batch-cancel.json");
+            AnimationPrepareBatchRequest request = null;
+            var failures = new List<AnimationBatchFailure>();
+            var done = 0;
+            var cancelled = false;
+            var status = "failed";
+            var diagnostic = "";
+            try
+            {
+                request = JsonConvert.DeserializeObject<AnimationPrepareBatchRequest>(File.ReadAllText(requestPath));
+                ValidateAnimationBatchRequest(request);
+                if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode)
+                    throw new InvalidOperationException("Saia do Play Mode para preparar animações.");
+                var requestId = request.requestId;
+                Func<bool> cancelRequested = () =>
+                {
+                    if (cancelled) return true;
+                    if (!IsBatchCancelRequested(cancelPath, requestId)) return false;
+                    cancelled = true;
+                    return true;
+                };
+                var total = request.ids.Length;
+                void Report(string id, bool ok, string reason)
+                {
+                    done++;
+                    if (!ok) failures.Add(new AnimationBatchFailure { id = id, reason = reason ?? "Falha desconhecida." });
+                    WriteAnimationBatchResponse(bridgeRoot, requestId, "running", total, done, failures, "");
+                }
+                WriteAnimationBatchResponse(bridgeRoot, requestId, "running", total, 0, failures, "");
+                var run = prepare ?? ((ids, characterId, cancel, onClip) => StudioProofExporter.PrepareAnimationBatch(ids, characterId, cancel, onClip));
+                run(request.ids, request.characterId, cancelRequested, Report);
+                status = cancelled ? "cancelled" : "done";
+            }
+            catch (Exception exception)
+            {
+                status = exception.Message.IndexOf("expirou", StringComparison.OrdinalIgnoreCase) >= 0 ? "expired" : "failed";
+                diagnostic = exception.Message;
+            }
+            finally
+            {
+                var requestId = request?.requestId ?? "";
+                WriteAnimationBatchResponse(bridgeRoot, requestId, status, request?.ids?.Length ?? 0, done, failures, diagnostic);
+                if (File.Exists(requestPath)) File.Delete(requestPath);
+                if (File.Exists(cancelPath)) File.Delete(cancelPath);
+            }
+        }
+
+        private static void ValidateAnimationBatchRequest(AnimationPrepareBatchRequest request)
+        {
+            if (request == null || !Guid.TryParse(request.requestId, out _) || request.ids == null || request.ids.Length == 0 || request.ids.Length > 500)
+                throw new ArgumentException("Solicitação de preparação em lote inválida.");
+            if (DateTime.TryParse(request.createdAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var createdAt) &&
+                (DateTime.UtcNow - createdAt.ToUniversalTime()).TotalMinutes >= 3)
+                throw new InvalidOperationException("A solicitação de preparação em lote expirou.");
+            if (request.ids.Any(id => !IsStableIdentity(id)) || !string.IsNullOrEmpty(request.characterId) && !IsStableIdentity(request.characterId))
+                throw new ArgumentException("A solicitação de preparação em lote contém identidade inválida.");
+        }
+
+        private static bool IsBatchCancelRequested(string cancelPath, string requestId)
+        {
+            try
+            {
+                if (!File.Exists(cancelPath)) return false;
+                var cancel = JsonConvert.DeserializeObject<AnimationPrepareBatchCancel>(File.ReadAllText(cancelPath));
+                return cancel != null && string.Equals(cancel.requestId, requestId, StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
+        }
+
+        private static void WriteAnimationBatchResponse(string bridgeRoot, string requestId, string status, int total, int done,
+            List<AnimationBatchFailure> failures, string diagnostic)
+        {
+            var response = new AnimationPrepareBatchResponse
+            {
+                requestId = requestId ?? "", status = status, total = total, done = done, diagnostic = diagnostic ?? "",
+                failed = failures.ToArray(), updatedAtUtc = DateTime.UtcNow.ToString("o")
+            };
+            WriteJsonAtomically(Path.Combine(bridgeRoot, "animation-prepare-batch-response.json"), JsonUtility.ToJson(response, true));
+        }
+
+        private static void WriteJsonAtomically(string path, string json)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, json, new System.Text.UTF8Encoding(false));
+                if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
+            }
+            finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        }
+
+        [Serializable] internal sealed class AnimationFoldersRequest { public string requestId, createdAtUtc; public bool query; public StudioProofSourceCatalog.AnimationFolderRequestEntry[] animationFolders; }
+        [Serializable] internal sealed class AnimationFoldersResponse
+        {
+            public string requestId, status, diagnostic, observedAtUtc;
+            public StudioProofSourceCatalog.AnimationFolder[] animationFolders = Array.Empty<StudioProofSourceCatalog.AnimationFolder>();
+            public StudioProofSourceCatalog.AnimationFolderSuggestion[] suggestions = Array.Empty<StudioProofSourceCatalog.AnimationFolderSuggestion>();
+        }
+        [Serializable] internal sealed class AnimationPrepareBatchRequest { public string requestId, createdAtUtc, characterId; public string[] ids; }
+        [Serializable] internal sealed class AnimationPrepareBatchCancel { public string requestId; }
+        [Serializable] internal sealed class AnimationBatchFailure { public string id, reason; }
+        [Serializable] internal sealed class AnimationPrepareBatchResponse
+        {
+            public string requestId, status, diagnostic, updatedAtUtc;
+            public int total, done;
+            public AnimationBatchFailure[] failed = Array.Empty<AnimationBatchFailure>();
         }
 
         private static void ProcessFolderSelectionRequest()

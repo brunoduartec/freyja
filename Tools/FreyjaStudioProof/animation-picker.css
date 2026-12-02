@@ -1,0 +1,66 @@
+/* Seletor pesquisável de animações (spec 130). Compartilhado pelo Template Editor e pelo Composer. */
+.clip-picker { display: grid; gap: 8px; min-width: 0; }
+.clip-picker-search { width: 100%; box-sizing: border-box; min-height: 40px; padding: 8px 10px; font: inherit; }
+.clip-picker-filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; font-size: 0.86rem; }
+.clip-picker-filters label { display: grid; gap: 2px; }
+.clip-picker-filters select { min-height: 32px; font: inherit; }
+.clip-picker-check { flex-direction: row; align-items: center; }
+.clip-picker-summary { margin: 0; font-size: 0.85rem; color: var(--muted, #555); }
+.clip-picker-list {
+  max-height: 340px; overflow: auto; border: 1px solid var(--line, #ccc); border-radius: 6px; padding: 4px;
+  display: grid; gap: 2px;
+}
+.clip-picker-list:focus-visible { outline: 3px solid var(--focus, #1a5fb4); outline-offset: 2px; }
+.clip-package { font-weight: 700; font-size: 0.85rem; padding: 6px 6px 2px; position: sticky; top: 0; background: inherit; }
+.clip-package span, .clip-group-toggle span { font-weight: 400; color: var(--muted, #555); }
+.clip-group { padding: 0 2px; }
+.clip-group-toggle {
+  all: unset; box-sizing: border-box; width: 100%; min-height: 32px; display: flex; align-items: center;
+  padding: 4px 6px; cursor: pointer; font-size: 0.9rem;
+}
+.clip-group-toggle:focus-visible { outline: 3px solid var(--focus, #1a5fb4); outline-offset: -2px; }
+.clip-option {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 2px 10px; align-items: center;
+  min-height: 40px; padding: 6px 8px 6px 18px; border-radius: 4px; cursor: pointer; font-size: 0.92rem;
+}
+.clip-option:hover { background: rgba(0, 0, 0, 0.06); }
+.clip-option.selected { background: rgba(26, 95, 180, 0.14); font-weight: 600; }
+.clip-option.focus-target { box-shadow: inset 3px 0 0 var(--focus, #1a5fb4); }
+.clip-option.pinned { border: 1px dashed var(--focus, #1a5fb4); }
+.clip-option.unavailable { color: var(--muted, #666); cursor: not-allowed; }
+.clip-option.state-incompatible .clip-option-state { color: #8a2d00; }
+.clip-option.state-ignored { opacity: 0.7; }
+.clip-option-meta, .clip-option-state { font-size: 0.8rem; color: var(--muted, #555); }
+.clip-option-pin { grid-column: 1 / -1; font-size: 0.75rem; color: var(--focus, #1a5fb4); }
+.clip-option-diagnostic { grid-column: 1 / -1; font-size: 0.8rem; color: #8a2d00; }
+.clip-option:focus-visible, .clip-option[aria-selected="true"] { outline-offset: -2px; }
+.clip-picker-empty { padding: 12px; margin: 0; color: var(--muted, #555); }
+.clip-picker-more { margin: 0; }
+.clip-picker-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.clip-picker-actions button, .clip-picker-more button { min-height: 36px; padding: 6px 12px; font: inherit; }
+.clip-picker-progress { width: 100%; height: 10px; }
+.clip-picker-status { margin: 0; font-size: 0.86rem; min-height: 1.2em; }
+.clip-picker-status.error { color: #8a1c1c; }
+@media (prefers-reduced-motion: reduce) { .clip-option, .clip-group-toggle { transition: none; } }
+
+/* Seção "Pastas de animação" (spec 130). */
+.animation-folders { margin-top: 16px; display: grid; gap: 8px; }
+.animation-folders h4 { margin: 8px 0 0; font-size: 0.95rem; }
+.folder-list, .folder-suggestions { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.folder-row, .folder-suggestion { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line, #ccc); border-radius: 6px; }
+.folder-row.disabled { opacity: 0.7; }
+.folder-row label { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.folder-row code, .folder-suggestion code { overflow-wrap: anywhere; font-size: 0.82rem; }
+.folder-diagnostic { margin: 0; font-size: 0.85rem; color: #8a2d00; }
+.folder-changed { font-size: 0.8rem; color: var(--focus, #1a5fb4); }
+.folder-empty { font-size: 0.88rem; color: var(--muted, #555); }
+.folder-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.folder-add label { display: grid; gap: 4px; flex: 1 1 260px; font-size: 0.88rem; }
+.folder-add input { min-height: 36px; font: inherit; }
+.folder-add button, .folder-actions button, .folder-row button, .folder-suggestion button, .folder-confirm button {
+  min-height: 36px; padding: 6px 12px; font: inherit;
+}
+.folder-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.folder-confirm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.88rem; }
+.folder-count { font-size: 0.8rem; color: var(--muted, #555); }
+.folder-error { color: #8a1c1c; }

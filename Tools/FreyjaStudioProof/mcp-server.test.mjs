@@ -187,6 +187,32 @@ test("busca de fontes filtra prontos por tipo, pagina e resume os campos", async
   assert.deepEqual(props.items.map(item => item.id), ["y:3"]);
 });
 
+test("busca de fontes aceita grupo, estado e texto sem acento (spec 130)", async () => {
+  const clip = (id, patch) => ({ id, type: "animation", path: `${id}.fbx`, durationSeconds: 1, loop: false,
+    sourceAsset: { guid: id.slice(0, 1), localFileId: "1" }, ...patch });
+  const items = [
+    clip("a:1", { name: "HumanF@Fishing01 - Begin", displayName: "Fishing 01 · Begin", package: "Kevin Iglesias · Human Animations · Fishing",
+      group: "Work/Fishing", status: "not-prepared", state: "not-prepared" }),
+    clip("a:2", { name: "Caminhada", displayName: "Caminhada Áspera", package: "Kevin Iglesias · Basic Motions", group: "Locomotion",
+      status: "ready", state: "ready", bones: [{ semanticId: "RightHand" }] }),
+    clip("a:3", { name: "Dog_Sit", displayName: "Dog · Sit", package: "Projeto · Tools", group: "Animais", status: "incompatible",
+      state: "incompatible", diagnostic: "Avatar não humanoide." }),
+  ];
+  responder = () => ({ status: 200, body: { generationId: "g".repeat(32), items } });
+  const ids = (result) => text(result).items.map(item => item.id);
+  assert.deepEqual(ids(await call("search_action_sources", {})), ["a:2"], "padrão: só prontos, como antes");
+  assert.deepEqual(ids(await call("search_action_sources", { state: "not-prepared" })), ["a:1"]);
+  assert.deepEqual(ids(await call("search_action_sources", { group: "Work/Fishing", state: "not-prepared" })), ["a:1"]);
+  assert.deepEqual(ids(await call("search_action_sources", { query: "aspera", state: "ready" })), ["a:2"], "busca sem acento");
+  assert.deepEqual(ids(await call("search_action_sources", { query: "fishing" , state: "not-prepared" })), ["a:1"]);
+  const refused = text(await call("search_action_sources", { state: "incompatible" })).items[0];
+  assert.equal(refused.state, "incompatible");
+  assert.match(refused.diagnostic, /humanoide/);
+  assert.equal(refused.package, "Projeto · Tools");
+  const paged = text(await call("search_action_sources", { state: "not-prepared", limit: 1 }));
+  assert.equal(paged.total, 1);
+});
+
 test("ferramentas de encaixe continuam chamando /api/authoring", async () => {
   responder = () => ({ status: 200, body: { samples: [] } });
   await call("search_catalog", {});

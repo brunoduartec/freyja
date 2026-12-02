@@ -45,11 +45,11 @@ const phases = () => page.locator("#sequenceSegments select").evaluateAll(list =
 
 await page.goto(url + "#acao");
 await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action");
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 
 // Montagem: três segmentos com fases contíguas, repetição até o término e prop FishingRod.
 await page.fill("#actionName", "Ciclo de vida 114 teste");
-for (const clip of clips) { await page.selectOption("#actionClip", clip.id); await page.click("#addActionClip"); }
+for (const clip of clips) { await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
 await page.locator("#sequenceSegments select").nth(0).selectOption("enter");
 await page.locator("#sequenceSegments select").nth(1).selectOption("execute");
 await page.locator("#sequenceSegments select").nth(2).selectOption("exit");
@@ -112,7 +112,7 @@ check("arquivo salvo é schema v4 com fases e repetição", saved?.schemaVersion
   JSON.stringify(saved.segments.map(s => s.phase)) === JSON.stringify(["enter", "execute", "exit"]), JSON.stringify(saved?.repeat));
 
 await page.reload();
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 // "Abrir por ID" é o caminho avançado (spec 117): o bloco começa fechado.
 await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
 await page.fill("#actionIdInput", id);

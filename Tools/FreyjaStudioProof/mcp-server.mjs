@@ -4,6 +4,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { createServer as createHttpServer } from "node:http";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
+import { ANIMATION_STATES, filter, foldText, normalize, search, stateOf } from "./animation-catalog-state.js";
 
 const origin = new URL(process.env.STUDIO_URL ?? "http://127.0.0.1:8009");
 const dockerInternal = process.env.STUDIO_DOCKER_INTERNAL === "1" && origin.hostname === "studio";
@@ -223,19 +224,27 @@ function createServer() {
     return { id: item.id, type: item.type, name: item.name, path: item.path, status: item.status,
       durationSeconds: item.durationSeconds ?? null, rigSignature: item.rigSignature ?? null,
       sourceAsset: item.sourceAsset, character: item.character ?? null,
-      ...(item.type === "animation" ? { bones: item.bones ?? [] } : {}) };
+      ...(item.type === "animation" ? { bones: item.bones ?? [], package: item.package ?? "", group: item.group ?? "",
+        displayName: item.displayName ?? item.name, state: item.state ?? stateOf(item), diagnostic: item.diagnostic ?? "" } : {}) };
   }
-  tool("search_action_sources", "Lista clips e props publicados para compor ações, paginados. Filtre por tipo ou texto.", {
-    query: z.string().max(120).default(""), type: z.enum(["animation", "prop"]).optional(), ...pageInput,
+  // Spec 130: busca sem acento por nome/pacote/grupo, filtro de grupo e de estado; padrão = só prontos (como antes).
+  tool("search_action_sources", "Lista clips e props publicados para compor ações, paginados. Filtre por tipo, texto (sem acento, em nome, pacote e grupo), grupo (ex.: Work/Fishing) e estado (ready, not-prepared, incompatible, ignored; padrão ready).", {
+    query: z.string().max(120).default(""), type: z.enum(["animation", "prop"]).optional(),
+    group: z.string().max(200).default(""), state: z.enum(ANIMATION_STATES).optional(), ...pageInput,
   }, async input => {
     const answer = await request("sources");
     if (answer.status !== 200) return answer;
-    const query = input.query.trim().toLocaleLowerCase("pt-BR");
-    const matching = answer.result.items.filter(item => item.status === "ready" && (!input.type || item.type === input.type) &&
-      (item.name + " " + item.path).toLocaleLowerCase("pt-BR").includes(query));
+    const wanted = input.state ?? "ready";
+    const candidates = answer.result.items.filter(item => !input.type || item.type === input.type);
+    const animations = normalize(candidates.filter(item => item.type === "animation"));
+    const animationIds = new Set(animations.map(item => item.id));
+    const matchingAnimations = filter(search(animations, input.query), { state: wanted, group: input.group });
+    const matchingProps = candidates.filter(item => item.type === "prop" && item.status === "ready" && wanted === "ready" && !input.group &&
+      foldText(item.name + " " + item.path).includes(foldText(input.query)));
+    const matching = [...matchingAnimations, ...matchingProps.filter(item => !animationIds.has(item.id))];
     const offset = Number(input.cursor ?? 0);
     return { ...answer, result: { generationId: answer.result.generationId, items: matching.slice(offset, offset + input.limit).map(sourceSummary),
-      nextCursor: offset + input.limit < matching.length ? String(offset + input.limit) : null } };
+      nextCursor: offset + input.limit < matching.length ? String(offset + input.limit) : null, total: matching.length } };
   });
   tool("list_actions", "Lista ações salvas (id, nome, revisão, versão, segmentos, rig, modo de repetição, data e obsolescência), filtradas por nome e paginadas.", {
     query: z.string().max(120).default(""), ...pageInput,

@@ -119,11 +119,11 @@ check("#authoringButton dentro de #studioSettings", await page.$eval("#authoring
 // 4. Rascunho da Ação: marcador não salvo, prévia e troca de tela.
 await page.goto(advancedUrl + "#acao");
 await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action", null, { timeout: 15000 });
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 }).catch(() => {});
-const clipValues = await page.$$eval("#actionClip option", (options) => options.filter((o) => !o.disabled && o.value).map((o) => o.value));
+await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 }).catch(() => {});
+const clipValues = await page.$$eval("#actionClipPicker .clip-option.state-ready", (nodes) => nodes.map((n) => n.dataset.id));
 if (clipValues.length) {
   const clipValue = clipValues[0];
-  await page.selectOption("#actionClip", clipValue);
+  await page.click(`#actionClipPicker .clip-option[data-id="${clipValue}"]`);
   await page.click("#addActionClip");
   const dotShown = await page.$eval("#tabAction .unsaved-dot", (dot) => !dot.hidden).catch(() => false);
   const segments = await page.$$eval("#sequenceSegments > li", (items) => items.length);

@@ -6,6 +6,7 @@
     <title>Freyja Studio · prova de encaixe</title>
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./studio-shell.css">
+    <link rel="stylesheet" href="./animation-picker.css">
     <script type="importmap">
       {
         "imports": {
@@ -99,8 +100,7 @@
           </div>
           <button id="cancelFolderSelection" type="button" hidden>Cancelar espera</button>
           <p id="folderSelectionStatus" class="hint" role="status" aria-live="polite"></p>
-          <p class="hint">Catálogos `models.json`, `animations.json` e `props.json` são saídas preparadas. O encaixe salvo fica em Attachments; GLBs e índice de prévia permanecem no cache do Studio.</p>
-          <div class="source-steps">
+          <p class="hint">Catálogos `models.json`, `animations.json` e `props.json` são saídas preparadas. O encaixe salvo fica em Attachments; GLBs e índice de prévia permanecem no cache do Studio.</p>          <div class="source-steps">
             <div class="source-step">
               <h3><span>1</span> Modelo</h3>
               <label for="sourceCharacter">Perfil disponível</label>
@@ -109,8 +109,9 @@
             </div>
             <div class="source-step">
               <h3><span>2</span> Animação</h3>
-              <label for="sourceClip">Escolha uma animação preparada</label>
-              <select id="sourceClip"><option value="">Nenhuma animação pronta</option></select>
+              <span id="sourceClipLabel" class="field-label">Escolha uma animação preparada</span>
+              <div id="sourceClipPicker"></div>
+              <input id="sourceClip" type="hidden" value="">
               <p id="sourceClipStatus" class="hint" role="status"></p>
             </div>
             <div class="source-step">
@@ -152,7 +153,9 @@
               <button id="loadAction" type="button">Abrir</button>
             </div>
           </details>
-          <label for="actionClip">Clip preparado <select id="actionClip"><option value="">Escolha um clip compatível</option></select></label>
+          <div class="action-clip-field"><span id="actionClipLabel">Clip preparado</span>
+            <div id="actionClipPicker"></div>
+            <input id="actionClip" type="hidden" value=""></div>
           <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
           <fieldset id="actionGotoFieldset" class="action-goto" disabled>
             <legend>Ir até (deslocamento)</legend>
@@ -421,6 +424,6 @@
         </div>
       </form>
     </dialog>
-    <script type="module" src="./app.js?v=113a"></script>
+    <script type="module" src="./app.js?v=130a"></script>
   </body>
 </html>

@@ -30,7 +30,7 @@ const errors = [];
 page.on("pageerror", error => errors.push(error.message));
 await page.goto(url + "#acao");
 await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action");
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 
 // Rótulos acessíveis: cada controle do bloco tem label associado.
 const labelled = await page.$$eval("#actionPropFieldset select, #actionPropFieldset input", els => els.every(el => el.id &&
@@ -39,7 +39,7 @@ check("controles de prop e eventos têm rótulo", labelled);
 
 await page.fill("#actionName", "Pegar com ferramenta 109");
 for (const clip of clips) {
-  await page.selectOption("#actionClip", clip.id);
+  await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
   await page.click("#addActionClip");
 }
 check("prop só fica disponível com segmentos", !(await page.$eval("#actionProp", el => el.disabled)));
@@ -71,7 +71,7 @@ check("eventos salvos com IDs e tempos locais",
 
 // Reabre pelo ID na mesma página e compara os valores.
 await page.reload();
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 // "Abrir por ID" é o caminho avançado (spec 117): o bloco começa fechado.
 await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
 await page.fill("#actionIdInput", actionId);

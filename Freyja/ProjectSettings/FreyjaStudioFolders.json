@@ -1,17 +1,47 @@
 {
     "models": {
-        "guid": "8173b15bf29459e3970f4dfa5515d286",
-        "path": "Assets/_Project/Art/Characters/Residents",
+        "guid": "4a6691bd8b20748ee94f43d1bea70f16",
+        "path": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista",
         "diagnostic": ""
     },
     "animations": {
-        "guid": "a0545995f6bdc40828a17c2fc90c27df",
-        "path": "Assets/ThirdParty/Quaternius/Universal Animation Library",
+        "guid": "789f5a666e32d4e0db1f5d66c1398a72",
+        "path": "Assets/_Project/Art/Animations/Tools",
         "diagnostic": ""
     },
+    "animationFolders": [
+        {
+            "path": "Assets/_Project/Art/Animations/Tools",
+            "guid": "789f5a666e32d4e0db1f5d66c1398a72",
+            "label": "Projeto · Tools",
+            "diagnostic": "",
+            "enabled": true
+        },
+        {
+            "path": "Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE",
+            "guid": "32f8935631cea4a358c2aad428e5bf04",
+            "label": "Kevin Iglesias · Basic Motions",
+            "diagnostic": "",
+            "enabled": true
+        },
+        {
+            "path": "Assets/Kevin Iglesias/Human Animations",
+            "guid": "78c9c3024ec4a47bebf29cab6e26c100",
+            "label": "Kevin Iglesias · Human Animations",
+            "diagnostic": "",
+            "enabled": true
+        },
+        {
+            "path": "Assets/ThirdParty/Quaternius/Universal Animation Library",
+            "guid": "a0545995f6bdc40828a17c2fc90c27df",
+            "label": "Quaternius · Universal Animation Library",
+            "diagnostic": "",
+            "enabled": true
+        }
+    ],
     "props": {
-        "guid": "a2f928884c4e5eaabcb73a8776e92386",
-        "path": "Assets/_Project/Art/Props/Gameplay",
+        "guid": "6ad69b208c87b4dfb8caff93e4862eab",
+        "path": "Assets/_Project/Art/Props/Tools",
         "diagnostic": ""
     },
     "animationOutput": {

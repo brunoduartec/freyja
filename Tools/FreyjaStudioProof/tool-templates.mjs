@@ -44,14 +44,25 @@ export function toolLibrary(catalog) {
   const ready = items.filter((item) => item.status === "ready" && item.previewPath && UNITY_ID.test(item.id ?? ""));
   const character = ready.find((item) => item.type === "model" && inFolder(item, TOOL_FOLDERS.models)) ?? null;
   const characterKey = character ? `${character.guid}:${character.localFileId}` : "";
+  // Spec 130: clipes de qualquer pasta configurada (catálogo com `package`/`state`); catálogo antigo segue por TOOL_FOLDERS.animations.
+  const usableAnimation = (item) => item.package !== undefined ? true : inFolder(item, TOOL_FOLDERS.animations);
   const animations = ready
-    .filter((item) => item.type === "animation" && inFolder(item, TOOL_FOLDERS.animations))
+    .filter((item) => item.type === "animation" && usableAnimation(item) && animationState(item) === "ready")
     .filter((item) => !characterKey || `${item.character?.guid}:${item.character?.localFileId}` === characterKey)
     .filter((item) => Array.isArray(item.bones) && item.bones.length > 0)
     .map((item) => ({
       id: item.id, name: item.name, path: item.path, previewPath: item.previewPath, exportedName: item.exportedName,
       durationSeconds: item.durationSeconds, loop: Boolean(item.loop), bones: item.bones,
       sourceAsset: { guid: item.guid, localFileId: item.localFileId },
+      package: item.package ?? "", group: item.group ?? "", displayName: item.displayName || item.name,
+    }));
+  // Todos os clipes do catálogo (inclusive não preparados, incompatíveis e ignorados) para o seletor pesquisável.
+  const catalogAnimations = items
+    .filter((item) => item.type === "animation" && UNITY_ID.test(item.id ?? ""))
+    .map((item) => ({
+      id: item.id, name: item.name, displayName: item.displayName || item.name, path: item.path,
+      package: item.package ?? "", group: item.group ?? "", durationSeconds: Number(item.durationSeconds) || 0,
+      loop: Boolean(item.loop), state: animationState(item), diagnostic: item.diagnostic ?? "",
     }));
   const props = ready
     .filter((item) => item.type === "prop" && inFolder(item, TOOL_FOLDERS.props))
@@ -62,17 +73,24 @@ export function toolLibrary(catalog) {
       sourceAsset: { guid: item.guid, localFileId: item.localFileId },
     }));
   const pending = items.filter((item) => item.status !== "ready" &&
-    (inFolder(item, TOOL_FOLDERS.animations) || inFolder(item, TOOL_FOLDERS.props)))
+    ((item.type === "animation" && usableAnimation(item)) || inFolder(item, TOOL_FOLDERS.props)))
     .map((item) => ({ name: item.name, path: item.path, status: item.status, diagnostic: item.diagnostic ?? "" }));
   return {
     generationId: catalog?.generationId ?? "",
     folders: TOOL_FOLDERS,
     character: character && { id: character.id, name: character.name, path: character.path },
     animations: animations.sort((a, b) => a.name.localeCompare(b.name)),
+    catalog: catalogAnimations,
     props: props.sort((a, b) => a.name.localeCompare(b.name)),
     referenceCharacterHeightMeters: catalog?.referenceCharacterHeightMeters ?? null,
     pending,
   };
+}
+
+/** Estado do clipe no catálogo: `state` novo ou, em catálogos antigos, `status`. */
+function animationState(item) {
+  if (["ready", "not-prepared", "incompatible", "ignored"].includes(item.state)) return item.state;
+  return item.status === "ready" ? "ready" : "not-prepared";
 }
 
 function finiteArray(value, length, field) {

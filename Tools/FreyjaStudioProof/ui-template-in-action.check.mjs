@@ -63,18 +63,10 @@ try {
   check("nota e link 'Editar no Template' visíveis", !(await page.$eval("#templateLockNote", el => el.hidden)) &&
     (await page.getAttribute("#editTemplateLink", "href")) === "/?template=" + encodeURIComponent(fishing.file));
 
-  // Pegar balde tem outro prop: recusa com oferta de só o clip.
-  await page.selectOption("#actionTemplate", bucket.file);
-  await page.waitForFunction(() => !document.querySelector("#addActionTemplate").disabled, null, { timeout: 60000 });
-  await page.selectOption("#actionTemplatePhase", "enter");
-  await page.click("#addActionTemplate");
-  await page.waitForFunction(() => !document.querySelector("#offerClipOnly").hidden, null, { timeout: 20000 });
-  check("prop diferente recusado com oferta de só o clip", /outro prop/.test(await page.textContent("#actionTemplateStatus")));
-  await page.click("#offerClipOnly");
-  await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success", null, { timeout: 20000 });
+  // Spec 119: o segundo prop em outra mão (Pegar balde) vira nova instância v7 e é coberto por ui-action-multiprop.check.mjs; aqui a ação segue só com a vara.
   const segmentLabels = await page.$$eval("#sequenceSegments li", items => items.map(item => item.textContent));
-  check("só o clip de Pegar balde entra na Entrada, antes da Execução", segmentLabels.length === 2 &&
-    /de template: Pegar balde/.test(segmentLabels[0]) && /de template: Pescar com vara/.test(segmentLabels[1]), segmentLabels.join(" | "));
+  check("a ação guarda só o clip da vara na Execução", segmentLabels.length === 1 &&
+    /de template: Pescar com vara/.test(segmentLabels[0]), segmentLabels.join(" | "));
 
   // Salvar, reabrir e conferir a origem.
   await page.click("#saveAction");
@@ -94,7 +86,7 @@ try {
   await page.click("#actionAdvanced summary");
   await page.fill("#actionIdInput", savedId);
   await page.click("#loadAction");
-  await page.waitForFunction(() => document.querySelectorAll("#sequenceSegments li").length === 2, null, { timeout: 30000 });
+  await page.waitForFunction(() => document.querySelectorAll("#sequenceSegments li").length === 1, null, { timeout: 30000 });
   check("ação reaberta mantém o encaixe somente leitura", await page.$eval("#fitScale", el => el.disabled));
 
   // T006: template de teste (criado e apagado pelo check) muda de revisão; a ação mostra o aviso e Atualizar aplica a nova.

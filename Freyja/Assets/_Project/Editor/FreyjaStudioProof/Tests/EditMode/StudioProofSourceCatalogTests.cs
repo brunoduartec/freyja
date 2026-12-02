@@ -28,9 +28,13 @@ namespace Freyja.StudioProof.Tests
             AssetDatabase.AddObjectToAsset(second, first);
             AssetDatabase.SaveAssets();
             var folders = Activator.CreateInstance(catalog.GetNestedType("Folders", Flags), true);
-            var folder = folders.GetType().GetField("animations", Flags).GetValue(folders);
+            var folder = Activator.CreateInstance(catalog.GetNestedType("AnimationFolder", Flags), true);
             folder.GetType().GetField("guid", Flags).SetValue(folder, AssetDatabase.AssetPathToGUID(Root + "/Nested"));
             folder.GetType().GetField("path", Flags).SetValue(folder, Root + "/Nested");
+            folder.GetType().GetField("enabled", Flags).SetValue(folder, true);
+            var list = Array.CreateInstance(catalog.GetNestedType("AnimationFolder", Flags), 1);
+            list.SetValue(folder, 0);
+            folders.GetType().GetField("animationFolders", Flags).SetValue(folders, list);
             var discover = catalog.GetMethod("Discover", Flags);
             var entries = ((IEnumerable)discover.Invoke(null, new[] { folders })).Cast<object>().ToArray();
             Assert.That(entries.Length, Is.EqualTo(2));
@@ -111,6 +115,18 @@ namespace Freyja.StudioProof.Tests
         private object CreateFolders(string category, string path)
         {
             var folders = Activator.CreateInstance(catalog.GetNestedType("Folders", Flags), true);
+            if (category == "animations")
+            {
+                // Spec 130: animações são uma lista de pastas (animationFolders).
+                var entry = Activator.CreateInstance(catalog.GetNestedType("AnimationFolder", Flags), true);
+                entry.GetType().GetField("guid", Flags).SetValue(entry, AssetDatabase.AssetPathToGUID(path));
+                entry.GetType().GetField("path", Flags).SetValue(entry, path);
+                entry.GetType().GetField("enabled", Flags).SetValue(entry, true);
+                var list = Array.CreateInstance(catalog.GetNestedType("AnimationFolder", Flags), 1);
+                list.SetValue(entry, 0);
+                folders.GetType().GetField("animationFolders", Flags).SetValue(folders, list);
+                return folders;
+            }
             var folder = folders.GetType().GetField(category, Flags).GetValue(folders);
             folder.GetType().GetField("guid", Flags).SetValue(folder, AssetDatabase.AssetPathToGUID(path));
             folder.GetType().GetField("path", Flags).SetValue(folder, path);

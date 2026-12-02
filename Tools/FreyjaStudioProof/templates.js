@@ -6,6 +6,7 @@ import { previewTransformToUnity } from "./attachment-transform.js";
 import { IDENTITY_TRANSFORM, canSave, draftFromTemplate, emptyDraft, handBone, isDirty, savePayload } from "./tool-template-state.js";
 import { boneLocalToTemplate, handScaleOf, templateToFit as templateToBoneLocal } from "./template-fit.js";
 import { clampTemplateScale, maxTemplateScale, propSizeReport } from "./prop-size.js";
+import { mountAnimationPicker } from "./animation-picker.js";
 
 const $ = (id) => document.getElementById(id);
 const NEW = "";
@@ -72,11 +73,15 @@ function renderTemplates() {
     new Option(item.file === NEW ? item.name : `${item.name} · ${item.prop ?? ""}`, item.file, false, item.file === (state.draft?.file ?? NEW))));
 }
 
+// Spec 130: o seletor recebe todos os clipes do catálogo; só os prontos (state "ready") são escolhíveis.
+// Catálogo antigo, sem a lista completa, usa a lista de utilizáveis.
+const animationCatalog = () => state.library.catalog ?? state.library.animations.map((item) => ({ ...item, state: "ready" }));
+const animationPicker = mountAnimationPicker({ root: $("animationPicker"), input: $("animation"), labelId: "animationLabel", idPrefix: "tpl-clip" });
+
 function renderForm() {
   const draft = state.draft;
   $("name").value = draft.name;
-  fillSelect($("animation"), state.library.animations, draft.animationId,
-    (item) => `${item.name} · ${Number(item.durationSeconds).toFixed(1)} s`);
+  animationPicker.setItems(animationCatalog(), { selectedId: draft.animationId });
   fillSelect($("prop"), state.library.props, draft.propId);
   for (const button of document.querySelectorAll("[data-hand]")) {
     button.setAttribute("aria-checked", String(button.dataset.hand === draft.hand));

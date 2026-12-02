@@ -62,7 +62,7 @@ const openFromLibrary = async () => {
   fresh.on("dialog", dialog => dialog.accept());
   await fresh.goto(url + "#acao");
   await fresh.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action", null, { timeout: 20000 });
-  await fresh.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+  await fresh.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
   await fresh.fill("#actionLibraryQuery", created.name);
   await fresh.locator(".action-library-item", { hasText: created.name }).first().getByRole("button", { name: `Abrir ${created.name}` }).click();
   try {

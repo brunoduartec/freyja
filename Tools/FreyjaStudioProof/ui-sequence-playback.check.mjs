@@ -34,10 +34,10 @@ const errors = [];
 page.on("pageerror", error => errors.push(error.message));
 await page.goto(url + "#acao");
 await page.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action");
-await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 
 for (const clip of clips) {
-  await page.selectOption("#actionClip", clip.id);
+  await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
   await page.click("#addActionClip");
 }
 check("três segmentos no rascunho", await page.locator("#sequenceSegments > li").count() === 3);

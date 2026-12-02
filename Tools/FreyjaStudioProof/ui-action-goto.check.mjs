@@ -75,7 +75,7 @@ const gotoApi = (id) => api("/" + id).then(r => r.json());
 try {
   await page.goto(url + "#acao");
   await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 }).catch(() => {});
-  await page.waitForSelector("#actionClip option", { state: "attached", timeout: 20000 });
+  await page.waitForSelector("#actionClipPicker .clip-option", { state: "attached", timeout: 20000 });
   await openAction(baseAction);
   check("ação v5 abre e o painel Ir até fica disponível", await page.isEnabled("#addActionGoto"), await status());
 
@@ -95,7 +95,7 @@ try {
   await page.click("#addActionGoto");
   await page.click("#gotoUpgradeConfirm");
   await waitStatus('"Ir até');
-  await page.selectOption("#actionClip", { value: pescar.id });
+  await page.click(`#actionClipPicker .clip-option[data-id="${pescar.id}"]`);
   await page.click("#addActionClip");
   await page.waitForFunction(() => document.querySelectorAll("#sequenceSegments > li").length === 3, null, { timeout: 15000 });
   const composed = await listText();
@@ -110,7 +110,7 @@ try {
   check("salvo como v6 com goto no início e destino de local", saved.schemaVersion === 6 && saved.segments[0].kind === "goto" &&
     saved.segments[0].destination.location === "pier_fishing_point" && saved.segments.length === 3, `v${saved.schemaVersion}`);
   await page.reload();
-  await page.waitForSelector("#actionClip option", { state: "attached", timeout: 20000 });
+  await page.waitForSelector("#actionClipPicker .clip-option", { state: "attached", timeout: 20000 });
   await openAction(baseAction);
   check("reabre com o mesmo destino, ordem e prévia", (await listCount()) === 3 && (await listText())[0].includes("Cais · ponto de pesca"));
   check("timeline mostra o bloco tracejado Ir até", (await page.locator("#timelineLanes .timeline-clip.goto").count()) === 1);
@@ -168,7 +168,7 @@ try {
 
   // Buscar água (v6 criada pela API): clip, entrega, clip.
   await page.reload();
-  await page.waitForSelector("#actionClip option", { state: "attached", timeout: 20000 });
+  await page.waitForSelector("#actionClipPicker .clip-option", { state: "attached", timeout: 20000 });
   await openAction(waterAction);
   const waterList = await listText();
   check("Buscar água abre com Ir até · Entrega entre dois clips", waterList.length === 3 && waterList[1].includes("Ir até · Entrega"), waterList.map(t => t.slice(0, 26)).join(" | "));

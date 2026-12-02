@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
   actionId: 00d01a44-e3a4-4ae1-804e-c5349822e788
   actionName: "Pescar: lan\xE7ar a vara e pescar"
-  revision: b812ffb1c96da53a886cea481430c867026e3ae161e1139b340ba007e50ff724
-  catalogGenerationId: 5ff25ade84c9423eb80485164a934338
+  revision: e9e2e0dbb17f697f59df5088705a4cb5ae4cb04b38791f4f3a224bc242891270
+  catalogGenerationId: 220c150b68ff49beb0be19560f262bba
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
   rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
@@ -34,6 +34,10 @@ MonoBehaviour:
     speed: 1
     clipIn: 0
     clipOut: 1.3000001
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
   - segmentId: 6b1d76a2-51b9-4595-b3d3-45edd7577321
     clipGuid: 594d029f9dcf844f196258ad05f9aea8
     clipLocalFileId: 7400000
@@ -43,7 +47,11 @@ MonoBehaviour:
     speed: 1
     clipIn: 0
     clipOut: 4
-  appliedStateHash: f62ab4220917c0256a36fadbde2d88be34e553376c2e7f10d53c5cbfb6a9c0e4
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: c8029cbf21753187c9c16fcbad693d611c452ad8d3d77d769bf0ce07c2c6de2c
   propInstanceId: 2f423838-01dd-4046-9eb6-95c2f41db434
   propAnchorSemanticId: RightHand
   propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand
@@ -59,13 +67,26 @@ MonoBehaviour:
     segmentId: 634aabac-4628-482d-9760-954f4f7d3eb7
     globalTimeSeconds: 0
     localTimeSeconds: 0
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 1, y: 1, z: 1}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 1}
   - eventId: bcde131c-c1e6-431a-a974-fa15600dd357
     propInstanceId: 2f423838-01dd-4046-9eb6-95c2f41db434
     eventType: detach
     segmentId: 6b1d76a2-51b9-4595-b3d3-45edd7577321
     globalTimeSeconds: 0
     localTimeSeconds: 4
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 1, y: 1, z: 1}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 1}
   schemaVersion: 5
   repeatMode: until_stop
   repeatCount: 0
   stopMaxWaitSeconds: 5
+  props: []

@@ -48,7 +48,9 @@ namespace Freyja.StudioProof.Editor
             var folders = StudioProofSourceCatalog.LoadFolders();
             var discovered = StudioProofSourceCatalog.Discover(folders);
             var published = ReadPublishedReady();
-            var pending = discovered.Where(item => !onlyMissing || !published.Contains(item.type + "|" + item.id)).ToList();
+            // Spec 130: animações de outros pacotes só são preparadas pelo lote do Studio, não pelo preparo automático das ferramentas.
+            var pending = discovered.Where(item => (item.type != "animation" || item.path.StartsWith(StudioProofSourceCatalog.DefaultAnimationsFolder + "/", StringComparison.Ordinal)) &&
+                (!onlyMissing || !published.Contains(item.type + "|" + item.id))).ToList();
             if (pending.Count == 0)
             {
                 StudioProofExporter.RefreshPublishedSourceCatalog();

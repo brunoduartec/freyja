@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioActionLibrary
   actions:
   - {fileID: 11400000, guid: 50e072e1b84a64bdb989e69820a74ba9, type: 2}
+  - {fileID: 11400000, guid: 429c2e7e049834d299969050e6cf9f8d, type: 2}

@@ -160,6 +160,18 @@ Branch `119-multiple-props`. Automação em 02/12: npm 273/273, Edit Mode 222/22
 - [ ] **Aviso de template mudou**: editar o template de uma instância e ver o aviso com o botão Atualizar.
 - [ ] **Decidir**: habilitar o `transfer` (precisa de UI e medição preview × Unity) ou deixar no backlog.
 
+## 130 · Catálogo de animações
+
+Branch `130-catalogo-todas-animacoes`. Automação em 02/12: npm 301/301, Edit Mode 240/240, Play Mode 57/57, `ui-animation-catalog` 33/33. Relatório: `specs/130-catalogo-todas-animacoes/report.md`. Evidência: `Artifacts/validacao-manual/130-pacotes/`.
+
+- [ ] **Avaliar as decisões e o risco da geração do catálogo** no `report.md` (ações ficam "obsoletas" a cada publicação do Unity).
+- [ ] **Template Editor**: abrir `/` e ver o seletor de animações com ~174 clipes agrupados por pacote; buscar "fishing", filtrar por estado e por loop; escolher um clipe a preparar.
+- [ ] **Preparar em lote**: "Preparar visíveis" com um grupo pequeno; ver o progresso, cancelar no meio e conferir que os preparados viram prontos.
+- [ ] **Pastas**: em Configurações adicionar, desativar e remover uma pasta de animação; remover uma pasta tira só os clipes dela; sugestões só com confirmação.
+- [ ] **Usar um clipe de pacote**: criar um template com o clipe (por exemplo Fishing 01 · Begin), usar na aba Ação, salvar, reabrir e importar.
+- [ ] **No jogo**: executar no Ivo uma ação com clipe de pacote (agenda temporária) e ver o clipe tocar.
+- [ ] **Decidir**: re-baseline automático de ações obsoletas; nomes do Quaternius (`Armature|...`); data da geração do catálogo no seletor.
+
 ## Defeitos encontrados na validação de 01/12 (a corrigir)
 
 - [ ] **Ação com fases + template exige confirmar conversão para v5** por um `window.confirm`; sem aceitar o diálogo o prop não entra (`114-ciclo` / 129). Avaliar se a conversão deve ser mais clara na interface.

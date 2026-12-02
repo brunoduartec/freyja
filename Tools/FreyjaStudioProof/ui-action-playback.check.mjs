@@ -38,12 +38,12 @@ const previewMax = () => page.$eval("#time", el => Number(el.max));
 try {
   await page.goto(url + "#acao");
   await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
-  await page.waitForFunction(() => document.querySelectorAll("#actionClip option").length > 1, null, { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 
   check("botão 'Pré-visualizar sequência' removido", (await page.$("#previewSequence")) === null);
   await page.fill("#actionName", "Reproduzir 129");
   for (const clip of clips) {
-    await page.selectOption("#actionClip", clip.id);
+    await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
     await page.click("#addActionClip");
   }
   await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });

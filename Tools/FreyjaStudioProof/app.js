@@ -5,6 +5,7 @@ import { PreviewScene } from "./preview-scene.js?v=5";
 import { AuthoringValidationError, createAuthoringState } from "./authoring-state.js";
 import { animationMatchesProfile, animationsForProfile, buildPreparationRequest, folderRowState, identityKey, sourceCharacterProfiles as deriveCharacterProfiles } from "./source-library-state.js";
 import { mountStudioShell } from "./studio-shell.js";
+import { mountAnimationPicker } from "./animation-picker.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, createGotoSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, segmentSeconds, sequenceDuration } from "./action-sequence-state.js";
 import { GOTO_ROLES, GOTO_ROLE_HELP, GOTO_ROLE_LABELS, GotoRuleError, PREVIEW_MAX_SECONDS, PREVIEW_MIN_SECONDS, destinationFromValue, destinationValue, gotoLabel, isGotoSegment, locationGroups, locationIndex, validateGotoSequence } from "./action-goto.js";
@@ -29,6 +30,9 @@ function reorderSequenceSegment(segmentId, targetIndex) {
 }
 
 const $ = (id) => document.getElementById(id);
+// Seletores pesquisáveis de animação (spec 130): o campo oculto guarda o id escolhido e dispara change, como o select antigo.
+const actionClipPicker = mountAnimationPicker({ root: $("actionClipPicker"), input: $("actionClip"), labelId: "actionClipLabel", idPrefix: "act-clip" });
+const sourceClipPicker = mountAnimationPicker({ root: $("sourceClipPicker"), input: $("sourceClip"), labelId: "sourceClipLabel", idPrefix: "src-clip" });
 const locationParams = new URLSearchParams(window.location.search);
 const requestedSample = locationParams.get("sample");
 if ([...$("activitySample")?.options ?? []].some((option) => option.value === requestedSample)) {
@@ -564,21 +568,25 @@ function timingControlsFor(segment, label) {
 
 function renderActionComposer() {
   const segments = state.actionDraft?.segments ?? [];
-  const clipSelect = $("actionClip");
-  const selectedClip = clipSelect.value;
-  const allReady = (sourceCatalog?.items ?? []).filter((item) => item.type === "animation" && item.status === "ready");
-  const compatible = state.actionDraft ? allReady.filter((item) => sequenceRigMatches(state.actionDraft, item))
-    : state.actionProfileFilter ? allReady.filter((item) => animationMatchesProfile(item, state.actionProfileFilter)) : allReady;
-  // Sequências não aceitam clips em loop: eles aparecem desabilitados em vez de falhar só depois do clique.
-  const accepted = compatible.filter((item) => !item.loop);
+  const selectedClip = $("actionClip").value;
+  const inScope = (item) => state.actionDraft ? sequenceRigMatches(state.actionDraft, item)
+    : state.actionProfileFilter ? animationMatchesProfile(item, state.actionProfileFilter) : true;
+  // Spec 130: todos os clipes aparecem. Os que não servem a esta ação (rig diferente, loop) ficam visíveis,
+  // não selecionáveis e com o motivo. Sequências não aceitam clips em loop.
+  const clips = (sourceCatalog?.items ?? []).filter((item) => item.type === "animation").map((item) => {
+    const base = item.state ?? (item.status === "ready" ? "ready" : "not-prepared");
+    if (base !== "ready") return { ...item, state: base };
+    if (!inScope(item)) return { ...item, state: "incompatible", diagnostic: state.actionDraft ? "Rig diferente do da ação em edição." : "Não corresponde ao modelo escolhido." };
+    if (item.loop) return { ...item, state: "incompatible", diagnostic: "Clipe em loop: sequências não aceitam loop." };
+    return { ...item, state: "ready" };
+  });
+  const accepted = clips.filter((item) => item.state === "ready");
   const keep = accepted.some((item) => item.id === selectedClip) ? selectedClip : accepted[0]?.id ?? "";
-  fillSelect(clipSelect, [{ id: "", name: accepted.length ? "Escolha um clip preparado" : "Nenhum clip compatível" },
-    ...compatible.map((item) => ({ ...item, disabled: Boolean(item.loop),
-      name: `${item.name} · ${item.durationSeconds.toFixed(3)} s${item.loop ? " · loop · não aceito" : ""}` }))], "name", keep);
-  $("addActionClip").disabled = !clipSelect.value || segments.length >= maxSequenceSegments;
+  actionClipPicker.setItems(clips, { selectedId: keep });
+  $("addActionClip").disabled = !$("actionClip").value || segments.length >= maxSequenceSegments;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
   if (sourceCatalog && $("actionComposerStatus").textContent === "Aguardando catálogo de animações.") {
-    setActionComposerStatus(compatible.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
+    setActionComposerStatus(accepted.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
   }
   updateWorkspaceChrome();
   renderActionProp();
@@ -1112,8 +1120,7 @@ function renderSourceCatalog() {
   const { compatible: readyAnimations, otherModel } = animationsForProfile(items, currentProfile);
   $("composeWithProfile").disabled = !currentProfile || readyAnimations.length === 0;
   const readyProps = broadPropsFolder ? [] : items.filter(item => item.type === "prop" && item.status === "ready");
-  fillSelect($("sourceClip"), [{ id: "", name: readyAnimations.length ? "Escolha uma animação" : "Nenhuma animação pronta para este modelo" },
-    ...readyAnimations.map(item => ({ ...item, name: `${item.name} · ${item.path}` }))], "name", $("sourceClip").value);
+  sourceClipPicker.setItems(composerClipItems(items, currentProfile), { selectedId: $("sourceClip").value });
   fillSelect($("sourceProp"), [{ id: "", name: readyProps.length ? "Escolha um prop" : "Nenhum prop pronto" },
     ...readyProps.map(item => ({ ...item, name: `${item.name} · ${item.path}` }))], "name", $("sourceProp").value);
   const unpreparedAnimations = items.filter(item => item.type === "animation" && item.status !== "ready").length;
@@ -2503,8 +2510,21 @@ function updateSourceChoice() {
     " · " + profile + Number(prop.preparedScaleFactor || 1).toPrecision(3) +
     ". O multiplicador abaixo ajusta o encaixe na mão.";
 }
+// Spec 130: o seletor pesquisável mostra todos os clipes; só os prontos para o perfil escolhido são selecionáveis.
+// Pronta para outro modelo, incompatível ou ignorada aparece com o motivo e não pode ser usada.
+function composerClipItems(items, profile) {
+  return items.filter(item => item.type === "animation").map(item => {
+    const base = item.state ?? (item.status === "ready" ? "ready" : "not-prepared");
+    if (base !== "ready") return { ...item, state: base };
+    if (!profile) return { ...item, state: "incompatible", diagnostic: "Escolha um modelo para usar esta animação." };
+    if (!animationMatchesProfile(item, profile)) {
+      return { ...item, state: "incompatible", diagnostic: `Pronta para outro modelo. Escolha esse modelo ou prepare a animação para ${profile.name}.` };
+    }
+    return { ...item, state: "ready" };
+  });
+}
 $("sourceCharacter").addEventListener("change", () => {
-  fillSelect($("sourceClip"), [{ id: "", name: "Escolha uma animação compatível" }], "name");
+  sourceClipPicker.setItems([], { selectedId: "" });
   renderSourceCatalog();
 });
 $("sourceClip").addEventListener("change", updateSourceChoice);
