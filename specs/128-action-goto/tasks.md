@@ -17,9 +17,9 @@
 
 ## Phase 2b: US4 — Pontos de frente e praia
 
-- [ ] T005a [P] Testes Edit Mode do validador: toda construção com `front_*` na NavMesh, filho da rede e com caminho desde `square_largo`; ponto fora da NavMesh/da rede/sem caminho é diagnosticado; praia com 3 pontos.
-- [ ] T005b Implementar a ferramenta de Editor que cria/atualiza os pontos `front_<id>` das 17 construções e `beach_west/center/east`, registrando-os no `NpcLocationRegistry` (filhos da rede de waypoints, idempotente, preserva ajustes manuais).
-- [ ] T005c Rodar a ferramenta na `Ilha_Principal`, revisar os pontos no Editor (captura de cada frente), salvar a cena e anexar a lista de ids em `quickstart.md`; Play Mode: o Ivo anda até a frente da Igreja, da Venda e de uma casa.
+- [ ] T005a [P] Testes Edit Mode do validador: toda construção com `front_*` na NavMesh, filho da rede e com caminho desde `square_largo`; ponto fora da NavMesh/da rede/sem caminho é diagnosticado; praia com 3 pontos e poço com `well_water`.
+- [ ] T005b Implementar a ferramenta de Editor que cria/atualiza os pontos `front_<id>` das 17 construções e `beach_west/center/east` e `well_water` (ao lado do poço `StoneWell_CollectWater`), registrando-os no `NpcLocationRegistry` (filhos da rede de waypoints, idempotente, preserva ajustes manuais).
+- [ ] T005c Rodar a ferramenta na `Ilha_Principal`, revisar os pontos no Editor (captura de cada frente), salvar a cena e anexar a lista de ids em `quickstart.md`; Play Mode: o Ivo anda até a frente da Igreja, da Venda, de uma casa e do poço (fixture "Buscar água": ir até `well_water`, pegar o balde, voltar).
 
 ## Phase 3: US1 — Compor (P1)
 
