@@ -81,6 +81,19 @@
         { "action": "move_to", "point": "target" },
         { "action": "wait", "until": "duration", "durationSeconds": 1800 }
       ]
+    },
+    {
+      "activityId": "studio_sentar_banco",
+      "source": { "actionId": "864d3158-dbeb-43dd-8312-b23ccce8e85e", "revision": "13e59177f4a5d97b610df3ec7c112f7df9b1a7b421ad13416ab10d3b76dc8d8d", "template": "at_slot", "hash": "416ce0f4ed61fed5b11c48c1f74be6268ace6c655b3b58757fd4d8e43b3aa8fa" },
+      "steps": [
+        { "action": "find_target", "capability": "sit", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:864d3158-dbeb-43dd-8312-b23ccce8e85e", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
     }
   ]
 }
