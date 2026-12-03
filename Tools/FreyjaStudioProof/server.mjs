@@ -15,7 +15,9 @@ import { catalogCompatibility } from "./action-catalog-compat.js";
 import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { propPlansOf, sequenceTimingsOf } from "./action-scene-prep.js";
-import { publishedVisualOf } from "./interaction-visual.js";
+import { publishedVisualOf, visualOf, visualUrlOf } from "./interaction-visual.js";
+import { boundsInThree, facingReport, hasFullPose } from "./interaction-editor-view.js";
+import { InteractionPlaybackError, playbackPlanOf } from "./interaction-playback.js";
 import { checkPropEvents, PROP_HANDS, PROP_MAX_INSTANCES, PropEventError } from "./action-event-state.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -117,7 +119,7 @@ const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "actio
   "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-scene-prep.js", "action-timeline.js",
   "attachment-transform.js", "interaction-frame.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js",
-  "interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js"]);
+  "interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js", "interaction-markers.js"]);
 
 function httpError(status, message) {
   return Object.assign(new Error(message), { status });
@@ -1308,6 +1310,87 @@ async function interactionApplyStatus(id) {
   throw new InteractionProfileError(404, "Nenhum pedido de aplicação para este perfil.", "apply_request_not_found");
 }
 
+
+// Captura de perfil (spec 134, FR-003): objeto, marcadores e a ação publicada no ponto de uso do slot, pela mesma preparação
+// do editor. O PNG vem com revisão do perfil, geração do catálogo, slot e instante; nada é gravado no perfil.
+const INTERACTION_CAPTURE_FIELDS = ["revision", "slotId", "timeSeconds", "cameraPreset", "width", "height"];
+async function renderInteractionCapture(id, input) {
+  const bad = (field, message) => Object.assign(new InteractionProfileError(400, message, "invalid_capture"), { field });
+  if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).some(key => !INTERACTION_CAPTURE_FIELDS.includes(key))) {
+    throw bad("document", "Campos de captura ausentes ou não suportados.");
+  }
+  if (!Number.isInteger(input.revision) || input.revision < 1) throw bad("revision", "Revisão do perfil inválida.");
+  if (typeof input.slotId !== "string" || !input.slotId) throw bad("slotId", "Informe o slot.");
+  const timeSeconds = input.timeSeconds ?? 0;
+  if (!Number.isFinite(timeSeconds) || timeSeconds < 0) throw bad("timeSeconds", "Tempo inválido.");
+  const view = input.cameraPreset ?? "context";
+  if (!["context", "slot"].includes(view)) throw bad("cameraPreset", "Vista deve ser context ou slot.");
+  const { width, height } = input;
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 320 || height < 320 || width > 1920 || height > 1080 ||
+      width * height > MAX_CAPTURE_PIXELS) throw bad("width", "Tamanho deve ficar entre 320×320 e 1920×1080, com até 2 megapixels.");
+  if (rendering) throw httpError(429, "Já existe uma captura em andamento.");
+  rendering = true;
+  try {
+    const profile = await interactionProfiles.get(id);
+    if (profile.revision !== input.revision) {
+      throw new InteractionProfileError(412, `Revisão ${input.revision} desatualizada; a atual é ${profile.revision}. Releia o perfil.`,
+        "revision_conflict", { currentRevision: profile.revision });
+    }
+    const slot = profile.slots.find(entry => entry.slotId === input.slotId);
+    if (!slot) throw Object.assign(new InteractionProfileError(404, `Slot "${input.slotId}" não existe nesta revisão.`, "slot_not_found"), { field: "slotId" });
+    if (!slot.action) throw Object.assign(new InteractionProfileError(422, "O slot não tem ação publicada para reproduzir.", "slot_without_action"), { field: "slots.action" });
+    if (!hasFullPose(slot.use)) throw Object.assign(new InteractionProfileError(422, "O slot não tem ponto de uso completo (posição e rotação).", "slot_without_use"), { field: "slots.use" });
+    const action = await readAction(slot.action.id);
+    if (String(action.revision) !== String(slot.action.revision)) {
+      throw Object.assign(new InteractionProfileError(409, "A ação mudou depois do perfil (revisão da ação diferente da gravada no slot).", "action_revision_mismatch",
+        { actionRevision: action.revision }), { field: "slots.action.revision" });
+    }
+    await validateActionCatalog(action, 409);
+    const catalog = await readSourceCatalog().catch(() => { throw httpError(503, "Catálogo do Studio indisponível."); });
+    const record = (catalog.interactionObjects ?? []).find(entry => entry.prefabGuid === profile.object.prefabGuid && String(entry.fileId) === String(profile.object.fileId)) ?? null;
+    let plan;
+    try { plan = playbackPlanOf(action, catalog.items); }
+    catch (error) {
+      if (error instanceof InteractionPlaybackError) throw Object.assign(new InteractionProfileError(422, error.message, error.code), { field: "slots.action" });
+      throw error;
+    }
+    const visual = record ? visualOf(record) : { status: "absent" };
+    const payload = {
+      items: plan.items, prep: plan.prep, slots: profile.slots, selectedSlotId: slot.slotId,
+      visual: visual.status === "ok" ? { url: visualUrlOf(visual.glb), position: visual.position, rotation: visual.rotation } : null,
+      bounds: boundsInThree(record?.bounds), timeSeconds, view, width, height,
+    };
+    const rendered = await import("./capture-runner.mjs").then(({ renderInteraction }) => renderInteraction("http://127.0.0.1:" + port, payload))
+      .catch(error => {
+        const message = String(error.message).split("\n")[0].replace(/^page\.evaluate: Error: /, "");
+        throw /janela da ação/.test(message) ? Object.assign(new InteractionProfileError(422, message, "time_out_of_window"), { field: "timeSeconds" })
+          : httpError(503, "Renderização indisponível: " + message);
+      });
+    const png = Buffer.from(rendered.pngBase64 ?? "", "base64");
+    let dimensions;
+    try { dimensions = pngDimensions(png); }
+    catch (error) { throw httpError(503, "Renderização devolveu PNG inválido: " + error.message); }
+    if (dimensions.width !== width || dimensions.height !== height) throw httpError(503, "Renderização devolveu outro tamanho.");
+    const captureDirectory = join(previewRoot, "captures");
+    await mkdir(captureDirectory, { recursive: true });
+    if (await realpath(captureDirectory) !== captureDirectory) throw httpError(403, "Raiz de capturas inválida.");
+    const stem = `interaction-${id}-r${profile.revision}-${slot.slotId}-${Math.round(timeSeconds * 1000)}ms-${view}-${width}x${height}`;
+    const facing = facingReport(slot, record?.bounds ?? null);
+    const metadata = {
+      schemaVersion: 1, profileId: id, profileRevision: profile.revision, slotId: slot.slotId, catalogGenerationId: catalog.generationId,
+      actionId: action.id, actionRevision: action.revision, timeSeconds, cameraPreset: view, width, height, camera: rendered.camera ?? null,
+      meshShown: visual.status === "ok", meshNote: visual.status === "ok" ? null : (visual.reason ?? "Sem malha do objeto: só limites e marcadores."),
+      useFront: facing.front, facesInsideObject: facing.inside, facingNote: facing.note,
+      pngPath: "captures/" + stem + ".png", metadataPath: "captures/" + stem + ".json", capturedAtUtc: new Date().toISOString(),
+    };
+    await writeFile(join(previewRoot, metadata.pngPath), png);
+    await writeAtomicJson(join(previewRoot, metadata.metadataPath), metadata);
+    return { ...metadata, pngBase64: png.toString("base64") };
+  } finally {
+    rendering = false;
+  }
+}
+
 async function handleInteractionProfiles(req, res, url) {
   const noStore = { "Cache-Control": "no-store" };
   const etagFor = (revision) => ({ ...noStore, ETag: '"' + revision + '"' });
@@ -1340,6 +1423,11 @@ async function handleInteractionProfiles(req, res, url) {
       return response(res, 202, accepted, noStore);
     }
     throw new InteractionProfileError(404, "Operação desconhecida.", "operation");
+  }
+  const captureMatch = route.match(/^\/([^/]+)\/capture$/);
+  if (captureMatch && req.method === "POST") {
+    if (!PROFILE_ID_PATTERN.test(captureMatch[1])) throw Object.assign(new InteractionProfileError(400, "ID inválido.", "invalid_id"), { field: "id" });
+    return response(res, 201, await renderInteractionCapture(captureMatch[1], await readBody(req, 4_096)), noStore);
   }
   const match = route.match(/^\/([^/]+)(\/export)?$/);
   if (!match) throw new InteractionProfileError(404, "Operação desconhecida.", "operation");

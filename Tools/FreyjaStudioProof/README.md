@@ -374,3 +374,28 @@ Tela somente leitura com uma linha por NPC e a régua de 24 h. O Unity resolve a
 ## Passo "Ir até" (spec 128, schema v6)
 
 No Composer, "Ir até" insere um deslocamento entre clips: destino por papel (alvo, aproximação, pose, entrega) ou por local (pontos do `NpcLocationRegistry`, listados por `GET /api/locations` a partir de `previews/locations.json`, exportado pelo Unity). Só existe em v6 (a primeira inserção pede confirmação inline); com repetição, só na Entrada. Ao publicar, cada deslocamento vira `move_to` e cada trecho de animação `play_animation studio:<id>#k`. Check: `node ui-action-goto.check.mjs http://127.0.0.1:18009/avancado`.
+
+## MCP de perfis de interação (spec 134)
+
+Onze ferramentas sobre `/api/interaction-profiles` e `/api/interaction-catalog` (mesma credencial, nenhuma regra própria; erros vêm do Studio com `code`, `field` e `errors` por campo). Revisão do perfil é **inteira**; o ETag é `"<revisão>"`.
+
+| Ferramenta | Faz |
+|---|---|
+| `search_interaction_objects` | Objetos interativos do Unity (prefab, slots, visual) e os perfis de cada um; sem objetos, o `diagnostic` manda exportar pelo Unity |
+| `get_interaction_catalog` | Ações publicadas (id, `revision` texto, `capability`) e capability por atividade: o contrato de `slot.action` e `slot.activityIds` |
+| `list_interaction_profiles`, `get_interaction_profile` | Leitura (paginada) e ETag |
+| `validate_interaction_profile` | Valida como a criação gravaria, sem gravar |
+| `create_interaction_profile`, `update_interaction_profile` | Gravam (update exige a ETag; conflito 412 devolve a revisão e o documento atuais) |
+| `export_interaction_profile` | JSON de uma revisão para o importador |
+| `capture_interaction_profile` | PNG do objeto, marcadores (seta azul = frente do uso) e a ação no ponto de uso do slot, com `profileRevision`, `catalogGenerationId`, `slotId`, `timeSeconds`; vistas `context` e `slot` |
+| `request_interaction_apply`, `get_interaction_apply` | Pedem e consultam a aplicação pela ponte (dry-run primeiro; o agente **nunca importa**; um por vez; recusado em Play Mode) |
+
+Não existe exclusão de perfil nem importação direta pelo MCP.
+
+**Exemplo mínimo (agente):** `search_interaction_objects` → `get_interaction_catalog` → `validate_interaction_profile` → `create_interaction_profile` → `capture_interaction_profile` (revisão 1, slot, 0 s) → olhar a imagem → `update_interaction_profile` com a ETag → `request_interaction_apply` com `dryRun: true` → humano revisa no Studio (`/interacao`) → aplicar.
+
+**A captura usa a mesma preparação do editor** (`action-scene-prep.js`, `interaction-playback.js`, `interaction-markers.js`). Erros: slot inexistente (404, `slotId`), slot sem ação ou sem ponto de uso (422), ação alterada depois do perfil (409), revisão antiga (412 com `currentRevision`), instante fora da ação (422, `timeSeconds`). `useFront` e `facesInsideObject` indicam o alerta de autoria de orientação; a orientação Studio × Unity só é comprovada pela SC-001b da spec 133.
+
+**Troubleshooting.** Sem `interactionObjects` no catálogo: reexportar pelo Unity. `meshShown: false`: o objeto não declara `visual.glb`; só limites e marcadores. 429: outra captura em andamento. 503: Chrome/WebGL indisponível no serviço.
+
+**Rollback.** Perfis ficam em `<dataRoot>/Studio/InteractionProfiles` e só mudam por PUT com ETag; a aplicação no Unity volta por `RevertLastApply` ou `git checkout` do prefab (spec 132). O smoke `mcp-profiles.smoke.mjs` usa dados temporários e não toca no projeto.

@@ -10,6 +10,11 @@ export function renderAction(origin, payload) {
   return renderInPage(origin, "renderAction", payload);
 }
 
+// Captura de perfil de interação (spec 134): objeto, marcadores e a ação no ponto de uso do slot.
+export function renderInteraction(origin, payload) {
+  return renderInPage(origin, "renderInteraction", payload);
+}
+
 async function renderInPage(origin, functionName, payload) {
   const containerChromium = Boolean(process.env.STUDIO_CHROME_PATH);
   const captureOrigin = process.env.STUDIO_CAPTURE_ORIGIN ?? origin;

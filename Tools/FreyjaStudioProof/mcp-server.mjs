@@ -60,7 +60,14 @@ async function request(route, { method = "GET", body, etag, base = "/api/authori
   return { status: response.status, etag: response.headers.get("etag"), result: await response.json() };
 }
 
-const readOnly = new Set(["search_assets", "search_catalog", "inspect_sample", "get_attachment", "validate_attachment", "export_attachment",
+// Perfis de interação (spec 134): o MCP só delega a /api/interaction-profiles; revisão é inteira e o ETag é "<revisão>".
+const profileId = z.string().regex(/^[a-z0-9][a-z0-9_-]{1,63}$/);
+const profileRevision = z.number().int().min(1);
+const profileEtag = z.string().regex(/^"?\d+"?$/);
+const profileDocument = z.looseObject({});
+const quoted = value => value.startsWith('"') ? value : '"' + value + '"';
+const readOnly = new Set(["search_interaction_objects", "get_interaction_catalog", "list_interaction_profiles", "get_interaction_profile",
+  "validate_interaction_profile", "export_interaction_profile", "get_interaction_apply", "search_assets", "search_catalog", "inspect_sample", "get_attachment", "validate_attachment", "export_attachment",
   "search_action_sources", "list_actions", "get_action", "validate_action", "export_action", "get_action_import"]);
 const destructive = new Set(["delete_action"]);
 const errors = { 400: "invalid_input", 403: "access_denied", 404: "not_found", 409: "stale_revision_or_generation",
@@ -294,6 +301,69 @@ function createServer() {
   });
   tool("get_action_import", "Consulta o resultado de um pedido de importação.", { id, requestId: z.string().uuid() }, input =>
     request(actionRoute(input.id) + "/import/" + encode(input.requestId), { base: "/api/actions" }));
+
+  // Spec 134: perfis de interação. Nenhuma regra de validação aqui; a API devolve erros por campo e revisões.
+  const profileRoute = (id = "") => "/" + encode(id);
+  const profileApi = { base: "/api/interaction-profiles" };
+  tool("search_interaction_objects", "Lista os objetos interativos exportados pelo Unity (prefab, fileId, slots, limites, visual) e os perfis já salvos de cada um, filtrados por texto e paginados. Sem objetos, o diagnóstico diz que é preciso exportar pelo Unity.", {
+    query: z.string().max(120).default(""), ...pageInput,
+  }, async input => {
+    const [sources, profiles] = await Promise.all([request("sources"), request("", { ...profileApi })]);
+    if (sources.status !== 200) return sources;
+    if (profiles.status !== 200) return profiles;
+    const query = foldText(input.query);
+    const objects = (sources.result.interactionObjects ?? []).filter(object => foldText(`${object.name ?? ""} ${object.displayPath ?? ""}`).includes(query));
+    const offset = Number(input.cursor ?? 0);
+    const items = objects.slice(offset, offset + input.limit).map(object => ({
+      prefabGuid: object.prefabGuid, fileId: object.fileId, name: object.name, displayPath: object.displayPath, status: object.status,
+      reason: object.reason || null, slots: (object.slots ?? []).map(slot => slot.slotId), hasVisual: Boolean(object.visual?.glb),
+      profiles: (profiles.result.items ?? []).filter(profile => profile.objectDisplayPath === object.displayPath).map(profile => ({ id: profile.id, revision: profile.revision })),
+    }));
+    return { status: 200, result: { generationId: sources.result.generationId, items, total: objects.length,
+      nextCursor: offset + input.limit < objects.length ? String(offset + input.limit) : null,
+      ...(sources.result.interactionObjectsDiagnostic ? { diagnostic: sources.result.interactionObjectsDiagnostic } : {}),
+      ...(objects.length === 0 ? { diagnostic: sources.result.interactionObjectsDiagnostic ?? "Sem objetos interativos no catálogo local: exporte pelo Unity." } : {}) } };
+  });
+  tool("get_interaction_catalog", "Lê as ações publicadas (id, revisão texto e capability) e a capability de cada atividade; é o contrato para preencher slot.action e slot.activityIds.", {},
+    () => request("", { base: "/api/interaction-catalog" }));
+  tool("list_interaction_profiles", "Lista perfis de interação salvos (id, nome, revisão, objeto, quantidade de slots), filtrados por texto e paginados.", {
+    query: z.string().max(120).default(""), ...pageInput,
+  }, async input => {
+    const answer = await request("", { ...profileApi });
+    if (answer.status !== 200) return answer;
+    const query = foldText(input.query);
+    const matching = (answer.result.items ?? []).filter(item => foldText(`${item.id} ${item.name ?? ""} ${item.objectDisplayPath ?? ""}`).includes(query));
+    const offset = Number(input.cursor ?? 0);
+    return { ...answer, result: { items: matching.slice(offset, offset + input.limit), total: matching.length,
+      nextCursor: offset + input.limit < matching.length ? String(offset + input.limit) : null } };
+  });
+  tool("get_interaction_profile", "Lê um perfil de interação e o ETag (a revisão atual).", { id: profileId }, input => request(profileRoute(input.id), profileApi));
+  tool("validate_interaction_profile", "Valida um perfil como a criação gravaria, sem gravar. Recusas trazem caminho, código e mensagem por campo.", { document: profileDocument }, input =>
+    request("/validate", { method: "POST", body: input.document, ...profileApi }));
+  tool("create_interaction_profile", "Cria um perfil de interação (revisão 1). Poses em coordenadas Unity locais ao objeto (frente +Z); ações vêm de get_interaction_catalog, com revision texto. O Unity não é alterado: aplicar é pedido à parte.", { document: profileDocument }, input =>
+    request("", { method: "POST", body: input.document, ...profileApi }));
+  tool("update_interaction_profile", "Atualiza um perfil se o ETag (revisão) ainda for o atual. Conflito (412) volta com a revisão e o documento atuais; releia, refaça a mudança e envie de novo.", {
+    id: profileId, etag: profileEtag, document: profileDocument,
+  }, input => request(profileRoute(input.id), { method: "PUT", etag: quoted(input.etag), body: input.document, ...profileApi }));
+  tool("export_interaction_profile", "Retorna o JSON de uma revisão do perfil para o importador Unity.", { id: profileId, revision: profileRevision }, input =>
+    request(profileRoute(input.id) + "/export?revision=" + encode(input.revision), profileApi));
+  tool("capture_interaction_profile", "Renderiza o objeto, os marcadores (seta azul = frente do uso) e a ação no ponto de uso do slot; devolve PNG e metadados com revisão do perfil, geração do catálogo, slot e instante. Vistas: context (objeto e todos os pontos) ou slot (aproximação).", {
+    id: profileId, revision: profileRevision, slotId: z.string().min(1).max(64), timeSeconds: z.number().min(0).max(600).default(0),
+    cameraPreset: z.enum(["context", "slot"]).default("context"), width: z.number().int().min(320).max(1920), height: z.number().int().min(320).max(1080),
+  }, input => {
+    const { id: id1, ...body } = input;
+    return request(profileRoute(id1) + "/capture", { method: "POST", body, ...profileApi });
+  });
+  // Aplicação no Unity: só pede pela ponte (dry-run primeiro). Não importa nada sozinho; o Unity recusa em Play Mode.
+  tool("request_interaction_apply", "Pede ao Unity a aplicação da revisão do perfil no prefab destino, pela ponte. Use dryRun true primeiro (devolve o diff); aplicar (dryRun false) exige o hash do destino lido no dry-run. Um pedido por vez (409); pendente se o Unity estiver fechado.", {
+    id: profileId, etag: profileEtag, dryRun: z.boolean(), destinationPath: z.string().max(200),
+    expectedDestinationHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  }, input => {
+    const { id: id2, etag, ...body } = input;
+    return request(profileRoute(id2) + "/apply-request", { method: "POST", etag: quoted(etag), body, ...profileApi });
+  });
+  tool("get_interaction_apply", "Consulta o estado do último pedido de aplicação do perfil (pendente ou resultado do Unity).", { id: profileId }, input =>
+    request(profileRoute(input.id) + "/apply-request", profileApi));
   return server;
 }
 

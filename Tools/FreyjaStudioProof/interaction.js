@@ -17,6 +17,7 @@ import {
 import { actionRigOf, alignmentOf, identityKey, playbackPlanOf, referenceCharacterNotice, scrubLabel } from "./interaction-playback.js";
 import { applyScenePrep } from "./action-scene-prep.js";
 import { visualOf, visualUrlOf } from "./interaction-visual.js";
+import { makeMarker, MARKER_COLORS } from "./interaction-markers.js";
 
 mountStudioShell({ active: "interaction" });
 
@@ -128,14 +129,6 @@ npcAnchor.visible = false;
 reference.add(npcAnchor);
 
 const markers = new Map();
-function makeMarker(color) {
-  const group = new THREE.Group();
-  group.add(new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), new THREE.MeshBasicMaterial({ color })));
-  // Seta: +Z local do marcador (frente do ponto no referencial Unity, espelhada em X só na posição).
-  group.add(new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), 0.35, color, 0.09, 0.05));
-  return group;
-}
-
 function syncScene() {
   const live = new Set();
   const state = page.editor;
@@ -146,7 +139,7 @@ function syncScene() {
       const key = `${slot.slotId}/${which}`;
       let marker = markers.get(key);
       if (!marker) {
-        marker = makeMarker(which === "approach" ? 0xf2b15c : 0x6fd3e0);
+        marker = makeMarker(MARKER_COLORS[which]);
         marker.userData = { slotId: slot.slotId, pose: which };
         reference.add(marker);
         markers.set(key, marker);

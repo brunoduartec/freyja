@@ -684,8 +684,24 @@ export class PreviewScene {
       prepare: () => { this.seekSequence(timeSeconds); } });
   }
 
+  // Captura da cena de interação (spec 134): a sequência da ação com personagem alinhado e o enquadramento vem de `frame`
+  // (a página monta a vista do objeto e dos pontos). `prepare` roda depois do seek; não altera o estado de reprodução.
+  async captureInteraction({ timeSeconds, width, height, prepare = () => {}, frame }) {
+    if (!this.sequenceMode || !this.character || !this.mixer || !this.action) throw new Error("Carregue a sequência antes de capturar.");
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 320 || height < 320 ||
+        width > 1920 || height > 1080 || width * height > 2_000_000) {
+      throw new Error("A resolução precisa ficar entre 320×320 e 1920×1080, com até 2 megapixels.");
+    }
+    if (!Number.isFinite(timeSeconds) || timeSeconds < 0 || timeSeconds > this.duration + 1e-9) {
+      throw new Error("O instante da captura está fora da janela da ação.");
+    }
+    if (typeof frame !== "function") throw new TypeError("Informe o enquadramento da captura.");
+    return this._renderView({ width, height, cameraPreset: this.viewPreset, restoreClip: false, frame,
+      prepare: () => { this.seekSequence(timeSeconds); prepare(); } });
+  }
+
   // Núcleo de render compartilhado por encaixe e ação: snapshot, preparo do instante, PNG e restauração.
-  async _renderView({ width, height, cameraPreset, restoreClip, prepare }) {
+  async _renderView({ width, height, cameraPreset, restoreClip, prepare, frame = null }) {
     const original = {
       clip: this.clip,
       loop: this.loop,
@@ -725,7 +741,8 @@ export class PreviewScene {
       this.controls.update();
       this.setPlaying(false);
       prepare();
-      this.setViewPreset(cameraPreset);
+      if (frame) frame();
+      else this.setViewPreset(cameraPreset);
       this.camera.aspect = width / height;
       this.camera.updateProjectionMatrix();
       this.controls.update();
