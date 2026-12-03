@@ -15,6 +15,7 @@ import { catalogCompatibility } from "./action-catalog-compat.js";
 import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { propPlansOf, sequenceTimingsOf } from "./action-scene-prep.js";
+import { publishedVisualOf } from "./interaction-visual.js";
 import { checkPropEvents, PROP_HANDS, PROP_MAX_INSTANCES, PropEventError } from "./action-event-state.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -116,7 +117,7 @@ const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "actio
   "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-scene-prep.js", "action-timeline.js",
   "attachment-transform.js", "interaction-frame.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js",
-  "interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js"]);
+  "interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js"]);
 
 function httpError(status, message) {
   return Object.assign(new Error(message), { status });
@@ -290,9 +291,12 @@ async function publishedSourceFile(requested) {
   const catalog = await readSourceCatalog();
   const item = catalog.items.find(entry => entry.previewPath === requested &&
     ["ready", "failed"].includes(entry.status) && /^[a-f0-9]{64}$/.test(entry.hash ?? ""));
-  if (!item) throw new Error("Recurso fora do catálogo publicado.");
+  // Spec 133 (T005b): malha de objeto interativo declarada no catálogo (visual.glb); hash opcional.
+  const visual = item ? null : publishedVisualOf(catalog.interactionObjects, requested);
+  if (!item && !visual) throw new Error("Recurso fora do catálogo publicado.");
   const path = await safePath(previewRoot, requested);
-  if (sha256(await readFile(path)) !== item.hash) throw new Error("A prévia não corresponde ao recurso publicado.");
+  const expected = item ? item.hash : visual.visual.hash;
+  if (expected !== undefined && sha256(await readFile(path)) !== expected) throw new Error("A prévia não corresponde ao recurso publicado.");
   return path;
 }
 

@@ -6,15 +6,17 @@ import * as THREE from "three";
 import { PreviewScene } from "./preview-scene.js";
 import { mountStudioShell } from "./studio-shell.js";
 import {
-  appliedRevisionOf, boundsInThree, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
-  hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
+  appliedRevisionOf, boundsInThree, capacityText, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
+  facingReport, hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
   saveFailureMessage, slotRows, statusText,
 } from "./interaction-editor-view.js";
 import {
   beginGesture, canRedo, canUndo, createSlot, deleteSlot, duplicateSlot, endGesture, getSelectedSlot, getStatus, isDirty,
-  markApplied, markConflict, markSaved, redo, renameSlot, selectSlot, setSlotField, undo, useFacesInsideObject, useFacing,
-  validateEditorState, EDITOR_STATUS,
+  markApplied, markConflict, markSaved, redo, renameSlot, selectSlot, setSlotField, undo, validateEditorState, EDITOR_STATUS,
 } from "./interaction-editor-state.js";
+import { actionRigOf, alignmentOf, identityKey, playbackPlanOf, referenceCharacterNotice, scrubLabel } from "./interaction-playback.js";
+import { applyScenePrep } from "./action-scene-prep.js";
+import { visualOf, visualUrlOf } from "./interaction-visual.js";
 
 mountStudioShell({ active: "interaction" });
 
@@ -56,6 +58,11 @@ const page = {
   dragging: false,
   catalogStatus: null,
   loaded: false,
+  // Documentos de ação lidos da API (por id), reprodução carregada no preview e chave da malha do objeto.
+  actionDocs: new Map(),
+  playback: null,
+  visualKey: null,
+  visualRequest: 0,
 };
 
 const notice = (text, error = false) => {
@@ -89,7 +96,10 @@ function writePose(state, slotId, which, pose) {
 
 // Preview: reaproveita o PreviewScene; grupo de referência e marcadores são deste módulo.
 
-const preview = new PreviewScene($("viewport"));
+const preview = new PreviewScene($("viewport"), {
+  onFrame: (time, duration) => onPreviewFrame(time, duration),
+  onPlayingChange: () => renderPlayback(),
+});
 const gizmo = preview.transformControls;
 const reference = new THREE.Group();
 reference.name = "FreyjaInteractionObjectReference";
@@ -103,7 +113,10 @@ floor.position.y = 0.001;
 floor.name = "FreyjaInteractionFloor";
 const bounds = new THREE.Box3Helper(new THREE.Box3(), new THREE.Color(0x8fd3c7));
 bounds.visible = false;
-reference.add(pivot, floor, bounds);
+// Malha do objeto (T005b): entra no grupo de referência com o transform do catálogo; sem visual, o grupo fica vazio.
+const visualGroup = new THREE.Group();
+visualGroup.name = "FreyjaInteractionObjectVisual";
+reference.add(pivot, floor, bounds, visualGroup);
 preview.scene.add(reference);
 
 // Marcador do NPC: separado do rig (que só entra na reprodução). Fica na pose de uso, com a mesma frente.
@@ -156,7 +169,6 @@ function syncScene() {
   }
   const selected = getSelectedSlot(state ?? { selectedSlotId: null });
   const use = selected?.use;
-  npcAnchor.visible = hasFullPose(use);
   if (hasFullPose(use)) {
     const transform = markerTransform(use);
     npcAnchor.position.fromArray(transform.position);
@@ -168,6 +180,9 @@ function syncScene() {
     bounds.box.min.fromArray(box.min);
     bounds.box.max.fromArray(box.max);
   }
+  npcAnchor.visible = hasFullPose(use) && !page.playback;
+  alignCharacter();
+  syncVisual().catch((error) => setSceneNote(`A malha do objeto não carregou (${error.message}). Só bounds.`, true));
   attachGizmo();
 }
 
@@ -199,6 +214,7 @@ gizmo.addEventListener("objectChange", () => {
   } catch (error) {
     notice(error.message, true);
   }
+  alignCharacter();
   renderPanel();
 });
 
@@ -290,7 +306,9 @@ function renderSlotList() {
     if (row.dirty) button.append(flag("alterado"));
     button.addEventListener("click", () => {
       if (page.dragging) return;
+      unloadPlayback();
       commitEditor(selectSlot(page.editor, row.slotId));
+      prefetchActionDoc();
     });
     const item = document.createElement("li");
     item.append(button);
@@ -316,29 +334,28 @@ function renderSelects() {
   }
   $("saveProfile").disabled = !state;
   $("slotCreate").disabled = !state;
+  renderPlayback();
 }
 
 function renderFacing() {
   const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
   const text = $("facingText");
   const alert = $("facingAlert");
-  if (!hasFullPose(slot?.use)) {
-    text.textContent = slot ? "Ponto de uso incompleto (posição e rotação): a frente aparece depois de definido." : "";
+  if (!slot) {
+    text.textContent = "";
     alert.hidden = true;
     return;
   }
-  const facing = useFacing(slot.use.rotation).map((value) => value.toFixed(2));
-  text.textContent = `Frente do uso (Unity, +Z girado): (${facing.join(", ")}). Mesma seta do marcador azul.`;
-  let inside = false;
-  const objectBounds = currentObjectRecord()?.bounds;
-  let boundsNote = "";
-  if (!objectBounds) boundsNote = " Sem limites do objeto: alerta de autoria indisponível.";
-  else {
-    try { inside = useFacesInsideObject(slot, objectBounds); }
-    catch { boundsNote = " Limites do objeto inválidos: alerta indisponível."; }
+  const report = facingReport(slot, currentObjectRecord()?.bounds ?? null);
+  if (!report.front) {
+    text.textContent = report.note;
+    alert.hidden = true;
+    return;
   }
-  alert.hidden = !inside;
-  text.textContent += boundsNote;
+  const facing = report.front.map((value) => value.toFixed(2));
+  text.textContent = `Frente do uso (Unity, +Z girado): (${facing.join(", ")}). Mesma seta do marcador azul.` +
+    (report.note ? ` ${report.note}` : "");
+  alert.hidden = !report.inside;
 }
 
 function renderValidation() {
@@ -348,6 +365,7 @@ function renderValidation() {
     return;
   }
   const { errors, warnings } = validateEditorState(page.editor);
+  $("capacityText").textContent = capacityText(page.editor);
   const items = [
     ...errors.map((error) => ({ kind: "error", message: error.message })),
     ...warnings.map((warning) => ({ kind: "warning", message: warning.message })),
@@ -417,7 +435,10 @@ function bindSlotControls() {
     if (!slot) return;
     const id = event.target.value;
     const published = page.interactionCatalog?.actions?.[id];
-    transact((state) => setSlotField(state, slot.slotId, "action", id ? { id, revision: String(published.revision) } : null));
+    unloadPlayback();
+    if (transact((state) => setSlotField(state, slot.slotId, "action", id ? { id, revision: String(published.revision) } : null))) {
+      prefetchActionDoc();
+    }
   });
   $("activitySelect").addEventListener("change", (event) => {
     const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
@@ -445,7 +466,12 @@ function bindSlotControls() {
       notice(reason, true);
       return;
     }
-    try { commitEditor(deleteSlot(page.editor, slot.slotId, { isSlotReferenced })); notice("Slot excluído do rascunho."); }
+    try {
+      // Sem slot selecionado os campos ficam vazios: a seleção volta ao primeiro slot restante.
+      const next = deleteSlot(page.editor, slot.slotId, { isSlotReferenced });
+      commitEditor(selectSlot(next, next.draft.slots[0]?.slotId ?? null));
+      notice("Slot excluído do rascunho.");
+    }
     catch (error) { notice(error.message, true); }
   });
   $("slotRename").addEventListener("click", () => {
@@ -458,6 +484,15 @@ function bindSlotControls() {
   $("undo").addEventListener("click", () => { if (page.editor && !page.dragging && canUndo(page.editor)) commitEditor(undo(page.editor)); });
   $("redo").addEventListener("click", () => { if (page.editor && !page.dragging && canRedo(page.editor)) commitEditor(redo(page.editor)); });
   $("resetView").addEventListener("click", resetView);
+  $("loadPlayback").addEventListener("click", loadPlayback);
+  $("playbackToggle").addEventListener("click", () => { if (page.playback) preview.togglePlaying(); });
+  $("playbackTime").addEventListener("input", (event) => {
+    if (!page.playback) return;
+    preview.setPlaying(false);
+    preview.seekSequence(Number(event.target.value));
+  });
+  $("unloadPlayback").addEventListener("click", unloadPlayback);
+  $("characterSelect").addEventListener("change", renderCharacterNotice);
   for (const radio of document.querySelectorAll('input[name="activePose"]')) {
     radio.addEventListener("change", () => {
       page.pose = radio.value;
@@ -490,6 +525,145 @@ document.addEventListener("keydown", (event) => {
   if (!page.editor || page.dragging) return;
   commitEditor(event.shiftKey ? redo(page.editor) : undo(page.editor));
 });
+
+// Reprodução (T005): a ação do slot selecionado toca no personagem alinhado ao ponto de uso. Lógica em interaction-playback.js.
+
+const selectedSlotOrNull = () => getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+const sourceItems = () => page.sourceCatalog?.items ?? [];
+
+async function fetchActionDoc(id) {
+  const result = await api(`/api/actions/${encodeURIComponent(id)}`);
+  if (!result.ok) throw new Error(result.body.error ?? `Ação indisponível (HTTP ${result.status}).`);
+  page.actionDocs.set(id, result.body);
+  return result.body;
+}
+
+// Lê a ação do slot (cache por id) e pré-seleciona o rig como personagem de referência quando não há escolha.
+async function prefetchActionDoc() {
+  const slot = selectedSlotOrNull();
+  if (slot?.action && !page.actionDocs.has(slot.action.id)) {
+    await fetchActionDoc(slot.action.id).catch(() => {});
+  }
+  const rig = actionRigOf(page.actionDocs.get(slot?.action?.id));
+  if (rig && !$("characterSelect").value && [...$("characterSelect").options].some((option) => option.value === identityKey(rig))) {
+    $("characterSelect").value = identityKey(rig);
+  }
+  renderCharacterNotice();
+}
+
+function renderCharacterNotice() {
+  const slot = selectedSlotOrNull();
+  const doc = slot?.action ? page.actionDocs.get(slot.action.id) : null;
+  const id = $("characterSelect").value;
+  const selectedModel = (page.sourceCatalog?.items ?? []).find((item) => item.type === "model" && item.id === id) ?? null;
+  const text = referenceCharacterNotice({ selectedModel, actionRig: page.playback?.rig ?? actionRigOf(doc) });
+  $("characterNotice").textContent = text ?? "";
+  $("characterNotice").hidden = !text;
+}
+
+// Alinhamento do rig: raiz no ponto de uso do slot selecionado. Só move o personagem, nunca o perfil.
+function alignCharacter() {
+  const align = alignmentOf(selectedSlotOrNull());
+  if (!page.playback || !preview.character || !align) return;
+  preview.character.position.fromArray(align.position);
+  preview.character.quaternion.fromArray(align.quaternion);
+  preview.character.updateMatrixWorld(true);
+}
+
+async function loadPlayback() {
+  const slot = selectedSlotOrNull();
+  if (!slot) return notice("Selecione um slot para reproduzir a ação.", true);
+  if (!slot.action) return notice("Escolha uma ação publicada antes de reproduzir.", true);
+  if (!alignmentOf(slot)) return notice("Defina o ponto de uso (posição e rotação) antes de reproduzir.", true);
+  try {
+    notice("Carregando a reprodução…");
+    const doc = await fetchActionDoc(slot.action.id);
+    const plan = playbackPlanOf(doc, sourceItems());
+    await preview.loadSequence(plan.items);
+    await applyScenePrep(preview, plan.prep);
+    page.playback = { slotId: slot.slotId, rig: plan.rig };
+    preview.character.visible = true;
+    preview.setPlaying(false);
+    preview.seekSequence(0);
+    $("playbackTime").max = String(preview.duration);
+    $("playbackTime").value = "0";
+    alignCharacter();
+    const revisionNote = doc.revision !== undefined && String(doc.revision) !== slot.action.revision
+      ? ` Revisão da ação (${doc.revision}) difere da gravada no perfil (${slot.action.revision}).` : "";
+    notice(`Reprodução pronta: ${plan.propCount} prop(s), ${preview.duration.toFixed(2)} s.${revisionNote}`);
+    syncScene();
+    renderPlayback();
+  } catch (error) {
+    notice(error.message, true);
+  }
+}
+
+// Descarrega a reprodução: o personagem sai da cena e volta o marcador do NPC. Não mexe no perfil.
+function unloadPlayback() {
+  if (!page.playback) return;
+  preview.setPlaying(false);
+  if (preview.character) preview.character.visible = false;
+  preview.clearSequenceProp();
+  page.playback = null;
+  $("playbackTime").value = "0";
+  syncScene();
+  renderPlayback();
+}
+
+function onPreviewFrame(time, duration) {
+  if (!page.playback) return;
+  $("playbackTime").value = String(time);
+  $("playbackReadout").textContent = scrubLabel(time, duration);
+}
+
+function renderPlayback() {
+  const loaded = Boolean(page.playback);
+  $("loadPlayback").disabled = !selectedSlotOrNull()?.action;
+  $("playbackToggle").disabled = !loaded;
+  $("playbackTime").disabled = !loaded;
+  $("unloadPlayback").disabled = !loaded;
+  $("playbackToggle").textContent = loaded && preview.playing ? "Pausar" : "Reproduzir";
+  $("playbackReadout").textContent = loaded ? scrubLabel(preview.sequenceTime, preview.duration) : "";
+  renderCharacterNotice();
+}
+
+// Malha do objeto (T005b): carregada quando o catálogo traz visual.glb; sem ele, o aviso diz o que falta.
+function setSceneNote(text, error = false) {
+  const node = $("sceneNote");
+  node.textContent = text;
+  node.classList.toggle("error", error);
+}
+
+function clearVisual() {
+  for (const child of [...visualGroup.children]) {
+    visualGroup.remove(child);
+    preview.disposeObject(child);
+  }
+}
+
+async function syncVisual() {
+  const record = currentObjectRecord();
+  const key = record ? JSON.stringify([record.prefabGuid, record.fileId, record.visual ?? null]) : null;
+  if (key === page.visualKey) return;
+  page.visualKey = key;
+  const request = ++page.visualRequest;
+  clearVisual();
+  const visual = record ? visualOf(record) : { status: "absent", reason: "Escolha um objeto para ver a malha." };
+  if (visual.status !== "ok") {
+    setSceneNote(visual.reason, visual.status === "invalid");
+    return;
+  }
+  setSceneNote("Carregando a malha do objeto…");
+  const gltf = await preview.loader.loadAsync(visualUrlOf(visual.glb));
+  if (request !== page.visualRequest) {
+    preview.disposeObject(gltf.scene);
+    return;
+  }
+  visualGroup.add(gltf.scene);
+  visualGroup.position.fromArray(visual.position);
+  visualGroup.quaternion.fromArray(visual.rotation);
+  setSceneNote(`Malha do objeto (${visual.glb}) no referencial do objeto: confira a frente contra a seta do uso.`);
+}
 
 // Perfis: listar, abrir, criar, salvar (If-Match) e reconciliar a aplicação no Unity.
 
@@ -532,7 +706,9 @@ async function openSelectedProfile() {
     return;
   }
   page.editor = editorStateFromProfile(result.body, { catalog: page.interactionCatalog });
+  unloadPlayback();
   await refreshApplyStatus(id);
+  prefetchActionDoc();
   notice(`Perfil "${id}" aberto na revisão ${result.body.revision}.`);
   renderAll();
 }
@@ -559,6 +735,7 @@ function createDraftProfile() {
     return;
   }
   page.applyStatus = null;
+  unloadPlayback();
   notice("Rascunho criado. Defina a ação e os pontos; o primeiro salvamento registra o perfil no servidor.");
   renderAll();
 }
@@ -639,6 +816,7 @@ async function loadData() {
   await refreshProfiles();
   page.loaded = Boolean(readToken()) && interaction.status !== 403;
   renderAll();
+  prefetchActionDoc();
 }
 
 $("openProfile").addEventListener("click", openSelectedProfile);

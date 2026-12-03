@@ -109,6 +109,35 @@ namespace Freyja.StudioProof.Tests
             Assert.That((string)Field(item, "reason"), Does.Contain("não encontrado"));
         }
 
+        // Spec 133 (T005b): o visual do banco vem do FBX de origem (não há GLB servível), com o transform local do root.
+        [Test] public void BenchVisualKeepsSourceAssetWithoutGlbAndItsLocalTransform()
+        {
+            var bench = Items(Read(null))[1];
+            var visual = Field(bench, "visual");
+            Assert.That(visual, Is.Not.Null, "o banco tem malha de visual");
+            Assert.That(Field(visual, "glb"), Is.Null, "FBX não é GLB servível: glb null");
+            Assert.That((string)Field(visual, "assetPath"), Is.EqualTo("Assets/_Project/Art/Environment/InteractiveObjects/SmartObjects085/BenchProvisional.fbx"));
+            Assert.That((string)Field(visual, "reason"), Does.Contain("FBX").And.Contain("GLB"));
+            AssertVector(Floats(Field(visual, "localPosition")), 0f, 1.15f, 0f);
+            AssertRotation(Floats(Field(visual, "localRotation")), Quaternion.identity);
+        }
+
+        // JsonUtility (writer do source-catalog.json) grava string nula como "": sem GLB, o campo sai vazio, não como null.
+        [Test] public void VisualJsonCarriesEmptyGlbAndLocalTransform()
+        {
+            var visual = Field(Items(Read(null))[1], "visual");
+            string json = JsonUtility.ToJson(visual);
+            Assert.That(json, Does.Contain("\"glb\":\"\""));
+            Assert.That(json, Does.Contain("\"localPosition\":[0.0,1.14999"));
+        }
+
+        [Test] public void ObjectWithoutMeshExportsNoVisual()
+        {
+            var asset = Items(Read(new[] { SaveFrameBench("NoMeshBench") }))[0];
+            Assert.That(Field(asset, "status"), Is.EqualTo("ok"));
+            Assert.That(Field(asset, "visual"), Is.Null);
+        }
+
         // Prefab de teste: root identidade; Approach fica sob um intermediário (Mark) para exercitar a cadeia de pais.
         private string SaveFrameBench(string name)
         {

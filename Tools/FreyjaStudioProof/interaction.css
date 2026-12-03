@@ -14,6 +14,8 @@
 .segmented { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .stage-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .stage-toolbar h2 { margin-right: auto; }
+.playback-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.playback-bar input[type="range"] { flex: 1 1 160px; min-width: 120px; }
 .interaction-viewport { width: 100%; height: 480px; border-radius: 6px; overflow: hidden; background: #202a2c; }
 .interaction-viewport:focus-visible { outline: 3px solid #f2b15c; outline-offset: 2px; }
 .interaction-viewport canvas { display: block; width: 100%; height: 100%; }
@@ -34,3 +36,5 @@
 .validation li.warning { color: #7a5b00; }
 .hint { font-size: 0.85rem; margin: 0; }
 .notice:empty { display: none; }
+.notice[hidden] { display: none; }
+#sceneNote.error { color: #b3261e; }

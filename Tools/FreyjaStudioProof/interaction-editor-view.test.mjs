@@ -6,7 +6,8 @@ import {
   hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
   saveFailureMessage, slotRows, slotsInApplication, statusText,
 } from "./interaction-editor-view.js";
-import { markConflict, markSaved, selectSlot, setSlotField } from "./interaction-editor-state.js";
+import { createInteractionEditorState, markConflict, markSaved, selectSlot, setSlotField } from "./interaction-editor-state.js";
+import { capacityOf, capacityText } from "./interaction-editor-view.js";
 import { quaternionAngleDegrees } from "./interaction-frame.js";
 
 const object = { prefabGuid: "a".repeat(32), fileId: "100100000", displayPath: "Assets/_Project/Props/Banco.prefab" };
@@ -182,4 +183,15 @@ test("mensagens de falha: 428, 409 e 422 com o primeiro erro de campo", () => {
     "Perfil inválido: corrija os campos indicados. slots[0].action: Escolha uma ação.",
   );
   assert.equal(saveFailureMessage(500, {}), "Falha ao salvar (HTTP 500).");
+});
+
+test("capacidade derivada dos slots reserváveis (T006): slot completo conta, slot incompleto não; sem contagem separada", () => {
+  const complete = createInteractionEditorState(profile(), { catalog });
+  assert.deepEqual(capacityOf(complete), { reservable: 2, total: 2 });
+  assert.match(capacityText(complete), /2 slots reserváveis de 2/);
+  const withIncomplete = setSlotField(complete, "slot_b2", "action", null);
+  assert.deepEqual(capacityOf(withIncomplete), { reservable: 1, total: 2 });
+  assert.match(capacityText(withIncomplete), /1 slot reservável de 2/);
+  const empty = createInteractionEditorState({ schemaVersion: 1, id: "x", name: "x", object, slots: [] }, { catalog });
+  assert.equal(capacityText(empty), "Capacidade: nenhum slot.");
 });

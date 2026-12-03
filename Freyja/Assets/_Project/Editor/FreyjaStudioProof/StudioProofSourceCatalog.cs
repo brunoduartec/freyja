@@ -522,12 +522,22 @@ namespace Freyja.StudioProof.Editor
         [Serializable] internal sealed class InteractionPose { public float[] position; public float[] rotation; }
         [Serializable] internal sealed class InteractionSlotEntry { public string slotId; public string[] activityIds; public InteractionPose approach; public InteractionPose pose; }
         [Serializable] internal sealed class InteractionBounds { public float[] center; public float[] size; }
+        /// <summary>
+        /// Visual de preview (spec 133, T005b): glb servível ao Studio ou null com reason; assetPath é a origem do mesh no projeto.
+        /// localPosition/localRotation: transform do visual em relação ao root do SmartObject, convenção Unity (+Z frente).
+        /// </summary>
+        [Serializable] internal sealed class InteractionVisual
+        {
+            public string glb, assetPath, reason;
+            public float[] localPosition, localRotation;
+        }
         /// <summary>status: ok | unsupported (escala do root fora de uniforme positiva, com reason) | failed (prefab ausente ou sem SmartObject).</summary>
         [Serializable] internal sealed class InteractionObject
         {
             public string prefabGuid = "", fileId = "", displayPath = "", name = "", status = "", reason = "", objectId = "", regionId = "";
             public float[] scale;
             public InteractionBounds bounds;
+            public InteractionVisual visual;
             public InteractionSlotEntry[] slots = Array.Empty<InteractionSlotEntry>();
         }
 
@@ -576,8 +586,54 @@ namespace Freyja.StudioProof.Editor
                 return item;
             }
             item.bounds = MeasureRendererBounds(root);
+            item.visual = DescribeVisual(smartObject);
             item.slots = smartObject.Slots.Where(slot => slot != null).Select(slot => DescribeSlot(slot, root)).ToArray();
             return item;
+        }
+
+        /// <summary>
+        /// Visual do objeto (spec 133, T005b). Só GLB é servível ao preview do Studio: outra origem (ex.: FBX) sai com glb null,
+        /// o caminho do asset e o motivo. Null quando o SmartObject não tem malha. Pose no referencial do root, como os slots.
+        /// </summary>
+        internal static InteractionVisual DescribeVisual(SmartObject smartObject)
+        {
+            Transform root = smartObject.transform;
+            Transform visual = FindVisualRoot(smartObject);
+            if (visual == null) return null;
+            GameObject source = PrefabUtility.GetCorrespondingObjectFromSource(visual.gameObject);
+            string assetPath = source != null ? AssetDatabase.GetAssetPath(source) : "";
+            bool servable = assetPath.EndsWith(".glb", StringComparison.OrdinalIgnoreCase);
+            string reason = null;
+            if (!servable)
+                reason = assetPath.Length == 0
+                    ? "Visual sem asset de origem; sem GLB para o preview."
+                    : "Origem " + Path.GetExtension(assetPath).TrimStart('.').ToUpperInvariant() + " sem GLB exportado; o preview do Studio só lê GLB.";
+            InteractionPose pose = DescribeLocalPose(visual, root);
+            return new InteractionVisual
+            {
+                glb = servable ? assetPath : null,
+                assetPath = assetPath,
+                reason = reason,
+                localPosition = pose?.position,
+                localRotation = pose?.rotation,
+            };
+        }
+
+        /// <summary>O próprio root quando ele tem malha; senão o primeiro filho direto com malha que não seja ponto de slot.</summary>
+        private static Transform FindVisualRoot(SmartObject smartObject)
+        {
+            Transform root = smartObject.transform;
+            if (root.GetComponent<Renderer>() != null) return root;
+            var points = new HashSet<Transform>();
+            foreach (InteractionSlot slot in smartObject.Slots)
+            {
+                if (slot == null) continue;
+                points.Add(slot.Approach);
+                points.Add(slot.Pose);
+            }
+            foreach (Transform child in root)
+                if (!points.Contains(child) && child.GetComponentInChildren<Renderer>(true) != null) return child;
+            return null;
         }
 
         private static InteractionObject FailedInteraction(string guid, string path, string fileId, string reason) =>

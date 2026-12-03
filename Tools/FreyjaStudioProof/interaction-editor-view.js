@@ -2,7 +2,7 @@
 // testadas em Node (interaction-editor-view.test.mjs). A tela (interaction.js) só liga estas funções ao preview e aos campos.
 // Referencial: poses em coordenadas Unity locais ao objeto (frente +Z); o Three usa interaction-frame.js (involutivo).
 import {
-  createInteractionEditorState, createSlot, dirtyFields, EDITOR_STATUS, getStatus, slotLabel, validateEditorState,
+  createInteractionEditorState, createSlot, dirtyFields, EDITOR_STATUS, getStatus, slotLabel, useFacesInsideObject, useFacing, validateEditorState,
 } from "./interaction-editor-state.js";
 import { quaternionMultiply, unityToThreePosition, unityToThreeRotation } from "./interaction-frame.js";
 
@@ -187,4 +187,41 @@ export function saveFailureMessage(status, body = {}) {
     return first ? `${body.error ?? "Perfil inválido."} ${first.path}: ${first.message}` : body.error ?? "Perfil inválido.";
   }
   return body.error ?? `Falha ao salvar (HTTP ${status}).`;
+}
+
+/**
+ * Frente do ponto de uso e alerta de autoria (T005a). `inside` = a frente aponta para dentro dos limites do objeto.
+ * Sem pose de uso completa: front null. Limites ausentes ou inválidos: alerta indisponível (note), nunca alerta falso.
+ */
+export function facingReport(slot, objectBounds) {
+  if (!hasFullPose(slot?.use)) {
+    return { front: null, inside: false, note: "Ponto de uso incompleto (posição e rotação): a frente aparece depois de definido." };
+  }
+  const front = useFacing(slot.use.rotation);
+  if (!objectBounds) return { front, inside: false, note: "Sem limites do objeto: alerta de autoria indisponível." };
+  try {
+    return { front, inside: useFacesInsideObject(slot, objectBounds), note: null };
+  } catch {
+    return { front, inside: false, note: "Limites do objeto inválidos: alerta de autoria indisponível." };
+  }
+}
+
+/**
+ * Capacidade derivada dos slots reserváveis (T006): um slot é reserváveis quando não tem erro de validação
+ * (ação, atividades, aproximação e uso completos). Não há contagem separada: a capacidade é o número desses slots.
+ */
+export function capacityOf(state) {
+  const { errors } = validateEditorState(state);
+  const blocked = new Set(errors.map((error) => error.slotId).filter((id) => id !== null));
+  const total = state.draft.slots.length;
+  const reservable = state.draft.slots.filter((slot) => !blocked.has(slot.slotId)).length;
+  return { reservable, total };
+}
+
+/** Texto da capacidade para a tela. */
+export function capacityText(state) {
+  const { reservable, total } = capacityOf(state);
+  if (total === 0) return "Capacidade: nenhum slot.";
+  const plural = reservable === 1 ? "slot reservável" : "slots reserváveis";
+  return `Capacidade: ${reservable} ${plural} de ${total} (derivada dos slots completos; não há campo separado).`;
 }
