@@ -2,27 +2,27 @@
 
 ## Preparação
 
-- [x] T001 Preparar plano e critérios em `specs/135-ajustes-fisica-cenario/plan.md` e `quickstart.md`.
+- [x] T001 Preparar plano e critérios em `specs/139-ajustes-fisica-cenario/plan.md` e `quickstart.md`.
 - [x] T002 Identificar estado do Editor, objetos e controladores em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`, preservando alterações alheias.
 
 ## História 1 — poço e bancos
 
 - [x] T003 [US1] Corrigir escala, posição e colisões dos objetos afetados em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity` ou seus prefabs existentes.
-- [ ] T004 [US1] Verificar apoio, proporção e aproximação aos objetos em Play Mode conforme `specs/135-ajustes-fisica-cenario/quickstart.md`.
+- [ ] T004 [US1] Verificar apoio, proporção e aproximação aos objetos em Play Mode conforme `specs/139-ajustes-fisica-cenario/quickstart.md`.
 
 ## História 2 — cais
 
 - [x] T005 [US2] Diagnosticar e corrigir apoio no cais e transições em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity` ou ativos pertinentes.
-- [ ] T006 [US2] Percorrer o cais em Play Mode, observando lateralmente e com câmera real conforme `specs/135-ajustes-fisica-cenario/quickstart.md`.
+- [ ] T006 [US2] Percorrer o cais em Play Mode, observando lateralmente e com câmera real conforme `specs/139-ajustes-fisica-cenario/quickstart.md`.
 
 ## História 3 — personagens
 
 - [x] T007 [US3] Corrigir sobreposição de personagens sem impedir locomoção ou diálogo em `Freyja/Assets/_Project/`.
-- [ ] T008 [US3] Verificar encontros e diálogo em Play Mode conforme `specs/135-ajustes-fisica-cenario/quickstart.md`.
+- [ ] T008 [US3] Verificar encontros e diálogo em Play Mode conforme `specs/139-ajustes-fisica-cenario/quickstart.md`.
 
 ## Finalização
 
-- [ ] T009 Verificar compilação, Console e alterações; registrar evidências e limitações em `specs/135-ajustes-fisica-cenario/tasks.md`.
+- [ ] T009 Verificar compilação, Console e alterações; registrar evidências e limitações em `specs/139-ajustes-fisica-cenario/tasks.md`.
 - [ ] T010 Integrar entrega concluída e validada à `main`, preservando trabalho local e verificando o resultado.
 
 ## Dependências
