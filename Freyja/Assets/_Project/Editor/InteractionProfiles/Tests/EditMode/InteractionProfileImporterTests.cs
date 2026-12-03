@@ -117,6 +117,27 @@ namespace Freyja.InteractionProfiles.Tests
             Assert.That(prefab.transform.Cast<Transform>().Count(t => t.name == "Pose_sit_new"), Is.EqualTo(1));
         }
 
+        // label é aditivo ao v1: aceito pelo parser, não projetado no prefab, e a repetição continua noop.
+        [Test]
+        public void ProfileWithSlotLabelIsAcceptedAndRepeatedApplyStaysNoop()
+        {
+            CreateBenchPrefab(BenchPath);
+            string labelled = NewSlotJson.Replace("\"slotId\": \"sit_new\"", "\"slotId\": \"sit_new\", \"label\": \"Sentar no banco leste\"");
+            InteractionProfilePlan first = InteractionProfileImporter.Plan(ProfileJson(BenchPath, labelled), BenchPath);
+            Assert.That(first.Status, Is.EqualTo("update"), first.Reason);
+            Assert.That(first.Errors, Is.Empty);
+
+            InteractionProfileImporter.Apply(first, first.DestinationHash);
+            string afterFirst = InteractionProfileImporter.DestinationHash(BenchPath);
+
+            InteractionProfilePlan second = InteractionProfileImporter.Plan(ProfileJson(BenchPath, labelled), BenchPath);
+            Assert.That(second.Status, Is.EqualTo("noop"), second.Reason);
+            InteractionProfilePlan result = InteractionProfileImporter.Apply(second, second.DestinationHash);
+
+            Assert.That(result.Status, Is.EqualTo("noop"));
+            Assert.That(InteractionProfileImporter.DestinationHash(BenchPath), Is.EqualTo(afterFirst));
+        }
+
         [Test]
         public void ManualEditBetweenDryRunAndApplyIsRefusedWithUpdatedDiff()
         {

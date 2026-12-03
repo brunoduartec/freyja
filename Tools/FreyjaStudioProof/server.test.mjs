@@ -247,6 +247,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
   await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));
+  await copyFile(join(sourceDirectory, "action-scene-prep.js"), join(fixtureRoot, "action-scene-prep.js"));
   await copyFile(join(sourceDirectory, "action-event-state.js"), join(fixtureRoot, "action-event-state.js"));
   await copyFile(join(sourceDirectory, "action-goto.js"), join(fixtureRoot, "action-goto.js"));
   await copyFile(join(sourceDirectory, "action-catalog-compat.js"), join(fixtureRoot, "action-catalog-compat.js"));
@@ -2695,11 +2696,17 @@ test("perfil de interação: atualização exige If-Match, recusa revisão obsol
   assert.equal(conflictBody.currentRevision, 2);
   assert.equal(conflictBody.field, "If-Match");
   assert.equal(conflict.headers.get("ETag"), '"2"');
+  // 412 traz o perfil atual do servidor (paridade com /api/actions): o cliente reconcilia sem reler.
+  assert.equal(conflictBody.document.id, "banco-revisao");
+  assert.equal(conflictBody.document.revision, 2);
+  assert.equal(conflictBody.document.name, (await winner.json()).name);
 
   const stored = await (await interactionRequest("/banco-revisao")).json();
   assert.equal(stored.revision, 2);
-  assert.equal(stored.name, (await winner.json()).name, "a primeira gravação permanece intacta");
-  assert.equal((await update("Com revisão antiga", { "If-Match": '"1"' })).status, 412);
+  assert.equal(stored.name, conflictBody.document.name, "a primeira gravação permanece intacta");
+  const stale = await update("Com revisão antiga", { "If-Match": '"1"' });
+  assert.equal(stale.status, 412);
+  assert.deepEqual((await stale.json()).document, stored, "documento de conflito é o perfil atual gravado");
   assert.equal((await update("Com revisão atual", { "If-Match": '"2"' })).status, 200);
 });
 

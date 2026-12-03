@@ -22,7 +22,9 @@ const SLOT_ID_PATTERN = /^[A-Za-z][A-Za-z0-9_-]{2,63}$/;
 
 const TOP_FIELDS = ["schemaVersion", "id", "name", "revision", "object", "slots"];
 const OBJECT_FIELDS = ["prefabGuid", "fileId", "displayPath", "scale"];
-const SLOT_FIELDS = ["slotId", "activityIds", "action", "approach", "use"];
+// label: texto de exibição opcional (aditivo ao v1); não é projetado no prefab.
+const SLOT_FIELDS = ["slotId", "label", "activityIds", "action", "approach", "use"];
+export const LABEL_MAX_LENGTH = 60;
 
 const isFiniteNumber = (value) => typeof value === "number" && Number.isFinite(value);
 const isPlainObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -107,6 +109,13 @@ function checkSlots(slots, catalog, errors) {
       fail(errors, `${base}.slotId`, "slot_duplicate", `slotId "${slot.slotId}" já usado neste perfil.`);
     } else {
       seen.add(slot.slotId);
+    }
+
+    if (slot.label !== undefined) {
+      const trimmed = typeof slot.label === "string" ? slot.label.trim() : "";
+      if (!trimmed || trimmed.length > LABEL_MAX_LENGTH) {
+        fail(errors, `${base}.label`, "label_invalid", `label: texto de 1 a ${LABEL_MAX_LENGTH} caracteres (após trim).`);
+      }
     }
 
     const activityIds = Array.isArray(slot.activityIds) && slot.activityIds.length > 0 && slot.activityIds.every((id) => typeof id === "string" && id)

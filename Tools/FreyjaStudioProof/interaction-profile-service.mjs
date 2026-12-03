@@ -116,8 +116,9 @@ export class InteractionProfileService {
       const current = await this.read(id);
       if (!current) throw new InteractionProfileError(404, `Perfil "${id}" não encontrado.`, "not_found");
       if (current.revision !== ifMatch) {
+        // document: perfil atual do servidor, para o cliente reconciliar sem reler (paridade com /api/actions).
         throw new InteractionProfileError(412, `Revisão ${ifMatch} desatualizada; a atual é ${current.revision}. Releia o perfil.`,
-          "revision_conflict", { currentRevision: current.revision });
+          "revision_conflict", { currentRevision: current.revision, document: current });
       }
       const doc = { ...input, id, schemaVersion: INTERACTION_PROFILE_SCHEMA_VERSION, revision: current.revision + 1 };
       await this.writeAtomic(id, doc);

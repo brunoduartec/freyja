@@ -127,6 +127,21 @@ test("slotId duplicado é recusado no segundo slot", () => {
   assert.equal(codeAt(result, "slots[1].slotId"), "slot_duplicate");
 });
 
+test("label do slot é opcional: ausente segue válido; texto de 1 a 60 caracteres após trim é aceito", () => {
+  assert.equal(validateInteractionProfile(validProfile(), { catalog }).valid, true, "sem label");
+  assert.equal(validateInteractionProfile(withSlot({ label: "Sentar no banco" }), { catalog }).valid, true);
+  assert.equal(validateInteractionProfile(withSlot({ label: "  Banco leste  " }), { catalog }).valid, true, "trim só para medir");
+  assert.equal(validateInteractionProfile(withSlot({ label: "x".repeat(60) }), { catalog }).valid, true, "limite de 60");
+});
+
+test("label inválido (vazio após trim, acima de 60, não texto ou null) é recusado em slots[0].label", () => {
+  for (const label of ["", "   ", "x".repeat(61), 42, null]) {
+    const result = validateInteractionProfile(withSlot({ label }), { catalog });
+    assert.equal(result.valid, false, JSON.stringify(label));
+    assert.equal(codeAt(result, "slots[0].label"), "label_invalid", JSON.stringify(label));
+  }
+});
+
 test("campos fora do schema (ex.: ocupação transitória) são recusados", () => {
   const result = validateInteractionProfile(withSlot({ occupiedBy: "npc_01" }), { catalog });
   assert.equal(codeAt(result, "slots[0].occupiedBy"), "unknown_field");

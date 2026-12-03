@@ -14,6 +14,7 @@ import { GOTO_SCHEMA_VERSION, GotoRuleError, hasGoto, isGotoSegment, locationInd
 import { catalogCompatibility } from "./action-catalog-compat.js";
 import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
+import { propPlansOf, sequenceTimingsOf } from "./action-scene-prep.js";
 import { checkPropEvents, PROP_HANDS, PROP_MAX_INSTANCES, PropEventError } from "./action-event-state.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -112,7 +113,7 @@ async function safePath(base, requested) {
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "action-catalog-compat.js", "index.html","templates.html", "templates.js", "templates.css",
-  "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-timeline.js",
+  "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-scene-prep.js", "action-timeline.js",
   "attachment-transform.js", "interaction-frame.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js"]);
 
@@ -1373,6 +1374,7 @@ function sendInteractionProfileError(res, error) {
     ...(error.errors ? { errors: error.errors } : {}),
     ...(error.dependencies ? { dependencies: error.dependencies } : {}),
     ...(conflict ? { currentRevision: error.currentRevision } : {}),
+    ...(error.document ? { document: error.document } : {}),
   };
   response(res, status, body, { "Cache-Control": "no-store", ...(conflict ? { ETag: '"' + error.currentRevision + '"' } : {}) });
 }
@@ -1701,21 +1703,17 @@ async function renderActionCapture(id, input) {
       if (!item?.previewPath || item.status !== "ready") throw actionError(422, `segments[${index}].clip`, "Clip sem prévia publicada na geração atual.");
       return item;
     });
-    // Spec 119: uma prévia por instância; `propPlan` continua sendo a primeira (v3–v6 tem só uma).
-    const propPlans = [];
-    if (instances.length) {
-      const timed = normalizeTimingDocument(action);
-      for (const prop of instances) {
-        const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === prop.asset.guid + ":" + prop.asset.localFileId);
-        const field = action.schemaVersion >= 7 ? `props[${propPlans.length}].asset` : "prop.asset";
-        if (!propItem?.previewPath) throw actionError(422, field, "Prop sem prévia publicada na geração atual.");
-        propPlans.push({ instanceId: prop.id, previewPath: propItem.previewPath, fit: prop.fit, anchor: prop.anchor,
-          segments: timed.segments.map(segment => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
-          events: (timed.events ?? []).filter(event => (event.propInstanceId ?? prop.id) === prop.id) });
-      }
-    }
-    const propPlan = propPlans[0] ?? null;
-    const payload = { action, items, propPlan, propPlans, timeSeconds, iterationLimit: request.iterationLimit ?? null,
+    // Spec 119: uma prévia por instância (propPlansOf, igual ao playback); `propPlan` é a primeira (v3–v6 tem só uma).
+    const propPlans = propPlansOf(action, (prop, index) => {
+      const propItem = catalog.items.find(entry => entry.type === "prop" && entry.id === prop.asset.guid + ":" + prop.asset.localFileId);
+      const field = action.schemaVersion >= 7 ? `props[${index}].asset` : "prop.asset";
+      if (!propItem?.previewPath) throw actionError(422, field, "Prop sem prévia publicada na geração atual.");
+      return propItem.previewPath;
+    });
+    const propPlan = propPlans?.[0] ?? null;
+    // Trecho e velocidade (spec 118) da mesma preparação do playback; a página aplica e o ciclo sai do `action`.
+    const timings = sequenceTimingsOf(action);
+    const payload = { action, items, timings, propPlan, propPlans, timeSeconds, iterationLimit: request.iterationLimit ?? null,
       cameraPreset: request.cameraPreset, width: request.width, height: request.height };
     const rendered = await import("./capture-runner.mjs").then(({ renderAction }) => renderAction("http://127.0.0.1:" + port, payload))
       .catch(error => { throw httpError(503, "Renderização indisponível: " + error.message); });

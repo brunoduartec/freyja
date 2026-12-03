@@ -95,6 +95,27 @@ test("criar, reabrir e manter referências, slotId, aproximação, pose e revis�
   assert.deepEqual(file, reopened);
 });
 
+test("label do slot é gravado, reaberto e exportado sem alteração; documento sem label continua válido", async () => {
+  const service = makeService();
+  const input = profileInput();
+  input.slots[0].label = "Sentar no banco leste";
+  await service.create(input);
+  const reopened = await service.get("npc_world_bench_east");
+  assert.equal(reopened.slots[0].label, "Sentar no banco leste");
+  const exported = await service.export("npc_world_bench_east");
+  assert.equal(exported.profile.slots[0].label, "Sentar no banco leste");
+  assert.equal(exported.threePreview.slots[0].label, undefined, "label não entra no preview");
+
+  const plain = profileInput({ id: "banco_sem_label" });
+  await service.create(plain);
+  assert.equal((await service.get("banco_sem_label")).slots[0].label, undefined);
+
+  const error = await rejection(service.create(profileInput({ id: "banco_label_vazio", slots: [{ ...profileInput().slots[0], label: "   " }] })));
+  assert.equal(error.status, 422);
+  assert.equal(error.errors[0].path, "slots[0].label");
+  assert.equal(error.errors[0].code, "label_invalid");
+});
+
 test("criar com id já existente recusa com 409 e não altera o arquivo", async () => {
   const service = makeService();
   await service.create(profileInput());

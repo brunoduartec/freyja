@@ -25,7 +25,9 @@ namespace Freyja.InteractionProfiles.Editor
         private static readonly Regex FileIdPattern = new Regex("^-?\\d+$");
         private static readonly string[] TopFields = { "schemaVersion", "id", "name", "revision", "object", "slots" };
         private static readonly string[] ObjectFields = { "prefabGuid", "fileId", "displayPath", "scale" };
-        private static readonly string[] SlotFields = { "slotId", "activityIds", "action", "approach", "use" };
+        // label: opcional (aditivo ao v1), só validado; o importador não o projeta no prefab.
+        private const int LabelMaxLength = 60;
+        private static readonly string[] SlotFields = { "slotId", "label", "activityIds", "action", "approach", "use" };
 
         public string Id, Name, PrefabGuid, FileId, DisplayPath;
         public int Revision;
@@ -121,6 +123,13 @@ namespace Freyja.InteractionProfiles.Editor
                     errors.Add(Err(basePath + ".slotId", "slot_incomplete", "slotId obrigatório: letras, números, _ ou -, 3 a 64 caracteres."));
                 else if (!seen.Add(item.SlotId))
                     errors.Add(Err(basePath + ".slotId", "slot_duplicate", "slotId \"" + item.SlotId + "\" já usado neste perfil."));
+
+                if (slot["label"] != null)
+                {
+                    string label = ReadString(slot, "label");
+                    if (label == null || label.Trim().Length < 1 || label.Trim().Length > LabelMaxLength)
+                        errors.Add(Err(basePath + ".label", "label_invalid", "label: texto de 1 a " + LabelMaxLength + " caracteres (após trim)."));
+                }
 
                 item.ActivityIds = ReadStrings(slot["activityIds"]);
                 if (item.ActivityIds == null)
