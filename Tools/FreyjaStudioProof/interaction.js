@@ -414,7 +414,8 @@ function renderPanel() {
 }
 
 function currentObjectRecord() {
-  const object = page.editor?.draft.object;
+  // Sem rascunho aberto, o objeto escolhido em "Novo perfil" já aparece no preview (malha e limites).
+  const object = page.editor?.draft.object ?? creatableObjects(page.sourceCatalog)[Number($("objectSelect").value)];
   if (!object) return null;
   return (page.sourceCatalog?.interactionObjects ?? []).find((entry) => entry.prefabGuid === object.prefabGuid && entry.fileId === object.fileId) ?? null;
 }
@@ -493,6 +494,7 @@ function bindSlotControls() {
   });
   $("unloadPlayback").addEventListener("click", unloadPlayback);
   $("characterSelect").addEventListener("change", renderCharacterNotice);
+  $("objectSelect").addEventListener("change", renderAll);
   for (const radio of document.querySelectorAll('input[name="activePose"]')) {
     radio.addEventListener("change", () => {
       page.pose = radio.value;
