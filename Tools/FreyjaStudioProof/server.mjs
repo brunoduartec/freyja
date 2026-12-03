@@ -3,6 +3,8 @@ import { mkdir, open, readFile, readdir, realpath, rename, rm, stat, writeFile }
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { INTERACTION_PROFILE_SCHEMA_VERSION, PROFILE_ID_PATTERN } from "./interaction-profile.js";
+import { InteractionProfileError, InteractionProfileService } from "./interaction-profile-service.mjs";
 import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs";
 import { applyTemplateAddition, propInstancesOf } from "./template-action.js";
 import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
@@ -31,6 +33,10 @@ const actionsRoot = resolve(process.env.STUDIO_ACTIONS_ROOT ?? (process.env.STUD
 const locationsPath = resolve(process.env.STUDIO_LOCATIONS_PATH ?? resolve(previewRoot, "locations.json"));
 const recipesPath = resolve(process.env.STUDIO_RECIPES_PATH ?? resolve(root, "../../Freyja/Assets/_Project/NpcScheduling/Data/execution/recipes.json"));
 const importedActionsRoot = resolve(process.env.STUDIO_IMPORTED_ACTIONS_ROOT ?? resolve(root, "../../Freyja/Assets/_Project/Studio/Actions"));
+// Perfis de interação (spec 132, FR-003): dados em <dataRoot>/Studio/InteractionProfiles. Catálogo e aplicações vêm do Unity
+// (previews); ausência do catálogo = só a forma é validada; ausência da lista de aplicações = exclusão recusada (falha fechada).
+const interactionCatalogPath = resolve(process.env.STUDIO_INTERACTION_CATALOG_PATH ?? resolve(previewRoot, "interaction-catalog.json"));
+const interactionApplicationsPath = resolve(process.env.STUDIO_INTERACTION_APPLICATIONS_PATH ?? resolve(previewRoot, "interaction-applications.json"));
 // Capacidades de tempo (spec 118): arquivo versionado, lido pela API a cada validação. No Docker é montado em /studio-unity/actions.
 const timingCapabilitiesPath = resolve(process.env.STUDIO_TIMING_CAPABILITIES_PATH ?? resolve(root, "../../Freyja/Assets/_Project/Studio/Actions/timing-capabilities.json"));
 const templatesRoot = resolve(process.env.STUDIO_TEMPLATES_ROOT ?? (process.env.STUDIO_WORKSPACE
@@ -255,6 +261,25 @@ async function readSourceCatalog() {
   for (const item of catalog.items) {
     if (!/^[a-f0-9]{32}:-?[0-9]+$/i.test(item.id ?? "") ||
         !["model", "animation", "prop"].includes(item.type)) throw new Error("Identidade de recurso inválida.");
+  }
+  return normalizeInteractionObjects(catalog);
+}
+
+// Spec 132 (T005): objetos interativos (referencial local e geometria de preview) exportados pelo Unity.
+// Seção ausente vira []; seção malformada vira [] com diagnóstico, sem derrubar as animações e os props.
+const INTERACTION_OBJECT_STATUSES = ["ok", "unsupported", "failed"];
+function normalizeInteractionObjects(catalog) {
+  const section = catalog.interactionObjects;
+  if (section === undefined) {
+    catalog.interactionObjects = [];
+    return catalog;
+  }
+  const valid = Array.isArray(section) && section.every(entry =>
+    /^[a-f0-9]{32}$/.test(entry?.prefabGuid ?? "") && /^-?[0-9]+$/.test(entry?.fileId ?? "") &&
+    typeof entry.displayPath === "string" && INTERACTION_OBJECT_STATUSES.includes(entry.status) && Array.isArray(entry.slots));
+  if (!valid) {
+    catalog.interactionObjects = [];
+    catalog.interactionObjectsDiagnostic = "Seção de objetos interativos inválida; reexporte o catálogo no Unity.";
   }
   return catalog;
 }
@@ -1196,8 +1221,163 @@ async function planActionTemplate(current, body) {
   try { return applyTemplateAddition(current, plan, animation, { maxSegments: lifecycleMaxSegments }); }
   catch (error) { if (error instanceof RangeError) throw actionError(422, "segments", error.message); throw error; }
 }
+const interactionProfiles = new InteractionProfileService({ root: dataRoot, catalog: readInteractionCatalog, dependencyLookup: readInteractionDependencies });
+// Catálogo exportado pelo Unity: prefabs interativos, ações publicadas (revisão e capability) e capability por atividade.
+async function readInteractionCatalog() {
+  let text;
+  try { text = await readFile(interactionCatalogPath, "utf8"); }
+  catch (error) { if (error.code === "ENOENT") return null; throw httpError(503, "Não foi possível ler o catálogo de interação."); }
+  let catalog;
+  try { catalog = JSON.parse(text); } catch { throw httpError(503, "Catálogo de interação inválido."); }
+  if (!Array.isArray(catalog?.prefabGuids) || !catalog.actions || typeof catalog.actions !== "object" ||
+      !catalog.activityCapabilities || typeof catalog.activityCapabilities !== "object") throw httpError(503, "Catálogo de interação inválido.");
+  return catalog;
+}
+// Aplicações no Unity que usam um perfil: lista [{ profileId, ... }]. Sem lista, a exclusão é recusada (503).
+async function readInteractionDependencies(id) {
+  let list;
+  try { list = JSON.parse(await readFile(interactionApplicationsPath, "utf8")); }
+  catch { throw httpError(503, "Não foi possível conferir as aplicações do perfil; a exclusão foi recusada."); }
+  if (!Array.isArray(list)) throw httpError(503, "Lista de aplicações do perfil inválida; a exclusão foi recusada.");
+  return list.filter(entry => entry?.profileId === id);
+}
+// Pedido de aplicação de perfil no Unity (spec 132, FR-007, T009): arquivo na ponte, um por vez, sem prazo.
+// Com o Unity fechado o pedido fica pendente e sem efeito; a resposta do Unity é lida por GET.
+const interactionApplyRequestPath = join(sourceFolderBridgeRoot, "interaction-apply-request.json");
+const interactionApplyResponsePath = join(sourceFolderBridgeRoot, "interaction-apply-response.json");
+const APPLY_REQUEST_FIELDS = ["dryRun", "destinationPath", "expectedDestinationHash"];
+function applyRequestErrors(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return [{ path: "", code: "invalid_type", message: "O pedido precisa ser um objeto JSON." }];
+  const errors = Object.keys(input).filter((key) => !APPLY_REQUEST_FIELDS.includes(key))
+    .map((key) => ({ path: key, code: "unknown_field", message: `Campo "${key}" não existe no pedido de aplicação.` }));
+  if (typeof input.dryRun !== "boolean") errors.push({ path: "dryRun", code: "invalid_dry_run", message: "dryRun: true (prévia) ou false (aplicar)." });
+  const destination = input.destinationPath;
+  if (typeof destination !== "string" || !destination.startsWith("Assets/") || !destination.endsWith(".prefab") ||
+      destination.includes("..") || destination.includes("\\") || destination.length > 200) {
+    errors.push({ path: "destinationPath", code: "invalid_destination", message: "Destino: prefab (.prefab) dentro de Assets/." });
+  }
+  if (input.dryRun === false && !(typeof input.expectedDestinationHash === "string" && /^[a-f0-9]{64}$/.test(input.expectedDestinationHash))) {
+    errors.push({ path: "expectedDestinationHash", code: "hash_required", message: "Aplicar exige o hash do destino lido na prévia (dry-run)." });
+  }
+  return errors;
+}
+// Pendente = pedido em disco sem resposta do mesmo requestId. Pedido ilegível também bloqueia (falha fechada).
+async function pendingApplyRequest() {
+  const [request, result] = await Promise.all([
+    readJsonFile(interactionApplyRequestPath).catch((error) => (error instanceof SyntaxError ? { requestId: null } : Promise.reject(error))),
+    readJsonFile(interactionApplyResponsePath).catch((error) => (error instanceof SyntaxError ? null : Promise.reject(error))),
+  ]);
+  if (!request) return null;
+  return request.requestId && result?.requestId === request.requestId ? null : request;
+}
+async function requestInteractionApply(id, expectedRevision, input) {
+  const errors = applyRequestErrors(input);
+  if (errors.length) throw new InteractionProfileError(422, "Pedido de aplicação inválido: corrija os campos indicados.", "invalid_apply_request", { errors });
+  const doc = await interactionProfiles.get(id);
+  if (doc.revision !== expectedRevision) {
+    throw new InteractionProfileError(412, `Revisão ${expectedRevision} desatualizada; a atual é ${doc.revision}. Releia o perfil.`,
+      "revision_conflict", { currentRevision: doc.revision });
+  }
+  await interactionProfiles.assertValid(doc);
+  return serializeBridgeRequestWrite(async () => {
+    const pending = await pendingApplyRequest();
+    if (pending) throw new InteractionProfileError(409, "Já há um pedido de aplicação pendente; aguarde o Unity responder.", "apply_pending",
+      { pendingRequestId: pending.requestId });
+    const request = { requestId: randomUUID(), profileId: id, revision: doc.revision, dryRun: input.dryRun,
+      destinationPath: input.destinationPath, ...(input.dryRun ? {} : { expectedDestinationHash: input.expectedDestinationHash }),
+      createdAtUtc: new Date().toISOString(), profile: doc };
+    await writeAtomicJson(interactionApplyRequestPath, request);
+    return { requestId: request.requestId, profileId: id, revision: doc.revision, dryRun: input.dryRun,
+      destinationPath: input.destinationPath, status: "pending" };
+  });
+}
+// Estado do último pedido do perfil: pendente (pedido sem resposta) ou o resultado que o Unity gravou.
+async function interactionApplyStatus(id) {
+  const [request, result] = await Promise.all([readJsonFile(interactionApplyRequestPath), readJsonFile(interactionApplyResponsePath)]);
+  if (request?.profileId === id && result?.requestId !== request.requestId) {
+    return { requestId: request.requestId, profileId: id, revision: request.revision, dryRun: request.dryRun,
+      destinationPath: request.destinationPath, status: "pending" };
+  }
+  if (result?.profileId === id) return result;
+  throw new InteractionProfileError(404, "Nenhum pedido de aplicação para este perfil.", "apply_request_not_found");
+}
+
+async function handleInteractionProfiles(req, res, url) {
+  const noStore = { "Cache-Control": "no-store" };
+  const etagFor = (revision) => ({ ...noStore, ETag: '"' + revision + '"' });
+  const route = url.pathname.slice("/api/interaction-profiles".length);
+  const ifMatchRevision = () => {
+    const header = req.headers["if-match"];
+    if (!header) throw Object.assign(new InteractionProfileError(428, "If-Match é obrigatório.", "precondition_required"), { field: "If-Match" });
+    const parsed = header.match(/^"?(\d+)"?$/);
+    if (!parsed) throw Object.assign(new InteractionProfileError(400, "If-Match deve ser a revisão do ETag, ex.: \"2\".", "invalid_if_match"), { field: "If-Match" });
+    return Number(parsed[1]);
+  };
+  if (req.method === "GET" && route === "") return response(res, 200, { items: await interactionProfiles.list() }, noStore);
+  if (req.method === "POST" && route === "") {
+    const doc = await interactionProfiles.create(await readBody(req));
+    return response(res, 201, doc, etagFor(doc.revision));
+  }
+  // Valida como a criação gravaria (schemaVersion e revision fixados); não grava nada.
+  if (req.method === "POST" && route === "/validate") {
+    const input = await readBody(req);
+    const result = await interactionProfiles.validate({ ...input, schemaVersion: INTERACTION_PROFILE_SCHEMA_VERSION, revision: 1 });
+    if (!result.valid) return response(res, 422, { valid: false, error: "Perfil inválido: corrija os campos indicados.", code: "invalid_profile", errors: result.errors }, noStore);
+    return response(res, 200, { valid: true, errors: [] }, noStore);
+  }
+  const applyMatch = route.match(/^\/([^/]+)\/apply-request$/);
+  if (applyMatch) {
+    if (!PROFILE_ID_PATTERN.test(applyMatch[1])) throw Object.assign(new InteractionProfileError(400, "ID inválido.", "invalid_id"), { field: "id" });
+    if (req.method === "GET") return response(res, 200, await interactionApplyStatus(applyMatch[1]), noStore);
+    if (req.method === "POST") {
+      const accepted = await requestInteractionApply(applyMatch[1], ifMatchRevision(), await readBody(req));
+      return response(res, 202, accepted, noStore);
+    }
+    throw new InteractionProfileError(404, "Operação desconhecida.", "operation");
+  }
+  const match = route.match(/^\/([^/]+)(\/export)?$/);
+  if (!match) throw new InteractionProfileError(404, "Operação desconhecida.", "operation");
+  const id = match[1];
+  if (!PROFILE_ID_PATTERN.test(id)) throw Object.assign(new InteractionProfileError(400, "ID inválido.", "invalid_id"), { field: "id" });
+  if (req.method === "GET" && match[2]) {
+    const exported = await interactionProfiles.export(id);
+    const requested = url.searchParams.get("revision");
+    if (requested !== null && Number(requested) !== exported.revision) {
+      throw Object.assign(new InteractionProfileError(409, "Revisão solicitada não é a atual.", "revision_mismatch"), { field: "revision" });
+    }
+    return response(res, 200, exported, etagFor(exported.revision));
+  }
+  if (req.method === "GET" && !match[2]) {
+    const doc = await interactionProfiles.get(id);
+    return response(res, 200, doc, etagFor(doc.revision));
+  }
+  if (req.method === "PUT" && !match[2]) {
+    const expected = ifMatchRevision();
+    const doc = await interactionProfiles.update(id, await readBody(req), expected);
+    return response(res, 200, doc, etagFor(doc.revision));
+  }
+  if (req.method === "DELETE" && !match[2]) {
+    const expected = ifMatchRevision();
+    return response(res, 200, await interactionProfiles.remove(id, expected), noStore);
+  }
+  throw new InteractionProfileError(404, "Operação desconhecida.", "operation");
+}
+// Erros do serviço: status, código e campos extras (errors, dependencies, currentRevision) preservados no corpo.
+function sendInteractionProfileError(res, error) {
+  const status = error.status ?? (error instanceof SyntaxError ? 400 : 500);
+  const conflict = error.currentRevision !== undefined;
+  const body = {
+    error: error.status ? error.message : "Falha ao processar perfil de interação.",
+    field: error.field ?? (status === 412 ? "If-Match" : "document"),
+    ...(error.code ? { code: error.code } : {}),
+    ...(error.errors ? { errors: error.errors } : {}),
+    ...(error.dependencies ? { dependencies: error.dependencies } : {}),
+    ...(conflict ? { currentRevision: error.currentRevision } : {}),
+  };
+  response(res, status, body, { "Cache-Control": "no-store", ...(conflict ? { ETag: '"' + error.currentRevision + '"' } : {}) });
+}
 async function handleActions(req, res, url) {
-  const send = (status, value) => response(res, status, value, { "Cache-Control": "no-store", ...(value?.revision ? { ETag: '"' + value.revision + '"' } : {}) });
+  const send =(status, value) => response(res, status, value, { "Cache-Control": "no-store", ...(value?.revision ? { ETag: '"' + value.revision + '"' } : {}) });
   const route = url.pathname.slice("/api/actions".length);
   if (req.method === "GET" && route === "") return send(200, await listActions(url.searchParams));
   const operation = route.match(/^\/([^/]+)\/(duplicate|capture|import)(?:\/([^/]+))?$/);
@@ -2126,6 +2306,12 @@ async function handle(req, res) {
   if (agentToken && req.method !== "GET" &&
       ["/api/document", "/api/captures", "/api/browser-comparison"].includes(url.pathname) && !authorized(req)) {
     return response(res, 403, { error: "A gravação requer a credencial do serviço local." });
+  }
+  if (url.pathname === "/api/interaction-profiles" || url.pathname.startsWith("/api/interaction-profiles/")) {
+    if (!authorized(req)) return response(res, 403, { error: "Perfis de interação requerem a credencial do serviço local." });
+    try { await handleInteractionProfiles(req, res, url); }
+    catch (error) { sendInteractionProfileError(res, error); }
+    return;
   }
   if (url.pathname === "/api/actions" || url.pathname.startsWith("/api/actions/")) {
     if (!authorized(req)) return response(res, 403, { error: "Ações requerem a credencial do serviço local." });

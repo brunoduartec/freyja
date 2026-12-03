@@ -373,7 +373,8 @@ namespace Freyja.StudioProof.Editor
                     onItemPrepared?.Invoke(item);
                 }
                 var manifest = new StudioProofSourceCatalog.Manifest { schemaVersion = 1, generationId = generation,
-                    referenceCharacterHeightMeters = ivoHeightMeters, folders = sourceFolders, items = sourceItems.ToArray() };
+                    referenceCharacterHeightMeters = ivoHeightMeters, folders = sourceFolders, items = sourceItems.ToArray(),
+                    interactionObjects = StudioProofSourceCatalog.ReadInteractionObjects() };
                 preserveGeneration = true;
                 PublishPreparedCategoryCatalogs(sourceItems, generation);
                 WriteCatalogAtomically(Path.Combine(root, "source-catalog.json"), JsonUtility.ToJson(manifest, true) + "\n");

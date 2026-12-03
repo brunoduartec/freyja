@@ -110,6 +110,12 @@ namespace Freyja.NpcScheduling.Execution
         { Id=id; TargetId=targetId; ApproachPoint=approachPoint; PosePoint=posePoint; Distance=distance; }
     }
 
+    // spec 132 (FR-005): diagnóstico opcional de find_target; não altera IActivityPorts nem o código de razão.
+    public interface ITargetDiagnosticPorts
+    {
+        string DescribeTarget(string targetId, string capability);
+    }
+
     public interface IActivityPorts
     {
         IList<ActivityCandidate> FindTargets(string targetId, string capability, string npcId);

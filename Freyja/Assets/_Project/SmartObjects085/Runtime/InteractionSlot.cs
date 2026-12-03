@@ -20,6 +20,10 @@ namespace Freyja.SmartObjects
         [SerializeField] private Transform approach = null;
         [SerializeField] private Transform pose = null;
         [SerializeField] private bool enabled = true;
+        // Origem do perfil de interação (spec 132, FR-007). Aditivos: slots antigos ficam com valores padrão e não mudam a execução.
+        [SerializeField] private string sourceProfileId = string.Empty;
+        [SerializeField] private int sourceRevision;
+        [SerializeField] private string sourceHash = string.Empty;
 
         [NonSerialized] private InteractionSlotState state;
         [NonSerialized] private SmartObjectReservationOwner owner;
@@ -31,6 +35,9 @@ namespace Freyja.SmartObjects
         public Transform Approach => approach;
         public Transform Pose => pose;
         public bool IsEnabled => enabled;
+        public string SourceProfileId => sourceProfileId;
+        public int SourceRevision => sourceRevision;
+        public string SourceHash => sourceHash;
         public InteractionSlotState State => !enabled ? InteractionSlotState.Disabled : state;
         public SmartObjectReservationOwner ReservationOwner => owner;
         internal SmartObjectReservationOwner Owner => owner;

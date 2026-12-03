@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Freyja.SmartObjects;
 using UnityEditor;
 using UnityEngine;
 
@@ -50,7 +51,7 @@ namespace Freyja.StudioProof.Editor
             public float[] preparedDimensionsMeters;
             public TransformData baselineTransform;
         }
-        [Serializable] internal sealed class Manifest { public int schemaVersion; public string generationId; public float referenceCharacterHeightMeters; public Folders folders; public Item[] items; }
+        [Serializable] internal sealed class Manifest { public int schemaVersion; public string generationId; public float referenceCharacterHeightMeters; public Folders folders; public Item[] items; public InteractionObject[] interactionObjects; }
 
         // Pastas fixas dos templates de ferramenta (spec 120): o Studio não pede mais para escolher pastas.
         internal const string DefaultModelsFolder = "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista";
@@ -506,6 +507,179 @@ namespace Freyja.StudioProof.Editor
                    path.IndexOf("/Art/Animations/", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    path.IndexOf("/Art/Shared/", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    path.IndexOf("/Art/Materials/", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        // Spec 132 (T005): objetos interativos para o Studio (referencial local e geometria de preview; sem malha no runtime).
+        // Seleção fixa e estreita. O cais é objeto de cena, sem prefab, e não entra aqui.
+        internal static readonly string[] InteractionPrefabPaths =
+        {
+            "Assets/_Project/Prefabs/SmartObjects085/BenchProvisional.prefab",
+            "Assets/_Project/Art/Environment/CollectWater/StoneWell_CollectWater.prefab",
+        };
+        private const float UniformScaleTolerance = 1e-5f;
+
+        /// <summary>Pose local ao SmartObject: posição e quaternion, +Z frente.</summary>
+        [Serializable] internal sealed class InteractionPose { public float[] position; public float[] rotation; }
+        [Serializable] internal sealed class InteractionSlotEntry { public string slotId; public string[] activityIds; public InteractionPose approach; public InteractionPose pose; }
+        [Serializable] internal sealed class InteractionBounds { public float[] center; public float[] size; }
+        /// <summary>status: ok | unsupported (escala do root fora de uniforme positiva, com reason) | failed (prefab ausente ou sem SmartObject).</summary>
+        [Serializable] internal sealed class InteractionObject
+        {
+            public string prefabGuid = "", fileId = "", displayPath = "", name = "", status = "", reason = "", objectId = "", regionId = "";
+            public float[] scale;
+            public InteractionBounds bounds;
+            public InteractionSlotEntry[] slots = Array.Empty<InteractionSlotEntry>();
+        }
+
+        /// <summary>
+        /// Lê os SmartObjects dos prefabs pedidos direto do asset, sem instanciar: uma instância ativa registraria o ID
+        /// no SmartObjectRegistry e conflitaria com o objeto da cena. Ordem determinística por caminho e fileID.
+        /// </summary>
+        internal static InteractionObject[] ReadInteractionObjects(IEnumerable<string> prefabPaths = null)
+        {
+            var result = new List<InteractionObject>();
+            foreach (var path in (prefabPaths ?? InteractionPrefabPaths).Distinct(StringComparer.Ordinal))
+            {
+                var guid = AssetDatabase.AssetPathToGUID(path);
+                var asset = string.IsNullOrEmpty(guid) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (!asset) { result.Add(FailedInteraction(guid, path, "", "Prefab não encontrado.")); continue; }
+                var components = asset.GetComponentsInChildren<SmartObject>(true);
+                if (components.Length == 0) { result.Add(FailedInteraction(guid, path, "", "Prefab sem SmartObject.")); continue; }
+                foreach (var smartObject in components)
+                {
+                    try
+                    {
+                        var identity = Identify(smartObject);
+                        result.Add(DescribeSmartObject(smartObject, path, identity.guid, identity.localFileId));
+                    }
+                    catch (Exception ex) { result.Add(FailedInteraction(guid, path, "", ex.Message)); }
+                }
+            }
+            return result.OrderBy(item => item.displayPath, StringComparer.Ordinal).ThenBy(item => item.fileId, StringComparer.Ordinal).ToArray();
+        }
+
+        /// <summary>Descreve um SmartObject no referencial do próprio root (posição e quaternion locais; escala do root).</summary>
+        internal static InteractionObject DescribeSmartObject(SmartObject smartObject, string displayPath, string prefabGuid, string fileId)
+        {
+            var root = smartObject.transform;
+            var scale = root.localScale;
+            var item = new InteractionObject
+            {
+                prefabGuid = prefabGuid ?? "", fileId = fileId ?? "", displayPath = displayPath ?? "", name = root.name,
+                objectId = smartObject.ObjectId ?? "", regionId = smartObject.RegionId ?? "",
+                scale = new[] { scale.x, scale.y, scale.z }, status = "ok",
+            };
+            if (!IsUniformPositive(scale, out var scaleReason))
+            {
+                item.status = "unsupported";
+                item.reason = scaleReason;
+                return item;
+            }
+            item.bounds = MeasureRendererBounds(root);
+            item.slots = smartObject.Slots.Where(slot => slot != null).Select(slot => DescribeSlot(slot, root)).ToArray();
+            return item;
+        }
+
+        private static InteractionObject FailedInteraction(string guid, string path, string fileId, string reason) =>
+            new InteractionObject { prefabGuid = guid ?? "", fileId = fileId, displayPath = path, status = "failed", reason = reason };
+
+        private static InteractionSlotEntry DescribeSlot(InteractionSlot slot, Transform root) => new InteractionSlotEntry
+        {
+            slotId = slot.SlotId ?? "",
+            activityIds = slot.ActivityIds.Where(id => !string.IsNullOrWhiteSpace(id)).Select(id => id.Trim()).ToArray(),
+            approach = DescribeLocalPose(slot.Approach, root),
+            pose = DescribeLocalPose(slot.Pose, root),
+        };
+
+        /// <summary>Pose do alvo no referencial do root; null se o alvo não estiver sob o root.</summary>
+        private static InteractionPose DescribeLocalPose(Transform target, Transform root)
+        {
+            if (!target || !IsUnder(target, root)) return null;
+            var position = PointToRoot(target, root, Vector3.zero);
+            var rotation = RotationToRoot(target, root);
+            return new InteractionPose
+            {
+                position = new[] { position.x, position.y, position.z },
+                rotation = new[] { rotation.x, rotation.y, rotation.z, rotation.w },
+            };
+        }
+
+        private static bool IsUnder(Transform target, Transform root)
+        {
+            for (var a = target; a != null; a = a.parent) if (a == root) return true;
+            return false;
+        }
+
+        /// <summary>Leva um ponto do referencial de `from` ao do `root`, pela cadeia de pais. Não aplica o TRS do próprio root.</summary>
+        private static Vector3 PointToRoot(Transform from, Transform root, Vector3 point)
+        {
+            for (var a = from; a != null && a != root; a = a.parent)
+                point = a.localPosition + a.localRotation * Vector3.Scale(a.localScale, point);
+            return point;
+        }
+
+        private static Quaternion RotationToRoot(Transform from, Transform root)
+        {
+            var q = Quaternion.identity;
+            for (var a = from; a != null && a != root; a = a.parent) q = a.localRotation * q;
+            return q;
+        }
+
+        /// <summary>Caixa (centro/tamanho) das malhas sob o root, no referencial do root. Null se não houver malha.</summary>
+        private static InteractionBounds MeasureRendererBounds(Transform root)
+        {
+            var min = Vector3.positiveInfinity;
+            var max = Vector3.negativeInfinity;
+            var meshes = 0;
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
+            {
+                Mesh mesh = null;
+                if (renderer is SkinnedMeshRenderer skinned) mesh = skinned.sharedMesh;
+                else
+                {
+                    var filter = renderer.GetComponent<MeshFilter>();
+                    if (filter) mesh = filter.sharedMesh;
+                }
+                if (!mesh) continue;
+                meshes++;
+                var bounds = mesh.bounds;
+                for (var corner = 0; corner < 8; corner++)
+                {
+                    var local = new Vector3(
+                        (corner & 1) == 0 ? bounds.min.x : bounds.max.x,
+                        (corner & 2) == 0 ? bounds.min.y : bounds.max.y,
+                        (corner & 4) == 0 ? bounds.min.z : bounds.max.z);
+                    var point = PointToRoot(renderer.transform, root, local);
+                    min = Vector3.Min(min, point);
+                    max = Vector3.Max(max, point);
+                }
+            }
+            if (meshes == 0) return null;
+            var center = (min + max) * 0.5f;
+            var size = max - min;
+            return new InteractionBounds
+            {
+                center = new[] { center.x, center.y, center.z },
+                size = new[] { size.x, size.y, size.z },
+            };
+        }
+
+        private static bool IsUniformPositive(Vector3 scale, out string reason)
+        {
+            reason = "";
+            if (scale.x <= 0f || scale.y <= 0f || scale.z <= 0f)
+            {
+                reason = "Escala zero ou negativa; o referencial exige escala uniforme positiva.";
+                return false;
+            }
+            var max = Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z));
+            var min = Mathf.Min(scale.x, Mathf.Min(scale.y, scale.z));
+            if (max - min > UniformScaleTolerance * max)
+            {
+                reason = string.Format(CultureInfo.InvariantCulture, "Escala não uniforme ({0:0.###}, {1:0.###}, {2:0.###}); só escala uniforme é suportada.", scale.x, scale.y, scale.z);
+                return false;
+            }
+            return true;
         }
     }
 }

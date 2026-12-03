@@ -46,7 +46,11 @@ namespace Freyja.NpcScheduling.Editor
             if (targetKind == TargetKind.None) return Array.Empty<NpcScheduleDestinationOption>();
             string key = Key(activityId, targetKind);
             if (!options.ContainsKey(key) && targetKind == TargetKind.Location) key = Key("location", targetKind);
-            return options.TryGetValue(key, out NpcScheduleDestinationOption[] values) ? values : Array.Empty<NpcScheduleDestinationOption>();
+            NpcScheduleDestinationOption[] values = options.TryGetValue(key, out NpcScheduleDestinationOption[] found) ? found : Array.Empty<NpcScheduleDestinationOption>();
+            if (targetKind != TargetKind.Location || activityId == PointsKey || !options.TryGetValue(Key(activityId, TargetKind.Object), out NpcScheduleDestinationOption[] instances))
+                return values;
+            // spec 132 (FR-005): atividade de Location com slot de Smart Object também oferece as instâncias (ObjectId), sem remover as regiões.
+            return values.Concat(instances.Where(instance => !values.Any(region => region.Id == instance.Id))).ToArray();
         }
 
         public string StatusFor(string activityId, TargetKind targetKind, string id)
@@ -56,7 +60,11 @@ namespace Freyja.NpcScheduling.Editor
             if (string.IsNullOrWhiteSpace(id)) return "invalid_target";
             string key = Key(activityId, targetKind);
             if (!options.ContainsKey(key) && targetKind == TargetKind.Location) key = Key("location", targetKind);
-            return statusByKindAndId.TryGetValue(key + "|" + id, out string status) ? status : "unverified";
+            if (statusByKindAndId.TryGetValue(key + "|" + id, out string status)) return status;
+            // spec 132 (FR-005): instância oferecida em Location usa o status do kind Object.
+            if (targetKind == TargetKind.Location && activityId != PointsKey &&
+                statusByKindAndId.TryGetValue(Key(activityId, TargetKind.Object) + "|" + id, out string instanceStatus)) return instanceStatus;
+            return "unverified";
         }
 
         private void CaptureLocations()

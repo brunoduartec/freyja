@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Freyja.InteractionProfiles.Editor;
 using Freyja.NpcScheduling.Editor;
 using Freyja.NpcScheduling.Unity;
 using Freyja.Studio.Actions;
@@ -72,6 +73,13 @@ namespace Freyja.StudioProof.Editor
                 try { ProcessScheduleDayRequest(); }
                 catch (Exception exception) { Debug.LogException(exception); }
             }
+            // Perfil de interação (spec 132, T009): um pedido por vez; o consumidor fica em Editor/InteractionProfiles.
+            try
+            {
+                InteractionApplyBridge.Process(FolderBridgeRoot, StudioProofAttachmentApplier.GetToolPaths().previews,
+                    () => EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode, StudioProofInteractionCatalog.Build);
+            }
+            catch (Exception exception) { Debug.LogException(exception); }
             if (!animationFoldersInFlight)
             {
                 animationFoldersInFlight = true;
