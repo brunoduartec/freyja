@@ -159,7 +159,7 @@ test("IDs estáveis: newSlotId gera ids distintos e respeita o padrão, sem depe
   }
 });
 
-// --- Referencial: Unity (mão esquerda, +Z frente) ↔ Three.js (mão direita) -------------------------------------
+// --- Referencial: Unity (mão esquerda, +Z frente) ↔ Three.js (mão direita), espelho em X (interaction-frame.js) ----
 
 const NPC_FRAME_TOLERANCE = `posição ${POSITION_TOLERANCE_M} m, rotação ${ROTATION_TOLERANCE_DEG}°`;
 const deg = (value) => (value * Math.PI) / 180;
@@ -200,11 +200,11 @@ test(`orientação do uso coincide entre referenciais (${NPC_FRAME_TOLERANCE})`,
   assert.ok(quaternionAngleDegrees(unityToThreeRotation(unityWorldRotation), threeWorldRotation) <= ROTATION_TOLERANCE_DEG);
 });
 
-test("frente: +Z da Unity vira -Z no Three.js e a rotação preserva essa relação em instâncias rotacionadas", () => {
+test("frente: +Z da Unity continua +Z no Three.js (espelho em X) e a rotação preserva essa relação em instâncias rotacionadas", () => {
   const forwardUnity = rotateVector(yaw(37), [0, 0, 1]);
-  const forwardThree = rotateVector(convertTransform({ position: [0, 0, 0], rotation: yaw(37), scale: 1 }).rotation, [0, 0, -1]);
-  // Mesma direção física: o vetor Unity convertido coincide com o vetor Three calculado no referencial convertido.
-  assert.ok(distance([forwardUnity[0], forwardUnity[1], -forwardUnity[2]], forwardThree) < 1e-9);
+  const forwardThree = rotateVector(convertTransform({ position: [0, 0, 0], rotation: yaw(37), scale: 1 }).rotation, [0, 0, 1]);
+  // Mesma direção física: o vetor Unity espelhado em X coincide com o vetor Three no referencial convertido.
+  assert.ok(distance([-forwardUnity[0], forwardUnity[1], forwardUnity[2]], forwardThree) < 1e-9);
 });
 
 test("quaternionAngleDegrees mede o ângulo real entre rotações e trata q e -q como a mesma rotação", () => {

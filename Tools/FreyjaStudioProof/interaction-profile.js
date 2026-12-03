@@ -1,14 +1,17 @@
 // Perfil de interação v1 (spec 132, FR-001/FR-002): intenção de autoria por slot, sem ocupação transitória.
 // Função pura: a mesma validação serve à API (service), ao MCP e aos testes. Erros são { path, code, message }.
 // Referencial do perfil: posição e quaternion locais ao SmartObject, frente +Z no Unity (mão esquerda).
-// Three.js usa mão direita: a conversão espelha o eixo Z (position [x,y,-z]; quaternion [-x,-y,z,w]),
-// então a frente Unity +Z vira -Z no preview. A conversão é involutiva (ida e volta é a mesma função).
+// A conversão Unity ↔ Three.js e a matemática de quaternion vivem em interaction-frame.js (browser-safe, spec 133 T003a),
+// com a convenção do projeto (espelho em X, como attachment-transform.js). Reexportadas aqui para a API do perfil.
 import { randomBytes } from "node:crypto";
 
+export {
+  POSITION_TOLERANCE_M, ROTATION_TOLERANCE_DEG,
+  unityToThreePosition, unityToThreeRotation, convertTransform,
+  quaternionMultiply, rotateVector, transformPoint, quaternionAngleDegrees,
+} from "./interaction-frame.js";
+
 export const INTERACTION_PROFILE_SCHEMA_VERSION = 1;
-// Tolerâncias iniciais (FR-002): a calibrar em Edit/Play Mode; registradas aqui para os testes e o diagnóstico.
-export const POSITION_TOLERANCE_M = 0.005;
-export const ROTATION_TOLERANCE_DEG = 1;
 export const QUATERNION_NORMAL_EPSILON = 1e-3;
 export const UNIFORM_SCALE_EPSILON = 1e-6;
 
@@ -173,54 +176,6 @@ export function validateInteractionProfile(profile, { catalog = null } = {}) {
   checkObject(profile.object, catalog, errors);
   checkSlots(profile.slots, catalog, errors);
   return { valid: errors.length === 0, errors };
-}
-
-/** Pontos de referencial: Unity → Three.js e de volta (a mesma função, por ser espelhamento em Z). */
-// `0 - v` em vez de `-v`: evita -0 em coordenadas nulas (comparações e JSON ficam iguais).
-const flip = (value) => 0 - value;
-
-export function unityToThreePosition([x, y, z]) {
-  return [x, y, flip(z)];
-}
-
-export function unityToThreeRotation([x, y, z, w]) {
-  return [flip(x), flip(y), z, w];
-}
-
-/** Transformação de objeto ({ position, rotation, scale }) convertida para o referencial Three.js. */
-export function convertTransform({ position, rotation, scale = 1 }) {
-  return { position: unityToThreePosition(position), rotation: unityToThreeRotation(rotation), scale };
-}
-
-/** Produto de quaternions [x, y, z, w] (a × b). */
-export function quaternionMultiply(a, b) {
-  const [ax, ay, az, aw] = a;
-  const [bx, by, bz, bw] = b;
-  return [
-    aw * bx + ax * bw + ay * bz - az * by,
-    aw * by - ax * bz + ay * bw + az * bx,
-    aw * bz + ax * by - ay * bx + az * bw,
-    aw * bw - ax * bx - ay * by - az * bz,
-  ];
-}
-
-/** Rotaciona um vetor por um quaternion unitário: q v q*. */
-export function rotateVector(q, [vx, vy, vz]) {
-  const [x, y, z, w] = q;
-  const [px, py, pz] = quaternionMultiply(quaternionMultiply(q, [vx, vy, vz, 0]), [-x, -y, -z, w]);
-  return [px, py, pz];
-}
-
-/** Ponto local → mundo para uma transformação com escala uniforme. */
-export function transformPoint({ position, rotation, scale = 1 }, local) {
-  const rotated = rotateVector(rotation, local.map((value) => value * scale));
-  return [position[0] + rotated[0], position[1] + rotated[1], position[2] + rotated[2]];
-}
-
-/** Ângulo entre rotações, em graus. q e -q são a mesma rotação. */
-export function quaternionAngleDegrees(a, b) {
-  const dot = Math.abs(a.reduce((sum, value, i) => sum + value * b[i], 0));
-  return (2 * Math.acos(Math.min(1, dot)) * 180) / Math.PI;
 }
 
 /** Gera um slotId estável e único entre os existentes (não depende da posição do slot na lista). */

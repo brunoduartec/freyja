@@ -18,7 +18,8 @@ Nova área "Pontos de interação" no shell do Studio que reaproveita o preview 
 2. **Estado puro** `interaction-editor-state.js` (slots, seleção, rascunho por slot/campo, undo/redo, estados rascunho/salvo/aplicado/comprovado) testado em Node.
 3. **Paridade**: extrair a preparação de cena do Composer (timing, ciclo, props, goto) para uma função compartilhada usada pelo playback, pelo editor e pela página de captura (`capture-preview.js`), corrigindo a omissão de timing e a restrição ao v4.
 4. **Slots**: lista desde a 132; `slotId` imutável, duplicar gera ID novo, capacidade lida do Smart Object System (sem campo duplicado).
-5. **Concorrência no Unity**: fixture de dois NPCs no banco com testes de reserva, fallback, limite de retry e limpeza em Enter/Loop/Exit.
+5. **Orientação como gate**: a conversão Unity↔Three (espelhamento Z, 132) é validada contra a geometria do GLB do banco e contra o NPC no Unity antes de aceitar o editor; o preview mostra seta do `use`, frente do NPC e alerta de uso apontando para dentro do objeto.
+6. **Concorrência no Unity**: fixture de dois NPCs no banco com testes de reserva, fallback, limite de retry e limpeza em Enter/Loop/Exit.
 
 ## Project Structure
 

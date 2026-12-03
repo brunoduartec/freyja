@@ -227,7 +227,7 @@ test("exportar: perfil validado, referencial declarado e pontos convertidos para
   const exported = await service.export("npc_world_bench_east");
   assert.equal(exported.referential, "unity-left-handed-z-forward");
   assert.equal(exported.profile.id, "npc_world_bench_east");
-  assert.deepEqual(exported.threePreview.slots[0].approach.position, [0, 0, -0.9]);
+  assert.deepEqual(exported.threePreview.slots[0].approach.position, [0, 0, 0.9]);
   assert.deepEqual(exported.threePreview.slots[0].use.rotation, [0, 0, 0, 1]);
 });
 

@@ -253,6 +253,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "template-action.js"), join(fixtureRoot, "template-action.js"));
   await copyFile(join(sourceDirectory, "template-fit.js"), join(fixtureRoot, "template-fit.js"));
   await copyFile(join(sourceDirectory, "interaction-profile.js"), join(fixtureRoot, "interaction-profile.js"));
+  await copyFile(join(sourceDirectory, "interaction-frame.js"), join(fixtureRoot, "interaction-frame.js"));
   await copyFile(join(sourceDirectory, "interaction-profile-service.mjs"), join(fixtureRoot, "interaction-profile-service.mjs"));
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
   await writeManifest();
@@ -2628,7 +2629,7 @@ test("perfil de interação: criar, reabrir e exportar mantém referências, slo
   assert.equal(body.referential, "unity-left-handed-z-forward");
   assert.equal(body.revision, 1);
   assert.deepEqual(body.profile.slots, stored.slots);
-  assert.deepEqual(body.threePreview.slots[0].approach.position, [0, 0, 1], "z invertido no preview");
+  assert.deepEqual(body.threePreview.slots[0].approach.position, [0, 0, -1], "z alterado no preview (espelho em X mantém Z)");
   assert.equal((await interactionRequest("/banco-criar/export?revision=9")).status, 409, "revisão pedida diferente");
 });
 
