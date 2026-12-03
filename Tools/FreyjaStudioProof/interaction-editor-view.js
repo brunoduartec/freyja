@@ -2,7 +2,7 @@
 // testadas em Node (interaction-editor-view.test.mjs). A tela (interaction.js) só liga estas funções ao preview e aos campos.
 // Referencial: poses em coordenadas Unity locais ao objeto (frente +Z); o Three usa interaction-frame.js (involutivo).
 import {
-  createInteractionEditorState, createSlot, dirtyFields, EDITOR_STATUS, getStatus, selectSlot, slotLabel, useFacesInsideObject, useFacing, validateEditorState,
+  createInteractionEditorState, createSlot, dirtyFields, EDITOR_STATUS, getStatus, isDirty, selectSlot, slotLabel, useFacesInsideObject, useFacing, validateEditorState,
 } from "./interaction-editor-state.js";
 import { quaternionMultiply, unityToThreePosition, unityToThreeRotation } from "./interaction-frame.js";
 
@@ -241,4 +241,40 @@ export function capacityText(state) {
   if (total === 0) return "Capacidade: nenhum slot.";
   const plural = reservable === 1 ? "slot reservável" : "slots reserváveis";
   return `Capacidade: ${reservable} ${plural} de ${total} (derivada dos slots completos; não há campo separado).`;
+}
+
+const ID_RULE = /^[a-z0-9][a-z0-9_-]{1,63}$/;
+
+/** Id e nome sugeridos para um perfil novo a partir do objeto do catálogo. O Id é sempre válido e não colide com `profiles`. */
+export function suggestProfileIdentity(object, profiles = []) {
+  const raw = String(object?.name || String(object?.displayPath ?? "").split("/").pop()?.replace(/\.[^.]*$/, "") || "objeto");
+  const words = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2").split(/[^A-Za-z0-9]+/).filter(Boolean).map((word) => word.toLowerCase());
+  let base = words.join("-").slice(0, 60).replace(/-+$/, "");
+  if (!ID_RULE.test(base)) base = "objeto";
+  const taken = new Set((profiles ?? []).map((profile) => profile?.id));
+  let id = base;
+  for (let n = 2; taken.has(id); n += 1) id = `${base}-${n}`;
+  return { id, name: words.join(" ") ? words.join(" ").replace(/^./, (c) => c.toUpperCase()) : "Objeto" };
+}
+
+/** O que "Editar este objeto" faz: criar (nenhum perfil), abrir (um) ou pedir escolha (vários). */
+export function editTargetOf(object, profiles = []) {
+  const own = (profiles ?? []).filter((profile) => object?.displayPath && profile?.objectDisplayPath === object.displayPath);
+  if (own.length === 0) return { action: "create" };
+  if (own.length === 1) return { action: "open", id: own[0].id };
+  return { action: "choose", ids: own.map((profile) => profile.id) };
+}
+
+/** Próximo passo sugerido, só pelo estado. Texto vazio quando nada está pendente. */
+export function nextStepHint({ hasObjects = true, editor = null, playbackLoaded = false } = {}) {
+  if (!hasObjects) return "Exporte os objetos interativos pelo Unity para começar.";
+  if (!editor) return "Escolha um objeto e clique em “Editar este objeto”.";
+  const slot = editor.draft.slots.find((entry) => entry.slotId === editor.selectedSlotId) ?? null;
+  if (!slot) return "Selecione ou crie um slot.";
+  if (!slot.action) return "Escolha a ação publicada do slot.";
+  if (!hasFullPose(slot.use)) return "Defina o ponto de uso (posição e rotação).";
+  if (!playbackLoaded) return "Carregue a reprodução para ver o personagem.";
+  if (isDirty(editor) || editor.serverRevision === null) return "Salve o perfil (Ctrl+S).";
+  return "";
 }

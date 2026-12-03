@@ -36,12 +36,12 @@
         </label>
         <button type="button" id="openProfile">Abrir perfil</button>
         <fieldset class="new-profile">
-          <legend>Novo perfil</legend>
+          <legend>Objeto e perfil</legend>
           <label class="field"><span>Objeto interativo</span><select id="objectSelect"></select></label>
-          <label class="field"><span>Id (minúsculas, números, _ e -)</span>
-            <input id="profileId" type="text" autocomplete="off" spellcheck="false" placeholder="banco-leste"></label>
-          <label class="field"><span>Nome</span><input id="profileName" type="text" autocomplete="off" placeholder="Banco leste"></label>
-          <button type="button" id="createProfile">Criar rascunho</button>
+          <label class="field"><span>Id (opcional; sugerido a partir do objeto)</span>
+            <input id="profileId" type="text" autocomplete="off" spellcheck="false" placeholder="sugerido"></label>
+          <label class="field"><span>Nome (opcional)</span><input id="profileName" type="text" autocomplete="off" placeholder="sugerido"></label>
+          <button type="button" id="createProfile" class="primary">Editar este objeto</button>
         </fieldset>
         <label class="field">
           <span>Personagem de referência</span>
@@ -78,6 +78,7 @@
         </div>
         <p class="notice" id="characterNotice" role="status" hidden></p>
         <p class="hint" id="sceneNote">Malha do objeto: aparece quando o catálogo traz visual.glb. Sem ele, só pivô, eixos, piso e limites. Seta azul = frente do ponto de uso.</p>
+        <p class="notice" id="nextStep" role="status" aria-live="polite" hidden></p>
         <ol class="state-chips" id="stateChips" aria-label="Estado do perfil">
           <li data-state="draft">Rascunho</li>
           <li data-state="saved">Salvo</li>

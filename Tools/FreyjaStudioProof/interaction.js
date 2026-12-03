@@ -8,7 +8,7 @@ import { mountStudioShell } from "./studio-shell.js";
 import {
   appliedRevisionOf, boundsInThree, capacityText, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
   defaultSlotPoses, facingReport, hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
-  saveFailureMessage, slotRows, statusText,
+  saveFailureMessage, slotRows, statusText, suggestProfileIdentity, editTargetOf, nextStepHint,
 } from "./interaction-editor-view.js";
 import {
   beginGesture, canRedo, canUndo, createSlot, deleteSlot, duplicateSlot, endGesture, getSelectedSlot, getStatus, isDirty,
@@ -401,7 +401,23 @@ function renderHistory() {
   $("redo").disabled = !page.editor || !canRedo(page.editor);
 }
 
+function renderNextStep() {
+  const text = nextStepHint({ hasObjects: creatableObjects(page.sourceCatalog).length > 0, editor: page.editor, playbackLoaded: Boolean(page.playback) });
+  $("nextStep").textContent = text ? `Próximo passo: ${text}` : "";
+  $("nextStep").hidden = !text;
+}
+
+// Id e nome sugeridos do objeto escolhido aparecem como placeholder; o que o autor digita vence.
+function renderIdentitySuggestion() {
+  const picked = creatableObjects(page.sourceCatalog)[Number($("objectSelect").value)];
+  const suggestion = picked ? suggestProfileIdentity(picked, page.profiles) : { id: "", name: "" };
+  $("profileId").placeholder = suggestion.id || "sugerido";
+  $("profileName").placeholder = suggestion.name || "sugerido";
+}
+
 function renderAll() {
+  renderNextStep();
+  renderIdentitySuggestion();
   for (const radio of document.querySelectorAll('input[name="activePose"]')) radio.checked = radio.value === page.pose;
   renderSlotList();
   renderSelects();
@@ -535,6 +551,13 @@ $("viewport").addEventListener("keydown", (event) => {
   applyCommand(command);
 });
 
+// Ctrl+S / Cmd+S salva pelo mesmo caminho do botão, inclusive com o foco num campo.
+document.addEventListener("keydown", (event) => {
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== "s") return;
+  event.preventDefault();
+  saveProfile().catch((error) => notice(error.message, true));
+});
+
 document.addEventListener("keydown", (event) => {
   if (isEditable(event.target)) return;
   if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
@@ -640,6 +663,7 @@ function renderPlayback() {
   $("playbackTime").disabled = !loaded;
   $("unloadPlayback").disabled = !loaded;
   $("playbackToggle").textContent = loaded && preview.playing ? "Pausar" : "Reproduzir";
+  renderNextStep();
   $("playbackReadout").textContent = loaded ? scrubLabel(preview.sequenceTime, preview.duration) : "";
   renderCharacterNotice();
 }
@@ -730,20 +754,37 @@ async function openSelectedProfile() {
   renderAll();
 }
 
-function createDraftProfile() {
-  if (!confirmDiscard()) return;
+async function editObject() {
   const objects = creatableObjects(page.sourceCatalog);
   const picked = objects[Number($("objectSelect").value)];
   if (!picked) {
     notice("Escolha um objeto interativo exportado pelo Unity.", true);
     return;
   }
-  const id = $("profileId").value.trim();
+  const typedId = $("profileId").value.trim();
+  const target = typedId ? { action: "create" } : editTargetOf(picked, page.profiles);
+  if (target.action === "open") {
+    $("profileSelect").value = target.id;
+    await openSelectedProfile();
+    resetView();
+    return;
+  }
+  if (target.action === "choose") {
+    notice(`Este objeto tem ${target.ids.length} perfis (${target.ids.join(", ")}). Escolha um em "Perfil salvo" e clique em "Abrir perfil".`, true);
+    return;
+  }
+  createDraftProfile(picked, typedId);
+}
+
+function createDraftProfile(picked, typedId) {
+  if (!confirmDiscard()) return;
+  const suggestion = suggestProfileIdentity(picked, page.profiles);
+  const id = typedId || suggestion.id;
   if (!/^[a-z0-9][a-z0-9_-]{1,63}$/.test(id)) {
     notice("Id inválido: use de 2 a 64 caracteres minúsculos, números, _ ou -.", true);
     return;
   }
-  const name = $("profileName").value.trim() || id;
+  const name = $("profileName").value.trim() || (typedId ? id : suggestion.name);
   const object = { prefabGuid: picked.prefabGuid, fileId: picked.fileId, displayPath: picked.displayPath };
   try {
     page.editor = newProfileState({ id, name, object }, { catalog: page.interactionCatalog, seedSlots: picked.slots ?? [] });
@@ -753,7 +794,7 @@ function createDraftProfile() {
   }
   page.applyStatus = null;
   unloadPlayback();
-  notice("Rascunho criado. Defina a ação e os pontos; o primeiro salvamento registra o perfil no servidor.");
+  notice(`Rascunho "${id}" criado. Defina a ação e os pontos; o primeiro salvamento registra o perfil no servidor.`);
   renderAll();
   resetView();
 }
@@ -838,7 +879,7 @@ async function loadData() {
 }
 
 $("openProfile").addEventListener("click", openSelectedProfile);
-$("createProfile").addEventListener("click", createDraftProfile);
+$("createProfile").addEventListener("click", () => editObject().catch((error) => notice(error.message, true)));
 $("saveProfile").addEventListener("click", saveProfile);
 window.addEventListener("beforeunload", (event) => {
   if (page.editor && isDirty(page.editor)) event.preventDefault();

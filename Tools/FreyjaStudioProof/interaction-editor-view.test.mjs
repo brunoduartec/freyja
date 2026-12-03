@@ -8,6 +8,7 @@ import {
 } from "./interaction-editor-view.js";
 import { createInteractionEditorState, markConflict, markSaved, selectSlot, setSlotField } from "./interaction-editor-state.js";
 import { capacityOf, capacityText, defaultSlotPoses } from "./interaction-editor-view.js";
+import { editTargetOf, nextStepHint, suggestProfileIdentity } from "./interaction-editor-view.js";
 import { quaternionAngleDegrees } from "./interaction-frame.js";
 
 const object = { prefabGuid: "a".repeat(32), fileId: "100100000", displayPath: "Assets/_Project/Props/Banco.prefab" };
@@ -213,4 +214,38 @@ test("slot novo recebe poses iniciais completas para o gizmo ter o que mover", (
   const poses = defaultSlotPoses();
   assert.equal(hasFullPose(poses.approach), true);
   assert.equal(hasFullPose(poses.use), true);
+});
+
+test("sugere Id e nome válidos a partir do objeto, com acentos, camelCase e colisão", () => {
+  assert.deepEqual(suggestProfileIdentity({ name: "BenchProvisional" }, []), { id: "bench-provisional", name: "Bench provisional" });
+  assert.equal(suggestProfileIdentity({ name: "Poço Água_01" }, []).id, "poco-agua-01");
+  assert.equal(suggestProfileIdentity({ displayPath: "Assets/X/StoneWell.prefab" }, []).id, "stone-well");
+  assert.equal(suggestProfileIdentity({ name: "Banco" }, [{ id: "banco" }, { id: "banco-2" }]).id, "banco-3");
+  assert.equal(suggestProfileIdentity({ name: "!!" }, []).id, "objeto");
+  const long = suggestProfileIdentity({ name: "a".repeat(200) }, [{ id: "a".repeat(60) }]).id;
+  assert.match(long, /^[a-z0-9][a-z0-9_-]{1,63}$/);
+  assert.match(suggestProfileIdentity(undefined, []).id, /^[a-z0-9][a-z0-9_-]{1,63}$/);
+});
+
+test("Editar este objeto cria, abre ou pede escolha conforme os perfis do objeto", () => {
+  const obj = { displayPath: "A.prefab" };
+  const profile = (id, path) => ({ id, objectDisplayPath: path });
+  assert.deepEqual(editTargetOf(obj, [profile("x", "B.prefab")]), { action: "create" });
+  assert.deepEqual(editTargetOf(obj, [profile("x", "A.prefab"), profile("y", "B.prefab")]), { action: "open", id: "x" });
+  assert.deepEqual(editTargetOf(obj, [profile("x", "A.prefab"), profile("z", "A.prefab")]), { action: "choose", ids: ["x", "z"] });
+  assert.deepEqual(editTargetOf(undefined, []), { action: "create" });
+});
+
+test("a dica de próximo passo segue o estado do editor", () => {
+  assert.match(nextStepHint({ hasObjects: false }), /Exporte/);
+  assert.match(nextStepHint({}), /Editar este objeto/);
+  const draft = newProfileState({ id: "banco", name: "Banco", object }, { catalog });
+  assert.match(nextStepHint({ editor: draft }), /ação/);
+  const withAction = setSlotField(draft, draft.selectedSlotId, "action", { id: "act-1", revision: "r1" });
+  const posed = { ...withAction, draft: { ...withAction.draft, slots: withAction.draft.slots.map((s) => ({ ...s, use: { position: [0, 0, 0], rotation: [0, 0, 0, 1] } })) } };
+  assert.match(nextStepHint({ editor: posed }), /reprodução/);
+  assert.match(nextStepHint({ editor: posed, playbackLoaded: true }), /Salve/);
+  const saved = selectSlot(editorStateFromProfile({ schemaVersion: 1, id: "banco", name: "Banco", object, revision: 1, slots: [slot("s1", "A")] }, { catalog }), "s1");
+  assert.equal(nextStepHint({ editor: saved, playbackLoaded: true }), "");
+  assert.match(nextStepHint({ editor: saved, playbackLoaded: false }), /reprodução/);
 });

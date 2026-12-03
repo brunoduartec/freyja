@@ -131,6 +131,15 @@ async function runChecks(page, errors, pageErrors, { fixture }) {
   check("ação publicada e atividade no catálogo", (await page.locator("#actionSelect option").count()) >= 2 &&
     (await page.locator("#activitySelect option").count()) === 1);
   check("sem aviso de catálogo ausente", await page.locator("#catalogNotice").isHidden());
+  check("dica de próximo passo antes de editar", /Editar este objeto/.test(await page.textContent("#nextStep")));
+  const suggestedId = await page.getAttribute("#profileId", "placeholder");
+  check("Id sugerido válido no campo", /^[a-z0-9][a-z0-9_-]{1,63}$/.test(suggestedId ?? ""), String(suggestedId));
+  await page.click("#createProfile");
+  await page.waitForSelector("#slotList button[data-slot]");
+  check("um clique cria o rascunho com o Id sugerido, sem digitar", (await page.textContent("#notice")).includes(`"${suggestedId}"`), await page.textContent("#notice"));
+  check("dica pede a ação do slot", /ação/.test(await page.textContent("#nextStep")));
+  // Id digitado vence a sugestão (o rascunho sugerido ainda não foi alterado: sem confirmação de descarte pendente).
+  page.once("dialog", (dialog) => dialog.accept());
   await page.fill("#profileId", "banco-leste");
   await page.fill("#profileName", "Banco leste");
   await page.click("#createProfile");
@@ -183,7 +192,8 @@ async function runChecks(page, errors, pageErrors, { fixture }) {
   check("botão Desfazer habilitado após edição", await page.locator("#undo").isEnabled());
 
   // Salvar (POST): revisão 1 no servidor e estado Salvo.
-  await page.click("#saveProfile");
+  await page.click("#viewport");
+  await page.keyboard.press("Control+s");
   await page.waitForFunction(() => /Perfil salvo na revisão/.test(document.querySelector("#notice")?.textContent ?? ""), null, { timeout: 15000 })
     .catch(() => {});
   check("salvar cria o perfil na revisão 1", /revisão 1/.test(await page.textContent("#notice")));
@@ -230,6 +240,14 @@ async function runChecks(page, errors, pageErrors, { fixture }) {
   check("412: valor editado continua no campo", Number(editedValue) === 0.25, `campo=${editedValue}`);
   const chip = await statusChip();
   check("412: rascunho continua sujo (Rascunho)", /Rascunho/.test(chip), `chip=${chip}`);
+
+  // Editar este objeto com um perfil já salvo: abre o perfil (sem Id digitado), descartando o rascunho em conflito.
+  await page.fill("#profileId", "");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.click("#createProfile");
+  await page.waitForFunction(() => /Perfil "banco-leste" aberto/.test(document.querySelector("#notice")?.textContent ?? ""), null, { timeout: 15000 })
+    .catch(() => {});
+  check("Editar este objeto abre o perfil existente", /Perfil "banco-leste" aberto/.test(await page.textContent("#notice")), await page.textContent("#notice"));
 
   if (shots) await page.screenshot({ path: join(shots, "interacao.png"), fullPage: true });
   check("sem erros de console", errors.length === 0, errors.join(" | "));
