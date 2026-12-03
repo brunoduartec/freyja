@@ -592,26 +592,31 @@ namespace Freyja.StudioProof.Editor
         }
 
         /// <summary>
-        /// Visual do objeto (spec 133, T005b). Só GLB é servível ao preview do Studio: outra origem (ex.: FBX) sai com glb null,
-        /// o caminho do asset e o motivo. Null quando o SmartObject não tem malha. Pose no referencial do root, como os slots.
+        /// Visual do objeto (spec 133, T005b). O preview do Studio só lê GLB: origem GLB sai como glb; origem não-GLB (ex.: FBX)
+        /// sai com glb relativo a previews/ quando o GLB exportado existe (StudioProofInteractionVisuals), senão glb null e o motivo.
+        /// Null quando o SmartObject não tem malha. Pose no referencial do root, como os slots.
         /// </summary>
-        internal static InteractionVisual DescribeVisual(SmartObject smartObject)
+        internal static InteractionVisual DescribeVisual(SmartObject smartObject, string previewRoot = null)
         {
             Transform root = smartObject.transform;
             Transform visual = FindVisualRoot(smartObject);
             if (visual == null) return null;
             GameObject source = PrefabUtility.GetCorrespondingObjectFromSource(visual.gameObject);
             string assetPath = source != null ? AssetDatabase.GetAssetPath(source) : "";
-            bool servable = assetPath.EndsWith(".glb", StringComparison.OrdinalIgnoreCase);
+            string glb = null;
             string reason = null;
-            if (!servable)
-                reason = assetPath.Length == 0
-                    ? "Visual sem asset de origem; sem GLB para o preview."
-                    : "Origem " + Path.GetExtension(assetPath).TrimStart('.').ToUpperInvariant() + " sem GLB exportado; o preview do Studio só lê GLB.";
+            if (assetPath.EndsWith(".glb", StringComparison.OrdinalIgnoreCase)) glb = assetPath;
+            else if (assetPath.Length == 0) reason = "Visual sem asset de origem; sem GLB para o preview.";
+            else
+            {
+                string exported = StudioProofInteractionVisuals.GlbRelativePath(assetPath);
+                if (File.Exists(Path.Combine(previewRoot ?? PreviewsRoot, exported))) glb = exported;
+                else reason = "Origem " + Path.GetExtension(assetPath).TrimStart('.').ToUpperInvariant() + " sem GLB exportado; o preview do Studio só lê GLB.";
+            }
             InteractionPose pose = DescribeLocalPose(visual, root);
             return new InteractionVisual
             {
-                glb = servable ? assetPath : null,
+                glb = glb,
                 assetPath = assetPath,
                 reason = reason,
                 localPosition = pose?.position,
@@ -620,7 +625,7 @@ namespace Freyja.StudioProof.Editor
         }
 
         /// <summary>O próprio root quando ele tem malha; senão o primeiro filho direto com malha que não seja ponto de slot.</summary>
-        private static Transform FindVisualRoot(SmartObject smartObject)
+        internal static Transform FindVisualRoot(SmartObject smartObject)
         {
             Transform root = smartObject.transform;
             if (root.GetComponent<Renderer>() != null) return root;

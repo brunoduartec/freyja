@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Freyja.SmartObjects;
@@ -18,12 +19,17 @@ namespace Freyja.StudioProof.Tests
         private const string WellPath = "Assets/_Project/Art/Environment/CollectWater/StoneWell_CollectWater.prefab";
         private const BindingFlags Flags = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         private Type catalog;
+        private Type visualsType;
+        private string tempRoot;
         private readonly List<GameObject> created = new List<GameObject>();
 
         [SetUp] public void SetUp()
         {
             catalog = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Freyja.StudioProof.Editor.StudioProofSourceCatalog")).First(t => t != null);
+            visualsType = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Freyja.StudioProof.Editor.StudioProofInteractionVisuals")).First(t => t != null);
             if (!AssetDatabase.IsValidFolder(Root)) AssetDatabase.CreateFolder("Assets", "__StudioInteractionCatalogTests");
+            tempRoot = Path.Combine(Path.GetTempPath(), "StudioInteractionVisualTests-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tempRoot);
         }
 
         [TearDown] public void TearDown()
@@ -31,6 +37,7 @@ namespace Freyja.StudioProof.Tests
             foreach (GameObject item in created) if (item) UnityEngine.Object.DestroyImmediate(item);
             created.Clear();
             AssetDatabase.DeleteAsset(Root);
+            if (Directory.Exists(tempRoot)) Directory.Delete(tempRoot, true);
         }
 
         [Test] public void SelectionHoldsOnlyWellAndBenchWithTheirSlots()
@@ -109,15 +116,28 @@ namespace Freyja.StudioProof.Tests
             Assert.That((string)Field(item, "reason"), Does.Contain("não encontrado"));
         }
 
-        // Spec 133 (T005b): o visual do banco vem do FBX de origem (não há GLB servível), com o transform local do root.
-        [Test] public void BenchVisualKeepsSourceAssetWithoutGlbAndItsLocalTransform()
+        // Spec 133 (T005b): sem GLB exportado em previews/, o visual do banco mantém a origem FBX, o motivo e o transform local.
+        [Test] public void BenchVisualWithoutExportedGlbKeepsSourceAssetAndItsLocalTransform()
         {
-            var bench = Items(Read(null))[1];
-            var visual = Field(bench, "visual");
+            var visual = DescribeBenchVisual(tempRoot);
             Assert.That(visual, Is.Not.Null, "o banco tem malha de visual");
-            Assert.That(Field(visual, "glb"), Is.Null, "FBX não é GLB servível: glb null");
+            Assert.That(Field(visual, "glb"), Is.Null, "sem GLB exportado: glb null");
             Assert.That((string)Field(visual, "assetPath"), Is.EqualTo("Assets/_Project/Art/Environment/InteractiveObjects/SmartObjects085/BenchProvisional.fbx"));
             Assert.That((string)Field(visual, "reason"), Does.Contain("FBX").And.Contain("GLB"));
+            AssertVector(Floats(Field(visual, "localPosition")), 0f, 1.15f, 0f);
+            AssertRotation(Floats(Field(visual, "localRotation")), Quaternion.identity);
+        }
+
+        // Spec 133 (T005b): com o GLB exportado em previews/interaction-visuals/, glb aponta para ele e o motivo fica vazio.
+        [Test] public void BenchVisualWithExportedGlbPointsToPreviewRelativePath()
+        {
+            Directory.CreateDirectory(Path.Combine(tempRoot, "interaction-visuals"));
+            File.WriteAllBytes(Path.Combine(tempRoot, "interaction-visuals", "BenchProvisional.glb"), GlbHeader());
+
+            var visual = DescribeBenchVisual(tempRoot);
+            Assert.That((string)Field(visual, "glb"), Is.EqualTo("interaction-visuals/BenchProvisional.glb"));
+            Assert.That(Field(visual, "reason"), Is.Null);
+            Assert.That((string)Field(visual, "assetPath"), Is.EqualTo("Assets/_Project/Art/Environment/InteractiveObjects/SmartObjects085/BenchProvisional.fbx"));
             AssertVector(Floats(Field(visual, "localPosition")), 0f, 1.15f, 0f);
             AssertRotation(Floats(Field(visual, "localRotation")), Quaternion.identity);
         }
@@ -125,10 +145,25 @@ namespace Freyja.StudioProof.Tests
         // JsonUtility (writer do source-catalog.json) grava string nula como "": sem GLB, o campo sai vazio, não como null.
         [Test] public void VisualJsonCarriesEmptyGlbAndLocalTransform()
         {
-            var visual = Field(Items(Read(null))[1], "visual");
-            string json = JsonUtility.ToJson(visual);
+            string json = JsonUtility.ToJson(DescribeBenchVisual(tempRoot));
             Assert.That(json, Does.Contain("\"glb\":\"\""));
             Assert.That(json, Does.Contain("\"localPosition\":[0.0,1.14999"));
+        }
+
+        // Spec 133 (T005b): a exportação grava um GLB por origem não-GLB, em interaction-visuals/, sem alterar o asset.
+        [Test] public void ExportAllWritesGlbForNonGlbSourcesOnly()
+        {
+            var results = (Array)Method("ExportAll", visualsType).Invoke(null, new object[] { tempRoot });
+            Assert.That(results.Length, Is.EqualTo(2));
+            foreach (object result in results)
+            {
+                Assert.That((string)Field(result, "error"), Is.Empty, (string)Field(result, "assetPath"));
+                string path = Path.Combine(tempRoot, (string)Field(result, "glb"));
+                Assert.That(File.Exists(path), Is.True, path);
+                Assert.That((long)Field(result, "bytes"), Is.GreaterThan(12));
+                Assert.That(File.ReadAllBytes(path).Take(4), Is.EqualTo(new byte[] { 0x67, 0x6C, 0x54, 0x46 }), "cabeçalho glTF");
+            }
+            Assert.That(Directory.GetFiles(Path.Combine(tempRoot, "interaction-visuals"), "*.tmp"), Is.Empty);
         }
 
         [Test] public void ObjectWithoutMeshExportsNoVisual()
@@ -201,7 +236,16 @@ namespace Freyja.StudioProof.Tests
         private object Describe(GameObject instance, string path) =>
             Method("DescribeSmartObject").Invoke(null, new object[] { instance.GetComponent<SmartObject>(), path, AssetDatabase.AssetPathToGUID(path), "1" });
 
-        private MethodInfo Method(string name) => catalog.GetMethod(name, Flags);
+        private object DescribeBenchVisual(string previewRoot)
+        {
+            var smartObject = AssetDatabase.LoadAssetAtPath<GameObject>(BenchPath).GetComponentInChildren<SmartObject>(true);
+            return Method("DescribeVisual", catalog).Invoke(null, new object[] { smartObject, previewRoot });
+        }
+
+        private static byte[] GlbHeader() => new byte[] { 0x67, 0x6C, 0x54, 0x46, 2, 0, 0, 0, 12, 0, 0, 0 };
+
+        private MethodInfo Method(string name) => Method(name, catalog);
+        private static MethodInfo Method(string name, Type type) => type.GetMethod(name, Flags);
         private static object Field(object target, string name) => target.GetType().GetField(name, Flags).GetValue(target);
         private static object[] Items(object value) => ((IEnumerable)value).Cast<object>().ToArray();
         private static float[] Floats(object value) => (float[])value;

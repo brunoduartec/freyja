@@ -687,7 +687,7 @@ namespace Freyja.StudioProof.Editor
             return WritePropGlb(root, stream, name);
         }
 
-        private static bool WritePropGlb(GameObject root, Stream stream, string name)
+        internal static bool WritePropGlb(GameObject root, Stream stream, string name)
         {
             var temporaryMaterials = new List<Material>();
             var originalMaterials = root.GetComponentsInChildren<Renderer>(true)
