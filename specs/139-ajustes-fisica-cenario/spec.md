@@ -1,6 +1,6 @@
 # Especificação: ajustes de cenário e colisão
 
-**Branch**: `135-ajustes-fisica-cenario`  
+**Branch**: `139-ajustes-fisica-cenario`  
 **Data**: 2026-12-02  
 **Estado**: proposta para aprovação
 

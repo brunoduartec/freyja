@@ -1,6 +1,6 @@
 # Plano: ajustes de cenário e colisão
 
-**Branch**: `135-ajustes-fisica-cenario` | **Spec**: [spec.md](spec.md)
+**Branch**: `139-ajustes-fisica-cenario` | **Spec**: [spec.md](spec.md)
 
 ## Resumo
 
@@ -18,7 +18,7 @@ A entrega respeita as decisões do GDD e a direção visual; usa a cena e ferram
 
 - `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`: objetos e cena.
 - `Freyja/Assets/_Project/`: prefabs e scripts existentes afetados conforme diagnóstico.
-- `specs/135-ajustes-fisica-cenario/`: especificação, plano, tarefas e evidências.
+- `specs/139-ajustes-fisica-cenario/`: especificação, plano, tarefas e evidências.
 
 ## Estratégia
 
