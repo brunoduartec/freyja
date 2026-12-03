@@ -4,9 +4,20 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft — aguarda a aceitação da 133 e aprovação desta spec
+**Status**: Draft revisado em 03/12/2026 com os aprendizados da 132 e 133 — aguarda a validação manual da 133 e a aprovação desta spec. Nenhum plano, tarefa ou código foi iniciado.
 
 **Input**: Etapa **09C** da fase 09 ([revisão](../../docs/freyja-studio/INTERACTION_POINT_EDITOR_ARCHITECTURE_REVIEW.md); prompts 09.5 + aceite final do 09.4). Depende da [133](../133-interaction-point-editor-visual/spec.md) aceita. Fecha a autoria por agentes sobre a mesma API da interface e aplica perfis em rotinas reais da ilha, com evidência de jogo. Absorve a antiga "etapa 10 · Action Runtime Integration" (retirada como etapa autônoma).
+
+## Aprendizados da 132 e 133 que mudam esta spec
+
+- **A API já existe**: `/api/interaction-profiles` (CRUD, validar, exportar, `apply-request`) e `GET /api/interaction-catalog` (ações publicadas e capacidades). O MCP só delega a elas; `mcp-server.mjs` já tem o padrão (`create_action`/`update_action` com `etag`, 412 como erro estruturado) a seguir.
+- **Orientação não está provada**: a convenção de eixos (espelho em X) só será confirmada pela prova SC-001b da 133. Perfis criados por agente herdam o risco; a 134 não deve ser aceita antes dessa prova, e a captura MCP deve incluir a seta do `use` e a frente do NPC.
+- **Perfil: `label` opcional por slot; `action.revision` é o token texto** publicado; capacidade é derivada dos slots.
+- **Captura**: a preparação de cena agora é compartilhada (`action-scene-prep.js`), mas a paridade de pixels e as capturas v6/v7 não foram executadas; FR-003 deve fechá-las ou registrar o bloqueio.
+- **Catálogo local** pode estar sem `interactionObjects` (reexportar pelo Unity) e o banco exporta visual de FBX sem GLB servível: o agente deve receber diagnóstico claro, nunca um preview mascarado.
+- **Cais é objeto só de cena, sem prefab**: o segundo caso real é o poço, salvo se a 133 aprovar a leitura de cena.
+- **Defeito aberto**: desativar o objeto com o NPC ocupando o slot (Loop/Exit) segue sem correção; FR-006 só cobre essa fase depois dela ou a registra como limitação.
+- **Aplicação**: uma por vez (409), pendente se o Unity estiver fechado, recusada em Play Mode; o agente só pede, nunca importa.
 
 ## User Scenarios & Testing
 
