@@ -26,13 +26,13 @@
     <main>
       <section class="stage" aria-label="Prévia">
         <div class="toolbar" role="toolbar" aria-label="Ajustar o prop">
-          <button type="button" data-mode="translate" aria-pressed="true">Mover</button>
-          <button type="button" data-mode="rotate" aria-pressed="false">Girar</button>
-          <button type="button" data-mode="scale" aria-pressed="false">Tamanho</button>
-          <button type="button" data-mode="pivot" aria-pressed="false">Ajustar pivot</button>
+          <button type="button" data-mode="translate" aria-pressed="true" aria-label="Mover" title="Mover"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span class="sr-only">Mover</span></button>
+          <button type="button" data-mode="rotate" aria-pressed="false" aria-label="Girar" title="Girar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span class="sr-only">Girar</span></button>
+          <button type="button" data-mode="scale" aria-pressed="false" aria-label="Tamanho" title="Tamanho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4h16"/><path d="M4 20l16-16"/><path d="M14 4h6v6"/><path d="M4 14v6h6"/></svg><span class="sr-only">Tamanho</span></button>
+          <button type="button" data-mode="pivot" aria-pressed="false" aria-label="Ajustar pivô" title="Ajustar pivô"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="sr-only">Ajustar pivô</span></button>
           <span class="toolbar-gap"></span>
-          <button type="button" id="viewHand">Mão</button>
-          <button type="button" id="viewBody">Corpo</button>
+          <button type="button" id="viewHand" aria-label="Vista da mão" title="Vista da mão"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V3.5a1.5 1.5 0 0 1 3 0V11M14 11V5a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.3-1.9L8 13"/></svg><span class="sr-only">Vista da mão</span></button>
+          <button type="button" id="viewBody" aria-label="Vista do corpo" title="Vista do corpo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M9 10h6l1 11h-2l-1-6-1 6H9l-1-11z"/></svg><span class="sr-only">Vista do corpo</span></button>
         </div>
         <div id="viewport"><p id="loading">Carregando…</p></div>
         <div class="playback">
