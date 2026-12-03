@@ -162,8 +162,8 @@ namespace Freyja.Environment
 
             Color ambient = Color.Lerp(from.Ambient, to.Ambient, blend);
             RenderSettings.ambientSkyColor = ambient;
-            RenderSettings.ambientEquatorColor = ambient * 0.76f;
-            RenderSettings.ambientGroundColor = ambient * 0.56f;
+            RenderSettings.ambientEquatorColor = ambient * Mathf.Lerp(0.86f, 0.76f, daylight);
+            RenderSettings.ambientGroundColor = ambient * Mathf.Lerp(0.68f, 0.56f, daylight);
 
             runtimeSky.SetColor(Zenith, Color.Lerp(from.Zenith, to.Zenith, blend));
             runtimeSky.SetColor(Horizon, Color.Lerp(from.Horizon, to.Horizon, blend));
