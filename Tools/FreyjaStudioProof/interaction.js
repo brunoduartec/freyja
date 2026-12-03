@@ -7,7 +7,7 @@ import { PreviewScene } from "./preview-scene.js";
 import { mountStudioShell } from "./studio-shell.js";
 import {
   appliedRevisionOf, boundsInThree, capacityText, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
-  facingReport, hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
+  defaultSlotPoses, facingReport, hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
   saveFailureMessage, slotRows, statusText,
 } from "./interaction-editor-view.js";
 import {
@@ -180,6 +180,7 @@ function syncScene() {
     bounds.box.min.fromArray(box.min);
     bounds.box.max.fromArray(box.max);
   }
+  floor.position.y = (box ? box.min[1] : 0) + 0.001;
   npcAnchor.visible = hasFullPose(use) && !page.playback;
   alignCharacter();
   syncVisual().catch((error) => setSceneNote(`A malha do objeto não carregou (${error.message}). Só bounds.`, true));
@@ -219,8 +220,16 @@ gizmo.addEventListener("objectChange", () => {
 });
 
 function resetView() {
-  preview.camera.position.set(1.6, 1.4, 2.6);
-  preview.controls.target.set(0, 0.5, 0);
+  // Enquadra o objeto (limites do catálogo), a origem e os marcadores; sem objeto, uma vista padrão.
+  const box = new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(0.5, 1, 0.5));
+  if (bounds.visible) box.copy(bounds.box);
+  box.expandByPoint(new THREE.Vector3(0, 0, 0));
+  for (const marker of markers.values()) if (marker.visible) box.expandByPoint(marker.position);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const distance = Math.max(size.x, size.y, size.z, 1) * 1.6;
+  preview.controls.target.copy(center);
+  preview.camera.position.set(center.x + distance * 0.7, center.y + distance * 0.55, center.z + distance);
   preview.controls.update();
 }
 resetView();
@@ -393,6 +402,7 @@ function renderHistory() {
 }
 
 function renderAll() {
+  for (const radio of document.querySelectorAll('input[name="activePose"]')) radio.checked = radio.value === page.pose;
   renderSlotList();
   renderSelects();
   renderPoseFields();
@@ -449,8 +459,13 @@ function bindSlotControls() {
   });
   $("slotCreate").addEventListener("click", () => {
     if (!page.editor || page.dragging) return;
-    try { commitEditor(createSlot(page.editor, { label: `Assento ${page.editor.draft.slots.length + 1}` })); }
-    catch (error) { notice(error.message, true); }
+    try {
+      const created = createSlot(page.editor, { label: `Assento ${page.editor.draft.slots.length + 1}` });
+      const defaults = defaultSlotPoses();
+      const opened = beginGesture(created);
+      const poses = writePose(writePose(opened, created.selectedSlotId, "approach", defaults.approach), created.selectedSlotId, "use", defaults.use);
+      commitEditor(endGesture(poses));
+    } catch (error) { notice(error.message, true); }
   });
   $("slotDuplicate").addEventListener("click", () => {
     const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
@@ -494,7 +509,7 @@ function bindSlotControls() {
   });
   $("unloadPlayback").addEventListener("click", unloadPlayback);
   $("characterSelect").addEventListener("change", renderCharacterNotice);
-  $("objectSelect").addEventListener("change", renderAll);
+  $("objectSelect").addEventListener("change", () => { renderAll(); resetView(); });
   for (const radio of document.querySelectorAll('input[name="activePose"]')) {
     radio.addEventListener("change", () => {
       page.pose = radio.value;
@@ -731,7 +746,7 @@ function createDraftProfile() {
   const name = $("profileName").value.trim() || id;
   const object = { prefabGuid: picked.prefabGuid, fileId: picked.fileId, displayPath: picked.displayPath };
   try {
-    page.editor = newProfileState({ id, name, object }, { catalog: page.interactionCatalog });
+    page.editor = newProfileState({ id, name, object }, { catalog: page.interactionCatalog, seedSlots: picked.slots ?? [] });
   } catch (error) {
     notice(error.message, true);
     return;
@@ -740,6 +755,7 @@ function createDraftProfile() {
   unloadPlayback();
   notice("Rascunho criado. Defina a ação e os pontos; o primeiro salvamento registra o perfil no servidor.");
   renderAll();
+  resetView();
 }
 
 async function saveProfile() {

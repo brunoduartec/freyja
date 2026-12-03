@@ -7,7 +7,7 @@ import {
   saveFailureMessage, slotRows, slotsInApplication, statusText,
 } from "./interaction-editor-view.js";
 import { createInteractionEditorState, markConflict, markSaved, selectSlot, setSlotField } from "./interaction-editor-state.js";
-import { capacityOf, capacityText } from "./interaction-editor-view.js";
+import { capacityOf, capacityText, defaultSlotPoses } from "./interaction-editor-view.js";
 import { quaternionAngleDegrees } from "./interaction-frame.js";
 
 const object = { prefabGuid: "a".repeat(32), fileId: "100100000", displayPath: "Assets/_Project/Props/Banco.prefab" };
@@ -194,4 +194,23 @@ test("capacidade derivada dos slots reserváveis (T006): slot completo conta, sl
   assert.match(capacityText(withIncomplete), /1 slot reservável de 2/);
   const empty = createInteractionEditorState({ schemaVersion: 1, id: "x", name: "x", object, slots: [] }, { catalog });
   assert.equal(capacityText(empty), "Capacidade: nenhum slot.");
+});
+
+test("perfil novo parte dos slots do objeto no Unity (aproximação e pose reais), com o primeiro selecionado", () => {
+  const seed = [
+    { slotId: "sit_left", activityIds: ["sit"], approach: { position: [-0.43, 1.15, 1.18], rotation: [0, 1, 0, 0] }, pose: { position: [-0.43, 1.15, 0], rotation: [0, 1, 0, 0] } },
+    { slotId: "sit_right", activityIds: ["sit"], approach: null, pose: null },
+  ];
+  const state = newProfileState({ id: "banco-x", name: "Banco", object: { prefabGuid: "a".repeat(32), fileId: "100100000", displayPath: "Assets/x.prefab" } }, { seedSlots: seed });
+  assert.deepEqual(state.draft.slots.map((slot) => slot.slotId), ["sit_left", "sit_right"]);
+  assert.equal(state.selectedSlotId, "sit_left");
+  assert.deepEqual(state.draft.slots[0].use.position, [-0.43, 1.15, 0]);
+  assert.deepEqual(state.draft.slots[0].approach.position, [-0.43, 1.15, 1.18]);
+  assert.equal(state.draft.slots[1].use, null);
+});
+
+test("slot novo recebe poses iniciais completas para o gizmo ter o que mover", () => {
+  const poses = defaultSlotPoses();
+  assert.equal(hasFullPose(poses.approach), true);
+  assert.equal(hasFullPose(poses.use), true);
 });

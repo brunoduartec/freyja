@@ -2,7 +2,7 @@
 // testadas em Node (interaction-editor-view.test.mjs). A tela (interaction.js) só liga estas funções ao preview e aos campos.
 // Referencial: poses em coordenadas Unity locais ao objeto (frente +Z); o Three usa interaction-frame.js (involutivo).
 import {
-  createInteractionEditorState, createSlot, dirtyFields, EDITOR_STATUS, getStatus, slotLabel, useFacesInsideObject, useFacing, validateEditorState,
+  createInteractionEditorState, createSlot, dirtyFields, EDITOR_STATUS, getStatus, selectSlot, slotLabel, useFacesInsideObject, useFacing, validateEditorState,
 } from "./interaction-editor-state.js";
 import { quaternionMultiply, unityToThreePosition, unityToThreeRotation } from "./interaction-frame.js";
 
@@ -30,9 +30,26 @@ export function editorStateFromProfile(profile, { catalog = null } = {}) {
 }
 
 /** Perfil novo (ainda não salvo) com um slot inicial. O primeiro salvamento usa POST. */
-export function newProfileState({ id, name, object }, { catalog = null } = {}) {
-  const base = createInteractionEditorState({ schemaVersion: 1, id, name, object, slots: [] }, { catalog });
+export function newProfileState({ id, name, object }, { catalog = null, seedSlots = [] } = {}) {
+  // Slots já existentes no objeto do Unity (aproximação e pose reais) entram como ponto de partida editável.
+  const slots = seedSlots.filter((slot) => typeof slot?.slotId === "string" && slot.slotId).map((slot) => ({
+    slotId: slot.slotId,
+    activityIds: Array.isArray(slot.activityIds) ? [...slot.activityIds] : [],
+    action: null,
+    approach: slot.approach?.position && slot.approach?.rotation ? { position: [...slot.approach.position], rotation: [...slot.approach.rotation] } : null,
+    use: slot.pose?.position && slot.pose?.rotation ? { position: [...slot.pose.position], rotation: [...slot.pose.rotation] } : null,
+  }));
+  const base = createInteractionEditorState({ schemaVersion: 1, id, name, object, slots }, { catalog });
+  if (slots.length) return selectSlot(base, slots[0].slotId);
   return createSlot(base, { label: "Assento 1" });
+}
+
+/** Poses iniciais de um slot novo: uso no centro do objeto e aproximação 1 m à frente (+Z local, Unity), para o gizmo já ter o que mover. */
+export function defaultSlotPoses() {
+  return {
+    approach: { position: [0, 0, 1], rotation: [0, 1, 0, 0] },
+    use: { position: [0, 0, 0], rotation: [0, 0, 0, 1] },
+  };
 }
 
 /** Corpo do PUT/POST: o perfil do rascunho com `label` de volta nos slots e sem `revision` (o servidor define). */
