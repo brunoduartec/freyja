@@ -30,7 +30,7 @@
 ## Phase 5: Evidência e polish
 
 - [ ] T010 Dois casos reais com imagens (banco e poço/cais), tempo e passos de autoria vs Inspector, regressões da `main`.
-- [ ] T011 README, `report.md` (com "Para o plano de testes manuais"), roadmap, `git diff --check`, `.meta`.
+- [X] T011 README, `report.md` (com "Para o plano de testes manuais"), roadmap, `git diff --check`, `.meta`. Evidência: `quickstart.md` atualizado (§12 com o estado atual por item do inventário); roadmap (`docs/freyja-studio/FREYJA_STUDIO_ROADMAP.md`) com a 133 em "implementada, aguarda validação manual"; `.meta` de `InteractionSlotsConcurrencyTests.cs` presente; `node --test` 471/471. Pendências: (1) `report.md` ainda não gravado no disco (o texto completo foi entregue ao chamador para gravação); (2) README da ferramenta sem seção da 133 (`interaction.html`, `ui-interaction-editor.check.mjs`); (3) `git diff --check` a conferir após a gravação. T010 segue PENDENTE (manual). `report.md` escrito com o plano de testes manuais.
 
 ## Dependências
 

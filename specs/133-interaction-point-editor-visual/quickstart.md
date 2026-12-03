@@ -346,3 +346,28 @@ Caminhos sem prefixo são de `Tools/FreyjaStudioProof/`. Caminhos C# são de `Fr
 - Nenhum arquivo de código foi alterado. Só este `quickstart.md` e a marcação de T001 em `tasks.md`.
 - Verificação por leitura e grep. Não rodei `node --test`, não subi o servidor, não rodei Playwright nem o Unity. Nada disso é necessário para o inventário, mas as hipóteses em §4.3 e §5.2 ainda precisam de teste.
 - Consultas `node -e` foram usadas só para ler o `previews/source-catalog.json` local.
+
+## 12. Atualização de estado (03/12/2026, após T002–T011)
+
+As seções §0–§11 são o inventário da T001 e foram mantidas como registro. O estado atual, verificado por leitura de código e `node --test` (471/471), é este:
+
+| Item do inventário | Estado atual |
+|---|---|
+| §0 segundo caso (D8) | Banco e poço entram no catálogo (`interactionObjects`). Cais fica fora. |
+| §1.3 allowlist (D7) | `interaction-frame.js` (browser-safe) está na allowlist. `interaction.html/js/css` e os módulos de editor, playback e visual também (`server.mjs`, `staticFiles`). `interaction-profile.js` (com `node:crypto`) segue fora do navegador. |
+| §1 página (D2) | Tela feita como página `interaction.html`, como no plano. A aba do shell pedida pelo FR-001 não foi feita (divergência registrada no report). |
+| §3.4 teclado | Implementado: setas (1 cm), PageUp/PageDown, R e Ctrl+Z/Shift+Ctrl+Z (`interaction.js`, handlers de `keydown`). |
+| §4.2 anchor (D6) | Anchor do NPC é marcador. O rig animado entra no preview da ação. Pendência de T005. |
+| §4.3 conversão (D1) | Resolvido no código: espelho em X em `interaction-frame.js` (T003a). O espelho em Z da 132 foi substituído. A hipótese de 180° em Y segue a validar pela prova visual SC-001b (manual). |
+| §4.4 browser-safe (D7) | Resolvido pelo módulo `interaction-frame.js`. |
+| §5.1 testes novos | Existem: `interaction-editor-state`, `action-scene-prep`, `interaction-frame`, `interaction-orientation`, `interaction-playback`, `interaction-visual`, `interaction-editor-view`. |
+| §5.2 checks (D10) | `ui-interaction-editor.check.mjs` sobe servidor próprio (porta 18131 ou `STUDIO_CHECK_PORT`). `ui-capture-parity.check.mjs` recebe URL e IDs de ação (padrão 18009). Não executado: sem ações v6/v7 salvas. |
+| §5.3 teste Unity | `NpcAnimation091/Tests/PlayMode/InteractionSlotsConcurrencyTests.cs` existe (com `.meta`). 8 passam e 2 estão ignorados (defeito de desativação). |
+| §6.2 malha (D5) | Parcial. O Unity exporta `visual` (`StudioProofSourceCatalog.DescribeVisual`), e o Studio serve o GLB só quando declarado. O banco exporta FBX sem GLB servível, então a malha não aparece até conversão. |
+| §6.2 catálogo local (D3) | Aberto. `previews/source-catalog.json` local continua sem `interactionObjects` até reexportar no Unity. |
+| §8 riscos 1 e 5 | Orientação: validada só por testes matemáticos e de alerta; prova visual pendente. Teclado para gizmo: feito. |
+| §8 riscos 2, 3, 4, 6 e 7 | Riscos 2 e 3 abertos (GLB do banco e catálogo local). Risco 4 (paridade) resolvido no código, paridade de pixels não executada. Risco 6 resolvido. Risco 7 (porta) resolvido nos checks novos. |
+| §8 risco 8 (D9) | Procedimento de Inspector definido no report (plano manual, caso 2). Não executado. |
+| §10 | D1, D2 (parcial), D4, D6 (parcial), D7, D8, D10: tratados conforme a tabela acima. D3, D5, D9 e D11 seguem abertos. |
+
+Fora deste inventário: o gate de T001 (§0) permanece válido. O commit `918d3a34` é ancestral da branch, e a 132 ainda não está na `main`. A evidência de execução está em `report.md` desta spec.
