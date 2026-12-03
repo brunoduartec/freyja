@@ -21,9 +21,13 @@ test("visual válido sai no referencial Three.js (posição com X espelhado, qua
 });
 
 test("caminho do GLB inseguro ou fora da raiz de previews é recusado", () => {
-  for (const glb of ["/abs/banco.glb", "../fora.glb", "a/../../b.glb", "banco.gltf", "", "a b.glb", 42]) {
+  for (const glb of ["/abs/banco.glb", "../fora.glb", "a/../../b.glb", "banco.gltf", "a b.glb", 42]) {
     assert.equal(visualOf(visualRecord({ ...OK_VISUAL, glb })).status, "invalid", String(glb));
   }
+});
+
+test("glb vazio (string nula do JsonUtility) conta como visual ausente", () => {
+  assert.equal(visualOf(visualRecord({ ...OK_VISUAL, glb: "" })).status, "absent");
 });
 
 test("transform local inválido (dimensão errada ou valor não finito) é recusado", () => {
