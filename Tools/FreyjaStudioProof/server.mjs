@@ -115,7 +115,8 @@ const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{1
 const staticFiles = new Set(["prop-instances-state.js", "action-goto.js", "action-catalog-compat.js", "index.html","templates.html", "templates.js", "templates.css",
   "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-scene-prep.js", "action-timeline.js",
   "attachment-transform.js", "interaction-frame.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
-  "routine.html", "routine.css", "routine.js", "routine-day-state.js"]);
+  "routine.html", "routine.css", "routine.js", "routine-day-state.js",
+  "interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js"]);
 
 function httpError(status, message) {
   return Object.assign(new Error(message), { status });
@@ -2305,6 +2306,18 @@ async function handle(req, res) {
       ["/api/document", "/api/captures", "/api/browser-comparison"].includes(url.pathname) && !authorized(req)) {
     return response(res, 403, { error: "A gravação requer a credencial do serviço local." });
   }
+  // Spec 133 (T004): catálogo de interação exportado pelo Unity (prefabs, ações publicadas, capacidades). Só leitura.
+  if (url.pathname === "/api/interaction-catalog") {
+    if (!authorized(req)) return response(res, 403, { error: "Catálogo de interação requer a credencial do serviço local." }, { "Cache-Control": "no-store" });
+    if (req.method !== "GET") return response(res, 405, { error: "Operação não suportada.", code: "method_not_allowed" }, { "Cache-Control": "no-store" });
+    try {
+      const catalog = await readInteractionCatalog();
+      if (!catalog) return response(res, 404, { error: "Catálogo de interação ausente: exporte pelo Unity.", code: "catalog_missing" }, { "Cache-Control": "no-store" });
+      return response(res, 200, catalog, { "Cache-Control": "no-store" });
+    } catch (error) {
+      return response(res, error.status ?? 500, { error: error.message, code: "catalog_invalid" }, { "Cache-Control": "no-store" });
+    }
+  }
   if (url.pathname === "/api/interaction-profiles" || url.pathname.startsWith("/api/interaction-profiles/")) {
     if (!authorized(req)) return response(res, 403, { error: "Perfis de interação requerem a credencial do serviço local." });
     try { await handleInteractionProfiles(req, res, url); }
@@ -2526,7 +2539,7 @@ async function handle(req, res) {
   if (req.method === "GET") {
     // A tela simples de templates é a entrada; o Studio completo continua em /avancado.
     const requested = url.pathname === "/" ? "templates.html" : url.pathname === "/avancado" ? "index.html"
-      : url.pathname === "/rotina" ? "routine.html" : url.pathname.slice(1);
+      : url.pathname === "/rotina" ? "routine.html" : url.pathname === "/interacao" ? "interaction.html" : url.pathname.slice(1);
     try {
       if (!staticFiles.has(requested) && !/^node_modules\/three\/(build|examples\/jsm)\/.+\.js$/.test(requested)) {
         throw new Error("Recurso estático indisponível.");

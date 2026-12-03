@@ -14,11 +14,11 @@
 
 ## Phase 3: US1/US2 — Editor e slots
 
-- [ ] T004 [US1] Tela "Pontos de interação": seleção de objeto, personagem e ação; grupo de referência do objeto e anchor do NPC fora do rig; gizmos, campos numéricos, teclado, undo/redo; salvar/reabrir pela API (rascunho preservado em 412).
+- [ ] T004 **PARCIAL** [US1] Tela "Pontos de interação": seleção de objeto, personagem e ação; grupo de referência do objeto e anchor do NPC fora do rig; gizmos, campos numéricos, teclado, undo/redo; salvar/reabrir pela API (rascunho preservado em 412). Evidência: `interaction.html`/`interaction.js`/`interaction-editor-view.js` (+ `interaction-editor-view.test.mjs`, 16 testes); `node --test` 444/444; `ui-interaction-editor.check.mjs` 11/11 contra servidor local (porta 18123, sem credencial, console limpo); smoke autenticado fora do repositório: criar, salvar (POST, rev. 1), seta, R e Ctrl+Z, 412 com rascunho mantido. Pendências: arrasto do gizmo e reabertura não exercitados no navegador; anchor do NPC é marcador (rig entra com T005); malha do objeto (T005b); "comprovado" sem fonte no servidor.
 - [ ] T005 [US1] Reprodução da ação completa no personagem alinhado (props, eventos), seek/play sem deslocar âncoras nem duplicar props; troca de personagem sem mudar o perfil e com alerta visual.
 - [ ] T005a [US1] Orientação (SC-001b): seta do `use` e "frente do NPC" no preview, alerta de autoria quando o `use` aponta para dentro do objeto/encosto, teste Node do espelhamento Z contra a geometria do GLB do banco e captura Studio × Unity do NPC sentado nos bancos leste e oeste; girar o `use` em 180° altera o resultado no Unity.
 - [ ] T005b [US1] Preview do objeto com malha: o catálogo exporta o GLB de origem do visual do prefab e seu transform local (hoje só `bounds`; sem isso a frente do banco não aparece); o editor desenha a malha dentro do grupo de referência.
-- [ ] T006 [US2] Lista de slots: criar, selecionar, renomear, duplicar, excluir; ações compatíveis; capacidade derivada; validações e avisos de sobreposição.
+- [ ] T006 **PARCIAL** [US2] Lista de slots: criar, selecionar, renomear, duplicar, excluir; ações compatíveis; capacidade derivada; validações e avisos de sobreposição. Evidência: lista de slots na tela (criar, selecionar, renomear, duplicar com ID novo, excluir bloqueado pela última aplicação no Unity); avisos de `validateEditorState` exibidos; testes em `interaction-editor-view.test.mjs`. Pendências: capacidade derivada não exibida; bloqueio de exclusão testado só em Node, não no navegador.
 - [ ] T007 `ui-interaction-editor.check.mjs`: banco com dois slots, teclado, gizmo, undo, seek, troca de personagem, conflito 412, estados rascunho/salvo/aplicado/comprovado.
 
 ## Phase 4: US3 — Concorrência no Unity

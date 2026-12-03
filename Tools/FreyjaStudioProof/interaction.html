@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pontos de interação · Freyja Studio</title>
+    <link rel="icon" href="data:,">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./studio-shell.css">
+    <link rel="stylesheet" href="./interaction.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">FREYJA STUDIO</p>
+        <h1>Pontos de interação</h1>
+      </div>
+      <div class="header-status">
+        <div id="connection" role="status">Verificando a autoria…</div>
+      </div>
+    </header>
+    <main class="interaction-layout">
+      <aside class="interaction-side" aria-labelledby="profilesTitle">
+        <h2 id="profilesTitle">Perfis</h2>
+        <p id="catalogNotice" class="notice" role="status" hidden></p>
+        <label class="field">
+          <span>Perfil salvo</span>
+          <select id="profileSelect"><option value="">Nenhum perfil aberto</option></select>
+        </label>
+        <button type="button" id="openProfile">Abrir perfil</button>
+        <fieldset class="new-profile">
+          <legend>Novo perfil</legend>
+          <label class="field"><span>Objeto interativo</span><select id="objectSelect"></select></label>
+          <label class="field"><span>Id (minúsculas, números, _ e -)</span>
+            <input id="profileId" type="text" autocomplete="off" spellcheck="false" placeholder="banco-leste"></label>
+          <label class="field"><span>Nome</span><input id="profileName" type="text" autocomplete="off" placeholder="Banco leste"></label>
+          <button type="button" id="createProfile">Criar rascunho</button>
+        </fieldset>
+        <label class="field">
+          <span>Personagem de referência</span>
+          <select id="characterSelect"></select>
+        </label>
+        <p class="hint">A escolha do personagem não altera o perfil. O rig entra na reprodução (fase seguinte).</p>
+      </aside>
+
+      <section class="interaction-stage" aria-labelledby="stageTitle">
+        <div class="stage-toolbar" role="toolbar" aria-label="Ferramentas do preview">
+          <h2 id="stageTitle">Preview</h2>
+          <fieldset class="segmented">
+            <legend>Ponto ativo</legend>
+            <label><input type="radio" name="activePose" value="approach"> Aproximação</label>
+            <label><input type="radio" name="activePose" value="use"> Uso</label>
+          </fieldset>
+          <fieldset class="segmented">
+            <legend>Gizmo</legend>
+            <label><input type="radio" name="gizmoMode" value="translate" checked> Mover</label>
+            <label><input type="radio" name="gizmoMode" value="rotate"> Girar</label>
+          </fieldset>
+          <button type="button" id="resetView">Enquadrar</button>
+          <button type="button" id="undo" disabled>Desfazer</button>
+          <button type="button" id="redo" disabled>Refazer</button>
+        </div>
+        <div id="viewport" class="interaction-viewport" tabindex="0" aria-label="Preview do objeto e dos pontos de interação"></div>
+        <p class="hint" id="keyHint">Teclado (com o preview focado): setas movem no plano do objeto; PageUp/PageDown sobem e descem; Shift aumenta o passo; R gira 15° (Shift+R inverte); Ctrl+Z desfaz e Shift+Ctrl+Z refaz.</p>
+        <p class="hint" id="sceneNote">Malha do objeto pendente (T005b): o preview mostra pivô, eixos, piso e limites. Marcador do NPC: seta azul é a frente do ponto de uso.</p>
+        <ol class="state-chips" id="stateChips" aria-label="Estado do perfil">
+          <li data-state="draft">Rascunho</li>
+          <li data-state="saved">Salvo</li>
+          <li data-state="applied">Aplicado no Unity</li>
+          <li data-state="proven">Comprovado no Unity</li>
+        </ol>
+        <p id="applyStatus" class="hint" role="status"></p>
+      </section>
+
+      <aside class="interaction-side" aria-labelledby="slotsTitle">
+        <h2 id="slotsTitle">Slots</h2>
+        <ul id="slotList" class="slot-list" aria-label="Slots do objeto"></ul>
+        <div class="slot-actions" role="toolbar" aria-label="Operações de slot">
+          <button type="button" id="slotCreate">Novo</button>
+          <button type="button" id="slotDuplicate">Duplicar</button>
+          <button type="button" id="slotDelete">Excluir</button>
+        </div>
+        <label class="field"><span>Nome do slot</span><input id="slotLabel" type="text" autocomplete="off" maxlength="80"></label>
+        <button type="button" id="slotRename">Renomear</button>
+        <label class="field"><span>Ação publicada</span><select id="actionSelect"></select></label>
+        <label class="field"><span>Atividades</span><select id="activitySelect" multiple size="4"></select></label>
+        <fieldset class="pose-fields" id="poseFields">
+          <legend>Referencial local do objeto (Unity, metros e quaternion)</legend>
+        </fieldset>
+        <p class="hint" id="facingText"></p>
+        <p class="notice" id="facingAlert" role="status" hidden>Alerta de autoria: a frente do ponto de uso aponta para dentro do objeto.</p>
+        <button type="button" id="turnUse">Girar ponto ativo 15°</button>
+        <ul id="validationList" class="validation" aria-label="Avisos de validação"></ul>
+        <button type="button" id="saveProfile" class="primary">Salvar perfil</button>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      </aside>
+    </main>
+    <script type="module" src="./interaction.js"></script>
+  </body>
+</html>

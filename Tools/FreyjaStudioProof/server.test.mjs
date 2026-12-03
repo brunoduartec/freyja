@@ -256,6 +256,10 @@ before(async () => {
   await copyFile(join(sourceDirectory, "interaction-profile.js"), join(fixtureRoot, "interaction-profile.js"));
   await copyFile(join(sourceDirectory, "interaction-frame.js"), join(fixtureRoot, "interaction-frame.js"));
   await copyFile(join(sourceDirectory, "interaction-profile-service.mjs"), join(fixtureRoot, "interaction-profile-service.mjs"));
+  // Spec 133 (T004): página de pontos de interação servida pelo mesmo serviço (staticFiles).
+  for (const name of ["interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js"]) {
+    await copyFile(join(sourceDirectory, name), join(fixtureRoot, name));
+  }
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
   await writeManifest();
   port = await allocatePort();
@@ -2601,6 +2605,22 @@ async function writeInteractionCatalog(actions = { "acao-sentar": { revision: ac
 }
 const interactionApplicationsFile = () => join(previewRoot, "interaction-applications.json");
 const interactionProfileFile = (id) => join(dataRoot, "Studio", "InteractionProfiles", id + ".json");
+
+test("catálogo de interação: leitura com credencial, 403 sem ela, 404 quando ausente; página /interacao servida", async () => {
+  await writeInteractionCatalog();
+  const url = `http://127.0.0.1:${port}/api/interaction-catalog`;
+  const ok = await fetch(url, { headers: { authorization: "Bearer test-fixture-token" } });
+  assert.equal(ok.status, 200);
+  assert.deepEqual((await ok.json()).prefabGuids, [interactionGuid]);
+  assert.equal((await fetch(url)).status, 403);
+  await rm(join(previewRoot, "interaction-catalog.json"), { force: true });
+  const missing = await fetch(url, { headers: { authorization: "Bearer test-fixture-token" } });
+  assert.equal(missing.status, 404);
+  assert.equal((await missing.json()).code, "catalog_missing");
+  const page = await fetch(`http://127.0.0.1:${port}/interacao`);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /Pontos de interação/);
+});
 
 test("perfil de interação: criar, reabrir e exportar mantém referências, slotId, pontos e revisão", async () => {
   await writeInteractionCatalog();

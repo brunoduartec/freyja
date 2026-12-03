@@ -1,0 +1,656 @@
+// Tela "Pontos de interação" (spec 133, T004). Liga o estado puro (interaction-editor-state.js), a apresentação
+// (interaction-editor-view.js) e a API de perfis ao preview do Studio. O preview é o PreviewScene do Composer:
+// renderer, câmera, órbita e TransformControls são reaproveitados; esta tela só adiciona o grupo de referência do objeto,
+// os marcadores de aproximação/uso e o marcador do NPC (separado do rig, que entra na reprodução, T005).
+import * as THREE from "three";
+import { PreviewScene } from "./preview-scene.js";
+import { mountStudioShell } from "./studio-shell.js";
+import {
+  appliedRevisionOf, boundsInThree, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
+  hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
+  saveFailureMessage, slotRows, statusText,
+} from "./interaction-editor-view.js";
+import {
+  beginGesture, canRedo, canUndo, createSlot, deleteSlot, duplicateSlot, endGesture, getSelectedSlot, getStatus, isDirty,
+  markApplied, markConflict, markSaved, redo, renameSlot, selectSlot, setSlotField, undo, useFacesInsideObject, useFacing,
+  validateEditorState, EDITOR_STATUS,
+} from "./interaction-editor-state.js";
+
+mountStudioShell({ active: "interaction" });
+
+const $ = (id) => document.getElementById(id);
+const CREDENTIAL_KEY = "freyja-studio-authoring";
+const POSE_TITLE = { approach: "Aproximação", use: "Uso (frente = seta azul)" };
+const POSE_AXES = { position: ["X", "Y", "Z"], rotation: ["x", "y", "z", "w"] };
+const CHIP_STATE = { [EDITOR_STATUS.DRAFT]: "draft", [EDITOR_STATUS.SAVED]: "saved", [EDITOR_STATUS.APPLIED]: "applied", [EDITOR_STATUS.PROVEN]: "proven" };
+
+const readToken = () => {
+  try { return sessionStorage.getItem(CREDENTIAL_KEY) || localStorage.getItem(CREDENTIAL_KEY) || ""; } catch { return ""; }
+};
+
+async function api(path, { method = "GET", body, ifMatch } = {}) {
+  // Sem chave, as rotas de interação nem são chamadas (evita 403 no console); a tela explica como conectar.
+  if (path.startsWith("/api/interaction-") && !readToken()) {
+    return { ok: false, status: 403, body: { error: "Conecte a autoria (Configurações ⚙) para usar pontos de interação." } };
+  }
+  const headers = readToken() ? { Authorization: "Bearer " + readToken() } : {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (ifMatch !== undefined) headers["If-Match"] = `"${ifMatch}"`;
+  try {
+    const response = await fetch(path, { method, cache: "no-store", headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    const payload = await response.json().catch(() => ({}));
+    return { ok: response.ok, status: response.status, body: payload };
+  } catch {
+    return { ok: false, status: 0, body: { error: "Serviço local indisponível." } };
+  }
+}
+
+// Estado da tela. `editor` é o estado puro do editor (null antes de abrir ou criar um perfil).
+const page = {
+  sourceCatalog: null,
+  interactionCatalog: null,
+  profiles: [],
+  editor: null,
+  applyStatus: null,
+  pose: "approach",
+  dragging: false,
+  catalogStatus: null,
+  loaded: false,
+};
+
+const notice = (text, error = false) => {
+  const element = $("notice");
+  element.textContent = text;
+  element.classList.toggle("error", error);
+};
+
+function commitEditor(next) {
+  page.editor = next;
+  renderAll();
+}
+
+/** Uma operação do editor como um único passo do histórico (gesto aberto e fechado). Não roda durante arrasto. */
+function transact(change) {
+  if (!page.editor || page.dragging) return false;
+  try {
+    commitEditor(endGesture(change(beginGesture(page.editor))));
+    return true;
+  } catch (error) {
+    notice(error.message, true);
+    renderAll();
+    return false;
+  }
+}
+
+function writePose(state, slotId, which, pose) {
+  const withPosition = setSlotField(state, slotId, `${which}.position`, pose.position);
+  return setSlotField(withPosition, slotId, `${which}.rotation`, pose.rotation);
+}
+
+// Preview: reaproveita o PreviewScene; grupo de referência e marcadores são deste módulo.
+
+const preview = new PreviewScene($("viewport"));
+const gizmo = preview.transformControls;
+const reference = new THREE.Group();
+reference.name = "FreyjaInteractionObjectReference";
+reference.add(new THREE.AxesHelper(0.5));
+const pivot = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+pivot.name = "FreyjaInteractionPivot";
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(2, 2),
+  new THREE.MeshBasicMaterial({ color: 0x3a4a48, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = 0.001;
+floor.name = "FreyjaInteractionFloor";
+const bounds = new THREE.Box3Helper(new THREE.Box3(), new THREE.Color(0x8fd3c7));
+bounds.visible = false;
+reference.add(pivot, floor, bounds);
+preview.scene.add(reference);
+
+// Marcador do NPC: separado do rig (que só entra na reprodução). Fica na pose de uso, com a mesma frente.
+const npcAnchor = new THREE.Group();
+npcAnchor.name = "FreyjaNpcAnchor";
+npcAnchor.add(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.9, 12),
+  new THREE.MeshBasicMaterial({ color: 0x5b6f9c, transparent: true, opacity: 0.45 })));
+npcAnchor.visible = false;
+reference.add(npcAnchor);
+
+const markers = new Map();
+function makeMarker(color) {
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), new THREE.MeshBasicMaterial({ color })));
+  // Seta: +Z local do marcador (frente do ponto no referencial Unity, espelhada em X só na posição).
+  group.add(new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), 0.35, color, 0.09, 0.05));
+  return group;
+}
+
+function syncScene() {
+  const live = new Set();
+  const state = page.editor;
+  for (const slot of state?.draft.slots ?? []) {
+    for (const which of ["approach", "use"]) {
+      const pose = slot[which];
+      if (!hasFullPose(pose)) continue;
+      const key = `${slot.slotId}/${which}`;
+      let marker = markers.get(key);
+      if (!marker) {
+        marker = makeMarker(which === "approach" ? 0xf2b15c : 0x6fd3e0);
+        marker.userData = { slotId: slot.slotId, pose: which };
+        reference.add(marker);
+        markers.set(key, marker);
+      }
+      live.add(key);
+      marker.visible = true;
+      marker.scale.setScalar(slot.slotId === state.selectedSlotId ? 1.25 : 1);
+      if (!(page.dragging && gizmo.object === marker)) {
+        const transform = markerTransform(pose);
+        marker.position.fromArray(transform.position);
+        marker.quaternion.fromArray(transform.quaternion);
+      }
+    }
+  }
+  for (const [key, marker] of markers) {
+    if (!live.has(key)) {
+      reference.remove(marker);
+      markers.delete(key);
+    }
+  }
+  const selected = getSelectedSlot(state ?? { selectedSlotId: null });
+  const use = selected?.use;
+  npcAnchor.visible = hasFullPose(use);
+  if (hasFullPose(use)) {
+    const transform = markerTransform(use);
+    npcAnchor.position.fromArray(transform.position);
+    npcAnchor.quaternion.fromArray(transform.quaternion);
+  }
+  const box = boundsInThree(currentObjectRecord()?.bounds);
+  bounds.visible = Boolean(box);
+  if (box) {
+    bounds.box.min.fromArray(box.min);
+    bounds.box.max.fromArray(box.max);
+  }
+  attachGizmo();
+}
+
+function attachGizmo() {
+  const marker = page.editor ? markers.get(`${page.editor.selectedSlotId}/${page.pose}`) : null;
+  if (marker?.visible) gizmo.attach(marker);
+  else gizmo.detach();
+}
+
+gizmo.addEventListener("dragging-changed", (event) => {
+  preview.controls.enabled = !event.value;
+  if (!page.editor) return;
+  if (event.value) {
+    page.dragging = true;
+    page.editor = beginGesture(page.editor);
+  } else {
+    page.dragging = false;
+    commitEditor(endGesture(page.editor));
+  }
+});
+
+gizmo.addEventListener("objectChange", () => {
+  const marker = gizmo.object;
+  const state = page.editor;
+  if (!state || !marker?.userData?.slotId) return;
+  const pose = poseFromMarker(marker.position.toArray(), marker.quaternion.toArray());
+  try {
+    page.editor = writePose(state, marker.userData.slotId, marker.userData.pose, pose);
+  } catch (error) {
+    notice(error.message, true);
+  }
+  renderPanel();
+});
+
+function resetView() {
+  preview.camera.position.set(1.6, 1.4, 2.6);
+  preview.controls.target.set(0, 0.5, 0);
+  preview.controls.update();
+}
+resetView();
+
+// Painel: campos numéricos, lista de slots, indicadores e avisos.
+
+function buildPoseFields() {
+  const container = $("poseFields");
+  for (const which of ["approach", "use"]) {
+    const title = document.createElement("p");
+    title.className = "hint";
+    title.textContent = POSE_TITLE[which];
+    title.style.gridColumn = "1 / -1";
+    container.append(title);
+    for (const kind of ["position", "rotation"]) {
+      POSE_AXES[kind].forEach((axis, index) => {
+        const label = document.createElement("label");
+        const span = document.createElement("span");
+        span.textContent = `${kind === "position" ? "Posição" : "Rotação"} ${axis}`;
+        const input = document.createElement("input");
+        input.type = "text";
+        input.inputMode = "decimal";
+        input.autocomplete = "off";
+        input.dataset.pose = which;
+        input.dataset.kind = kind;
+        input.dataset.index = String(index);
+        input.setAttribute("aria-label", `${POSE_TITLE[which]}: ${span.textContent} (local do objeto)`);
+        input.addEventListener("change", () => onPoseInput(input));
+        label.append(span, input);
+        container.append(label);
+      });
+    }
+  }
+}
+
+function onPoseInput(input) {
+  const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+  const value = parseFieldNumber(input.value);
+  if (!slot || value === null) {
+    notice("Valor numérico inválido ou nenhum slot selecionado.", true);
+    renderPanel();
+    return;
+  }
+  const { pose: which, kind } = input.dataset;
+  const values = [...completePose(slot[which])[kind]];
+  values[Number(input.dataset.index)] = value;
+  transact((state) => setSlotField(state, slot.slotId, `${which}.${kind}`, values));
+}
+
+function applyCommand(command) {
+  const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+  if (!slot) {
+    notice("Selecione um slot para editar o ponto.", true);
+    return;
+  }
+  const next = poseAfterCommand(completePose(slot[page.pose]), command);
+  transact((state) => writePose(state, slot.slotId, page.pose, next));
+}
+
+function renderPoseFields() {
+  const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+  for (const input of $("poseFields").querySelectorAll("input")) {
+    const pose = slot?.[input.dataset.pose];
+    const value = pose?.[input.dataset.kind]?.[Number(input.dataset.index)];
+    input.value = value === undefined ? "" : String(Number(value.toFixed(4)));
+    input.disabled = !slot;
+  }
+}
+
+function renderSlotList() {
+  const list = $("slotList");
+  if (!page.editor) {
+    list.replaceChildren();
+    return;
+  }
+  list.replaceChildren(...slotRows(page.editor).map((row) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.slot = row.slotId;
+    button.setAttribute("aria-current", row.selected ? "true" : "false");
+    button.textContent = row.label;
+    if (row.incomplete) button.append(flag("incompleto"));
+    if (row.dirty) button.append(flag("alterado"));
+    button.addEventListener("click", () => {
+      if (page.dragging) return;
+      commitEditor(selectSlot(page.editor, row.slotId));
+    });
+    const item = document.createElement("li");
+    item.append(button);
+    return item;
+  }));
+}
+
+function flag(text) {
+  const span = document.createElement("span");
+  span.className = "flag";
+  span.textContent = `(${text})`;
+  return span;
+}
+
+function renderSelects() {
+  const state = page.editor;
+  const slot = getSelectedSlot(state ?? { draft: { slots: [] }, selectedSlotId: null });
+  $("slotLabel").value = state && slot ? state.labels[slot.slotId] ?? slot.slotId : "";
+  $("actionSelect").value = slot?.action?.id ?? "";
+  for (const option of $("activitySelect").options) option.selected = Boolean(slot?.activityIds?.includes(option.value));
+  for (const control of ["slotDuplicate", "slotDelete", "slotRename", "slotLabel", "actionSelect", "activitySelect", "turnUse"]) {
+    $(control).disabled = !slot;
+  }
+  $("saveProfile").disabled = !state;
+  $("slotCreate").disabled = !state;
+}
+
+function renderFacing() {
+  const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+  const text = $("facingText");
+  const alert = $("facingAlert");
+  if (!hasFullPose(slot?.use)) {
+    text.textContent = slot ? "Ponto de uso incompleto (posição e rotação): a frente aparece depois de definido." : "";
+    alert.hidden = true;
+    return;
+  }
+  const facing = useFacing(slot.use.rotation).map((value) => value.toFixed(2));
+  text.textContent = `Frente do uso (Unity, +Z girado): (${facing.join(", ")}). Mesma seta do marcador azul.`;
+  let inside = false;
+  const objectBounds = currentObjectRecord()?.bounds;
+  let boundsNote = "";
+  if (!objectBounds) boundsNote = " Sem limites do objeto: alerta de autoria indisponível.";
+  else {
+    try { inside = useFacesInsideObject(slot, objectBounds); }
+    catch { boundsNote = " Limites do objeto inválidos: alerta indisponível."; }
+  }
+  alert.hidden = !inside;
+  text.textContent += boundsNote;
+}
+
+function renderValidation() {
+  const list = $("validationList");
+  if (!page.editor) {
+    list.replaceChildren();
+    return;
+  }
+  const { errors, warnings } = validateEditorState(page.editor);
+  const items = [
+    ...errors.map((error) => ({ kind: "error", message: error.message })),
+    ...warnings.map((warning) => ({ kind: "warning", message: warning.message })),
+  ];
+  list.replaceChildren(...items.map((item) => {
+    const li = document.createElement("li");
+    li.className = item.kind;
+    li.textContent = item.message;
+    return li;
+  }));
+}
+
+function renderChips() {
+  const status = page.editor ? CHIP_STATE[getStatus(page.editor)] : null;
+  for (const chip of $("stateChips").children) chip.setAttribute("aria-current", chip.dataset.state === status ? "step" : "false");
+  const applied = page.editor && page.applyStatus?.status === "applied" && page.applyStatus.dryRun === false
+    ? `Último pedido aplicado: revisão ${page.applyStatus.revision}.` : "";
+  const proven = status === "proven" ? "" : " Comprovação no Unity: sem registro no servidor (pendente).";
+  $("applyStatus").textContent = page.editor ? `${statusText(page.editor)}. ${applied}${proven}`.trim() : "";
+}
+
+function renderHistory() {
+  $("undo").disabled = !page.editor || !canUndo(page.editor);
+  $("redo").disabled = !page.editor || !canRedo(page.editor);
+}
+
+function renderAll() {
+  renderSlotList();
+  renderSelects();
+  renderPoseFields();
+  renderFacing();
+  renderValidation();
+  renderChips();
+  renderHistory();
+  syncScene();
+  renderPanel();
+}
+
+// Panel "lite" para atualizações durante o arrasto (não recria a lista).
+function renderPanel() {
+  renderPoseFields();
+  renderFacing();
+  renderHistory();
+  renderValidation();
+  renderChips();
+}
+
+function currentObjectRecord() {
+  const object = page.editor?.draft.object;
+  if (!object) return null;
+  return (page.sourceCatalog?.interactionObjects ?? []).find((entry) => entry.prefabGuid === object.prefabGuid && entry.fileId === object.fileId) ?? null;
+}
+
+// Ações do slot selecionado (slot.action vem de interactionCatalog.actions; a revisão é o token texto publicado).
+
+function fillCatalogSelects() {
+  const actions = page.interactionCatalog?.actions ?? {};
+  $("actionSelect").replaceChildren(new Option("— escolha uma ação publicada —", ""),
+    ...Object.keys(actions).map((id) => new Option(`${id} · ${actions[id].capability}`, id)));
+  const capabilities = page.interactionCatalog?.activityCapabilities ?? {};
+  $("activitySelect").replaceChildren(...Object.keys(capabilities).map((id) => new Option(`${id} (${capabilities[id]})`, id)));
+}
+
+function bindSlotControls() {
+  $("actionSelect").addEventListener("change", (event) => {
+    const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+    if (!slot) return;
+    const id = event.target.value;
+    const published = page.interactionCatalog?.actions?.[id];
+    transact((state) => setSlotField(state, slot.slotId, "action", id ? { id, revision: String(published.revision) } : null));
+  });
+  $("activitySelect").addEventListener("change", (event) => {
+    const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+    if (!slot) return;
+    const values = [...event.target.selectedOptions].map((option) => option.value);
+    transact((state) => setSlotField(state, slot.slotId, "activityIds", values));
+  });
+  $("slotCreate").addEventListener("click", () => {
+    if (!page.editor || page.dragging) return;
+    try { commitEditor(createSlot(page.editor, { label: `Assento ${page.editor.draft.slots.length + 1}` })); }
+    catch (error) { notice(error.message, true); }
+  });
+  $("slotDuplicate").addEventListener("click", () => {
+    const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+    if (!slot || page.dragging) return;
+    try { commitEditor(duplicateSlot(page.editor, slot.slotId)); notice("Slot duplicado com ID novo."); }
+    catch (error) { notice(error.message, true); }
+  });
+  $("slotDelete").addEventListener("click", () => {
+    const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+    if (!slot || page.dragging) return;
+    const isSlotReferenced = (slotId) => Boolean(deletionBlockReason(page.editor, slotId, page.applyStatus));
+    const reason = deletionBlockReason(page.editor, slot.slotId, page.applyStatus);
+    if (reason) {
+      notice(reason, true);
+      return;
+    }
+    try { commitEditor(deleteSlot(page.editor, slot.slotId, { isSlotReferenced })); notice("Slot excluído do rascunho."); }
+    catch (error) { notice(error.message, true); }
+  });
+  $("slotRename").addEventListener("click", () => {
+    const slot = getSelectedSlot(page.editor ?? { draft: { slots: [] }, selectedSlotId: null });
+    if (!slot || page.dragging) return;
+    try { commitEditor(renameSlot(page.editor, slot.slotId, $("slotLabel").value)); }
+    catch (error) { notice(error.message, true); }
+  });
+  $("turnUse").addEventListener("click", () => applyCommand({ kind: "rotate", degrees: 15 }));
+  $("undo").addEventListener("click", () => { if (page.editor && !page.dragging && canUndo(page.editor)) commitEditor(undo(page.editor)); });
+  $("redo").addEventListener("click", () => { if (page.editor && !page.dragging && canRedo(page.editor)) commitEditor(redo(page.editor)); });
+  $("resetView").addEventListener("click", resetView);
+  for (const radio of document.querySelectorAll('input[name="activePose"]')) {
+    radio.addEventListener("change", () => {
+      page.pose = radio.value;
+      attachGizmo();
+      renderPanel();
+    });
+  }
+  for (const radio of document.querySelectorAll('input[name="gizmoMode"]')) {
+    radio.addEventListener("change", () => preview.setTransformMode(radio.value));
+  }
+}
+
+// Teclado: setas, PageUp/PageDown e R valem com o foco no viewport; Ctrl+Z e Shift+Ctrl+Z valem fora de campos de texto.
+
+const isEditable = (element) => element instanceof HTMLElement &&
+  (["INPUT", "SELECT", "TEXTAREA"].includes(element.tagName) || element.isContentEditable);
+
+$("viewport").addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const command = keyboardCommand(event.key, { shift: event.shiftKey });
+  if (!command) return;
+  event.preventDefault();
+  applyCommand(command);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (isEditable(event.target)) return;
+  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
+  event.preventDefault();
+  if (!page.editor || page.dragging) return;
+  commitEditor(event.shiftKey ? redo(page.editor) : undo(page.editor));
+});
+
+// Perfis: listar, abrir, criar, salvar (If-Match) e reconciliar a aplicação no Unity.
+
+async function refreshProfiles() {
+  const result = await api("/api/interaction-profiles");
+  if (!result.ok) {
+    page.profiles = [];
+    $("connection").textContent = result.status === 403
+      ? "Autoria desconectada: a lista e o salvamento de perfis pedem a chave (Configurações ⚙)."
+      : `Perfis indisponíveis: ${result.body.error ?? `HTTP ${result.status}`}`;
+    $("profileSelect").replaceChildren(new Option("Conecte a autoria para listar perfis", ""));
+    return;
+  }
+  page.profiles = result.body.items ?? [];
+  $("connection").textContent = "Autoria conectada.";
+  $("profileSelect").replaceChildren(new Option(page.profiles.length ? "Escolha um perfil" : "Nenhum perfil salvo", ""),
+    ...page.profiles.map((profile) => new Option(`${profile.name ?? profile.id} (${profile.id}, rev. ${profile.revision})`, profile.id)));
+}
+
+async function refreshApplyStatus(id) {
+  const result = await api(`/api/interaction-profiles/${encodeURIComponent(id)}/apply-request`);
+  page.applyStatus = result.ok ? result.body : null;
+  const revision = appliedRevisionOf(page.applyStatus);
+  if (page.editor && revision !== null && revision === page.editor.saved.revision && !isDirty(page.editor) &&
+      page.editor.status !== EDITOR_STATUS.DRAFT) {
+    page.editor = markApplied(page.editor, { revision });
+  }
+}
+
+function confirmDiscard() {
+  return !page.editor || !isDirty(page.editor) || window.confirm("Há alterações não salvas neste perfil. Descartá-las?");
+}
+
+async function openSelectedProfile() {
+  const id = $("profileSelect").value;
+  if (!id || !confirmDiscard()) return;
+  const result = await api(`/api/interaction-profiles/${encodeURIComponent(id)}`);
+  if (!result.ok) {
+    notice(saveFailureMessage(result.status, result.body), true);
+    return;
+  }
+  page.editor = editorStateFromProfile(result.body, { catalog: page.interactionCatalog });
+  await refreshApplyStatus(id);
+  notice(`Perfil "${id}" aberto na revisão ${result.body.revision}.`);
+  renderAll();
+}
+
+function createDraftProfile() {
+  if (!confirmDiscard()) return;
+  const objects = creatableObjects(page.sourceCatalog);
+  const picked = objects[Number($("objectSelect").value)];
+  if (!picked) {
+    notice("Escolha um objeto interativo exportado pelo Unity.", true);
+    return;
+  }
+  const id = $("profileId").value.trim();
+  if (!/^[a-z0-9][a-z0-9_-]{1,63}$/.test(id)) {
+    notice("Id inválido: use de 2 a 64 caracteres minúsculos, números, _ ou -.", true);
+    return;
+  }
+  const name = $("profileName").value.trim() || id;
+  const object = { prefabGuid: picked.prefabGuid, fileId: picked.fileId, displayPath: picked.displayPath };
+  try {
+    page.editor = newProfileState({ id, name, object }, { catalog: page.interactionCatalog });
+  } catch (error) {
+    notice(error.message, true);
+    return;
+  }
+  page.applyStatus = null;
+  notice("Rascunho criado. Defina a ação e os pontos; o primeiro salvamento registra o perfil no servidor.");
+  renderAll();
+}
+
+async function saveProfile() {
+  const state = page.editor;
+  if (!state || page.dragging) return;
+  const validation = validateEditorState(state);
+  if (!validation.valid) {
+    notice(`Corrija antes de salvar: ${validation.errors[0].message}`, true);
+    renderValidation();
+    return;
+  }
+  const isNew = state.serverRevision === null;
+  const id = state.draft.id;
+  const result = isNew
+    ? await api("/api/interaction-profiles", { method: "POST", body: profileBody(state) })
+    : await api(`/api/interaction-profiles/${encodeURIComponent(id)}`, { method: "PUT", body: profileBody(state), ifMatch: state.serverRevision });
+  if (result.ok) {
+    page.editor = markSaved(state, { document: result.body, serverRevision: result.body.revision });
+    notice(`Perfil salvo na revisão ${result.body.revision}.`);
+    await refreshProfiles();
+    $("profileSelect").value = id;
+    await refreshApplyStatus(id);
+  } else if (result.status === 412 && result.body.document) {
+    const serverDocument = result.body.document;
+    page.editor = markConflict(state, { serverRevision: result.body.currentRevision ?? serverDocument.revision, serverDocument });
+    const fields = conflictSummary(page.editor.conflict);
+    notice(saveFailureMessage(412, result.body) + (fields.length ? ` Campos em conflito: ${fields.join("; ")}.` : ""), true);
+  } else {
+    notice(saveFailureMessage(result.status, result.body), true);
+  }
+  renderAll();
+}
+
+// Inicialização: catálogos e perfis; sem catálogo de interação ou objetos, a tela diz isso em vez de inventar dados.
+
+function fillObjectSelect() {
+  const objects = creatableObjects(page.sourceCatalog);
+  $("objectSelect").replaceChildren(...(objects.length
+    ? objects.map((object, index) => new Option(`${object.displayPath}`, String(index)))
+    : [new Option("Nenhum objeto interativo no catálogo local", "")]));
+  $("createProfile").disabled = objects.length === 0;
+}
+
+function fillCharacterSelect() {
+  const models = (page.sourceCatalog?.items ?? []).filter((item) => item.type === "model");
+  $("characterSelect").replaceChildren(new Option("Nenhum", ""),
+    ...models.map((model) => new Option(model.name ?? model.id, model.id)));
+}
+
+function explainCatalog() {
+  const notes = [];
+  if (page.sourceCatalog?.interactionObjectsDiagnostic) notes.push(page.sourceCatalog.interactionObjectsDiagnostic);
+  if (!creatableObjects(page.sourceCatalog).length) {
+    notes.push("Sem objetos interativos no catálogo local (previews/source-catalog.json, seção interactionObjects). Exporte pelo Unity.");
+  }
+  if (page.catalogStatus === 403) {
+    notes.push("Conecte a autoria para ler ações publicadas e atividades.");
+  } else if (!page.interactionCatalog) {
+    notes.push("Catálogo de interação ausente: ações publicadas e atividades não estão disponíveis. Exporte pelo Unity.");
+  }
+  $("catalogNotice").textContent = notes.join(" ");
+  $("catalogNotice").hidden = notes.length === 0;
+}
+
+// Carrega catálogos e perfis. Sem chave não há requisição autenticada; ao voltar o foco à aba, recarrega se houver chave.
+async function loadData() {
+  const [source, interaction] = await Promise.all([api("/api/source-catalog"), api("/api/interaction-catalog")]);
+  page.sourceCatalog = source.ok ? source.body : null;
+  if (!source.ok) notice(`Catálogo do Studio indisponível: ${source.body.error ?? source.status}`, true);
+  page.interactionCatalog = interaction.ok ? interaction.body : null;
+  page.catalogStatus = interaction.status;
+  fillCatalogSelects();
+  fillObjectSelect();
+  fillCharacterSelect();
+  explainCatalog();
+  await refreshProfiles();
+  page.loaded = Boolean(readToken()) && interaction.status !== 403;
+  renderAll();
+}
+
+$("openProfile").addEventListener("click", openSelectedProfile);
+$("createProfile").addEventListener("click", createDraftProfile);
+$("saveProfile").addEventListener("click", saveProfile);
+window.addEventListener("beforeunload", (event) => {
+  if (page.editor && isDirty(page.editor)) event.preventDefault();
+});
+window.addEventListener("focus", () => {
+  if (!page.loaded && readToken()) loadData().catch((error) => notice(error.message, true));
+});
+
+buildPoseFields();
+bindSlotControls();
+loadData().catch((error) => notice(error.message, true));

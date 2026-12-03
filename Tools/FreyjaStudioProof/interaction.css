@@ -1,0 +1,36 @@
+/* Pontos de interação (spec 133, T004): layout em três colunas; o resto vem de studio-shell.css. */
+.interaction-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(360px, 1fr) minmax(260px, 320px);
+  gap: 16px;
+  padding: 16px;
+  align-items: start;
+}
+.interaction-side, .interaction-stage { display: grid; gap: 10px; min-width: 0; }
+.interaction-side h2, .interaction-stage h2 { margin: 0; font-size: 1rem; }
+.field { display: grid; gap: 4px; }
+.field > span { font-size: 0.85rem; }
+.new-profile, .pose-fields, .segmented { display: grid; gap: 8px; border: 1px solid currentColor; border-radius: 6px; padding: 8px; }
+.segmented { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.stage-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.stage-toolbar h2 { margin-right: auto; }
+.interaction-viewport { width: 100%; height: 480px; border-radius: 6px; overflow: hidden; background: #202a2c; }
+.interaction-viewport:focus-visible { outline: 3px solid #f2b15c; outline-offset: 2px; }
+.interaction-viewport canvas { display: block; width: 100%; height: 100%; }
+.pose-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pose-fields legend { grid-column: 1 / -1; }
+.pose-fields label { display: grid; gap: 2px; font-size: 0.8rem; }
+.pose-fields input { width: 100%; min-width: 0; }
+.slot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.slot-list button { width: 100%; text-align: left; }
+.slot-list button[aria-current="true"] { font-weight: 700; outline: 2px solid currentColor; }
+.slot-list .flag { font-size: 0.75rem; margin-left: 6px; }
+.slot-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.state-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.state-chips li { padding: 2px 8px; border: 1px dashed currentColor; border-radius: 999px; font-size: 0.8rem; opacity: 0.6; }
+.state-chips li[aria-current="step"] { opacity: 1; border-style: solid; font-weight: 700; }
+.validation { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+.validation li.error { color: #b3261e; }
+.validation li.warning { color: #7a5b00; }
+.hint { font-size: 0.85rem; margin: 0; }
+.notice:empty { display: none; }
