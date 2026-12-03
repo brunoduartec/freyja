@@ -112,8 +112,8 @@ namespace Freyja.StudioProof.Editor
                 instance = PrefabUtility.InstantiatePrefab(model, scene) as GameObject;
                 if (!instance) throw new InvalidOperationException("Não foi possível instanciar a origem.");
                 node = FollowChildPath(instance.transform, target.Source);
-                if ((node.localScale - target.VisualScale).magnitude > 1e-3f)
-                    throw new InvalidOperationException("Escala do visual no prefab difere da origem FBX; o GLB não representaria o visual.");
+                // A escala efetiva do visual no prefab (ex.: 170 sobre uma origem de 100) é gravada no GLB; o catálogo só leva posição e rotação.
+                node.localScale = target.VisualScale;
                 // Sem SetParent: nó de instância de prefab não pode ser reparentado; o root exporta o TRS local (escala mantida).
                 node.name = name;
                 node.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);

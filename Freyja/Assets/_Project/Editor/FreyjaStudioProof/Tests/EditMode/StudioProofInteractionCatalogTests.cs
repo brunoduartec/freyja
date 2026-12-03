@@ -53,8 +53,8 @@ namespace Freyja.StudioProof.Tests
             Assert.That(Field(bench, "regionId"), Is.EqualTo("Largo"));
             var slots = Items(Field(bench, "slots"));
             Assert.That(slots.Select(slot => (string)Field(slot, "slotId")).ToArray(), Is.EqualTo(new[] { "sit_left", "sit_right" }));
-            AssertVector(Floats(Field(Field(slots[0], "pose"), "position")), -0.43f, 0.4f, 0f);
-            AssertVector(Floats(Field(Field(slots[0], "approach"), "position")), -0.43f, 0f, 1.18f);
+            AssertVector(Floats(Field(Field(slots[0], "pose"), "position")), -0.43f, 1.15f, 0f);
+            AssertVector(Floats(Field(Field(slots[0], "approach"), "position")), -0.43f, 1.15f, 1.18f);
 
             var well = items[0];
             Assert.That(Field(well, "objectId"), Is.EqualTo("water_source_square"));
@@ -122,24 +122,24 @@ namespace Freyja.StudioProof.Tests
             var visual = DescribeBenchVisual(tempRoot);
             Assert.That(visual, Is.Not.Null, "o banco tem malha de visual");
             Assert.That(Field(visual, "glb"), Is.Null, "sem GLB exportado: glb null");
-            Assert.That((string)Field(visual, "assetPath"), Is.EqualTo("Assets/_Project/Art/Environment/InteractiveObjects/SmartObjects085/BenchProvisional.fbx"));
+            Assert.That((string)Field(visual, "assetPath"), Is.EqualTo("Assets/_Project/Art/Environment/InteractiveObjects/Bench137/BenchTripo137.fbx"));
             Assert.That((string)Field(visual, "reason"), Does.Contain("FBX").And.Contain("GLB"));
             AssertVector(Floats(Field(visual, "localPosition")), 0f, 1.15f, 0f);
-            AssertRotation(Floats(Field(visual, "localRotation")), Quaternion.identity);
+            AssertRotation(Floats(Field(visual, "localRotation")), Quaternion.Euler(270f, 180f, 0f));
         }
 
         // Spec 133 (T005b): com o GLB exportado em previews/interaction-visuals/, glb aponta para ele e o motivo fica vazio.
         [Test] public void BenchVisualWithExportedGlbPointsToPreviewRelativePath()
         {
             Directory.CreateDirectory(Path.Combine(tempRoot, "interaction-visuals"));
-            File.WriteAllBytes(Path.Combine(tempRoot, "interaction-visuals", "BenchProvisional.glb"), GlbHeader());
+            File.WriteAllBytes(Path.Combine(tempRoot, "interaction-visuals", "BenchTripo137.glb"), GlbHeader());
 
             var visual = DescribeBenchVisual(tempRoot);
-            Assert.That((string)Field(visual, "glb"), Is.EqualTo("interaction-visuals/BenchProvisional.glb"));
+            Assert.That((string)Field(visual, "glb"), Is.EqualTo("interaction-visuals/BenchTripo137.glb"));
             Assert.That(Field(visual, "reason"), Is.Null);
-            Assert.That((string)Field(visual, "assetPath"), Is.EqualTo("Assets/_Project/Art/Environment/InteractiveObjects/SmartObjects085/BenchProvisional.fbx"));
+            Assert.That((string)Field(visual, "assetPath"), Is.EqualTo("Assets/_Project/Art/Environment/InteractiveObjects/Bench137/BenchTripo137.fbx"));
             AssertVector(Floats(Field(visual, "localPosition")), 0f, 1.15f, 0f);
-            AssertRotation(Floats(Field(visual, "localRotation")), Quaternion.identity);
+            AssertRotation(Floats(Field(visual, "localRotation")), Quaternion.Euler(270f, 180f, 0f));
         }
 
         // JsonUtility (writer do source-catalog.json) grava string nula como "": sem GLB, o campo sai vazio, não como null.
