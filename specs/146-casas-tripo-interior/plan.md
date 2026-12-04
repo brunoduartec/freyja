@@ -9,3 +9,8 @@
 ## Constituição
 
 Preservar o visual da ilha, validar a jogabilidade na câmera real e vincular os resultados aos artefatos.
+
+## Implantação aprovada
+
+Instanciar o prefab no pai B1, preservar a pose do Tripo08, desativar o
+visual original e o BoxCollider do lote e validar a entrada na cena salva.

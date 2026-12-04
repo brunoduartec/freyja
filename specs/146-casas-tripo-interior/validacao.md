@@ -50,3 +50,12 @@ compilação.
 - [Original antes do recorte](evidencias/b1-original.png)
 - [Fachada do piloto, na mesma posição de câmera](evidencias/b1-fachada-piloto.png)
 - [Interior pela câmera do protagonista](evidencias/b1-interior.png)
+
+## Reteste da implantação salva
+
+A cena salva referencia `B1_Tripo_Interior` uma única vez no lote B1,
+com porta a 102°. Em Play Mode, o controlador do protagonista partiu
+do terreno do caminho a Z local −4,40 m. Caminhou até Z +0,653 m e
+Y +0,303 m, já sobre o piso interno. Ao retornar pela porta, pisou no
+caminho em Z −3,995 m. A instância antiga e a caixa anterior do lote
+estavam desativadas durante o teste.

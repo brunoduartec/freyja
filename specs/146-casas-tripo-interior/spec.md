@@ -24,3 +24,10 @@ A spec 146 corrige a origem adotada na spec 145.
 3. Comparar a B1 original com o piloto na câmera do jogo e na mesma escala.
    Em Play Mode, verificar entrada, saída e bloqueio de paredes. O ensaio
    usará uma instância temporária. O escopo começa pela B1.
+
+## Implantação aprovada no mapa
+
+Substituir a instância visual Tripo08 no lote B1 da Ilha_Principal pelo prefab
+B1_Tripo_Interior, na mesma pose mundial e com escala 1. Deixar a porta aberta,
+desativar a caixa antiga do lote e preservar terreno, acesso e pontos de
+interação. O aceite é alcançar a B1 a pé pelo mapa e entrar pela porta no jogo.
