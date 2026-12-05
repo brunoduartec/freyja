@@ -205,3 +205,9 @@ Só o que depende de você (o automatizado está em `specs/145-action-composer-s
 - [ ] Em ação com repetição: "Pedir término" habilita quando deve (ponto relatado como possível bug pré-existente; trocar o modo para "Até o término" e ver).
 - [ ] Salvar v5 com velocidade/trecho: depende da aprovação de capacidade de tempo (spec 118, medição Unity). Fechar junto com a 118.
 - [ ] Decidir o rótulo do seletor ("Ações salvas · Abrir…" vs. ter um botão "Nova ação").
+
+## 149 · Altura do quadril ao sentar
+
+- [ ] No Studio em uso (recarregar a página; Docker lê os previews novos), abrir "Sentar no banco" e passar pela timeline: o quadril desce de forma contínua no Enter e **não há queda** no corte Enter→Idle; no fim do Exit o personagem volta à altura de pé sem salto. Conferir de lado.
+- [ ] No jogo (Play Mode, NPC no banco `studio_sentar_banco`): sentar, ficar e levantar sem salto e sem flutuar/afundar no assento.
+- [ ] Decidir sobre os achados da varredura: `Fixing_Kneeling` (quadril em altura de pé) e `Slide_Exit` do UAL2.
