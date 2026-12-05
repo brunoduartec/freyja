@@ -1,6 +1,6 @@
 # Tarefas · 154
 
-- [ ] T1 Spike da animação de sentar do jogador: decidir (a) estado `Sit` no controller ou (b) PlayableGraph; registrar a decisão em `plan.md`.
+- [x] T1 (decisão no plano; estados ainda a criar em T5) Spike da animação de sentar do jogador: decidir (a) estado `Sit` no controller ou (b) PlayableGraph; registrar a decisão em `plan.md`.
 - [ ] T2 `PlayerInteractionSelector` + testes EditMode (histerese, ocupado/desabilitado, desempate).
 - [ ] T3 `PlayerInteractionController` (reserva, aproximação, alinhamento, sentar, levantar, cancelamento) + testes da máquina de estados.
 - [ ] T4 Ação `Interact` no Input System, `PlayerInteractionPrompt` e rótulo por dispositivo.
