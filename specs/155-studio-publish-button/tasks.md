@@ -3,19 +3,21 @@
 Implementação: subagente Haiku por tarefa (Sonnet revisa cada bloco). Marcar `[x]` com evidência.
 
 ## Fase A — Unity (ponte)
-- [ ] **T001** `StudioProofActionPublishBridge.cs`: tipos de pedido/resposta, `Handle(bridgeRoot)`, leitura da ação na biblioteca, resolução de campos/receita existente, `needs_input`, `planned`, `published`, `noop`, recusas (Play Mode, revisão, `Reason` do Plan); escrita atômica de `action-publish-response.json`; apaga o pedido ao fim. Reusa `StudioActionPublisher.Plan/Apply`.
-- [ ] **T002** Ligar ao `StudioProofApplicationMonitor` (flag `actionPublishInFlight`, igual ao import) e incluir o pedido em `hasPending`/isolamento de pedidos.
-- [ ] **T003** Testes Edit Mode do handler (arquivos temporários, não os do projeto): primeira publicação com/sem `confirm`, republicação sem campos, `needs_input` com sugestões, `noop`, `activity_id_in_use`, `recipe_manually_edited`, Play Mode simulado, revisão divergente, rollback (arquivos byte a byte).
+- [~] **T001** `StudioProofActionPublishBridge.cs`: tipos de pedido/resposta, `Handle(bridgeRoot)`, leitura da ação na biblioteca, resolução de campos/receita existente, `needs_input`, `planned`, `published`, `noop`, recusas (Play Mode, revisão, `Reason` do Plan); escrita atômica de `action-publish-response.json`; apaga o pedido ao fim. Reusa `StudioActionPublisher.Plan/Apply`. — _Evidência: escrito, NÃO compilado no Unity._
+- [~] **T002** Ligar ao `StudioProofApplicationMonitor` (flag `actionPublishInFlight`, igual ao import) e incluir o pedido em `hasPending`/isolamento de pedidos. — _Evidência: escrito, NÃO compilado._
+- [~] **T003** Testes Edit Mode do handler (arquivos temporários, não os do projeto): primeira publicação com/sem `confirm`, republicação sem campos, `needs_input` com sugestões, `noop`, `activity_id_in_use`, `recipe_manually_edited`, Play Mode simulado, revisão divergente, rollback (arquivos byte a byte). — _Evidência: 9+1 testes escritos, NÃO executados (Edit Mode pendente)._
 
 ## Fase B — Servidor Node
-- [ ] **T004** `action-publish-state.js` + testes: slug de ID (sem acento, `studio_[a-z0-9_]{3,40}`), sugestão de modelo, rótulos de estágio.
-- [ ] **T005** `server.mjs`: `POST /api/actions/:id/publish`, `GET .../publish/:publishId`, job único, estágios, TTL, 409/422/412 conforme plano, reaproveitando `requestActionImport`.
-- [ ] **T006** Teste de contrato com respondedor falso da ponte (sucesso, needs_input, planned, falha, expiração, Unity ocupado).
+- [x] **T004** `action-publish-state.js` + testes: slug de ID (sem acento, `studio_[a-z0-9_]{3,40}`), sugestão de modelo, rótulos de estágio. — _Evidência: node --test ok._
+- [x] **T005** `server.mjs`: `POST /api/actions/:id/publish`, `GET .../publish/:publishId`, job único, estágios, TTL, 409/422/412 conforme plano, reaproveitando `requestActionImport`. — _Evidência: node --test ok (server.test 79/79)._
+- [x] **T006** Teste de contrato com respondedor falso da ponte (sucesso, needs_input, planned, falha, expiração, Unity ocupado). — _Evidência: 9 testes ok._
 
 ## Fase C — UI
-- [ ] **T007** Botão **Publicar**, painel de primeira publicação (ID/modelo/capability + diff + Confirmar), indicador de estágios, mensagens de falha, atualização de "publicada rev X" e da lista da 152.
-- [ ] **T008** Teste de navegador (`ui-action-publish.check.mjs`) contra respondedor falso.
+- [x] **T007** Botão **Publicar**, painel de primeira publicação (ID/modelo/capability + diff + Confirmar), indicador de estágios, mensagens de falha, atualização de "publicada rev X" e da lista da 152. — _Evidência: node --test ok; revisão Sonnet corrigida._
+- [~] **T008** Teste de navegador (`ui-action-publish.check.mjs`) contra respondedor falso. — _Evidência: escrito, node --check ok, NÃO executado (precisa Studio+Chrome)._
 
 ## Fase D — Fechamento
 - [ ] **T009** README do Studio (seção curta) e atualização da `validacao-manual.md`.
 - [ ] **T010** Revisão Sonnet do diff completo; `node --test`; compilação e Console do Unity; roteiro manual A1–C2 com o usuário.
+
+`[~]` = código pronto, verificação no Unity/navegador pendente. Revisão Sonnet feita (7 achados; 1–5 e 7 corrigidos; capability do servidor aceita 1–64 chars `[A-Za-z0-9_.:/-]` por suposição).

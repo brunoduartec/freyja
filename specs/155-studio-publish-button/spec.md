@@ -1,7 +1,7 @@
 # Feature Specification: Botão "Publicar" no Studio
 
 **Feature Branch**: `155-studio-publish-button`
-**Created**: 2026-12-05 · **Status**: Draft — aguarda aprovação explícita (nada de plano, tarefas ou código antes disso)
+**Created**: 2026-12-05 · **Status**: Aprovada em 05/12/2026; implementada, aguardando validação no Unity real
 **Input**: "salvei de novo a ação, como faço pra ela aparecer no Unity quando eu salvo? Eu queria algo mais simples, tipo um botão no Studio para publicar e aparecer no Unity."
 
 ## Problema (fatos observados no código)
