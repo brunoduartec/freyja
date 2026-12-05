@@ -14,17 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
   actionId: 864d3158-dbeb-43dd-8312-b23ccce8e85e
   actionName: Sentar no banco
-  revision: 13e59177f4a5d97b610df3ec7c112f7df9b1a7b421ad13416ab10d3b76dc8d8d
+  revision: cdc72e23cd6c3f6044b201b91c65b0105c874907a40a010be4231767dfe7e608
   catalogGenerationId: e02202a0f497459a8d9e3643813d457d
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
   rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
-  segmentId: cd1a219f-aebf-4dbb-a355-71aaf6e22114
-  clipGuid: 5e220a3c389264677988ae10c5482184
-  clipLocalFileId: 7860179187555574969
-  durationSeconds: 1.3000001
-  clip: {fileID: 7860179187555574969, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+  segmentId: b83f98e9-32a6-4971-a50c-807a9abb4387
+  clipGuid: 02f82df7d301d274883b41f32dca59a0
+  clipLocalFileId: 3094330708855449807
+  durationSeconds: 0.6666667
+  clip: {fileID: 3094330708855449807, guid: 02f82df7d301d274883b41f32dca59a0, type: 3}
   segments:
+  - segmentId: b83f98e9-32a6-4971-a50c-807a9abb4387
+    clipGuid: 02f82df7d301d274883b41f32dca59a0
+    clipLocalFileId: 3094330708855449807
+    durationSeconds: 0.6666667
+    clip: {fileID: 3094330708855449807, guid: 02f82df7d301d274883b41f32dca59a0, type: 3}
+    phase: enter
+    speed: 1
+    clipIn: 0
+    clipOut: 0.6666667
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
   - segmentId: cd1a219f-aebf-4dbb-a355-71aaf6e22114
     clipGuid: 5e220a3c389264677988ae10c5482184
     clipLocalFileId: 7860179187555574969
@@ -64,7 +77,20 @@ MonoBehaviour:
     destinationRole: 
     destinationLocation: 
     previewSeconds: 0
-  appliedStateHash: a9d8335be9d629134f085105d85ad85d2b2d4b406423dd09959a758dd3813a3c
+  - segmentId: 373f4a28-8f8f-42ff-ba0e-5ae5decf3e2c
+    clipGuid: 02f82df7d301d274883b41f32dca59a0
+    clipLocalFileId: 3094330708855449807
+    durationSeconds: 0.6666667
+    clip: {fileID: 3094330708855449807, guid: 02f82df7d301d274883b41f32dca59a0, type: 3}
+    phase: exit
+    speed: 1
+    clipIn: 0
+    clipOut: 0.6666667
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: 0dbdde876e84b36825c6a3ee6f2c44de60a3f8c68a3edecc0e8ccc27cf89c5f2
   propInstanceId: 
   propAnchorSemanticId: 
   propAnchorNodePath: 
