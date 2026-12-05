@@ -5,6 +5,7 @@
 // Confere fase/iteração na prévia, pedido de término, cancelamento simulado, salvar/reabrir e recusa
 // de prazo inválido sem substituir a revisão salva. Apaga as ações de teste ao final.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { removeTestActions } from "./check-cleanup.mjs";
 import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -49,27 +50,38 @@ await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .c
 
 // Montagem: três segmentos com fases contíguas, repetição até o término e prop FishingRod.
 await page.fill("#actionName", "Ciclo de vida 114 teste");
-for (const clip of clips) { await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
+for (const clip of clips) { await openAdd(page, "clip"); await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
 await page.locator("#sequenceSegments select").nth(0).selectOption("enter");
 await page.locator("#sequenceSegments select").nth(1).selectOption("execute");
 await page.locator("#sequenceSegments select").nth(2).selectOption("exit");
+await openDetails(page, "groupRepeat");
 await page.selectOption("#repeatMode", "until_stop");
 await page.waitForTimeout(150);
 check("fases atribuídas", JSON.stringify(await phases()) === JSON.stringify(["enter", "execute", "exit"]), (await phases()).join(","));
+await openDetails(page, "groupProps");
 await page.selectOption("#actionProp", prop.id);
+await openDetails(page, "groupProps");
 await page.dispatchEvent("#actionProp", "change");
 await page.waitForTimeout(150);
 // Attach no início da execução e detach no fim dela: cada iteração termina com o prop solto.
+await openDetails(page, "groupProps");
 await page.selectOption("#attachSegment", { index: 1 });
+await openDetails(page, "groupProps");
 await page.fill("#attachTime", "0");
+await openDetails(page, "groupProps");
 await page.dispatchEvent("#attachTime", "change");
+await openDetails(page, "groupProps");
 await page.selectOption("#detachSegment", { index: 1 });
+await openDetails(page, "groupProps");
 await page.fill("#detachTime", String(work));
+await openDetails(page, "groupProps");
 await page.dispatchEvent("#detachTime", "change");
 await page.waitForTimeout(150);
 
 await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
+// Spec 145: "Pedir término" é recalculado pelo cursor da prévia; um seek no início leva o cursor a redesenhar.
+await seek(0);
 check("botão de término habilitado em until_stop", await page.isEnabled("#requestStop"));
 
 const atEnter = await seek(enter / 2);
@@ -115,15 +127,20 @@ await page.reload();
 await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 // "Abrir por ID" é o caminho avançado (spec 117): o bloco começa fechado.
 await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
+await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
 await page.fill("#actionIdInput", id);
+await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
 await page.click("#loadAction");
 await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Ação aberta"), null, { timeout: 20000 });
 check("reabrir preserva fases e repetição", JSON.stringify(await phases()) === JSON.stringify(["enter", "execute", "exit"]) &&
   (await page.inputValue("#repeatMode")) === "until_stop");
 
 // Prazo inválido é recusado com o campo indicado, sem substituir a revisão salva.
+await openDetails(page, "groupRepeat");
 await page.selectOption("#repeatMode", "until_stop");
+await openDetails(page, "groupRepeat");
 await page.fill("#repeatMaxWait", "0");
+await openDetails(page, "groupRepeat");
 await page.dispatchEvent("#repeatMaxWait", "change");
 await page.waitForTimeout(150);
 const before = createHash("sha256").update(readFileSync(savedPath, "utf8")).digest("hex");

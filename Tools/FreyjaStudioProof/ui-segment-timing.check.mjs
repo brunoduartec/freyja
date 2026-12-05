@@ -6,6 +6,7 @@
 // espera a resposta. Apaga a ação de teste ao final, exceto quando o Unity a importou: nesse caso a rota DELETE
 // recusa (409), e o asset importado é apagado no Unity pelo passo manual descrito no final.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails, openTimingDisclosures } from "./ui-action-panel.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { readFile, unlink, writeFile } from "node:fs/promises";
@@ -63,6 +64,7 @@ const openFromLibrary = async () => {
   await fresh.goto(url + "#acao");
   await fresh.waitForFunction(() => document.querySelector("main").dataset.activeWorkspace === "action", null, { timeout: 20000 });
   await fresh.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
+  await openDetails(fresh, "actionOpen");
   await fresh.fill("#actionLibraryQuery", created.name);
   await fresh.locator(".action-library-item", { hasText: created.name }).first().getByRole("button", { name: `Abrir ${created.name}` }).click();
   try {
@@ -80,11 +82,12 @@ const interactLabel = `Velocidade de ${interact.name}`;
 const exitStartLabel = `Início do trecho (s) de ${throwing.name}`;
 try {
   page = await openFromLibrary();
-  await page.waitForSelector("#convertActionV5", { state: "visible", timeout: 5000 }).catch(() => {});
-  check("ação v4 abre com botão de conversão visível", await page.isVisible("#convertActionV5"),
-    `hidden=${await page.getAttribute("#convertActionV5", "hidden")} · status=${await page.textContent("#actionComposerStatus")} · schema=${await page.evaluate(() => document.querySelector("#sequenceSegments").children.length)} segmentos`);
-  await page.click("#convertActionV5");
-  await page.waitForSelector('input[aria-label^="Velocidade de"]', { timeout: 15000 });
+  check("ação v4 mostra 'Velocidade e trecho' em cada segmento e nenhum botão de conversão",
+    (await page.locator("#sequenceSegments .sequence-segment-disclosure > summary").count()) === 3 && (await page.locator("#convertActionV5").count()) === 0,
+    `versão=${await page.textContent("#actionVersion")}`);
+  // Sem perguntas: o Playwright recusa diálogos sem handler, então um confirm faria a conversão falhar aqui.
+  await openTimingDisclosures(page);
+  check("abrir 'Velocidade e trecho' eleva a ação para v5 sem pergunta", (await page.textContent("#actionVersion")) === "Documento v5", await page.textContent("#actionVersion"));
   check("conversão para v5 mostra velocidade por segmento", (await page.$$('input[aria-label^="Velocidade de"]')).length === 3);
 
   await setField(interactLabel, 2);
@@ -113,6 +116,7 @@ try {
 
   // Reabrir: a página recarrega e a ação volta da API com os mesmos valores.
   const reopenedPage = await openFromLibrary();
+  await openTimingDisclosures(reopenedPage);
   await reopenedPage.waitForSelector('input[aria-label^="Velocidade de"]', { timeout: 15000 });
   const readIn = (label) => reopenedPage.$eval(`input[aria-label="${label}"]`, el => Number(el.value));
   const reopened = { speed: await readIn(interactLabel), clipIn: await readIn(exitStartLabel) };

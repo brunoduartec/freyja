@@ -3,6 +3,7 @@
 // Monta uma ação com o prop FishingRod (attach/detach em segmentos), salva pela página,
 // reabre pelo ID, confere os valores e tenta uma transição inválida sem alterar a revisão salva.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { removeTestActions } from "./check-cleanup.mjs";
 import { existsSync, readFileSync } from "node:fs";
 
@@ -39,22 +40,30 @@ check("controles de prop e eventos têm rótulo", labelled);
 
 await page.fill("#actionName", "Pegar com ferramenta 109");
 for (const clip of clips) {
+  await openAdd(page, "clip");
   await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
+  await openAdd(page, "clip");
   await page.click("#addActionClip");
 }
 check("prop só fica disponível com segmentos", !(await page.$eval("#actionProp", el => el.disabled)));
+await openDetails(page, "groupProps");
 await page.selectOption("#actionProp", prop.id);
 await page.waitForFunction(() => !document.querySelector("#actionAnchor").disabled, null, { timeout: 5000 });
 check("anchor de mão disponível para o prop", await page.$eval("#actionAnchor", el => el.options.length >= 1 && el.value.startsWith("RightHand|")));
 
+await openDetails(page, "groupProps");
 await page.focus("#actionProp");
 await page.keyboard.press("Tab");
 check("teclado: foco vai do prop para a âncora", await page.evaluate(() => document.activeElement?.id) === "actionAnchor");
 
 const segmentIds = await page.$$eval("#attachSegment option", options => options.map(option => option.value));
+await openDetails(page, "groupProps");
 await page.selectOption("#attachSegment", segmentIds[0]);
+await openDetails(page, "groupProps");
 await page.fill("#attachTime", "0.2");
+await openDetails(page, "groupProps");
 await page.selectOption("#detachSegment", segmentIds[1]);
+await openDetails(page, "groupProps");
 await page.fill("#detachTime", "0.5");
 
 await page.click("#saveAction");
@@ -74,7 +83,9 @@ await page.reload();
 await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 // "Abrir por ID" é o caminho avançado (spec 117): o bloco começa fechado.
 await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
+await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
 await page.fill("#actionIdInput", actionId);
+await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
 await page.click("#loadAction");
 await page.waitForFunction(() => document.querySelector("#actionProp").value !== "", null, { timeout: 20000 }).catch(async () => {
   console.log("diagnostico reabrir: status=" + await page.textContent("#actionComposerStatus") + " | id=" + await page.inputValue("#actionIdInput") + " | prop=" + await page.inputValue("#actionProp"));
@@ -84,7 +95,9 @@ check("reabrir mantém os tempos dos eventos", await page.inputValue("#attachTim
 
 // Transição inválida (detach antes de attach): a página mostra o diagnóstico e a revisão salva não muda.
 const revisionBefore = (await (await fetch(new URL("/api/actions/" + actionId, url), { headers: await authHeaders() })).json()).revision;
+await openDetails(page, "groupProps");
 await page.selectOption("#detachSegment", segmentIds[0]);
+await openDetails(page, "groupProps");
 await page.fill("#detachTime", "0.1");
 await page.click("#saveAction");
 await page.waitForFunction(() => /attach|detach|Campo/i.test(document.querySelector("#actionComposerStatus").textContent), null, { timeout: 20000 })
@@ -95,8 +108,11 @@ const revisionAfter = (await (await fetch(new URL("/api/actions/" + actionId, ur
 check("revisão salva permanece após recusa", revisionBefore === revisionAfter);
 
 // Remover o prop volta a salvar a ação como v3 sem prop, sem eventos.
+await openDetails(page, "groupProps");
 await page.selectOption("#detachSegment", segmentIds[1]);
+await openDetails(page, "groupProps");
 await page.fill("#detachTime", "0.5");
+await openDetails(page, "groupProps");
 await page.selectOption("#actionProp", "");
 check("sem prop desabilita o encaixe", await page.$eval("#actionAnchor", el => el.disabled));
 

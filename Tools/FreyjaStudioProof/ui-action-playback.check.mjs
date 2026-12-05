@@ -3,6 +3,7 @@
 // Monta uma ação com dois clips preparados, espera a prévia carregar sozinha (sem botão), toca, usa a régua,
 // Repetir, teclado e término; confere que a régua e a prévia (#time) ficam no mesmo instante. Apaga o que criou.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { unlink } from "node:fs/promises";
 
@@ -43,7 +44,9 @@ try {
   check("botão 'Pré-visualizar sequência' removido", (await page.$("#previewSequence")) === null);
   await page.fill("#actionName", "Reproduzir 129");
   for (const clip of clips) {
+    await openAdd(page, "clip");
     await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
+    await openAdd(page, "clip");
     await page.click("#addActionClip");
   }
   await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });

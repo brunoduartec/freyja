@@ -194,3 +194,14 @@ Branch `131-rebaseline-acoes`. Automação em 02/12: npm 318/318, Edit Mode 258/
 - [ ] **Vara: template × ação divergem no jogo** (129): ver o item "Posição no jogo"; investigar encaixe (deslocamento de 0,01 m em Y) ou montagem do teste.
 - [ ] **Ação publicada não executa no NPC** (115, validação Unity 01/12): `studio_zzu_vara` na agenda do Ivo (bloco 12:30–14:30) deixou o NPC parado na praça, sem vara e sem erro no Console; causa não isolada. Bloqueou U2 (ação real na rotina), U4 (outro humanoide), U5 com balde/`fish` e U6. O Schedule Editor (U3) e a janela do publicador também ficaram sem captura da atividade. Evidência: `Artifacts/validacao-manual/unity/resultados.md`.
 - [ ] **Prop não aparece ao executar a ação real "Pescar: lançar a vara"** (relato do usuário 01/12): na prévia do Studio (`Artifacts/validacao-manual/prop-real/01.png`, 1,6 s, dentro da Execução, com attach ativo e prop `FishingRod` selecionado) a vara **não aparece**; no jogo (U2) o Ivo não executou a atividade. A ação foi criada antes da 129 e tem encaixe neutro (posição 0, escala 1, pivô 0); as criadas a partir de template mostram a vara. Causa provável: encaixe neutro (escala/pivô do osso); a confirmar. Correção a decidir: refazer a ação a partir do template ou oferecer "aplicar encaixe do template" em ações existentes.
+
+## 145 · Aba Ação simplificada
+
+Só o que depende de você (o automatizado está em `specs/145-action-composer-simplify/report.md`):
+
+- [ ] Abrir a aba Ação no Studio em uso: ver nome, "Ações salvas · Abrir…", "+ Adicionar", "Props e eventos", "Repetição" e "Salvar ação" sem rolar. Confirmar que o painel ficou claro.
+- [ ] Montar "clip + Ir até + clip" só pelo "+ Adicionar", salvar, reabrir: mesma ação do fluxo antigo.
+- [ ] Inserir "Ir até" numa ação v5 e adicionar uma segunda instância de prop: sem confirmação; o rodapé mostra "Documento v6" / "v7". Reabrir uma ação antiga sem esses recursos: versão não muda.
+- [ ] Em ação com repetição: "Pedir término" habilita quando deve (ponto relatado como possível bug pré-existente; trocar o modo para "Até o término" e ver).
+- [ ] Salvar v5 com velocidade/trecho: depende da aprovação de capacidade de tempo (spec 118, medição Unity). Fechar junto com a 118.
+- [ ] Decidir o rótulo do seletor ("Ações salvas · Abrir…" vs. ter um botão "Nova ação").

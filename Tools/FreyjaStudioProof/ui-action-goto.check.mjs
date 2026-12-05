@@ -5,6 +5,7 @@
 // confere recusas (gotos seguidos, loop até o término, pose sem aproximação, local inexistente e região), edição,
 // teclado na timeline e captura num instante do deslocamento. Apaga as ações de teste ao final.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 
@@ -64,6 +65,7 @@ const waitStatus = (prefix) => page.waitForFunction(text => document.querySelect
 const listCount = () => page.locator("#sequenceSegments > li").count();
 const listText = () => page.locator("#sequenceSegments > li").allTextContents();
 const openAction = async (action) => {
+  await openDetails(page, "actionOpen");
   await page.fill("#actionLibraryQuery", action.name);
   const row = page.locator(".action-library-item", { hasText: action.name }).first();
   await row.waitFor({ timeout: 15000 });
@@ -83,19 +85,21 @@ try {
   const groups = await page.$$eval("#gotoDestination optgroup", els => els.map(el => el.label));
   check("seletor de destino agrupa papéis e locais por região", groups.includes("Papel na atividade") && groups.includes("Local · beach") && groups.includes("Local · pier"), groups.join(" | "));
 
-  // Cancelar o upgrade: nada muda e a ação segue v5.
+  // Inserção direta em ação v5 (spec 145, FR-007): sem confirmação de versão; o rodapé mostra a v6.
+  // Ir até ao cais no início, depois Lançar a vara (já existente) e Pescar.
+  await openAdd(page, "goto");
   await page.selectOption("#gotoDestination", "location:pier_fishing_point");
+  await openAdd(page, "goto");
   await page.selectOption("#gotoAfter", "-1");
+  await openAdd(page, "goto");
   await page.click("#addActionGoto");
-  check("inserir em ação v5 pede confirmação explícita de upgrade", await page.isVisible("#gotoUpgradeNotice"));
-  await page.click("#gotoUpgradeCancel");
-  check("cancelar o upgrade não insere nada", !(await page.isVisible("#gotoUpgradeNotice")) && (await listCount()) === 1);
-
-  // Confirmar: Ir até ao cais no início, depois Lançar a vara (já existente) e Pescar.
-  await page.click("#addActionGoto");
-  await page.click("#gotoUpgradeConfirm");
   await waitStatus('"Ir até');
+  check("inserir em ação v5 é direto (sem aviso de upgrade) e o rodapé mostra v6",
+    (await page.locator("#gotoUpgradeNotice").count()) === 0 && (await page.textContent("#actionVersion")) === "Documento v6" && (await listCount()) === 2,
+    `${await page.textContent("#actionVersion")} · itens=${await listCount()}`);
+  await openAdd(page, "clip");
   await page.fill("#actionClipPicker .clip-picker-search", pescar.displayName ?? pescar.name); await page.click(`#actionClipPicker .clip-option[data-id="${pescar.id}"]`);
+  await openAdd(page, "clip");
   await page.click("#addActionClip");
   await page.waitForFunction(() => document.querySelectorAll("#sequenceSegments > li").length === 3, null, { timeout: 15000 });
   const composed = await listText();
@@ -116,20 +120,31 @@ try {
   check("timeline mostra o bloco tracejado Ir até", (await page.locator("#timelineLanes .timeline-clip.goto").count()) === 1);
 
   // Recusas: nada muda e a lista segue com 3 segmentos.
+  await openAdd(page, "goto");
   await page.selectOption("#gotoDestination", "role:target");
+  await openAdd(page, "goto");
   await page.selectOption("#gotoAfter", "0");
+  await openAdd(page, "goto");
   await page.click("#addActionGoto");
   check("dois deslocamentos seguidos são recusados pela UI com motivo", (await status()).includes("Dois deslocamentos seguidos") && (await listCount()) === 3);
 
+  await openDetails(page, "groupRepeat");
   await page.selectOption("#repeatMode", "until_stop");
+  await openAdd(page, "goto");
   await page.selectOption("#gotoDestination", "role:target");
+  await openAdd(page, "goto");
   await page.selectOption("#gotoAfter", "1");
+  await openAdd(page, "goto");
   await page.click("#addActionGoto");
   check("deslocamento em loop até o término é recusado com motivo", (await status()).includes("só pode ficar na Entrada") && (await listCount()) === 3, await status());
+  await openDetails(page, "groupRepeat");
   await page.selectOption("#repeatMode", "once");
 
+  await openAdd(page, "goto");
   await page.selectOption("#gotoDestination", "role:pose");
+  await openAdd(page, "goto");
   await page.selectOption("#gotoAfter", "2");
+  await openAdd(page, "goto");
   await page.click("#addActionGoto");
   check("pose sem aproximação antes é recusada", (await status()).includes("Pose do slot exige") && (await listCount()) === 3);
 

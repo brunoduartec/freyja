@@ -9,6 +9,7 @@
 // Grava /tmp/freyja-evidence/118-gate-result.json (fora do Git). Apaga a ação de teste ao final.
 // Uso: node gate-118-equivalence.check.mjs [url]
 import { chromium } from "playwright-core";
+import { openTimingDisclosures } from "./ui-action-panel.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 
@@ -90,7 +91,7 @@ try {
   await page.fill("#actionLibraryQuery", created.name);
   await page.locator(".action-library-item", { hasText: created.name }).first().getByRole("button", { name: `Abrir ${created.name}` }).click();
   await waitStatus("Ação aberta");
-  await page.click("#convertActionV5");
+  await openTimingDisclosures(page);
   await page.waitForSelector('input[aria-label^="Velocidade de"]', { timeout: 15000 });
   const interactLabel = `Velocidade de ${interact.name}`;
 

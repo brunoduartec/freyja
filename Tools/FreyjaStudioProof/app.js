@@ -14,7 +14,8 @@ import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSecond
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { clipLoopAllowed, createTemplateSource, keepTemplateSource, planTemplateAddition, templateSourceStatus } from "./template-fit.js";
 import { applyTemplateAddition, localTimeOf, normalizeInstanceEvents, propInstancesOf, timeFieldsFor } from "./template-action.js";
-import { canAddInstance, describeInstances, handLabel, needsV7Upgrade, setPropInstances } from "./prop-instances-state.js";
+import { canAddInstance, describeInstances, handLabel, setPropInstances } from "./prop-instances-state.js";
+import { addOptionAvailability, groupSummary, groupsWithErrors, nextAddPanel } from "./action-panel-state.js";
 import { catalogHandScale } from "./template-fit.js";
 
 // Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
@@ -384,6 +385,8 @@ function setActionComposerStatus(message, stateName = "") {
 const isClipSegment = (segment) => !isGotoSegment(segment);
 // v5 ou posterior (v6 com deslocamento, v7 com várias instâncias de prop; spec 119).
 const isV5Plus = (draft) => draft?.schemaVersion >= 5;
+// Versão gravada no documento: v6 só existe com deslocamento (sem ele, grava v5; o servidor também aceita). Usada no save e no rodapé.
+const documentVersionOf = (draft) => (draft.schemaVersion === 6 && !draft.segments.some(isGotoSegment) ? 5 : draft.schemaVersion);
 
 function actionCatalogClip(segment) {
   if (!segment?.clip) return null;
@@ -493,25 +496,19 @@ function timingFieldsFor(clip) {
   return { speed: 1, clipIn: 0, clipOut: clip.durationSeconds, transitionIn: { kind: "cut" } };
 }
 
-// Conversão explícita de uma ação v4 (com fases) para v5, com prévia dos eventos antes de gravar.
-// Eventos mudam de tempo local para tempo do clip; com velocidade 1 e trecho inteiro os valores são iguais.
+// Elevação automática de uma ação v4 (com fases) para v5 (spec 145, FR-007): dispara ao abrir "Velocidade e trecho"
+// de um segmento ou ao usar um template. Sem pergunta. Eventos mudam de tempo local para tempo do clip; com
+// velocidade 1 e trecho inteiro os valores são iguais, então o documento não muda de tempo nesta elevação.
 function convertDraftToV5() {
   const draft = state.actionDraft;
   if (!draft || isV5Plus(draft)) return;
-  const preview = (draft.events ?? []).map((event) => {
-    const index = draft.segments.findIndex((segment) => segment.id === event.segmentId);
-    return `${event.type === "attach" ? "anexar" : "soltar"} em ${event.localTimeSeconds.toFixed(3)} s do segmento ${index + 1}`;
-  });
-  const message = "Converter a ação para a v5 (velocidade e trecho)?\n" +
-    (preview.length ? "Eventos (tempo do clip, igual ao efetivo nesta conversão):\n- " + preview.join("\n- ") : "Sem eventos.");
-  if (!window.confirm(message)) return;
   for (const segment of draft.segments) {
     const clip = actionCatalogClip(segment);
     Object.assign(segment, { speed: 1, clipIn: 0, clipOut: clip?.durationSeconds ?? segment.durationSeconds, transitionIn: { kind: "cut" } });
   }
   draft.events = (draft.events ?? []).map(({ localTimeSeconds, ...event }) => ({ ...event, clipTimeSeconds: localTimeSeconds }));
   draft.schemaVersion = 5;
-  setActionComposerStatus("Ação convertida para v5. Ajuste velocidade e trecho; salve para gravar.");
+  setActionComposerStatus("Velocidade e trecho disponíveis em cada segmento. Ajuste se quiser e salve.");
   renderActionComposer();
 }
 
@@ -539,6 +536,25 @@ function setSegmentTiming(segment, patch) {
   }
   renderActionComposer();
   if (state.sequencePreviewActive) refreshSequenceLifecycle();
+}
+
+// Disclosure "Velocidade e trecho" de cada segmento com ciclo de vida (spec 145, T008). Abrir uma ação v4 eleva
+// a ação para v5 sozinho; quem está aberto continua aberto depois do redesenho (openTimingSegments).
+const openTimingSegments = new Set();
+function timingDisclosureFor(segment, label) {
+  const details = document.createElement("details");
+  details.className = "sequence-segment-disclosure";
+  details.open = openTimingSegments.has(segment.id);
+  const summary = document.createElement("summary");
+  summary.textContent = "Velocidade e trecho";
+  details.append(summary);
+  details.addEventListener("toggle", () => {
+    if (!details.open) { openTimingSegments.delete(segment.id); return; }
+    openTimingSegments.add(segment.id);
+    if (!isV5Plus(state.actionDraft)) convertDraftToV5();
+  });
+  if (isV5Plus(state.actionDraft)) details.append(timingControlsFor(segment, label));
+  return details;
 }
 
 // Controles v5 de um segmento: velocidade (0,25–4) e início/fim do trecho em segundos do clip.
@@ -586,6 +602,7 @@ function renderActionComposer() {
   actionClipPicker.setItems(clips, { selectedId: keep });
   $("addActionClip").disabled = !$("actionClip").value || segments.length >= maxSequenceSegments;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
+  $("actionVersion").textContent = state.actionDraft ? `Documento v${documentVersionOf(state.actionDraft)}` : "";
   if (sourceCatalog && $("actionComposerStatus").textContent === "Aguardando catálogo de animações.") {
     setActionComposerStatus(accepted.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
   }
@@ -654,12 +671,10 @@ function renderActionComposer() {
     controls.append(phase, up, down, remove);
     item.append(label, controls);
     if (goto) item.append(gotoEditRow(segment, name.textContent));
-    else if (isV5Plus(state.actionDraft)) item.append(timingControlsFor(segment, name.textContent));
+    else if (wantsLifecycle(state.actionDraft)) item.append(timingDisclosureFor(segment, name.textContent));
     return item;
   }));
   $("sequenceDuration").textContent = segments.length ? `${sequenceDuration(segments).toFixed(3)} s` : "0.000 s";
-  const convertButton = $("convertActionV5");
-  if (convertButton) convertButton.hidden = !(state.actionDraft && !isV5Plus(state.actionDraft) && wantsLifecycle(state.actionDraft));
   renderGotoControls();
   renderLifecycleControls(state.actionDraft);
   renderActionTimeline();
@@ -947,8 +962,7 @@ async function persistActionDefinition() {
   const useV3 = Boolean(draft.prop) || draft.schemaVersion === 3;
   const timed = lifecycle && isV5Plus(draft);
   const document = lifecycle ? {
-    // v6 só existe com deslocamento: sem ele, a ação grava como v5 (o servidor também aceita essa volta).
-    schemaVersion: timed ? (draft.schemaVersion === 6 && !draft.segments.some(isGotoSegment) ? 5 : draft.schemaVersion) : 4,
+    schemaVersion: timed ? documentVersionOf(draft) : 4,
     id: draft.id,
     name: $("actionName").value.trim(),
     catalogGenerationId: draft.catalogGenerationId,
@@ -990,6 +1004,7 @@ async function persistActionDefinition() {
       return;
     }
     if (!response.ok) {
+      openGroupsForField(result.field);
       if ([401, 403].includes(response.status)) openAuthoringDialog("Salvar a ação exige a chave de autoria.", () => persistActionDefinition());
       const where = result.field && result.field !== "document" ? ` Campo: ${result.field}.` : "";
       const capability = result.code === "unsupported_timing_capability" ? "Velocidade ou trecho não aprovados para esta geração e rig. " : "";
@@ -1005,6 +1020,18 @@ async function persistActionDefinition() {
   } catch (error) {
     setActionComposerStatus(error.message, "error");
   }
+}
+
+// Erro de validação do servidor abre o grupo do campo (spec 145): Props e eventos, ou Repetição.
+// Também move o foco para o controle apontado pelo campo (ou, sem mapeamento, o primeiro do grupo).
+const errorControlPatterns = [[/count/, "repeatCount"], [/maxWait|stop/, "repeatMaxWait"], [/repeat/, "repeatMode"], [/anchor/, "actionAnchor"], [/fit/, "fitPositionX"]];
+function openGroupsForField(field) {
+  const open = groupsWithErrors([{ field }]);
+  if (open.props) $("groupProps").open = true;
+  if (open.repeat) $("groupRepeat").open = true;
+  const match = errorControlPatterns.find(([pattern]) => pattern.test(String(field ?? "")));
+  const fallback = open.repeat ? "repeatMode" : open.props ? "actionProp" : null;
+  (match ? $(match[1]) : fallback ? $(fallback) : null)?.focus();
 }
 
 // Segmento gravado na forma v5/v6: clip com trecho e velocidade, ou deslocamento sem clip (spec 128).
@@ -1238,7 +1265,6 @@ $("actionName").addEventListener("input", () => {
 $("actionClip").addEventListener("change", () => {
   $("addActionClip").disabled = !$("actionClip").value || (state.actionDraft?.segments.length ?? 0) >= maxSequenceSegments;
 });
-$("convertActionV5").addEventListener("click", convertDraftToV5);
 $("addActionClip").addEventListener("click", () => {
   const item = sourceCatalog?.items.find((candidate) => candidate.id === $("actionClip").value && candidate.type === "animation");
   if (!item) return;
@@ -1283,15 +1309,59 @@ $("actionIdInput").addEventListener("keydown", (event) => {
 $("saveAction").addEventListener("click", persistActionDefinition);
 $("addActionGoto").addEventListener("click", insertGoto);
 $("gotoDestination").addEventListener("change", () => { $("gotoDestinationHelp").textContent = destinationHelpOf($("gotoDestination").value); });
-$("gotoUpgradeConfirm").addEventListener("click", () => {
-  const pending = state.pendingGoto;
-  showGotoUpgrade(false);
-  if (pending) applyGotoInsertion(pending);
+// Menu "+ Adicionar" (spec 145): um painel aberto por vez. Esc e "Fechar" devolvem o foco ao botão do menu;
+// confirmar (a ação mudou) fecha o painel. Estado de tela só: nada disso vai para o documento.
+const addOptionIds = { clip: "addOptionClip", template: "addOptionTemplate", goto: "addOptionGoto" };
+const addPanelIds = { clip: "addPanelClip", template: "addPanelTemplate", goto: "addPanelGoto" };
+let addPanel = null;
+function setAddMenuOpen(open) {
+  $("addMenuList").hidden = !open;
+  $("addMenuButton").setAttribute("aria-expanded", String(open));
+}
+function setAddPanel(choice) {
+  addPanel = nextAddPanel(addPanel, choice);
+  for (const [name, id] of Object.entries(addPanelIds)) {
+    $(id).hidden = addPanel !== name;
+    $(addOptionIds[name]).setAttribute("aria-expanded", String(addPanel === name));
+  }
+  setAddMenuOpen(false);
+  if (!addPanel) $("addMenuButton").focus();
+  else $(addPanelIds[addPanel]).querySelector("select, input:not([type=hidden]), button:not(:disabled)")?.focus();
+}
+// Habilitação e razão de cada opção (action-panel-state.js). Chamado a cada redesenho do Composer.
+function renderAddMenu() {
+  const availability = addOptionAvailability(state.actionDraft, templateChoices);
+  const reasons = [];
+  for (const [name, id] of Object.entries(addOptionIds)) {
+    const option = availability[name];
+    $(id).disabled = !option.enabled;
+    $(id).title = option.reason;
+    if (!option.enabled && option.reason) reasons.push(`${$(id).textContent}: ${option.reason}`);
+  }
+  $("addMenuNote").textContent = reasons.join(" · ");
+  $("addMenuNote").title = reasons.join(" · ");
+  const summary = groupSummary(state.actionDraft);
+  $("groupPropsSummary").textContent = summary.props;
+  $("groupRepeatSummary").textContent = summary.repeat;
+}
+$("addMenuButton").addEventListener("click", () => setAddMenuOpen($("addMenuList").hidden));
+for (const [name, id] of Object.entries(addOptionIds)) {
+  $(id).addEventListener("click", () => setAddPanel(name));
+}
+$("panelAction").addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!$("addMenuList").hidden) { event.preventDefault(); setAddMenuOpen(false); $("addMenuButton").focus(); }
+  else if (addPanel) { event.preventDefault(); setAddPanel(null); }
 });
-$("gotoUpgradeCancel").addEventListener("click", () => {
-  showGotoUpgrade(false);
-  setActionComposerStatus("Deslocamento não inserido: a ação continua na versão atual.");
-});
+for (const id of Object.values(addPanelIds)) {
+  let before = "";
+  $(id).addEventListener("click", () => { before = state.actionDraft ? previewSignatureOf(state.actionDraft) : ""; }, { capture: true });
+  $(id).addEventListener("click", (event) => {
+    if (event.target.closest("[data-close-add]")) return setAddPanel(null);
+    const after = state.actionDraft ? previewSignatureOf(state.actionDraft) : "";
+    if (event.target.closest("button") && after !== before) setAddPanel(null);
+  });
+}
 loadLocations();
 $("repeatMode").addEventListener("change", () => {
   if (!state.actionDraft) return;
@@ -1366,6 +1436,7 @@ async function loadTemplateChoices() {
   fillSelect($("actionTemplate"), [{ id: "", name: templateChoices.length ? "Escolha um template" : "Nenhum template salvo" },
     ...templateChoices.map((item) => ({ id: item.file, name: item.name }))], "name", $("actionTemplate").value);
   renderTemplateControls();
+  renderAddMenu();
 }
 
 function animationForTemplate(document) {
@@ -1396,13 +1467,13 @@ function createTemplateDraft(animation) {
 
 // Aplica o plano ao rascunho. Devolve false (com motivo na tela) quando a ação não pode virar v5.
 function applyTemplateToDraft(draft, plan, animation) {
-  // Conversão v2–v4 → v5 continua sendo escolha do autor (confirmação). Depois, a mesma regra do servidor.
+  // Template exige v5: a elevação é automática (spec 145, FR-007) e, depois, vale a mesma regra do servidor.
   state.actionDraft = draft;
   if (!isV5Plus(draft)) {
     if (draft.segments.length) convertDraftToV5();
     else draft.schemaVersion = 5;
     if (!isV5Plus(draft)) {
-      setTemplateStatus("Converta a ação para a v5 (velocidade e trecho) antes de usar templates.", "warning");
+      setTemplateStatus("Não foi possível preparar a ação para o template. Confira os segmentos e tente de novo.", "warning");
       return false;
     }
   }
@@ -1428,13 +1499,12 @@ function templateHandScale(animation, hand, nodePath) {
   return catalogHandScale(sourceCatalog?.items, animation.character, hand) ?? measured;
 }
 
-async function addActionTemplate(modeOverride, { confirmedV7 = false } = {}) {
+async function addActionTemplate(modeOverride) {
   const file = $("actionTemplate").value;
   if (!templateChoices.some((item) => item.file === file)) return setTemplateStatus("Escolha um template.", "warning");
   const mode = typeof modeOverride === "string" ? modeOverride : $("actionTemplateMode").value;
   const phase = $("actionTemplatePhase").value;
   $("offerClipOnly").hidden = true;
-  $("propV7Confirm").hidden = true;
   try {
     const document = await fetchTemplateDocument(file);
     const animation = animationForTemplate(document);
@@ -1453,12 +1523,7 @@ async function addActionTemplate(modeOverride, { confirmedV7 = false } = {}) {
       $("offerClipOnly").hidden = !plan.offerClipOnly;
       return;
     }
-    // Spec 119: uma segunda instância numa ação v5/v6 pede confirmação inline antes de subir a ação para v7.
-    if (needsV7Upgrade(draft, plan) && !confirmedV7) {
-      setTemplateStatus("Adicionar outra instância de prop leva esta ação à versão 7. A instância atual continua como está.", "warning");
-      $("propV7Confirm").hidden = false;
-      return;
-    }
+    // Spec 119/145: uma segunda instância numa ação v5/v6 sobe a ação para v7 sem pergunta (applyTemplateAddition).
     if (!applyTemplateToDraft(draft, plan, animation)) {
       if (isNew) state.actionDraft = null;
       return;
@@ -1665,11 +1730,6 @@ $("actionTimeline").addEventListener("keydown", (event) => {
 
 $("addActionTemplate").addEventListener("click", () => addActionTemplate());
 $("offerClipOnly").addEventListener("click", () => addActionTemplate("clip"));
-$("propV7ConfirmBtn").addEventListener("click", () => addActionTemplate(undefined, { confirmedV7: true }));
-$("propV7CancelBtn").addEventListener("click", () => {
-  $("propV7Confirm").hidden = true;
-  setTemplateStatus("Nenhuma instância adicionada. A ação segue como está.");
-});
 loadTemplateChoices();
 
 $("restoreActionPreview").addEventListener("click", restoreAttachmentPreview);
@@ -1920,10 +1980,9 @@ function renderGotoControls() {
   const draft = state.actionDraft;
   const clips = draft?.segments.filter(isClipSegment).length ?? 0;
   const ready = Boolean(draft) && isV5Plus(draft) && clips > 0;
-  if (!draft) state.pendingGoto = null;
   $("actionGotoFieldset").disabled = !ready;
   $("gotoLockedNotice").textContent = !draft ? "Adicione um clip para começar a ação."
-    : !isV5Plus(draft) ? "Esta ação é anterior à versão 5. Converta para v5 (botão acima) antes de inserir um deslocamento."
+    : !isV5Plus(draft) ? "Abra \"Velocidade e trecho\" em um segmento para atualizar a ação antes de inserir um deslocamento."
     : clips === 0 ? "A ação precisa de ao menos um clip antes de um deslocamento." : "";
   const destination = $("gotoDestination");
   const current = destination.value || gotoDefaults.destination;
@@ -1937,7 +1996,7 @@ function renderGotoControls() {
     new Option(`Depois de ${index + 1} · ${isGotoSegment(segment) ? gotoLabel(segment, locationLabelOf) : actionCatalogClip(segment)?.name ?? "Clip"}`, String(index))));
   after.value = previous && [...after.options].some((option) => option.value === previous) ? previous : String(segments.length - 1);
   $("addActionGoto").disabled = !ready;
-  $("gotoUpgradeNotice").hidden = !state.pendingGoto;
+  renderAddMenu();
 }
 
 function readPreviewSeconds(input) {
@@ -1945,7 +2004,7 @@ function readPreviewSeconds(input) {
   return Number(input.value);
 }
 
-// Insere depois do segmento escolhido. Em ação v5, pede confirmação explícita antes de virar v6.
+// Insere depois do segmento escolhido. Em ação v5, a inserção eleva a ação para v6 sem pergunta (spec 145, FR-007).
 function insertGoto() {
   const draft = state.actionDraft;
   if (!draft) return;
@@ -1960,15 +2019,7 @@ function insertGoto() {
   const after = Number($("gotoAfter").value);
   const previous = draft.segments[after] ?? null;
   const segment = createGotoSegment({ destination, phase: previous?.phase ?? "execute", previewSeconds });
-  const pending = { segment, position: after + 1 };
-  if (draft.schemaVersion === 5) {
-    state.pendingGoto = pending;
-    renderGotoControls();
-    $("gotoUpgradeConfirm").focus();
-    setActionComposerStatus("Confirme a atualização para a versão 6 para inserir o deslocamento.", "warning");
-    return;
-  }
-  applyGotoInsertion(pending);
+  applyGotoInsertion({ segment, position: after + 1 });
 }
 
 // Única porta de entrada para inserir: valida a sequência inteira antes de tocar no rascunho.
@@ -1983,11 +2034,11 @@ function applyGotoInsertion(pending) {
     renderGotoControls();
     return false;
   }
+  // Elevação monotônica: só sobe a v6 quando estava na v5; v6 e v7 ficam como estão.
   if (draft.schemaVersion === 5) draft.schemaVersion = 6;
   draft.segments = next;
-  state.pendingGoto = null;
   renderActionComposer();
-  setActionComposerStatus(`"${gotoLabel(pending.segment, locationLabelOf)}" inserido. A ação está na versão 6.`, "success");
+  setActionComposerStatus(`"${gotoLabel(pending.segment, locationLabelOf)}" inserido.`, "success");
   return true;
 }
 
@@ -2033,11 +2084,6 @@ function gotoEditRow(segment, label) {
   secondsLabel.append(input);
   row.append(destinationLabel, secondsLabel);
   return row;
-}
-
-function showGotoUpgrade(pending) {
-  if (!pending) state.pendingGoto = null;
-  renderGotoControls();
 }
 
 const timelineLabelOf = (draft) => Object.fromEntries(draft.segments.map((segment) => [segment.id,

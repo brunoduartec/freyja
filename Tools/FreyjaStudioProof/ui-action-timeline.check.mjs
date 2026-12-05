@@ -4,6 +4,7 @@
 // abre pela busca da biblioteca, duplica, confere a reordenação por teclado e por arrastar, a recusa de quebra
 // de fase, o marcador (numérico e arrastado), o botão Parar e a integridade dos eventos. Apaga as duas ações ao final.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 
@@ -72,6 +73,7 @@ try {
   await page.waitForSelector("#actionLibraryList .action-library-item", { timeout: 20000 }).catch(() => {});
 
   // Lista e busca: encontrar a ação pelo nome em 2 interações (preencher a busca e abrir).
+  await openDetails(page, "actionOpen");
   await page.fill("#actionLibraryQuery", document.name);
   const row = () => page.locator(".action-library-item", { hasText: document.name }).first();
   await row().waitFor({ timeout: 15000 });
