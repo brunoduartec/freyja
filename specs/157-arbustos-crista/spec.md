@@ -16,3 +16,7 @@ Ao subir para a crista, o jogador vê vegetação baixa entre o caminho e as ár
 ## Critérios de sucesso
 
 Inventário confirma contagem, altura e contato com o solo. Duas capturas comparáveis mostram a intervenção e um percurso em Play Mode confirma a passagem.
+
+## Revisão aprovada — Bush_Common
+
+Substituir os seis CoastalShrub dos dois grupos pelo Bush_Common do Stylized Nature MegaKit. Preservar as alturas do piloto, recuar os exemplares mais próximos da beirada e conferir o assentamento, a passagem e a leitura das copas no Unity pela câmera do jogador.
