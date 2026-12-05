@@ -392,3 +392,8 @@ main[data-active-workspace="action"] .preview { position: static; }
 .action-footer-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .action-footer-row #saveAction { margin-left: auto; }
 #actionComposerStatus { margin: 0; }
+
+/* Spec 151: recusa de reordenação junto ao clip (lista e timeline). */
+.sequence-segment.refused { border-color: #d9a441; }
+.sequence-segment-refusal { grid-column: 1 / -1; margin: 0; color: #f0d481; font-size: .74rem; }
+.timeline-clip.refused { outline: 2px solid #d9a441; outline-offset: 1px; cursor: not-allowed; }

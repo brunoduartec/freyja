@@ -1,8 +1,8 @@
 // Verificação da biblioteca e da timeline de ações (spec 117, T010) contra um Studio em execução.
 // Uso: node ui-action-timeline.check.mjs [url]
 // Cria pela API uma ação v4 (entrada, dois trechos de execução, saída, prop FishingRod anexado no 1º trecho),
-// abre pela busca da biblioteca, duplica, confere a reordenação por teclado e por arrastar, a recusa de quebra
-// de fase, o marcador (numérico e arrastado), o botão Parar e a integridade dos eventos. Apaga as duas ações ao final.
+// abre pela busca da biblioteca, duplica, confere a reordenação por teclado e por arrastar, a fase que segue a
+// posição (spec 151), o marcador (numérico e arrastado), o botão Parar e a integridade dos eventos. Apaga as duas ações ao final.
 import { chromium } from "playwright-core";
 import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { existsSync, readFileSync } from "node:fs";
@@ -104,10 +104,14 @@ try {
   await page.waitForTimeout(200);
   check("teclado desfaz a ordem", JSON.stringify(await order()) === JSON.stringify(start));
 
+  // Spec 151: a fase segue a posição. Entrada movida para o meio da Execução vira Execução (não é recusada).
   await page.focus(clipSelector(start[0]));
   await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(300);
-  check("mover o clip de entrada para dentro do loop é recusado pela fase", JSON.stringify(await order()) === JSON.stringify(start) && (await status()).includes("fases"), await status());
+  check("entrada movida para o meio da execução vira Execução e avisa", JSON.stringify(await order()) === JSON.stringify([start[1], start[0], start[2], start[3]]) && (await status()).includes("A fase agora é Execução"), await status());
+  await page.keyboard.press("ArrowLeft");
+  await page.waitForTimeout(300);
+  check("voltar ao topo restaura a ordem e a fase Entrada", JSON.stringify(await order()) === JSON.stringify(start) && (await status()).includes("A fase agora é Entrada"), await status());
 
   const from = await center(clipSelector(start[1]));
   const to = await center(clipSelector(start[2]));
