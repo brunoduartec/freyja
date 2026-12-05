@@ -31,12 +31,16 @@ namespace Freyja.Prototype
     [DefaultExecutionOrder(20)]
     public sealed class PlayerInteractionController : MonoBehaviour
     {
+        private static readonly int WalkingHash = Animator.StringToHash("Walking");
+        private static readonly int WalkRateHash = Animator.StringToHash("WalkRate");
+
         private static readonly int SittingIdleLoop = Animator.StringToHash("Base Layer.Sitting_Idle_Loop");
         private static readonly int SittingExit = Animator.StringToHash("Base Layer.Sitting_Exit");
         private static readonly int IdleState = Animator.StringToHash("Base Layer.Idle");
 
         [SerializeField] private CaisPlayerController player;
         [SerializeField] private Animator animator;
+        [SerializeField] private CaisSessionController session;
         [SerializeField] private SmartObjectReservationOwner reservationOwner;
         [SerializeField] private List<string> playableActivityIds = new List<string> { "sit" };
         [SerializeField] private string sitLabel = "Sentar";
@@ -89,6 +93,7 @@ namespace Freyja.Prototype
 
         private void Awake()
         {
+            if (session == null) session = FindFirstObjectByType<CaisSessionController>();
             if (player == null || reservationOwner == null)
             {
                 Debug.LogError("PlayerInteractionController requer CaisPlayerController e SmartObjectReservationOwner.", this);
@@ -111,6 +116,12 @@ namespace Freyja.Prototype
 
             // Enquanto a acao roda, o controle do jogador fica suspenso mesmo que a sessao o reative.
             player.ControlEnabled = false;
+            if (session != null && session.IsModalOpen &&
+                (state == PlayerInteractionState.Approaching || state == PlayerInteractionState.Entering))
+            {
+                Cancel();
+                return;
+            }
             if (Teleported())
             {
                 Cancel();
@@ -224,6 +235,11 @@ namespace Freyja.Prototype
             Vector3 direction = offset / distance;
             float step = Mathf.Min(distance, player.MoveSpeed * Time.deltaTime);
             player.Body.Move(direction * step);
+            if (animator != null)
+            {
+                animator.SetBool(WalkingHash, true);
+                animator.SetFloat(WalkRateHash, 1f);
+            }
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation,
                 Quaternion.LookRotation(direction, Vector3.up),
@@ -294,7 +310,7 @@ namespace Freyja.Prototype
 
         private void ReleaseAll()
         {
-            if (reservationOwner != null) reservationOwner.ReleaseAll();
+            if (hasHandle) handle.Release();
             hasHandle = false;
             active = default;
         }
@@ -303,7 +319,10 @@ namespace Freyja.Prototype
         {
             if (player == null) return;
             player.SetMoveInput(Vector2.zero);
-            player.ControlEnabled = controlWasEnabled;
+            // A sessao e dona do controle: respeita modal, foco e captura atuais em vez do valor salvo.
+            player.ControlEnabled = session != null
+                ? session.IsCaptured && !session.IsModalOpen && session.HasFocus
+                : controlWasEnabled;
         }
 
         private bool IsHandleValid() => hasHandle && handle.IsValid;
