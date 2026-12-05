@@ -48,7 +48,7 @@ Use o perfil do banco criado em B.
 Se D4 falhar: o espelho de eixos (X × Z) precisa de correção. Avisar antes de seguir.
 
 ## E. Spec 133 — paridade e jogo (T003, T008, T009)
-- [ ] E1 **T003** Salvar ações v5, v6 (`goto`) e v7 (dois props) e rodar `STUDIO_PARITY_ACTIONS="<v5>,<v6>,<v7>" node ui-capture-parity.check.mjs <url>` (exit 2 = bloqueio, não falha)
+- [X] E1 **T003** Salvar ações v5, v6 (`goto`) e v7 (dois props) e rodar `STUDIO_PARITY_ACTIONS="<v5>,<v6>,<v7>" node ui-capture-parity.check.mjs <url>` (exit 2 = bloqueio, não falha) (05/12: `ui-capture-parity.check.mjs` contra o Studio em 18009 com v5 "Sentar no banco", v6 e v7 de teste duplicadas de ações reais e depois removidas; 10/11 ok: captura 201, revisão e instante, PNG 480×360 e `capture-preview.html` carrega `renderAction` nas três versões. O único FAIL é o 404 de `/favicon.ico`, ruído do check. Fica manual a comparação de pixels com a prévia do Studio.)
 - [ ] E2 **T008** Dois NPCs na agenda do mesmo banco (slots distintos) e terceiro no fallback
 - [ ] E3 **T008** Interromper em Enter e Exit; troca de rotina sem resíduos
 - [ ] E4 **T009** Prova na ilha com dois NPCs pela agenda; capturas pela câmera do jogo; registrar que nenhum defeito apareceu ou qual foi
