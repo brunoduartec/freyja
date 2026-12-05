@@ -14,3 +14,18 @@ da aparência azul e da chaminé da A1 anterior antes de expandir.
 
 - [Fachadas](evidencias/fachadas-a1-b2.png)
 - [Interiores](evidencias/interiores-a1-b2.png)
+
+## B2 montada por painéis
+
+Protótipo com planta de 5,40 × 3,60 m, painéis de 1,80 m, pé-direito
+nominal de 2,60 m e vão de porta de 0,98 × 2,09 m. Três painéis
+formam a fachada. Porta e janelas são prefabs independentes.
+A cobertura Tripo da B2 e os módulos comuns de piso e forro foram
+reutilizados. O embasamento repete o painel liso sob o nível do piso.
+
+Em Play Mode, no lote B2, o protagonista atravessou o vão,
+foi contido pela lateral e saiu até voltar a ficar apoiado no caminho.
+A instância de teste foi temporária.
+
+- [Fachada](evidencias/b2-paineis-fachada.png)
+- [Interior](evidencias/b2-paineis-interior.png)
