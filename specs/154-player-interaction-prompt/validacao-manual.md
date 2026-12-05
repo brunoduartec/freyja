@@ -31,3 +31,7 @@ Pré-requisitos: `Ilha_Principal` aberta, Play Mode, jogador no controle, Ivo co
 ## Revisão (Sonnet, estática)
 
 Corrigidos: restauração do controle agora segue a sessão (captura/modal/foco); cancela aproximação com modal aberto; animação de andar durante a aproximação; liberação só da própria reserva. Pendentes (baixos): alocação de string por frame no prompt, troca de rótulo por qualquer botão analógico, ficar sentado sob modal até ele fechar.
+
+## Correção de posição ao sentar (2026-12-05)
+
+Relato: o protagonista sentava ao lado do banco, deslocado para a frente do assento. Causa medida: a cápsula do `CharacterController` (raio 0,30) sobrepõe o colisor do banco na pose `use`; o `Tick` do jogador a empurrava para fora (raiz ficava junto ao `approach`). O Ivo não sofre isso porque anda por NavMesh, sem cápsula. Correção: o corpo (`CharacterController`) fica desabilitado de `Entering` até o fim de `Leaving` e é reabilitado em `Finish`; os pontos do perfil não mudaram. Evidência (Play Mode, banco oeste `sit_left`): raiz = pose (delta 0,000 nos três eixos), rotação 270°/270°, quadril a +0,09 m em X (lado do encosto) e +0,46 m acima da pose; captura mostra o personagem sobre o assento. Ao levantar: corpo reabilitado e raiz de volta ao `approach`. Pendente: conferir a altura do quadril contra a do Ivo e a pose no banco leste e no `sit_right`.
