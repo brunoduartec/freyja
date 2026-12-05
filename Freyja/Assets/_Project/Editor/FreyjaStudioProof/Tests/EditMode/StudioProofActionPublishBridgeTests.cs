@@ -37,8 +37,9 @@ namespace Freyja.StudioProof.Tests
             Directory.CreateDirectory(bridge);
             activitiesPath = Path.Combine(dir, "activities.json");
             recipesPath = Path.Combine(dir, "recipes.json");
-            File.WriteAllText(activitiesPath, EmptyActivities);
-            File.WriteAllText(recipesPath, EmptyRecipes);
+            // O publicador valida com os loaders do jogo (idle/wander/sit obrigatórios): parte de cópias dos arquivos reais.
+            File.Copy(Path.Combine(Application.dataPath, "_Project/NpcScheduling/Data/activities.json"), activitiesPath);
+            File.Copy(Path.Combine(Application.dataPath, "_Project/NpcScheduling/Data/execution/recipes.json"), recipesPath);
 
             action = ScriptableObject.CreateInstance<StudioAction>();
             var so = new SerializedObject(action);
