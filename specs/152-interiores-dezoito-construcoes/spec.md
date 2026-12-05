@@ -1,7 +1,9 @@
 # Interiores das 18 construções do Freyja
 
-**Branch** `152-interiores-dezoito-construcoes`  
-**Data** 05/12/2026  
+**Branch** `152-interiores-dezoito-construcoes`
+
+**Data** 05/12/2026
+
 **Status** Biblioteca dos 18 interiores concluída no Blender. Aplicação por lote em etapa posterior.
 
 ## Cenários e aceite

@@ -1,6 +1,7 @@
 # Checklist de qualidade da especificação
 
-**Data** 05/12/2026  
+**Data** 05/12/2026
+
 **Proposta** [Interiores das 18 construções](../spec.md)
 
 - [x] Escopo e objetivo descritos em linguagem de uso.
