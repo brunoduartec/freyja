@@ -10,3 +10,12 @@
 ## Integração
 
 A revisão `bf761145` incorporou a main com as specs 154 e 155. A resolução por IDs da cena preservou todos os registros da main fora das árvores. A reabertura e a repetição dos seis trechos confirmaram as 36 substituições e zero erros no Console, com dois avisos. A main recebeu a revisão por fast-forward, com conteúdo da cena conferido após a integração.
+
+## Correção das dimensões
+
+Foram medidas cinco variantes CommonTree e cinco TwistedTree. A TwistedTree_1 teve a maior relação entre largura da copa e altura (0,86). A copa foi medida no plano horizontal a partir dos vértices acima dos 40% inferiores da malha. Após normalizar a altura, a escala horizontal de cada instância foi ajustada para recuperar a largura medida na árvore original. A folhagem usa a textura neutra do pacote com verde-oliva.
+
+- As 22 árvores de copa larga passaram da mediana de 2,95 m para 5,66 m. O pinheiro da crista passou de 2,17 m para 3,09 m.
+- As 23 alturas coincidiram com as do inventário original à precisão de 1 mm. As 36 bases verificadas ficaram a até 2,5 cm do solo amostrado.
+- A cena foi reaberta no Unity 6000.3.25f1. Em Play Mode, os seis trechos amostrados foram percorridos e o Console registrou zero erros. As capturas de perto e de longe usam a câmera de jogo em 480×270, temporariamente reposicionada.
+- [Medidas por instância](dimensoes-correcao.tsv) · [Crista de perto](copas-corrigidas-perto.png) · [Crista de longe](copas-corrigidas-longe.png) · [Checagem](checagem-correcao-playmode.tsv) · [Percurso](percurso-correcao-playmode.tsv)
