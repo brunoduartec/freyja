@@ -94,6 +94,19 @@
         { "action": "play_animation", "animation": "studio:864d3158-dbeb-43dd-8312-b23ccce8e85e", "until": "schedule_end" },
         { "action": "release_slot" }
       ]
+    },
+    {
+      "activityId": "studio_buscar_agua",
+      "source": { "actionId": "7f4f937b-e00c-4d05-827c-631a9bb76aa7", "revision": "abf1d74a38aca3c71bfbedf5c180757f25621a26215964d62b54f2b643017944", "template": "at_slot", "hash": "f3e889115b15f25d5793c598835e6b5926e464915af457d53eded6b342add8a2" },
+      "steps": [
+        { "action": "find_target", "capability": "collect_water", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:7f4f937b-e00c-4d05-827c-631a9bb76aa7" },
+        { "action": "release_slot" }
+      ]
     }
   ]
 }
