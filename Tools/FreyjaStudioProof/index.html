@@ -72,6 +72,9 @@
                 <button id="timelinePlay" type="button" disabled>Reproduzir</button>
                 <button id="timelineStop" type="button" disabled>Parar</button>
                 <button id="timelineRepeat" type="button" aria-pressed="false" disabled>Repetir</button>
+                <label class="toolbar-field" for="previewIterations">Janela do preview (iterações, 1 a 10) <input id="previewIterations" type="number" min="1" max="10" step="1" value="3"></label>
+                <button id="requestStop" type="button" disabled>Pedir término</button>
+                <button id="simulateCancel" type="button" disabled>Simular cancelamento</button>
                 <span class="hint">Arraste um clip ou use ← e → com o clip focado. Marcadores: arraste ou digite o tempo local no inspetor.</span>
               </div>
               <p id="previewStatus" class="hint" role="status" aria-live="polite"></p>
@@ -135,123 +138,142 @@
         <div id="panelAction" class="workspace-panel" role="tabpanel" aria-labelledby="tabAction" data-workspace="action" hidden>
         <p id="actionEmpty" class="workspace-empty" hidden>Nenhum clip preparado ainda. <button type="button" data-go-workspace="library">Ir para a Biblioteca</button></p>
         <section id="actionComposer" aria-labelledby="actionComposerTitle">
-          <h2 id="actionComposerTitle">Sequência de clips</h2>
-          <p class="hint">Componha uma ação com até três clips completos do mesmo rig. A sequência usa a API de ações e o preview atual.</p>
-          <label for="actionName">Nome da ação <input id="actionName" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: Pegar e guardar"></label>
-          <section id="actionLibrary" class="action-library" aria-labelledby="actionLibraryTitle">
-            <h3 id="actionLibraryTitle">Ações salvas</h3>
-            <label for="actionLibraryQuery">Buscar por nome <input id="actionLibraryQuery" type="search" maxlength="120" autocomplete="off" placeholder="Ex.: pescar"></label>
-            <ul id="actionLibraryList" class="action-library-list" aria-label="Ações salvas encontradas"></ul>
-            <p id="actionLibraryEmpty" class="hint" hidden>Nenhuma ação encontrada.</p>
-            <button id="actionLibraryMore" type="button" hidden>Carregar mais</button>
-            <p id="actionLibraryStatus" class="hint" role="status" aria-live="polite"></p>
-          </section>
-          <details id="actionAdvanced" class="action-advanced">
-            <summary>Avançado: abrir por ID</summary>
-            <div class="action-load-row">
-              <label for="actionIdInput">Abrir ação por ID <input id="actionIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="UUID da ação"></label>
-              <button id="loadAction" type="button">Abrir</button>
+          <header id="actionHeader" class="action-header">
+            <h2 id="actionComposerTitle">Sequência de clips</h2>
+            <label for="actionName">Nome da ação <input id="actionName" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: Pegar e guardar"></label>
+            <details id="actionOpen" class="action-open">
+              <summary>Ações salvas · Abrir…</summary>
+              <section id="actionLibrary" class="action-library" aria-labelledby="actionLibraryTitle">
+                <h3 id="actionLibraryTitle">Ações salvas</h3>
+                <label for="actionLibraryQuery">Buscar por nome <input id="actionLibraryQuery" type="search" maxlength="120" autocomplete="off" placeholder="Ex.: pescar"></label>
+                <ul id="actionLibraryList" class="action-library-list" aria-label="Ações salvas encontradas"></ul>
+                <p id="actionLibraryEmpty" class="hint" hidden>Nenhuma ação encontrada.</p>
+                <button id="actionLibraryMore" type="button" hidden>Carregar mais</button>
+                <p id="actionLibraryStatus" class="hint" role="status" aria-live="polite"></p>
+              </section>
+              <details id="actionAdvanced" class="action-advanced">
+                <summary>Avançado: abrir por ID</summary>
+                <div class="action-load-row">
+                  <label for="actionIdInput">Abrir ação por ID <input id="actionIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="UUID da ação"></label>
+                  <button id="loadAction" type="button">Abrir</button>
+                </div>
+              </details>
+            </details>
+          </header>
+          <p class="hint hint-line" title="Componha uma ação com até três clips completos do mesmo rig. A sequência usa a API de ações e o preview atual.">Até seis segmentos: clips e deslocamentos.</p>
+          <div id="actionSequence" class="action-sequence">
+            <div class="sequence-summary">
+              <span>Duração total</span><output id="sequenceDuration">0.000 s</output>
+              <span>Segmento atual</span><output id="sequenceCurrent" role="status">Nenhum</output>
+              <span>Estado do prop</span><output id="propState" role="status">Nenhum</output>
+            </div>
+            <ol id="sequenceSegments" class="sequence-segments" aria-label="Ordem dos segmentos"></ol>
+            <div id="addMenu" class="add-menu">
+              <button id="addMenuButton" type="button" aria-expanded="false" aria-controls="addMenuList">+ Adicionar</button>
+              <div id="addMenuList" class="add-menu-list" role="group" aria-label="Escolha o que adicionar" hidden>
+                <button id="addOptionClip" type="button" aria-expanded="false" aria-controls="addPanelClip">Clip</button>
+                <button id="addOptionTemplate" type="button" aria-expanded="false" aria-controls="addPanelTemplate">Template</button>
+                <button id="addOptionGoto" type="button" aria-expanded="false" aria-controls="addPanelGoto">Ir até</button>
+                <p id="addMenuNote" class="hint hint-line" role="status"></p>
+              </div>
+            </div>
+            <div id="addPanelClip" class="add-panel" role="region" aria-label="Adicionar clip" hidden>
+              <div class="action-clip-field"><span id="actionClipLabel">Clip preparado</span>
+                <div id="actionClipPicker"></div>
+                <input id="actionClip" type="hidden" value=""></div>
+              <div class="add-panel-actions">
+                <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
+                <button type="button" class="add-panel-close" data-close-add>Fechar</button>
+              </div>
+            </div>
+            <div id="addPanelGoto" class="add-panel" role="region" aria-label="Adicionar deslocamento" hidden>
+              <fieldset id="actionGotoFieldset" class="action-goto" disabled>
+                <legend>Ir até (deslocamento)</legend>
+                <p class="hint hint-line" title="O personagem anda até o destino entre dois trechos de clip, com o prop na mão quando ele estiver anexado. Não pode ficar seguido de outro deslocamento, nem na Execução com repetição.">Anda até o destino entre dois clips.</p>
+                <p id="gotoLockedNotice" class="hint" role="status"></p>
+                <label for="gotoDestination">Destino <select id="gotoDestination"></select></label>
+                <p id="gotoDestinationHelp" class="hint"></p>
+                <label for="gotoAfter">Inserir depois de <select id="gotoAfter"></select></label>
+                <label for="gotoPreviewSeconds">Duração estimada na prévia (s) <input id="gotoPreviewSeconds" type="number" min="0.5" max="30" step="0.5" value="3"></label>
+                <div class="add-panel-actions">
+                  <button id="addActionGoto" type="button" disabled>Inserir "Ir até"</button>
+                  <button type="button" class="add-panel-close" data-close-add>Fechar</button>
+                </div>
+                <p id="gotoLocationsNotice" class="hint" role="status"></p>
+              </fieldset>
+            </div>
+            <div id="addPanelTemplate" class="add-panel" role="region" aria-label="Adicionar template" hidden>
+              <fieldset id="actionTemplateFieldset" class="action-template">
+                <legend>Template de ferramenta</legend>
+                <p class="hint hint-line" title="Use um template salvo na aba Template. O encaixe do prop vem do template e é uma cópia: edite no template.">Template salvo, copiado para a ação.</p>
+                <label for="actionTemplate">Template <select id="actionTemplate"><option value="">Nenhum template salvo</option></select></label>
+                <label for="actionTemplateMode">O que adicionar <select id="actionTemplateMode"><option value="clip-prop">Clip e prop</option><option value="prop">Só o prop</option></select></label>
+                <label for="actionTemplatePhase">Fase do clip <select id="actionTemplatePhase"><option value="enter">Entrada</option><option value="execute" selected>Execução</option><option value="exit">Saída</option></select></label>
+                <div class="add-panel-actions">
+                  <button id="addActionTemplate" type="button" disabled>Adicionar template</button>
+                  <button type="button" class="add-panel-close" data-close-add>Fechar</button>
+                </div>
+                <button id="offerClipOnly" type="button" hidden>Usar só o clip deste template</button>
+                <p id="actionTemplateStatus" class="hint" role="status"></p>
+                <ul id="templateNotices" class="template-notices" aria-live="polite"></ul>
+              </fieldset>
+            </div>
+          </div>
+          <details id="groupProps" class="action-group" title="Até três props por ação, uma por mão. Attach prende o prop na âncora e detach o solta. Os tempos são locais ao segmento escolhido.">
+            <summary><span>Props e eventos</span> <output id="groupPropsSummary">Nenhum prop</output></summary>
+            <div id="actionPropFieldset" class="action-prop">
+              <p id="propInstanceEmpty" class="hint">Nenhum prop nesta ação. Adicione um template com prop ou escolha um prop preparado.</p>
+              <ul id="propInstanceList" class="prop-instance-list" aria-label="Instâncias de prop"></ul>
+              <p id="propMultiNote" class="hint" hidden>Com várias instâncias, cada prop é editado na lista acima; o formulário de um prop fica desabilitado.</p>
+              <p id="templateLockNote" class="hint" hidden>Encaixe vindo de template: somente leitura. <a id="editTemplateLink" href="/">Editar no Template</a></p>
+              <label for="actionProp">Prop preparado <select id="actionProp"><option value="">Nenhum prop</option></select></label>
+              <label for="actionAnchor">Âncora da mão <select id="actionAnchor" disabled><option value="">Escolha um prop</option></select></label>
+              <details class="action-fit-group">
+                <summary>Ajuste fino</summary>
+                <fieldset class="action-fit">
+                  <legend>Encaixe local</legend>
+                  <div class="action-fit-grid">
+                    <label>Posição X <input id="fitPositionX" type="number" step="0.0001" value="0"></label>
+                    <label>Posição Y <input id="fitPositionY" type="number" step="0.0001" value="0"></label>
+                    <label>Posição Z <input id="fitPositionZ" type="number" step="0.0001" value="0"></label>
+                    <label>Escala <input id="fitScale" type="number" step="0.0001" min="0.0001" value="1"></label>
+                    <label>Rotação X <input id="fitRotationX" type="number" step="0.0001" value="0"></label>
+                    <label>Rotação Y <input id="fitRotationY" type="number" step="0.0001" value="0"></label>
+                    <label>Rotação Z <input id="fitRotationZ" type="number" step="0.0001" value="0"></label>
+                    <label>Rotação W <input id="fitRotationW" type="number" step="0.0001" value="1"></label>
+                  </div>
+                </fieldset>
+              </details>
+              <fieldset class="action-events">
+                <legend>Eventos</legend>
+                <div class="action-event-row">
+                  <label>Attach · segmento <select id="attachSegment" disabled></select></label>
+                  <label>Attach · tempo local (s) <input id="attachTime" type="number" step="0.001" min="0" disabled></label>
+                </div>
+                <div class="action-event-row">
+                  <label>Detach · segmento <select id="detachSegment" disabled></select></label>
+                  <label>Detach · tempo local (s) <input id="detachTime" type="number" step="0.001" min="0" disabled></label>
+                </div>
+              </fieldset>
             </div>
           </details>
-          <div class="action-clip-field"><span id="actionClipLabel">Clip preparado</span>
-            <div id="actionClipPicker"></div>
-            <input id="actionClip" type="hidden" value=""></div>
-          <button id="addActionClip" type="button" disabled>Adicionar à sequência</button>
-          <fieldset id="actionGotoFieldset" class="action-goto" disabled>
-            <legend>Ir até (deslocamento)</legend>
-            <p class="hint">O personagem anda até o destino entre dois trechos de clip, com o prop na mão quando ele estiver anexado. Não pode ficar seguido de outro deslocamento, nem na Execução com repetição.</p>
-            <p id="gotoLockedNotice" class="hint" role="status"></p>
-            <label for="gotoDestination">Destino <select id="gotoDestination"></select></label>
-            <p id="gotoDestinationHelp" class="hint"></p>
-            <label for="gotoAfter">Inserir depois de <select id="gotoAfter"></select></label>
-            <label for="gotoPreviewSeconds">Duração estimada na prévia (s) <input id="gotoPreviewSeconds" type="number" min="0.5" max="30" step="0.5" value="3"></label>
-            <button id="addActionGoto" type="button" disabled>Inserir "Ir até"</button>
-            <p id="gotoLocationsNotice" class="hint" role="status"></p>
-            <div id="gotoUpgradeNotice" class="goto-upgrade" role="alertdialog" aria-labelledby="gotoUpgradeTitle" aria-describedby="gotoUpgradeText" hidden>
-              <p id="gotoUpgradeTitle"><strong>Atualizar esta ação para a versão 6?</strong></p>
-              <p id="gotoUpgradeText">Deslocamentos existem a partir da versão 6. A ação passa para a v6 só ao inserir o deslocamento e não volta para a v5 depois. Ações sem deslocamento continuam como estão.</p>
-              <div class="goto-upgrade-actions">
-                <button id="gotoUpgradeConfirm" type="button">Atualizar para v6 e inserir</button>
-                <button id="gotoUpgradeCancel" type="button">Cancelar</button>
-              </div>
-            </div>
-          </fieldset>
-          <ol id="sequenceSegments" class="sequence-segments" aria-label="Ordem dos segmentos"></ol>
-          <fieldset id="actionTemplateFieldset" class="action-template">
-            <legend>Template de ferramenta</legend>
-            <p class="hint">Use um template salvo na aba Template. O encaixe do prop vem do template e é uma cópia: edite no template.</p>
-            <label for="actionTemplate">Template <select id="actionTemplate"><option value="">Nenhum template salvo</option></select></label>
-            <label for="actionTemplateMode">O que adicionar <select id="actionTemplateMode"><option value="clip-prop">Clip e prop</option><option value="prop">Só o prop</option></select></label>
-            <label for="actionTemplatePhase">Fase do clip <select id="actionTemplatePhase"><option value="enter">Entrada</option><option value="execute" selected>Execução</option><option value="exit">Saída</option></select></label>
-            <button id="addActionTemplate" type="button" disabled>Adicionar template</button>
-            <button id="offerClipOnly" type="button" hidden>Usar só o clip deste template</button>
-            <p id="actionTemplateStatus" class="hint" role="status"></p>
-            <ul id="templateNotices" class="template-notices" aria-live="polite"></ul>
-            <div id="propV7Confirm" class="goto-upgrade" hidden>
-              <p>Adicionar outra instância de prop leva esta ação à versão 7. A instância atual continua como está.</p>
-              <div class="goto-upgrade-actions">
-                <button id="propV7ConfirmBtn" type="button">Atualizar para v7 e adicionar</button>
-                <button id="propV7CancelBtn" type="button">Cancelar</button>
-              </div>
-            </div>
-          </fieldset>
-          <button id="convertActionV5" type="button" hidden>Velocidade e trecho (converter para v5)</button>
-          <div class="sequence-summary">
-            <span>Duração total</span><output id="sequenceDuration">0.000 s</output>
-            <span>Segmento atual</span><output id="sequenceCurrent" role="status">Nenhum</output>
-            <span>Estado do prop</span><output id="propState" role="status">Nenhum</output>
-          </div>
-          <fieldset id="actionLifecycle" class="action-lifecycle">
-            <legend>Ciclo de vida</legend>
-            <p class="hint">Cada segmento pertence a uma fase: entrada toca uma vez, execução repete conforme a repetição e saída toca ao fim. Sem fases, a ação segue como uma execução única.</p>
-            <label for="repeatMode">Repetição <select id="repeatMode" disabled><option value="once">Uma vez</option><option value="count">Contagem</option><option value="until_stop">Até o término</option></select></label>
-            <label id="repeatCountLabel" for="repeatCount" hidden>Iterações <input id="repeatCount" type="number" min="1" max="100" step="1" value="3" disabled></label>
-            <label id="repeatWaitLabel" for="repeatMaxWait" hidden>Prazo máximo do término (s) <input id="repeatMaxWait" type="number" min="0.001" max="30" step="0.1" value="5" disabled></label>
-            <label for="previewIterations">Janela do preview (iterações, 1 a 10) <input id="previewIterations" type="number" min="1" max="10" step="1" value="3"></label>
-            <div class="lifecycle-actions">
-              <button id="requestStop" type="button" disabled>Pedir término</button>
-              <button id="simulateCancel" type="button" disabled>Simular cancelamento</button>
-            </div>
-          </fieldset>
-          <fieldset id="actionPropFieldset" class="action-prop">
-            <legend>Prop e eventos</legend>
-            <p class="hint">Até três props por ação, uma por mão. Attach prende o prop na âncora e detach o solta. Os tempos são locais ao segmento escolhido.</p>
-            <p id="propInstanceEmpty" class="hint">Nenhum prop nesta ação. Adicione um template com prop ou escolha um prop preparado.</p>
-            <ul id="propInstanceList" class="prop-instance-list" aria-label="Instâncias de prop"></ul>
-            <p id="propMultiNote" class="hint" hidden>Com várias instâncias, cada prop é editado na lista acima; o formulário de um prop fica desabilitado.</p>
-            <p id="templateLockNote" class="hint" hidden>Encaixe vindo de template: somente leitura. <a id="editTemplateLink" href="/">Editar no Template</a></p>
-            <label for="actionProp">Prop preparado <select id="actionProp"><option value="">Nenhum prop</option></select></label>
-            <label for="actionAnchor">Âncora da mão <select id="actionAnchor" disabled><option value="">Escolha um prop</option></select></label>
-            <fieldset class="action-fit">
-              <legend>Encaixe local</legend>
-              <div class="action-fit-grid">
-                <label>Posição X <input id="fitPositionX" type="number" step="0.0001" value="0"></label>
-                <label>Posição Y <input id="fitPositionY" type="number" step="0.0001" value="0"></label>
-                <label>Posição Z <input id="fitPositionZ" type="number" step="0.0001" value="0"></label>
-                <label>Escala <input id="fitScale" type="number" step="0.0001" min="0.0001" value="1"></label>
-                <label>Rotação X <input id="fitRotationX" type="number" step="0.0001" value="0"></label>
-                <label>Rotação Y <input id="fitRotationY" type="number" step="0.0001" value="0"></label>
-                <label>Rotação Z <input id="fitRotationZ" type="number" step="0.0001" value="0"></label>
-                <label>Rotação W <input id="fitRotationW" type="number" step="0.0001" value="1"></label>
-              </div>
+          <details id="groupRepeat" class="action-group" title="Cada segmento pertence a uma fase: entrada toca uma vez, execução repete conforme a repetição e saída toca ao fim. Sem fases, a ação segue como uma execução única.">
+            <summary><span>Repetição</span> <output id="groupRepeatSummary">Uma vez</output></summary>
+            <fieldset id="actionLifecycle" class="action-lifecycle">
+              <legend class="sr-only">Ciclo de vida</legend>
+              <label for="repeatMode">Repetição <select id="repeatMode" disabled><option value="once">Uma vez</option><option value="count">Contagem</option><option value="until_stop">Até o término</option></select></label>
+              <label id="repeatCountLabel" for="repeatCount" hidden>Iterações <input id="repeatCount" type="number" min="1" max="100" step="1" value="3" disabled></label>
+              <label id="repeatWaitLabel" for="repeatMaxWait" hidden>Prazo máximo do término (s) <input id="repeatMaxWait" type="number" min="0.001" max="30" step="0.1" value="5" disabled></label>
             </fieldset>
-            <fieldset class="action-events">
-              <legend>Eventos</legend>
-              <div class="action-event-row">
-                <label>Attach · segmento <select id="attachSegment" disabled></select></label>
-                <label>Attach · tempo local (s) <input id="attachTime" type="number" step="0.001" min="0" disabled></label>
-              </div>
-              <div class="action-event-row">
-                <label>Detach · segmento <select id="detachSegment" disabled></select></label>
-                <label>Detach · tempo local (s) <input id="detachTime" type="number" step="0.001" min="0" disabled></label>
-              </div>
-            </fieldset>
-          </fieldset>
-          <div class="sequence-actions">
-            <button id="restoreActionPreview" type="button" hidden>Voltar ao preview atual</button>
-            <button id="saveAction" class="primary" type="button" disabled>Salvar ação</button>
+          </details>
+          <div class="sequence-actions action-footer">
+            <p id="actionComposerStatus" class="hint" role="status" aria-live="polite">Aguardando catálogo de animações.</p>
+            <div class="action-footer-row">
+              <button id="restoreActionPreview" type="button" hidden>Voltar ao preview atual</button>
+              <button id="saveAction" class="primary" type="button" disabled>Salvar ação</button>
+              <output id="actionVersion" class="action-version" title="Versão do documento gravado"></output>
+            </div>
           </div>
-          <p id="actionComposerStatus" class="hint" role="status" aria-live="polite">Aguardando catálogo de animações.</p>
         </section>
         </div>
         <div id="panelAttachment" class="workspace-panel" role="tabpanel" aria-labelledby="tabAttachment" data-workspace="attachment">

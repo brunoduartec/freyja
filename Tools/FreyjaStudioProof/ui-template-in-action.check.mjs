@@ -3,6 +3,7 @@
 // Usa os templates do autor "Pescar com vara" (clip em loop) e "Pegar balde" somente para leitura.
 // Compõe a ação, salva, reabre e confere origem, encaixe somente leitura e recusas. Apaga a ação de teste ao fim.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { unlink } from "node:fs/promises";
 
@@ -39,17 +40,22 @@ try {
   check("botão de adicionar template começa desabilitado sem template escolhido", await page.$eval("#addActionTemplate", el => el.disabled));
 
   // Pescar com vara: clip em loop. Na Entrada deve ser recusado com motivo; na Execução aceito.
+  await openAdd(page, "template");
   await page.selectOption("#actionTemplate", fishing.file);
   await page.waitForFunction(() => !document.querySelector("#addActionTemplate").disabled, null, { timeout: 60000 });
   await page.fill("#actionName", "Pescar e lançar 129");
+  await openAdd(page, "template");
   await page.selectOption("#actionTemplatePhase", "enter");
+  await openAdd(page, "template");
   await page.click("#addActionTemplate");
   await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "warning", null, { timeout: 20000 });
   const loopRefusal = await page.textContent("#actionTemplateStatus");
   check("clip em loop recusado na Entrada com motivo", /Execução/.test(loopRefusal), loopRefusal);
   check("nenhum segmento criado na recusa", (await page.$$("#sequenceSegments li")).length === 0);
 
+  await openAdd(page, "template");
   await page.selectOption("#actionTemplatePhase", "execute");
+  await openAdd(page, "template");
   await page.click("#addActionTemplate");
   await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success", null, { timeout: 20000 });
   check("clip e prop do template adicionados na Execução", (await page.$$("#sequenceSegments li")).length === 1);
@@ -83,8 +89,10 @@ try {
     saved.prop?.source?.templateId === fishing.id, `schemaVersion ${saved.schemaVersion}`);
   await page.reload();
   await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
-  await page.click("#actionAdvanced summary");
+  await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
+  await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
   await page.fill("#actionIdInput", savedId);
+  await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
   await page.click("#loadAction");
   await page.waitForFunction(() => document.querySelectorAll("#sequenceSegments li").length === 1, null, { timeout: 30000 });
   check("ação reaberta mantém o encaixe somente leitura", await page.$eval("#fitScale", el => el.disabled));
@@ -106,9 +114,12 @@ try {
     await page.reload();
     await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
     await page.waitForFunction(() => document.querySelectorAll("#actionTemplate option").length > 1, null, { timeout: 20000 });
+    await openAdd(page, "template");
     await page.selectOption("#actionTemplate", testFile);
     await page.waitForFunction(() => !document.querySelector("#addActionTemplate").disabled, null, { timeout: 60000 });
+    await openAdd(page, "template");
     await page.selectOption("#actionTemplatePhase", "execute");
+    await openAdd(page, "template");
     await page.click("#addActionTemplate");
     await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success", null, { timeout: 20000 });
     await page.click("#saveAction");
@@ -124,14 +135,16 @@ try {
     check("template de teste alterado (nova revisão)", changed.status === 200, `status ${changed.status}`);
     await page.reload();
     await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
-    await page.click("#actionAdvanced summary");
+    await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
     await page.fill("#actionIdInput", reopenedId);
+    await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
     await page.click("#loadAction");
     await page.waitForFunction(() => document.querySelectorAll("#templateNotices li").length === 1, null, { timeout: 30000 });
     const notice = await page.textContent("#templateNotices");
     check("aviso de template mudou com Atualizar e Manter", /mudou desde que foi usado/.test(notice) &&
       await page.$("#templateNotices button[data-template-action=update]") !== null, notice.slice(0, 80));
     const fitBefore = await page.inputValue("#fitPositionX");
+    await openAdd(page, "template");
     await page.click("#templateNotices button[data-template-action=update]");
     await page.waitForFunction(() => document.querySelector("#actionTemplateStatus").dataset.state === "success" || document.querySelector("#actionTemplateStatus").dataset.state === "warning" || document.querySelector("#actionTemplateStatus").dataset.state === "error", null, { timeout: 60000 });
     check("atualizar aplica o ajuste da revisão nova", await page.$eval("#templateNotices", el => el.children.length) === 0 &&

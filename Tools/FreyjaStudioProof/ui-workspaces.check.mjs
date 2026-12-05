@@ -6,6 +6,7 @@
 //   pastaDeCapturas é opcional; se informada, salva as capturas da tela de Ação.
 // Chrome: STUDIO_CHROME_PATH ou o Google Chrome do sistema (macOS).
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -123,7 +124,9 @@ await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .c
 const clipValues = await page.$$eval("#actionClipPicker .clip-option.state-ready", (nodes) => nodes.map((n) => n.dataset.id));
 if (clipValues.length) {
   const clipValue = clipValues[0];
+  await openAdd(page, "clip");
   await page.click(`#actionClipPicker .clip-option[data-id="${clipValue}"]`);
+  await openAdd(page, "clip");
   await page.click("#addActionClip");
   const dotShown = await page.$eval("#tabAction .unsaved-dot", (dot) => !dot.hidden).catch(() => false);
   const segments = await page.$$eval("#sequenceSegments > li", (items) => items.length);

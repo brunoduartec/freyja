@@ -4,6 +4,7 @@
 // pré-visualiza e busca em ordem direta e inversa. Confere o estado do prop, o estado visual do canvas
 // e a regressão de uma ação sem prop. Apaga as ações de teste ao final.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { removeTestActions } from "./check-cleanup.mjs";
 import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -41,7 +42,7 @@ await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .c
 
 // Ação sem prop: a prévia continua a da 08.2 e o estado do prop fica "Sem prop".
 await page.fill("#actionName", "Sequência sem prop 109");
-for (const clip of clips) { await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
+for (const clip of clips) { await openAdd(page, "clip"); await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
 await page.waitForFunction(() => !document.querySelector("#timelinePlay").disabled, null, { timeout: 60000 });
 await page.waitForFunction(() => document.querySelector("#previewStatus").textContent.startsWith("Prévia pronta"), null, { timeout: 30000 })
   .catch(async () => { console.log("diagnostico previa sem prop: " + await page.textContent("#actionComposerStatus") + " | " + errors.join(" | ")); });
@@ -60,13 +61,18 @@ if (plainId) created.push(plainId);
 await page.reload();
 await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 await page.fill("#actionName", "Pegar com prop 109");
-for (const clip of clips) { await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
+for (const clip of clips) { await openAdd(page, "clip"); await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`); await page.click("#addActionClip"); }
+await openDetails(page, "groupProps");
 await page.selectOption("#actionProp", prop.id);
 await page.waitForFunction(() => !document.querySelector("#actionAnchor").disabled, null, { timeout: 5000 });
 const segmentIds = await page.$$eval("#attachSegment option", options => options.map(option => option.value));
+await openDetails(page, "groupProps");
 await page.selectOption("#attachSegment", segmentIds[0]);
+await openDetails(page, "groupProps");
 await page.fill("#attachTime", "0.2");
+await openDetails(page, "groupProps");
 await page.selectOption("#detachSegment", segmentIds[1]);
+await openDetails(page, "groupProps");
 await page.fill("#detachTime", "0.5");
 await page.click("#saveAction");
 await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Salvo"), null, { timeout: 20000 });

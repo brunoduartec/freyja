@@ -3,6 +3,7 @@
 // Monta no rascunho (sem salvar) uma sequência de três clips prontos e confere,
 // pela própria página, o segmento ativo e o tempo em cada ponto de busca.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -37,7 +38,9 @@ await page.waitForFunction(() => document.querySelector("main").dataset.activeWo
 await page.waitForFunction(() => document.querySelectorAll("#actionClipPicker .clip-option").length > 1, null, { timeout: 20000 });
 
 for (const clip of clips) {
+  await openAdd(page, "clip");
   await page.fill("#actionClipPicker .clip-picker-search", clip.displayName ?? clip.name); await page.click(`#actionClipPicker .clip-option[data-id="${clip.id}"]`);
+  await openAdd(page, "clip");
   await page.click("#addActionClip");
 }
 check("três segmentos no rascunho", await page.locator("#sequenceSegments > li").count() === 3);

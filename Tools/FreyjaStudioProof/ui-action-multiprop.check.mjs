@@ -5,6 +5,7 @@
 // da API (4ª instância, IDs repetidos, v1–v4 com props, mesma mão). Ao fim apaga a ação criada.
 // A chave vem de STUDIO_AGENT_TOKEN ou de .env.studio; nunca é impressa.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { removeTestActions } from "./check-cleanup.mjs";
 import { existsSync, readFileSync } from "node:fs";
 
@@ -31,24 +32,31 @@ await page.waitForFunction(() => document.querySelectorAll("#actionTemplate opti
 
 // Montagem: balde (mão esquerda, clip enter) e vara (mão direita, clip execute em loop).
 await page.fill("#actionName", "Buscar água e pescar");
+await openAdd(page, "template");
 await page.selectOption("#actionTemplate", "Pegar_balde.tooluse");
 await page.waitForFunction(() => !document.querySelector("#addActionTemplate").disabled, null, { timeout: 20000 });
+await openAdd(page, "template");
 await page.selectOption("#actionTemplatePhase", "enter");
+await openAdd(page, "template");
 await page.click("#addActionTemplate");
 await page.waitForFunction(() => document.querySelectorAll("#propInstanceList li").length === 1, null, { timeout: 20000 });
 check("primeiro template vira a primeira instância (mão esquerda)",
   /mão esquerda/.test(await page.textContent("#propInstanceList li:nth-child(1)")));
 
+await openAdd(page, "template");
 await page.selectOption("#actionTemplate", "Pescar_com_vara.tooluse");
 await page.waitForFunction(() => !document.querySelector("#addActionTemplate").disabled, null, { timeout: 20000 });
+await openAdd(page, "template");
 await page.selectOption("#actionTemplatePhase", "execute");
+await openAdd(page, "template");
 await page.click("#addActionTemplate");
-await page.waitForFunction(() => !document.querySelector("#propV7Confirm").hidden, null, { timeout: 10000 });
-check("segunda instância pede confirmação inline da v7", true);
-await page.click("#propV7ConfirmBtn");
 await page.waitForFunction(() => document.querySelectorAll("#propInstanceList li").length === 2, null, { timeout: 20000 });
+check("segunda instância sobe para v7 sem confirmação (rodapé e sem aviso)",
+  (await page.locator("#propV7Confirm").count()) === 0 && (await page.textContent("#actionVersion")) === "Documento v7",
+  await page.textContent("#actionVersion"));
 const titles = await page.$$eval("#propInstanceList li", items => items.map(item => item.textContent));
 check("lista com duas instâncias, uma por mão", /mão esquerda/.test(titles[0]) && /mão direita/.test(titles[1]), titles.join(" | ").slice(0, 200));
+await openDetails(page, "groupProps");
 check("aviso de várias instâncias aparece no formulário de prop", await page.isVisible("#propMultiNote"));
 
 // Salvar em v7 e conferir o documento gravado.
@@ -69,7 +77,9 @@ check("eventos apontam para as instâncias salvas",
 await page.reload();
 await page.waitForFunction(() => document.querySelectorAll("#actionTemplate option").length > 1, null, { timeout: 30000 });
 await page.evaluate(() => { document.getElementById("actionAdvanced").open = true; });
+await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
 await page.fill("#actionIdInput", actionId);
+await openDetails(page, "actionOpen"); await openDetails(page, "actionAdvanced");
 await page.click("#loadAction");
 await page.waitForFunction(() => document.querySelectorAll("#propInstanceList li").length === 2, null, { timeout: 20000 })
   .catch(() => {});
@@ -94,6 +104,7 @@ for (let i = 0; i < 3; i += 1) { await seek(duration / 2); await seek(0); }
 check("repetir o seek não acumula estado", await page.textContent("#propState") === atStart);
 
 // Remover a segunda instância volta a ação a uma instância (v5 ou v6, sem props).
+await openDetails(page, "groupProps");
 await page.click("#propInstanceList li:nth-child(2) button[data-prop-action='remove']");
 await page.click("#saveAction");
 await page.waitForFunction(() => document.querySelector("#actionComposerStatus").textContent.startsWith("Salvo"), null, { timeout: 30000 })

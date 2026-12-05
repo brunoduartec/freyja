@@ -57,3 +57,24 @@ test("normalizar eventos preserva attach válido e completa o detach", () => {
   assert.equal(base.events.find((event) => event.type === "attach").clipTimeSeconds, 0.5);
   assert.equal(base.events.find((event) => event.type === "detach").segmentId, "s1");
 });
+
+test("elevação automática (spec 145, FR-007) sobe a versão e nunca desce", () => {
+  const instance = { id: "p1", asset: TEMPLATE.prop, anchor: CLIP_PROP.prop.anchor, fit: CLIP_PROP.prop.fit, source: CLIP_PROP.prop.source };
+  const cases = [
+    // v5 sem prop: adiciona clip e prop sem mudar a versão.
+    { name: "v5 sem prop segue v5", input: draft([seg("s2", "execute")]), plan: CLIP_PROP, expected: 5 },
+    // v6 (com deslocamento) não volta para v5.
+    { name: "v6 segue v6", input: draft([seg("s2", "execute")], { schemaVersion: 6 }), plan: CLIP_PROP, expected: 6 },
+    // Segunda instância numa v5 com prop: sobe para v7.
+    { name: "v5 com prop e nova instância sobe para v7", input: draft([seg("s2", "execute")], { prop: instance }),
+      plan: { ...CLIP_PROP, instance: { newInstance: true } }, expected: 7 },
+    // v7 com instâncias: continua v7.
+    { name: "v7 segue v7", input: { ...draft([seg("s2", "execute")], { schemaVersion: 7 }), props: [instance] },
+      plan: { ...CLIP_PROP, instance: { newInstance: true } }, expected: 7 },
+  ];
+  for (const { name, input, plan, expected } of cases) {
+    const next = applyTemplateAddition(input, plan, ANIMATION, { maxSegments: 6 });
+    assert.equal(next.schemaVersion, expected, name);
+    assert.ok(next.schemaVersion >= input.schemaVersion, `${name}: a versão não pode descer`);
+  }
+});

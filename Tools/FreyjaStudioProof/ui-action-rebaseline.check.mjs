@@ -7,6 +7,7 @@
 // mesmo predicado do servidor (action-catalog-compat.js) sobre o catálogo servido. Ao fim apaga a ação criada.
 // A chave vem de STUDIO_AGENT_TOKEN ou de .env.studio; nunca é impressa.
 import { chromium } from "playwright-core";
+import { openAdd, openDetails } from "./ui-action-panel.mjs";
 import { removeTestActions } from "./check-cleanup.mjs";
 import { catalogCompatibility } from "./action-catalog-compat.js";
 import { existsSync, readFileSync } from "node:fs";
@@ -77,6 +78,7 @@ await page.route(target => new URL(target).pathname === "/api/actions", async ro
 async function openLibrary() {
   await page.goto(url + "#acao");
   await page.waitForFunction(() => document.querySelector("main")?.dataset.activeWorkspace === "action", null, { timeout: 20000 });
+  await openDetails(page, "actionOpen");
   await page.fill("#actionLibraryQuery", name);
   await page.waitForSelector(`#actionLibraryList li[data-action-id="${saved.id}"]`, { timeout: 20000 });
 }
