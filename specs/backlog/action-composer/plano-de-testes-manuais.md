@@ -211,3 +211,8 @@ Só o que depende de você (o automatizado está em `specs/145-action-composer-s
 - [ ] No Studio em uso (recarregar a página; Docker lê os previews novos), abrir "Sentar no banco" e passar pela timeline: o quadril desce de forma contínua no Enter e **não há queda** no corte Enter→Idle; no fim do Exit o personagem volta à altura de pé sem salto. Conferir de lado.
 - [ ] No jogo (Play Mode, NPC no banco `studio_sentar_banco`): sentar, ficar e levantar sem salto e sem flutuar/afundar no assento.
 - [ ] Decidir sobre os achados da varredura: `Fixing_Kneeling` (quadril em altura de pé) e `Slide_Exit` do UAL2.
+
+## 150 · Aviso de altura de raiz nos clips UAL
+
+- [ ] Reconstruir o Docker (`docker compose --env-file .env.studio up -d --build`) e, no Composer, abrir o seletor de animações: `Death01` mostra "perde ~80 cm de altura…"; `Idle_Loop` e `Sitting_*` não mostram. O clip continua selecionável.
+- [ ] Ler `Tools/FreyjaStudioProof/validacao-manual/altura-raiz-ual.md` e **decidir quais clips corrigir (US3)**: candidatos `Death01`, `LayToIdle`, `Slide_Start/Exit`, `Hit_Knockback`; golpes `Sword_*`/`Melee_*` só se forem usar. Pulos e rolamento ficam de fora por padrão.

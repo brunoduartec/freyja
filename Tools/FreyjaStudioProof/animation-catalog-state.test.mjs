@@ -142,3 +142,22 @@ test("150 itens: busca e filtros respondem em menos de 100 ms", () => {
   const elapsed = performance.now() - started;
   assert.ok(elapsed < 100, `levou ${elapsed.toFixed(1)} ms`);
 });
+
+test("aviso de altura de raiz (spec 150) passa do catálogo sem mudar estado nem seleção", () => {
+  const [warned, ok] = normalize([
+    item({ id: "b".repeat(32) + ":10", name: "Death01", status: "ready", state: "ready", heightClass: "perde-altura", heightWarning: "perde ~81 cm de altura; o personagem pula nos cortes" }),
+    item({ id: "b".repeat(32) + ":11", name: "Idle_Loop", status: "ready", state: "ready" }),
+  ]);
+  assert.equal(warned.warning, "perde ~81 cm de altura; o personagem pula nos cortes");
+  assert.equal(warned.heightClass, "perde-altura");
+  assert.equal(warned.state, "ready");
+  assert.equal(ok.warning, "");
+  assert.equal(ok.heightClass, "");
+  assert.equal(ok.state, "ready");
+});
+
+test("catálogo antigo, sem os campos de altura, continua válido", () => {
+  const [legacy] = normalize([item({ id: "c".repeat(32) + ":1", name: "Clip", status: "ready" })]);
+  assert.equal(legacy.warning, "");
+  assert.equal(legacy.heightClass, "");
+});

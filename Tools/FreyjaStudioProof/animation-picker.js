@@ -14,6 +14,11 @@ const TERMINAL = ["done", "cancelled", "failed"];
 
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
+/** Aviso de altura de raiz (spec 150) junto ao clip; vazio quando o clip não tem aviso. Só exibição: não altera seleção. */
+export function warningMarkup(item) {
+  return item?.warning ? `<span class="picker-warning">${escapeHtml(item.warning)}</span>` : "";
+}
+
 export function authHeaders() {
   let token = "";
   try { token = sessionStorage.getItem("freyja-studio-authoring") || localStorage.getItem("freyja-studio-authoring") || ""; } catch { token = ""; }
@@ -138,6 +143,7 @@ export function mountAnimationPicker({ root, input, labelId, idPrefix = "clip", 
       <span class="clip-option-state">${escapeHtml(STATE_LABELS[item.state] ?? item.state)}</span>
       ${pinned ? '<span class="clip-option-pin">Selecionada</span>' : ""}
       ${item.diagnostic ? `<span class="clip-option-diagnostic">${escapeHtml(item.diagnostic)}</span>` : ""}
+      ${warningMarkup(item)}
     </div>`;
   }
 

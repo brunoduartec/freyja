@@ -50,6 +50,8 @@ namespace Freyja.StudioProof.Editor
             public float[] localScale;
             public float[] preparedDimensionsMeters;
             public TransformData baselineTransform;
+            // Spec 150: aviso não bloqueante de altura de raiz (clip animação). Vazio = sem aviso; itens antigos continuam válidos.
+            public string heightClass, heightWarning;
         }
         [Serializable] internal sealed class Manifest { public int schemaVersion; public string generationId; public float referenceCharacterHeightMeters; public Folders folders; public Item[] items; public InteractionObject[] interactionObjects; }
 
