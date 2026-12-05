@@ -9,6 +9,7 @@ import { mountAnimationPicker } from "./animation-picker.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
 import { addSequenceSegment, createGotoSegment, mapSequenceTime, moveSequenceSegment, phaseAfterMove, removeSequenceSegment, segmentSeconds, sequenceDuration } from "./action-sequence-state.js";
 import { catalogCompatibility } from "./action-catalog-compat.js";
+import { PUBLISH_POLL_INTERVAL_MS, buildPublishBody, nextPublishStep, publishFormDefaults, publishFormError, publishHttpStep } from "./action-publish-ui-state.js";
 import { GOTO_ROLES, GOTO_ROLE_HELP, GOTO_ROLE_LABELS, GotoRuleError, PREVIEW_MAX_SECONDS, PREVIEW_MIN_SECONDS, destinationFromValue, destinationValue, gotoLabel, isGotoSegment, locationGroups, locationIndex, validateGotoSequence } from "./action-goto.js";
 import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
@@ -572,6 +573,9 @@ function timingControlsFor(segment, label) {
   return row;
 }
 
+// Publicação em andamento (spec 155): desabilita o botão Publicar até o job terminar ou ser descartado.
+let publishBusy = false;
+
 function renderActionComposer() {
   const segments = state.actionDraft?.segments ?? [];
   const selectedClip = $("actionClip").value;
@@ -591,6 +595,8 @@ function renderActionComposer() {
   actionClipPicker.setItems(clips, { selectedId: keep });
   $("addActionClip").disabled = !$("actionClip").value || segments.length >= maxSequenceSegments;
   $("saveAction").disabled = !state.actionDraft || !state.actionDraft.name?.trim() || segments.length < 1;
+  // Publicar só com ação salva (há ETag); o rascunho sujo é salvo antes, dentro de publishAction.
+  $("publishAction").disabled = $("saveAction").disabled || !state.actionEtag || publishBusy;
   $("actionVersion").textContent = state.actionDraft ? `Documento v${documentVersionOf(state.actionDraft)}` : "";
   if (sourceCatalog && $("actionComposerStatus").textContent === "Aguardando catálogo de animações.") {
     setActionComposerStatus(accepted.length ? "Escolha um clip e adicione à sequência." : "Nenhum clip compatível pronto. Prepare animações na Biblioteca.");
@@ -1287,6 +1293,11 @@ $("actionIdInput").addEventListener("keydown", (event) => {
   if (event.key === "Enter") openActionDefinition();
 });
 $("saveAction").addEventListener("click", persistActionDefinition);
+$("publishAction").addEventListener("click", publishAction);
+$("publishTemplate").addEventListener("change", () => { $("publishCapabilityLabel").hidden = $("publishTemplate").value !== "at_slot"; });
+$("publishCancel").addEventListener("click", () => { $("publishDialog").close(); setActionComposerStatus("Publicação cancelada. Nada foi alterado."); });
+$("publishConfirm").addEventListener("click", confirmPublishDialog);
+$("publishDialog").addEventListener("close", () => { publishDialogContext = null; });
 $("addActionGoto").addEventListener("click", insertGoto);
 $("gotoDestination").addEventListener("change", () => { $("gotoDestinationHelp").textContent = destinationHelpOf($("gotoDestination").value); });
 // Menu "+ Adicionar" (spec 145): um painel aberto por vez. Esc e "Fechar" devolvem o foco ao botão do menu;
@@ -1786,6 +1797,107 @@ async function loadActionLibrary({ append = false } = {}) {
   } catch (error) {
     if (token === actionLibraryState.token) setActionLibraryStatus(error.message, "error");
   }
+}
+
+// Publicação (spec 155, T007): salva o rascunho sujo, pede a publicação e acompanha o job até o fim.
+// Passos e campos vêm de action-publish-ui-state.js; a escrita no Unity continua no servidor e na ponte.
+let publishDialogContext = null; // { action, planned } enquanto o painel de publicação está aberto
+
+async function publishAction() {
+  if (publishBusy || !state.actionDraft || !state.actionEtag) return;
+  try {
+    if (isActionDirty(state.actionDraft, state.actionSavedSnapshot)) {
+      await persistActionDefinition();
+      // Falha ao salvar (validação, 412, nome vazio) deixa o rascunho sujo: não publica.
+      if (isActionDirty(state.actionDraft, state.actionSavedSnapshot)) return;
+    }
+    await sendPublish(state.actionDraft, buildPublishBody({ revision: state.actionDraft.revision }));
+  } catch (error) {
+    setActionComposerStatus(error.message, "error");
+  }
+}
+
+async function sendPublish(action, body) {
+  if (publishBusy) return;
+  publishBusy = true;
+  renderActionComposer();
+  try {
+    const { step, job, stale } = await runPublish(action, body);
+    // Ação trocada durante a espera: o resultado é de outra ação e não entra na tela atual.
+    if (stale) return;
+    if (step.kind === "form") openPublishDialog(step, action, job, body);
+    else if (step.kind === "auth") openAuthoringDialog(step.text, () => publishAction());
+    else {
+      setActionComposerStatus(step.text, ["done", "noop"].includes(step.kind) ? "success" : "error");
+      if (["done", "noop"].includes(step.kind)) loadActionLibrary();
+    }
+  } catch (error) {
+    setActionComposerStatus(error.message, "error");
+  } finally {
+    publishBusy = false;
+    renderActionComposer();
+  }
+}
+
+async function runPublish(action, body) {
+  const base = "/api/actions/" + encodeURIComponent(action.id) + "/publish";
+  const isCurrent = () => state.actionDraft?.id === action.id;
+  setActionComposerStatus("Publicando a ação…");
+  const started = await authoringFetch(base, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const startBody = await started.json().catch(() => ({}));
+  if (!started.ok) return { step: publishHttpStep(started.status, startBody) };
+  for (;;) {
+    if (!isCurrent()) return { stale: true };
+    const response = await authoringFetch(base + "/" + encodeURIComponent(startBody.publishId), { cache: "no-store" });
+    const job = await response.json().catch(() => ({}));
+    if (!isCurrent()) return { stale: true };
+    if (!response.ok) return { step: publishHttpStep(response.status, job) };
+    const step = nextPublishStep(job);
+    if (step.kind !== "wait") return { step, job };
+    setActionComposerStatus(step.text);
+    await new Promise(resolve => setTimeout(resolve, PUBLISH_POLL_INTERVAL_MS));
+  }
+}
+
+function openPublishDialog(step, action, job, sent) {
+  const planned = step.mode === "planned";
+  const form = publishFormDefaults(job, sent, action);
+  $("publishTitle").textContent = planned ? "Confirmar publicação" : "Publicar pela primeira vez";
+  $("publishMessage").textContent = planned
+    ? "Confira o que será gravado no projeto do Unity antes de confirmar."
+    : "Falta informar o que não dá para saber pela ação. Os campos vêm com sugestões.";
+  $("publishActivityId").value = form.activityId;
+  $("publishTemplate").value = form.template;
+  $("publishCapability").value = form.capability;
+  for (const id of ["publishActivityId", "publishTemplate", "publishCapability"]) $(id).disabled = planned;
+  $("publishCapabilityLabel").hidden = form.template !== "at_slot";
+  $("publishDiff").textContent = step.diff ?? "";
+  $("publishDiff").hidden = !step.diff;
+  $("publishError").hidden = true;
+  publishDialogContext = { action, planned };
+  const dialog = $("publishDialog");
+  if (!dialog.open) dialog.showModal();
+  (planned ? $("publishConfirm") : $("publishActivityId")).focus();
+}
+
+async function confirmPublishDialog() {
+  const context = publishDialogContext;
+  if (!context) return;
+  const template = $("publishTemplate").value;
+  const form = {
+    activityId: $("publishActivityId").value.trim(),
+    template,
+    capability: template === "at_slot" ? $("publishCapability").value.trim() : "",
+  };
+  const error = publishFormError(form);
+  if (error) {
+    $("publishError").textContent = error;
+    $("publishError").hidden = false;
+    return;
+  }
+  $("publishDialog").close();
+  // needs_input envia confirm:false (o Unity responde planned com o diff); planned envia confirm:true.
+  await sendPublish(context.action, buildPublishBody({ revision: context.action.revision, ...form, confirm: context.planned }));
 }
 
 // Rascunho pendente ao trocar de ação: continuar, descartar ou salvar antes (reusa o diálogo de saída).

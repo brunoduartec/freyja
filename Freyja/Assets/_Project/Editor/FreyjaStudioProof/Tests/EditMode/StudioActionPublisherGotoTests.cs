@@ -15,7 +15,7 @@ namespace Freyja.StudioProof.Tests
     // Chamadas por reflexão, como em StudioActionPublishPlanTests, porque o publicador é internal no assembly do Editor.
     public sealed class StudioActionPublisherGotoTests
     {
-        private const string Id = "studio_buscar_agua";
+        private const string Id = "studio_teste_rota_agua"; // id próprio do teste: "studio_buscar_agua" já existe de verdade em activities.json
         private const string ActionId = "0561ba65-657c-4835-a2b0-dd82efc7eb51";
         private const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         private string activitiesOriginal, recipesOriginal;

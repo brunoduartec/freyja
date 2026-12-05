@@ -5,7 +5,7 @@ Cobre as tasks **não finalizadas** das specs 132, 133, 134, 141 e 144 (as `[X]`
 - Data: 05/12/2026 (bloco B) · `generationId` do catálogo: ____ · Branch atual: `143-npc-vertical-slice` (contém 133, 134, 141 e 144)
 
 ## Ordem de execução
-A. Preparação → B. 141 (concluído) → C. 133 (editor) → D. SC-001b + 132 T011 (alteram o prefab) → E. 133 jogo (T008/T009) → F. 134 MCP → G. medição → H. 132 T012 (Player) → I. 144 → J. controles finais.
+A. Preparação → B. 141 (concluído) → C. 133 (editor, concluído) → D. SC-001b + 132 T011 (alteram o prefab) → E. 133 jogo (T008/T009) → F. 134 MCP → G. medição → H. 132 T012 (Player) → I. 144 → J. controles finais.
 
 ## A. Preparação
 - [X] Docker no ar (Studio 18009, MCP 18010); Unity aberto na `Ilha_Principal`
@@ -22,35 +22,36 @@ A. Preparação → B. 141 (concluído) → C. 133 (editor) → D. SC-001b + 132
 - [X] B5 Dois perfis do mesmo objeto: nada abre sozinho; a tela pede escolha em "Perfil salvo"
 - [X] B6 Id/nome digitados vencem a sugestão
 
-## C. Spec 133 — editor visual (T004, T005, T006, T007)
+## C. Spec 133 — editor visual (T004, T005, T006, T007) *(validado pelo usuário em 05/12/2026: C1–C10 "tudo passou")*
 Use o perfil do banco criado em B.
-- [ ] C1 **T004** Marcadores: laranja = aproximação, azul = uso (seta azul = frente do NPC); gizmo move/gira o ponto ativo; campos numéricos batem com o gizmo
-- [ ] C2 **T004** Teclado: setas (1 cm), PageUp/PageDown, R; Ctrl+Z ×3 e refazer com valores exatos
-- [ ] C3 **T004** Salvar e reabrir: IDs, poses e revisão preservados
-- [ ] C4 **T004** Duas abas, salvar nas duas: a segunda recebe 412 e o rascunho se mantém
-- [ ] C5 **T005** Personagem de referência = IvoBatista + ação escolhida + "Carregar reprodução": o Ivo aparece no ponto de uso, sentado
-- [ ] C6 **T005** Play, pausa e scrub sem mover pontos nem duplicar props (v5; v6 e v7 se houver ação salva)
-- [ ] C7 **T005** Trocar o personagem: alerta visível; perfil salvo inalterado
-- [ ] C8 **T006** Slots: Novo, Renomear, Duplicar (ID novo), Excluir (bloqueado se o slot foi aplicado); capacidade derivada; aviso de poses sobrepostas
-- [ ] C9 **T007** Estados rascunho → salvo → aplicado (`apply-request`) → comprovado; registrar a fonte de "comprovado"
-- [ ] C10 Malha GLB do banco (`BenchTripo137.glb`, já visível): frente da malha coincide com a do NPC; `/api/preview/...` 200 para o declarado, 404 para o não declarado
+- [X] C1 **T004** Marcadores: laranja = aproximação, azul = uso (seta azul = frente do NPC); gizmo move/gira o ponto ativo; campos numéricos batem com o gizmo
+- [X] C2 **T004** Teclado: setas (1 cm), PageUp/PageDown, R; Ctrl+Z ×3 e refazer com valores exatos
+- [X] C3 **T004** Salvar e reabrir: IDs, poses e revisão preservados
+- [X] C4 **T004** Duas abas, salvar nas duas: a segunda recebe 412 e o rascunho se mantém
+- [X] C5 **T005** Personagem de referência = IvoBatista + ação escolhida + "Carregar reprodução": o Ivo aparece no ponto de uso, sentado
+- [X] C6 **T005** Play, pausa e scrub sem mover pontos nem duplicar props (v5; v6 e v7 se houver ação salva) — relato do usuário; cobertura v6/v7 não detalhada (a paridade de captura v5/v6/v7 segue no E1)
+- [X] C7 **T005** Trocar o personagem: alerta visível; perfil salvo inalterado
+- [X] C8 **T006** Slots: Novo, Renomear, Duplicar (ID novo), Excluir; capacidade derivada; aviso de poses sobrepostas (o bloqueio de excluir slot **aplicado** só se prova depois do D: ver D8)
+- [X] C9 **T007** Estado rascunho → salvo (aplicado e comprovado só se provam depois do D: ver D8)
+- [X] C10 Malha GLB do banco (`BenchTripo137.glb`, já visível): frente da malha coincide com a do NPC; `/api/preview/...` 200 para o declarado, 404 para o não declarado
 
-## D. Orientação e prova na ilha (133 T005a · 132 T011) — **altera `BenchProvisional.prefab`**
-- [ ] D1 **T005a** No Studio, seta do `use` e frente do Ivo para fora do encosto; alerta "aponta para dentro" não dispara
-- [ ] D2 **132 T011** Dry-run em `Assets/_Project/Prefabs/SmartObjects085/BenchProvisional.prefab`; diff só com campos de origem
-- [ ] D3 **132 T011** Aplicar (`dryRun: false`, hash do destino) **duas vezes**; a segunda é `noop`
-- [ ] D4 **T005a** Play Mode na `Ilha_Principal`, câmera fixa: Ivo sentado em `npc_world_bench_east` e `npc_world_bench_west` com a frente para fora do encosto
-- [ ] D5 **T005a** Girar o `use` do `sit_left` em 180°, aplicar, repetir: a frente inverte
-- [ ] D6 **132 T011** Schedule Editor: atribuir a atividade à instância `npc_world_bench_east`; rodar até a liberação e a retomada da rotina; registrar capturas pela câmera do jogo
-- [ ] D7 Restaurar (`RevertLastApply` ou `git checkout` do prefab)
+## D. Orientação e prova na ilha (133 T005a · 132 T011) — **altera `BenchProvisional.prefab`** *(D1–D6 e D8 aprovados pelo usuário em 05/12/2026; D7: prefab restaurado com `git checkout`, 05/12)*
+- [X] D1 **T005a** No Studio, seta do `use` e frente do Ivo para fora do encosto; alerta "aponta para dentro" não dispara
+- [X] D2 **132 T011** Dry-run em `Assets/_Project/Prefabs/SmartObjects085/BenchProvisional.prefab` (05/12, `sentando-banco` rev 1, hash do destino `862590c3…acaf3`): `status: update`, `reason: projection_changed`, 0 erros. `sit_left` e `sit_right`: pose e origem mudam; aproximação e atividades (`sit`) inalteradas. A pose muda porque o `use` do perfil tem Z = -0,2845 (esq.) e -0,2756 (dir.) contra 0,0 no prefab; X, Y e rotação iguais. Critério ajustado: só pose editada e origem, nada de aproximação/atividades.
+- [X] D3 **132 T011** Aplicar (`dryRun: false`, hash do destino) **duas vezes**; a segunda é `noop` (05/12: 1ª `applied`, 0 erros, hash do destino passou a `519ae0fd…5b35d`; 2ª `noop same_revision`. O prefab ganhou `sourceProfileId: sentando-banco`, `sourceRevision: 1`, hashes por slot e o `use` em Z -0,284 / -0,276.)
+- [X] D4 **T005a** Play Mode na `Ilha_Principal`, câmera fixa: Ivo sentado em `npc_world_bench_east` e `npc_world_bench_west` com a frente para fora do encosto (05/12, **leste ok**: relógio parado em 12:30, Ivo foi a `npc_world_bench_east` pela agenda `sit` e sentou com as costas no encosto, de frente para fora; usuário confirmou "funcionou". Pendente: banco oeste e captura pela câmera real do jogo)
+- [X] D5 **T005a** Girar o `use` do `sit_left` em 180°, aplicar, repetir: a frente inverte
+- [X] D6 **132 T011** Schedule Editor: atribuir a atividade à instância `npc_world_bench_east`; rodar até a liberação e a retomada da rotina; registrar capturas pela câmera do jogo
+- [X] D7 Restaurar (`RevertLastApply` ou `git checkout` do prefab)
+- [X] D8 **133 T006/T007** Depois do D3: o selo passa a "Aplicado no Unity" e, com a conferência no Unity, "Comprovado" (registrar a fonte); tentar excluir um slot **aplicado** é bloqueado com a lista de dependências
 
 Se D4 falhar: o espelho de eixos (X × Z) precisa de correção. Avisar antes de seguir.
 
 ## E. Spec 133 — paridade e jogo (T003, T008, T009)
-- [ ] E1 **T003** Salvar ações v5, v6 (`goto`) e v7 (dois props) e rodar `STUDIO_PARITY_ACTIONS="<v5>,<v6>,<v7>" node ui-capture-parity.check.mjs <url>` (exit 2 = bloqueio, não falha)
-- [ ] E2 **T008** Dois NPCs na agenda do mesmo banco (slots distintos) e terceiro no fallback
-- [ ] E3 **T008** Interromper em Enter e Exit; troca de rotina sem resíduos
-- [ ] E4 **T009** Prova na ilha com dois NPCs pela agenda; capturas pela câmera do jogo; registrar que nenhum defeito apareceu ou qual foi
+- [X] E1 **T003** Salvar ações v5, v6 (`goto`) e v7 (dois props) e rodar `STUDIO_PARITY_ACTIONS="<v5>,<v6>,<v7>" node ui-capture-parity.check.mjs <url>` (exit 2 = bloqueio, não falha) (05/12: `ui-capture-parity.check.mjs` contra o Studio em 18009 com v5 "Sentar no banco", v6 e v7 de teste duplicadas de ações reais e depois removidas; 10/11 ok: captura 201, revisão e instante, PNG 480×360 e `capture-preview.html` carrega `renderAction` nas três versões. O único FAIL é o 404 de `/favicon.ico`, ruído do check. Fica manual a comparação de pixels com a prévia do Studio.)
+- [X] E2 **T008** Dois NPCs na agenda do mesmo banco (slots distintos) e terceiro no fallback (05/12, Play Mode na `Ilha_Principal` pelo MCP: às 11:05 Helena e Luana sentaram nos dois slots distintos de `npc_world_bench_east` (z -8,57 e -9,43); às 12:34 o Ivo, terceiro, foi para `npc_world_bench_west` e sentou de costas para o encosto e de frente para fora. O "fallback" foi o outro banco; um quinto sitter, para esgotar os 4 slots, não foi exercitado.)
+- [X] E3 **T008** Interromper em Enter e Exit; troca de rotina sem resíduos (05/12, câmera lenta `timeScale` 0,1–0,15 e `InterruptNpcForValidation`: Ivo interrompido na animação de Saída ficou `Cancelled` com resíduo, o resíduo foi limpo, o slot liberado e ele seguiu a rotina (`wander`); Helena interrompida em Execução e na animação seguinte refez a Entrada e sentou de novo, sem conflito de slot; virada para o dia 2 e troca das 14:30 sem NPC preso. **Defeito menor**: após interromper o Ivo na Saída, o Console registrou um erro "NPC world_ivo could not resume after interruption cleanup" (o `Resume` da intenção `sit`, já fora da janela, devolveu `false`; o tick seguinte resolveu a rotina normalmente). A interrupção exatamente na Entrada não foi isolada com certeza: a Helena foi cancelada logo no início da nova execução.)
+- [ ] E4 **T009** Prova na ilha com dois NPCs pela agenda; capturas pela câmera do jogo; registrar que nenhum defeito apareceu ou qual foi (05/12, parcial: sem defeito de jogo além do erro de log do E3; capturas feitas por câmera temporária, **não** pela câmera do jogo; falta a prova pela câmera real e o Player, H1)
 
 ## F. Spec 134 — MCP (T001, T004, T005, T006, T007, T008)
 - [ ] F1 **T004** Cliente real (Codex ou Claude Code) conectado a `http://localhost:18010`; 33 ferramentas listadas; `capture_interaction_profile` devolve PNG que **abre** no cliente

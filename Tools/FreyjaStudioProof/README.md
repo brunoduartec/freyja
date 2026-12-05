@@ -403,3 +403,9 @@ Não existe exclusão de perfil nem importação direta pelo MCP.
 ## Onde ficam os perfis de interação (spec 153)
 
 No Docker os perfis de interação são gravados em `/studio-data`, montado de `Tools/FreyjaStudioProof/studio-data/` (ignorado pelo Git; mude com `STUDIO_DATA_HOST`). Antes da spec 153 essa pasta era um `tmpfs` (memória): **os perfis sumiam a cada reinício ou recriação do container** (`up --build` inclusive). Agora eles sobrevivem; faça backup copiando a pasta. `GET /api/interaction-profiles` devolve `storage.persistent` (`true` = mount do host, `false` = tmpfs/camada do container, `null` = fora do Docker) e a tela `/interacao` avisa na linha de conexão quando é `false`.
+
+### Publicar ação como atividade (spec 155)
+
+Na tela **Ação**, o botão **Publicar** salva o rascunho (se houver), importa a revisão no Unity e a publica como atividade em `activities.json`/`recipes.json`, tudo pela ponte (`action-publish-request/response.json`). Ações já publicadas reaproveitam ID, modelo e capability; na primeira vez o painel pede os três campos e mostra o diff antes de gravar. Exige o Editor aberto em Edit Mode. API: `POST /api/actions/:id/publish` e `GET /api/actions/:id/publish/:publishId`. Salvar continua sem efeito no Unity.
+
+Na aba **Pontos**, **Publicar** salva o perfil e o aplica no prefab de destino (último registrado para o perfil, ou o caminho informado) pelo dry-run + apply da ponte; `POST /api/interaction-profiles/:id/publish`.

@@ -251,14 +251,15 @@ before(async () => {
   await copyFile(join(sourceDirectory, "action-event-state.js"), join(fixtureRoot, "action-event-state.js"));
   await copyFile(join(sourceDirectory, "action-goto.js"), join(fixtureRoot, "action-goto.js"));
   await copyFile(join(sourceDirectory, "action-catalog-compat.js"), join(fixtureRoot, "action-catalog-compat.js"));
+  await copyFile(join(sourceDirectory, "action-publish-state.js"), join(fixtureRoot, "action-publish-state.js"));
   await copyFile(join(sourceDirectory, "template-action.js"), join(fixtureRoot, "template-action.js"));
   await copyFile(join(sourceDirectory, "template-fit.js"), join(fixtureRoot, "template-fit.js"));
   await copyFile(join(sourceDirectory, "interaction-profile.js"), join(fixtureRoot, "interaction-profile.js"));
   await copyFile(join(sourceDirectory, "interaction-frame.js"), join(fixtureRoot, "interaction-frame.js"));
   await copyFile(join(sourceDirectory, "interaction-profile-service.mjs"), join(fixtureRoot, "interaction-profile-service.mjs"));
   await copyFile(join(sourceDirectory, "storage-status.mjs"), join(fixtureRoot, "storage-status.mjs"));
-  // Spec 133 (T004): página de pontos de interação servida pelo mesmo serviço (staticFiles).
-  for (const name of ["interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js"]) {
+  // Spec 133 (T004): página de pontos de interação servida pelo mesmo serviço (staticFiles); spec 155 (adendo): publicação.
+  for (const name of ["interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js", "interaction-publish-state.js", "interaction-publish-ui-state.js"]) {
     await copyFile(join(sourceDirectory, name), join(fixtureRoot, name));
   }
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);

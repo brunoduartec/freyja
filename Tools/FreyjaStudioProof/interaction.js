@@ -18,6 +18,7 @@ import { actionRigOf, alignmentOf, identityKey, playbackPlanOf, referenceCharact
 import { applyScenePrep } from "./action-scene-prep.js";
 import { visualOf, visualUrlOf } from "./interaction-visual.js";
 import { makeMarker, MARKER_COLORS } from "./interaction-markers.js";
+import { INTERACTION_PUBLISH_POLL_INTERVAL_MS, destinationInputError, publishBody, publishHttpStep, publishStep } from "./interaction-publish-ui-state.js";
 
 mountStudioShell({ active: "interaction" });
 
@@ -335,6 +336,7 @@ function renderSelects() {
     $(control).disabled = !slot;
   }
   $("saveProfile").disabled = !state;
+  $("publishProfile").disabled = !state || publishing;
   $("slotCreate").disabled = !state;
   renderPlayback();
 }
@@ -793,14 +795,15 @@ function createDraftProfile(picked, typedId) {
   resetView();
 }
 
+// Devolve true quando o perfil foi gravado; false quando houve erro ou conflito (a mensagem já está na tela).
 async function saveProfile() {
   const state = page.editor;
-  if (!state || page.dragging) return;
+  if (!state || page.dragging) return false;
   const validation = validateEditorState(state);
   if (!validation.valid) {
     notice(`Corrija antes de salvar: ${validation.errors[0].message}`, true);
     renderValidation();
-    return;
+    return false;
   }
   const isNew = state.serverRevision === null;
   const id = state.draft.id;
@@ -822,6 +825,99 @@ async function saveProfile() {
     notice(saveFailureMessage(result.status, result.body), true);
   }
   renderAll();
+  return result.ok;
+}
+
+// Publicação na aba Pontos (spec 155, adendo): salva o rascunho se preciso, envia a revisão salva e acompanha o job.
+// O servidor faz dry-run e aplicação no prefab de destino (registro de aplicações ou o caminho do diálogo).
+let publishing = false;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function showPublishStep(step) {
+  notice(step.text, step.kind === "refused" || step.kind === "failed" || step.kind === "error");
+  const diff = $("publishDiff");
+  diff.textContent = step.diff ?? "";
+  diff.hidden = !step.diff;
+}
+
+// Diálogo simples pedindo o caminho do prefab. Resolve com o caminho ou null (cancelado).
+function askDestination() {
+  const dialog = $("destinationDialog");
+  const input = $("destinationPath");
+  const error = $("destinationError");
+  input.value = "";
+  error.hidden = true;
+  dialog.showModal();
+  input.focus();
+  return new Promise((resolve) => {
+    const finish = (value) => {
+      if (dialog.open) dialog.close();
+      resolve(value);
+    };
+    $("destinationForm").onsubmit = (event) => {
+      event.preventDefault();
+      const problem = destinationInputError(input.value);
+      if (problem) {
+        error.textContent = problem;
+        error.hidden = false;
+        return;
+      }
+      finish(input.value.trim());
+    };
+    $("destinationCancel").onclick = () => finish(null);
+    dialog.oncancel = () => finish(null);
+  });
+}
+
+async function publishProfile() {
+  if (!page.editor || publishing || page.dragging) return;
+  publishing = true;
+  renderSelects();
+  try {
+    if (isDirty(page.editor) || page.editor.serverRevision === null) {
+      notice("Salvando o rascunho antes de publicar…");
+      const saved = await saveProfile();
+      if (!saved || !page.editor || isDirty(page.editor)) return;
+    }
+    const id = page.editor.draft.id;
+    const revision = page.editor.serverRevision;
+    const post = (destinationPath) => api(`/api/interaction-profiles/${encodeURIComponent(id)}/publish`,
+      { method: "POST", body: publishBody({ revision, destinationPath }) });
+    let started = await post(undefined);
+    if (started.status === 422 && started.body?.code === "destination_required") {
+      notice("Este perfil ainda não tem prefab de destino. Informe o caminho do prefab.");
+      const destinationPath = await askDestination();
+      if (!destinationPath) {
+        notice("Publicação cancelada: nenhum prefab informado.");
+        return;
+      }
+      started = await post(destinationPath);
+    }
+    if (!started.ok) {
+      showPublishStep(publishHttpStep(started.status, started.body));
+      return;
+    }
+    const publishId = started.body.publishId;
+    for (;;) {
+      const polled = await api(`/api/interaction-profiles/${encodeURIComponent(id)}/publish/${encodeURIComponent(publishId)}`);
+      if (!polled.ok) {
+        showPublishStep(publishHttpStep(polled.status, polled.body));
+        return;
+      }
+      const step = publishStep(polled.body);
+      if (step.kind === "wait") {
+        notice(step.text);
+        await sleep(INTERACTION_PUBLISH_POLL_INTERVAL_MS);
+        continue;
+      }
+      showPublishStep(step);
+      if (step.kind === "applied" || step.kind === "noop") await refreshApplyStatus(id);
+      return;
+    }
+  } finally {
+    publishing = false;
+    renderAll();
+  }
 }
 
 // Inicialização: catálogos e perfis; sem catálogo de interação ou objetos, a tela diz isso em vez de inventar dados.
@@ -875,6 +971,7 @@ async function loadData() {
 $("openProfile").addEventListener("click", openSelectedProfile);
 $("createProfile").addEventListener("click", () => editObject().catch((error) => notice(error.message, true)));
 $("saveProfile").addEventListener("click", saveProfile);
+$("publishProfile").addEventListener("click", () => publishProfile().catch((error) => notice(error.message, true)));
 window.addEventListener("beforeunload", (event) => {
   if (page.editor && isDirty(page.editor)) event.preventDefault();
 });

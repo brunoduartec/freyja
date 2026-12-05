@@ -271,6 +271,7 @@
             <div class="action-footer-row">
               <button id="restoreActionPreview" type="button" hidden>Voltar ao preview atual</button>
               <button id="saveAction" class="primary" type="button" disabled>Salvar ação</button>
+              <button id="publishAction" type="button" disabled>Publicar</button>
               <output id="actionVersion" class="action-version" title="Versão do documento gravado"></output>
             </div>
           </div>
@@ -419,6 +420,19 @@
         <button type="button" data-choice="stay">Continuar editando</button>
         <button type="button" data-choice="discard">Descartar e trocar</button>
         <button type="button" data-choice="save" class="primary">Salvar e trocar</button>
+      </div>
+    </dialog>
+    <dialog id="publishDialog" aria-labelledby="publishTitle">
+      <h2 id="publishTitle">Publicar como atividade</h2>
+      <p id="publishMessage" class="hint">Confirme os dados antes de publicar no Unity.</p>
+      <label for="publishActivityId">ID da atividade <input id="publishActivityId" type="text" autocomplete="off" spellcheck="false" placeholder="studio_sentar_banco"></label>
+      <label for="publishTemplate">Modelo <select id="publishTemplate"><option value="in_place">in_place (no lugar)</option><option value="at_slot">at_slot (em slot)</option></select></label>
+      <label id="publishCapabilityLabel" for="publishCapability" hidden>Capability <input id="publishCapability" type="text" autocomplete="off" spellcheck="false"></label>
+      <pre id="publishDiff" class="hint" hidden></pre>
+      <p id="publishError" class="hint" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="publishCancel">Cancelar</button>
+        <button type="button" id="publishConfirm" class="primary">Confirmar publicação</button>
       </div>
     </dialog>
     <dialog id="authoringDialog" aria-labelledby="authoringTitle">
