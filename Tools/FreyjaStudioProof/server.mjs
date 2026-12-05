@@ -1241,6 +1241,32 @@ async function readInteractionCatalog() {
       !catalog.activityCapabilities || typeof catalog.activityCapabilities !== "object") throw httpError(503, "Catálogo de interação inválido.");
   return catalog;
 }
+// Spec 152 (T003): só a rota GET /api/interaction-catalog usa esta cópia enriquecida (a validação de perfil lê o catálogo cru).
+// `name` vem do documento salvo da ação; ação sem documento fica só com id/revisão/capability; ação ilegível vira log e segue sem nome.
+// `unpublished`: ações salvas no Studio que não estão no catálogo, ordenadas por nome.
+async function enrichInteractionCatalog(catalog) {
+  const logSkipped = (id, error) => console.error(JSON.stringify({ tool: "interaction_catalog", skipped: id, status: error.status ?? 500 }));
+  const saved = new Map();
+  let names = [];
+  try {
+    await ensureActionsRoot();
+    names = (await readdir(actionsRoot)).filter(name => name.endsWith(".json") && actionUuid.test(name.slice(0, -5))).map(name => name.slice(0, -5));
+  } catch (error) { logSkipped("actions-directory", error); }
+  for (const id of new Set([...Object.keys(catalog.actions), ...names])) {
+    try { saved.set(id, await readAction(id)); }
+    catch (error) { if (error.status !== 404) logSkipped(id, error); }
+  }
+  const actions = {};
+  for (const [id, entry] of Object.entries(catalog.actions)) {
+    const document = saved.get(id);
+    actions[id] = typeof document?.name === "string" ? { ...entry, name: document.name } : { ...entry };
+  }
+  const unpublished = [...saved.entries()]
+    .filter(([id]) => !Object.hasOwn(catalog.actions, id))
+    .map(([id, document]) => ({ id, name: document.name }))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), "pt-BR"));
+  return { ...catalog, actions, unpublished };
+}
 // Aplicações no Unity que usam um perfil: lista [{ profileId, ... }]. Sem lista, a exclusão é recusada (503).
 async function readInteractionDependencies(id) {
   let list;
@@ -2405,7 +2431,7 @@ async function handle(req, res) {
     try {
       const catalog = await readInteractionCatalog();
       if (!catalog) return response(res, 404, { error: "Catálogo de interação ausente: exporte pelo Unity.", code: "catalog_missing" }, { "Cache-Control": "no-store" });
-      return response(res, 200, catalog, { "Cache-Control": "no-store" });
+      return response(res, 200, await enrichInteractionCatalog(catalog), { "Cache-Control": "no-store" });
     } catch (error) {
       return response(res, error.status ?? 500, { error: error.message, code: "catalog_invalid" }, { "Cache-Control": "no-store" });
     }

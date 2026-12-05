@@ -8,7 +8,7 @@ import { mountStudioShell } from "./studio-shell.js";
 import {
   appliedRevisionOf, boundsInThree, capacityText, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
   defaultSlotPoses, facingReport, hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
-  saveFailureMessage, slotRows, statusText, suggestProfileIdentity, editTargetOf, nextStepHint,
+  saveFailureMessage, slotRows, statusText, suggestProfileIdentity, editTargetOf, nextStepHint, actionOptions, unpublishedHelp,
 } from "./interaction-editor-view.js";
 import {
   beginGesture, canRedo, canUndo, createSlot, deleteSlot, duplicateSlot, endGesture, getSelectedSlot, getStatus, isDirty,
@@ -442,9 +442,10 @@ function currentObjectRecord() {
 // Ações do slot selecionado (slot.action vem de interactionCatalog.actions; a revisão é o token texto publicado).
 
 function fillCatalogSelects() {
-  const actions = page.interactionCatalog?.actions ?? {};
+  // Spec 152 (T005): rótulo com o nome da ação; o id fica no tooltip e continua sendo o valor gravado no perfil.
   $("actionSelect").replaceChildren(new Option("— escolha uma ação publicada —", ""),
-    ...Object.keys(actions).map((id) => new Option(`${id} · ${actions[id].capability}`, id)));
+    ...actionOptions(page.interactionCatalog).map(({ value, label, title }) => Object.assign(new Option(label, value), { title })));
+  $("actionHelp").textContent = unpublishedHelp(page.interactionCatalog);
   const capabilities = page.interactionCatalog?.activityCapabilities ?? {};
   $("activitySelect").replaceChildren(...Object.keys(capabilities).map((id) => new Option(`${id} (${capabilities[id]})`, id)));
 }

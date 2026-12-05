@@ -130,6 +130,12 @@ async function runChecks(page, errors, pageErrors, { fixture }) {
   check("objeto interativo da fixture na lista", (await page.locator("#objectSelect option").count()) === 1);
   check("ação publicada e atividade no catálogo", (await page.locator("#actionSelect option").count()) >= 2 &&
     (await page.locator("#activitySelect option").count()) === 1);
+  // Spec 152: a fixture não tem documento da ação no Studio, então o rótulo cai para o id curto; o tooltip traz o id completo.
+  const actionOption = page.locator("#actionSelect option", { hasText: ACTION_ID.slice(0, 8) });
+  check("seletor mostra id curto quando a ação não tem nome", (await actionOption.count()) === 1 &&
+    (await actionOption.textContent()).trim() === `${ACTION_ID.slice(0, 8)}… · sit`, await actionOption.count() ? await actionOption.textContent() : "sem opção");
+  check("tooltip da opção traz o id completo", (await actionOption.getAttribute("title")) === ACTION_ID);
+  check("linha de ajuda explica a origem da lista", /publicadas como atividade no Unity/.test(await page.textContent("#actionHelp")));
   check("sem aviso de catálogo ausente", await page.locator("#catalogNotice").isHidden());
   check("dica de próximo passo antes de editar", /Editar este objeto/.test(await page.textContent("#nextStep")));
   const suggestedId = await page.getAttribute("#profileId", "placeholder");
