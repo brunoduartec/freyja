@@ -1,0 +1,2 @@
+Partida (-37.000, 18.021, 31.000), chegada (-37.482, 17.676, 34.790)
+Deslocamento horizontal 3.821 m, apoio 76/85 passos
