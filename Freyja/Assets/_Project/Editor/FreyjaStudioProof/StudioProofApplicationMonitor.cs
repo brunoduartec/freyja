@@ -27,6 +27,7 @@ namespace Freyja.StudioProof.Editor
         private static bool preparationInFlight;
         private static bool applicationInFlight;
         private static bool actionImportInFlight;
+        private static bool actionPublishInFlight;
         private static bool scheduleDayInFlight;
         private static bool animationFoldersInFlight;
         private static bool animationBatchInFlight;
@@ -66,6 +67,11 @@ namespace Freyja.StudioProof.Editor
             if (!actionImportInFlight)
             {
                 try { ProcessActionImportRequest(); }
+                catch (Exception exception) { Debug.LogException(exception); }
+            }
+            if (!actionPublishInFlight)
+            {
+                try { ProcessActionPublishRequest(); }
                 catch (Exception exception) { Debug.LogException(exception); }
             }
             if (!scheduleDayInFlight)
@@ -323,6 +329,15 @@ namespace Freyja.StudioProof.Editor
             {
                 if (File.Exists(temporary)) File.Delete(temporary);
             }
+        }
+
+        // Publicação de ação (spec 155): um pedido por vez; a decisão fica em StudioProofActionPublishBridge.
+        private static void ProcessActionPublishRequest()
+        {
+            if (!File.Exists(Path.Combine(FolderBridgeRoot, StudioProofActionPublishBridge.RequestFileName))) return;
+            actionPublishInFlight = true;
+            try { StudioProofActionPublishBridge.Handle(FolderBridgeRoot); }
+            finally { actionPublishInFlight = false; }
         }
 
         [Serializable] internal sealed class ScheduleDayRequest { public string requestId; public string createdAtUtc; public string dayOfWeek; public string weather; public string[] flags; }

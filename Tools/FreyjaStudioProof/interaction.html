@@ -109,8 +109,25 @@
         <p class="notice" id="facingAlert" role="status" hidden>Alerta de autoria: a frente do ponto de uso aponta para dentro do objeto.</p>
         <button type="button" id="turnUse">Girar ponto ativo 15°</button>
         <ul id="validationList" class="validation" aria-label="Avisos de validação"></ul>
-        <button type="button" id="saveProfile" class="primary">Salvar perfil</button>
+        <div class="publish-row">
+          <button type="button" id="saveProfile" class="primary">Salvar perfil</button>
+          <button type="button" id="publishProfile" disabled>Publicar</button>
+        </div>
         <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        <pre id="publishDiff" class="publish-diff" aria-label="Diff do prefab" hidden></pre>
+        <dialog id="destinationDialog" aria-labelledby="destinationTitle">
+          <form id="destinationForm">
+            <h2 id="destinationTitle">Prefab de destino</h2>
+            <p class="hint">Este perfil ainda não foi aplicado em nenhum prefab. Informe o arquivo .prefab em Assets/.</p>
+            <label class="field"><span>Caminho do prefab</span>
+              <input id="destinationPath" type="text" autocomplete="off" spellcheck="false" placeholder="Assets/…/Objeto.prefab"></label>
+            <p class="notice" id="destinationError" role="status" hidden></p>
+            <div class="publish-row">
+              <button type="button" id="destinationCancel">Cancelar</button>
+              <button type="submit" id="destinationConfirm" class="primary">Confirmar</button>
+            </div>
+          </form>
+        </dialog>
       </aside>
     </main>
     <script type="module" src="./interaction.js"></script>

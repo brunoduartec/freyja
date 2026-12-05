@@ -13,6 +13,8 @@ import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
 import { AnimationBridgeError, AnimationFolderService, KNOWN_SUGGESTIONS, validateBatchIds } from "./animation-folders-service.mjs";
 import { GOTO_SCHEMA_VERSION, GotoRuleError, hasGoto, isGotoSegment, locationIndex, validateDestination, validateGotoSegmentShape, validateGotoSequence } from "./action-goto.js";
 import { catalogCompatibility } from "./action-catalog-compat.js";
+import { ACTIVITY_ID_PATTERN, PUBLISH_TEMPLATES, publishFailureMessage } from "./action-publish-state.js";
+import { interactionPublishMessage } from "./interaction-publish-state.js";
 import { createRoutineDayService, RoutineError } from "./routine-day-service.mjs";
 import { clipTimeToEffective, effectiveDuration, eventInCrossfadeWindow, layoutSequence, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
 import { propPlansOf, sequenceTimingsOf } from "./action-scene-prep.js";
@@ -57,6 +59,8 @@ const attachmentApplyRequestPath = join(sourceFolderBridgeRoot, "attachment-appl
 const attachmentApplyResponsePath = join(sourceFolderBridgeRoot, "attachment-apply-response.json");
 const actionImportRequestPath = join(sourceFolderBridgeRoot, "action-import-request.json");
 const actionImportResponsePath = join(sourceFolderBridgeRoot, "action-import-response.json");
+const actionPublishRequestPath = join(sourceFolderBridgeRoot, "action-publish-request.json");
+const actionPublishResponsePath = join(sourceFolderBridgeRoot, "action-publish-response.json");
 const agentToken = process.env.STUDIO_AGENT_TOKEN;
 const documentPath = resolve(dataRoot, "attachment.json");
 const unityStatusPath = resolve(process.env.STUDIO_UNITY_STATUS_PATH ?? resolve(dataRoot, "unity-application-status.json"));
@@ -84,6 +88,10 @@ const SOURCE_FOLDER_REQUEST_TTL_MS = 120_000;
 const SOURCE_PREPARATION_REQUEST_TTL_MS = 180_000;
 const ATTACHMENT_APPLY_REQUEST_TTL_MS = 180_000;
 const ACTION_IMPORT_REQUEST_TTL_MS = 180_000;
+// Spec 155: TTL do pedido de publicação; o env existe só para o teste de expiração não esperar 3 minutos.
+const ACTION_PUBLISH_REQUEST_TTL_MS = Number(process.env.STUDIO_ACTION_PUBLISH_TTL_MS ?? 180_000);
+// Spec 155 (adendo, Pontos): TTL de cada pedido dry-run/apply ao Unity; o env existe só para o teste de expiração.
+const INTERACTION_PUBLISH_TTL_MS = Number(process.env.STUDIO_INTERACTION_PUBLISH_TTL_MS ?? 180_000);
 const MAX_SOURCE_PREPARATION_ITEMS = 8;
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const PNG_CRC_TABLE = Uint32Array.from({ length: 256 }, (_, value) => {
@@ -117,10 +125,10 @@ async function safePath(base, requested) {
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const staticFiles = new Set(["prop-instances-state.js", "action-panel-state.js", "action-goto.js", "action-catalog-compat.js", "index.html","templates.html", "templates.js", "templates.css",
-  "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-timing-state.js", "action-scene-prep.js", "action-timeline.js",
+  "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-publish-ui-state.js", "action-publish-state.js", "action-timing-state.js", "action-scene-prep.js", "action-timeline.js",
   "attachment-transform.js", "interaction-frame.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js",
-  "interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js", "interaction-markers.js"]);
+  "interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js", "interaction-markers.js", "interaction-publish-state.js", "interaction-publish-ui-state.js"]);
 
 function httpError(status, message) {
   return Object.assign(new Error(message), { status });
@@ -1288,14 +1296,18 @@ async function readInteractionDependencies(id) {
 const interactionApplyRequestPath = join(sourceFolderBridgeRoot, "interaction-apply-request.json");
 const interactionApplyResponsePath = join(sourceFolderBridgeRoot, "interaction-apply-response.json");
 const APPLY_REQUEST_FIELDS = ["dryRun", "destinationPath", "expectedDestinationHash"];
+// Destino de aplicação: prefab (.prefab) dentro de Assets/, sem subir de pasta nem barra invertida.
+function isPrefabDestination(destination) {
+  return typeof destination === "string" && destination.startsWith("Assets/") && destination.endsWith(".prefab") &&
+    !destination.includes("..") && !destination.includes("\\") && destination.length <= 200;
+}
 function applyRequestErrors(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) return [{ path: "", code: "invalid_type", message: "O pedido precisa ser um objeto JSON." }];
   const errors = Object.keys(input).filter((key) => !APPLY_REQUEST_FIELDS.includes(key))
     .map((key) => ({ path: key, code: "unknown_field", message: `Campo "${key}" não existe no pedido de aplicação.` }));
   if (typeof input.dryRun !== "boolean") errors.push({ path: "dryRun", code: "invalid_dry_run", message: "dryRun: true (prévia) ou false (aplicar)." });
   const destination = input.destinationPath;
-  if (typeof destination !== "string" || !destination.startsWith("Assets/") || !destination.endsWith(".prefab") ||
-      destination.includes("..") || destination.includes("\\") || destination.length > 200) {
+  if (!isPrefabDestination(destination)) {
     errors.push({ path: "destinationPath", code: "invalid_destination", message: "Destino: prefab (.prefab) dentro de Assets/." });
   }
   if (input.dryRun === false && !(typeof input.expectedDestinationHash === "string" && /^[a-f0-9]{64}$/.test(input.expectedDestinationHash))) {
@@ -1344,6 +1356,131 @@ async function interactionApplyStatus(id) {
   throw new InteractionProfileError(404, "Nenhum pedido de aplicação para este perfil.", "apply_request_not_found");
 }
 
+// Publicação de perfil na aba Pontos (spec 155, adendo): dry-run e apply passam por requestInteractionApply (sem escrita
+// própria na ponte), encadeados num job em memória, um por vez. Destino: o pedido ou o último prefab registrado para o perfil.
+const interactionPublishJobs = new Map();
+const INTERACTION_PUBLISH_FIELDS = ["revision", "destinationPath"];
+const INTERACTION_PUBLISH_POLL_MS = 500;
+
+// Último prefab em que o perfil foi aplicado (registro gravado pelo Unity). Sem registro: null.
+async function latestApplicationPrefab(id) {
+  let list;
+  try { list = JSON.parse(await readFile(interactionApplicationsPath, "utf8")); }
+  catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw httpError(503, "Registro de aplicações ilegível; informe o prefab de destino.");
+  }
+  if (!Array.isArray(list)) throw httpError(503, "Registro de aplicações inválido; informe o prefab de destino.");
+  const entries = list.filter(entry => entry?.profileId === id && isPrefabDestination(entry.prefab))
+    .sort((a, b) => String(b.appliedUtc).localeCompare(String(a.appliedUtc)));
+  return entries[0]?.prefab ?? null;
+}
+
+function interactionPublishErrors(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return [{ path: "", code: "invalid_type", message: "O pedido precisa ser um objeto JSON." }];
+  const errors = Object.keys(input).filter(key => !INTERACTION_PUBLISH_FIELDS.includes(key))
+    .map(key => ({ path: key, code: "unknown_field", message: `Campo "${key}" não existe na publicação.` }));
+  if (!Number.isInteger(input.revision) || input.revision < 1) errors.push({ path: "revision", code: "invalid_revision", message: "revision: inteiro a partir de 1." });
+  if (input.destinationPath !== undefined && !isPrefabDestination(input.destinationPath)) {
+    errors.push({ path: "destinationPath", code: "invalid_destination", message: "Destino: prefab (.prefab) dentro de Assets/." });
+  }
+  return errors;
+}
+
+async function requestInteractionPublish(id, input) {
+  const errors = interactionPublishErrors(input);
+  if (errors.length) throw new InteractionProfileError(422, "Pedido de publicação inválido: corrija os campos indicados.", "invalid_publish_request", { errors });
+  const doc = await interactionProfiles.get(id);
+  if (doc.revision !== input.revision) {
+    throw new InteractionProfileError(412, `Revisão ${input.revision} desatualizada; a atual é ${doc.revision}. Releia o perfil.`,
+      "revision_conflict", { currentRevision: doc.revision });
+  }
+  await interactionProfiles.assertValid(doc);
+  const destinationPath = input.destinationPath ?? await latestApplicationPrefab(id);
+  if (!destinationPath) {
+    throw Object.assign(new InteractionProfileError(422, interactionPublishMessage("destination_required"), "destination_required"), { field: "destinationPath" });
+  }
+  const pending = await pendingApplyRequest();
+  // Checagem e registro do job sem await entre elas: dois POSTs não passam juntos.
+  if ([...interactionPublishJobs.values()].some(job => !job.result)) {
+    throw new InteractionProfileError(409, "Já existe uma publicação de perfil em andamento.", "publish_in_progress");
+  }
+  if (pending) throw new InteractionProfileError(409, interactionPublishMessage("apply_pending"), "apply_pending", { pendingRequestId: pending.requestId });
+  const job = { publishId: randomUUID(), profileId: id, revision: doc.revision, destinationPath, stage: "previewing", result: null };
+  for (const [key, entry] of interactionPublishJobs) if (entry.result) interactionPublishJobs.delete(key);
+  interactionPublishJobs.set(job.publishId, job);
+  void runInteractionPublish(job);
+  return { publishId: job.publishId, profileId: id, revision: job.revision, destinationPath, stage: job.stage };
+}
+
+// Espera a resposta do pedido aceito (pelo requestId, não pelo último do perfil). Passado o TTL, expira o pedido.
+async function interactionApplyRound(job, { dryRun, expectedDestinationHash }) {
+  const startedAt = Date.now();
+  const accepted = await requestInteractionApply(job.profileId, job.revision,
+    { dryRun, destinationPath: job.destinationPath, ...(dryRun ? {} : { expectedDestinationHash }) });
+  for (;;) {
+    const result = await readJsonFile(interactionApplyResponsePath);
+    if (result?.requestId === accepted.requestId) return result;
+    if (Date.now() - startedAt >= INTERACTION_PUBLISH_TTL_MS) return expireInteractionApply(accepted);
+    await publishSleep(INTERACTION_PUBLISH_POLL_MS);
+  }
+}
+
+// Como na publicação de ação: grava a resposta "expired" e tira o pedido da ponte antes de o Unity agir nele.
+async function expireInteractionApply(accepted) {
+  const late = await readJsonFile(interactionApplyResponsePath);
+  if (late?.requestId === accepted.requestId) return late;
+  const expired = { requestId: accepted.requestId, profileId: accepted.profileId, revision: accepted.revision, dryRun: accepted.dryRun,
+    destinationPath: accepted.destinationPath, status: "expired", reason: "unity_timeout", diff: null, destinationHash: null, errors: [] };
+  const current = await readJsonFile(interactionApplyRequestPath);
+  if (current?.requestId === accepted.requestId) {
+    await writeAtomicJson(interactionApplyResponsePath, expired);
+    await rm(interactionApplyRequestPath, { force: true });
+  }
+  return expired;
+}
+
+// Resposta do Unity -> resultado do job. "update"/"noop" na prévia seguem para a aplicação; o resto é desfecho.
+function outcomeOf(result) {
+  if (result.status === "expired") return { status: "expired", code: "expired", reason: "unity_timeout" };
+  const diff = result.diff ?? null;
+  const errors = result.errors ?? [];
+  if (result.status === "applied" || result.status === "noop") return { status: result.status, reason: result.reason ?? null, diff, errors };
+  if (["refused", "rejected", "blocked_manual_edit"].includes(result.status)) {
+    return { status: "refused", code: result.reason, reason: result.reason ?? null, diff, errors };
+  }
+  return { status: "failed", code: result.status === "rolled_back" ? "rolled_back" : result.reason, reason: result.reason ?? null, diff, errors };
+}
+
+function finishInteractionPublish(job, { status, code = null, reason = null, diff = null, errors = [] }) {
+  const done = status === "applied" || status === "noop";
+  job.stage = done ? "done" : "failed";
+  job.result = { publishId: job.publishId, profileId: job.profileId, revision: job.revision, destinationPath: job.destinationPath,
+    stage: job.stage, status, reason, message: done ? null : interactionPublishMessage(code ?? reason), diff, errors };
+}
+
+async function runInteractionPublish(job) {
+  try {
+    job.stage = "previewing";
+    const preview = await interactionApplyRound(job, { dryRun: true });
+    if (!["update", "noop"].includes(preview.status)) return finishInteractionPublish(job, outcomeOf(preview));
+    if (!/^[a-f0-9]{64}$/.test(preview.destinationHash ?? "")) return finishInteractionPublish(job, { status: "failed", code: "hash_missing", reason: "hash_missing" });
+    job.stage = "applying";
+    // Aplica com o hash lido na prévia: se o prefab mudou, o Unity recusa com o diff atual e não sobrescreve.
+    const applied = await interactionApplyRound(job, { dryRun: false, expectedDestinationHash: preview.destinationHash });
+    return finishInteractionPublish(job, outcomeOf(applied));
+  } catch (error) {
+    const code = error.code ?? null;
+    finishInteractionPublish(job, { status: "failed", code, reason: code });
+  }
+}
+
+async function interactionPublishStatus(id, publishId) {
+  if (!/^[0-9a-f-]{36}$/.test(publishId)) throw new InteractionProfileError(400, "ID de publicação inválido.", "invalid_publish_id", { field: "publishId" });
+  const job = interactionPublishJobs.get(publishId);
+  if (!job || job.profileId !== id) throw new InteractionProfileError(404, "Publicação não encontrada.", "publish_not_found", { field: "publishId" });
+  return job.result ?? { publishId, profileId: id, revision: job.revision, destinationPath: job.destinationPath, stage: job.stage, status: "pending" };
+}
 
 // Captura de perfil (spec 134, FR-003): objeto, marcadores e a ação publicada no ponto de uso do slot, pela mesma preparação
 // do editor. O PNG vem com revisão do perfil, geração do catálogo, slot e instante; nada é gravado no perfil.
@@ -1458,6 +1595,14 @@ async function handleInteractionProfiles(req, res, url) {
     }
     throw new InteractionProfileError(404, "Operação desconhecida.", "operation");
   }
+  const publishMatch = route.match(/^\/([^/]+)\/publish(?:\/([^/]+))?$/);
+  if (publishMatch) {
+    const [, id, publishId] = publishMatch;
+    if (!PROFILE_ID_PATTERN.test(id)) throw Object.assign(new InteractionProfileError(400, "ID inválido.", "invalid_id"), { field: "id" });
+    if (req.method === "POST" && !publishId) return response(res, 202, await requestInteractionPublish(id, await readBody(req, 2_048)), noStore);
+    if (req.method === "GET" && publishId) return response(res, 200, await interactionPublishStatus(id, publishId), noStore);
+    throw new InteractionProfileError(404, "Operação desconhecida.", "operation");
+  }
   const captureMatch = route.match(/^\/([^/]+)\/capture$/);
   if (captureMatch && req.method === "POST") {
     if (!PROFILE_ID_PATTERN.test(captureMatch[1])) throw Object.assign(new InteractionProfileError(400, "ID inválido.", "invalid_id"), { field: "id" });
@@ -1509,6 +1654,14 @@ async function handleActions(req, res, url) {
   const send =(status, value) => response(res, status, value, { "Cache-Control": "no-store", ...(value?.revision ? { ETag: '"' + value.revision + '"' } : {}) });
   const route = url.pathname.slice("/api/actions".length);
   if (req.method === "GET" && route === "") return send(200, await listActions(url.searchParams));
+  const publishRoute = route.match(/^\/([^/]+)\/publish(?:\/([^/]+))?$/);
+  if (publishRoute) {
+    const [, id, publishId] = publishRoute;
+    if (!actionUuid.test(id)) throw actionError(400, "id", "ID inválido.");
+    if (req.method === "POST" && !publishId) return send(202, await requestActionPublish(id, await readBody(req, 2_048)));
+    if (req.method === "GET" && publishId) return send(200, await actionPublishStatus(id, publishId));
+    throw actionError(404, "operation", "Operação desconhecida.");
+  }
   const operation = route.match(/^\/([^/]+)\/(duplicate|capture|import)(?:\/([^/]+))?$/);
   if (operation) {
     const [, id, name, requestId] = operation;
@@ -1890,6 +2043,7 @@ async function requestActionImport(id, input) {
         hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS),
         hasPendingBridgeRequest(attachmentApplyRequestPath, attachmentApplyResponsePath, ATTACHMENT_APPLY_REQUEST_TTL_MS),
         hasPendingBridgeRequest(actionImportRequestPath, actionImportResponsePath, ACTION_IMPORT_REQUEST_TTL_MS),
+        hasPendingBridgeRequest(actionPublishRequestPath, actionPublishResponsePath, ACTION_PUBLISH_REQUEST_TTL_MS),
       ]);
       if (pending.some(Boolean)) throw httpError(409, "O Unity já está processando outra solicitação.");
       await rm(actionImportResponsePath, { force: true });
@@ -1912,6 +2066,130 @@ async function actionImportStatus(id, requestId) {
     return expired;
   }
   return { requestId, actionId: id, revision: current.revision, destinationPath: current.destinationPath, status: "pending" };
+}
+
+// Publicação de ação (spec 155): import pela ponte, pedido de publicação e espera da resposta do Unity.
+// Um job por vez, em memória; sem estado persistente (reiniciar o servidor descarta o job, repetir é seguro).
+const actionPublishJobs = new Map();
+const ACTION_PUBLISH_BODY_FIELDS = ["revision", "activityId", "template", "capability", "confirm"];
+const ACTION_PUBLISH_OUTCOMES = ["published", "noop", "planned", "needs_input", "refused", "failed", "expired"];
+const ACTION_PUBLISH_POLL_MS = 500;
+const publishSleep = (ms) => new Promise(resolvePromise => setTimeout(resolvePromise, ms));
+
+function validatePublishInput(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).some(key => !ACTION_PUBLISH_BODY_FIELDS.includes(key))) {
+    throw actionError(400, "document", "Campos de publicação ausentes ou não suportados.");
+  }
+  if (typeof input.revision !== "string" || !/^[a-f0-9]{64}$/.test(input.revision)) throw actionError(422, "revision", "Revisão inválida.");
+  const fields = { revision: input.revision, activityId: null, template: null, capability: null, confirm: input.confirm === true };
+  if (input.confirm !== undefined && typeof input.confirm !== "boolean") throw actionError(422, "confirm", "Confirmação deve ser verdadeira ou falsa.");
+  if (input.activityId !== undefined) {
+    if (typeof input.activityId !== "string" || !ACTIVITY_ID_PATTERN.test(input.activityId)) {
+      throw actionError(422, "activityId", "ID de atividade deve ser studio_ seguido de 3 a 40 letras minúsculas, números ou _.");
+    }
+    fields.activityId = input.activityId;
+  }
+  if (input.template !== undefined) {
+    if (!PUBLISH_TEMPLATES.includes(input.template)) throw actionError(422, "template", "Modelo deve ser in_place ou at_slot.");
+    fields.template = input.template;
+  }
+  if (input.capability !== undefined) {
+    if (input.template !== "at_slot") throw actionError(422, "capability", "Capacidade só se aplica ao modelo at_slot.");
+    if (typeof input.capability !== "string" || !/^[A-Za-z0-9_.:\/-]{1,64}$/.test(input.capability)) {
+      throw actionError(422, "capability", "Capacidade deve ser um texto curto sem espaços.");
+    }
+    fields.capability = input.capability;
+  }
+  return fields;
+}
+
+async function anyActionBridgeRequestPending() {
+  const pending = await Promise.all([
+    hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS),
+    hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS),
+    hasPendingBridgeRequest(attachmentApplyRequestPath, attachmentApplyResponsePath, ATTACHMENT_APPLY_REQUEST_TTL_MS),
+    hasPendingBridgeRequest(actionImportRequestPath, actionImportResponsePath, ACTION_IMPORT_REQUEST_TTL_MS),
+    hasPendingBridgeRequest(actionPublishRequestPath, actionPublishResponsePath, ACTION_PUBLISH_REQUEST_TTL_MS),
+  ]);
+  return pending.some(Boolean);
+}
+
+async function requestActionPublish(id, input) {
+  const fields = validatePublishInput(input);
+  return actionLock(id, async () => {
+    const action = await readAction(id);
+    if (fields.revision !== action.revision) throw actionError(409, "revision", "A revisão solicitada não é a atual.");
+    await validateActionCatalog(action, 409);
+    const job = { publishId: randomUUID(), actionId: id, revision: action.revision, fields, stage: "importing", result: null };
+    // Checagem e registro do job na mesma fila da ponte: dois POSTs não passam juntos.
+    await serializeBridgeRequestWrite(async () => {
+      if ([...actionPublishJobs.values()].some(entry => !entry.result)) throw httpError(409, "Já existe uma publicação em andamento.");
+      if (await anyActionBridgeRequestPending()) throw httpError(409, "O Unity já está processando outra solicitação.");
+      for (const [key, entry] of actionPublishJobs) if (entry.result) actionPublishJobs.delete(key);
+      actionPublishJobs.set(job.publishId, job);
+    });
+    void runActionPublish(job);
+    return { publishId: job.publishId, actionId: id, revision: job.revision, stage: job.stage };
+  });
+}
+
+function finishActionPublish(job, outcome = {}) {
+  const status = ACTION_PUBLISH_OUTCOMES.includes(outcome.status) ? outcome.status : "failed";
+  const stage = { published: "done", noop: "done", planned: "planned", needs_input: "needs_input" }[status] ?? "failed";
+  const failed = ["refused", "failed", "expired"].includes(status);
+  job.stage = stage;
+  job.result = { publishId: job.publishId, actionId: job.actionId, revision: job.revision, stage, status,
+    diagnostic: outcome.diagnostic ?? null,
+    message: failed ? (outcome.message ?? publishFailureMessage(status, outcome.diagnostic)) : null,
+    diff: outcome.diff ?? null, suggestions: outcome.suggestions ?? null, activityId: outcome.activityId ?? null };
+}
+
+async function runActionPublish(job) {
+  try {
+    const imported = await requestActionImport(job.actionId, { revision: job.revision });
+    for (;;) {
+      const status = await actionImportStatus(job.actionId, imported.requestId);
+      if (status.status === "applied" || status.status === "already-applied") break;
+      if (status.status !== "pending") {
+        return finishActionPublish(job, { status: ["refused", "expired"].includes(status.status) ? status.status : "failed",
+          diagnostic: status.diagnostic ?? null });
+      }
+      await publishSleep(ACTION_PUBLISH_POLL_MS);
+    }
+    job.stage = "publishing";
+    const requestId = randomUUID();
+    const request = { requestId, actionId: job.actionId, revision: job.revision, activityId: job.fields.activityId,
+      template: job.fields.template, capability: job.fields.capability, confirm: job.fields.confirm,
+      createdAtUtc: new Date().toISOString(), status: "pending" };
+    await serializeBridgeRequestWrite(async () => {
+      if (await anyActionBridgeRequestPending()) throw httpError(409, "O Unity já está processando outra solicitação.");
+      await rm(actionPublishResponsePath, { force: true });
+      await writeAtomicJson(actionPublishRequestPath, request);
+    });
+    for (;;) {
+      const response = await readJsonFile(actionPublishResponsePath);
+      if (response?.requestId === requestId) return finishActionPublish(job, response);
+      if (Date.now() - Date.parse(request.createdAtUtc) >= ACTION_PUBLISH_REQUEST_TTL_MS) {
+        // Como na importação: a resposta expirada fica gravada e o pedido sai da ponte antes de o Unity agir nele.
+        await writeAtomicJson(actionPublishResponsePath, { requestId, actionId: job.actionId, revision: job.revision, status: "expired", diagnostic: null });
+        await rm(actionPublishRequestPath, { force: true });
+        return finishActionPublish(job, { status: "expired" });
+      }
+      await publishSleep(ACTION_PUBLISH_POLL_MS);
+    }
+  } catch (error) {
+    const message = error.field === "revision" ? publishFailureMessage(409)
+      : error.status === 422 ? publishFailureMessage(422)
+      : error.message || publishFailureMessage("failed");
+    finishActionPublish(job, { status: "failed", message });
+  }
+}
+
+async function actionPublishStatus(id, publishId) {
+  if (!/^[0-9a-f-]{36}$/.test(publishId)) throw actionError(400, "publishId", "ID de publicação inválido.");
+  const job = actionPublishJobs.get(publishId);
+  if (!job || job.actionId !== id) throw actionError(404, "publishId", "Publicação não encontrada.");
+  return job.result ?? { publishId, actionId: id, revision: job.revision, stage: job.stage, status: "pending" };
 }
 
 let rendering = false;
@@ -2064,7 +2342,8 @@ async function handleManaged(req, res, url) {
       const preparationPending = await hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS);
       const applicationPending = await hasPendingBridgeRequest(attachmentApplyRequestPath, attachmentApplyResponsePath, ATTACHMENT_APPLY_REQUEST_TTL_MS);
       const actionImportPending = await hasPendingBridgeRequest(actionImportRequestPath, actionImportResponsePath, ACTION_IMPORT_REQUEST_TTL_MS);
-      if (folderPending || preparationPending || applicationPending || actionImportPending) throw httpError(409, "O Unity já está processando outra solicitação.");
+      const actionPublishPending = await hasPendingBridgeRequest(actionPublishRequestPath, actionPublishResponsePath, ACTION_PUBLISH_REQUEST_TTL_MS);
+      if (folderPending || preparationPending || applicationPending || actionImportPending || actionPublishPending) throw httpError(409, "O Unity já está processando outra solicitação.");
       await rm(attachmentApplyResponsePath, { force: true });
       await writeAtomicJson(attachmentApplyRequestPath, request);
     });
@@ -2231,7 +2510,8 @@ async function handle(req, res) {
       await serializeBridgeRequestWrite(async () => {
         const folderPending = await hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS);
         const preparationPending = await hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS);
-        if (folderPending || preparationPending) throw httpError(409, "O Editor já está aguardando outra solicitação.");
+        const publishPending = await hasPendingBridgeRequest(actionPublishRequestPath, actionPublishResponsePath, ACTION_PUBLISH_REQUEST_TTL_MS);
+        if (folderPending || preparationPending || publishPending) throw httpError(409, "O Editor já está aguardando outra solicitação.");
         await rm(sourceFolderResponsePath, { force: true });
         await writeAtomicJson(sourceFolderRequestPath, request);
       });
@@ -2288,7 +2568,8 @@ async function handle(req, res) {
       await serializeBridgeRequestWrite(async () => {
         const preparationPending = await hasPendingBridgeRequest(sourcePreparationRequestPath, sourcePreparationResponsePath, SOURCE_PREPARATION_REQUEST_TTL_MS);
         const folderPending = await hasPendingBridgeRequest(sourceFolderRequestPath, sourceFolderResponsePath, SOURCE_FOLDER_REQUEST_TTL_MS);
-        if (preparationPending || folderPending) throw httpError(409, "O Unity já está processando outra solicitação.");
+        const publishPending = await hasPendingBridgeRequest(actionPublishRequestPath, actionPublishResponsePath, ACTION_PUBLISH_REQUEST_TTL_MS);
+        if (preparationPending || folderPending || publishPending) throw httpError(409, "O Unity já está processando outra solicitação.");
         await rm(sourcePreparationResponsePath, { force: true });
         await writeAtomicJson(sourcePreparationRequestPath, request);
       });
