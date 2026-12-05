@@ -1,9 +1,35 @@
 {
     "schemaVersion": 1,
     "category": "animation",
-    "generationId": "e02202a0f497459a8d9e3643813d457d",
-    "generatedAtUtc": "2026-12-03T00:00:11.5458190Z",
+    "generationId": "98474d3eabad4d9196a3e205c4ca2415",
+    "generatedAtUtc": "2026-12-05T18:19:38.7679590Z",
     "items": [
+        {
+            "id": "e649771da2bc6457599a1672621ede83:4996995007976980875",
+            "name": "Armature|A_TPose",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/c0ec3e934aed469593777062e06a4bc1/e649771da2bc6457599a1672621ede83_4996995007976980875.glb",
+            "previewHash": "d5a15a89bcca0315896f874044f2bfba1111bbef8b692a3e0eb51b16863c07c5",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|A TPose",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "4996995007976980875"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
         {
             "id": "5e220a3c389264677988ae10c5482184:4996995007976980875",
             "name": "Armature|A_TPose",
@@ -27,6 +53,84 @@
             },
             "preparedScaleFactor": 1.0,
             "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:6621786791131625799",
+            "name": "Armature|Chest_Open",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/c0ec3e934aed469593777062e06a4bc1/e649771da2bc6457599a1672621ede83_6621786791131625799.glb",
+            "previewHash": "d03fa57e7cb95d5f582c292822d819b2b2f19ccad8d2daef18c3b37a98fe4c2b",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Chest Open",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "6621786791131625799"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.3666667938232422,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:4767187060131454731",
+            "name": "Armature|ClimbUp_1m",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/c0ec3e934aed469593777062e06a4bc1/e649771da2bc6457599a1672621ede83_4767187060131454731.glb",
+            "previewHash": "8fa732a0cbb804bd9dd17a83370d29781b00a921ae7fa682264134847e6f844d",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Climb Up 1 m",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "4767187060131454731"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.6666666865348816,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-5566208886993524023",
+            "name": "Armature|Consume",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/c0ec3e934aed469593777062e06a4bc1/e649771da2bc6457599a1672621ede83_-5566208886993524023.glb",
+            "previewHash": "e58be932be71dc9846fd42e1c136d09460759a00904b799e31279db8740a62f3",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Consume",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-5566208886993524023"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.3333333730697632,
             "heightMeters": 0.0,
             "preparedDimensionsMeters": []
         },
@@ -112,7 +216,7 @@
             "id": "5e220a3c389264677988ae10c5482184:3532616527226485280",
             "name": "Armature|Death01",
             "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx",
-            "previewPath": "generations/sources/4c1488b942da47dc998d6ce3959ef61b/5e220a3c389264677988ae10c5482184_3532616527226485280.glb",
+            "previewPath": "generations/sources/98474d3eabad4d9196a3e205c4ca2415/5e220a3c389264677988ae10c5482184_3532616527226485280.glb",
             "previewHash": "3d0c486c2e0fbeaa184d85553ec2db5ab36bf43f40cafd2492cf56be7c28a67b",
             "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
             "characterName": "IvoBatista",
@@ -157,6 +261,84 @@
             },
             "preparedScaleFactor": 1.0,
             "durationSeconds": 1.6666667461395264,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-2760357578015435623",
+            "name": "Armature|Farm_Harvest",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/c0ec3e934aed469593777062e06a4bc1/e649771da2bc6457599a1672621ede83_-2760357578015435623.glb",
+            "previewHash": "902d2862d039b9860c940b6af02dd7abbe706752d280bdaf112aae0f1313f148",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Farm Harvest",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-2760357578015435623"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-6793541716566796758",
+            "name": "Armature|Farm_PlantSeed",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d08a066fd343454eb778ea6f66a8a39b/e649771da2bc6457599a1672621ede83_-6793541716566796758.glb",
+            "previewHash": "4a823e29344d0f6b730ef32e07c10091a72718f78a368e8350ffbc027eb92cb6",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Farm Plant Seed",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-6793541716566796758"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.766666889190674,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:1090947340732559904",
+            "name": "Armature|Farm_Watering",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d08a066fd343454eb778ea6f66a8a39b/e649771da2bc6457599a1672621ede83_1090947340732559904.glb",
+            "previewHash": "5872a81bf38a4bf07c7bb5117480c40f8a473d5ac0b63c6937d07e8378ac92b5",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Farm Watering",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "1090947340732559904"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 3.8000001907348635,
             "heightMeters": 0.0,
             "preparedDimensionsMeters": []
         },
@@ -239,10 +421,88 @@
             "preparedDimensionsMeters": []
         },
         {
+            "id": "e649771da2bc6457599a1672621ede83:937510309337268382",
+            "name": "Armature|Hit_Knockback",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d08a066fd343454eb778ea6f66a8a39b/e649771da2bc6457599a1672621ede83_937510309337268382.glb",
+            "previewHash": "8f384a7556fc25b855a094cae9547beefd61f6ab84bbf202cff9995c247dd6c8",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Hit Knockback",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "937510309337268382"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.8333333730697632,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-7062361950610221846",
+            "name": "Armature|Idle_FoldArms_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d08a066fd343454eb778ea6f66a8a39b/e649771da2bc6457599a1672621ede83_-7062361950610221846.glb",
+            "previewHash": "26746333869cc91dd854e25b915e541816a5c995b4d3690d75e2ae5a07346da5",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Idle Fold Arms Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-7062361950610221846"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:4980751744999542695",
+            "name": "Armature|Idle_Lantern_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d08a066fd343454eb778ea6f66a8a39b/e649771da2bc6457599a1672621ede83_4980751744999542695.glb",
+            "previewHash": "a8f4ba1c532fa97b250ebe0d81de7918718fe943c6bee76efbfb227eefb0bd1d",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Idle Lantern Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "4980751744999542695"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
             "id": "5e220a3c389264677988ae10c5482184:7994627924475153551",
             "name": "Armature|Idle_Loop",
             "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx",
-            "previewPath": "generations/sources/52d68f30440941dc9254eb3d9598518d/5e220a3c389264677988ae10c5482184_7994627924475153551.glb",
+            "previewPath": "generations/sources/98474d3eabad4d9196a3e205c4ca2415/5e220a3c389264677988ae10c5482184_7994627924475153551.glb",
             "previewHash": "46dbb5f12e44dacac47170fb9e9257c6a5884c57b9ba6d0a21cd4389a62f6869",
             "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
             "characterName": "IvoBatista",
@@ -261,6 +521,162 @@
             },
             "preparedScaleFactor": 1.0,
             "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:5000254507835852519",
+            "name": "Armature|Idle_No_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/95998428ea6441ddb5df0db0b9a7fc27/e649771da2bc6457599a1672621ede83_5000254507835852519.glb",
+            "previewHash": "cee7adc479ca56cb7f8fe7ea681edbf7f0de5c63ee211582a185d157dfa4d9a9",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Idle No Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "5000254507835852519"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-4514217109003146267",
+            "name": "Armature|Idle_Rail_Call",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/95998428ea6441ddb5df0db0b9a7fc27/e649771da2bc6457599a1672621ede83_-4514217109003146267.glb",
+            "previewHash": "01423686e55f1568ea210b89a955f130eba8e4760f626641a611cdd1bf70f757",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Idle Rail Call",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-4514217109003146267"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:2348659048428599234",
+            "name": "Armature|Idle_Rail_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/95998428ea6441ddb5df0db0b9a7fc27/e649771da2bc6457599a1672621ede83_2348659048428599234.glb",
+            "previewHash": "cc1c87dc413c44acb8b4a7d807f43bacee4967bf2f2188562e19b2593afcd861",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Idle Rail Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "2348659048428599234"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:7967110328740518756",
+            "name": "Armature|Idle_Shield_Break",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/95998428ea6441ddb5df0db0b9a7fc27/e649771da2bc6457599a1672621ede83_7967110328740518756.glb",
+            "previewHash": "75e76c556400b2e5d84d34e2d6edc2900a374f28f6258478799b8d3b3366023d",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Idle Shield Break",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "7967110328740518756"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.0666667222976685,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-209083552512460135",
+            "name": "Armature|Idle_Shield_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/95998428ea6441ddb5df0db0b9a7fc27/e649771da2bc6457599a1672621ede83_-209083552512460135.glb",
+            "previewHash": "07d635ed16cad2f80518878ac6c16ce668c0066bc340d13cb180d10f27ff06e9",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Idle Shield Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-209083552512460135"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-1624735322513258398",
+            "name": "Armature|Idle_TalkingPhone_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d2b44bcfc18e48269f0c0bd51a06a50c/e649771da2bc6457599a1672621ede83_-1624735322513258398.glb",
+            "previewHash": "bd20ab5f234ab062eca9111563250020fee5cb5ed122fdfebd1a493bf96bac6e",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Idle Talking Phone Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-1624735322513258398"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.933333396911621,
             "heightMeters": 0.0,
             "preparedDimensionsMeters": []
         },
@@ -436,6 +852,188 @@
             "sourceAsset": {
                 "guid": "5e220a3c389264677988ae10c5482184",
                 "localFileId": "-1862932125039169580"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.3333333730697632,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:2241212333087754889",
+            "name": "Armature|LayToIdle",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d2b44bcfc18e48269f0c0bd51a06a50c/e649771da2bc6457599a1672621ede83_2241212333087754889.glb",
+            "previewHash": "762f9c584e80a447b00eec80babcc403e837d999cbe9b076081e51dbfbbc0a4f",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Lay To Idle",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "2241212333087754889"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.533333420753479,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-8061687084165900903",
+            "name": "Armature|Melee_Hook",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d2b44bcfc18e48269f0c0bd51a06a50c/e649771da2bc6457599a1672621ede83_-8061687084165900903.glb",
+            "previewHash": "1e1fc70c65edd214941b5753ca1eed436f2d6188c9ca8dd9408042b9f0da5594",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Melee Hook",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-8061687084165900903"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.46666669845581057,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-7192042517891519836",
+            "name": "Armature|Melee_Hook_Rec",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d2b44bcfc18e48269f0c0bd51a06a50c/e649771da2bc6457599a1672621ede83_-7192042517891519836.glb",
+            "previewHash": "339c553f22965a3720f25a416eaf365d04b298a890554aadc789ba70c2722fef",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Melee Hook Rec",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-7192042517891519836"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.6000000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:3024899659199419769",
+            "name": "Armature|NinjaJump_Idle_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/d2b44bcfc18e48269f0c0bd51a06a50c/e649771da2bc6457599a1672621ede83_3024899659199419769.glb",
+            "previewHash": "168367014050c766c35d959207903e73f6613fd8798e61e4dcd8614e8209a9c8",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Ninja Jump Idle Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "3024899659199419769"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-3608273057025826555",
+            "name": "Armature|NinjaJump_Land",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ae7b90a7fb2849558f532ce2af3ba804/e649771da2bc6457599a1672621ede83_-3608273057025826555.glb",
+            "previewHash": "d809a893a48b23df6c4fd4425d7826d03b6dc2d6850bd4378a619449bcdce8b4",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Ninja Jump Land",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-3608273057025826555"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.2666667699813843,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-3620764259951660000",
+            "name": "Armature|NinjaJump_Start",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ae7b90a7fb2849558f532ce2af3ba804/e649771da2bc6457599a1672621ede83_-3620764259951660000.glb",
+            "previewHash": "db05bd2a6e8859687d0e8d42149e17b3c27d0e50bb48ba6d8f71dbb3a0ded374",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Ninja Jump Start",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-3620764259951660000"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.9666666984558106,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-7816163768055700239",
+            "name": "Armature|OverhandThrow",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ae7b90a7fb2849558f532ce2af3ba804/e649771da2bc6457599a1672621ede83_-7816163768055700239.glb",
+            "previewHash": "250de4347c8b4fa72303714f005bc24f347d21dba7db1b20dfebeb41cda83c0b",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Overhand Throw",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-7816163768055700239"
             },
             "character": {
                 "guid": "1c7454b1464f64940a8585f7c956067e",
@@ -733,6 +1331,58 @@
             "preparedDimensionsMeters": []
         },
         {
+            "id": "e649771da2bc6457599a1672621ede83:8716492398999915444",
+            "name": "Armature|Shield_Dash",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ae7b90a7fb2849558f532ce2af3ba804/e649771da2bc6457599a1672621ede83_8716492398999915444.glb",
+            "previewHash": "f4e54b92604118b9b80c243976b8997ce2cf5f225fec40d6ffee0a6c24571f48",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Shield Dash",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "8716492398999915444"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.100000023841858,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-2044582983327672346",
+            "name": "Armature|Shield_OneShot",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ae7b90a7fb2849558f532ce2af3ba804/e649771da2bc6457599a1672621ede83_-2044582983327672346.glb",
+            "previewHash": "13d297f4bd143a3ded5314d004201ecf610050b998b009f8f1d469ed3c2ce348",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Shield One Shot",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-2044582983327672346"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.8333333730697632,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
             "id": "5e220a3c389264677988ae10c5482184:7860179187555574969",
             "name": "Armature|Sitting_Enter",
             "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx",
@@ -833,6 +1483,84 @@
             },
             "preparedScaleFactor": 1.0,
             "durationSeconds": 2.933333396911621,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:4220803932214118631",
+            "name": "Armature|Slide_Exit",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/99f6afb69f154ed584893237f1580091/e649771da2bc6457599a1672621ede83_4220803932214118631.glb",
+            "previewHash": "4b222f072900b58e0011ad5a9317d305a28ea0eac17061efbfa741a806c02698",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Slide Exit",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "4220803932214118631"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.5,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:5337448645578394443",
+            "name": "Armature|Slide_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/99f6afb69f154ed584893237f1580091/e649771da2bc6457599a1672621ede83_5337448645578394443.glb",
+            "previewHash": "a10b4179631695ec5aa1a13c4c1c928992f59675743d31ce83dd29062ec1f058",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Slide Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "5337448645578394443"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-3253842769541063390",
+            "name": "Armature|Slide_Start",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/99f6afb69f154ed584893237f1580091/e649771da2bc6457599a1672621ede83_-3253842769541063390.glb",
+            "previewHash": "3c7aea6c1483d52aa71c8e29f6d6eecd78d5ae9116bfd6de808057d2e3b8a0e1",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Slide Start",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-3253842769541063390"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.8333333730697632,
             "heightMeters": 0.0,
             "preparedDimensionsMeters": []
         },
@@ -1045,6 +1773,84 @@
             "preparedDimensionsMeters": []
         },
         {
+            "id": "e649771da2bc6457599a1672621ede83:5047704512850479675",
+            "name": "Armature|Sword_Block",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/99f6afb69f154ed584893237f1580091/e649771da2bc6457599a1672621ede83_5047704512850479675.glb",
+            "previewHash": "fa9265e37e5edef8cb6617bd5789d8e06aeae5fe51063809fbe30ccfff2e34b9",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Block",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "5047704512850479675"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.2333333492279053,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:5177481599410670366",
+            "name": "Armature|Sword_Dash",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/99f6afb69f154ed584893237f1580091/e649771da2bc6457599a1672621ede83_5177481599410670366.glb",
+            "previewHash": "63ab91da8a6b0debecb1890f2d87137982668088b7805e56203b24946d51fd8c",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Dash",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "5177481599410670366"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.5666667222976685,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:8990922676025542795",
+            "name": "Armature|Sword_Heavy_Combo",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ceca724b825b4bae8b8f389f195c22f0/e649771da2bc6457599a1672621ede83_8990922676025542795.glb",
+            "previewHash": "db6ab0e867b54da77cf262dc881599029a971b4a44e4486a52dccd7c865ec78c",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Heavy Combo",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "8990922676025542795"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 4.333333492279053,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
             "id": "5e220a3c389264677988ae10c5482184:8324860437086164814",
             "name": "Armature|Sword_Idle",
             "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx",
@@ -1067,6 +1873,214 @@
             },
             "preparedScaleFactor": 1.0,
             "durationSeconds": 1.6666667461395264,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:3625414872004886998",
+            "name": "Armature|Sword_Regular_A",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ceca724b825b4bae8b8f389f195c22f0/e649771da2bc6457599a1672621ede83_3625414872004886998.glb",
+            "previewHash": "b31e84f6b77f5418fbfe2e24a77e539abe8000e55698bf5e442ebcebbd5e004b",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Regular A",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "3625414872004886998"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.4333333671092987,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:7400775424482280638",
+            "name": "Armature|Sword_Regular_A_Rec",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ceca724b825b4bae8b8f389f195c22f0/e649771da2bc6457599a1672621ede83_7400775424482280638.glb",
+            "previewHash": "ac9e2b7a52daa9a5b77a41ea221d4e7b4cbc55e78bec88ea482068d33fcf5bff",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Regular A Rec",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "7400775424482280638"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.9666666984558106,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-1662512729948635066",
+            "name": "Armature|Sword_Regular_B",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ceca724b825b4bae8b8f389f195c22f0/e649771da2bc6457599a1672621ede83_-1662512729948635066.glb",
+            "previewHash": "1268eb5a2d30f32398b6cabf1b10570ca45f7c3d6c9673a432baeda61d0593f3",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Regular B",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-1662512729948635066"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.5333333611488342,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:7742298430783984577",
+            "name": "Armature|Sword_Regular_B_Rec",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/ceca724b825b4bae8b8f389f195c22f0/e649771da2bc6457599a1672621ede83_7742298430783984577.glb",
+            "previewHash": "703e4069f3adf421ea4af9bcd668cb010766df075dadf878c32caee271dc183c",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Regular B Rec",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "7742298430783984577"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.033333420753479,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:543990450412311274",
+            "name": "Armature|Sword_Regular_C",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/90c802ed42434f23aacb92d3baf1b503/e649771da2bc6457599a1672621ede83_543990450412311274.glb",
+            "previewHash": "3840024ac322469e13c7f6efc12720e49af81df2f13b0901f54238f58bd30ada",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Regular C",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "543990450412311274"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:1678460618773446439",
+            "name": "Armature|Sword_Regular_Combo",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/90c802ed42434f23aacb92d3baf1b503/e649771da2bc6457599a1672621ede83_1678460618773446439.glb",
+            "previewHash": "f97aca4ea129ee92f2c25134d1ede419bbceefb43ecac098ace743786adee858",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Sword Regular Combo",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "1678460618773446439"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 3.000000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:2903320853443471174",
+            "name": "Armature|TreeChopping_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/90c802ed42434f23aacb92d3baf1b503/e649771da2bc6457599a1672621ede83_2903320853443471174.glb",
+            "previewHash": "e9d2db71747104e3e50a7c477b857ed9f399296c276320e4abd9f70df41e1fa5",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Tree Chopping Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "2903320853443471174"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.9666666984558106,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:4786625530542965921",
+            "name": "Armature|Walk_Carry_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/90c802ed42434f23aacb92d3baf1b503/e649771da2bc6457599a1672621ede83_4786625530542965921.glb",
+            "previewHash": "ec99e44c67c577550250e9bbe6af5e6bf5e70368aff22e64761a4856bc6807b5",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Walk Carry Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "4786625530542965921"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.0,
             "heightMeters": 0.0,
             "preparedDimensionsMeters": []
         },
@@ -1112,6 +2126,110 @@
             "sourceAsset": {
                 "guid": "5e220a3c389264677988ae10c5482184",
                 "localFileId": "-7003542030617561338"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.3333333730697632,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-4234491588545506125",
+            "name": "Armature|Yes",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/90c802ed42434f23aacb92d3baf1b503/e649771da2bc6457599a1672621ede83_-4234491588545506125.glb",
+            "previewHash": "b93b7e154f1c2f7e10c861298db58097c181462ed7f062e2afe76a2c28a095fe",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Yes",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-4234491588545506125"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 2.500000238418579,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-9126102581851218018",
+            "name": "Armature|Zombie_Idle_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/707dde3f57c2411f85618145a0e33445/e649771da2bc6457599a1672621ede83_-9126102581851218018.glb",
+            "previewHash": "3ba9d59f6265ac7ec66a11800909fe9c2ddf3cea294f15833387c28b1e73c109",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Zombie Idle Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-9126102581851218018"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.3333333730697632,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:3179879809524173460",
+            "name": "Armature|Zombie_Scratch",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/707dde3f57c2411f85618145a0e33445/e649771da2bc6457599a1672621ede83_3179879809524173460.glb",
+            "previewHash": "9b3cb0bcd55e297e88b67b384e21677ac0412293052d8252b6011a60a8070a76",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Zombie Scratch",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "3179879809524173460"
+            },
+            "character": {
+                "guid": "1c7454b1464f64940a8585f7c956067e",
+                "localFileId": "2265145618601765656"
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 1.8000000715255738,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": []
+        },
+        {
+            "id": "e649771da2bc6457599a1672621ede83:-3840084151542393336",
+            "name": "Armature|Zombie_Walk_Fwd_Loop",
+            "sourcePath": "Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx",
+            "previewPath": "generations/sources/707dde3f57c2411f85618145a0e33445/e649771da2bc6457599a1672621ede83_-3840084151542393336.glb",
+            "previewHash": "6bbc510a39f4bb1c4ad965e3e642b103d00ca302e519eaef8ad99115dd7b9942",
+            "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
+            "characterName": "IvoBatista",
+            "characterPath": "Assets/_Project/Art/Characters/Residents/Moradores060/IvoBatista/IvoBatista.prefab",
+            "package": "Quaternius · Universal Animation Library 2",
+            "group": "",
+            "displayName": "Armature|Zombie Walk Fwd Loop",
+            "state": "ready",
+            "sourceAsset": {
+                "guid": "e649771da2bc6457599a1672621ede83",
+                "localFileId": "-3840084151542393336"
             },
             "character": {
                 "guid": "1c7454b1464f64940a8585f7c956067e",

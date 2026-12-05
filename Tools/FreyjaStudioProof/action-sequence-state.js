@@ -77,8 +77,26 @@ function assertPhaseOrder(segments) {
   }
 }
 
-// Operação única de reordenação: arrastar e teclado chamam esta função com o índice final desejado.
-export function moveSequenceSegment(segments, id, targetIndex) {
+const PHASE_NAME = { enter: "Entrada", execute: "Execução", exit: "Saída" };
+
+// Spec 151: a fase segue a posição, com a menor mudança possível. No topo da lista o clip vira Entrada; no fim, Saída
+// (exceto clip em loop, que só vive em Execução); no meio ele guarda a fase se os vizinhos permitirem e, senão,
+// assume a fase mais próxima compatível com a ordem Entrada → Execução → Saída.
+const PHASE_BY_RANK = ["enter", "execute", "exit"];
+const NEIGHBOR_RANK = { enter: 0, execute: 1, exit: 2 };
+
+function phaseForPosition(next, index, moved, loop) {
+  const prevRank = index > 0 ? NEIGHBOR_RANK[next[index - 1].phase] ?? 0 : 0;
+  const nextRank = index < next.length - 1 ? NEIGHBOR_RANK[next[index + 1].phase] ?? 2 : 2;
+  let rank = NEIGHBOR_RANK[moved.phase];
+  if (!loop && next.length > 1) {
+    if (index === 0) rank = 0;
+    else if (index === next.length - 1) rank = 2;
+  }
+  return PHASE_BY_RANK[Math.max(prevRank, Math.min(rank, nextRank))];
+}
+
+function reorderedWithPhase(segments, id, targetIndex, { isLoop } = {}) {
   if (!Array.isArray(segments)) throw new TypeError("A sequência deve ser uma lista.");
   if (!Number.isInteger(targetIndex)) throw new TypeError("O índice de destino deve ser inteiro.");
   const from = segments.findIndex((segment) => segment.id === id);
@@ -87,8 +105,39 @@ export function moveSequenceSegment(segments, id, targetIndex) {
   const next = segments.slice();
   const [moved] = next.splice(from, 1);
   next.splice(targetIndex, 0, moved);
-  assertPhaseOrder(next);
-  return next;
+  if (moved.phase === undefined) return { next, phase: undefined, changed: false }; // v1–v3 não têm fases
+  const loop = Boolean(isLoop?.(moved));
+  const phase = phaseForPosition(next, targetIndex, moved, loop);
+  if (loop && phase !== "execute") {
+    throw new RangeError(`Animação em loop só é aceita na fase Execução: soltar aqui a tornaria ${PHASE_NAME[phase]}. Use um clip sem loop.`);
+  }
+  if (moved.phase === "execute" && phase !== "execute" && !segments.some((item) => item.id !== id && item.phase === "execute")) {
+    throw new RangeError("O único clip em Execução não pode passar das fases de Entrada ou Saída. Mude a fase dele ou adicione outro clip em Execução.");
+  }
+  if (phase !== moved.phase) next[targetIndex] = { ...moved, phase };
+  try {
+    assertPhaseOrder(next);
+  } catch {
+    // Só sobra o único clip em Execução cruzando Entrada/Saída: a ação precisa de um clip de Execução.
+    throw new RangeError("O único clip em Execução não pode passar das fases de Entrada ou Saída. Mude a fase dele ou adicione outro clip em Execução.");
+  }
+  return { next, phase, changed: phase !== moved.phase };
+}
+
+/** Fase que o segmento teria ao ser movido para `targetIndex` (indicador do arrasto); recusas viram `refused`. */
+export function phaseAfterMove(segments, id, targetIndex, options = {}) {
+  try {
+    const { phase, changed } = reorderedWithPhase(segments, id, targetIndex, options);
+    return { phase, changed, refused: null };
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    return { phase: undefined, changed: false, refused: error.message };
+  }
+}
+
+// Operação única de reordenação: arrastar, teclado e botões chamam esta função com o índice final desejado.
+export function moveSequenceSegment(segments, id, targetIndex, options = {}) {
+  return reorderedWithPhase(segments, id, targetIndex, options).next;
 }
 
 export function sequenceDuration(segments) {

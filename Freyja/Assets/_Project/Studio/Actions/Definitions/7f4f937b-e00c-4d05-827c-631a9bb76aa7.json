@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 5,
+  "id": "7f4f937b-e00c-4d05-827c-631a9bb76aa7",
+  "name": "Buscar Água",
+  "catalogGenerationId": "707dde3f57c2411f85618145a0e33445",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "fe19ce5f-fb4b-419e-a8fc-650f4510c7ea",
+      "clip": {
+        "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 0.8333333730697632,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 0.8333333730697632,
+      "transitionIn": {
+        "kind": "cut"
+      },
+      "source": {
+        "kind": "tooluse",
+        "templateId": "2f0f51b4-c4c6-436d-a088-f717756f61ba",
+        "revision": "4ba009b4-6b96-460d-93f8-e78a271b2f04"
+      }
+    }
+  ],
+  "prop": {
+    "id": "5f3802e4-392f-4281-92aa-42a90702980c",
+    "asset": {
+      "guid": "826ebb9a2405a464499eea74d99b54b9",
+      "localFileId": "9157383773947639731"
+    },
+    "anchor": {
+      "semanticId": "LeftHand",
+      "nodePath": "IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand"
+    },
+    "fit": {
+      "localPosition": [
+        0.00028104,
+        0.0035163699999999996,
+        0.00028524
+      ],
+      "localRotation": [
+        0.06271498610803633,
+        -0.7856478259715621,
+        0.6101668648422578,
+        0.0807509821128923
+      ],
+      "localScale": [
+        0.01487832,
+        0.01487832,
+        0.01487832
+      ],
+      "localPivot": [
+        0,
+        0.002709,
+        0.176409
+      ]
+    },
+    "source": {
+      "kind": "tooluse",
+      "templateId": "2f0f51b4-c4c6-436d-a088-f717756f61ba",
+      "revision": "4ba009b4-6b96-460d-93f8-e78a271b2f04"
+    }
+  },
+  "events": [
+    {
+      "id": "8d8d0748-aaca-40af-8252-a796466a70d2",
+      "propInstanceId": "5f3802e4-392f-4281-92aa-42a90702980c",
+      "type": "attach",
+      "segmentId": "fe19ce5f-fb4b-419e-a8fc-650f4510c7ea",
+      "clipTimeSeconds": 0
+    },
+    {
+      "id": "a32e8558-336c-4791-ac71-5ce315253bbb",
+      "propInstanceId": "5f3802e4-392f-4281-92aa-42a90702980c",
+      "type": "detach",
+      "segmentId": "fe19ce5f-fb4b-419e-a8fc-650f4510c7ea",
+      "clipTimeSeconds": 0.8333333730697632
+    }
+  ],
+  "repeat": {
+    "mode": "once",
+    "count": null,
+    "stop": null
+  },
+  "revision": "abf1d74a38aca3c71bfbedf5c180757f25621a26215964d62b54f2b643017944"
+}

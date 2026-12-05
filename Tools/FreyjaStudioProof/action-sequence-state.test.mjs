@@ -5,6 +5,7 @@ import {
   createSequenceSegment,
   mapSequenceTime,
   moveSequenceSegment,
+  phaseAfterMove,
   removeSequenceSegment,
   sequenceDuration,
 } from "./action-sequence-state.js";
@@ -66,18 +67,78 @@ test("arrastar e teclado chegam à mesma sequência pela mesma operação", () =
   assert.deepEqual(byKeyboard, byDrag);
 });
 
-test("move recusa quebrar a ordem das fases e aceita reordenar dentro da mesma fase", () => {
-  const phased = [
-    { ...segment("e1"), phase: "enter" },
+const phasedList = () => [
+  { ...segment("e1"), phase: "enter" },
+  { ...segment("x1"), phase: "execute" },
+  { ...segment("x2"), phase: "execute" },
+  { ...segment("o1"), phase: "exit" },
+];
+const phasesOf = (segments) => segments.map((item) => `${item.id}:${item.phase}`);
+
+test("spec 151: a fase segue a posição nas três regiões (antes, entre e depois dos clips de Execução)", () => {
+  const phased = phasedList();
+  assert.deepEqual(phasesOf(moveSequenceSegment(phased, "x2", 0)), ["x2:enter", "e1:enter", "x1:execute", "o1:exit"]);
+  assert.deepEqual(phasesOf(moveSequenceSegment(phased, "e1", 3)), ["x1:execute", "x2:execute", "o1:exit", "e1:exit"]);
+  assert.deepEqual(phasesOf(moveSequenceSegment(phased, "e1", 1)), ["x1:execute", "e1:execute", "x2:execute", "o1:exit"]);
+  assert.deepEqual(phasesOf(moveSequenceSegment(phased, "o1", 0)), ["o1:enter", "e1:enter", "x1:execute", "x2:execute"]);
+  assert.deepEqual(phasesOf(moveSequenceSegment(phased, "x2", 1)), ["e1:enter", "x2:execute", "x1:execute", "o1:exit"]);
+});
+
+test("spec 151: subir e descer o quanto quiser: um passo por vez atravessa as fases até as pontas", () => {
+  let list = [
     { ...segment("x1"), phase: "execute" },
     { ...segment("x2"), phase: "execute" },
+    { ...segment("idle"), phase: "execute" },
+  ];
+  list = moveSequenceSegment(list, "idle", 1);
+  assert.equal(list[1].phase, "execute");
+  list = moveSequenceSegment(list, "idle", 0);
+  assert.deepEqual(phasesOf(list), ["idle:enter", "x1:execute", "x2:execute"]);
+  list = moveSequenceSegment(list, "idle", 1);
+  assert.equal(list[1].phase, "execute", "voltar para o meio devolve Execução");
+  list = moveSequenceSegment(list, "idle", 2);
+  assert.deepEqual(phasesOf(list), ["x1:execute", "x2:execute", "idle:exit"]);
+});
+
+test("spec 151: o segmento só ganha cópia quando a fase muda; sem mudança mantém o mesmo objeto", () => {
+  const phased = phasedList();
+  const same = moveSequenceSegment(phased, "x2", 1);
+  assert.equal(same[1], phased[2], "mesma fase: mesmo objeto");
+  const changed = moveSequenceSegment(phased, "x2", 0);
+  assert.notEqual(changed[0], phased[2]);
+  assert.equal(phased[2].phase, "execute", "a lista original não é alterada");
+});
+
+test("spec 151: o único clip em Execução mantém a fase e não cruza Entrada/Saída", () => {
+  const sole = [
+    { ...segment("e1"), phase: "enter" },
+    { ...segment("x1"), phase: "execute" },
     { ...segment("o1"), phase: "exit" },
   ];
-  assert.deepEqual(moveSequenceSegment(phased, "x2", 1).map((item) => item.id), ["e1", "x2", "x1", "o1"]);
-  assert.throws(() => moveSequenceSegment(phased, "x1", 0), /fase/);
-  assert.throws(() => moveSequenceSegment(phased, "e1", 1), /fase/);
-  assert.throws(() => moveSequenceSegment(phased, "o1", 2), /fase/);
-  assert.throws(() => moveSequenceSegment(phased, "o1", 0), /fase/);
+  assert.throws(() => moveSequenceSegment(sole, "x1", 0), /único clip em Execução/);
+  assert.throws(() => moveSequenceSegment(sole, "x1", 2), /único clip em Execução/);
+  assert.equal(phaseAfterMove(sole, "x1", 0).refused !== null, true);
+  const onlyOne = [{ ...segment("x1"), phase: "execute" }];
+  assert.deepEqual(phasesOf(moveSequenceSegment(onlyOne, "x1", 0)), ["x1:execute"]);
+});
+
+test("spec 151: clip em loop só fica em Execução; fora dela a recusa explica a razão e nada muda", () => {
+  const phased = phasedList();
+  const isLoop = (item) => item.id === "x2";
+  assert.throws(() => moveSequenceSegment(phased, "x2", 0, { isLoop }), /loop só é aceita na fase Execução.*Entrada/);
+  assert.throws(() => moveSequenceSegment(phased, "x2", 3, { isLoop }), /loop só é aceita na fase Execução.*Saída/);
+  assert.deepEqual(phasesOf(moveSequenceSegment(phased, "x2", 1, { isLoop })), ["e1:enter", "x2:execute", "x1:execute", "o1:exit"]);
+  assert.equal(phaseAfterMove(phased, "x2", 0, { isLoop }).refused.includes("loop"), true);
+  assert.deepEqual(phasesOf(phased), ["e1:enter", "x1:execute", "x2:execute", "o1:exit"]);
+});
+
+test("spec 151: phaseAfterMove informa a fase de destino sem mexer na lista e v1–v3 seguem sem fases", () => {
+  const phased = phasedList();
+  assert.deepEqual(phaseAfterMove(phased, "x2", 0), { phase: "enter", changed: true, refused: null });
+  assert.deepEqual(phaseAfterMove(phased, "x2", 2), { phase: "execute", changed: false, refused: null });
+  const legacy = [segment("a"), segment("b"), segment("c")];
+  assert.deepEqual(phaseAfterMove(legacy, "a", 2), { phase: undefined, changed: false, refused: null });
+  assert.deepEqual(moveSequenceSegment(legacy, "a", 2).map((item) => item.id), ["b", "c", "a"]);
 });
 
 test("removes only the selected segment", () => {

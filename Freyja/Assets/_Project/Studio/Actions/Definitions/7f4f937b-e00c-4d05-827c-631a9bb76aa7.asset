@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e25be9c10e4880bc1339dbb0eb1fe4, type: 3}
+  m_Name: 7f4f937b-e00c-4d05-827c-631a9bb76aa7
+  m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
+  actionId: 7f4f937b-e00c-4d05-827c-631a9bb76aa7
+  actionName: "Buscar \xC1gua"
+  revision: abf1d74a38aca3c71bfbedf5c180757f25621a26215964d62b54f2b643017944
+  catalogGenerationId: 707dde3f57c2411f85618145a0e33445
+  rigGuid: 1c7454b1464f64940a8585f7c956067e
+  rigLocalFileId: 2265145618601765656
+  rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  segmentId: fe19ce5f-fb4b-419e-a8fc-650f4510c7ea
+  clipGuid: 78f3864d163274d24afc2cfa04bd9fe3
+  clipLocalFileId: 7400000
+  durationSeconds: 0.8333334
+  clip: {fileID: 7400000, guid: 78f3864d163274d24afc2cfa04bd9fe3, type: 2}
+  segments:
+  - segmentId: fe19ce5f-fb4b-419e-a8fc-650f4510c7ea
+    clipGuid: 78f3864d163274d24afc2cfa04bd9fe3
+    clipLocalFileId: 7400000
+    durationSeconds: 0.8333334
+    clip: {fileID: 7400000, guid: 78f3864d163274d24afc2cfa04bd9fe3, type: 2}
+    phase: execute
+    speed: 1
+    clipIn: 0
+    clipOut: 0.8333334
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: f844472e8362e7c667ebedd1ddd62f416e4edf45b236ef41cacfe424075d3b23
+  propInstanceId: 5f3802e4-392f-4281-92aa-42a90702980c
+  propAnchorSemanticId: LeftHand
+  propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand
+  propPrefab: {fileID: 9157383773947639731, guid: 826ebb9a2405a464499eea74d99b54b9, type: 3}
+  propLocalPosition: {x: 0.00028104, y: 0.00351637, z: 0.00028524}
+  propLocalPivot: {x: 0, y: 0.002709, z: 0.176409}
+  propLocalScale: {x: 0.01487832, y: 0.01487832, z: 0.01487832}
+  propLocalRotation: {x: 0.062714994, y: -0.78564787, z: 0.6101669, w: 0.08075099}
+  events:
+  - eventId: 8d8d0748-aaca-40af-8252-a796466a70d2
+    propInstanceId: 5f3802e4-392f-4281-92aa-42a90702980c
+    eventType: attach
+    segmentId: fe19ce5f-fb4b-419e-a8fc-650f4510c7ea
+    globalTimeSeconds: 0
+    localTimeSeconds: 0
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  - eventId: a32e8558-336c-4791-ac71-5ce315253bbb
+    propInstanceId: 5f3802e4-392f-4281-92aa-42a90702980c
+    eventType: detach
+    segmentId: fe19ce5f-fb4b-419e-a8fc-650f4510c7ea
+    globalTimeSeconds: 0
+    localTimeSeconds: 0.8333334
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  schemaVersion: 5
+  repeatMode: once
+  repeatCount: 0
+  stopMaxWaitSeconds: 0
+  props: []

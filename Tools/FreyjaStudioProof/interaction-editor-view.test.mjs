@@ -4,10 +4,11 @@ import assert from "node:assert/strict";
 import {
   appliedRevisionOf, boundsInThree, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
   hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
-  saveFailureMessage, slotRows, slotsInApplication, statusText,
+  saveFailureMessage, slotRows, slotsInApplication, statusText, connectionText,
 } from "./interaction-editor-view.js";
 import { createInteractionEditorState, markConflict, markSaved, selectSlot, setSlotField } from "./interaction-editor-state.js";
 import { capacityOf, capacityText, defaultSlotPoses } from "./interaction-editor-view.js";
+import { actionOptionLabel, actionOptions, unpublishedHelp } from "./interaction-editor-view.js";
 import { editTargetOf, nextStepHint, suggestProfileIdentity } from "./interaction-editor-view.js";
 import { quaternionAngleDegrees } from "./interaction-frame.js";
 
@@ -248,4 +249,56 @@ test("a dica de próximo passo segue o estado do editor", () => {
   const saved = selectSlot(editorStateFromProfile({ schemaVersion: 1, id: "banco", name: "Banco", object, revision: 1, slots: [slot("s1", "A")] }, { catalog }), "s1");
   assert.equal(nextStepHint({ editor: saved, playbackLoaded: true }), "");
   assert.match(nextStepHint({ editor: saved, playbackLoaded: false }), /reprodução/);
+});
+
+// Spec 152 (T002): seletor de ação com nome, id curto, sem capability, ordenação, catálogo ausente e não publicadas.
+
+test("rótulo da ação usa o nome e cai para o id curto quando não há nome", () => {
+  assert.equal(actionOptionLabel("864d3158-dbeb-43dd-8312-b23ccce8e85e", { revision: "r", capability: "sit", name: "Sentar no banco" }), "Sentar no banco · sit");
+  assert.equal(actionOptionLabel("864d3158-dbeb-43dd-8312-b23ccce8e85e", { revision: "r", capability: "sit" }), "864d3158… · sit");
+  assert.equal(actionOptionLabel("864d3158-dbeb-43dd-8312-b23ccce8e85e", { revision: "r", capability: "sit", name: "   " }), "864d3158… · sit");
+});
+
+test("ação sem capability (ex.: Pescar) aparece como sem alvo", () => {
+  assert.equal(actionOptionLabel("a1b2c3d4-0000-4000-8000-000000000000", { revision: "r", capability: null, name: "Pescar" }),
+    "Pescar · sem alvo — não serve para slot");
+});
+
+test("opções: valor é o id, title é o id, ordenadas por nome sem acento", () => {
+  const options = actionOptions({
+    actions: {
+      "id-b": { revision: "r", capability: "sit", name: "Varrer cais" },
+      "id-c": { revision: "r", capability: "sit", name: "Árvore" },
+      "id-a": { revision: "r", capability: null, name: "Ascender" },
+      "id-d": { revision: "r", capability: "sit" },
+    },
+  });
+  assert.deepEqual(options.map((o) => o.value), ["id-c", "id-a", "id-d", "id-b"]);
+  assert.deepEqual(options[1], { value: "id-a", label: "Ascender · sem alvo — não serve para slot", title: "id-a" });
+  assert.equal(options[2].label, "id-d… · sit");
+});
+
+test("catálogo ausente ou vazio gera lista vazia", () => {
+  assert.deepEqual(actionOptions(null), []);
+  assert.deepEqual(actionOptions(undefined), []);
+  assert.deepEqual(actionOptions({ actions: {} }), []);
+});
+
+test("ajuda sem ações não publicadas diz só a origem da lista", () => {
+  assert.equal(unpublishedHelp({ actions: {} }), "A lista traz só ações publicadas como atividade no Unity.");
+  assert.equal(unpublishedHelp(null), "A lista traz só ações publicadas como atividade no Unity.");
+  assert.equal(unpublishedHelp({ unpublished: [] }), "A lista traz só ações publicadas como atividade no Unity.");
+});
+
+test("ajuda lista as ações salvas e não publicadas com nome", () => {
+  const text = unpublishedHelp({ actions: {}, unpublished: [{ id: "x", name: "Buscar Água" }, { id: "y", name: "Regar" }] });
+  assert.equal(text, "A lista traz só ações publicadas como atividade no Unity. Salvas no Studio e ainda não publicadas: Buscar Água, Regar " +
+    "(aplicar no Unity e publicar como atividade: Freyja → Studio Proof → Publicar ação como atividade).");
+});
+
+test("spec 153: a conexão avisa quando os perfis não são persistidos e fica neutra nos demais casos", () => {
+  assert.equal(connectionText({ persistent: true }), "Autoria conectada.");
+  assert.equal(connectionText({ persistent: null }), "Autoria conectada.");
+  assert.equal(connectionText(undefined), "Autoria conectada.");
+  assert.match(connectionText({ persistent: false }), /NÃO estão sendo persistidos/);
 });

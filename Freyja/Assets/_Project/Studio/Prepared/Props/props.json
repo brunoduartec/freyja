@@ -1,9 +1,99 @@
 {
     "schemaVersion": 1,
     "category": "prop",
-    "generationId": "e02202a0f497459a8d9e3643813d457d",
-    "generatedAtUtc": "2026-12-03T00:00:11.5490160Z",
+    "generationId": "98474d3eabad4d9196a3e205c4ca2415",
+    "generatedAtUtc": "2026-12-05T18:19:38.7701370Z",
     "items": [
+        {
+            "id": "0a5887b56f3754b3d9b7b0cf18d6158b:7685013955131670537",
+            "name": "Caixa_Mudas",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Horta/Caixa_Mudas.prefab",
+            "previewPath": "generations/sources/d46c5731badc49a38e10830415de81e6/0a5887b56f3754b3d9b7b0cf18d6158b_7685013955131670537.glb",
+            "previewHash": "567ac810da1bea8d79e54ffc367b4b9e0958fb27e90191bb0523c91ed43448fd",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "0a5887b56f3754b3d9b7b0cf18d6158b",
+                "localFileId": "7685013955131670537"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.3630000054836273,
+                0.10450001806020737,
+                0.250249981880188
+            ]
+        },
+        {
+            "id": "b04c81f28ada24f929710a04129b87d9:1743190426735162910",
+            "name": "Cesto",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Horta/Cesto.prefab",
+            "previewPath": "generations/sources/d46c5731badc49a38e10830415de81e6/b04c81f28ada24f929710a04129b87d9_1743190426735162910.glb",
+            "previewHash": "858ec4c18e34e99160f6e2887a20404d8c6567a7395b66b0c51cbb43b3925321",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "b04c81f28ada24f929710a04129b87d9",
+                "localFileId": "1743190426735162910"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.5539325475692749,
+                0.4695603847503662,
+                0.5539325475692749
+            ]
+        },
+        {
+            "id": "9cde4ad87eb784fff99b18519243755d:4710003060301619451",
+            "name": "Enxada",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Horta/Enxada.prefab",
+            "previewPath": "generations/sources/d46c5731badc49a38e10830415de81e6/9cde4ad87eb784fff99b18519243755d_4710003060301619451.glb",
+            "previewHash": "1274a24099cdb1fbbd132cd53274debee331e23df520f91f7108d3aff66101a0",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "9cde4ad87eb784fff99b18519243755d",
+                "localFileId": "4710003060301619451"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.23999999463558198,
+                1.28249990940094,
+                0.3149999976158142
+            ]
+        },
         {
             "id": "a9f6c24c6df9c4116935f548b73be357:2304344848807131956",
             "name": "FishingRod",
@@ -32,6 +122,96 @@
                 0.48632824420928957,
                 0.2248077392578125,
                 0.7500002384185791
+            ]
+        },
+        {
+            "id": "1738d5490fefb4852af051dcffbcefe1:57300042521681044",
+            "name": "Maco",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Horta/Maco.prefab",
+            "previewPath": "generations/sources/d46c5731badc49a38e10830415de81e6/1738d5490fefb4852af051dcffbcefe1_57300042521681044.glb",
+            "previewHash": "70718cb745cd0040ea083b25341c469084a9cbbd39e91f6b0778e0e58ab13e28",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "1738d5490fefb4852af051dcffbcefe1",
+                "localFileId": "57300042521681044"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.4364120662212372,
+                0.23226609826087953,
+                0.4364120364189148
+            ]
+        },
+        {
+            "id": "c663a6c125c4448b28de963d637220d1:5836505791429204957",
+            "name": "Muda",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Horta/Muda.prefab",
+            "previewPath": "generations/sources/d46c5731badc49a38e10830415de81e6/c663a6c125c4448b28de963d637220d1_5836505791429204957.glb",
+            "previewHash": "b5c6e48aa587eae3a172e829ac734ffc0c409838b3609309926addadbf52e044",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "c663a6c125c4448b28de963d637220d1",
+                "localFileId": "5836505791429204957"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.15289726853370667,
+                0.09102720022201538,
+                0.15289725363254548
+            ]
+        },
+        {
+            "id": "b298c149e5b1346ca81e96b7c000325c:5025199900045544878",
+            "name": "Regador",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Horta/Regador.prefab",
+            "previewPath": "generations/sources/d46c5731badc49a38e10830415de81e6/b298c149e5b1346ca81e96b7c000325c_5025199900045544878.glb",
+            "previewHash": "a358addf38c801fba95a68671dd04859403c425b42e548bb18f20c6a8a995467",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "b298c149e5b1346ca81e96b7c000325c",
+                "localFileId": "5025199900045544878"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.5870466232299805,
+                0.3728133738040924,
+                0.31199994683265688
             ]
         },
         {

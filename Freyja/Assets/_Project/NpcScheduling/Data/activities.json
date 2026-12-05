@@ -95,6 +95,11 @@
       "id": "studio_sentar_banco",
       "targetKind": "object",
       "label": "Studio: 864d3158-dbeb-43dd-8312-b23ccce8e85e"
+    },
+    {
+      "id": "studio_buscar_agua",
+      "targetKind": "object",
+      "label": "Studio: 7f4f937b-e00c-4d05-827c-631a9bb76aa7"
     }
   ]
 }

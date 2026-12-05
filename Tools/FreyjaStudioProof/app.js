@@ -7,7 +7,7 @@ import { animationMatchesProfile, animationsForProfile, buildPreparationRequest,
 import { mountStudioShell } from "./studio-shell.js";
 import { mountAnimationPicker } from "./animation-picker.js";
 import { WORKSPACES, WORKSPACE_ORDER, WORKSPACE_STORAGE_KEY, canonicalAction, hasReadyResources, isActionDirty, isWorkspace, nextWorkspaceForKey, resolveWorkspace, workspaceFromHash } from "./workspace-state.js";
-import { addSequenceSegment, createGotoSegment, mapSequenceTime, moveSequenceSegment, removeSequenceSegment, segmentSeconds, sequenceDuration } from "./action-sequence-state.js";
+import { addSequenceSegment, createGotoSegment, mapSequenceTime, moveSequenceSegment, phaseAfterMove, removeSequenceSegment, segmentSeconds, sequenceDuration } from "./action-sequence-state.js";
 import { catalogCompatibility } from "./action-catalog-compat.js";
 import { GOTO_ROLES, GOTO_ROLE_HELP, GOTO_ROLE_LABELS, GotoRuleError, PREVIEW_MAX_SECONDS, PREVIEW_MIN_SECONDS, destinationFromValue, destinationValue, gotoLabel, isGotoSegment, locationGroups, locationIndex, validateGotoSequence } from "./action-goto.js";
 import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
@@ -19,17 +19,30 @@ import { canAddInstance, describeInstances, handLabel, setPropInstances } from "
 import { addOptionAvailability, groupSummary, groupsWithErrors, nextAddPanel } from "./action-panel-state.js";
 import { catalogHandScale } from "./template-fit.js";
 
-// Reordenação única para botões, teclado e arrastar: recusa com mensagem quando quebra as fases.
+// Reordenação única para botões, teclado e arrastar. Spec 151: a fase segue a posição; recusas (loop fora de Execução,
+// único Execução) aparecem na barra de status e junto ao item da lista. Retorna false ou { phase, changed }.
 function reorderSequenceSegment(segmentId, targetIndex) {
+  const before = state.actionDraft.segments.find((segment) => segment.id === segmentId)?.phase;
   try {
-    state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segmentId, targetIndex);
+    state.actionDraft.segments = moveSequenceSegment(state.actionDraft.segments, segmentId, targetIndex, { isLoop: isLoopSegment });
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;
     document.getElementById("actionComposerStatus").textContent = error.message;
+    const item = [...$("sequenceSegments").children].find((element) => element.dataset.segmentId === segmentId);
+    item?.classList.add("refused");
+    item?.querySelector(".sequence-segment-refusal")?.remove();
+    const alert = document.createElement("p");
+    alert.className = "sequence-segment-refusal";
+    alert.setAttribute("role", "alert");
+    alert.textContent = error.message;
+    item?.append(alert);
     return false;
   }
   renderActionComposer();
-  return true;
+  const phase = state.actionDraft.segments.find((segment) => segment.id === segmentId)?.phase;
+  const changed = before !== undefined && phase !== before;
+  if (changed) setActionComposerStatus(`Clip movido; a fase agora é ${lifecyclePhaseLabels[phase]}.`, "success");
+  return { phase, changed };
 }
 
 const $ = (id) => document.getElementById(id);
@@ -394,6 +407,7 @@ function actionCatalogClip(segment) {
   return sourceCatalog?.items.find((item) => item.type === "animation" &&
     item.id === `${segment.clip.guid}:${segment.clip.localFileId}`) ?? null;
 }
+const isLoopSegment = (segment) => actionCatalogClip(segment)?.loop === true;
 
 // Ciclo de vida (spec 114): fases e repetição. Ação v1–v3 só vira v4 quando o autor edita fases ou repetição.
 const lifecyclePhaseLabels = { enter: "Entrada", execute: "Execução", exit: "Saída" };
@@ -595,6 +609,7 @@ function renderActionComposer() {
   list.replaceChildren(...segments.map((segment, index) => {
     const item = document.createElement("li");
     item.className = "sequence-segment";
+    item.dataset.segmentId = segment.id;
     const label = document.createElement("div");
     label.className = "sequence-segment-label";
     const name = document.createElement("strong");
@@ -2118,20 +2133,42 @@ function timelineClipBlock(block, draft) {
   return element;
 }
 
-// Mesma operação do teclado: reorderSequenceSegment recusa o que quebra a ordem das fases.
+// Mesma operação do teclado: reorderSequenceSegment recalcula a fase (spec 151) e recusa loop fora de Execução.
 function moveClipTo(segmentId, targetIndex) {
   const draft = state.actionDraft;
   if (!draft || targetIndex < 0 || targetIndex >= draft.segments.length) return false;
   // O foco é marcado antes: a reordenação redesenha a timeline e o clip movido recebe o foco de novo.
   timelineState.focusSegmentId = segmentId;
-  if (!reorderSequenceSegment(segmentId, targetIndex)) {
+  const result = reorderSequenceSegment(segmentId, targetIndex);
+  if (!result) {
     timelineState.focusSegmentId = null;
     return false;
   }
   timelineState.selection = { kind: "segment", id: segmentId };
   const label = timelineLabelOf(state.actionDraft)[segmentId] ?? "Clip";
-  setActionComposerStatus(`${label} movido para a posição ${targetIndex + 1} de ${state.actionDraft.segments.length}.`, "success");
+  const phaseNote = result.changed ? ` A fase agora é ${lifecyclePhaseLabels[result.phase]}.` : "";
+  setActionComposerStatus(`${label} movido para a posição ${targetIndex + 1} de ${state.actionDraft.segments.length}.${phaseNote}`, "success");
   return true;
+}
+
+// Destino do arrasto = clip de 1ª iteração cujo centro está mais perto do ponteiro. Usado durante o movimento e ao soltar.
+function dropTargetIndex(track, clientX, originIndex) {
+  let target = originIndex, best = Infinity;
+  for (const candidate of track.querySelectorAll("button.timeline-clip[data-segment-id]")) {
+    const rect = candidate.getBoundingClientRect();
+    const distance = Math.abs(rect.left + rect.width / 2 - clientX);
+    if (distance < best) { best = distance; target = timelineSegmentIndex(state.actionDraft, candidate.dataset.segmentId); }
+  }
+  return target;
+}
+
+// Spec 151: indica a fase resultante (ou a recusa) do destino atual, sem alterar o rascunho.
+function previewClipDrop(element, segmentId, targetIndex) {
+  const { phase, changed, refused } = phaseAfterMove(state.actionDraft.segments, segmentId, targetIndex, { isLoop: isLoopSegment });
+  element.classList.toggle("refused", Boolean(refused));
+  if (refused) setActionComposerStatus(refused, "warning");
+  else if (phase === undefined) setActionComposerStatus("Soltar aqui: reordena o clip.");
+  else setActionComposerStatus(changed ? `Soltar aqui: vira ${lifecyclePhaseLabels[phase]}.` : `Soltar aqui: segue em ${lifecyclePhaseLabels[phase]}.`);
 }
 
 function startClipDrag(event, segmentId) {
@@ -2140,33 +2177,38 @@ function startClipDrag(event, segmentId) {
   const track = element.closest(".timeline-track");
   const originIndex = timelineSegmentIndex(state.actionDraft, segmentId);
   const startX = event.clientX;
+  const statusElement = $("actionComposerStatus");
+  const statusBefore = { text: statusElement.textContent, state: statusElement.dataset.state };
   let moved = false;
   element.setPointerCapture(event.pointerId);
   const onMove = (move) => {
     const dx = move.clientX - startX;
     if (Math.abs(dx) > 3) moved = true;
-    if (moved) element.style.transform = `translateX(${dx}px)`;
+    if (!moved) return;
+    // O próprio clip arrastado está deslocado pelo transform; o destino é medido na posição de origem (como ao soltar).
+    element.style.transform = "";
+    const target = dropTargetIndex(track, move.clientX, originIndex);
+    element.style.transform = `translateX(${dx}px)`;
+    previewClipDrop(element, segmentId, target);
   };
   const finish = (end, cancelled) => {
     element.removeEventListener("pointermove", onMove);
     element.removeEventListener("pointerup", onUp);
     element.removeEventListener("pointercancel", onCancel);
     element.style.transform = "";
-    if (cancelled) return;
+    element.classList.remove("refused");
+    if (cancelled) { setActionComposerStatus(statusBefore.text, statusBefore.state); return; }
     if (!moved) {
       timelineState.selection = { kind: "segment", id: segmentId };
       renderActionTimeline();
       return;
     }
-    // Destino = clip de 1ª iteração cujo centro está mais perto do ponteiro.
-    let target = originIndex, best = Infinity;
-    for (const candidate of track.querySelectorAll("button.timeline-clip[data-segment-id]")) {
-      const rect = candidate.getBoundingClientRect();
-      const distance = Math.abs(rect.left + rect.width / 2 - end.clientX);
-      if (distance < best) { best = distance; target = timelineSegmentIndex(state.actionDraft, candidate.dataset.segmentId); }
-    }
+    const target = dropTargetIndex(track, end.clientX, originIndex);
     if (target !== originIndex) moveClipTo(segmentId, target);
-    else renderActionTimeline();
+    else {
+      setActionComposerStatus(statusBefore.text, statusBefore.state);
+      renderActionTimeline();
+    }
   };
   const onUp = (end) => finish(end, false);
   const onCancel = () => finish(null, true);

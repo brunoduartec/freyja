@@ -1,5 +1,6 @@
 {
   "schemaVersion": 5,
+  "id": "864d3158-dbeb-43dd-8312-b23ccce8e85e",
   "name": "Sentar no banco",
   "catalogGenerationId": "e02202a0f497459a8d9e3643813d457d",
   "rig": {
@@ -8,6 +9,22 @@
     "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
   },
   "segments": [
+    {
+      "id": "b83f98e9-32a6-4971-a50c-807a9abb4387",
+      "clip": {
+        "guid": "02f82df7d301d274883b41f32dca59a0",
+        "localFileId": "3094330708855449807"
+      },
+      "durationSeconds": 0.6666666865348816,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter",
+      "clipIn": 0,
+      "clipOut": 0.6666666865348816,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
     {
       "id": "cd1a219f-aebf-4dbb-a355-71aaf6e22114",
       "clip": {
@@ -55,6 +72,22 @@
       "transitionIn": {
         "kind": "cut"
       }
+    },
+    {
+      "id": "373f4a28-8f8f-42ff-ba0e-5ae5decf3e2c",
+      "clip": {
+        "guid": "02f82df7d301d274883b41f32dca59a0",
+        "localFileId": "3094330708855449807"
+      },
+      "durationSeconds": 0.6666666865348816,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit",
+      "clipIn": 0,
+      "clipOut": 0.6666666865348816,
+      "transitionIn": {
+        "kind": "cut"
+      }
     }
   ],
   "prop": null,
@@ -67,6 +100,5 @@
       "onDeadline": "cut_to_exit"
     }
   },
-  "id": "864d3158-dbeb-43dd-8312-b23ccce8e85e",
-  "revision": "13e59177f4a5d97b610df3ec7c112f7df9b1a7b421ad13416ab10d3b76dc8d8d"
+  "revision": "cdc72e23cd6c3f6044b201b91c65b0105c874907a40a010be4231767dfe7e608"
 }

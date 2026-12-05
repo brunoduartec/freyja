@@ -278,3 +278,41 @@ export function nextStepHint({ hasObjects = true, editor = null, playbackLoaded 
   if (isDirty(editor) || editor.serverRevision === null) return "Salve o perfil (Ctrl+S).";
   return "";
 }
+
+// Seletor "Ação publicada" (spec 152): nome vindo do servidor do Studio; sem nome, o id curto. O valor gravado é sempre o id.
+const shortActionId = (id) => `${String(id).slice(0, 8)}…`;
+const actionDisplayName = (id, entry) => (typeof entry?.name === "string" && entry.name.trim() ? entry.name.trim() : shortActionId(id));
+
+/** Rótulo de uma opção: "Nome · capability"; sem capability, "Nome · sem alvo — não serve para slot". */
+export function actionOptionLabel(id, entry) {
+  const name = actionDisplayName(id, entry);
+  const capability = entry?.capability;
+  if (typeof capability !== "string" || !capability) return `${name} · sem alvo — não serve para slot`;
+  return `${name} · ${capability}`;
+}
+
+/** Opções do seletor de ação ({ value: id, label, title: id }), ordenadas por nome (pt-BR, sem acento). Sem catálogo: []. */
+export function actionOptions(catalog) {
+  const actions = catalog?.actions && typeof catalog.actions === "object" ? catalog.actions : {};
+  const collator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
+  return Object.keys(actions)
+    .sort((a, b) => collator.compare(actionDisplayName(a, actions[a]), actionDisplayName(b, actions[b])) || (a < b ? -1 : a > b ? 1 : 0))
+    .map((id) => ({ value: id, label: actionOptionLabel(id, actions[id]), title: id }));
+}
+
+/** Linha de ajuda do seletor: de onde vem a lista e quais ações salvas no Studio ainda não estão publicadas. */
+export function unpublishedHelp(catalog) {
+  const base = "A lista traz só ações publicadas como atividade no Unity.";
+  const unpublished = Array.isArray(catalog?.unpublished) ? catalog.unpublished : [];
+  if (unpublished.length === 0) return base;
+  const names = unpublished.map((entry) => (typeof entry?.name === "string" && entry.name.trim() ? entry.name.trim() : shortActionId(entry?.id)));
+  return `${base} Salvas no Studio e ainda não publicadas: ${names.join(", ")} ` +
+    "(aplicar no Unity e publicar como atividade: Freyja → Studio Proof → Publicar ação como atividade).";
+}
+
+/** Spec 153: texto da conexão; avisa quando o servidor diz que os perfis não são persistidos (container sem a pasta montada). */
+export function connectionText(storage) {
+  return storage?.persistent === false
+    ? "Autoria conectada. ATENÇÃO: os perfis NÃO estão sendo persistidos (pasta do servidor sem mount); eles somem ao recriar o container."
+    : "Autoria conectada.";
+}

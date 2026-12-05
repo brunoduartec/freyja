@@ -256,6 +256,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "interaction-profile.js"), join(fixtureRoot, "interaction-profile.js"));
   await copyFile(join(sourceDirectory, "interaction-frame.js"), join(fixtureRoot, "interaction-frame.js"));
   await copyFile(join(sourceDirectory, "interaction-profile-service.mjs"), join(fixtureRoot, "interaction-profile-service.mjs"));
+  await copyFile(join(sourceDirectory, "storage-status.mjs"), join(fixtureRoot, "storage-status.mjs"));
   // Spec 133 (T004): página de pontos de interação servida pelo mesmo serviço (staticFiles).
   for (const name of ["interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js"]) {
     await copyFile(join(sourceDirectory, name), join(fixtureRoot, name));
@@ -2622,6 +2623,53 @@ test("catálogo de interação: leitura com credencial, 403 sem ela, 404 quando 
   assert.match(await page.text(), /Pontos de interação/);
 });
 
+// Spec 152 (T004): GET do catálogo traz name das ações salvas e unpublished; ação ilegível não derruba o endpoint;
+// o catálogo cru e a validação de perfil seguem sem name/unpublished.
+const catalogoId = (n) => `00000000-0000-4000-8000-0000000002${String(n).padStart(2, "0")}`;
+const saveCatalogAction = async (n, name) => {
+  const created = await actionRequest("", "POST", v4Draft({ id: catalogoId(n), name }));
+  assert.equal(created.status, 201, await created.clone().text());
+  return created.json();
+};
+test("catálogo de interação traz nome das ações e lista as salvas não publicadas; ação ilegível é tolerada", async () => {
+  await writeV4Catalog();
+  const published = await saveCatalogAction(90, "Sentar no banco");
+  const unpublishedLate = await saveCatalogAction(91, "Buscar Água");
+  const unpublishedEarly = await saveCatalogAction(92, "Acender lampião");
+  await writeFile(join(actionsDirectory(), catalogoId(93) + ".json"), "{ não é json");
+  await writeFile(join(actionsDirectory(), catalogoId(94) + ".json"), "{ não é json");
+  const catalogActions = {
+    [published.id]: { revision: actionToken, capability: "sit" },
+    [catalogoId(95)]: { revision: actionToken, capability: null },
+    [catalogoId(93)]: { revision: actionToken, capability: "sit" },
+  };
+  await writeInteractionCatalog(catalogActions);
+  const url = `http://127.0.0.1:${port}/api/interaction-catalog`;
+  const response = await fetch(url, { headers: { authorization: "Bearer test-fixture-token" } });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.actions[published.id].name, "Sentar no banco");
+  assert.equal(body.actions[published.id].capability, "sit");
+  assert.deepEqual(body.actions[catalogoId(95)], { revision: actionToken, capability: null }, "sem documento: só id/revisão/capability");
+  assert.deepEqual(body.actions[catalogoId(93)], { revision: actionToken, capability: "sit" }, "ilegível: segue sem nome");
+  assert.deepEqual(body.prefabGuids, [interactionGuid]);
+  const listed = body.unpublished.filter((item) => [unpublishedLate.id, unpublishedEarly.id, published.id, catalogoId(94)].includes(item.id));
+  assert.deepEqual(listed, [{ id: unpublishedEarly.id, name: "Acender lampião" }, { id: unpublishedLate.id, name: "Buscar Água" }], "não publicadas por nome, sem a publicada nem a ilegível");
+  assert.ok(!body.unpublished.some((item) => item.id === catalogoId(93)), "ação ilegível fora da lista de não publicadas");
+  const raw = JSON.parse(await readFile(join(previewRoot, "interaction-catalog.json"), "utf8"));
+  assert.equal(raw.actions[published.id].name, undefined, "catálogo cru sem name");
+  assert.equal(raw.unpublished, undefined, "catálogo cru sem unpublished");
+  // Validação de perfil lê o catálogo cru: a ação com id e revisão válidos entra sem name.
+  const slots = interactionProfile().slots.map((slot) => ({ ...slot, action: { id: published.id, revision: actionToken } }));
+  const created = await interactionRequest("", "POST", interactionProfile("banco-com-nome", { slots }));
+  assert.equal(created.status, 201, await created.clone().text());
+  const stored = await (await interactionRequest("/banco-com-nome")).json();
+  assert.deepEqual(stored.slots[0].action, { id: published.id, revision: actionToken }, "perfil guarda só id e revisão");
+  await rm(join(previewRoot, "interaction-catalog.json"), { force: true });
+  await rm(join(actionsDirectory(), catalogoId(93) + ".json"), { force: true });
+  await rm(join(actionsDirectory(), catalogoId(94) + ".json"), { force: true });
+});
+
 test("perfil de interação: criar, reabrir e exportar mantém referências, slotId, pontos e revisão", async () => {
   await writeInteractionCatalog();
   await rm(interactionApplicationsFile(), { force: true });
@@ -2643,6 +2691,7 @@ test("perfil de interação: criar, reabrir e exportar mantém referências, slo
 
   const listed = await (await interactionRequest("")).json();
   assert.ok(listed.items.some((item) => item.id === "banco-criar" && item.revision === 1 && item.slotCount === 1));
+  assert.deepEqual(listed.storage, { persistent: null }, "spec 153: fora do Docker não há exigência de persistência");
 
   const exported = await interactionRequest("/banco-criar/export");
   assert.equal(exported.status, 200);

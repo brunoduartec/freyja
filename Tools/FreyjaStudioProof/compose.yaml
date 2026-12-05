@@ -10,6 +10,8 @@ services:
       STUDIO_BIND: 0.0.0.0
       STUDIO_WORKSPACE: /app
       STUDIO_DATA_ROOT: /studio-data
+      # Spec 153: perfis de interação vivem em /studio-data; sem a pasta montada eles somem a cada recriação do container.
+      STUDIO_REQUIRE_PERSISTENT_DATA: "1"
       STUDIO_DOCUMENTS_ROOT: /studio-attachments
       STUDIO_ACTIONS_ROOT: /studio-actions
       STUDIO_TEMPLATES_ROOT: /studio-templates
@@ -68,6 +70,10 @@ services:
       - type: bind
         source: ${STUDIO_BRIDGE_HOST:-../../Freyja/Library/FreyjaStudioBridge}
         target: /studio-bridge
+      # Spec 153: perfis de interação (gravável, fora do Git). Sem este bind eles ficam na camada do container e somem em `up --build`.
+      - type: bind
+        source: ${STUDIO_DATA_HOST:-./studio-data}
+        target: /studio-data
     networks:
       - studio-private
       - studio-host
@@ -85,7 +91,6 @@ services:
     read_only: true
     tmpfs:
       - /tmp:size=256m,mode=1777
-      - /studio-data:size=32m,mode=0755,uid=1000,gid=1000
     security_opt:
       - no-new-privileges:true
     cap_drop:
