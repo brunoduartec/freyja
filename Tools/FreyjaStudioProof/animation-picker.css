@@ -33,6 +33,7 @@
 .clip-option-meta, .clip-option-state { font-size: 0.8rem; color: var(--muted, #555); }
 .clip-option-pin { grid-column: 1 / -1; font-size: 0.75rem; color: var(--focus, #1a5fb4); }
 .clip-option-diagnostic { grid-column: 1 / -1; font-size: 0.8rem; color: #8a2d00; }
+.picker-warning { grid-column: 1 / -1; font-size: 0.8rem; color: #6b4a00; }
 .clip-option:focus-visible, .clip-option[aria-selected="true"] { outline-offset: -2px; }
 .clip-picker-empty { padding: 12px; margin: 0; color: var(--muted, #555); }
 .clip-picker-more { margin: 0; }

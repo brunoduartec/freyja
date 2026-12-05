@@ -56,6 +56,9 @@ export function normalize(items) {
       group: item.group || "",
       state: stateOf(item),
       diagnostic: item.diagnostic || "",
+      // Spec 150: aviso de altura de raiz (campo heightWarning do catálogo). Não bloqueia: state e seleção não mudam.
+      warning: item.heightWarning || "",
+      heightClass: item.heightClass || "",
       durationSeconds: Number(item.durationSeconds) || 0,
       loop: Boolean(item.loop),
     });

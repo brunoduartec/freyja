@@ -362,6 +362,7 @@ namespace Freyja.StudioProof.Editor
                         item.status = "ready";
                         item.diagnostic = "";
                         if (item.type == "animation") item.state = "ready";
+                        if (item.type == "animation") ApplyRootHeightWarning(item, (AnimationClip)asset);
                     }
                     catch (Exception ex)
                     {
@@ -393,6 +394,29 @@ namespace Freyja.StudioProof.Editor
             preserved.group = current.group;
             preserved.displayName = current.displayName;
             preserved.state = preserved.status == "ready" ? "ready" : current.state;
+        }
+
+        /// <summary>
+        /// Spec 150 (T004): aviso não bloqueante de altura de raiz. Só leitura: não muda state, hash nem diagnostic.
+        /// Falha da sonda vira LogWarning e deixa os campos vazios; nunca derruba o preparo.
+        /// </summary>
+        private static void ApplyRootHeightWarning(StudioProofSourceCatalog.Item item, AnimationClip clip)
+        {
+            item.heightClass = "";
+            item.heightWarning = "";
+            try
+            {
+                var measure = StudioClipHeightProbe.Measure(clip);
+                if (!measure.hasRootCurve) return;
+                var verdict = StudioRootHeightClassifier.Classify(measure.rootStart, measure.rootEnd, measure.hipsStart, measure.hipsEnd, clip.name);
+                if (verdict.classification == StudioRootHeightClassifier.Ok) return;
+                item.heightClass = verdict.classification;
+                item.heightWarning = verdict.warning;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("Altura de raiz não verificada em " + item.name + ": " + ex.Message);
+            }
         }
 
         private static void PublishPreparedCategoryCatalogs(IEnumerable<StudioProofSourceCatalog.Item> items, string generation)
