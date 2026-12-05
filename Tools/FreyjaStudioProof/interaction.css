@@ -59,6 +59,11 @@ label { color: #b9c9c6; }
 .notice:empty { display: none; }
 .notice[hidden] { display: none; }
 #sceneNote.error { color: #ffae9c; }
+.publish-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.publish-diff { margin: 0; max-height: 180px; overflow: auto; white-space: pre-wrap; font-size: 0.8rem; }
+.publish-diff[hidden] { display: none; }
+#destinationDialog { max-width: 460px; }
+#destinationDialog form { display: grid; gap: 10px; }
 
 /* Colunas laterais não podem ser empurradas pelo tamanho natural de selects e campos. */
 .interaction-layout { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(280px, 340px); }
