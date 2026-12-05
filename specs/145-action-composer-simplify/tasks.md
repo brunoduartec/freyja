@@ -41,4 +41,4 @@ Executar em ordem. Marcar `[X]` com evidência curta ao concluir cada tarefa.
 
 ## Fase 5 · Integração
 
-- [ ] T012 Após aceite do usuário: integrar à `main` (depende da 143 integrada); preservar alterações locais de outras entregas.
+- [X] T012 Após aceite do usuário: integrar à `main` (depende da 143 integrada); preservar alterações locais de outras entregas. — Evidência: commit da 145 aplicado na `main` por cherry-pick (`499da3eb`; conflito só na whitelist do `server.mjs`; `node --test` 326/326 na `main`). Merge completo da branch não feito: conflita em `Ilha_Principal.unity` por commits da 143. Docker reconstruído a partir da branch 145.
