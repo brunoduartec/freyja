@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 5,
+  "name": "Sentar no banco",
+  "catalogGenerationId": "e02202a0f497459a8d9e3643813d457d",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "cd1a219f-aebf-4dbb-a355-71aaf6e22114",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7860179187555574969"
+      },
+      "durationSeconds": 1.3000000715255737,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter",
+      "clipIn": 0,
+      "clipOut": 1.3000000715255737,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "7b73da6f-ec65-49a7-9fb8-44d084377957",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "-6676812269523803463"
+      },
+      "durationSeconds": 1.6666667461395264,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 1.6666667461395264,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "dd7eb158-14d1-4f86-b2e0-e91e06fc0980",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "497093190674883199"
+      },
+      "durationSeconds": 1.033333420753479,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit",
+      "clipIn": 0,
+      "clipOut": 1.033333420753479,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "864d3158-dbeb-43dd-8312-b23ccce8e85e",
+  "revision": "13e59177f4a5d97b610df3ec7c112f7df9b1a7b421ad13416ab10d3b76dc8d8d"
+}

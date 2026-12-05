@@ -58,7 +58,7 @@ async function call(name, args) {
   return client.callTool({ name, arguments: args }).catch(error => ({ isError: true, content: [{ type: "text", text: error.message }] }));
 }
 
-test("o adaptador expõe as 9 ferramentas de encaixe e as 11 de ação, com readOnlyHint correto", async () => {
+test("o adaptador expõe as 9 ferramentas de encaixe, as 12 de ação e as 11 de perfil de interação, com readOnlyHint correto", async () => {
   const { tools } = await client.listTools();
   const names = tools.map(tool => tool.name);
   for (const name of ["search_catalog", "search_assets", "inspect_sample", "get_attachment", "validate_attachment",
@@ -67,7 +67,7 @@ test("o adaptador expõe as 9 ferramentas de encaixe e as 11 de ação, com read
     "duplicate_action", "delete_action", "export_action", "capture_action", "request_action_import", "get_action_import"];
   for (const name of actions) assert.ok(names.includes(name), name);
   assert.ok(names.includes("add_template_to_action"), "adicionar template à ação (spec 129)");
-  assert.equal(tools.length, 22);
+  assert.equal(tools.length, 33);
   const readOnly = Object.fromEntries(tools.map(tool => [tool.name, tool.annotations.readOnlyHint]));
   assert.equal(readOnly.get_action, true);
   assert.equal(readOnly.list_actions, true);
@@ -75,6 +75,15 @@ test("o adaptador expõe as 9 ferramentas de encaixe e as 11 de ação, com read
   assert.equal(readOnly.validate_action, true);
   assert.equal(readOnly.create_action, false);
   assert.equal(readOnly.capture_action, false);
+  const profiles = ["search_interaction_objects", "get_interaction_catalog", "list_interaction_profiles", "get_interaction_profile",
+    "validate_interaction_profile", "create_interaction_profile", "update_interaction_profile", "export_interaction_profile",
+    "capture_interaction_profile", "request_interaction_apply", "get_interaction_apply"];
+  for (const name of profiles) assert.ok(names.includes(name), name);
+  assert.equal(readOnly.get_interaction_profile, true);
+  assert.equal(readOnly.validate_interaction_profile, true);
+  assert.equal(readOnly.create_interaction_profile, false);
+  assert.equal(readOnly.request_interaction_apply, false);
+  assert.ok(!names.some(name => /delete_interaction|import_interaction/.test(name)), "sem exclusão nem importação de perfil pelo MCP");
   assert.ok(tools.filter(tool => tool.name !== "delete_action").every(tool => tool.annotations.destructiveHint === false));
   assert.equal(tools.find(tool => tool.name === "delete_action").annotations.destructiveHint, true);
 });
@@ -217,4 +226,79 @@ test("ferramentas de encaixe continuam chamando /api/authoring", async () => {
   responder = () => ({ status: 200, body: { samples: [] } });
   await call("search_catalog", {});
   assert.equal(calls[0].url, "/api/authoring/catalog");
+});
+
+// Spec 134: ferramentas de perfil de interação. O estúdio falso confere rota, método, If-Match e corpo; nenhuma regra mora no MCP.
+test("criação de perfil delega a POST /api/interaction-profiles sem alterar o documento", async () => {
+  const document = { schemaVersion: 1, id: "poco-teste", name: "Poço", object: { prefabGuid: "a".repeat(32), fileId: "1", displayPath: "P.prefab" }, slots: [] };
+  responder = () => ({ status: 201, etag: '"1"', body: { ...document, revision: 1 } });
+  const result = await call("create_interaction_profile", { document });
+  assert.equal(calls[0].method, "POST");
+  assert.equal(calls[0].url, "/api/interaction-profiles");
+  assert.deepEqual(calls[0].body, document);
+  assert.equal(text(result).etag, '"1"');
+  assert.equal(text(result).revision, 1);
+});
+
+test("atualização de perfil envia If-Match com aspas e devolve o conflito 412 com o documento atual", async () => {
+  responder = () => ({ status: 412, body: { error: "Revisão desatualizada.", field: "If-Match", currentRevision: 3, document: { id: "poco-teste", revision: 3 } } });
+  const result = await call("update_interaction_profile", { id: "poco-teste", etag: "2", document: { id: "poco-teste" } });
+  assert.equal(calls[0].method, "PUT");
+  assert.equal(calls[0].url, "/api/interaction-profiles/poco-teste");
+  assert.equal(calls[0].ifMatch, '"2"');
+  assert.equal(result.isError, true);
+  assert.equal(text(result).code, "stale_etag");
+  assert.equal(text(result).currentRevision, 3);
+  assert.equal(text(result).document.revision, 3);
+});
+
+test("validação de perfil preserva os erros por campo e não grava", async () => {
+  responder = () => ({ status: 422, body: { valid: false, code: "invalid_profile", errors: [{ path: "slots[0].use", code: "required", message: "Falta o ponto de uso." }] } });
+  const result = await call("validate_interaction_profile", { document: { schemaVersion: 1 } });
+  assert.equal(calls[0].url, "/api/interaction-profiles/validate");
+  assert.equal(text(result).errors[0].path, "slots[0].use");
+  assert.equal(result.isError, true);
+});
+
+test("captura de perfil pede revisão, slot e instante e devolve a imagem com os metadados", async () => {
+  const meta = { profileId: "poco-teste", profileRevision: 2, slotId: "s1", catalogGenerationId: "g".repeat(32), timeSeconds: 1.5, cameraPreset: "context", width: 320, height: 320 };
+  responder = () => ({ status: 201, body: { ...meta, pngBase64: png(320, 320).toString("base64") } });
+  const result = await call("capture_interaction_profile", { id: "poco-teste", revision: 2, slotId: "s1", timeSeconds: 1.5, width: 320, height: 320 });
+  assert.equal(calls[0].url, "/api/interaction-profiles/poco-teste/capture");
+  assert.deepEqual(calls[0].body, { revision: 2, slotId: "s1", timeSeconds: 1.5, cameraPreset: "context", width: 320, height: 320 });
+  assert.equal(result.content.find(item => item.type === "image").mimeType, "image/png");
+  assert.equal(text(result).profileRevision, 2);
+  assert.equal(text(result).slotId, "s1");
+  assert.equal(text(result).pngBase64, undefined, "o PNG vai como imagem, não como texto");
+});
+
+test("pedido de aplicação delega à ponte com If-Match e nunca importa", async () => {
+  responder = () => ({ status: 202, body: { requestId: "r1", status: "pending" } });
+  const result = await call("request_interaction_apply", { id: "poco-teste", etag: '"2"', dryRun: true, destinationPath: "Assets/X.prefab" });
+  assert.equal(calls[0].url, "/api/interaction-profiles/poco-teste/apply-request");
+  assert.equal(calls[0].ifMatch, '"2"');
+  assert.deepEqual(calls[0].body, { dryRun: true, destinationPath: "Assets/X.prefab" });
+  assert.equal(text(result).resultStatus, "pending");
+});
+
+test("busca de objetos cruza o catálogo do Unity com os perfis salvos e explica a ausência", async () => {
+  responder = ({ url }) => url.startsWith("/api/authoring/sources")
+    ? { status: 200, body: { generationId: "g".repeat(32), items: [], interactionObjects: [
+      { prefabGuid: "a".repeat(32), fileId: "1", name: "BenchProvisional", displayPath: "A/Bench.prefab", status: "ok", slots: [{ slotId: "sit_left" }], visual: { glb: "x.glb" } }] } }
+    : { status: 200, body: { items: [{ id: "banco", revision: 4, objectDisplayPath: "A/Bench.prefab" }] } };
+  const found = text(await call("search_interaction_objects", { query: "bench" }));
+  assert.equal(found.items[0].profiles[0].id, "banco");
+  assert.deepEqual(found.items[0].slots, ["sit_left"]);
+  assert.equal(found.items[0].hasVisual, true);
+  const none = text(await call("search_interaction_objects", { query: "inexistente" }));
+  assert.equal(none.total, 0);
+  assert.match(none.diagnostic, /exporte pelo Unity/);
+});
+
+test("entrada inválida de perfil é recusada pelo schema e não chega ao estúdio", async () => {
+  responder = () => ({ status: 200, body: {} });
+  assert.equal((await call("get_interaction_profile", { id: "../x" })).isError, true);
+  assert.equal((await call("capture_interaction_profile", { id: "banco", revision: 0, slotId: "s", width: 640, height: 480 })).isError, true);
+  assert.equal((await call("update_interaction_profile", { id: "banco", etag: "abc", document: {} })).isError, true);
+  assert.equal(calls.length, 0);
 });

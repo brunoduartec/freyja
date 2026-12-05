@@ -22,6 +22,8 @@ namespace Freyja.NpcScheduling.Execution
         private bool initialized, occupied, waitStarted, scheduleEndedNormally, operationCancelPending, stopRequested;
         private readonly IActivityStopPorts stopPorts;
         private string reason, effectiveTarget;
+        // spec 132 (FR-005): detalhe do find_target sem candidato (instância × região, capability); vai no passo do evento, não no ReasonCode.
+        private string failureDetail;
         private readonly int maxTransitionsPerTick;
 
         public readonly string ExecutionId;
@@ -106,7 +108,7 @@ namespace Freyja.NpcScheduling.Execution
                 string target=step.Target=="intent_target"?intent.TargetId:step.Target;
                 candidates=ports.FindTargets(target,step.Capability,intent.NpcId)??new List<ActivityCandidate>();
                 candidates=candidates.OrderBy(x=>x.Distance).ThenBy(x=>x.Id,StringComparer.Ordinal).ToList();candidateIndex=0;candidate=null;
-                if(candidates.Count==0){reason="target_unavailable";return OperationStatus.Failed;}
+                if(candidates.Count==0){reason="target_unavailable";failureDetail=DescribeTargetFailure(target,step.Capability);return OperationStatus.Failed;}
                 candidate=candidates[0];effectiveTarget=candidate.TargetId;return OperationStatus.Succeeded;
             }
             if(step.Action=="reserve_slot")
@@ -198,7 +200,12 @@ namespace Freyja.NpcScheduling.Execution
             TryCancelOperation(now);
             if(occupied&&!operationCancelPending)PollPoseRestore(now);
             if(!occupied)Cleanup(now,time);
-            State=ActivityState.Failed;Emit(ExecutionEventKind.ActivityFailed,null,operationCancelPending?"operation_cancel_failed":occupied?reason:resources.Count>0?"cleanup_failed":reason);
+            State=ActivityState.Failed;Emit(ExecutionEventKind.ActivityFailed,failureDetail,operationCancelPending?"operation_cancel_failed":occupied?reason:resources.Count>0?"cleanup_failed":reason);
+        }
+        private string DescribeTargetFailure(string target,string capability)
+        {
+            var diagnostic=ports as ITargetDiagnosticPorts;
+            return diagnostic==null?null:"find_target: "+diagnostic.DescribeTarget(target,capability);
         }
         private bool TryCancelOperation(double now)
         {

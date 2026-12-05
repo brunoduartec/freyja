@@ -11,7 +11,7 @@ using UnityEngine.AI;
 namespace Freyja.NpcScheduling.Unity
 {
     [DisallowMultipleComponent]
-    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts
+    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts, ITargetDiagnosticPorts
     {
         [SerializeField] private StudioAction[] studioActions = Array.Empty<StudioAction>();
         // spec 115: biblioteca única de ações Studio, consultada depois da lista local.
@@ -148,7 +148,10 @@ namespace Freyja.NpcScheduling.Unity
             var results=new List<ActivityCandidate>();
             if(!IsNpc(requestedNpcId)||actor==null||String.IsNullOrWhiteSpace(targetId)||String.IsNullOrWhiteSpace(capability))return results;
             candidates.Clear(); smartObjectPoints.Clear();
-            IReadOnlyList<SmartObjectCandidate> found=SmartObjectRegistry.FindCandidates(actor.position,capability,targetId);
+            // spec 132 (FR-005): targetId é ObjectId de instância quando há SmartObject registrado com ele; senão é região (legado).
+            bool byInstance=SmartObjectRegistry.HasObjectId(targetId);
+            IReadOnlyList<SmartObjectCandidate> found=SmartObjectRegistry.FindCandidates(actor.position,new[]{capability},
+                byInstance?null:targetId,byInstance?targetId:null);
             foreach(SmartObjectCandidate item in found)
             {
                 if(item.Object==null||item.Slot==null||item.Slot.Approach==null||item.Slot.Pose==null)continue;
@@ -161,6 +164,47 @@ namespace Freyja.NpcScheduling.Unity
                 results.Add(new ActivityCandidate(key,item.Object.ObjectId,approach,pose,Math.Sqrt(item.DistanceSquared)));
             }
             return results;
+        }
+
+        // spec 132 (FR-005): explica por que find_target não achou candidato: qual interpretação foi usada e por quê.
+        public string DescribeTarget(string targetId,string capability)
+        {
+            if(String.IsNullOrWhiteSpace(targetId))return "alvo vazio";
+            if(String.IsNullOrWhiteSpace(capability))return "capability vazia";
+            if(SmartObjectRegistry.HasObjectId(targetId))
+            {
+                IReadOnlyList<SmartObject> byId=SmartObjectRegistry.GetRegisteredObjects(objectId:targetId);
+                if(byId.Count>1)return "alvo interpretado como instância '"+targetId+"': ID duplicado ("+byId.Count+" objetos); o runtime não desambigua";
+                return "alvo interpretado como instância '"+targetId+"': "+DescribeSlots(byId,capability);
+            }
+            return "alvo interpretado como região '"+targetId+"' (nenhum SmartObject registrado com este ObjectId): "+
+                DescribeSlots(SmartObjectRegistry.GetRegisteredObjects(regionId:targetId),capability);
+        }
+
+        private static string DescribeSlots(IReadOnlyList<SmartObject> objects,string capability)
+        {
+            if(objects.Count==0)return "nenhum Smart Object registrado e ativo";
+            bool declared=false;
+            foreach(SmartObject obj in objects)
+            {
+                if(obj==null)continue;
+                foreach(InteractionSlot slot in obj.Slots)
+                {
+                    if(slot==null||!ListHasActivity(slot.ActivityIds,capability))continue;
+                    declared=true;
+                    if(slot.SupportsActivity(capability))return "capability '"+capability+"' compatível com slot, mas indisponível (reservado, ocupado ou sem caminho)";
+                }
+            }
+            return declared?"capability '"+capability+"' existe em ActivityIds, mas o slot está desabilitado"
+                :"capability '"+capability+"' ausente de ActivityIds de todos os slots";
+        }
+
+        private static bool ListHasActivity(IReadOnlyList<string> activityIds,string capability)
+        {
+            if(activityIds==null)return false;
+            foreach(string activity in activityIds)
+                if(String.Equals(activity?.Trim(),capability.Trim(),StringComparison.Ordinal))return true;
+            return false;
         }
 
         private bool HasCompletePath(Transform destination)
@@ -209,7 +253,9 @@ namespace Freyja.NpcScheduling.Unity
         public bool Release(string token,string requestedNpcId,string executionId)
         {
             if(!TryGetClaim(token,requestedNpcId,executionId,out Claim claim))return false;
-            if(!claim.Owner.Release(claim.Handle))return false;
+            // Handle já invalidado (objeto desativado/slot reiniciado pelo registro): a reserva já foi liberada, então a limpeza é idempotente.
+            // Handle já invalidado (objeto desativado/slot reiniciado pelo registro): a reserva já foi liberada, então a limpeza é idempotente.
+            if(!claim.Owner.Release(claim.Handle)&&claim.Handle.IsValid)return false;
             claims.Remove(token);
             return true;
         }

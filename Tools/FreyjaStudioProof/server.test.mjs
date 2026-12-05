@@ -247,11 +247,19 @@ before(async () => {
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));
   await copyFile(join(sourceDirectory, "action-lifecycle-state.js"), join(fixtureRoot, "action-lifecycle-state.js"));
   await copyFile(join(sourceDirectory, "action-timing-state.js"), join(fixtureRoot, "action-timing-state.js"));
+  await copyFile(join(sourceDirectory, "action-scene-prep.js"), join(fixtureRoot, "action-scene-prep.js"));
   await copyFile(join(sourceDirectory, "action-event-state.js"), join(fixtureRoot, "action-event-state.js"));
   await copyFile(join(sourceDirectory, "action-goto.js"), join(fixtureRoot, "action-goto.js"));
   await copyFile(join(sourceDirectory, "action-catalog-compat.js"), join(fixtureRoot, "action-catalog-compat.js"));
   await copyFile(join(sourceDirectory, "template-action.js"), join(fixtureRoot, "template-action.js"));
   await copyFile(join(sourceDirectory, "template-fit.js"), join(fixtureRoot, "template-fit.js"));
+  await copyFile(join(sourceDirectory, "interaction-profile.js"), join(fixtureRoot, "interaction-profile.js"));
+  await copyFile(join(sourceDirectory, "interaction-frame.js"), join(fixtureRoot, "interaction-frame.js"));
+  await copyFile(join(sourceDirectory, "interaction-profile-service.mjs"), join(fixtureRoot, "interaction-profile-service.mjs"));
+  // Spec 133 (T004): página de pontos de interação servida pelo mesmo serviço (staticFiles).
+  for (const name of ["interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js"]) {
+    await copyFile(join(sourceDirectory, name), join(fixtureRoot, name));
+  }
   await writeFile(join(fixtureRoot, "capture-runner.mjs"), captureRunnerStub);
   await writeManifest();
   port = await allocatePort();
@@ -945,6 +953,39 @@ test("catálogo de pastas só serve prévias publicadas com hash válido", async
   await writeFile(join(previewRoot, relative), "corrupted");
   assert.equal((await fetch(`http://127.0.0.1:${port}/api/preview/${relative}`)).status, 404);
   assert.equal((await fetch(`http://127.0.0.1:${port}/api/preview/../source-catalog.json`)).status, 404);
+});
+
+test("catálogo de objetos interativos: seção ausente vira lista vazia e seção malformada não derruba o catálogo", async () => {
+  const base = { schemaVersion: 1, generationId: "0123456789abcdef0123456789abcdef", folders: { animations: {}, props: {} }, items: [] };
+  const catalogPath = join(previewRoot, "source-catalog.json");
+  const read = async () => (await fetch(`http://127.0.0.1:${port}/api/source-catalog`)).json();
+
+  await writeFile(catalogPath, JSON.stringify(base));
+  let body = await read();
+  assert.deepEqual(body.interactionObjects, []);
+  assert.equal(body.interactionObjectsDiagnostic, undefined);
+
+  const bench = {
+    prefabGuid: "3171e242cb0794fcba01f8d25888fa45", fileId: "6889978010082357576",
+    displayPath: "Assets/_Project/Prefabs/SmartObjects085/BenchProvisional.prefab", name: "BenchProvisional",
+    status: "ok", objectId: "dee7c10537c94b579a6ca56c6884f1a5", regionId: "Largo", scale: [1, 1, 1],
+    bounds: { center: [0, 0.5, 0], size: [1, 1, 1] },
+    slots: [{ slotId: "sit_left", activityIds: ["sit"],
+      approach: { position: [-0.43, 0, 1.18], rotation: [0, 1, 0, 0] }, pose: { position: [-0.43, 0.4, 0], rotation: [0, 1, 0, 0] } }],
+  };
+  await writeFile(catalogPath, JSON.stringify({ ...base, interactionObjects: [bench] }));
+  const source = await fetch(`http://127.0.0.1:${port}/api/source-catalog`);
+  assert.equal(source.status, 200);
+  body = await source.json();
+  assert.deepEqual(body.interactionObjects, [bench]);
+  assert.deepEqual(body.items, []);
+
+  await writeFile(catalogPath, JSON.stringify({ ...base, interactionObjects: [{ prefabGuid: "curto" }] }));
+  const malformed = await fetch(`http://127.0.0.1:${port}/api/source-catalog`);
+  assert.equal(malformed.status, 200);
+  body = await malformed.json();
+  assert.deepEqual(body.interactionObjects, []);
+  assert.match(body.interactionObjectsDiagnostic, /inválida/);
 });
 
 test("fonte preparada permite criar, reabrir e migrar encaixe mantendo identidade do rig", async () => {
@@ -2536,4 +2577,284 @@ test("v7 com clip de um prop e segundo prop em outra mão: template da 129 sobe 
   assert.deepEqual(next.props[1].source, { kind: "tooluse", templateId, revision: templateRevision });
   assert.equal(next.props[0].id, PROP_A, "a instância atual mantém o ID");
   await rm(join(templatesDir, "Mao_esquerda_119.tooluse"), { force: true });
+});
+
+// Spec 132 (T004): /api/interaction-profiles segue o padrão das ações (credencial, If-Match, 412, 409, 428).
+const interactionGuid = "0123456789abcdef0123456789abcdef";
+// Revisão da ação = token texto publicado (hash), não inteiro.
+const actionToken = "a".repeat(64);
+const interactionUrl = (path = "") => `http://127.0.0.1:${port}/api/interaction-profiles${path}`;
+async function interactionRequest(path = "", method = "GET", body, headers = {}) {
+  return fetch(interactionUrl(path), { method,
+    headers: { authorization: "Bearer test-fixture-token", "content-type": "application/json", ...headers },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+}
+function interactionProfile(id = "banco-leste", overrides = {}) {
+  return {
+    id, name: "Banco da praça leste",
+    object: { prefabGuid: interactionGuid, fileId: "100100000", displayPath: "Assets/_Project/Props/Bench.prefab", scale: [1, 1, 1] },
+    slots: [{ slotId: "sentar-leste", activityIds: ["sit"], action: { id: "acao-sentar", revision: actionToken },
+      approach: { position: [0, 0, -1], rotation: [0, 0, 0, 1] }, use: { position: [0, 0, 0], rotation: [0, 0, 0, 1] } }],
+    ...overrides,
+  };
+}
+// Catálogo exportado pelo Unity (preview): sem ele só a forma é validada; com ele, referências e capability.
+async function writeInteractionCatalog(actions = { "acao-sentar": { revision: actionToken, capability: "sit" } }) {
+  await writeFile(join(previewRoot, "interaction-catalog.json"),
+    JSON.stringify({ prefabGuids: [interactionGuid], actions, activityCapabilities: { sit: "sit" } }));
+}
+const interactionApplicationsFile = () => join(previewRoot, "interaction-applications.json");
+const interactionProfileFile = (id) => join(dataRoot, "Studio", "InteractionProfiles", id + ".json");
+
+test("catálogo de interação: leitura com credencial, 403 sem ela, 404 quando ausente; página /interacao servida", async () => {
+  await writeInteractionCatalog();
+  const url = `http://127.0.0.1:${port}/api/interaction-catalog`;
+  const ok = await fetch(url, { headers: { authorization: "Bearer test-fixture-token" } });
+  assert.equal(ok.status, 200);
+  assert.deepEqual((await ok.json()).prefabGuids, [interactionGuid]);
+  assert.equal((await fetch(url)).status, 403);
+  await rm(join(previewRoot, "interaction-catalog.json"), { force: true });
+  const missing = await fetch(url, { headers: { authorization: "Bearer test-fixture-token" } });
+  assert.equal(missing.status, 404);
+  assert.equal((await missing.json()).code, "catalog_missing");
+  const page = await fetch(`http://127.0.0.1:${port}/interacao`);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /Pontos de interação/);
+});
+
+test("perfil de interação: criar, reabrir e exportar mantém referências, slotId, pontos e revisão", async () => {
+  await writeInteractionCatalog();
+  await rm(interactionApplicationsFile(), { force: true });
+  const created = await interactionRequest("", "POST", interactionProfile("banco-criar"));
+  assert.equal(created.status, 201, await created.clone().text());
+  assert.equal(created.headers.get("ETag"), '"1"');
+  const doc = await created.json();
+  assert.equal(doc.revision, 1);
+  assert.equal(doc.schemaVersion, 1);
+
+  const reopened = await interactionRequest("/banco-criar");
+  assert.equal(reopened.status, 200);
+  assert.equal(reopened.headers.get("ETag"), '"1"');
+  const stored = await reopened.json();
+  assert.deepEqual(stored.object, interactionProfile().object);
+  assert.deepEqual(stored.slots, interactionProfile().slots);
+  assert.equal(stored.slots[0].slotId, "sentar-leste");
+  assert.deepEqual(stored.slots[0].action, { id: "acao-sentar", revision: actionToken });
+
+  const listed = await (await interactionRequest("")).json();
+  assert.ok(listed.items.some((item) => item.id === "banco-criar" && item.revision === 1 && item.slotCount === 1));
+
+  const exported = await interactionRequest("/banco-criar/export");
+  assert.equal(exported.status, 200);
+  const body = await exported.json();
+  assert.equal(body.referential, "unity-left-handed-z-forward");
+  assert.equal(body.revision, 1);
+  assert.deepEqual(body.profile.slots, stored.slots);
+  assert.deepEqual(body.threePreview.slots[0].approach.position, [0, 0, -1], "z alterado no preview (espelho em X mantém Z)");
+  assert.equal((await interactionRequest("/banco-criar/export?revision=9")).status, 409, "revisão pedida diferente");
+});
+
+test("perfil de interação: inválido devolve diagnóstico por campo e não grava nada", async () => {
+  await writeInteractionCatalog();
+  const broken = interactionProfile("banco-invalido", {
+    name: "",
+    object: { prefabGuid: interactionGuid, fileId: "100100000", displayPath: "Assets/Bench.prefab", scale: [1, 2, 1] },
+  });
+  broken.slots[0].approach.rotation = [0, 0, 0, 2];
+  broken.slots[0].activityIds = ["tocar-flauta"];
+
+  const validated = await interactionRequest("/validate", "POST", broken);
+  assert.equal(validated.status, 422);
+  const diagnostic = await validated.json();
+  assert.equal(diagnostic.valid, false);
+  const byPath = Object.fromEntries(diagnostic.errors.map((error) => [error.path, error.code]));
+  assert.equal(byPath["name"], "invalid_name");
+  assert.equal(byPath["object.scale"], "scale_unsupported");
+  assert.equal(byPath["slots[0].approach.rotation"], "quaternion_not_normalized");
+  assert.equal(byPath["slots[0].activityIds[0]"], "reference_missing");
+
+  const refused = await interactionRequest("", "POST", broken);
+  assert.equal(refused.status, 422);
+  assert.ok((await refused.json()).errors.length >= 4);
+  assert.equal((await interactionRequest("/banco-invalido")).status, 404, "nada gravado");
+  assert.equal(await readFile(interactionProfileFile("banco-invalido"), "utf8").catch(() => null), null);
+
+  const valid = await interactionRequest("/validate", "POST", interactionProfile("banco-valido-so-teste"));
+  assert.equal(valid.status, 200);
+  assert.equal((await interactionRequest("/banco-valido-so-teste")).status, 404, "validar não grava");
+});
+
+test("perfil de interação: referência a ação ou capability fora do catálogo é recusada", async () => {
+  await writeInteractionCatalog({ "acao-sentar": { revision: "b".repeat(64), capability: "sit" } });
+  const stale = await interactionRequest("/validate", "POST", interactionProfile("banco-ref"));
+  assert.equal(stale.status, 422);
+  assert.equal((await stale.json()).errors[0].code, "reference_stale");
+  await writeInteractionCatalog({});
+  const missing = await interactionRequest("", "POST", interactionProfile("banco-ref"));
+  assert.equal(missing.status, 422);
+  assert.equal((await missing.json()).errors.find((error) => error.path === "slots[0].action.id").code, "reference_missing");
+  await writeInteractionCatalog();
+});
+
+test("perfil de interação: atualização exige If-Match, recusa revisão obsoleta e mantém o primeiro intacto", async () => {
+  await writeInteractionCatalog();
+  const created = await interactionRequest("", "POST", interactionProfile("banco-revisao"));
+  assert.equal(created.status, 201);
+  const update = (name, headers) => interactionRequest("/banco-revisao", "PUT", { ...interactionProfile("banco-revisao"), name }, headers);
+
+  assert.equal((await update("Sem header")).status, 428, "sem If-Match");
+  assert.equal((await update("Formato ruim", { "If-Match": "abc" })).status, 400);
+
+  const [first, second] = await Promise.all([
+    update("Primeira gravação", { "If-Match": '"1"' }),
+    update("Segunda gravação", { "If-Match": '"1"' }),
+  ]);
+  assert.deepEqual([first.status, second.status].sort(), [200, 412]);
+  const conflict = first.status === 412 ? first : second;
+  const winner = first.status === 200 ? first : second;
+  const conflictBody = await conflict.json();
+  assert.equal(conflictBody.currentRevision, 2);
+  assert.equal(conflictBody.field, "If-Match");
+  assert.equal(conflict.headers.get("ETag"), '"2"');
+  // 412 traz o perfil atual do servidor (paridade com /api/actions): o cliente reconcilia sem reler.
+  assert.equal(conflictBody.document.id, "banco-revisao");
+  assert.equal(conflictBody.document.revision, 2);
+  assert.equal(conflictBody.document.name, (await winner.json()).name);
+
+  const stored = await (await interactionRequest("/banco-revisao")).json();
+  assert.equal(stored.revision, 2);
+  assert.equal(stored.name, conflictBody.document.name, "a primeira gravação permanece intacta");
+  const stale = await update("Com revisão antiga", { "If-Match": '"1"' });
+  assert.equal(stale.status, 412);
+  assert.deepEqual((await stale.json()).document, stored, "documento de conflito é o perfil atual gravado");
+  assert.equal((await update("Com revisão atual", { "If-Match": '"2"' })).status, 200);
+});
+
+test("perfil de interação: exclusão é bloqueada por dependências com lista e só sai com If-Match atual", async () => {
+  await writeInteractionCatalog();
+  await writeFile(interactionApplicationsFile(), JSON.stringify([{ profileId: "banco-usado", scene: "Ilha_Principal" }]));
+  assert.equal((await interactionRequest("", "POST", interactionProfile("banco-usado"))).status, 201);
+  const remove = (headers) => interactionRequest("/banco-usado", "DELETE", undefined, headers);
+
+  assert.equal((await remove()).status, 428, "exclusão sem If-Match");
+  assert.equal((await remove({ "If-Match": '"9"' })).status, 412, "revisão antiga");
+  const blocked = await remove({ "If-Match": '"1"' });
+  assert.equal(blocked.status, 409);
+  const blockedBody = await blocked.json();
+  assert.equal(blockedBody.dependencies.length, 1);
+  assert.equal(blockedBody.dependencies[0].scene, "Ilha_Principal");
+  assert.equal((await interactionRequest("/banco-usado")).status, 200, "continua existindo");
+
+  await rm(interactionApplicationsFile(), { force: true });
+  assert.equal((await remove({ "If-Match": '"1"' })).status, 503, "sem lista de aplicações a exclusão é recusada");
+  await writeFile(interactionApplicationsFile(), "[]");
+  assert.equal((await remove({ "If-Match": '"1"' })).status, 200);
+  assert.equal((await interactionRequest("/banco-usado")).status, 404);
+  assert.equal((await remove({ "If-Match": '"1"' })).status, 404);
+  await rm(interactionApplicationsFile(), { force: true });
+});
+
+test("perfil de interação: exige credencial, id válido e operação conhecida", async () => {
+  const anonymous = await fetch(interactionUrl(""));
+  assert.equal(anonymous.status, 403);
+  assert.equal((await interactionRequest("/ID%20Ruim")).status, 400);
+  assert.equal((await interactionRequest("/banco-nao-existe")).status, 404);
+  assert.equal((await interactionRequest("/banco-nao-existe/outra", "GET")).status, 404);
+});
+
+// Spec 132 (T009): pedido de aplicação pela ponte. O Unity responde por arquivo; sem resposta o pedido fica pendente.
+const applyRequestFile = () => join(bridgeRoot, "interaction-apply-request.json");
+const applyResponseFile = () => join(bridgeRoot, "interaction-apply-response.json");
+const applyPrefab = "Assets/_Project/Prefabs/SmartObjects085/BenchProvisional.prefab";
+const applyHash = "a".repeat(64);
+async function clearApplyBridge() {
+  await rm(applyRequestFile(), { force: true });
+  await rm(applyResponseFile(), { force: true });
+}
+async function createApplyProfile(id) {
+  await writeInteractionCatalog();
+  const created = await interactionRequest("", "POST", interactionProfile(id));
+  assert.equal(created.status, 201);
+}
+const applyRequest = (id, headers, body) => interactionRequest(`/${id}/apply-request`, "POST", body, headers);
+
+test("pedido de aplicação: prévia fica pendente com revisão, um por vez, e não altera o perfil", async () => {
+  await clearApplyBridge();
+  await createApplyProfile("banco-pedido");
+  const body = { dryRun: true, destinationPath: applyPrefab };
+  assert.equal((await applyRequest("banco-pedido", {}, body)).status, 428, "If-Match obrigatório");
+  const first = await applyRequest("banco-pedido", { "If-Match": '"1"' }, body);
+  assert.equal(first.status, 202, await first.clone().text());
+  const accepted = await first.json();
+  assert.equal(accepted.status, "pending");
+  assert.equal(accepted.revision, 1);
+
+  const stored = JSON.parse(await readFile(applyRequestFile(), "utf8"));
+  assert.equal(stored.requestId, accepted.requestId);
+  assert.equal(stored.profile.id, "banco-pedido", "o documento do perfil segue no pedido");
+  assert.equal(stored.revision, 1);
+  assert.equal(stored.dryRun, true);
+  assert.equal("expectedDestinationHash" in stored, false, "prévia não leva hash");
+
+  // Unity fechado: nenhuma resposta, o estado continua pendente e o segundo pedido é recusado.
+  const pending = await (await interactionRequest("/banco-pedido/apply-request")).json();
+  assert.equal(pending.status, "pending");
+  assert.equal(pending.requestId, accepted.requestId);
+  const second = await applyRequest("banco-pedido", { "If-Match": '"1"' }, body);
+  assert.equal(second.status, 409);
+  assert.equal((await second.json()).code, "apply_pending");
+  assert.equal((await interactionRequest("/banco-pedido")).headers.get("ETag"), '"1"', "perfil intacto");
+  await clearApplyBridge();
+});
+
+test("pedido de aplicação: resposta do Unity aparece no GET e libera a aplicação com hash", async () => {
+  await clearApplyBridge();
+  await createApplyProfile("banco-resposta");
+  const accepted = await (await applyRequest("banco-resposta", { "If-Match": '"1"' }, { dryRun: true, destinationPath: applyPrefab })).json();
+  // Simula o Unity: grava a resposta, depois consome (apaga) o pedido.
+  await mkdir(bridgeRoot, { recursive: true });
+  await writeFile(applyResponseFile(), JSON.stringify({ requestId: accepted.requestId, profileId: "banco-resposta", revision: 1,
+    dryRun: true, status: "update", reason: "projection_changed", diff: "Slot sentar-leste: create", errors: [], destinationHash: applyHash }));
+  await rm(applyRequestFile(), { force: true });
+
+  const result = await (await interactionRequest("/banco-resposta/apply-request")).json();
+  assert.equal(result.status, "update");
+  assert.equal(result.requestId, accepted.requestId);
+  assert.equal(result.destinationHash, applyHash);
+
+  const apply = await applyRequest("banco-resposta", { "If-Match": '"1"' }, { dryRun: false, destinationPath: applyPrefab, expectedDestinationHash: applyHash });
+  assert.equal(apply.status, 202, await apply.clone().text());
+  const stored = JSON.parse(await readFile(applyRequestFile(), "utf8"));
+  assert.equal(stored.dryRun, false);
+  assert.equal(stored.expectedDestinationHash, applyHash);
+  await clearApplyBridge();
+});
+
+test("pedido de aplicação: destino, campos, hash e revisão são conferidos antes de gravar", async () => {
+  await clearApplyBridge();
+  await createApplyProfile("banco-validacao");
+  const headers = { "If-Match": '"1"' };
+  const bad = await applyRequest("banco-validacao", headers, { dryRun: "sim", destinationPath: "../fora.prefab", extra: 1 });
+  assert.equal(bad.status, 422);
+  const codes = Object.fromEntries((await bad.json()).errors.map((error) => [error.path, error.code]));
+  assert.equal(codes.dryRun, "invalid_dry_run");
+  assert.equal(codes.destinationPath, "invalid_destination");
+  assert.equal(codes.extra, "unknown_field");
+  assert.equal(await readFile(applyRequestFile(), "utf8").catch(() => null), null, "nada gravado");
+
+  const noHash = await applyRequest("banco-validacao", headers, { dryRun: false, destinationPath: applyPrefab });
+  assert.equal(noHash.status, 422);
+  assert.equal((await noHash.json()).errors[0].code, "hash_required");
+
+  const stale = await applyRequest("banco-validacao", { "If-Match": '"9"' }, { dryRun: true, destinationPath: applyPrefab });
+  assert.equal(stale.status, 412);
+  assert.equal((await stale.json()).currentRevision, 1);
+  assert.equal((await interactionRequest("/banco-validacao/apply-request")).status, 404, "sem pedido nem resultado");
+  assert.equal((await applyRequest("banco-inexistente", headers, { dryRun: true, destinationPath: applyPrefab })).status, 404);
+});
+
+test("pedido de aplicação: exige credencial do serviço", async () => {
+  const anonymous = await fetch(interactionUrl("/banco-validacao/apply-request"), { method: "POST",
+    headers: { "content-type": "application/json", "If-Match": '"1"' }, body: "{}" });
+  assert.equal(anonymous.status, 403);
 });

@@ -1,0 +1,25 @@
+{
+  "name": "Freyja.InteractionProfiles.EditModeTests",
+  "rootNamespace": "Freyja.InteractionProfiles.Tests",
+  "references": [
+    "Freyja.InteractionProfiles.Editor",
+    "Freyja.SmartObjects.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

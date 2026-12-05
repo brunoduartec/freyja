@@ -12,6 +12,7 @@ import { catalogCompatibility } from "./action-catalog-compat.js";
 import { GOTO_ROLES, GOTO_ROLE_HELP, GOTO_ROLE_LABELS, GotoRuleError, PREVIEW_MAX_SECONDS, PREVIEW_MIN_SECONDS, destinationFromValue, destinationValue, gotoLabel, isGotoSegment, locationGroups, locationIndex, validateGotoSequence } from "./action-goto.js";
 import { buildActionTimeline, keyboardTransport, moveEventLocalTime, rulerSeconds, transportRepeat, transportSeek } from "./action-timeline.js";
 import { clipTimeToEffective, effectiveDuration, effectiveToClipTime, normalizeTimingDocument, validateSegmentTiming } from "./action-timing-state.js";
+import { applyScenePrep, lifecycleDocumentFor, propPlansOf, scenePrepOf, sequenceTimingsOf, wantsLifecycle } from "./action-scene-prep.js";
 import { clipLoopAllowed, createTemplateSource, keepTemplateSource, planTemplateAddition, templateSourceStatus } from "./template-fit.js";
 import { applyTemplateAddition, localTimeOf, normalizeInstanceEvents, propInstancesOf, timeFieldsFor } from "./template-action.js";
 import { canAddInstance, describeInstances, handLabel, setPropInstances } from "./prop-instances-state.js";
@@ -399,36 +400,10 @@ const lifecyclePhaseLabels = { enter: "Entrada", execute: "Execução", exit: "S
 const legacySequenceSegments = 3;
 const maxSequenceSegments = 6;
 
-function wantsLifecycle(draft) {
-  return Boolean(draft) && (draft.schemaVersion >= 4 || draft.lifecycleEdited === true);
-}
-
-// Trecho e velocidade por segmento para a prévia (spec 118). v1–v4 tocam o clip inteiro (null).
-function sequenceTimingsOf(draft) {
-  if (!isV5Plus(draft)) return null;
-  return draft.segments.map((segment) => (isGotoSegment(segment) ? null : { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut }));
-}
-
-// Documento do ciclo para a prévia: v5 com duração efetiva e campos de trecho; falha de validação vira mensagem.
+// Timing, ciclo e props da prévia vêm de action-scene-prep.js (compartilhado com a captura e o editor de pontos).
+// Documento do ciclo para a prévia: falha de validação vira mensagem e o ciclo segue com os segmentos crus.
 function lifecycleDocument(draft) {
-  let segments = draft.segments;
-  let events = draft.events ?? [];
-  if (isV5Plus(draft)) {
-    try { const timed = normalizeTimingDocument(draft); segments = timed.segments; events = timed.events; }
-    catch (error) { setActionComposerStatus("Ação inválida: " + error.message, "warning"); }
-  }
-  return {
-    schemaVersion: draft.schemaVersion,
-    segments: segments.map((segment) => (isGotoSegment(segment)
-      // Deslocamento: intervalo de prévia, sem clip (spec 128).
-      ? { id: segment.id, kind: "goto", phase: segment.phase ?? "execute", previewSeconds: segment.previewSeconds, durationSeconds: segment.previewSeconds }
-      : {
-        id: segment.id, durationSeconds: segment.durationSeconds, phase: segment.phase ?? "execute",
-        ...(isV5Plus(draft) ? { speed: segment.speed, clipIn: segment.clipIn, clipOut: segment.clipOut, transitionIn: segment.transitionIn } : {}),
-      })),
-    events,
-    repeat: draft.repeat ?? { mode: "once", count: null, stop: null },
-  };
+  return lifecycleDocumentFor(draft, { onTimingError: (error) => setActionComposerStatus("Ação inválida: " + error.message, "warning") });
 }
 
 // Aplica trecho e ciclo juntos: o ciclo usa a duração efetiva que o trecho define.
@@ -828,20 +803,10 @@ $("propInstanceList").addEventListener("click", (event) => {
 // Plano de cada prop para a prévia (uma entrada por instância, spec 119): referências do catálogo, encaixe e
 // eventos do rascunho; sem efeito de jogo. Lista vazia limpa a prévia.
 function sequencePropPlan(draft) {
-  const instances = propInstancesOf(draft);
-  if (!instances.length) return null;
-  const timed = isV5Plus(draft) ? normalizeTimingDocument(draft) : draft;
-  return instances.map((instance) => {
+  return propPlansOf(draft, (instance) => {
     const item = propCatalogItems().find((candidate) => candidate.id === `${instance.asset.guid}:${instance.asset.localFileId}`);
     if (!item?.previewPath) throw new Error("O prop escolhido não tem prévia publicada na geração atual.");
-    return {
-      instanceId: instance.id,
-      previewPath: item.previewPath,
-      fit: instance.fit,
-      anchor: instance.anchor,
-      segments: timed.segments.map((segment) => ({ id: segment.id, durationSeconds: segment.durationSeconds })),
-      events: timed.events ?? draft.events,
-    };
+    return item.previewPath;
   });
 }
 
@@ -1087,9 +1052,9 @@ async function loadActionPreview({ quiet = false } = {}) {
     setPreviewStatus("Carregando a prévia da sequência…");
     const loaded = await preview.loadSequence(items);
     if (loaded === false && !preview.sequenceMode) return;
-    preview.setSequenceTiming(sequenceTimingsOf(draft));
-    preview.setSequenceLifecycle(wantsLifecycle(draft) ? { document: lifecycleDocument(draft), iterationLimit: lifecycleWindow() } : null);
-    await preview.setSequenceProp(sequencePropPlan(draft));
+    // Mesma preparação da captura (FR-006): trecho/velocidade, ciclo e props saem de action-scene-prep.js.
+    const prep = scenePrepOf(draft, { iterationLimit: lifecycleWindow(), onTimingError: (error) => setActionComposerStatus("Ação inválida: " + error.message, "warning"), propPlans: sequencePropPlan(draft) });
+    await applyScenePrep(preview, prep);
     state.sequencePreviewActive = true;
     state.previewSignature = previewSignatureOf(draft);
     $("restoreActionPreview").hidden = false;

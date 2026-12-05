@@ -39,19 +39,19 @@ namespace Freyja.StudioProof.Tests
             return json.Replace(anchor, anchor + " \"source\": " + source + ",");
         }
 
-        private static IDictionary AllCatalog() => Catalog("idle", "wander", "sit", "fish", "collect_water", "studio_pescar_lancar", "stroll_to_point");
+        private static IDictionary AllCatalog() => Catalog("idle", "wander", "sit", "fish", "collect_water", "studio_pescar_lancar", "studio_sentar_banco", "stroll_to_point");
 
         [Test] public void ExistingRecipesStillLoad()
         {
             var result = (IDictionary)Load(File.ReadAllText(RecipesPath), AllCatalog());
-            Assert.That(result.Count, Is.EqualTo(7), "as cinco receitas existentes, a receita publicada e stroll_to_point continuam carregando");
+            Assert.That(result.Count, Is.EqualTo(8), "as cinco receitas existentes, as receitas publicadas (pesca e sentar no banco) e stroll_to_point continuam carregando");
         }
 
         [Test] public void ValidSourceIsAcceptedAndRecipeStaysTheSame()
         {
             string source = "{ \"actionId\": \"0561ba65-657c-4835-a2b0-dd82efc7eb51\", \"revision\": \"rev-1\", \"template\": \"in_place\", \"hash\": \"" + Hash + "\" }";
             var result = (IDictionary)Load(WithSource(source), AllCatalog());
-            Assert.That(result.Count, Is.EqualTo(7));
+            Assert.That(result.Count, Is.EqualTo(8));
             object idle = result["idle"];
             var steps = (IList)idle.GetType().GetProperty("Steps").GetValue(idle);
             Assert.That(steps.Count, Is.EqualTo(2), "receita do idle não muda com source");

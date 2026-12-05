@@ -352,9 +352,9 @@ namespace Freyja.Editor
 
         private static void ConfigureBenchGeometry(GameObject bench)
         {
-            Transform visual = bench.transform.Find("Visual_BenchProvisional");
+            Transform visual = bench.transform.Find("Visual_Bench") ?? bench.transform.Find("Visual_BenchProvisional");
             if (visual == null)
-                throw new InvalidOperationException("BenchProvisional is missing its Visual_BenchProvisional model root.");
+                throw new InvalidOperationException("O banco está sem a raiz do modelo (Visual_Bench).");
 
             // The prefab had this imported FBX root offset upward by 1.15m, while the FBX already
             // contains the bench in floor-relative coordinates. Clear that duplicate offset.

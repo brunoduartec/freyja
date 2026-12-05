@@ -1,0 +1,69 @@
+/* Tema base do Studio (mesmo das outras páginas: templates.css/routine.css). */
+:root { color-scheme: dark; font-family: Inter, "Segoe UI", sans-serif; background: #121719; color: #e8eeee; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid #354144; }
+h1 { margin: 2px 0 0; font-size: 1.2rem; font-weight: 600; }
+.eyebrow { margin: 0; color: #9eb4b1; font-size: .68rem; letter-spacing: .1em; }
+select, input, textarea, button { min-height: 34px; padding: 6px 10px; color: #e8eeee; background: #111719; border: 1px solid #4a5b5d; border-radius: 5px; font: inherit; font-size: .88rem; }
+input[type="radio"], input[type="checkbox"] { min-height: 0; accent-color: #8bc9ad; }
+input[type="range"] { padding: 0; accent-color: #8bc9ad; }
+button { cursor: pointer; }
+button:disabled, select:disabled, input:disabled { opacity: .5; cursor: not-allowed; }
+button:hover:not(:disabled) { border-color: #9ac9b1; }
+button[aria-pressed="true"], button[aria-checked="true"], .primary { color: #10201a; background: #9bc9ae; border-color: #9bc9ae; }
+:focus-visible { outline: 3px solid #f0d481; outline-offset: 2px; }
+fieldset { margin: 0; color: #b9c9c6; }
+legend { padding: 0 6px; font-size: .85rem; }
+label { color: #b9c9c6; }
+.interaction-side, .interaction-stage > :not(.interaction-viewport) { color: #d1e0db; }
+.interaction-side { padding: 14px; background: #1b2426; border: 1px solid #354144; border-radius: 8px; }
+.interaction-layout { max-width: 1700px; margin: auto; }
+/* Pontos de interação (spec 133, T004): layout em três colunas; o resto vem de studio-shell.css. */
+.interaction-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(360px, 1fr) minmax(260px, 320px);
+  gap: 16px;
+  padding: 16px;
+  align-items: start;
+}
+.interaction-side, .interaction-stage { display: grid; gap: 10px; min-width: 0; }
+.interaction-side h2, .interaction-stage h2 { margin: 0; font-size: 1rem; }
+.field { display: grid; gap: 4px; }
+.field > span { font-size: 0.85rem; }
+.new-profile, .pose-fields, .segmented { display: grid; gap: 8px; border: 1px solid #4a5b5d; border-radius: 6px; padding: 8px; }
+.segmented { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.stage-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.stage-toolbar h2 { margin-right: auto; }
+.playback-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.playback-bar input[type="range"] { flex: 1 1 160px; min-width: 120px; }
+.interaction-viewport { width: 100%; height: 480px; border-radius: 6px; overflow: hidden; background: #202a2c; }
+.interaction-viewport:focus-visible { outline: 3px solid #f2b15c; outline-offset: 2px; }
+.interaction-viewport canvas { display: block; width: 100%; height: 100%; }
+.pose-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pose-fields legend { grid-column: 1 / -1; }
+.pose-fields label { display: grid; gap: 2px; font-size: 0.8rem; }
+.pose-fields input { width: 100%; min-width: 0; }
+.slot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.slot-list button { width: 100%; text-align: left; }
+.slot-list button[aria-current="true"] { font-weight: 700; outline: 2px solid currentColor; }
+.slot-list .flag { font-size: 0.75rem; margin-left: 6px; }
+.slot-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.state-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.state-chips li { padding: 2px 8px; border: 1px dashed currentColor; border-radius: 999px; font-size: 0.8rem; opacity: 0.6; }
+.state-chips li[aria-current="step"] { opacity: 1; border-style: solid; font-weight: 700; }
+.validation { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+.validation li.error { color: #ffae9c; }
+.validation li.warning { color: #f0d481; }
+.hint { font-size: 0.85rem; margin: 0; }
+.notice:empty { display: none; }
+.notice[hidden] { display: none; }
+#sceneNote.error { color: #ffae9c; }
+
+/* Colunas laterais não podem ser empurradas pelo tamanho natural de selects e campos. */
+.interaction-layout { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(280px, 340px); }
+.interaction-side > *, .interaction-side fieldset, .interaction-side label { min-width: 0; max-width: 100%; }
+.interaction-side select, .interaction-side input:not([type="radio"]):not([type="checkbox"]), .interaction-side textarea, .interaction-side button { width: 100%; min-width: 0; max-width: 100%; }
+.interaction-side fieldset { min-inline-size: 0; }
+.pose-fields input { padding: 6px 4px; }
+.interaction-side p, .hint { overflow-wrap: anywhere; }

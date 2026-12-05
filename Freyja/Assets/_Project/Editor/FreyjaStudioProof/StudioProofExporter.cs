@@ -374,7 +374,8 @@ namespace Freyja.StudioProof.Editor
                     onItemPrepared?.Invoke(item);
                 }
                 var manifest = new StudioProofSourceCatalog.Manifest { schemaVersion = 1, generationId = generation,
-                    referenceCharacterHeightMeters = ivoHeightMeters, folders = sourceFolders, items = sourceItems.ToArray() };
+                    referenceCharacterHeightMeters = ivoHeightMeters, folders = sourceFolders, items = sourceItems.ToArray(),
+                    interactionObjects = StudioProofSourceCatalog.ReadInteractionObjects() };
                 preserveGeneration = true;
                 PublishPreparedCategoryCatalogs(sourceItems, generation);
                 WriteCatalogAtomically(Path.Combine(root, "source-catalog.json"), JsonUtility.ToJson(manifest, true) + "\n");
@@ -710,7 +711,7 @@ namespace Freyja.StudioProof.Editor
             return WritePropGlb(root, stream, name);
         }
 
-        private static bool WritePropGlb(GameObject root, Stream stream, string name)
+        internal static bool WritePropGlb(GameObject root, Stream stream, string name)
         {
             var temporaryMaterials = new List<Material>();
             var originalMaterials = root.GetComponentsInChildren<Renderer>(true)

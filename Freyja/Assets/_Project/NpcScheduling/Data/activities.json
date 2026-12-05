@@ -90,6 +90,11 @@
       "id": "stroll_to_point",
       "targetKind": "location",
       "label": "Caminhar até um ponto"
+    },
+    {
+      "id": "studio_sentar_banco",
+      "targetKind": "object",
+      "label": "Studio: 864d3158-dbeb-43dd-8312-b23ccce8e85e"
     }
   ]
 }

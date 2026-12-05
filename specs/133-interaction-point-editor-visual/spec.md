@@ -4,9 +4,18 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft — aguarda a aceitação da 132 e aprovação desta spec
+**Status**: Draft revisado em 03/12/2026 com os aprendizados da 132 — aguarda a validação da 132 (T011/T012) e a aprovação desta spec. Nenhum plano, tarefa ou código foi iniciado.
 
 **Input**: Etapa **09B** da fase 09 ([revisão](../../docs/freyja-studio/INTERACTION_POINT_EDITOR_ARCHITECTURE_REVIEW.md); prompts 09.2 + 09.3 + testes de concorrência do 09.4). Depende da [132](../132-interaction-point-fundacao/spec.md) aceita (API de perfis, aplicação no Unity e prova do slot na ilha). Reaproveita shell, câmera, gizmos, histórico e playback do Studio (Attachments Editor e Composer).
+
+## Aprendizados da 132 que mudam esta spec
+
+- **Orientação é o risco principal**: o NPC sentou invertido no banco (spec 137 só o contornou girando o modelo 180° e baixando as poses 0,5 m; o export do banco mostra `approach`/`pose` com quaternion `(0,1,0,~0)`). A 132 converte Unity↔Three por espelhamento do eixo Z, testado só matematicamente. **Esta spec precisa provar o espelhamento contra o GLB renderizado no Studio e contra o NPC no Unity**, com o banco como primeiro caso de aceite.
+- **Editor mostra a orientação**: seta do ponto de uso, indicação de "frente do NPC" e alerta de autoria quando o `use` aponta para dentro do encosto/objeto (a mesma seta que o `SmartObjectEditor` já desenha no Unity).
+- **Fluxo de aplicação já existe**: a 132 entrega perfil, API, importador com dry-run/noop/rollback e a ponte de pedido. A 133 usa essa API e a ponte; não cria outro caminho de gravação.
+- **`action.revision` é o token texto** publicado pela receita; a UI mostra e compara esse token.
+- **Catálogo**: `interactionObjects` traz banco e poço; o **cais é objeto só de cena, sem prefab**, e entra só se a spec aprovar ler a cena (senão, poço é o segundo caso).
+- **Defeito aberto (FR-007/SC-004)**: desativar o objeto com o NPC já sentado deixa o animador com um ticket preso; isso foi proposto como tarefa à parte. O critério de "desativação em cada fase" da US3 só fecha depois dessa correção; sem ela, a US3 cobre cancelamento e troca de rotina, e a desativação em Loop/Exit fica registrada como limitação.
 
 ## User Scenarios & Testing
 
@@ -71,9 +80,10 @@ No Unity, dois NPCs ocupam slots **distintos** do mesmo objeto ao mesmo tempo; d
 ## Success Criteria
 
 - **SC-001**: O perfil do banco (dois slots) é criado, ajustado, reproduzido, salvo e reaberto sem editar arquivos; IDs e poses se mantêm.
+- **SC-001b (orientação)**: O NPC de referência aparece no preview do Studio sentado com a mesma orientação que tem no Unity para o mesmo perfil, nos dois bancos (leste e oeste), e girar o `use` em 180° no editor muda o resultado no Unity de forma correspondente (captura pela câmera do jogo).
 - **SC-002**: Seek, play e troca de personagem não movem âncoras nem duplicam props (teste automatizado).
 - **SC-003**: Paridade playback × captura provada nas versões v5, v6 e v7 em frames idênticos.
-- **SC-004**: Dois NPCs usam os dois slots do banco ao mesmo tempo; o terceiro usa o fallback; cancelamento/desativação/troca de rotina em cada fase não deixam resíduo.
+- **SC-004**: Dois NPCs usam os dois slots do banco ao mesmo tempo; o terceiro usa o fallback; cancelamento e troca de rotina em cada fase não deixam resíduo. A desativação em Loop/Exit só entra neste critério depois da correção do defeito aberto; antes disso, fica registrada como limitação.
 - **SC-005**: Registro de tempo e passos de autoria vs Inspector; regressões da `main` sem queda.
 
 ## Assumptions

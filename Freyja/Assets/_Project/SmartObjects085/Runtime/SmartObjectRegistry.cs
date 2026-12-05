@@ -102,13 +102,36 @@ namespace Freyja.SmartObjects
             return false;
         }
 
+        // spec 132 (FR-005): true quando existe um SmartObject registrado com este ObjectId (instância), mesmo duplicado.
+        public static bool HasObjectId(string objectId)
+        {
+            EnsureMainThread();
+            return !string.IsNullOrWhiteSpace(objectId) && ObjectsById.ContainsKey(objectId);
+        }
+
+        // spec 132 (FR-005): objetos registrados (qualquer slot/estado) filtrados por instância ou região, para diagnóstico.
+        public static IReadOnlyList<SmartObject> GetRegisteredObjects(string objectId = null, string regionId = null)
+        {
+            EnsureMainThread();
+            var results = new List<SmartObject>();
+            foreach (KeyValuePair<string, HashSet<SmartObject>> entry in ObjectsById)
+            {
+                if (!string.IsNullOrEmpty(objectId) && !string.Equals(objectId, entry.Key, StringComparison.Ordinal)) continue;
+                foreach (SmartObject item in entry.Value)
+                    if (item != null && (string.IsNullOrEmpty(regionId) || string.Equals(regionId, item.RegionId, StringComparison.Ordinal)))
+                        results.Add(item);
+            }
+            return results;
+        }
+
         public static IReadOnlyList<SmartObjectCandidate> FindCandidates(Vector3 origin, string activityId, string regionId = null)
         {
             if (string.IsNullOrWhiteSpace(activityId)) return Array.Empty<SmartObjectCandidate>();
             return FindCandidates(origin, new[] { activityId }, regionId);
         }
 
-        public static IReadOnlyList<SmartObjectCandidate> FindCandidates(Vector3 origin, IReadOnlyCollection<string> activityIds, string regionId = null)
+        // spec 132 (FR-005): objectId filtra por instância (ObjectId); regionId filtra por região. Ambos opcionais.
+        public static IReadOnlyList<SmartObjectCandidate> FindCandidates(Vector3 origin, IReadOnlyCollection<string> activityIds, string regionId = null, string objectId = null)
         {
             EnsureMainThread();
             var results = new List<SmartObjectCandidate>();
@@ -117,6 +140,7 @@ namespace Freyja.SmartObjects
             {
                 HashSet<SmartObject> group = entry.Value;
                 if (group.Count != 1) continue;
+                if (!string.IsNullOrEmpty(objectId) && !string.Equals(objectId, entry.Key, StringComparison.Ordinal)) continue;
                 foreach (SmartObject smartObject in group)
                 {
                     if (smartObject == null || !smartObject.IsAvailable) continue;
