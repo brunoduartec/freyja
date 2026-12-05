@@ -1,0 +1,395 @@
+{
+  "lots": [
+    {
+      "name": "A1",
+      "original": "Tripo02",
+      "replaceRenderer": "",
+      "piece": 2,
+      "modelYaw": 180,
+      "xMin": -2.03155,
+      "xMax": 2.20335,
+      "zMin": -1.6021,
+      "zMax": 2.02947,
+      "floor": 0.22599,
+      "ceiling": 2.52907,
+      "hinge": {
+        "x": -1.67187,
+        "y": 0.22599,
+        "z": -1.69492
+      },
+      "doorYaw": 102,
+      "startX": -1.088845,
+      "startZ": -2.9449199999999998,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -1.7068699999999999,
+          "max": -0.4908199999999999,
+          "bottom": 0.22599,
+          "top": 2.22741
+        }
+      ]
+    },
+    {
+      "name": "A2",
+      "original": "Tripo09",
+      "replaceRenderer": "",
+      "piece": 9,
+      "modelYaw": 180,
+      "xMin": -2.354,
+      "xMax": 2.89149,
+      "zMin": -1.78049,
+      "zMax": 2.77104,
+      "floor": 0.25764,
+      "ceiling": 2.95182,
+      "hinge": {
+        "x": -1.89817,
+        "y": 0.26444,
+        "z": -1.93017
+      },
+      "doorYaw": 102,
+      "startX": -1.21442,
+      "startZ": -3.18017,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -1.9331699999999998,
+          "max": -0.51567,
+          "bottom": 0.25764,
+          "top": 2.34631
+        }
+      ]
+    },
+    {
+      "name": "A3",
+      "original": "Tripo05",
+      "replaceRenderer": "",
+      "piece": 5,
+      "modelYaw": 180,
+      "xMin": -2.33516,
+      "xMax": 2.53635,
+      "zMin": -1.49782,
+      "zMax": 1.67263,
+      "floor": 0.23111,
+      "ceiling": 2.77939,
+      "hinge": {
+        "x": -2.04392,
+        "y": 0.23773,
+        "z": -1.62358
+      },
+      "doorYaw": 102,
+      "startX": -1.31915,
+      "startZ": -2.87358,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -2.07892,
+          "max": -0.5793799999999999,
+          "bottom": 0.23111,
+          "top": 2.40211
+        }
+      ]
+    },
+    {
+      "name": "A4",
+      "original": "Tripo14",
+      "replaceRenderer": "",
+      "piece": 14,
+      "modelYaw": 180,
+      "xMin": -2.35817,
+      "xMax": 2.51464,
+      "zMin": -1.31327,
+      "zMax": 1.70713,
+      "floor": 0.2827,
+      "ceiling": 3.08736,
+      "hinge": {
+        "x": -1.67374,
+        "y": 0.29014,
+        "z": -1.46949
+      },
+      "doorYaw": 102,
+      "startX": -1.0488300000000002,
+      "startZ": -2.71949,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -1.70874,
+          "max": -0.40892000000000006,
+          "bottom": 0.2827,
+          "top": 2.87906
+        }
+      ]
+    },
+    {
+      "name": "B2",
+      "original": "Tripo03",
+      "replaceRenderer": "",
+      "piece": 3,
+      "modelYaw": 180,
+      "xMin": -2.38804,
+      "xMax": 2.40176,
+      "zMin": -1.47609,
+      "zMax": 1.75643,
+      "floor": 0.26375,
+      "ceiling": 2.67634,
+      "hinge": {
+        "x": -1.53862,
+        "y": 0.28145,
+        "z": -1.50559
+      },
+      "doorYaw": 102,
+      "startX": -0.9015550000000001,
+      "startZ": -2.7555899999999998,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -1.57362,
+          "max": -0.2494900000000001,
+          "bottom": 0.26375,
+          "top": 2.54658
+        }
+      ]
+    },
+    {
+      "name": "B3",
+      "original": "Fachada e escada B3",
+      "replaceRenderer": "Fachada_B3",
+      "piece": 7,
+      "modelYaw": 180,
+      "xMin": -1.79891,
+      "xMax": 2.51592,
+      "zMin": -1.01149,
+      "zMax": 2.14461,
+      "floor": 1.51242,
+      "ceiling": 4.02193,
+      "hinge": {
+        "x": -1.30597,
+        "y": 1.49962,
+        "z": -1.14593
+      },
+      "doorYaw": -102,
+      "startX": -0.652985,
+      "startZ": -1.69593,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -1.34097,
+          "max": 0.015,
+          "bottom": 1.51242,
+          "top": 3.66778
+        }
+      ],
+      "thresholdZ": -1.43,
+      "panelCollisionOnly": true
+    },
+    {
+      "name": "B4",
+      "original": "Tripo01",
+      "replaceRenderer": "",
+      "piece": 1,
+      "modelYaw": 180,
+      "xMin": -2.73665,
+      "xMax": 2.88876,
+      "zMin": -1.33002,
+      "zMax": 2.49526,
+      "floor": 0.19226,
+      "ceiling": 2.84745,
+      "hinge": {
+        "x": -1.52906,
+        "y": 0.19976,
+        "z": -1.41252
+      },
+      "doorYaw": 102,
+      "startX": -0.9215150000000001,
+      "startZ": -2.6625199999999998,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -1.56406,
+          "max": -0.29897000000000007,
+          "bottom": 0.19226,
+          "top": 2.20241
+        }
+      ]
+    },
+    {
+      "name": "L1",
+      "original": "Tripo10",
+      "replaceRenderer": "",
+      "piece": 10,
+      "modelYaw": 180,
+      "xMin": -2.69216,
+      "xMax": 2.79192,
+      "zMin": -1.43898,
+      "zMax": 2.19728,
+      "floor": 0.25027,
+      "ceiling": 2.89002,
+      "hinge": {
+        "x": -2.03882,
+        "y": 0.25687,
+        "z": -1.59737
+      },
+      "doorYaw": 102,
+      "startX": -1.3755799999999998,
+      "startZ": -2.8473699999999997,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -2.07382,
+          "max": -0.6973399999999997,
+          "bottom": 0.25027,
+          "top": 2.47426
+        }
+      ]
+    },
+    {
+      "name": "L2",
+      "original": "Tripo15",
+      "replaceRenderer": "",
+      "piece": 15,
+      "modelYaw": 180,
+      "xMin": -2.239,
+      "xMax": 2.33512,
+      "zMin": -1.2498,
+      "zMax": 1.72448,
+      "floor": 0.2419,
+      "ceiling": 2.46849,
+      "hinge": {
+        "x": 0.6748,
+        "y": 0.2474,
+        "z": -1.38175
+      },
+      "doorYaw": 102,
+      "startX": 1.177845,
+      "startZ": -2.6317500000000003,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": 0.6397999999999999,
+          "max": 1.6958899999999997,
+          "bottom": 0.2419,
+          "top": 2.24308
+        }
+      ],
+      "thresholdZ": -1.67,
+      "panelCollisionOnly": true
+    },
+    {
+      "name": "L3",
+      "original": "Fachada e escada L3",
+      "replaceRenderer": "Fachada_L3",
+      "piece": 6,
+      "modelYaw": 180,
+      "xMin": -1.2013,
+      "xMax": 3.26936,
+      "zMin": -1.27733,
+      "zMax": 2.93482,
+      "floor": 2.83796,
+      "ceiling": 5.5751,
+      "hinge": {
+        "x": 1.36857,
+        "y": 2.84557,
+        "z": -1.42939
+      },
+      "doorYaw": -102,
+      "startX": 2.08707,
+      "startZ": -1.97939,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": 1.3335700000000001,
+          "max": 2.8205700000000005,
+          "bottom": 2.83796,
+          "top": 5.0809
+        }
+      ]
+    },
+    {
+      "name": "L4",
+      "original": "Tripo16",
+      "replaceRenderer": "",
+      "piece": 16,
+      "modelYaw": 180,
+      "xMin": -1.82248,
+      "xMax": 1.96964,
+      "zMin": -1.07941,
+      "zMax": 1.31239,
+      "floor": 0.24435,
+      "ceiling": 2.39651,
+      "hinge": {
+        "x": -1.14112,
+        "y": 0.25375,
+        "z": -1.18749
+      },
+      "doorYaw": 102,
+      "startX": -0.6195249999999999,
+      "startZ": -2.43749,
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "openings": [
+        {
+          "side": 0,
+          "min": -1.1761199999999998,
+          "max": -0.08292999999999985,
+          "bottom": 0.24435,
+          "top": 2.40325
+        }
+      ],
+      "thresholdZ": -1.56,
+      "panelCollisionOnly": true
+    }
+  ]
+}

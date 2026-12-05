@@ -1,0 +1,420 @@
+[
+  {
+    "lot": "A1",
+    "original": "Tripo02",
+    "replaceRenderer": null,
+    "piece": "Piece02",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.22599,
+    "ceiling": 2.52907,
+    "interiorMin": [
+      -2.03155,
+      0.22599,
+      -1.6021
+    ],
+    "interiorMax": [
+      2.20335,
+      2.52907,
+      2.02947
+    ],
+    "hinge": [
+      -1.67187,
+      0.22599,
+      -1.69492
+    ],
+    "doorWidth": 1.16605,
+    "doorHeight": 2.00142,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "A1_Porta.fbx",
+      "A1_Telhado.fbx",
+      "A1_JanelaFrente.fbx",
+      "A1_JanelaFundos1.fbx",
+      "A1_JanelaFundos2.fbx",
+      "A1_JanelaOeste.fbx",
+      "A1_JanelaLeste1.fbx",
+      "A1_JanelaLeste2.fbx",
+      "A1_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "A2",
+    "original": "Tripo09",
+    "replaceRenderer": null,
+    "piece": "Piece09",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.25764,
+    "ceiling": 2.95182,
+    "interiorMin": [
+      -2.354,
+      0.25764,
+      -1.78049
+    ],
+    "interiorMax": [
+      2.89149,
+      2.95182,
+      2.77104
+    ],
+    "hinge": [
+      -1.89817,
+      0.26444,
+      -1.93017
+    ],
+    "doorWidth": 1.3675,
+    "doorHeight": 2.08187,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "A2_Porta.fbx",
+      "A2_Telhado.fbx",
+      "A2_JanelaFrente1.fbx",
+      "A2_JanelaFrente2.fbx",
+      "A2_JanelaOeste1.fbx",
+      "A2_JanelaOeste2.fbx",
+      "A2_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "A3",
+    "original": "Tripo05",
+    "replaceRenderer": null,
+    "piece": "Piece05",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.23111,
+    "ceiling": 2.77939,
+    "interiorMin": [
+      -2.33516,
+      0.23111,
+      -1.49782
+    ],
+    "interiorMax": [
+      2.53635,
+      2.77939,
+      1.67263
+    ],
+    "hinge": [
+      -2.04392,
+      0.23773,
+      -1.62358
+    ],
+    "doorWidth": 1.44954,
+    "doorHeight": 2.16438,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "A3_Porta.fbx",
+      "A3_Telhado.fbx",
+      "A3_JanelaFrente1.fbx",
+      "A3_JanelaFrente2.fbx",
+      "A3_JanelaOeste1.fbx",
+      "A3_JanelaOeste2.fbx",
+      "A3_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "A4",
+    "original": "Tripo14",
+    "replaceRenderer": null,
+    "piece": "Piece14",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.2827,
+    "ceiling": 3.08736,
+    "interiorMin": [
+      -2.35817,
+      0.2827,
+      -1.31327
+    ],
+    "interiorMax": [
+      2.51464,
+      3.08736,
+      1.70713
+    ],
+    "hinge": [
+      -1.67374,
+      0.29014,
+      -1.46949
+    ],
+    "doorWidth": 1.24982,
+    "doorHeight": 2.58892,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "A4_Porta.fbx",
+      "A4_Telhado.fbx",
+      "A4_JanelaFrente1.fbx",
+      "A4_JanelaFrente2.fbx",
+      "A4_JanelaOeste.fbx",
+      "A4_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "B2",
+    "original": "Tripo03",
+    "replaceRenderer": null,
+    "piece": "Piece03",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.26375,
+    "ceiling": 2.67634,
+    "interiorMin": [
+      -2.38804,
+      0.26375,
+      -1.47609
+    ],
+    "interiorMax": [
+      2.40176,
+      2.67634,
+      1.75643
+    ],
+    "hinge": [
+      -1.53862,
+      0.28145,
+      -1.50559
+    ],
+    "doorWidth": 1.27413,
+    "doorHeight": 2.26513,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "B2_Porta.fbx",
+      "B2_Telhado.fbx",
+      "B2_JanelaFrente.fbx",
+      "B2_JanelaFundos1.fbx",
+      "B2_JanelaFundos2.fbx",
+      "B2_JanelaOeste.fbx",
+      "B2_JanelaLeste.fbx",
+      "B2_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "B3",
+    "original": "Fachada e escada B3",
+    "replaceRenderer": "Fachada_B3",
+    "piece": "Piece07",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 1.51242,
+    "ceiling": 4.02193,
+    "interiorMin": [
+      -1.79891,
+      1.51242,
+      -1.01149
+    ],
+    "interiorMax": [
+      2.51592,
+      4.02193,
+      2.14461
+    ],
+    "hinge": [
+      -1.30597,
+      1.49962,
+      -1.14593
+    ],
+    "doorWidth": 1.30597,
+    "doorHeight": 1.97816,
+    "doorOpenYaw": -102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "B3_Porta.fbx",
+      "B3_Telhado.fbx",
+      "B3_JanelaFrente.fbx",
+      "B3_JanelaOeste.fbx",
+      "B3_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "B4",
+    "original": "Tripo01",
+    "replaceRenderer": null,
+    "piece": "Piece01",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.19226,
+    "ceiling": 2.84745,
+    "interiorMin": [
+      -2.73665,
+      0.19226,
+      -1.33002
+    ],
+    "interiorMax": [
+      2.88876,
+      2.84745,
+      2.49526
+    ],
+    "hinge": [
+      -1.52906,
+      0.19976,
+      -1.41252
+    ],
+    "doorWidth": 1.21509,
+    "doorHeight": 2.00265,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "B4_Porta.fbx",
+      "B4_Telhado.fbx",
+      "B4_JanelaFrente1.fbx",
+      "B4_JanelaFrente2.fbx",
+      "B4_JanelaOeste.fbx",
+      "B4_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "L1",
+    "original": "Tripo10",
+    "replaceRenderer": null,
+    "piece": "Piece10",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.25027,
+    "ceiling": 2.89002,
+    "interiorMin": [
+      -2.69216,
+      0.25027,
+      -1.43898
+    ],
+    "interiorMax": [
+      2.79192,
+      2.89002,
+      2.19728
+    ],
+    "hinge": [
+      -2.03882,
+      0.25687,
+      -1.59737
+    ],
+    "doorWidth": 1.32648,
+    "doorHeight": 2.21739,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "L1_Porta.fbx",
+      "L1_Telhado.fbx",
+      "L1_JanelaFrente.fbx",
+      "L1_JanelaOeste.fbx",
+      "L1_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "L2",
+    "original": "Tripo15",
+    "replaceRenderer": null,
+    "piece": "Piece15",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.2419,
+    "ceiling": 2.46849,
+    "interiorMin": [
+      -2.239,
+      0.2419,
+      -1.2498
+    ],
+    "interiorMax": [
+      2.33512,
+      2.46849,
+      1.72448
+    ],
+    "hinge": [
+      0.6748,
+      0.2474,
+      -1.38175
+    ],
+    "doorWidth": 1.00609,
+    "doorHeight": 1.99568,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "L2_Porta.fbx",
+      "L2_Telhado.fbx",
+      "L2_JanelaFrente.fbx",
+      "L2_JanelaOeste.fbx",
+      "L2_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "L3",
+    "original": "Fachada e escada L3",
+    "replaceRenderer": "Fachada_L3",
+    "piece": "Piece06",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 2.83796,
+    "ceiling": 5.5751,
+    "interiorMin": [
+      -1.2013,
+      2.83796,
+      -1.27733
+    ],
+    "interiorMax": [
+      3.26936,
+      5.5751,
+      2.93482
+    ],
+    "hinge": [
+      1.36857,
+      2.84557,
+      -1.42939
+    ],
+    "doorWidth": 1.437,
+    "doorHeight": 2.23533,
+    "doorOpenYaw": -102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "L3_Porta.fbx",
+      "L3_Telhado.fbx",
+      "L3_JanelaOeste.fbx",
+      "L3_Paredes.fbx"
+    ]
+  },
+  {
+    "lot": "L4",
+    "original": "Tripo16",
+    "replaceRenderer": null,
+    "piece": "Piece16",
+    "houseYaw": 0,
+    "visualYaw": 180,
+    "floor": 0.24435,
+    "ceiling": 2.39651,
+    "interiorMin": [
+      -1.82248,
+      0.24435,
+      -1.07941
+    ],
+    "interiorMax": [
+      1.96964,
+      2.39651,
+      1.31239
+    ],
+    "hinge": [
+      -1.14112,
+      0.25375,
+      -1.18749
+    ],
+    "doorWidth": 1.04319,
+    "doorHeight": 1.9595,
+    "doorOpenYaw": 102,
+    "doorThickness": 0.12,
+    "verifiedDoorRays": 9,
+    "meshes": [
+      "L4_Porta.fbx",
+      "L4_Telhado.fbx",
+      "L4_JanelaFrente.fbx",
+      "L4_Paredes.fbx"
+    ]
+  }
+]
