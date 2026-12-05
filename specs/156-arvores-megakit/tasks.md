@@ -18,4 +18,4 @@
 
 ## Fechamento
 
-- [ ] T008 Conferir o diff, a licença e os metadados dos assets. Integrar a entrega validada à main e registrar a revisão integrada em `evidencias/validacao.md`.
+- [x] T008 Conferir o diff, a licença e os metadados dos assets. Integrar a entrega validada à main e registrar a revisão integrada em `evidencias/validacao.md`.
