@@ -1,6 +1,6 @@
 # Relatório: Fluxo guiado do editor (spec 141)
 
-**Estado**: implementada e verificada por testes automáticos (03/12/2026); **aguarda a validação visual** no Studio (Docker precisa ser reconstruído) e a aceitação da 133, de que esta branch deriva.
+**Estado**: implementada, verificada por testes automáticos (03/12/2026) e **validada pelo usuário no Studio em 05/12/2026** (plano manual B1–B6 do `validacao-manual.md`). Já integrada na `main`.
 
 ## Entregue
 - `suggestProfileIdentity`, `editTargetOf`, `nextStepHint` (puras, em `interaction-editor-view.js`).

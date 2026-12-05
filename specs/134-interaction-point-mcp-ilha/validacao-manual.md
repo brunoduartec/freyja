@@ -2,10 +2,10 @@
 
 Cobre as tasks **não finalizadas** das specs 132, 133, 134, 141 e 144 (as `[X]` com evidência automática ficam de fora). Cada bloco diz **qual task fecha**. Aprovado → marcar `[X]` com evidência curta no `tasks.md` da spec. Merge na `main` só com tudo validado, uma spec por vez (132 → 133 → 141 → 134; a 144 é independente).
 
-- Data: ____ · `generationId` do catálogo: ____ · Branch atual: `143-npc-vertical-slice` (contém 133, 134, 141 e 144)
+- Data: 05/12/2026 (bloco B) · `generationId` do catálogo: ____ · Branch atual: `143-npc-vertical-slice` (contém 133, 134, 141 e 144)
 
 ## Ordem de execução
-A. Preparação → B. 141 → C. 133 (editor) → D. SC-001b + 132 T011 (alteram o prefab) → E. 133 jogo (T008/T009) → F. 134 MCP → G. medição → H. 132 T012 (Player) → I. 144 → J. controles finais.
+A. Preparação → B. 141 (concluído) → C. 133 (editor) → D. SC-001b + 132 T011 (alteram o prefab) → E. 133 jogo (T008/T009) → F. 134 MCP → G. medição → H. 132 T012 (Player) → I. 144 → J. controles finais.
 
 ## A. Preparação
 - [X] Docker no ar (Studio 18009, MCP 18010); Unity aberto na `Ilha_Principal`
@@ -13,14 +13,14 @@ A. Preparação → B. 141 → C. 133 (editor) → D. SC-001b + 132 T011 (altera
 - [X] `node --test`: 483 passam, 0 falham (05/12)
 - [X] Autoria conectada no Studio (chave em Configurações ⚙; sem ela a lista de ações e o salvar não funcionam)
 
-## B. Spec 141 — fluxo guiado *(tasks já [X]; falta o aceite humano)*
+## B. Spec 141 — fluxo guiado *(aceite humano concluído em 05/12/2026: B1–B6 validados pelo usuário)*
 **Antes de salvar:** todo slot precisa de ação publicada, atividade, aproximação e uso. Slot incompleto torna o perfil inválido e o salvar é recusado ("Corrija antes de salvar", mensagem abaixo do preview). Complete o `sit_right` ou use Excluir.
 - [X] B1 Banco escolhido, "Editar este objeto" cria rascunho com Id `bench-provisional` e nome sugeridos; dica pede a ação (confirmado em 04/12)
-- [ ] B2 Escolher a ação "Sentar no banco" + atividade `studio_sentar_banco (sit)`; dica manda carregar a reprodução; depois, salvar
-- [ ] B3 Ctrl+S / Cmd+S com o foco num campo numérico: selo "Salvo", mensagem "Perfil salvo na revisão 1", sem diálogo do navegador
-- [ ] B4 Com o **banco** selecionado, "Editar este objeto" abre o perfil salvo (atenção: o seletor voltou ao poço ao conectar a autoria; anotar se se repetir)
-- [ ] B5 Dois perfis do mesmo objeto: nada abre sozinho; a tela pede escolha em "Perfil salvo"
-- [ ] B6 Id/nome digitados vencem a sugestão
+- [X] B2 Escolher a ação "Sentar no banco" + atividade `studio_sentar_banco (sit)`; dica manda carregar a reprodução; depois, salvar
+- [X] B3 Ctrl+S / Cmd+S com o foco num campo numérico: selo "Salvo", mensagem "Perfil salvo na revisão 1", sem diálogo do navegador
+- [X] B4 Com o **banco** selecionado, "Editar este objeto" abre o perfil salvo (atenção: o seletor voltou ao poço ao conectar a autoria; anotar se se repetir)
+- [X] B5 Dois perfis do mesmo objeto: nada abre sozinho; a tela pede escolha em "Perfil salvo"
+- [X] B6 Id/nome digitados vencem a sugestão
 
 ## C. Spec 133 — editor visual (T004, T005, T006, T007)
 Use o perfil do banco criado em B.
