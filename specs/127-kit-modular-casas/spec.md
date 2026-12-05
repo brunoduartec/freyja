@@ -1,6 +1,6 @@
 # Feature Specification: Kit modular próprio de casas
 
-**Feature Branch**: `113-kit-modular-casas`
+**Feature Branch**: `127-kit-modular-casas`
 **Created**: 2026-12-05
 **Status**: Draft — aguarda aprovação do usuário
 **Input**: User description: "Eu achei o medieval muito específico. Para ter a identidade visual do meu jogo, vc acha que consigo com pacotes genéricos assim ou devia criar meus próprios módulos?" Decisão em seguida: preparar a spec de um kit próprio mínimo, com cerca de 15 a 20 peças no grid de 1 m e uma casa de teste montada com elas. Pacotes de terceiros ficam restritos a props retexturizados.
@@ -71,7 +71,7 @@ O autor coloca a casa num trecho inclinado e usa peças de embasamento para nive
 - **FR-008**: Colisão simples por peça (caixas); vão da porta livre para o personagem. Escala de importação 1 em todas as peças, registrada na tabela de escala da spec 102 quando aplicável.
 - **FR-009**: Entregar uma casa de teste compacta de 5 × 6 m montada só com peças do kit, como prefab com pivô na base da porta principal, voltado para a rua.
 - **FR-010**: Colocar a casa de teste num lote existente para avaliação ao lado do modelo atual daquele lote, sem substituir definitivamente nenhuma casa nem alterar moradores, ruas ou terreno.
-- **FR-011**: Fontes editáveis em `Source/Blender/KitCasas113/`; FBX, texturas e prefabs em `Freyja/Assets/_Project/Art/KitCasas113/`. Sem geração 3D externa e sem novas dependências.
+- **FR-011**: Fontes editáveis em `Source/Blender/KitCasas127/`; FBX, texturas e prefabs em `Freyja/Assets/_Project/Art/KitCasas127/`. Sem geração 3D externa e sem novas dependências.
 - **FR-012**: Pacotes de terceiros MUST NOT ser usados nas peças estruturais desta entrega.
 
 ### Key Entities
