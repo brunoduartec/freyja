@@ -256,6 +256,7 @@ before(async () => {
   await copyFile(join(sourceDirectory, "interaction-profile.js"), join(fixtureRoot, "interaction-profile.js"));
   await copyFile(join(sourceDirectory, "interaction-frame.js"), join(fixtureRoot, "interaction-frame.js"));
   await copyFile(join(sourceDirectory, "interaction-profile-service.mjs"), join(fixtureRoot, "interaction-profile-service.mjs"));
+  await copyFile(join(sourceDirectory, "storage-status.mjs"), join(fixtureRoot, "storage-status.mjs"));
   // Spec 133 (T004): página de pontos de interação servida pelo mesmo serviço (staticFiles).
   for (const name of ["interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js"]) {
     await copyFile(join(sourceDirectory, name), join(fixtureRoot, name));
@@ -2690,6 +2691,7 @@ test("perfil de interação: criar, reabrir e exportar mantém referências, slo
 
   const listed = await (await interactionRequest("")).json();
   assert.ok(listed.items.some((item) => item.id === "banco-criar" && item.revision === 1 && item.slotCount === 1));
+  assert.deepEqual(listed.storage, { persistent: null }, "spec 153: fora do Docker não há exigência de persistência");
 
   const exported = await interactionRequest("/banco-criar/export");
   assert.equal(exported.status, 200);

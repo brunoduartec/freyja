@@ -309,3 +309,10 @@ export function unpublishedHelp(catalog) {
   return `${base} Salvas no Studio e ainda não publicadas: ${names.join(", ")} ` +
     "(aplicar no Unity e publicar como atividade: Freyja → Studio Proof → Publicar ação como atividade).";
 }
+
+/** Spec 153: texto da conexão; avisa quando o servidor diz que os perfis não são persistidos (container sem a pasta montada). */
+export function connectionText(storage) {
+  return storage?.persistent === false
+    ? "Autoria conectada. ATENÇÃO: os perfis NÃO estão sendo persistidos (pasta do servidor sem mount); eles somem ao recriar o container."
+    : "Autoria conectada.";
+}

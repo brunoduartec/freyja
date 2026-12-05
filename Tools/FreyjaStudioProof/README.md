@@ -399,3 +399,7 @@ Não existe exclusão de perfil nem importação direta pelo MCP.
 **Troubleshooting.** Sem `interactionObjects` no catálogo: reexportar pelo Unity. `meshShown: false`: o objeto não declara `visual.glb`; só limites e marcadores. 429: outra captura em andamento. 503: Chrome/WebGL indisponível no serviço.
 
 **Rollback.** Perfis ficam em `<dataRoot>/Studio/InteractionProfiles` e só mudam por PUT com ETag; a aplicação no Unity volta por `RevertLastApply` ou `git checkout` do prefab (spec 132). O smoke `mcp-profiles.smoke.mjs` usa dados temporários e não toca no projeto.
+
+## Onde ficam os perfis de interação (spec 153)
+
+No Docker os perfis de interação são gravados em `/studio-data`, montado de `Tools/FreyjaStudioProof/studio-data/` (ignorado pelo Git; mude com `STUDIO_DATA_HOST`). Antes da spec 153 essa pasta era um `tmpfs` (memória): **os perfis sumiam a cada reinício ou recriação do container** (`up --build` inclusive). Agora eles sobrevivem; faça backup copiando a pasta. `GET /api/interaction-profiles` devolve `storage.persistent` (`true` = mount do host, `false` = tmpfs/camada do container, `null` = fora do Docker) e a tela `/interacao` avisa na linha de conexão quando é `false`.

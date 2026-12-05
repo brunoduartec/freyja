@@ -8,7 +8,7 @@ import { mountStudioShell } from "./studio-shell.js";
 import {
   appliedRevisionOf, boundsInThree, capacityText, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
   defaultSlotPoses, facingReport, hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
-  saveFailureMessage, slotRows, statusText, suggestProfileIdentity, editTargetOf, nextStepHint, actionOptions, unpublishedHelp,
+  saveFailureMessage, slotRows, statusText, suggestProfileIdentity, editTargetOf, nextStepHint, actionOptions, unpublishedHelp, connectionText,
 } from "./interaction-editor-view.js";
 import {
   beginGesture, canRedo, canUndo, createSlot, deleteSlot, duplicateSlot, endGesture, getSelectedSlot, getStatus, isDirty,
@@ -713,7 +713,7 @@ async function refreshProfiles() {
     return;
   }
   page.profiles = result.body.items ?? [];
-  $("connection").textContent = "Autoria conectada.";
+  $("connection").textContent = connectionText(result.body.storage);
   $("profileSelect").replaceChildren(new Option(page.profiles.length ? "Escolha um perfil" : "Nenhum perfil salvo", ""),
     ...page.profiles.map((profile) => new Option(`${profile.name ?? profile.id} (${profile.id}, rev. ${profile.revision})`, profile.id)));
 }

@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import { mkdir, open, readFile, readdir, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
+import { persistentMount } from "./storage-status.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1267,6 +1268,13 @@ async function enrichInteractionCatalog(catalog) {
     .sort((a, b) => String(a.name).localeCompare(String(b.name), "pt-BR"));
   return { ...catalog, actions, unpublished };
 }
+// Spec 153: no Docker (STUDIO_REQUIRE_PERSISTENT_DATA=1) a pasta dos perfis precisa ser um mount do host (storage-status.mjs).
+// Fora do Docker não há exigência: persistent null.
+async function profileStorageStatus() {
+  if (process.env.STUDIO_REQUIRE_PERSISTENT_DATA !== "1") return { persistent: null };
+  try { return { persistent: persistentMount(await readFile("/proc/self/mountinfo", "utf8"), dataRoot) }; }
+  catch { return { persistent: false }; }
+}
 // Aplicações no Unity que usam um perfil: lista [{ profileId, ... }]. Sem lista, a exclusão é recusada (503).
 async function readInteractionDependencies(id) {
   let list;
@@ -1428,7 +1436,7 @@ async function handleInteractionProfiles(req, res, url) {
     if (!parsed) throw Object.assign(new InteractionProfileError(400, "If-Match deve ser a revisão do ETag, ex.: \"2\".", "invalid_if_match"), { field: "If-Match" });
     return Number(parsed[1]);
   };
-  if (req.method === "GET" && route === "") return response(res, 200, { items: await interactionProfiles.list() }, noStore);
+  if (req.method === "GET" && route === "") return response(res, 200, { items: await interactionProfiles.list(), storage: await profileStorageStatus() }, noStore);
   if (req.method === "POST" && route === "") {
     const doc = await interactionProfiles.create(await readBody(req));
     return response(res, 201, doc, etagFor(doc.revision));

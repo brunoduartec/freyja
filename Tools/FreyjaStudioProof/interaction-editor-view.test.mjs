@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {
   appliedRevisionOf, boundsInThree, completePose, conflictSummary, creatableObjects, deletionBlockReason, editorStateFromProfile,
   hasFullPose, keyboardCommand, markerTransform, newProfileState, parseFieldNumber, poseAfterCommand, poseFromMarker, profileBody,
-  saveFailureMessage, slotRows, slotsInApplication, statusText,
+  saveFailureMessage, slotRows, slotsInApplication, statusText, connectionText,
 } from "./interaction-editor-view.js";
 import { createInteractionEditorState, markConflict, markSaved, selectSlot, setSlotField } from "./interaction-editor-state.js";
 import { capacityOf, capacityText, defaultSlotPoses } from "./interaction-editor-view.js";
@@ -294,4 +294,11 @@ test("ajuda lista as ações salvas e não publicadas com nome", () => {
   const text = unpublishedHelp({ actions: {}, unpublished: [{ id: "x", name: "Buscar Água" }, { id: "y", name: "Regar" }] });
   assert.equal(text, "A lista traz só ações publicadas como atividade no Unity. Salvas no Studio e ainda não publicadas: Buscar Água, Regar " +
     "(aplicar no Unity e publicar como atividade: Freyja → Studio Proof → Publicar ação como atividade).");
+});
+
+test("spec 153: a conexão avisa quando os perfis não são persistidos e fica neutra nos demais casos", () => {
+  assert.equal(connectionText({ persistent: true }), "Autoria conectada.");
+  assert.equal(connectionText({ persistent: null }), "Autoria conectada.");
+  assert.equal(connectionText(undefined), "Autoria conectada.");
+  assert.match(connectionText({ persistent: false }), /NÃO estão sendo persistidos/);
 });
