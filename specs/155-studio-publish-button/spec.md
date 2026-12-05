@@ -53,3 +53,16 @@ Publicar automaticamente a cada **Salvar** (decisão: salvar continua sem efeito
 2. **Sugestão de capability**: aceitável sugerir pelo alvo de interação da ação, ou prefere sempre digitar na primeira vez?
 3. **Escopo do rascunho**: o botão deve também salvar rascunho sujo automaticamente (recomendado) ou exigir Salvar antes?
 4. Observação de processo: já existe `specs/152-*` duplicada (duas pastas com o número 152) e o ID 154 está na branch `154-player-interaction-prompt`; esta spec usa **155**. A branch `155-studio-publish-button` está num worktree separado para não mexer na checkout da 154.
+
+## Adendo (05/12/2026) — Publicar também na aba Pontos
+**Pedido do usuário:** "A aba Pontos precisa de um publicar também. Eu modifiquei o ponto de aproximação do banco e quero que já apareça no jogo." (escopo pedido diretamente; reaproveita o mecanismo existente da spec 132).
+
+**Fatos:** a tela `/interacao` só tem **Salvar perfil**. A aplicação no Unity já existe (`POST /api/interaction-profiles/:id/apply-request` + `InteractionApplyBridge`): exige a revisão (`If-Match`), um **prefab** de destino e, para aplicar, o `expectedDestinationHash` lido num `dryRun` anterior. O Unity registra perfil→prefab em `previews/interaction-applications.json` (hoje `sentando-banco` → `Assets/_Project/Prefabs/SmartObjects085/BenchProvisional.prefab`). Hoje só o MCP faz isso.
+
+- **US5 (P1)**: na aba Pontos, **Publicar** salva o perfil se houver rascunho, faz o dry-run, aplica no prefab de destino com o hash lido e mostra "Aplicado no prefab X · rev N". O destino é o último prefab registrado para o perfil; sem registro, o painel pede o caminho do prefab (`.prefab` em `Assets/`).
+- **FR-009** Endpoint `POST /api/interaction-profiles/:id/publish` `{revision, destinationPath?}` (job + `GET .../publish/:publishId`, mesmo desenho do FR-002) que encadeia dry-run → apply pela ponte existente, sem receita nem JSON enviados pelo navegador.
+- **FR-010** Recusas legíveis: revisão desatualizada (412), Play Mode, Unity fechado/expirado, destino divergente do hash (alguém alterou o prefab: mostrar o diff e não sobrescrever), perfil inválido (422), pedido de aplicação já pendente (409).
+- **FR-011** O destino padrão sai do registro de aplicações; o navegador só informa `destinationPath` quando não há registro.
+- **SC-005** "Sentando-banco" editado no ponto de aproximação e publicado com 1 clique: o prefab do banco muda no Unity (diff de slots), sem menu do Unity.
+- **Risco:** a aplicação **reescreve o prefab** de destino (`BenchProvisional.prefab`); alterações não commitadas nele são sobrescritas quando o hash bater com a leitura atual. Validar com o Git limpo no prefab ou conferir o diff.
+- **Fora do escopo:** a cena da ilha e a agenda (o banco já usa o prefab); Play Mode.

@@ -14,3 +14,8 @@ Pré-requisitos: Studio rodando; Unity aberto no projeto, Edit Mode, cena limpa.
 - **C2** Menu `Publicar ação como atividade` no Unity continua abrindo e planejando.
 
 Registre aqui o resultado de cada item (data, ok/falha, observação).
+
+## Pontos (adendo)
+- **D1** Abra `/interacao`, perfil `sentando-banco`, mova o ponto de aproximação, **Publicar**. Esperado: "Aplicado em BenchProvisional.prefab · rev N"; o prefab muda no Unity; em Play Mode o NPC se aproxima pelo ponto novo.
+- **D2** Publicar de novo sem mudar: "sem alterações".
+- **D3** Falhas: Play Mode, Unity fechado, revisão desatualizada, prefab editado à mão (hash diferente) — nada sobrescrito.

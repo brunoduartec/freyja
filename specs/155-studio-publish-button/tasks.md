@@ -21,3 +21,8 @@ Implementação: subagente Haiku por tarefa (Sonnet revisa cada bloco). Marcar `
 - [ ] **T010** Revisão Sonnet do diff completo; `node --test`; compilação e Console do Unity; roteiro manual A1–C2 com o usuário.
 
 `[~]` = código pronto, verificação no Unity/navegador pendente. Revisão Sonnet feita (7 achados; 1–5 e 7 corrigidos; capability do servidor aceita 1–64 chars `[A-Za-z0-9_.:/-]` por suposição).
+
+## Fase E — Pontos (adendo)
+- [ ] **T011** Servidor: `POST/GET /api/interaction-profiles/:id/publish` (job dry-run→apply, destino do registro, recusas FR-010) + testes com respondedor falso da ponte `interaction-apply-*`.
+- [ ] **T012** UI `/interacao`: botão **Publicar** ao lado de Salvar (salva rascunho, pede destino se faltar, mostra estágios/resultado/diff de recusa), lógica pura testada; incluir novos módulos na lista de estáticos do `server.mjs` e conferir no navegador que a página carrega.
+- [ ] **T013** `validacao-manual.md` D1–D3 e README.
