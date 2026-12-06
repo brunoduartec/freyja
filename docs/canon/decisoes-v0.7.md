@@ -163,3 +163,48 @@ Não decididos aqui: duração real de cada dia, dificuldade e número de pistas
 | Casa afastada | `GDD.md`, `Lore/relatorio_edicao_editorial.md`, `Lore/snowflake/00_brainstorms.json`, `specs/009/spec.md`, `docs/ROADMAP.md` |
 | Nomes (Nilo, Maura) | `Lore/` inteira (plano, continuidade, jornada, snowflake 02–10) |
 | Exceção que tira a própria vida | `GDD.md`, `specs/009/{spec,research}`, `specs/111-snowflake-iterativo/research.md` |
+
+---
+
+# Decisões pós-v0.7 (spec 160)
+
+## P1. Contagem do amanhecer com morte persistente
+
+**Problema.** O gatilho é "mais de 30 pessoas em terra ao amanhecer". Com 30 moradores, a possessão só ocorre se pelo menos um visitante estiver em terra. Se uma vítima morre, os 29 moradores restantes exigem **dois** visitantes em terra para chegar a 31. A Lore usa os visitantes a bordo como mecânica (dia 2 com só Nilo em terra, dia 4 com os três a bordo).
+
+Contagem no amanhecer do dia 2, depois de **falha no dia 1** (uma morte):
+
+| Visitantes em terra | Sem morte | Com 1 morte | Com 2 mortes | Possessão (gatilho numérico) |
+| ---: | ---: | ---: | ---: | --- |
+| 3 | 33 | 32 | 31 | sim |
+| 2 | 32 | 31 | 30 | sim, sim, não |
+| 1 | 31 | 30 | 29 | sim, não, não |
+| 0 | 30 | 29 | 28 | não |
+
+Cenário da Lore (dia 2: só Nilo em terra; dia 3: só Breno em terra): sem morte, 31 e 31, ambas possuídas. Com 1 morte no dia 1, 30 e 30, e **nenhuma** possessão: o jogador falha e o jogo fica mais fácil.
+
+| Opção | Regra | Efeito |
+| --- | --- | --- |
+| **A. Gatilho numérico vale sempre** | A possessão ocorre só se houver mais de 30 em terra. | Falhar reduz a pressão (incentivo perverso); a ordem Luana → Ivo quebra, e a Lore deixa de funcionar. Exige reescrever os dias 2 e 3. |
+| **B. Possessão escrita ignora o gatilho (Recomendada)** | Na campanha escrita, os possuídos seguem o roteiro. O gatilho numérico continua sendo a justificativa em cena (a vila acredita nele) e vale como regra no modo sistêmico. | Os três casos funcionam com qualquer número de mortes; a contagem aparece como pista, não como regra mecânica. Perde a ligação "visitantes aboard = seguro" nos dias 2 e 3, que passa a ser narrativa. |
+| **C. Limite que desce com as mortes** | O limite deixa de ser 30 e passa a ser `30 − mortes` (a ilha "lembra" os que morreram). | Mantém a regra e a Lore; a contagem do cais precisa explicar o limite que desce, e o GDD precisa de uma nova frase de cânone. |
+
+**Recomendação (`game-designer`).** **B.** Preserva a solucionabilidade e as três crises escritas, e evita o incentivo perverso. Para manter a coerência, a contagem do cais continua mostrando o número em terra como indício e o caderno marca quando o número "bate" ou "não bate" com a regra, um furo que o jogador pode investigar (pergunta aberta para a Fase 2).
+
+- **Escolha:** B. A possessão escrita ignora o gatilho numérico; ele segue como crença da vila, indício no cais e regra do modo sistêmico.  **Data:** 2026-12-05  **Motivo:** preserva as três crises escritas e evita que falhar reduza a pressão.  **Invalida:** a leitura "visitantes a bordo = sem possessão" como regra mecânica nos dias 2 e 3 (continua como narrativa).
+
+## P2. Ivo sem cura no dia 3
+
+**Problema.** O GDD manda game over no fim do dia 3 sem resolver a maldição. A festa (M08) acontece à tarde e à noite do dia 3, e a quebra é confirmada no quarto amanhecer. Se Ivo não for curado até o pôr do sol, ele mata uma vítima (Dalva, Mauro ou Osvaldo).
+
+| Opção | Regra | Efeito |
+| --- | --- | --- |
+| **A. Game over no pôr do sol** | Ivo sem cura encerra a campanha; reinício do dia 3 (ou da partida). | Simples e coerente com o GDD; a festa só ocorre com Ivo curado. A morte persistente perde sentido no dia 3. |
+| **B. A festa continua possível (Recomendada)** | Ivo mata uma vítima; a possessão termina; a noite segue e a festa ainda pode ocorrer com os vivos que restarem. O game over só vem se a festa falhar até o fim do dia 3. | Consequência real da morte persistente; M08 precisa de variante ("luto na mesa") e a despedida de Ivo ganha um peso novo. |
+| **C. Festa só no dia 3 até o pôr do sol** | A festa precisa terminar antes do pôr do sol; a falta de cura impede a festa. | Reduz a janela; exige reorganizar M08 (a Lore usa tarde e noite). |
+
+**Recomendação.** **B.** Mantém a promessa da morte persistente também no último dia e dá ao jogador uma saída difícil, não um beco. O custo é uma variante de M08 e de reação das famílias A4 (Dalva, Osvaldo) e A1 (Mauro, Duda).
+
+**Sub-regra a fixar na bíblia (sem decisão do usuário):** a possessão termina quando o possuído mata, e o possuído não sabe o que fez ("fora de cena").
+
+- **Escolha:** B. A festa continua possível; game over só se a festa falhar até o fim do dia 3.  **Data:** 2026-12-05  **Motivo:** dá consequência real à morte persistente no último dia sem beco sem saída.  **Invalida:** a leitura de que Ivo não curado encerra a campanha; M08 precisa de variante de luto.

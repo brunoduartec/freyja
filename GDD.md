@@ -1,6 +1,8 @@
 # GDD — Freyja
 
-*Versão 0.7 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+*Versão 0.7.1 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+
+**Changelog v0.7.1 (2026-12-05, spec 160).** Na campanha escrita, a possessão de Artur, Luana e Ivo ignora o gatilho numérico de mais de 30 em terra; ele permanece como crença da vila, indício no cais e regra do modo sistêmico. Se Ivo não for curado no dia 3, ele mata uma das vítimas, a possessão termina e a festa continua possível com os vivos; game over só se a festa falhar até o fim do dia 3.
 
 **Changelog v0.7 (2026-12-05, spec 159; decisões em `docs/canon/decisoes-v0.7.md`).** Campanha híbrida: três casos escritos (Artur → Luana → Ivo) no lançamento e modo sistêmico depois. Morte persistente. Idoso = Joaquim Neves, que vive sozinho na L4; Cecília Moura passa à B3. Visitantes: Nilo (protagonista), Lara e Breno. Bruxa: Maura. Vilarejo: Ilha dos Trinta. Abertura da Lore (M01) adotada. Vítimas dos três possuídos escritos aprovadas; a exceção que tira a própria vida foi removida.
 
@@ -36,7 +38,7 @@ O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma
 
 ## Ciclo diário da possessão
 
-**Estrutura da campanha (v0.7).** No lançamento, os possuídos são escritos e ordenados: Artur no dia 1, Luana no dia 2 e Ivo no dia 3, com epílogo no quarto amanhecer. Dentro de cada dia o jogador escolhe por onde investigar, a quem perguntar e a quem entregar a lagarta. O sorteio sistêmico descrito abaixo vale para um modo posterior, e as regras e os dados nascem parametrizados para isso. A morte é persistente: quem morre ao pôr do sol permanece morto nos dias seguintes. Cada possuído escrito tem três vítimas possíveis definidas pela autoria: Artur → Raul Marçal, Lídia Pires e Marina Costa; Luana → Teresa Faria, Clara Faria e Joana Nogueira; Ivo → Dalva Seixas, Mauro Neves e Osvaldo Seixas. Nenhuma é fonte única de pista necessária, e a festa continua viável com qualquer combinação de mortes dentro das listas.
+**Estrutura da campanha (v0.7).** No lançamento, os possuídos são escritos e ordenados: Artur no dia 1, Luana no dia 2 e Ivo no dia 3, com epílogo no quarto amanhecer. Dentro de cada dia o jogador escolhe por onde investigar, a quem perguntar e a quem entregar a lagarta. O gatilho numérico (mais de 30 em terra) não governa a possessão escrita: ele continua sendo o que a vila acredita e o que o cais registra. O sorteio sistêmico e o gatilho descritos abaixo valem como regra no modo posterior, e as regras e os dados nascem parametrizados para isso. A morte é persistente: quem morre ao pôr do sol permanece morto nos dias seguintes. Cada possuído escrito tem três vítimas possíveis definidas pela autoria: Artur → Raul Marçal, Lídia Pires e Marina Costa; Luana → Teresa Faria, Clara Faria e Joana Nogueira; Ivo → Dalva Seixas, Mauro Neves e Osvaldo Seixas. Nenhuma é fonte única de pista necessária, e a festa continua viável com qualquer combinação de mortes dentro das listas.
 
 A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em terra para 33. O gatilho da possessão é haver **mais de 30 pessoas em terra ao amanhecer**.
 
@@ -261,7 +263,6 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 
 ## Decisões em aberto
 
-- Contagem do amanhecer com mortes persistentes: a sequência 33/32/31 supõe o gatilho de mais de 30 em terra; definir se a possessão escrita ignora o gatilho numérico e o que acontece se Ivo não for curado no dia 3 (game over ou festa ainda possível).
 - Duração real de cada dia e dificuldade (playtest).
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
 - Estado civil de Joaquim e Elisa: ele vive sozinho na L4 e as cenas de Elisa na Lore precisam de revisão.
