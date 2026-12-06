@@ -201,5 +201,5 @@ Sistemas (uma spec cada, nesta ordem):
 
 1. ~~Fechar 142 e 143 e integrar à `main`.~~ Feito.
 2. ~~Decisões de cânone (GDD v0.7).~~ Spec **159**, decisões em `docs/canon/decisoes-v0.7.md`. Vítimas aprovadas; a exceção que se mata foi removida da história.
-3. Abrir a **bíblia de mecânicas e grafo de pistas do Dia 1** (numeração: próxima livre após a 159; a 144 e a 145 citadas antes já foram usadas por outras entregas). Já considera campanha escrita e morte persistente.
-4. Retomar a **009** como protótipo de solucionabilidade do Dia 1 (agora com sorteio só no modo sistêmico) e fazer o primeiro playtest em papel ou web.
+3. ~~Bíblia de mecânicas e grafo de pistas do Dia 1.~~ Spec **160** (`docs/design/`), com verificador em `Tools/Design/`.
+4. Seguinte: protótipo, playtest e pesquisa (`specs/backlog/prototipo-playtest-dia1.md`). Retomar a **009** como protótipo de solucionabilidade do Dia 1 (agora com sorteio só no modo sistêmico) e fazer o primeiro playtest em papel ou web.

@@ -21,10 +21,12 @@
     {"id": "E14", "text": "Caio indica a horta como lugar da lagarta", "nature": "testimony", "source": "caio", "access": "talk", "origin_id": "O-caio-horta", "requires": []},
     {"id": "E15", "text": "Rastro rosa e folhas mordidas na horta", "nature": "observation", "source": "horta", "access": "explore", "origin_id": "O-horta-rastro", "requires": [], "new": true},
     {"id": "E16", "text": "Registro de quem ficou a bordo nas últimas chegadas", "nature": "observation", "source": "galpao", "access": "explore", "origin_id": "O-registro-bordo", "requires": []},
-    {"id": "E17", "text": "Joaquim confirma o limiar de mais de 30 em terra e que o galo não é a causa", "nature": "testimony", "source": "joaquim", "access": "talk", "origin_id": "O-joaquim-limiar", "requires": ["E07"]},
+    {"id": "E17", "text": "Joaquim afirma o limiar de mais de 30 em terra e que o galo não é a causa (crença que a vila segue)", "nature": "testimony", "source": "joaquim", "access": "talk", "origin_id": "O-joaquim-limiar", "requires": ["E07"]},
     {"id": "E18", "text": "Rosa conta que Maura ajudou a vila antes de ser excluída", "nature": "testimony", "source": "rosa", "access": "talk", "origin_id": "O-rosa-maura", "requires": ["E09"]},
     {"id": "E19", "text": "Joaquim conta o que sabe sobre a bondade de Maura", "nature": "testimony", "source": "joaquim", "access": "talk", "origin_id": "O-joaquim-maura", "requires": ["E17"]},
     {"id": "E20", "text": "Marca antiga na enseada observada com Breno", "nature": "observation", "source": "enseada", "access": "explore", "origin_id": "O-enseada", "requires": ["E03"]},
+    {"id": "E24", "text": "Joaquim explica que a lagarta rosa tira o que não é da pessoa", "nature": "testimony", "source": "joaquim", "access": "talk", "origin_id": "O-joaquim-lagarta", "requires": ["E07"], "new": true},
+    {"id": "E25", "text": "Rosa lembra que a lagarta rosa acalmava quem não era ele mesmo", "nature": "testimony", "source": "rosa", "access": "talk", "origin_id": "O-rosa-lagarta", "requires": [], "new": true},
     {"id": "E22", "text": "Caio diz que o pai mudou e evita a rede", "nature": "testimony", "source": "caio", "access": "talk", "origin_id": "O-caio-pai", "requires": []},
     {"id": "E23", "text": "Rosa percebe que Artur deixou de repetir a rotina", "nature": "testimony", "source": "rosa", "access": "talk", "origin_id": "O-rosa-notou", "requires": []}
   ],
@@ -32,8 +34,9 @@
     {"id": "C1", "text": "Ivo foi marcado para partir porque a vila escolheu quem sai", "alternatives": [["E01", "E02"], ["E06", "E07"], ["E05"]]},
     {"id": "C2", "text": "Artur quer que os visitantes saiam por causa da contagem em terra", "alternatives": [["E03", "E04"], ["E09", "E17"]]},
     {"id": "C3", "text": "Artur está possuído", "alternatives": [["E12", "E11"], ["E22", "E23"]]},
+    {"id": "C7", "text": "A lagarta rosa cura a possessão", "alternatives": [["E24"], ["E25"]]},
     {"id": "C4", "text": "A lagarta rosa está na horta", "alternatives": [["E15"], ["E13"], ["E14"]]},
-    {"id": "C5", "text": "O gatilho é o número em terra, não o canto do galo", "alternatives": [["E04", "E09"], ["E17", "E20"], ["E16", "E10"]]},
+    {"id": "C5", "text": "A vila trata o número em terra, e não o canto do galo, como gatilho (crença da vila; na campanha escrita o roteiro governa a possessão)", "alternatives": [["E04", "E09"], ["E17", "E20"], ["E16", "E10"]]},
     {"id": "C6", "text": "Maura ajudou a vila antes de ser excluída", "alternatives": [["E18"], ["E19"], ["E20", "E08"]]}
   ]
 }

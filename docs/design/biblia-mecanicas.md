@@ -4,7 +4,8 @@
 
 ## Vocabulário
 
-- **Em terra:** moradores vivos na ilha mais visitantes que passaram a noite em terra. Visitante a bordo não conta.
+- **Em terra:** moradores vivos na ilha mais visitantes que estão em terra no amanhecer. No dia 1, os três contam desde a chegada (a contagem do cais é 33). Visitante a bordo não conta.
+- **Ausente:** morador que partiu da ilha. Na campanha escrita ninguém parte antes de Ivo no fim.
 - **Dia:** do amanhecer ao pôr do sol. O relógio de partida roda só durante o dia jogável (duração real a calibrar no playtest).
 - **Possuído escrito:** Artur (dia 1), Luana (dia 2), Ivo (dia 3). **Vítimas possíveis:** Artur → Raul, Lídia, Marina; Luana → Teresa, Clara, Joana; Ivo → Dalva, Mauro, Osvaldo.
 
@@ -52,6 +53,8 @@
 2. Possuído morto antes do pôr do sol: não acontece nesta campanha (sem combate).
 3. Possuído a bordo (visitante) não existe: visitantes nunca são possuídos.
 
+**Sorteio.** Uniforme entre as vítimas vivas e presentes. A partida grava uma semente ao começar, e o reinício gera outra. Testes e leitores usam a semente fixa para reproduzir um resultado.
+
 **Exemplo.** Dia 2: Luana possuída e sem cura. Teresa, Clara e Joana estão vivas; o jogo sorteia uma, por exemplo Clara, o aviso do pôr do sol informa "Clara morreu".
 
 ## 4. Lagarta rosa
@@ -63,7 +66,7 @@
 | Encontrar na horta (rota explorada ou indicada) | `Em posse` |
 | Entregar ao possuído antes do pôr do sol | Cura. Fim da lagarta no dia |
 | Entregar a outra pessoa | A lagarta escapa. O inocente segue vivo. O possuído continua ameaçado |
-| Pôr do sol com a lagarta em posse | Perde o efeito do dia; nova lagarta no dia seguinte |
+| Pôr do sol com a lagarta em posse | *(proposta da bíblia, confirmar no playtest)* Perde o efeito do dia; nova lagarta no dia seguinte |
 
 **Casos de borda.** (a) Escapou perto do pôr do sol: o jogador pode ter tempo só para procurar de novo; sem tempo extra. (b) Entrega durante diálogo: o diálogo pausa o relógio, mas a entrega só vale com o relógio em `Correndo` antes do pôr do sol. (c) Possuído a quem se tenta entregar está em local inacessível (casa trancada): o jogo oferece uma saída por diálogo, nunca um impasse.
 
@@ -98,19 +101,19 @@
 | --- | --- |
 | Contribuição | Cada morador oferece algo por vontade própria (comida, banco, gravação, ajuda). O jogador facilita, não obriga |
 | Finalidade | Ninguém além de Joaquim a conhece. Revelá-la não substitui a contribuição |
-| Janela | Tarde e noite do dia 3 (M08). A quebra é confirmada no quarto amanhecer |
+| Janela | Tarde e noite do dia 3 (M08). *Proposta da bíblia, confirmar no playtest:* no dia 3 o relógio continua após o pôr do sol até a meia-noite apenas para a festa; a possessão é resolvida no pôr do sol. A quebra é confirmada no quarto amanhecer |
 | Resultado | Todos contribuíram → vitória. Alguém não contribuiu → a maldição continua; game over no fim do dia 3 |
 
 **Casos de borda.** (a) Morte de vítima no pôr do sol do dia 3 (Ivo sem cura): a festa continua com os vivos (P2 = B); a mesa ganha variante de luto. (b) Contribuição forçada ou coagida: não vale.
 
-**Exemplo.** Ivo sem cura mata Dalva. Vivos: 28 moradores + Joaquim. A festa exige as 28 contribuições; Osvaldo tem a variante de luto (traz o banco que Dalva usava).
+**Exemplo.** Ivo sem cura sorteia uma das 3 vítimas, por exemplo Dalva. Dos 29 moradores vivos, Joaquim contribui por conhecer a finalidade; os outros 28 contribuem sem saber. A festa exige as 29 contribuições; Osvaldo tem a variante de luto (traz o banco que Dalva usava).
 
 ## 8. Resolução do pôr do sol
 
 1. Se a lagarta curou o possuído: mensagem de cura; a vila muda (estado de ato).
 2. Se não: o possuído mata uma vítima sorteada das 3; mensagem de morte ("[nome] morreu"), fora de cena; a possessão termina.
 3. Gravar o estado do dia seguinte (mortos, visitantes em terra, atos).
-4. Dia 3: se houver festa pendente, segue para a resolução da festa; caso contrário, vai para o fim do jogo (seção 9).
+4. Dia 3: depois do pôr do sol o relógio segue até a meia-noite só para a festa (seção 7). Festa concluída → vitória; senão, fim do jogo (seção 9).
 
 ## 9. Game over e reinício
 
