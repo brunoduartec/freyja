@@ -215,7 +215,7 @@ function restartDay() {
 }
 
 function exportSession() {
-  const blob = new Blob([exportLog(log, day, state.knownEvidence)], {type: 'application/json'});
+  const blob = new Blob([exportLog(log, day, state.knownEvidence, Object.fromEntries(knownAt))], {type: 'application/json'});
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

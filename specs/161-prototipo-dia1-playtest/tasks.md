@@ -13,7 +13,7 @@
 - [x] T8 (tests/dia1.content.test.mjs; 59/59; 17 alternativas alcançáveis; busca dirigida por monotonia, BFS completa estourou memória) `tests/dia1.content.test.mjs`: duas rotas por conclusão no jogo, entrega errada e certa, sorteio só entre vítimas, semente reproduzível.
 - [x] T9 Partida completa no navegador (cura, entrega errada, morte) com capturas em `evidencias/`; README de `Tools/MysteryWeb` atualizado. Evidência em texto (`evidencias/percursos-t9.md`); sem imagens, pois a ferramenta não grava capturas.
 - [x] T10 `docs/playtest/protocolo-dia1.md` e `docs/playtest/relatorio-dia1.md` (modelo).
-- [ ] T11 `validator`: revisão independente (testes, partida completa, diff sem `Freyja/`).
+- [x] T11 `validator`: revisão independente (testes, partida completa, diff sem `Freyja/`). Resultado: sem bloqueio; corrigidos log sem lista de pistas (`clues` com ação) e divergência da spec (errata). Baixos aceitos: takeDay/deliverDay sem guarda de estado (inalcançável pela UI).
 - [x] T12 Promoção do backlog (enxugar `specs/backlog/prototipo-playtest-dia1.md`), `specs/README.md` e `docs/ROADMAP.md`; commit.
 - [ ] T13 Playtest com 3 a 5 pessoas (conduzido pelo usuário), consolidar logs e preencher `relatorio-dia1.md`; decisão do gate.
 - [ ] T14 Registrar mudanças/pendências (≤ 20 linhas) e integrar à `main` após aceite.

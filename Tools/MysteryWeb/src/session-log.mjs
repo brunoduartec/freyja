@@ -29,12 +29,13 @@ export function summarizeLog(log, day, knownEvidence = []) {
   };
 }
 
-export function exportLog(log, day, knownEvidence) {
+export function exportLog(log, day, knownEvidence, knownAt = {}) {
   const out = {
     version: log.version,
     caseId: log.caseId,
     seed: log.seed,
     summary: summarizeLog(log, day, knownEvidence),
+    clues: knownEvidence.map(id => ({evidenceId: id, atAction: knownAt[id] ?? null})),
     events: log.events,
   };
   return JSON.stringify(out, null, 2);

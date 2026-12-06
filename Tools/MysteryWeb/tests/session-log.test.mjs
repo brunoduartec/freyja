@@ -47,7 +47,7 @@ test('export contém apenas version, caseId, seed, summary e events', () => {
   let log = createLog({caseId: 'dia1', seed: 3});
   log = logEvent(log, 'deliver', {characterId: 'artur', correct: false, cost: 2});
   const parsed = JSON.parse(exportLog(log, day, ['e01']));
-  assert.deepEqual(Object.keys(parsed), ['version', 'caseId', 'seed', 'summary', 'events']);
+  assert.deepEqual(Object.keys(parsed), ['version', 'caseId', 'seed', 'summary', 'clues', 'events']);
   assert.deepEqual(Object.keys(parsed.summary), [
     'caseId', 'seed', 'outcome', 'wrongDeliveries', 'remaining', 'victim', 'evidenceCount', 'events',
   ]);
@@ -64,4 +64,12 @@ test('nenhum valor de string do export contém @', () => {
   JSON.parse(text, (key, value) => { if (typeof value === 'string') strings.push(value); return value; });
   assert.ok(strings.length > 0);
   for (const value of strings) assert.equal(value.includes('@'), false, value);
+});
+
+import test2 from 'node:test';
+import assert2 from 'node:assert/strict';
+import { createLog as cl, exportLog as el } from '../src/session-log.mjs';
+test2('exportLog lista pistas obtidas com a ação', () => {
+  const out = JSON.parse(el(cl({caseId: 'c', seed: 1}), {outcome: null, wrongDeliveries: 0, remaining: 20, victim: null}, ['e01','e02'], {e01: 1}));
+  assert2.deepEqual(out.clues, [{evidenceId: 'e01', atAction: 1}, {evidenceId: 'e02', atAction: null}]);
 });

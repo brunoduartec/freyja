@@ -21,8 +21,8 @@ Como testador, quero chegar ao largo, conversar, examinar lugares, registrar pis
 1. Abrir o protótipo em `http://localhost` e escolher o caso "Dia 1 · Artur". O texto de abertura apresenta a chegada, a contagem de Artur e a pergunta humana de Ivo (M01), sem revelar a possessão.
 2. Examinar locais (galpão, cais, sala comunitária, horta, enseada, casa de Rosa) e conversar com Artur, Rosa, Caio, Nuno, Rita, Joaquim e Luana. As pistas do grafo (E01 a E25) aparecem conforme os pré-requisitos.
 3. O caderno separa **fato observado**, **depoimento** e **hipótese**, mostra fonte e local e nunca confirma uma hipótese.
-4. Um relógio simples, medido em ações (por exemplo 24), leva ao pôr do sol. Diálogo e leitura do caderno não consomem ações.
-5. O jogador pode **entregar a lagarta** a qualquer personagem presente. Certo: Artur curado. Errado: a lagarta escapa e reaparece na horta, sem ações extras. Sem entrega até o fim: Artur mata uma vítima sorteada entre Raul, Lídia e Marina, com a mensagem de morte.
+4. Um relógio simples, medido em ações (por exemplo 24), leva ao pôr do sol. Perguntar e examinar consomem 1 ação; mostrar pista, avançar fala, ler o caderno, confrontar e propor não consomem. *(Errata 2026-12-06: a versão aprovada dizia que diálogo não consome; a mecânica de `docs/design/mecanica-conclusao.md` §5 definiu Perguntar = 1 ação.)*
+5. O jogador pode **entregar a lagarta** a qualquer personagem presente. Certo: Artur curado. Errado: a lagarta escapa e reaparece na horta, e a entrega errada custa 3 ações (`wrongDeliveryCost`). *(Errata 2026-12-06: antes dizia «sem ações extras»; o custo vem de `mecanica-conclusao.md` §4, a calibrar no playtest.)* Sem entrega até o fim: Artur mata uma vítima sorteada entre Raul, Lídia e Marina, com a mensagem de morte.
 
 ### US2 — Rodar o playtest com protocolo fixo (P1)
 
