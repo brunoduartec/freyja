@@ -1,12 +1,18 @@
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
-export function renderMap(data, state, actions) {
+// Iniciais do nome para personagem sem retrato (caso do Dia 1).
+const initials = name => String(name ?? '').trim().split(/\s+/).slice(0, 2).map(word => Array.from(word)[0] ?? '').join('').toUpperCase();
+
+export function renderMap(data, state, actions, dead = []) {
   const mapPath = data.assets?.find(asset => /map\.png$/i.test(asset.path))?.path ?? 'assets/map.png';
   const people = data.characters.map(character => {
     const {x, y} = character.position;
-    const lost = !state.aliveSources.includes(character.id);
+    const lost = !state.aliveSources.includes(character.id) || dead.includes(character.id);
+    const portrait = character.portrait
+      ? `<span class="portrait"><img src="assets/characters-sheet.png" alt="" style="--image-left:${-character.portrait.rect.x / character.portrait.rect.width * 100}%;--image-width:${100 / character.portrait.rect.width}%;--image-shift-y:${-character.portrait.rect.y * 100}%"></span>`
+      : `<span class="portrait portrait-initials" aria-hidden="true">${esc(initials(character.name))}</span>`;
     return `<button class="map-person${lost ? ' is-lost' : ''}" style="--x:${x * 100}%;--y:${y * 100}%" data-character="${esc(character.id)}" ${lost ? 'disabled' : ''} aria-label="${esc(character.name)}${lost ? ', indisponível neste cenário' : ''}">
-      <span class="portrait"><img src="assets/characters-sheet.png" alt="" style="--image-left:${-character.portrait.rect.x / character.portrait.rect.width * 100}%;--image-width:${100 / character.portrait.rect.width}%;--image-shift-y:${-character.portrait.rect.y * 100}%"></span>
+      ${portrait}
       <span class="map-person-name">${esc(character.name)}</span>
     </button>`;
   }).join('');

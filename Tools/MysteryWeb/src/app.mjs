@@ -1,15 +1,30 @@
-import { applyAction, availableActions, createSession } from './investigation.mjs';
+import { applyAction, availableActions, createSession, canPropose, canAccuse, confront } from './investigation.mjs';
 import { loadCase } from './case-loader.mjs';
+import { createDay, isSunset, spendAction, takeCaterpillar, deliver, resolveSunset } from './day.mjs';
+import { createLog, logEvent, exportLog } from './session-log.mjs';
 import { renderMap, bindMap } from './views/map.mjs';
 import { renderDialogue, renderTopics, bindDialogue } from './views/dialogue.mjs';
 import { renderEvidence, renderExaminedLines, bindEvidence } from './views/evidence.mjs';
+import { renderDayBar, renderCaterpillar, renderDayHypothesis, renderSunset } from './views/day.mjs';
+import { renderNotebook } from './views/notebook.mjs';
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
+const CASES = {
+  '009': {url: 'data/case.json', label: 'A partida de Ivo (009)'},
+  dia1: {url: 'data/case-dia1.json', label: 'Dia 1 · Artur'},
+};
+const LOG_KIND = {talk: 'talk', examine: 'examine', present: 'present', advance: 'advance', closeDialogue: 'close'};
+const CONFRONT_TEXT = {
+  contradicts: 'Estas peças não combinam: uma delas desmente a outra.',
+  supports: 'Estas peças apoiam a mesma leitura.',
+  nothing: 'Nada a concluir só com estas duas.',
+};
 const root = document.querySelector('#app');
 let data;
 let state;
+let caseKey = '009';
 let selectedCharacterId = null;
 let selectedEvidenceIds = [];
 let selectedHypothesisId = '';
@@ -18,6 +33,27 @@ let feedback = '';
 let notice = '';
 let lossCharacterId = '';
 let nextFocus = null;
+// Estado do Dia 1 (modo day): relógio, registro da sessão e caderno.
+let day = null;
+let log = null;
+let daySunset = null;
+let knownAt = new Map();
+let proposals = [];
+let notebookTab = 'facts';
+let confrontText = '';
+let deliverTargetId = '';
+
+const isDayCase = () => data?.profile === 'day';
+const randomSeed = () => Math.floor(Math.random() * 4294967296);
+const spent = () => data.clock.actions - day.remaining;
+
+function syncUrl(query) {
+  try {
+    history.replaceState(null, '', query ? `?${query}` : location.pathname);
+  } catch {
+    // Ambiente sem histórico gravável (ex.: arquivo local): o caso segue sem atualizar a URL.
+  }
+}
 
 function resetSession(scenarioId) {
   state = createSession(data, scenarioId);
@@ -31,11 +67,56 @@ function resetSession(scenarioId) {
   render();
 }
 
+// Novo dia: keepLog preserva a sessão (restart) e troca só a semente registrada.
+function startDay(seed, keepLog = false) {
+  day = createDay(data, {seed});
+  state = createSession(data, data.scenarios[0].id);
+  log = logEvent(keepLog ? {...log, seed} : createLog({caseId: data.id, seed}), 'start');
+  daySunset = null;
+  knownAt = new Map();
+  proposals = [];
+  notebookTab = 'facts';
+  confrontText = '';
+  deliverTargetId = '';
+  selectedCharacterId = null;
+  selectedEvidenceIds = [];
+  selectedHypothesisId = '';
+  examinedInteraction = null;
+  feedback = '';
+  notice = '';
+  syncUrl(`case=${caseKey}&seed=${seed}`);
+  render();
+}
+
+function recordKnown() {
+  for (const id of state.knownEvidence) if (!knownAt.has(id)) knownAt.set(id, spent());
+}
+
+// Talk e examine gastam 1 ação; os demais verbos registram sem custo.
+function recordDayAction(action, previousDialogue) {
+  const kind = LOG_KIND[action.type];
+  if (!kind) return;
+  if (action.type === 'talk' || action.type === 'examine') day = spendAction(day, action.type).day;
+  log = logEvent(log, kind, {interactionId: action.interactionId ?? previousDialogue?.interactionId, evidenceId: action.evidenceId, remaining: day.remaining});
+}
+
+// Pôr do sol só depois da conversa aberta, para não cortar uma fala em andamento.
+function maybeSunset() {
+  if (daySunset || state.dialogue || !isSunset(day)) return;
+  const resolved = resolveSunset(data, day);
+  day = resolved.day;
+  daySunset = {text: resolved.feedback || feedback};
+  log = logEvent(log, 'sunset', {outcome: day.outcome, victim: day.victim, remaining: day.remaining});
+  nextFocus = '[data-restart]';
+}
+
 function act(action) {
+  if (isDayCase() && daySunset) return;
   const previousDialogue = state.dialogue;
   const result = applyAction(data, state, action);
   state = result.state;
   feedback = result.feedback || '';
+  if (isDayCase() && result.ok) recordDayAction(action, previousDialogue);
   if (action.type === 'examine' && result.ok) {
     examinedInteraction = data.interactions.find(item => item.id === action.interactionId) ?? null;
     notice = 'As observações deste local foram registradas no caderno.';
@@ -59,7 +140,90 @@ function act(action) {
     if (result.ok) notice = result.feedback;
     selectedEvidenceIds = [];
   }
+  if (isDayCase()) {
+    recordKnown();
+    maybeSunset();
+  }
   render();
+}
+
+function takeDay() {
+  const result = takeCaterpillar(data, day, state.knownEvidence);
+  feedback = result.feedback || '';
+  if (result.ok) {
+    day = result.day;
+    log = logEvent(log, 'take', {remaining: day.remaining});
+  }
+  maybeSunset();
+  render();
+}
+
+// Entrega: a cura só encerra o dia se a pessoa estiver certa; supported vem de canAccuse (chute quando falso).
+function deliverDay() {
+  if (!deliverTargetId) return;
+  const before = day.remaining;
+  const supported = canAccuse(data, state, deliverTargetId, selectedEvidenceIds);
+  const result = deliver(data, day, deliverTargetId, {supported});
+  feedback = result.feedback || '';
+  if (result.ok) {
+    day = result.day;
+    log = logEvent(log, 'deliver', {characterId: deliverTargetId, correct: result.correct, cost: before - day.remaining, result: supported ? 'sustentada' : 'chute', remaining: day.remaining});
+  }
+  deliverTargetId = '';
+  selectedEvidenceIds = [];
+  confrontText = '';
+  maybeSunset();
+  render();
+}
+
+// Hipótese do modo day: registra no caderno e não encerra a partida.
+function proposeDay() {
+  const hypothesis = data.hypotheses.find(item => item.id === selectedHypothesisId);
+  if (!hypothesis || !selectedEvidenceIds.length) return;
+  const evidenceIds = [...selectedEvidenceIds];
+  const accepted = canPropose(data, state, hypothesis.id, evidenceIds);
+  const outcome = accepted ? 'Sustentada pelas fontes marcadas' : 'Uma das peças não confere ou falta sustentação';
+  proposals = [...proposals, {text: hypothesis.text, evidenceIds, action: spent(), result: outcome}];
+  log = logEvent(log, 'propose', {hypothesisId: hypothesis.id, evidenceIds, accepted});
+  feedback = `Hipótese registrada no caderno. ${outcome}.`;
+  selectedEvidenceIds = [];
+  render();
+}
+
+function confrontDay() {
+  if (selectedEvidenceIds.length !== 2) return;
+  const [a, b] = selectedEvidenceIds;
+  const {result} = confront(data, state, a, b);
+  const sourceOf = id => data.evidence.find(item => item.id === id)?.source?.label ?? 'Origem não identificada';
+  confrontText = result === 'contradicts'
+    ? `${CONFRONT_TEXT.contradicts} ${sourceOf(a)} e ${sourceOf(b)} não combinam.`
+    : CONFRONT_TEXT[result];
+  log = logEvent(log, 'confront', {pair: [a, b], result});
+  render();
+}
+
+function tabDay(tab) {
+  notebookTab = tab;
+  confrontText = '';
+  log = logEvent(log, 'tab', {tab});
+  render();
+}
+
+function restartDay() {
+  log = logEvent(log, 'restart');
+  startDay(randomSeed(), true);
+}
+
+function exportSession() {
+  const blob = new Blob([exportLog(log, day, state.knownEvidence)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `freyja-sessao-${day.seed}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function hypothesisPanel() {
@@ -80,8 +244,14 @@ function hypothesisPanel() {
   </section>`;
 }
 
+function dayWorkspace(actions) {
+  const accuseSupported = deliverTargetId ? canAccuse(data, state, deliverTargetId, selectedEvidenceIds) : null;
+  return `<div class="workspace day-workspace"><div class="left-column">${renderMap(data, state, actions, day.dead)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId, true)}${renderCaterpillar(data, state, day, deliverTargetId, Boolean(state.dialogue), accuseSupported)}</div><aside class="right-column">${renderNotebook(data, state, {tab: notebookTab, selected: selectedEvidenceIds, knownAt, proposals, confrontText})}${renderDayHypothesis(data, state, selectedHypothesisId, selectedEvidenceIds)}</aside></div>`;
+}
+
 function render() {
   if (!state) return;
+  const dayMode = isDayCase();
   const actions = availableActions(data, state);
   const activeScenario = data.scenarios.find(item => item.id === state.scenarioId);
   const lostPeople = data.characters.filter(person => !state.aliveSources.includes(person.id));
@@ -93,6 +263,7 @@ function render() {
   const evidenceScrollTop = root.querySelector('.evidence-list')?.scrollTop ?? 0;
   const focused = document.activeElement;
   const focus = nextFocus ? { selector: nextFocus }
+    : focused?.dataset?.focusKey ? { selector: `[data-focus-key="${focused.dataset.focusKey}"]` }
     : focused?.matches?.('[data-advance]') ? { selector: '[data-advance]' }
       : focused?.matches?.('[data-close-dialogue]') ? { selector: '[data-close-dialogue]' }
         : focused?.matches?.('[data-reset]') ? { selector: '[data-reset]' }
@@ -104,26 +275,38 @@ function render() {
   nextFocus = null;
   const peopleOptions = data.characters.filter(person => state.aliveSources.includes(person.id))
     .map(person => `<option value="${escapeHtml(person.id)}" ${lossCharacterId === person.id ? 'selected' : ''}>${escapeHtml(person.name)}</option>`).join('');
+  const caseBar = `<nav class="case-bar" aria-label="Escolher caso"><label for="case-select">Caso</label><select id="case-select">${Object.entries(CASES).map(([key, item]) => `<option value="${escapeHtml(key)}" ${key === caseKey ? 'selected' : ''}>${escapeHtml(item.label)}</option>`).join('')}</select></nav>`;
+  const bar = dayMode
+    ? renderDayBar(data, day, notice, day.seed)
+    : `<section class="scenario-bar" aria-label="Cenário de revisão"><div class="scenario-copy"><span class="eyebrow">Percurso de revisão</span><span class="scenario-title">${escapeHtml(activeScenario?.title)}</span><span class="scenario-opening">${escapeHtml(notice)}</span></div><label class="scenario-field"><span>Trocar cenário</span><select id="scenario-select">${data.scenarios.map(item => `<option value="${escapeHtml(item.id)}" ${item.id === state.scenarioId ? 'selected' : ''}>${escapeHtml(item.title)}</option>`).join('')}</select></label><div class="loss-test"><label for="loss-select">Teste de indisponibilidade</label><div class="loss-controls"><select id="loss-select"><option value="">Escolha uma fonte</option>${peopleOptions}</select><button class="small-button" data-lose ${!lossCharacterId ? 'disabled' : ''}>Simular perda</button></div></div></section>`;
+  const workspace = dayMode
+    ? (daySunset ? renderSunset(daySunset) : dayWorkspace(actions))
+    : `<div class="workspace"><div class="left-column">${renderMap(data, state, actions)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId)}</div><aside class="right-column">${renderEvidence(data, state, selectedEvidenceIds)}${hypothesisPanel()}</aside></div>`;
+  const footer = dayMode
+    ? `<footer class="page-footer"><span>Fatos observados, depoimentos e hipóteses ficam registrados separadamente. <span class="export-note">O arquivo não contém dados pessoais.</span></span><button class="text-button" data-export data-focus-key="export">Exportar sessão</button></footer>`
+    : `<footer class="page-footer"><span>Fatos observados, depoimentos e hipóteses ficam registrados separadamente.</span><button class="text-button" data-reset>Reiniciar cenário</button></footer>`;
 
-  root.innerHTML = `<header class="masthead"><div><p class="eyebrow">Freyja · investigação narrativa</p><h1>${escapeHtml(data.title)}</h1><p class="subtitle">${escapeHtml(subtitle)}</p></div><div class="case-seal" aria-hidden="true">FM</div></header>
-    <section class="scenario-bar" aria-label="Cenário de revisão"><div class="scenario-copy"><span class="eyebrow">Percurso de revisão</span><span class="scenario-title">${escapeHtml(activeScenario?.title)}</span><span class="scenario-opening">${escapeHtml(notice)}</span></div><label class="scenario-field"><span>Trocar cenário</span><select id="scenario-select">${data.scenarios.map(item => `<option value="${escapeHtml(item.id)}" ${item.id === state.scenarioId ? 'selected' : ''}>${escapeHtml(item.title)}</option>`).join('')}</select></label><div class="loss-test"><label for="loss-select">Teste de indisponibilidade</label><div class="loss-controls"><select id="loss-select"><option value="">Escolha uma fonte</option>${peopleOptions}</select><button class="small-button" data-lose ${!lossCharacterId ? 'disabled' : ''}>Simular perda</button></div></div></section>
-    ${feedback ? `<p class="feedback" role="status">${escapeHtml(feedback)}</p>` : ''}
-    <div class="workspace"><div class="left-column">${renderMap(data, state, actions)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId)}</div><aside class="right-column">${renderEvidence(data, state, selectedEvidenceIds)}${hypothesisPanel()}</aside></div>
-    <footer class="page-footer"><span>Fatos observados, depoimentos e hipóteses ficam registrados separadamente.</span><button class="text-button" data-reset>Reiniciar cenário</button></footer>`;
+  root.innerHTML = `${caseBar}<header class="masthead"><div><p class="eyebrow">Freyja · investigação narrativa</p><h1>${escapeHtml(data.title)}</h1><p class="subtitle">${escapeHtml(subtitle)}</p></div><div class="case-seal" aria-hidden="true">FM</div></header>
+    ${bar}
+    ${feedback && !daySunset ? `<p class="feedback" role="status">${escapeHtml(feedback)}</p>` : ''}
+    ${workspace}
+    ${footer}`;
 
   bindMap(root, data, actions, act, characterId => {
     selectedCharacterId = selectedCharacterId === characterId ? null : characterId;
     render();
   });
   bindDialogue(root, actions, act, () => act({ type: 'advance' }), () => act({ type: 'closeDialogue' }));
-  bindEvidence(root, ids => { selectedEvidenceIds = ids; render(); });
+  bindEvidence(root, ids => { selectedEvidenceIds = ids; confrontText = ''; render(); });
   root.querySelectorAll('[data-character]').forEach(button => button.classList.toggle('is-selected', button.dataset.character === selectedCharacterId));
-  root.querySelector('.evidence-list').scrollTop = evidenceScrollTop;
+  const evidenceList = root.querySelector('.evidence-list');
+  if (evidenceList) evidenceList.scrollTop = evidenceScrollTop;
   if (focus?.selector) root.querySelector(focus.selector)?.focus({ preventScroll: true });
   if (focus?.character) [...root.querySelectorAll('[data-character]')].find(button => button.dataset.character === focus.character)?.focus({ preventScroll: true });
   if (focus?.evidence) [...root.querySelectorAll('[name="evidence-selection"]')].find(input => input.value === focus.evidence)?.focus({ preventScroll: true });
   if (focus?.interaction) [...root.querySelectorAll('[data-interaction]')].find(button => button.dataset.interaction === focus.interaction)?.focus({ preventScroll: true });
 
+  root.querySelector('#case-select')?.addEventListener('change', event => switchCase(event.target.value));
   root.querySelector('#scenario-select')?.addEventListener('change', event => resetSession(event.target.value));
   root.querySelector('#loss-select')?.addEventListener('change', event => {
     lossCharacterId = event.target.value;
@@ -146,14 +329,51 @@ function render() {
     render();
   });
   root.querySelector('[data-propose]')?.addEventListener('click', () => {
+    if (dayMode) return proposeDay();
     if (!selectedHypothesisId || !selectedEvidenceIds.length) return;
     act({ type: 'propose', hypothesisId: selectedHypothesisId, evidenceIds: selectedEvidenceIds });
   });
+  root.querySelectorAll('[data-export]').forEach(button => button.addEventListener('click', exportSession));
+  root.querySelector('[data-take]')?.addEventListener('click', takeDay);
+  root.querySelector('#deliver-select')?.addEventListener('change', event => {
+    deliverTargetId = event.target.value;
+    render();
+  });
+  root.querySelector('[data-deliver]')?.addEventListener('click', deliverDay);
+  root.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => tabDay(button.dataset.tab)));
+  root.querySelector('[data-confront]')?.addEventListener('click', confrontDay);
+  root.querySelector('[data-restart]')?.addEventListener('click', restartDay);
+}
+
+async function loadCaseByKey(key, seed = null) {
+  data = await loadCase(CASES[key].url);
+  caseKey = key;
+  if (isDayCase()) {
+    startDay(seed ?? randomSeed());
+    return;
+  }
+  day = null;
+  log = null;
+  daySunset = null;
+  syncUrl('');
+  resetSession(data.scenarios[0].id);
+}
+
+async function switchCase(key) {
+  try {
+    await loadCaseByKey(key);
+  } catch (error) {
+    feedback = error?.message ?? 'Não foi possível carregar o caso.';
+    render();
+  }
 }
 
 try {
-  data = await loadCase('data/case.json');
-  resetSession(data.scenarios[0].id);
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('case');
+  const seedParam = params.get('seed');
+  const seed = /^\d{1,10}$/.test(seedParam ?? '') && Number(seedParam) <= 4294967295 ? Number(seedParam) : null;
+  await loadCaseByKey(requested && Object.hasOwn(CASES, requested) ? requested : '009', seed);
 } catch (error) {
   root.innerHTML = `<section class="load-error" role="alert"><p class="eyebrow">Caderno indisponível</p><h1>Não foi possível abrir a investigação.</h1><p>${escapeHtml(error?.message ?? 'Falha ao carregar os dados do caso.')}</p><p>Verifique se os arquivos do caso e seus assets estão disponíveis e tente novamente.</p></section>`;
 }
