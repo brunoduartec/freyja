@@ -9,4 +9,4 @@
 - [x] T7 (156 pastas) Atualizar `specs/README.md` com todas as pastas de `specs/` e o estado de cada uma.
 - [x] T8 Corrigir números de spec no `docs/ROADMAP.md`, marcar a Fase 0 como concluída e atualizar `specs/backlog/plano-de-testes-manuais.md` se existir.
 - [x] T9 (verificação local 2026-12-05: 0 alterações em Freyja/, 5 itens em aberto, 156/156 specs no README, sem termos desatualizados) `validator`: buscas por termos desatualizados, limite de itens em aberto, diff sem `Freyja/`, README completo; registrar evidências aqui.
-- [~] T10 (commit feito na branch; integração à main aguarda aceite) Registrar mudanças/pendências (≤ 20 linhas) nesta lista, commit e integrar à `main` após aceite.
+- [x] T10 (integrada à main em 2026-12-05) Registrar mudanças/pendências (≤ 20 linhas) nesta lista, commit e integrar à `main` após aceite.
