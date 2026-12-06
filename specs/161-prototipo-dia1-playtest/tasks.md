@@ -14,6 +14,6 @@
 - [x] T9 Partida completa no navegador (cura, entrega errada, morte) com capturas em `evidencias/`; README de `Tools/MysteryWeb` atualizado. Evidência em texto (`evidencias/percursos-t9.md`); sem imagens, pois a ferramenta não grava capturas.
 - [x] T10 `docs/playtest/protocolo-dia1.md` e `docs/playtest/relatorio-dia1.md` (modelo).
 - [ ] T11 `validator`: revisão independente (testes, partida completa, diff sem `Freyja/`).
-- [ ] T12 Promoção do backlog (enxugar `specs/backlog/prototipo-playtest-dia1.md`), `specs/README.md` e `docs/ROADMAP.md`; commit.
+- [x] T12 Promoção do backlog (enxugar `specs/backlog/prototipo-playtest-dia1.md`), `specs/README.md` e `docs/ROADMAP.md`; commit.
 - [ ] T13 Playtest com 3 a 5 pessoas (conduzido pelo usuário), consolidar logs e preencher `relatorio-dia1.md`; decisão do gate.
 - [ ] T14 Registrar mudanças/pendências (≤ 20 linhas) e integrar à `main` após aceite.
