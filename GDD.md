@@ -1,6 +1,8 @@
 # GDD — Freyja
 
-*Versão 0.7 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+*Versão 0.7.1 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+
+**Changelog v0.7.1 (2026-12-05, spec 160).** Na campanha escrita, a possessão de Artur, Luana e Ivo ignora o gatilho numérico de mais de 30 em terra; ele permanece como crença da vila, indício no cais e regra do modo sistêmico. Se Ivo não for curado no dia 3, ele mata uma das vítimas, a possessão termina e a festa continua possível com os vivos; game over só se a festa falhar até o fim do dia 3.
 
 **Changelog v0.7 (2026-12-05, spec 159; decisões em `docs/canon/decisoes-v0.7.md`).** Campanha híbrida: três casos escritos (Artur → Luana → Ivo) no lançamento e modo sistêmico depois. Morte persistente. Idoso = Joaquim Neves, que vive sozinho na L4; Cecília Moura passa à B3. Visitantes: Nilo (protagonista), Lara e Breno. Bruxa: Maura. Vilarejo: Ilha dos Trinta. Abertura da Lore (M01) adotada. Vítimas dos três possuídos escritos aprovadas; a exceção que tira a própria vida foi removida.
 
@@ -36,23 +38,23 @@ O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma
 
 ## Ciclo diário da possessão
 
-**Estrutura da campanha (v0.7).** No lançamento, os possuídos são escritos e ordenados: Artur no dia 1, Luana no dia 2 e Ivo no dia 3, com epílogo no quarto amanhecer. Dentro de cada dia o jogador escolhe por onde investigar, a quem perguntar e a quem entregar a lagarta. O sorteio sistêmico descrito abaixo vale para um modo posterior, e as regras e os dados nascem parametrizados para isso. A morte é persistente: quem morre ao pôr do sol permanece morto nos dias seguintes. Cada possuído escrito tem três vítimas possíveis definidas pela autoria: Artur → Raul Marçal, Lídia Pires e Marina Costa; Luana → Teresa Faria, Clara Faria e Joana Nogueira; Ivo → Dalva Seixas, Mauro Neves e Osvaldo Seixas. Nenhuma é fonte única de pista necessária, e a festa continua viável com qualquer combinação de mortes dentro das listas.
+**Estrutura da campanha (v0.7).** No lançamento, os possuídos são escritos e ordenados: Artur no dia 1, Luana no dia 2 e Ivo no dia 3, com epílogo no quarto amanhecer. Dentro de cada dia o jogador escolhe por onde investigar, a quem perguntar e a quem entregar a lagarta. O gatilho numérico (mais de 30 em terra) não governa a possessão escrita: ele continua sendo o que a vila acredita e o que o cais registra. O sorteio sistêmico e o gatilho descritos abaixo valem como regra no modo posterior, e as regras e os dados nascem parametrizados para isso. A morte é persistente: quem morre ao pôr do sol permanece morto nos dias seguintes. Cada possuído escrito tem três vítimas possíveis definidas pela autoria: Artur → Raul Marçal, Lídia Pires e Marina Costa; Luana → Teresa Faria, Clara Faria e Joana Nogueira; Ivo → Dalva Seixas, Mauro Neves e Osvaldo Seixas. Nenhuma é fonte única de pista necessária, e a festa continua viável com qualquer combinação de mortes dentro das listas.
 
 A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em terra para 33. O gatilho da possessão é haver **mais de 30 pessoas em terra ao amanhecer**.
 
 | Momento | O que acontece |
 | --- | --- |
-| Amanhecer com mais de 30 pessoas em terra | Um morador elegível é sorteado e possuído, excluindo o idoso. Os visitantes não entram nesse sorteio. O jogador tem até o pôr do sol para curar o possuído e impedir a morte do dia. |
-| Amanhecer com 30 pessoas ou menos | Não há nova possessão. |
+| Amanhecer com mais de 30 pessoas em terra | *(Regra do modo sistêmico; na campanha escrita a possessão segue o roteiro, ver v0.7.1.)* Um morador elegível é sorteado e possuído, excluindo o idoso. Os visitantes não entram nesse sorteio. O jogador tem até o pôr do sol para curar o possuído e impedir a morte do dia. |
+| Amanhecer com 30 pessoas ou menos | Não há nova possessão no modo sistêmico. Na campanha escrita, Artur, Luana e Ivo continuam sendo possuídos nos dias 1, 2 e 3. |
 | Durante o dia | O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura uma lagarta rosa, em qualquer ordem. |
 | Entrega correta antes do pôr do sol | A possessão desaparece e a pessoa sobrevive. Isso não resolve automaticamente a maldição nem concede dias extras. |
 | Entrega à pessoa errada | A lagarta escapa. O inocente sobrevive e o possuído continua ameaçado. É possível reencontrá-la e tentar novamente antes do pôr do sol, sem ganhar tempo extra. |
 | Pôr do sol sem cura correta | O possuído mata uma pessoa sorteada entre três vítimas possíveis definidas para ele. A morte ocorre fora de cena e a mensagem informa quem morreu. |
-| Fim do terceiro dia sem resolver a maldição | GAME OVER e reinício da partida. |
+| Fim do terceiro dia sem resolver a maldição | GAME OVER e reinício da partida. Na campanha escrita, a festa do dia 3 pode se estender além do pôr do sol (ver `docs/design/biblia-mecanicas.md`). |
 
 O sorteio do amanhecer escolhe um morador vivo presente na ilha, excluindo o idoso. Os três visitantes contam na população, mas nunca são possuídos. Eles também não podem ser mortos por um possuído e ficam fora de todas as listas de vítimas. Para cada possuído comum, a autoria define três outras pessoas como vítimas possíveis, excluindo o idoso e os três visitantes; uma é sorteada se não houver cura. Não existe personagem que tire a própria vida: essa exceção foi removida do jogo na v0.7. O usuário delegou a escolha dos três alvos de cada pessoa à autoria do dossiê. Não há morte inevitável se o possuído for curado a tempo. As personalidades e rotinas habituais permitem reconhecer mudanças de fala e atitude. Depois de uma cura, a próxima pessoa possuída deve ser outra. As mortes alteram conversas e relações na vila.
 
-A partida dura no máximo três dias. Com 33 pessoas e uma morte por dia, os amanheceres têm 33, 32 e 31 pessoas; a terceira morte leva a 30 ao pôr do sol. Curas não estendem o prazo. É difícil, mas possível resolver a maldição no primeiro dia, antes de Ivo precisar partir. A vitória exige descobrir a condição de união e realizar a festa de ações de graças, com contribuições de bom grado e sem que os participantes conheçam sua finalidade contra a maldição. O relógio avança continuamente durante deslocamento e investigação; diálogos e leitura, incluindo o caderno, pausam o tempo. A festa exige a contribuição dos moradores vivos ainda presentes na ilha, sem exigir os visitantes ou quem morreu ou partiu. O idoso é a única exceção entre os moradores à exigência de desconhecer a finalidade da festa. Os três visitantes são protegidos tanto da possessão quanto de mortes causadas por ela. A duração real de cada dia ainda será calibrada. Na entrega errada, a lagarta escapa e pode ser procurada novamente antes do pôr do sol. O nome de trabalho da criatura é lagarta rosa.
+A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma morte por dia, os amanheceres têm 33, 32 e 31 pessoas; a terceira morte leva a 30 ao pôr do sol. Na campanha escrita, a contagem em terra é indício no cais, e depende de quantos visitantes passaram a noite a bordo. Curas não estendem o prazo. É difícil, mas possível resolver a maldição no primeiro dia, antes de Ivo precisar partir. A vitória exige descobrir a condição de união e realizar a festa de ações de graças, com contribuições de bom grado e sem que os participantes conheçam sua finalidade contra a maldição. O relógio avança continuamente durante deslocamento e investigação; diálogos e leitura, incluindo o caderno, pausam o tempo. A festa exige a contribuição dos moradores vivos ainda presentes na ilha, sem exigir os visitantes ou quem morreu ou partiu. O idoso é a única exceção entre os moradores à exigência de desconhecer a finalidade da festa. Os três visitantes são protegidos tanto da possessão quanto de mortes causadas por ela. A duração real de cada dia ainda será calibrada. Na entrega errada, a lagarta escapa e pode ser procurada novamente antes do pôr do sol. O nome de trabalho da criatura é lagarta rosa.
 
 ## Como se joga
 
@@ -261,7 +263,6 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 
 ## Decisões em aberto
 
-- Contagem do amanhecer com mortes persistentes: a sequência 33/32/31 supõe o gatilho de mais de 30 em terra; definir se a possessão escrita ignora o gatilho numérico e o que acontece se Ivo não for curado no dia 3 (game over ou festa ainda possível).
 - Duração real de cada dia e dificuldade (playtest).
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
 - Estado civil de Joaquim e Elisa: ele vive sozinho na L4 e as cenas de Elisa na Lore precisam de revisão.
