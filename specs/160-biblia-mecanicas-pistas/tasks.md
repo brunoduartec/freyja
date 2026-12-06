@@ -9,4 +9,4 @@
 - [x] T7 (matriz-sinais-dia1.md e fluxos-ux.md) `docs/design/matriz-sinais-dia1.md` e `docs/design/fluxos-ux.md`.
 - [x] T8 (evidencias.md) Rodar o verificador, corrigir lacunas do grafo e registrar a saída em `specs/160-biblia-mecanicas-pistas/evidencias.md`.
 - [x] T9 (validator: SC-002/003/005 ok; lacunas altas e médias corrigidas; ver evidencias.md) `validator`: revisão independente da bíblia em 3 cenários, diff sem `Freyja/`, conferência dos critérios SC-001 a SC-005.
-- [~] T10 (backlog, README e roadmap feitos; integração à main aguarda aceite) Registrar encaminhamentos (protótipo, playtest, pesquisa) em `specs/backlog/`; atualizar `specs/README.md` e `docs/ROADMAP.md`; commit e integrar à `main` após aceite.
+- [x] T10 (integrada à main em 2026-12-05) Registrar encaminhamentos (protótipo, playtest, pesquisa) em `specs/backlog/`; atualizar `specs/README.md` e `docs/ROADMAP.md`; commit e integrar à `main` após aceite.

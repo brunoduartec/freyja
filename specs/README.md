@@ -160,7 +160,7 @@ O [GDD](../GDD.md) guarda as decisões gerais. Cada pasta de feature contém `sp
 | [156 · arvores-megakit](156-arvores-megakit/spec.md) | 8/8 tarefas |
 | [157 · arbustos-crista](157-arbustos-crista/spec.md) | 4/4 tarefas |
 | [159 · canone-gdd-v07](159-canone-gdd-v07/spec.md) | 10/10 tarefas |
-| [160 · biblia-mecanicas-pistas](160-biblia-mecanicas-pistas/spec.md) | 9/10 tarefas (integração pendente) |
+| [160 · biblia-mecanicas-pistas](160-biblia-mecanicas-pistas/spec.md) | 10/10 tarefas |
 
 **Backlog:** [Primeiro encontro com Artur](backlog/encontro-com-artur/spec.md) [Action Composer](backlog/action-composer/README.md) e [Protótipo e playtest do Dia 1](backlog/prototipo-playtest-dia1.md). Propostas futuras sem spec própria: vila explorável e rotinas; arquivos, partidas e dedução da regra; possessão e consequências.
 
