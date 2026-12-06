@@ -1,0 +1,16 @@
+# Tarefas · 161
+
+- [ ] T1 Levantamento do motor (`Tools/MysteryWeb`): contratos, pontos de extensão, testes existentes; registrar em `levantamento-motor.md`.
+- [ ] T2 `src/day.mjs`: relógio por ações, lagarta, entrega, pôr do sol com semente, fim do Dia 1 + `tests/day.test.mjs`.
+- [ ] T3 Extensões opcionais do contrato (`clock`, `victims`, `caterpillar`, `possessed`) em `case-loader.mjs`/`validation.mjs`; testes da 009 seguem verdes.
+- [ ] T4 `data/dia1-texto.json` (falas e locais dos 7 personagens; novas marcadas como proposta) via `game-designer`.
+- [ ] T5 `scripts/build-dia1.mjs` gerando `data/case-dia1.json` a partir do grafo + texto; `validate.mjs` ok.
+- [ ] T6 Interface: seletor de caso, contador de ações, entrega da lagarta, pôr do sol, `views/notebook.mjs` (fato, depoimento, hipótese, confronto).
+- [ ] T7 `src/session-log.mjs`, botão "Exportar sessão" e teste de log sem dados pessoais.
+- [ ] T8 `tests/dia1.content.test.mjs`: duas rotas por conclusão no jogo, entrega errada e certa, sorteio só entre vítimas, semente reproduzível.
+- [ ] T9 Partida completa no navegador (cura, entrega errada, morte) com capturas em `evidencias/`; README de `Tools/MysteryWeb` atualizado.
+- [ ] T10 `docs/playtest/protocolo-dia1.md` e `docs/playtest/relatorio-dia1.md` (modelo).
+- [ ] T11 `validator`: revisão independente (testes, partida completa, diff sem `Freyja/`).
+- [ ] T12 Promoção do backlog (enxugar `specs/backlog/prototipo-playtest-dia1.md`), `specs/README.md` e `docs/ROADMAP.md`; commit.
+- [ ] T13 Playtest com 3 a 5 pessoas (conduzido pelo usuário), consolidar logs e preencher `relatorio-dia1.md`; decisão do gate.
+- [ ] T14 Registrar mudanças/pendências (≤ 20 linhas) e integrar à `main` após aceite.
