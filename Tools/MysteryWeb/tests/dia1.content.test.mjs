@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {validateCase} from '../src/case-loader.mjs';
-import {applyAction, availableActions, canPropose, createSession} from '../src/investigation.mjs';
+import {applyAction, availableActions, canPropose, createSession, isRefuted} from '../src/investigation.mjs';
 import {createDay, deliver, spendAction, takeCaterpillar} from '../src/day.mjs';
 
 const data = validateCase(JSON.parse(readFileSync(new URL('../data/case-dia1.json', import.meta.url), 'utf8')));
@@ -64,9 +64,50 @@ const base = saturate(createSession(data));
 
 test('pré-condição: o modelo é monótono (sem marcadores) e cada pista tem um único produtor', () => {
   const json = JSON.stringify(data.interactions);
-  assert.doesNotMatch(json, /"(markers|notMarkers|anyEvidence|setMarkers|clearMarkers|responseToEvidenceId)"/);
+  assert.doesNotMatch(json, /"(markers|notMarkers|anyEvidence|setMarkers|clearMarkers)"/);
   for (const evidence of data.evidence) assert.ok(producerOf.has(evidence.id), `Pista sem produtor: ${evidence.id}`);
   assert.equal(data.hypotheses.length, 7);
+  assert.equal(data.evidence.length, 28);
+});
+
+test('(6) afirmações falsas: refutedBy existe, depoimento assertor fica ligado e nenhum depoimento não confiável está em conclusão', () => {
+  const ids = new Set(data.evidence.map(e => e.id));
+  const expected = {'claim-galo-causa': 'e26', 'claim-pai-cansado': 'e27', 'claim-visto-aceitou': 'e28'};
+  const falseClaims = data.claims.filter(c => c.true === false);
+  assert.deepEqual(falseClaims.map(c => c.id).sort(), Object.keys(expected).sort());
+  for (const claim of falseClaims) {
+    assert.ok(claim.refutedBy.length > 0, `${claim.id} sem refutação`);
+    for (const id of claim.refutedBy) assert.ok(ids.has(id), `${claim.id} refutado por pista inexistente ${id}`);
+    const asserter = data.evidence.find(e => e.id === expected[claim.id]);
+    assert.ok(asserter.claimIds.includes(claim.id), `${expected[claim.id]} não assere ${claim.id}`);
+    assert.notEqual(asserter.reliability, 'true', `${asserter.id} deveria ser não confiável`);
+  }
+  const inConclusions = new Set(data.hypotheses.flatMap(h => h.alternatives.flatMap(a => a.evidenceIds)));
+  const unreliable = data.evidence.filter(e => e.reliability !== undefined && e.reliability !== 'true').map(e => e.id);
+  assert.deepEqual(unreliable.filter(id => inConclusions.has(id)), []);
+  // Peça refutadora não se sinaliza por si mesma; a falsa é sinalizada quando a refutação está conhecida.
+  for (const id of ['e04', 'e16', 'e11', 'e12', 'e29']) assert.equal(isRefuted(data, base.state, id), false, `${id} sinalizada por si mesma`);
+  assert.equal(isRefuted(data, base.state, 'e26'), true, 'E26 contradita por E04 após a busca');
+  assert.equal(isRefuted(data, base.state, 'e28'), true, 'E28 contradita por E29 após a busca');
+  assert.equal(data.claims.length, 11);
+});
+
+test('(7) E22 é via present: só abre com E23 apresentada a Caio, e o caso alcança E22 por essa rota', () => {
+  const e22 = data.interactions.find(i => i.id === 'i-e22');
+  assert.equal(e22.responseToEvidenceId, 'e23');
+  assert.equal(e22.characterId, 'caio');
+  assert.ok(base.state.knownEvidence.includes('e22'), 'E22 alcançável após a busca dirigida');
+  const withoutE23 = {...base.state, knownEvidence: base.state.knownEvidence.filter(id => id !== 'e23')};
+  assert.equal(canPropose(data, withoutE23, 'h-c3', ['e22', 'e23']), false);
+});
+
+test('(8) reações de Mostrar: present com a peça como condição, sem conceder pista nova', () => {
+  const reactions = data.interactions.filter(i => i.id.startsWith('show-'));
+  assert.deepEqual(reactions.map(i => i.id), ['show-e04-rosa', 'show-e29-nuno']);
+  for (const r of reactions) {
+    assert.equal(r.responseToEvidenceId, r.condition.allEvidence[0]);
+    assert.deepEqual(r.lines.flatMap(l => l.effects?.evidence ?? []), []);
+  }
 });
 
 test('(1) toda alternativa de toda conclusão é alcançável', () => {
@@ -132,6 +173,8 @@ test('(5) lagarta (E15 → pegar) e entrega certa cabem em 24 ações; entrega e
   assert.equal(wrong.day.over, false);
   assert.equal(wrong.day.caterpillar, 'hidden');
   assert.equal(wrong.day.wrongDeliveries, 1);
+  assert.equal(data.clock.wrongDeliveryCost, 3);
+  assert.equal(day.remaining - wrong.day.remaining, data.clock.wrongDeliveryCost, 'entrega errada custa wrongDeliveryCost ações');
   assert.equal(takeCaterpillar(data, wrong.day, state.knownEvidence).ok, true, 'a lagarta deve poder ser pega de novo');
 });
 

@@ -1,6 +1,7 @@
 const assert = (test, message) => { if (!test) throw new Error(message); };
 const list = value => value ?? [];
 const idPattern = /^[a-z][a-z0-9_-]*$/;
+const RELIABILITY = ['true','belief','omission','protective_lie','opinion'];
 
 export function validateCase(data) {
   assert(data && typeof data === 'object', 'Caso inválido');
@@ -45,9 +46,17 @@ export function validateCase(data) {
     assert(rect && ['x','y','width','height'].every(k => Number.isFinite(rect[k])), `Retrato inválido ${c.id}`);
     assert(rect.x >= 0 && rect.y >= 0 && rect.width > 0 && rect.height > 0 && rect.x + rect.width <= 1 && rect.y + rect.height <= 1, `Retângulo inválido ${c.id}`);
   }
-  for (const claim of data.claims) assert(typeof claim.true === 'boolean' && typeof claim.text === 'string', `Afirmação inválida ${claim.id}`);
+  for (const claim of data.claims) {
+    assert(typeof claim.true === 'boolean' && typeof claim.text === 'string', `Afirmação inválida ${claim.id}`);
+    if (claim.refutedBy !== undefined) assert(Array.isArray(claim.refutedBy) && claim.refutedBy.every(id => ids.evidence.has(id)), `Pista que refuta inválida em ${claim.id}`);
+  }
   for (const e of data.evidence) {
     assert(['observation', 'testimony'].includes(e.nature), `Natureza inválida ${e.id}`);
+    if (e.reliability !== undefined) {
+      assert(e.nature === 'testimony', `Confiabilidade só vale para depoimento ${e.id}`);
+      assert(RELIABILITY.includes(e.reliability), `Confiabilidade inválida ${e.id}`);
+    }
+    if (e.signOf !== undefined) assert(ids.characters.has(e.signOf), `Sinal de pessoa inválido ${e.id}`);
     ref('origins', e.origin_id);
     refs('claims', e.claimIds);
     assert(e.claimIds.length > 0, `Evidência sem afirmação ${e.id}`);

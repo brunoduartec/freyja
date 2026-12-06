@@ -30,13 +30,23 @@ Texto autoral do Dia 1. A **estrutura** (quais pistas existem, fonte, natureza, 
   ],
   "conclusions": {
     "C1": {"text": "como o jogador lê esta hipótese", "conclusion": "frase de fecho do caderno"}
-  }
+  },
+  "claims": {
+    "galo-causa": {"text": "afirmação do grafo (falsa ou verdadeira), como o caderno a registra"}
+  },
+  "reactions": [
+    {"id": "show-e04-rosa", "characterId": "rosa", "presentEvidence": "E04", "title": "Mostrar o caderno a Rosa", "lines": [{"speaker": "Rosa", "text": "..."}], "author_proposal": true}
+  ]
 }
 ```
 
 ## Regras
 
-- **Chaves de `evidence`** = todos os ids de pista do grafo (E01 a E25, sem E21). **Chaves de `conclusions`** = C1 a C7.
+- **Chaves de `evidence`** = todos os ids de pista do grafo (E01 a E20 e E22 a E29, sem E21: 28 pistas). **Chaves de `conclusions`** = C1 a C7.
+- **Via `present`** (grafo: `via: "present"`, `presentEvidence: "E23"`): a interação só abre quando a peça é mostrada à pessoa. O texto de `interaction` é a resposta dela (ex.: E22, «Mostrar a Caio o que Rosa percebeu»). O build gera `responseToEvidenceId`.
+- **`claims`**: uma entrada por afirmação do grafo (`claims` do grafo). `text` é a frase do caderno. Falsas (`true: false`) são ligadas ao depoimento que as assere; as verdadeiras, às pistas em `supportedBy`.
+- **`reactions`**: falas de **Mostrar** sem pista nova. Cada uma tem `characterId`, `presentEvidence` (a peça apresentada, que vira condição) e 1 a 3 falas. Não concedem pistas.
+- **Confiabilidade** (`reliability`, só em depoimentos) e **sinal** (`signOf`) são do grafo: o texto não os repete. Depoimento falso (`belief`, `protective_lie`, `opinion`) é dito na primeira pessoa, sem marca de mentira.
 - **Personagens** (10): artur, rosa, caio, nuno, rita, joaquim, luana, ivo (todos interlocutores ou fonte) e as vítimas possíveis raul, lidia, marina. Posições normalizadas (0 a 1) sobre o mapa.
 - **Acesso:** o grafo diz `access: explore` (ação "examinar" num ponto) ou `access: talk` (ação "conversar" com o personagem da `source`). Para `explore`, a `source` do grafo é uma chave de `places` (galpao, cais, sala_comunitaria, horta, casa_b1, enseada) ou um personagem observado (artur, ivo); neste último caso a interação é uma conversa observada, e o texto vai em `interaction`.
 - **Texto:** português, 1 a 3 falas por interação, falas curtas (até ~200 caracteres). Falas de `speaker: "Observação"` descrevem o que se vê, sem interpretar. Depoimento é dito pelo personagem na primeira pessoa.

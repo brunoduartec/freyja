@@ -6,9 +6,11 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validateCase } from '../src/case-loader.mjs';
 
+const RELIABILITY = new Set(['true', 'belief', 'omission', 'protective_lie', 'opinion']);
+
 const DEFAULTS = {
   clockActions: 24,
-  wrongDeliveryCost: 1,
+  wrongDeliveryCost: 3,
   victims: ['raul', 'lidia', 'marina'],
   possessed: 'artur',
   caterpillar: { foundBy: ['E15', 'E13', 'E14'], location: 'horta' },
@@ -64,6 +66,32 @@ export function buildCase(graph, text, options = {}) {
     }
   }
 
+  // Afirmações do grafo. Falsa: o depoimento que a assere liga-se a ela (assertedBy); refutedBy só é checado
+  // (a peça refutadora não se liga à falsa, senão o motor a sinalizaria como refutada por si mesma).
+  // Verdadeira fora das conclusões: liga as pistas em supportedBy.
+  const textClaims = text.claims ?? {};
+  for (const gc of graph.claims ?? []) {
+    const t = textClaims[gc.id] ?? fail(`Texto ausente para a afirmação ${gc.id}`);
+    if (!t.text) fail(`Texto ausente: afirmação ${gc.id} sem text`);
+    const claimId = `claim-${low(gc.id)}`;
+    const linked = gc.true === false ? (gc.assertedBy ?? []) : (gc.supportedBy ?? []);
+    if (gc.true === false) {
+      const refutedBy = gc.refutedBy ?? [];
+      if (refutedBy.length === 0 || linked.length === 0) fail(`Afirmação falsa ${gc.id} sem refutedBy ou assertedBy`);
+      for (const eid of refutedBy) if (!graphEvidence.has(eid)) fail(`Pista ${eid} citada na afirmação ${gc.id} não existe no grafo`);
+      claims.push({ id: claimId, text: t.text, true: false, refutedBy: refutedBy.map(low) });
+    } else if (gc.true === true) {
+      if (linked.length === 0) fail(`Afirmação verdadeira ${gc.id} sem supportedBy`);
+      claims.push({ id: claimId, text: t.text, true: true });
+    } else fail(`Afirmação ${gc.id} do grafo sem true booleano`);
+    for (const eid of linked) {
+      (graphEvidence.get(eid) ?? fail(`Pista ${eid} citada na afirmação ${gc.id} não existe no grafo`));
+      const list = claimsByEvidence.get(eid) ?? [];
+      if (!list.includes(claimId)) list.push(claimId);
+      claimsByEvidence.set(eid, list);
+    }
+  }
+
   const origins = new Map();
   const evidence = [];
   const interactions = [];
@@ -79,10 +107,23 @@ export function buildCase(graph, text, options = {}) {
 
     const originId = low(e.origin_id);
     origins.set(originId, { id: originId });
+    const source = sourceOf(e.source, e.id);
+    if (e.reliability !== undefined && !RELIABILITY.has(e.reliability)) fail(`Confiabilidade inválida em ${e.id}: ${e.reliability}`);
+    if (e.signOf !== undefined && !characters[e.signOf]) fail(`Sinal ${e.signOf} da pista ${e.id} não existe no texto`);
     evidence.push({
       id: low(e.id), title: t.title, description: t.description, nature: e.nature, origin_id: originId,
-      claimIds, source: sourceOf(e.source, e.id), author_proposal: Boolean(t.author_proposal),
+      claimIds, source, author_proposal: Boolean(t.author_proposal),
+      ...(e.reliability !== undefined ? { reliability: e.reliability } : {}),
+      ...(e.signOf !== undefined ? { signOf: low(e.signOf) } : {}),
     });
+
+    // Via 'present': a interação só abre com a peça apresentada (motor: responseToEvidenceId).
+    let responseToEvidenceId;
+    if (e.via !== undefined) {
+      if (e.via !== 'present') fail(`Via desconhecida na pista ${e.id}: ${e.via}`);
+      if (!graphEvidence.has(e.presentEvidence)) fail(`Pista apresentada de ${e.id} não existe no grafo: ${e.presentEvidence}`);
+      responseToEvidenceId = low(e.presentEvidence);
+    }
 
     // Acesso: conversa com pessoa (talk, ou observação de personagem) ou ponto de um lugar (explore).
     let access;
@@ -102,6 +143,7 @@ export function buildCase(graph, text, options = {}) {
     ));
     interactions.push({
       id: `i-${low(e.id)}`, title: interaction.title, ...access,
+      ...(responseToEvidenceId ? { responseToEvidenceId } : {}),
       condition: { allEvidence: (e.requires ?? []).map(low) }, lines,
     });
   }
@@ -109,6 +151,20 @@ export function buildCase(graph, text, options = {}) {
   for (const f of flavor) {
     if (!f.id || !f.characterId || !f.title || !Array.isArray(f.lines)) fail(`Texto inválido em flavor: ${f.id ?? '(sem id)'}`);
     interactions.push({ id: f.id, title: f.title, characterId: f.characterId, condition: {}, lines: f.lines });
+  }
+
+  // Mostrar (present) sem pista nova: a peça apresentada é a condição; a reação não concede pistas.
+  for (const r of text.reactions ?? []) {
+    if (!r.id || !r.characterId || !r.presentEvidence || !r.title || !Array.isArray(r.lines) || r.lines.length === 0) {
+      fail(`Texto inválido em reactions: ${r.id ?? '(sem id)'}`);
+    }
+    if (!characters[r.characterId]) fail(`Reação ${r.id} sem personagem no texto: ${r.characterId}`);
+    if (!graphEvidence.has(r.presentEvidence)) fail(`Reação ${r.id} apresenta pista inexistente: ${r.presentEvidence}`);
+    const shown = low(r.presentEvidence);
+    interactions.push({
+      id: low(r.id), title: r.title, characterId: r.characterId, responseToEvidenceId: shown,
+      condition: { allEvidence: [shown] }, lines: r.lines,
+    });
   }
 
   const data = {

@@ -13,9 +13,44 @@ export function isInteractionAvailable(data, state, interaction) {
     && meetsCondition(state, interaction.condition);
 }
 
+const evidenceOf = (data, id) => data.evidence.find(e => e.id === id);
+const knows = (state, id) => state.knownEvidence.includes(id);
+const falseClaimRefutedBy = (data, claimId, refuterId) => {
+  const claim = data.claims.find(c => c.id === claimId);
+  return claim?.true === false && (claim.refutedBy ?? []).includes(refuterId);
+};
+
+// Pista com afirmação falsa refutada por alguma pista conhecida (sinalizada, nunca removida).
+export function isRefuted(data, state, evidenceId) {
+  const evidence = evidenceOf(data, evidenceId);
+  return (evidence?.claimIds ?? []).some(claimId => {
+    const claim = data.claims.find(c => c.id === claimId);
+    return claim?.true === false && (claim.refutedBy ?? []).some(id => knows(state, id));
+  });
+}
+
+// Confronto entre duas pistas conhecidas: 'contradicts' (uma refuta uma afirmação falsa da outra),
+// 'supports' (ambas numa mesma alternativa) ou 'nothing'.
+export function confront(data, state, idA, idB) {
+  if (idA === idB || ![idA, idB].every(id => evidenceOf(data, id) && knows(state, id))) return {result: 'nothing'};
+  const claimId = evidenceOf(data, idA).claimIds.find(c => falseClaimRefutedBy(data, c, idB))
+    ?? evidenceOf(data, idB).claimIds.find(c => falseClaimRefutedBy(data, c, idA));
+  if (claimId) return {result: 'contradicts', claimId};
+  const supported = data.hypotheses.some(h => h.alternatives.some(alt => alt.evidenceIds.includes(idA) && alt.evidenceIds.includes(idB)));
+  return {result: supported ? 'supports' : 'nothing'};
+}
+
+// Pessoa sustentada na entrega: pelo menos 2 sinais (signOf) de origens distintas, todas as peças conhecidas e nenhuma refutada.
+export function canAccuse(data, state, personId, evidenceIds = []) {
+  if (!Array.isArray(evidenceIds) || !evidenceIds.every(id => evidenceOf(data, id) && knows(state, id) && !isRefuted(data, state, id))) return false;
+  const origins = evidenceIds.map(id => evidenceOf(data, id)).filter(e => e.signOf === personId).map(e => e.origin_id);
+  return new Set(origins).size >= 2;
+}
+
 export function canPropose(data, state, hypothesisId, evidenceIds = []) {
   const hypothesis = data.hypotheses.find(h => h.id === hypothesisId);
   if (!hypothesis || !Array.isArray(evidenceIds) || !evidenceIds.every(id => state.knownEvidence.includes(id))) return false;
+  if (evidenceIds.some(id => isRefuted(data, state, id))) return false;
   if ((hypothesis.contradictions ?? []).some(id => state.knownEvidence.includes(id))) return false;
   return hypothesis.alternatives.some(alt => alt.evidenceIds.every(id => evidenceIds.includes(id))
     && new Set(alt.evidenceIds.map(id => data.evidence.find(e => e.id === id)?.origin_id)).size >= alt.minOrigins);

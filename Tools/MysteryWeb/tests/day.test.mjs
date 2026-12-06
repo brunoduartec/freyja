@@ -143,6 +143,53 @@ test('pôr do sol após cura não altera o resultado', () => {
   assert.equal(r.day.victim, null);
 });
 
+test('entrega sem sustentação é chute; a certa cura mesmo assim e registra chute', () => {
+  const data = dayData();
+  const held = ok(takeCaterpillar(data, createDay(data), ['report']));
+  const cured = deliver(data, held, 'teresa');
+  assert.equal(cured.correct, true);
+  assert.equal(cured.chute, true);
+  assert.equal(cured.day.outcome, 'cured');
+  assert.deepEqual(cured.day.log.at(-1), {kind: 'caterpillar', event: 'delivered', characterId: 'teresa', correct: true, chute: true});
+});
+
+test('entrega sustentada não é chute; certa e errada são marcadas em correct', () => {
+  const data = {...dayData(), clock:{actions:5, wrongDeliveryCost:3}};
+  const held = ok(takeCaterpillar(data, createDay(data), ['report']));
+  const cured = deliver(data, held, 'teresa', {supported: true});
+  assert.equal(cured.correct, true);
+  assert.equal(cured.chute, false);
+  assert.equal(cured.day.outcome, 'cured');
+
+  const wrong = deliver(data, held, 'artur', {supported: true});
+  assert.equal(wrong.ok, true);
+  assert.equal(wrong.correct, false);
+  assert.equal(wrong.chute, false);
+  assert.equal(wrong.day.wrongDeliveries, 1);
+  assert.equal(wrong.day.remaining, 1);
+  assert.deepEqual(wrong.day.log.at(-1), {kind: 'caterpillar', event: 'delivered', characterId: 'artur', correct: false, chute: false});
+});
+
+test('entrega errada sem sustentação gasta o custo configurado e registra chute', () => {
+  const data = {...dayData(), clock:{actions:5, wrongDeliveryCost:3}};
+  const held = ok(takeCaterpillar(data, createDay(data), ['report']));
+  const wrong = deliver(data, held, 'ivo');
+  assert.equal(wrong.correct, false);
+  assert.equal(wrong.chute, true);
+  assert.equal(wrong.day.remaining, 1);
+  assert.equal(wrong.day.caterpillar, 'hidden');
+  assert.equal(wrong.day.over, false);
+});
+
+test('deliver com supported não muta os argumentos', () => {
+  const data = dayData();
+  const held = ok(takeCaterpillar(data, createDay(data), ['report']));
+  const before = structuredClone(held);
+  deliver(data, held, 'artur', {supported: true});
+  deliver(data, held, 'teresa', {supported: true});
+  assert.deepEqual(held, before);
+});
+
 test('funções não mutam o argumento', () => {
   const data = dayData();
   const dataBefore = structuredClone(data);

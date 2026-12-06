@@ -530,8 +530,12 @@
       "title": "Caio e o pai",
       "description": "Caio diz que o pai mudou e evita passar perto da rede.",
       "interaction": {
-        "title": "Perguntar a Caio sobre o pai",
+        "title": "Mostrar a Caio o que Rosa percebeu",
         "lines": [
+          {
+            "speaker": "Caio",
+            "text": "Ele não é mais o mesmo. Evita a rede desde ontem."
+          },
           {
             "speaker": "Caio",
             "text": "Meu pai nunca foi de falar manso. Agora fala frio. Cobra e não olha."
@@ -593,6 +597,62 @@
           {
             "speaker": "Rosa",
             "text": "Falava como se fosse história de criança. Mas ela nunca ria quando contava."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E26": {
+      "title": "Rosa e o galo",
+      "description": "Rosa atribui a mudança ao canto do galo: foi o galo que levou Celina.",
+      "interaction": {
+        "title": "Perguntar a Rosa sobre o galo",
+        "lines": [
+          {
+            "speaker": "Rosa",
+            "text": "Foi o galo, sempre foi. Cantou e ela se foi."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E27": {
+      "title": "Caio e o cansaço do pai",
+      "description": "Caio diz que o pai só está cansado e nega qualquer mudança.",
+      "interaction": {
+        "title": "Perguntar a Caio se o pai está bem",
+        "lines": [
+          {
+            "speaker": "Caio",
+            "text": "Meu pai só está cansado. Não inventa."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E28": {
+      "title": "Nuno e a aceitação de Ivo",
+      "description": "Nuno interpreta o visto como sinal de que Ivo aceitou partir.",
+      "interaction": {
+        "title": "Perguntar a Nuno se Ivo aceitou",
+        "lines": [
+          {
+            "speaker": "Nuno",
+            "text": "Se tem visto, ele aceitou. Ninguém assina sem querer."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E29": {
+      "title": "Luana e a assinatura do pai",
+      "description": "Luana diz que o pai assinou porque a vila pediu, e que ele nunca disse sim.",
+      "interaction": {
+        "title": "Perguntar a Luana sobre a assinatura",
+        "lines": [
+          {
+            "speaker": "Luana",
+            "text": "Meu pai assinou porque a vila pediu. Ele nunca disse sim."
           }
         ]
       },
@@ -733,6 +793,48 @@
       "author_proposal": true
     }
   ],
+  "reactions": [
+    {
+      "id": "show-e04-rosa",
+      "characterId": "rosa",
+      "presentEvidence": "E04",
+      "title": "Mostrar o caderno a Rosa",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "text": "A conta não bate com o galo. Eu sei. Mas era o que a gente dizia."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "show-e29-nuno",
+      "characterId": "nuno",
+      "presentEvidence": "E29",
+      "title": "Mostrar a Nuno o que Luana disse",
+      "lines": [
+        {
+          "speaker": "Nuno",
+          "text": "O visto só prova que o aviso chegou. Eu sei."
+        }
+      ],
+      "author_proposal": true
+    }
+  ],
+  "claims": {
+    "galo-causa": {
+      "text": "O canto do galo é o que leva a pessoa embora."
+    },
+    "pai-cansado": {
+      "text": "Artur só está cansado."
+    },
+    "visto-aceitou": {
+      "text": "Ivo aceitou partir, e o visto prova isso."
+    },
+    "assinatura-pedido": {
+      "text": "A assinatura de Ivo veio do pedido da vila, não de um sim dele."
+    }
+  },
   "conclusions": {
     "C1": {
       "text": "Ivo foi marcado para partir porque a vila escolheu quem sai.",

@@ -6,7 +6,8 @@
   "introduction": "Vocês acabam de atracar na Ilha dos Trinta. Artur fecha o caderno de partidas e pergunta quando vão soltar as amarras. Ivo, com uma tira azul presa à manga, evita olhar para a filha. Há luz até o fim da tarde.",
   "question": "Por que a vila quer Ivo longe da família, por que Artur tem pressa em ver os visitantes partirem, e o que mudou em Artur desde a manhã?",
   "clock": {
-    "actions": 24
+    "actions": 24,
+    "wrongDeliveryCost": 3
   },
   "victims": [
     "raul",
@@ -251,6 +252,18 @@
     },
     {
       "id": "o-rosa-notou"
+    },
+    {
+      "id": "o-rosa-galo"
+    },
+    {
+      "id": "o-caio-cansado"
+    },
+    {
+      "id": "o-nuno-aceitou"
+    },
+    {
+      "id": "o-luana-assinou"
     }
   ],
   "claims": [
@@ -287,6 +300,37 @@
     {
       "id": "claim-c6",
       "text": "Maura ajudou a vila antes de ser excluída.",
+      "true": true
+    },
+    {
+      "id": "claim-galo-causa",
+      "text": "O canto do galo é o que leva a pessoa embora.",
+      "true": false,
+      "refutedBy": [
+        "e04",
+        "e16"
+      ]
+    },
+    {
+      "id": "claim-pai-cansado",
+      "text": "Artur só está cansado.",
+      "true": false,
+      "refutedBy": [
+        "e12",
+        "e11"
+      ]
+    },
+    {
+      "id": "claim-visto-aceitou",
+      "text": "Ivo aceitou partir, e o visto prova isso.",
+      "true": false,
+      "refutedBy": [
+        "e29"
+      ]
+    },
+    {
+      "id": "claim-assinatura-pedido",
+      "text": "A assinatura de Ivo veio do pedido da vila, não de um sim dele.",
       "true": true
     }
   ],
@@ -370,7 +414,8 @@
         "id": "nuno",
         "label": "Nuno Pires"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true"
     },
     {
       "id": "e06",
@@ -386,7 +431,8 @@
         "id": "rita",
         "label": "Rita Nogueira"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true"
     },
     {
       "id": "e07",
@@ -435,7 +481,8 @@
         "id": "rosa",
         "label": "Rosa Marçal"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true"
     },
     {
       "id": "e10",
@@ -467,7 +514,8 @@
         "id": "cais",
         "label": "Cais"
       },
-      "author_proposal": true
+      "author_proposal": true,
+      "signOf": "artur"
     },
     {
       "id": "e12",
@@ -483,7 +531,8 @@
         "id": "artur",
         "label": "Artur Marçal"
       },
-      "author_proposal": true
+      "author_proposal": true,
+      "signOf": "artur"
     },
     {
       "id": "e13",
@@ -499,7 +548,8 @@
         "id": "rosa",
         "label": "Rosa Marçal"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true"
     },
     {
       "id": "e14",
@@ -515,7 +565,8 @@
         "id": "caio",
         "label": "Caio Marçal"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true"
     },
     {
       "id": "e15",
@@ -564,7 +615,8 @@
         "id": "joaquim",
         "label": "Joaquim Neves"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true"
     },
     {
       "id": "e18",
@@ -580,7 +632,8 @@
         "id": "rosa",
         "label": "Rosa Marçal"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true"
     },
     {
       "id": "e19",
@@ -596,7 +649,8 @@
         "id": "joaquim",
         "label": "Joaquim Neves"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true"
     },
     {
       "id": "e20",
@@ -629,7 +683,8 @@
         "id": "joaquim",
         "label": "Joaquim Neves"
       },
-      "author_proposal": true
+      "author_proposal": true,
+      "reliability": "true"
     },
     {
       "id": "e25",
@@ -645,7 +700,8 @@
         "id": "rosa",
         "label": "Rosa Marçal"
       },
-      "author_proposal": true
+      "author_proposal": true,
+      "reliability": "true"
     },
     {
       "id": "e22",
@@ -661,7 +717,9 @@
         "id": "caio",
         "label": "Caio Marçal"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true",
+      "signOf": "artur"
     },
     {
       "id": "e23",
@@ -677,7 +735,77 @@
         "id": "rosa",
         "label": "Rosa Marçal"
       },
-      "author_proposal": false
+      "author_proposal": false,
+      "reliability": "true",
+      "signOf": "artur"
+    },
+    {
+      "id": "e26",
+      "title": "Rosa e o galo",
+      "description": "Rosa atribui a mudança ao canto do galo: foi o galo que levou Celina.",
+      "nature": "testimony",
+      "origin_id": "o-rosa-galo",
+      "claimIds": [
+        "claim-galo-causa"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "rosa",
+        "label": "Rosa Marçal"
+      },
+      "author_proposal": true,
+      "reliability": "belief"
+    },
+    {
+      "id": "e27",
+      "title": "Caio e o cansaço do pai",
+      "description": "Caio diz que o pai só está cansado e nega qualquer mudança.",
+      "nature": "testimony",
+      "origin_id": "o-caio-cansado",
+      "claimIds": [
+        "claim-pai-cansado"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "caio",
+        "label": "Caio Marçal"
+      },
+      "author_proposal": true,
+      "reliability": "protective_lie"
+    },
+    {
+      "id": "e28",
+      "title": "Nuno e a aceitação de Ivo",
+      "description": "Nuno interpreta o visto como sinal de que Ivo aceitou partir.",
+      "nature": "testimony",
+      "origin_id": "o-nuno-aceitou",
+      "claimIds": [
+        "claim-visto-aceitou"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "nuno",
+        "label": "Nuno Pires"
+      },
+      "author_proposal": true,
+      "reliability": "opinion"
+    },
+    {
+      "id": "e29",
+      "title": "Luana e a assinatura do pai",
+      "description": "Luana diz que o pai assinou porque a vila pediu, e que ele nunca disse sim.",
+      "nature": "testimony",
+      "origin_id": "o-luana-assinou",
+      "claimIds": [
+        "claim-assinatura-pedido"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "luana",
+        "label": "Luana Batista"
+      },
+      "author_proposal": true,
+      "reliability": "true"
     }
   ],
   "interactions": [
@@ -1257,12 +1385,19 @@
     },
     {
       "id": "i-e22",
-      "title": "Perguntar a Caio sobre o pai",
+      "title": "Mostrar a Caio o que Rosa percebeu",
       "characterId": "caio",
+      "responseToEvidenceId": "e23",
       "condition": {
-        "allEvidence": []
+        "allEvidence": [
+          "e23"
+        ]
       },
       "lines": [
+        {
+          "speaker": "Caio",
+          "text": "Ele não é mais o mesmo. Evita a rede desde ontem."
+        },
         {
           "speaker": "Caio",
           "text": "Meu pai nunca foi de falar manso. Agora fala frio. Cobra e não olha."
@@ -1296,6 +1431,82 @@
           "effects": {
             "evidence": [
               "e23"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e26",
+      "title": "Perguntar a Rosa sobre o galo",
+      "characterId": "rosa",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "text": "Foi o galo, sempre foi. Cantou e ela se foi.",
+          "effects": {
+            "evidence": [
+              "e26"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e27",
+      "title": "Perguntar a Caio se o pai está bem",
+      "characterId": "caio",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Caio",
+          "text": "Meu pai só está cansado. Não inventa.",
+          "effects": {
+            "evidence": [
+              "e27"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e28",
+      "title": "Perguntar a Nuno se Ivo aceitou",
+      "characterId": "nuno",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Nuno",
+          "text": "Se tem visto, ele aceitou. Ninguém assina sem querer.",
+          "effects": {
+            "evidence": [
+              "e28"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e29",
+      "title": "Perguntar a Luana sobre a assinatura",
+      "characterId": "luana",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Luana",
+          "text": "Meu pai assinou porque a vila pediu. Ele nunca disse sim.",
+          "effects": {
+            "evidence": [
+              "e29"
             ]
           }
         }
@@ -1430,6 +1641,40 @@
         {
           "speaker": "Artur",
           "text": "Quando é que vocês saem? Antes do escurecer. Antes do escurecer, e já tem gente em terra demais."
+        }
+      ]
+    },
+    {
+      "id": "show-e04-rosa",
+      "title": "Mostrar o caderno a Rosa",
+      "characterId": "rosa",
+      "responseToEvidenceId": "e04",
+      "condition": {
+        "allEvidence": [
+          "e04"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "text": "A conta não bate com o galo. Eu sei. Mas era o que a gente dizia."
+        }
+      ]
+    },
+    {
+      "id": "show-e29-nuno",
+      "title": "Mostrar a Nuno o que Luana disse",
+      "characterId": "nuno",
+      "responseToEvidenceId": "e29",
+      "condition": {
+        "allEvidence": [
+          "e29"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "Nuno",
+          "text": "O visto só prova que o aviso chegou. Eu sei."
         }
       ]
     }

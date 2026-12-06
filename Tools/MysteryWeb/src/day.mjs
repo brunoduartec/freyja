@@ -45,24 +45,25 @@ export function takeCaterpillar(data, day, knownEvidence) {
   return result(next, 'Você pegou a lagarta.');
 }
 
-export function deliver(data, day, characterId) {
+// supported: a escolha veio com peças que sustentam a pessoa (canAccuse). Sem isso, a entrega é um chute.
+export function deliver(data, day, characterId, {supported = false} = {}) {
   if (isSunset(day)) return fail(day, 'Não há ações restantes hoje.');
   if (day.caterpillar !== 'held') return fail(day, 'Você não está com a lagarta.');
   if (!data.characters.some(c => c.id === characterId)) return fail(day, 'Pessoa desconhecida.');
   const next = spendAction(day, 'deliver').day;
-  if (characterId === data.possessed) {
+  const correct = characterId === data.possessed;
+  const chute = !supported;
+  next.caterpillar = 'hidden';
+  next.log.push({kind: 'caterpillar', event: 'delivered', characterId, correct, chute});
+  if (correct) {
     next.over = true;
     next.outcome = 'cured';
-    next.caterpillar = 'hidden';
-    next.log.push({kind: 'caterpillar', event: 'delivered', characterId, correct: true});
-    return result(next, `${nameOf(data, characterId)} foi libertado da lagarta.`);
+    return {...result(next, `${nameOf(data, characterId)} foi libertado da lagarta.`), correct, chute};
   }
   const extra = (data.clock?.wrongDeliveryCost ?? 1) - 1;
   next.remaining = Math.max(0, next.remaining - extra);
-  next.caterpillar = 'hidden';
   next.wrongDeliveries += 1;
-  next.log.push({kind: 'caterpillar', event: 'delivered', characterId, correct: false});
-  return result(next, 'A lagarta escapa e volta a se esconder.');
+  return {...result(next, 'A lagarta escapa e volta a se esconder.'), correct, chute};
 }
 
 export function resolveSunset(data, day) {
