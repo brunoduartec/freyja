@@ -37,3 +37,14 @@ python3 -m http.server 8000
 ```
 
 Depois acesse `http://localhost:8000/Lore/`. Clique num cartão para realçar as cenas relacionadas; use “Mostrar o conto inteiro” para voltar à leitura completa.
+
+## Estado do cânone (GDD v0.7, 2026-12-05)
+
+Decisões aprovadas na spec 159 (`docs/canon/decisoes-v0.7.md`) que deixam de ser proposta: protagonista **Nilo**, **Lara** e **Breno**; bruxa **Maura**; vilarejo **Ilha dos Trinta**; idoso **Joaquim**, que vive sozinho na L4; campanha híbrida com os três casos escritos (Artur → Luana → Ivo) e abertura M01. Cecília Moura mora na B3.
+
+Continuam como proposta, e devem ser tratadas como `revisar` ao reescrever as etapas dependentes:
+
+- **Morte persistente** substitui o reinício do dia como regra principal. A oferta de reinício em `plano_missoes.md` ("Falha de cura") passa a ser um recurso de conveniência opcional e não pode apagar a morte do cânone.
+- **Vítimas dos três possuídos** aprovadas (ver GDD). A pessoa que tira a própria vida foi removida da história; nenhuma etapa da novela deve incluí-la.
+- **Joaquim fora da A1:** cenas que o colocam em casa com Elisa, Mauro e Duda, e a ficha de Elisa ("separa os objetos de Joaquim"), precisam de ajuste. O estado civil de Joaquim e Elisa está em aberto no GDD.
+- **Cecília na B3:** cenas de reunião e conflito que supõem a L4 ou a casa sozinha.
