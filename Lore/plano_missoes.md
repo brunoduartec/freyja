@@ -1,5 +1,7 @@
 # Freyja · proposta de campanha e missões
 
+> **Estado v0.7 (2026-12-05).** Decisões da spec 159 aplicadas: morte persistente (o reinício do dia abaixo é só conveniência opcional), Joaquim vive sozinho na L4, Cecília mora na B3. Seções que dependem disso estão em `revisar`; ver `Lore/README.md`.
+
 A proposta é fazer uma campanha de mistério em três dias, com **Artur, Luana e Ivo possuídos nessa ordem**, e um epílogo no quarto amanhecer. A ordem dos acontecimentos é escrita. Dentro de cada dia, o jogador decide por onde investigar, a quem perguntar, qual hipótese seguir e a quem entregar a lagarta.
 
 O livro oferece as situações e os conflitos. A unidade jogável é a pergunta que leva a uma ação, de modo que os 20 capítulos rendem nove missões principais. Nilo é o personagem controlado nesta proposta. Lara ajuda a distinguir depoimento, boato e gravação. Breno conhece o barco, as rotas e as calhas. Ambos apontam oportunidades e discordam de conclusões precipitadas. A decisão continua com o jogador.

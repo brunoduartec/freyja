@@ -44,7 +44,7 @@ O jogo ainda **não tem nenhum dos seus sistemas centrais**. A spec 009 (mistér
 | Nome da bruxa | Não definido | Maura |
 | Estrutura da campanha | Sorteio do possuído, vitória possível no dia 1 | Três atos escritos (Artur → Luana → Ivo), falha leva a reiniciar o dia |
 | Persistência da morte | Mortes alteram a vila | Reinício no começo do dia (sem ramificar o luto) |
-| Também em aberto | Nome do vilarejo, acontecimento inicial e motivo para ficar, exceção que se mata, 3 vítimas por possuído, posição da casa afastada, duração do dia, plataformas e controles | |
+| Também em aberto | Nome do vilarejo, acontecimento inicial e motivo para ficar, exceção que se mata (removida na v0.7), 3 vítimas por possuído (decididas na v0.7), posição da casa afastada, duração do dia, plataformas e controles | |
 
 ---
 
@@ -62,7 +62,7 @@ O jogo ainda **não tem nenhum dos seus sistemas centrais**. A spec 009 (mistér
 
 Os tamanhos são relativos (P ≈ 1–2 specs, M ≈ 3–5, G ≈ 6+). Para um desenvolvedor solo com agentes, uma fase M leva tipicamente de 2 a 4 semanas.
 
-### Fase 0 · Consolidação e decisões (P) — *agora*
+### Fase 0 · Consolidação e decisões (P) — *concluída em 2026-12-05 (spec 159)*
 
 **Objetivo:** fechar o que está aberto e alinhar o cânone.
 
@@ -197,9 +197,9 @@ Sistemas (uma spec cada, nesta ordem):
 
 ---
 
-## 6. Próximos passos imediatos (sugestão)
+## 6. Próximos passos imediatos (atualizado em 2026-12-05)
 
-1. Fechar 142 e 143 e integrar à `main`.
-2. Abrir a spec **144 · Decisões de cânone (GDD v0.7)**, só documentação, com o workshop de decisões listado na Fase 0.
-3. Abrir a spec **145 · Bíblia de mecânicas e grafo de pistas do Dia 1**.
-4. Retomar a **009** como protótipo de solucionabilidade do Dia 1 e fazer o primeiro playtest em papel ou web.
+1. ~~Fechar 142 e 143 e integrar à `main`.~~ Feito.
+2. ~~Decisões de cânone (GDD v0.7).~~ Spec **159**, decisões em `docs/canon/decisoes-v0.7.md`. Vítimas aprovadas; a exceção que se mata foi removida da história.
+3. Abrir a **bíblia de mecânicas e grafo de pistas do Dia 1** (numeração: próxima livre após a 159; a 144 e a 145 citadas antes já foram usadas por outras entregas). Já considera campanha escrita e morte persistente.
+4. Retomar a **009** como protótipo de solucionabilidade do Dia 1 (agora com sorteio só no modo sistêmico) e fazer o primeiro playtest em papel ou web.

@@ -1,18 +1,20 @@
 # GDD — Freyja
 
-*Versão 0.6 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+*Versão 0.7 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+
+**Changelog v0.7 (2026-12-05, spec 159; decisões em `docs/canon/decisoes-v0.7.md`).** Campanha híbrida: três casos escritos (Artur → Luana → Ivo) no lançamento e modo sistêmico depois. Morte persistente. Idoso = Joaquim Neves, que vive sozinho na L4; Cecília Moura passa à B3. Visitantes: Nilo (protagonista), Lara e Breno. Bruxa: Maura. Vilarejo: Ilha dos Trinta. Abertura da Lore (M01) adotada. Vítimas dos três possuídos escritos aprovadas; a exceção que tira a própria vida foi removida.
 
 ## Visão
 
-Jogo 3D de investigação narrativa em um vilarejo pesqueiro acessível só por barco. Três amigos chegam de férias a uma ilha ensolarada. Os moradores pedem que saiam antes de anoitecer. O jogador conhece o povoado pela rotina das famílias e junta pistas para entender por que uma visita tão breve provoca tanto medo.
+Jogo 3D de investigação narrativa em um vilarejo pesqueiro acessível só por barco. Três amigos (Nilo, Lara e Breno) chegam de férias a uma ilha ensolarada, a Ilha dos Trinta. Os moradores pedem que saiam antes de anoitecer. O jogador conhece o povoado pela rotina das famílias e junta pistas para entender por que uma visita tão breve provoca tanto medo.
 
 A direção combina exploração a pé, conversas e observação. O jogador deve reconhecer as pessoas pelo rosto, pela silhueta, pelo lugar onde moram e pelo trabalho que fazem. A marca azul de Ivo dá um rosto ao custo de manter o vilarejo vivo.
 
 ## Abertura e segredo
 
-O protagonista e dois amigos exploram as ilhas da região num barco pequeno. Atracam sem aviso e desembarcam antes que Artur, responsável pelo cais, os veja. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e oferece ajuda para soltarem as amarras enquanto ainda há luz. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
+O protagonista, Nilo, e os amigos Lara e Breno exploram as ilhas da região num barco pequeno. Atracam sem aviso e desembarcam antes que Artur, responsável pelo cais, os veja. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e oferece ajuda para soltarem as amarras enquanto ainda há luz. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
 
-Uma bruxa amaldiçoou o povoado a nunca crescer. Os moradores associam as mortes ao canto do galo nos dias em que há mais de trinta pessoas em terra e ainda esperam descobrir a causa. A história da bruxa circula entre eles com diferentes graus de crença. A verdade da maldição e o que cada morador sabe devem ser tratados separadamente nos diálogos.
+Maura, uma bruxa, amaldiçoou o povoado a nunca crescer. Os moradores associam as mortes ao canto do galo nos dias em que há mais de trinta pessoas em terra e ainda esperam descobrir a causa. A história da bruxa circula entre eles com diferentes graus de crença. A verdade da maldição e o que cada morador sabe devem ser tratados separadamente nos diálogos.
 
 Os moradores estão presos à ilha. Se alguém tenta cruzar a enseada sem ter sido escolhido, por mais que reme, acaba avistando o mesmo píer à frente. A escolha da vila abre a passagem para aquela pessoa. A tira azul torna a escolha pública. Os visitantes contam enquanto estão em terra, mas podem voltar ao mar no próprio barco.
 
@@ -22,17 +24,19 @@ Quando uma gravidez é anunciada, a vila escolhe quem vai partir e prende uma ti
 
 Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Quando embarcar, vai se despedir de Helena e Luana. Ele sabe que voltar para conhecer o bebê custaria uma vida.
 
-A chegada precisa apresentar um acontecimento que deixe os viajantes intrigados e motive a primeira investigação. O evento concreto ainda está em avaliação na spec 009. A motivação inicial deve ser compreensível antes de o jogador conhecer a maldição; o motivo para os três visitantes permanecerem também precisa de desenvolvimento narrativo.
+A chegada abre com a abertura da Lore (missão M01, *Trinta e três*): Artur conta a população, o aviso de embarque e a tira azul de Ivo dão ao jogador uma pergunta humana antes do sobrenatural (por que Ivo precisa deixar a família e por que Artur quer que os visitantes saiam). O motivo para permanecer é o vínculo com Ivo e Luana, sem impedimento físico: os visitantes continuam livres para voltar ao mar.
 
 ## Origem da maldição e condição de encerramento
 
-Há muito tempo, uma bruxa boa foi viver na ilha para encontrar paz e escapar de perseguições. Ao conhecer a comunidade, encontrou preconceito, brigas entre famílias e intolerância entre gerações. Sua ira deu origem à maldição. A possessão manifesta essa ira de forma extrema e leva o possuído a decidir matar.
+Há muito tempo, Maura, uma bruxa boa, foi viver na ilha para encontrar paz e escapar de perseguições. Ao conhecer a comunidade, encontrou preconceito, brigas entre famílias e intolerância entre gerações. Sua ira deu origem à maldição. A possessão manifesta essa ira de forma extrema e leva o possuído a decidir matar.
 
-A vila acredita que a bruxa era má; o jogador começa compartilhando essa versão. Pistas sobre sua vida e seus atos revelam gradualmente sua bondade, os conflitos dos moradores e a credibilidade de um idoso desacreditado. Esse idoso conheceu a bruxa pessoalmente e sabe que ela era boa. Ela lhe contou que a maldição acabaria quando fosse feita a festa de ações de graças e todos levassem algo de bom grado, sem saber que o faziam para encerrar a maldição. Ele tenta convencer os moradores a se unirem, mas é visto como louco e vive sozinho em uma casa pequena e afastada, entre as 12 moradias da ilha.
+A vila acredita que a bruxa era má; o jogador começa compartilhando essa versão. Pistas sobre sua vida e seus atos revelam gradualmente sua bondade, os conflitos dos moradores e a credibilidade de um idoso desacreditado. Esse idoso conheceu a bruxa pessoalmente e sabe que ela era boa. Ela lhe contou que a maldição acabaria quando fosse feita a festa de ações de graças e todos levassem algo de bom grado, sem saber que o faziam para encerrar a maldição. Ele tenta convencer os moradores a se unirem, mas é visto como louco e vive sozinho em uma casa pequena e afastada (a L4), entre as 12 moradias da ilha.
 
-O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma união sincera para realizar a festa. Revelar a condição da maldição não substitui a contribuição de bom grado e sem essa finalidade conhecida. O idoso nunca pode ser possuído nem morto por um possuído, pois entendia a bruxa. Ele é excluído tanto do sorteio de possessão quanto de todas as listas de vítimas. Ele será um dos idosos do elenco existente; sua identidade e a posição da casa afastada estão pendentes. Todos significa os moradores vivos que ainda estejam na ilha no momento da festa. Mortos, moradores que partiram e visitantes não são participantes obrigatórios. O idoso é a única exceção entre os moradores: ele conhece a finalidade contra a maldição e também contribui de bom grado. O protagonista pode descobrir o segredo e não está entre os participantes obrigatórios.
+O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma união sincera para realizar a festa. Revelar a condição da maldição não substitui a contribuição de bom grado e sem essa finalidade conhecida. O idoso nunca pode ser possuído nem morto por um possuído, pois entendia a bruxa. Ele é excluído tanto do sorteio de possessão quanto de todas as listas de vítimas. O idoso é Joaquim Neves, que vive sozinho na casa afastada L4. Todos significa os moradores vivos que ainda estejam na ilha no momento da festa. Mortos, moradores que partiram e visitantes não são participantes obrigatórios. O idoso é a única exceção entre os moradores: ele conhece a finalidade contra a maldição e também contribui de bom grado. O protagonista pode descobrir o segredo e não está entre os participantes obrigatórios.
 
 ## Ciclo diário da possessão
+
+**Estrutura da campanha (v0.7).** No lançamento, os possuídos são escritos e ordenados: Artur no dia 1, Luana no dia 2 e Ivo no dia 3, com epílogo no quarto amanhecer. Dentro de cada dia o jogador escolhe por onde investigar, a quem perguntar e a quem entregar a lagarta. O sorteio sistêmico descrito abaixo vale para um modo posterior, e as regras e os dados nascem parametrizados para isso. A morte é persistente: quem morre ao pôr do sol permanece morto nos dias seguintes. Cada possuído escrito tem três vítimas possíveis definidas pela autoria: Artur → Raul Marçal, Lídia Pires e Marina Costa; Luana → Teresa Faria, Clara Faria e Joana Nogueira; Ivo → Dalva Seixas, Mauro Neves e Osvaldo Seixas. Nenhuma é fonte única de pista necessária, e a festa continua viável com qualquer combinação de mortes dentro das listas.
 
 A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em terra para 33. O gatilho da possessão é haver **mais de 30 pessoas em terra ao amanhecer**.
 
@@ -43,10 +47,10 @@ A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em
 | Durante o dia | O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura uma lagarta rosa, em qualquer ordem. |
 | Entrega correta antes do pôr do sol | A possessão desaparece e a pessoa sobrevive. Isso não resolve automaticamente a maldição nem concede dias extras. |
 | Entrega à pessoa errada | A lagarta escapa. O inocente sobrevive e o possuído continua ameaçado. É possível reencontrá-la e tentar novamente antes do pôr do sol, sem ganhar tempo extra. |
-| Pôr do sol sem cura correta | O possuído mata uma pessoa sorteada entre três vítimas possíveis definidas para ele. Uma única exceção tira a própria vida. A morte ocorre fora de cena e a mensagem informa quem morreu. |
+| Pôr do sol sem cura correta | O possuído mata uma pessoa sorteada entre três vítimas possíveis definidas para ele. A morte ocorre fora de cena e a mensagem informa quem morreu. |
 | Fim do terceiro dia sem resolver a maldição | GAME OVER e reinício da partida. |
 
-O sorteio do amanhecer escolhe um morador vivo presente na ilha, excluindo o idoso. Os três visitantes contam na população, mas nunca são possuídos. Eles também não podem ser mortos por um possuído e ficam fora de todas as listas de vítimas. Para cada possuído comum, a autoria define três outras pessoas como vítimas possíveis, excluindo o idoso e os três visitantes; uma é sorteada se não houver cura. Uma única pessoa excepcional tira a própria vida em vez de matar outra; sua identidade ainda será definida. O usuário delegou a escolha dos três alvos de cada pessoa à autoria do dossiê. Não há morte inevitável se o possuído for curado a tempo. As personalidades e rotinas habituais permitem reconhecer mudanças de fala e atitude. Depois de uma cura, a próxima pessoa possuída deve ser outra. As mortes alteram conversas e relações na vila.
+O sorteio do amanhecer escolhe um morador vivo presente na ilha, excluindo o idoso. Os três visitantes contam na população, mas nunca são possuídos. Eles também não podem ser mortos por um possuído e ficam fora de todas as listas de vítimas. Para cada possuído comum, a autoria define três outras pessoas como vítimas possíveis, excluindo o idoso e os três visitantes; uma é sorteada se não houver cura. Não existe personagem que tire a própria vida: essa exceção foi removida do jogo na v0.7. O usuário delegou a escolha dos três alvos de cada pessoa à autoria do dossiê. Não há morte inevitável se o possuído for curado a tempo. As personalidades e rotinas habituais permitem reconhecer mudanças de fala e atitude. Depois de uma cura, a próxima pessoa possuída deve ser outra. As mortes alteram conversas e relações na vila.
 
 A partida dura no máximo três dias. Com 33 pessoas e uma morte por dia, os amanheceres têm 33, 32 e 31 pessoas; a terceira morte leva a 30 ao pôr do sol. Curas não estendem o prazo. É difícil, mas possível resolver a maldição no primeiro dia, antes de Ivo precisar partir. A vitória exige descobrir a condição de união e realizar a festa de ações de graças, com contribuições de bom grado e sem que os participantes conheçam sua finalidade contra a maldição. O relógio avança continuamente durante deslocamento e investigação; diálogos e leitura, incluindo o caderno, pausam o tempo. A festa exige a contribuição dos moradores vivos ainda presentes na ilha, sem exigir os visitantes ou quem morreu ou partiu. O idoso é a única exceção entre os moradores à exigência de desconhecer a finalidade da festa. Os três visitantes são protegidos tanto da possessão quanto de mortes causadas por ela. A duração real de cada dia ainda será calibrada. Na entrega errada, a lagarta escapa e pode ser procurada novamente antes do pôr do sol. O nome de trabalho da criatura é lagarta rosa.
 
@@ -68,11 +72,11 @@ A ilha mede cerca de 260 × 180 m no plano inicial e chega a 24 m acima do mar. 
 
 São 12 casas e cinco interiores previstos para a primeira versão do mapa: venda, sala comunitária, galpão e duas residências ligadas à investigação. A meta é chegar ao largo em cerca de um minuto e percorrer os principais pontos em três a quatro minutos a pé. As medidas serão revistas no teste de navegação.
 
-A decisão de que o idoso vive sozinho exige revisar a composição residencial abaixo: os idosos homens listados atualmente compartilham casas. Sua identidade e a redistribuição dos moradores entre as 12 casas permanecem pendentes; o total continua sendo de 30 moradores.
+Joaquim Neves vive sozinho na L4. Cecília Moura, que morava na L4, passa a morar na B3 com Teresa e Clara. A composição abaixo já reflete a mudança; o total continua sendo de 30 moradores em 12 casas.
 
-Os três visitantes começam sem nomes definidos. O protagonista usa jaqueta azul e mochila. Uma amiga usa camisa coral e bolsa lateral. O outro amigo usa corta-vento verde e boné claro. Cada morador terá nome, história e retrato individual. As fichas atuais definem família e função. Biografias e retratos individuais entram na produção do elenco.
+Os três visitantes são Nilo, Lara e Breno. Nilo, o protagonista, usa jaqueta azul e mochila. Lara usa camisa coral e bolsa lateral. Breno usa corta-vento verde e boné claro. Cada morador terá nome, história e retrato individual. As fichas atuais definem família e função. Biografias e retratos individuais entram na produção do elenco.
 
-### Casas baixas · 10 moradores
+### Casas baixas · 11 moradores
 
 | Casa | Morador | Idade | Família | Função na ilha |
 | --- | --- | ---: | --- | --- |
@@ -84,14 +88,14 @@ Os três visitantes começam sem nomes definidos. O protagonista usa jaqueta azu
 | B2 | **Bia Pires** | 11 | Filha de Nuno e Lídia | Estuda na sala comunitária e costuma desenhar os barcos da enseada. |
 | B3 | **Teresa Faria** | 67 | Mãe de Clara e irmã de Amélia (A2) | Organiza a troca de livros entre as famílias na sala comunitária. É a mulher de cardigã claro da ilustração. |
 | B3 | **Clara Faria** | 36 | Filha de Teresa | Prepara refeições por encomenda para os moradores na cozinha de casa. |
+| B3 | **Cecília Moura** | 59 | Mora com Teresa e Clara | Coordena as reuniões do vilarejo, os avisos do largo e as escalas dos mutirões. |
 | B4 | **Raul Marçal** | 44 | Irmão de Artur (B1) e pai de Nina | Repara cascos e motores no galpão do cais. |
 | B4 | **Nina Marçal** | 22 | Filha de Raul | Ajuda na oficina, cuida das ferramentas e faz pequenos reparos de madeira. |
 
-### Casas altas · 12 moradores
+### Casas altas · 11 moradores
 
 | Casa | Morador | Idade | Família | Função na ilha |
 | --- | --- | ---: | --- | --- |
-| A1 | **Joaquim Neves** | 72 | Casado com Elisa, pai de Mauro e avô de Duda | Cuida das mudas e troca sementes com os vizinhos. |
 | A1 | **Elisa Neves** | 68 | Casada com Joaquim, mãe de Mauro e avó de Duda | Faz conservas e abastece a venda. |
 | A1 | **Mauro Neves** | 43 | Filho de Joaquim e Elisa, pai de Duda | Mantém as hortas da encosta e distribui legumes no largo. |
 | A1 | **Duda Neves** | 14 | Filha de Mauro e neta de Joaquim e Elisa | Estuda na sala comunitária e ajuda a colher e separar verduras. |
@@ -115,7 +119,7 @@ Os três visitantes começam sem nomes definidos. O protagonista usa jaqueta azu
 | L2 | **Marina Costa** | 42 | Casada com Inês | Cuida das luminárias do cais e do largo e faz pequenos reparos elétricos. |
 | L3 | **Vítor Gomes** | 65 | Pai de André | Pesca perto da costa e fornece parte do pescado da venda. |
 | L3 | **André Gomes** | 32 | Filho de Vítor | Pesca com o pai e limpa e conserva o pescado no galpão. |
-| L4 | **Cecília Moura** | 59 | Mora sozinha | Coordena as reuniões do vilarejo, os avisos do largo e as escalas dos mutirões. |
+| L4 | **Joaquim Neves** | 72 | Marido de Elisa, pai de Mauro e avô de Duda; vive sozinho | Cuida das mudas e troca sementes com os vizinhos. |
 
 ## Personalidade dos 30 moradores
 
@@ -257,10 +261,10 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 
 ## Decisões em aberto
 
-- Nome do vilarejo e nomes dos três visitantes.
-- Acontecimento inicial que motiva a investigação e motivo dos visitantes para ficar; identidade do idoso que conheceu a bruxa; identidade da exceção que tira a própria vida; três alvos de cada possuído comum.
-- Posição da casa afastada e duração real de cada dia.
+- Contagem do amanhecer com mortes persistentes: a sequência 33/32/31 supõe o gatilho de mais de 30 em terra; definir se a possessão escrita ignora o gatilho numérico e o que acontece se Ivo não for curado no dia 3 (game over ou festa ainda possível).
+- Duração real de cada dia e dificuldade (playtest).
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
+- Estado civil de Joaquim e Elisa: ele vive sozinho na L4 e as cenas de Elisa na Lore precisam de revisão.
 - Plataformas, controles finais, versão do Unity e configuração final de renderização.
 
 ## Referências do projeto
