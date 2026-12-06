@@ -5,8 +5,11 @@
 - [x] T3 (perfil day em case-loader.mjs; 10 testes; 39/39 verdes, 2026-12-05) Extensões opcionais do contrato (`clock`, `victims`, `caterpillar`, `possessed`) em `case-loader.mjs`/`validation.mjs`; testes da 009 seguem verdes.
 - [x] T4 (data/dia1-texto.json; 11 personagens, 24 pistas, 7 conclusões) `data/dia1-texto.json` (falas e locais dos 7 personagens; novas marcadas como proposta) via `game-designer`.
 - [x] T5 (scripts/build-dia1.mjs gera case-dia1.json; 35 interações; 50/50 testes; validate.mjs da 009 não se aplica ao Dia 1, coberto por T8) `scripts/build-dia1.mjs` gerando `data/case-dia1.json` a partir do grafo + texto; `validate.mjs` ok.
-- [ ] T6 Interface: seletor de caso, contador de ações, entrega da lagarta, pôr do sol, `views/notebook.mjs` (fato, depoimento, hipótese, confronto).
-- [ ] T7 `src/session-log.mjs`, botão "Exportar sessão" e teste de log sem dados pessoais.
+- [~] T6 Interface: seletor de caso, contador de ações, entrega da lagarta, pôr do sol, `views/notebook.mjs` (fato, depoimento, hipótese, confronto).
+- [x] T7 (session-log.mjs; botão de exportar na interface em T6) `src/session-log.mjs`, botão "Exportar sessão" e teste de log sem dados pessoais.
+- [ ] T6b Mecânica de conclusão aprovada (docs/design/mecanica-conclusao.md): grafo com E26–E29, `refutedBy`, `signOf`, `reliability`; verificador atualizado; texto das 4 pistas e 3 reações de «Mostrar».
+- [ ] T6c Motor: `confront`, `canAccuse`, entrega com pessoa e peças, custo de chute (padrão 3), log `chute`; testes.
+- [ ] T6d Interface: sinal de conflito no caderno, Confrontar com «Contradiz», entrega com seleção de pessoa e peças, diálogo Perguntar/Mostrar.
 - [x] T8 (tests/dia1.content.test.mjs; 59/59; 17 alternativas alcançáveis; busca dirigida por monotonia, BFS completa estourou memória) `tests/dia1.content.test.mjs`: duas rotas por conclusão no jogo, entrega errada e certa, sorteio só entre vítimas, semente reproduzível.
 - [ ] T9 Partida completa no navegador (cura, entrega errada, morte) com capturas em `evidencias/`; README de `Tools/MysteryWeb` atualizado.
 - [ ] T10 `docs/playtest/protocolo-dia1.md` e `docs/playtest/relatorio-dia1.md` (modelo).
