@@ -64,6 +64,7 @@ namespace Freyja.Prototype
         private bool hasTarget;
 
         private SmartObjectCandidate active;
+        private bool bodyDisabledByInteraction;
         private ReservationHandle handle;
         private bool hasHandle;
         private bool sitAnimationStarted;
@@ -255,6 +256,10 @@ namespace Freyja.Prototype
                 return;
             }
 
+            // A capsula do jogador sobrepoe o colisor do banco na pose e o CharacterController a empurraria para fora;
+            // enquanto sentado o corpo fica desligado (Tick ignora body desabilitado) e o personagem e posicionado pela pose.
+            bodyDisabledByInteraction = true;
+            player.Body.enabled = false;
             player.ResetTo(pose.position, pose.rotation);
             expectedPosition = transform.position;
             sitAnimationStarted = PlayState(SittingIdleLoop, blendDuration);
@@ -318,6 +323,11 @@ namespace Freyja.Prototype
         private void RestoreControl()
         {
             if (player == null) return;
+            if (bodyDisabledByInteraction)
+            {
+                bodyDisabledByInteraction = false;
+                if (player.Body != null) player.Body.enabled = true;
+            }
             player.SetMoveInput(Vector2.zero);
             // A sessao e dona do controle: respeita modal, foco e captura atuais em vez do valor salvo.
             player.ControlEnabled = session != null

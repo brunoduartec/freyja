@@ -24,8 +24,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4074477313017736080}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.5, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: -0.9983209, z: 0, w: 0.05792688}
+  m_LocalPosition: {x: 0.34184763, y: 0, z: 1.6053767}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -55,8 +55,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5082320796974020476}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: -0.7071068}
-  m_LocalPosition: {x: 1.5, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0.9901576, z: 0, w: -0.13995712}
+  m_LocalPosition: {x: 0.2898118, y: 0, z: 0.8141543}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -171,3 +171,6 @@ MonoBehaviour:
     approach: {fileID: 3578540034812039093}
     pose: {fileID: 1682926889105883567}
     enabled: 1
+    sourceProfileId: stone-well-collect-water
+    sourceRevision: 1
+    sourceHash: 5e02059a5f7dadd646c6fe534c451d1bfb651b0edd385343e0b58dfd2c89fc4c
