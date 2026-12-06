@@ -1,8 +1,8 @@
 # Tarefas · 161
 
 - [x] T1 (levantamento-motor.md) Levantamento do motor (`Tools/MysteryWeb`): contratos, pontos de extensão, testes existentes; registrar em `levantamento-motor.md`.
-- [ ] T2 `src/day.mjs`: relógio por ações, lagarta, entrega, pôr do sol com semente, fim do Dia 1 + `tests/day.test.mjs`.
-- [ ] T3 Extensões opcionais do contrato (`clock`, `victims`, `caterpillar`, `possessed`) em `case-loader.mjs`/`validation.mjs`; testes da 009 seguem verdes.
+- [x] T2 (src/day.mjs; 10 testes) `src/day.mjs`: relógio por ações, lagarta, entrega, pôr do sol com semente, fim do Dia 1 + `tests/day.test.mjs`.
+- [x] T3 (perfil day em case-loader.mjs; 10 testes; 39/39 verdes, 2026-12-05) Extensões opcionais do contrato (`clock`, `victims`, `caterpillar`, `possessed`) em `case-loader.mjs`/`validation.mjs`; testes da 009 seguem verdes.
 - [ ] T4 `data/dia1-texto.json` (falas e locais dos 7 personagens; novas marcadas como proposta) via `game-designer`.
 - [ ] T5 `scripts/build-dia1.mjs` gerando `data/case-dia1.json` a partir do grafo + texto; `validate.mjs` ok.
 - [ ] T6 Interface: seletor de caso, contador de ações, entrega da lagarta, pôr do sol, `views/notebook.mjs` (fato, depoimento, hipótese, confronto).

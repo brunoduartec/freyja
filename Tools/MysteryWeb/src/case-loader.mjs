@@ -5,6 +5,8 @@ const idPattern = /^[a-z][a-z0-9_-]*$/;
 export function validateCase(data) {
   assert(data && typeof data === 'object', 'Caso inválido');
   assert(idPattern.test(data.id) && Number.isInteger(data.version) && data.version > 0, 'Identificação do caso inválida');
+  assert(data.profile === undefined || ['pilot','day'].includes(data.profile), 'Perfil desconhecido');
+  const day = data.profile === 'day';
   for (const key of ['title','introduction','question']) assert(typeof data[key] === 'string' && data[key].length > 0, `Texto do caso ausente: ${key}`);
   const groups = ['characters', 'origins', 'claims', 'evidence', 'interactions', 'hypotheses', 'scenarios'];
   const ids = {};
@@ -17,10 +19,10 @@ export function validateCase(data) {
       ids[group].add(item.id);
     }
   }
-  assert(data.characters.length === 3, 'O piloto exige três personagens');
+  assert(day ? data.characters.length >= 1 : data.characters.length === 3, day ? 'O dia exige ao menos um personagem' : 'O piloto exige três personagens');
   assert(data.scenarios.length > 0, 'Cenários ausentes');
-  assert(data.evidence.length >= 6 && data.evidence.length <= 9, 'O piloto exige seis a nove evidências');
-  assert(Array.isArray(data.markers) && data.markers.length <= 4 && new Set(data.markers).size === data.markers.length, 'Marcadores inválidos');
+  assert(day ? data.evidence.length >= 1 && data.evidence.length <= 40 : data.evidence.length >= 6 && data.evidence.length <= 9, day ? 'O dia exige de uma a quarenta evidências' : 'O piloto exige seis a nove evidências');
+  assert(Array.isArray(data.markers) && data.markers.length <= (day ? 8 : 4) && new Set(data.markers).size === data.markers.length, 'Marcadores inválidos');
   const ref = (group, id) => assert(ids[group].has(id), `${group}: referência inválida ${id}`);
   const refs = (group, values) => { assert(Array.isArray(values), `${group}: referências devem ser lista`); values.forEach(id => ref(group, id)); };
   const markerRefs = values => { assert(Array.isArray(values), 'Marcadores devem ser lista'); values.forEach(id => assert(data.markers.includes(id), `Marcador inválido ${id}`)); };
@@ -38,6 +40,7 @@ export function validateCase(data) {
   for (const c of data.characters) {
     assert(typeof c.name === 'string' && c.name.length, `Nome ausente ${c.id}`);
     position(c.position, c.id);
+    if (day && !c.portrait) continue;
     const rect = c.portrait?.rect;
     assert(rect && ['x','y','width','height'].every(k => Number.isFinite(rect[k])), `Retrato inválido ${c.id}`);
     assert(rect.x >= 0 && rect.y >= 0 && rect.width > 0 && rect.height > 0 && rect.x + rect.width <= 1 && rect.y + rect.height <= 1, `Retângulo inválido ${c.id}`);
@@ -80,8 +83,9 @@ export function validateCase(data) {
     refs('evidence', list(h.contradictions));
     for (const alt of h.alternatives) {
       refs('evidence', alt.evidenceIds);
-      assert(alt.evidenceIds.length >= 2 && new Set(alt.evidenceIds).size === alt.evidenceIds.length, `Regra vazia ou repetida ${h.id}`);
-      assert(Number.isInteger(alt.minOrigins) && alt.minOrigins >= 2, `Origens insuficientes ${h.id}`);
+      const minEvidence = day ? 1 : 2;
+      assert(alt.evidenceIds.length >= minEvidence && new Set(alt.evidenceIds).size === alt.evidenceIds.length, `Regra vazia ou repetida ${h.id}`);
+      assert(Number.isInteger(alt.minOrigins) && alt.minOrigins >= minEvidence, `Origens insuficientes ${h.id}`);
       const origins = new Set(alt.evidenceIds.map(id => data.evidence.find(e => e.id === id).origin_id));
       assert(origins.size >= alt.minOrigins, `Origens compartilhadas em ${h.id}`);
     }
@@ -103,7 +107,16 @@ export function validateCase(data) {
     assetIds.add(asset.id);
     assert(typeof asset.path === 'string' && /^assets\/[a-zA-Z0-9._/-]+$/.test(asset.path) && !asset.path.includes('..'), `Caminho de asset inválido ${asset.id}`);
   }
-  for (const c of data.characters) assert(assetIds.has(c.portrait.asset), `Asset do retrato não existe: ${c.id}`);
+  for (const c of data.characters) if (c.portrait) assert(assetIds.has(c.portrait.asset), `Asset do retrato não existe: ${c.id}`);
+  if (data.clock !== undefined) assert(data.clock && Number.isInteger(data.clock.actions) && data.clock.actions >= 1 && data.clock.actions <= 100, 'Relógio inválido');
+  if (data.victims !== undefined) refs('characters', data.victims);
+  if (data.possessed !== undefined) ref('characters', data.possessed);
+  if (data.caterpillar !== undefined) {
+    const cat = data.caterpillar;
+    assert(cat && Array.isArray(cat.foundBy) && cat.foundBy.length > 0, 'Lagarta sem pistas de localização');
+    refs('evidence', cat.foundBy);
+    assert(typeof cat.location === 'string' && cat.location.length > 0, 'Local da lagarta inválido');
+  }
   return data;
 }
 
