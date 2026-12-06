@@ -1,0 +1,12 @@
+# Tarefas · 160
+
+- [ ] T1 Levantamento: GDD v0.7, Lore (M01–M04), spec 009 (contratos); listar conclusões necessárias do Dia 1, pistas candidatas e regras já decididas.
+- [ ] T2 `game-designer`: opções e tabelas numéricas para as duas pendências (contagem do amanhecer; Ivo sem cura no dia 3).
+- [ ] T3 Rodada de decisão com o usuário; gravar em `docs/canon/decisoes-v0.7.md` ("Decisões pós-v0.7") e atualizar o GDD para v0.7.1.
+- [ ] T4 `docs/design/biblia-mecanicas.md` (todas as seções, casos de borda com exemplo numérico).
+- [ ] T5 `docs/design/grafo-pistas-dia1.json` e `.md` (M01–M04, 2 ou mais rotas por conclusão).
+- [ ] T6 `implementer`: `Tools/Design/verify_clue_graph.py` e grafo defeituoso de teste.
+- [ ] T7 `docs/design/matriz-sinais-dia1.md` e `docs/design/fluxos-ux.md`.
+- [ ] T8 Rodar o verificador, corrigir lacunas do grafo e registrar a saída em `specs/160-biblia-mecanicas-pistas/evidencias.md`.
+- [ ] T9 `validator`: revisão independente da bíblia em 3 cenários, diff sem `Freyja/`, conferência dos critérios SC-001 a SC-005.
+- [ ] T10 Registrar encaminhamentos (protótipo, playtest, pesquisa) em `specs/backlog/`; atualizar `specs/README.md` e `docs/ROADMAP.md`; commit e integrar à `main` após aceite.
