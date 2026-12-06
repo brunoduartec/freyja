@@ -11,7 +11,7 @@
 | **Nuno Pires** | Metódico e discreto; fala baixo sobre a partida de um morador | Anuncia embarques sem data e chama moradores pelo número da casa | Normal. Fonte (E05) |
 | **Luana Batista** | Protetora e questionadora; procura ouvir quem participou da escolha do pai | Termina as frases dos outros com a voz de Ivo | Normal. Possuída só no dia 2 |
 
-## Sinais de Artur no Dia 1 (derivados da ficha)
+## Sinais de Artur no Dia 1 (1, 2 e 4 derivados da ficha; 3 e 5 são propostas de autoria)
 
 1. **Fala.** Chama pessoas por número ("o dois", "o onze") em vez de nome; pergunta de novo quem está em terra.
 2. **Rotina.** Deixa de conferir o caderno no horário habitual; risca nomes de quem continua na ilha.
