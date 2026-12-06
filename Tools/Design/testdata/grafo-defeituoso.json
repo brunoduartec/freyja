@@ -1,0 +1,11 @@
+{"possible_victims": ["raul"],
+ "evidence": [
+  {"id": "A", "text": "a", "nature": "observation", "source": "x", "access": "explore", "origin_id": "O1", "requires": ["B"]},
+  {"id": "B", "text": "b", "nature": "observation", "source": "y", "access": "explore", "origin_id": "O2", "requires": ["A"]},
+  {"id": "C", "text": "c", "nature": "testimony", "source": "raul", "access": "talk", "origin_id": "O3", "requires": []},
+  {"id": "D", "text": "d", "nature": "testimony", "source": "z", "access": "talk", "origin_id": "O4", "requires": ["ZZ"]}
+ ],
+ "conclusions": [
+  {"id": "K1", "text": "rota única", "alternatives": [["C"]]},
+  {"id": "K2", "text": "ciclo", "alternatives": [["A"], ["B"]]}
+ ]}
