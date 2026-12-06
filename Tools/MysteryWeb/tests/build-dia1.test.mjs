@@ -14,7 +14,7 @@ test('constrói caso day válido pelo validateCase', () => {
   assert.doesNotThrow(() => validateCase(data));
   assert.equal(data.profile, 'day');
   assert.equal(data.version, 1);
-  assert.deepEqual(data.clock, {actions: 24});
+  assert.deepEqual(data.clock, {actions: 24, wrongDeliveryCost: 1});
   assert.equal(data.possessed, 'artur');
   assert.deepEqual(data.markers, []);
 });

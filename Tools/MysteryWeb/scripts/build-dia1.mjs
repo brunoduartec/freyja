@@ -8,6 +8,7 @@ import { validateCase } from '../src/case-loader.mjs';
 
 const DEFAULTS = {
   clockActions: 24,
+  wrongDeliveryCost: 1,
   victims: ['raul', 'lidia', 'marina'],
   possessed: 'artur',
   caterpillar: { foundBy: ['E15', 'E13', 'E14'], location: 'horta' },
@@ -112,7 +113,7 @@ export function buildCase(graph, text, options = {}) {
 
   const data = {
     id: meta.id, version: 1, profile: 'day', title: meta.title, introduction: meta.introduction, question: meta.question,
-    clock: { actions: cfg.clockActions }, victims: cfg.victims, possessed: cfg.possessed,
+    clock: { actions: cfg.clockActions, wrongDeliveryCost: cfg.wrongDeliveryCost }, victims: cfg.victims, possessed: cfg.possessed,
     caterpillar: { foundBy: cfg.caterpillar.foundBy.map(low), location: cfg.caterpillar.location },
     markers: [], characters: characterList, origins: [...origins.values()], claims, evidence, interactions, hypotheses,
     scenarios: [{ id: 'dia1', title: 'Dia 1', opening: meta.opening, prepareActions: [], lostSources: [] }],

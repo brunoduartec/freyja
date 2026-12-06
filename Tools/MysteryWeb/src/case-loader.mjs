@@ -109,6 +109,7 @@ export function validateCase(data) {
   }
   for (const c of data.characters) if (c.portrait) assert(assetIds.has(c.portrait.asset), `Asset do retrato não existe: ${c.id}`);
   if (data.clock !== undefined) assert(data.clock && Number.isInteger(data.clock.actions) && data.clock.actions >= 1 && data.clock.actions <= 100, 'Relógio inválido');
+  if (data.clock?.wrongDeliveryCost !== undefined) assert(Number.isInteger(data.clock.wrongDeliveryCost) && data.clock.wrongDeliveryCost >= 1 && data.clock.wrongDeliveryCost <= 10, 'Custo da entrega errada inválido');
   if (data.victims !== undefined) refs('characters', data.victims);
   if (data.possessed !== undefined) ref('characters', data.possessed);
   if (data.caterpillar !== undefined) {

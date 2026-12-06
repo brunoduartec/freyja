@@ -76,6 +76,20 @@ test('chaves novas rejeitam valores inválidos (clock)', () => {
   }
 });
 
+test('wrongDeliveryCost é opcional e aceita inteiros de 1 a 10', () => {
+  for (const wrongDeliveryCost of [undefined, 1, 5, 10]) {
+    const data = dayCase(); data.clock = {actions: 12, wrongDeliveryCost};
+    assert.doesNotThrow(() => validateCase(data), String(wrongDeliveryCost));
+  }
+});
+
+test('wrongDeliveryCost fora de 1..10 ou não inteiro é rejeitado', () => {
+  for (const wrongDeliveryCost of [0, 11, 2.5, '3', null, -1]) {
+    const data = dayCase(); data.clock = {actions: 12, wrongDeliveryCost};
+    assert.throws(() => validateCase(data), /Custo da entrega errada inválido/, String(wrongDeliveryCost));
+  }
+});
+
 test('chaves novas rejeitam valores inválidos (victims)', () => {
   const unknown = dayCase(); unknown.victims = ['ghost'];
   assert.throws(() => validateCase(unknown), /referência inválida ghost/);

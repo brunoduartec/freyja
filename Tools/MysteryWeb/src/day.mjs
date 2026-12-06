@@ -57,6 +57,8 @@ export function deliver(data, day, characterId) {
     next.log.push({kind: 'caterpillar', event: 'delivered', characterId, correct: true});
     return result(next, `${nameOf(data, characterId)} foi libertado da lagarta.`);
   }
+  const extra = (data.clock?.wrongDeliveryCost ?? 1) - 1;
+  next.remaining = Math.max(0, next.remaining - extra);
   next.caterpillar = 'hidden';
   next.wrongDeliveries += 1;
   next.log.push({kind: 'caterpillar', event: 'delivered', characterId, correct: false});

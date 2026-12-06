@@ -39,6 +39,31 @@ test('entrega errada não encerra o dia e não dá ações extras', () => {
   assert.equal(isSunset(after.day), false);
 });
 
+test('entrega errada gasta wrongDeliveryCost ações no total, sem ficar abaixo de 0', () => {
+  const data = {...dayData(), clock:{actions:5, wrongDeliveryCost:3}};
+  const held = ok(takeCaterpillar(data, createDay(data), ['report']));
+  assert.equal(held.remaining, 4);
+  const after = ok(deliver(data, held, 'artur'));
+  assert.equal(after.remaining, 1);
+  assert.equal(after.wrongDeliveries, 1);
+  assert.equal(after.over, false);
+  const low = {...dayData(), clock:{actions:2, wrongDeliveryCost:10}};
+  const heldLow = ok(takeCaterpillar(low, createDay(low), ['report']));
+  const floored = ok(deliver(low, heldLow, 'artur'));
+  assert.equal(floored.remaining, 0);
+  assert.equal(isSunset(floored), true);
+});
+
+test('custo padrão da entrega errada é 1 e a entrega certa custa 1 com qualquer custo configurado', () => {
+  const data = {...dayData(), clock:{actions:5, wrongDeliveryCost:4}};
+  const held = ok(takeCaterpillar(data, createDay(data), ['report']));
+  const cured = ok(deliver(data, held, 'teresa'));
+  assert.equal(cured.remaining, 3);
+  const plain = dayData();
+  const heldPlain = ok(takeCaterpillar(plain, createDay(plain), ['report']));
+  assert.equal(ok(deliver(plain, heldPlain, 'artur')).remaining, 1);
+});
+
 test('entrega certa cura e encerra o dia', () => {
   const data = dayData();
   const held = ok(takeCaterpillar(data, createDay(data), ['report']));
