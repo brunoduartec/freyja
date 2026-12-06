@@ -1,6 +1,6 @@
 # Tarefas · 161
 
-- [ ] T1 Levantamento do motor (`Tools/MysteryWeb`): contratos, pontos de extensão, testes existentes; registrar em `levantamento-motor.md`.
+- [x] T1 (levantamento-motor.md) Levantamento do motor (`Tools/MysteryWeb`): contratos, pontos de extensão, testes existentes; registrar em `levantamento-motor.md`.
 - [ ] T2 `src/day.mjs`: relógio por ações, lagarta, entrega, pôr do sol com semente, fim do Dia 1 + `tests/day.test.mjs`.
 - [ ] T3 Extensões opcionais do contrato (`clock`, `victims`, `caterpillar`, `possessed`) em `case-loader.mjs`/`validation.mjs`; testes da 009 seguem verdes.
 - [ ] T4 `data/dia1-texto.json` (falas e locais dos 7 personagens; novas marcadas como proposta) via `game-designer`.
