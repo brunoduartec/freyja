@@ -18,6 +18,20 @@ test('caso day mínimo válido: 1 personagem sem retrato e hipótese de 1 evidê
   assert.doesNotThrow(() => validateCase(dayCase()));
 });
 
+test('perfil day aceita observação de comportamento de uma pessoa', () => {
+  const data = dayCase();
+  data.evidence.push({id:'seen',origin_id:'origin_a',source:{kind:'person',id:'ivo',label:'Ivo'},nature:'observation',claimIds:['claim_a']});
+  data.interactions[0].lines[1].effects.evidence.push('seen');
+  data.hypotheses[0].alternatives[0] = {evidenceIds:['report','seen'],minOrigins:1};
+  assert.doesNotThrow(() => validateCase(data));
+});
+
+test('perfil pilot continua rejeitando observação atribuída a pessoa', () => {
+  const data = fixture();
+  data.evidence[1].source = {kind:'person',id:'ivo',label:'Ivo'};
+  assert.throws(() => validateCase(data), /Observação mal atribuída record/);
+});
+
 test('caso day aceita chaves novas válidas', () => {
   const data = dayCase();
   data.clock = {actions: 12};

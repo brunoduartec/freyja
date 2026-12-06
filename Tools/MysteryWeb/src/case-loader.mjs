@@ -54,7 +54,7 @@ export function validateCase(data) {
     assert(e.source && ['person','document','place','object'].includes(e.source.kind) && typeof e.source.id === 'string' && e.source.label, `Fonte inválida ${e.id}`);
     if (e.source.kind === 'person') ref('characters', e.source.id);
     assert(e.nature !== 'testimony' || e.source.kind === 'person', `Depoimento sem pessoa ${e.id}`);
-    assert(e.nature !== 'observation' || e.source.kind !== 'person', `Observação mal atribuída ${e.id}`);
+    assert(e.nature !== 'observation' || e.source.kind !== 'person' || day, `Observação mal atribuída ${e.id}`);
   }
   for (const interaction of data.interactions) {
     assert(Boolean(interaction.characterId) !== Boolean(interaction.point), `Interação precisa de pessoa ou ponto ${interaction.id}`);

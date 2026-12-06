@@ -3,8 +3,8 @@
 - [x] T1 (levantamento-motor.md) Levantamento do motor (`Tools/MysteryWeb`): contratos, pontos de extensão, testes existentes; registrar em `levantamento-motor.md`.
 - [x] T2 (src/day.mjs; 10 testes) `src/day.mjs`: relógio por ações, lagarta, entrega, pôr do sol com semente, fim do Dia 1 + `tests/day.test.mjs`.
 - [x] T3 (perfil day em case-loader.mjs; 10 testes; 39/39 verdes, 2026-12-05) Extensões opcionais do contrato (`clock`, `victims`, `caterpillar`, `possessed`) em `case-loader.mjs`/`validation.mjs`; testes da 009 seguem verdes.
-- [ ] T4 `data/dia1-texto.json` (falas e locais dos 7 personagens; novas marcadas como proposta) via `game-designer`.
-- [ ] T5 `scripts/build-dia1.mjs` gerando `data/case-dia1.json` a partir do grafo + texto; `validate.mjs` ok.
+- [x] T4 (data/dia1-texto.json; 11 personagens, 24 pistas, 7 conclusões) `data/dia1-texto.json` (falas e locais dos 7 personagens; novas marcadas como proposta) via `game-designer`.
+- [x] T5 (scripts/build-dia1.mjs gera case-dia1.json; 35 interações; 50/50 testes; validate.mjs da 009 não se aplica ao Dia 1, coberto por T8) `scripts/build-dia1.mjs` gerando `data/case-dia1.json` a partir do grafo + texto; `validate.mjs` ok.
 - [ ] T6 Interface: seletor de caso, contador de ações, entrega da lagarta, pôr do sol, `views/notebook.mjs` (fato, depoimento, hipótese, confronto).
 - [ ] T7 `src/session-log.mjs`, botão "Exportar sessão" e teste de log sem dados pessoais.
 - [ ] T8 `tests/dia1.content.test.mjs`: duas rotas por conclusão no jogo, entrega errada e certa, sorteio só entre vítimas, semente reproduzível.

@@ -1,0 +1,766 @@
+{
+  "meta": {
+    "id": "dia1-artur",
+    "title": "Dia 1: o caderno do cais",
+    "introduction": "Vocês acabam de atracar na Ilha dos Trinta. Artur fecha o caderno de partidas e pergunta quando vão soltar as amarras. Ivo, com uma tira azul presa à manga, evita olhar para a filha. Há luz até o fim da tarde.",
+    "question": "Por que a vila quer Ivo longe da família, por que Artur tem pressa em ver os visitantes partirem, e o que mudou em Artur desde a manhã?",
+    "opening": "Nilo desce primeiro. Do cais, Artur conta cabeças em voz baixa e ergue os olhos para vocês. Luana aponta a manga do pai: «Dizem que ele aceitou ir embora. Mas por que ele deixaria a gente justo agora, antes de o bebê nascer?» Ivo baixa os olhos."
+  },
+  "characters": {
+    "artur": {
+      "name": "Artur Marçal",
+      "profile": "Cuida do cais e registra chegadas e partidas. Vigilante e protetor; sob pressão, repete perguntas sobre horários e confere o caderno.",
+      "position": {
+        "x": 0.55,
+        "y": 0.77
+      }
+    },
+    "rosa": {
+      "name": "Rosa Marçal",
+      "profile": "Remenda redes e separa o pescado para a venda. Franca e prática; demonstra afeto dividindo trabalho e comida.",
+      "position": {
+        "x": 0.68,
+        "y": 0.55
+      }
+    },
+    "caio": {
+      "name": "Caio Marçal",
+      "profile": "Filho de Artur e Rosa. Ajuda nas amarrações e leva pedidos do cais ao largo. Impaciente para provar que dá conta.",
+      "position": {
+        "x": 0.6,
+        "y": 0.8
+      }
+    },
+    "nuno": {
+      "name": "Nuno Pires",
+      "profile": "Coordena o abastecimento no cais e combina embarques com Artur. Metódico e discreto; fala baixo quando o assunto é a partida de alguém.",
+      "position": {
+        "x": 0.47,
+        "y": 0.8
+      }
+    },
+    "rita": {
+      "name": "Rita Nogueira",
+      "profile": "Ajuda no balcão da venda e anota pedidos. Perspicaz e impaciente com meias verdades.",
+      "position": {
+        "x": 0.38,
+        "y": 0.52
+      }
+    },
+    "joaquim": {
+      "name": "Joaquim Neves",
+      "profile": "Vive sozinho na casa afastada e cuida das mudas. Paciente, compara tudo com o cultivo e conta os fatos pelas estações.",
+      "position": {
+        "x": 0.88,
+        "y": 0.28
+      }
+    },
+    "luana": {
+      "name": "Luana Batista",
+      "profile": "Filha de Ivo e Helena. Organiza os livros da sala comunitária. Protetora e questionadora; quer entender a escolha do pai.",
+      "position": {
+        "x": 0.35,
+        "y": 0.3
+      }
+    },
+    "ivo": {
+      "name": "Ivo Batista",
+      "profile": "Conserta muretas e degraus da encosta. Gentil e contido; demora a voltar para casa desde que recebeu a tira azul.",
+      "position": {
+        "x": 0.2,
+        "y": 0.45
+      }
+    },
+    "raul": {
+      "name": "Raul Marçal",
+      "profile": "Irmão de Artur. Repara cascos e motores no galpão. Teimoso e econômico nas palavras.",
+      "position": {
+        "x": 0.42,
+        "y": 0.88
+      }
+    },
+    "lidia": {
+      "name": "Lídia Pires",
+      "profile": "Reúne os pedidos das famílias e confere a carga no cais. Organizada e atenta a quem costuma ficar por último.",
+      "position": {
+        "x": 0.52,
+        "y": 0.7
+      }
+    },
+    "marina": {
+      "name": "Marina Costa",
+      "profile": "Cuida das luminárias do cais e do largo. Pragmática e de humor seco; gosta de verificar pessoalmente o que falhou.",
+      "position": {
+        "x": 0.45,
+        "y": 0.62
+      }
+    }
+  },
+  "places": {
+    "galpao": {
+      "kind": "place",
+      "label": "Galpão do cais",
+      "point": {
+        "x": 0.45,
+        "y": 0.85
+      }
+    },
+    "cais": {
+      "kind": "place",
+      "label": "Cais",
+      "point": {
+        "x": 0.56,
+        "y": 0.82
+      }
+    },
+    "sala_comunitaria": {
+      "kind": "place",
+      "label": "Sala comunitária",
+      "point": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    },
+    "horta": {
+      "kind": "place",
+      "label": "Horta da encosta",
+      "point": {
+        "x": 0.22,
+        "y": 0.28
+      }
+    },
+    "casa_b1": {
+      "kind": "place",
+      "label": "Casa dos Marçal (B1)",
+      "point": {
+        "x": 0.7,
+        "y": 0.52
+      }
+    },
+    "enseada": {
+      "kind": "place",
+      "label": "Enseada",
+      "point": {
+        "x": 0.88,
+        "y": 0.86
+      }
+    }
+  },
+  "objects": {
+    "ivo": null
+  },
+  "evidence": {
+    "E01": {
+      "title": "Aviso de embarque",
+      "description": "No quadro do galpão: embarque de Ivo Batista previsto para a tarde do terceiro dia, com o visto de Nuno no canto.",
+      "interaction": {
+        "title": "Ler o aviso afixado",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Folha pregada no quadro. «Embarque: Ivo Batista. Tarde do terceiro dia.» No canto, um visto a lápis."
+          },
+          {
+            "speaker": "Observação",
+            "text": "A data está escrita com cuidado. O papel ainda não amarelou."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E02": {
+      "title": "Tira azul na manga de Ivo",
+      "description": "Ivo traz uma tira azul presa à manga, igual à que o aviso do galpão menciona.",
+      "interaction": {
+        "title": "Olhar a manga de Ivo",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Uma tira de pano azul, bem atada, prende a manga de Ivo. Ele a ajeita sem notar."
+          },
+          {
+            "speaker": "Ivo",
+            "text": "Não é nada. Só um aviso da vila. Prefiro falar dos degraus."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E03": {
+      "title": "Artur conta a população",
+      "description": "Artur conta a população em voz alta e pergunta, mais de uma vez, quando os visitantes partem.",
+      "interaction": {
+        "title": "Falar com Artur no cais",
+        "lines": [
+          {
+            "speaker": "Artur",
+            "text": "Trinta e três em terra. Contei duas vezes. Vocês vão soltar as amarras antes do escurecer, certo?"
+          },
+          {
+            "speaker": "Nilo",
+            "text": "Chegamos agora. Por que a pressa?"
+          },
+          {
+            "speaker": "Artur",
+            "text": "Pressa não. Conta. Trinta e três."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E04": {
+      "title": "Caderno de chegadas e partidas",
+      "description": "O caderno do cais registra, dia a dia, quem chegou, quem partiu e quantos ficaram em terra pela manhã.",
+      "interaction": {
+        "title": "Folhear o caderno do cais",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Colunas de datas, nomes e totais em terra, na letra de Artur. Em uma linha, ao lado do total, alguém sublinhou duas vezes: 31."
+          },
+          {
+            "speaker": "Observação",
+            "text": "Na manhã seguinte à data sublinhada o total cai para 30, sem outra anotação."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E05": {
+      "title": "Nuno e o visto",
+      "description": "Nuno explica que o visto no aviso registra só a entrega do papel a Ivo, não o aceite dele.",
+      "interaction": {
+        "title": "Perguntar a Nuno sobre o visto",
+        "lines": [
+          {
+            "speaker": "Nuno",
+            "text": "Meu visto diz que o aviso chegou às mãos dele. Só isso."
+          },
+          {
+            "speaker": "Nuno",
+            "text": "Se Ivo concordou, não foi a mim que disse. Eu anoto o horário, não a vontade."
+          },
+          {
+            "speaker": "Nilo",
+            "text": "Então o visto não prova que ele aceitou."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E06": {
+      "title": "A conta da venda, segundo Rita",
+      "description": "Rita mostra a conta de farinha dos Batista e explica o raciocínio da vila: com o bebê, uma boca a menos antes do parto.",
+      "interaction": {
+        "title": "Perguntar a Rita sobre a conta",
+        "lines": [
+          {
+            "speaker": "Rita",
+            "text": "Anotei a farinha dos Batista na semana da reunião. A conta mostra o que compraram, não quem concordou."
+          },
+          {
+            "speaker": "Rita",
+            "text": "Na venda se diz que com o bebê a vila passa de trinta. Então alguém tem de sair antes. A conta fecha. A pessoa é outra história."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E07": {
+      "title": "Foto comunitária",
+      "description": "Foto antiga na sala comunitária: moradores diante da cisterna, com uma mulher um pouco afastada, segurando um balde.",
+      "interaction": {
+        "title": "Examinar a foto na parede",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Moradores posam diante da cisterna. À esquerda, afastada do grupo, uma mulher segura um balde."
+          },
+          {
+            "speaker": "Observação",
+            "text": "No verso, a letra de Amélia: «Todos os que dividiam a água»."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E08": {
+      "title": "Fragmento da cisterna",
+      "description": "Pedaço antigo de laje da cisterna com a palavra «Recebido» e parte de um nome terminado em «-ura».",
+      "interaction": {
+        "title": "Examinar o fragmento",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Meia laje quebrada, guardada numa prateleira. Gravado: «Recebido». Embaixo, as últimas letras de um nome: «...ura»."
+          },
+          {
+            "speaker": "Observação",
+            "text": "A borda quebrada tem musgo antigo; a gravação é bem mais velha que a sala."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E09": {
+      "title": "Rosa e o caso de Celina",
+      "description": "Rosa conta que guardou a rede de Celina na manhã em que a vila contou 31 em terra.",
+      "interaction": {
+        "title": "Falar com Rosa sobre a rede",
+        "lines": [
+          {
+            "speaker": "Rosa",
+            "text": "Celina era criança. Guardei a rede dela no dia em que o cais marcou trinta e um em terra."
+          },
+          {
+            "speaker": "Rosa",
+            "text": "Desde então a rede está guardada lá em casa."
+          },
+          {
+            "speaker": "Rosa",
+            "text": "Se quiser ver, olhar pode. Mexer não."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E10": {
+      "title": "Rede guardada",
+      "description": "Rede dobrada na casa de Rosa, com uma etiqueta que traz o nome de Celina e a data em que foi guardada.",
+      "interaction": {
+        "title": "Olhar a rede guardada",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Rede pequena, dobrada com esmero no alto do armário. Uma etiqueta presa ao nó diz «Celina» e traz uma data."
+          },
+          {
+            "speaker": "Observação",
+            "text": "A data bate com a de uma linha do caderno do cais."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E11": {
+      "title": "Duas folhas no cais",
+      "description": "No cais, a folha de registro atual está rasgada, e ao lado há um papel antigo caído.",
+      "interaction": {
+        "title": "Examinar o chão do cais",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "A folha de hoje, presa à prancheta, está rasgada em tiras. Perto, um papel velho e amarelado, com outra letra."
+          },
+          {
+            "speaker": "Observação",
+            "text": "As tiras estão longe uma da outra, como se tivessem sido puxadas com força."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E12": {
+      "title": "Artur mudou de fala e de rotina",
+      "description": "Artur chama pessoas por número, repete a contagem e já não procura os filhos.",
+      "interaction": {
+        "title": "Observar Artur no cais",
+        "lines": [
+          {
+            "speaker": "Artur",
+            "text": "O dois ainda está em terra. O onze também. Trinta e três."
+          },
+          {
+            "speaker": "Observação",
+            "text": "Caio passa por perto e Artur desvia o olhar. Antes, ele o chamava pelo nome."
+          },
+          {
+            "speaker": "Observação",
+            "text": "O caderno está aberto, mas Artur não escreve. Risca um nome com a unha."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E13": {
+      "title": "Rosa e a horta",
+      "description": "Rosa diz que a lagarta rosa aparece na horta, entre as folhas.",
+      "interaction": {
+        "title": "Perguntar a Rosa pela lagarta",
+        "lines": [
+          {
+            "speaker": "Rosa",
+            "text": "A lagarta rosa? Se existe, é na horta. Aquela de Mauro, na encosta."
+          },
+          {
+            "speaker": "Rosa",
+            "text": "Mas não conte com ver. Ela se esconde."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E14": {
+      "title": "Caio e a horta",
+      "description": "Caio também aponta a horta como o lugar da lagarta rosa.",
+      "interaction": {
+        "title": "Perguntar a Caio pela lagarta",
+        "lines": [
+          {
+            "speaker": "Caio",
+            "text": "Lagarta rosa? Já ouvi o povo da horta falar. Dizem que se vê de manhã, comendo folha."
+          },
+          {
+            "speaker": "Caio",
+            "text": "Não sou eu que cuido de verdura, mas é lá."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E15": {
+      "title": "Rastro rosa na horta",
+      "description": "Na horta há um rastro rosado sobre a terra e folhas mordidas em fileira.",
+      "interaction": {
+        "title": "Examinar os canteiros",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Um fio rosado, como baba seca, atravessa dois canteiros. As folhas ao lado têm bordas mordidas em semicírculo."
+          },
+          {
+            "speaker": "Observação",
+            "text": "O rastro some perto do muro da horta."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E16": {
+      "title": "Registro de quem ficou a bordo",
+      "description": "O registro do galpão lista quem dormiu a bordo nas últimas chegadas e mostra quantos ficaram em terra.",
+      "interaction": {
+        "title": "Ler o registro de bordo",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Uma tabela de barcos: nome, noite a bordo, número em terra na manhã seguinte. Em duas chegadas a tripulação ficou toda a bordo."
+          },
+          {
+            "speaker": "Observação",
+            "text": "Nessas manhãs, o total em terra foi 30."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E17": {
+      "title": "Joaquim e o limiar",
+      "description": "Joaquim diz que a vila segue a regra de mais de trinta em terra e que o galo não é a causa.",
+      "interaction": {
+        "title": "Perguntar a Joaquim pela regra",
+        "lines": [
+          {
+            "speaker": "Joaquim",
+            "text": "Mais de trinta em terra ao amanhecer, é o que se ensinou aqui. Como a semente que passa do ponto na estação."
+          },
+          {
+            "speaker": "Joaquim",
+            "text": "O galo? Canta toda manhã, e a manhã nem sempre traz mal. O galo só avisa que clareou."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E18": {
+      "title": "Rosa e Maura",
+      "description": "Rosa conta que Maura ajudou a vila antes de ser excluída.",
+      "interaction": {
+        "title": "Perguntar a Rosa sobre Maura",
+        "lines": [
+          {
+            "speaker": "Rosa",
+            "text": "Maura ajudava quando o poço baixava. Minha mãe dizia que ela dividia o que tinha."
+          },
+          {
+            "speaker": "Rosa",
+            "text": "Depois deixaram de chamá-la. Ninguém fala disso."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E19": {
+      "title": "Joaquim e a bondade de Maura",
+      "description": "Joaquim lembra o que viu de bom em Maura.",
+      "interaction": {
+        "title": "Perguntar a Joaquim sobre Maura",
+        "lines": [
+          {
+            "speaker": "Joaquim",
+            "text": "Maura ensinou a guardar semente na seca. O que ela pedia em troca era pouco."
+          },
+          {
+            "speaker": "Joaquim",
+            "text": "Não lembro do dia em que a afastaram. Lembro de que o poço secou depois."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E20": {
+      "title": "Marca antiga na enseada",
+      "description": "Na pedra da enseada, uma fileira de riscos antigos e, ao lado, o desenho de uma gota.",
+      "interaction": {
+        "title": "Examinar a pedra da enseada",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Breno me chama a atenção para a pedra. Uma fileira de riscos, desgastados pelo mar. Ao lado, uma gota gravada."
+          },
+          {
+            "speaker": "Observação",
+            "text": "Os riscos somam trinta. A gota parece mais velha que os riscos."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E22": {
+      "title": "Caio e o pai",
+      "description": "Caio diz que o pai mudou e evita passar perto da rede.",
+      "interaction": {
+        "title": "Perguntar a Caio sobre o pai",
+        "lines": [
+          {
+            "speaker": "Caio",
+            "text": "Meu pai nunca foi de falar manso. Agora fala frio. Cobra e não olha."
+          },
+          {
+            "speaker": "Caio",
+            "text": "E fica longe da rede da mãe. Antes parava ali para ajeitar."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E23": {
+      "title": "Rosa percebe a mudança",
+      "description": "Rosa nota que Artur deixou de repetir a rotina do caderno e riscou nomes de quem continua em terra.",
+      "interaction": {
+        "title": "Perguntar a Rosa sobre Artur",
+        "lines": [
+          {
+            "speaker": "Rosa",
+            "text": "Ele sempre conferia o caderno antes do café. Hoje não. Em compensação riscou nomes. Gente que está aqui."
+          },
+          {
+            "speaker": "Rosa",
+            "text": "Perguntei de que tem medo. Não respondeu."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E24": {
+      "title": "Joaquim e a lagarta",
+      "description": "Joaquim diz, em linguagem de folclore, que a lagarta rosa tira o que não é da pessoa.",
+      "interaction": {
+        "title": "Perguntar a Joaquim pela lagarta",
+        "lines": [
+          {
+            "speaker": "Joaquim",
+            "text": "Lagarta rosa. Dizem que tira da pessoa o que não é dela, como quem limpa o broto de praga."
+          },
+          {
+            "speaker": "Joaquim",
+            "text": "Mas a hora conta. Tem que ser antes do sol baixar, e na pessoa certa."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E25": {
+      "title": "Rosa e a lagarta",
+      "description": "Rosa lembra que a lagarta rosa acalmava quem não era ele mesmo.",
+      "interaction": {
+        "title": "Perguntar a Rosa sobre a lagarta",
+        "lines": [
+          {
+            "speaker": "Rosa",
+            "text": "Minha avó dizia que a lagarta rosa acalmava quem não estava em si."
+          },
+          {
+            "speaker": "Rosa",
+            "text": "Falava como se fosse história de criança. Mas ela nunca ria quando contava."
+          }
+        ]
+      },
+      "author_proposal": true
+    }
+  },
+  "flavor": [
+    {
+      "id": "talk-luana",
+      "characterId": "luana",
+      "title": "Falar com Luana",
+      "lines": [
+        {
+          "speaker": "Luana",
+          "text": "Dizem que meu pai aceitou. Pergunte a ele, não a mim. Ele só diz que os degraus não se consertam sozinhos."
+        }
+      ],
+      "author_proposal": false
+    },
+    {
+      "id": "talk-luana-aula",
+      "characterId": "luana",
+      "title": "Perguntar a Luana sobre a sala",
+      "lines": [
+        {
+          "speaker": "Luana",
+          "text": "Organizo os livros da sala. Quem vem aqui pergunta pouco e escuta muito, é melhor que o largo."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "talk-ivo",
+      "characterId": "ivo",
+      "title": "Falar com Ivo",
+      "lines": [
+        {
+          "speaker": "Ivo",
+          "text": "Os degraus da encosta estão bons, mas sempre acho mais um para ajeitar. A noite chega depressa."
+        }
+      ],
+      "author_proposal": false
+    },
+    {
+      "id": "talk-ivo-helena",
+      "characterId": "ivo",
+      "title": "Perguntar a Ivo sobre a família",
+      "lines": [
+        {
+          "speaker": "Ivo",
+          "text": "Helena prepara o que o bebê vai precisar. Eu prefiro não pensar na data."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "talk-raul",
+      "characterId": "raul",
+      "title": "Falar com Raul",
+      "lines": [
+        {
+          "speaker": "Raul",
+          "text": "Casco bom aguenta. Quer ver o que estou fazendo, mostro. Falar não conserta nada."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "talk-lidia",
+      "characterId": "lidia",
+      "title": "Falar com Lídia",
+      "lines": [
+        {
+          "speaker": "Lídia",
+          "text": "Estou conferindo a carga. Se trouxer um pedido, fale com calma e espere sua vez na fila."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "talk-marina",
+      "characterId": "marina",
+      "title": "Falar com Marina",
+      "lines": [
+        {
+          "speaker": "Marina",
+          "text": "Uma lâmpada do cais falhou ontem. Prefiro subir lá e ver sozinha do que ouvir três versões."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "talk-rosa-mesa",
+      "characterId": "rosa",
+      "title": "Conversar com Rosa",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "text": "Ficou comida de sobra. Aqui ninguém deixa um prato vazio, nem visita."
+        }
+      ],
+      "author_proposal": false
+    },
+    {
+      "id": "talk-caio-cais",
+      "characterId": "caio",
+      "title": "Conversar com Caio",
+      "lines": [
+        {
+          "speaker": "Caio",
+          "text": "Cuido das amarras hoje. Quando meu pai confiar, cuido de tudo. Falta pouco."
+        }
+      ],
+      "author_proposal": false
+    },
+    {
+      "id": "talk-nuno-casas",
+      "characterId": "nuno",
+      "title": "Conversar com Nuno",
+      "lines": [
+        {
+          "speaker": "Nuno",
+          "text": "Eu chamo cada um pelo nome, Lídia que o diga. No cais é diferente: B1, B2, A3. É só o jeito de anotar o embarque."
+        }
+      ],
+      "author_proposal": false
+    },
+    {
+      "id": "talk-artur-horario",
+      "characterId": "artur",
+      "title": "Perguntar a Artur sobre o horário",
+      "lines": [
+        {
+          "speaker": "Artur",
+          "text": "Quando é que vocês saem? Antes do escurecer. Antes do escurecer, e já tem gente em terra demais."
+        }
+      ],
+      "author_proposal": true
+    }
+  ],
+  "conclusions": {
+    "C1": {
+      "text": "Ivo foi marcado para partir porque a vila escolheu quem sai.",
+      "conclusion": "A partida de Ivo é uma escolha da vila, e o aviso prova a entrega, não o consentimento."
+    },
+    "C2": {
+      "text": "Artur quer que os visitantes saiam por causa da contagem em terra.",
+      "conclusion": "A pressa de Artur nasce da contagem de pessoas em terra."
+    },
+    "C3": {
+      "text": "O que mudou em Artur não é cansaço: ele deixou de agir como o homem que a família conhece.",
+      "conclusion": "Artur não está em si."
+    },
+    "C4": {
+      "text": "A lagarta rosa está na horta.",
+      "conclusion": "A lagarta rosa se esconde na horta da encosta."
+    },
+    "C5": {
+      "text": "A vila trata o número em terra, e não o canto do galo, como o sinal de perigo.",
+      "conclusion": "Para a vila, o perigo é o número em terra; o galo só anuncia o dia."
+    },
+    "C6": {
+      "text": "Maura ajudou a vila antes de ser excluída.",
+      "conclusion": "Maura foi afastada depois de ajudar a vila."
+    },
+    "C7": {
+      "text": "A lagarta rosa devolve a pessoa a si mesma.",
+      "conclusion": "A lagarta rosa, dada à pessoa certa antes do pôr do sol, a devolve a si."
+    }
+  }
+}
