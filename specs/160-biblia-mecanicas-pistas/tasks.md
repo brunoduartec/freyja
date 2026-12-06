@@ -6,7 +6,7 @@
 - [x] T4 (docs/design/biblia-mecanicas.md) `docs/design/biblia-mecanicas.md` (todas as seções, casos de borda com exemplo numérico).
 - [x] T5 (grafo .json e .md; 22 pistas, 6 conclusões) `docs/design/grafo-pistas-dia1.json` e `.md` (M01–M04, 2 ou mais rotas por conclusão).
 - [x] T6 (Tools/Design/verify_clue_graph.py e testdata/grafo-defeituoso.json) `implementer`: `Tools/Design/verify_clue_graph.py` e grafo defeituoso de teste.
-- [ ] T7 `docs/design/matriz-sinais-dia1.md` e `docs/design/fluxos-ux.md`.
+- [x] T7 (matriz-sinais-dia1.md e fluxos-ux.md) `docs/design/matriz-sinais-dia1.md` e `docs/design/fluxos-ux.md`.
 - [ ] T8 Rodar o verificador, corrigir lacunas do grafo e registrar a saída em `specs/160-biblia-mecanicas-pistas/evidencias.md`.
 - [ ] T9 `validator`: revisão independente da bíblia em 3 cenários, diff sem `Freyja/`, conferência dos critérios SC-001 a SC-005.
 - [ ] T10 Registrar encaminhamentos (protótipo, playtest, pesquisa) em `specs/backlog/`; atualizar `specs/README.md` e `docs/ROADMAP.md`; commit e integrar à `main` após aceite.
