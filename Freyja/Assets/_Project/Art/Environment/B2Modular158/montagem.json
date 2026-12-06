@@ -1,0 +1,647 @@
+{
+  "width": 5.4,
+  "depth": 3.6,
+  "doorX": 0.9,
+  "coordinateSystem": "Blender X para direita, Y para dentro, Z acima",
+  "instances": [
+    {
+      "asset": "parede_porta",
+      "name": "parede_porta",
+      "x": 0.0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "parede_janela",
+      "name": "parede_janela",
+      "x": 1.8,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "parede_lisa",
+      "name": "parede_lisa",
+      "x": 3.6,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "parede_lisa",
+      "name": "parede_lisa",
+      "x": 5.4,
+      "y": 3.6,
+      "z": 0,
+      "yaw": 180,
+      "collision": "mesh"
+    },
+    {
+      "asset": "piso",
+      "name": "piso",
+      "x": 0.0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "piso",
+      "name": "piso",
+      "x": 0.0,
+      "y": 1.8,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 0.0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 5.4,
+      "y": 3.6,
+      "z": 0,
+      "yaw": 180,
+      "collision": "none"
+    },
+    {
+      "asset": "agua",
+      "name": "agua",
+      "x": 0.0,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "agua",
+      "name": "agua",
+      "x": 1.8,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 180,
+      "collision": "none"
+    },
+    {
+      "asset": "cumeeira",
+      "name": "cumeeira",
+      "x": 0.0,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "parede_lisa",
+      "name": "parede_lisa",
+      "x": 3.6000000000000005,
+      "y": 3.6,
+      "z": 0,
+      "yaw": 180,
+      "collision": "mesh"
+    },
+    {
+      "asset": "piso",
+      "name": "piso",
+      "x": 1.8,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "piso",
+      "name": "piso",
+      "x": 1.8,
+      "y": 1.8,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 1.8,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 3.6000000000000005,
+      "y": 3.6,
+      "z": 0,
+      "yaw": 180,
+      "collision": "none"
+    },
+    {
+      "asset": "agua",
+      "name": "agua",
+      "x": 1.8,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "agua",
+      "name": "agua",
+      "x": 3.6,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 180,
+      "collision": "none"
+    },
+    {
+      "asset": "cumeeira",
+      "name": "cumeeira",
+      "x": 1.8,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "parede_lisa",
+      "name": "parede_lisa",
+      "x": 1.8000000000000003,
+      "y": 3.6,
+      "z": 0,
+      "yaw": 180,
+      "collision": "mesh"
+    },
+    {
+      "asset": "piso",
+      "name": "piso",
+      "x": 3.6,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "piso",
+      "name": "piso",
+      "x": 3.6,
+      "y": 1.8,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 3.6,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 1.8000000000000003,
+      "y": 3.6,
+      "z": 0,
+      "yaw": 180,
+      "collision": "none"
+    },
+    {
+      "asset": "agua",
+      "name": "agua",
+      "x": 3.6,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "agua",
+      "name": "agua",
+      "x": 5.4,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 180,
+      "collision": "none"
+    },
+    {
+      "asset": "cumeeira",
+      "name": "cumeeira",
+      "x": 3.6,
+      "y": 1.8,
+      "z": 3.482,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "parede_lisa",
+      "name": "parede_lisa",
+      "x": 0,
+      "y": 3.6,
+      "z": 0,
+      "yaw": -90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "parede_lisa",
+      "name": "parede_lisa",
+      "x": 5.4,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 0,
+      "y": 3.6,
+      "z": 0,
+      "yaw": -90,
+      "collision": "none"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 5.4,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "collision": "none"
+    },
+    {
+      "asset": "parede_janela",
+      "name": "parede_janela",
+      "x": 0,
+      "y": 1.8,
+      "z": 0,
+      "yaw": -90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "parede_janela",
+      "name": "parede_janela",
+      "x": 5.4,
+      "y": 1.8,
+      "z": 0,
+      "yaw": 90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 0,
+      "y": 1.8,
+      "z": 0,
+      "yaw": -90,
+      "collision": "none"
+    },
+    {
+      "asset": "embasamento",
+      "name": "embasamento",
+      "x": 5.4,
+      "y": 1.8,
+      "z": 0,
+      "yaw": 90,
+      "collision": "none"
+    },
+    {
+      "asset": "cunhal",
+      "name": "cunhal",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "cunhal",
+      "name": "cunhal",
+      "x": 5.4,
+      "y": 0,
+      "z": 0,
+      "yaw": 90,
+      "collision": "none"
+    },
+    {
+      "asset": "cunhal",
+      "name": "cunhal",
+      "x": 5.4,
+      "y": 3.6,
+      "z": 0,
+      "yaw": 180,
+      "collision": "none"
+    },
+    {
+      "asset": "cunhal",
+      "name": "cunhal",
+      "x": 0,
+      "y": 3.6,
+      "z": 0,
+      "yaw": -90,
+      "collision": "none"
+    },
+    {
+      "asset": "empena",
+      "name": "empena",
+      "x": 0.0,
+      "y": 1.8,
+      "z": 2.6,
+      "yaw": 180,
+      "collision": "none"
+    },
+    {
+      "asset": "empena",
+      "name": "empena",
+      "x": 5.4,
+      "y": 1.8,
+      "z": 2.6,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "chamine",
+      "name": "chamine",
+      "x": 0.78,
+      "y": 2.18,
+      "z": 3.155,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "batente",
+      "name": "batente",
+      "x": 0.9,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "guarnicao",
+      "name": "guarnicao",
+      "x": 0.9,
+      "y": -0.031,
+      "z": 0,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "soleira",
+      "name": "soleira",
+      "x": 0.9,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "porta",
+      "name": "Porta",
+      "x": 0.42,
+      "y": 0.055,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "lanterna",
+      "name": "lanterna",
+      "x": 0.2,
+      "y": -0.09,
+      "z": 1.78,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "caixilho",
+      "name": "caixilho",
+      "x": 2.7,
+      "y": 0,
+      "z": 0.9,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "peitoril",
+      "name": "peitoril",
+      "x": 2.7,
+      "y": 0,
+      "z": 0.9,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "portada_e",
+      "name": "portada_e",
+      "x": 2.246000051498413,
+      "y": -0.07500000298023224,
+      "z": 0.8999999761581421,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "portada_d",
+      "name": "portada_d",
+      "x": 3.1540000438690186,
+      "y": -0.07500000298023224,
+      "z": 0.8999999761581421,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "caixilho",
+      "name": "caixilho",
+      "x": 0,
+      "y": 0.9,
+      "z": 0.9,
+      "yaw": -90,
+      "collision": "none"
+    },
+    {
+      "asset": "peitoril",
+      "name": "peitoril",
+      "x": 0,
+      "y": 0.9,
+      "z": 0.9,
+      "yaw": -90,
+      "collision": "none"
+    },
+    {
+      "asset": "caixilho",
+      "name": "caixilho",
+      "x": 5.4,
+      "y": 2.7,
+      "z": 0.9,
+      "yaw": 90,
+      "collision": "none"
+    },
+    {
+      "asset": "peitoril",
+      "name": "peitoril",
+      "x": 5.4,
+      "y": 2.7,
+      "z": 0.9,
+      "yaw": 90,
+      "collision": "none"
+    },
+    {
+      "asset": "divisoria_vao",
+      "name": "divisoria_vao",
+      "x": 0,
+      "y": 1.59,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "divisoria",
+      "name": "divisoria",
+      "x": 1.8,
+      "y": 1.59,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "divisoria_vao",
+      "name": "divisoria_vao",
+      "x": 3.6,
+      "y": 1.59,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "divisoria",
+      "name": "divisoria",
+      "x": 2.75,
+      "y": 1.6900000000000002,
+      "z": 0,
+      "yaw": 90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "cama_casal",
+      "name": "cama_casal",
+      "x": 0.51,
+      "y": 2.7,
+      "z": 0,
+      "yaw": -90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "cama_individual",
+      "name": "cama_individual",
+      "x": 3.42,
+      "y": 2.855,
+      "z": 0,
+      "yaw": -90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "pia",
+      "name": "pia",
+      "x": 4.6,
+      "y": 0.51,
+      "z": 0,
+      "yaw": 180,
+      "collision": "mesh"
+    },
+    {
+      "asset": "fogao",
+      "name": "fogao",
+      "x": 3.59,
+      "y": 0.442,
+      "z": 0,
+      "yaw": 180,
+      "collision": "mesh"
+    },
+    {
+      "asset": "mesa",
+      "name": "mesa",
+      "x": 2.14,
+      "y": 0.465,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    },
+    {
+      "asset": "cadeira",
+      "name": "cadeira",
+      "x": 2.99,
+      "y": 0.45,
+      "z": 0,
+      "yaw": -90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "balanca",
+      "name": "balanca",
+      "x": 2.37,
+      "y": 0.45,
+      "z": 0.804,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "papeis",
+      "name": "papeis",
+      "x": 1.9,
+      "y": 0.48,
+      "z": 0.805,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "armario",
+      "name": "armario",
+      "x": 3.07,
+      "y": 2.67,
+      "z": 0,
+      "yaw": 90,
+      "collision": "mesh"
+    },
+    {
+      "asset": "louca",
+      "name": "louca",
+      "x": 3.07,
+      "y": 2.67,
+      "z": 0.974,
+      "yaw": 90,
+      "collision": "none"
+    },
+    {
+      "asset": "cesto",
+      "name": "cesto",
+      "x": 3.5,
+      "y": 2.03,
+      "z": 0,
+      "yaw": 0,
+      "collision": "none"
+    },
+    {
+      "asset": "caixa",
+      "name": "caixa",
+      "x": 2.14,
+      "y": 0.468,
+      "z": 0,
+      "yaw": 0,
+      "collision": "mesh"
+    }
+  ]
+}

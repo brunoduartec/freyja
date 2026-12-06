@@ -1,0 +1,277 @@
+{
+  "materials": [
+    {
+      "name": "Calcário claro",
+      "slug": "calcario_claro",
+      "rgba": [
+        0.5600000023841858,
+        0.4099999964237213,
+        0.23999999463558197,
+        1.0
+      ],
+      "texture": "Materiais/calcario_claro.png",
+      "glass": false,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Ferro escuro",
+      "slug": "ferro_escuro",
+      "rgba": [
+        0.04699999839067459,
+        0.039000000804662704,
+        0.029999999329447746,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Interiores 152 | ardósia",
+      "slug": "interiores_152_ardosia",
+      "rgba": [
+        0.07599999755620956,
+        0.10300000011920929,
+        0.07999999821186066,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8299999833106995
+    },
+    {
+      "name": "Interiores 152 | barro",
+      "slug": "interiores_152_barro",
+      "rgba": [
+        0.5199999809265137,
+        0.2199999988079071,
+        0.08699999749660492,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8299999833106995
+    },
+    {
+      "name": "Interiores 152 | cerâmica verde",
+      "slug": "interiores_152_ceramica_verde",
+      "rgba": [
+        0.20399999618530273,
+        0.3310000002384186,
+        0.21799999475479126,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8299999833106995
+    },
+    {
+      "name": "Interiores 152 | louça clara",
+      "slug": "interiores_152_louca_clara",
+      "rgba": [
+        0.7099999785423279,
+        0.6299999952316284,
+        0.47999998927116394,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8299999833106995
+    },
+    {
+      "name": "Interiores 152 | pano azul",
+      "slug": "interiores_152_pano_azul",
+      "rgba": [
+        0.11500000208616257,
+        0.23600000143051147,
+        0.3199999928474426,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8299999833106995
+    },
+    {
+      "name": "Interiores 152 | papel cru",
+      "slug": "interiores_152_papel_cru",
+      "rgba": [
+        0.7599999904632568,
+        0.6600000262260437,
+        0.47999998927116394,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8299999833106995
+    },
+    {
+      "name": "Interiores 152 | tecido cru",
+      "slug": "interiores_152_tecido_cru",
+      "rgba": [
+        0.6399999856948853,
+        0.49000000953674316,
+        0.33000001311302185,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8299999833106995
+    },
+    {
+      "name": "Largo direito | colcha azul",
+      "slug": "largo_direito_colcha_azul",
+      "rgba": [
+        0.09000000357627869,
+        0.22499999403953552,
+        0.28999999165534973,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Largo direito | linho cru",
+      "slug": "largo_direito_linho_cru",
+      "rgba": [
+        0.7300000190734863,
+        0.6399999856948853,
+        0.4699999988079071,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Largo | argila laranja",
+      "slug": "largo_argila_laranja",
+      "rgba": [
+        0.4300000071525574,
+        0.07100000232458115,
+        0.012000000104308128,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Largo | argila tostada",
+      "slug": "largo_argila_tostada",
+      "rgba": [
+        0.2800000011920929,
+        0.039000000804662704,
+        0.00800000037997961,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Largo | madeira das portadas",
+      "slug": "largo_madeira_das_portadas",
+      "rgba": [
+        0.14499999582767487,
+        0.06599999964237213,
+        0.027000000700354576,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Madeira castanha",
+      "slug": "madeira_castanha",
+      "rgba": [
+        0.23999999463558197,
+        0.10499999672174454,
+        0.039000000804662704,
+        1.0
+      ],
+      "texture": "Materiais/madeira_castanha.png",
+      "glass": false,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Madeira escura",
+      "slug": "madeira_escura",
+      "rgba": [
+        0.14000000059604645,
+        0.05999999865889549,
+        0.023000000044703484,
+        1.0
+      ],
+      "texture": "Materiais/madeira_escura.png",
+      "glass": false,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Madeira oliva",
+      "slug": "madeira_oliva",
+      "rgba": [
+        0.2199999988079071,
+        0.26499998569488525,
+        0.09300000220537186,
+        1.0
+      ],
+      "texture": "Materiais/madeira_oliva.png",
+      "glass": false,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Píer | Corda de cânhamo",
+      "slug": "pier_corda_de_canhamo",
+      "rgba": [
+        0.5899999737739563,
+        0.37400001287460327,
+        0.16200000047683716,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8299999833106995
+    },
+    {
+      "name": "Reboco creme uniforme",
+      "slug": "reboco_creme_uniforme",
+      "rgba": [
+        0.6700000166893005,
+        0.5299999713897705,
+        0.3400000035762787,
+        1.0
+      ],
+      "texture": "Materiais/reboco_creme_uniforme.png",
+      "glass": false,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Vidro claro da janela",
+      "slug": "vidro_claro_da_janela",
+      "rgba": [
+        0.8799999952316284,
+        0.9700000286102295,
+        0.9800000190734863,
+        1.0
+      ],
+      "texture": "",
+      "glass": true,
+      "roughness": 0.054999999701976776
+    },
+    {
+      "name": "Vidro dourado",
+      "slug": "vidro_dourado",
+      "rgba": [
+        0.8600000143051147,
+        0.550000011920929,
+        0.2199999988079071,
+        1.0
+      ],
+      "texture": "",
+      "glass": false,
+      "roughness": 0.8399999737739563
+    }
+  ]
+}

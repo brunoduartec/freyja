@@ -1,0 +1,254 @@
+{
+  "scene": "Assets/_Project/Scenes/Ilha_Principal.unity",
+  "method": "Play Mode, CaisPlayerController com SetMoveInput e SetTraversalInput, salto desabilitado no ensaio",
+  "doorZ": -1.55,
+  "pathZ": -3.8,
+  "insideZ": 0.25,
+  "playerRadius": 0.3,
+  "stepOffset": 0.4,
+  "camera": {
+    "name": "Cais Gameplay Camera",
+    "width": 480,
+    "height": 270
+  },
+  "results": [
+    {
+      "Name": "modular-caminhada",
+      "Modular": true,
+      "exclusive": true,
+      "doorOpen": true,
+      "sprint": false,
+      "passed": true,
+      "reachedInterior": true,
+      "returnedToPath": true,
+      "reachedBedroom": null,
+      "waypoints": null,
+      "peakSpeed": 3.00020742,
+      "furthestZ": 0.166358456,
+      "grounded": true,
+      "jumped": false,
+      "movedAtRunSpeed": false,
+      "thresholdFrames": 108,
+      "unsupportedFrames": 0,
+      "consecutiveUnsupportedFrames": 0,
+      "probeHits": [],
+      "end": {
+        "x": -0.9000013,
+        "y": -0.186979771,
+        "z": -3.672454
+      },
+      "seconds": 2.9831236249999904
+    },
+    {
+      "Name": "modular-corrida",
+      "Modular": true,
+      "exclusive": true,
+      "doorOpen": true,
+      "sprint": true,
+      "passed": true,
+      "reachedInterior": true,
+      "returnedToPath": true,
+      "reachedBedroom": null,
+      "waypoints": null,
+      "peakSpeed": 5.400192,
+      "furthestZ": 0.151278347,
+      "grounded": true,
+      "jumped": false,
+      "movedAtRunSpeed": true,
+      "thresholdFrames": 60,
+      "unsupportedFrames": 0,
+      "consecutiveUnsupportedFrames": 0,
+      "probeHits": [],
+      "end": {
+        "x": -0.9000004,
+        "y": -0.189392567,
+        "z": -3.685671
+      },
+      "seconds": 1.7959254160000171
+    },
+    {
+      "Name": "modular-quarto-bia",
+      "Modular": true,
+      "exclusive": true,
+      "doorOpen": true,
+      "sprint": false,
+      "passed": true,
+      "reachedInterior": true,
+      "returnedToPath": true,
+      "reachedBedroom": true,
+      "waypoints": [
+        {
+          "x": -0.9000002,
+          "y": 0.06500006,
+          "z": -0.416202575,
+          "grounded": true
+        },
+        {
+          "x": 0.7963869,
+          "y": 0.06500006,
+          "z": -0.366569251,
+          "grounded": true
+        },
+        {
+          "x": 2.64597368,
+          "y": 0.06499958,
+          "z": -0.365035832,
+          "grounded": true
+        },
+        {
+          "x": 2.68815446,
+          "y": 0.06499958,
+          "z": 0.479468673,
+          "grounded": true
+        },
+        {
+          "x": 2.689902,
+          "y": 0.06500006,
+          "z": -0.31031996,
+          "grounded": true
+        },
+        {
+          "x": -0.859509647,
+          "y": 0.06500006,
+          "z": -0.364383459,
+          "grounded": true
+        },
+        {
+          "x": -0.8994806,
+          "y": -0.202205181,
+          "z": -3.755255,
+          "grounded": true
+        }
+      ],
+      "peakSpeed": 3.000368,
+      "furthestZ": 0.479468673,
+      "grounded": true,
+      "jumped": false,
+      "movedAtRunSpeed": false,
+      "thresholdFrames": 103,
+      "unsupportedFrames": 0,
+      "consecutiveUnsupportedFrames": 0,
+      "probeHits": [],
+      "end": {
+        "x": -0.8994806,
+        "y": -0.202205181,
+        "z": -3.755255
+      },
+      "seconds": 5.5979161670000224
+    },
+    {
+      "Name": "modular-porta-fechada",
+      "Modular": true,
+      "exclusive": true,
+      "doorOpen": false,
+      "sprint": false,
+      "passed": true,
+      "reachedInterior": false,
+      "returnedToPath": false,
+      "reachedBedroom": null,
+      "waypoints": null,
+      "peakSpeed": 3.00015926,
+      "furthestZ": -1.8504988,
+      "grounded": true,
+      "jumped": false,
+      "movedAtRunSpeed": false,
+      "thresholdFrames": 322,
+      "unsupportedFrames": 0,
+      "consecutiveUnsupportedFrames": 0,
+      "probeHits": [
+        "Porta"
+      ],
+      "end": {
+        "x": -0.900000453,
+        "y": 0.0659742355,
+        "z": -1.8504988
+      },
+      "seconds": 2.9064523330000043
+    },
+    {
+      "Name": "modular-parede-frontal",
+      "Modular": true,
+      "exclusive": true,
+      "doorOpen": true,
+      "sprint": false,
+      "passed": true,
+      "reachedInterior": false,
+      "returnedToPath": false,
+      "reachedBedroom": null,
+      "waypoints": null,
+      "peakSpeed": 3.000163,
+      "furthestZ": -1.889999,
+      "grounded": true,
+      "jumped": false,
+      "movedAtRunSpeed": false,
+      "thresholdFrames": 333,
+      "unsupportedFrames": 0,
+      "consecutiveUnsupportedFrames": 0,
+      "probeHits": [
+        "parede_lisa"
+      ],
+      "end": {
+        "x": 2.699998,
+        "y": 0.0404272079,
+        "z": -1.88999951
+      },
+      "seconds": 2.9060004590000119
+    },
+    {
+      "Name": "modular-janela",
+      "Modular": true,
+      "exclusive": true,
+      "doorOpen": true,
+      "sprint": false,
+      "passed": true,
+      "reachedInterior": false,
+      "returnedToPath": false,
+      "reachedBedroom": null,
+      "waypoints": null,
+      "peakSpeed": 3.00015879,
+      "furthestZ": -1.93999934,
+      "grounded": true,
+      "jumped": false,
+      "movedAtRunSpeed": false,
+      "thresholdFrames": 336,
+      "unsupportedFrames": 0,
+      "consecutiveUnsupportedFrames": 0,
+      "probeHits": [
+        "caixilho_01"
+      ],
+      "end": {
+        "x": 0.8999994,
+        "y": 0.03680277,
+        "z": -1.93999934
+      },
+      "seconds": 2.9054526669999916
+    },
+    {
+      "Name": "anterior-restaurada",
+      "Modular": false,
+      "exclusive": true,
+      "doorOpen": true,
+      "sprint": false,
+      "passed": true,
+      "reachedInterior": true,
+      "returnedToPath": true,
+      "reachedBedroom": null,
+      "waypoints": null,
+      "peakSpeed": 3.00021744,
+      "furthestZ": 0.154275969,
+      "grounded": true,
+      "jumped": false,
+      "movedAtRunSpeed": false,
+      "thresholdFrames": 107,
+      "unsupportedFrames": 0,
+      "consecutiveUnsupportedFrames": 0,
+      "probeHits": [],
+      "end": {
+        "x": -0.8999998,
+        "y": -0.1865573,
+        "z": -3.67013836
+      },
+      "seconds": 2.8958139579999909
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scene": "Assets/_Project/Scenes/Ilha_Principal.unity",
+  "method": "Play Mode, CaisPlayerController com SetMoveInput e SetTraversalInput, salto desabilitado no ensaio",
+  "doorZ": -1.55,
+  "pathZ": -3.8,
+  "insideZ": 0.25,
+  "playerRadius": 0.3,
+  "stepOffset": 0.4,
+  "camera": {
+    "name": "Cais Gameplay Camera",
+    "width": 480,
+    "height": 270
+  },
+  "results": [
+    {
+      "Name": "anterior-restaurada",
+      "Modular": false,
+      "doorOpen": true,
+      "sprint": false,
+      "passed": true,
+      "reachedInterior": true,
+      "returnedToPath": true,
+      "peakSpeed": 3.00017047,
+      "furthestZ": 0.152060241,
+      "grounded": true,
+      "jumped": false,
+      "movedAtRunSpeed": false,
+      "thresholdFrames": 102,
+      "unsupportedFrames": 0,
+      "consecutiveUnsupportedFrames": 0,
+      "probeHits": [],
+      "end": {
+        "x": -0.900001347,
+        "y": -0.187075615,
+        "z": -3.67297721
+      },
+      "seconds": 2.8936984999999993
+    }
+  ]
+}
