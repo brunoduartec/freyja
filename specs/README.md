@@ -161,8 +161,9 @@ O [GDD](../GDD.md) guarda as decisões gerais. Cada pasta de feature contém `sp
 | [157 · arbustos-crista](157-arbustos-crista/spec.md) | 4/4 tarefas |
 | [159 · canone-gdd-v07](159-canone-gdd-v07/spec.md) | 10/10 tarefas |
 | [160 · biblia-mecanicas-pistas](160-biblia-mecanicas-pistas/spec.md) | 10/10 tarefas |
+| [161 · prototipo-dia1-playtest](161-prototipo-dia1-playtest/spec.md) | em andamento (playtest pendente) |
 
-**Backlog:** [Primeiro encontro com Artur](backlog/encontro-com-artur/spec.md) [Action Composer](backlog/action-composer/README.md) e [Protótipo e playtest do Dia 1](backlog/prototipo-playtest-dia1.md). Propostas futuras sem spec própria: vila explorável e rotinas; arquivos, partidas e dedução da regra; possessão e consequências.
+**Backlog:** [Primeiro encontro com Artur](backlog/encontro-com-artur/spec.md) [Action Composer](backlog/action-composer/README.md) e [Pesquisa de referências e dias 2 e 3](backlog/prototipo-playtest-dia1.md). Propostas futuras sem spec própria: vila explorável e rotinas; arquivos, partidas e dedução da regra; possessão e consequências.
 
 *Tabela gerada em 2026-12-05 (spec 159) a partir das caixas de `tasks.md`; o estado narrativo de cada entrega fica na sua `spec.md`. Roadmap: [docs/ROADMAP.md](../docs/ROADMAP.md).*
 

@@ -28,6 +28,25 @@ node Tools/MysteryWeb/scripts/export-dossier.mjs --case Tools/MysteryWeb/data/ca
 
 O validador gera `Source/Narrative/mvp-arrival/validation-report.md` e encerra com erro se faltar caminho em qualquer cenário entregue. O exportador gera `dossier.md` e `clue-map.mmd` a partir do JSON; não edite essas cópias à mão.
 
+## Dia 1 · Artur (spec 161)
+
+Segundo caso, gerado do grafo de pistas (`docs/design/grafo-pistas-dia1.json`) e do texto autoral (`data/dia1-texto.json`):
+
+```sh
+node Tools/MysteryWeb/scripts/build-dia1.mjs --graph docs/design/grafo-pistas-dia1.json --text Tools/MysteryWeb/data/dia1-texto.json --out Tools/MysteryWeb/data/case-dia1.json
+```
+
+Abra <http://localhost:8009/?case=dia1> (opcional `&seed=N` para repetir o sorteio da vítima). O seletor "Caso" alterna com o caso da 009.
+
+- **Relógio:** 24 ações. Examinar e Perguntar gastam 1; Mostrar, ler o caderno, confrontar e propor não gastam. Sem ações, o pôr do sol resolve o dia.
+- **Lagarta:** depois de uma pista que leve à horta, "Procurar a lagarta" (1 ação). Escolha a pessoa e marque as peças; o painel diz se a acusação é «Sustentada» (duas peças de sinal com origens distintas, nenhuma refutada) ou um chute. Entrega errada custa 3 ações e a lagarta volta à horta. Entrega certa cura Artur.
+- **Sem entrega:** uma vítima (Raul, Lídia ou Marina) é sorteada e morre fora de cena.
+- **Caderno:** abas Fatos, Depoimentos e Hipóteses; selo «Conflita com outra peça» e Confrontar (contradiz, apoia, nada).
+- **Sessão:** "Exportar sessão" baixa `freyja-sessao-<semente>.json` (ações, pistas, entregas, resultado; sem dados pessoais).
+- **Limite conhecido:** repetir um assunto já perguntado gasta ação de novo.
+
+Evidência da entrega: `specs/161-prototipo-dia1-playtest/evidencias/`.
+
 ## Assets e autoria
 
 `assets/map.png` e `assets/characters-sheet.png` são cópias das duas referências existentes. Caminhos originais, dimensões, hashes e retângulos estão em `assets/manifest.json`. Os círculos são máscaras CSS do atlas; nenhum raster novo foi criado. Artur e Teresa seguem as associações do GDD. O adulto da extrema direita representa Ivo **provisoriamente**.

@@ -1,0 +1,11 @@
+{"possible_victims": ["raul"],
+ "evidence": [
+  {"id": "E01", "text": "Aviso", "nature": "observation", "source": "galpao", "access": "explore", "origin_id": "O-aviso", "requires": []},
+  {"id": "E02", "text": "Nuno acha que Ivo aceitou (crença, não prova)", "nature": "testimony", "source": "nuno", "access": "talk", "origin_id": "O-nuno", "requires": [], "reliability": "opinion"},
+  {"id": "E03", "text": "Tira azul", "nature": "observation", "source": "ivo", "access": "explore", "origin_id": "O-tira", "requires": []},
+  {"id": "E04", "text": "Rita explica a conta", "nature": "testimony", "source": "rita", "access": "talk", "origin_id": "O-rita", "requires": [], "reliability": "true"}
+ ],
+ "claims": [],
+ "conclusions": [
+  {"id": "C1", "text": "Ivo foi marcado para partir", "alternatives": [["E01", "E02"], ["E03", "E04"]]}
+ ]}

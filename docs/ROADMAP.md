@@ -202,4 +202,4 @@ Sistemas (uma spec cada, nesta ordem):
 1. ~~Fechar 142 e 143 e integrar à `main`.~~ Feito.
 2. ~~Decisões de cânone (GDD v0.7).~~ Spec **159**, decisões em `docs/canon/decisoes-v0.7.md`. Vítimas aprovadas; a exceção que se mata foi removida da história.
 3. ~~Bíblia de mecânicas e grafo de pistas do Dia 1.~~ Spec **160** (`docs/design/`), com verificador em `Tools/Design/`.
-4. Seguinte: protótipo, playtest e pesquisa (`specs/backlog/prototipo-playtest-dia1.md`). Retomar a **009** como protótipo de solucionabilidade do Dia 1 (agora com sorteio só no modo sistêmico) e fazer o primeiro playtest em papel ou web.
+4. Em andamento: spec **161** (protótipo web do Dia 1 em `Tools/MysteryWeb` e playtest, protocolo em `docs/playtest/`). Protótipo pronto; falta o playtest com 3 a 5 pessoas. Depois: pesquisa de referências e grafos dos dias 2 e 3 (`specs/backlog/prototipo-playtest-dia1.md`).

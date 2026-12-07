@@ -3,7 +3,9 @@
 
 Falha (exit 1) quando: conclusão com menos de 2 rotas independentes (origin_id disjuntos),
 pista inacessível (pré-requisito inexistente ou ciclo), pista cuja fonte é uma vítima possível
-e é a única fonte de uma conclusão. Usa só a biblioteca padrão.
+e é a única fonte de uma conclusão, depoimento com reliability diferente de 'true' numa alternativa,
+e afirmação falsa sem refutação ou sem depoimento que a assere. Pistas com role 'trap' ou 'refuter'
+não precisam estar em conclusão. Usa só a biblioteca padrão.
 """
 import json, sys, itertools
 
@@ -46,6 +48,21 @@ def main(path):
             todo.extend(ev[i].get("requires", []))
         return out
 
+    # afirmações (claims): as falsas precisam de refutação e de depoimento que as assere
+    claims = g.get("claims", [])
+    for claim in claims:
+        if claim.get("true") is not False:
+            continue
+        refuted = claim.get("refutedBy") or []
+        asserted = claim.get("assertedBy") or []
+        bad = [i for i in refuted + asserted if i not in ev]
+        if not refuted or not asserted or bad:
+            errors.append({"type": "invalid_false_claim", "claim": claim["id"], "missing": bad,
+                           "refutedBy": len(refuted), "assertedBy": len(asserted)})
+        for i in asserted:
+            if i in ev and ev[i]["nature"] != "testimony":
+                errors.append({"type": "invalid_false_claim", "claim": claim["id"], "not_testimony": i})
+
     used = set()
     for c in g["conclusions"]:
         alts = []
@@ -66,6 +83,11 @@ def main(path):
         ]
         if not indep:
             errors.append({"type": "single_route", "conclusion": c["id"]})
+        for alt in c["alternatives"]:
+            for i in sorted(closure(alt)):
+                if i in ev and "reliability" in ev[i] and ev[i]["reliability"] != "true":
+                    errors.append({"type": "unreliable_in_alternative", "conclusion": c["id"], "evidence": i,
+                                   "reliability": ev[i]["reliability"]})
         # rota única apoiada em vítima possível
         non_victim = [a for a in alts if not (a["sources"] <= victims)]
         if len(non_victim) < 2:
@@ -77,7 +99,7 @@ def main(path):
         if len(modes) < 2:
             warnings.append({"type": "single_access_mode", "conclusion": c["id"], "mode": sorted(modes)})
 
-    unused = sorted(set(ev) - used)
+    unused = sorted(i for i in set(ev) - used if ev[i].get("role") not in ("trap", "refuter"))
     if unused:
         warnings.append({"type": "unused_evidence", "evidence": unused})
 

@@ -15,7 +15,8 @@ export function renderDialogue(data, state, actions, selectedCharacterId = null)
   </section>`;
 }
 
-export function renderTopics(data, state, actions, selectedCharacterId = null) {
+// day=true: rótulos do Dia 1 («Perguntar» gasta ação; «Mostrar: <peça>» não gasta).
+export function renderTopics(data, state, actions, selectedCharacterId = null, day = false) {
   if (state.dialogue) return '';
   const people = selectedCharacterId ? data.characters.filter(item => item.id === selectedCharacterId) : data.characters;
   const groups = [];
@@ -25,11 +26,13 @@ export function renderTopics(data, state, actions, selectedCharacterId = null) {
     if (!topics.length) continue;
     const rows = topics.map(item => {
       const response = item.responseToEvidenceId ? data.evidence.find(e => e.id === item.responseToEvidenceId) : null;
+      if (day) return `<div class="topic-row"><div><strong>${esc(item.title)}</strong></div><button class="small-button" data-interaction="${esc(item.id)}" ${response ? 'data-present' : 'data-talk'}>${response ? `Mostrar: ${esc(response.title)}` : 'Perguntar'}</button></div>`;
       return `<div class="topic-row"><div><strong>${esc(item.title)}</strong>${response ? `<span class="topic-requires">Responder a: ${esc(response.title)}</span>` : ''}</div><button class="small-button" data-interaction="${esc(item.id)}" ${response ? 'data-present' : 'data-talk'}>${response ? 'Apresentar' : 'Conversar'}</button></div>`;
     });
     groups.push(`<section class="person-topics"><h3>${esc(person.name)}</h3>${rows.join('')}</section>`);
   }
-  return `<section class="topic-list" aria-label="Assuntos disponíveis">${groups.length ? groups.join('') : '<p class="muted small-note">Nenhum novo assunto disponível por enquanto.</p>'}</section>`;
+  const hint = day && groups.length ? '<p class="muted small-note">Perguntar gasta 1 ação. Mostrar não gasta.</p>' : '';
+  return `<section class="topic-list" aria-label="Assuntos disponíveis">${hint}${groups.length ? groups.join('') : '<p class="muted small-note">Nenhum novo assunto disponível por enquanto.</p>'}</section>`;
 }
 
 export function bindDialogue(root, actions, onAction, onAdvance, onClose) {
