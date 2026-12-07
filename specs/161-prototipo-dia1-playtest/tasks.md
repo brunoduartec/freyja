@@ -17,3 +17,11 @@
 - [x] T12 Promoção do backlog (enxugar `specs/backlog/prototipo-playtest-dia1.md`), `specs/README.md` e `docs/ROADMAP.md`; commit.
 - [ ] T13 Playtest com 3 a 5 pessoas (conduzido pelo usuário), consolidar logs e preencher `relatorio-dia1.md`; decisão do gate.
 - [ ] T14 Registrar mudanças/pendências (≤ 20 linhas) e integrar à `main` após aceite.
+
+## Registro de encerramento (2026-12-06)
+
+- Entregue: caso Dia 1 gerado do grafo, motor estendido (`profile: 'day'`, relógio, lagarta, confronto, acusação com prova), interface, log exportável, protocolo e modelo de relatório. 98/98 testes; verificador do grafo ok; nada em `Freyja/` ou `Source/`.
+- Evidência: `evidencias/percursos-t9.md` (cura sustentada, entrega errada, morte), revisão do validador (T11).
+- Pendente: T13, playtest com 3 a 5 pessoas conduzido pelo usuário (`docs/playtest/`); o gate da Fase 1 **não** está declarado. Integrado à `main` com T13 aberto, por decisão do usuário.
+- A calibrar no playtest: 24 ações, custo 3 da entrega errada, repetir assunto gasta ação, E17 como crença, relógio após o pôr do sol no dia 3.
+- Limites: sem capturas de imagem; Confrontar e proposta de hipótese pela UI e layout 390 px não verificados no navegador.
