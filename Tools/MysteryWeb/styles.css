@@ -78,3 +78,8 @@ button:hover:not(:disabled) { filter: brightness(.96); }button:disabled { opacit
 .page-footer .export-note { margin: 0; }
 .topic-row .small-button { max-width: 60%; text-align: left; white-space: normal; }
 @media (max-width: 700px) { .day-bar { grid-template-columns: 1fr; }.day-seed { justify-items: start; }.topic-row { flex-wrap: wrap; }.topic-row .small-button { max-width: 100%; }.case-bar select { width: 100%; min-width: 0; }.sunset-panel { padding: 18px; } }
+
+.map-roster{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.roster-chip{font:inherit;font-size:.85rem;padding:.3rem .65rem;border:1px solid var(--line,#cdbf9f);border-radius:999px;background:#fbf8ef;color:inherit;cursor:pointer}
+.roster-chip:hover,.roster-chip:focus-visible{background:#efe6cf;outline:2px solid #4a4466;outline-offset:1px}
+.roster-chip.is-lost{opacity:.5;cursor:not-allowed}

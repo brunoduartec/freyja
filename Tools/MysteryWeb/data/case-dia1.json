@@ -30,8 +30,8 @@
       "name": "Artur Marçal",
       "profile": "Cuida do cais e registra chegadas e partidas. Vigilante e protetor; sob pressão, repete perguntas sobre horários e confere o caderno.",
       "position": {
-        "x": 0.55,
-        "y": 0.77
+        "x": 0.68,
+        "y": 0.7
       },
       "relationships": [],
       "routine": "",
@@ -44,8 +44,8 @@
       "name": "Rosa Marçal",
       "profile": "Remenda redes e separa o pescado para a venda. Franca e prática; demonstra afeto dividindo trabalho e comida.",
       "position": {
-        "x": 0.68,
-        "y": 0.55
+        "x": 0.62,
+        "y": 0.38
       },
       "relationships": [],
       "routine": "",
@@ -58,8 +58,8 @@
       "name": "Caio Marçal",
       "profile": "Filho de Artur e Rosa. Ajuda nas amarrações e leva pedidos do cais ao largo. Impaciente para provar que dá conta.",
       "position": {
-        "x": 0.6,
-        "y": 0.8
+        "x": 0.88,
+        "y": 0.54
       },
       "relationships": [],
       "routine": "",
@@ -72,8 +72,8 @@
       "name": "Nuno Pires",
       "profile": "Coordena o abastecimento no cais e combina embarques com Artur. Metódico e discreto; fala baixo quando o assunto é a partida de alguém.",
       "position": {
-        "x": 0.47,
-        "y": 0.8
+        "x": 0.27,
+        "y": 0.68
       },
       "relationships": [],
       "routine": "",
@@ -86,8 +86,8 @@
       "name": "Rita Nogueira",
       "profile": "Ajuda no balcão da venda e anota pedidos. Perspicaz e impaciente com meias verdades.",
       "position": {
-        "x": 0.38,
-        "y": 0.52
+        "x": 0.27,
+        "y": 0.5
       },
       "relationships": [],
       "routine": "",
@@ -101,7 +101,7 @@
       "profile": "Vive sozinho na casa afastada e cuida das mudas. Paciente, compara tudo com o cultivo e conta os fatos pelas estações.",
       "position": {
         "x": 0.88,
-        "y": 0.28
+        "y": 0.26
       },
       "relationships": [],
       "routine": "",
@@ -114,8 +114,8 @@
       "name": "Luana Batista",
       "profile": "Filha de Ivo e Helena. Organiza os livros da sala comunitária. Protetora e questionadora; quer entender a escolha do pai.",
       "position": {
-        "x": 0.35,
-        "y": 0.3
+        "x": 0.33,
+        "y": 0.27
       },
       "relationships": [],
       "routine": "",
@@ -128,8 +128,8 @@
       "name": "Ivo Batista",
       "profile": "Conserta muretas e degraus da encosta. Gentil e contido; demora a voltar para casa desde que recebeu a tira azul.",
       "position": {
-        "x": 0.2,
-        "y": 0.45
+        "x": 0.1,
+        "y": 0.46
       },
       "relationships": [],
       "routine": "",
@@ -142,8 +142,8 @@
       "name": "Raul Marçal",
       "profile": "Irmão de Artur. Repara cascos e motores no galpão. Teimoso e econômico nas palavras.",
       "position": {
-        "x": 0.42,
-        "y": 0.88
+        "x": 0.12,
+        "y": 0.8
       },
       "relationships": [],
       "routine": "",
@@ -156,8 +156,8 @@
       "name": "Lídia Pires",
       "profile": "Reúne os pedidos das famílias e confere a carga no cais. Organizada e atenta a quem costuma ficar por último.",
       "position": {
-        "x": 0.52,
-        "y": 0.7
+        "x": 0.47,
+        "y": 0.68
       },
       "relationships": [],
       "routine": "",
@@ -170,8 +170,8 @@
       "name": "Marina Costa",
       "profile": "Cuida das luminárias do cais e do largo. Pragmática e de humor seco; gosta de verificar pessoalmente o que falhou.",
       "position": {
-        "x": 0.45,
-        "y": 0.62
+        "x": 0.47,
+        "y": 0.5
       },
       "relationships": [],
       "routine": "",

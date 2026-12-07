@@ -20,7 +20,13 @@ export function renderMap(data, state, actions, dead = []) {
     const available = actions.some(action => action.interactionId === item.id);
     return `<button class="map-point${available ? '' : ' is-quiet'}" style="--x:${item.point.x * 100}%;--y:${item.point.y * 100}%" data-interaction="${esc(item.id)}" ${available ? '' : 'disabled'} aria-label="Examinar: ${esc(item.title)}"><span aria-hidden="true">⌖</span><span class="map-point-label">${esc(item.point.label ?? item.title)}</span></button>`;
   }).join('');
-  return `<section class="panel map-panel" aria-labelledby="map-heading"><div class="panel-heading"><div><p class="eyebrow">Caderno de campo</p><h2 id="map-heading">A ilha</h2></div><span class="map-hint">Escolha um morador ou ponto</span></div><div class="map-frame"><img class="island-map" src="${esc(mapPath)}" alt="Mapa ilustrado da ilha, com casas, largo, enseada e cais">${points}${people}</div><div class="map-legend"><span><i class="legend-dot"></i> disponível</span><span><i class="legend-dot muted"></i> fonte indisponível</span></div></section>`;
+  const roster = data.profile === 'day'
+    ? `<div class="map-roster" role="group" aria-label="Moradores">${data.characters.map(character => {
+        const lost = !state.aliveSources.includes(character.id) || dead.includes(character.id);
+        return `<button class="roster-chip${lost ? ' is-lost' : ''}" data-character="${esc(character.id)}" ${lost ? 'disabled' : ''}>${esc(character.name)}</button>`;
+      }).join('')}</div>`
+    : '';
+  return `<section class="panel map-panel" aria-labelledby="map-heading"><div class="panel-heading"><div><p class="eyebrow">Caderno de campo</p><h2 id="map-heading">A ilha</h2></div><span class="map-hint">Escolha um morador ou ponto</span></div><div class="map-frame"><img class="island-map" src="${esc(mapPath)}" alt="Mapa ilustrado da ilha, com casas, largo, enseada e cais">${points}${people}</div>${roster}<div class="map-legend"><span><i class="legend-dot"></i> disponível</span><span><i class="legend-dot muted"></i> fonte indisponível</span></div></section>`;
 }
 
 export function bindMap(root, data, actions, onAction, onCharacter) {
