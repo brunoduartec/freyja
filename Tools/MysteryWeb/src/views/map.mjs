@@ -3,7 +3,8 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp
 // Iniciais do nome para personagem sem retrato (caso do Dia 1).
 const initials = name => String(name ?? '').trim().split(/\s+/).slice(0, 2).map(word => Array.from(word)[0] ?? '').join('').toUpperCase();
 
-export function renderMap(data, state, actions, dead = []) {
+export function renderMap(data, state, actions, dead = [], asked = null) {
+  const fresh = id => asked ? data.interactions.filter(item => item.characterId === id && actions.some(a => a.interactionId === item.id) && !asked.has(item.id)).length : 0;
   const mapPath = data.assets?.find(asset => /map\.png$/i.test(asset.path))?.path ?? 'assets/map.png';
   const people = data.characters.map(character => {
     const {x, y} = character.position;
@@ -13,7 +14,7 @@ export function renderMap(data, state, actions, dead = []) {
       : `<span class="portrait portrait-initials" aria-hidden="true">${esc(initials(character.name))}</span>`;
     return `<button class="map-person${lost ? ' is-lost' : ''}" style="--x:${x * 100}%;--y:${y * 100}%" data-character="${esc(character.id)}" ${lost ? 'disabled' : ''} aria-label="${esc(character.name)}${lost ? ', indisponível neste cenário' : ''}">
       ${portrait}
-      <span class="map-person-name">${esc(character.name)}</span>
+      <span class="map-person-name">${esc(character.name)}</span>${fresh(character.id) && !lost ? `<span class="new-badge" title="Assuntos novos">${fresh(character.id)}</span>` : ''}
     </button>`;
   }).join('');
   const points = data.interactions.filter(item => item.point).map(item => {
@@ -23,7 +24,7 @@ export function renderMap(data, state, actions, dead = []) {
   const roster = data.profile === 'day'
     ? `<div class="map-roster" role="group" aria-label="Moradores">${data.characters.map(character => {
         const lost = !state.aliveSources.includes(character.id) || dead.includes(character.id);
-        return `<button class="roster-chip${lost ? ' is-lost' : ''}" data-character="${esc(character.id)}" ${lost ? 'disabled' : ''}>${esc(character.name)}</button>`;
+        return `<button class="roster-chip${lost ? ' is-lost' : ''}" data-character="${esc(character.id)}" ${lost ? 'disabled' : ''}>${esc(character.name)}${fresh(character.id) && !lost ? ` <span class="new-badge inline">${fresh(character.id)}</span>` : ''}</button>`;
       }).join('')}</div>`
     : '';
   return `<section class="panel map-panel" aria-labelledby="map-heading"><div class="panel-heading"><div><p class="eyebrow">Caderno de campo</p><h2 id="map-heading">A ilha</h2></div><span class="map-hint">Escolha um morador ou ponto</span></div><div class="map-frame"><img class="island-map" src="${esc(mapPath)}" alt="Mapa ilustrado da ilha, com casas, largo, enseada e cais">${points}${people}</div>${roster}<div class="map-legend"><span><i class="legend-dot"></i> disponível</span><span><i class="legend-dot muted"></i> fonte indisponível</span></div></section>`;

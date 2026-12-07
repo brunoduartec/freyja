@@ -83,3 +83,9 @@ button:hover:not(:disabled) { filter: brightness(.96); }button:disabled { opacit
 .roster-chip{font:inherit;font-size:.85rem;padding:.3rem .65rem;border:1px solid var(--line,#cdbf9f);border-radius:999px;background:#fbf8ef;color:inherit;cursor:pointer}
 .roster-chip:hover,.roster-chip:focus-visible{background:#efe6cf;outline:2px solid #4a4466;outline-offset:1px}
 .roster-chip.is-lost{opacity:.5;cursor:not-allowed}
+
+.new-badge{position:absolute;top:-4px;right:-4px;min-width:1.2rem;height:1.2rem;padding:0 .3rem;border-radius:999px;background:#b5472f;color:#fff;font-size:.72rem;font-weight:700;line-height:1.2rem;text-align:center}
+.new-badge.inline{position:static;display:inline-block;margin-left:.3rem;vertical-align:middle}
+.map-person{position:absolute}
+.topic-row.is-heard{opacity:.6}
+.person-topics.is-done{opacity:.7}

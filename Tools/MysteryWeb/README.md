@@ -43,7 +43,7 @@ Abra <http://localhost:8009/?case=dia1> (opcional `&seed=N` para repetir o sorte
 - **Sem entrega:** uma vítima (Raul, Lídia ou Marina) é sorteada e morre fora de cena.
 - **Caderno:** abas Fatos, Depoimentos e Hipóteses; selo «Conflita com outra peça» e Confrontar (contradiz, apoia, nada).
 - **Sessão:** "Exportar sessão" baixa `freyja-sessao-<semente>.json` (ações, pistas, entregas, resultado; sem dados pessoais).
-- **Limite conhecido:** repetir um assunto já perguntado gasta ação de novo.
+- **Assuntos:** só a primeira pergunta gasta ação; reler é grátis. Moradores com assunto novo mostram um número no mapa e na lista.
 
 Evidência da entrega: `specs/161-prototipo-dia1-playtest/evidencias/`.
 

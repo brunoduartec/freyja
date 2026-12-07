@@ -42,6 +42,7 @@ let proposals = [];
 let notebookTab = 'facts';
 let confrontText = '';
 let deliverTargetId = '';
+let asked = new Set();
 
 const isDayCase = () => data?.profile === 'day';
 const randomSeed = () => Math.floor(Math.random() * 4294967296);
@@ -78,6 +79,7 @@ function startDay(seed, keepLog = false) {
   notebookTab = 'facts';
   confrontText = '';
   deliverTargetId = '';
+  asked = new Set();
   selectedCharacterId = null;
   selectedEvidenceIds = [];
   selectedHypothesisId = '';
@@ -96,7 +98,11 @@ function recordKnown() {
 function recordDayAction(action, previousDialogue) {
   const kind = LOG_KIND[action.type];
   if (!kind) return;
-  if (action.type === 'talk' || action.type === 'examine') day = spendAction(day, action.type).day;
+  if (action.type === 'talk') {
+    // Reler um assunto já ouvido é de graça: só a primeira pergunta gasta ação.
+    day = spendAction(day, asked.has(action.interactionId) ? 'reread' : 'talk').day;
+    asked.add(action.interactionId);
+  } else if (action.type === 'examine') day = spendAction(day, action.type).day;
   log = logEvent(log, kind, {interactionId: action.interactionId ?? previousDialogue?.interactionId, evidenceId: action.evidenceId, remaining: day.remaining});
 }
 
@@ -246,7 +252,7 @@ function hypothesisPanel() {
 
 function dayWorkspace(actions) {
   const accuseSupported = deliverTargetId ? canAccuse(data, state, deliverTargetId, selectedEvidenceIds) : null;
-  return `<div class="workspace day-workspace"><div class="left-column">${renderMap(data, state, actions, day.dead)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId, true)}${renderCaterpillar(data, state, day, deliverTargetId, Boolean(state.dialogue), accuseSupported)}</div><aside class="right-column">${renderNotebook(data, state, {tab: notebookTab, selected: selectedEvidenceIds, knownAt, proposals, confrontText})}${renderDayHypothesis(data, state, selectedHypothesisId, selectedEvidenceIds)}</aside></div>`;
+  return `<div class="workspace day-workspace"><div class="left-column">${renderMap(data, state, actions, day.dead, asked)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId, true, asked)}${renderCaterpillar(data, state, day, deliverTargetId, Boolean(state.dialogue), accuseSupported)}</div><aside class="right-column">${renderNotebook(data, state, {tab: notebookTab, selected: selectedEvidenceIds, knownAt, proposals, confrontText})}${renderDayHypothesis(data, state, selectedHypothesisId, selectedEvidenceIds)}</aside></div>`;
 }
 
 function render() {
