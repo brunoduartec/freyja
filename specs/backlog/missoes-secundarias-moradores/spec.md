@@ -4,7 +4,7 @@
 
 ## Ideia do usuário
 
-Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírito das tarefas paralelas de jogos de aventura em 3D. Os exemplos, descritos abaixo, são o chapéu, o pão e a horta, além de uma missão maior, a da ilhota. Na missão do chapéu, uma das pistas está num papel dentro de um chapéu que acabou na cabeça de uma criança. A criança passa o dia brincando com ele. Um adulto comenta que tinha anotado algo de que não se lembra mais e que o papel estava no chapéu. O jogador reconhece o chapéu na criança e vai falar com ela. A criança só conta, ou entrega, o que está no papel depois que o jogador trouxer três caranguejos da praia.
+Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírito das tarefas paralelas de jogos de aventura em 3D. Os exemplos, descritos abaixo, são o chapéu, o pão e a horta, a garrafa boiando e uma missão maior, a da ilhota. Logo depois vem a estrutura que liga todas elas. Na missão do chapéu, uma das pistas está num papel dentro de um chapéu que acabou na cabeça de uma criança. A criança passa o dia brincando com ele. Um adulto comenta que tinha anotado algo de que não se lembra mais e que o papel estava no chapéu. O jogador reconhece o chapéu na criança e vai falar com ela. A criança só conta, ou entrega, o que está no papel depois que o jogador trouxer três caranguejos da praia.
 
 ## Primeira missão: o chapéu do Tomás
 
@@ -102,6 +102,30 @@ O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele pa
 - Se há relação entre a mina e a bruxa ou a maldição.
 - Em que momento da campanha a ilhota fica acessível e se a visita é obrigatória para a festa.
 
+## Missão da garrafa boiando
+
+Ideia do usuário em 08/12/2026. Um morador comenta, como quem não quer nada, que viu uma garrafa boiando de um lado da ilha. O jogador vai lá e vê a garrafa, mas não consegue pegá-la. Mais tarde, alguém lhe dá uma vara de pescar. Com ela, o jogador volta, pesca a garrafa e encontra uma dica dentro.
+
+| Papel | Proposta | Por quê |
+| --- | --- | --- |
+| **Quem comenta** | Qualquer morador que passe pela costa. Uma boa opção é **André Gomes**, que limpa o pescado no galpão. Outra é **Bia Pires**, que desenha os barcos da enseada. | O comentário precisa parecer casual. |
+| **Quem dá a vara** | **Vítor Gomes** (L3), pescador. | O GDD diz que ele só se abre com quem ganha sua confiança. Dar a vara pode ser o sinal disso, e a vara pode ser a recompensa de uma missão de ajudar no trabalho, como as do pão e da horta. |
+| **Onde** | Num trecho da costa longe do píer, a definir. | Leva o jogador a um canto da ilha que ele talvez não visitasse. |
+
+**Mecânica de pesca.** É um sistema novo e é a parte mais cara da ideia. Proposta de começo: uma pesca simples, com lançar, esperar e puxar no momento certo, e com a garrafa como alvo fixo. Peixes comuns e outras recompensas ficam para depois. Já existe uma atividade `fish` no catálogo de agendas dos moradores (spec 096), mas ela é uma animação de NPC, não um sistema que o jogador controla.
+
+## A estrutura das missões: falas que viram pendências
+
+O usuário descreveu como todas essas missões se encaixam no jogo. A missão principal é descobrir o mistério. As missões menores ajudam a achar pistas. Elas nascem do que os moradores falam: quase toda fala casual é uma pequena dica, e o jogador precisa ficar atento. Um comentário como "vi uma garrafa ali do lado" abre uma pendência. O jogador pode não conseguir resolvê-la na hora, porque falta um item, como a vara, ou uma pessoa, um lugar ou um horário. A pendência fica aberta até que ele consiga.
+
+**Proposta de regras.**
+
+1. **O caderno guarda as pendências.** O GDD e o plano de missões já dizem que o caderno guarda perguntas e quem disse cada coisa. Uma pendência é uma pergunta com origem, como "André viu uma garrafa boiando na costa leste".
+2. **A fala abre a pendência, não um aviso de missão.** O jogo registra o que foi dito, sem dar marcador nem recompensa anunciada, para manter o clima de investigação. Falta decidir se o jogador anota sozinho ou se o caderno anota automaticamente. Anotar automaticamente é mais acessível.
+3. **Pode faltar uma condição.** Um item, a confiança de alguém, um horário ou um lugar ainda fechado. Quando a condição chega, o jogador deve conseguir lembrar da pendência pelo caderno.
+4. **Missões se encadeiam.** Uma missão pode render o item ou a confiança que destrava outra. Por exemplo, a horta rende a confiança, a confiança rende a vara e a vara rende a garrafa.
+5. **O mistério não fica refém.** Vale o princípio 4 abaixo: nenhuma conclusão central depende só de uma pendência.
+
 ## Um padrão: ajudar no trabalho para ganhar tempo e confiança
 
 As missões do pão e da horta têm a mesma forma. O morador está ocupado demais para conversar, o jogador ajuda no trabalho do dia e, em troca, ganha tempo de conversa e a confiança da pessoa. Esse padrão serve para outros moradores, usando as rotinas do GDD: remendar redes com Rosa, carregar água com Osvaldo ou recolher ovos com Dalva. O jogador conhece a vila fazendo parte dela, e isso combina com a festa, que depende de cada morador querer contribuir.
@@ -127,6 +151,8 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 - **Pão: horário.** Com a regra da meia-noite proposta no PR 2, a entrega cedo pede que o jogador já esteja em terra de manhã. Falta decidir se a missão está disponível depois de uma noite no barco, que parece o caso mais natural.
 - **Confiança.** O GDD não tem um sistema de confiança. Falta decidir se ela é só narrativa (falas que mudam e portas que se abrem) ou um valor registrado por morador. A versão narrativa é mais simples e parece suficiente para começar.
 - **Horta: quem e qual dica.** Mauro é a sugestão. Falta escolher a dica e quantas mudas o jogador planta.
+- **Pesca.** Falta aprovar a mecânica de pesca como sistema do jogador e decidir seu escopo mínimo.
+- **Pendências no caderno.** Falta decidir se a anotação é automática ou feita pelo jogador e como o caderno mostra as pendências sem virar uma lista de tarefas que tire a graça da investigação.
 - **Quantas missões e quem dá.** Falta uma lista de outras missõezinhas, uma por casa ou por morador.
 
 ## Próximo passo
