@@ -72,8 +72,8 @@
     },
     {
       "nome": "Oficina (Nina)",
-      "altura": 9.25,
-      "desvio_max_m": 0.48
+      "altura": 9.75,
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Salão comunitário e escola",
@@ -176,14 +176,14 @@
     {
       "caminho": "largo_norte",
       "comprimento_m": 29.3,
-      "inclinacao_max_terreno_graus": 51.9,
-      "folga_min_lote_m": 0.6,
+      "inclinacao_max_terreno_graus": 51.3,
+      "folga_min_lote_m": 1.02,
       "lote_mais_proximo": "Venda",
       "trechos": [
-        "0: 3°",
-        "1: 32° escadaria",
-        "2: 33° escadaria",
-        "3: 11°",
+        "0: 14°",
+        "1: 33° escadaria",
+        "2: 23° escadaria",
+        "3: 9°",
         "4: 4°",
         "5: 20°",
         "6: 24° escadaria"
@@ -203,8 +203,8 @@
         "4: 1°",
         "5: 1°",
         "6: 28° escadaria",
-        "7: 4°",
-        "8: 34° escadaria"
+        "7: 2°",
+        "8: 33° escadaria"
       ]
     },
     {
@@ -265,8 +265,60 @@
       ]
     }
   ],
-  "caminhos_encostados_em_lotes_menos_de_1m": [
-    "largo_norte ↔ Venda: 0.60 m"
-  ],
-  "muros_de_arrimo": 22
+  "caminhos_encostados_em_lotes_menos_de_1m": [],
+  "muros_de_arrimo": 28,
+  "segredos": [
+    {
+      "segredo": "A_mare_baixa",
+      "planta": [
+        32.4,
+        36.2
+      ],
+      "final": [
+        32.4,
+        36.2
+      ],
+      "movido_m": 0.0,
+      "altura": 14.3
+    },
+    {
+      "segredo": "B_restos_bruxa",
+      "planta": [
+        -45.0,
+        9.0
+      ],
+      "final": [
+        -45.0,
+        9.0
+      ],
+      "movido_m": 0.0,
+      "altura": 12.3
+    },
+    {
+      "segredo": "C_altares",
+      "planta": [
+        -46.0,
+        -14.0
+      ],
+      "final": [
+        -46.0,
+        -14.0
+      ],
+      "movido_m": 0.0,
+      "altura": 4.5
+    },
+    {
+      "segredo": "D_esconderijo",
+      "planta": [
+        37.0,
+        6.0
+      ],
+      "final": [
+        37.0,
+        6.0
+      ],
+      "movido_m": 0.0,
+      "altura": 8.2
+    }
+  ]
 }

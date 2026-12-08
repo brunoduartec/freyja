@@ -1,0 +1,60 @@
+{
+  "rotas": [
+    {
+      "rota": "cais_largo_norte_horta_ruina_mirante",
+      "chegou": true,
+      "segundos": 56.1,
+      "ponto": 24,
+      "de": 24,
+      "travadas": 0,
+      "escorregoes": 0,
+      "cais_largo_s": 21.2,
+      "posicao": "(410.1, 25.5, 49.5)"
+    },
+    {
+      "rota": "largo_igreja_ruina",
+      "chegou": true,
+      "segundos": 19.8,
+      "ponto": 9,
+      "de": 9,
+      "travadas": 0,
+      "escorregoes": 0,
+      "cais_largo_s": null,
+      "posicao": "(410.9, 23.8, 43.2)"
+    },
+    {
+      "rota": "cais_praia_padaria_largo",
+      "chegou": true,
+      "segundos": 31.8,
+      "ponto": 9,
+      "de": 9,
+      "travadas": 0,
+      "escorregoes": 0,
+      "cais_largo_s": 31.8,
+      "posicao": "(396.1, 6.9, -10.0)"
+    },
+    {
+      "rota": "trilha_oeste",
+      "chegou": true,
+      "segundos": 19.0,
+      "ponto": 7,
+      "de": 7,
+      "travadas": 0,
+      "escorregoes": 0,
+      "cais_largo_s": null,
+      "posicao": "(361.6, 3.7, -21.2)"
+    },
+    {
+      "rota": "trilha_leste",
+      "chegou": true,
+      "segundos": 23.2,
+      "ponto": 5,
+      "de": 5,
+      "travadas": 0,
+      "escorregoes": 0,
+      "cais_largo_s": null,
+      "posicao": "(424.0, 7.1, -4.3)"
+    }
+  ],
+  "eventos": []
+}

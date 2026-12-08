@@ -58,3 +58,14 @@ Casas finais, interiores, kit modular de casas (spec 127), vegetação final, ma
 ## Execução
 
 O Unity e o Blender rodam no Mac do Bruno. A implementação e as evidências serão feitas lá, depois da aprovação desta spec.
+
+## Parecer da rodada 4 (08/12)
+
+**Adotar como base, com ajustes pontuais.**
+
+- Implantação: 21 lotes com patamar e bloco nas posições da planta; nenhum caminho a menos de 1 m de lote; largo plano; nenhum trecho acima de 35° (CS-001 ok).
+- Caminhar: os dois percursos do cenário 1 e as duas trilhas completos com o controle de verdade, sem travar nem escorregar (CS-002 ok).
+- Tempo: cais → largo em 21 s pela rua do cais e 32 s pela praia, bem dentro da meta de ~1 min (CS-003 ok).
+- CS-004 (determinismo): o gerador só lê `layout.json` e sementes fixas, mas a comparação formal de duas gerações não foi feita nesta rodada.
+- Ajustar depois: terraço sul da horta junto ao muro, cota e acabamento das escadarias (hoje degraus só visuais sobre o terreno), substituir volumes provisórios (barcos, túnel, travessia, árvores) e definir a câmera no modo exploração na ilha nova (o rig do cais ficou em modo conversa no teste).
+- Próximo passo sugerido: trocar a ilha atual pela v3 na cena e começar a colocar as casas do kit modular nos lotes.

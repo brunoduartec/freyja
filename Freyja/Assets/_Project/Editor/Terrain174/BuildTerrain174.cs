@@ -113,7 +113,8 @@ public static class BuildTerrain174
             terraces.Add(new Lot { name = "Horta (terraço sul)", type = "horta", c = horta.c + new Vector2(0, -horta.d / 4), w = horta.w, d = horta.d / 2, walled = true });
             terraces.Add(new Lot { name = "Horta (terraço norte)", type = "horta", c = horta.c + new Vector2(0, horta.d / 4), w = horta.w, d = horta.d / 2, walled = true });
         }
-        foreach (var l in lots) if (l.name.StartsWith("Salão")) l.walled = true;
+        // Salão e Oficina com borda seca + muro: a Oficina fica num terraço acima do largo sem deformar o largo.
+        foreach (var l in lots) if (l.name.StartsWith("Salão") || l.name.StartsWith("Oficina")) l.walled = true;
         roads = new List<Road>();
         foreach (var kv in (JObject)layout["caminhos"])
         {
@@ -155,7 +156,12 @@ public static class BuildTerrain174
         // Montanha ao norte (pedido de 08/12): pico de ~37 m a noroeste do mirante, encosta descendo até a vila.
         h += Mountain(x, z);
         // Fora da grade: falésia/praia descendo ao mar em 12 m.
-        float outside = new Vector2(Mathf.Max(0, Mathf.Abs(x + 2.5f) - 52.5f), Mathf.Max(0, Mathf.Abs(z + 2.5f) - 52.5f)).magnitude;
+        // Rodada 4: contorno orgânico (retângulo de cantos arredondados com ondulação), em vez da borda reta da grade.
+        float qx = Mathf.Abs(x + 2.5f) - (52.5f - CoastR), qz = Mathf.Abs(z + 2.5f) - (52.5f - CoastR);
+        float sd = new Vector2(Mathf.Max(qx, 0), Mathf.Max(qz, 0)).magnitude + Mathf.Min(Mathf.Max(qx, qz), 0) - CoastR;
+        float th = Mathf.Atan2(z + 2.5f, x + 2.5f);
+        sd += 2f + 2.5f * Mathf.Sin(3 * th + 1f) + 1.8f * Mathf.Sin(5 * th + 2.3f) + 1.1f * Mathf.Sin(8 * th + 0.7f);
+        float outside = Mathf.Max(0, sd);
         // Ao norte a montanha desce mais devagar (20 m) até o mar; nos outros lados, 12 m.
         h = Mathf.Lerp(h, Sea, S(0, z > 50 ? 20 : 12, outside));
         // Ilhota ao norte.
@@ -168,7 +174,10 @@ public static class BuildTerrain174
         return h;
     }
 
-    const float PeakX = -10, PeakZ = 52, PeakH = 15;
+    const float PeakX = -10, PeakZ = 52, PeakH = 15, CoastR = 22;
+    static JArray secretsRep = new JArray();
+    public static string paintDiag = "";
+    static float[,,] lastAlpha;
     static float Mountain(float x, float z)
     {
         float dx = (x - PeakX) / 20f, dz = (z - PeakZ) / 13f;
@@ -214,13 +223,24 @@ public static class BuildTerrain174
         if (largo != null) largo.y = 7f;
         foreach (var r in roads)
         {
-            r.ys.Clear();
+            r.ys.Clear(); var locked = new List<bool>();
             foreach (var v in r.pts)
             {
                 // Vértice dentro de um patamar herda a altura dele.
                 var on = Plateaus().FirstOrDefault(l => RectDist(v, l.c, l.w + 2, l.d + 2) <= 0.01f);
-                r.ys.Add(on != null ? on.y : Mathf.Max(0.9f, Base(v.x, v.y)));
+                r.ys.Add(on != null ? on.y : Mathf.Max(0.9f, Base(v.x, v.y))); locked.Add(on != null);
             }
+            // Rodada 4: vértices livres redistribuem o desnível para nenhum trecho passar de ~33° (corta/aterra o terreno no caminho).
+            float t = Mathf.Tan(33 * Mathf.Deg2Rad);
+            for (int pass = 0; pass < 60; pass++)
+                for (int i = 0; i < r.pts.Count; i++)
+                {
+                    if (locked[i]) continue;
+                    float lo = float.MinValue, hi = float.MaxValue;
+                    if (i > 0) { float d = Vector2.Distance(r.pts[i], r.pts[i - 1]) * t; lo = Mathf.Max(lo, r.ys[i - 1] - d); hi = Mathf.Min(hi, r.ys[i - 1] + d); }
+                    if (i < r.pts.Count - 1) { float d = Vector2.Distance(r.pts[i], r.pts[i + 1]) * t; lo = Mathf.Max(lo, r.ys[i + 1] - d); hi = Mathf.Min(hi, r.ys[i + 1] + d); }
+                    r.ys[i] = lo <= hi ? Mathf.Clamp(r.ys[i], lo, hi) : (lo + hi) / 2;
+                }
         }
         // Frente de cada lote voltada para o caminho mais próximo.
         foreach (var l in lots)
@@ -328,7 +348,10 @@ public static class BuildTerrain174
                 int hx = Mathf.Clamp(Mathf.RoundToInt(x * (Res - 1f) / (AlphaRes - 1f)), 1, Res - 2), hz = Mathf.Clamp(Mathf.RoundToInt(z * (Res - 1f) / (AlphaRes - 1f)), 1, Res - 2);
                 float gx = (hm[hz, hx + 1] - hm[hz, hx - 1]) * SizeY / (2 * cellX), gz = (hm[hz + 1, hx] - hm[hz - 1, hx]) * SizeY / (2 * cellZ);
                 float slope = Mathf.Atan(Mathf.Sqrt(gx * gx + gz * gz)) * Mathf.Rad2Deg;
-                float pave = 0, soil = S(26, 36, slope); // encostas íngremes, face da montanha e falésias: terra
+                // Terra só nas encostas grandes: some a menos de 2–5 m dos patamares da vila (sem manchas na beira dos lotes).
+                float nearPlat = float.MaxValue;
+                foreach (var l in Plateaus()) nearPlat = Mathf.Min(nearPlat, RectDist(p, l.c, l.w, l.d));
+                float pave = 0, soil = S(26, 36, slope) * S(2, 5, nearPlat);
                 foreach (var r in roads)
                 {
                     float k = 1 - S(r.width * 0.5f - 0.2f, r.width * 0.5f + 0.2f, RoadSample(r, p).Item1);
@@ -348,8 +371,10 @@ public static class BuildTerrain174
         AssetDatabase.CreateAsset(td, Data + "Terrain174.asset");
         td.terrainLayers = layers;
         td.SetHeights(0, 0, hm);
-        td.SetAlphamaps(0, 0, al);
+        td.SetAlphamaps(0, 0, al); lastAlpha = al;
         EditorUtility.SetDirty(td);
+        { var sums = new float[5]; int nan = 0; for (int z = 0; z < AlphaRes; z += 4) for (int x = 0; x < AlphaRes; x += 4) for (int i = 0; i < 5; i++) { if (float.IsNaN(al[z, x, i])) nan++; else sums[i] += al[z, x, i]; }
+          var back = td.GetAlphamaps(256, 256, 1, 1); paintDiag = $"pintura: nan={nan} somas={string.Join("/", sums.Select(v => v.ToString("0")))} lido(256,256)={string.Join("/", Enumerable.Range(0, 5).Select(i => back[0, 0, i].ToString("0.00")))}"; }
         var tgo = Terrain.CreateTerrainGameObject(td); tgo.name = "Terreno v3 (heightmap)";
         tgo.transform.SetParent(root, false); tgo.transform.localPosition = new Vector3(MinX, BaseY, MinZ); tgo.layer = 8;
         var terrain = tgo.GetComponent<Terrain>(); terrain.heightmapPixelError = 2; terrain.drawInstanced = true;
@@ -406,7 +431,7 @@ public static class BuildTerrain174
         if (GerarConstrucoes) Piece(root, "Pier_10m", new Vector3(-36, 1.0f, -44), Vector3.one * 1f, 180, false).AddComponent<BoxCollider>();
         if (GerarConstrucoes) Cube(root, "Cais de pedra", new Vector3(-31, 0.5f, -44), new Vector3(12, 1, 4), Mat("BaseCais", new Color(.59f, .52f, .39f)), true);
 
-        // Escadarias: trechos com rampa acima de 20° ganham degraus visuais e uma rampa de colisão.
+        // Escadarias: trechos com rampa acima de 20° ganham degraus visuais (sem colisor; o piso é o terreno).
         var stairs = new GameObject("Escadarias").transform; stairs.SetParent(root, false);
         var stepM = Mat("Degrau", new Color(.62f, .58f, .50f));
         foreach (var r in roads)
@@ -423,11 +448,8 @@ public static class BuildTerrain174
                     var st = Cube(seg, "Degrau", new Vector3(q.x, Mathf.Lerp(r.ys[i], r.ys[i + 1], t) - 0.15f, q.y), new Vector3(r.width - 0.4f, 0.3f, run / steps + 0.02f), stepM, false);
                     st.transform.localRotation = Quaternion.Euler(0, yaw, 0);
                 }
-                var mid = (a + b) / 2; float ang = Mathf.Atan2(rise, run) * Mathf.Rad2Deg;
-                var ramp = new GameObject("Rampa de colisão").transform; ramp.SetParent(seg, false);
-                ramp.localPosition = new Vector3(mid.x, (r.ys[i] + r.ys[i + 1]) / 2 - 0.05f, mid.y);
-                ramp.localRotation = Quaternion.Euler(-ang, yaw, 0);
-                var bc = ramp.gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(r.width - 0.4f, 0.1f, Mathf.Sqrt(run * run + rise * rise)); ramp.gameObject.layer = 8;
+                // Sem rampa de colisão: o terreno já é aplainado na linha do caminho e serve de piso. No teste
+                // andando, as caixas de rampa formavam quina nas curvas fechadas (igreja→ruína) e prendiam o personagem.
             }
 
         // Muros de arrimo (Wall_2m do kit 020) no lado baixo dos lotes com desnível.
@@ -494,9 +516,56 @@ public static class BuildTerrain174
         int n = 1;
         if (GerarMarcadores) {
         foreach (var v in layout["lagarta"]) Marker(marks, $"Lagarta {n++:00}", new Vector2((float)v[0], (float)v[1]), pink, 0.5f);
-        foreach (var kv in (JObject)layout["segredos"]) Marker(marks, "Segredo " + kv.Key, new Vector2((float)kv.Value[0], (float)kv.Value[1]), gold, 0.7f);
+        secretsRep = new JArray();
+        foreach (var kv in (JObject)layout["segredos"])
+        {
+            var p0 = new Vector2((float)kv.Value[0], (float)kv.Value[1]); var p1 = FirmPoint(p0);
+            secretsRep.Add(new JObject { ["segredo"] = kv.Key, ["planta"] = new JArray(p0.x, p0.y), ["final"] = new JArray(Math.Round(p1.x, 1), Math.Round(p1.y, 1)), ["movido_m"] = Math.Round(Vector2.Distance(p0, p1), 1), ["altura"] = Math.Round(Height(p1.x, p1.y), 1) });
+            Marker(marks, "Segredo " + kv.Key, p1, gold, 0.7f);
+        }
         Marker(marks, "Entrada da mina", new Vector2(3, 39), Mat("Mina", new Color(.15f, .1f, .08f), "Unlit/Color"), 0.9f);
         Marker(marks, "Binóculo do mirante", new Vector2(10, 50), gold, 0.4f);
+        }
+
+        // Rodada 4: travessia na maré baixa, boca do túnel da mina e barcos (volumes provisórios, só visuais)
+        if (GerarConstrucoes)
+        {
+            var extrasRoot = new GameObject("Elementos provisórios").transform; extrasRoot.SetParent(root, false);
+            var wetSand = Mat("Areia molhada", new Color(.78f, .68f, .48f)); var dark = Mat("Mina", new Color(.15f, .1f, .08f), "Unlit/Color");
+            var stoneM = Mat("Pedra", new Color(.66f, .62f, .55f)); var hullM = Mat("Casco", new Color(.92f, .90f, .84f)); var rimM = Mat("Borda do barco", new Color(.45f, .28f, .16f));
+            var aSecret = secretsRep.FirstOrDefault(j => ((string)j["segredo"]).StartsWith("A"));
+            var start = aSecret != null ? new Vector2((float)aSecret["final"][0], (float)aSecret["final"][1]) : new Vector2(44, 44);
+            var cross = new[] { start, new Vector2(41, 58), new Vector2(30, 74), new Vector2(17, 90) };
+            var tv = new GameObject("Travessia na maré baixa").transform; tv.SetParent(extrasRoot, false);
+            for (int i = 0; i < cross.Length - 1; i++)
+            {
+                float len = Vector2.Distance(cross[i], cross[i + 1]); int nSeg = Mathf.CeilToInt(len / 2f);
+                var dir = (cross[i + 1] - cross[i]).normalized; float yaw = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
+                for (int k = 0; k < nSeg; k++)
+                {
+                    var q = Vector2.Lerp(cross[i], cross[i + 1], (k + 0.5f) / nSeg);
+                    if (Height(q.x, q.y) > 0.2f) continue; // em terra a faixa não aparece
+                    var seg = Cube(tv, "Banco de areia", new Vector3(q.x, -0.06f, q.y), new Vector3(2.4f, 0.12f, len / nSeg + 0.1f), wetSand, false);
+                    seg.transform.localRotation = Quaternion.Euler(0, yaw, 0);
+                    if (k % 2 == 0) Piece(tv, "Rock_" + (char)('A' + (k % 3)), new Vector3(q.x + (k % 4 == 0 ? 1.4f : -1.4f), -0.25f, q.y), Vector3.one * 0.55f, k * 37, false);
+                }
+            }
+            var ruin = lots.FirstOrDefault(l => l.name.StartsWith("Ruína"));
+            if (ruin != null)
+            {
+                var bt = new GameObject("Boca do túnel da mina").transform; bt.SetParent(extrasRoot, false);
+                bt.localPosition = new Vector3(ruin.c.x - 2, ruin.y, ruin.c.y + ruin.d / 2 - 0.7f);
+                Cube(bt, "Pilar oeste", new Vector3(-1.3f, 1.5f, 0), new Vector3(0.7f, 3f, 1.4f), stoneM, true);
+                Cube(bt, "Pilar leste", new Vector3(1.3f, 1.5f, 0), new Vector3(0.7f, 3f, 1.4f), stoneM, true);
+                Cube(bt, "Verga", new Vector3(0, 3.2f, 0), new Vector3(3.3f, 0.6f, 1.4f), stoneM, true);
+                Cube(bt, "Escuro", new Vector3(0, 1.45f, -0.3f), new Vector3(1.9f, 2.9f, 0.4f), dark, false);
+            }
+            foreach (var (nm, pos, size) in new[] { ("Bote dos visitantes", new Vector3(-39.4f, 0.1f, -50.5f), new Vector3(1.4f, 0.5f, 3.6f)), ("Barco do pescador", new Vector3(-32.6f, 0.2f, -51.5f), new Vector3(2.2f, 0.9f, 6f)) })
+            {
+                var b = new GameObject(nm).transform; b.SetParent(extrasRoot, false); b.localPosition = pos;
+                Cube(b, "Casco", Vector3.zero, size, hullM, true);
+                Cube(b, "Borda", new Vector3(0, size.y / 2 + 0.05f, 0), new Vector3(size.x + 0.1f, 0.1f, size.z + 0.1f), rimM, false);
+            }
         }
 
         var spawn = new GameObject("Spawn174").transform; spawn.SetParent(root, false);
@@ -507,6 +576,10 @@ public static class BuildTerrain174
         File.WriteAllText(Path.Combine(SpecDir, "evidencias", "relatorio-gerador.json"), report.ToString());
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
+        // A pintura às vezes não "pega" logo após criar o asset; reaplica no fim e confere no largo.
+        var tdf = terrain.terrainData; tdf.SetAlphamaps(0, 0, lastAlpha); EditorUtility.SetDirty(tdf); AssetDatabase.SaveAssets();
+        int lx = Mathf.RoundToInt((largo != null ? largo.c.x - MinX : 75) / (MaxX - MinX) * (AlphaRes - 1)), lz = Mathf.RoundToInt((largo != null ? largo.c.y - MinZ : 72) / (MaxZ - MinZ) * (AlphaRes - 1));
+        paintDiag += $" | largo após reaplicar: calçamento={tdf.GetAlphamaps(lx, lz, 1, 1)[0, 0, 2]:0.00}";
         return $"Ilha v3 gerada: {lots.Count} lotes, {woods.childCount} árvores, {placed.Count} pedras. Relatório em specs/174-terreno-ilha-v3/evidencias/relatorio-gerador.json";
     }
 
@@ -562,7 +635,7 @@ public static class BuildTerrain174
             if (gapMin < 1f) touching.Add($"{r.name} ↔ {near}: {gapMin:0.00} m");
             roadRep.Add(new JObject { ["caminho"] = r.name, ["comprimento_m"] = Math.Round(len, 1), ["inclinacao_max_terreno_graus"] = Math.Round(maxDeg, 1), ["folga_min_lote_m"] = Math.Round(gapMin, 2), ["lote_mais_proximo"] = near, ["trechos"] = segs });
         }
-        return new JObject { ["lotes"] = lotRep, ["caminhos"] = roadRep, ["caminhos_encostados_em_lotes_menos_de_1m"] = touching, ["muros_de_arrimo"] = root.Find("Muros de arrimo")?.childCount ?? 0 };
+        return new JObject { ["lotes"] = lotRep, ["caminhos"] = roadRep, ["caminhos_encostados_em_lotes_menos_de_1m"] = touching, ["muros_de_arrimo"] = root.Find("Muros de arrimo")?.childCount ?? 0, ["segredos"] = secretsRep };
     }
 
     // ---------- utilitários ----------
@@ -600,6 +673,21 @@ public static class BuildTerrain174
         go.layer = solid ? 8 : 0; if (!solid) UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>()); return go;
     }
     static GameObject Cube(Transform parent, string name, Vector3 pos, Vector3 scale, Material mat, bool solid) => Prim(parent, PrimitiveType.Cube, name, pos, scale, mat, solid);
+    // Ponto firme mais próximo: acima de 1,2 m, inclinação < 28° e fora dos lotes.
+    static Vector2 FirmPoint(Vector2 p)
+    {
+        bool Ok(Vector2 q)
+        {
+            float h = Height(q.x, q.y); if (h < 1.2f) return false;
+            float gx = (Height(q.x + .5f, q.y) - Height(q.x - .5f, q.y)), gz = (Height(q.x, q.y + .5f) - Height(q.x, q.y - .5f));
+            if (Mathf.Atan(Mathf.Sqrt(gx * gx + gz * gz)) * Mathf.Rad2Deg > 28) return false;
+            return !lots.Any(l => RectDist(q, l.c, l.w + 1, l.d + 1) <= 0);
+        }
+        if (Ok(p)) return p;
+        for (float r = 0.5f; r < 20; r += 0.5f)
+            for (int k = 0; k < 32; k++) { var q = p + new Vector2(Mathf.Cos(k * Mathf.PI / 16), Mathf.Sin(k * Mathf.PI / 16)) * r; if (Ok(q)) return q; }
+        return p;
+    }
     static void Marker(Transform parent, string name, Vector2 p, Material mat, float r)
     {
         var go = Prim(parent, PrimitiveType.Sphere, name, new Vector3(p.x, Height(p.x, p.y) + 1.2f, p.y), Vector3.one * r, mat, false);

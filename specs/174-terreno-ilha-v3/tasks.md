@@ -22,3 +22,12 @@
 - [x] Camada "Terra" (128 px, Point, gerada pelo script) pintada por inclinação (26°–36°), nas trilhas, na horta e nas mudas; areia só na praia e na linha d'água plana.
 - [x] Costa norte: grade antiga suavizada (1 m, 3 passadas 7×7) na metade norte e perto do mar; queda contínua até o mar (`vista-costa-norte.png`).
 - [x] Relatório sem "REFAZER"; única folga < 1 m continua largo_norte ↔ Venda/Oficina (0,6 m, exige mover lote). Vistas e `orbita-ilha-v3.mp4` (40 s, 1280×720) refeitos.
+
+## Rodada 4 (08/12)
+
+- [x] Oficina recuada para (-0,1; 9,5) em terraço com muro: saída norte do largo (`largo_norte`) com 1,02 m de folga; largo plano (desvio ≈ 0). Os dois caminhos desviados (cais pela praia, Seixas pela rua da praia) mantidos. Relatório: 0 caminhos a menos de 1 m de lote, 28 muros de arrimo, nenhum "REFAZER".
+- [x] Costa orgânica (contorno com senoides sobre retângulo arredondado); terra só em encosta grande (26°–36°) e longe da borda dos patamares; segredos A–D levados ao ponto firme mais próximo (> 1,2 m, < 28°, fora de lote).
+- [x] Provisórios: faixa da travessia na maré baixa até a ilhota (só visual, areia + pedras onde o terreno fica abaixo de 0,2 m), boca do túnel da mina na borda norte da ruína, bote dos visitantes e barco do pescador no cais.
+- [x] Teste andando no Play Mode com o `CaisPlayerController` (SetMoveInput, câmera seguindo o personagem; o script reativa o controle porque a sessão do cais fica desligada): os 5 percursos chegam, 0 travadas, 0 escorregões (`evidencias/teste-andando-resultado.json`). Cais → largo: 21 s pela rua do cais, 32 s pela praia/padaria. Correção feita: as caixas "Rampa de colisão" das escadarias formavam quina na curva fechada igreja → ruína (15,5; 41) e prendiam o personagem; removidas — o piso das escadarias é o próprio terreno aplainado (degraus seguem só visuais).
+- [x] `evidencias/percurso-ilha-v3.mp4` (1280×720, 2 min 37 s, os 5 percursos) e vistas na câmera do jogo com o efeito retrô 480×270: `vista-jogo-cais.png`, `vista-jogo-largo.png`. Vistas gerais refeitas.
+- Limitações: terraço sul da horta continua com "desvio" ~3 m no relatório (faixa junto ao muro do terraço norte; miolo plano). Volumes e árvores seguem provisórios.
