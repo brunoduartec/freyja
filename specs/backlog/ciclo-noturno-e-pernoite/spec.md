@@ -24,7 +24,8 @@ Alguns moradores só circulam à noite, como quem cuida da venda e mais algumas 
 
 ## Decisões do usuário
 
-- **Urgência pela gravidez de Helena (08/12/2026).** A criança nasce em três dias. A partir do nascimento, há mais de 30 pessoas em terra mesmo com os três visitantes no barco, então ocorre uma possessão de qualquer forma. As noites seguras no barco ajudam a ganhar tempo, mas não adiam esse prazo. *Ponto a conferir:* pelo GDD, Ivo deve partir antes do nascimento, e a partida dele compensaria o bebê na contagem. A spec numerada precisa definir se Ivo ainda está na ilha quando o bebê nasce ou se a possessão do terceiro dia tem outra causa.
+- **Urgência pela gravidez de Helena (08/12/2026).** A criança nasce em três dias. A partir do nascimento, há mais de 30 pessoas em terra mesmo com os três visitantes no barco, então ocorre uma possessão de qualquer forma. As noites seguras no barco ajudam a ganhar tempo, mas não adiam esse prazo.
+- **Ivo fica na ilha (08/12/2026).** Por causa da chegada dos três visitantes, Ivo decide ajudar na busca por pistas em vez de abandonar a esposa e a filha. Por isso continua em terra quando o bebê nasce, e a contagem passa de 30. *Divergência:* o GDD diz que Ivo vai embarcar antes do nascimento. A decisão de ficar precisa ser registrada no GDD quando a proposta for aprovada. `Lore/plano_missoes.md` já prevê um embarque adiado no dia 3, mas por outro motivo.
 
 ## Outras decisões em aberto
 
