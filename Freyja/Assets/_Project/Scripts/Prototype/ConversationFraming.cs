@@ -4,7 +4,7 @@ namespace Freyja.Prototype
 {
     internal sealed class ConversationFraming
     {
-        private static readonly float[] Angles = { 0f, 18f, -18f, 34f, -34f, 50f, -50f, 65f, -65f };
+        private static readonly float[] Angles = { 0f, 18f, -18f, 34f, -34f, 50f, -50f, 65f, -65f, 115f, -115f, 140f, -140f, 162f, -162f, 180f };
         private static readonly float[] Distances = { 1f, 0.78f, 1.2f };
         private readonly CaisCameraRig rig;
         private readonly Transform player;
@@ -35,7 +35,7 @@ namespace Freyja.Prototype
 
             Vector3 midpoint = (firstFace + secondFace) * 0.5f;
             Vector3 front = Vector3.Cross(across.normalized, Vector3.up);
-            float baseDistance = Mathf.Max(1.55f, across.magnitude * 1.13f);
+            float baseDistance = Mathf.Max(2.38f, across.magnitude * 1.5f);
             float aspect = Mathf.Max(1f, rig.ViewCamera.aspect);
             var bestPosition = midpoint - front * baseDistance;
             var bestFocus = midpoint - Vector3.up * 0.38f;
@@ -51,14 +51,19 @@ namespace Freyja.Prototype
                     var position = midpoint - heading * distance + Vector3.up * 0.10f;
                     var right = Vector3.Cross(Vector3.up, heading);
                     float width = Mathf.Abs(Vector3.Dot(secondFace - firstFace, right));
-                    float fov = Mathf.Clamp(2f * Mathf.Atan(width / (1.05f * distance * aspect))
-                        * Mathf.Rad2Deg, 32f, 58f);
+                    float shoulderWidth = width + 0.82f;
+                    float fov = Mathf.Clamp(2f * Mathf.Atan(shoulderWidth / (.86f * distance * aspect))
+                        * Mathf.Rad2Deg, 42f, 64f);
                     float halfHeight = distance * Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad);
                     Vector3 focus = midpoint - Vector3.up * (halfHeight * 0.47f);
                     bool firstClear = IsClear(position, firstFace, player, resident);
                     bool secondClear = IsClear(position, secondFace, player, resident);
-                    float score = (firstClear ? 12f : 0f) + (secondClear ? 12f : 0f)
-                        - Mathf.Abs(angle) / 18f - Mathf.Abs(multiplier - 1f) * 3f;
+                    float separation = width / across.magnitude;
+                    bool occupied = Physics.CheckSphere(position, .19f, rig.ObstacleMask,
+                        QueryTriggerInteraction.Ignore);
+                    float score = (firstClear ? 40f : 0f) + (secondClear ? 40f : 0f)
+                        + separation * 18f - (occupied ? 65f : 0f)
+                        - Mathf.Abs(multiplier - 1f) * 4f - Mathf.Abs(angle) * .014f;
                     if (score <= bestScore) continue;
                     bestScore = score;
                     bestPosition = position;

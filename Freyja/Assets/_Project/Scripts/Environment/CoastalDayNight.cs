@@ -23,6 +23,7 @@ namespace Freyja.Environment
 
         public float Hour => Mathf.Repeat(hour, 24f);
         public bool IsPaused { get; set; }
+        internal float? PreviewHour { get; set; }
         public bool AdvancesAutomatically
         {
             get => advanceClock;
@@ -143,13 +144,14 @@ namespace Freyja.Environment
 
         private void ApplyLighting()
         {
-            float phase = Mathf.Repeat(hour, 24f) / 6f;
+            float visualHour = PreviewHour ?? Hour;
+            float phase = visualHour / 6f;
             int index = Mathf.FloorToInt(phase);
             float blend = Mathf.SmoothStep(0f, 1f, phase - index);
             Palette from = Palettes[index];
             Palette to = Palettes[(index + 1) % Palettes.Length];
 
-            float orbit = (hour - 6f) * Mathf.PI / 12f;
+            float orbit = (visualHour - 6f) * Mathf.PI / 12f;
             Vector3 east = Quaternion.Euler(0f, sunriseAzimuth, 0f) * Vector3.forward;
             Vector3 high = 0.82f * Vector3.up + 0.57236f * Vector3.Cross(east, Vector3.up);
             Vector3 direction = (Mathf.Cos(orbit) * east + Mathf.Sin(orbit) * high).normalized;

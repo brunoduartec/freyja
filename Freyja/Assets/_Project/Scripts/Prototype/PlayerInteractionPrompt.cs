@@ -49,11 +49,11 @@ namespace Freyja.Prototype
             promptText.enabled = false;
 
             actionLabel = CreateLabel("Ação contextual", new Vector2(.5f, 0), new Vector2(0, 30),
-                new Vector2(320, 38), 22);
+                new Vector2(345, 40), 25);
             noticeLabel = CreateLabel("Aviso", new Vector2(.5f, 0), new Vector2(0, 80),
                 new Vector2(320, 34), 19);
             clockLabel = CreateLabel("Relógio", Vector2.one, new Vector2(-22, -20),
-                new Vector2(250, 36), 20);
+                new Vector2(250, 37), 22);
             notebookHint = CreateLabel("Atalhos", Vector2.right, new Vector2(-22, 20),
                 new Vector2(242, 30), 16);
             notebookHint.text = "[Tab] Caderno   [I] Inventário";
@@ -80,7 +80,7 @@ namespace Freyja.Prototype
             labelBounds.offsetMin = new Vector2(10, 0);
             labelBounds.offsetMax = new Vector2(-10, 0);
             Text result = label.GetComponent<Text>();
-            result.font = promptText.font;
+            result.font = IslandUiArt.Serif != null ? IslandUiArt.Serif : promptText.font;
             result.fontSize = fontSize;
             result.resizeTextForBestFit = true;
             result.resizeTextMinSize = 14;

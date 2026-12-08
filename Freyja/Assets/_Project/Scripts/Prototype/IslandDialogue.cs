@@ -443,7 +443,7 @@ namespace Freyja.Prototype
 
             float textWidth = Mathf.Min(640f, width - 70f);
             float left = (width - textWidth) * 0.5f;
-            subtitleLine.fontSize = Mathf.RoundToInt(21f * IslandInterfacePanels.SubtitleScale);
+            subtitleLine.fontSize = Mathf.RoundToInt(24f * IslandInterfacePanels.SubtitleScale);
             string reaction = shownEvidence == null ? null : ReactionTo(shownEvidence);
             string line = reaction ?? reply?.Answer ?? speaker.Greeting;
             float lineHeight = subtitleLine.CalcHeight(new GUIContent(line), textWidth);
@@ -490,7 +490,7 @@ namespace Freyja.Prototype
                 foreach (var topic in speaker.Topics)
                 {
                     if (!IsAvailable(topic)) continue;
-                    var style = index == focusedChoice ? subtitleFocus : subtitleChoice;
+                    var style = index == Mathf.Max(0, focusedChoice) ? subtitleFocus : subtitleChoice;
                     var row = new Rect(left, choicesY + index * rowPitch, textWidth, rowHeight);
                     if (GUI.Button(row, topic.Question, style))
                     {
@@ -526,10 +526,11 @@ namespace Freyja.Prototype
             subtitleGradient = CreateGradient();
             choiceBackground = CreateSwatch(new Color(0.025f, 0.045f, 0.055f, 0.42f));
             focusBackground = CreateSwatch(new Color(0.17f, 0.32f, 0.40f, 0.94f));
-            subtitleName = new GUIStyle(GUI.skin.label) { fontSize = 15, fontStyle = FontStyle.Bold };
+            subtitleName = new GUIStyle(GUI.skin.label) { fontSize = 18, fontStyle = FontStyle.Bold };
             subtitleName.normal.textColor = new Color(0.68f, 0.84f, 0.92f);
-            subtitleLine = new GUIStyle(GUI.skin.label) { fontSize = 21, wordWrap = true };
-            subtitleLine.normal.textColor = new Color(0.98f, 0.975f, 0.94f);
+            subtitleLine = new GUIStyle(GUI.skin.label) { fontSize = 24, wordWrap = true };
+            subtitleLine.normal.textColor = IslandUiArt.Ivory;
+            subtitleLine.font = subtitleName.font = IslandUiArt.Serif;
             subtitleChoice = new GUIStyle
             {
                 font = GUI.skin.label.font,
