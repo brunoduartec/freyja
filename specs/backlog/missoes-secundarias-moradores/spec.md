@@ -121,7 +121,7 @@ O usuário descreveu como todas essas missões se encaixam no jogo. A missão pr
 **Proposta de regras.**
 
 1. **O caderno guarda as pendências.** O GDD e o plano de missões já dizem que o caderno guarda perguntas e quem disse cada coisa. Uma pendência é uma pergunta com origem, como "André viu uma garrafa boiando na costa leste".
-2. **A fala abre a pendência, não um aviso de missão.** O jogo registra o que foi dito, sem dar marcador nem recompensa anunciada, para manter o clima de investigação. Falta decidir se o jogador anota sozinho ou se o caderno anota automaticamente. Anotar automaticamente é mais acessível.
+2. **A fala abre a pendência, não um aviso de missão.** O jogo registra o que foi dito, sem dar marcador nem recompensa anunciada, para manter o clima de investigação. **Decisão do usuário (08/12/2026):** a pendência entra no caderno sozinha, sem o jogador precisar anotar.
 3. **Pode faltar uma condição.** Um item, a confiança de alguém, um horário ou um lugar ainda fechado. Quando a condição chega, o jogador deve conseguir lembrar da pendência pelo caderno.
 4. **Missões se encadeiam.** Uma missão pode render o item ou a confiança que destrava outra. Por exemplo, a horta rende a confiança, a confiança rende a vara e a vara rende a garrafa.
 5. **O mistério não fica refém.** Vale o princípio 4 abaixo: nenhuma conclusão central depende só de uma pendência.
@@ -152,7 +152,7 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 - **Confiança.** O GDD não tem um sistema de confiança. Falta decidir se ela é só narrativa (falas que mudam e portas que se abrem) ou um valor registrado por morador. A versão narrativa é mais simples e parece suficiente para começar.
 - **Horta: quem e qual dica.** Mauro é a sugestão. Falta escolher a dica e quantas mudas o jogador planta.
 - **Pesca.** Falta aprovar a mecânica de pesca como sistema do jogador e decidir seu escopo mínimo.
-- **Pendências no caderno.** Falta decidir se a anotação é automática ou feita pelo jogador e como o caderno mostra as pendências sem virar uma lista de tarefas que tire a graça da investigação.
+- **Pendências no caderno.** A anotação é automática (decisão do usuário em 08/12/2026). Falta decidir como o caderno mostra as pendências sem virar uma lista de tarefas que tire a graça da investigação.
 - **Quantas missões e quem dá.** Falta uma lista de outras missõezinhas, uma por casa ou por morador.
 
 ## Próximo passo
