@@ -127,7 +127,42 @@ export function validateCase(data) {
     refs('evidence', cat.foundBy);
     assert(typeof cat.location === 'string' && cat.location.length > 0, 'Local da lagarta inválido');
   }
+  if (data.guidance !== undefined) validateGuidance(data, ids);
   return data;
+}
+
+function validateGuidance(data, ids) {
+  const g = data.guidance;
+  assert(g && typeof g === 'object' && !Array.isArray(g), 'Orientação inválida');
+  const evidenceRef = id => assert(ids.evidence.has(id), `Orientação: pista inexistente ${id}`);
+  const hypothesisIds = new Set(data.hypotheses.map(h => h.id));
+  const objectives = list(g.objectives);
+  assert(Array.isArray(objectives), 'Orientação: objetivos devem ser lista');
+  const objectiveIds = new Set();
+  for (const o of objectives) {
+    assert(o && typeof o.id === 'string' && o.id.length, 'Orientação: objetivo sem id');
+    assert(!objectiveIds.has(o.id), `Orientação: objetivo duplicado ${o.id}`);
+    objectiveIds.add(o.id);
+    for (const key of ['text', 'hint']) assert(typeof o[key] === 'string' && o[key].length, `Orientação: objetivo ${o.id} sem ${key}`);
+    assert(typeof o.conclusion === 'string' && hypothesisIds.has(`h-${o.conclusion.toLowerCase()}`), `Orientação: conclusão inexistente ${o.conclusion} no objetivo ${o.id}`);
+  }
+  assert(Array.isArray(list(g.immediate)), 'Orientação: imediatas devem ser lista');
+  list(g.immediate).forEach(id => evidenceRef(String(id).toLowerCase()));
+  assert(Array.isArray(list(g.openAtStart)), 'Orientação: abertos no início devem ser lista');
+  for (const id of list(g.openAtStart)) assert(ids.characters.has(id), `Orientação: personagem inexistente ${id}`);
+  const places = new Set(data.interactions.filter(i => i.point).map(i => i.point.label));
+  assert(Array.isArray(list(g.leads)), 'Orientação: encaminhamentos devem ser lista');
+  const leadIds = new Set();
+  for (const lead of list(g.leads)) {
+    assert(lead && typeof lead.id === 'string' && lead.id.length, 'Orientação: encaminhamento sem id');
+    assert(!leadIds.has(lead.id), `Orientação: encaminhamento duplicado ${lead.id}`);
+    leadIds.add(lead.id);
+    if (lead.afterEvidence != null) evidenceRef(String(lead.afterEvidence).toLowerCase());
+    const t = lead.target;
+    assert(t && ['character', 'place'].includes(t.type), `Orientação: alvo inválido em ${lead.id}`);
+    if (t.type === 'character') assert(ids.characters.has(t.id), `Orientação: personagem inexistente ${t.id} em ${lead.id}`);
+    else assert(places.has(t.id), `Orientação: lugar inexistente ${t.id} em ${lead.id}`);
+  }
 }
 
 export async function loadCase(url = 'data/case.json') {
