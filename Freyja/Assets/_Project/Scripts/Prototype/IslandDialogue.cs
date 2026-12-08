@@ -65,12 +65,33 @@ namespace Freyja.Prototype
         private Vector2 notebookScroll;
         private Vector2 inventoryScroll;
         private InventoryPickup nearbyPickup;
-        private string pickupMessage;
-        private float pickupMessageUntil;
+        private const float ExplorationNoticeDuration = 2.5f;
+        private string explorationNotice;
+        private float explorationNoticeUntil;
+        private bool pendingNotebookNotice;
         private GUIStyle panelStyle, nameStyle, lineStyle, buttonStyle, promptStyle;
         private GUIStyle subtitleName, subtitleLine, subtitleChoice, subtitleFocus, subtitleExit;
         private Texture2D subtitleGradient, choiceBackground, focusBackground;
         private int focusedChoice = -1;
+
+        public bool UsesExplorationHud { get; set; }
+
+        public string ExplorationActionLabel
+        {
+            get
+            {
+                if (!CanExplore) return null;
+                if (nearbyPickup != null) return "Pegar " + nearbyPickup.DisplayName;
+                return nearby != null ? "Conversar com " + nearby.Name : null;
+            }
+        }
+
+        public string ExplorationNotice => CanExplore && Time.unscaledTime < explorationNoticeUntil
+            ? explorationNotice : null;
+
+        private bool CanExplore => isActiveAndEnabled && session != null && session.IsInitialized &&
+            session.IsCaptured && !session.IsModalOpen && player != null &&
+            speaker == null && !readingNotebook && !readingInventory;
 
         private void Awake()
         {
@@ -117,7 +138,14 @@ namespace Freyja.Prototype
             nearbyPickup = session.IsCaptured && inventory != null
                 ? inventory.FindNearby(player.position, residentDistance)
                 : null;
-            if (!session.IsCaptured || keyboard == null) return;
+            if (!CanExplore) return;
+            if (pendingNotebookNotice)
+            {
+                pendingNotebookNotice = false;
+                ShowExplorationNotice("Registrado no caderno");
+            }
+
+            if (keyboard == null) return;
             if (keyboard.tabKey.wasPressedThisFrame)
             {
                 readingNotebook = true;
@@ -130,23 +158,32 @@ namespace Freyja.Prototype
                 inventoryScroll = Vector2.zero;
                 session.SetModalOpen(true);
             }
-            else if (keyboard.eKey.wasPressedThisFrame)
+            else if (!UsesExplorationHud && keyboard.eKey.wasPressedThisFrame)
+                TryExplorationAction();
+        }
+
+        public bool TryExplorationAction()
+        {
+            if (!CanExplore) return false;
+            if (nearbyPickup != null)
             {
-                if (nearbyPickup != null)
-                {
-                    if (inventory.TryCollect(nearbyPickup))
-                    {
-                        pickupMessage = "Guardado: " + nearbyPickup.DisplayName;
-                        pickupMessageUntil = Time.unscaledTime + 2.5f;
-                    }
-                    nearbyPickup = null;
-                    nearby = null;
-                }
-                else if (nearby != null)
-                {
-                    OpenConversation(nearby);
-                }
+                var pickup = nearbyPickup;
+                nearbyPickup = null;
+                nearby = null;
+                if (inventory == null || !inventory.TryCollect(pickup)) return false;
+                ShowExplorationNotice("Guardado: " + pickup.DisplayName);
+                return true;
             }
+
+            if (nearby == null || !InReach(nearby)) return false;
+            OpenConversation(nearby);
+            return true;
+        }
+
+        private void ShowExplorationNotice(string message)
+        {
+            explorationNotice = message;
+            explorationNoticeUntil = Time.unscaledTime + ExplorationNoticeDuration;
         }
 
         private bool InReach(Resident resident) =>
@@ -227,6 +264,7 @@ namespace Freyja.Prototype
             if (topic.Entry == EntryId.None || Knows(topic.Entry)) return;
             string source = topic.Kind == EntryKind.Observação ? "Manga de Ivo Batista" : speaker.Name;
             notebook.Add((topic.Entry, topic.Kind, source, topic.Answer));
+            pendingNotebookNotice = true;
         }
 
         private void HandleChoiceInput(Keyboard keyboard)
@@ -304,19 +342,19 @@ namespace Freyja.Prototype
 
         private void DrawExplorationPrompts(float width, float height)
         {
+            if (UsesExplorationHud) return;
+
             float left = (width - 380f) * 0.5f;
             if (inventory != null)
                 GUI.Label(new Rect(width - 168f, height - 44f, 150f, 28f), "[I] Inventário", promptStyle);
 
-            if (nearbyPickup != null)
-                GUI.Label(new Rect(left, height - 75f, 380f, 38f),
-                    "[E]  Pegar " + nearbyPickup.DisplayName, promptStyle);
-            else if (nearby != null)
-                GUI.Label(new Rect(left, height - 75f, 380f, 38f),
-                    "[E]  Conversar com " + nearby.Name, promptStyle);
+            string action = ExplorationActionLabel;
+            if (action != null)
+                GUI.Label(new Rect(left, height - 75f, 380f, 38f), "[E]  " + action, promptStyle);
 
-            if (Time.unscaledTime < pickupMessageUntil)
-                GUI.Label(new Rect(left, height - 118f, 380f, 32f), pickupMessage, promptStyle);
+            string notice = ExplorationNotice;
+            if (notice != null)
+                GUI.Label(new Rect(left, height - 118f, 380f, 32f), notice, promptStyle);
         }
 
         private void DrawInventoryPanel(float width, float height)

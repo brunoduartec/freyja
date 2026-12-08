@@ -14540,6 +14540,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   controlsText: {fileID: 882280820}
+  controlsPanel: {fileID: 1320349104}
   controlsTitle: "FREYJA \u2014 ILHA"
   fallHeight: -0.5
   recoveryBounds:
@@ -22389,6 +22390,9 @@ MonoBehaviour:
   session: {fileID: 227909043}
   promptText: {fileID: 346907032}
   interactAction: {fileID: 0}
+  dialogue: {fileID: 227909045}
+  clock: {fileID: 1210352135}
+  calendar: {fileID: 1453852829}
 --- !u!114 &346907032
 MonoBehaviour:
   m_ObjectHideFlags: 0

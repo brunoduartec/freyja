@@ -19,6 +19,7 @@ namespace Freyja.Prototype
         [SerializeField] private InputActionReference jumpAction;
         [SerializeField] private LayerMask solidMask;
         [SerializeField] private Text controlsText;
+        [SerializeField] private GameObject controlsPanel;
         [SerializeField] private string controlsTitle = "CAMINHAR PELO CAIS";
         [SerializeField] private float fallHeight = -0.5f;
         [SerializeField] private Bounds recoveryBounds = new Bounds(new Vector3(0, 4, -3), new Vector3(28, 20, 30));
@@ -184,6 +185,7 @@ namespace Freyja.Prototype
         {
             initialized = false;
             ReleaseControl();
+            if (controlsPanel != null) controlsPanel.SetActive(true);
             if (controlsText != null) controlsText.text = "Cena indisponivel: " + message;
             Debug.LogError(message, this);
         }
@@ -194,8 +196,10 @@ namespace Freyja.Prototype
             string traversal = (sprint != null ? "   |   Shift esquerdo  correr" : "")
                 + (jump != null ? "   |   Espaço  pular" : "");
             string instructions = "\nWASD  caminhar   |   Mouse  olhar   |   Esc  liberar cursor" + traversal;
-            controlsText.text = modalOpen ? string.Empty
-                : controlsTitle + (captured ? "" : "\nClique para controlar") + instructions;
+            bool showInstructions = !modalOpen && !captured;
+            if (controlsPanel != null) controlsPanel.SetActive(showInstructions);
+            controlsText.text = !showInstructions ? string.Empty
+                : controlsTitle + "\nClique para controlar" + instructions;
         }
 
         private void OnDisable()
