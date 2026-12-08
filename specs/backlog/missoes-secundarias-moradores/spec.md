@@ -21,7 +21,7 @@ Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírit
 2. Joaquim, numa conversa, comenta que tinha anotado uma coisa que viu, que não lembra mais o que era e que o papel ficou no chapéu. Diz que perdeu o chapéu ou que o emprestou.
 3. O jogador liga o chapéu a Tomás e fala com ele. Tomás confirma que tem um papel e diz que só conta o que está escrito se o jogador trouxer três caranguejos da praia.
 4. O jogador pega os caranguejos na praia e volta.
-5. Tomás entrega o papel. O caderno registra a pista como observação de Joaquim, escrita por ele, e anota que chegou por Tomás.
+5. Tomás entrega o papel. O caderno registra a pista como observação de Joaquim, escrita por ele, e anota que chegou por Tomás. O papel diz onde fica a entrada da mina que leva à ilhota (decisão do usuário em 08/12/2026).
 
 **Teste da ideia:** um jogador que nunca ouviu falar da missão nota o chapéu, liga o comentário do adulto à criança sem ser levado direto até ela, conclui a troca em poucos minutos e entende de onde veio a pista no caderno.
 
@@ -77,7 +77,7 @@ O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele pa
 1. Um morador indica o mirante. O jogador sobe e encontra o binóculo.
 2. Pelo binóculo, vê a ilhota, a casinha e a pessoa. Perto do binóculo há uma dica sobre o caminho, como uma placa antiga da mineração, um desenho ou um nome gravado.
 3. O jogador fica com a pergunta "como chego lá?" anotada no caderno, sem prazo.
-4. Em outro momento, acha a entrada da mina, ligando a dica do mirante a um lugar da ilha.
+4. Em outro momento, descobre onde fica a entrada da mina. A fonte principal é o papel no chapéu de Tomás, que diz o lugar (decisão do usuário em 08/12/2026). Como o idoso guarda o segredo da festa, deve existir outro caminho até ele, para que o mistério não dependa só dessa missão.
 5. Atravessa o túnel por baixo do mar e chega à ilhota.
 6. Conversa com o idoso. Por ser a fonte protegida do segredo da festa, essa visita pode render a revelação central, ou parte dela.
 
@@ -96,8 +96,8 @@ O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele pa
 
 ### Decisões em aberto da missão
 
-- Quem indica o mirante e onde fica a entrada da mina. Uma opção é ligá-la à ruína da encosta, que já está no GDD.
-- O que é a dica no mirante e como ela aponta para a entrada.
+- Quem indica o mirante e onde exatamente fica a entrada da mina. O papel do chapéu de Tomás revela o lugar (decisão do usuário em 08/12/2026). Uma opção é a ruína da encosta, que já está no GDD.
+- O que é a dica no mirante. Como o papel do chapéu já indica a entrada, a dica do mirante pode só confirmar que existe um caminho por baixo, como uma placa antiga da mineração, ou ser um segundo caminho até a entrada.
 - Se o túnel tem algum obstáculo ou condição, como maré, escuro ou uma lanterna emprestada por um morador, ou se é só uma travessia atmosférica.
 - Se há relação entre a mina e a bruxa ou a maldição.
 - Em que momento da campanha a ilhota fica acessível e se a visita é obrigatória para a festa.
@@ -141,7 +141,7 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 
 ## Divergências e decisões em aberto
 
-- **Conteúdo do papel.** Falta escolher qual pista está escrita e a que missão principal ela se liga. Se o dono for Joaquim, a anotação pode se ligar à omissão dele (M06) ou às datas do caso de Celina (M04) em `Lore/plano_missoes.md`.
+- **Conteúdo do papel.** Decidido pelo usuário em 08/12/2026: o papel diz onde fica a entrada da mina que leva à ilhota. Assim, a missão do chapéu se liga à missão da ilhota. Falta decidir como o dono do chapéu sabia da entrada.
 - **Dono do chapéu.** Joaquim é a sugestão; falta confirmar.
 - **Como o chapéu chegou a Tomás.** Achado, emprestado ou pego de brincadeira. Isso muda o tom do comentário do adulto.
 - **Possessão.** Falta decidir se a missão continua disponível quando Tomás, Joaquim ou outro envolvido estiver possuído, e se o pedido muda.
