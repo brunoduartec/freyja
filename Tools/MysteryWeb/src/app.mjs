@@ -122,7 +122,8 @@ function guideCtx() {
     knownEvidence: state.knownEvidence,
     askedInteractions: [...asked],
     examinedInteractions: [...examined],
-    reachedHypotheses: [...reached],
+    // Objetivo avança quando há peças que sustentam a conclusão (não exige propor): orientação, não prova.
+    reachedHypotheses: [...new Set([...reached, ...data.hypotheses.filter(h => h.alternatives.some(alt => alt.evidenceIds.every(id => state.knownEvidence.includes(id)))).map(h => h.id)])],
     actionsSinceClue,
     seenLeads: [...seenLeads],
     availableInteractionIds: availableActions(data, free).map(item => item.interactionId).filter(Boolean),

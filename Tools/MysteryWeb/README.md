@@ -42,6 +42,7 @@ Abra <http://localhost:8009/?case=dia1> (opcional `&seed=N` para repetir o sorte
 - **Lagarta:** depois de uma pista que leve à horta, "Procurar a lagarta" (1 ação). Escolha a pessoa e marque as peças; o painel diz se a acusação é «Sustentada» (duas peças de sinal com origens distintas, nenhuma refutada) ou um chute. Entrega errada custa 3 ações e a lagarta volta à horta. Entrega certa cura Artur.
 - **Sem entrega:** uma vítima (Raul, Lídia ou Marina) é sorteada e morre fora de cena.
 - **Caderno:** abas Fatos, Depoimentos e Hipóteses; selo «Conflita com outra peça» e Confrontar (contradiz, apoia, nada).
+- **Orientação (spec 162):** painel de objetivo no topo (avança quando as peças sustentam a conclusão), dica após 3 ações sem pista nova, seção «Pessoas para procurar» no caderno, selo «Pista» em quem tem encaminhamento e assuntos filtrados aos moradores sugeridos, com «Mostrar todos os moradores». Os textos vêm de `guidance` em `data/dia1-texto.json` (contrato em `specs/162-orientacao-jogador-dia1/schema-guidance.md`).
 - **Sessão:** "Exportar sessão" baixa `freyja-sessao-<semente>.json` (ações, pistas, entregas, resultado; sem dados pessoais).
 - **Assuntos:** só a primeira pergunta gasta ação; reler é grátis. Moradores com assunto novo mostram um número no mapa e na lista.
 

@@ -22,7 +22,7 @@ Meta do gate (Fase 1): **pelo menos 3 de 5 testadores resolvem o Dia 1 por duas 
 - Tempo máximo: 40 minutos. Ao fim (cura, morte ou desistência), exporte a sessão ("Exportar sessão") e guarde o JSON com a semente.
 - Se o jogo acabar em morte, ofereça uma segunda rodada com **outra semente** e registre separadamente. A segunda rodada mede aprendizado, não primeiro contato.
 
-## Questionário final (8 perguntas)
+## Questionário final (8 perguntas e 2 sobre orientação)
 
 1. Em uma frase: o que estava acontecendo na ilha?
 2. Quem estava possuído e como você soube? Quais pistas usou?
@@ -32,13 +32,17 @@ Meta do gate (Fase 1): **pelo menos 3 de 5 testadores resolvem o Dia 1 por duas 
 6. Em que momento teve certeza? Houve algum momento de frustração ou de tédio?
 7. O caderno ajudou a separar o que viu do que ouviu? O que faltou nele?
 8. Você jogaria o Dia 2? Por quê?
+9. (Orientação, spec 162) Você sabia a quem procurar nos primeiros 5 minutos? Em que momento deixou de saber o que fazer? O objetivo no topo e os selos «Pista» ajudaram, atrapalharam ou foram ignorados?
+10. Alguma sugestão pareceu entregar a resposta? Qual?
+
+Durante a sessão, anote também o **primeiro ponto em que o testador não soube o que fazer** (minuto e tela), se ele abriu «Mostrar todos os moradores» e se seguiu ou ignorou os encaminhamentos.
 
 Perguntas extras de mecânica (`docs/design/mecanica-conclusao.md` §8) já estão cobertas pelas 3, 5 e 6.
 
 ## Planilha de resultados (uma linha por testador)
 
-| Testador | Semente | Consent. | Resolveu? | Rotas (conclusões e pistas) | Ações usadas | Entregas erradas | Chute ou sustentada | Citou fato/depoimento/hipótese? | Pistas nunca encontradas | Problemas de texto | Problemas de regra | Problemas de UI | Observações |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Testador | Semente | Consent. | Resolveu? | Rotas (conclusões e pistas) | Ações usadas | Entregas erradas | Chute ou sustentada | Citou fato/depoimento/hipótese? | Pistas nunca encontradas | Problemas de texto | Problemas de regra | Problemas de UI | Primeiro ponto de dúvida | Sabia a quem procurar (5 min)? | Seguiu encaminhamentos? | Observações |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 Como preencher: "Rotas" lista cada conclusão (C1 a C7 do grafo) com as peças que o testador usou; duas rotas distintas = peças com origens diferentes (ver `docs/design/grafo-pistas-dia1.md`). Para "Pistas nunca encontradas", compare as evidências do JSON da sessão com as 28 do grafo. Separe problema de **texto** (fala fraca, confusa) de problema de **regra** (relógio, custo, acusação), como pede a spec.
 
