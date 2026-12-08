@@ -17,6 +17,8 @@ public static class BuildTerrain158
     const string Kit = "Assets/_Project/Art/Environment/Terrain/Terrain020/";
     const string Data = "Assets/_Project/Data/Terrain158/";
     public static readonly Vector3 Origin = new Vector3(400, 0, 0);
+    // 08/12/2026: por ora só o terreno (patamares já reservados). Ligar para gerar o resto.
+    public static bool GerarConstrucoes = false, GerarMatas = false, GerarMarcadores = false;
 
     // Área do heightmap (coordenadas da planta, metros).
     const float MinX = -75, MaxX = 75, MinZ = -72, MaxZ = 116;
@@ -290,7 +292,7 @@ public static class BuildTerrain158
         };
         var roofM = Mat("Telhado", new Color(.56f, .24f, .12f)); var doorM = Mat("Porta", new Color(.12f, .29f, .28f));
         var lotsRoot = new GameObject("Lotes").transform; lotsRoot.SetParent(root, false);
-        foreach (var l in lots)
+        foreach (var l in GerarConstrucoes ? lots : new List<Lot>())
         {
             var g = new GameObject(l.name).transform; g.SetParent(lotsRoot, false);
             g.localPosition = new Vector3(l.c.x, l.y, l.c.y); g.localRotation = Quaternion.Euler(0, l.yaw, 0);
@@ -303,11 +305,11 @@ public static class BuildTerrain158
             Cube(g, "Frente", new Vector3(0, 1.05f, d / 2 + 0.03f), new Vector3(1.1f, 2.1f, 0.06f), doorM, false);
         }
         var igreja = lots.FirstOrDefault(l => l.name == "Igreja");
-        if (igreja != null) Cube(lotsRoot, "Igreja — torre do sino", new Vector3(igreja.c.x - 2, igreja.y + 5, igreja.c.y + 9), new Vector3(3.5f, 10, 3.5f), colors["com"], true);
+        if (GerarConstrucoes && igreja != null) Cube(lotsRoot, "Igreja — torre do sino", new Vector3(igreja.c.x - 2, igreja.y + 5, igreja.c.y + 9), new Vector3(3.5f, 10, 3.5f), colors["com"], true);
 
         // Cais e píer (kit 020)
-        Piece(root, "Pier_10m", new Vector3(-36, 1.0f, -44), Vector3.one * 1f, 180, false).AddComponent<BoxCollider>();
-        Cube(root, "Cais de pedra", new Vector3(-31, 0.5f, -44), new Vector3(12, 1, 4), Mat("BaseCais", new Color(.59f, .52f, .39f)), true);
+        if (GerarConstrucoes) Piece(root, "Pier_10m", new Vector3(-36, 1.0f, -44), Vector3.one * 1f, 180, false).AddComponent<BoxCollider>();
+        if (GerarConstrucoes) Cube(root, "Cais de pedra", new Vector3(-31, 0.5f, -44), new Vector3(12, 1, 4), Mat("BaseCais", new Color(.59f, .52f, .39f)), true);
 
         // Escadarias: trechos com rampa acima de 20° ganham degraus visuais e uma rampa de colisão.
         var stairs = new GameObject("Escadarias").transform; stairs.SetParent(root, false);
@@ -337,7 +339,7 @@ public static class BuildTerrain158
         var trunkM = Mat("Tronco", new Color(.36f, .25f, .15f)); var leafM = Mat("Copa", new Color(.22f, .38f, .17f));
         var woods = new GameObject("Matas").transform; woods.SetParent(root, false);
         var rng = new System.Random(158);
-        foreach (var poly in forests)
+        foreach (var poly in GerarMatas ? forests : new List<Vector2[]>())
         {
             float x0 = poly.Min(v => v.x), x1 = poly.Max(v => v.x), z0 = poly.Min(v => v.y), z1 = poly.Max(v => v.y);
             for (int i = 0; i < 2600; i++)
@@ -372,13 +374,15 @@ public static class BuildTerrain158
         var layout = JObject.Parse(File.ReadAllText(Path.Combine(SpecDir, "layout.json")));
         var pink = Mat("Lagarta", new Color(1f, .37f, .66f), "Unlit/Color"); var gold = Mat("Segredo", new Color(1f, .83f, .3f), "Unlit/Color");
         int n = 1;
+        if (GerarMarcadores) {
         foreach (var v in layout["lagarta"]) Marker(marks, $"Lagarta {n++:00}", new Vector2((float)v[0], (float)v[1]), pink, 0.5f);
         foreach (var kv in (JObject)layout["segredos"]) Marker(marks, "Segredo " + kv.Key, new Vector2((float)kv.Value[0], (float)kv.Value[1]), gold, 0.7f);
         Marker(marks, "Entrada da mina", new Vector2(3, 39), Mat("Mina", new Color(.15f, .1f, .08f), "Unlit/Color"), 0.9f);
         Marker(marks, "Binóculo do mirante", new Vector2(10, 50), gold, 0.4f);
+        }
 
         var spawn = new GameObject("Spawn158").transform; spawn.SetParent(root, false);
-        spawn.localPosition = new Vector3(-36, 1.1f, -47); spawn.localRotation = Quaternion.identity;
+        spawn.localPosition = new Vector3(-30, Height(-30, -42) + 0.1f, -42); spawn.localRotation = Quaternion.identity;
 
         Physics.SyncTransforms();
         var report = Report();
