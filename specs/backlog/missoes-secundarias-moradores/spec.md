@@ -13,14 +13,14 @@ Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírit
 | **Criança** | **Tomás Faria** (A2, 9 anos). | É o único menino criança do elenco (Bia tem 11 e Duda, 14). O GDD o descreve como brincalhão e literal, alguém que guarda detalhes como parte de uma brincadeira e joga bola no largo. Pedir caranguejos em troca combina com ele. |
 | **Dono do chapéu** | **Vítor Gomes** (L3, 65 anos, pescador). Decisão do usuário em 08/12/2026. | Passa o dia no mar e conhece a costa, então é natural que tenha notado a entrada da mina. É taciturno e só se abre com quem confia nele, por isso o papel esquecido vira um bom motivo para conversar. Ele também é quem dá a vara de pescar na missão da garrafa. |
 | **Onde o chapéu aparece** | Na cabeça de Tomás, visível de longe no largo, enquanto ele brinca. | Segue a direção visual do GDD: objetos de pista fáceis de distinguir. O chapéu precisa de silhueta e cor próprias no modelo de Tomás. |
-| **Caranguejos** | Três caranguejos na praia, coletados como itens da mochila. | Reaproveita a ideia de inventário e coletáveis (spec 065). O trecho exato da praia fica a definir no mapa. |
+| **Caranguejos** | Três caranguejos na faixa de areia ao lado do cais, coletados como itens da mochila. Decisão do usuário em 08/12/2026. | Fica perto do começo do jogo e reaproveita a ideia de inventário e coletáveis (spec 065). |
 
 **Sequência proposta.**
 
 1. O jogador vê Tomás de chapéu, grande demais para ele, brincando no largo. Nada indica ainda que há algo dentro.
 2. Vítor, numa conversa, comenta que tinha anotado uma coisa que viu, que não lembra mais o que era e que o papel ficou no chapéu. Diz que perdeu o chapéu ou que o emprestou.
 3. O jogador liga o chapéu a Tomás e fala com ele. Tomás confirma que tem um papel e diz que só conta o que está escrito se o jogador trouxer três caranguejos da praia.
-4. O jogador pega os caranguejos na praia e volta.
+4. O jogador vai à praia ao lado do cais. De vez em quando, um caranguejo sai de um buraquinho na areia e logo volta para dentro. O jogador precisa correr para pegá-lo antes que ele se esconda. Depois de três, volta para Tomás.
 5. Tomás entrega o papel. O caderno registra a pista como observação de Vítor, escrita por ele, e anota que chegou por Tomás. O papel diz onde fica a entrada da mina que leva à ilhota (decisão do usuário em 08/12/2026).
 
 **Teste da ideia:** um jogador que nunca ouviu falar da missão nota o chapéu, liga o comentário do adulto à criança sem ser levado direto até ela, conclui a troca em poucos minutos e entende de onde veio a pista no caderno.
@@ -145,7 +145,7 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 - **Como Vítor sabia da entrada.** O dono do chapéu é Vítor (decisão do usuário em 08/12/2026). Falta decidir como ele viu a entrada, por exemplo do mar, e por que anotou em vez de contar a alguém.
 - **Como o chapéu chegou a Tomás.** Achado, emprestado ou pego de brincadeira. Isso muda o tom do comentário do adulto.
 - **Possessão.** Falta decidir se a missão continua disponível quando Tomás, Vítor ou outro envolvido estiver possuído, e se o pedido muda.
-- **Praia.** O GDD não descreve uma praia no mapa. Falta escolher o trecho de costa e se os caranguejos fogem ou só precisam ser apanhados.
+- **Caranguejos: ritmo.** A praia é a faixa de areia ao lado do cais, e os caranguejos saem de buraquinhos e voltam a se esconder (decisão do usuário em 08/12/2026). Falta calibrar quantos buracos há, quanto tempo cada caranguejo fica fora e se há sinal antes de ele sair, como areia mexendo, para que pegar três seja divertido sem frustrar. O GDD ainda não descreve essa praia no mapa.
 - **Pão: entrega nas casas.** O GDD diz que Joana entrega as fornadas na venda. A ideia nova é entregar na frente das casas. Falta confirmar se a rotina dela muda no GDD ou se a entrega em casa é só para alguns moradores.
 - **Pão: que informação e quantas casas.** Falta escolher a pista, quem a conta e quantas portas a rota tem para caber numa manhã.
 - **Pão: horário.** Com a regra da meia-noite proposta no PR 2, a entrega cedo pede que o jogador já esteja em terra de manhã. Falta decidir se a missão está disponível depois de uma noite no barco, que parece o caso mais natural.
