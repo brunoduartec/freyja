@@ -20,8 +20,14 @@ Alguns moradores só circulam à noite, como quem cuida da venda e mais algumas 
 
 ## Divergências e decisões em aberto
 
-- **Limite de três dias.** O GDD diz que a partida dura no máximo três dias, e o usuário propõe que o ciclo não avance nas noites passadas no barco. É preciso decidir se o limite passa a contar amanheceres com possessão, ou se continua contando dias corridos com outro prazo.
-- **Prazo de Ivo e do nascimento.** Noites seguras ilimitadas podem anular a urgência da partida de Ivo e do bebê. Falta definir um relógio narrativo que continue correndo, como a gravidez de Helena, o barco do continente ou a paciência da vila.
+- **Limite de três dias.** O GDD diz que a partida dura no máximo três dias, e o usuário propõe que o ciclo não avance nas noites passadas no barco. Falta decidir como o limite é contado quando há noites sem possessão. O prazo do nascimento, descrito abaixo, já limita o total a três dias corridos.
+
+## Decisões do usuário
+
+- **Urgência pela gravidez de Helena (08/12/2026).** A criança nasce em três dias. A partir do nascimento, há mais de 30 pessoas em terra mesmo com os três visitantes no barco, então ocorre uma possessão de qualquer forma. As noites seguras no barco ajudam a ganhar tempo, mas não adiam esse prazo. *Ponto a conferir:* pelo GDD, Ivo deve partir antes do nascimento, e a partida dele compensaria o bebê na contagem. A spec numerada precisa definir se Ivo ainda está na ilha quando o bebê nasce ou se a possessão do terceiro dia tem outra causa.
+
+## Outras decisões em aberto
+
 - **Gatilho exato.** Falta decidir se o risco está em ficar até o amanhecer ou se existe um horário-limite para voltar ao barco, e como o jogador lê esse limite.
 - **Quem vive à noite.** Falta definir quais moradores têm rotina noturna (a venda é o exemplo citado), que pistas só eles guardam e como isso conversa com as luzes noturnas da vila (specs 035, 038 e 138) e com as agendas de NPC (086 em diante).
 - **Consequência social.** Os moradores pedem que os visitantes saiam antes de anoitecer. Falta definir como reagem quando os veem na vila à noite.
