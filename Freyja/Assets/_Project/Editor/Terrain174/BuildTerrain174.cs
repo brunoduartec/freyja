@@ -1,6 +1,6 @@
-// Spec 158 — terreno da ilha gerado a partir da planta v3.
-// Fonte única: specs/158-terreno-ilha-v3/layout.json e alturas-atuais-5m.json.
-// Menu: Freyja/Terreno 158/Gerar ilha v3. Rodar em Edit Mode com a cena Ilha_Principal aberta.
+// Spec 174 — terreno da ilha gerado a partir da planta v3.
+// Fonte única: specs/174-terreno-ilha-v3/layout.json e alturas-atuais-5m.json.
+// Menu: Freyja/Terreno 174/Gerar ilha v3. Rodar em Edit Mode com a cena Ilha_Principal aberta.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,11 +11,11 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public static class BuildTerrain158
+public static class BuildTerrain174
 {
     const string RootName = "Ilha v3 — teste";
     const string Kit = "Assets/_Project/Art/Environment/Terrain/Terrain020/";
-    const string Data = "Assets/_Project/Data/Terrain158/";
+    const string Data = "Assets/_Project/Data/Terrain174/";
     public static readonly Vector3 Origin = new Vector3(400, 0, 0);
     // 08/12/2026: terreno com blocos do tamanho dos lotes (só volume, para dimensão). Matas e marcadores desligados.
     public static bool GerarConstrucoes = true, GerarMatas = false, GerarMarcadores = false;
@@ -27,7 +27,7 @@ public static class BuildTerrain158
     const float Sea = -2.5f;
 
     static float IsleX = 4, IsleZ = 96;
-    static string SpecDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../specs/158-terreno-ilha-v3"));
+    static string SpecDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../specs/174-terreno-ilha-v3"));
 
     class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; }
     class Road { public string name; public List<Vector2> pts = new List<Vector2>(); public List<float> ys = new List<float>(); public float width; }
@@ -212,10 +212,10 @@ public static class BuildTerrain158
     static float NearRoad(Vector2 p) => roads.Min(r => RoadSample(r, p).Item1);
 
     // ---------- construção ----------
-    [MenuItem("Freyja/Terreno 158/Gerar ilha v3")]
+    [MenuItem("Freyja/Terreno 174/Gerar ilha v3")]
     public static void MenuBuild() => Debug.Log(Build());
 
-    [MenuItem("Freyja/Terreno 158/Alternar ilha atual × v3")]
+    [MenuItem("Freyja/Terreno 174/Alternar ilha atual × v3")]
     public static void Toggle()
     {
         var v3 = SceneManager.GetActiveScene().GetRootGameObjects().FirstOrDefault(g => g.name == RootName);
@@ -237,8 +237,8 @@ public static class BuildTerrain158
         // Terreno
         var td = new TerrainData { heightmapResolution = Res, alphamapResolution = AlphaRes, baseMapResolution = 512 };
         td.size = new Vector3(MaxX - MinX, SizeY, MaxZ - MinZ);
-        AssetDatabase.DeleteAsset(Data + "Terrain158.asset");
-        AssetDatabase.CreateAsset(td, Data + "Terrain158.asset");
+        AssetDatabase.DeleteAsset(Data + "Terrain174.asset");
+        AssetDatabase.CreateAsset(td, Data + "Terrain174.asset");
         var hm = new float[Res, Res];
         for (int z = 0; z < Res; z++)
             for (int x = 0; x < Res; x++)
@@ -338,7 +338,7 @@ public static class BuildTerrain158
         // Matas: troncos sólidos, copas sem colisão.
         var trunkM = Mat("Tronco", new Color(.36f, .25f, .15f)); var leafM = Mat("Copa", new Color(.22f, .38f, .17f));
         var woods = new GameObject("Matas").transform; woods.SetParent(root, false);
-        var rng = new System.Random(158);
+        var rng = new System.Random(174);
         foreach (var poly in GerarMatas ? forests : new List<Vector2[]>())
         {
             float x0 = poly.Min(v => v.x), x1 = poly.Max(v => v.x), z0 = poly.Min(v => v.y), z1 = poly.Max(v => v.y);
@@ -381,7 +381,7 @@ public static class BuildTerrain158
         Marker(marks, "Binóculo do mirante", new Vector2(10, 50), gold, 0.4f);
         }
 
-        var spawn = new GameObject("Spawn158").transform; spawn.SetParent(root, false);
+        var spawn = new GameObject("Spawn174").transform; spawn.SetParent(root, false);
         spawn.localPosition = new Vector3(-30, Height(-30, -42) + 0.1f, -42); spawn.localRotation = Quaternion.identity;
 
         Physics.SyncTransforms();
@@ -389,7 +389,7 @@ public static class BuildTerrain158
         File.WriteAllText(Path.Combine(SpecDir, "evidencias", "relatorio-gerador.json"), report.ToString());
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
-        return $"Ilha v3 gerada: {lots.Count} lotes, {woods.childCount} árvores, {placed.Count} pedras. Relatório em specs/158-terreno-ilha-v3/evidencias/relatorio-gerador.json";
+        return $"Ilha v3 gerada: {lots.Count} lotes, {woods.childCount} árvores, {placed.Count} pedras. Relatório em specs/174-terreno-ilha-v3/evidencias/relatorio-gerador.json";
     }
 
     // Planicidade dos lotes e inclinação máxima dos caminhos, lidas do próprio terreno.

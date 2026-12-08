@@ -1,6 +1,6 @@
 # Especificação: terreno da ilha a partir da planta v3
 
-**Branch:** `158-terreno-ilha-v3` (número provisório; a sessão na nuvem publica em `claude/project-thread-g1wdi7`)
+**Branch:** `174-terreno-ilha-v3` (158 estava ocupado no Mac por 158-piloto-substituir-casa; a sessão na nuvem publica em `claude/project-thread-g1wdi7`)
 **Data:** 2026-12-08
 **Estado:** aprovada por Bruno em 2026-12-08
 **Pedido:** experimentar um terreno novo com o gerador do teste 020, seguindo a planta v3 da ilha.
@@ -37,9 +37,9 @@ Praia, matas, horta, largo e ilhota são reconhecíveis na vista de cima e na c�
 
 ## Requisitos
 
-- **RF-001:** Novo gerador `Freyja/Assets/_Project/Editor/Terrain158/BuildTerrain158.cs` (menu Freyja/Terreno 158), baseado no 020, que lê `specs/158-terreno-ilha-v3/layout.json` como única fonte de lotes, caminhos, matas e pontos. Mudar a planta deve exigir só editar o JSON e rodar de novo.
+- **RF-001:** Novo gerador `Freyja/Assets/_Project/Editor/Terrain174/BuildTerrain174.cs` (menu Freyja/Terreno 174), baseado no 020, que lê `specs/174-terreno-ilha-v3/layout.json` como única fonte de lotes, caminhos, matas e pontos. Mudar a planta deve exigir só editar o JSON e rodar de novo.
 - **RF-002:** Relevo base vindo das alturas atuais (`alturas-atuais-5m.json`, amostradas a cada 5 m), suavizado, com uma montanha ao norte (pedido de 08/12/2026: o mirante fica na encosta), patamares para os lotes, o largo e a horta, caminhos com rampa contínua (escadaria com rampa de colisão acima de 20°) e borda descendo ao mar. Ilhota como segundo terreno pequeno.
-- **RF-003:** Reaproveitar o kit 020 (pedras, muro, meio-fio, píer). Peças novas só se faltarem, no mesmo `build_kit.py` ou em um kit 158.
+- **RF-003:** Reaproveitar o kit 020 (pedras, muro, meio-fio, píer). Peças novas só se faltarem, no mesmo `build_kit.py` ou em um kit 174.
 - **RF-004:** Montar tudo num objeto raiz "Ilha v3 — teste", deslocado da ilha atual (origem em x = 400) na cena `Ilha_Principal`, que pode ser ligado e desligado. A ilha atual não muda.
 - **RF-005:** Marcar sem conteúdo final: pontos da lagarta (1 a 11), segredos A a D, entrada da mina, binóculo do mirante.
 - **RF-006:** Entregar vista geral, três vistas próximas (cais, largo, borda norte) e vídeo do percurso, mais um parecer: adotar, ajustar ou refazer.
