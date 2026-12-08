@@ -7,12 +7,27 @@
     },
     {
       "nome": "Horta (terraço sul)",
-      "altura": 21.5,
+      "altura": 21.0,
       "desvio_max_m": 3.031
     },
     {
       "nome": "Horta (terraço norte)",
-      "altura": 25.25,
+      "altura": 24.75,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Mirante",
+      "altura": 25.5,
+      "desvio_max_m": 1.059
+    },
+    {
+      "nome": "Cisterna",
+      "altura": 10.25,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Mudas",
+      "altura": 3.25,
       "desvio_max_m": 0.0
     },
     {
@@ -67,12 +82,12 @@
     },
     {
       "nome": "Nogueira",
-      "altura": 5.0,
-      "desvio_max_m": 0.736
+      "altura": 4.75,
+      "desvio_max_m": 0.442
     },
     {
       "nome": "Padaria",
-      "altura": 3.75,
+      "altura": 4.0,
       "desvio_max_m": 0.001
     },
     {
@@ -82,8 +97,8 @@
     },
     {
       "nome": "Seixas",
-      "altura": 5.25,
-      "desvio_max_m": 0.213
+      "altura": 5.5,
+      "desvio_max_m": 0.0
     },
     {
       "nome": "galinheiro",
@@ -98,22 +113,22 @@
     {
       "nome": "Batista",
       "altura": 15.25,
-      "desvio_max_m": 0.004
+      "desvio_max_m": 0.002
     },
     {
       "nome": "Neves",
-      "altura": 18.25,
+      "altura": 18.5,
       "desvio_max_m": 0.0
     },
     {
       "nome": "Costa",
-      "altura": 20.5,
-      "desvio_max_m": 0.001
+      "altura": 18.25,
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Ruína (entrada da mina)",
-      "altura": 25.5,
-      "desvio_max_m": 0.0
+      "altura": 24.25,
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Joaquim",
@@ -125,11 +140,11 @@
     {
       "caminho": "cais_largo",
       "comprimento_m": 60.6,
-      "inclinacao_max_terreno_graus": 13.9,
+      "inclinacao_max_terreno_graus": 13.8,
       "folga_min_lote_m": 1.2,
       "lote_mais_proximo": "Galpão do cais",
       "trechos": [
-        "0: 2°",
+        "0: 0°",
         "1: 0°",
         "2: 5°",
         "3: 11°"
@@ -155,18 +170,18 @@
       "trechos": [
         "0: 14°",
         "1: 0°",
-        "2: 6°"
+        "2: 5°"
       ]
     },
     {
       "caminho": "largo_norte",
       "comprimento_m": 29.3,
-      "inclinacao_max_terreno_graus": 53.7,
+      "inclinacao_max_terreno_graus": 51.9,
       "folga_min_lote_m": 0.6,
       "lote_mais_proximo": "Venda",
       "trechos": [
-        "0: 1°",
-        "1: 34° escadaria",
+        "0: 3°",
+        "1: 32° escadaria",
         "2: 33° escadaria",
         "3: 11°",
         "4: 4°",
@@ -177,40 +192,40 @@
     {
       "caminho": "rota_fundos",
       "comprimento_m": 59.6,
-      "inclinacao_max_terreno_graus": 59.4,
+      "inclinacao_max_terreno_graus": 66.7,
       "folga_min_lote_m": 1.2,
       "lote_mais_proximo": "Batista",
       "trechos": [
         "0: 3°",
-        "1: 21° escadaria",
+        "1: 25° escadaria",
         "2: 6°",
-        "3: 24° escadaria",
-        "4: 11°",
-        "5: 5°",
-        "6: 29° escadaria",
-        "7: 27° escadaria",
-        "8: 26° escadaria"
+        "3: 33° escadaria",
+        "4: 1°",
+        "5: 1°",
+        "6: 28° escadaria",
+        "7: 4°",
+        "8: 34° escadaria"
       ]
     },
     {
       "caminho": "igreja_ruina",
       "comprimento_m": 41.9,
-      "inclinacao_max_terreno_graus": 35.4,
+      "inclinacao_max_terreno_graus": 29.2,
       "folga_min_lote_m": 1.2,
       "lote_mais_proximo": "Igreja",
       "trechos": [
         "0: 22° escadaria",
-        "1: 11°",
+        "1: 10°",
         "2: 12°",
-        "3: 10°",
-        "4: 20°",
-        "5: 34° escadaria"
+        "3: 13°",
+        "4: 20° escadaria",
+        "5: 27° escadaria"
       ]
     },
     {
       "caminho": "largo_leste",
       "comprimento_m": 23.9,
-      "inclinacao_max_terreno_graus": 9.8,
+      "inclinacao_max_terreno_graus": 16.4,
       "folga_min_lote_m": 1.03,
       "lote_mais_proximo": "Salão comunitário e escola",
       "trechos": [
@@ -218,10 +233,40 @@
         "1: 0°",
         "2: 9°"
       ]
+    },
+    {
+      "caminho": "trilha_oeste",
+      "comprimento_m": 57.9,
+      "inclinacao_max_terreno_graus": 21.0,
+      "folga_min_lote_m": 1.35,
+      "lote_mais_proximo": "Batista",
+      "trechos": [
+        "0: 12°",
+        "1: 5°",
+        "2: 13°",
+        "3: 21° escadaria",
+        "4: 17°",
+        "5: 15°",
+        "6: 9°"
+      ]
+    },
+    {
+      "caminho": "trilha_leste",
+      "comprimento_m": 70.4,
+      "inclinacao_max_terreno_graus": 25.4,
+      "folga_min_lote_m": 1.81,
+      "lote_mais_proximo": "Seixas",
+      "trechos": [
+        "0: 25° escadaria",
+        "1: 3°",
+        "2: 18°",
+        "3: 8°",
+        "4: 2°"
+      ]
     }
   ],
   "caminhos_encostados_em_lotes_menos_de_1m": [
     "largo_norte ↔ Venda: 0.60 m"
   ],
-  "muros_de_arrimo": 23
+  "muros_de_arrimo": 22
 }

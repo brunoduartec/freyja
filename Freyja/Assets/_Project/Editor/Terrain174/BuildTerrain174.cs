@@ -17,8 +17,8 @@ public static class BuildTerrain174
     const string Kit = "Assets/_Project/Art/Environment/Terrain/Terrain020/";
     const string Data = "Assets/_Project/Data/Terrain174/";
     public static readonly Vector3 Origin = new Vector3(400, 0, 0);
-    // 08/12/2026: terreno com blocos do tamanho dos lotes (só volume, para dimensão). Matas e marcadores desligados.
-    public static bool GerarConstrucoes = true, GerarMatas = false, GerarMarcadores = false;
+    // 08/12/2026: blocos do tamanho dos lotes (só volume, para dimensão). Rodada 3: matas provisórias e marcadores ligados (só visualização).
+    public static bool GerarConstrucoes = true, GerarMatas = true, GerarMarcadores = true;
 
     // Área do heightmap (coordenadas da planta, metros).
     const float MinX = -75, MaxX = 75, MinZ = -72, MaxZ = 116;
@@ -29,14 +29,17 @@ public static class BuildTerrain174
     static float IsleX = 4, IsleZ = 96;
     static string SpecDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../specs/174-terreno-ilha-v3"));
 
-    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; }
-    class Road { public string name; public List<Vector2> pts = new List<Vector2>(); public List<float> ys = new List<float>(); public float width; }
+    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; public float? fixedY; }
+    class Road { public string name; public List<Vector2> pts = new List<Vector2>(); public List<float> ys = new List<float>(); public float width; public bool trail; }
 
     static Dictionary<(int, int), float> grid;
     static List<Lot> lots;
     static List<Road> roads;
     static Lot largo, horta, joaquim;
     static List<Lot> terraces = new List<Lot>();
+    static List<Lot> extras = new List<Lot>(); // mirante, cisterna e mudas (patamares sem bloco de casa)
+    static Vector2? chafariz; static float chafarizR;
+    static float[,] smooth; const int SmMin = -60, SmSize = 116;
     static List<Vector2[]> forests;
     static Vector2[] beach =
     {
@@ -65,6 +68,25 @@ public static class BuildTerrain174
             foreach (var kv in add) grid[kv.Key] = kv.Value;
         }
 
+        // Grade suavizada (1 m, três passadas de média 7×7): tira os degraus da grade antiga na costa e na face norte.
+        smooth = new float[SmSize, SmSize];
+        for (int i = 0; i < SmSize; i++) for (int j = 0; j < SmSize; j++) smooth[i, j] = GridLinear(SmMin + i, SmMin + j);
+        for (int pass = 0; pass < 3; pass++)
+        {
+            var tmp = new float[SmSize, SmSize];
+            for (int i = 0; i < SmSize; i++) for (int j = 0; j < SmSize; j++)
+                {
+                    float sum = 0; int cnt = 0;
+                    for (int a = -3; a <= 3; a++) for (int b = -3; b <= 3; b++)
+                        {
+                            int ii = Mathf.Clamp(i + a, 0, SmSize - 1), jj = Mathf.Clamp(j + b, 0, SmSize - 1);
+                            sum += smooth[ii, jj]; cnt++;
+                        }
+                    tmp[i, j] = sum / cnt;
+                }
+            smooth = tmp;
+        }
+
         var layout = JObject.Parse(File.ReadAllText(Path.Combine(SpecDir, "layout.json")));
         lots = layout["lotes"].Select(l => new Lot
         {
@@ -72,9 +94,14 @@ public static class BuildTerrain174
             c = new Vector2((float)l["x"], (float)l["z"]), w = (float)l["largura"], d = (float)l["profundidade"]
         }).ToList();
         joaquim = lots.FirstOrDefault(l => l.name.StartsWith("Joaquim"));
+        extras.Clear(); chafariz = null;
         foreach (var o in layout["outros"])
         {
             var n = (string)o["nome"];
+            var oc = new Vector2((float)o["x"], (float)o["z"]);
+            if (n == "Mirante" || n == "Cisterna") { float r = (float)o["raio"]; extras.Add(new Lot { name = n, type = n.ToLower(), c = oc, w = 2 * r, d = 2 * r, fixedY = o["altura"] != null ? (float?)(float)o["altura"] : null }); }
+            if (n == "Mudas") extras.Add(new Lot { name = n, type = "mudas", c = oc, w = (float)o["largura"], d = (float)o["profundidade"] });
+            if (n == "Chafariz") { chafariz = oc; chafarizR = (float)o["raio"]; }
             if (n == "Largo") largo = new Lot { name = n, c = new Vector2((float)o["x"], (float)o["z"]), w = (float)o["largura"], d = (float)o["profundidade"], type = "praca" };
             if (n == "Ilhota") { IsleX = (float)o["x"]; IsleZ = (float)o["z"]; }
             if (n == "Horta") horta = new Lot { name = n, c = new Vector2((float)o["x"], (float)o["z"]), w = (float)o["largura"], d = (float)o["profundidade"], type = "horta" };
@@ -90,7 +117,8 @@ public static class BuildTerrain174
         roads = new List<Road>();
         foreach (var kv in (JObject)layout["caminhos"])
         {
-            var r = new Road { name = kv.Key, width = kv.Key == "cais_largo" ? 3.6f : 2.6f };
+            bool trail = kv.Key.StartsWith("trilha");
+            var r = new Road { name = kv.Key, trail = trail, width = kv.Key == "cais_largo" ? 3.6f : trail ? 1.2f : 2.6f };
             foreach (var p in kv.Value) r.pts.Add(new Vector2((float)p[0], (float)p[1]));
             roads.Add(r);
         }
@@ -99,6 +127,19 @@ public static class BuildTerrain174
 
     // ---------- relevo ----------
     static float GridAt(int x, int z) => grid.TryGetValue((x, z), out var y) ? y : Sea;
+    static float GridLinear(float x, float z)
+    {
+        float gx = Mathf.Clamp(x, -55, 50), gz = Mathf.Clamp(z, -55, 50);
+        int x0 = Mathf.Min(Mathf.FloorToInt((gx + 55) / 5) * 5 - 55, 45), z0 = Mathf.Min(Mathf.FloorToInt((gz + 55) / 5) * 5 - 55, 45);
+        float tx = (gx - x0) / 5, tz = (gz - z0) / 5;
+        return Mathf.Lerp(Mathf.Lerp(GridAt(x0, z0), GridAt(x0 + 5, z0), tx), Mathf.Lerp(GridAt(x0, z0 + 5), GridAt(x0 + 5, z0 + 5), tx), tz);
+    }
+    static float Smooth(float x, float z)
+    {
+        float fx = Mathf.Clamp(x - SmMin, 0, SmSize - 1.001f), fz = Mathf.Clamp(z - SmMin, 0, SmSize - 1.001f);
+        int i = (int)fx, j = (int)fz; float tx = fx - i, tz = fz - j;
+        return Mathf.Lerp(Mathf.Lerp(smooth[i, j], smooth[i + 1, j], tx), Mathf.Lerp(smooth[i, j + 1], smooth[i + 1, j + 1], tx), tz);
+    }
 
     // Relevo atual, bilinear sobre a grade de 5 m, descendo ao mar fora dela.
     static float Base(float x, float z)
@@ -108,6 +149,9 @@ public static class BuildTerrain174
         x0 = Mathf.Min(x0, 45); z0 = Mathf.Min(z0, 45);
         float tx = S(0, 1, (gx - x0) / 5), tz = S(0, 1, (gz - z0) / 5);
         float h = Mathf.Lerp(Mathf.Lerp(GridAt(x0, z0), GridAt(x0 + 5, z0), tx), Mathf.Lerp(GridAt(x0, z0 + 5), GridAt(x0 + 5, z0 + 5), tx), tz);
+        // Rodada 3: na metade norte e perto do mar usa a grade suavizada (queda contínua, sem paredões em degraus).
+        float wSmooth = Mathf.Max(S(20, 32, z), 1 - S(2, 8, h));
+        h = Mathf.Lerp(h, Smooth(x, z), wSmooth);
         // Montanha ao norte (pedido de 08/12): pico de ~37 m a noroeste do mirante, encosta descendo até a vila.
         h += Mountain(x, z);
         // Fora da grade: falésia/praia descendo ao mar em 12 m.
@@ -160,12 +204,13 @@ public static class BuildTerrain174
     {
         if (largo != null) yield return largo;
         foreach (var t in terraces) yield return t;
+        foreach (var e in extras) yield return e;
         foreach (var l in lots) yield return l;
     }
 
     static void ResolveLevels()
     {
-        foreach (var l in Plateaus()) l.y = Mathf.Round(Base(l.c.x, l.c.y) * 4) / 4f;
+        foreach (var l in Plateaus()) l.y = l.fixedY ?? Mathf.Round(Base(l.c.x, l.c.y) * 4) / 4f; // "altura" no layout fixa o patamar (mirante na cota da ruína)
         if (largo != null) largo.y = 7f;
         foreach (var r in roads)
         {
@@ -257,29 +302,46 @@ public static class BuildTerrain174
             }
         td.SetHeights(0, 0, hm);
 
-        string[] tex = { "Grass", "Sand", "Paving" };
-        var layers = new TerrainLayer[3];
-        for (int i = 0; i < 3; i++)
+        // Camadas: 0 grama, 1 areia, 2 calçamento (kit 020), 3 terra de encosta e 4 grama de mata (geradas aqui, 128 px, Point).
+        string[] tex = { "Grass", "Sand", "Paving", "Terra", "Mata" };
+        var texTerra = PixelTex("Terra", new[] { new Color(.42f, .30f, .19f), new Color(.36f, .25f, .16f), new Color(.48f, .35f, .22f), new Color(.31f, .22f, .14f) });
+        var texMata = PixelTex("Mata", new[] { new Color(.17f, .29f, .12f), new Color(.14f, .25f, .10f), new Color(.20f, .33f, .14f), new Color(.12f, .21f, .09f) });
+        var layers = new TerrainLayer[5];
+        for (int i = 0; i < 5; i++)
         {
             string path = Data + tex[i] + ".terrainlayer";
             AssetDatabase.DeleteAsset(path);
-            layers[i] = new TerrainLayer { diffuseTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(Kit + tex[i] + ".png"), tileSize = Vector2.one * (i == 2 ? 3 : 4), smoothness = 0 };
+            var dif = i == 3 ? texTerra : i == 4 ? texMata : AssetDatabase.LoadAssetAtPath<Texture2D>(Kit + tex[i] + ".png");
+            layers[i] = new TerrainLayer { diffuseTexture = dif, tileSize = Vector2.one * (i == 2 ? 3 : 4), smoothness = 0 };
             AssetDatabase.CreateAsset(layers[i], path);
         }
         td.terrainLayers = layers;
-        var al = new float[AlphaRes, AlphaRes, 3];
+        var al = new float[AlphaRes, AlphaRes, 5];
+        float cellX = (MaxX - MinX) / (Res - 1), cellZ = (MaxZ - MinZ) / (Res - 1);
         for (int z = 0; z < AlphaRes; z++)
             for (int x = 0; x < AlphaRes; x++)
             {
                 float wx = Mathf.Lerp(MinX, MaxX, x / (AlphaRes - 1f)), wz = Mathf.Lerp(MinZ, MaxZ, z / (AlphaRes - 1f));
                 var p = new Vector2(wx, wz);
                 float h = Height(wx, wz);
-                float sand = Mathf.Max(Inside(beach, p) ? 1 : 0, 1 - S(0.8f, 2.0f, h));
-                if (horta != null) sand = Mathf.Max(sand, 1 - S(0, 0.6f, RectDist(p, horta.c, horta.w, horta.d)));
-                float pave = 0;
-                foreach (var r in roads) pave = Mathf.Max(pave, 1 - S(r.width * 0.5f - 0.2f, r.width * 0.5f + 0.2f, RoadSample(r, p).Item1));
+                // Inclinação lida do próprio heightmap.
+                int hx = Mathf.Clamp(Mathf.RoundToInt(x * (Res - 1f) / (AlphaRes - 1f)), 1, Res - 2), hz = Mathf.Clamp(Mathf.RoundToInt(z * (Res - 1f) / (AlphaRes - 1f)), 1, Res - 2);
+                float gx = (hm[hz, hx + 1] - hm[hz, hx - 1]) * SizeY / (2 * cellX), gz = (hm[hz + 1, hx] - hm[hz - 1, hx]) * SizeY / (2 * cellZ);
+                float slope = Mathf.Atan(Mathf.Sqrt(gx * gx + gz * gz)) * Mathf.Rad2Deg;
+                float pave = 0, soil = S(26, 36, slope); // encostas íngremes, face da montanha e falésias: terra
+                foreach (var r in roads)
+                {
+                    float k = 1 - S(r.width * 0.5f - 0.2f, r.width * 0.5f + 0.2f, RoadSample(r, p).Item1);
+                    if (r.trail) soil = Mathf.Max(soil, k); else pave = Mathf.Max(pave, k);
+                }
                 if (largo != null) pave = Mathf.Max(pave, 1 - S(0, 0.4f, RectDist(p, largo.c, largo.w, largo.d)));
-                al[z, x, 2] = pave; al[z, x, 1] = sand * (1 - pave); al[z, x, 0] = (1 - sand) * (1 - pave);
+                foreach (var l in terraces.Concat(extras.Where(e => e.type == "mudas"))) soil = Mathf.Max(soil, 1 - S(0, 0.6f, RectDist(p, l.c, l.w, l.d)));
+                // Areia só na praia e na linha d'água plana.
+                float sand = Mathf.Max(Inside(beach, p) ? 1 : 0, 1 - S(0.8f, 2.0f, h)) * (1 - S(18, 28, slope));
+                float mata = 0;
+                foreach (var poly in forests) if (Inside(poly, p)) mata = 1;
+                float wp = pave, ws = soil * (1 - wp), wsa = sand * (1 - wp) * (1 - soil), wm = mata * (1 - wp) * (1 - soil) * (1 - sand);
+                al[z, x, 2] = wp; al[z, x, 3] = ws; al[z, x, 1] = wsa; al[z, x, 4] = wm; al[z, x, 0] = Mathf.Max(0, 1 - wp - ws - wsa - wm);
             }
         // Grava o asset e só então aplica alturas e pintura (na ordem anterior uma das duas saía zerada).
         AssetDatabase.DeleteAsset(Data + "Terrain174.asset");
@@ -320,6 +382,25 @@ public static class BuildTerrain174
         }
         var igreja = lots.FirstOrDefault(l => l.name == "Igreja");
         if (GerarConstrucoes && igreja != null) Cube(lotsRoot, "Igreja — torre do sino", new Vector3(igreja.c.x - 2, igreja.y + 5, igreja.c.y + 9), new Vector3(3.5f, 10, 3.5f), colors["com"], true);
+
+        // Mirante, cisterna, mudas e chafariz (volumes provisórios)
+        if (GerarConstrucoes)
+        {
+            var stone = Mat("Pedra", new Color(.66f, .62f, .55f)); var water = Mat("Agua", new Color(.25f, .55f, .70f));
+            foreach (var e in extras)
+            {
+                if (e.type == "mirante") { Prim(lotsRoot, PrimitiveType.Cylinder, "Mirante", new Vector3(e.c.x, e.y + 0.1f, e.c.y), new Vector3(e.w, 0.1f, e.w), stone, false); Prim(lotsRoot, PrimitiveType.Cylinder, "Binóculo", new Vector3(e.c.x, e.y + 0.6f, e.c.y + e.w / 2 - 0.6f), new Vector3(0.25f, 0.6f, 0.25f), colors["hist"], true); }
+                if (e.type == "cisterna") { Prim(lotsRoot, PrimitiveType.Cylinder, "Cisterna", new Vector3(e.c.x, e.y + 0.6f, e.c.y), new Vector3(e.w, 0.6f, e.w), stone, true); Prim(lotsRoot, PrimitiveType.Cylinder, "Cisterna — água", new Vector3(e.c.x, e.y + 1.21f, e.c.y), new Vector3(e.w - 0.5f, 0.01f, e.w - 0.5f), water, false); }
+                if (e.type == "mudas") Cube(lotsRoot, "Mudas", new Vector3(e.c.x, e.y + 0.15f, e.c.y), new Vector3(e.w, 0.3f, e.d), Mat("Canteiro", new Color(.30f, .45f, .20f)), false);
+            }
+            if (chafariz.HasValue && largo != null)
+            {
+                var cf = chafariz.Value;
+                Prim(lotsRoot, PrimitiveType.Cylinder, "Chafariz", new Vector3(cf.x, largo.y + 0.3f, cf.y), new Vector3(2 * chafarizR, 0.3f, 2 * chafarizR), stone, true);
+                Prim(lotsRoot, PrimitiveType.Cylinder, "Chafariz — água", new Vector3(cf.x, largo.y + 0.61f, cf.y), new Vector3(2 * chafarizR - 0.4f, 0.01f, 2 * chafarizR - 0.4f), water, false);
+                Prim(lotsRoot, PrimitiveType.Cylinder, "Chafariz — bica", new Vector3(cf.x, largo.y + 1.0f, cf.y), new Vector3(0.3f, 0.7f, 0.3f), stone, false);
+            }
+        }
 
         // Cais e píer (kit 020)
         if (GerarConstrucoes) Piece(root, "Pier_10m", new Vector3(-36, 1.0f, -44), Vector3.one * 1f, 180, false).AddComponent<BoxCollider>();
@@ -485,6 +566,27 @@ public static class BuildTerrain174
     }
 
     // ---------- utilitários ----------
+    // Textura 128 px no estilo do kit 020 (blocos de 2 px, sem filtro), gerada uma vez em Data/Terrain174.
+    static Texture2D PixelTex(string name, Color[] palette)
+    {
+        string path = Data + name + ".png";
+        if (!File.Exists(path))
+        {
+            var rng = new System.Random(name.GetHashCode());
+            var t = new Texture2D(128, 128, TextureFormat.RGB24, false);
+            for (int y = 0; y < 128; y += 2) for (int x = 0; x < 128; x += 2)
+                {
+                    var c = palette[rng.Next(palette.Length)];
+                    for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) t.SetPixel(x + a, y + b, c);
+                }
+            File.WriteAllBytes(path, t.EncodeToPNG()); UnityEngine.Object.DestroyImmediate(t);
+            AssetDatabase.ImportAsset(path);
+            var imp = (TextureImporter)AssetImporter.GetAtPath(path);
+            imp.filterMode = FilterMode.Point; imp.wrapMode = TextureWrapMode.Repeat; imp.mipmapEnabled = true; imp.textureCompression = TextureImporterCompression.Uncompressed;
+            imp.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+    }
     static Material Mat(string name, Color c, string shader = "Standard")
     {
         string path = Data + name + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path);

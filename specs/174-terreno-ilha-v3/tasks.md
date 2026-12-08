@@ -13,3 +13,12 @@
 - [x] R2 Horta em dois terraços (sul 21,5 m, norte 25,25 m) e Salão com borda seca + 23 peças `Wall_2m` no lado baixo. O desvio de ~3 m do terraço sul no relatório é a faixa de 1 m junto ao muro do terraço norte (o miolo está plano, conferido por amostragem).
 - [x] R3 Pintura do terreno saía toda grama (alphamap zerado ao gravar o asset); agora asset é criado antes e alturas/pintura aplicadas depois. Pavimento e areia da praia visíveis.
 - [x] R4 Vistas refeitas: `vista-geral-cima.png`, `vista-obliqua-norte.png`, `vista-largo.png`. Pendente: borda norte do largo sobe junto à Oficina (desvio 1,46 m do Largo).
+
+## Rodada 3 (08/12)
+
+- [x] Mirante (patamar redondo, cota fixa 25,5 m via `"altura"` no layout, para o caminho chegar a ≤ 35°) e cisterna (10,25 m) reservados, com volumes provisórios; chafariz no largo e canteiro de mudas na ilhota no layout e no gerador.
+- [x] Trilhas `trilha_oeste` (passa por B e C, recuada da falésia oeste) e `trilha_leste` (8 → 7 → D, liga o mirante ao Seixas), 1,2 m, pintadas de terra. Folga ≥ 1,35 m dos lotes.
+- [x] Matas com chão de grama escura (camada "Mata") e 187 árvores provisórias; marcadores da lagarta (11) e segredos (4) ligados.
+- [x] Camada "Terra" (128 px, Point, gerada pelo script) pintada por inclinação (26°–36°), nas trilhas, na horta e nas mudas; areia só na praia e na linha d'água plana.
+- [x] Costa norte: grade antiga suavizada (1 m, 3 passadas 7×7) na metade norte e perto do mar; queda contínua até o mar (`vista-costa-norte.png`).
+- [x] Relatório sem "REFAZER"; única folga < 1 m continua largo_norte ↔ Venda/Oficina (0,6 m, exige mover lote). Vistas e `orbita-ilha-v3.mp4` (40 s, 1280×720) refeitos.
