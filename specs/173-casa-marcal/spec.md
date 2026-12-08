@@ -4,7 +4,7 @@
 
 **Data** 08/12/2026
 
-**Estado** Aprovada em 08/12/2026. Implementada; aguardando avaliação
+**Estado** Aprovada em 08/12/2026. Validada em 08/12/2026
 
 ## Objetivo
 
