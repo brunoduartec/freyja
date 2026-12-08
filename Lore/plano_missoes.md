@@ -71,6 +71,10 @@ O jogador pode devolver a gravação a Rosa, corrigir a interpretação do aviso
 
 Há uma opção intermediária se a vitória precoce for prioritária. Fixar a ordem **Artur → Luana → Ivo** nos amanheceres elegíveis e permitir que a festa aconteça assim que estiver pronta. Essa opção preserva a vitória no dia 1. As crises dos dias posteriores passam a depender da partida jogada, e o arco dos três personagens exige finais que aceitem cenas puladas. A recomendação deste plano é a campanha de três atos, com exploração livre dentro de cada ato.
 
+## Missões secundárias dos moradores
+
+Proposta do usuário em 08/12/2026, ainda não aprovada como regra: pequenas missões que um morador pede ao jogador, curtas e com recompensa útil para a investigação. A primeira é o chapéu de Tomás, com um papel escrito por um adulto (sugestão: Joaquim) que Tomás só entrega em troca de três caranguejos da praia. Essas missões nunca são a única rota para uma conclusão central. Detalhes e pendências em [specs/backlog/missoes-secundarias-moradores](../specs/backlog/missoes-secundarias-moradores/spec.md).
+
 ## Primeiro recorte jogável
 
 1. **Cais, largo e horta.** Usar a investigação do aviso já prevista pela [spec 009](../specs/009-sistema-misterio/spec.md). Levar uma sequência da chegada à cura de Artur, com três fontes úteis de pista, uma rota para a lagarta, erro recuperável e consequência visível ao pôr do sol.
