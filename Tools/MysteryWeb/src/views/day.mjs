@@ -6,6 +6,12 @@ export function renderDayBar(data, day, notice, seed) {
   return `<section class="scenario-bar day-bar" aria-label="Relógio do dia"><div class="scenario-copy"><span class="eyebrow">Relógio do dia</span><span class="scenario-title">Ações restantes: ${esc(day.remaining)} / ${esc(data.clock.actions)}</span><span class="scenario-opening">${esc(notice)}</span></div><div class="day-seed"><span>Semente</span><span class="day-seed-value">${esc(seed)}</span></div></section>`;
 }
 
+// Objetivo atual (spec 162). objective null = todas as perguntas respondidas; hint só quando houver dica ociosa.
+export function renderObjective(objective, hint = null) {
+  const text = objective ? esc(objective.text) : 'Todas as perguntas respondidas. Falta agir com a lagarta.';
+  return `<section class="panel objective-panel" aria-label="Objetivo"><p class="eyebrow">Objetivo</p><p class="objective-text">${text}</p>${hint ? `<p class="objective-hint" role="status"><strong>Dica:</strong> ${esc(hint)}</p>` : ''}</section>`;
+}
+
 // Painel da lagarta: aparece só quando as pistas já levam até ela.
 // supported: null (sem pessoa escolhida), true (sustentada pelas peças marcadas) ou false (chute).
 export function renderCaterpillar(data, state, day, targetId = '', locked = false, supported = null) {

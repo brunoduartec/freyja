@@ -89,3 +89,13 @@ button:hover:not(:disabled) { filter: brightness(.96); }button:disabled { opacit
 .map-person{position:absolute}
 .topic-row.is-heard{opacity:.6}
 .person-topics.is-done{opacity:.7}
+.objective-panel{padding:.7rem 1rem;border-left:4px solid #4a4466}
+.objective-text{margin:.1rem 0;font-weight:700}
+.objective-hint{margin:.4rem 0 0;padding:.4rem .6rem;border-radius:6px;background:#fff0a7;color:#2b2b3a}
+.lead-badge{display:inline-block;padding:0 .4rem;border-radius:999px;background:#2f7f7a;color:#fff;font:700 .68rem/1.3rem ui-sans-serif,system-ui,sans-serif}
+.map-person .lead-badge{position:absolute;top:-6px;left:-6px}
+.map-person.is-lead .portrait,.map-point.is-lead,.roster-chip.is-lead{box-shadow:0 0 0 3px #fff0a7,0 0 14px 6px #f2c14e}
+.notebook-leads{margin:.4rem 0;padding:.5rem .7rem;border:1px dashed #b9a97e;border-radius:8px;background:#fbf8ef}
+.notebook-leads h3{margin:0 0 .3rem;font-size:.9rem}
+.lead-list{margin:0;padding:0;list-style:none;display:grid;gap:.3rem;font-size:.85rem}
+.lead-target{font-weight:700}
