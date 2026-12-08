@@ -1,0 +1,238 @@
+{
+ "materials": [
+  {
+   "name": "Calcário claro",
+   "slug": "calcario_claro",
+   "rgba": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.84,
+   "texture": "Materiais/calcario_claro.png",
+   "scale": 2.0
+  },
+  {
+   "name": "Ferro escuro",
+   "slug": "ferro_escuro",
+   "rgba": [
+    0.047,
+    0.039,
+    0.03,
+    1.0
+   ],
+   "roughness": 0.84,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Interiores 152 | cerâmica verde",
+   "slug": "interiores_152_ceramica_verde",
+   "rgba": [
+    0.204,
+    0.331,
+    0.218,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Interiores 152 | papel cru",
+   "slug": "interiores_152_papel_cru",
+   "rgba": [
+    0.76,
+    0.66,
+    0.48,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Interiores 152 | tinta",
+   "slug": "interiores_152_tinta",
+   "rgba": [
+    0.115,
+    0.073,
+    0.04,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Interiores 152 | água na cuba",
+   "slug": "interiores_152_agua_na_cuba",
+   "rgba": [
+    0.135,
+    0.234,
+    0.218,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Largo | argila laranja",
+   "slug": "largo_argila_laranja",
+   "rgba": [
+    0.43,
+    0.071,
+    0.012,
+    1.0
+   ],
+   "roughness": 0.82,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Largo | argila tostada",
+   "slug": "largo_argila_tostada",
+   "rgba": [
+    0.28,
+    0.039,
+    0.008,
+    1.0
+   ],
+   "roughness": 0.82,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Madeira azul petróleo",
+   "slug": "madeira_azul_petroleo",
+   "rgba": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.84,
+   "texture": "Materiais/madeira_azul_petroleo.png",
+   "scale": 2.0
+  },
+  {
+   "name": "Madeira castanha",
+   "slug": "madeira_castanha",
+   "rgba": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.84,
+   "texture": "Materiais/madeira_castanha.png",
+   "scale": 2.0
+  },
+  {
+   "name": "Madeira escura",
+   "slug": "madeira_escura",
+   "rgba": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.84,
+   "texture": "Materiais/madeira_escura.png",
+   "scale": 2.0
+  },
+  {
+   "name": "Píer | Boia creme",
+   "slug": "pier_boia_creme",
+   "rgba": [
+    0.82,
+    0.728,
+    0.495,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Píer | Boia laranja",
+   "slug": "pier_boia_laranja",
+   "rgba": [
+    0.63,
+    0.14,
+    0.024,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Píer | Corda de cânhamo",
+   "slug": "pier_corda_de_canhamo",
+   "rgba": [
+    0.59,
+    0.374,
+    0.162,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Píer | Madeira estrutural",
+   "slug": "pier_madeira_estrutural",
+   "rgba": [
+    0.225,
+    0.099,
+    0.032,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Píer | Tábua amendoada",
+   "slug": "pier_tabua_amendoada",
+   "rgba": [
+    0.316,
+    0.142,
+    0.053,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Píer | Tábua dourada",
+   "slug": "pier_tabua_dourada",
+   "rgba": [
+    0.375,
+    0.185,
+    0.074,
+    1.0
+   ],
+   "roughness": 0.83,
+   "texture": "",
+   "scale": 1
+  },
+  {
+   "name": "Vidro claro da janela",
+   "slug": "vidro_claro_da_janela",
+   "rgba": [
+    0.88,
+    0.97,
+    0.98,
+    1.0
+   ],
+   "roughness": 0.055,
+   "texture": "",
+   "scale": 1
+  }
+ ]
+}
