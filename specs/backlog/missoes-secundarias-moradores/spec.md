@@ -161,4 +161,7 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 
 ## Próximo passo
 
+O resumo consolidado de todas as decisões de 08/12/2026, incluindo as do PR #2, está em [docs/design/decisoes-2026-12-08.md](../../../docs/design/decisoes-2026-12-08.md).
+
+
 Quando o usuário aprovar a ideia, ela entra no GDD e no plano de missões como regra. Para implementar, abre-se uma spec numerada (maior número existente + 1) com o recorte jogável da missão do chapéu e os critérios de aceite.
