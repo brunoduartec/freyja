@@ -9,6 +9,11 @@ namespace Freyja.Prototype
     {
         private enum NotebookView { Questions, Facts, Testimony, Hypotheses, Map }
 
+        private const float NotebookOpeningSeconds = 0.45f;
+        private double notebookOpenedAt;
+        private float NotebookOpening => Mathf.Clamp01((float)(Time.unscaledTimeAsDouble - notebookOpenedAt)
+            / NotebookOpeningSeconds);
+
         private sealed class NotebookEntry
         {
             public readonly string Id, Source, Location, Content, Time;
@@ -138,8 +143,16 @@ namespace Freyja.Prototype
 
         private void DrawNotebookPanel(float width, float height)
         {
-            InitializeNotebookStyles();
             var bounds = new Rect((width - 770f) / 2f, (height - 476f) / 2f, 770f, 476f);
+            float opening = NotebookOpening;
+            if (opening < 1f)
+            {
+                if (Event.current.type == EventType.Repaint)
+                    IslandUiArt.OpeningBook(bounds, height, opening);
+                return;
+            }
+
+            InitializeNotebookStyles();
             IslandUiArt.Page(bounds, true);
             var title = new Rect(bounds.x + 30f, bounds.y + 16f, 600f, 38f);
             GUI.Label(title, notebookView == NotebookView.Map ? "Mapa da ilha" : "Caderno", paperTitle);

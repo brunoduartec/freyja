@@ -126,6 +126,12 @@ namespace Freyja.Prototype
             if (HasLocalModal)
             {
                 bool escape = keyboard?.escapeKey.wasPressedThisFrame == true;
+                if (readingNotebook && NotebookOpening < 1f)
+                {
+                    if (escape) ClosePanel();
+                    return;
+                }
+
                 if (speaker != null && !InReach(speaker))
                     ClosePanel();
                 else if (escape && choosingEvidence)
@@ -178,6 +184,7 @@ namespace Freyja.Prototype
         {
             if (!CanExplore) return false;
             readingNotebook = true;
+            notebookOpenedAt = Time.unscaledTimeAsDouble;
             SelectNotebookView(NotebookView.Questions);
             session.SetModalOpen(true);
             return true;
