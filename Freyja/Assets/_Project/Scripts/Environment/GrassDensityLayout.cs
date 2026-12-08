@@ -23,6 +23,13 @@ namespace Freyja.Environment
             public Tuft[] Tufts = Array.Empty<Tuft>();
         }
 
+        [Serializable]
+        public sealed class GroundRegion
+        {
+            public Bounds Bounds;
+            public Tuft[] Tufts = Array.Empty<Tuft>();
+        }
+
         [SerializeField, Range(3f, 24f)] private float patchSize = 9.5f;
         [SerializeField, Range(0f, 1f)] private float contrast = 0.8f;
         [SerializeField] private Vector2 offset = new(34.6f, 71.3f);
@@ -42,9 +49,11 @@ namespace Freyja.Environment
 
         [SerializeField] private CoastalGrassLayout source;
         [SerializeField] private Region[] regions = Array.Empty<Region>();
+        [SerializeField] private GroundRegion[] groundCoverage = Array.Empty<GroundRegion>();
 
         internal bool Matches(CoastalGrassLayout layout) => source == layout && regions.Length == layout.Cells.Length;
         internal Tuft[] GetTufts(int region) => regions[region].Tufts;
+        internal GroundRegion[] GroundCoverage => groundCoverage;
 
 #if UNITY_EDITOR
         public void Configure(CoastalGrassLayout layout, Region[] newRegions)
@@ -54,6 +63,8 @@ namespace Freyja.Environment
             source = layout;
             regions = newRegions;
         }
+
+        public void SetGroundCoverage(GroundRegion[] coverage) => groundCoverage = coverage;
 #endif
     }
 }

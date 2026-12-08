@@ -38,6 +38,7 @@ namespace Freyja.Environment
             public CoastalGrassLayout.Cell Source;
             public bool AuthoredCoastal;
             public GrassDensityLayout.Tuft[] ExtraTufts;
+            public bool GroundCoverage;
             public Matrix4x4[][] Batches;
         }
 
@@ -129,8 +130,10 @@ namespace Freyja.Environment
 
             CoastalGrassLayout.Cell[] extraCells = authoredLayout ? authoredLayout.Cells : Array.Empty<CoastalGrassLayout.Cell>();
             hasDensity = densityLayout && densityLayout.Matches(layout);
-            regions = new Region[layout.Cells.Length + extraCells.Length];
-            for (int i = 0; i < regions.Length; i++)
+            var ground = hasDensity ? densityLayout.GroundCoverage : Array.Empty<GrassDensityLayout.GroundRegion>();
+            int originalRegionCount = layout.Cells.Length + extraCells.Length;
+            regions = new Region[originalRegionCount + ground.Length];
+            for (int i = 0; i < originalRegionCount; i++)
             {
                 bool authored = i >= layout.Cells.Length;
                 CoastalGrassLayout.Cell cell = authored ? extraCells[i - layout.Cells.Length] : layout.Cells[i];
@@ -142,6 +145,17 @@ namespace Freyja.Environment
                     Source = cell,
                     AuthoredCoastal = authored,
                     ExtraTufts = hasDensity && !authored ? densityLayout.GetTufts(i) : Array.Empty<GrassDensityLayout.Tuft>()
+                };
+            }
+            for (int i = 0; i < ground.Length; i++)
+            {
+                var bounds = ground[i].Bounds;
+                bounds.Expand(1.6f);
+                regions[originalRegionCount + i] = new Region
+                {
+                    Bounds = bounds,
+                    ExtraTufts = ground[i].Tufts,
+                    GroundCoverage = true
                 };
             }
             RebuildPlacement();
@@ -166,7 +180,7 @@ namespace Freyja.Environment
             Region region = regions[index];
             var batches = new List<Matrix4x4>[Profiles * Stages];
             float coverage = quality switch { Quality.Low => 0.4f, Quality.Medium => 0.7f, _ => 0.98f };
-            foreach (CoastalGrassLayout.Batch source in region.Source.Batches)
+            foreach (CoastalGrassLayout.Batch source in region.Source?.Batches ?? Array.Empty<CoastalGrassLayout.Batch>())
             {
                 foreach (Matrix4x4 matrix in source.Instances)
                 {
@@ -190,7 +204,8 @@ namespace Freyja.Environment
                 }
             }
 
-            float extraCoverage = quality switch { Quality.Low => 0, Quality.Medium => 0.25f, _ => 0.96f };
+            float extraCoverage = region.GroundCoverage ? coverage :
+                quality switch { Quality.Low => 0, Quality.Medium => 0.25f, _ => 0.96f };
             if (extraCoverage > 0)
             {
                 foreach (GrassDensityLayout.Tuft tuft in region.ExtraTufts)
@@ -205,6 +220,8 @@ namespace Freyja.Environment
                     (batches[section + tuft.MeshIndex] ??= new()).Add(matrix);
                     if (score < extraCoverage * 0.30f)
                         (batches[section + DetailVariants] ??= new()).Add(matrix);
+                    if (region.GroundCoverage && score < extraCoverage * 0.18f)
+                        (batches[section + DetailVariants + 1] ??= new()).Add(matrix);
                 }
             }
 
