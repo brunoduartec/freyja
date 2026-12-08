@@ -4,7 +4,7 @@
 
 ## Ideia do usuário
 
-Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírito das tarefas paralelas de jogos de aventura em 3D. Os exemplos, descritos abaixo, são o chapéu, o pão e a horta. Na missão do chapéu, uma das pistas está num papel dentro de um chapéu que acabou na cabeça de uma criança. A criança passa o dia brincando com ele. Um adulto comenta que tinha anotado algo de que não se lembra mais e que o papel estava no chapéu. O jogador reconhece o chapéu na criança e vai falar com ela. A criança só conta, ou entrega, o que está no papel depois que o jogador trouxer três caranguejos da praia.
+Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírito das tarefas paralelas de jogos de aventura em 3D. Os exemplos, descritos abaixo, são o chapéu, o pão e a horta, além de uma missão maior, a da ilhota. Na missão do chapéu, uma das pistas está num papel dentro de um chapéu que acabou na cabeça de uma criança. A criança passa o dia brincando com ele. Um adulto comenta que tinha anotado algo de que não se lembra mais e que o papel estava no chapéu. O jogador reconhece o chapéu na criança e vai falar com ela. A criança só conta, ou entrega, o que está no papel depois que o jogador trouxer três caranguejos da praia.
 
 ## Primeira missão: o chapéu do Tomás
 
@@ -65,6 +65,42 @@ Ideia do usuário em 08/12/2026: um morador que vive ocupado na plantação nunc
 4. Com o canteiro pronto, Mauro descansa e conversa. Dá uma dica e passa a tratar o jogador com mais confiança.
 
 **Teste da ideia:** o jogador entende sem explicação que ajudar abre a conversa, termina o plantio em poucos minutos e sai com uma dica e uma mudança visível no jeito de Mauro falar com ele.
+
+## Missão maior: a ilhota, o mirante e a mina
+
+Ideia do usuário em 08/12/2026. É maior e mais difícil que as outras e se estende por mais de um dia. Um morador sugere ir ao mirante porque lá dá para ver algo interessante. No mirante há um binóculo. Por ele, o jogador vê uma ilhota no meio do mar com uma casinha e uma pessoa. Não há como chegar lá de barco nem a pé. No mirante também há uma dica de como chegar. Um dia, o jogador acha a entrada de uma mina antiga e fechada, que passa por baixo do mar até a ilhota. Lá ele conversa com quem mora na casinha.
+
+O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele passaria a morar na ilhota, e não numa casa afastada da vila. De vez em quando, atravessaria a mina para ir à vila, mas passaria a maior parte do tempo na ilhota.
+
+**Sequência proposta.**
+
+1. Um morador indica o mirante. O jogador sobe e encontra o binóculo.
+2. Pelo binóculo, vê a ilhota, a casinha e a pessoa. Perto do binóculo há uma dica sobre o caminho, como uma placa antiga da mineração, um desenho ou um nome gravado.
+3. O jogador fica com a pergunta "como chego lá?" anotada no caderno, sem prazo.
+4. Em outro momento, acha a entrada da mina, ligando a dica do mirante a um lugar da ilha.
+5. Atravessa o túnel por baixo do mar e chega à ilhota.
+6. Conversa com o idoso. Por ser a fonte protegida do segredo da festa, essa visita pode render a revelação central, ou parte dela.
+
+**Por que funciona.** A ilhota explica de forma visual por que o idoso vive isolado e é visto como louco. Também explica por que a vila quase não o encontra. A mina pode ainda guardar pistas da história da ilha. A cena do binóculo cria uma meta visível desde cedo, e a descoberta da entrada vem depois, como recompensa pela exploração.
+
+### O que muda no GDD
+
+| Tema | GDD atual | Com a proposta |
+| --- | --- | --- |
+| **Mirante** | Já existe no texto: "o mirante fica na crista norte". Ainda não foi montado na cena. | Passa a ser lugar de missão, com binóculo e vista para a ilhota. Precisa entrar no mapa jogável. |
+| **Casa do idoso** | Ele "vive sozinho em uma casa pequena e afastada, entre as 12 moradias da ilha". A posição da casa afastada está em "Decisões em aberto". | A casa sai da ilha principal e vai para a ilhota. Isso responde onde fica a casa, mas tira uma das 12 casas da ilha. Falta decidir se a vila fica com 11 casas ou se outra família ocupa essa casa. |
+| **Mapa** | Ilha de cerca de 260 × 180 m. Não tem ilhota nem mina. | Acrescenta uma ilhota visível do mirante, uma mina antiga com entrada na ilha e um túnel sob o mar. |
+| **Contagem da maldição** | Mais de 30 pessoas "em terra" disparam a possessão. O idoso conta entre os 30 e nunca é possuído. | Falta decidir se a ilhota conta como "terra" da ilha. Proposta: conta, para que o total de 30 continue igual e a regra não mude. |
+| **Identidade do idoso** | Em aberto no GDD. O plano de missões faz Joaquim revelar a condição a sós, mas Joaquim mora com a família na A1. | Se o idoso morar na ilhota, ele não pode ser Joaquim sem mudar a família Neves. Falta escolher quem é. |
+| **Acesso ao segredo** | O plano de missões pede três caminhos até o idoso. | A mina é um desses caminhos. Os outros podem ser encontros quando ele vem à vila pela mina, para que a revelação não dependa só de achar a entrada. |
+
+### Decisões em aberto da missão
+
+- Quem indica o mirante e onde fica a entrada da mina. Uma opção é ligá-la à ruína da encosta, que já está no GDD.
+- O que é a dica no mirante e como ela aponta para a entrada.
+- Se o túnel tem algum obstáculo ou condição, como maré, escuro ou uma lanterna emprestada por um morador, ou se é só uma travessia atmosférica.
+- Se há relação entre a mina e a bruxa ou a maldição.
+- Em que momento da campanha a ilhota fica acessível e se a visita é obrigatória para a festa.
 
 ## Um padrão: ajudar no trabalho para ganhar tempo e confiança
 
