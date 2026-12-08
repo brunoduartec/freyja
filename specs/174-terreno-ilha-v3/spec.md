@@ -69,3 +69,7 @@ O Unity e o Blender rodam no Mac do Bruno. A implementação e as evidências se
 - CS-004 (determinismo): o gerador só lê `layout.json` e sementes fixas, mas a comparação formal de duas gerações não foi feita nesta rodada.
 - Ajustar depois: terraço sul da horta junto ao muro, cota e acabamento das escadarias (hoje degraus só visuais sobre o terreno), substituir volumes provisórios (barcos, túnel, travessia, árvores) e definir a câmera no modo exploração na ilha nova (o rig do cais ficou em modo conversa no teste).
 - Próximo passo sugerido: trocar a ilha atual pela v3 na cena e começar a colocar as casas do kit modular nos lotes.
+
+## Parecer da rodada 5 (08/12)
+
+**Adotar.** Horta e largo planos (desvios 0,00 e 0,08 m), escadarias com degraus no terreno e meio-fio do kit 020, câmera de exploração do jogo seguindo o jogador na ilha v3 (objeto de teste liga/desliga; ilha atual inalterada). Teste com a sessão e a câmera reais: cais → largo → igreja → ruína → mirante sem travar, cais → largo em 20 s. Pendências para depois da integração: decidir se `rota_fundos` e `igreja_ruina` continuam paralelas perto da ruína, borda da Faria (Teresa) e troca dos volumes provisórios (outra spec).

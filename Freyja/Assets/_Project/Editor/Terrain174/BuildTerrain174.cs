@@ -193,9 +193,13 @@ public static class BuildTerrain174
         // Patamares (largo, horta, lotes), com 1 m de folga e transição de 2,5 m.
         float inner = float.MaxValue;
         // Lotes com muro por último: a borda seca deles não é desfeita pela rampa suave dos vizinhos.
-        foreach (var l in Plateaus().OrderBy(l => l.walled))
+        var plats = Plateaus().OrderBy(l => l.walled).ToList();
+        foreach (var l in plats)
         {
             float d = RectDist(p, l.c, l.w, l.d); inner = Mathf.Min(inner, d);
+            // Rodada 5: a borda seca de um patamar com muro não invade outro patamar vizinho (o terraço sul da
+            // horta ficava com uma faixa subindo junto ao muro do terraço norte); o muro segura o desnível.
+            if (l.walled && d > 0 && d < 1.2f && plats.Any(k => k != l && RectDist(p, k.c, k.w, k.d) <= 0)) continue;
             // Lotes com muro de arrimo: borda seca (o muro segura o desnível); os demais, rampa suave.
             h = Mathf.Lerp(h, l.y, l.walled ? 1 - S(0.15f, 1.2f, d) : 1 - S(1.0f, 3.5f, d));
         }
@@ -221,6 +225,11 @@ public static class BuildTerrain174
     {
         foreach (var l in Plateaus()) l.y = l.fixedY ?? Mathf.Round(Base(l.c.x, l.c.y) * 4) / 4f; // "altura" no layout fixa o patamar (mirante na cota da ruína)
         if (largo != null) largo.y = 7f;
+        // Rodada 5: lote que invade o retângulo do largo (o Salão avança 2,5 m na planta) fica na cota do largo,
+        // senão a parte sobreposta do largo afundava 0,75 m.
+        if (largo != null)
+            foreach (var l in lots.Where(l => !l.fixedY.HasValue && Mathf.Abs(l.c.x - largo.c.x) < (l.w + largo.w) / 2 - 0.5f && Mathf.Abs(l.c.y - largo.c.y) < (l.d + largo.d) / 2 - 0.5f))
+                l.y = largo.y;
         foreach (var r in roads)
         {
             r.ys.Clear(); var locked = new List<bool>();
@@ -290,6 +299,25 @@ public static class BuildTerrain174
     // ---------- construção ----------
     [MenuItem("Freyja/Terreno 174/Gerar ilha v3")]
     public static void MenuBuild() => Debug.Log(Build());
+
+    // Liga/desliga o começo do jogo no cais da ilha v3 (objeto "Visita à ilha v3 (teste)", fora da ilha gerada).
+    // Desligado, o Play Mode começa na ilha atual como antes.
+    const string VisitName = "Visita à ilha v3 (teste)";
+    [MenuItem("Freyja/Terreno 174/Começar o jogo na ilha v3 (liga ou desliga)")]
+    public static void MenuToggleVisit() => Debug.Log(SetVisit(null));
+    public static string SetVisit(bool? on)
+    {
+        var scene = SceneManager.GetActiveScene();
+        var go = scene.GetRootGameObjects().FirstOrDefault(g => g.name == VisitName);
+        if (!go)
+        {
+            go = new GameObject(VisitName); go.AddComponent<Freyja.Prototype.IlhaV3Visita>(); go.SetActive(false);
+            SceneManager.MoveGameObjectToScene(go, scene);
+        }
+        go.SetActive(on ?? !go.activeSelf);
+        EditorSceneManager.MarkSceneDirty(scene);
+        return go.activeSelf ? "Play Mode começa no cais da ilha v3." : "Play Mode começa na ilha atual.";
+    }
 
     [MenuItem("Freyja/Terreno 174/Alternar ilha atual × v3")]
     public static void Toggle()
@@ -442,11 +470,40 @@ public static class BuildTerrain174
                 var seg = new GameObject($"Escadaria {r.name} {i}").transform; seg.SetParent(stairs, false);
                 var dir = (b - a).normalized; float yaw = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
                 int steps = Mathf.Max(2, Mathf.CeilToInt(Mathf.Abs(rise) / 0.18f));
+                // Rodada 5: cada degrau lê o terreno final (que é o piso de verdade): o topo fica na altura do terreno
+                // no meio do degrau e o bloco desce até abaixo do ponto mais baixo sob ele, sem flutuar nem afundar.
+                float stepW = r.width - 0.4f, stepL = run / steps; var side = new Vector2(dir.y, -dir.x);
+                // Curva fechada no começo/fim do lance: sem meio-fio perto do vértice (os lances se cruzam ali).
+                float Turn(int j) => j <= 0 || j >= r.pts.Count - 1 ? 0 : Vector2.Angle(r.pts[j] - r.pts[j - 1], r.pts[j + 1] - r.pts[j]);
+                float turnA = Turn(i), turnB = Turn(i + 1), clear = stepW + 0.6f;
                 for (int k = 0; k < steps; k++)
                 {
                     float t = (k + 0.5f) / steps; var q = Vector2.Lerp(a, b, t);
-                    var st = Cube(seg, "Degrau", new Vector3(q.x, Mathf.Lerp(r.ys[i], r.ys[i + 1], t) - 0.15f, q.y), new Vector3(r.width - 0.4f, 0.3f, run / steps + 0.02f), stepM, false);
+                    float top = TerrainAt(terrain, q) + 0.03f, low = float.MaxValue;
+                    foreach (var sx in new[] { -0.5f, 0.5f }) foreach (var sz in new[] { -0.5f, 0.5f })
+                        low = Mathf.Min(low, TerrainAt(terrain, q + side * (sx * stepW) + dir * (sz * stepL)));
+                    float bottom = Mathf.Max(Mathf.Min(low, top - 0.18f) - 0.15f, top - 0.9f); // no máximo 0,9 m de bloco
+                    var st = Cube(seg, "Degrau", new Vector3(q.x, (top + bottom) / 2, q.y), new Vector3(stepW, top - bottom, stepL + 0.02f), stepM, false);
                     st.transform.localRotation = Quaternion.Euler(0, yaw, 0);
+                }
+                // Meio-fio inclinado (Curb_2m do kit 020) dos dois lados, em peças de ~2 m que acompanham o lance.
+                // Perto de curva fechada fica de fora: ali os lances se cruzam.
+                float c0 = turnA > 45 ? clear : 0, c1 = run - (turnB > 45 ? clear : 0);
+                if (c1 - c0 > 0.5f)
+                {
+                    int pieces = Mathf.Max(1, Mathf.RoundToInt((c1 - c0) / 1.98f)); float plen = (c1 - c0) / pieces;
+                    float slope = Mathf.Atan2(rise, run) * Mathf.Rad2Deg, plen3 = plen / Mathf.Cos(slope * Mathf.Deg2Rad);
+                    for (int k = 0; k < pieces; k++)
+                        foreach (var sgn in new[] { -1f, 1f })
+                        {
+                            var cc = a + dir * (c0 + (k + 0.5f) * plen); var cq = cc + side * (sgn * (stepW / 2 + 0.16f));
+                            // Sem meio-fio onde outro caminho passa ao lado (rota_fundos e igreja_ruina correm juntas perto da ruína).
+                            if (roads.Any(o => o != r && RoadSample(o, cq).Item1 < o.width / 2 + 0.6f)) continue;
+                            float topY = TerrainAt(terrain, cc) + 0.15f; // mesma referência dos degraus (terreno no eixo)
+                            var cp = Piece(seg, "Curb_2m", new Vector3(cq.x, topY - 0.56f, cq.y), new Vector3((plen3 + 0.04f) / 1.98f, 2f, 1), 0, false);
+                            cp.transform.localRotation = Quaternion.Euler(0, yaw - 90, 0) * Quaternion.Euler(0, 0, slope);
+                            cp.name = "Meio-fio";
+                        }
                 }
                 // Sem rampa de colisão: o terreno já é aplainado na linha do caminho e serve de piso. No teste
                 // andando, as caixas de rampa formavam quina nas curvas fechadas (igreja→ruína) e prendiam o personagem.
@@ -692,6 +749,8 @@ public static class BuildTerrain174
     {
         var go = Prim(parent, PrimitiveType.Sphere, name, new Vector3(p.x, Height(p.x, p.y) + 1.2f, p.y), Vector3.one * r, mat, false);
     }
+    // Altura do terreno final (coordenadas locais da ilha), lida do heightmap já gravado.
+    static float TerrainAt(Terrain t, Vector2 p) => t.SampleHeight(Origin + new Vector3(p.x, 0, p.y)) + t.transform.position.y - Origin.y;
     static GameObject Piece(Transform parent, string id, Vector3 pos, Vector3 scale, float yaw, bool solid)
     {
         var asset = AssetDatabase.LoadAssetAtPath<GameObject>(Kit + id + ".fbx"); if (!asset) throw new Exception("Peça ausente: " + id);

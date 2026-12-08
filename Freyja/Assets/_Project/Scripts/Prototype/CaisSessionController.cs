@@ -172,6 +172,21 @@ namespace Freyja.Prototype
             ShowInstructions();
         }
 
+        /// <summary>
+        /// Leva a sessao para outro ponto de chegada (ex.: ilha v3 de teste): troca o ponto seguro e a area de
+        /// recuperacao e reposiciona jogador e camera. Sem chamada, a sessao segue igual na ilha atual.
+        /// </summary>
+        public bool Relocate(Vector3 groundPoint, Quaternion rotation, Bounds area)
+        {
+            if (!initialized || !area.Contains(groundPoint)) return false;
+            safePosition = groundPoint + Vector3.up * 0.035f;
+            safeRotation = rotation;
+            recoveryBounds = area;
+            player.ResetTo(safePosition, safeRotation);
+            cameraRig.ResetView(safeRotation.eulerAngles.y);
+            return true;
+        }
+
         public void Recover()
         {
             if (!initialized) return;

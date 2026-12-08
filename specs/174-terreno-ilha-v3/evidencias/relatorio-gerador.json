@@ -3,12 +3,12 @@
     {
       "nome": "Largo",
       "altura": 7.0,
-      "desvio_max_m": 0.75
+      "desvio_max_m": 0.082
     },
     {
       "nome": "Horta (terraço sul)",
       "altura": 21.0,
-      "desvio_max_m": 3.031
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Horta (terraço norte)",
@@ -63,12 +63,12 @@
     {
       "nome": "Faria (Teresa)",
       "altura": 8.0,
-      "desvio_max_m": 0.638
+      "desvio_max_m": 0.852
     },
     {
       "nome": "Venda",
-      "altura": 7.25,
-      "desvio_max_m": 0.001
+      "altura": 7.0,
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Oficina (Nina)",
@@ -77,7 +77,7 @@
     },
     {
       "nome": "Salão comunitário e escola",
-      "altura": 6.25,
+      "altura": 7.0,
       "desvio_max_m": 0.0
     },
     {
@@ -266,7 +266,7 @@
     }
   ],
   "caminhos_encostados_em_lotes_menos_de_1m": [],
-  "muros_de_arrimo": 28,
+  "muros_de_arrimo": 33,
   "segredos": [
     {
       "segredo": "A_mare_baixa",
