@@ -3,27 +3,32 @@
     {
       "nome": "Largo",
       "altura": 7.0,
-      "desvio_max_m": 1.458
+      "desvio_max_m": 0.75
     },
     {
-      "nome": "Horta",
-      "altura": 23.25,
-      "desvio_max_m": 4.923
+      "nome": "Horta (terraço sul)",
+      "altura": 21.5,
+      "desvio_max_m": 3.031
+    },
+    {
+      "nome": "Horta (terraço norte)",
+      "altura": 25.25,
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Galpão do cais",
       "altura": 2.0,
-      "desvio_max_m": 0.666
+      "desvio_max_m": 0.299
     },
     {
       "nome": "Marçal (Raul)",
       "altura": 2.75,
-      "desvio_max_m": 0.11
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Marçal (Artur)",
       "altura": 1.75,
-      "desvio_max_m": 0.324
+      "desvio_max_m": 0.149
     },
     {
       "nome": "Gomes",
@@ -33,42 +38,42 @@
     {
       "nome": "Pires",
       "altura": 3.75,
-      "desvio_max_m": 0.01
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Moura (Cecília)",
       "altura": 6.25,
-      "desvio_max_m": 1.128
+      "desvio_max_m": 0.433
     },
     {
       "nome": "Faria (Teresa)",
       "altura": 8.0,
-      "desvio_max_m": 0.749
+      "desvio_max_m": 0.638
     },
     {
       "nome": "Venda",
       "altura": 7.25,
-      "desvio_max_m": 0.013
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Oficina (Nina)",
       "altura": 9.25,
-      "desvio_max_m": 1.497
+      "desvio_max_m": 0.48
     },
     {
       "nome": "Salão comunitário e escola",
       "altura": 6.25,
-      "desvio_max_m": 2.45
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Nogueira",
       "altura": 5.0,
-      "desvio_max_m": 1.117
+      "desvio_max_m": 0.736
     },
     {
       "nome": "Padaria",
       "altura": 3.75,
-      "desvio_max_m": 0.038
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Faria (Amélia)",
@@ -78,7 +83,7 @@
     {
       "nome": "Seixas",
       "altura": 5.25,
-      "desvio_max_m": 0.249
+      "desvio_max_m": 0.213
     },
     {
       "nome": "galinheiro",
@@ -88,17 +93,17 @@
     {
       "nome": "Igreja",
       "altura": 13.5,
-      "desvio_max_m": 0.147
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Batista",
       "altura": 15.25,
-      "desvio_max_m": 0.579
+      "desvio_max_m": 0.004
     },
     {
       "nome": "Neves",
       "altura": 18.25,
-      "desvio_max_m": 0.076
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Costa",
@@ -108,7 +113,7 @@
     {
       "nome": "Ruína (entrada da mina)",
       "altura": 25.5,
-      "desvio_max_m": 0.064
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Joaquim",
@@ -119,77 +124,104 @@
   "caminhos": [
     {
       "caminho": "cais_largo",
-      "comprimento_m": 42.3,
-      "inclinacao_max_terreno_graus": 47.0,
+      "comprimento_m": 60.6,
+      "inclinacao_max_terreno_graus": 13.9,
+      "folga_min_lote_m": 1.2,
+      "lote_mais_proximo": "Galpão do cais",
       "trechos": [
-        "0: 3°",
-        "1: 6°",
-        "2: 12°"
+        "0: 2°",
+        "1: 0°",
+        "2: 5°",
+        "3: 11°"
       ]
     },
     {
       "caminho": "largo_igreja",
-      "comprimento_m": 10.0,
-      "inclinacao_max_terreno_graus": 64.9,
+      "comprimento_m": 15.6,
+      "inclinacao_max_terreno_graus": 42.3,
+      "folga_min_lote_m": 1.2,
+      "lote_mais_proximo": "Igreja",
       "trechos": [
-        "0: 13°"
+        "0: 0°",
+        "1: 22° escadaria"
       ]
     },
     {
       "caminho": "largo_praia",
-      "comprimento_m": 42.5,
-      "inclinacao_max_terreno_graus": 41.1,
+      "comprimento_m": 48.4,
+      "inclinacao_max_terreno_graus": 14.2,
+      "folga_min_lote_m": 1.66,
+      "lote_mais_proximo": "Padaria",
       "trechos": [
-        "0: 8°",
-        "1: 6°",
+        "0: 14°",
+        "1: 0°",
         "2: 6°"
       ]
     },
     {
       "caminho": "largo_norte",
-      "comprimento_m": 26.3,
-      "inclinacao_max_terreno_graus": 30.6,
+      "comprimento_m": 29.3,
+      "inclinacao_max_terreno_graus": 53.7,
+      "folga_min_lote_m": 0.6,
+      "lote_mais_proximo": "Venda",
       "trechos": [
-        "0: 28° escadaria",
-        "1: 4°",
-        "2: 13°",
-        "3: 21° escadaria"
+        "0: 1°",
+        "1: 34° escadaria",
+        "2: 33° escadaria",
+        "3: 11°",
+        "4: 4°",
+        "5: 20°",
+        "6: 24° escadaria"
       ]
     },
     {
       "caminho": "rota_fundos",
-      "comprimento_m": 62.7,
-      "inclinacao_max_terreno_graus": 71.3,
+      "comprimento_m": 59.6,
+      "inclinacao_max_terreno_graus": 59.4,
+      "folga_min_lote_m": 1.2,
+      "lote_mais_proximo": "Batista",
       "trechos": [
-        "0: 0°",
-        "1: 29° escadaria",
-        "2: 15°",
-        "3: 0°",
-        "4: 0°",
-        "5: 17°",
-        "6: 0°",
-        "7: 25° escadaria"
+        "0: 3°",
+        "1: 21° escadaria",
+        "2: 6°",
+        "3: 24° escadaria",
+        "4: 11°",
+        "5: 5°",
+        "6: 29° escadaria",
+        "7: 27° escadaria",
+        "8: 26° escadaria"
       ]
     },
     {
       "caminho": "igreja_ruina",
-      "comprimento_m": 35.8,
-      "inclinacao_max_terreno_graus": 35.2,
+      "comprimento_m": 41.9,
+      "inclinacao_max_terreno_graus": 35.4,
+      "folga_min_lote_m": 1.2,
+      "lote_mais_proximo": "Igreja",
       "trechos": [
-        "0: 17°",
-        "1: 12°",
-        "2: 10°",
-        "3: 20°",
-        "4: 34° escadaria"
+        "0: 22° escadaria",
+        "1: 11°",
+        "2: 12°",
+        "3: 10°",
+        "4: 20°",
+        "5: 34° escadaria"
       ]
     },
     {
       "caminho": "largo_leste",
-      "comprimento_m": 19.2,
-      "inclinacao_max_terreno_graus": 33.0,
+      "comprimento_m": 23.9,
+      "inclinacao_max_terreno_graus": 9.8,
+      "folga_min_lote_m": 1.03,
+      "lote_mais_proximo": "Salão comunitário e escola",
       "trechos": [
-        "0: 5°"
+        "0: 10°",
+        "1: 0°",
+        "2: 9°"
       ]
     }
-  ]
+  ],
+  "caminhos_encostados_em_lotes_menos_de_1m": [
+    "largo_norte ↔ Venda: 0.60 m"
+  ],
+  "muros_de_arrimo": 23
 }

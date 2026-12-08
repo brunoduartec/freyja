@@ -29,13 +29,14 @@ public static class BuildTerrain174
     static float IsleX = 4, IsleZ = 96;
     static string SpecDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../specs/174-terreno-ilha-v3"));
 
-    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; }
+    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; }
     class Road { public string name; public List<Vector2> pts = new List<Vector2>(); public List<float> ys = new List<float>(); public float width; }
 
     static Dictionary<(int, int), float> grid;
     static List<Lot> lots;
     static List<Road> roads;
     static Lot largo, horta, joaquim;
+    static List<Lot> terraces = new List<Lot>();
     static List<Vector2[]> forests;
     static Vector2[] beach =
     {
@@ -78,6 +79,14 @@ public static class BuildTerrain174
             if (n == "Ilhota") { IsleX = (float)o["x"]; IsleZ = (float)o["z"]; }
             if (n == "Horta") horta = new Lot { name = n, c = new Vector2((float)o["x"], (float)o["z"]), w = (float)o["largura"], d = (float)o["profundidade"], type = "horta" };
         }
+        // Horta em dois terraços (metade sul mais baixa, metade norte mais alta), com muro de arrimo na borda baixa.
+        terraces.Clear();
+        if (horta != null)
+        {
+            terraces.Add(new Lot { name = "Horta (terraço sul)", type = "horta", c = horta.c + new Vector2(0, -horta.d / 4), w = horta.w, d = horta.d / 2, walled = true });
+            terraces.Add(new Lot { name = "Horta (terraço norte)", type = "horta", c = horta.c + new Vector2(0, horta.d / 4), w = horta.w, d = horta.d / 2, walled = true });
+        }
+        foreach (var l in lots) if (l.name.StartsWith("Salão")) l.walled = true;
         roads = new List<Road>();
         foreach (var kv in (JObject)layout["caminhos"])
         {
@@ -130,10 +139,12 @@ public static class BuildTerrain174
         var p = new Vector2(x, z);
         // Patamares (largo, horta, lotes), com 1 m de folga e transição de 2,5 m.
         float inner = float.MaxValue;
-        foreach (var l in Plateaus())
+        // Lotes com muro por último: a borda seca deles não é desfeita pela rampa suave dos vizinhos.
+        foreach (var l in Plateaus().OrderBy(l => l.walled))
         {
             float d = RectDist(p, l.c, l.w, l.d); inner = Mathf.Min(inner, d);
-            h = Mathf.Lerp(h, l.y, 1 - S(1.0f, 3.5f, d));
+            // Lotes com muro de arrimo: borda seca (o muro segura o desnível); os demais, rampa suave.
+            h = Mathf.Lerp(h, l.y, l.walled ? 1 - S(0.15f, 1.2f, d) : 1 - S(1.0f, 3.5f, d));
         }
         // Caminhos por último: rampa contínua entre vértices, sem invadir o interior dos lotes.
         float keep = S(0, 1, inner);
@@ -148,7 +159,7 @@ public static class BuildTerrain174
     static IEnumerable<Lot> Plateaus()
     {
         if (largo != null) yield return largo;
-        if (horta != null) yield return horta;
+        foreach (var t in terraces) yield return t;
         foreach (var l in lots) yield return l;
     }
 
@@ -270,10 +281,12 @@ public static class BuildTerrain174
                 if (largo != null) pave = Mathf.Max(pave, 1 - S(0, 0.4f, RectDist(p, largo.c, largo.w, largo.d)));
                 al[z, x, 2] = pave; al[z, x, 1] = sand * (1 - pave); al[z, x, 0] = (1 - sand) * (1 - pave);
             }
-        td.SetAlphamaps(0, 0, al);
-        // Grava o asset só depois de preencher alturas e camadas (criado antes, o heightmap saía zerado).
+        // Grava o asset e só então aplica alturas e pintura (na ordem anterior uma das duas saía zerada).
         AssetDatabase.DeleteAsset(Data + "Terrain174.asset");
         AssetDatabase.CreateAsset(td, Data + "Terrain174.asset");
+        td.terrainLayers = layers;
+        td.SetHeights(0, 0, hm);
+        td.SetAlphamaps(0, 0, al);
         EditorUtility.SetDirty(td);
         var tgo = Terrain.CreateTerrainGameObject(td); tgo.name = "Terreno v3 (heightmap)";
         tgo.transform.SetParent(root, false); tgo.transform.localPosition = new Vector3(MinX, BaseY, MinZ); tgo.layer = 8;
@@ -335,6 +348,29 @@ public static class BuildTerrain174
                 ramp.localRotation = Quaternion.Euler(-ang, yaw, 0);
                 var bc = ramp.gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(r.width - 0.4f, 0.1f, Mathf.Sqrt(run * run + rise * rise)); ramp.gameObject.layer = 8;
             }
+
+        // Muros de arrimo (Wall_2m do kit 020) no lado baixo dos lotes com desnível.
+        var walls = new GameObject("Muros de arrimo").transform; walls.SetParent(root, false);
+        foreach (var l in Plateaus().Where(l => l.walled))
+        {
+            var sides = new[] { (n: Vector2.up, len: l.w), (n: Vector2.down, len: l.w), (n: Vector2.right, len: l.d), (n: Vector2.left, len: l.d) };
+            foreach (var (nrm, len) in sides)
+            {
+                var along = new Vector2(nrm.y, -nrm.x);
+                var edge = l.c + new Vector2(nrm.x * l.w / 2, nrm.y * l.d / 2);
+                int count = Mathf.CeilToInt(len / 2.06f); float seg = len / count;
+                for (int k = 0; k < count; k++)
+                {
+                    var q = edge + along * ((k + 0.5f) * seg - len / 2);
+                    float ground = Mathf.Min(Height(q.x + nrm.x * 1.6f, q.y + nrm.y * 1.6f), Height(q.x + nrm.x * 0.62f, q.y + nrm.y * 0.62f));
+                    float drop = l.y - ground; if (drop < 0.6f) continue;
+                    float bottom = ground - 0.3f, hgt = l.y + 0.35f - bottom;
+                    float yaw = Mathf.Atan2(along.x, along.y) * Mathf.Rad2Deg - 90;
+                    var wp = new Vector3(q.x + nrm.x * 0.31f, bottom, q.y + nrm.y * 0.31f);
+                    Piece(walls, "Wall_2m", wp, new Vector3(seg / 2.06f, hgt / 1.1f, 1), yaw, true).name = $"Muro {l.name}";
+                }
+            }
+        }
 
         // Matas: troncos sólidos, copas sem colisão.
         var trunkM = Mat("Tronco", new Color(.36f, .25f, .15f)); var leafM = Mat("Copa", new Color(.22f, .38f, .17f));
@@ -405,12 +441,12 @@ public static class BuildTerrain174
             float worst = 0;
             for (int i = 0; i <= 4; i++) for (int j = 0; j <= 4; j++)
                 {
-                    var p = l.c + new Vector2((i / 4f - .5f) * l.w, (j / 4f - .5f) * l.d);
+                    var p = l.c + new Vector2((i / 4f - .5f) * l.w * 0.8f, (j / 4f - .5f) * l.d * 0.8f); // 10% para dentro: a borda é do vizinho/muro
                     worst = Mathf.Max(worst, Mathf.Abs(At(p) - l.y));
                 }
             lotRep.Add(new JObject { ["nome"] = l.name, ["altura"] = l.y, ["desvio_max_m"] = Math.Round(worst, 3) });
         }
-        var roadRep = new JArray();
+        var roadRep = new JArray(); var touching = new JArray();
         foreach (var r in roads)
         {
             float maxDeg = 0, len = 0;
@@ -430,9 +466,22 @@ public static class BuildTerrain174
                 float deg = Mathf.Atan2(Mathf.Abs(r.ys[i + 1] - r.ys[i]), Vector2.Distance(r.pts[i], r.pts[i + 1])) * Mathf.Rad2Deg;
                 segs.Add(deg > 35 ? $"{i}: {deg:0}° REFAZER TRAÇADO" : deg >= 20 ? $"{i}: {deg:0}° escadaria" : $"{i}: {deg:0}°");
             }
-            roadRep.Add(new JObject { ["caminho"] = r.name, ["comprimento_m"] = Math.Round(len, 1), ["inclinacao_max_terreno_graus"] = Math.Round(maxDeg, 1), ["trechos"] = segs });
+            // Folga: menor distância entre a borda da faixa do caminho e a borda de um lote construído.
+            float gapMin = float.MaxValue; string near = "";
+            foreach (var l in lots)
+                for (int i = 0; i < r.pts.Count - 1; i++)
+                {
+                    int n = Mathf.CeilToInt(Vector2.Distance(r.pts[i], r.pts[i + 1]) / 0.25f);
+                    for (int s = 0; s <= n; s++)
+                    {
+                        float g = RectDist(Vector2.Lerp(r.pts[i], r.pts[i + 1], s / (float)n), l.c, l.w, l.d) - r.width / 2;
+                        if (g < gapMin) { gapMin = g; near = l.name; }
+                    }
+                }
+            if (gapMin < 1f) touching.Add($"{r.name} ↔ {near}: {gapMin:0.00} m");
+            roadRep.Add(new JObject { ["caminho"] = r.name, ["comprimento_m"] = Math.Round(len, 1), ["inclinacao_max_terreno_graus"] = Math.Round(maxDeg, 1), ["folga_min_lote_m"] = Math.Round(gapMin, 2), ["lote_mais_proximo"] = near, ["trechos"] = segs });
         }
-        return new JObject { ["lotes"] = lotRep, ["caminhos"] = roadRep };
+        return new JObject { ["lotes"] = lotRep, ["caminhos"] = roadRep, ["caminhos_encostados_em_lotes_menos_de_1m"] = touching, ["muros_de_arrimo"] = root.Find("Muros de arrimo")?.childCount ?? 0 };
     }
 
     // ---------- utilitários ----------
