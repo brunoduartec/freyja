@@ -149,7 +149,7 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 - **Pão: entrega nas casas.** Decidido pelo usuário em 08/12/2026: Joana entrega de porta em porta. A ficha dela no GDD, que dizia que ela entregava na venda, foi corrigida.
 - **Pão: que informação e quantas casas.** Falta escolher a pista, quem a conta e quantas portas a rota tem (ainda sem resposta) para caber numa manhã.
 - **Pão: horário.** Com a regra da meia-noite proposta no PR 2, a entrega cedo pede que o jogador já esteja em terra de manhã. Falta decidir se a missão está disponível depois de uma noite no barco, que parece o caso mais natural.
-- **Confiança.** O GDD não tem um sistema de confiança. Falta decidir se ela é só narrativa (falas que mudam e portas que se abrem) ou um valor registrado por morador. A versão narrativa é mais simples e parece suficiente para começar.
+- **Confiança.** Decidido pelo usuário em 08/12/2026: a confiança é narrativa, sem barra nem pontuação. Mesmo assim, algumas informações só são contadas quando o morador confia no jogador. Na prática, basta o jogo lembrar, para cada morador, se ele já confia ou não, por exemplo depois de uma ajuda no trabalho. Falta decidir o que faz cada morador passar a confiar e quais falas dependem disso.
 - **Horta: quem e qual dica.** Mauro é a sugestão. Falta escolher a dica e quantas mudas o jogador planta.
 - **Pesca.** Falta aprovar a mecânica de pesca como sistema do jogador e decidir seu escopo mínimo.
 - **Pendências no caderno.** A anotação é automática (decisão do usuário em 08/12/2026). Falta decidir como o caderno mostra as pendências sem virar uma lista de tarefas que tire a graça da investigação.
