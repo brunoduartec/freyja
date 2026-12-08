@@ -2,9 +2,9 @@
 
 Legenda: `[ ]` pendente · `[~]` em curso · `[x]` concluída com evidência. Fluxo: um papel por tarefa; eu reviso e rodo os testes.
 
-- [ ] T1 Contrato de `guidance` (`schema-guidance.md`): campos, regras de ativação, exemplo.
+- [x] T1 Contrato de `guidance` (`schema-guidance.md`): campos, regras de ativação, exemplo.
 - [ ] T2 Autoria (`game-designer`): `objectives`, `leads`, `immediate`, `openAtStart` em `dia1-texto.json`, com dossiê curto das propostas.
-- [ ] T3 Motor `src/guidance.mjs` + validação no loader + repasse em `build-dia1.mjs` + `tests/guidance.test.mjs`.
+- [x] T3 Motor `src/guidance.mjs` + validação no loader + repasse em `build-dia1.mjs` + `tests/guidance.test.mjs`.
 - [ ] T4 Grafo (`immediate`) e `verify_clue_graph.py` (aviso de início sem pista imediata); regenerar `case-dia1.json`.
 - [ ] T5 Interface: painel de objetivo e dica, "Pessoas para procurar", brilho com marcador textual, filtro com "Mostrar todos", log `lead`.
 - [ ] T6 `tests/dia1.guidance.content.test.mjs`: seguir só os encaminhamentos (≤14 ações), ignorá-los (continua resolvendo), referências válidas.
