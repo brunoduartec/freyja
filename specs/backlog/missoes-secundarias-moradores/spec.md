@@ -96,7 +96,7 @@ O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele pa
 
 ### Decisões em aberto da missão
 
-- Quem indica o mirante e onde exatamente fica a entrada da mina. O papel do chapéu de Tomás revela o lugar (decisão do usuário em 08/12/2026). Uma opção é a ruína da encosta, que já está no GDD.
+- Quem indica o mirante. A entrada da mina fica na ruína da encosta, e o papel do chapéu de Tomás revela esse lugar (decisões do usuário em 08/12/2026).
 - O que é a dica no mirante. Como o papel do chapéu já indica a entrada, a dica do mirante pode só confirmar que existe um caminho por baixo, como uma placa antiga da mineração, ou ser um segundo caminho até a entrada.
 - Se o túnel tem algum obstáculo ou condição, como maré, escuro ou uma lanterna emprestada por um morador, ou se é só uma travessia atmosférica.
 - Se há relação entre a mina e a bruxa ou a maldição.
@@ -155,6 +155,7 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 - **Pendências no caderno.** A anotação é automática (decisão do usuário em 08/12/2026). Falta decidir como o caderno mostra as pendências sem virar uma lista de tarefas que tire a graça da investigação.
 - **Joaquim e a família.** Falta decidir como Joaquim e Elisa ficaram (separados, ele foi embora sem explicar, ou ela sabe onde ele está) e o que Mauro e Duda pensam do sumiço. A fala "meu avô sumiu" pode ser de Duda e abrir uma pendência no caderno.
 - **Divergência no GDD: possessão de Joaquim.** O GDD tem um trecho que descreve Joaquim possuído, mas o idoso nunca é possuído. O trecho precisa ser revisto ou removido.
+- **Mapa: ruína e plantação (tarefa aberta).** O GDD cita a ruína e as hortas na rota dos fundos, mas nenhuma das duas tem posição definida no mapa. A ruína precisa abrigar a entrada da mina, e a plantação precisa caber na missão da horta.
 - **Revisar famílias e casas (tarefa aberta).** Com o idoso na ilhota, conferir a distribuição dos 30 moradores entre as casas da ilha principal e ver se falta ou sobra casa. O GDD já apontava essa pendência.
 - **Quantas missões e quem dá.** Falta uma lista de outras missõezinhas, uma por casa ou por morador.
 
