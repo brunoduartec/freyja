@@ -11,8 +11,8 @@ namespace Freyja.Prototype
         private readonly HashSet<string> collected = new();
         private readonly SortedDictionary<string, (string Name, int Quantity)> items = new();
 
-        internal IEnumerable<(string Name, int Quantity)> Items => items.Values;
-        internal bool IsEmpty => items.Count == 0;
+        internal IEnumerable<KeyValuePair<string, (string Name, int Quantity)>> Items => items;
+        internal int ItemTypeCount => items.Count;
 
         public int GetQuantity(string itemId) =>
             itemId != null && items.TryGetValue(itemId, out var entry) ? entry.Quantity : 0;

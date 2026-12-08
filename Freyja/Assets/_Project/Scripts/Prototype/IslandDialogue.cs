@@ -68,7 +68,9 @@ namespace Freyja.Prototype
         private string explorationNotice;
         private float explorationNoticeUntil;
         private bool pendingNotebookNotice;
-        private GUIStyle panelStyle, nameStyle, lineStyle, buttonStyle, promptStyle;
+        private GUIStyle promptStyle;
+        private GUIStyle inventoryTitle, inventoryName, inventoryQuantity, inventoryBack;
+        private Texture2D inventoryPouch, floatIcon, spoolIcon;
         private GUIStyle subtitleName, subtitleLine, subtitleChoice, subtitleFocus, subtitleExit;
         private Texture2D subtitleGradient, choiceBackground, focusBackground;
         private int focusedChoice = -1;
@@ -407,38 +409,81 @@ namespace Freyja.Prototype
 
         private void DrawInventoryPanel(float width, float height)
         {
-            const float panelWidth = 390f;
-            const float panelHeight = 250f;
-            var bounds = new Rect(width - panelWidth - 22f, height - panelHeight - 22f,
-                panelWidth, panelHeight);
-            DrawPanelBackground(bounds);
-            GUILayout.BeginArea(bounds, panelStyle);
-            GUILayout.Label("Inventário", nameStyle);
-            GUILayout.Space(10);
-            inventoryScroll = GUILayout.BeginScrollView(inventoryScroll);
-            if (inventory.IsEmpty)
-                GUILayout.Label("Nenhum item guardado.", lineStyle);
-            foreach (var item in inventory.Items)
-            {
-                GUILayout.BeginHorizontal();
-                GUILayout.Label(item.Name, lineStyle);
-                GUILayout.FlexibleSpace();
-                GUILayout.Label("×" + item.Quantity, nameStyle);
-                GUILayout.EndHorizontal();
-            }
-            GUILayout.EndScrollView();
+            InitializeInventoryStyles();
+            float panelHeight = Mathf.Min(500f, height - 42f);
+            float panelWidth = Mathf.Min(panelHeight * .88f, width * .51f);
+            var panel = new Rect(width - panelWidth - 28f, (height - panelHeight) * .5f, panelWidth, panelHeight);
+            if (inventoryPouch != null)
+                GUI.DrawTexture(panel, inventoryPouch);
+            else
+                IslandUiArt.Page(panel, false);
 
-            if (GUILayout.Button("Fechar inventário  ·  I / Esc", buttonStyle))
+            float left = panel.x + panel.width * .128f;
+            float right = panel.xMax - panel.width * .128f;
+            float contentWidth = right - left;
+            GUI.Label(new Rect(left, panel.y + panel.height * .116f, contentWidth, 49f), "Inventário", inventoryTitle);
+            Color rule = new Color32(64, 96, 118, 160);
+            float rowsTop = panel.y + panel.height * .232f;
+            IslandUiArt.Fill(new Rect(left, rowsTop, contentWidth, 1.5f), rule);
+            var view = new Rect(left, rowsTop + 3f, contentWidth, panel.height * .465f);
+            const float rowHeight = 81f;
+            int count = inventory.ItemTypeCount;
+            if (count == 0)
+            {
+                GUI.Label(new Rect(view.x, view.y + 12f, view.width, 42f), "Nenhum item guardado.", inventoryName);
+            }
+            else
+            {
+                float listWidth = count * rowHeight > view.height ? view.width - 16f : view.width;
+                inventoryScroll = GUI.BeginScrollView(view, inventoryScroll,
+                    new Rect(0f, 0f, listWidth, count * rowHeight));
+                int index = 0;
+                foreach (var item in inventory.Items)
+                {
+                    float y = index++ * rowHeight;
+                    Texture2D icon = item.Key switch
+                    {
+                        "fishing-float" => floatIcon,
+                        "line-spool" => spoolIcon,
+                        _ => null
+                    };
+                    if (icon != null)
+                        GUI.DrawTexture(new Rect(2f, y + 8f, 67f, 64f), icon, ScaleMode.ScaleToFit);
+                    float nameX = icon != null ? 80f : 4f;
+                    GUI.Label(new Rect(nameX, y, listWidth - nameX - 60f, rowHeight), item.Value.Name, inventoryName);
+                    GUI.Label(new Rect(listWidth - 56f, y, 51f, rowHeight), $"×{item.Value.Quantity}", inventoryQuantity);
+                    IslandUiArt.Fill(new Rect(0f, y + rowHeight - 1f, listWidth, 1f), rule);
+                }
+                GUI.EndScrollView();
+            }
+
+            if (GUI.Button(new Rect(right - 146f, panel.y + panel.height * .763f, 146f, 35f),
+                "Voltar · I / Esc", inventoryBack))
                 ClosePanel();
-            GUILayout.EndArea();
         }
 
-        private static void DrawPanelBackground(Rect bounds)
+        private void InitializeInventoryStyles()
         {
-            Color previousColor = GUI.color;
-            GUI.color = new Color(0.055f, 0.08f, 0.075f, 0.96f);
-            GUI.DrawTexture(bounds, Texture2D.whiteTexture);
-            GUI.color = previousColor;
+            if (inventoryTitle != null) return;
+
+            inventoryPouch = Resources.Load<Texture2D>("IslandUI/InventoryPouch");
+            floatIcon = Resources.Load<Texture2D>("IslandUI/InventoryFloat");
+            spoolIcon = Resources.Load<Texture2D>("IslandUI/InventorySpool");
+            inventoryName = new GUIStyle(GUI.skin.label)
+            {
+                font = IslandUiArt.Serif, fontSize = 24, alignment = TextAnchor.MiddleLeft, wordWrap = true
+            };
+            inventoryName.normal.textColor = IslandUiArt.Ink;
+            inventoryTitle = new GUIStyle(inventoryName) { fontSize = 43, fontStyle = FontStyle.Bold };
+            inventoryQuantity = new GUIStyle(inventoryName) { alignment = TextAnchor.MiddleRight, fontSize = 27 };
+            inventoryBack = new GUIStyle(GUI.skin.button)
+            {
+                font = IslandUiArt.Serif, fontSize = 21, alignment = TextAnchor.MiddleCenter
+            };
+            inventoryBack.normal.background = focusBackground;
+            inventoryBack.hover.background = inventoryBack.active.background = focusBackground;
+            inventoryBack.normal.textColor = IslandUiArt.Ivory;
+            inventoryBack.hover.textColor = inventoryBack.active.textColor = Color.white;
         }
 
         private void DrawConversation(float width, float height)
@@ -515,20 +560,9 @@ namespace Freyja.Prototype
 
         private void InitializeStyles()
         {
-            if (panelStyle != null) return;
-            panelStyle = new GUIStyle { padding = new RectOffset(22, 22, 15, 15) };
-            var ink = new Color(0.92f, 0.93f, 0.87f);
-            nameStyle = new GUIStyle(GUI.skin.label) { fontSize = 17, fontStyle = FontStyle.Bold };
-            nameStyle.normal.textColor = new Color(0.79f, 0.88f, 0.75f);
-            lineStyle = new GUIStyle(GUI.skin.label) { fontSize = 17, wordWrap = true };
-            lineStyle.normal.textColor = ink;
-            buttonStyle = new GUIStyle(GUI.skin.button)
-            {
-                fontSize = 16, alignment = TextAnchor.MiddleLeft,
-                padding = new RectOffset(14, 14, 5, 5), fixedHeight = 30
-            };
+            if (promptStyle != null) return;
             promptStyle = new GUIStyle(GUI.skin.box) { fontSize = 17, alignment = TextAnchor.MiddleCenter };
-            promptStyle.normal.textColor = ink;
+            promptStyle.normal.textColor = new Color(0.92f, 0.93f, 0.87f);
 
             subtitleGradient = CreateGradient();
             choiceBackground = CreateSwatch(new Color(0.025f, 0.045f, 0.055f, 0.42f));
