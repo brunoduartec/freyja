@@ -5554,6 +5554,7 @@ Transform:
   - {fileID: 1158804717}
   - {fileID: 1796074752}
   - {fileID: 1480440497}
+  - {fileID: 578466245}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &85478725
@@ -41796,6 +41797,107 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be2705b444ec4f2ca9285a53c65a3a2, type: 3}
   m_PrefabInstance: {fileID: 578287921}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &578466244
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 81877786}
+    m_Modifications:
+    - target: {fileID: 1620856964041124094, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7372774
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620856964041124094, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.6755902
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772617138646356220, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6755902
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772617138646356220, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7372773
+      objectReference: {fileID: 0}
+    - target: {fileID: 3809672040628385827, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_Name
+      value: Armazem_Modular_172
+      objectReference: {fileID: 0}
+    - target: {fileID: 3809672040628385827, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966234524184345254, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7372773
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966234524184345254, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.6755902
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -33.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -40.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8148089780892232709, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6755902
+      objectReference: {fileID: 0}
+    - target: {fileID: 8148089780892232709, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7372773
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1232163053}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+--- !u!4 &578466245 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6473177806104361368, guid: 2f2783a51a76943339846cfdbe4bba10, type: 3}
+  m_PrefabInstance: {fileID: 578466244}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &582131317
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71773,7 +71875,7 @@ Transform:
   m_GameObject: {fileID: 1001378400}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9998477, z: -0, w: -0.017452352}
-  m_LocalPosition: {x: -31, y: 1.9707632, z: -40}
+  m_LocalPosition: {x: -31, y: 1.9707632, z: -41.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -90389,6 +90491,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 949154398}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1232163052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1232163053}
+  - component: {fileID: 1232163054}
+  m_Layer: 0
+  m_Name: "Sem grama - Coastal Grass \u2014 Ilha"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1232163053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232163052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 578466245}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1232163054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232163052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a667a7a2ac2f4001a83d9204b7c48d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Environment.GrassExclusionVolume
+  grass: {fileID: 1424389456}
+  center: {x: 4.5, y: 0, z: 3.5}
+  size: {x: 9.6, y: 2, z: 8.4}
 --- !u!1001 &1232845037
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -97308,6 +97457,10 @@ PrefabInstance:
     - target: {fileID: 7113375618847517830, guid: 072905314c7d54b8890e92431a65a3c0, type: 3}
       propertyPath: m_Name
       value: "Armaz\xE9m do cais (apoio em terra)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7113375618847517830, guid: 072905314c7d54b8890e92431a65a3c0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -110432,7 +110585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3292943589a745a2a263743ac39e74e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointNetwork
-  navigation: {fileID: 23800000, guid: 6d8cd759fc4014979b7eef536d406deb, type: 2}
+  navigation: {fileID: 23800000, guid: 71e9ad12a3efa43fa8b1a8c7b033aba8, type: 2}
 --- !u!4 &1508762167
 Transform:
   m_ObjectHideFlags: 0
