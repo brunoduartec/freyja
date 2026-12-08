@@ -30,10 +30,10 @@ Alguns moradores só circulam à noite, como quem cuida da venda e mais algumas 
 - **Ivo fica na ilha (08/12/2026).** Por causa da chegada dos três visitantes, Ivo decide ajudar na busca por pistas em vez de abandonar a esposa e a filha. Por isso continua em terra quando o bebê nasce, e a contagem passa de 30. *Divergência:* o GDD diz que Ivo vai embarcar antes do nascimento. Corrigido no GDD após a aprovação. `Lore/plano_missoes.md` já prevê um embarque adiado no dia 3, mas por outro motivo.
 - **Reação da vila (08/12/2026).** Os moradores sabem da maldição e não culpam ninguém por uma morte. Quando há mais de 30 pessoas em terra, ficam nervosos e podem começar a perseguir os três visitantes para que saiam. Depois de uma morte, a vila passa por um momento de luto e, com o tempo, volta à rotina.
 - **Hora da maldição, aviso e sino (08/12/2026).** A possessão dispara se houver mais de 30 pessoas em terra num horário fixo da noite, e não mais ao amanhecer. Depois que alguém conta ao protagonista qual é esse horário, o relógio na tela mostra "falta 1 hora para a possessão". Isso dá tempo de fazer mais alguma coisa e correr para o barco, e gera a tensão de não chegar a tempo. Quando a possessão dispara, o sino da igreja toca. O GDD foi atualizado; o canto do galo continua como a associação que os moradores fazem com as mortes.
+- **Meia-noite e Artur (08/12/2026).** A hora da maldição é meia-noite. Quem conta é Artur Marçal, do cais. Ele ficou amargurado e meio esquisito por causa da maldição, conta as pessoas em terra no caderninho e sabe como ela funciona, mas não explica. Avisa: "Se estiverem aqui à meia-noite, a culpa vai ser de vocês." A partir desse aviso, o relógio passa a mostrar a contagem.
 
 ## Outras decisões em aberto
 
-- **Horário exato da maldição.** Falta escolher a hora (por exemplo, meia-noite) e qual morador conta ao protagonista.
 - **Quem vive à noite.** Falta definir quais moradores têm rotina noturna (a venda é o exemplo citado), que pistas só eles guardam e como isso conversa com as luzes noturnas da vila (specs 035, 038 e 138) e com as agendas de NPC (086 em diante).
 - **Primeira corrida.** Falta decidir se a primeira possessão é provocada por uma escolha do jogador ou se acontece de forma roteirizada para ensinar a regra.
 

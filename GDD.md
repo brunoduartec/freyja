@@ -34,7 +34,7 @@ O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma
 
 ## Ciclo diário da possessão
 
-A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em terra para 33. O gatilho da possessão é haver **mais de 30 pessoas em terra na hora da maldição**, um horário fixo da noite (decisão do usuário em 08/12/2026; o horário exato ainda será definido). Quando a possessão dispara, o sino da igreja toca. Depois que um morador conta ao protagonista qual é a hora da maldição, o relógio na tela passa a avisar quando falta uma hora, o que dá tempo de terminar alguma coisa e correr para o barco. Os moradores continuam associando as mortes ao canto do galo.
+A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em terra para 33. O gatilho da possessão é haver **mais de 30 pessoas em terra na hora da maldição**, à meia-noite (decisão do usuário em 08/12/2026). Quando a possessão dispara, o sino da igreja toca. Artur conta essa hora ao protagonista. Depois disso, o relógio na tela passa a avisar quando falta uma hora, o que dá tempo de terminar alguma coisa e correr para o barco. Os moradores continuam associando as mortes ao canto do galo.
 
 | Momento | O que acontece |
 | --- | --- |
@@ -124,7 +124,7 @@ Perfis de referência para escrever diálogos, orientar a atuação e estabelece
 
 ### Casas baixas
 
-- **Artur Marçal.** Vigilante e protetor. Sob pressão, repete perguntas sobre horários e confere o caderno do cais. Com Caio, a preocupação vira cobrança.
+- **Artur Marçal.** Vigilante e protetor, ficou amargurado e meio esquisito por causa da maldição. Conta as pessoas em terra no caderno do cais e sabe como a maldição funciona, mas não explica. É ele quem avisa os visitantes: "Se estiverem aqui à meia-noite, a culpa vai ser de vocês." Sob pressão, repete perguntas sobre horários e confere o caderno. Com Caio, a preocupação vira cobrança.
 - **Rosa Marçal.** Franca e prática. Demonstra afeto dividindo trabalho e comida. Quando Artur começa a dar ordens em casa, pede que diga de que tem medo.
 - **Caio Marçal.** Sociável e impaciente para provar que dá conta do cais. Responde depressa e promete mais do que consegue entregar. Perto do pai, mede cada palavra.
 - **Nuno Pires.** Metódico e discreto. Trata horários e embarques com seriedade e fala em voz baixa quando o assunto é a partida de um morador. Com Bia, tem paciência para explicar cada detalhe de um barco.
@@ -263,7 +263,7 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 - Posição da casa afastada e duração real de cada dia.
 - Alcance das escolhas e formato final do caderno.
 - Plataformas, controles finais, versão do Unity e configuração final de renderização.
-- Proposta de vida noturna e pernoite no barco (08/12/2026): alguns moradores só aparecem à noite, dormir a bordo impede a possessão e certas pistas exigem estar em terra na hora da maldição, um horário fixo da noite avisado pelo relógio e marcado pelo sino da igreja. Aprovada pelo usuário em 08/12/2026; Ivo fica na ilha e o nascimento em três dias garante uma possessão. Cada possessão dá três dias até a morte, sem game over. Falta decidir se novas possessões podem começar enquanto outra está aberta e como a partida termina sem a festa. Detalhes em [specs/backlog/ciclo-noturno-e-pernoite](specs/backlog/ciclo-noturno-e-pernoite/spec.md).
+- Proposta de vida noturna e pernoite no barco (08/12/2026): alguns moradores só aparecem à noite, dormir a bordo impede a possessão e certas pistas exigem estar em terra na hora da maldição, a meia-noite, avisada por Artur e pelo relógio e marcado pelo sino da igreja. Aprovada pelo usuário em 08/12/2026; Ivo fica na ilha e o nascimento em três dias garante uma possessão. Cada possessão dá três dias até a morte, sem game over. Falta decidir se novas possessões podem começar enquanto outra está aberta e como a partida termina sem a festa. Detalhes em [specs/backlog/ciclo-noturno-e-pernoite](specs/backlog/ciclo-noturno-e-pernoite/spec.md).
 
 ## Referências do projeto
 
