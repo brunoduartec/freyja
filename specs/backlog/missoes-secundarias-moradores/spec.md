@@ -91,7 +91,7 @@ O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele pa
 | **Casa do idoso** | Ele "vive sozinho em uma casa pequena e afastada, entre as 12 moradias da ilha". A posição da casa afastada está em "Decisões em aberto". | Decidido pelo usuário em 08/12/2026: a casa dele fica na ilhota. Com isso, é preciso revisar todas as famílias e casas da ilha principal para ver se falta ou sobra casa (tarefa aberta). |
 | **Mapa** | Ilha de cerca de 260 × 180 m. Não tem ilhota nem mina. | Acrescenta uma ilhota visível do mirante, uma mina antiga com entrada na ilha e um túnel sob o mar. |
 | **Contagem da maldição** | Mais de 30 pessoas "em terra" disparam a possessão. O idoso conta entre os 30 e nunca é possuído. | Decidido pelo usuário em 08/12/2026: a ilha e a ilhota formam um pequeno arquipélago, bem próximas, e quem está na ilhota conta como em terra. O total de 30 e a regra não mudam. |
-| **Identidade do idoso** | Em aberto no GDD. O plano de missões faz Joaquim revelar a condição a sós, mas Joaquim mora com a família na A1. | Se o idoso morar na ilhota, ele não pode ser Joaquim sem mudar a família Neves. Falta escolher quem é. |
+| **Identidade do idoso** | Em aberto no GDD. O plano de missões faz Joaquim revelar a condição a sós. | Decidido pelo usuário em 08/12/2026: o idoso é **Joaquim Neves**. Ele não mora com a família, que pode comentar que o avô sumiu. O GDD foi ajustado: Joaquim saiu da casa A1 e foi para a ilhota. |
 | **Acesso ao segredo** | O plano de missões pede três caminhos até o idoso. | A mina é um desses caminhos. Os outros podem ser encontros quando ele vem à vila pela mina, para que a revelação não dependa só de achar a entrada. |
 
 ### Decisões em aberto da missão
@@ -153,6 +153,8 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 - **Horta: quem e qual dica.** Mauro é a sugestão. Falta escolher a dica e quantas mudas o jogador planta.
 - **Pesca.** Falta aprovar a mecânica de pesca como sistema do jogador e decidir seu escopo mínimo.
 - **Pendências no caderno.** A anotação é automática (decisão do usuário em 08/12/2026). Falta decidir como o caderno mostra as pendências sem virar uma lista de tarefas que tire a graça da investigação.
+- **Joaquim e a família.** Falta decidir como Joaquim e Elisa ficaram (separados, ele foi embora sem explicar, ou ela sabe onde ele está) e o que Mauro e Duda pensam do sumiço. A fala "meu avô sumiu" pode ser de Duda e abrir uma pendência no caderno.
+- **Divergência no GDD: possessão de Joaquim.** O GDD tem um trecho que descreve Joaquim possuído, mas o idoso nunca é possuído. O trecho precisa ser revisto ou removido.
 - **Revisar famílias e casas (tarefa aberta).** Com o idoso na ilhota, conferir a distribuição dos 30 moradores entre as casas da ilha principal e ver se falta ou sobra casa. O GDD já apontava essa pendência.
 - **Quantas missões e quem dá.** Falta uma lista de outras missõezinhas, uma por casa ou por morador.
 
