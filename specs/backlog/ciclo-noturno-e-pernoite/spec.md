@@ -20,11 +20,13 @@ Alguns moradores só circulam à noite, como quem cuida da venda e mais algumas 
 
 ## Divergências e decisões em aberto
 
-- **Limite de três dias.** O GDD diz que a partida dura no máximo três dias, e o usuário propõe que o ciclo não avance nas noites passadas no barco. Falta decidir como o limite é contado quando há noites sem possessão. O prazo do nascimento, descrito abaixo, já limita o total a três dias corridos.
+- **Possessões simultâneas.** Falta decidir se outro amanhecer com mais de 30 pessoas em terra pode iniciar uma nova possessão enquanto outra ainda está dentro do prazo.
+- **Fim da partida sem game over.** Falta decidir como a partida termina se a festa não acontecer, por exemplo depois de várias mortes.
 
 ## Decisões do usuário
 
-- **Urgência pela gravidez de Helena (08/12/2026).** A criança nasce em três dias. A partir do nascimento, há mais de 30 pessoas em terra mesmo com os três visitantes no barco, então ocorre uma possessão de qualquer forma. As noites seguras no barco ajudam a ganhar tempo, mas não adiam esse prazo.
+- **Urgência pela gravidez de Helena (08/12/2026).** A criança nasce em três dias. A partir do nascimento, há mais de 30 pessoas em terra mesmo com os três visitantes no barco, então ocorre uma possessão de qualquer forma. As noites seguras no barco ajudam a ganhar tempo, mas não evitam essa possessão.
+- **Prazo de cada possessão, sem game over (08/12/2026).** Não existe limite de três dias para a partida. Cada possessão abre um prazo de três dias para achar a lagarta rosa e descobrir quem está possuído. Se o prazo acabar sem cura, alguém morre. Isso substitui no GDD o "até o pôr do sol" e o game over no fim do terceiro dia.
 - **Ivo fica na ilha (08/12/2026).** Por causa da chegada dos três visitantes, Ivo decide ajudar na busca por pistas em vez de abandonar a esposa e a filha. Por isso continua em terra quando o bebê nasce, e a contagem passa de 30. *Divergência:* o GDD diz que Ivo vai embarcar antes do nascimento. Corrigido no GDD após a aprovação. `Lore/plano_missoes.md` já prevê um embarque adiado no dia 3, mas por outro motivo.
 
 ## Outras decisões em aberto
