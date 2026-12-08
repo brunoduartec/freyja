@@ -142,7 +142,7 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 ## Divergências e decisões em aberto
 
 - **Conteúdo do papel.** Decidido pelo usuário em 08/12/2026: o papel diz onde fica a entrada da mina que leva à ilhota. Assim, a missão do chapéu se liga à missão da ilhota. Falta decidir como o dono do chapéu sabia da entrada.
-- **Como Vítor sabia da entrada.** O dono do chapéu é Vítor (decisão do usuário em 08/12/2026). Falta decidir como ele viu a entrada, por exemplo do mar, e por que anotou em vez de contar a alguém.
+- **Como Vítor sabia da entrada.** Decidido pelo usuário em 08/12/2026: Vítor sabe onde Joaquim está e deixou anotado como chegar, mas Joaquim pediu que ele não fosse lá. Falta decidir se o "não lembro" de Vítor é esquecimento ou um jeito de cumprir a promessa.
 - **Como o chapéu chegou a Tomás.** Achado, emprestado ou pego de brincadeira. Isso muda o tom do comentário do adulto.
 - **Possessão.** Falta decidir se a missão continua disponível quando Tomás, Vítor ou outro envolvido estiver possuído, e se o pedido muda.
 - **Caranguejos: ritmo.** A praia é a faixa de areia ao lado do cais, e os caranguejos saem de buraquinhos e voltam a se esconder (decisão do usuário em 08/12/2026). Falta calibrar quantos buracos há, quanto tempo cada caranguejo fica fora e se há sinal antes de ele sair, como areia mexendo, para que pegar três seja divertido sem frustrar. O GDD ainda não descreve essa praia no mapa.
