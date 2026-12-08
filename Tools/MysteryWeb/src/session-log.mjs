@@ -30,8 +30,11 @@ export function summarizeLog(log, day, knownEvidence = []) {
 }
 
 // Resumo de encaminhamentos a partir dos eventos `lead`: ignorado = exibido e nunca seguido.
+// Resume só a partida atual: eventos depois do último 'restart'.
 export function summarizeLeads(log) {
-  const ids = state => [...new Set(log.events.filter(e => e.type === 'lead' && e.state === state).map(e => e.leadId))];
+  const lastRestart = log.events.map(e => e.type).lastIndexOf('restart');
+  const events = log.events.slice(lastRestart + 1);
+  const ids = state => [...new Set(events.filter(e => e.type === 'lead' && e.state === state).map(e => e.leadId))];
   const shown = ids('shown');
   const followed = ids('followed');
   return {shown, followed, ignored: shown.filter(id => !followed.includes(id))};

@@ -66,3 +66,13 @@ test('assuntos filtram por openPeople, mostram todos e respeitam pessoa escolhid
   assert.doesNotMatch(picked, /data-show-all/);
   assert.match(renderTopics(data, state, actions, null, true, new Set()), /Barco/);
 });
+
+import {createLog as cl2, logEvent as le2, summarizeLeads as sl2} from '../src/session-log.mjs';
+test('summarizeLeads considera só a partida atual (depois do último restart)', () => {
+  let log = cl2({caseId: 'c', seed: 1});
+  log = le2(log, 'lead', {leadId: 'L01', state: 'shown'});
+  log = le2(log, 'lead', {leadId: 'L01', state: 'followed'});
+  log = le2(log, 'restart');
+  log = le2(log, 'lead', {leadId: 'L01', state: 'shown'});
+  assert.deepEqual(sl2(log), {shown: ['L01'], followed: [], ignored: ['L01']});
+});
