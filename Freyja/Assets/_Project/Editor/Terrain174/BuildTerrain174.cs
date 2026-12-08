@@ -114,7 +114,8 @@ public static class BuildTerrain174
             terraces.Add(new Lot { name = "Horta (terraço norte)", type = "horta", c = horta.c + new Vector2(0, horta.d / 4), w = horta.w, d = horta.d / 2, walled = true });
         }
         // Salão e Oficina com borda seca + muro: a Oficina fica num terraço acima do largo sem deformar o largo.
-        foreach (var l in lots) if (l.name.StartsWith("Salão") || l.name.StartsWith("Oficina")) l.walled = true;
+        // Faria (Teresa) ganha muro na integração: a rampa suave deixava 0,85 m de desnível na borda do lote.
+        foreach (var l in lots) if (l.name.StartsWith("Salão") || l.name.StartsWith("Oficina") || l.name.StartsWith("Faria (Teresa)")) l.walled = true;
         roads = new List<Road>();
         foreach (var kv in (JObject)layout["caminhos"])
         {
@@ -237,7 +238,11 @@ public static class BuildTerrain174
             {
                 // Vértice dentro de um patamar herda a altura dele.
                 var on = Plateaus().FirstOrDefault(l => RectDist(v, l.c, l.w + 2, l.d + 2) <= 0.01f);
-                r.ys.Add(on != null ? on.y : Mathf.Max(0.9f, Base(v.x, v.y))); locked.Add(on != null);
+                // Vértice que coincide com o de um caminho já resolvido (entroncamento) herda a altura dele.
+                int ri = roads.IndexOf(r); float? joint = null;
+                for (int k = 0; k < ri && joint == null; k++)
+                    for (int m = 0; m < roads[k].pts.Count; m++) if (Vector2.Distance(roads[k].pts[m], v) < 0.3f) { joint = roads[k].ys[m]; break; }
+                r.ys.Add(on != null ? on.y : joint ?? Mathf.Max(0.9f, Base(v.x, v.y))); locked.Add(on != null || joint != null);
             }
             // Rodada 4: vértices livres redistribuem o desnível para nenhum trecho passar de ~33° (corta/aterra o terreno no caminho).
             float t = Mathf.Tan(33 * Mathf.Deg2Rad);

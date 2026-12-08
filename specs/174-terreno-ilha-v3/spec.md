@@ -73,3 +73,11 @@ O Unity e o Blender rodam no Mac do Bruno. A implementação e as evidências se
 ## Parecer da rodada 5 (08/12)
 
 **Adotar.** Horta e largo planos (desvios 0,00 e 0,08 m), escadarias com degraus no terreno e meio-fio do kit 020, câmera de exploração do jogo seguindo o jogador na ilha v3 (objeto de teste liga/desliga; ilha atual inalterada). Teste com a sessão e a câmera reais: cais → largo → igreja → ruína → mirante sem travar, cais → largo em 20 s. Pendências para depois da integração: decidir se `rota_fundos` e `igreja_ruina` continuam paralelas perto da ruína, borda da Faria (Teresa) e troca dos volumes provisórios (outra spec).
+
+## Registro final (integração, 08/12)
+
+- Entregue: gerador `BuildTerrain174.cs` (menu Freyja/Terreno 174) lendo `layout.json`; ilha v3 ao lado da atual na `Ilha_Principal`, com relevo, montanha ao norte, 21 lotes com blocos provisórios, largo e horta planos, 41 muros de arrimo, escadarias com meio-fio do kit 020, matas, trilhas, segredos e marcadores.
+- Jogável em teste: menu "Começar o jogo na ilha v3" liga `IlhaV3Visita` (desligado na cena); a ilha atual segue igual.
+- Evidências: `evidencias/` (relatório do gerador, teste andando, vídeos de órbita e percurso, vistas na câmera do jogo).
+- Critérios: CS-001, CS-002 e CS-003 atendidos; CS-004 sem comparação formal de duas gerações.
+- Pendências (outras specs): trocar volumes provisórios (casas, barcos, túnel, travessia, árvores), mirante com desvio de 1,06 m nos cantos do retângulo (o patamar é redondo), trocar a ilha atual pela v3 quando a vila estiver montada.

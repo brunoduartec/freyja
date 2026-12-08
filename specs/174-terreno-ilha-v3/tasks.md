@@ -41,3 +41,10 @@
 - [x] Teste andando com a sessão e a câmera reais (só o input simulado): cais → largo → igreja → ruína → mirante em 47 s e cais → praia → padaria → largo em 31 s, 0 travadas, 0 escorregões, 0 recuperações; cais → largo 20 s (`teste-andando-resultado.json`). Achado no caminho: o 1º ponto de chegada caía em cima do bloco do galpão; chegada movida para o cais de pedra. Vídeo `percurso-ilha-v3.mp4` (1280×720, 81 s) e vistas `vista-jogo-cais.png`/`vista-jogo-largo.png` refeitos com a câmera do jogo.
 - [x] Console: sem erros do projeto (só avisos do pacote UnityGLTF sem .meta e da conta Unity, já existentes).
 - Limitações: perto da ruína `rota_fundos` e `igreja_ruina` correm lado a lado (duas escadas paralelas, a 2 m) — pede decisão de traçado. Faria (Teresa) com 0,85 m de desvio na borda (era 0,64). Volumes provisórios mantidos.
+
+
+## Integração (08/12)
+
+- [x] Escadas paralelas perto da ruína unidas: `igreja_ruina` termina em (11; 36,5) e segue pela escada de `rota_fundos` até a ruína e o mirante (uma escada só, 28°). Vértice de entroncamento herda a altura do caminho já resolvido. Trechos ≤ 33°, folga ≥ 1,02 m, nenhum "REFAZER".
+- [x] Faria (Teresa) com muro de arrimo: desvio 0,85 → 0,00 m (41 peças de muro no total).
+- [x] Teste andando com a sessão e a câmera do jogo: cais → largo → igreja → ruína → mirante em 45 s, cais → praia → padaria → largo em 31 s; 0 travadas, 0 escorregões, 0 recuperações; cais → largo 20 s. Vídeo e vistas da câmera do jogo refeitos.

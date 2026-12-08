@@ -3,9 +3,9 @@
     {
       "rota": "cais_largo_igreja_ruina_mirante",
       "chegou": true,
-      "segundos": 47.1,
-      "ponto": 18,
-      "de": 18,
+      "segundos": 44.9,
+      "ponto": 17,
+      "de": 17,
       "travadas": 0,
       "escorregoes": 0,
       "cais_largo_s": 20.4,
@@ -14,13 +14,13 @@
     {
       "rota": "cais_praia_padaria_largo",
       "chegou": true,
-      "segundos": 31.0,
+      "segundos": 31.1,
       "ponto": 9,
       "de": 9,
       "travadas": 0,
       "escorregoes": 0,
-      "cais_largo_s": 31.0,
-      "posicao": "(396.1, 6.9, -10.0)"
+      "cais_largo_s": 31.1,
+      "posicao": "(396.1, 6.9, -9.9)"
     }
   ],
   "eventos": [

@@ -58,12 +58,12 @@
     {
       "nome": "Moura (Cecília)",
       "altura": 6.25,
-      "desvio_max_m": 0.433
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Faria (Teresa)",
       "altura": 8.0,
-      "desvio_max_m": 0.852
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Venda",
@@ -192,7 +192,7 @@
     {
       "caminho": "rota_fundos",
       "comprimento_m": 59.6,
-      "inclinacao_max_terreno_graus": 66.7,
+      "inclinacao_max_terreno_graus": 65.7,
       "folga_min_lote_m": 1.2,
       "lote_mais_proximo": "Batista",
       "trechos": [
@@ -209,17 +209,15 @@
     },
     {
       "caminho": "igreja_ruina",
-      "comprimento_m": 41.9,
-      "inclinacao_max_terreno_graus": 29.2,
+      "comprimento_m": 29.5,
+      "inclinacao_max_terreno_graus": 21.7,
       "folga_min_lote_m": 1.2,
       "lote_mais_proximo": "Igreja",
       "trechos": [
         "0: 22° escadaria",
         "1: 10°",
         "2: 12°",
-        "3: 13°",
-        "4: 20° escadaria",
-        "5: 27° escadaria"
+        "3: 18°"
       ]
     },
     {
@@ -253,11 +251,11 @@
     {
       "caminho": "trilha_leste",
       "comprimento_m": 70.4,
-      "inclinacao_max_terreno_graus": 25.4,
+      "inclinacao_max_terreno_graus": 25.8,
       "folga_min_lote_m": 1.81,
       "lote_mais_proximo": "Seixas",
       "trechos": [
-        "0: 25° escadaria",
+        "0: 26° escadaria",
         "1: 3°",
         "2: 18°",
         "3: 8°",
@@ -266,7 +264,7 @@
     }
   ],
   "caminhos_encostados_em_lotes_menos_de_1m": [],
-  "muros_de_arrimo": 33,
+  "muros_de_arrimo": 41,
   "segredos": [
     {
       "segredo": "A_mare_baixa",
