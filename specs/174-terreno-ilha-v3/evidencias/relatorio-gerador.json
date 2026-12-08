@@ -1,0 +1,195 @@
+{
+  "lotes": [
+    {
+      "nome": "Largo",
+      "altura": 7.0,
+      "desvio_max_m": 1.458
+    },
+    {
+      "nome": "Horta",
+      "altura": 23.25,
+      "desvio_max_m": 4.923
+    },
+    {
+      "nome": "Galpão do cais",
+      "altura": 2.0,
+      "desvio_max_m": 0.666
+    },
+    {
+      "nome": "Marçal (Raul)",
+      "altura": 2.75,
+      "desvio_max_m": 0.11
+    },
+    {
+      "nome": "Marçal (Artur)",
+      "altura": 1.75,
+      "desvio_max_m": 0.324
+    },
+    {
+      "nome": "Gomes",
+      "altura": 1.25,
+      "desvio_max_m": 0.001
+    },
+    {
+      "nome": "Pires",
+      "altura": 3.75,
+      "desvio_max_m": 0.01
+    },
+    {
+      "nome": "Moura (Cecília)",
+      "altura": 6.25,
+      "desvio_max_m": 1.128
+    },
+    {
+      "nome": "Faria (Teresa)",
+      "altura": 8.0,
+      "desvio_max_m": 0.749
+    },
+    {
+      "nome": "Venda",
+      "altura": 7.25,
+      "desvio_max_m": 0.013
+    },
+    {
+      "nome": "Oficina (Nina)",
+      "altura": 9.25,
+      "desvio_max_m": 1.497
+    },
+    {
+      "nome": "Salão comunitário e escola",
+      "altura": 6.25,
+      "desvio_max_m": 2.45
+    },
+    {
+      "nome": "Nogueira",
+      "altura": 5.0,
+      "desvio_max_m": 1.117
+    },
+    {
+      "nome": "Padaria",
+      "altura": 3.75,
+      "desvio_max_m": 0.038
+    },
+    {
+      "nome": "Faria (Amélia)",
+      "altura": 8.75,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Seixas",
+      "altura": 5.25,
+      "desvio_max_m": 0.249
+    },
+    {
+      "nome": "galinheiro",
+      "altura": 5.5,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Igreja",
+      "altura": 13.5,
+      "desvio_max_m": 0.147
+    },
+    {
+      "nome": "Batista",
+      "altura": 15.25,
+      "desvio_max_m": 0.579
+    },
+    {
+      "nome": "Neves",
+      "altura": 18.25,
+      "desvio_max_m": 0.076
+    },
+    {
+      "nome": "Costa",
+      "altura": 20.5,
+      "desvio_max_m": 0.001
+    },
+    {
+      "nome": "Ruína (entrada da mina)",
+      "altura": 25.5,
+      "desvio_max_m": 0.064
+    },
+    {
+      "nome": "Joaquim",
+      "altura": 3.25,
+      "desvio_max_m": 0.0
+    }
+  ],
+  "caminhos": [
+    {
+      "caminho": "cais_largo",
+      "comprimento_m": 42.3,
+      "inclinacao_max_terreno_graus": 47.0,
+      "trechos": [
+        "0: 3°",
+        "1: 6°",
+        "2: 12°"
+      ]
+    },
+    {
+      "caminho": "largo_igreja",
+      "comprimento_m": 10.0,
+      "inclinacao_max_terreno_graus": 64.9,
+      "trechos": [
+        "0: 13°"
+      ]
+    },
+    {
+      "caminho": "largo_praia",
+      "comprimento_m": 42.5,
+      "inclinacao_max_terreno_graus": 41.1,
+      "trechos": [
+        "0: 8°",
+        "1: 6°",
+        "2: 6°"
+      ]
+    },
+    {
+      "caminho": "largo_norte",
+      "comprimento_m": 26.3,
+      "inclinacao_max_terreno_graus": 30.6,
+      "trechos": [
+        "0: 28° escadaria",
+        "1: 4°",
+        "2: 13°",
+        "3: 21° escadaria"
+      ]
+    },
+    {
+      "caminho": "rota_fundos",
+      "comprimento_m": 62.7,
+      "inclinacao_max_terreno_graus": 71.3,
+      "trechos": [
+        "0: 0°",
+        "1: 29° escadaria",
+        "2: 15°",
+        "3: 0°",
+        "4: 0°",
+        "5: 17°",
+        "6: 0°",
+        "7: 25° escadaria"
+      ]
+    },
+    {
+      "caminho": "igreja_ruina",
+      "comprimento_m": 35.8,
+      "inclinacao_max_terreno_graus": 35.2,
+      "trechos": [
+        "0: 17°",
+        "1: 12°",
+        "2: 10°",
+        "3: 20°",
+        "4: 34° escadaria"
+      ]
+    },
+    {
+      "caminho": "largo_leste",
+      "comprimento_m": 19.2,
+      "inclinacao_max_terreno_graus": 33.0,
+      "trechos": [
+        "0: 5°"
+      ]
+    }
+  ]
+}

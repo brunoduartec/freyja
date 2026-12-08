@@ -1,0 +1,8 @@
+# Tarefas (174)
+
+- [x] T1 Extrair a planta v3 para `layout.json` e as alturas atuais para `alturas-atuais-5m.json`
+- [x] T2 Rascunhar `BuildTerrain174.cs` (relevo, montanha, patamares, caminhos, escadarias, volumes, matas, marcadores, relatório)
+- [x] T3 Compilar no Unity do Mac e limpar o Console — compilou sem erros na 1ª vez; Console do Editor com 0 erros após gerar e salvar
+- [ ] T4 Gerar só o terreno (pedido de 08/12: blocos do tamanho dos lotes só para dimensão; matas e marcadores desligados por flags) na `Ilha_Principal`; ler o relatório; ajustar traçados marcados "REFAZER" em `layout.json` — feito em 08/12. Correção no gerador: o `TerrainData` era gravado como asset antes de `SetHeights` e o heightmap ficava zerado; agora o asset é criado depois de alturas e camadas. 2 traçados refeitos (rota_fundos 1: 51° → sobe pelo oeste da horta, 29° escadaria; igreja_ruina 3: 37° → zigue-zague por (15,5; 41), 20° + 34° escadaria). Nenhum "REFAZER" restante
+- [~] T5 Play Mode (parcial, 08/12, CharacterController movido por script, sem input): largo_norte sobe as duas escadarias até (373; 24) sem travar; cais_largo chega ao largo (y=7), mas o 1º trecho bate no bloco "Galpão do cais"; o bloco "Venda" encosta no vértice (391; 5) da saída do largo. Falta o restante dos percursos: percursos cais → largo → igreja → borda norte → horta → ruína → mirante e cais → praia → padaria → largo
+- [~] T6 Evidências (parcial): `evidencias/vista-geral-cima.png`, `evidencias/vista-obliqua-norte.png`, `evidencias/relatorio-gerador.json`. Faltam: vista geral, cais, largo, borda norte e vídeo do percurso; parecer (adotar, ajustar, refazer)

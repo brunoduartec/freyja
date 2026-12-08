@@ -1,0 +1,493 @@
+{
+ "fonte": "planta-ilha-v3 (design/mapa-novo/desenhar.py)",
+ "unidade": "m; x leste, z norte; mesma origem da Ilha_Principal",
+ "lotes": [
+  {
+   "nome": "Galpão do cais",
+   "x": -28.0,
+   "z": -38.5,
+   "largura": 10.0,
+   "profundidade": 7.0,
+   "tipo": "trab"
+  },
+  {
+   "nome": "Marçal (Raul)",
+   "x": -36.0,
+   "z": -30.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Marçal (Artur)",
+   "x": -20.0,
+   "z": -36.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Gomes",
+   "x": -12.0,
+   "z": -41.0,
+   "largura": 6.0,
+   "profundidade": 6.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Pires",
+   "x": -27.0,
+   "z": -25.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Moura (Cecília)",
+   "x": -14.0,
+   "z": -10.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Faria (Teresa)",
+   "x": -17.0,
+   "z": -1.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Venda",
+   "x": -10.0,
+   "z": 1.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "com"
+  },
+  {
+   "nome": "Oficina (Nina)",
+   "x": -0.5,
+   "z": 8.5,
+   "largura": 6.0,
+   "profundidade": 5.0,
+   "tipo": "trab"
+  },
+  {
+   "nome": "Salão comunitário e escola",
+   "x": 13.0,
+   "z": -5.0,
+   "largura": 11.0,
+   "profundidade": 11.0,
+   "tipo": "com"
+  },
+  {
+   "nome": "Nogueira",
+   "x": 4.0,
+   "z": -17.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Padaria",
+   "x": 11.0,
+   "z": -18.5,
+   "largura": 5.0,
+   "profundidade": 6.0,
+   "tipo": "trab"
+  },
+  {
+   "nome": "Faria (Amélia)",
+   "x": 22.0,
+   "z": 5.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Seixas",
+   "x": 28.0,
+   "z": -10.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "galinheiro",
+   "x": 34.0,
+   "z": -10.0,
+   "largura": 4.0,
+   "profundidade": 4.0,
+   "tipo": "trab"
+  },
+  {
+   "nome": "Igreja",
+   "x": -2.0,
+   "z": 21.0,
+   "largura": 10.0,
+   "profundidade": 15.0,
+   "tipo": "com"
+  },
+  {
+   "nome": "Batista",
+   "x": -30.0,
+   "z": 24.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Neves",
+   "x": -21.0,
+   "z": 31.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Costa",
+   "x": -31.0,
+   "z": 34.0,
+   "largura": 6.0,
+   "profundidade": 7.0,
+   "tipo": "casa"
+  },
+  {
+   "nome": "Ruína (entrada da mina)",
+   "x": 3.0,
+   "z": 42.5,
+   "largura": 10.0,
+   "profundidade": 7.0,
+   "tipo": "hist"
+  },
+  {
+   "nome": "Joaquim",
+   "x": 6.0,
+   "z": 97,
+   "largura": 5.0,
+   "profundidade": 5.0,
+   "tipo": "casa"
+  }
+ ],
+ "outros": [
+  {
+   "nome": "Largo",
+   "x": 0,
+   "z": -2.5,
+   "largura": 20,
+   "profundidade": 13
+  },
+  {
+   "nome": "Horta",
+   "x": -10,
+   "z": 38,
+   "largura": 14,
+   "profundidade": 8
+  },
+  {
+   "nome": "Mirante",
+   "x": 10,
+   "z": 50,
+   "raio": 3
+  },
+  {
+   "nome": "Cisterna",
+   "x": 10,
+   "z": 12,
+   "raio": 2.2
+  },
+  {
+   "nome": "Ilhota",
+   "x": 4,
+   "z": 96,
+   "raio_x": 14,
+   "raio_z": 9
+  }
+ ],
+ "caminhos": {
+  "cais_largo": [
+   [
+    -30,
+    -43
+   ],
+   [
+    -22,
+    -31
+   ],
+   [
+    -12,
+    -20
+   ],
+   [
+    -5,
+    -9
+   ]
+  ],
+  "largo_igreja": [
+   [
+    -3,
+    2
+   ],
+   [
+    -2,
+    12
+   ]
+  ],
+  "largo_praia": [
+   [
+    -5,
+    -9
+   ],
+   [
+    5,
+    -19
+   ],
+   [
+    20,
+    -25
+   ],
+   [
+    30,
+    -32
+   ]
+  ],
+  "largo_norte": [
+   [
+    -9,
+    5
+   ],
+   [
+    -14,
+    12
+   ],
+   [
+    -19,
+    17
+   ],
+   [
+    -24,
+    21
+   ],
+   [
+    -27,
+    24
+   ]
+  ],
+  "rota_fundos": [
+   [
+    -25,
+    27
+   ],
+   [
+    -17,
+    31
+   ],
+   [
+    -22,
+    41.5
+   ],
+   [
+    -16,
+    41.5
+   ],
+   [
+    -10,
+    33
+   ],
+   [
+    -4,
+    37
+   ],
+   [
+    3,
+    38.5
+   ],
+   [
+    9,
+    44
+   ],
+   [
+    10,
+    47
+   ]
+  ],
+  "igreja_ruina": [
+   [
+    4,
+    26
+   ],
+   [
+    13,
+    29
+   ],
+   [
+    7,
+    33
+   ],
+   [
+    13,
+    36.5
+   ],
+   [
+    15.5,
+    41
+   ],
+   [
+    9,
+    43.5
+   ]
+  ],
+  "largo_leste": [
+   [
+    5,
+    -3
+   ],
+   [
+    24,
+    -6
+   ]
+  ]
+ },
+ "matas": {
+  "oeste": [
+   [
+    -56,
+    -18
+   ],
+   [
+    -44,
+    -20
+   ],
+   [
+    -40,
+    -10
+   ],
+   [
+    -38,
+    4
+   ],
+   [
+    -40,
+    14
+   ],
+   [
+    -46,
+    20
+   ],
+   [
+    -56,
+    16
+   ]
+  ],
+  "leste": [
+   [
+    31,
+    16
+   ],
+   [
+    40,
+    8
+   ],
+   [
+    51,
+    6
+   ],
+   [
+    52,
+    30
+   ],
+   [
+    46,
+    46
+   ],
+   [
+    30,
+    48
+   ],
+   [
+    20,
+    44
+   ],
+   [
+    18,
+    32
+   ],
+   [
+    26,
+    24
+   ]
+  ]
+ },
+ "lagarta": [
+  [
+   -12,
+   35.5
+  ],
+  [
+   10,
+   15.5
+  ],
+  [
+   18.5,
+   -11
+  ],
+  [
+   -9,
+   20
+  ],
+  [
+   -49,
+   -5
+  ],
+  [
+   -45,
+   13
+  ],
+  [
+   41,
+   17
+  ],
+  [
+   26,
+   43
+  ],
+  [
+   8.5,
+   39.5
+  ],
+  [
+   32,
+   -5
+  ],
+  [
+   5,
+   -1
+  ]
+ ],
+ "segredos": {
+  "A_mare_baixa": [
+   44,
+   44
+  ],
+  "B_restos_bruxa": [
+   -51,
+   9
+  ],
+  "C_altares": [
+   -46,
+   -14
+  ],
+  "D_esconderijo": [
+   37,
+   6
+  ]
+ },
+ "montanha": {
+  "pico_x": -10,
+  "pico_z": 52,
+  "altura_extra_m": 15,
+  "nota": "definida no gerador (constantes PeakX/PeakZ/PeakH)"
+ }
+}
