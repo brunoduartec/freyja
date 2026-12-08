@@ -250,7 +250,7 @@ Como proposta de áudio, usar ondas, madeira do píer, vento e trabalho no cais 
 | **Blender via MCP** | Modelar a ilha, construções, barcos, objetos e personagens. Preparar UVs, texturas, esqueletos e animações. Guardar os arquivos editáveis no novo projeto. |
 | **Blender → Unity** | Proposta inicial de exportação em FBX e PNG. Conferir escala, pivôs, orientação, materiais, atlas e animações com um personagem e uma peça de cenário antes de exportar em lote. |
 
-No Unity, testar o mundo 3D em **480 × 270**, sem antialiasing e com ampliação por vizinho mais próximo. Comparar com 320 × 180 e 640 × 360. Manter a interface na resolução de tela. Testar em separado o encaixe dos vértices à grade, o mapeamento afim e a redução de cor com dithering. Aprovar a configuração com uma caminhada no cais e um diálogo próximo. Os degraus nas silhuetas precisam ser visíveis e os rostos precisam continuar legíveis.
+A câmera de gameplay renderiza diretamente na resolução da área de exibição, sem redução global de resolução nem ampliação para pixelizar o quadro. A direção mantém os modelos 3D low poly. Validar o enquadramento e a legibilidade de rostos, pistas e interface em uma caminhada pelo cais e em um diálogo próximo.
 
 ## Primeira versão jogável
 
