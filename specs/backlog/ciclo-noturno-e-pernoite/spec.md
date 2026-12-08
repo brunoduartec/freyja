@@ -29,11 +29,12 @@ Alguns moradores só circulam à noite, como quem cuida da venda e mais algumas 
 - **Prazo de cada possessão, sem game over (08/12/2026).** Não existe limite de três dias para a partida. Cada possessão abre um prazo de três dias para achar a lagarta rosa e descobrir quem está possuído. Se o prazo acabar sem cura, alguém morre. Isso substitui no GDD o "até o pôr do sol" e o game over no fim do terceiro dia.
 - **Ivo fica na ilha (08/12/2026).** Por causa da chegada dos três visitantes, Ivo decide ajudar na busca por pistas em vez de abandonar a esposa e a filha. Por isso continua em terra quando o bebê nasce, e a contagem passa de 30. *Divergência:* o GDD diz que Ivo vai embarcar antes do nascimento. Corrigido no GDD após a aprovação. `Lore/plano_missoes.md` já prevê um embarque adiado no dia 3, mas por outro motivo.
 
+- **Reação da vila (08/12/2026).** Os moradores sabem da maldição e não culpam ninguém por uma morte. Quando há mais de 30 pessoas em terra, ficam nervosos e podem começar a perseguir os três visitantes para que saiam. Depois de uma morte, a vila passa por um momento de luto e, com o tempo, volta à rotina.
+
 ## Outras decisões em aberto
 
-- **Gatilho exato.** Falta decidir se o risco está em ficar até o amanhecer ou se existe um horário-limite para voltar ao barco, e como o jogador lê esse limite.
+- **Horário que dispara a possessão.** O usuário quer que a maldição comece quando os visitantes estão na ilha num horário noturno definido, e não só ao amanhecer. Falta escolher o horário e o sinal. *Sugestão:* o sino da igreja à meia-noite. Se houver mais de 30 pessoas em terra quando ele tocar, a possessão começa, e o canto do galo ao amanhecer revela a todos. O sino dá ao jogador um aviso que ele ouve e uma hora fixa para voltar ao barco. *Divergência:* o GDD hoje diz "ao amanhecer" e liga as mortes ao canto do galo.
 - **Quem vive à noite.** Falta definir quais moradores têm rotina noturna (a venda é o exemplo citado), que pistas só eles guardam e como isso conversa com as luzes noturnas da vila (specs 035, 038 e 138) e com as agendas de NPC (086 em diante).
-- **Consequência social.** Os moradores pedem que os visitantes saiam antes de anoitecer. Falta definir como reagem quando os veem na vila à noite.
 - **Primeira corrida.** Falta decidir se a primeira possessão é provocada por uma escolha do jogador ou se acontece de forma roteirizada para ensinar a regra.
 
 ## Próximo passo
