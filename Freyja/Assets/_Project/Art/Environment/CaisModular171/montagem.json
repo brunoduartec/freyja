@@ -1,0 +1,2354 @@
+{
+"coordinateSystem": "Blender X, Y, Z acima; no Unity o conjunto é girado 180 graus: ponta do braço (Y=0) no mar, deque principal (Y=-18) em terra",
+"instances": [
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": -1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -9.0,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -9.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -7.2,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -7.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -5.4,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -5.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -3.6,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -3.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -1.8,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -1.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_de_guarda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": 0.0,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": -1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": -3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": -1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -9.0,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -9.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -7.2,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -7.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -5.4,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -5.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -3.6,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -3.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": -1.8,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": -1.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_fascia_de_borda_180",
+"group": "Bordas",
+"x": 1.8,
+"y": 0.0,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": -3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": -3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": -3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": -3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": -3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": -1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 0.0,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 0.0,
+"y": -9.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 1.8,
+"y": -9.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 0.0,
+"y": -7.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 1.8,
+"y": -7.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 0.0,
+"y": -5.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 1.8,
+"y": -5.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 0.0,
+"y": -3.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 1.8,
+"y": -3.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 0.0,
+"y": -1.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 1.8,
+"y": -1.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_poste_de_corda_072",
+"group": "Bordas",
+"x": 1.8,
+"y": 0.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_rede_de_pesca_180",
+"group": "Bordas",
+"x": 3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": -3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": -1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": -3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": -1.8,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 1.8,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": -3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": -1.8,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 1.8,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": -3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": -1.8,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 1.8,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -9.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -7.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -5.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -3.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_deque_180_180",
+"group": "Deque",
+"x": 0.0,
+"y": -1.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -9.0,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -7.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -5.4,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -3.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -1.8,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_contravento_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": 0.0,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -1.8,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -1.8,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -1.8,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": -1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -9.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -9.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -7.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -7.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -5.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -5.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -3.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -3.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": -1.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": -1.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_estaca_210",
+"group": "Estrutura",
+"x": 1.8,
+"y": 0.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -16.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -14.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -12.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -9.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -7.2,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -5.4,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -3.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -1.8,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_longarina_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -18.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -18.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 3.6,
+"y": -18.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -16.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -16.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -16.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 3.6,
+"y": -16.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -14.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -14.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -14.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 3.6,
+"y": -14.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": -3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": -1.8,
+"y": -12.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -12.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -12.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 3.6,
+"y": -12.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -10.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -10.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -9.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -9.0,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -7.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -7.2,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -5.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -5.4,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -3.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -3.6,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 0.0,
+"y": -1.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "pier_travessa_180",
+"group": "Estrutura",
+"x": 1.8,
+"y": -1.8,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "agua_de_telhado_180_canudos_sobrepostos",
+"group": "Galpão",
+"x": 0.0,
+"y": -17.1,
+"z": 3.482,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "agua_de_telhado_180_canudos_sobrepostos",
+"group": "Galpão",
+"x": 0.0,
+"y": -15.3,
+"z": 3.482,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "agua_de_telhado_180_canudos_sobrepostos",
+"group": "Galpão",
+"x": 0.0,
+"y": -15.3,
+"z": 3.482,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "agua_de_telhado_180_canudos_sobrepostos",
+"group": "Galpão",
+"x": 0.0,
+"y": -13.5,
+"z": 3.482,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "caixilho_de_janela",
+"group": "Galpão",
+"x": -1.8,
+"y": -16.2,
+"z": 0.9,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "caixilho_de_janela",
+"group": "Galpão",
+"x": -1.8,
+"y": -14.4,
+"z": 0.9,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "caixilho_de_janela",
+"group": "Galpão",
+"x": -0.9,
+"y": -13.5,
+"z": 0.9,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "cumeeira_segmentada_180",
+"group": "Galpão",
+"x": 0.0,
+"y": -15.3,
+"z": 3.482,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "cumeeira_segmentada_180",
+"group": "Galpão",
+"x": 0.0,
+"y": -13.5,
+"z": 3.482,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_batente_duplo_148",
+"group": "Galpão",
+"x": 0.9,
+"y": -13.5,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_boia_circular",
+"group": "Galpão",
+"x": 1.69,
+"y": -13.37,
+"z": 1.47,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_empena_de_tabuas_360",
+"group": "Galpão",
+"x": 0.0,
+"y": -17.1,
+"z": 2.6,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_empena_de_tabuas_360",
+"group": "Galpão",
+"x": 0.0,
+"y": -13.5,
+"z": 2.6,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_folha_azul_d",
+"group": "Galpão",
+"x": 0.2,
+"y": -13.57,
+"z": 0.0,
+"yaw": 98.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_folha_azul_e",
+"group": "Galpão",
+"x": 1.6,
+"y": -13.57,
+"z": 0.0,
+"yaw": 262.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_painel_com_janela_180",
+"group": "Galpão",
+"x": -1.8,
+"y": -15.3,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_painel_com_janela_180",
+"group": "Galpão",
+"x": -1.8,
+"y": -13.5,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_painel_com_janela_180",
+"group": "Galpão",
+"x": 0.0,
+"y": -13.5,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_painel_com_porta_dupla_180",
+"group": "Galpão",
+"x": 1.8,
+"y": -13.5,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_painel_liso_180",
+"group": "Galpão",
+"x": -1.8,
+"y": -17.1,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_painel_liso_180",
+"group": "Galpão",
+"x": 0.0,
+"y": -17.1,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_painel_liso_180",
+"group": "Galpão",
+"x": 1.8,
+"y": -17.1,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "galpao_painel_liso_180",
+"group": "Galpão",
+"x": 1.8,
+"y": -15.3,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "peitoril_e_verga_de_janela",
+"group": "Galpão",
+"x": -1.8,
+"y": -16.2,
+"z": 0.9,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "peitoril_e_verga_de_janela",
+"group": "Galpão",
+"x": -1.8,
+"y": -14.4,
+"z": 0.9,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "peitoril_e_verga_de_janela",
+"group": "Galpão",
+"x": -0.9,
+"y": -13.5,
+"z": 0.9,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "interior_cadeira_de_madeira",
+"group": "Interior",
+"x": -0.75,
+"y": -16.15,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "interior_caderno_de_chegadas",
+"group": "Interior",
+"x": 0.36,
+"y": -15.66,
+"z": 0.806,
+"yaw": 5.73,
+"scale": 1.0
+},
+{
+"asset": "interior_estante_125",
+"group": "Interior",
+"x": -0.6,
+"y": -16.83,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "interior_mesa_de_registro_105",
+"group": "Interior",
+"x": 0.35,
+"y": -15.75,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "interior_mesa_de_triagem_140",
+"group": "Interior",
+"x": -1.4,
+"y": -15.17,
+"z": 0.0,
+"yaw": 90.0,
+"scale": 1.0
+},
+{
+"asset": "interior_suporte_de_rede",
+"group": "Interior",
+"x": 1.58,
+"y": -16.4,
+"z": 0.0,
+"yaw": 270.0,
+"scale": 1.0
+},
+{
+"asset": "pier_caixa_de_pesca_reaproveitada",
+"group": "Interior",
+"x": -0.94,
+"y": -16.77,
+"z": 0.575,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_caixa_de_pesca_reaproveitada",
+"group": "Interior",
+"x": -0.34,
+"y": -16.77,
+"z": 0.15,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_caixa_de_pesca_reaproveitada",
+"group": "Interior",
+"x": -0.35,
+"y": -16.46,
+"z": 0.0,
+"yaw": 186.88,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_enrolada_reaproveitada",
+"group": "Interior",
+"x": -0.57,
+"y": -16.79,
+"z": 1.02,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "barril_baixo",
+"group": "Objetos",
+"x": -2.09,
+"y": -16.8,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "barril_baixo",
+"group": "Objetos",
+"x": -1.43,
+"y": -13.1,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "barril_baixo",
+"group": "Objetos",
+"x": 1.72,
+"y": -13.06,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+},
+{
+"asset": "pier_cabeco_de_amarracao",
+"group": "Objetos",
+"x": 1.58,
+"y": -8.1,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_cabeco_de_amarracao",
+"group": "Objetos",
+"x": 0.22,
+"y": -6.3,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_cabeco_de_amarracao",
+"group": "Objetos",
+"x": 1.58,
+"y": -3.6,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_cabeco_de_amarracao",
+"group": "Objetos",
+"x": 0.22,
+"y": -2.7,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_cabeco_de_amarracao",
+"group": "Objetos",
+"x": 1.5,
+"y": -0.45,
+"z": 0.0,
+"yaw": 0.0,
+"scale": 1.0
+},
+{
+"asset": "pier_caixa_de_pesca_reaproveitada",
+"group": "Objetos",
+"x": -2.13,
+"y": -16.1,
+"z": 0.0,
+"yaw": 186.88,
+"scale": 1.0
+},
+{
+"asset": "pier_caixa_de_pesca_reaproveitada",
+"group": "Objetos",
+"x": 2.13,
+"y": -15.68,
+"z": 0.0,
+"yaw": 186.88,
+"scale": 1.0
+},
+{
+"asset": "pier_caixa_de_pesca_reaproveitada",
+"group": "Objetos",
+"x": -2.13,
+"y": -15.5,
+"z": 0.0,
+"yaw": 186.88,
+"scale": 1.0
+},
+{
+"asset": "pier_corda_enrolada_reaproveitada",
+"group": "Objetos",
+"x": 1.2,
+"y": -0.45,
+"z": 0.04,
+"yaw": 0.0,
+"scale": 0.84
+},
+{
+"asset": "pier_guincho_com_gancho",
+"group": "Objetos",
+"x": 2.08,
+"y": -13.16,
+"z": 0.0,
+"yaw": 180.0,
+"scale": 1.0
+}
+]
+}
