@@ -28,7 +28,6 @@ Alguns moradores só circulam à noite, como quem cuida da venda e mais algumas 
 - **Urgência pela gravidez de Helena (08/12/2026).** A criança nasce em três dias. A partir do nascimento, há mais de 30 pessoas em terra mesmo com os três visitantes no barco, então ocorre uma possessão de qualquer forma. As noites seguras no barco ajudam a ganhar tempo, mas não evitam essa possessão.
 - **Prazo de cada possessão, sem game over (08/12/2026).** Não existe limite de três dias para a partida. Cada possessão abre um prazo de três dias para achar a lagarta rosa e descobrir quem está possuído. Se o prazo acabar sem cura, alguém morre. Isso substitui no GDD o "até o pôr do sol" e o game over no fim do terceiro dia.
 - **Ivo fica na ilha (08/12/2026).** Por causa da chegada dos três visitantes, Ivo decide ajudar na busca por pistas em vez de abandonar a esposa e a filha. Por isso continua em terra quando o bebê nasce, e a contagem passa de 30. *Divergência:* o GDD diz que Ivo vai embarcar antes do nascimento. Corrigido no GDD após a aprovação. `Lore/plano_missoes.md` já prevê um embarque adiado no dia 3, mas por outro motivo.
-
 - **Reação da vila (08/12/2026).** Os moradores sabem da maldição e não culpam ninguém por uma morte. Quando há mais de 30 pessoas em terra, ficam nervosos e podem começar a perseguir os três visitantes para que saiam. Depois de uma morte, a vila passa por um momento de luto e, com o tempo, volta à rotina.
 
 ## Outras decisões em aberto
