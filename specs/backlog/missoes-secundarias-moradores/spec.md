@@ -70,7 +70,7 @@ Ideia do usuário em 08/12/2026: um morador que vive ocupado na plantação nunc
 
 Ideia do usuário em 08/12/2026. É maior e mais difícil que as outras e se estende por mais de um dia. Um morador sugere ir ao mirante porque lá dá para ver algo interessante. No mirante há um binóculo. Por ele, o jogador vê uma ilhota no meio do mar com uma casinha e uma pessoa. Não há como chegar lá de barco nem a pé. No mirante também há uma dica de como chegar. Um dia, o jogador acha a entrada de uma mina antiga e fechada, que passa por baixo do mar até a ilhota. Lá ele conversa com quem mora na casinha.
 
-O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele passaria a morar na ilhota, e não numa casa afastada da vila. De vez em quando, atravessaria a mina para ir à vila, mas passaria a maior parte do tempo na ilhota.
+O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele passaria a morar na ilhota, e não numa casa afastada da vila. De vez em quando, atravessaria a mina para ir à vila, mas passaria a maior parte do tempo na ilhota. **Decisão do usuário (08/12/2026):** o idoso mora na ilhota, numa casa dele.
 
 **Sequência proposta.**
 
@@ -88,9 +88,9 @@ O usuário sugeriu que essa pessoa seja **o idoso que conheceu a bruxa**. Ele pa
 | Tema | GDD atual | Com a proposta |
 | --- | --- | --- |
 | **Mirante** | Já existe no texto: "o mirante fica na crista norte". Ainda não foi montado na cena. | Passa a ser lugar de missão, com binóculo e vista para a ilhota. Precisa entrar no mapa jogável. |
-| **Casa do idoso** | Ele "vive sozinho em uma casa pequena e afastada, entre as 12 moradias da ilha". A posição da casa afastada está em "Decisões em aberto". | A casa sai da ilha principal e vai para a ilhota. Isso responde onde fica a casa, mas tira uma das 12 casas da ilha. Falta decidir se a vila fica com 11 casas ou se outra família ocupa essa casa. |
+| **Casa do idoso** | Ele "vive sozinho em uma casa pequena e afastada, entre as 12 moradias da ilha". A posição da casa afastada está em "Decisões em aberto". | Decidido pelo usuário em 08/12/2026: a casa dele fica na ilhota. Com isso, é preciso revisar todas as famílias e casas da ilha principal para ver se falta ou sobra casa (tarefa aberta). |
 | **Mapa** | Ilha de cerca de 260 × 180 m. Não tem ilhota nem mina. | Acrescenta uma ilhota visível do mirante, uma mina antiga com entrada na ilha e um túnel sob o mar. |
-| **Contagem da maldição** | Mais de 30 pessoas "em terra" disparam a possessão. O idoso conta entre os 30 e nunca é possuído. | Falta decidir se a ilhota conta como "terra" da ilha. Proposta: conta, para que o total de 30 continue igual e a regra não mude. |
+| **Contagem da maldição** | Mais de 30 pessoas "em terra" disparam a possessão. O idoso conta entre os 30 e nunca é possuído. | Decidido pelo usuário em 08/12/2026: a ilha e a ilhota formam um pequeno arquipélago, bem próximas, e quem está na ilhota conta como em terra. O total de 30 e a regra não mudam. |
 | **Identidade do idoso** | Em aberto no GDD. O plano de missões faz Joaquim revelar a condição a sós, mas Joaquim mora com a família na A1. | Se o idoso morar na ilhota, ele não pode ser Joaquim sem mudar a família Neves. Falta escolher quem é. |
 | **Acesso ao segredo** | O plano de missões pede três caminhos até o idoso. | A mina é um desses caminhos. Os outros podem ser encontros quando ele vem à vila pela mina, para que a revelação não dependa só de achar a entrada. |
 
@@ -153,6 +153,7 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 - **Horta: quem e qual dica.** Mauro é a sugestão. Falta escolher a dica e quantas mudas o jogador planta.
 - **Pesca.** Falta aprovar a mecânica de pesca como sistema do jogador e decidir seu escopo mínimo.
 - **Pendências no caderno.** A anotação é automática (decisão do usuário em 08/12/2026). Falta decidir como o caderno mostra as pendências sem virar uma lista de tarefas que tire a graça da investigação.
+- **Revisar famílias e casas (tarefa aberta).** Com o idoso na ilhota, conferir a distribuição dos 30 moradores entre as casas da ilha principal e ver se falta ou sobra casa. O GDD já apontava essa pendência.
 - **Quantas missões e quem dá.** Falta uma lista de outras missõezinhas, uma por casa ou por morador.
 
 ## Próximo passo
