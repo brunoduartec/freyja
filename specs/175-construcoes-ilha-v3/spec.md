@@ -2,7 +2,7 @@
 
 **Branch:** `175-construcoes-ilha-v3` (criada a partir da `main` em 96c0408a, na worktree `.utmp/175-construcoes-ilha-v3`)
 **Data:** 2026-12-08
-**Estado:** rascunho, aguardando aprovação do Bruno
+**Estado:** aprovada por Bruno em 08/12/2026 ("Ok"), com as escolhas abaixo
 **Pedido:** "Coloque no mapa novo as construções que têm interior que construímos." Acréscimo: árvores, flores, grama, mar, píer e barcos iguais aos da ilha atual.
 
 ## Contexto
@@ -64,6 +64,10 @@ O responsável percorre a v3 e reconhece o mesmo ambiente da ilha atual: árvore
 
 Interiores ainda só no Blender (venda, oficina, salão, padaria, igreja e demais da spec 152), moradores e rotinas na v3, troca da ilha atual pela v3, mina e travessia jogáveis.
 
-## Pendências para o Bruno decidir
+## Escolhas aprovadas (08/12/2026)
 
-Ver a seção "Decisões" do [inventário](inventario.md).
+1. Marçal (Artur): Casa Marçal 173, de dois pavimentos, com o patamar ampliado até caber.
+2. Pires: B2 modular mobiliada da 158 (`B2_Modular_158`).
+3. Lotes estreitos (Raul, Gomes, Amélia, Nogueira, Teresa e galpão): patamar ampliado no `layout.json` até caber, com folga para o caminho; o lote só se move se o vizinho não deixar.
+4. Joaquim recebe a L4 na ilhota. Moura (Cecília) continua como bloco. O GDD v0.7 põe Cecília na B3, com Teresa e Clara; a planta v3 lhe dá lote próprio, e a divergência fica registrada.
+5. Cais: `Cais_Modular_171`, com o galpão de 3,6 m, e o Armazém 172 no lote "Galpão do cais", como na ilha atual.
