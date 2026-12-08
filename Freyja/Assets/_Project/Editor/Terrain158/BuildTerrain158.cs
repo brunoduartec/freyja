@@ -17,8 +17,8 @@ public static class BuildTerrain158
     const string Kit = "Assets/_Project/Art/Environment/Terrain/Terrain020/";
     const string Data = "Assets/_Project/Data/Terrain158/";
     public static readonly Vector3 Origin = new Vector3(400, 0, 0);
-    // 08/12/2026: por ora só o terreno (patamares já reservados). Ligar para gerar o resto.
-    public static bool GerarConstrucoes = false, GerarMatas = false, GerarMarcadores = false;
+    // 08/12/2026: terreno com blocos do tamanho dos lotes (só volume, para dimensão). Matas e marcadores desligados.
+    public static bool GerarConstrucoes = true, GerarMatas = false, GerarMarcadores = false;
 
     // Área do heightmap (coordenadas da planta, metros).
     const float MinX = -75, MaxX = 75, MinZ = -72, MaxZ = 116;
