@@ -262,6 +262,7 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 - Posição da casa afastada e duração real de cada dia.
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
 - Plataformas, controles finais, versão do Unity e configuração final de renderização.
+- Proposta de vida noturna e pernoite no barco (08/12/2026): alguns moradores só aparecem à noite, dormir a bordo impede a possessão e certas pistas exigem estar em terra ao amanhecer. Ainda não foi aprovada. Ela afeta o limite de três dias e o prazo de Ivo. Detalhes em [specs/backlog/ciclo-noturno-e-pernoite](specs/backlog/ciclo-noturno-e-pernoite/spec.md).
 
 ## Referências do projeto
 

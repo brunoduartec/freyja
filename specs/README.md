@@ -16,6 +16,7 @@ O [GDD](../GDD.md) guarda as decisões gerais. Cada pasta de feature contém `sp
 | Backlog · Vila explorável e rotinas | Proposta futura; sem spec própria | Cais, caminhada e validação visual |
 | Backlog · Arquivos, partidas e dedução da regra | Proposta futura; sem numeração de spec reservada | 001 e lugares relevantes da 003 |
 | Backlog · Possessão e consequências | Proposta futura; sem numeração de spec reservada | Arquivos, partidas e decisões narrativas do GDD |
+| [Backlog · Vida noturna e pernoite no barco](backlog/ciclo-noturno-e-pernoite/spec.md) | Ideia de design registrada; aguardando avaliação | Ciclo da possessão do GDD, agendas de NPC e luzes noturnas |
 
 A lista de entregas é uma proposta de produção. No Codex, as skills ficam em `.agents/skills/`. Use `$speckit-specify`, `$speckit-plan` e `$speckit-tasks` para novas features. Para revisar uma entrega antes de implementar, use `$speckit-analyze`. Para retomar com outro modelo, compartilhe os arquivos Markdown ou abra a mesma pasta e indique o caminho da spec. A sintaxe dos comandos varia por integração. [Fluxo oficial do Spec Kit](https://github.github.com/spec-kit/quickstart.html)
 
