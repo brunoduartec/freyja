@@ -1,0 +1,31 @@
+{
+  "rotas": [
+    {
+      "rota": "cais_largo_igreja_ruina_mirante",
+      "chegou": true,
+      "segundos": 44.9,
+      "ponto": 17,
+      "de": 17,
+      "travadas": 0,
+      "escorregoes": 0,
+      "cais_largo_s": 20.4,
+      "posicao": "(410.1, 25.5, 49.5)"
+    },
+    {
+      "rota": "cais_praia_padaria_largo",
+      "chegou": true,
+      "segundos": 31.1,
+      "ponto": 9,
+      "de": 9,
+      "travadas": 0,
+      "escorregoes": 0,
+      "cais_largo_s": 31.1,
+      "posicao": "(396.1, 6.9, -9.9)"
+    }
+  ],
+  "eventos": [
+    "câmera em conversa após fechar título: False"
+  ],
+  "recuperacoes": 0,
+  "camera_conversa_no_fim": false
+}

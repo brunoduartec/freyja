@@ -1,0 +1,322 @@
+{
+  "lotes": [
+    {
+      "nome": "Largo",
+      "altura": 7.0,
+      "desvio_max_m": 0.082
+    },
+    {
+      "nome": "Horta (terraço sul)",
+      "altura": 21.0,
+      "desvio_max_m": 0.001
+    },
+    {
+      "nome": "Horta (terraço norte)",
+      "altura": 24.75,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Mirante",
+      "altura": 25.5,
+      "desvio_max_m": 1.059
+    },
+    {
+      "nome": "Cisterna",
+      "altura": 10.25,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Mudas",
+      "altura": 3.25,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Galpão do cais",
+      "altura": 2.0,
+      "desvio_max_m": 0.299
+    },
+    {
+      "nome": "Marçal (Raul)",
+      "altura": 2.75,
+      "desvio_max_m": 0.001
+    },
+    {
+      "nome": "Marçal (Artur)",
+      "altura": 1.75,
+      "desvio_max_m": 0.149
+    },
+    {
+      "nome": "Gomes",
+      "altura": 1.25,
+      "desvio_max_m": 0.001
+    },
+    {
+      "nome": "Pires",
+      "altura": 3.75,
+      "desvio_max_m": 0.001
+    },
+    {
+      "nome": "Moura (Cecília)",
+      "altura": 6.25,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Faria (Teresa)",
+      "altura": 8.0,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Venda",
+      "altura": 7.0,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Oficina (Nina)",
+      "altura": 9.75,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Salão comunitário e escola",
+      "altura": 7.0,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Nogueira",
+      "altura": 4.75,
+      "desvio_max_m": 0.442
+    },
+    {
+      "nome": "Padaria",
+      "altura": 4.0,
+      "desvio_max_m": 0.001
+    },
+    {
+      "nome": "Faria (Amélia)",
+      "altura": 8.75,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Seixas",
+      "altura": 5.5,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "galinheiro",
+      "altura": 5.5,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Igreja",
+      "altura": 13.5,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Batista",
+      "altura": 15.25,
+      "desvio_max_m": 0.002
+    },
+    {
+      "nome": "Neves",
+      "altura": 18.5,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Costa",
+      "altura": 18.25,
+      "desvio_max_m": 0.0
+    },
+    {
+      "nome": "Ruína (entrada da mina)",
+      "altura": 24.25,
+      "desvio_max_m": 0.001
+    },
+    {
+      "nome": "Joaquim",
+      "altura": 3.25,
+      "desvio_max_m": 0.0
+    }
+  ],
+  "caminhos": [
+    {
+      "caminho": "cais_largo",
+      "comprimento_m": 60.6,
+      "inclinacao_max_terreno_graus": 13.8,
+      "folga_min_lote_m": 1.2,
+      "lote_mais_proximo": "Galpão do cais",
+      "trechos": [
+        "0: 0°",
+        "1: 0°",
+        "2: 5°",
+        "3: 11°"
+      ]
+    },
+    {
+      "caminho": "largo_igreja",
+      "comprimento_m": 15.6,
+      "inclinacao_max_terreno_graus": 42.3,
+      "folga_min_lote_m": 1.2,
+      "lote_mais_proximo": "Igreja",
+      "trechos": [
+        "0: 0°",
+        "1: 22° escadaria"
+      ]
+    },
+    {
+      "caminho": "largo_praia",
+      "comprimento_m": 48.4,
+      "inclinacao_max_terreno_graus": 14.2,
+      "folga_min_lote_m": 1.66,
+      "lote_mais_proximo": "Padaria",
+      "trechos": [
+        "0: 14°",
+        "1: 0°",
+        "2: 5°"
+      ]
+    },
+    {
+      "caminho": "largo_norte",
+      "comprimento_m": 29.3,
+      "inclinacao_max_terreno_graus": 51.3,
+      "folga_min_lote_m": 1.02,
+      "lote_mais_proximo": "Venda",
+      "trechos": [
+        "0: 14°",
+        "1: 33° escadaria",
+        "2: 23° escadaria",
+        "3: 9°",
+        "4: 4°",
+        "5: 20°",
+        "6: 24° escadaria"
+      ]
+    },
+    {
+      "caminho": "rota_fundos",
+      "comprimento_m": 59.6,
+      "inclinacao_max_terreno_graus": 65.7,
+      "folga_min_lote_m": 1.2,
+      "lote_mais_proximo": "Batista",
+      "trechos": [
+        "0: 3°",
+        "1: 25° escadaria",
+        "2: 6°",
+        "3: 33° escadaria",
+        "4: 1°",
+        "5: 1°",
+        "6: 28° escadaria",
+        "7: 2°",
+        "8: 33° escadaria"
+      ]
+    },
+    {
+      "caminho": "igreja_ruina",
+      "comprimento_m": 29.5,
+      "inclinacao_max_terreno_graus": 21.7,
+      "folga_min_lote_m": 1.2,
+      "lote_mais_proximo": "Igreja",
+      "trechos": [
+        "0: 22° escadaria",
+        "1: 10°",
+        "2: 12°",
+        "3: 18°"
+      ]
+    },
+    {
+      "caminho": "largo_leste",
+      "comprimento_m": 23.9,
+      "inclinacao_max_terreno_graus": 16.4,
+      "folga_min_lote_m": 1.03,
+      "lote_mais_proximo": "Salão comunitário e escola",
+      "trechos": [
+        "0: 10°",
+        "1: 0°",
+        "2: 9°"
+      ]
+    },
+    {
+      "caminho": "trilha_oeste",
+      "comprimento_m": 57.9,
+      "inclinacao_max_terreno_graus": 21.0,
+      "folga_min_lote_m": 1.35,
+      "lote_mais_proximo": "Batista",
+      "trechos": [
+        "0: 12°",
+        "1: 5°",
+        "2: 13°",
+        "3: 21° escadaria",
+        "4: 17°",
+        "5: 15°",
+        "6: 9°"
+      ]
+    },
+    {
+      "caminho": "trilha_leste",
+      "comprimento_m": 70.4,
+      "inclinacao_max_terreno_graus": 25.8,
+      "folga_min_lote_m": 1.81,
+      "lote_mais_proximo": "Seixas",
+      "trechos": [
+        "0: 26° escadaria",
+        "1: 3°",
+        "2: 18°",
+        "3: 8°",
+        "4: 2°"
+      ]
+    }
+  ],
+  "caminhos_encostados_em_lotes_menos_de_1m": [],
+  "muros_de_arrimo": 41,
+  "segredos": [
+    {
+      "segredo": "A_mare_baixa",
+      "planta": [
+        32.4,
+        36.2
+      ],
+      "final": [
+        32.4,
+        36.2
+      ],
+      "movido_m": 0.0,
+      "altura": 14.3
+    },
+    {
+      "segredo": "B_restos_bruxa",
+      "planta": [
+        -45.0,
+        9.0
+      ],
+      "final": [
+        -45.0,
+        9.0
+      ],
+      "movido_m": 0.0,
+      "altura": 12.3
+    },
+    {
+      "segredo": "C_altares",
+      "planta": [
+        -46.0,
+        -14.0
+      ],
+      "final": [
+        -46.0,
+        -14.0
+      ],
+      "movido_m": 0.0,
+      "altura": 4.5
+    },
+    {
+      "segredo": "D_esconderijo",
+      "planta": [
+        37.0,
+        6.0
+      ],
+      "final": [
+        37.0,
+        6.0
+      ],
+      "movido_m": 0.0,
+      "altura": 8.2
+    }
+  ]
+}
