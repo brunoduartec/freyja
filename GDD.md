@@ -257,7 +257,7 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 
 ## Decisões em aberto
 
-- Proposta de pequenas missões dadas por moradores (08/12/2026), ainda não aprovada como regra. Primeiro exemplo: um papel com pista dentro de um chapéu na cabeça de Tomás, que só o entrega em troca de três caranguejos da praia. Faltam o conteúdo do papel, o dono do chapéu (sugestão: Joaquim) e o trecho da praia. Detalhes em [specs/backlog/missoes-secundarias-moradores](specs/backlog/missoes-secundarias-moradores/spec.md).
+- Proposta de pequenas missões dadas por moradores (08/12/2026), ainda não aprovada como regra. Exemplos: um papel com pista dentro de um chapéu na cabeça de Tomás, que só o entrega em troca de três caranguejos da praia; e ajudar Joana Nogueira a entregar o pão nas casas cedo e a tempo para que a família tenha tempo de conversar. Faltam o conteúdo das pistas, o dono do chapéu (sugestão: Joaquim), o trecho da praia e a rota do pão. Detalhes em [specs/backlog/missoes-secundarias-moradores](specs/backlog/missoes-secundarias-moradores/spec.md).
 - Nome do vilarejo e nomes dos três visitantes.
 - Acontecimento inicial que motiva a investigação e motivo dos visitantes para ficar; identidade do idoso que conheceu a bruxa; identidade da exceção que tira a própria vida; três alvos de cada possuído comum.
 - Posição da casa afastada e duração real de cada dia.

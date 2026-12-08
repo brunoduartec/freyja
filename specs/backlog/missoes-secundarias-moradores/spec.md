@@ -4,7 +4,7 @@
 
 ## Ideia do usuário
 
-Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírito das tarefas paralelas de jogos de aventura em 3D. O primeiro exemplo é a missão do chapéu: uma das pistas está num papel dentro de um chapéu que acabou na cabeça de uma criança. A criança passa o dia brincando com ele. Um adulto comenta que tinha anotado algo de que não se lembra mais e que o papel estava no chapéu. O jogador reconhece o chapéu na criança e vai falar com ela. A criança só conta, ou entrega, o que está no papel depois que o jogador trouxer três caranguejos da praia.
+Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírito das tarefas paralelas de jogos de aventura em 3D. O primeiro exemplo é a missão do chapéu, e o segundo, a do pão (abaixo). Na missão do chapéu, uma das pistas está num papel dentro de um chapéu que acabou na cabeça de uma criança. A criança passa o dia brincando com ele. Um adulto comenta que tinha anotado algo de que não se lembra mais e que o papel estava no chapéu. O jogador reconhece o chapéu na criança e vai falar com ela. A criança só conta, ou entrega, o que está no papel depois que o jogador trouxer três caranguejos da praia.
 
 ## Primeira missão: o chapéu do Tomás
 
@@ -25,6 +25,28 @@ Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírit
 
 **Teste da ideia:** um jogador que nunca ouviu falar da missão nota o chapéu, liga o comentário do adulto à criança sem ser levado direto até ela, conclui a troca em poucos minutos e entende de onde veio a pista no caderno.
 
+## Segunda missão: o pão de cada manhã
+
+Ideia do usuário em 08/12/2026: uma família que faz pão não tem tempo de conversar porque precisa entregar as fornadas. Essas pessoas têm uma informação. Se o jogador ajudar a deixar o pão na frente das casas cedo e a tempo, elas conversam.
+
+| Papel | Proposta | Por quê |
+| --- | --- | --- |
+| **Família** | **Os Nogueira** (L1): Joana faz o pão, Bento cuida da venda e Rita ajuda no balcão. | São a única família do pão no GDD. |
+| **Quem pede ajuda** | **Joana Nogueira** (48 anos). | O GDD diz que ela oferece uma tarefa simples a quem chega agitado, para dar tempo à conversa. O pedido nasce do jeito dela. |
+| **Quem tem a informação** | Joana ou **Rita**, a confirmar. | Rita lembra quem estava no balcão e o que ouviu ao anotar pedidos, e gosta de quem leva suas observações a sério. Pode contar enquanto entregam juntos. |
+| **Bento** | Fica na venda. | No plano de missões, Bento quer os visitantes fora da ilha. Ajudar a família não precisa mudar a opinião dele, o que mantém a tensão. |
+
+**Sequência proposta.**
+
+1. De manhã cedo, o jogador procura Joana. Ela diz que não tem tempo de conversar antes de terminar as entregas.
+2. Ela propõe: se o jogador ajudar a deixar o pão na frente das casas a tempo, depois ela conversa.
+3. O jogador leva cestos ou pacotes até algumas portas, numa ordem livre, antes de um horário que aparece no relógio, por exemplo antes de os moradores saírem para o trabalho.
+4. Terminada a rota, Joana ou Rita conta a informação. Se o jogador atrasar, a família termina sozinha, mas a conversa fica para outra manhã, sem perder a pista.
+
+**Teste da ideia:** o jogador entende o pedido e o limite de tempo sem explicação extra, completa a rota numa manhã e percebe que a conversa depois da entrega rendeu algo para o caderno.
+
+**Ganho extra:** a rota passa pela porta de várias casas cedo. Isso apresenta o mapa das casas e as rotinas da manhã, e o jogador pode notar algo diferente numa delas.
+
 ## Princípios para as próximas missõezinhas
 
 1. **Sempre começam num morador.** Um pedido, um comentário ou uma troca nascem da rotina e da personalidade descritas no GDD.
@@ -41,6 +63,9 @@ Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírit
 - **Como o chapéu chegou a Tomás.** Achado, emprestado ou pego de brincadeira. Isso muda o tom do comentário do adulto.
 - **Possessão.** Falta decidir se a missão continua disponível quando Tomás, Joaquim ou outro envolvido estiver possuído, e se o pedido muda.
 - **Praia.** O GDD não descreve uma praia no mapa. Falta escolher o trecho de costa e se os caranguejos fogem ou só precisam ser apanhados.
+- **Pão: entrega nas casas.** O GDD diz que Joana entrega as fornadas na venda. A ideia nova é entregar na frente das casas. Falta confirmar se a rotina dela muda no GDD ou se a entrega em casa é só para alguns moradores.
+- **Pão: que informação e quantas casas.** Falta escolher a pista, quem a conta e quantas portas a rota tem para caber numa manhã.
+- **Pão: horário.** Com a regra da meia-noite proposta no PR 2, a entrega cedo pede que o jogador já esteja em terra de manhã. Falta decidir se a missão está disponível depois de uma noite no barco, que parece o caso mais natural.
 - **Quantas missões e quem dá.** Falta uma lista de outras missõezinhas, uma por casa ou por morador.
 
 ## Próximo passo

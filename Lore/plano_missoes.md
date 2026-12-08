@@ -73,7 +73,7 @@ Há uma opção intermediária se a vitória precoce for prioritária. Fixar a o
 
 ## Missões secundárias dos moradores
 
-Proposta do usuário em 08/12/2026, ainda não aprovada como regra: pequenas missões que um morador pede ao jogador, curtas e com recompensa útil para a investigação. A primeira é o chapéu de Tomás, com um papel escrito por um adulto (sugestão: Joaquim) que Tomás só entrega em troca de três caranguejos da praia. Essas missões nunca são a única rota para uma conclusão central. Detalhes e pendências em [specs/backlog/missoes-secundarias-moradores](../specs/backlog/missoes-secundarias-moradores/spec.md).
+Proposta do usuário em 08/12/2026, ainda não aprovada como regra: pequenas missões que um morador pede ao jogador, curtas e com recompensa útil para a investigação. A primeira é o chapéu de Tomás, com um papel escrito por um adulto (sugestão: Joaquim) que Tomás só entrega em troca de três caranguejos da praia. A segunda é ajudar Joana Nogueira a entregar o pão nas casas logo cedo: sem tempo para conversar, a família só conta o que sabe depois da entrega feita a tempo. Essas missões nunca são a única rota para uma conclusão central. Detalhes e pendências em [specs/backlog/missoes-secundarias-moradores](../specs/backlog/missoes-secundarias-moradores/spec.md).
 
 ## Primeiro recorte jogável
 
