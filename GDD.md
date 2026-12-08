@@ -109,7 +109,7 @@ Os três visitantes começam sem nomes definidos. O protagonista usa jaqueta azu
 | Casa | Morador | Idade | Família | Função na ilha |
 | --- | --- | ---: | --- | --- |
 | L1 | **Bento Nogueira** | 50 | Casado com Joana e pai de Rita | Atende e administra a venda do largo. É o vendedor da ilustração. |
-| L1 | **Joana Nogueira** | 48 | Casada com Bento e mãe de Rita | Faz pão em casa e entrega as fornadas na venda. |
+| L1 | **Joana Nogueira** | 48 | Casada com Bento e mãe de Rita | Faz pão em casa e entrega as fornadas de porta em porta, logo cedo. |
 | L1 | **Rita Nogueira** | 17 | Filha de Bento e Joana | Ajuda no balcão e anota pedidos para as próximas entregas. |
 | L2 | **Inês Costa** | 39 | Casada com Marina | É enfermeira e faz visitas domiciliares. Guarda os materiais de atendimento em casa. |
 | L2 | **Marina Costa** | 42 | Casada com Inês | Cuida das luminárias do cais e do largo e faz pequenos reparos elétricos. |

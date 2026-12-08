@@ -146,8 +146,8 @@ As missões do pão e da horta têm a mesma forma. O morador está ocupado demai
 - **Como o chapéu chegou a Tomás.** Achado, emprestado ou pego de brincadeira. Isso muda o tom do comentário do adulto.
 - **Possessão.** Falta decidir se a missão continua disponível quando Tomás, Vítor ou outro envolvido estiver possuído, e se o pedido muda.
 - **Caranguejos: ritmo.** A praia é a faixa de areia ao lado do cais, e os caranguejos saem de buraquinhos e voltam a se esconder (decisão do usuário em 08/12/2026). Falta calibrar quantos buracos há, quanto tempo cada caranguejo fica fora e se há sinal antes de ele sair, como areia mexendo, para que pegar três seja divertido sem frustrar. O GDD ainda não descreve essa praia no mapa.
-- **Pão: entrega nas casas.** O GDD diz que Joana entrega as fornadas na venda. A ideia nova é entregar na frente das casas. Falta confirmar se a rotina dela muda no GDD ou se a entrega em casa é só para alguns moradores.
-- **Pão: que informação e quantas casas.** Falta escolher a pista, quem a conta e quantas portas a rota tem para caber numa manhã.
+- **Pão: entrega nas casas.** Decidido pelo usuário em 08/12/2026: Joana entrega de porta em porta. A ficha dela no GDD, que dizia que ela entregava na venda, foi corrigida.
+- **Pão: que informação e quantas casas.** Falta escolher a pista, quem a conta e quantas portas a rota tem (ainda sem resposta) para caber numa manhã.
 - **Pão: horário.** Com a regra da meia-noite proposta no PR 2, a entrega cedo pede que o jogador já esteja em terra de manhã. Falta decidir se a missão está disponível depois de uma noite no barco, que parece o caso mais natural.
 - **Confiança.** O GDD não tem um sistema de confiança. Falta decidir se ela é só narrativa (falas que mudam e portas que se abrem) ou um valor registrado por morador. A versão narrativa é mais simples e parece suficiente para começar.
 - **Horta: quem e qual dica.** Mauro é a sugestão. Falta escolher a dica e quantas mudas o jogador planta.
