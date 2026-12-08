@@ -28,7 +28,7 @@ A chegada precisa apresentar um acontecimento que deixe os viajantes intrigados 
 
 Há muito tempo, uma bruxa boa foi viver na ilha para encontrar paz e escapar de perseguições. Ao conhecer a comunidade, encontrou preconceito, brigas entre famílias e intolerância entre gerações. Sua ira deu origem à maldição. A possessão manifesta essa ira de forma extrema e leva o possuído a decidir matar.
 
-A vila acredita que a bruxa era má; o jogador começa compartilhando essa versão. Pistas sobre sua vida e seus atos revelam gradualmente sua bondade, os conflitos dos moradores e a credibilidade de um idoso desacreditado. Esse idoso conheceu a bruxa pessoalmente e sabe que ela era boa. Ela lhe contou que a maldição acabaria quando fosse feita a festa de ações de graças e todos levassem algo de bom grado, sem saber que o faziam para encerrar a maldição. Ele tenta convencer os moradores a se unirem, mas é visto como louco e vive sozinho em uma casa pequena e afastada, entre as 12 moradias da ilha.
+A vila acredita que a bruxa era má; o jogador começa compartilhando essa versão. Pistas sobre sua vida e seus atos revelam gradualmente sua bondade, os conflitos dos moradores e a credibilidade de um idoso desacreditado. Esse idoso conheceu a bruxa pessoalmente e sabe que ela era boa. Ela lhe contou que a maldição acabaria quando fosse feita a festa de ações de graças e todos levassem algo de bom grado, sem saber que o faziam para encerrar a maldição. Ele tenta convencer os moradores a se unirem, mas é visto como louco. Esse idoso é **Joaquim Neves** (decisão do usuário em 08/12/2026). Ele vive sozinho numa casa pequena na ilhota próxima, alcançável por uma mina antiga sob o mar, e só de vez em quando atravessa para a vila. A família comenta que o avô sumiu.
 
 O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma união sincera para realizar a festa. Revelar a condição da maldição não substitui a contribuição de bom grado e sem essa finalidade conhecida. O idoso nunca pode ser possuído nem morto por um possuído, pois entendia a bruxa. Ele é excluído tanto do sorteio de possessão quanto de todas as listas de vítimas. Ele será um dos idosos do elenco existente; sua identidade e a posição da casa afastada estão pendentes. Todos significa os moradores vivos que ainda estejam na ilha no momento da festa. Mortos, moradores que partiram e visitantes não são participantes obrigatórios. O idoso é a única exceção entre os moradores: ele conhece a finalidade contra a maldição e também contribui de bom grado. O protagonista pode descobrir o segredo e não está entre os participantes obrigatórios.
 
@@ -68,7 +68,7 @@ A ilha mede cerca de 260 × 180 m no plano inicial e chega a 24 m acima do mar. 
 
 São 12 casas e cinco interiores previstos para a primeira versão do mapa: venda, sala comunitária, galpão e duas residências ligadas à investigação. A meta é chegar ao largo em cerca de um minuto e percorrer os principais pontos em três a quatro minutos a pé. As medidas serão revistas no teste de navegação.
 
-A decisão de que o idoso vive sozinho exige revisar a composição residencial abaixo: os idosos homens listados atualmente compartilham casas. Sua identidade e a redistribuição dos moradores entre as 12 casas permanecem pendentes; o total continua sendo de 30 moradores.
+O idoso é Joaquim Neves e mora sozinho na ilhota, que forma com a ilha um pequeno arquipélago e conta como terra para a maldição (decisões do usuário em 08/12/2026). Com isso, a casa A1 fica com Elisa, Mauro e Duda, e é preciso revisar todas as famílias e casas da ilha principal para ver se falta ou sobra casa. O total continua sendo de 30 moradores.
 
 Os três visitantes começam sem nomes definidos. O protagonista usa jaqueta azul e mochila. Uma amiga usa camisa coral e bolsa lateral. O outro amigo usa corta-vento verde e boné claro. Cada morador terá nome, história e retrato individual. As fichas atuais definem família e função. Biografias e retratos individuais entram na produção do elenco.
 
@@ -91,7 +91,7 @@ Os três visitantes começam sem nomes definidos. O protagonista usa jaqueta azu
 
 | Casa | Morador | Idade | Família | Função na ilha |
 | --- | --- | ---: | --- | --- |
-| A1 | **Joaquim Neves** | 72 | Casado com Elisa, pai de Mauro e avô de Duda | Cuida das mudas e troca sementes com os vizinhos. |
+| Ilhota | **Joaquim Neves** | 72 | Casado com Elisa, pai de Mauro e avô de Duda, mas vive sozinho na ilhota | É o idoso que conheceu a bruxa. Cuidava das mudas e trocava sementes com os vizinhos. A família diz que ele sumiu. |
 | A1 | **Elisa Neves** | 68 | Casada com Joaquim, mãe de Mauro e avó de Duda | Faz conservas e abastece a venda. |
 | A1 | **Mauro Neves** | 43 | Filho de Joaquim e Elisa, pai de Duda | Mantém as hortas da encosta e distribui legumes no largo. |
 | A1 | **Duda Neves** | 14 | Filha de Mauro e neta de Joaquim e Elisa | Estuda na sala comunitária e ajuda a colher e separar verduras. |
@@ -109,7 +109,7 @@ Os três visitantes começam sem nomes definidos. O protagonista usa jaqueta azu
 | Casa | Morador | Idade | Família | Função na ilha |
 | --- | --- | ---: | --- | --- |
 | L1 | **Bento Nogueira** | 50 | Casado com Joana e pai de Rita | Atende e administra a venda do largo. É o vendedor da ilustração. |
-| L1 | **Joana Nogueira** | 48 | Casada com Bento e mãe de Rita | Faz pão em casa e entrega as fornadas na venda. |
+| L1 | **Joana Nogueira** | 48 | Casada com Bento e mãe de Rita | Faz pão em casa e entrega as fornadas de porta em porta, logo cedo. |
 | L1 | **Rita Nogueira** | 17 | Filha de Bento e Joana | Ajuda no balcão e anota pedidos para as próximas entregas. |
 | L2 | **Inês Costa** | 39 | Casada com Marina | É enfermeira e faz visitas domiciliares. Guarda os materiais de atendimento em casa. |
 | L2 | **Marina Costa** | 42 | Casada com Inês | Cuida das luminárias do cais e do largo e faz pequenos reparos elétricos. |
@@ -257,6 +257,7 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 
 ## Decisões em aberto
 
+- Proposta de pequenas missões dadas por moradores (08/12/2026), ainda não aprovada como regra. Exemplos: um papel com pista dentro de um chapéu na cabeça de Tomás, que só o entrega em troca de três caranguejos pegos na praia ao lado do cais, onde eles saem de buraquinhos e se escondem de novo; ajudar Joana Nogueira a entregar o pão nas casas cedo e a tempo para que a família tenha tempo de conversar; e ajudar Mauro Neves a plantar na horta para ganhar confiança e uma dica. Missão maior: pelo binóculo do mirante, o jogador vê uma ilhota com uma casinha, onde moraria o idoso que conheceu a bruxa, acessível só por uma mina antiga sob o mar. Decisões do usuário em 08/12/2026: o idoso mora na ilhota, numa casa dele, e a ilhota conta como terra para a maldição, porque é um pequeno arquipélago, bem próximo. O idoso é Joaquim Neves, e a família comenta que o avô sumiu; isso resolve a identidade do idoso e a posição da casa afastada listadas abaixo. A entrada da mina fica na ruína da encosta, cuja posição no mapa ainda não foi definida, assim como a da plantação. Falta revisar todas as famílias e casas da ilha principal para ver se falta casa, e a relação de Joaquim com Elisa. Como o idoso nunca é possuído, o trecho de possessão de Joaquim precisa ser revisto. Outra: pescar uma garrafa com uma dica, depois de ganhar uma vara, o que exige uma mecânica de pesca. Estrutura proposta: falas casuais dos moradores abrem pendências que entram sozinhas no caderno (decisão do usuário em 08/12/2026), que o jogador resolve quando tiver o item, a confiança ou o acesso necessários. O papel do chapéu foi escrito por Vítor e diz onde fica a entrada da mina que leva à ilhota (decisões do usuário em 08/12/2026). Faltam o conteúdo das outras pistas, a rota do pão. A confiança é narrativa, mas alguns moradores só contam certas coisas depois de confiar no jogador (decisão do usuário em 08/12/2026). Detalhes em [specs/backlog/missoes-secundarias-moradores](specs/backlog/missoes-secundarias-moradores/spec.md).
 - Nome do vilarejo e nomes dos três visitantes.
 - Acontecimento inicial que motiva a investigação e motivo dos visitantes para ficar; identidade do idoso que conheceu a bruxa; identidade da exceção que tira a própria vida; três alvos de cada possuído comum.
 - Posição da casa afastada e duração real de cada dia.

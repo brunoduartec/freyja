@@ -13,6 +13,7 @@ O [GDD](../GDD.md) guarda as decisões gerais. Cada pasta de feature contém `sp
 | [005 · Relevo idêntico à referência](005-relevo-fiel-referencia/spec.md) | Primeira maquete apresentada; aguardando avaliação antes de integrar e validar caminhada | Reaproveitamento compatível da 004 e seis referências de exatidão |
 | [086 · Núcleo de agendas NPC](086-npc-schedule-core/spec.md) | Core e simulador validados em .NET; importação e compilação Unity pendentes | Executor físico em entrega separada |
 | [Backlog · Primeiro encontro com Artur](backlog/encontro-com-artur/spec.md) | Proposta adiada | Cais e caminhada |
+| [Backlog · Missões secundárias dos moradores](backlog/missoes-secundarias-moradores/spec.md) | Ideia de design registrada; aguarda aprovação, sem spec numerada | Diálogos, inventário e coletáveis, mapa da praia |
 | Backlog · Vila explorável e rotinas | Proposta futura; sem spec própria | Cais, caminhada e validação visual |
 | Backlog · Arquivos, partidas e dedução da regra | Proposta futura; sem numeração de spec reservada | 001 e lugares relevantes da 003 |
 | Backlog · Possessão e consequências | Proposta futura; sem numeração de spec reservada | Arquivos, partidas e decisões narrativas do GDD |
