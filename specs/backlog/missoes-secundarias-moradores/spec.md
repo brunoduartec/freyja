@@ -126,6 +126,23 @@ O usuário descreveu como todas essas missões se encaixam no jogo. A missão pr
 4. **Missões se encadeiam.** Uma missão pode render o item ou a confiança que destrava outra. Por exemplo, a horta rende a confiança, a confiança rende a vara e a vara rende a garrafa.
 5. **O mistério não fica refém.** Vale o princípio 4 abaixo: nenhuma conclusão central depende só de uma pendência.
 
+## Mais oito missõezinhas (aprovadas em 08/12/2026)
+
+Propostas na conversa e aprovadas pelo usuário em 08/12/2026. Cada uma começa numa fala casual que abre uma pendência no caderno e rende uma pista ou a confiança do morador. Os lugares são os da planta nova do mapa (v3).
+
+| # | Missão | Quem e onde | Fala que abre | O que o jogador faz | O que rende |
+| --- | --- | --- | --- | --- | --- |
+| 1 | A galinha fugida | Dalva Seixas, galinheiro e mata leste | "Uma galinha fugiu para o mato." | Acha a galinha na mata e a leva de volta. | Dalva conta um boato e depois volta para corrigi-lo, o que ensina a diferença entre boato e fato. |
+| 2 | A lanterna da Nina | Nina Marçal, oficina | Ela consertaria uma lanterna velha se tivesse uma peça, mas Raul não empresta as ferramentas. | Consegue a peça no galpão ou acha madeira trazida pelo mar na praia. | Uma lanterna que serve para atravessar o túnel escuro da mina. Liga a oficina à missão da ilhota. |
+| 3 | Os desenhos da Bia | Bia Pires, vila e cais | "O vento levou meus desenhos." | Acha três folhas espalhadas pela vila. | Um desenho mostra um barco ou uma pessoa no cais numa hora em que ninguém deveria estar lá. |
+| 4 | O livro que não voltou | Teresa Faria, salão comunitário | Alguém nunca devolveu um livro da troca. | Descobre com quem está o livro e o devolve. | Dentro há uma foto ou anotação antiga ligada à bruxa ou a alguém que partiu. |
+| 5 | A calha entupida | Osvaldo Seixas, cisterna | A calha entupiu e ele não sobe mais lá. | Sobe e tira as folhas e o ninho. | Osvaldo, que fala pouco, conta um barulho estranho que ouviu à noite. Segue o padrão de ajudar no trabalho. |
+| 6 | As luzes antes da noite | Marina Costa, cais e largo | No fim da tarde, não vai dar tempo de acender todos os lampiões. | Acende os lampiões correndo contra o pôr do sol. | Marina conta quem anda pela vila à noite. Liga-se à vida noturna. |
+| 7 | O remédio de Helena | Inês Costa, Casa Batista | Inês esqueceu de levar algo para Helena e está presa num atendimento. | Faz a entrega na casa dos Batista. | Inês não revela segredos, mas a visita aproxima o jogador da família de Ivo, que passa a confiar nele. |
+| 8 | O esconderijo das crianças | Duda, Tomás e Bia, mata leste (segredo D) | Tomás deixa escapar que eles têm um lugar secreto. | Duda só deixa entrar se o jogador passar num teste das crianças, como achar o esconderijo sozinho seguindo dicas. | As coisas que as crianças viram e não contaram aos adultos. |
+
+**Pendências destas missões:** o conteúdo exato de cada pista, a ordem em que ficam disponíveis, como cada uma reage a uma possessão ativa e o teste exato das crianças.
+
 ## Um padrão: ajudar no trabalho para ganhar tempo e confiança
 
 As missões do pão e da horta têm a mesma forma. O morador está ocupado demais para conversar, o jogador ajuda no trabalho do dia e, em troca, ganha tempo de conversa e a confiança da pessoa. Esse padrão serve para outros moradores, usando as rotinas do GDD: remendar redes com Rosa, carregar água com Osvaldo ou recolher ovos com Dalva. O jogador conhece a vila fazendo parte dela, e isso combina com a festa, que depende de cada morador querer contribuir.
