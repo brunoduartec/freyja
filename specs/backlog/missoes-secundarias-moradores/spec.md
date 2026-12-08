@@ -4,7 +4,7 @@
 
 ## Ideia do usuário
 
-Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírito das tarefas paralelas de jogos de aventura em 3D. O primeiro exemplo é a missão do chapéu, e o segundo, a do pão (abaixo). Na missão do chapéu, uma das pistas está num papel dentro de um chapéu que acabou na cabeça de uma criança. A criança passa o dia brincando com ele. Um adulto comenta que tinha anotado algo de que não se lembra mais e que o papel estava no chapéu. O jogador reconhece o chapéu na criança e vai falar com ela. A criança só conta, ou entrega, o que está no papel depois que o jogador trouxer três caranguejos da praia.
+Ter várias missõezinhas curtas, que algum morador pede ao jogador, no espírito das tarefas paralelas de jogos de aventura em 3D. Os exemplos, descritos abaixo, são o chapéu, o pão e a horta. Na missão do chapéu, uma das pistas está num papel dentro de um chapéu que acabou na cabeça de uma criança. A criança passa o dia brincando com ele. Um adulto comenta que tinha anotado algo de que não se lembra mais e que o papel estava no chapéu. O jogador reconhece o chapéu na criança e vai falar com ela. A criança só conta, ou entrega, o que está no papel depois que o jogador trouxer três caranguejos da praia.
 
 ## Primeira missão: o chapéu do Tomás
 
@@ -47,6 +47,29 @@ Ideia do usuário em 08/12/2026: uma família que faz pão não tem tempo de con
 
 **Ganho extra:** a rota passa pela porta de várias casas cedo. Isso apresenta o mapa das casas e as rotinas da manhã, e o jogador pode notar algo diferente numa delas.
 
+## Terceira missão: ajudar a plantar na horta
+
+Ideia do usuário em 08/12/2026: um morador que vive ocupado na plantação nunca consegue conversar. O jogador oferece ajuda e planta um pouco com ele. Com o trabalho adiantado, o morador tem tempo, o jogador participa da vida da vila, ganha confiança e recebe uma dica.
+
+| Papel | Proposta | Por quê |
+| --- | --- | --- |
+| **Quem planta** | **Mauro Neves** (A1, 43 anos), nas hortas da encosta. | O GDD diz que ele mantém as hortas, aceita trabalho extra para poupar a família e foge de conflito. É alguém que nunca para para conversar. |
+| **Família por perto** | Joaquim (mudas e sementes) e Duda (ajuda a colher). | Plantar com Mauro pode render também uma fala de Joaquim ou uma provocação de Duda. Se Joaquim for o dono do chapéu, as duas missões se cruzam na mesma casa. |
+| **Onde** | As hortas atrás da vila, na rota dos fundos. | A horta já aparece no plano de missões, como indicação para achar a lagarta na M02, e há props de horta na spec 144. |
+
+**Sequência proposta.**
+
+1. O jogador tenta falar com Mauro, que responde curto e continua trabalhando.
+2. O jogador se oferece para ajudar. Mauro aceita e mostra o que fazer.
+3. O jogador planta algumas mudas num canteiro. É uma ação simples e repetida, que deve ser agradável e curta.
+4. Com o canteiro pronto, Mauro descansa e conversa. Dá uma dica e passa a tratar o jogador com mais confiança.
+
+**Teste da ideia:** o jogador entende sem explicação que ajudar abre a conversa, termina o plantio em poucos minutos e sai com uma dica e uma mudança visível no jeito de Mauro falar com ele.
+
+## Um padrão: ajudar no trabalho para ganhar tempo e confiança
+
+As missões do pão e da horta têm a mesma forma. O morador está ocupado demais para conversar, o jogador ajuda no trabalho do dia e, em troca, ganha tempo de conversa e a confiança da pessoa. Esse padrão serve para outros moradores, usando as rotinas do GDD: remendar redes com Rosa, carregar água com Osvaldo ou recolher ovos com Dalva. O jogador conhece a vila fazendo parte dela, e isso combina com a festa, que depende de cada morador querer contribuir.
+
 ## Princípios para as próximas missõezinhas
 
 1. **Sempre começam num morador.** Um pedido, um comentário ou uma troca nascem da rotina e da personalidade descritas no GDD.
@@ -66,6 +89,8 @@ Ideia do usuário em 08/12/2026: uma família que faz pão não tem tempo de con
 - **Pão: entrega nas casas.** O GDD diz que Joana entrega as fornadas na venda. A ideia nova é entregar na frente das casas. Falta confirmar se a rotina dela muda no GDD ou se a entrega em casa é só para alguns moradores.
 - **Pão: que informação e quantas casas.** Falta escolher a pista, quem a conta e quantas portas a rota tem para caber numa manhã.
 - **Pão: horário.** Com a regra da meia-noite proposta no PR 2, a entrega cedo pede que o jogador já esteja em terra de manhã. Falta decidir se a missão está disponível depois de uma noite no barco, que parece o caso mais natural.
+- **Confiança.** O GDD não tem um sistema de confiança. Falta decidir se ela é só narrativa (falas que mudam e portas que se abrem) ou um valor registrado por morador. A versão narrativa é mais simples e parece suficiente para começar.
+- **Horta: quem e qual dica.** Mauro é a sugestão. Falta escolher a dica e quantas mudas o jogador planta.
 - **Quantas missões e quem dá.** Falta uma lista de outras missõezinhas, uma por casa ou por morador.
 
 ## Próximo passo
