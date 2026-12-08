@@ -1,7 +1,9 @@
 # Renderização direta pela câmera do jogo
 
-**Branch** `164-render-camera-direta`  
-**Criada em** 2026-12-07  
+**Branch** `164-render-camera-direta`
+
+**Criada em** 2026-12-07
+
 **Estado** Aprovada em 2026-12-07
 
 ## Cenário de uso e testes
