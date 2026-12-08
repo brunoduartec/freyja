@@ -20,6 +20,7 @@ namespace Freyja.Prototype
         [SerializeField] private LayerMask solidMask;
         [SerializeField] private Text controlsText;
         [SerializeField] private GameObject controlsPanel;
+        [SerializeField] private Freyja.Environment.CoastalDayNight worldClock;
         [SerializeField] private string controlsTitle = "CAMINHAR PELO CAIS";
         [SerializeField] private float fallHeight = -0.5f;
         [SerializeField] private Bounds recoveryBounds = new Bounds(new Vector3(0, 4, -3), new Vector3(28, 20, 30));
@@ -27,6 +28,7 @@ namespace Freyja.Prototype
         private InputAction move, look, release, resume, sprint, jump;
         private bool focused, captured, initialized, suppressFirstSample;
         private bool modalOpen;
+        private int modalClosedFrame = -1;
         private Vector3 safePosition;
         private Quaternion safeRotation;
         public CaisCameraRig CameraRig => cameraRig;
@@ -101,7 +103,8 @@ namespace Freyja.Prototype
                 ReleaseControl();
                 return;
             }
-            if (captured && (release.WasPressedThisFrame() || Cursor.lockState != CursorLockMode.Locked))
+            if (captured && ((Time.frameCount != modalClosedFrame && release.WasPressedThisFrame()) ||
+                Cursor.lockState != CursorLockMode.Locked))
             {
                 ReleaseControl();
                 return;
@@ -144,8 +147,13 @@ namespace Freyja.Prototype
         {
             if (modalOpen == open) return;
             modalOpen = open;
+            if (worldClock != null) worldClock.IsPaused = open;
             if (open) ReleaseControl();
-            else if (recaptureOnClose) CaptureControl();
+            else if (recaptureOnClose)
+            {
+                modalClosedFrame = Time.frameCount;
+                CaptureControl();
+            }
         }
 
         public void ReleaseControl()
@@ -184,6 +192,7 @@ namespace Freyja.Prototype
         private void Fail(string message)
         {
             initialized = false;
+            if (worldClock != null) worldClock.IsPaused = false;
             ReleaseControl();
             if (controlsPanel != null) controlsPanel.SetActive(true);
             if (controlsText != null) controlsText.text = "Cena indisponivel: " + message;
@@ -205,6 +214,7 @@ namespace Freyja.Prototype
         private void OnDisable()
         {
             initialized = false;
+            if (worldClock != null) worldClock.IsPaused = false;
             ReleaseControl();
             move?.Dispose(); look?.Dispose(); release?.Dispose(); resume?.Dispose();
             sprint?.Dispose();

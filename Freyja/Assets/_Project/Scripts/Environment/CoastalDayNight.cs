@@ -22,6 +22,7 @@ namespace Freyja.Environment
 #endif
 
         public float Hour => Mathf.Repeat(hour, 24f);
+        public bool IsPaused { get; set; }
         public bool AdvancesAutomatically
         {
             get => advanceClock;
@@ -106,7 +107,7 @@ namespace Freyja.Environment
 #if UNITY_EDITOR
             calendarDelta *= editorCalendarRate;
 #endif
-            if (advanceClock)
+            if (advanceClock && !IsPaused)
                 hour = Mathf.Repeat(hour + calendarDelta * 24f / Mathf.Max(1f, cycleSeconds), 24f);
 
             cloudTravel = Mathf.Repeat(cloudTravel + delta * 0.004f, 10f);

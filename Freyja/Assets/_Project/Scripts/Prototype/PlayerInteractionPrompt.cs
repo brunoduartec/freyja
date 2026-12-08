@@ -17,6 +17,7 @@ namespace Freyja.Prototype
         [SerializeField] private Text promptText;
         [SerializeField] private InputActionReference interactAction;
         [SerializeField] private IslandDialogue dialogue;
+        [SerializeField] private IslandInterfacePanels panels;
         [SerializeField] private CoastalDayNight clock;
         [SerializeField] private NpcWorldRuntimeDriver calendar;
 
@@ -120,9 +121,14 @@ namespace Freyja.Prototype
                 interaction.State == PlayerInteractionState.Idle && dialogue != null && dialogue.isActiveAndEnabled
                 ? dialogue.ExplorationActionLabel : null;
 
+            string inspectionAction = exploring && !gamepadActive && interaction.State == PlayerInteractionState.Idle
+                ? panels?.InspectionAction : null;
+
             if (exploring && interact.WasPressedThisFrame())
             {
-                if (storyAction != null)
+                if (inspectionAction != null)
+                    panels.TryInspect();
+                else if (storyAction != null)
                 {
                     dialogue.TryExplorationAction();
                     storyAction = dialogue.ExplorationActionLabel;
@@ -136,7 +142,7 @@ namespace Freyja.Prototype
 
             // A conversa pode abrir o modal no mesmo frame que consome a entrada.
             exploring &= session == null || (session.IsCaptured && !session.IsModalOpen);
-            string action = exploring ? storyAction ?? (physical.Visible ? physical.Label : null) : null;
+            string action = exploring ? inspectionAction ?? storyAction ?? (physical.Visible ? physical.Label : null) : null;
             RefreshAction(action);
 
             if (clockLabel == null) return;
