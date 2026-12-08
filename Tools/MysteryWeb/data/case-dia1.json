@@ -1864,5 +1864,225 @@
       "lostSources": []
     }
   ],
-  "assets": []
+  "assets": [],
+  "guidance": {
+    "objectives": [
+      {
+        "id": "O1",
+        "conclusion": "C1",
+        "text": "O que está por trás da partida de Ivo?",
+        "hint": "Luana não acredita que o pai quis ir. O aviso de embarque deve estar afixado no galpão do cais."
+      },
+      {
+        "id": "O2",
+        "conclusion": "C2",
+        "text": "Por que Artur tem tanta pressa em ver vocês partirem?",
+        "hint": "Compare o que Artur diz com o que está escrito. O caderno de chegadas e partidas fica no galpão."
+      },
+      {
+        "id": "O3",
+        "conclusion": "C3",
+        "text": "O que mudou em Artur desde a manhã?",
+        "hint": "Quem convive com Artur nota o que ele deixou de fazer. Rosa e Caio podem ter visto."
+      },
+      {
+        "id": "O4",
+        "conclusion": "C7",
+        "text": "Existe algo capaz de devolver Artur ao que ele era?",
+        "hint": "Rosa e Joaquim conhecem coisas da ilha que já ajudaram alguém assim."
+      },
+      {
+        "id": "O5",
+        "conclusion": "C4",
+        "text": "Onde se encontra isso?",
+        "hint": "Quem falou disso também falou de onde. Depois de ouvir, vá conferir com os próprios olhos."
+      },
+      {
+        "id": "O6",
+        "conclusion": "C5",
+        "text": "O que a vila realmente toma como sinal de perigo?",
+        "hint": "Compare o que a vila diz com o caderno do cais e com o registro de quem ficou a bordo."
+      },
+      {
+        "id": "O7",
+        "conclusion": "C6",
+        "text": "Quem a vila deixou de lado, e por quê?",
+        "hint": "Rosa e Joaquim lembram de quem ficou de fora. A enseada guarda marcas antigas."
+      }
+    ],
+    "immediate": [
+      "e02",
+      "e03"
+    ],
+    "openAtStart": [
+      "luana",
+      "artur",
+      "nuno",
+      "rita"
+    ],
+    "leads": [
+      {
+        "id": "L01",
+        "afterEvidence": null,
+        "target": {
+          "type": "character",
+          "id": "luana"
+        },
+        "text": "Luana: «Não entendo meu pai. Se quiser saber o que houve, pergunte, mas ouça com calma.»"
+      },
+      {
+        "id": "L02",
+        "afterEvidence": null,
+        "target": {
+          "type": "place",
+          "id": "Galpão do cais"
+        },
+        "text": "Caderno: Artur confere os registros a cada contagem. Os avisos e registros do cais ficam no galpão."
+      },
+      {
+        "id": "L03",
+        "afterEvidence": null,
+        "target": {
+          "type": "character",
+          "id": "rita"
+        },
+        "text": "Caderno: Rita anota tudo no balcão da venda e não gosta de meias verdades."
+      },
+      {
+        "id": "L04",
+        "afterEvidence": "e03",
+        "target": {
+          "type": "character",
+          "id": "artur"
+        },
+        "text": "Caderno: Artur repetiu a pergunta sobre a partida. Vale ficar mais um pouco perto dele."
+      },
+      {
+        "id": "L05",
+        "afterEvidence": "e06",
+        "target": {
+          "type": "place",
+          "id": "Sala comunitária"
+        },
+        "text": "Rita: «Quem quiser ver como a vila se enxerga, olhe as fotos e papéis da sala comunitária.»"
+      },
+      {
+        "id": "L06",
+        "afterEvidence": "e01",
+        "target": {
+          "type": "character",
+          "id": "nuno"
+        },
+        "text": "Caderno: o visto no canto do aviso é de Nuno. Pergunte a ele o que o visto significa."
+      },
+      {
+        "id": "L07",
+        "afterEvidence": "e04",
+        "target": {
+          "type": "character",
+          "id": "rosa"
+        },
+        "text": "Caderno: a contagem lembra o que Rosa dizia de outros tempos. Pergunte a ela por Celina."
+      },
+      {
+        "id": "L08",
+        "afterEvidence": "e07",
+        "target": {
+          "type": "character",
+          "id": "joaquim"
+        },
+        "text": "Luana: «Joaquim mora afastado e compara tudo com o cultivo. Ele sabe ler essa foto.»"
+      },
+      {
+        "id": "L09",
+        "afterEvidence": "e12",
+        "target": {
+          "type": "character",
+          "id": "rosa"
+        },
+        "text": "Caderno: Rosa conhece Artur há mais tempo que todos. Pergunte como ele estava antes."
+      },
+      {
+        "id": "L10",
+        "afterEvidence": "e11",
+        "target": {
+          "type": "character",
+          "id": "caio"
+        },
+        "text": "Caderno: há folhas rasgadas no cais, e Caio passa o dia por lá. Pergunte o que ele viu."
+      },
+      {
+        "id": "L11",
+        "afterEvidence": "e23",
+        "target": {
+          "type": "character",
+          "id": "caio"
+        },
+        "text": "Caderno: Caio desvia quando falam do pai. Talvez fale se souber o que a mãe percebeu."
+      },
+      {
+        "id": "L12",
+        "afterEvidence": "e13",
+        "target": {
+          "type": "place",
+          "id": "Horta da encosta"
+        },
+        "text": "Rosa: «Quem não acredita no que eu digo que vá ver onde falei.»"
+      },
+      {
+        "id": "L13",
+        "afterEvidence": "e14",
+        "target": {
+          "type": "place",
+          "id": "Horta da encosta"
+        },
+        "text": "Caio: «Não conto de novo. Vá olhar onde eu disse e tire suas conclusões.»"
+      },
+      {
+        "id": "L14",
+        "afterEvidence": "e09",
+        "target": {
+          "type": "character",
+          "id": "rosa"
+        },
+        "text": "Caderno: Rosa se calou ao falar de Celina. Há outra pessoa na história. Pergunte de novo."
+      },
+      {
+        "id": "L15",
+        "afterEvidence": "e09",
+        "target": {
+          "type": "place",
+          "id": "Casa dos Marçal (B1)"
+        },
+        "text": "Caderno: Rosa guardou algo de Celina em casa. Vale conferir na casa dos Marçal."
+      },
+      {
+        "id": "L16",
+        "afterEvidence": "e04",
+        "target": {
+          "type": "place",
+          "id": "Enseada"
+        },
+        "text": "Caderno: o caderno só vai até certo ponto. A enseada guarda marcas mais antigas."
+      },
+      {
+        "id": "L17",
+        "afterEvidence": "e17",
+        "target": {
+          "type": "character",
+          "id": "joaquim"
+        },
+        "text": "Caderno: Joaquim falou do número, mas se calou sobre quem a vila deixou de lado."
+      },
+      {
+        "id": "L18",
+        "afterEvidence": "e12",
+        "target": {
+          "type": "place",
+          "id": "Cais"
+        },
+        "text": "Caderno: Artur passa o dia no cais. Confira o que ficou por lá."
+      }
+    ]
+  }
 }

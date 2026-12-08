@@ -47,7 +47,7 @@ test('export contém apenas version, caseId, seed, summary e events', () => {
   let log = createLog({caseId: 'dia1', seed: 3});
   log = logEvent(log, 'deliver', {characterId: 'artur', correct: false, cost: 2});
   const parsed = JSON.parse(exportLog(log, day, ['e01']));
-  assert.deepEqual(Object.keys(parsed), ['version', 'caseId', 'seed', 'summary', 'clues', 'events']);
+  assert.deepEqual(Object.keys(parsed), ['version', 'caseId', 'seed', 'summary', 'clues', 'leads', 'events']);
   assert.deepEqual(Object.keys(parsed.summary), [
     'caseId', 'seed', 'outcome', 'wrongDeliveries', 'remaining', 'victim', 'evidenceCount', 'events',
   ]);
@@ -72,4 +72,17 @@ import { createLog as cl, exportLog as el } from '../src/session-log.mjs';
 test2('exportLog lista pistas obtidas com a ação', () => {
   const out = JSON.parse(el(cl({caseId: 'c', seed: 1}), {outcome: null, wrongDeliveries: 0, remaining: 20, victim: null}, ['e01','e02'], {e01: 1}));
   assert2.deepEqual(out.clues, [{evidenceId: 'e01', atAction: 1}, {evidenceId: 'e02', atAction: null}]);
+});
+
+test('eventos lead e clue aceitam leadId e state; export resume encaminhamentos', () => {
+  let log = createLog({caseId: 'dia1', seed: 3});
+  log = logEvent(log, 'clue', {evidenceId: 'e02', remaining: 14, nome: 'x'});
+  log = logEvent(log, 'lead', {leadId: 'L1', state: 'shown'});
+  log = logEvent(log, 'lead', {leadId: 'L2', state: 'shown'});
+  log = logEvent(log, 'lead', {leadId: 'L1', state: 'followed', texto: 'livre'});
+  assert.deepEqual(log.events[3], {n: 4, type: 'lead', leadId: 'L1', state: 'followed'});
+  assert.equal('nome' in log.events[0], false);
+  const out = JSON.parse(exportLog(log, day, ['e02'], {e02: 0}));
+  assert.deepEqual(out.leads, {shown: ['L1', 'L2'], followed: ['L1'], ignored: ['L2']});
+  assert.deepEqual(out.clues, [{evidenceId: 'e02', atAction: 0}]);
 });

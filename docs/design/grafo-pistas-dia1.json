@@ -6,8 +6,8 @@
   "possible_victims": ["raul", "lidia", "marina"],
   "evidence": [
     {"id": "E01", "text": "Aviso de embarque no galpão com a passagem de Ivo prevista", "nature": "observation", "source": "galpao", "access": "explore", "origin_id": "O-aviso", "requires": []},
-    {"id": "E02", "text": "Tira azul na manga de Ivo", "nature": "observation", "source": "ivo", "access": "explore", "origin_id": "O-tira", "requires": []},
-    {"id": "E03", "text": "Artur conta a população e pergunta quando os visitantes partem", "nature": "observation", "source": "artur", "access": "talk", "origin_id": "O-contagem-artur", "requires": []},
+    {"id": "E02", "text": "Tira azul na manga de Ivo", "nature": "observation", "source": "ivo", "access": "explore", "origin_id": "O-tira", "requires": [], "immediate": true},
+    {"id": "E03", "text": "Artur conta a população e pergunta quando os visitantes partem", "nature": "observation", "source": "artur", "access": "talk", "origin_id": "O-contagem-artur", "requires": [], "immediate": true},
     {"id": "E04", "text": "Caderno de chegadas e partidas do cais", "nature": "observation", "source": "galpao", "access": "explore", "origin_id": "O-caderno", "requires": []},
     {"id": "E05", "text": "Nuno confirma que o visto registra a entrega do aviso", "nature": "testimony", "source": "nuno", "access": "talk", "origin_id": "O-nuno", "requires": ["E01"], "reliability": "true"},
     {"id": "E06", "text": "Rita explica a conta da venda e o raciocínio da vila sobre os Batista", "nature": "testimony", "source": "rita", "access": "talk", "origin_id": "O-rita", "requires": [], "reliability": "true"},
@@ -40,6 +40,7 @@
     {"id": "visto-aceitou", "true": false, "refutedBy": ["E29"], "assertedBy": ["E28"]},
     {"id": "assinatura-pedido", "true": true, "supportedBy": ["E29"]}
   ],
+  "start_conclusions": ["C1", "C2", "C3"],
   "conclusions": [
     {"id": "C1", "text": "Ivo foi marcado para partir porque a vila escolheu quem sai", "alternatives": [["E01", "E02"], ["E06", "E07"], ["E05"]]},
     {"id": "C2", "text": "Artur quer que os visitantes saiam por causa da contagem em terra", "alternatives": [["E03", "E04"], ["E09", "E17"]]},

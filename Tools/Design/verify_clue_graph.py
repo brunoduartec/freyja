@@ -99,6 +99,15 @@ def main(path):
         if len(modes) < 2:
             warnings.append({"type": "single_access_mode", "conclusion": c["id"], "mode": sorted(modes)})
 
+    # início guiado (spec 162): conclusões de abertura devem sair em até 2 ações
+    # (pistas marcadas "immediate" não gastam ação)
+    for c in g["conclusions"]:
+        if c["id"] not in g.get("start_conclusions", []):
+            continue
+        costs = [len([i for i in closure(alt) if i in ev and not ev[i].get("immediate")]) for alt in c["alternatives"]]
+        if not costs or min(costs) > 2:
+            warnings.append({"type": "slow_start", "conclusion": c["id"], "min_actions": min(costs) if costs else None})
+
     unused = sorted(i for i in set(ev) - used if ev[i].get("role") not in ("trap", "refuter"))
     if unused:
         warnings.append({"type": "unused_evidence", "evidence": unused})

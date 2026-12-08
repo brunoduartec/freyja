@@ -5,7 +5,8 @@ import { createLog, logEvent, exportLog } from './session-log.mjs';
 import { renderMap, bindMap } from './views/map.mjs';
 import { renderDialogue, renderTopics, bindDialogue } from './views/dialogue.mjs';
 import { renderEvidence, renderExaminedLines, bindEvidence } from './views/evidence.mjs';
-import { renderDayBar, renderCaterpillar, renderDayHypothesis, renderSunset } from './views/day.mjs';
+import { currentObjective, activeLeads, idleHint, initialKnown, openPeople } from './guidance.mjs';
+import { renderDayBar, renderObjective, renderCaterpillar, renderDayHypothesis, renderSunset } from './views/day.mjs';
 import { renderNotebook } from './views/notebook.mjs';
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -43,8 +44,16 @@ let notebookTab = 'facts';
 let confrontText = '';
 let deliverTargetId = '';
 let asked = new Set();
+// Orientação (spec 162): só ativa com case.guidance no modo day.
+let examined = new Set();
+let reached = new Set();
+let seenLeads = new Set();
+let followedLeads = new Set();
+let showAll = false;
+let actionsSinceClue = 0;
 
 const isDayCase = () => data?.profile === 'day';
+const hasGuidance = () => isDayCase() && Boolean(data.guidance);
 const randomSeed = () => Math.floor(Math.random() * 4294967296);
 const spent = () => data.clock.actions - day.remaining;
 
@@ -80,6 +89,23 @@ function startDay(seed, keepLog = false) {
   confrontText = '';
   deliverTargetId = '';
   asked = new Set();
+  examined = new Set();
+  reached = new Set();
+  seenLeads = new Set();
+  followedLeads = new Set();
+  showAll = false;
+  actionsSinceClue = 0;
+  if (hasGuidance()) {
+    // Pistas imediatas: sem custo, knownAt 0.
+    const known = new Set(state.knownEvidence);
+    for (const id of initialKnown(data)) {
+      if (known.has(id) || !data.evidence.some(item => item.id === id)) continue;
+      known.add(id);
+      log = logEvent(log, 'clue', {evidenceId: id, remaining: day.remaining});
+    }
+    state = {...state, knownEvidence: [...known]};
+    recordKnown();
+  }
   selectedCharacterId = null;
   selectedEvidenceIds = [];
   selectedHypothesisId = '';
@@ -88,6 +114,41 @@ function startDay(seed, keepLog = false) {
   notice = '';
   syncUrl(`case=${caseKey}&seed=${seed}`);
   render();
+}
+
+function guideCtx() {
+  const free = {...state, dialogue: null};
+  return {
+    knownEvidence: state.knownEvidence,
+    askedInteractions: [...asked],
+    examinedInteractions: [...examined],
+    // Objetivo avança quando há peças que sustentam a conclusão (não exige propor): orientação, não prova.
+    reachedHypotheses: [...new Set([...reached, ...data.hypotheses.filter(h => h.alternatives.some(alt => alt.evidenceIds.every(id => state.knownEvidence.includes(id)))).map(h => h.id)])],
+    actionsSinceClue,
+    seenLeads: [...seenLeads],
+    availableInteractionIds: availableActions(data, free).map(item => item.interactionId).filter(Boolean),
+  };
+}
+
+// Exibe encaminhamentos novos (log 'shown') e marca como seguido o que a ação acabou de tocar.
+function trackLeads(activeBefore, action, ok) {
+  if (ok && (action.type === 'talk' || action.type === 'examine' || action.type === 'present')) {
+    const interaction = data.interactions.find(item => item.id === action.interactionId);
+    for (const lead of activeBefore) {
+      const hit = lead.target?.type === 'character' ? interaction?.characterId === lead.target.id : interaction?.point?.label === lead.target?.id;
+      if (!hit || followedLeads.has(lead.id)) continue;
+      followedLeads.add(lead.id);
+      log = logEvent(log, 'lead', {leadId: lead.id, state: 'followed'});
+    }
+  }
+}
+
+function showNewLeads() {
+  for (const lead of activeLeads(data, guideCtx())) {
+    if (seenLeads.has(lead.id)) continue;
+    seenLeads.add(lead.id);
+    log = logEvent(log, 'lead', {leadId: lead.id, state: 'shown'});
+  }
 }
 
 function recordKnown() {
@@ -102,7 +163,10 @@ function recordDayAction(action, previousDialogue) {
     // Reler um assunto já ouvido é de graça: só a primeira pergunta gasta ação.
     day = spendAction(day, asked.has(action.interactionId) ? 'reread' : 'talk').day;
     asked.add(action.interactionId);
-  } else if (action.type === 'examine') day = spendAction(day, action.type).day;
+  } else if (action.type === 'examine') {
+    day = spendAction(day, action.type).day;
+    examined.add(action.interactionId);
+  }
   log = logEvent(log, kind, {interactionId: action.interactionId ?? previousDialogue?.interactionId, evidenceId: action.evidenceId, remaining: day.remaining});
 }
 
@@ -119,6 +183,9 @@ function maybeSunset() {
 function act(action) {
   if (isDayCase() && daySunset) return;
   const previousDialogue = state.dialogue;
+  const knownBefore = new Set(state.knownEvidence);
+  const leadsBefore = hasGuidance() ? activeLeads(data, guideCtx()) : [];
+  const spentBefore = day?.remaining;
   const result = applyAction(data, state, action);
   state = result.state;
   feedback = result.feedback || '';
@@ -148,6 +215,11 @@ function act(action) {
   }
   if (isDayCase()) {
     recordKnown();
+    if (hasGuidance()) {
+      if (state.knownEvidence.some(id => !knownBefore.has(id))) actionsSinceClue = 0;
+      else if (day.remaining < spentBefore && ['talk', 'examine'].includes(action.type)) actionsSinceClue += 1;
+      trackLeads(leadsBefore, action, result.ok);
+    }
     maybeSunset();
   }
   render();
@@ -189,6 +261,7 @@ function proposeDay() {
   const evidenceIds = [...selectedEvidenceIds];
   const accepted = canPropose(data, state, hypothesis.id, evidenceIds);
   const outcome = accepted ? 'Sustentada pelas fontes marcadas' : 'Uma das peças não confere ou falta sustentação';
+  if (accepted) reached.add(hypothesis.id);
   proposals = [...proposals, {text: hypothesis.text, evidenceIds, action: spent(), result: outcome}];
   log = logEvent(log, 'propose', {hypothesisId: hypothesis.id, evidenceIds, accepted});
   feedback = `Hipótese registrada no caderno. ${outcome}.`;
@@ -251,8 +324,16 @@ function hypothesisPanel() {
 }
 
 function dayWorkspace(actions) {
+  const guided = hasGuidance();
+  const ctx = guided ? guideCtx() : null;
+  const leads = guided ? activeLeads(data, ctx) : [];
+  const mapGuide = guided ? {
+    leadChars: new Set(leads.filter(l => l.target?.type === 'character').map(l => l.target.id)),
+    leadPlaces: new Set(leads.filter(l => l.target?.type === 'place').map(l => l.target.id)),
+  } : null;
+  const topicGuide = guided ? {openPeople: openPeople(data, ctx), showAll} : null;
   const accuseSupported = deliverTargetId ? canAccuse(data, state, deliverTargetId, selectedEvidenceIds) : null;
-  return `<div class="workspace day-workspace"><div class="left-column">${renderMap(data, state, actions, day.dead, asked)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId, true, asked)}${renderCaterpillar(data, state, day, deliverTargetId, Boolean(state.dialogue), accuseSupported)}</div><aside class="right-column">${renderNotebook(data, state, {tab: notebookTab, selected: selectedEvidenceIds, knownAt, proposals, confrontText})}${renderDayHypothesis(data, state, selectedHypothesisId, selectedEvidenceIds)}</aside></div>`;
+  return `<div class="workspace day-workspace"><div class="left-column">${renderMap(data, state, actions, day.dead, asked, mapGuide)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId, true, asked, topicGuide)}${renderCaterpillar(data, state, day, deliverTargetId, Boolean(state.dialogue), accuseSupported)}</div><aside class="right-column">${renderNotebook(data, state, {tab: notebookTab, selected: selectedEvidenceIds, knownAt, proposals, confrontText, leads})}${renderDayHypothesis(data, state, selectedHypothesisId, selectedEvidenceIds)}</aside></div>`;
 }
 
 function render() {
@@ -285,6 +366,12 @@ function render() {
   const bar = dayMode
     ? renderDayBar(data, day, notice, day.seed)
     : `<section class="scenario-bar" aria-label="Cenário de revisão"><div class="scenario-copy"><span class="eyebrow">Percurso de revisão</span><span class="scenario-title">${escapeHtml(activeScenario?.title)}</span><span class="scenario-opening">${escapeHtml(notice)}</span></div><label class="scenario-field"><span>Trocar cenário</span><select id="scenario-select">${data.scenarios.map(item => `<option value="${escapeHtml(item.id)}" ${item.id === state.scenarioId ? 'selected' : ''}>${escapeHtml(item.title)}</option>`).join('')}</select></label><div class="loss-test"><label for="loss-select">Teste de indisponibilidade</label><div class="loss-controls"><select id="loss-select"><option value="">Escolha uma fonte</option>${peopleOptions}</select><button class="small-button" data-lose ${!lossCharacterId ? 'disabled' : ''}>Simular perda</button></div></div></section>`;
+  let objectivePanel = '';
+  if (dayMode && hasGuidance() && !daySunset) {
+    showNewLeads();
+    const ctx = guideCtx();
+    objectivePanel = renderObjective(currentObjective(data, ctx), idleHint(data, ctx));
+  }
   const workspace = dayMode
     ? (daySunset ? renderSunset(daySunset) : dayWorkspace(actions))
     : `<div class="workspace"><div class="left-column">${renderMap(data, state, actions)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId)}</div><aside class="right-column">${renderEvidence(data, state, selectedEvidenceIds)}${hypothesisPanel()}</aside></div>`;
@@ -294,6 +381,7 @@ function render() {
 
   root.innerHTML = `${caseBar}<header class="masthead"><div><p class="eyebrow">Freyja · investigação narrativa</p><h1>${escapeHtml(data.title)}</h1><p class="subtitle">${escapeHtml(subtitle)}</p></div><div class="case-seal" aria-hidden="true">FM</div></header>
     ${bar}
+    ${objectivePanel}
     ${feedback && !daySunset ? `<p class="feedback" role="status">${escapeHtml(feedback)}</p>` : ''}
     ${workspace}
     ${footer}`;
@@ -348,6 +436,7 @@ function render() {
   root.querySelector('[data-deliver]')?.addEventListener('click', deliverDay);
   root.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => tabDay(button.dataset.tab)));
   root.querySelector('[data-confront]')?.addEventListener('click', confrontDay);
+  root.querySelector('[data-show-all]')?.addEventListener('click', () => { showAll = !showAll; render(); });
   root.querySelector('[data-restart]')?.addEventListener('click', restartDay);
 }
 

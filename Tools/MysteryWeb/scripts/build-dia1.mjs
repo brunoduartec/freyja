@@ -175,6 +175,21 @@ export function buildCase(graph, text, options = {}) {
     scenarios: [{ id: 'dia1', title: 'Dia 1', opening: meta.opening, prepareActions: [], lostSources: [] }],
     assets: [],
   };
+  if (text.guidance) {
+    const g = text.guidance;
+    data.guidance = {
+      ...g,
+      ...(g.immediate ? { immediate: g.immediate.map(low) } : {}),
+      ...(g.leads ? {
+        leads: g.leads.map(lead => {
+          const target = lead.target?.type === 'place'
+            ? { ...lead.target, id: places[lead.target.id]?.label ?? fail(`Lugar ${lead.target.id} do encaminhamento ${lead.id} não existe no texto`) }
+            : lead.target;
+          return { ...lead, ...(lead.afterEvidence != null ? { afterEvidence: low(lead.afterEvidence) } : {}), target };
+        }),
+      } : {}),
+    };
+  }
   return validateCase(data);
 }
 

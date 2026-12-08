@@ -16,9 +16,12 @@ export function renderDialogue(data, state, actions, selectedCharacterId = null)
 }
 
 // day=true: rótulos do Dia 1 («Perguntar» gasta ação; «Mostrar: <peça>» não gasta).
-export function renderTopics(data, state, actions, selectedCharacterId = null, day = false, asked = null) {
+export function renderTopics(data, state, actions, selectedCharacterId = null, day = false, asked = null, guide = null) {
   if (state.dialogue) return '';
-  const people = selectedCharacterId ? data.characters.filter(item => item.id === selectedCharacterId) : data.characters;
+  // guide: {openPeople: ids, showAll}. Sem pessoa escolhida e sem showAll, só os sugeridos.
+  const filtered = guide && !guide.showAll && !selectedCharacterId;
+  const people = selectedCharacterId ? data.characters.filter(item => item.id === selectedCharacterId)
+    : filtered ? data.characters.filter(item => guide.openPeople.includes(item.id)) : data.characters;
   const groups = [];
   for (const person of people) {
     if (!state.aliveSources.includes(person.id)) continue;
@@ -35,7 +38,8 @@ export function renderTopics(data, state, actions, selectedCharacterId = null, d
   }
   if (day) groups.sort((a, b) => b.fresh - a.fresh);
   const hint = day && groups.length ? '<p class="muted small-note">Perguntar gasta 1 ação na primeira vez; reler e mostrar não gastam. Quem tem assunto novo aparece primeiro, marcado com um número.</p>' : '';
-  return `<section class="topic-list" aria-label="Assuntos disponíveis">${hint}${groups.length ? groups.map(g => g.html).join('') : '<p class="muted small-note">Nenhum novo assunto disponível por enquanto.</p>'}</section>`;
+  const toggle = guide && !selectedCharacterId ? `<button type="button" class="small-button" data-show-all data-focus-key="show-all" aria-pressed="${Boolean(guide.showAll)}">${guide.showAll ? 'Mostrar só os sugeridos' : 'Mostrar todos os moradores'}</button>` : '';
+  return `<section class="topic-list" aria-label="Assuntos disponíveis">${hint}${toggle}${groups.length ? groups.map(g => g.html).join('') : '<p class="muted small-note">Nenhum novo assunto disponível por enquanto.</p>'}</section>`;
 }
 
 export function bindDialogue(root, actions, onAction, onAdvance, onClose) {

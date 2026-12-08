@@ -28,6 +28,13 @@
 
 __
 
+## Orientação (spec 162)
+
+- Testadores que souberam a quem procurar nos primeiros 5 minutos: __ de __ (meta: 4 de 5)
+- Primeiro ponto de dúvida, por testador: __
+- Encaminhamentos seguidos × ignorados (do log `leads`): __
+- Sugestão que pareceu entregar a resposta: __
+
 ## Perguntas de mecânica
 
 - Percebeu a mentira? __
