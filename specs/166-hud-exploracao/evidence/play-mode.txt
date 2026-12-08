@@ -1,0 +1,17 @@
+Unity 6000.3.25f1 · Ilha_Principal · Play Mode
+Entrada simulada pelo Input System, com posicionamento do jogador em pontos da cena.
+Compilação concluída. Nenhum erro no Console durante a sessão de validação.
+O Editor registrou erros preexistentes do UnityGLTF na abertura do projeto.
+
+PASS relógio inicial e ação no cais
+PASS painel de entrada oculto
+PASS coleta pela entrada real e aviso
+PASS prompt único de conversa
+PASS conversa abre e oculta HUD
+PASS aviso após registrar pista e sair
+PASS alerta de fim da tarde
+PASS ação some sem alvo
+PASS caderno abre e oculta HUD
+PASS prompt de banco: [E] Sentar
+PASS sentar e rótulo de gamepad: InUse [Botão sul] Levantar
+PASS levantar por gamepad: Idle

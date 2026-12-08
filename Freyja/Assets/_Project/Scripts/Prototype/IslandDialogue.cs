@@ -1,11 +1,12 @@
 using System.Collections.Generic;
+using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Freyja.Prototype
 {
-    public sealed class IslandDialogue : MonoBehaviour
+    public sealed partial class IslandDialogue : MonoBehaviour
     {
         [SerializeField] private CaisSessionController session;
         [SerializeField] private Transform player;
@@ -54,7 +55,6 @@ namespace Freyja.Prototype
             }
         }
 
-        private readonly List<(EntryId Id, EntryKind Kind, string Source, string Text)> notebook = new();
         private Resident[] residents;
         private Resident nearby;
         private Resident speaker;
@@ -62,18 +62,42 @@ namespace Freyja.Prototype
         private Topic reply;
         private bool readingNotebook;
         private bool readingInventory;
-        private Vector2 notebookScroll;
         private Vector2 inventoryScroll;
         private InventoryPickup nearbyPickup;
-        private string pickupMessage;
-        private float pickupMessageUntil;
+        private const float ExplorationNoticeDuration = 2.5f;
+        private string explorationNotice;
+        private float explorationNoticeUntil;
+        private bool pendingNotebookNotice;
         private GUIStyle panelStyle, nameStyle, lineStyle, buttonStyle, promptStyle;
         private GUIStyle subtitleName, subtitleLine, subtitleChoice, subtitleFocus, subtitleExit;
         private Texture2D subtitleGradient, choiceBackground, focusBackground;
         private int focusedChoice = -1;
 
+        public bool HasLocalModal => speaker != null || readingNotebook || readingInventory;
+
+        public bool UsesExplorationHud { get; set; }
+
+        public string ExplorationActionLabel
+        {
+            get
+            {
+                if (!CanExplore) return null;
+                if (nearbyPickup != null) return "Pegar " + nearbyPickup.DisplayName;
+                return nearby != null ? "Conversar com " + nearby.Name : null;
+            }
+        }
+
+        public string ExplorationNotice => CanExplore && Time.unscaledTime < explorationNoticeUntil
+            ? explorationNotice : null;
+
+        private bool CanExplore => isActiveAndEnabled && session != null && session.IsInitialized &&
+            session.IsCaptured && !session.IsModalOpen && player != null &&
+            speaker == null && !readingNotebook && !readingInventory;
+
         private void Awake()
         {
+            clock = FindFirstObjectByType<CoastalDayNight>();
+            calendar = FindFirstObjectByType<NpcWorldRuntimeDriver>();
             residents = new[]
             {
                 new Resident(nuno, "Nuno Pires", "Se é sobre o barco, fale baixo, por favor.",
@@ -99,14 +123,23 @@ namespace Freyja.Prototype
         {
             if (session == null || player == null || !session.IsInitialized) return;
             var keyboard = Keyboard.current;
-            if (speaker != null || readingNotebook || readingInventory)
+            if (HasLocalModal)
             {
-                if (keyboard?.escapeKey.wasPressedThisFrame == true ||
-                    (readingNotebook && keyboard?.tabKey.wasPressedThisFrame == true) ||
-                    (readingInventory && keyboard?.iKey.wasPressedThisFrame == true) ||
-                    (speaker != null && !InReach(speaker)))
+                bool escape = keyboard?.escapeKey.wasPressedThisFrame == true;
+                if (speaker != null && !InReach(speaker))
                     ClosePanel();
-                else if (speaker != null && keyboard != null)
+                else if (escape && choosingEvidence)
+                    choosingEvidence = false;
+                else if (escape && shownEvidence != null)
+                    shownEvidence = null;
+                else if (readingNotebook && keyboard?.mKey.wasPressedThisFrame == true)
+                    SelectNotebookView(notebookView == NotebookView.Map ? NotebookView.Questions : NotebookView.Map);
+                else if (escape && readingNotebook && notebookView == NotebookView.Map)
+                    SelectNotebookView(NotebookView.Questions);
+                else if (escape || (readingNotebook && keyboard?.tabKey.wasPressedThisFrame == true) ||
+                    (readingInventory && keyboard?.iKey.wasPressedThisFrame == true))
+                    ClosePanel();
+                else if (speaker != null && !choosingEvidence && keyboard != null)
                     HandleChoiceInput(keyboard);
                 return;
             }
@@ -117,36 +150,61 @@ namespace Freyja.Prototype
             nearbyPickup = session.IsCaptured && inventory != null
                 ? inventory.FindNearby(player.position, residentDistance)
                 : null;
-            if (!session.IsCaptured || keyboard == null) return;
-            if (keyboard.tabKey.wasPressedThisFrame)
+            if (!CanExplore) return;
+            if (pendingNotebookNotice)
             {
-                readingNotebook = true;
-                notebookScroll = Vector2.zero;
-                session.SetModalOpen(true);
+                pendingNotebookNotice = false;
+                ShowExplorationNotice("Registrado no caderno");
             }
+
+            if (keyboard == null) return;
+            if (keyboard.mKey.wasPressedThisFrame)
+            {
+                if (OpenNotebook()) SelectNotebookView(NotebookView.Map);
+            }
+            else if (keyboard.tabKey.wasPressedThisFrame)
+                OpenNotebook();
             else if (inventory != null && keyboard.iKey.wasPressedThisFrame)
             {
                 readingInventory = true;
                 inventoryScroll = Vector2.zero;
                 session.SetModalOpen(true);
             }
-            else if (keyboard.eKey.wasPressedThisFrame)
+            else if (!UsesExplorationHud && keyboard.eKey.wasPressedThisFrame)
+                TryExplorationAction();
+        }
+
+        public bool OpenNotebook()
+        {
+            if (!CanExplore) return false;
+            readingNotebook = true;
+            SelectNotebookView(NotebookView.Questions);
+            session.SetModalOpen(true);
+            return true;
+        }
+
+        public bool TryExplorationAction()
+        {
+            if (!CanExplore) return false;
+            if (nearbyPickup != null)
             {
-                if (nearbyPickup != null)
-                {
-                    if (inventory.TryCollect(nearbyPickup))
-                    {
-                        pickupMessage = "Guardado: " + nearbyPickup.DisplayName;
-                        pickupMessageUntil = Time.unscaledTime + 2.5f;
-                    }
-                    nearbyPickup = null;
-                    nearby = null;
-                }
-                else if (nearby != null)
-                {
-                    OpenConversation(nearby);
-                }
+                var pickup = nearbyPickup;
+                nearbyPickup = null;
+                nearby = null;
+                if (inventory == null || !inventory.TryCollect(pickup)) return false;
+                ShowExplorationNotice("Guardado: " + pickup.DisplayName);
+                return true;
             }
+
+            if (nearby == null || !InReach(nearby)) return false;
+            OpenConversation(nearby);
+            return true;
+        }
+
+        private void ShowExplorationNotice(string message)
+        {
+            explorationNotice = message;
+            explorationNoticeUntil = Time.unscaledTime + ExplorationNoticeDuration;
         }
 
         private bool InReach(Resident resident) =>
@@ -209,12 +267,17 @@ namespace Freyja.Prototype
             framing = null;
             speaker = nearby = null;
             reply = null;
-            readingNotebook = readingInventory = false;
+            readingNotebook = readingInventory = choosingEvidence = false;
+            shownEvidence = null;
             nearbyPickup = null;
             session.SetModalOpen(false);
         }
 
-        private bool Knows(EntryId id) => notebook.Exists(entry => entry.Id == id);
+        private bool Knows(EntryId id)
+        {
+            string key = id.ToString();
+            return notebook.Exists(entry => entry.Id == key);
+        }
 
         private bool IsAvailable(Topic topic) => topic.Entry != EntryId.IvoDeparture ||
             (Knows(EntryId.NextBoat) && Knows(EntryId.Helena));
@@ -224,29 +287,41 @@ namespace Freyja.Prototype
             if (speaker == null || !IsAvailable(topic)) return;
             reply = topic;
             focusedChoice = -1;
-            if (topic.Entry == EntryId.None || Knows(topic.Entry)) return;
+            if (topic.Entry == EntryId.None) return;
             string source = topic.Kind == EntryKind.Observação ? "Manga de Ivo Batista" : speaker.Name;
-            notebook.Add((topic.Entry, topic.Kind, source, topic.Answer));
+            RegisterEntry(topic.Entry.ToString(), topic.Kind, source,
+                FindNearestLandmark(speaker.Anchor.position).Name, topic.Answer);
         }
 
         private void HandleChoiceInput(Keyboard keyboard)
         {
-            if (reply != null)
+            if (shownEvidence != null)
             {
                 if (keyboard.enterKey.wasPressedThisFrame)
-                    reply = null;
+                    shownEvidence = null;
                 return;
             }
 
             int count = CountChoices();
-            if (count == 0) return;
             if (keyboard.downArrowKey.wasPressedThisFrame)
                 focusedChoice = (focusedChoice + 1) % count;
             if (keyboard.upArrowKey.wasPressedThisFrame)
                 focusedChoice = focusedChoice < 0 ? count - 1 : (focusedChoice + count - 1) % count;
 
             if (!keyboard.enterKey.wasPressedThisFrame) return;
+            if (reply != null && focusedChoice < 0)
+            {
+                reply = null;
+                return;
+            }
+
             int chosen = Mathf.Max(0, focusedChoice);
+            if (chosen == count - 1)
+            {
+                OpenEvidencePicker();
+                return;
+            }
+
             foreach (var topic in speaker.Topics)
             {
                 if (IsAvailable(topic) && chosen-- == 0)
@@ -259,9 +334,10 @@ namespace Freyja.Prototype
 
         private int CountChoices()
         {
-            int count = 0;
-            foreach (var topic in speaker.Topics)
-                if (IsAvailable(topic)) count++;
+            int count = 1;
+            if (reply == null)
+                foreach (var topic in speaker.Topics)
+                    if (IsAvailable(topic)) count++;
             return count;
         }
 
@@ -276,6 +352,7 @@ namespace Freyja.Prototype
             Destroy(subtitleGradient);
             Destroy(choiceBackground);
             Destroy(focusBackground);
+            DestroyNotebookStyles();
         }
 
         private void OnGUI()
@@ -290,7 +367,9 @@ namespace Freyja.Prototype
             float width = Screen.width / scale;
             float height = Screen.height / scale;
 
-            if (readingNotebook)
+            if (choosingEvidence)
+                DrawEvidencePicker(width, height);
+            else if (readingNotebook)
                 DrawNotebookPanel(width, height);
             else if (readingInventory)
                 DrawInventoryPanel(width, height);
@@ -304,19 +383,19 @@ namespace Freyja.Prototype
 
         private void DrawExplorationPrompts(float width, float height)
         {
+            if (UsesExplorationHud) return;
+
             float left = (width - 380f) * 0.5f;
             if (inventory != null)
                 GUI.Label(new Rect(width - 168f, height - 44f, 150f, 28f), "[I] Inventário", promptStyle);
 
-            if (nearbyPickup != null)
-                GUI.Label(new Rect(left, height - 75f, 380f, 38f),
-                    "[E]  Pegar " + nearbyPickup.DisplayName, promptStyle);
-            else if (nearby != null)
-                GUI.Label(new Rect(left, height - 75f, 380f, 38f),
-                    "[E]  Conversar com " + nearby.Name, promptStyle);
+            string action = ExplorationActionLabel;
+            if (action != null)
+                GUI.Label(new Rect(left, height - 75f, 380f, 38f), "[E]  " + action, promptStyle);
 
-            if (Time.unscaledTime < pickupMessageUntil)
-                GUI.Label(new Rect(left, height - 118f, 380f, 32f), pickupMessage, promptStyle);
+            string notice = ExplorationNotice;
+            if (notice != null)
+                GUI.Label(new Rect(left, height - 118f, 380f, 32f), notice, promptStyle);
         }
 
         private void DrawInventoryPanel(float width, float height)
@@ -347,20 +426,6 @@ namespace Freyja.Prototype
             GUILayout.EndArea();
         }
 
-        private void DrawNotebookPanel(float width, float height)
-        {
-            const float panelHeight = 300f;
-            var bounds = new Rect((width - 680) * 0.5f, height - panelHeight - 22, 680, panelHeight);
-            DrawPanelBackground(bounds);
-            GUILayout.BeginArea(bounds, panelStyle);
-            DrawNotebook();
-
-            GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Fechar caderno", buttonStyle))
-                ClosePanel();
-            GUILayout.EndArea();
-        }
-
         private static void DrawPanelBackground(Rect bounds)
         {
             Color previousColor = GUI.color;
@@ -378,10 +443,12 @@ namespace Freyja.Prototype
 
             float textWidth = Mathf.Min(640f, width - 70f);
             float left = (width - textWidth) * 0.5f;
-            string line = reply?.Answer ?? speaker.Greeting;
+            subtitleLine.fontSize = Mathf.RoundToInt(21f * IslandInterfacePanels.SubtitleScale);
+            string reaction = shownEvidence == null ? null : ReactionTo(shownEvidence);
+            string line = reaction ?? reply?.Answer ?? speaker.Greeting;
             float lineHeight = subtitleLine.CalcHeight(new GUIContent(line), textWidth);
-            bool hasReply = reply != null;
-            int choiceCount = hasReply ? 0 : CountChoices();
+            bool hasReply = reply != null || shownEvidence != null;
+            int choiceCount = shownEvidence != null ? 0 : CountChoices();
             float actionsY = height - bottom - actionHeight;
             float choicesY = actionsY - choiceCount * rowPitch;
             float lineY = choicesY - lineHeight - 9f;
@@ -389,52 +456,54 @@ namespace Freyja.Prototype
 
             GUI.DrawTexture(new Rect(0, nameY - 42f, width, height - nameY + 42f), subtitleGradient);
             GUI.Label(new Rect(left, nameY, textWidth, 21f),
-                reply?.Kind == EntryKind.Observação ? "Observação" : speaker.Name, subtitleName);
+                reaction == null && reply?.Kind == EntryKind.Observação ? "Observação" : speaker.Name, subtitleName);
+            if (shownEvidence != null && reaction == null)
+                GUI.Label(new Rect(left + textWidth - 260f, nameY, 260f, 21f),
+                    "Pista mostrada · " + shownEvidence.Source, subtitleExit);
             GUI.Label(new Rect(left, lineY, textWidth, lineHeight), line, subtitleLine);
 
             if (GUI.Button(new Rect(left + textWidth - 156f, actionsY, 156f, actionHeight),
-                    "Encerrar conversa  ·  Esc", subtitleExit))
+                    shownEvidence != null ? "Encerrar conversa" : "Encerrar conversa  ·  Esc", subtitleExit))
             {
                 ClosePanel();
                 return;
             }
 
-            if (hasReply)
+            if (hasReply && GUI.Button(new Rect(left, actionsY, 180f, actionHeight),
+                    shownEvidence != null ? "‹  Voltar à conversa" : "‹  Voltar aos assuntos", subtitleChoice))
             {
-                if (GUI.Button(new Rect(left, actionsY, 180f, actionHeight),
-                    "‹  Voltar aos assuntos", subtitleChoice))
+                if (shownEvidence != null)
+                    shownEvidence = null;
+                else
+                {
                     reply = null;
+                    focusedChoice = -1;
+                }
                 return;
             }
 
+            if (shownEvidence != null) return;
+
             int index = 0;
-            foreach (var topic in speaker.Topics)
+            if (reply == null)
             {
-                if (!IsAvailable(topic)) continue;
-                var style = index == focusedChoice ? subtitleFocus : subtitleChoice;
-                var row = new Rect(left, choicesY + index * rowPitch, textWidth, rowHeight);
-                if (GUI.Button(row, topic.Question, style))
+                foreach (var topic in speaker.Topics)
                 {
-                    SelectTopic(topic);
-                    return;
+                    if (!IsAvailable(topic)) continue;
+                    var style = index == focusedChoice ? subtitleFocus : subtitleChoice;
+                    var row = new Rect(left, choicesY + index * rowPitch, textWidth, rowHeight);
+                    if (GUI.Button(row, topic.Question, style))
+                    {
+                        SelectTopic(topic);
+                        return;
+                    }
+                    index++;
                 }
-                index++;
             }
-        }
 
-        private void DrawNotebook()
-        {
-            GUILayout.Label("Caderno", nameStyle);
-            notebookScroll = GUILayout.BeginScrollView(notebookScroll);
-            if (notebook.Count == 0)
-                GUILayout.Label("Nenhuma descoberta registrada.", lineStyle);
-
-            foreach (var entry in notebook)
-            {
-                GUILayout.Label(entry.Kind + " · " + entry.Source, nameStyle);
-                GUILayout.Label(entry.Text, lineStyle);
-            }
-            GUILayout.EndScrollView();
+            if (GUI.Button(new Rect(left, choicesY + index * rowPitch, textWidth, rowHeight),
+                    "Mostrar pista", index == focusedChoice ? subtitleFocus : subtitleChoice))
+                OpenEvidencePicker();
         }
 
         private void InitializeStyles()

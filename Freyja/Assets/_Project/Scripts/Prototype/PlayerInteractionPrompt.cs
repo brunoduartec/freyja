@@ -1,3 +1,5 @@
+using Freyja.Environment;
+using Freyja.NpcScheduling.Unity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -5,7 +7,6 @@ using UnityEngine.UI;
 
 namespace Freyja.Prototype
 {
-    // Mostra o prompt da acao contextual e le a entrada de interacao (E / botao sul do gamepad).
     public sealed class PlayerInteractionPrompt : MonoBehaviour
     {
         private const string KeyboardKeyLabel = "E";
@@ -15,10 +16,82 @@ namespace Freyja.Prototype
         [SerializeField] private CaisSessionController session;
         [SerializeField] private Text promptText;
         [SerializeField] private InputActionReference interactAction;
+        [SerializeField] private IslandDialogue dialogue;
+        [SerializeField] private IslandInterfacePanels panels;
+        [SerializeField] private CoastalDayNight clock;
+        [SerializeField] private NpcWorldRuntimeDriver calendar;
+
+        private static readonly Color Ink = new Color32(244, 233, 210, 255);
+        private static readonly Color Plate = new Color32(18, 34, 43, 235);
+        private const int SunsetWarningMinute = 17 * 60 + 30;
+        private const int SunsetMinute = 18 * 60;
+
+        private Text actionLabel;
+        private Text clockLabel;
+        private Text noticeLabel;
+        private Text notebookHint;
+        private int displayedDay;
+        private int displayedMinute = -1;
 
         private InputAction interact;
         private bool gamepadActive;
         private string lastText;
+
+        private void Awake()
+        {
+            if (dialogue == null || promptText == null) return;
+
+            RectTransform root = promptText.rectTransform;
+            root.anchorMin = Vector2.zero;
+            root.anchorMax = Vector2.one;
+            root.offsetMin = Vector2.zero;
+            root.offsetMax = Vector2.zero;
+            promptText.enabled = false;
+
+            actionLabel = CreateLabel("Ação contextual", new Vector2(.5f, 0), new Vector2(0, 30),
+                new Vector2(320, 38), 22);
+            noticeLabel = CreateLabel("Aviso", new Vector2(.5f, 0), new Vector2(0, 80),
+                new Vector2(320, 34), 19);
+            clockLabel = CreateLabel("Relógio", Vector2.one, new Vector2(-22, -20),
+                new Vector2(250, 36), 20);
+            notebookHint = CreateLabel("Atalhos", Vector2.right, new Vector2(-22, 20),
+                new Vector2(242, 30), 16);
+            notebookHint.text = "[Tab] Caderno   [I] Inventário";
+        }
+
+        private Text CreateLabel(string name, Vector2 anchor, Vector2 offset, Vector2 size, int fontSize)
+        {
+            var panel = new GameObject(name, typeof(RectTransform), typeof(Image));
+            RectTransform bounds = (RectTransform)panel.transform;
+            bounds.SetParent(promptText.rectTransform, false);
+            bounds.anchorMin = bounds.anchorMax = anchor;
+            bounds.pivot = anchor;
+            bounds.anchoredPosition = offset;
+            bounds.sizeDelta = size;
+            Image background = panel.GetComponent<Image>();
+            background.color = Plate;
+            background.raycastTarget = false;
+
+            var label = new GameObject("Texto", typeof(RectTransform), typeof(Text));
+            RectTransform labelBounds = (RectTransform)label.transform;
+            labelBounds.SetParent(bounds, false);
+            labelBounds.anchorMin = Vector2.zero;
+            labelBounds.anchorMax = Vector2.one;
+            labelBounds.offsetMin = new Vector2(10, 0);
+            labelBounds.offsetMax = new Vector2(-10, 0);
+            Text result = label.GetComponent<Text>();
+            result.font = promptText.font;
+            result.fontSize = fontSize;
+            result.resizeTextForBestFit = true;
+            result.resizeTextMinSize = 14;
+            result.resizeTextMaxSize = fontSize;
+            result.alignment = TextAnchor.MiddleCenter;
+            result.color = Ink;
+            result.raycastTarget = false;
+            result.supportRichText = false;
+            panel.SetActive(false);
+            return result;
+        }
 
         private void OnEnable()
         {
@@ -34,36 +107,87 @@ namespace Freyja.Prototype
             }
             interact.Enable();
             lastText = null;
+            if (actionLabel != null && dialogue != null) dialogue.UsesExplorationHud = true;
         }
 
-        private void Update()
+        private void LateUpdate()
         {
             if (interaction == null || promptText == null || interact == null) return;
 
             UpdateDevice();
-            if (IsPromptAllowed() && interact.WasPressedThisFrame())
-                interaction.RequestInteract();
+            bool exploring = session == null || (session.HasFocus && session.IsCaptured && !session.IsModalOpen);
+            PlayerInteractionPromptInfo physical = interaction.CurrentPrompt;
+            string storyAction = exploring && !gamepadActive && actionLabel != null &&
+                interaction.State == PlayerInteractionState.Idle && dialogue != null && dialogue.isActiveAndEnabled
+                ? dialogue.ExplorationActionLabel : null;
 
-            Refresh();
+            string inspectionAction = exploring && !gamepadActive && interaction.State == PlayerInteractionState.Idle
+                ? panels?.InspectionAction : null;
+
+            if (exploring && interact.WasPressedThisFrame())
+            {
+                if (inspectionAction != null)
+                    panels.TryInspect();
+                else if (storyAction != null)
+                {
+                    dialogue.TryExplorationAction();
+                    storyAction = dialogue.ExplorationActionLabel;
+                }
+                else if (physical.Visible)
+                {
+                    interaction.RequestInteract();
+                    physical = interaction.CurrentPrompt;
+                }
+            }
+
+            // A conversa pode abrir o modal no mesmo frame que consome a entrada.
+            exploring &= session == null || (session.IsCaptured && !session.IsModalOpen);
+            string action = exploring ? inspectionAction ?? storyAction ?? (physical.Visible ? physical.Label : null) : null;
+            RefreshAction(action);
+
+            if (clockLabel == null) return;
+            RefreshClock(exploring);
+            string notice = exploring && dialogue != null ? dialogue.ExplorationNotice : null;
+            if (notice != null && noticeLabel.text != notice) noticeLabel.text = notice;
+            SetVisible(noticeLabel, notice != null);
+            SetVisible(notebookHint, exploring && !gamepadActive && action == null && notice == null);
         }
 
-        private bool IsPromptAllowed()
+        private void RefreshAction(string action)
         {
-            PlayerInteractionPromptInfo prompt = interaction.CurrentPrompt;
-            if (!prompt.Visible) return false;
-            return session == null || (session.HasFocus && session.IsCaptured && !session.IsModalOpen);
-        }
+            Text label = actionLabel != null ? actionLabel : promptText;
+            if (actionLabel != null) SetVisible(label, action != null);
+            else label.enabled = action != null;
 
-        private void Refresh()
-        {
-            bool visible = IsPromptAllowed();
-            PlayerInteractionPromptInfo prompt = interaction.CurrentPrompt;
-            string text = visible ? "[" + (gamepadActive ? GamepadKeyLabel : KeyboardKeyLabel) + "] " + prompt.Label : string.Empty;
-
-            promptText.enabled = visible;
+            string text = action == null ? string.Empty :
+                "[" + (gamepadActive ? GamepadKeyLabel : KeyboardKeyLabel) + "] " + action;
             if (text == lastText) return;
             lastText = text;
-            promptText.text = text;
+            label.text = text;
+        }
+
+        private void RefreshClock(bool exploring)
+        {
+            bool visible = exploring && clock != null && clock.isActiveAndEnabled;
+            SetVisible(clockLabel, visible);
+            if (!visible) return;
+
+            int minute = Mathf.FloorToInt(clock.Hour * 60f);
+            int day = calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1;
+            if (minute == displayedMinute && day == displayedDay) return;
+
+            displayedMinute = minute;
+            displayedDay = day;
+            string warning = minute >= SunsetWarningMinute && minute < SunsetMinute ? " · Anoitecendo" : "";
+            ((RectTransform)clockLabel.transform.parent).SetSizeWithCurrentAnchors(
+                RectTransform.Axis.Horizontal, warning.Length == 0 ? 150 : 250);
+            clockLabel.text = $"Dia {day} · {minute / 60:00}:{minute % 60:00}{warning}";
+        }
+
+        private static void SetVisible(Text label, bool visible)
+        {
+            GameObject panel = label.transform.parent.gameObject;
+            if (panel.activeSelf != visible) panel.SetActive(visible);
         }
 
         private void UpdateDevice()
@@ -92,6 +216,19 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            if (actionLabel != null)
+            {
+                if (dialogue != null) dialogue.UsesExplorationHud = false;
+                SetVisible(actionLabel, false);
+                SetVisible(noticeLabel, false);
+                SetVisible(clockLabel, false);
+                SetVisible(notebookHint, false);
+            }
+            else if (promptText != null)
+            {
+                promptText.enabled = false;
+            }
+
             interact?.Dispose();
             interact = null;
         }
