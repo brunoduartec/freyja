@@ -44,14 +44,46 @@
   {
    "nome": "Gomes",
    "x": -12.0,
-   "z": -41.0,
+   "z": -40.4,
    "largura": 7.6,
-   "profundidade": 8.0,
+   "profundidade": 9.0,
    "tipo": "casa",
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/L3/L3_Tripo_Interior.prefab",
-    "y": -2.61,
-    "giro": 0
+    "y": 0.0,
+    "giro": 0,
+    "anexos": {
+     "origem": "Island023/Construções — 12 casas e 5 serviços/L3",
+     "base": "L3_Tripo_Interior",
+     "pecas": [
+      "Fachada e escada L3",
+      "Rampa de colisão L3",
+      "Colisões da varanda L3",
+      "Apoio dos degraus L3"
+     ],
+     "ajustes": [
+      {
+       "peca": "Colisões da varanda L3/Guarda frontal",
+       "dz": -0.15,
+       "motivo": "guarda de colisão 15 cm para fora, junto do corrimão visível"
+      },
+      {
+       "peca": "L3_Paredes/L3_Paredes",
+       "remover_min": [
+        -4.6,
+        2.95,
+        -3.2
+       ],
+       "remover_max": [
+        4.2,
+        4.15,
+        -2.45
+       ],
+       "malha": "Assets/_Project/Data/Terrain174/L3_Paredes_ColisaoV3.asset",
+       "motivo": "o corrimão embutido na colisão das paredes e a folha aberta da porta deixavam 0,58 m de passagem na varanda, menos que o corpo do personagem; a guarda de colisão acima assume o corrimão. A L3 da ilha atual tem o mesmo bloqueio e não foi tocada."
+      }
+     ]
+    }
    }
   },
   {

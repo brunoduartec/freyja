@@ -82,3 +82,7 @@ Interiores ainda só no Blender (venda, oficina, salão, padaria, igreja e demai
 - Ambiente: árvores e arbustos MegaKit, flores, grama própria, mesmo mar, píer 171 e os dois barcos. O mar da v3 não tem as cristas de espuma da costa (o shader lê a costa numa coordenada fixa da ilha atual) e a borda do terreno ainda aparece de longe sob a água, bem mais fraca.
 - Ilha atual sem nenhuma mudança; Console sem erros do projeto (só os avisos antigos do pacote `org.khronos.unitygltf`).
 - Divergência registrada: o GDD v0.7 põe Cecília na B3; a planta v3 lhe dá lote próprio (continua bloco).
+
+## Parecer da rodada 2 (09/12/2026)
+
+**Adotar.** Gomes com a escada da ilha atual: 13/13 casas entram e saem a pé. Grama e chão verde iguais aos da ilha atual em toda a área verde (59,8 mil tufos; +0,3 a 1,4 ms de render no Editor nos pontos medidos), areia igual, 805 flores em manchas. Ilha atual sem mudança. Pendência registrada: a L3 da ilha atual tem a mesma passagem estreita na varanda (corrigida só na v3).

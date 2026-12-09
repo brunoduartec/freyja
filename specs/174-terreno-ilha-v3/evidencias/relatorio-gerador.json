@@ -351,11 +351,16 @@
     },
     {
       "lote": "Gomes",
+      "colisor_ajustado": "L3_Paredes",
+      "triangulos_removidos": 504
+    },
+    {
+      "lote": "Gomes",
       "prefab": "L3_Tripo_Interior",
       "ocupa_x_m": 7.17,
-      "ocupa_z_m": 7.6,
+      "ocupa_z_m": 8.35,
       "lote_x_m": 7.6,
-      "lote_z_m": 8.0,
+      "lote_z_m": 9.0,
       "cabe": true
     },
     {
@@ -444,8 +449,9 @@
     "mar": "plano 300 × 400 m (x 300–600), material IslandWaterMain",
     "cais": "Cais_Modular_171 + 2 barcos",
     "arbustos": 77,
-    "flores": 275,
-    "grama_tufos": 29682,
-    "grama_celulas": 146
+    "flores_campo": 533,
+    "flores": 805,
+    "grama_tufos": 59814,
+    "grama_celulas": 159
   }
 }

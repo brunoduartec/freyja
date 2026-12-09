@@ -135,14 +135,59 @@ public static partial class BuildTerrain174
                 foreach (var r in go.GetComponentsInChildren<Renderer>()) { var m = r.sharedMaterials; if (m.Length >= 3) r.sharedMaterials = new[] { leaf, petal, petal }; }
             }
         }
+        // Manchas pela área verde inteira (Grama e Mata), longe de caminhos, lotes, portas e do largo.
+        var meadow = new System.Random(1751); int field = 0;
+        for (float z = MinZ + 2; z < MaxZ - 2; z += 1.15f)
+            for (float x = MinX + 2; x < MaxX - 2; x += 1.15f)
+            {
+                var p = new Vector2(x + ((float)meadow.NextDouble() - .5f) * 0.9f, z + ((float)meadow.NextDouble() - .5f) * 0.9f);
+                float patch = Mathf.PerlinNoise(p.x * 0.085f + 11.3f, p.y * 0.085f + 52.9f), roll = (float)meadow.NextDouble();
+                if (patch < 0.56f || roll > Mathf.InverseLerp(0.56f, 0.72f, patch)) continue;
+                if (Mathf.Max(Alpha(p, 0), Alpha(p, 4)) < 0.6f || Alpha(p, 1) > 0.3f || Alpha(p, 2) > 0.3f) continue;
+                if (RoadClear(p) < 1.0f || InLot(p, 0.8f) || (largo != null && RectDist(p, largo.c, largo.w + 1.0f, largo.d + 1.0f) <= 0)) continue;
+                float h = Height(p.x, p.y); if (h < 1.2f) continue;
+                var petal = petals[Mathf.FloorToInt(Mathf.PerlinNoise(p.x * 0.05f + 3.1f, p.y * 0.05f + 8.7f) * 2.999f)];
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(fbx, parent); go.name = "CoastalFlowers — campo";
+                go.transform.localPosition = new Vector3(p.x, h, p.y); go.transform.localRotation = Quaternion.Euler(270, meadow.Next(360), 0);
+                go.transform.localScale = Vector3.one * meadow.Next(85, 121); go.isStatic = true;
+                foreach (var r in go.GetComponentsInChildren<Renderer>()) { var m = r.sharedMaterials; if (m.Length >= 3) r.sharedMaterials = new[] { leaf, petal, petal }; }
+                field++;
+            }
+        ambienteRep["flores_campo"] = field;
         ambienteRep["flores"] = parent.childCount;
     }
 
     // ---------- grama ----------
     // Mesmo CoastalGrass da ilha atual (cópia das configurações) com layout próprio, calculado da pintura do terreno v3:
     // camada Grama inteira, Mata com metade da densidade; calçamento, terra, areia, lotes e largo ficam sem grama.
+    // Quintais com construção também recebem grama; ficam de fora a planta da casa (+0,3 m), lotes ainda em bloco e os patamares extras.
+    static List<(Transform lot, Bounds b)> footprints;
+    static bool GrassBlocked(Vector2 p)
+    {
+        if (extras.Any(e => RectDist(p, e.c, e.w + 0.6f, e.d + 0.6f) <= 0)) return true;
+        if (lots.Any(l => l.prefab == null && RectDist(p, l.c, l.w + 0.6f, l.d + 0.6f) <= 0)) return true;
+        var w = Origin + new Vector3(p.x, 0, p.y);
+        foreach (var (lot, b) in footprints)
+        {
+            var q = lot.InverseTransformPoint(w);
+            if (q.x > b.min.x - 0.3f && q.x < b.max.x + 0.3f && q.z > b.min.z - 0.3f && q.z < b.max.z + 0.3f) return true;
+        }
+        return false;
+    }
+
     static void GrassV3(Terrain terrain)
     {
+        footprints = new List<(Transform, Bounds)>();
+        foreach (Transform lot in root.Find("Lotes"))
+            foreach (Transform c in lot)
+            {
+                if (!c.name.StartsWith("Construção")) continue;
+                var rs = c.GetComponentsInChildren<Renderer>(true); if (rs.Length == 0) continue;
+                var b = new Bounds(lot.InverseTransformPoint(rs[0].bounds.center), Vector3.zero);
+                foreach (var r in rs) for (int i = 0; i < 8; i++)
+                    b.Encapsulate(lot.InverseTransformPoint(r.bounds.center + Vector3.Scale(r.bounds.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2f - 1))));
+                footprints.Add((lot, b));
+            }
         var src = Island()?.GetComponentsInChildren<CoastalGrass>(true).FirstOrDefault();
         if (!src) { Debug.LogWarning("Spec 175: CoastalGrass da ilha atual não encontrado."); return; }
         var fbxMeshes = AssetDatabase.LoadAllAssetsAtPath(GrassArt + "CoastalGrass.fbx").OfType<Mesh>().ToArray();
@@ -156,12 +201,13 @@ public static partial class BuildTerrain174
             {
                 var p = new Vector2(x + ((float)rng.NextDouble() - .5f) * step, z + ((float)rng.NextDouble() - .5f) * step);
                 float acc = (float)rng.NextDouble(), choice = (float)rng.NextDouble(), size = (float)rng.NextDouble(), yaw = (float)rng.NextDouble() * 360;
-                float w = Alpha(p, 0) + 0.5f * Alpha(p, 4); if (w < 0.45f) continue;
+                // Toda a área verde (Grama e Mata) coberta; o ruído só varia a densidade entre 80% e 100%, sem clareiras.
+                float w = Mathf.Max(Alpha(p, 0), Alpha(p, 4)); if (w < 0.35f) continue;
                 float cluster = Mathf.PerlinNoise(p.x * 0.11f + 34.6f, p.y * 0.11f + 71.3f);
-                float dens = Mathf.SmoothStep(0.20f, 0.97f, Mathf.InverseLerp(0.30f, 0.70f, cluster)) * Mathf.Clamp01(w);
+                float dens = Mathf.Lerp(0.80f, 1.0f, cluster) * Mathf.Clamp01(w * 1.6f);
                 if (acc >= dens) continue;
-                if (InLot(p, 0.3f) || (largo != null && RectDist(p, largo.c, largo.w + 0.6f, largo.d + 0.6f) <= 0)) continue;
-                float h = TerrainAt(terrain, p); if (h < 1.0f) continue;
+                if (GrassBlocked(p) || (largo != null && RectDist(p, largo.c, largo.w + 0.6f, largo.d + 0.6f) <= 0)) continue;
+                float h = TerrainAt(terrain, p); if (h < 0.3f) continue;
                 int variant = choice < 0.29f ? 0 : choice < 0.54f ? 1 : 2;
                 float scale = Mathf.Lerp(0.57f, 1.0f, Mathf.Lerp(size, cluster, 0.3f));
                 var world = Origin + new Vector3(p.x, h + 0.003f, p.y);

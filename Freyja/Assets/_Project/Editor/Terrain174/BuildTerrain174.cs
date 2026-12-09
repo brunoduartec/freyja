@@ -29,7 +29,7 @@ public static partial class BuildTerrain174
     static float IsleX = 4, IsleZ = 96;
     static string SpecDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../specs/174-terreno-ilha-v3"));
 
-    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; public float? fixedY; public string prefab; public float prefabY, prefabYaw; public JToken apoio; }
+    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; public float? fixedY; public string prefab; public float prefabY, prefabYaw; public JToken apoio, anexos; }
     class Road { public string name; public List<Vector2> pts = new List<Vector2>(); public List<float> ys = new List<float>(); public float width; public bool trail; }
 
     static Dictionary<(int, int), float> grid;
@@ -94,7 +94,7 @@ public static partial class BuildTerrain174
             c = new Vector2((float)l["x"], (float)l["z"]), w = (float)l["largura"], d = (float)l["profundidade"],
             // Spec 175: construção com interior já pronta no lugar do bloco provisório.
             fixedY = (float?)l["altura"], // spec 175: cota fixa do patamar (Faria (Teresa) na altura da rua)
-            apoio = l["construcao"]?["apoio"], prefab = (string)l["construcao"]?["prefab"], prefabY = (float?)l["construcao"]?["y"] ?? 0, prefabYaw = (float?)l["construcao"]?["giro"] ?? 0
+            apoio = l["construcao"]?["apoio"], anexos = l["construcao"]?["anexos"], prefab = (string)l["construcao"]?["prefab"], prefabY = (float?)l["construcao"]?["y"] ?? 0, prefabYaw = (float?)l["construcao"]?["giro"] ?? 0
         }).ToList();
         joaquim = lots.FirstOrDefault(l => l.name.StartsWith("Joaquim"));
         extras.Clear(); chafariz = null;
@@ -377,6 +377,15 @@ public static partial class BuildTerrain174
             layers[i] = new TerrainLayer { diffuseTexture = dif, tileSize = Vector2.one * (i == 2 ? 3 : 4), smoothness = 0 };
             AssetDatabase.CreateAsset(layers[i], path);
         }
+        // Spec 175: chão verde (grama e mata) e areia com as mesmas camadas da ilha atual.
+        if (GerarAmbiente)
+        {
+            var islandTerrain = Island()?.GetComponentsInChildren<Terrain>(true).FirstOrDefault();
+            var islandLayers = islandTerrain ? islandTerrain.terrainData.terrainLayers : null;
+            TerrainLayer Pick(string ln) => islandLayers?.FirstOrDefault(t => t && t.name == ln);
+            if (Pick("Grass")) { layers[0] = Pick("Grass"); layers[4] = Pick("Grass"); }
+            if (Pick("BeachSand")) layers[1] = Pick("BeachSand");
+        }
         td.terrainLayers = layers;
         var al = new float[AlphaRes, AlphaRes, 5];
         float cellX = (MaxX - MinX) / (Res - 1), cellZ = (MaxZ - MinZ) / (Res - 1);
@@ -421,6 +430,7 @@ public static partial class BuildTerrain174
         var tgo = Terrain.CreateTerrainGameObject(td); tgo.name = "Terreno v3 (heightmap)";
         tgo.transform.SetParent(root, false); tgo.transform.localPosition = new Vector3(MinX, BaseY, MinZ); tgo.layer = 8;
         var terrain = tgo.GetComponent<Terrain>(); terrain.heightmapPixelError = 2; terrain.drawInstanced = true;
+        if (GerarAmbiente) { var it = Island()?.GetComponentsInChildren<Terrain>(true).FirstOrDefault(); if (it) terrain.materialTemplate = it.materialTemplate; }
 
         // Mar
         if (GerarAmbiente) SeaV3();
@@ -670,6 +680,50 @@ public static partial class BuildTerrain174
         var go = (GameObject)PrefabUtility.InstantiatePrefab(asset, g);
         go.name = "Construção — " + asset.name;
         go.transform.localPosition = Vector3.zero; go.transform.localRotation = Quaternion.Euler(0, 180 + l.prefabYaw, 0); go.transform.localScale = Vector3.one;
+        // Anexos copiados da mesma casa na ilha atual (escada, rampa e colisões da varanda), na mesma pose relativa.
+        if (l.anexos != null)
+        {
+            var src = GameObject.Find((string)l.anexos["origem"])?.transform;
+            var srcBase = src?.Find((string)l.anexos["base"]);
+            if (!srcBase) Debug.LogWarning($"Spec 175: origem dos anexos ausente para {l.name}");
+            else foreach (var n in l.anexos["pecas"])
+            {
+                var piece = src.Find((string)n);
+                if (!piece) { Debug.LogWarning($"Spec 175: anexo ausente: {n}"); continue; }
+                var copy = UnityEngine.Object.Instantiate(piece.gameObject, go.transform);
+                copy.name = piece.name;
+                copy.transform.localPosition = srcBase.InverseTransformPoint(piece.position);
+                copy.transform.localRotation = Quaternion.Inverse(srcBase.rotation) * piece.rotation;
+                copy.transform.localScale = piece.lossyScale;
+            }
+            // Ajustes só na cópia da v3 (deslocamento no espaço da casa), sem tocar a ilha atual.
+            if (l.anexos["ajustes"] != null)
+                foreach (var a in l.anexos["ajustes"])
+                {
+                    var t = go.transform.Find((string)a["peca"]);
+                    if (!t) { Debug.LogWarning($"Spec 175: ajuste sem alvo: {a["peca"]}"); continue; }
+                    t.position += go.transform.TransformVector(new Vector3((float?)a["dx"] ?? 0, (float?)a["dy"] ?? 0, (float?)a["dz"] ?? 0));
+                    // Colisor sem a faixa indicada (espaço da casa): gera uma malha de colisão própria da v3.
+                    if (a["remover_min"] != null && t.TryGetComponent<MeshCollider>(out var mc) && mc.sharedMesh)
+                    {
+                        Vector3 V(JToken j) => new Vector3((float)j[0], (float)j[1], (float)j[2]);
+                        var bx = new Bounds(); bx.SetMinMax(V(a["remover_min"]), V(a["remover_max"]));
+                        var srcMesh = mc.sharedMesh; var verts = srcMesh.vertices; var tris = srcMesh.triangles; var keep = new List<int>();
+                        for (int k = 0; k < tris.Length; k += 3)
+                        {
+                            var cen = (verts[tris[k]] + verts[tris[k + 1]] + verts[tris[k + 2]]) / 3f;
+                            if (!bx.Contains(go.transform.InverseTransformPoint(t.TransformPoint(cen)))) keep.AddRange(new[] { tris[k], tris[k + 1], tris[k + 2] });
+                        }
+                        string mp = (string)a["malha"];
+                        var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(mp);
+                        if (!mesh) { mesh = new Mesh(); AssetDatabase.CreateAsset(mesh, mp); }
+                        mesh.Clear(); mesh.name = Path.GetFileNameWithoutExtension(mp); mesh.indexFormat = srcMesh.indexFormat;
+                        mesh.vertices = verts; mesh.triangles = keep.ToArray(); mesh.RecalculateBounds(); EditorUtility.SetDirty(mesh);
+                        mc.sharedMesh = mesh;
+                        buildingRep.Add(new JObject { ["lote"] = l.name, ["colisor_ajustado"] = t.name, ["triangulos_removidos"] = (tris.Length - keep.Count) / 3 });
+                    }
+                }
+        }
         var rs = go.GetComponentsInChildren<Renderer>(true);
         var b = new Bounds(g.InverseTransformPoint(rs[0].bounds.center), Vector3.zero);
         foreach (var r in rs)
