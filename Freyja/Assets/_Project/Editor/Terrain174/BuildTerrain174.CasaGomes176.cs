@@ -90,6 +90,13 @@ public static partial class BuildTerrain174
     [MenuItem("Freyja/Venda 177/Restaurar o bloco provisório na ilha v3")]
     static void MenuVenda177Off() => Debug.Log(SetVenda177(false));
 
+    [MenuItem("Freyja/Ruína 179/Usar a ruína modular na ilha v3")]
+    static void MenuRuina179On() => Debug.Log(SetRuina179(true));
+
+    [MenuItem("Freyja/Ruína 179/Restaurar o bloco provisório na ilha v3")]
+    static void MenuRuina179Off() => Debug.Log(SetRuina179(false));
+
+    public static string SetRuina179(bool modular) => SetModularLot("Ruína (entrada da mina)", "Ruina_179", modular);
     public static string SetGomes176(bool modular) => SetModularLot("Gomes", "Casa_Gomes_176", modular);
     public static string SetVenda177(bool modular) => SetModularLot("Venda", "Venda_177", modular);
 

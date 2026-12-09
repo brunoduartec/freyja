@@ -457,6 +457,16 @@
       "cabe": true
     },
     {
+      "lote": "Ruína (entrada da mina)",
+      "prefab": "Ruina_179",
+      "modular_ativa": true,
+      "ocupa_x_m": 8.03,
+      "ocupa_z_m": 6.57,
+      "lote_x_m": 10.0,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
       "lote": "Joaquim",
       "prefab": "L4_Tripo_Interior",
       "ocupa_x_m": 4.7,

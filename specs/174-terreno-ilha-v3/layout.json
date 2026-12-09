@@ -264,7 +264,16 @@
    "z": 42.5,
    "largura": 10.0,
    "profundidade": 7.0,
-   "tipo": "hist"
+   "tipo": "hist",
+   "construcao": {
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Ruina_179.prefab",
+     "y": 0.0,
+     "giro": 180,
+     "ativa": true,
+     "nota": "spec 179: ruína da entrada da mina da página 21 de plantas-freyja.pdf (7,2 × 5,4, sem telhado); o bloco provisório fica desativado (menu Freyja/Ruína 179); giro 180: a trilha igreja_ruina chega pelo norte, no nível do patamar (o sul é um barranco de 5 m), e a porta da mina fica do lado da descida"
+    }
+   }
   },
   {
    "nome": "Joaquim",
