@@ -137,6 +137,7 @@ public static partial class BuildTerrain174
                 if (!f.name.Contains("(v3 — " + lotName)) continue;
                 f.gameObject.SetActive(f.name.Contains(prefabName) ? modular : !modular);
             }
+        SyncMinaMouth();
         var path = Path.Combine(SpecDir, "layout.json");
         var json = JObject.Parse(File.ReadAllText(path));
         var entry = json["lotes"].First(t => (string)t["nome"] == lotName)["construcao"]?["modular"];
@@ -147,5 +148,17 @@ public static partial class BuildTerrain174
         }
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         return modular ? $"{prefabName} ativa no lote {lotName} da ilha v3." : $"Construção anterior restaurada no lote {lotName} da ilha v3.";
+    }
+
+    /// <summary>A "Boca do túnel da mina" do gerador fica escondida (não apagada) enquanto a ruína
+    /// modular da spec 179 está ativa: a entrada da mina passa a ser a porta pregada da ruína.</summary>
+    static void SyncMinaMouth()
+    {
+        var root = GameObject.Find(RootName)?.transform;
+        var mouth = root ? root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Boca do túnel da mina") : null;
+        var ruin = GameObject.Find(RootName + "/Lotes/Ruína (entrada da mina)/Construção — Ruina_179");
+        if (mouth) mouth.gameObject.SetActive(!(ruin && ruin.activeSelf));
+        var tunnel = root ? root.Find("Mina — túnel 183") : null; // spec 183: o túnel só existe com a ruína modular
+        if (tunnel) tunnel.gameObject.SetActive(ruin && ruin.activeSelf);
     }
 }

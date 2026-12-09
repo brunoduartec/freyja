@@ -267,6 +267,7 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
 - Estado civil de Joaquim e Elisa: ele vive sozinho na L4 e as cenas de Elisa na Lore precisam de revisão.
 - Plataformas, controles finais, versão do Unity e configuração final de renderização.
+- Mina (183): só entrar com uma lanterna achada pelo jogador e galerias com bifurcações mostradas no mapa. Ideia não aprovada; ver `specs/backlog/lanterna-e-galerias-da-mina/spec.md`. Por ora o túnel é reto e escuro.
 
 ## Referências do projeto
 

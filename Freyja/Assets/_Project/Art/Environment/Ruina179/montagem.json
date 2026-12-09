@@ -121,7 +121,7 @@
   },
   {
    "group": "Mina",
-   "asset": "c/contencao_porta",
+   "asset": "t/boca_mina_ruina",
    "x": 5.4,
    "y": 5.0,
    "z": 0.0,
@@ -131,19 +131,6 @@
    "sy": 1.0,
    "sz": 1.0,
    "collision": "mesh"
-  },
-  {
-   "group": "Mina",
-   "asset": "c/tabuas_pregadas",
-   "x": 6.3,
-   "y": 4.99,
-   "z": 0.0,
-   "yaw": 0.0,
-   "pitch": 0.0,
-   "sx": 1.0,
-   "sy": 1.0,
-   "sz": 1.0,
-   "collision": "box"
   }
  ]
 }

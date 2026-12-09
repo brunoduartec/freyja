@@ -18,7 +18,7 @@ if (Application.isPlaying)
 
 var manifest = JObject.Parse(File.ReadAllText(environment + "Ruina179/montagem.json"));
 var folders = new Dictionary<string, string>
-    { { "b2", "B2Modular158" }, { "cais", "CaisModular171" }, { "a", "ArmazemModular172" }, { "m", "CasaMarcal173" }, { "g", "CasaGomes176" }, { "v", "Venda177" }, { "c", "Ruina179" } };
+    { { "b2", "B2Modular158" }, { "cais", "CaisModular171" }, { "a", "ArmazemModular172" }, { "m", "CasaMarcal173" }, { "g", "CasaGomes176" }, { "v", "Venda177" }, { "c", "Ruina179" }, { "t", "Tunel183" } };
 int solid = LayerMask.NameToLayer("CaisSolid");
 var root = new GameObject("Ruina_179");
 var groups = new Dictionary<string, Transform>();
