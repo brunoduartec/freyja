@@ -30,8 +30,8 @@ add("Ruína", "c/painel_ferramentas", 2.2, D - .225, 1.15)
 add("Ruína", "c/entulho", 5.2, 1.65, collision="box")
 
 # Porta pregada da mina no canto do fundo (x 5,5–7,0), barrada e sem interação.
-add("Mina", "c/contencao_porta", 5.4, 5.0, collision="mesh")
-add("Mina", "c/tabuas_pregadas", 6.3, 4.99, collision="box")
+# Spec 183: a porta pregada foi arrancada; a boca da mina leva ao túnel até a ilhota (passagem com escurecimento).
+add("Mina", "t/boca_mina_ruina", 5.4, 5.0, collision="mesh")
 
 path = "Freyja/Assets/_Project/Art/Environment/Ruina179/montagem.json"
 with open(path, "w", encoding="utf-8") as handle:

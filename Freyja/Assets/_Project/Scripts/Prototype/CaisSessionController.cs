@@ -126,9 +126,20 @@ namespace Freyja.Prototype
             cameraRig.SetLookInput(look.ReadValue<Vector2>());
         }
 
+        /// <summary>Volumes fora da área de recuperação onde o jogador pode estar (spec 183: túnel da mina).</summary>
+        public static readonly System.Collections.Generic.List<Bounds> SafeVolumes = new System.Collections.Generic.List<Bounds>();
+
+        private static bool InSafeVolume(Vector3 position)
+        {
+            foreach (var volume in SafeVolumes)
+                if (volume.Contains(position)) return true;
+            return false;
+        }
+
         private void LateUpdate()
         {
-            if (initialized && (player.transform.position.y < fallHeight || !recoveryBounds.Contains(player.transform.position)))
+            if (initialized && (player.transform.position.y < fallHeight || !recoveryBounds.Contains(player.transform.position))
+                && !InSafeVolume(player.transform.position))
                 Recover();
         }
 
