@@ -17,3 +17,5 @@ Desvios e divergências:
 - Extras: cesto no canto da sala, cadeiras de Sara e da mesa de consulta, lanternas na fachada.
 
 Pendente: avaliação do Bruno; merge na main e push só depois.
+
+Página privada: https://claude.ai/artifact/KtMDirbq4m4ht7B9NcRj5e
