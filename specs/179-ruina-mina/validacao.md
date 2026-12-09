@@ -13,3 +13,8 @@ Pendências:
 - Avaliação do Bruno; merge na main e push só depois.
 
 Página privada: https://claude.ai/artifact/9p6ijC6ZMqf1DCsGaMYaeF
+
+## 2026-12-09 — boca do túnel antiga (branch 182-boca-tunel)
+
+- A pedido do Bruno ("Pode sumir"), a "Boca do túnel da mina" do gerador fica escondida (não apagada) enquanto `Ruina_179` está ativa; volta com Freyja/Ruína 179 › Restaurar. `SyncMinaMouth()` roda no fim do `Build()` e em `SetModularLot`.
+- Testado: ruína ativa → boca oculta; bloco → boca visível; ruína de novo → oculta. Console sem erros. Foto: `evidencias/chegada-sem-boca-antiga.jpg`.
