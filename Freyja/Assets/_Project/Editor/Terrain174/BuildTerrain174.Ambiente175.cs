@@ -232,7 +232,8 @@ public static partial class BuildTerrain174
         if (!src) { Debug.LogWarning("Spec 175: CoastalGrass da ilha atual não encontrado."); return; }
         var fbxMeshes = AssetDatabase.LoadAllAssetsAtPath(GrassArt + "CoastalGrass.fbx").OfType<Mesh>().ToArray();
         var meshes = new[] { "CoastalTuftFan", "CoastalTuftTall", "CoastalTuftSimple" }.Select(n => fbxMeshes.Single(m => m.name == n)).ToArray();
-        const float step = 0.27f, cell = 8f;
+        // Rodada 4: passo 0,27 → 0,18 m (2,25× mais tufos), a pedido do Bruno; mesmo culling e LOD do CoastalGrass.
+        const float step = 0.18f, cell = 8f;
         var rng = new System.Random(1750);
         var cells = new Dictionary<(int, int), (List<Matrix4x4>[] v, Bounds b)>();
         int total = 0;
@@ -241,10 +242,10 @@ public static partial class BuildTerrain174
             {
                 var p = new Vector2(x + ((float)rng.NextDouble() - .5f) * step, z + ((float)rng.NextDouble() - .5f) * step);
                 float acc = (float)rng.NextDouble(), choice = (float)rng.NextDouble(), size = (float)rng.NextDouble(), yaw = (float)rng.NextDouble() * 360;
-                // Toda a área verde (Grama e Mata) coberta; o ruído só varia a densidade entre 80% e 100%, sem clareiras.
+                // Toda a área verde (Grama e Mata) coberta; o ruído só varia a densidade entre 90% e 100%, sem clareiras.
                 float w = Mathf.Max(Alpha(p, 0), Alpha(p, 4)); if (w < 0.35f) continue;
                 float cluster = Mathf.PerlinNoise(p.x * 0.11f + 34.6f, p.y * 0.11f + 71.3f);
-                float dens = Mathf.Lerp(0.80f, 1.0f, cluster) * Mathf.Clamp01(w * 1.6f);
+                float dens = Mathf.Lerp(0.90f, 1.0f, cluster) * Mathf.Clamp01(w * 1.6f);
                 if (acc >= dens) continue;
                 if (GrassBlocked(p) || (largo != null && RectDist(p, largo.c, largo.w + 0.6f, largo.d + 0.6f) <= 0)) continue;
                 float h = TerrainAt(terrain, p); if (h < 0.3f) continue;

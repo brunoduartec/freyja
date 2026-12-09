@@ -63,11 +63,6 @@
      ],
      "ajustes": [
       {
-       "peca": "Colisões da varanda L3/Guarda frontal",
-       "dz": -0.15,
-       "motivo": "guarda de colisão 15 cm para fora, junto do corrimão visível"
-      },
-      {
        "peca": "L3_Paredes/L3_Paredes",
        "remover_min": [
         -4.6,
@@ -80,7 +75,7 @@
         -2.45
        ],
        "malha": "Assets/_Project/Data/Terrain174/L3_Paredes_ColisaoV3.asset",
-       "motivo": "o corrimão embutido na colisão das paredes e a folha aberta da porta deixavam 0,58 m de passagem na varanda, menos que o corpo do personagem; a guarda de colisão acima assume o corrimão. A L3 da ilha atual tem o mesmo bloqueio e não foi tocada."
+       "motivo": "o corrimão embutido na colisão das paredes e a folha aberta da porta deixavam 0,58 m de passagem na varanda, menos que o corpo do personagem; a guarda de colisão (15 cm para fora, já corrigida na L3 da ilha atual e copiada dela) assume o corrimão. A L3 da ilha atual recebeu a mesma correção na spec 175, rodada 4."
       }
      ]
     }
