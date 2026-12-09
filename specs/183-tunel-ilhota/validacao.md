@@ -19,3 +19,10 @@ Fotos: `evidencias/` boca, descida, tunel1, sala, tunel2, ilhota.
 - Sonda de cápsula a cada 0,25 m no eixo (x 4–48,6): 179 de 179 livres.
 - Correções no caminho: escoras sem colisão própria; seção com piso achatado e paredes a prumo; teto mínimo ~2,15 m; colisão da galeria com face única (as faces duplas do visual prendiam o jogador).
 - Limites: placa e lampiões sem interação; sem som; a luz do jogador é sempre acesa (regra da lanterna fica no backlog).
+
+## Integração na main (09/12)
+
+- Merges na main: 180-igreja, 183-tunel-ilhota (inclui 182) e 184-inventario-interiores. Conflitos só em `Terrain174.asset` e `Ilha_Principal.unity` (gerados); resolvidos regenerando a ilha v3 pelo gerador.
+- Ilha v3 regenerada com as seis construções modulares ativas (Casa Gomes, Venda, Salão, Padaria, Igreja, Ruína) e o túnel 183 ativo.
+- Menus de troca conferidos (Igreja, Ruína com o túnel, Padaria): desligar e religar funciona; layout.json sem mudança.
+- Play Mode na ilha atual: jogador anda, Console sem erros. Na v3: percurso da igreja (banco barra), túnel ida ruína → ilhota e volta ilhota → ruína: PASSOU. Console: 0 erros (avisos só do Unity AI).
