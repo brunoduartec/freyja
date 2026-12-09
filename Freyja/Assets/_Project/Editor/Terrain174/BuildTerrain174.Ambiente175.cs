@@ -317,6 +317,7 @@ public static partial class BuildTerrain174
                 Copy(f, pos, rot, f.name + " (v3 — " + house.parent.name + ")"); houses++;
             }
         }
+        houses += GomesLights176(oldRoot.transform, v3Houses, oldInstances, Copy); // spec 176: janelas da casa modular dos Gomes
         // Cais: lampião do cais na mesma posição relativa ao píer.
         var pierV3 = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name.StartsWith("Cais_Modular_171"));
         var pierOld = oldInstances.FirstOrDefault(t => t.name.StartsWith("Cais_Modular_171"));

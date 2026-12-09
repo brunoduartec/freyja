@@ -364,6 +364,16 @@
       "cabe": true
     },
     {
+      "lote": "Gomes",
+      "prefab": "Casa_Gomes_176",
+      "modular_ativa": true,
+      "ocupa_x_m": 7.21,
+      "ocupa_z_m": 6.69,
+      "lote_x_m": 7.6,
+      "lote_z_m": 9.0,
+      "cabe": true
+    },
+    {
       "lote": "Pires",
       "prefab": "B2_Modular_158",
       "ocupa_x_m": 4.83,
@@ -451,8 +461,8 @@
     "arbustos": 79,
     "flores_campo": 533,
     "flores": 805,
-    "grama_tufos": 142206,
+    "grama_tufos": 142204,
     "grama_celulas": 157,
-    "luzes_noite": "13 luminárias de casa/galpão, 13 lampiões de rua/largo, cais: 1"
+    "luzes_noite": "15 luminárias de casa/galpão, 13 lampiões de rua/largo, cais: 1"
   }
 }
