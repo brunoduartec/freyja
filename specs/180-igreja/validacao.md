@@ -9,3 +9,5 @@
 - Medidores (5 h / semanal): 0% / 53% no início, 8% / 54% no fim → 8 e 1 pontos.
 
 Pendências: avaliação do Bruno; merge na main e push só depois. Sino só visual (sem tocar). Boca do túnel antiga ao lado da ruína: aguarda decisão.
+
+Página privada: https://claude.ai/artifact/XSBhkpWR2BgxUZhrcF2MY4
