@@ -6,33 +6,53 @@
    "nome": "Galpão do cais",
    "x": -28.0,
    "z": -38.5,
-   "largura": 10.0,
-   "profundidade": 7.0,
-   "tipo": "trab"
+   "largura": 10.2,
+   "profundidade": 8.7,
+   "tipo": "trab",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/Armazem_Modular_172.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Marçal (Raul)",
    "x": -36.0,
    "z": -30.0,
-   "largura": 6.0,
+   "largura": 7.9,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/B4/B4_Tripo_Interior.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Marçal (Artur)",
    "x": -20.0,
    "z": -36.0,
-   "largura": 6.0,
-   "profundidade": 7.0,
-   "tipo": "casa"
+   "largura": 7.4,
+   "profundidade": 9.1,
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/Casa_Marcal_173.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Gomes",
    "x": -12.0,
    "z": -41.0,
-   "largura": 6.0,
-   "profundidade": 6.0,
-   "tipo": "casa"
+   "largura": 7.6,
+   "profundidade": 8.0,
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/L3/L3_Tripo_Interior.prefab",
+    "y": -2.61,
+    "giro": 0
+   }
   },
   {
    "nome": "Pires",
@@ -40,7 +60,12 @@
    "z": -25.0,
    "largura": 6.0,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/B2_Modular_158.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Moura (Cecília)",
@@ -54,9 +79,15 @@
    "nome": "Faria (Teresa)",
    "x": -17.0,
    "z": -1.0,
-   "largura": 6.0,
+   "largura": 6.8,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/B3/B3_Tripo_Interior.prefab",
+    "y": -1.26,
+    "giro": 0
+   },
+   "altura": 9.75
   },
   {
    "nome": "Venda",
@@ -88,7 +119,12 @@
    "z": -17.0,
    "largura": 6.0,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/L1/L1_Tripo_Interior.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Padaria",
@@ -102,9 +138,14 @@
    "nome": "Faria (Amélia)",
    "x": 22.0,
    "z": 5.0,
-   "largura": 6.0,
-   "profundidade": 7.0,
-   "tipo": "casa"
+   "largura": 7.1,
+   "profundidade": 7.1,
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/A2/A2_Tripo_Interior.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Seixas",
@@ -112,7 +153,12 @@
    "z": -10.0,
    "largura": 6.0,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/A4/A4_Tripo_Interior.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "galinheiro",
@@ -136,7 +182,12 @@
    "z": 24.0,
    "largura": 6.0,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/A3/A3_Tripo_Interior.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Neves",
@@ -144,7 +195,12 @@
    "z": 31.0,
    "largura": 6.0,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/A1/A1_Tripo_Interior.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Costa",
@@ -152,7 +208,12 @@
    "z": 34.0,
    "largura": 6.0,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/L2/L2_Tripo_Interior.prefab",
+    "y": 0,
+    "giro": 0
+   }
   },
   {
    "nome": "Ruína (entrada da mina)",
@@ -168,7 +229,12 @@
    "z": 97,
    "largura": 5.0,
    "profundidade": 5.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "prefab": "Assets/_Project/Prefabs/CasasTripo147/L4/L4_Tripo_Interior.prefab",
+    "y": 0,
+    "giro": 0
+   }
   }
  ],
  "outros": [

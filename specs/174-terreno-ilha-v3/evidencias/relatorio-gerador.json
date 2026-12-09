@@ -33,17 +33,17 @@
     {
       "nome": "Galpão do cais",
       "altura": 2.0,
-      "desvio_max_m": 0.299
+      "desvio_max_m": 0.102
     },
     {
       "nome": "Marçal (Raul)",
       "altura": 2.75,
-      "desvio_max_m": 0.001
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Marçal (Artur)",
       "altura": 1.75,
-      "desvio_max_m": 0.149
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Gomes",
@@ -62,7 +62,7 @@
     },
     {
       "nome": "Faria (Teresa)",
-      "altura": 8.0,
+      "altura": 9.75,
       "desvio_max_m": 0.0
     },
     {
@@ -83,7 +83,7 @@
     {
       "nome": "Nogueira",
       "altura": 4.75,
-      "desvio_max_m": 0.442
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Padaria",
@@ -113,7 +113,7 @@
     {
       "nome": "Batista",
       "altura": 15.25,
-      "desvio_max_m": 0.002
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Neves",
@@ -141,7 +141,7 @@
       "caminho": "cais_largo",
       "comprimento_m": 60.6,
       "inclinacao_max_terreno_graus": 13.8,
-      "folga_min_lote_m": 1.2,
+      "folga_min_lote_m": 0.35,
       "lote_mais_proximo": "Galpão do cais",
       "trechos": [
         "0: 0°",
@@ -263,8 +263,10 @@
       ]
     }
   ],
-  "caminhos_encostados_em_lotes_menos_de_1m": [],
-  "muros_de_arrimo": 41,
+  "caminhos_encostados_em_lotes_menos_de_1m": [
+    "cais_largo ↔ Galpão do cais: 0.35 m"
+  ],
+  "muros_de_arrimo": 46,
   "segredos": [
     {
       "segredo": "A_mare_baixa",
@@ -318,5 +320,132 @@
       "movido_m": 0.0,
       "altura": 8.2
     }
-  ]
+  ],
+  "construcoes": [
+    {
+      "lote": "Galpão do cais",
+      "prefab": "Armazem_Modular_172",
+      "ocupa_x_m": 9.75,
+      "ocupa_z_m": 8.3,
+      "lote_x_m": 10.2,
+      "lote_z_m": 8.7,
+      "cabe": true
+    },
+    {
+      "lote": "Marçal (Raul)",
+      "prefab": "B4_Tripo_Interior",
+      "ocupa_x_m": 7.5,
+      "ocupa_z_m": 5.94,
+      "lote_x_m": 7.9,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Marçal (Artur)",
+      "prefab": "Casa_Marcal_173",
+      "ocupa_x_m": 6.96,
+      "ocupa_z_m": 8.67,
+      "lote_x_m": 7.4,
+      "lote_z_m": 9.1,
+      "cabe": true
+    },
+    {
+      "lote": "Gomes",
+      "prefab": "L3_Tripo_Interior",
+      "ocupa_x_m": 7.17,
+      "ocupa_z_m": 7.6,
+      "lote_x_m": 7.6,
+      "lote_z_m": 8.0,
+      "cabe": true
+    },
+    {
+      "lote": "Pires",
+      "prefab": "B2_Modular_158",
+      "ocupa_x_m": 4.83,
+      "ocupa_z_m": 6.15,
+      "lote_x_m": 6.0,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Faria (Teresa)",
+      "prefab": "B3_Tripo_Interior",
+      "ocupa_x_m": 6.4,
+      "ocupa_z_m": 5.85,
+      "lote_x_m": 6.8,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Nogueira",
+      "prefab": "L1_Tripo_Interior",
+      "ocupa_x_m": 5.61,
+      "ocupa_z_m": 6.6,
+      "lote_x_m": 6.0,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Faria (Amélia)",
+      "prefab": "A2_Tripo_Interior",
+      "ocupa_x_m": 6.7,
+      "ocupa_z_m": 6.66,
+      "lote_x_m": 7.1,
+      "lote_z_m": 7.1,
+      "cabe": true
+    },
+    {
+      "lote": "Seixas",
+      "prefab": "A4_Tripo_Interior",
+      "ocupa_x_m": 5.2,
+      "ocupa_z_m": 6.15,
+      "lote_x_m": 6.0,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Batista",
+      "prefab": "A3_Tripo_Interior",
+      "ocupa_x_m": 5.5,
+      "ocupa_z_m": 6.15,
+      "lote_x_m": 6.0,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Neves",
+      "prefab": "A1_Tripo_Interior",
+      "ocupa_x_m": 5.61,
+      "ocupa_z_m": 5.22,
+      "lote_x_m": 6.0,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Costa",
+      "prefab": "L2_Tripo_Interior",
+      "ocupa_x_m": 5.5,
+      "ocupa_z_m": 4.58,
+      "lote_x_m": 6.0,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Joaquim",
+      "prefab": "L4_Tripo_Interior",
+      "ocupa_x_m": 4.7,
+      "ocupa_z_m": 4.1,
+      "lote_x_m": 5.0,
+      "lote_z_m": 5.0,
+      "cabe": true
+    }
+  ],
+  "ambiente": {
+    "mar": "plano 300 × 400 m (x 300–600), material IslandWaterMain",
+    "cais": "Cais_Modular_171 + 2 barcos",
+    "arbustos": 77,
+    "flores": 275,
+    "grama_tufos": 29682,
+    "grama_celulas": 146
+  }
 }

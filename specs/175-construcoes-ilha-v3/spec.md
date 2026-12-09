@@ -71,3 +71,14 @@ Interiores ainda só no Blender (venda, oficina, salão, padaria, igreja e demai
 3. Lotes estreitos (Raul, Gomes, Amélia, Nogueira, Teresa e galpão): patamar ampliado no `layout.json` até caber, com folga para o caminho; o lote só se move se o vizinho não deixar.
 4. Joaquim recebe a L4 na ilhota. Moura (Cecília) continua como bloco. O GDD v0.7 põe Cecília na B3, com Teresa e Clara; a planta v3 lhe dá lote próprio, e a divergência fica registrada.
 5. Cais: `Cais_Modular_171`, com o galpão de 3,6 m, e o Armazém 172 no lote "Galpão do cais", como na ilha atual.
+
+## Parecer (09/12/2026)
+
+**Adotar, com uma pendência (Gomes/L3).**
+
+- Construções: 13 instaladas, 13 cabem. 12 de 13 passaram entrar → ficar sob o teto → sair a pé, com o controle e a câmera do jogo. Teresa (B3) precisou do patamar na altura da rua (9,75) para a frente não ficar 1,8 m abaixo do caminho.
+- Gomes (L3): a casa rebaixada fica com a varanda acessível só pela ponta leste, e um pilar da varanda deixa uma faixa de ~0,6 m, estreita demais para o personagem (raio de 0,30 m). Opções: (a) não rebaixar a L3 e dar a ela uma escada como a da 059; (b) usar outra casa no lote; (c) colisor próprio da varanda. Fica como bloco jogável ainda não aceito.
+- B3: além da porta da frente, a casa tem uma passagem lateral aberta no colisor original (a lateral não bloqueou no teste); é do prefab da 147, não desta entrega.
+- Ambiente: árvores e arbustos MegaKit, flores, grama própria, mesmo mar, píer 171 e os dois barcos. O mar da v3 não tem as cristas de espuma da costa (o shader lê a costa numa coordenada fixa da ilha atual) e a borda do terreno ainda aparece de longe sob a água, bem mais fraca.
+- Ilha atual sem nenhuma mudança; Console sem erros do projeto (só os avisos antigos do pacote `org.khronos.unitygltf`).
+- Divergência registrada: o GDD v0.7 põe Cecília na B3; a planta v3 lhe dá lote próprio (continua bloco).
