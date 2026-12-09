@@ -4,7 +4,7 @@
 
 **Data** 09/12/2026
 
-**Estado** Rascunho, aguardando aprovação. Ponto a confirmar: em qual ilha a casa entra.
+**Estado** Rascunho, aguardando aprovação. A ilha foi decidida em 09/12/2026: a v3.
 
 ## Objetivo
 
@@ -59,8 +59,8 @@ tem, como na Casa Marçal (173).
     patamar, guarda-corpo da varanda, remos, boias, redes, suporte de varas e
     prego.
 - **RF-002** Montar o prefab `Casa_Gomes_176` com os dois pisos.
-  - Pôr no lote dos Gomes da ilha escolhida.
-  - Desativar a `L3_Tripo_Interior` daquela ilha sem apagá-la.
+  - Pôr no lote dos Gomes da v3.
+  - Desativar a `L3_Tripo_Interior` da v3 sem apagá-la.
   - Permitir trocar entre a casa nova e a antiga pelo menu.
 - **RF-003** Colisão em paredes, pisos, escada, guarda da varanda e móveis.
   - Portas abertas por padrão.
@@ -68,7 +68,7 @@ tem, como na Casa Marçal (173).
     escada interna.
 - **RF-004** Manter a luz noturna, o acesso e o ponto de frente da L3,
   ajustando as posições às novas portas.
-  - Na v3, manter as luzes nas janelas e os postes da rodada 3 da 175.
+  - Manter as luzes nas janelas e os postes da rodada 3 da 175.
 - **RF-005** Seguir a planta quanto a portas, janelas e móveis, com o prego
   vazio no lugar indicado (5,28; 0,3), sem interação nesta entrega.
 
@@ -93,12 +93,12 @@ tem, como na Casa Marçal (173).
   varanda e nos quartos.
 - **SC-004** Compilação e Console sem erros novos.
 - **SC-005** Restaurada a casa anterior, a cena volta ao estado de partida.
-- **SC-006** Na outra ilha nada muda.
+- **SC-006** Na ilha atual nada muda.
 
-## Ponto a confirmar
+## Decisão
 
-- **Ilha.** Recomendo a v3, no lote dos Gomes, porque ela é a ilha nova e o lote
-  tem folga. A outra opção é a ilha atual, ou as duas. Decisão do Bruno.
+- **Ilha.** A casa entra na v3, no lote dos Gomes. A ilha atual continua com a
+  L3 de hoje, sem mudança. Decisão do Bruno em 09/12/2026.
 
 ## Fora desta entrega
 
