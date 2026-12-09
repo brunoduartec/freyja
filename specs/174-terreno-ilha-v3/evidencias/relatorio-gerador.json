@@ -107,7 +107,7 @@
     },
     {
       "nome": "Igreja",
-      "altura": 13.5,
+      "altura": 13.75,
       "desvio_max_m": 0.001
     },
     {
@@ -154,7 +154,7 @@
       "caminho": "largo_igreja",
       "comprimento_m": 15.6,
       "inclinacao_max_terreno_graus": 42.3,
-      "folga_min_lote_m": 1.2,
+      "folga_min_lote_m": 0.4,
       "lote_mais_proximo": "Igreja",
       "trechos": [
         "0: 0°",
@@ -193,8 +193,8 @@
       "caminho": "rota_fundos",
       "comprimento_m": 59.6,
       "inclinacao_max_terreno_graus": 65.7,
-      "folga_min_lote_m": 1.2,
-      "lote_mais_proximo": "Batista",
+      "folga_min_lote_m": 0.6,
+      "lote_mais_proximo": "Igreja",
       "trechos": [
         "0: 3°",
         "1: 25° escadaria",
@@ -211,7 +211,7 @@
       "caminho": "igreja_ruina",
       "comprimento_m": 29.5,
       "inclinacao_max_terreno_graus": 21.7,
-      "folga_min_lote_m": 1.2,
+      "folga_min_lote_m": 0.4,
       "lote_mais_proximo": "Igreja",
       "trechos": [
         "0: 22° escadaria",
@@ -265,7 +265,10 @@
   ],
   "caminhos_encostados_em_lotes_menos_de_1m": [
     "cais_largo ↔ Galpão do cais: 0.35 m",
+    "largo_igreja ↔ Igreja: 0.40 m",
     "largo_norte ↔ Venda: 0.21 m",
+    "rota_fundos ↔ Igreja: 0.60 m",
+    "igreja_ruina ↔ Igreja: 0.40 m",
     "largo_leste ↔ Salão comunitário e escola: 0.73 m"
   ],
   "muros_de_arrimo": 46,
@@ -426,7 +429,7 @@
       "lote": "Padaria",
       "prefab": "Padaria_181",
       "modular_ativa": true,
-      "ocupa_x_m": 6.84,
+      "ocupa_x_m": 6.47,
       "ocupa_z_m": 5.85,
       "lote_x_m": 7.0,
       "lote_z_m": 6.5,
@@ -448,6 +451,16 @@
       "ocupa_z_m": 6.15,
       "lote_x_m": 6.0,
       "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Igreja",
+      "prefab": "Igreja_180",
+      "modular_ativa": true,
+      "ocupa_x_m": 16.55,
+      "ocupa_z_m": 11.55,
+      "lote_x_m": 17.4,
+      "lote_z_m": 11.6,
       "cabe": true
     },
     {
@@ -501,10 +514,10 @@
     "mar": "plano 800 × 1050 m (x 300–1100), material IslandWaterMain, fundo em rampa em volta do terreno",
     "cais": "Cais_Modular_171 + 2 barcos",
     "arbustos": 79,
-    "flores_campo": 533,
-    "flores": 801,
-    "grama_tufos": 141372,
-    "grama_celulas": 157,
-    "luzes_noite": "25 luminárias de casa/galpão, 10 lampiões de rua/largo, cais: 1"
+    "flores_campo": 519,
+    "flores": 787,
+    "grama_tufos": 140224,
+    "grama_celulas": 156,
+    "luzes_noite": "31 luminárias de casa/galpão, 9 lampiões de rua/largo, cais: 1"
   }
 }

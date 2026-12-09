@@ -231,11 +231,20 @@
   },
   {
    "nome": "Igreja",
-   "x": -2.0,
+   "x": -4.9,
    "z": 21.0,
-   "largura": 10.0,
-   "profundidade": 15.0,
-   "tipo": "com"
+   "largura": 17.4,
+   "profundidade": 11.6,
+   "tipo": "com",
+   "construcao": {
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Igreja_180.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 180: igreja da página 16 de plantas-freyja.pdf (nave 7,2 × 12,6, torre na frente e sacristia ao lado); lote de 10 × 15 ampliado para 17,4 × 11,6 e recuado 2,9 m para oeste, com a torre virada para o caminho largo_igreja (leste) e a mesma folga de 0,4 m; o bloco provisório fica desativado (menu Freyja/Igreja 180)"
+    }
+   }
   },
   {
    "nome": "Batista",
