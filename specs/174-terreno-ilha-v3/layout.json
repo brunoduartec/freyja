@@ -153,8 +153,17 @@
    "x": 13.0,
    "z": -5.0,
    "largura": 11.0,
-   "profundidade": 11.0,
-   "tipo": "com"
+   "profundidade": 11.6,
+   "tipo": "com",
+   "construcao": {
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Salao_178.prefab",
+     "y": 0.15,
+     "giro": 180,
+     "ativa": true,
+     "nota": "spec 178: salão comunitário e escola da página 15 de plantas-freyja.pdf (10,8 × 7,2; o GDD diz 11 × 11); lote de 11,0 × 11,6 para caber as venezianas abertas das laterais; o bloco provisório fica desativado (menu Freyja/Salão 178); giro 180 para a fachada abrir para o largo (chafariz a oeste)"
+    }
+   }
   },
   {
    "nome": "Nogueira",

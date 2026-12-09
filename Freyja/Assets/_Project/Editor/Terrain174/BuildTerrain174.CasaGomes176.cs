@@ -1,4 +1,4 @@
-// Specs 176 e 177: construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, bloco da Venda),
+// Specs 176 a 178: construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, blocos da Venda e do salão),
 // uma ativa e a outra desativada, com troca por menu e janelas acesas à noite.
 using System;
 using System.Collections.Generic;
@@ -90,6 +90,13 @@ public static partial class BuildTerrain174
     [MenuItem("Freyja/Venda 177/Restaurar o bloco provisório na ilha v3")]
     static void MenuVenda177Off() => Debug.Log(SetVenda177(false));
 
+    [MenuItem("Freyja/Salão 178/Usar o salão modular na ilha v3")]
+    static void MenuSalao178On() => Debug.Log(SetSalao178(true));
+
+    [MenuItem("Freyja/Salão 178/Restaurar o bloco provisório na ilha v3")]
+    static void MenuSalao178Off() => Debug.Log(SetSalao178(false));
+
+    public static string SetSalao178(bool modular) => SetModularLot("Salão comunitário e escola", "Salao_178", modular);
     public static string SetGomes176(bool modular) => SetModularLot("Gomes", "Casa_Gomes_176", modular);
     public static string SetVenda177(bool modular) => SetModularLot("Venda", "Venda_177", modular);
 
