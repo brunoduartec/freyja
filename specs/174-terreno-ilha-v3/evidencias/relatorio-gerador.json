@@ -177,7 +177,7 @@
       "caminho": "largo_norte",
       "comprimento_m": 29.3,
       "inclinacao_max_terreno_graus": 51.3,
-      "folga_min_lote_m": 1.02,
+      "folga_min_lote_m": 0.21,
       "lote_mais_proximo": "Venda",
       "trechos": [
         "0: 14°",
@@ -264,7 +264,8 @@
     }
   ],
   "caminhos_encostados_em_lotes_menos_de_1m": [
-    "cais_largo ↔ Galpão do cais: 0.35 m"
+    "cais_largo ↔ Galpão do cais: 0.35 m",
+    "largo_norte ↔ Venda: 0.21 m"
   ],
   "muros_de_arrimo": 46,
   "segredos": [
@@ -392,6 +393,16 @@
       "cabe": true
     },
     {
+      "lote": "Venda",
+      "prefab": "Venda_177",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.73,
+      "ocupa_z_m": 7.65,
+      "lote_x_m": 6.8,
+      "lote_z_m": 7.8,
+      "cabe": true
+    },
+    {
       "lote": "Nogueira",
       "prefab": "L1_Tripo_Interior",
       "ocupa_x_m": 5.61,
@@ -460,9 +471,9 @@
     "cais": "Cais_Modular_171 + 2 barcos",
     "arbustos": 79,
     "flores_campo": 533,
-    "flores": 805,
-    "grama_tufos": 142204,
+    "flores": 803,
+    "grama_tufos": 142044,
     "grama_celulas": 157,
-    "luzes_noite": "15 luminárias de casa/galpão, 13 lampiões de rua/largo, cais: 1"
+    "luzes_noite": "18 luminárias de casa/galpão, 13 lampiões de rua/largo, cais: 1"
   }
 }
