@@ -1,4 +1,4 @@
-// Protótipo rústico 183: texturas 32–64 px em filtro de ponto, materiais próprios e remap das peças.
+// Túnel rústico 183: texturas 32–64 px em filtro de ponto, materiais próprios e remap das peças.
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -25,10 +25,18 @@ Material Make(string slug, string texture, float gloss, bool cutout = false)
     if (cutout) mat.SetFloat("_Cutoff", .5f);
     EditorUtility.SetDirty(mat); return mat;
 }
+Material Chama()
+{
+    // Chama do lampião: brilha sozinha no escuro da mina.
+    var mat = Make("chama", "chama_8", 0);
+    mat.EnableKeyword("_EMISSION"); mat.SetColor("_EmissionColor", new Color(1f, .7f, .35f) * 2.2f);
+    mat.SetTexture("_EmissionMap", mat.mainTexture); mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+    EditorUtility.SetDirty(mat); return mat;
+}
 var map = new (string key, Material mat)[] {
     ("rocha", Make("rocha_mina", "rocha_mina_64", .08f)), ("terra", Make("terra_mina", "terra_mina_32", .05f)),
     ("madeira", Make("madeira_podre", "madeira_podre_32", .02f)), ("ferrugem", Make("ferrugem", "ferrugem_32", .2f)),
-    ("teia", Make("teia", "teia_64", 0, true)) };
+    ("teia", Make("teia", "teia_64", 0, true)), ("placa", Make("placa_mina", "placa_mina_128", .02f)), ("chama", Chama()) };
 AssetDatabase.SaveAssets();
 int n = 0;
 foreach (var path in AssetDatabase.FindAssets("t:Model", new[] { folder }).Select(AssetDatabase.GUIDToAssetPath))

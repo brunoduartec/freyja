@@ -1,4 +1,4 @@
-"""Protótipo rústico do túnel da mina (spec 183, para aprovação). Mina abandonada: galeria de rocha
+"""Túnel da mina em estilo rústico (spec 183; protótipo aprovado por Bruno em 2026-12-09). Mina abandonada: galeria de rocha
 escavada irregular, escoras tortas e quebradas, trilhos tortos com dormentes faltando, pedras e teias.
 Eixo do túnel em +X, linha central em y 0, piso em z 0. Uso, na raiz:
   blender -b Source/Blender/Interiores152/BibliotecaInterioresFreyja.blend -P Source/Blender/Tunel183Rustico/exportar.py
@@ -12,9 +12,11 @@ base = open(os.path.join(ROOT, "Source/Blender/ArmazemModular172/exportar.py"), 
 exec(base.split("os.makedirs(OUT, exist_ok=True)")[0].replace("a172_", "r183_"))
 OUT = os.path.join(ROOT, "Freyja/Assets/_Project/Art/Environment/Tunel183Rustico")
 os.makedirs(OUT, exist_ok=True)
-for name in ("Rústico | rocha", "Rústico | terra", "Rústico | madeira podre", "Rústico | ferrugem", "Rústico | teia"):
+for name in ("Rústico | rocha", "Rústico | terra", "Rústico | madeira podre", "Rústico | ferrugem", "Rústico | teia",
+             "Rústico | placa", "Rústico | chama"):
     if name not in bpy.data.materials: bpy.data.materials.new(name)
 ROCK, EARTH, WOOD, RUST, WEB = "Rústico | rocha", "Rústico | terra", "Rústico | madeira podre", "Rústico | ferrugem", "Rústico | teia"
+SIGN, FLAME = "Rústico | placa", "Rústico | chama"
 R = random.Random(183)
 
 
@@ -34,34 +36,102 @@ def raw(name, verts, faces, finishes, mats):
 def smooth(t): return t * t * (3 - 2 * t)
 
 
-def gallery():
-    """Galeria de 22 m: corredor estreito (0–10), câmara alargada (10–15,4), corredor que some no escuro."""
-    N, step, L = 14, .45, 22.0
-    rings = int(L / step) + 1
+L = 52.2  # ruína (x 0) → ilhota (x L); igual a Tools/Tunel183/layout.py
+
+
+def room_factor(x):
+    """0 no corredor, 1 na câmara do meio (x 23,4–28,8)."""
+    return smooth(min(1, max(0, (x - 23.0) / 1.4))) * smooth(min(1, max(0, (29.2 - x) / 1.4)))
+
+
+def floor_at(x):
+    """Piso: rampa de 2 m nas pontas (x 0,2–3,6 e 48,6–52,0), como as rampas de colisão do Assemble."""
+    if x < 3.6: return 2.0 * min(1, (3.6 - x) / 3.4)
+    if x > 48.6: return 2.0 * min(1, (x - 48.6) / 3.4)
+    return 0.0
+
+
+def sway(x):
+    """Desvio lateral do eixo (m); zero nas rampas e na câmara. Mesma fórmula em layout.py."""
+    edge = smooth(min(1, max(0, (x - 3.6) / 2))) * smooth(min(1, max(0, (48.6 - x) / 2)))
+    return .2 * math.sin((x - 3.6) * .42) * edge * (1 - room_factor(x))
+
+
+def tunnel_gallery(collision=False):
+    """Galeria inteira, reta: rampa, corredor estreito, câmara alargada, corredor, rampa. Teto baixo e torto."""
+    N, step = 14, .45
+    rings = int(round(L / step)) + 1
     jit = [[R.uniform(-1, 1) for _ in range(N)] for _ in range(rings)]
     verts, faces, mats = [], [], []
     for i in range(rings):
-        x = i * step
-        room = smooth(min(1, max(0, (x - 9.6) / 1.4))) * smooth(min(1, max(0, (15.8 - x) / 1.4)))
-        rx = 1.0 + 1.6 * room + .08 * math.sin(x * 1.3)
-        top = 2.15 + .35 * room + .12 * math.sin(x * .9 + 1) - (.18 if 6.5 < x < 7.6 else 0)  # teto mais baixo num trecho
-        sway = .18 * math.sin(x * .55) * (1 - room)
+        x = min(L, i * step); room = room_factor(x); fl = floor_at(x)
+        rx = 1.1 + 1.45 * room + .08 * math.sin(x * 1.3)
+        top = 2.35 + .35 * room + .1 * math.sin(x * .9 + 1)  # mínimo ~2,15 m com o desnível: o jogador (1,8 m) passa
         for j in range(N):
-            t = 2 * math.pi * j / N - math.pi / 2  # j=0 embaixo, sentido anti-horário visto de +x
-            k = jit[i][j]
-            y = sway + (rx + .16 * k) * math.cos(t)
-            z = top / 2 + (top / 2 + .14 * k) * math.sin(t)
-            if z < .02: z = R.uniform(0, .04)  # piso quase plano, com desnível de poucos cm
+            t = 2 * math.pi * j / N - math.pi / 2
+            k = jit[i][j] if 0 < i < rings - 1 else jit[i][j] * .3
+            c, sn = math.cos(t), math.sin(t)
+            if sn < 0:  # metade de baixo achatada (superelipse): piso andável de ~1,4 m e parede que sobe rápido
+                c, sn = math.copysign(abs(c) ** .5, c), -abs(sn) ** .5
+            else:  # paredes quase a prumo até a altura da cabeça, abóbada só no alto (o jogador não engancha)
+                c = math.copysign(abs(c) ** .5, c)
+            y = sway(x) + (rx + .12 * k) * c
+            z = top / 2 + (top / 2 + (.14 if sn < 0 else .1) * k) * sn
+            z = fl + (R.uniform(0, .04) if z < .02 else z)
             verts.append((x, y, z))
     for i in range(rings - 1):
         for j in range(N):
             a, b = i * N + j, i * N + (j + 1) % N
             faces.append((a, a + N, b + N, b))
-            mats.append(1 if verts[a][2] < .05 and verts[b][2] < .05 else 0)
-    faces += [tuple(reversed(f)) for f in faces]; mats += mats
+            mats.append(1 if verts[a][2] - floor_at(verts[a][0]) < .05 and verts[b][2] - floor_at(verts[b][0]) < .05 else 0)
+    if not collision:  # o visual tem as duas faces; a colisão, uma só (faces sobrepostas prendem o jogador)
+        faces += [tuple(reversed(f)) for f in faces]; mats += mats
     faces.append(tuple(range(N))); mats.append(0)
     faces.append(tuple(reversed(range((rings - 1) * N, rings * N)))); mats.append(0)
-    return raw("galeria", verts, faces, (ROCK, EARTH), mats)
+    return raw("galeria_tunel_colisao" if collision else "galeria_tunel", verts, faces, (ROCK, EARTH), mats)
+
+
+def mine_lamp():
+    """Lampião de mina velho pendurado num gancho do teto (origem no teto): base de ferro amassada, gaiola
+    de quatro hastes, chama pequena e chapéu torto. Altura total ~0,85 m."""
+    parts = [box("haste", (0, 0, -.2), (.02, .02, .4), RUST), box("argola", (0, 0, -.42), (.07, .02, .05), RUST),
+             box("alca", (0, 0, -.47), (.12, .015, .015), RUST, tilt(ry=8))]
+    parts.append(cylinder("chapeu", (0, 0, -.52), .075, .05, RUST, tilt(rx=6), 7))
+    for a in range(4):
+        ang = math.radians(45 + a * 90)
+        parts.append(box("grade", (.055 * math.cos(ang), .055 * math.sin(ang), -.63), (.012, .012, .18), RUST, tilt(rx=(a - 1.5) * 3)))
+    parts.append(box("chama", (0, 0, -.65), (.035, .035, .07), FLAME, tilt(rz=20)))
+    parts.append(cylinder("pavio", (0, 0, -.7), .02, .03, RUST, sides=5))
+    parts.append(cylinder("base", (0, 0, -.75), .07, .07, RUST, tilt(rx=-5), 7))
+    return parts
+
+
+def big_sign():
+    """Placa grande da mineração, de pé sobre dois esteios (não depende da rocha irregular). Face pintada
+    1,4 × 0,7 m virada para −y; quem lê vê a ruína à esquerda (−x) e a ilhota à direita (+x)."""
+    parts = [box("esteio", (side * .62, .04, .95), (.1, .1, 1.9), WOOD, tilt(ry=side * -2)) for side in (-1, 1)]
+    parts.append(box("fundo", (0, .02, 1.45), (1.48, .05, .78), WOOD))
+    w, z0, z1, y = .7, 1.1, 1.8, -.006
+    mesh = bpy.data.meshes.new("pintura"); mesh.from_pydata([(-w, y, z0), (w, y, z0), (w, y, z1), (-w, y, z1)], [], [(0, 1, 2, 3)])
+    mesh.materials.append(material(SIGN)); uv = mesh.uv_layers.new(name="UVMap")
+    for loop, co in zip(mesh.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[loop.index].uv = co
+    parts.append(link(bpy.data.objects.new("pintura", mesh)))
+    return parts
+
+
+def box_uv(obj):
+    """UV por projeção na face dominante, 1 m = 1 repetição (32 px/m nas texturas de 32)."""
+    mesh = obj.data
+    if mesh.uv_layers: return obj
+    uv = mesh.uv_layers.new(name="UVMap")
+    for polygon in mesh.polygons:
+        axis = max(range(3), key=lambda i: abs(polygon.normal[i])); u, v = [i for i in range(3) if i != axis]
+        for loop in polygon.loop_indices:
+            co = mesh.vertices[mesh.loops[loop].vertex_index].co; uv.data[loop].uv = (co[u], co[v])
+    return obj
+
+
+def exp(slug, parts): return export(slug, [box_uv(p) for p in parts])
 
 
 def tilt(rx=0, ry=0, rz=0):
@@ -135,16 +205,12 @@ def web():
     return link(bpy.data.objects.new("teia", mesh))
 
 
-def hook():
-    """Gancho de ferro para pendurar o lampião: haste de 0,45 m com argola."""
-    return [box("haste", (0, 0, -.22), (.02, .02, .45), RUST), box("argola", (0, 0, -.47), (.08, .02, .06), RUST)]
-
-
-done = [export("galeria_prototipo", [gallery()]),
-        export("escora_torta_a", prop_frame(seed=1)), export("escora_torta_b", prop_frame(seed=2)),
-        export("escora_quebrada", prop_frame(broken=True, seed=3)), export("viga_rachada", cracked_beam()),
-        export("trilhos_tortos_a", rails(1, missing=(1,))), export("trilhos_tortos_b", rails(2, missing=(0, 2), bend=5)),
-        export("trilhos_tortos_c", rails(3)),
-        export("pedras_caidas", rubble(4, 9, .7, .55)), export("entulho_pequeno", rubble(5, 6, .35, .22)),
-        export("teia_canto", [web()]), export("gancho_lampiao", hook())]
+state = R.getstate(); gallery = tunnel_gallery(); R.setstate(state)  # mesma rocha para o visual e a colisão
+done = [exp("galeria_tunel", [gallery]), exp("galeria_tunel_colisao", [tunnel_gallery(collision=True)]),
+        exp("escora_torta_a", prop_frame(seed=1)), exp("escora_torta_b", prop_frame(seed=2)),
+        exp("escora_quebrada", prop_frame(broken=True, seed=3)), exp("viga_rachada", cracked_beam()),
+        exp("trilhos_tortos_a", rails(1, missing=(1,))), exp("trilhos_tortos_b", rails(2, missing=(0, 2), bend=5)),
+        exp("trilhos_tortos_c", rails(3)),
+        exp("pedras_caidas", rubble(4, 9, .7, .55)), exp("entulho_pequeno", rubble(5, 6, .35, .22)),
+        exp("teia_canto", [web()]), exp("lampiao_mina", mine_lamp()), exp("placa_mina_grande", big_sign())]
 print("EXPORT", len(done))

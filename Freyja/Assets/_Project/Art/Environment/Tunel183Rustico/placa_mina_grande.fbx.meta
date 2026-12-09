@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: d3b7580d45a3a470cbee351afa082253
+guid: d0682f755557b4864aaeaa28a2d3e512
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -7,23 +7,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: "R\xFAstico _ rocha"
-    second: {fileID: 2100000, guid: 4159e7a4e219640ac8ea02af73731876, type: 2}
+      name: "R\xFAstico _ madeira podre"
+    second: {fileID: 2100000, guid: b606dc4e57f9d41679ad0afdb93698eb, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: "R\xFAstico _ terra"
-    second: {fileID: 2100000, guid: 6569608f449704fd88925e20a33199cb, type: 2}
+      name: "R\xFAstico _ placa"
+    second: {fileID: 2100000, guid: f36a7ba32e37a4ae88ca18dd1e513467, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: rocha_mina
-    second: {fileID: 2100000, guid: 4159e7a4e219640ac8ea02af73731876, type: 2}
+      name: madeira_podre
+    second: {fileID: 2100000, guid: b606dc4e57f9d41679ad0afdb93698eb, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: terra_mina
-    second: {fileID: 2100000, guid: 6569608f449704fd88925e20a33199cb, type: 2}
+      name: placa_mina
+    second: {fileID: 2100000, guid: f36a7ba32e37a4ae88ca18dd1e513467, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

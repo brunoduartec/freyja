@@ -11,3 +11,11 @@ Ajustes feitos durante o teste: vagonete estreitado para 0,8 m (bloqueava o corr
 
 Limites: placa sem interação; sem som; o túnel não passa sob nenhuma checagem de oclusão (é só um volume enterrado, invisível de fora). A chegada na ilhota fica a ~1,7 m abaixo do alçapão (encosta).
 Fotos: `evidencias/` boca, descida, tunel1, sala, tunel2, ilhota.
+
+## Refeito no estilo rústico (09/12/2026)
+
+- Ida: boca da ruína → escurece → pé da rampa → parede barra (para a ~0,6 m do eixo) → pedras do corredor 1 → câmara → diante da placa → pedras do corredor 2 → rampa → ilhota. **PASSOU**.
+- Volta: alçapão → túnel 2 → câmara → túnel 1 → sobe a rampa → ruína. **PASSOU**. Console: 0 erros (3 avisos do Editor, alheios).
+- Sonda de cápsula a cada 0,25 m no eixo (x 4–48,6): 179 de 179 livres.
+- Correções no caminho: escoras sem colisão própria; seção com piso achatado e paredes a prumo; teto mínimo ~2,15 m; colisão da galeria com face única (as faces duplas do visual prendiam o jogador).
+- Limites: placa e lampiões sem interação; sem som; a luz do jogador é sempre acesa (regra da lanterna fica no backlog).

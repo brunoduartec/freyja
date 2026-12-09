@@ -18,7 +18,7 @@ if (Application.isPlaying)
 
 var manifest = JObject.Parse(File.ReadAllText(environment + "Tunel183/montagem.json"));
 var folders = new Dictionary<string, string>
-    { { "b2", "B2Modular158" }, { "cais", "CaisModular171" }, { "a", "ArmazemModular172" }, { "m", "CasaMarcal173" }, { "g", "CasaGomes176" }, { "t", "Tunel183" } };
+    { { "b2", "B2Modular158" }, { "cais", "CaisModular171" }, { "a", "ArmazemModular172" }, { "m", "CasaMarcal173" }, { "g", "CasaGomes176" }, { "t", "Tunel183" }, { "r", "Tunel183Rustico" } };
 int solid = LayerMask.NameToLayer("CaisSolid");
 var root = new GameObject("Tunel_183");
 var groups = new Dictionary<string, Transform>();
@@ -54,8 +54,13 @@ foreach (var spec in manifest["instances"])
         visual.transform.localRotation = Quaternion.Euler(-pitch, 0f, 0f) * visual.transform.localRotation;
     }
     foreach (var child in visual.GetComponentsInChildren<Transform>(true)) child.gameObject.layer = solid;
+    // A galeria tem faces dos dois lados: sem sombra própria (manchas escuras), só recebe a dos lampiões.
+    if (asset.StartsWith("galeria"))
+        foreach (var r in visual.GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
     var filters = visual.GetComponentsInChildren<MeshFilter>(true);
+    if (asset.EndsWith("_colisao"))
+        foreach (var r in visual.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
     if (collision == "mesh")
         foreach (var filter in filters)
             filter.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
@@ -85,17 +90,18 @@ foreach (var spec in manifest["instances"])
     }
 }
 
-// Lampiões a óleo do túnel e da sala (local: x, altura, y da planta), iguais de dia e de noite.
-foreach (var x in new[] { 6.3f, 13.5f, 20.7f, 26.1f, 31.5f, 38.7f, 45.9f })
+// Lampiões velhos da mina (posições da chama vindas do layout: x, altura, y), fracos e quentes; entre eles fica escuro.
+foreach (var spot in manifest["lamps"])
 {
     var lamp = new GameObject("Lampião");
     lamp.transform.SetParent(root.transform, false);
-    lamp.transform.localPosition = new Vector3(x, 1.9f, x == 26.1f ? 4.6f : 2.2f);
+    lamp.transform.localPosition = new Vector3((float)spot[0], (float)spot[1], (float)spot[2]);
     var light = lamp.AddComponent<Light>();
     light.type = LightType.Point;
-    light.color = new Color(1f, .72f, .4f);
-    light.range = 7f;
-    light.intensity = 1.1f;
+    light.color = new Color(1f, .74f, .46f);
+    light.range = 5f;
+    light.intensity = 1.35f;
+    light.shadows = LightShadows.Hard;
 }
 // Passagens: zonas nas pontas (o gerador liga o destino) e pontos de chegada. Giro Unity: 90 olha para +X.
 foreach (var (name, position, yaw, zone) in new[] {
@@ -113,8 +119,10 @@ foreach (var (name, position, yaw, zone) in new[] {
 
 // O túnel fica abaixo do mar: a sessão não deve recuperar o jogador como se tivesse caído.
 root.AddComponent<Freyja.Prototype.VolumeSubterraneo>();
+// Lá dentro é escuro: sem céu nem sol, névoa escura; só os lampiões e a luz do jogador.
+root.AddComponent<Freyja.Prototype.LuzDeMina>();
 
-// Rampas lisas sob as escadas de pedra.
+// Rampas lisas sob o piso irregular das pontas da galeria.
 Ramp("Rampa da descida", new Vector3(.2f, 2.0f, 2.7f), new Vector3(3.6f, 0f, 2.7f), 1.7f);
 Ramp("Rampa da subida", new Vector3(48.6f, 0f, 2.7f), new Vector3(52.0f, 2.0f, 2.7f), 1.7f);
 

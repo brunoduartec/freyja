@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9e79bde8dea394f65b5264f480ba04f7
+guid: f4684b22ae4344439bc7b4ad86cb7d05
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -7,8 +7,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: "R\xFAstico _ chama"
+    second: {fileID: 2100000, guid: 786be548d6cd34984affba319090ccd3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: "R\xFAstico _ ferrugem"
     second: {fileID: 2100000, guid: 166cf53071b3147a4994aac3044b2a32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: chama
+    second: {fileID: 2100000, guid: 786be548d6cd34984affba319090ccd3, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
