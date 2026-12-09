@@ -463,6 +463,7 @@ public static partial class BuildTerrain174
             Cube(g, "Volume", new Vector3(0, hgt / 2, 0), new Vector3(w, hgt, d), mat, true);
             if (l.type != "hist") Cube(g, "Telhado", new Vector3(0, hgt + 0.1f, 0), new Vector3(w + 0.4f, 0.2f, d + 0.4f), roofM, false);
             Cube(g, "Frente", new Vector3(0, 1.05f, d / 2 + 0.03f), new Vector3(1.1f, 2.1f, 0.06f), doorM, false);
+            PlaceModular176(g, l); // spec 177: construção modular no lugar do bloco provisório (o bloco fica desativado)
         }
         var igreja = lots.FirstOrDefault(l => l.name == "Igreja");
         if (GerarConstrucoes && igreja != null) Cube(lotsRoot, "Igreja — torre do sino", new Vector3(igreja.c.x - 2, igreja.y + 5, igreja.c.y + 9), new Vector3(3.5f, 10, 3.5f), colors["com"], true);

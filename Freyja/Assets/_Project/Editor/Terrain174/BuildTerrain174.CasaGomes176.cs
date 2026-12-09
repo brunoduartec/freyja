@@ -1,4 +1,5 @@
-// Spec 176: casa modular dos Gomes na ilha v3, ao lado da L3 no mesmo lote, uma ativa e a outra desativada.
+// Specs 176 e 177: construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, bloco da Venda),
+// uma ativa e a outra desativada, com troca por menu e janelas acesas à noite.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,9 +12,9 @@ using UnityEngine.SceneManagement;
 
 public static partial class BuildTerrain174
 {
-    const string Gomes176Lot = RootName + "/Lotes/Gomes";
     const string Gomes176Name = "Construção — Casa_Gomes_176";
-    const string Gomes176Tag = "Gomes 176";
+    // Marca no nome da luminária: o nome do prefab da construção modular (ex.: Casa_Gomes_176, Venda_177).
+    static string ModularTag(Transform house) => house.name.Replace("Construção — ", "");
 
     // Mesma regra da PlaceBuilding: porta no −Z local, giro de 180°, caixa dos renderizadores centrada no lote.
     static void PlaceModular176(Transform g, Lot l)
@@ -35,7 +36,7 @@ public static partial class BuildTerrain174
         bool active = (bool?)l.modular["ativa"] ?? true;
         go.SetActive(active);
         foreach (Transform c in g)
-            if (c != go.transform && c.name.StartsWith("Construção")) c.gameObject.SetActive(!active);
+            if (c != go.transform) c.gameObject.SetActive(!active);
         bool rotated = Mathf.Abs(Mathf.DeltaAngle(l.yaw, 90)) < 1 || Mathf.Abs(Mathf.DeltaAngle(l.yaw, -90)) < 1;
         float wx = rotated ? b.size.z : b.size.x, wz = rotated ? b.size.x : b.size.z;
         buildingRep.Add(new JObject
@@ -52,7 +53,7 @@ public static partial class BuildTerrain174
         var template = oldRoot.Find("B1 — Luz da casa");
         var marcal = oldInstances.FirstOrDefault(t => t.name.StartsWith("Casa_Marcal_173"));
         int n = 0;
-        foreach (var house in v3Houses.Where(h => h.name == Gomes176Name))
+        foreach (var house in v3Houses.Where(h => h.Cast<Transform>().Any(c => c.name.StartsWith("Janela acesa"))))
         {
             if (!template || !marcal) { Debug.LogWarning("Spec 176: luminária de janela de referência ausente."); break; }
             var relative = Quaternion.Inverse(marcal.rotation) * template.rotation;
@@ -60,7 +61,7 @@ public static partial class BuildTerrain174
             {
                 if (!mark.name.StartsWith("Janela acesa")) continue;
                 var fixture = copy(template, mark.position, house.rotation * relative,
-                    $"B1 — Luz da casa (v3 — {house.parent.name}, {Gomes176Tag}, {mark.name.Split('—').Last().Trim()})");
+                    $"B1 — Luz da casa (v3 — {house.parent.name}, {ModularTag(house)}, {mark.name.Split('—').Last().Trim()})");
                 fixture.transform.localScale = new Vector3(1.3f, 1.12f, 1f);
                 fixture.SetActive(house.gameObject.activeSelf);
                 n++;
@@ -83,32 +84,39 @@ public static partial class BuildTerrain174
     [MenuItem("Freyja/Casa Gomes 176/Restaurar a L3 na ilha v3")]
     static void MenuGomes176Off() => Debug.Log(SetGomes176(false));
 
-    // Alterna as duas casas do lote e as luzes das janelas; grava a escolha no layout.json para a próxima geração.
-    public static string SetGomes176(bool modular)
+    [MenuItem("Freyja/Venda 177/Usar a venda modular na ilha v3")]
+    static void MenuVenda177On() => Debug.Log(SetVenda177(true));
+
+    [MenuItem("Freyja/Venda 177/Restaurar o bloco provisório na ilha v3")]
+    static void MenuVenda177Off() => Debug.Log(SetVenda177(false));
+
+    public static string SetGomes176(bool modular) => SetModularLot("Gomes", "Casa_Gomes_176", modular);
+    public static string SetVenda177(bool modular) => SetModularLot("Venda", "Venda_177", modular);
+
+    // Alterna a construção modular e o que já estava no lote, com as luzes das janelas; grava a escolha no layout.json.
+    public static string SetModularLot(string lotName, string prefabName, bool modular)
     {
         if (Application.isPlaying) throw new InvalidOperationException("Saia do Play Mode.");
-        var lot = GameObject.Find(Gomes176Lot)?.transform;
-        var nova = lot ? lot.Find(Gomes176Name) : null;
-        var antiga = lot ? lot.Cast<Transform>().FirstOrDefault(c => c.name.StartsWith("Construção") && c != nova) : null;
-        if (!nova || !antiga) throw new InvalidOperationException("Gere a ilha v3 com a casa 176 antes de alternar.");
-        nova.gameObject.SetActive(modular);
-        antiga.gameObject.SetActive(!modular);
+        var lot = GameObject.Find(RootName + "/Lotes/" + lotName)?.transform;
+        var nova = lot ? lot.Find("Construção — " + prefabName) : null;
+        if (!nova) throw new InvalidOperationException($"Gere a ilha v3 com {prefabName} antes de alternar.");
+        foreach (Transform c in lot) c.gameObject.SetActive(c == nova ? modular : !modular);
         var lights = GameObject.Find(RootName + "/Luzes da noite (como na ilha atual)")?.transform;
         if (lights)
             foreach (Transform f in lights)
             {
-                if (f.name.Contains(Gomes176Tag)) f.gameObject.SetActive(modular);
-                else if (f.name.StartsWith("L3 ") && f.name.Contains("(v3 — Gomes)")) f.gameObject.SetActive(!modular);
+                if (!f.name.Contains("(v3 — " + lotName)) continue;
+                f.gameObject.SetActive(f.name.Contains(prefabName) ? modular : !modular);
             }
         var path = Path.Combine(SpecDir, "layout.json");
         var json = JObject.Parse(File.ReadAllText(path));
-        var entry = json["lotes"].First(t => (string)t["nome"] == "Gomes")["construcao"]["modular"];
+        var entry = json["lotes"].First(t => (string)t["nome"] == lotName)["construcao"]?["modular"];
         if (entry != null && (bool?)entry["ativa"] != modular)
         {
             entry["ativa"] = modular;
             File.WriteAllText(path, json.ToString(Newtonsoft.Json.Formatting.Indented).Replace("  ", " ") + "\n");
         }
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-        return modular ? "Casa modular dos Gomes (176) ativa na ilha v3." : "L3 restaurada no lote dos Gomes da ilha v3.";
+        return modular ? $"{prefabName} ativa no lote {lotName} da ilha v3." : $"Construção anterior restaurada no lote {lotName} da ilha v3.";
     }
 }

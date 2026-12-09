@@ -125,11 +125,20 @@
   },
   {
    "nome": "Venda",
-   "x": -10.0,
+   "x": -9.7,
    "z": 1.0,
-   "largura": 6.0,
-   "profundidade": 7.0,
-   "tipo": "com"
+   "largura": 6.8,
+   "profundidade": 7.8,
+   "tipo": "com",
+   "construcao": {
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Venda_177.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 177: venda da página 14 de plantas-freyja.pdf; lote ampliado de 6,0 × 7,0 para 6,8 × 7,8 e 0,3 m para o leste; o bloco provisório fica desativado (menu Freyja/Venda 177)"
+    }
+   }
   },
   {
    "nome": "Oficina (Nina)",
