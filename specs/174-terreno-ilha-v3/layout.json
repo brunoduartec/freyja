@@ -182,9 +182,18 @@
    "nome": "Padaria",
    "x": 11.0,
    "z": -18.5,
-   "largura": 5.0,
-   "profundidade": 6.0,
-   "tipo": "trab"
+   "largura": 7.0,
+   "profundidade": 6.5,
+   "tipo": "trab",
+   "construcao": {
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Padaria_181.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 181: padaria dos Nogueira da página 13 de plantas-freyja.pdf (5,4 × 5,4); lote alargado de 5 × 6 para 7 × 6,5 (o lote é girado: a largura recebe a profundidade da padaria com degrau e rampa); o bloco provisório fica desativado (menu Freyja/Padaria 181)"
+    }
+   }
   },
   {
    "nome": "Faria (Amélia)",

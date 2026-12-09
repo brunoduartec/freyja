@@ -165,7 +165,7 @@
       "caminho": "largo_praia",
       "comprimento_m": 48.4,
       "inclinacao_max_terreno_graus": 14.2,
-      "folga_min_lote_m": 1.66,
+      "folga_min_lote_m": 1.37,
       "lote_mais_proximo": "Padaria",
       "trechos": [
         "0: 14°",
@@ -423,6 +423,16 @@
       "cabe": true
     },
     {
+      "lote": "Padaria",
+      "prefab": "Padaria_181",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.84,
+      "ocupa_z_m": 5.85,
+      "lote_x_m": 7.0,
+      "lote_z_m": 6.5,
+      "cabe": true
+    },
+    {
       "lote": "Faria (Amélia)",
       "prefab": "A2_Tripo_Interior",
       "ocupa_x_m": 6.7,
@@ -493,8 +503,8 @@
     "arbustos": 79,
     "flores_campo": 533,
     "flores": 801,
-    "grama_tufos": 141870,
+    "grama_tufos": 141372,
     "grama_celulas": 157,
-    "luzes_noite": "22 luminárias de casa/galpão, 12 lampiões de rua/largo, cais: 1"
+    "luzes_noite": "25 luminárias de casa/galpão, 10 lampiões de rua/largo, cais: 1"
   }
 }
