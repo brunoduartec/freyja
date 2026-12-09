@@ -11,7 +11,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public static class BuildTerrain174
+public static partial class BuildTerrain174
 {
     const string RootName = "Ilha v3 — teste";
     const string Kit = "Assets/_Project/Art/Environment/Terrain/Terrain020/";
@@ -22,14 +22,14 @@ public static class BuildTerrain174
 
     // Área do heightmap (coordenadas da planta, metros).
     const float MinX = -75, MaxX = 75, MinZ = -72, MaxZ = 116;
-    const float BaseY = -4, SizeY = 46;
+    const float BaseY = -16, SizeY = 58; // spec 175 rodada 3: fundo até −16 m (mesmo topo, 42 m)
     const int Res = 513, AlphaRes = 512;
     const float Sea = -2.5f;
 
     static float IsleX = 4, IsleZ = 96;
     static string SpecDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../specs/174-terreno-ilha-v3"));
 
-    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; public float? fixedY; }
+    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; public float? fixedY; public string prefab; public float prefabY, prefabYaw; public JToken apoio, anexos; }
     class Road { public string name; public List<Vector2> pts = new List<Vector2>(); public List<float> ys = new List<float>(); public float width; public bool trail; }
 
     static Dictionary<(int, int), float> grid;
@@ -91,7 +91,10 @@ public static class BuildTerrain174
         lots = layout["lotes"].Select(l => new Lot
         {
             name = (string)l["nome"], type = (string)l["tipo"],
-            c = new Vector2((float)l["x"], (float)l["z"]), w = (float)l["largura"], d = (float)l["profundidade"]
+            c = new Vector2((float)l["x"], (float)l["z"]), w = (float)l["largura"], d = (float)l["profundidade"],
+            // Spec 175: construção com interior já pronta no lugar do bloco provisório.
+            fixedY = (float?)l["altura"], // spec 175: cota fixa do patamar (Faria (Teresa) na altura da rua)
+            apoio = l["construcao"]?["apoio"], anexos = l["construcao"]?["anexos"], prefab = (string)l["construcao"]?["prefab"], prefabY = (float?)l["construcao"]?["y"] ?? 0, prefabYaw = (float?)l["construcao"]?["giro"] ?? 0
         }).ToList();
         joaquim = lots.FirstOrDefault(l => l.name.StartsWith("Joaquim"));
         extras.Clear(); chafariz = null;
@@ -165,11 +168,18 @@ public static class BuildTerrain174
         float outside = Mathf.Max(0, sd);
         // Ao norte a montanha desce mais devagar (20 m) até o mar; nos outros lados, 12 m.
         h = Mathf.Lerp(h, Sea, S(0, z > 50 ? 20 : 12, outside));
+        // Spec 175: com o mar transparente da ilha atual, o fundo desce até a base do heightmap longe da costa
+        // (sem a borda do terreno aparecer como um retângulo de areia sob a água).
+        // Rodada 3: desce mais perto da costa (6–20 m) e mais fundo, para a borda do terreno ficar sob água funda
+        // (antes, o terreno inteiro a −2,5 m aparecia como um retângulo claro no mar).
+        if (GerarAmbiente) h = Mathf.Lerp(h, BaseY + 0.05f, S(6, 20, outside));
         // Ilhota ao norte.
         if (joaquim != null)
         {
             float e = new Vector2((x - IsleX) / 14f, (z - IsleZ) / 9f).magnitude;
             float isle = Mathf.Lerp(3.2f, Sea, S(0.55f, 1.05f, e));
+            // Spec 175 rodada 3: longe da ilhota o piso dela continua descendo (antes ficava em Sea e prendia todo o fundo do mar a −2,5 m).
+            if (GerarAmbiente && e > 1.05f) isle = Mathf.Lerp(Sea, BaseY + 0.05f, S(1.05f, 2.2f, e));
             h = Mathf.Max(h, isle);
         }
         return h;
@@ -204,6 +214,9 @@ public static class BuildTerrain174
             // Lotes com muro de arrimo: borda seca (o muro segura o desnível); os demais, rampa suave.
             h = Mathf.Lerp(h, l.y, l.walled ? 1 - S(0.15f, 1.2f, d) : 1 - S(1.0f, 3.5f, d));
         }
+        // Spec 175: lote com construção fica plano até a borda (a rampa de um vizinho não invade o piso da casa).
+        foreach (var l in lots.Where(l => l.prefab != null))
+            h = Mathf.Lerp(h, l.y, 1 - S(0f, 0.4f, RectDist(p, l.c, l.w, l.d)));
         // Caminhos por último: rampa contínua entre vértices, sem invadir o interior dos lotes.
         float keep = S(0, 1, inner);
         foreach (var r in roads)
@@ -335,7 +348,7 @@ public static class BuildTerrain174
     {
         if (EditorApplication.isPlaying) throw new InvalidOperationException("Saia de Play Mode.");
         if (SceneManager.GetActiveScene().name != "Ilha_Principal") throw new InvalidOperationException("Abra Ilha_Principal.");
-        Load(); ResolveLevels();
+        Load(); ResolveLevels(); buildingRep = new JArray(); ambienteRep = new JObject();
 
         var old = SceneManager.GetActiveScene().GetRootGameObjects().FirstOrDefault(g => g.name == RootName);
         if (old) UnityEngine.Object.DestroyImmediate(old);
@@ -368,6 +381,15 @@ public static class BuildTerrain174
             layers[i] = new TerrainLayer { diffuseTexture = dif, tileSize = Vector2.one * (i == 2 ? 3 : 4), smoothness = 0 };
             AssetDatabase.CreateAsset(layers[i], path);
         }
+        // Spec 175: chão verde (grama e mata) e areia com as mesmas camadas da ilha atual.
+        if (GerarAmbiente)
+        {
+            var islandTerrain = Island()?.GetComponentsInChildren<Terrain>(true).FirstOrDefault();
+            var islandLayers = islandTerrain ? islandTerrain.terrainData.terrainLayers : null;
+            TerrainLayer Pick(string ln) => islandLayers?.FirstOrDefault(t => t && t.name == ln);
+            if (Pick("Grass")) { layers[0] = Pick("Grass"); layers[4] = Pick("Grass"); }
+            if (Pick("BeachSand")) layers[1] = Pick("BeachSand");
+        }
         td.terrainLayers = layers;
         var al = new float[AlphaRes, AlphaRes, 5];
         float cellX = (MaxX - MinX) / (Res - 1), cellZ = (MaxZ - MinZ) / (Res - 1);
@@ -394,6 +416,7 @@ public static class BuildTerrain174
                 foreach (var l in terraces.Concat(extras.Where(e => e.type == "mudas"))) soil = Mathf.Max(soil, 1 - S(0, 0.6f, RectDist(p, l.c, l.w, l.d)));
                 // Areia só na praia e na linha d'água plana.
                 float sand = Mathf.Max(Inside(beach, p) ? 1 : 0, 1 - S(0.8f, 2.0f, h)) * (1 - S(18, 28, slope));
+                if (GerarAmbiente) { float deep = 1 - S(-2.6f, -1.0f, h); soil = Mathf.Max(soil, deep); sand *= 1 - deep; } // fundo escuro sob o mar
                 float mata = 0;
                 foreach (var poly in forests) if (Inside(poly, p)) mata = 1;
                 float wp = pave, ws = soil * (1 - wp), wsa = sand * (1 - wp) * (1 - soil), wm = mata * (1 - wp) * (1 - soil) * (1 - sand);
@@ -411,10 +434,11 @@ public static class BuildTerrain174
         var tgo = Terrain.CreateTerrainGameObject(td); tgo.name = "Terreno v3 (heightmap)";
         tgo.transform.SetParent(root, false); tgo.transform.localPosition = new Vector3(MinX, BaseY, MinZ); tgo.layer = 8;
         var terrain = tgo.GetComponent<Terrain>(); terrain.heightmapPixelError = 2; terrain.drawInstanced = true;
+        if (GerarAmbiente) { var it = Island()?.GetComponentsInChildren<Terrain>(true).FirstOrDefault(); if (it) terrain.materialTemplate = it.materialTemplate; }
 
         // Mar
-        var sea = Mat("Mar", new Color(.10f, .43f, .49f), "Unlit/Color");
-        Cube(root, "Mar", new Vector3(0, -0.18f, 15), new Vector3(240, 0.15f, 260), sea, false);
+        if (GerarAmbiente) SeaV3();
+        else Cube(root, "Mar", new Vector3(0, -0.18f, 15), new Vector3(240, 0.15f, 260), Mat("Mar", new Color(.10f, .43f, .49f), "Unlit/Color"), false);
 
         // Lotes
         var colors = new Dictionary<string, Material>
@@ -432,6 +456,7 @@ public static class BuildTerrain174
             g.localPosition = new Vector3(l.c.x, l.y, l.c.y); g.localRotation = Quaternion.Euler(0, l.yaw, 0);
             bool rotated = Mathf.Abs(Mathf.DeltaAngle(l.yaw, 90)) < 1 || Mathf.Abs(Mathf.DeltaAngle(l.yaw, -90)) < 1;
             float w = rotated ? l.d : l.w, d = rotated ? l.w : l.d;
+            if (!string.IsNullOrEmpty(l.prefab) && PlaceBuilding(g, l)) continue;
             float hgt = l.type == "casa" ? 5.4f : l.type == "hist" ? 1.6f : l.name == "Igreja" ? 7f : 4f;
             var mat = colors.TryGetValue(l.type ?? "casa", out var m) ? m : colors["casa"];
             Cube(g, "Volume", new Vector3(0, hgt / 2, 0), new Vector3(w, hgt, d), mat, true);
@@ -461,8 +486,9 @@ public static class BuildTerrain174
         }
 
         // Cais e píer (kit 020)
-        if (GerarConstrucoes) Piece(root, "Pier_10m", new Vector3(-36, 1.0f, -44), Vector3.one * 1f, 180, false).AddComponent<BoxCollider>();
-        if (GerarConstrucoes) Cube(root, "Cais de pedra", new Vector3(-31, 0.5f, -44), new Vector3(12, 1, 4), Mat("BaseCais", new Color(.59f, .52f, .39f)), true);
+        if (GerarConstrucoes && GerarAmbiente) PierAndBoats();
+        if (GerarConstrucoes && !GerarAmbiente) Piece(root, "Pier_10m", new Vector3(-36, 1.0f, -44), Vector3.one * 1f, 180, false).AddComponent<BoxCollider>();
+        if (GerarConstrucoes && !GerarAmbiente) Cube(root, "Cais de pedra", new Vector3(-31, 0.5f, -44), new Vector3(12, 1, 4), Mat("BaseCais", new Color(.59f, .52f, .39f)), true);
 
         // Escadarias: trechos com rampa acima de 20° ganham degraus visuais (sem colisor; o piso é o terreno).
         var stairs = new GameObject("Escadarias").transform; stairs.SetParent(root, false);
@@ -548,10 +574,11 @@ public static class BuildTerrain174
             {
                 var p = new Vector2(Mathf.Lerp(x0, x1, (float)rng.NextDouble()), Mathf.Lerp(z0, z1, (float)rng.NextDouble()));
                 if (!Inside(poly, p) || NearRoad(p) < 1.6f) continue;
-                if (woods.Cast<Transform>().Any(t => (new Vector2(t.localPosition.x, t.localPosition.z) - p).sqrMagnitude < 4.4f)) continue;
+                if (woods.Cast<Transform>().Any(t => (new Vector2(t.localPosition.x, t.localPosition.z) - p).sqrMagnitude < (GerarAmbiente ? 10.9f : 4.4f))) continue; // MegaKit: copas de ~5 m, 3,3 m entre troncos
                 float y = Height(p.x, p.y); if (y < 0.5f) continue;
                 float k = 0.8f + (float)rng.NextDouble() * 0.6f;
                 var t = new GameObject("Árvore").transform; t.SetParent(woods, false); t.localPosition = new Vector3(p.x, y, p.y);
+                if (GerarAmbiente) { Tree(t, rng); continue; }
                 Prim(t, PrimitiveType.Cylinder, "Tronco", new Vector3(0, 1.4f * k, 0), new Vector3(0.35f, 1.4f * k, 0.35f), trunkM, true);
                 Prim(t, PrimitiveType.Sphere, "Copa", new Vector3(0, 3.6f * k, 0), new Vector3(3.2f, 2.8f, 3.2f) * k, leafM, false);
             }
@@ -622,13 +649,16 @@ public static class BuildTerrain174
                 Cube(bt, "Verga", new Vector3(0, 3.2f, 0), new Vector3(3.3f, 0.6f, 1.4f), stoneM, true);
                 Cube(bt, "Escuro", new Vector3(0, 1.45f, -0.3f), new Vector3(1.9f, 2.9f, 0.4f), dark, false);
             }
-            foreach (var (nm, pos, size) in new[] { ("Bote dos visitantes", new Vector3(-39.4f, 0.1f, -50.5f), new Vector3(1.4f, 0.5f, 3.6f)), ("Barco do pescador", new Vector3(-32.6f, 0.2f, -51.5f), new Vector3(2.2f, 0.9f, 6f)) })
+            if (!GerarAmbiente) foreach (var (nm, pos, size) in new[] { ("Bote dos visitantes", new Vector3(-39.4f, 0.1f, -50.5f), new Vector3(1.4f, 0.5f, 3.6f)), ("Barco do pescador", new Vector3(-32.6f, 0.2f, -51.5f), new Vector3(2.2f, 0.9f, 6f)) })
             {
                 var b = new GameObject(nm).transform; b.SetParent(extrasRoot, false); b.localPosition = pos;
                 Cube(b, "Casco", Vector3.zero, size, hullM, true);
                 Cube(b, "Borda", new Vector3(0, size.y / 2 + 0.05f, 0), new Vector3(size.x + 0.1f, 0.1f, size.z + 0.1f), rimM, false);
             }
         }
+
+        if (GerarAmbiente) { Bushes(rng); Flowers(); GrassV3(terrain); }
+        if (GerarAmbiente && GerarConstrucoes) NightLightsV3();
 
         var spawn = new GameObject("Spawn174").transform; spawn.SetParent(root, false);
         spawn.localPosition = new Vector3(-30, Height(-30, -42) + 0.1f, -42); spawn.localRotation = Quaternion.identity;
@@ -643,6 +673,86 @@ public static class BuildTerrain174
         int lx = Mathf.RoundToInt((largo != null ? largo.c.x - MinX : 75) / (MaxX - MinX) * (AlphaRes - 1)), lz = Mathf.RoundToInt((largo != null ? largo.c.y - MinZ : 72) / (MaxZ - MinZ) * (AlphaRes - 1));
         paintDiag += $" | largo após reaplicar: calçamento={tdf.GetAlphamaps(lx, lz, 1, 1)[0, 0, 2]:0.00}";
         return $"Ilha v3 gerada: {lots.Count} lotes, {woods.childCount} árvores, {placed.Count} pedras. Relatório em specs/174-terreno-ilha-v3/evidencias/relatorio-gerador.json";
+    }
+
+    // Spec 175: instancia a construção no lote. A porta dos prefabs fica no −Z local e a frente do lote é +Z,
+    // por isso o giro de 180°. A caixa dos renderizadores fica centrada no lote; "y" rebaixa casas de encosta (B3, L3).
+    static JArray buildingRep = new JArray();
+    static bool PlaceBuilding(Transform g, Lot l)
+    {
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(l.prefab);
+        if (!asset) { Debug.LogWarning($"Spec 175: prefab ausente para {l.name}: {l.prefab}"); return false; }
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(asset, g);
+        go.name = "Construção — " + asset.name;
+        go.transform.localPosition = Vector3.zero; go.transform.localRotation = Quaternion.Euler(0, 180 + l.prefabYaw, 0); go.transform.localScale = Vector3.one;
+        // Anexos copiados da mesma casa na ilha atual (escada, rampa e colisões da varanda), na mesma pose relativa.
+        if (l.anexos != null)
+        {
+            var src = GameObject.Find((string)l.anexos["origem"])?.transform;
+            var srcBase = src?.Find((string)l.anexos["base"]);
+            if (!srcBase) Debug.LogWarning($"Spec 175: origem dos anexos ausente para {l.name}");
+            else foreach (var n in l.anexos["pecas"])
+            {
+                var piece = src.Find((string)n);
+                if (!piece) { Debug.LogWarning($"Spec 175: anexo ausente: {n}"); continue; }
+                var copy = UnityEngine.Object.Instantiate(piece.gameObject, go.transform);
+                copy.name = piece.name;
+                copy.transform.localPosition = srcBase.InverseTransformPoint(piece.position);
+                copy.transform.localRotation = Quaternion.Inverse(srcBase.rotation) * piece.rotation;
+                copy.transform.localScale = piece.lossyScale;
+            }
+            // Ajustes só na cópia da v3 (deslocamento no espaço da casa), sem tocar a ilha atual.
+            if (l.anexos["ajustes"] != null)
+                foreach (var a in l.anexos["ajustes"])
+                {
+                    var t = go.transform.Find((string)a["peca"]);
+                    if (!t) { Debug.LogWarning($"Spec 175: ajuste sem alvo: {a["peca"]}"); continue; }
+                    t.position += go.transform.TransformVector(new Vector3((float?)a["dx"] ?? 0, (float?)a["dy"] ?? 0, (float?)a["dz"] ?? 0));
+                    // Colisor sem a faixa indicada (espaço da casa): gera uma malha de colisão própria da v3.
+                    if (a["remover_min"] != null && t.TryGetComponent<MeshCollider>(out var mc) && mc.sharedMesh)
+                    {
+                        Vector3 V(JToken j) => new Vector3((float)j[0], (float)j[1], (float)j[2]);
+                        var bx = new Bounds(); bx.SetMinMax(V(a["remover_min"]), V(a["remover_max"]));
+                        var srcMesh = mc.sharedMesh; var verts = srcMesh.vertices; var tris = srcMesh.triangles; var keep = new List<int>();
+                        for (int k = 0; k < tris.Length; k += 3)
+                        {
+                            var cen = (verts[tris[k]] + verts[tris[k + 1]] + verts[tris[k + 2]]) / 3f;
+                            if (!bx.Contains(go.transform.InverseTransformPoint(t.TransformPoint(cen)))) keep.AddRange(new[] { tris[k], tris[k + 1], tris[k + 2] });
+                        }
+                        string mp = (string)a["malha"];
+                        var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(mp);
+                        if (!mesh) { mesh = new Mesh(); AssetDatabase.CreateAsset(mesh, mp); }
+                        mesh.Clear(); mesh.name = Path.GetFileNameWithoutExtension(mp); mesh.indexFormat = srcMesh.indexFormat;
+                        mesh.vertices = verts; mesh.triangles = keep.ToArray(); mesh.RecalculateBounds(); EditorUtility.SetDirty(mesh);
+                        mc.sharedMesh = mesh;
+                        buildingRep.Add(new JObject { ["lote"] = l.name, ["colisor_ajustado"] = t.name, ["triangulos_removidos"] = (tris.Length - keep.Count) / 3 });
+                    }
+                }
+        }
+        var rs = go.GetComponentsInChildren<Renderer>(true);
+        var b = new Bounds(g.InverseTransformPoint(rs[0].bounds.center), Vector3.zero);
+        foreach (var r in rs)
+        {
+            var rb = r.bounds;
+            for (int i = 0; i < 8; i++)
+                b.Encapsulate(g.InverseTransformPoint(rb.center + Vector3.Scale(rb.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2f - 1))));
+        }
+        go.transform.localPosition = new Vector3(-b.center.x, l.prefabY + 0.02f, -b.center.z);
+        // Apoio de acesso (como os apoios de soleira da 147): bloco de pedra no lote, coordenadas locais do lote.
+        if (l.apoio != null)
+        {
+            var ap = l.apoio; float hgt = (float)ap["altura"];
+            Cube(g, "Apoio de acesso", new Vector3((float)ap["x"], hgt / 2 - 0.15f, (float)ap["z"]), new Vector3((float)ap["largura"], hgt + 0.3f, (float)ap["profundidade"]), Mat("Degrau", new Color(.62f, .58f, .50f)), true);
+        }
+        // Tamanho ocupado nos eixos do mundo, comparado ao patamar do lote.
+        bool rotated = Mathf.Abs(Mathf.DeltaAngle(l.yaw, 90)) < 1 || Mathf.Abs(Mathf.DeltaAngle(l.yaw, -90)) < 1;
+        float wx = rotated ? b.size.z : b.size.x, wz = rotated ? b.size.x : b.size.z;
+        buildingRep.Add(new JObject
+        {
+            ["lote"] = l.name, ["prefab"] = asset.name, ["ocupa_x_m"] = Math.Round(wx, 2), ["ocupa_z_m"] = Math.Round(wz, 2),
+            ["lote_x_m"] = l.w, ["lote_z_m"] = l.d, ["cabe"] = wx <= l.w + 0.01f && wz <= l.d + 0.01f
+        });
+        return true;
     }
 
     // Planicidade dos lotes e inclinação máxima dos caminhos, lidas do próprio terreno.
@@ -697,7 +807,7 @@ public static class BuildTerrain174
             if (gapMin < 1f) touching.Add($"{r.name} ↔ {near}: {gapMin:0.00} m");
             roadRep.Add(new JObject { ["caminho"] = r.name, ["comprimento_m"] = Math.Round(len, 1), ["inclinacao_max_terreno_graus"] = Math.Round(maxDeg, 1), ["folga_min_lote_m"] = Math.Round(gapMin, 2), ["lote_mais_proximo"] = near, ["trechos"] = segs });
         }
-        return new JObject { ["lotes"] = lotRep, ["caminhos"] = roadRep, ["caminhos_encostados_em_lotes_menos_de_1m"] = touching, ["muros_de_arrimo"] = root.Find("Muros de arrimo")?.childCount ?? 0, ["segredos"] = secretsRep };
+        return new JObject { ["lotes"] = lotRep, ["caminhos"] = roadRep, ["caminhos_encostados_em_lotes_menos_de_1m"] = touching, ["muros_de_arrimo"] = root.Find("Muros de arrimo")?.childCount ?? 0, ["segredos"] = secretsRep, ["construcoes"] = buildingRep, ["ambiente"] = ambienteRep };
     }
 
     // ---------- utilitários ----------
