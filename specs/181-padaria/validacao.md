@@ -9,3 +9,5 @@
 - Medidores (5 h / semanal): 70% / 52% no início, 77% / 53% no fim → 7 e 1 pontos.
 
 Pendências: avaliação do Bruno; merge na main e push só depois. A Igreja (180) aguarda aprovação.
+
+Página privada: https://claude.ai/artifact/WzJ4vqLbRX3GLysfJXi6t9
