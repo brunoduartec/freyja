@@ -15,3 +15,5 @@ Desvios da planta:
 - Extras: balança no balcão, lanterna na fachada.
 
 Pendente: avaliação do Bruno; merge na main e push só depois.
+
+Página privada: https://claude.ai/artifact/GHez9iydKvsxry2q6Pxcm1
