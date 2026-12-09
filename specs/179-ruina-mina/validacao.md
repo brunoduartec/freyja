@@ -11,3 +11,5 @@ Pendências:
 - Já existe na v3 uma "Boca do túnel da mina" (pilares cinza) do gerador, ao lado da ruína: fica duplicada com a porta pregada. Decidir se some quando a ruína está ativa.
 - Mina da página 22 (túnel de 30,6 m até a ilhota) e a casinha do Joaquim na ilhota (página 19): outras entregas.
 - Avaliação do Bruno; merge na main e push só depois.
+
+Página privada: https://claude.ai/artifact/9p6ijC6ZMqf1DCsGaMYaeF
