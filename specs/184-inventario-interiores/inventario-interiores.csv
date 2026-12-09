@@ -1,0 +1,122 @@
+nome,categoria,origem,prefab_ou_arquivo,largura_m,profundidade_m,altura_m,usos_por_construcao,usos_total,spec_de_origem,fonte_na_biblioteca
+louca,cozinha,kit B2,Art/Environment/B2Modular158/louca.fbx,0.55,0.26,0.23,Casa B2 (piloto) 1; Casa Gomes 1; Casa Marçal 2,4,158,
+pia,cozinha,kit B2,Art/Environment/B2Modular158/pia.fbx,1.12,0.63,1.03,Armazém 1; Casa B2 (piloto) 1; Casa Gomes 1; Casa Marçal 1,4,158,
+fogao,cozinha,kit B2,Art/Environment/B2Modular158/fogao.fbx,0.68,0.65,1.88,Casa B2 (piloto) 1; Casa Gomes 1; Casa Marçal 1,3,158,
+estante paes 180,cozinha,modelado nas specs,Art/Environment/Padaria181/estante_paes_180.fbx,0.5,1.8,1.6,Padaria 2,2,181,
+lenha empilhada 140,cozinha,biblioteca,Art/Environment/CasaMarcal173/lenha_empilhada_140.fbx,0.63,1.23,0.69,Casa Marçal 1; Padaria 1,2,173,Lenha empilhada 140
+forno pao 130,cozinha,biblioteca,Art/Environment/Padaria181/forno_pao_130.fbx,1.34,1.05,2.0,Padaria 1,1,181,Interior | forno de pão alvenaria 130
+grade resfriamento,cozinha,biblioteca,Art/Environment/Padaria181/grade_resfriamento.fbx,0.64,0.41,0.11,Padaria 1,1,181,Interior | grade de resfriamento
+masseira 220,cozinha,modelado nas specs,Art/Environment/Padaria181/masseira_220.fbx,2.2,0.9,0.91,Padaria 1,1,181,
+pa pao,cozinha,biblioteca,Art/Environment/Padaria181/pa_pao.fbx,0.32,1.2,0.06,Padaria 1,1,181,Interior | pá de pão
+pia bancada 110,cozinha,biblioteca,Art/Environment/Salao178/pia_bancada_110.fbx,1.12,0.63,1.03,Salão 1,1,178,Interior | pia e bancada 110
+prateleira leve 090,cozinha,biblioteca,Art/Environment/Padaria181/prateleira_leve_090.fbx,0.9,0.24,0.27,Padaria 1,1,181,Interior | prateleira leve 090
+tabuleiros pao,cozinha,biblioteca,Art/Environment/Padaria181/tabuleiros_pao.fbx,0.63,0.42,0.16,Padaria 1,1,181,Interior | tabuleiros de pão
+bancada de preparo com área de corte,cozinha,biblioteca,só na biblioteca: Interior | bancada de preparo com área de corte,0.6,0.34,0.06,,0,152,Interior | bancada de preparo com área de corte
+estoque de despensa seca,cozinha,biblioteca,só na biblioteca: Interior | estoque de despensa seca,0.44,0.44,0.26,,0,152,Interior | estoque de despensa seca
+fogão de ferro compacto,cozinha,biblioteca,só na biblioteca: Interior | fogão de ferro compacto,0.68,0.64,1.88,,0,152,Interior | fogão de ferro compacto
+louça e potes,cozinha,biblioteca,só na biblioteca: Interior | louça e potes,0.55,0.26,0.23,,0,152,Interior | louça e potes
+panela e caneca,cozinha,biblioteca,só na biblioteca: Interior | panela e caneca,0.52,0.31,0.21,,0,152,Interior | panela e caneca
+potes de conserva,cozinha,biblioteca,só na biblioteca: Interior | potes de conserva,0.46,0.16,0.29,,0,152,Interior | potes de conserva
+utensílios de cozinha,cozinha,biblioteca,só na biblioteca: Interior | utensílios de cozinha,0.36,0.22,0.07,,0,152,Interior | utensílios de cozinha
+cabideiro 080,quarto,biblioteca,Art/Environment/CasaMarcal173/cabideiro_080.fbx; Art/Environment/Salao178/cabideiro_080.fbx,0.78,0.17,0.12,Casa Gomes 1; Casa Marçal 1; Salão 2,4,173,Interior | cabideiro de parede 080
+cama individual,quarto,kit B2,Art/Environment/B2Modular158/cama_individual.fbx,0.92,1.78,0.75,Casa B2 (piloto) 1; Casa Gomes 2; Casa Marçal 1,4,158,
+armario,quarto,kit B2,Art/Environment/B2Modular158/armario.fbx,1.04,0.5,0.92,Casa B2 (piloto) 1; Casa Marçal 2,3,158,
+cama casal,quarto,kit B2,Art/Environment/B2Modular158/cama_casal.fbx,1.38,1.89,0.89,Casa B2 (piloto) 1; Casa Marçal 1,2,158,
+botas,quarto,modelado nas specs,Art/Environment/CasaMarcal173/botas.fbx,0.31,0.29,0.32,Casa Marçal 1,1,173,
+prego chapeu,quarto,modelado nas specs,Art/Environment/CasaGomes176/prego_chapeu.fbx,0.03,0.07,0.03,Casa Gomes 1,1,176,
+armário baixo 100,quarto,biblioteca,só na biblioteca: Interior | armário baixo 100,1.04,0.5,0.92,,0,152,Interior | armário baixo 100
+cama de casal,quarto,biblioteca,só na biblioteca: Interior | cama de casal,1.38,1.89,0.89,,0,152,Interior | cama de casal
+catre individual dobrável,quarto,biblioteca,só na biblioteca: Interior | catre individual dobrável,0.79,1.7,0.4,,0,152,Interior | catre individual dobrável
+régua de ganchos 070,quarto,biblioteca,só na biblioteca: Interior | régua de ganchos 070,0.7,0.08,0.12,,0,152,Interior | régua de ganchos 070
+banco madeira,sala,biblioteca,Art/Environment/CasaMarcal173/banco_madeira.fbx; Art/Environment/Salao178/banco_madeira.fbx,1.32,0.45,0.49,Casa Gomes 1; Casa Marçal 2; Igreja 12; Salão 4,19,173,Banco de madeira
+mesa,sala,kit B2,Art/Environment/B2Modular158/mesa.fbx,1.05,0.52,0.8,Armazém 4; Casa B2 (piloto) 1; Casa Gomes 1; Casa Marçal 2; Igreja 2; Salão 1; Venda 1,12,158,
+cadeira,sala,kit B2,Art/Environment/B2Modular158/cadeira.fbx,0.42,0.42,0.88,Armazém 1; Casa B2 (piloto) 1; Casa Gomes 2; Casa Marçal 2,6,158,
+cadeira madeira,sala,biblioteca,Art/Environment/Salao178/cadeira_madeira.fbx,0.42,0.42,0.88,Salão 2,2,178,Interior | cadeira de madeira
+mesa coletiva 150,sala,biblioteca,Art/Environment/Salao178/mesa_coletiva_150.fbx,1.5,0.69,0.79,Salão 2,2,178,Interior | mesa coletiva 150
+caixas fotos,sala,modelado nas specs,Art/Environment/Salao178/caixas_fotos.fbx,0.5,1.1,0.96,Salão 1,1,178,
+fotografia salao,sala,biblioteca,Art/Environment/Salao178/fotografia_salao.fbx,0.29,0.11,0.23,Salão 1,1,178,Interior | fotografia do salão
+interior cadeira de madeira,sala,modelado nas specs,Art/Environment/CaisModular171/interior_cadeira_de_madeira.fbx,0.42,0.42,0.88,Galpão do cais 1,1,171,
+relogio,sala,modelado nas specs,Art/Environment/CasaMarcal173/relogio.fbx,0.38,0.08,0.38,Casa Marçal 1,1,173,
+lareira compacta 104,sala,biblioteca,só na biblioteca: Interior | lareira compacta 104,1.13,0.7,1.89,,0,152,Interior | lareira compacta 104
+interior caderno de chegadas,trabalho/oficina,modelado nas specs,Art/Environment/CaisModular171/interior_caderno_de_chegadas.fbx,0.37,0.25,0.05,Armazém 1; Casa Marçal 1; Galpão do cais 1; Igreja 1; Salão 1; Venda 1,6,171,Interior | caderno de chegadas
+papeis,trabalho/oficina,kit B2,Art/Environment/B2Modular158/papeis.fbx,0.35,0.29,0.01,Armazém 2; Casa B2 (piloto) 1; Casa Gomes 1; Casa Marçal 2,6,158,
+interior mesa de registro 105,trabalho/oficina,modelado nas specs,Art/Environment/CaisModular171/interior_mesa_de_registro_105.fbx,1.05,0.52,0.8,Armazém 1; Galpão do cais 1; Salão 2,4,171,Interior | mesa de registro 105
+arquivo gavetas,trabalho/oficina,modelado nas specs,Art/Environment/Salao178/arquivo_gavetas.fbx,1.0,0.53,1.3,Salão 3,3,178,
+balanca,trabalho/oficina,kit B2,Art/Environment/B2Modular158/balanca.fbx,0.65,0.25,0.37,Armazém 1; Casa B2 (piloto) 1,2,158,
+interior mesa de triagem 140,trabalho/oficina,modelado nas specs,Art/Environment/CaisModular171/interior_mesa_de_triagem_140.fbx,1.4,0.62,0.97,Armazém 1; Galpão do cais 1,2,171,Interior | mesa de triagem 140
+balanca pratos,trabalho/oficina,biblioteca,Art/Environment/Venda177/balanca_pratos.fbx,0.65,0.25,0.37,Venda 1,1,177,Interior | balança de pratos
+balcao venda 210,trabalho/oficina,biblioteca,Art/Environment/Venda177/balcao_venda_210.fbx,2.18,0.69,1.0,Venda 1,1,177,Interior | balcão de venda 210
+bancada mineracao,trabalho/oficina,modelado nas specs,Art/Environment/Ruina179/bancada_mineracao.fbx,1.64,0.79,1.44,Ruína 1,1,179,
+cavalete oficina 105,trabalho/oficina,biblioteca,Art/Environment/ArmazemModular172/cavalete_oficina_105.fbx,1.05,0.62,0.88,Armazém 1,1,172,Interior | cavalete de oficina 105
+estojo facas,trabalho/oficina,modelado nas specs,Art/Environment/CasaGomes176/estojo_facas.fbx,0.53,0.15,0.08,Casa Gomes 1,1,176,
+expositor caixas 300,trabalho/oficina,biblioteca,Art/Environment/Venda177/expositor_caixas_300.fbx,3.0,0.64,0.74,Venda 1,1,177,Expositor de caixas 300
+mapa ilha,trabalho/oficina,modelado nas specs,Art/Environment/Salao178/mapa_ilha.fbx,1.3,0.04,0.9,Salão 1,1,178,
+motor de popa,trabalho/oficina,modelado nas specs,Art/Environment/ArmazemModular172/motor_de_popa.fbx,1.04,0.32,0.4,Armazém 1,1,172,
+mural avisos,trabalho/oficina,modelado nas specs,Art/Environment/Salao178/mural_avisos.fbx,2.2,0.04,1.0,Salão 1,1,178,
+painel ferramentas,trabalho/oficina,biblioteca,Art/Environment/Ruina179/painel_ferramentas.fbx,1.1,0.14,0.57,Ruína 1,1,179,Painel de ferramentas manuais
+bandeja de ferragens,trabalho/oficina,biblioteca,só na biblioteca: Interior | bandeja de ferragens,0.46,0.35,0.09,,0,152,Interior | bandeja de ferragens
+caixa de pequenos reparos,trabalho/oficina,biblioteca,só na biblioteca: Interior | caixa de pequenos reparos,0.56,0.32,0.31,,0,152,Interior | caixa de pequenos reparos
+caixa de peças de calha,trabalho/oficina,biblioteca,só na biblioteca: Interior | caixa de peças de calha,0.55,0.38,0.18,,0,152,Interior | caixa de peças de calha
+caixa de reparo de luminárias,trabalho/oficina,biblioteca,só na biblioteca: Interior | caixa de reparo de luminárias,0.58,0.34,0.16,,0,152,Interior | caixa de reparo de luminárias
+cesta de costura,trabalho/oficina,biblioteca,só na biblioteca: Interior | cesta de costura,0.31,0.31,0.21,,0,152,Interior | cesta de costura
+grupo de livros,trabalho/oficina,biblioteca,só na biblioteca: Interior | grupo de livros,0.54,0.16,0.23,,0,152,Interior | grupo de livros
+maleta de atendimento,trabalho/oficina,biblioteca,só na biblioteca: Interior | maleta de atendimento,0.45,0.25,0.26,,0,152,Interior | maleta de atendimento
+morsa de bancada,trabalho/oficina,biblioteca,só na biblioteca: Interior | morsa de bancada,0.31,0.35,0.25,,0,152,Interior | morsa de bancada
+papéis e desenho de barco,trabalho/oficina,biblioteca,só na biblioteca: Interior | papéis e desenho de barco,0.35,0.29,0.01,,0,152,Interior | papéis e desenho de barco
+armario alto 090,igreja/escola,biblioteca,Art/Environment/Salao178/armario_alto_090.fbx,0.97,0.55,1.68,Igreja 2; Salão 2,4,178,Interior | armário alto 090
+carteira,igreja/escola,modelado nas specs,Art/Environment/Salao178/carteira.fbx,0.9,0.55,0.76,Salão 4,4,178,
+castical,igreja/escola,modelado nas specs,Art/Environment/Igreja180/castical.fbx,0.29,0.3,1.37,Igreja 2,2,180,
+quadro aula,igreja/escola,biblioteca,Art/Environment/Salao178/quadro_aula.fbx,1.69,0.17,0.92,Padaria 1; Salão 1,2,178,Interior | quadro de aula
+altar 200,igreja/escola,modelado nas specs,Art/Environment/Igreja180/altar_200.fbx,2.0,0.92,1.5,Igreja 1,1,180,
+corda sino,igreja/escola,modelado nas specs,Art/Environment/Igreja180/corda_sino.fbx,0.06,0.07,6.92,Igreja 1,1,180,
+escada mao,igreja/escola,modelado nas specs,Art/Environment/Igreja180/escada_mao.fbx,0.47,1.3,3.22,Igreja 1,1,180,
+globo,igreja/escola,modelado nas specs,Art/Environment/Salao178/globo.fbx,0.36,0.38,1.17,Salão 1,1,178,
+sino,igreja/escola,modelado nas specs,Art/Environment/Igreja180/sino.fbx,0.9,0.72,0.77,Igreja 1,1,180,
+armário baixo de sacristia,igreja/escola,biblioteca,só na biblioteca: Interior | armário baixo de sacristia,0.96,0.41,0.05,,0,152,Interior | armário baixo de sacristia
+castiçais de altar,igreja/escola,biblioteca,só na biblioteca: Interior | castiçais de altar,0.65,0.15,0.47,,0,152,Interior | castiçais de altar
+pano de altar 114,igreja/escola,biblioteca,só na biblioteca: Interior | pano de altar 114,1.14,0.54,0.25,,0,152,Interior | pano de altar 114
+pier caixa de pesca reaproveitada,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/pier_caixa_de_pesca_reaproveitada.fbx,0.61,0.49,0.45,Armazém 8; Galpão do cais 6; Venda 5,19,171,
+caixa,depósito/pesca,kit B2,Art/Environment/B2Modular158/caixa.fbx,0.61,0.41,0.33,Armazém 2; Casa B2 (piloto) 1; Casa Gomes 2; Casa Marçal 3; Venda 1,9,158,
+barril baixo,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/barril_baixo.fbx,0.51,0.51,0.65,Armazém 1; Casa Gomes 1; Casa Marçal 1; Galpão do cais 3; Venda 2,8,171,
+interior estante 125,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/interior_estante_125.fbx,1.25,0.41,1.69,Armazém 1; Galpão do cais 1; Salão 2; Venda 4,8,171,Interior | estante 125
+cesto,depósito/pesca,kit B2,Art/Environment/B2Modular158/cesto.fbx,0.42,0.41,0.22,Casa B2 (piloto) 1; Casa Gomes 1; Casa Marçal 1; Padaria 3; Salão 1,7,158,
+pier corda enrolada reaproveitada,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/pier_corda_enrolada_reaproveitada.fbx,0.6,0.6,0.04,Armazém 1; Casa Gomes 1; Casa Marçal 2; Galpão do cais 2,6,171,
+galpao boia circular,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/galpao_boia_circular.fbx,0.49,0.1,0.49,Casa Gomes 3; Galpão do cais 1,4,171,
+sacos graos,depósito/pesca,biblioteca,Art/Environment/Venda177/sacos_graos.fbx,0.77,0.51,0.41,Padaria 1; Venda 3,4,177,Interior | sacos de grãos
+interior suporte de rede,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/interior_suporte_de_rede.fbx,1.58,0.32,1.63,Armazém 1; Casa Gomes 1; Galpão do cais 1,3,171,Interior | suporte de rede
+caixa couves,depósito/pesca,biblioteca,Art/Environment/Venda177/caixa_couves.fbx,0.84,0.5,0.28,Venda 2,2,177,Caixa de couves da venda
+caixa laranjas,depósito/pesca,biblioteca,Art/Environment/Venda177/caixa_laranjas.fbx,0.84,0.5,0.25,Venda 2,2,177,Caixa de laranjas da venda
+caixa tomates,depósito/pesca,biblioteca,Art/Environment/Venda177/caixa_tomates.fbx,0.84,0.5,0.27,Venda 2,2,177,Caixa de tomates da venda
+estrado carga 090,depósito/pesca,biblioteca,Art/Environment/Venda177/estrado_carga_090.fbx,0.9,0.75,0.13,Venda 2,2,177,Interior | estrado de carga 090
+pier rede de pesca 180,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/pier_rede_de_pesca_180.fbx,1.84,0.37,1.07,Casa Gomes 1; Galpão do cais 1,2,171,
+suporte remos,depósito/pesca,biblioteca,Art/Environment/CasaGomes176/suporte_remos.fbx,0.78,0.15,1.52,Casa Gomes 2,2,176,Interior | suporte de remos
+escoras pilha,depósito/pesca,modelado nas specs,Art/Environment/Tunel183/escoras_pilha.fbx,1.0,0.38,0.52,Túnel da mina 1,1,183,
+latas querosene,depósito/pesca,modelado nas specs,Art/Environment/Venda177/latas_querosene.fbx,0.73,0.19,0.43,Venda 1,1,177,
+suporte varas 220,depósito/pesca,modelado nas specs,Art/Environment/CasaGomes176/suporte_varas_220.fbx,2.2,0.26,0.14,Casa Gomes 1,1,176,
+caixa de sementes,depósito/pesca,biblioteca,só na biblioteca: Interior | caixa de sementes,0.5,0.33,0.11,,0,152,Interior | caixa de sementes
+cesto de apetrechos,depósito/pesca,biblioteca,só na biblioteca: Interior | cesto de apetrechos,0.48,0.47,0.24,,0,152,Interior | cesto de apetrechos
+cesto de ovos,depósito/pesca,biblioteca,só na biblioteca: Interior | cesto de ovos,0.48,0.46,0.17,,0,152,Interior | cesto de ovos
+cesto de papéis e cadernos,depósito/pesca,biblioteca,só na biblioteca: Interior | cesto de papéis e cadernos,0.42,0.41,0.22,,0,152,Interior | cesto de papéis e cadernos
+cesto de pescado,depósito/pesca,biblioteca,só na biblioteca: Interior | cesto de pescado,0.54,0.53,0.21,,0,152,Interior | cesto de pescado
+estante de carga reforçada 180,depósito/pesca,biblioteca,só na biblioteca: Interior | estante de carga reforçada 180,1.8,0.53,1.9,,0,152,Interior | estante de carga reforçada 180
+gancho de carga de parede,depósito/pesca,biblioteca,só na biblioteca: Interior | gancho de carga de parede,0.17,0.08,0.27,,0,152,Interior | gancho de carga de parede
+piso,estrutura,Tripo,Prefabs/CasasTripo147/Kit/Piso.prefab,1.0,1.0,0.08,Casa Tripo A2 30; Casa Tripo A3 20; Casa Tripo A4 20; Casa Tripo B2 20; Casa Tripo B3 21; Casa Tripo B4 24; Casa Tripo L1 24; Casa Tripo L2 16; Casa Tripo L3 25; Casa Tripo L4 13,213,147,
+forro,estrutura,Tripo,Prefabs/CasasTripo147/Kit/Forro.prefab,1.0,1.0,0.12,Casa Tripo A2 30; Casa Tripo A3 20; Casa Tripo A4 20; Casa Tripo B2 20; Casa Tripo B3 20; Casa Tripo B4 24; Casa Tripo L1 24; Casa Tripo L2 15; Casa Tripo L3 25; Casa Tripo L4 12,210,147,
+piso,estrutura,kit B2,Art/Environment/B2Modular158/piso.fbx,1.8,1.8,0.11,Armazém 20; Casa B2 (piloto) 6; Casa Gomes 18; Casa Marçal 27; Igreja 37; Padaria 9; Salão 24; Venda 12,153,158,
+parede interna,estrutura,Tripo,Prefabs/CasasTripo147/Kit/Parede_Interna.prefab,1.0,0.09,1.0,Casa Tripo A2 17; Casa Tripo A3 18; Casa Tripo A4 14; Casa Tripo B2 18; Casa Tripo B3 12; Casa Tripo B4 14; Casa Tripo L1 12; Casa Tripo L2 12; Casa Tripo L3 9; Casa Tripo L4 8,134,147,
+divisoria,estrutura,kit B2,Art/Environment/B2Modular158/divisoria.fbx,1.8,0.1,2.6,Casa B2 (piloto) 2; Casa Gomes 4; Casa Marçal 11; Salão 10; Venda 3,30,158,
+janela interna,estrutura,Tripo,Prefabs/CasasTripo147/Kit/Janela_Interna.prefab,1.0,0.08,1.0,Casa Tripo A2 4; Casa Tripo A3 4; Casa Tripo A4 3; Casa Tripo B2 5; Casa Tripo B3 2; Casa Tripo B4 3; Casa Tripo L1 2; Casa Tripo L2 2; Casa Tripo L3 1; Casa Tripo L4 1,27,147,
+segmento tunel 180,estrutura,modelado nas specs,Art/Environment/Tunel183/segmento_tunel_180.fbx,1.8,2.8,3.1,Túnel da mina 22,22,183,
+divisoria vao,estrutura,kit B2,Art/Environment/B2Modular158/divisoria_vao.fbx,1.8,0.1,2.6,Casa B2 (piloto) 2; Casa Gomes 3; Salão 4; Venda 1,10,158,
+escora tunel,estrutura,modelado nas specs,Art/Environment/Tunel183/escora_tunel.fbx,0.2,1.9,2.4,Túnel da mina 10,10,183,
+trilhos 180,estrutura,modelado nas specs,Art/Environment/Tunel183/trilhos_180.fbx,1.8,1.2,0.14,Túnel da mina 6,6,183,
+lance interno,estrutura,biblioteca,Art/Environment/CasaMarcal173/lance_interno.fbx,0.9,1.62,1.48,Casa Gomes 2; Casa Marçal 2,4,173,Lance interno 7 espelhos
+escada 360,estrutura,modelado nas specs,Art/Environment/Tunel183/escada_360.fbx,3.8,2.8,4.8,Túnel da mina 2,2,183,
+guarda escada 324,estrutura,modelado nas specs,Art/Environment/CasaGomes176/guarda_escada_324.fbx,3.33,0.07,3.56,Casa Gomes 1,1,176,
+sala 540,estrutura,modelado nas specs,Art/Environment/Tunel183/sala_540.fbx,6.4,6.4,3.5,Túnel da mina 1,1,183,
+lanterna,iluminação,kit B2,Art/Environment/B2Modular158/lanterna.fbx,0.17,0.25,0.29,Armazém 1; Casa B2 (piloto) 1; Casa Gomes 1; Igreja 1; Padaria 1; Salão 2; Túnel da mina 7; Venda 1,15,158,
+poca 140,outros,modelado nas specs,Art/Environment/Tunel183/poca_140.fbx,1.4,1.2,0.02,Túnel da mina 2,2,183,
+entulho,outros,modelado nas specs,Art/Environment/Ruina179/entulho.fbx,1.27,0.93,0.6,Ruína 1,1,179,
+lareira caida,outros,modelado nas specs,Art/Environment/Ruina179/lareira_caida.fbx,0.72,1.45,0.65,Ruína 1,1,179,
+placa mineracao,outros,modelado nas specs,Art/Environment/Tunel183/placa_mineracao.fbx,1.7,0.07,0.7,Túnel da mina 1,1,183,
+vagonete virado,outros,modelado nas specs,Art/Environment/Tunel183/vagonete_virado.fbx,1.15,1.09,0.79,Túnel da mina 1,1,183,
