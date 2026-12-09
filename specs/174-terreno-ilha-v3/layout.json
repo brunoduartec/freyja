@@ -78,6 +78,13 @@
        "motivo": "o corrimão embutido na colisão das paredes e a folha aberta da porta deixavam 0,58 m de passagem na varanda, menos que o corpo do personagem; a guarda de colisão (15 cm para fora, já corrigida na L3 da ilha atual e copiada dela) assume o corrimão. A L3 da ilha atual recebeu a mesma correção na spec 175, rodada 4."
       }
      ]
+    },
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Gomes_176.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 176: casa modular da página 11 de plantas-freyja.pdf; a L3 fica no lote desativada (menu Freyja/Casa Gomes 176)"
     }
    }
   },

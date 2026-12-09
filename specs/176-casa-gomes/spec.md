@@ -4,7 +4,7 @@
 
 **Data** 09/12/2026
 
-**Estado** Rascunho, aguardando aprovação. A ilha foi decidida em 09/12/2026: a v3.
+**Estado** Aprovada em 09/12/2026, na v3. Implementada em 09/12/2026, aguardando avaliação.
 
 ## Objetivo
 

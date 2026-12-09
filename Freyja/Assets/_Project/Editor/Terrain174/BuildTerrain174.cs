@@ -29,7 +29,7 @@ public static partial class BuildTerrain174
     static float IsleX = 4, IsleZ = 96;
     static string SpecDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../specs/174-terreno-ilha-v3"));
 
-    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; public float? fixedY; public string prefab; public float prefabY, prefabYaw; public JToken apoio, anexos; }
+    class Lot { public string name, type; public Vector2 c; public float w, d, y; public float yaw; public bool walled; public float? fixedY; public string prefab; public float prefabY, prefabYaw; public JToken apoio, anexos, modular; }
     class Road { public string name; public List<Vector2> pts = new List<Vector2>(); public List<float> ys = new List<float>(); public float width; public bool trail; }
 
     static Dictionary<(int, int), float> grid;
@@ -94,7 +94,8 @@ public static partial class BuildTerrain174
             c = new Vector2((float)l["x"], (float)l["z"]), w = (float)l["largura"], d = (float)l["profundidade"],
             // Spec 175: construção com interior já pronta no lugar do bloco provisório.
             fixedY = (float?)l["altura"], // spec 175: cota fixa do patamar (Faria (Teresa) na altura da rua)
-            apoio = l["construcao"]?["apoio"], anexos = l["construcao"]?["anexos"], prefab = (string)l["construcao"]?["prefab"], prefabY = (float?)l["construcao"]?["y"] ?? 0, prefabYaw = (float?)l["construcao"]?["giro"] ?? 0
+            apoio = l["construcao"]?["apoio"], anexos = l["construcao"]?["anexos"], prefab = (string)l["construcao"]?["prefab"], prefabY = (float?)l["construcao"]?["y"] ?? 0, prefabYaw = (float?)l["construcao"]?["giro"] ?? 0,
+            modular = l["construcao"]?["modular"] // spec 176: casa modular alternativa no mesmo lote
         }).ToList();
         joaquim = lots.FirstOrDefault(l => l.name.StartsWith("Joaquim"));
         extras.Clear(); chafariz = null;
@@ -456,7 +457,7 @@ public static partial class BuildTerrain174
             g.localPosition = new Vector3(l.c.x, l.y, l.c.y); g.localRotation = Quaternion.Euler(0, l.yaw, 0);
             bool rotated = Mathf.Abs(Mathf.DeltaAngle(l.yaw, 90)) < 1 || Mathf.Abs(Mathf.DeltaAngle(l.yaw, -90)) < 1;
             float w = rotated ? l.d : l.w, d = rotated ? l.w : l.d;
-            if (!string.IsNullOrEmpty(l.prefab) && PlaceBuilding(g, l)) continue;
+            if (!string.IsNullOrEmpty(l.prefab) && PlaceBuilding(g, l)) { PlaceModular176(g, l); continue; }
             float hgt = l.type == "casa" ? 5.4f : l.type == "hist" ? 1.6f : l.name == "Igreja" ? 7f : 4f;
             var mat = colors.TryGetValue(l.type ?? "casa", out var m) ? m : colors["casa"];
             Cube(g, "Volume", new Vector3(0, hgt / 2, 0), new Vector3(w, hgt, d), mat, true);
