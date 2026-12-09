@@ -29,14 +29,54 @@ public static partial class BuildTerrain174
     // coordenadas de mundo, sem emenda) e cobre a v3 com sobra. As cristas da costa (_Coast) só existem na ilha atual.
     static void SeaV3()
     {
-        var go = GameObject.CreatePrimitive(PrimitiveType.Plane); go.name = "Mar (mesmo da ilha atual)";
-        Object.DestroyImmediate(go.GetComponent<Collider>());
+        // Mesma malha densa do mar atual (SeaGrid, 10 × 10 m, 241 × 241 vértices): com o Plane do Unity (10 × 10 quads)
+        // as ondas e a luz eram interpoladas em quads de 80 m.
+        var go = new GameObject("Mar (mesmo da ilha atual)");
+        go.AddComponent<MeshFilter>().sharedMesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/Art/Environment/Water/Mar049/SeaGrid.asset");
+        go.AddComponent<MeshRenderer>();
         go.transform.SetParent(root, false);
-        go.transform.position = new Vector3(450, 0, 22); go.transform.localScale = new Vector3(30, 1, 40);
+        // Rodada 3: 800 × 1050 m (x 300–1100), para a borda do plano não aparecer nas vistas de longe.
+        go.transform.position = new Vector3(700, 0, 25); go.transform.localScale = new Vector3(80, 60, 105);
         var r = go.GetComponent<MeshRenderer>(); r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(SeaMat);
         var src = Island()?.Find("Mar");
         if (src) { go.layer = src.gameObject.layer; var sr = src.GetComponent<MeshRenderer>(); r.shadowCastingMode = sr.shadowCastingMode; r.receiveShadows = sr.receiveShadows; }
-        ambienteRep["mar"] = "plano 300 × 400 m (x 300–600), material IslandWaterMain";
+        SeabedSkirt();
+        ambienteRep["mar"] = "plano 800 × 1050 m (x 300–1100), material IslandWaterMain, fundo em rampa em volta do terreno";
+    }
+
+    // O mar da ilha atual tinge pela profundidade (_CameraDepthTexture): fundo raso fica claro, fundo distante fica escuro.
+    // O terreno v3 terminava a −2,5 m, e o retângulo inteiro dele aparecia claro no mar. Agora o fundo desce a −16 m até a
+    // borda (Base) e esta rampa continua dali a −40 m em 30 m, sem degrau entre o fundo do terreno e o vazio.
+    static void SeabedSkirt()
+    {
+        var terrain = root.GetComponentInChildren<Terrain>();
+        var td = terrain.terrainData; int res = td.heightmapResolution;
+        Vector3 o = terrain.transform.position, s = td.size;
+        float edge = o.y + td.GetHeight(0, 0), deep = -40f, reach = 30f;
+        Vector3 i0 = new Vector3(o.x, edge, o.z), i1 = new Vector3(o.x + s.x, edge, o.z), i2 = new Vector3(o.x + s.x, edge, o.z + s.z), i3 = new Vector3(o.x, edge, o.z + s.z);
+        Vector3 o0 = i0 + new Vector3(-reach, deep - edge, -reach), o1 = i1 + new Vector3(reach, deep - edge, -reach), o2 = i2 + new Vector3(reach, deep - edge, reach), o3 = i3 + new Vector3(-reach, deep - edge, reach);
+        var mesh = new Mesh { name = "Fundo do mar v3" };
+        mesh.vertices = new[] { i0, i1, i2, i3, o0, o1, o2, o3 };
+        mesh.triangles = new[] { 0, 5, 4, 0, 1, 5, 1, 6, 5, 1, 2, 6, 2, 7, 6, 2, 3, 7, 3, 4, 7, 3, 0, 4 }; // horário visto de cima
+        mesh.RecalculateNormals(); mesh.RecalculateBounds();
+        string meshPath = Data + "FundoMarV3.asset", matPath = Data + "FundoMarV3.mat";
+        AssetDatabase.DeleteAsset(meshPath); AssetDatabase.CreateAsset(mesh, meshPath);
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+        if (!mat) { mat = new Material(Shader.Find("Standard")) { color = new Color(0.22f, 0.2f, 0.15f) }; mat.SetFloat("_Glossiness", 0); AssetDatabase.CreateAsset(mat, matPath); }
+        var go = new GameObject("Fundo do mar (rampa)"); go.transform.SetParent(root, false); go.transform.position = Vector3.zero; go.isStatic = true;
+        go.AddComponent<MeshFilter>().sharedMesh = mesh;
+        var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat; // projeta sombra: no Forward, só quem projeta sombra entra na _CameraDepthTexture que tinge a água
+    }
+
+    // Refaz só o mar e o fundo da v3, sem gerar a ilha de novo (Edit Mode, cena Ilha_Principal aberta).
+    [MenuItem("Freyja/Terreno 174/Refazer só o mar da ilha v3")]
+    public static void RedoSeaV3()
+    {
+        if (EditorApplication.isPlaying) throw new System.InvalidOperationException("Saia de Play Mode.");
+        root = SceneRoot(RootName).transform;
+        foreach (var n in new[] { "Mar (mesmo da ilha atual)", "Fundo do mar (rampa)" }) { var old = root.Find(n); if (old) Object.DestroyImmediate(old.gameObject); }
+        SeaV3();
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
     }
 
     // ---------- cais e barcos ----------
@@ -237,5 +277,116 @@ public static partial class BuildTerrain174
         foreach (var n in new[] { "authoredLayout", "surfaceMask", "densityLayout" }) { var pr = so.FindProperty(n); if (pr != null) pr.objectReferenceValue = null; }
         so.ApplyModifiedPropertiesWithoutUndo();
         ambienteRep["grama_tufos"] = total; ambienteRep["grama_celulas"] = packed.Length;
+    }
+    // ---------- luzes da noite ----------
+    // Mesmo sistema da ilha atual: um VillageNightLights ligado ao relógio CoastalDayNight acende, ao anoitecer, os
+    // vidros (emissivo) e a luz pontual de cada luminária. As janelas das casas da v3 recebem a mesma luminária da casa
+    // igual na ilha atual, na mesma posição relativa à casa; os lampiões são cópias do "Lampião do percurso 1" ao longo das
+    // ruas (um a cada ~16 m, alternando o lado), nos cantos do largo e, como na ilha atual, no cais e no galpão.
+    const string OldLights = "Luzes noturnas da vila";
+    static void NightLightsV3()
+    {
+        var oldRoot = SceneRoot(OldLights); var clock = Object.FindAnyObjectByType<CoastalDayNight>(FindObjectsInactive.Include);
+        if (!oldRoot || !clock) { Debug.LogWarning("Spec 175: luzes da noite da ilha atual ou relógio ausentes."); return; }
+        var parent = new GameObject("Luzes da noite (como na ilha atual)").transform; parent.SetParent(root, false);
+        var fixtures = new List<GameObject>();
+        GameObject Copy(Transform src, Vector3 pos, Quaternion rot, string name)
+        {
+            var go = Object.Instantiate(src.gameObject, parent); go.name = name;
+            go.transform.SetPositionAndRotation(pos, rot); fixtures.Add(go); return go;
+        }
+        // Casas: casa da ilha atual com o mesmo prefab -> mesma luminária (pelo código da casa) na mesma posição relativa.
+        var v3Houses = root.Find("Lotes").Cast<Transform>().SelectMany(l => l.Cast<Transform>()).Where(c => c.name.StartsWith("Construção")).ToList();
+        var oldInstances = SceneManager.GetActiveScene().GetRootGameObjects().Where(g => g.transform != root).SelectMany(g => g.GetComponentsInChildren<Transform>(true))
+            .Where(t => PrefabUtility.IsAnyPrefabInstanceRoot(t.gameObject)).ToList();
+        int houses = 0;
+        foreach (var house in v3Houses)
+        {
+            string path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(house.gameObject);
+            var old = oldInstances.FirstOrDefault(t => PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject) == path);
+            if (!old) continue;
+            string code = System.IO.Path.GetFileNameWithoutExtension(path).Split('_')[0];
+            var picks = oldRoot.transform.Cast<Transform>().Where(f => f.GetComponentInChildren<Light>(true) && (f.name.StartsWith(code + " ") ||
+                (code == "Armazem" && f.name == "Lampião do percurso 2") || (code == "Casa" && f.name.StartsWith("B1 "))))
+                .Where(f => Vector3.Distance(f.GetComponentInChildren<Light>(true).transform.position, old.position) < 12f).ToList();
+            foreach (var f in picks)
+            {
+                var pos = house.TransformPoint(old.InverseTransformPoint(f.position));
+                var rot = house.rotation * (Quaternion.Inverse(old.rotation) * f.rotation);
+                Copy(f, pos, rot, f.name + " (v3 — " + house.parent.name + ")"); houses++;
+            }
+        }
+        // Cais: lampião do cais na mesma posição relativa ao píer.
+        var pierV3 = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name.StartsWith("Cais_Modular_171"));
+        var pierOld = oldInstances.FirstOrDefault(t => t.name.StartsWith("Cais_Modular_171"));
+        var caisLamp = oldRoot.transform.Find("Lampião do cais");
+        if (pierV3 && pierOld && caisLamp)
+            Copy(caisLamp, pierV3.TransformPoint(pierOld.InverseTransformPoint(caisLamp.position)), pierV3.rotation * Quaternion.Inverse(pierOld.rotation) * caisLamp.rotation, "Lampião do cais (v3)");
+        // Ruas e largo.
+        var post = oldRoot.transform.Find("Lampião do percurso 1");
+        var terrain = root.GetComponentInChildren<Terrain>();
+        var placed = fixtures.Select(f => new Vector2(f.transform.position.x, f.transform.position.z) - new Vector2(Origin.x, Origin.z)).ToList();
+        int posts = 0;
+        bool TryPost(Vector2 p, string name)
+        {
+            if (placed.Any(q => Vector2.Distance(q, p) < 7f) || InLot(p, 0.4f) || RoadClear(p) < 0.25f) return false;
+            float h = TerrainAt(terrain, p); if (h < 1.2f) return false;
+            Copy(post, Origin + new Vector3(p.x, h - 0.02f, p.y), Quaternion.identity, name); placed.Add(p); posts++; return true;
+        }
+        foreach (var r in roads.Where(r => !r.trail))
+        {
+            float acc = 8f; int side = 1;
+            for (int i = 0; i < r.pts.Count - 1; i++)
+            {
+                var a = r.pts[i]; var b = r.pts[i + 1]; float len = Vector2.Distance(a, b); var dir = (b - a) / Mathf.Max(len, 0.001f); var nrm = new Vector2(-dir.y, dir.x);
+                for (float t = acc; t < len; t += 16f)
+                {
+                    var p = a + dir * t;
+                    if (Mathf.Abs(r.ys[i + 1] - r.ys[i]) / Mathf.Max(len, 0.001f) > 0.25f) continue; // sem lampião no meio das escadarias
+                    if (!TryPost(p + nrm * side * (r.width / 2 + 0.55f), "Lampião (v3 — " + r.name + ")")) TryPost(p - nrm * side * (r.width / 2 + 0.55f), "Lampião (v3 — " + r.name + ")");
+                    side = -side; acc = t + 16f - len;
+                }
+                if (acc >= len) acc -= len;
+            }
+        }
+        if (largo != null)
+            foreach (var k in new[] { new Vector2(-1, -1), new Vector2(1, -1), new Vector2(1, 1), new Vector2(-1, 1) })
+                TryPost(largo.c + Vector2.Scale(k, new Vector2(largo.w / 2 + 0.6f, largo.d / 2 + 0.6f)), "Lampião do largo (v3)");
+
+        var vnl = parent.gameObject.AddComponent<VillageNightLights>();
+        var srcSo = new SerializedObject(oldRoot.GetComponent<VillageNightLights>());
+        var so = new SerializedObject(vnl);
+        so.FindProperty("clock").objectReferenceValue = clock;
+        var arr = so.FindProperty("fixtures"); arr.arraySize = fixtures.Count;
+        var srcArr = srcSo.FindProperty("fixtures");
+        for (int i = 0; i < fixtures.Count; i++)
+        {
+            string baseName = fixtures[i].name.Split(new[] { " (v3" }, System.StringSplitOptions.None)[0];
+            if (baseName.StartsWith("Lampião")) baseName = fixtures[i].name.Contains("cais") ? "Lampião do cais" : baseName == "Lampião do percurso 2" ? baseName : "Lampião do percurso 1";
+            SerializedProperty tmpl = null;
+            for (int k = 0; k < srcArr.arraySize; k++) { var l = srcArr.GetArrayElementAtIndex(k).FindPropertyRelative("source").objectReferenceValue as Light; if (l && l.transform.parent.name == baseName) { tmpl = srcArr.GetArrayElementAtIndex(k); break; } }
+            var e = arr.GetArrayElementAtIndex(i);
+            var light = fixtures[i].GetComponentInChildren<Light>(true);
+            var panes = fixtures[i].GetComponentsInChildren<Renderer>(true).Where(rr => rr.sharedMaterial && rr.sharedMaterial.name == "Village Lantern Glass").ToArray();
+            e.FindPropertyRelative("source").objectReferenceValue = light;
+            var pa = e.FindPropertyRelative("panes"); pa.arraySize = panes.Length; for (int k = 0; k < panes.Length; k++) pa.GetArrayElementAtIndex(k).objectReferenceValue = panes[k];
+            e.FindPropertyRelative("nightIntensity").floatValue = tmpl != null ? tmpl.FindPropertyRelative("nightIntensity").floatValue : 2f;
+            e.FindPropertyRelative("nightEmission").colorValue = tmpl != null ? tmpl.FindPropertyRelative("nightEmission").colorValue : new Color(1f, 0.48f, 0.14f);
+            e.FindPropertyRelative("delayHours").floatValue = tmpl != null ? tmpl.FindPropertyRelative("delayHours").floatValue : (i * 0.137f) % 0.5f;
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+        ambienteRep["luzes_noite"] = $"{houses} luminárias de casa/galpão, {posts} lampiões de rua/largo, cais: {(pierV3 && pierOld && caisLamp ? 1 : 0)}";
+    }
+
+    [MenuItem("Freyja/Terreno 174/Refazer só as luzes da noite da ilha v3")]
+    public static string RedoNightLightsV3()
+    {
+        if (EditorApplication.isPlaying) throw new System.InvalidOperationException("Saia de Play Mode.");
+        Load(); ResolveLevels();
+        root = SceneRoot(RootName).transform; ambienteRep = new JObject();
+        var old = root.Find("Luzes da noite (como na ilha atual)"); if (old) Object.DestroyImmediate(old.gameObject);
+        NightLightsV3();
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        return (string)ambienteRep["luzes_noite"];
     }
 }

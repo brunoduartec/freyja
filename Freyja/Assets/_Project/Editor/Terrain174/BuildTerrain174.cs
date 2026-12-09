@@ -22,7 +22,7 @@ public static partial class BuildTerrain174
 
     // Área do heightmap (coordenadas da planta, metros).
     const float MinX = -75, MaxX = 75, MinZ = -72, MaxZ = 116;
-    const float BaseY = -4, SizeY = 46;
+    const float BaseY = -16, SizeY = 58; // spec 175 rodada 3: fundo até −16 m (mesmo topo, 42 m)
     const int Res = 513, AlphaRes = 512;
     const float Sea = -2.5f;
 
@@ -170,12 +170,16 @@ public static partial class BuildTerrain174
         h = Mathf.Lerp(h, Sea, S(0, z > 50 ? 20 : 12, outside));
         // Spec 175: com o mar transparente da ilha atual, o fundo desce até a base do heightmap longe da costa
         // (sem a borda do terreno aparecer como um retângulo de areia sob a água).
-        if (GerarAmbiente) h = Mathf.Lerp(h, BaseY + 0.05f, S(14, 34, outside));
+        // Rodada 3: desce mais perto da costa (6–20 m) e mais fundo, para a borda do terreno ficar sob água funda
+        // (antes, o terreno inteiro a −2,5 m aparecia como um retângulo claro no mar).
+        if (GerarAmbiente) h = Mathf.Lerp(h, BaseY + 0.05f, S(6, 20, outside));
         // Ilhota ao norte.
         if (joaquim != null)
         {
             float e = new Vector2((x - IsleX) / 14f, (z - IsleZ) / 9f).magnitude;
             float isle = Mathf.Lerp(3.2f, Sea, S(0.55f, 1.05f, e));
+            // Spec 175 rodada 3: longe da ilhota o piso dela continua descendo (antes ficava em Sea e prendia todo o fundo do mar a −2,5 m).
+            if (GerarAmbiente && e > 1.05f) isle = Mathf.Lerp(Sea, BaseY + 0.05f, S(1.05f, 2.2f, e));
             h = Mathf.Max(h, isle);
         }
         return h;
@@ -654,6 +658,7 @@ public static partial class BuildTerrain174
         }
 
         if (GerarAmbiente) { Bushes(rng); Flowers(); GrassV3(terrain); }
+        if (GerarAmbiente && GerarConstrucoes) NightLightsV3();
 
         var spawn = new GameObject("Spawn174").transform; spawn.SetParent(root, false);
         spawn.localPosition = new Vector3(-30, Height(-30, -42) + 0.1f, -42); spawn.localRotation = Quaternion.identity;

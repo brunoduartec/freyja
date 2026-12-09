@@ -23,7 +23,7 @@
     {
       "nome": "Cisterna",
       "altura": 10.25,
-      "desvio_max_m": 0.0
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Mudas",
@@ -38,17 +38,17 @@
     {
       "nome": "Marçal (Raul)",
       "altura": 2.75,
-      "desvio_max_m": 0.0
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Marçal (Artur)",
       "altura": 1.75,
-      "desvio_max_m": 0.0
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Gomes",
       "altura": 1.25,
-      "desvio_max_m": 0.001
+      "desvio_max_m": 0.0
     },
     {
       "nome": "Pires",
@@ -58,7 +58,7 @@
     {
       "nome": "Moura (Cecília)",
       "altura": 6.25,
-      "desvio_max_m": 0.0
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Faria (Teresa)",
@@ -68,7 +68,7 @@
     {
       "nome": "Venda",
       "altura": 7.0,
-      "desvio_max_m": 0.0
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Oficina (Nina)",
@@ -78,12 +78,12 @@
     {
       "nome": "Salão comunitário e escola",
       "altura": 7.0,
-      "desvio_max_m": 0.0
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Nogueira",
       "altura": 4.75,
-      "desvio_max_m": 0.0
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Padaria",
@@ -108,7 +108,7 @@
     {
       "nome": "Igreja",
       "altura": 13.5,
-      "desvio_max_m": 0.0
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Batista",
@@ -140,7 +140,7 @@
     {
       "caminho": "cais_largo",
       "comprimento_m": 60.6,
-      "inclinacao_max_terreno_graus": 13.8,
+      "inclinacao_max_terreno_graus": 13.9,
       "folga_min_lote_m": 0.35,
       "lote_mais_proximo": "Galpão do cais",
       "trechos": [
@@ -223,7 +223,7 @@
     {
       "caminho": "largo_leste",
       "comprimento_m": 23.9,
-      "inclinacao_max_terreno_graus": 16.4,
+      "inclinacao_max_terreno_graus": 16.3,
       "folga_min_lote_m": 1.03,
       "lote_mais_proximo": "Salão comunitário e escola",
       "trechos": [
@@ -446,12 +446,13 @@
     }
   ],
   "ambiente": {
-    "mar": "plano 300 × 400 m (x 300–600), material IslandWaterMain",
+    "mar": "plano 800 × 1050 m (x 300–1100), material IslandWaterMain, fundo em rampa em volta do terreno",
     "cais": "Cais_Modular_171 + 2 barcos",
-    "arbustos": 77,
+    "arbustos": 79,
     "flores_campo": 533,
     "flores": 805,
-    "grama_tufos": 59814,
-    "grama_celulas": 159
+    "grama_tufos": 59753,
+    "grama_celulas": 157,
+    "luzes_noite": "13 luminárias de casa/galpão, 13 lampiões de rua/largo, cais: 1"
   }
 }

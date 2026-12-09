@@ -19,3 +19,10 @@
 - [x] T14 Chão verde e areia da v3 com as mesmas camadas de terreno da ilha atual (Grass/CoastalGround e BeachSand) e o mesmo material de terreno.
 - [x] T15 805 flores (533 em manchas pela área verde, fora de caminhos, portas, lotes e largo).
 - [x] T16 Vistas: `jogo-gomes-escada.png`, `jogo-vila.png`, `longe-sul.png`, `longe-vila-campo.png`; referência `ref-ilha-atual-grama.png`.
+
+## Rodada 3 (09/12/2026, pedidos do Bruno: grama, água, noite)
+
+- [x] T17 Grama "que não aparece": no jogo ela aparece (13 mil tufos desenhados perto da vila). A captura do MCP (`capture game_view`) renderiza a câmera de novo e perde o `Graphics.RenderMeshInstanced`; as capturas agora usam `ScreenCapture` no fim do quadro. Nenhum código de grama mudou. Ver `jogo-vila.png`, `jogo-grama-perto.png`.
+- [x] T18 Água: a cor do mar vem da profundidade, e o fundo da v3 inteiro ficava a −2,5 m (o piso da ilhota prendia todo o fundo nessa cota), o que fazia um retângulo claro no mar. Agora o fundo desce a −16 m perto da costa, uma rampa (`FundoMarV3`) continua até −40 m, o mar usa a mesma malha densa `SeaGrid` da ilha atual e cobre x 300–1100. O material `IslandWaterMain` e o mar da ilha atual não mudaram. Ver `mar-cais.png`, `mar-praia.png`, `longe-sul.png`.
+- [x] T19 Noite: mesmo `VillageNightLights` ligado ao mesmo `CoastalDayNight`; 13 luminárias de janela/galpão copiadas da casa igual da ilha atual (mesma pose relativa), lampião do cais e 13 lampiões nas ruas e no largo. 27 luzes acesas às 21h30. Ver `noite-vila.png`, `noite-cais.png`, `noite-longe-vila.png`; referência `ref-ilha-atual-noite-cais.png`.
+- Play Mode com a câmera do jogo ("Começar o jogo na ilha v3"): Console sem erros. Menus novos: "Refazer só o mar da ilha v3" e "Refazer só as luzes da noite da ilha v3".
