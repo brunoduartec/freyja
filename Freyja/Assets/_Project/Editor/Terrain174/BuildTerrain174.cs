@@ -674,6 +674,7 @@ public static partial class BuildTerrain174
         var tdf = terrain.terrainData; tdf.SetAlphamaps(0, 0, lastAlpha); EditorUtility.SetDirty(tdf); AssetDatabase.SaveAssets();
         int lx = Mathf.RoundToInt((largo != null ? largo.c.x - MinX : 75) / (MaxX - MinX) * (AlphaRes - 1)), lz = Mathf.RoundToInt((largo != null ? largo.c.y - MinZ : 72) / (MaxZ - MinZ) * (AlphaRes - 1));
         paintDiag += $" | largo após reaplicar: calçamento={tdf.GetAlphamaps(lx, lz, 1, 1)[0, 0, 2]:0.00}";
+        SyncMinaMouth(); // a boca antiga some enquanto a ruína modular (spec 179) está ativa
         return $"Ilha v3 gerada: {lots.Count} lotes, {woods.childCount} árvores, {placed.Count} pedras. Relatório em specs/174-terreno-ilha-v3/evidencias/relatorio-gerador.json";
     }
 
