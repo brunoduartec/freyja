@@ -20,7 +20,7 @@ Quem parte sabe que, se voltar a pisar em terra, alguém vai morrer. O retorno d
 
 Quando uma gravidez é anunciada, a vila escolhe quem vai partir e prende uma tira de pano azul na manga da pessoa. O bebê conta a partir do nascimento. Se a vila só souber no nascimento, escolhe alguém naquele momento.
 
-Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Quando embarcar, vai se despedir de Helena e Luana. Ele sabe que voltar para conhecer o bebê custaria uma vida.
+Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Ele sabe que, se partir, voltar para conhecer o bebê custaria uma vida. A chegada dos três visitantes muda sua decisão: em vez de abandonar Helena e Luana, Ivo fica na ilha e ajuda na busca por pistas. A criança nasce em três dias. Com Ivo em terra, o nascimento leva a ilha a mais de 30 pessoas, e haverá possessão mesmo que os visitantes durmam no barco.
 
 A chegada precisa apresentar um acontecimento que deixe os viajantes intrigados e motive a primeira investigação. O evento concreto ainda está em avaliação na spec 009. A motivação inicial deve ser compreensível antes de o jogador conhecer a maldição; o motivo para os três visitantes permanecerem também precisa de desenvolvimento narrativo.
 
@@ -34,21 +34,22 @@ O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma
 
 ## Ciclo diário da possessão
 
-A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em terra para 33. O gatilho da possessão é haver **mais de 30 pessoas em terra ao amanhecer**.
+A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em terra para 33. O gatilho da possessão é haver **mais de 30 pessoas em terra na hora da maldição**, à meia-noite (decisão do usuário em 08/12/2026). Quando a possessão dispara, o sino da igreja toca. Artur conta essa hora ao protagonista. Depois disso, o relógio na tela passa a avisar quando falta uma hora, o que dá tempo de terminar alguma coisa e correr para o barco. Os moradores continuam associando as mortes ao canto do galo.
 
 | Momento | O que acontece |
 | --- | --- |
-| Amanhecer com mais de 30 pessoas em terra | Um morador elegível é sorteado e possuído, excluindo o idoso. Os visitantes não entram nesse sorteio. O jogador tem até o pôr do sol para curar o possuído e impedir a morte do dia. |
-| Amanhecer com 30 pessoas ou menos | Não há nova possessão. |
-| Durante o dia | O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura uma lagarta rosa, em qualquer ordem. |
-| Entrega correta antes do pôr do sol | A possessão desaparece e a pessoa sobrevive. Isso não resolve automaticamente a maldição nem concede dias extras. |
-| Entrega à pessoa errada | A lagarta escapa. O inocente sobrevive e o possuído continua ameaçado. É possível reencontrá-la e tentar novamente antes do pôr do sol, sem ganhar tempo extra. |
-| Pôr do sol sem cura correta | O possuído mata uma pessoa sorteada entre três vítimas possíveis definidas para ele. Uma única exceção tira a própria vida. A morte ocorre fora de cena e a mensagem informa quem morreu. |
-| Fim do terceiro dia sem resolver a maldição | GAME OVER e reinício da partida. |
+| Hora da maldição com mais de 30 pessoas em terra | Um morador elegível é sorteado e possuído, excluindo o idoso. Os visitantes não entram nesse sorteio. Abre-se um prazo de três dias para achar a lagarta rosa, descobrir quem é o possuído e curá-lo. |
+| Hora da maldição com 30 pessoas ou menos | Não há nova possessão. |
+| Durante o prazo | O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura uma lagarta rosa, em qualquer ordem. |
+| Entrega correta dentro do prazo | A possessão desaparece e a pessoa sobrevive. Isso não resolve a maldição. |
+| Entrega à pessoa errada | A lagarta escapa. O inocente sobrevive e o possuído continua ameaçado. É possível reencontrá-la e tentar novamente dentro do mesmo prazo, sem ganhar tempo extra. |
+| Fim dos três dias sem cura correta | O possuído mata uma pessoa sorteada entre três vítimas possíveis definidas para ele. Uma única exceção tira a própria vida. A morte ocorre fora de cena e a mensagem informa quem morreu. |
 
-O sorteio do amanhecer escolhe um morador vivo presente na ilha, excluindo o idoso. Os três visitantes contam na população, mas nunca são possuídos. Eles também não podem ser mortos por um possuído e ficam fora de todas as listas de vítimas. Para cada possuído comum, a autoria define três outras pessoas como vítimas possíveis, excluindo o idoso e os três visitantes; uma é sorteada se não houver cura. Uma única pessoa excepcional tira a própria vida em vez de matar outra; sua identidade ainda será definida. O usuário delegou a escolha dos três alvos de cada pessoa à autoria do dossiê. Não há morte inevitável se o possuído for curado a tempo. As personalidades e rotinas habituais permitem reconhecer mudanças de fala e atitude. Depois de uma cura, a próxima pessoa possuída deve ser outra. As mortes alteram conversas e relações na vila.
+**Vida noturna e pernoite no barco (aprovado em 08/12/2026).** Alguns moradores, como quem cuida da venda, só circulam à noite. Se os três visitantes dormirem no barco, há 30 pessoas em terra na hora da maldição e o ciclo não avança. Algumas pistas exigem estar em terra nesse horário, o que dispara a possessão e a corrida pela lagarta rosa. O jogo deve sinalizar esse risco antes, evitar que uma pista essencial dependa só de uma corrida difícil e dar peso à noite no barco. Os moradores sabem da maldição e não culpam ninguém pelas mortes. Com mais de 30 pessoas em terra, ficam nervosos e podem perseguir os visitantes. Depois de uma morte, passam por um luto e depois voltam à rotina.  Detalhes e pendências em [specs/backlog/ciclo-noturno-e-pernoite](specs/backlog/ciclo-noturno-e-pernoite/spec.md).
 
-A partida dura no máximo três dias. Com 33 pessoas e uma morte por dia, os amanheceres têm 33, 32 e 31 pessoas; a terceira morte leva a 30 ao pôr do sol. Curas não estendem o prazo. É difícil, mas possível resolver a maldição no primeiro dia, antes de Ivo precisar partir. A vitória exige descobrir a condição de união e realizar a festa de ações de graças, com contribuições de bom grado e sem que os participantes conheçam sua finalidade contra a maldição. O relógio avança continuamente durante deslocamento e investigação; diálogos e leitura, incluindo o caderno, pausam o tempo. A festa exige a contribuição dos moradores vivos ainda presentes na ilha, sem exigir os visitantes ou quem morreu ou partiu. O idoso é a única exceção entre os moradores à exigência de desconhecer a finalidade da festa. Os três visitantes são protegidos tanto da possessão quanto de mortes causadas por ela. A duração real de cada dia ainda será calibrada. Na entrega errada, a lagarta escapa e pode ser procurada novamente antes do pôr do sol. O nome de trabalho da criatura é lagarta rosa.
+O sorteio da hora da maldição escolhe um morador vivo presente na ilha, excluindo o idoso. Os três visitantes contam na população, mas nunca são possuídos. Eles também não podem ser mortos por um possuído e ficam fora de todas as listas de vítimas. Para cada possuído comum, a autoria define três outras pessoas como vítimas possíveis, excluindo o idoso e os três visitantes; uma é sorteada se não houver cura. Uma única pessoa excepcional tira a própria vida em vez de matar outra; sua identidade ainda será definida. O usuário delegou a escolha dos três alvos de cada pessoa à autoria do dossiê. Não há morte inevitável se o possuído for curado a tempo. As personalidades e rotinas habituais permitem reconhecer mudanças de fala e atitude. Depois de uma cura, a próxima pessoa possuída deve ser outra. As mortes alteram conversas e relações na vila.
+
+Não há game over por tempo (decisão do usuário em 08/12/2026). O prazo não é da partida: cada possessão abre seus próprios três dias até a morte. Curas não estendem o prazo. O nascimento do filho de Helena, em três dias, garante uma possessão que nenhuma noite no barco evita. A vitória exige descobrir a condição de união e realizar a festa de ações de graças, com contribuições de bom grado e sem que os participantes conheçam sua finalidade contra a maldição. O relógio avança continuamente durante deslocamento e investigação; diálogos e leitura, incluindo o caderno, pausam o tempo. A festa exige a contribuição dos moradores vivos ainda presentes na ilha, sem exigir os visitantes ou quem morreu ou partiu. O idoso é a única exceção entre os moradores à exigência de desconhecer a finalidade da festa. Os três visitantes são protegidos tanto da possessão quanto de mortes causadas por ela. A duração real de cada dia ainda será calibrada. Na entrega errada, a lagarta escapa e pode ser procurada novamente dentro do prazo da possessão. O nome de trabalho da criatura é lagarta rosa.
 
 ## Como se joga
 
@@ -98,7 +99,7 @@ Os três visitantes começam sem nomes definidos. O protagonista usa jaqueta azu
 | A2 | **Amélia Faria** | 63 | Mãe de Sara, avó de Tomás e irmã de Teresa (B3) | Cuida das chaves, das fotografias e dos arquivos da sala comunitária. |
 | A2 | **Sara Faria** | 37 | Filha de Amélia e mãe de Tomás | Dá aulas na sala comunitária. |
 | A2 | **Tomás Faria** | 9 | Filho de Sara e neto de Amélia | Estuda na sala comunitária e joga bola no largo. |
-| A3 | **Ivo Batista** | 46 | Casado com Helena e pai de Luana | Conserta muretas, degraus e caminhos da encosta. Foi marcado para partir antes do nascimento e anda melancólico porque a partida significa deixar a família para sempre. |
+| A3 | **Ivo Batista** | 46 | Casado com Helena e pai de Luana | Conserta muretas, degraus e caminhos da encosta. Foi marcado para partir antes do nascimento e anda melancólico porque a partida significa deixar a família para sempre. Com a chegada dos três, decide ficar e ajudar na investigação. |
 | A3 | **Helena Batista** | 44 | Casada com Ivo, mãe de Luana e grávida do segundo filho | Costura roupas e faz reparos para os moradores. |
 | A3 | **Luana Batista** | 20 | Filha de Ivo e Helena | Auxilia nas aulas e organiza os materiais e os livros da sala comunitária. |
 | A4 | **Dalva Seixas** | 56 | Irmã de Osvaldo | Cria galinhas e vende ovos no largo. |
@@ -123,7 +124,7 @@ Perfis de referência para escrever diálogos, orientar a atuação e estabelece
 
 ### Casas baixas
 
-- **Artur Marçal.** Vigilante e protetor. Sob pressão, repete perguntas sobre horários e confere o caderno do cais. Com Caio, a preocupação vira cobrança.
+- **Artur Marçal.** Vigilante e protetor, ficou amargurado e meio esquisito por causa da maldição. Conta as pessoas em terra no caderno do cais e sabe como a maldição funciona, mas não explica. É ele quem avisa os visitantes: "Se estiverem aqui à meia-noite, a culpa vai ser de vocês." Sob pressão, repete perguntas sobre horários e confere o caderno. Com Caio, a preocupação vira cobrança.
 - **Rosa Marçal.** Franca e prática. Demonstra afeto dividindo trabalho e comida. Quando Artur começa a dar ordens em casa, pede que diga de que tem medo.
 - **Caio Marçal.** Sociável e impaciente para provar que dá conta do cais. Responde depressa e promete mais do que consegue entregar. Perto do pai, mede cada palavra.
 - **Nuno Pires.** Metódico e discreto. Trata horários e embarques com seriedade e fala em voz baixa quando o assunto é a partida de um morador. Com Bia, tem paciência para explicar cada detalhe de um barco.
@@ -260,8 +261,9 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 - Nome do vilarejo e nomes dos três visitantes.
 - Acontecimento inicial que motiva a investigação e motivo dos visitantes para ficar; identidade do idoso que conheceu a bruxa; identidade da exceção que tira a própria vida; três alvos de cada possuído comum.
 - Posição da casa afastada e duração real de cada dia.
-- Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
+- Alcance das escolhas e formato final do caderno.
 - Plataformas, controles finais, versão do Unity e configuração final de renderização.
+- Proposta de vida noturna e pernoite no barco (08/12/2026): alguns moradores só aparecem à noite, dormir a bordo impede a possessão e certas pistas exigem estar em terra na hora da maldição, a meia-noite, avisada por Artur e pelo relógio e marcado pelo sino da igreja. Aprovada pelo usuário em 08/12/2026; Ivo fica na ilha e o nascimento em três dias garante uma possessão. Cada possessão dá três dias até a morte, sem game over. Falta decidir se novas possessões podem começar enquanto outra está aberta e como a partida termina sem a festa. Detalhes em [specs/backlog/ciclo-noturno-e-pernoite](specs/backlog/ciclo-noturno-e-pernoite/spec.md).
 
 ## Referências do projeto
 
