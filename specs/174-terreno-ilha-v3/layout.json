@@ -105,9 +105,18 @@
    "nome": "Moura (Cecília)",
    "x": -14.0,
    "z": -10.0,
-   "largura": 6.0,
+   "largura": 6.6,
    "profundidade": 7.0,
-   "tipo": "casa"
+   "tipo": "casa",
+   "construcao": {
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Moura_186.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 186: casa da Cecília Moura da página 12 de plantas-freyja.pdf (5,4 × 5,4, dois pisos, escada interna); o bloco provisório fica no lote desativado (menu Freyja/Casa Moura 186); lote alargado de 6,0 para 6,6 (beirais e empenas)"
+    }
+   }
   },
   {
    "nome": "Faria (Teresa)",
