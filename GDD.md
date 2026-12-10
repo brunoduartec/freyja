@@ -1,6 +1,8 @@
 # GDD — Freyja
 
-*Versão 0.7.1 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+*Versão 0.7.2 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+
+**Changelog v0.7.2 (2026-12-10; `docs/canon/decisoes-v0.7.2.md`).** Cecília Moura volta a morar sozinha na L4 (lote Moura); Joaquim Neves vive na casa da ilhota; a B3 fica com Teresa e Clara.
 
 **Changelog v0.7.1 (2026-12-05, spec 160).** Na campanha escrita, a possessão de Artur, Luana e Ivo ignora o gatilho numérico de mais de 30 em terra; ele permanece como crença da vila, indício no cais e regra do modo sistêmico. Se Ivo não for curado no dia 3, ele mata uma das vítimas, a possessão termina e a festa continua possível com os vivos; game over só se a festa falhar até o fim do dia 3.
 
@@ -74,11 +76,11 @@ A ilha mede cerca de 260 × 180 m no plano inicial e chega a 24 m acima do mar. 
 
 São 12 casas e cinco interiores previstos para a primeira versão do mapa: venda, sala comunitária, galpão e duas residências ligadas à investigação. A meta é chegar ao largo em cerca de um minuto e percorrer os principais pontos em três a quatro minutos a pé. As medidas serão revistas no teste de navegação.
 
-Joaquim Neves vive sozinho na L4. Cecília Moura, que morava na L4, passa a morar na B3 com Teresa e Clara. A composição abaixo já reflete a mudança; o total continua sendo de 30 moradores em 12 casas.
+Joaquim Neves vive sozinho na casa da ilhota. Cecília Moura continua na L4, sozinha (decisão de 10/12/2026 em `docs/canon/decisoes-v0.7.2.md`, que supera a ida dela para a B3). A composição abaixo já reflete a mudança; o total continua sendo de 30 moradores.
 
 Os três visitantes são Nilo, Lara e Breno. Nilo, o protagonista, usa jaqueta azul e mochila. Lara usa camisa coral e bolsa lateral. Breno usa corta-vento verde e boné claro. Cada morador terá nome, história e retrato individual. As fichas atuais definem família e função. Biografias e retratos individuais entram na produção do elenco.
 
-### Casas baixas · 11 moradores
+### Casas baixas · 10 moradores
 
 | Casa | Morador | Idade | Família | Função na ilha |
 | --- | --- | ---: | --- | --- |
@@ -90,7 +92,6 @@ Os três visitantes são Nilo, Lara e Breno. Nilo, o protagonista, usa jaqueta a
 | B2 | **Bia Pires** | 11 | Filha de Nuno e Lídia | Estuda na sala comunitária e costuma desenhar os barcos da enseada. |
 | B3 | **Teresa Faria** | 67 | Mãe de Clara e irmã de Amélia (A2) | Organiza a troca de livros entre as famílias na sala comunitária. É a mulher de cardigã claro da ilustração. |
 | B3 | **Clara Faria** | 36 | Filha de Teresa | Prepara refeições por encomenda para os moradores na cozinha de casa. |
-| B3 | **Cecília Moura** | 59 | Mora com Teresa e Clara | Coordena as reuniões do vilarejo, os avisos do largo e as escalas dos mutirões. |
 | B4 | **Raul Marçal** | 44 | Irmão de Artur (B1) e pai de Nina | Repara cascos e motores no galpão do cais. |
 | B4 | **Nina Marçal** | 22 | Filha de Raul | Ajuda na oficina, cuida das ferramentas e faz pequenos reparos de madeira. |
 
@@ -110,7 +111,7 @@ Os três visitantes são Nilo, Lara e Breno. Nilo, o protagonista, usa jaqueta a
 | A4 | **Dalva Seixas** | 56 | Irmã de Osvaldo | Cria galinhas e vende ovos no largo. |
 | A4 | **Osvaldo Seixas** | 60 | Irmão de Dalva | Faz manutenção das cisternas e das calhas comunitárias. |
 
-### Casas do leste · 8 moradores
+### Casas do leste e ilhota · 9 moradores
 
 | Casa | Morador | Idade | Família | Função na ilha |
 | --- | --- | ---: | --- | --- |
@@ -121,7 +122,8 @@ Os três visitantes são Nilo, Lara e Breno. Nilo, o protagonista, usa jaqueta a
 | L2 | **Marina Costa** | 42 | Casada com Inês | Cuida das luminárias do cais e do largo e faz pequenos reparos elétricos. |
 | L3 | **Vítor Gomes** | 65 | Pai de André | Pesca perto da costa e fornece parte do pescado da venda. |
 | L3 | **André Gomes** | 32 | Filho de Vítor | Pesca com o pai e limpa e conserva o pescado no galpão. |
-| L4 | **Joaquim Neves** | 72 | Marido de Elisa, pai de Mauro e avô de Duda; vive sozinho | Cuida das mudas e troca sementes com os vizinhos. |
+| L4 | **Cecília Moura** | 59 | Mora sozinha | Coordena as reuniões do vilarejo, os avisos do largo e as escalas dos mutirões. |
+| Ilhota | **Joaquim Neves** | 72 | Marido de Elisa, pai de Mauro e avô de Duda; vive sozinho | Cuida das mudas e troca sementes com os vizinhos. |
 
 ## Personalidade dos 30 moradores
 
@@ -265,7 +267,8 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 
 - Duração real de cada dia e dificuldade (playtest).
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
-- Estado civil de Joaquim e Elisa: ele vive sozinho na L4 e as cenas de Elisa na Lore precisam de revisão.
+- Estado civil de Joaquim e Elisa: ele vive sozinho na casa da ilhota e as cenas de Elisa na Lore precisam de revisão.
+- Contagem de casas: o GDD fala em 12 casas, mas com a casa do Joaquim na ilhota a ilha v3 tem 13 casas ocupadas. Falta decidir a conta e conferir se as agendas do Joaquim funcionam do outro lado do túnel (ver `docs/canon/decisoes-v0.7.2.md`).
 - Plataformas, controles finais, versão do Unity e configuração final de renderização.
 - Mina (183): só entrar com uma lanterna achada pelo jogador e galerias com bifurcações mostradas no mapa. Ideia não aprovada; ver `specs/backlog/lanterna-e-galerias-da-mina/spec.md`. Por ora o túnel é reto e escuro.
 

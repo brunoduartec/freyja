@@ -114,12 +114,19 @@
    "x": -17.0,
    "z": -1.0,
    "largura": 6.8,
-   "profundidade": 7.0,
+   "profundidade": 9.0,
    "tipo": "casa",
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/B3/B3_Tripo_Interior.prefab",
     "y": -1.26,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Faria_185.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 185: casa das Faria da página 4 de plantas-freyja.pdf (5,4 × 7,2, dois pisos, escada interna); lote aprofundado de 7,0 para 9,0 (o degrau da porta fica dentro do patamar, antes do muro de arrimo); a B3 fica no lote desativada (menu Freyja/Casa Faria 185)"
+    }
    },
    "altura": 9.75
   },
