@@ -3,7 +3,7 @@
     {
       "nome": "Largo",
       "altura": 7.0,
-      "desvio_max_m": 0.082
+      "desvio_max_m": 0.183
     },
     {
       "nome": "Horta (terraço sul)",
@@ -388,6 +388,16 @@
       "cabe": true
     },
     {
+      "lote": "Moura (Cecília)",
+      "prefab": "Casa_Moura_186",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.47,
+      "ocupa_z_m": 6.15,
+      "lote_x_m": 6.6,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
       "lote": "Faria (Teresa)",
       "prefab": "B3_Tripo_Interior",
       "ocupa_x_m": 6.4,
@@ -525,9 +535,9 @@
     "cais": "Cais_Modular_171 + 2 barcos",
     "arbustos": 79,
     "flores_campo": 499,
-    "flores": 769,
-    "grama_tufos": 139744,
+    "flores": 768,
+    "grama_tufos": 139618,
     "grama_celulas": 156,
-    "luzes_noite": "34 luminárias de casa/galpão, 9 lampiões de rua/largo, cais: 1"
+    "luzes_noite": "37 luminárias de casa/galpão, 8 lampiões de rua/largo, cais: 1"
   }
 }
