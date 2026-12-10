@@ -13,6 +13,9 @@ Pedido do Bruno: um documento com todos os itens de interior (móveis, objetos e
 - Medidas: L × P × A da peça inteira, sem a escala da montagem; Unity (bounds) ou Blender (itens fora do projeto Unity).
 
 ## Entrega
-- `inventario-interiores.csv`: 121 itens. 57 vêm da biblioteca, 44 foram modelados nas specs, 16 são do kit B2 e 4 do Tripo. 31 ainda não são usados em nenhuma construção.
+- `inventario-interiores.csv`: 136 itens (atualizado em 10/12/2026 com a Casa Faria 185 e o túnel rústico 183). 57 vêm da biblioteca, 59 foram modelados nas specs, 16 são do kit B2 e 4 do Tripo. 105 estão em uso; 31 não entram em nenhuma construção (25 da biblioteca e as 6 peças do túnel antigo).
 - `pranchas/`: uma prancha de miniaturas por categoria, numerada na ordem do CSV dentro da categoria.
 - Página privada: https://claude.ai/artifact/LHX3ahducGXUcToNNrGaM4
+
+## Regra fixa
+- Ao terminar cada construção, acrescentar os objetos dela ao inventário (CSV, pranchas e página) antes de reportar. Pedido do Bruno em 10/12/2026.
