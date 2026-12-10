@@ -179,7 +179,7 @@ add("Quarto de Clara", "b2/cadeira", 4.65, .85, UP, 180, "box")
 add("Quarto de Clara", "b2/papeis", 4.4, .35, UP + .8)
 add("Quarto de Clara", "c/grupo_livros", 4.95, .3, UP + .8)
 
-# Sótão de livros: caixas de livros, estante baixa e (proposta) o catre de Cecília.
+# Sótão de livros: caixas de livros, estante baixa e um canto de leitura.
 for x, y, z in ((.52, 4.05, 0), (1.12, 4.05, 0), (.52, 4.5, 0), (1.12, 4.5, 0), (.82, 4.28, .33)):
     add("Sótão de livros", "b2/caixa", x, y, UP + z, collision="box" if z == 0 else "none")
 add("Sótão de livros", "c/grupo_livros", .8, 4.28, UP + .66)
@@ -187,8 +187,11 @@ add("Sótão de livros", "c/grupo_livros", 1.15, 4.5, UP + .33, 90)
 add("Sótão de livros", "cais/interior_estante_125", 2.4, 5.98, UP, 180, "box", sx=1.6, sy=.85, sz=.5)
 for x in (1.85, 2.45, 3.0):
     add("Sótão de livros", "c/grupo_livros", x, 6.0, UP + .85, 180)
-add("Sótão de livros", "c/catre_dobravel", 2.1, 4.1, UP, -90, "box")
-add("Sótão de livros", "b2/caixa", 4.05, 3.95, UP, collision="box")
+# Canto de leitura de Teresa no sótão: mesa encostada na parede do quarto de Clara, cadeira e livros.
+add("Sótão de livros", "b2/mesa", 2.75, 3.95, UP, collision="box", sx=1.2)
+add("Sótão de livros", "b2/cadeira", 2.75, 4.5, UP, 180, "box")
+add("Sótão de livros", "c/grupo_livros", 2.45, 3.92, UP + .8)
+add("Sótão de livros", "b2/lanterna", 3.2, 3.9, UP + .8)
 
 # Armário: régua de ganchos na parede do fundo.
 add("Armário", "m/cabideiro_080", .45, 7.0, UP + 1.5)

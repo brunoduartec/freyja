@@ -6,7 +6,7 @@ Fonte: `plantas-freyja.pdf`, página 4 (casa das Faria, B3). Metros, x largura, 
 
 ## Observado
 
-- GDD v0.7: na B3 moram **Teresa Faria** (67, empresta livros), a filha **Clara** (36, cozinha refeições por encomenda) e **Cecília Moura** (59, coordena as reuniões), que veio da L4.
+- GDD v0.7: na B3 moram **Teresa Faria** (67, empresta livros), a filha **Clara** (36, cozinha refeições por encomenda) e, até 10/12/2026, **Cecília Moura** (59). Pela decisão 1 de `docs/canon/decisoes-v0.7.2.md` (10/12/2026), a Cecília volta para a casa própria no lote Moura; a B3 fica só com Teresa e Clara.
 - Na v3 o lote "Faria (Teresa)" tem 6,8 × 7,0 m, em (−17; −1), com patamar fixo na cota 9,75 da rua, ao lado da Venda no largo. Hoje ali está a `B3_Tripo_Interior`.
 
 ## Planta (página 4)
@@ -30,7 +30,7 @@ Fonte: `plantas-freyja.pdf`, página 4 (casa das Faria, B3). Metros, x largura, 
 
 ## Divergências (registradas, sem mudar o GDD)
 
-- **Cecília.** A planta não tem cama para ela. Proponho um catre dobrável da biblioteca no **sótão de livros**, encostado na parede do quarto de Clara (x 2,1–3,8, y 3,7–4,5), longe das portas.
+- **Cecília.** A planta não tem lugar para ela porque ela não mora na B3 (decisão de 10/12/2026). O catre proposto no sótão saiu; no lugar dele, o **sótão de livros** ganhou um canto de leitura de Teresa (mesa, cadeira, livros e lanterna) encostado na parede do quarto de Clara.
 - **Janela da fachada em x 2,7.** Cai exatamente sobre a parede do quarto de Teresa (x 2,7); fica de fora para a parede não cortar a janela. O quarto mantém a janela da fachada em 4,5 e a lateral.
 - **Armário do piso superior.** O vão de 0,7 m e o interior de cerca de 0,7 m não comportam o jogador (0,6 m de diâmetro): o armário se vê da porta, como um armário embutido.
 - **Porta da despensa.** Passa de 0,7 para 0,8 m, para o jogador entrar com o estoque seco encostado na parede.

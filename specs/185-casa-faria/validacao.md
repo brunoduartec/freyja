@@ -9,3 +9,7 @@
 - **Fotos** (câmera do jogo): `evidencias/fachada.jpg`, `cozinha.jpg`, `teresa.jpg`, `clara.jpg`, `sotao.jpg`, `noite.jpg`; plantas vistas de cima: `planta_terreo.jpg`, `planta_superior.jpg`.
 - **Página privada:** https://claude.ai/artifact/7a1WDa83BCncuRMLozruCZ. Medidores ao fim: 5 h 55%, semana 68%.
 - **Pendências:** a queda de 1,9 m à esquerda da porta (para o largo) continua com o muro do gerador; as folhas de janela do kit abrem para dentro e aparecem soltas no quarto de Teresa.
+
+## Ajuste de 10/12/2026: a Cecília não mora mais aqui
+- Saiu o catre do sótão (o FBX `catre_dobravel` fica na pasta, sem uso). No lugar: mesa do kit (escala 1,2), cadeira, grupo de livros e lanterna como canto de leitura de Teresa. 207 peças, 41 assets em uso.
+- Prefab remontado pelo `Assemble.cs`. A pé (Play Mode): mesmo percurso, mesmo resultado; o vão da escada barra e o armário de 0,7 m continua só visível da porta.

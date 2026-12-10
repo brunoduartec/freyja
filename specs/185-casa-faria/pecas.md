@@ -15,5 +15,5 @@
 | Escrivaninha | mesa e cadeira do B2, papéis e livros | composto |
 | Caixas de livros e estante baixa do sótão | caixas do B2 e estante 125 rebaixada, com livros | composto |
 | Vãos de porta internos | dois trechos de divisória e verga, sem folha | composto |
-| Grupo de livros, panela e caneca, catre dobrável, bancada de preparo com área de corte, estoque de despensa seca, potes de conserva | biblioteca | exportado |
+| Grupo de livros, panela e caneca, bancada de preparo com área de corte, estoque de despensa seca, potes de conserva | biblioteca | exportado |
 | Poltrona de leitura, xale sobre a cadeira | — | modelado |
