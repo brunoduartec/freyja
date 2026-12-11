@@ -39,3 +39,9 @@ Contam como vizinhas as casas a até 20 m uma da outra: Raul–Artur, Artur–Go
 
 ## Fora de escopo (Etapa 2)
 Volumes novos, objetos do ofício, props e mudanças de lote, começando pela Batista. Também ficam de fora push e merge na `main` antes da avaliação do Bruno.
+
+## Resumo da entrega (11/12)
+- As 10 casas foram alteradas por prefab. O gerador da ilha v3 instancia esses prefabs, e o script `Tools/PaletaCasas195/Aplicar.cs` pode ser reaplicado com o mesmo resultado.
+- A face externa das paredes e empenas foi separada em cópias das malhas. Por dentro o reboco continua creme. Portas e venezianas são uma peça só, então a cor nova aparece também pelo lado de dentro.
+- A `Casa_Marcal_173` também está na `Island023` antiga e muda junto.
+- O Console não mostrou erros novos, e no Play Mode não houve erros. Os quadros de antes e depois estão em `evidencias/`. O custo em pontos não foi medido exatamente: o limite de 5 h estava em 86% ao fim.
