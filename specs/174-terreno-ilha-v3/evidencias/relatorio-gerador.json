@@ -348,6 +348,16 @@
       "cabe": true
     },
     {
+      "lote": "Marçal (Raul)",
+      "prefab": "Casa_Marcal_Raul_194",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.15,
+      "ocupa_z_m": 6.93,
+      "lote_x_m": 7.9,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
       "lote": "Marçal (Artur)",
       "prefab": "Casa_Marcal_173",
       "ocupa_x_m": 6.96,
@@ -590,9 +600,9 @@
     "arbustos": 79,
     "flores_campo": 499,
     "flores": 759,
-    "grama_tufos": 137286,
+    "grama_tufos": 137090,
     "grama_celulas": 156,
     "capim_duna": 189,
-    "luzes_noite": "52 luminárias de casa/galpão, 7 lampiões de rua/largo, cais: 1"
+    "luzes_noite": "55 luminárias de casa/galpão, 7 lampiões de rua/largo, cais: 1"
   }
 }

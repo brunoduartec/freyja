@@ -1,8 +1,8 @@
 nome,categoria,origem,prefab_ou_arquivo,largura_m,profundidade_m,altura_m,usos_por_construcao,usos_total,spec_de_origem,fonte_na_biblioteca
-louca,cozinha,kit B2,Art/Environment/B2Modular158/louca.fbx,0.55,0.26,0.23,Casa B2 (piloto) 1; Casa Batista 2; Casa Costa 1; Casa Faria 2; Casa Gomes 1; Casa Marçal 2; Casa Moura 1; Casa Neves 2; Casa Nogueira 1; Casa Seixas 1,14,158,
-panela caneca,cozinha,biblioteca,Art/Environment/CasaFaria185/panela_caneca.fbx,0.56,0.31,0.21,Casa Batista 1; Casa Costa 1; Casa Faria 5; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1,11,185,Interior | panela e caneca
-fogao,cozinha,kit B2,Art/Environment/B2Modular158/fogao.fbx,0.68,0.65,1.88,Casa B2 (piloto) 1; Casa Batista 1; Casa Costa 1; Casa Faria 1; Casa Gomes 1; Casa Marçal 1; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1,10,158,
-pia,cozinha,kit B2,Art/Environment/B2Modular158/pia.fbx,1.12,0.63,1.03,Armazém 1; Casa B2 (piloto) 1; Casa Batista 1; Casa Costa 1; Casa Gomes 1; Casa Marçal 1; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1,10,158,
+louca,cozinha,kit B2,Art/Environment/B2Modular158/louca.fbx,0.55,0.26,0.23,Casa B2 (piloto) 1; Casa Batista 2; Casa Costa 1; Casa Faria 2; Casa Gomes 1; Casa Marçal 2; Casa Marçal (Raul) 1; Casa Moura 1; Casa Neves 2; Casa Nogueira 1; Casa Seixas 1,15,158,
+panela caneca,cozinha,biblioteca,Art/Environment/CasaFaria185/panela_caneca.fbx,0.56,0.31,0.21,Casa Batista 1; Casa Costa 1; Casa Faria 5; Casa Marçal (Raul) 1; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1,12,185,Interior | panela e caneca
+fogao,cozinha,kit B2,Art/Environment/B2Modular158/fogao.fbx,0.68,0.65,1.88,Casa B2 (piloto) 1; Casa Batista 1; Casa Costa 1; Casa Faria 1; Casa Gomes 1; Casa Marçal 1; Casa Marçal (Raul) 1; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1,11,158,
+pia,cozinha,kit B2,Art/Environment/B2Modular158/pia.fbx,1.12,0.63,1.03,Armazém 1; Casa B2 (piloto) 1; Casa Batista 1; Casa Costa 1; Casa Gomes 1; Casa Marçal 1; Casa Marçal (Raul) 1; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1,11,158,
 prateleira leve 090,cozinha,biblioteca,Art/Environment/Padaria181/prateleira_leve_090.fbx,0.9,0.24,0.27,Casa Faria 3; Padaria 1,4,181,Interior | prateleira leve 090
 potes conserva,cozinha,biblioteca,Art/Environment/CasaFaria185/potes_conserva.fbx,0.46,0.16,0.29,Casa Faria 3; Casa Neves 8,11,185,Interior | potes de conserva
 estante paes 180,cozinha,modelado nas specs,Art/Environment/Padaria181/estante_paes_180.fbx,0.5,1.8,1.6,Padaria 2,2,181,
@@ -19,8 +19,8 @@ fogão de ferro compacto,cozinha,biblioteca,só na biblioteca: Interior | fogão
 louça e potes,cozinha,biblioteca,só na biblioteca: Interior | louça e potes,0.55,0.26,0.23,,0,152,Interior | louça e potes
 utensílios de cozinha,cozinha,biblioteca,Art/Environment/CasaNogueira192/utensilios_cozinha.fbx,0.36,0.22,0.07,Casa Nogueira 1,1,152,Interior | utensílios de cozinha
 cesto pao,cozinha,modelado nas specs,Art/Environment/CasaNogueira192/cesto_pao.fbx,0.45,0.43,0.7,Casa Nogueira 1,1,192,
-cama individual,quarto,kit B2,Art/Environment/B2Modular158/cama_individual.fbx,0.92,1.78,0.75,Casa B2 (piloto) 1; Casa Batista 1; Casa Faria 2; Casa Gomes 2; Casa Marçal 1; Casa Moura 1; Casa Neves 2; Casa Nogueira 1; Casa Seixas 2,13,158,
-cabideiro 080,quarto,biblioteca,Art/Environment/CasaMarcal173/cabideiro_080.fbx; Art/Environment/Salao178/cabideiro_080.fbx,0.78,0.17,0.12,Casa Batista 1; Casa Costa 1; Casa Faria 1; Casa Gomes 1; Casa Marçal 1; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1; Salão 2,11,173,Interior | cabideiro de parede 080
+cama individual,quarto,kit B2,Art/Environment/B2Modular158/cama_individual.fbx,0.92,1.78,0.75,Casa B2 (piloto) 1; Casa Batista 1; Casa Faria 2; Casa Gomes 2; Casa Marçal 1; Casa Marçal (Raul) 2; Casa Moura 1; Casa Neves 2; Casa Nogueira 1; Casa Seixas 2,15,158,
+cabideiro 080,quarto,biblioteca,Art/Environment/CasaMarcal173/cabideiro_080.fbx; Art/Environment/Salao178/cabideiro_080.fbx,0.78,0.17,0.12,Casa Batista 1; Casa Costa 1; Casa Faria 1; Casa Gomes 1; Casa Marçal 1; Casa Marçal (Raul) 1; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1; Salão 2,12,173,Interior | cabideiro de parede 080
 armario,quarto,kit B2,Art/Environment/B2Modular158/armario.fbx,1.04,0.5,0.92,Casa B2 (piloto) 1; Casa Costa 1; Casa Faria 1; Casa Marçal 2,5,158,
 cama casal,quarto,kit B2,Art/Environment/B2Modular158/cama_casal.fbx,1.38,1.89,0.89,Casa B2 (piloto) 1; Casa Batista 1; Casa Costa 1; Casa Marçal 1; Casa Neves 1; Casa Nogueira 1,6,158,
 botas,quarto,modelado nas specs,Art/Environment/CasaMarcal173/botas.fbx,0.31,0.29,0.32,Casa Marçal 1; Casa Neves 1,2,173,
@@ -32,13 +32,15 @@ cama de casal,quarto,biblioteca,só na biblioteca: Interior | cama de casal,1.38
 catre individual dobrável,quarto,biblioteca,só na biblioteca: Interior | catre individual dobrável,0.79,1.7,0.4,,0,152,Interior | catre individual dobrável
 régua de ganchos 070,quarto,biblioteca,só na biblioteca: Interior | régua de ganchos 070,0.7,0.08,0.12,,0,152,Interior | régua de ganchos 070
 berco,quarto,modelado nas specs,Art/Environment/CasaBatista189/berco.fbx,1.15,0.63,0.92,Casa Batista 1,1,189,
-mesinha helena,quarto,modelado nas specs,Art/Environment/CasaBatista189/mesinha_helena.fbx,0.46,0.48,0.78,Casa Batista 1,1,189,
+mesinha helena,quarto,modelado nas specs,Art/Environment/CasaBatista189/mesinha_helena.fbx,0.46,0.48,0.78,Casa Batista 1; Casa Marçal (Raul) 1,2,189,
 criado despertador,quarto,modelado nas specs,Art/Environment/CasaNogueira192/criado_despertador.fbx,0.46,0.42,0.84,Casa Nogueira 1,1,192,
 mesinha caderninho,quarto,modelado nas specs,Art/Environment/CasaSeixas193/mesinha_caderninho.fbx,0.55,0.42,0.81,Casa Seixas 1,1,193,
-bau,quarto,modelado nas specs,Art/Environment/CasaSeixas193/bau.fbx,0.94,0.52,0.51,Casa Seixas 1,1,193,
+bau,quarto,modelado nas specs,Art/Environment/CasaSeixas193/bau.fbx,0.94,0.52,0.51,Casa Marçal (Raul) 1; Casa Seixas 1,2,193,
+caixa cadeado,quarto,modelado nas specs,Art/Environment/CasaMarcalRaul194/caixa_cadeado.fbx,0.62,0.47,0.36,Casa Marçal (Raul) 1,1,194,
+banquinho macacao,quarto,modelado nas specs,Art/Environment/CasaMarcalRaul194/banquinho_macacao.fbx,0.34,0.35,0.53,Casa Marçal (Raul) 1,1,194,
 banco madeira,sala,biblioteca,Art/Environment/CasaMarcal173/banco_madeira.fbx; Art/Environment/Salao178/banco_madeira.fbx,1.32,0.45,0.49,Casa Gomes 1; Casa Marçal 2; Igreja 12; Salão 4,19,173,Banco de madeira
-mesa,sala,kit B2,Art/Environment/B2Modular158/mesa.fbx,1.05,0.52,0.8,Armazém 4; Casa B2 (piloto) 1; Casa Batista 2; Casa Costa 1; Casa Faria 2; Casa Gomes 1; Casa Marçal 2; Casa Moura 3; Casa Neves 1; Casa Nogueira 2; Casa Seixas 1; Igreja 2; Salão 1; Venda 1,24,158,
-cadeira,sala,kit B2,Art/Environment/B2Modular158/cadeira.fbx,0.42,0.42,0.88,Armazém 1; Casa B2 (piloto) 1; Casa Batista 6; Casa Costa 2; Casa Faria 3; Casa Gomes 2; Casa Marçal 2; Casa Moura 3; Casa Neves 3; Casa Nogueira 4; Casa Seixas 2,29,158,
+mesa,sala,kit B2,Art/Environment/B2Modular158/mesa.fbx,1.05,0.52,0.8,Armazém 4; Casa B2 (piloto) 1; Casa Batista 2; Casa Costa 1; Casa Faria 2; Casa Gomes 1; Casa Marçal 2; Casa Marçal (Raul) 1; Casa Moura 3; Casa Neves 1; Casa Nogueira 2; Casa Seixas 1; Igreja 2; Salão 1; Venda 1,25,158,
+cadeira,sala,kit B2,Art/Environment/B2Modular158/cadeira.fbx,0.42,0.42,0.88,Armazém 1; Casa B2 (piloto) 1; Casa Batista 6; Casa Costa 2; Casa Faria 3; Casa Gomes 2; Casa Marçal 2; Casa Marçal (Raul) 4; Casa Moura 3; Casa Neves 3; Casa Nogueira 4; Casa Seixas 2,33,158,
 mesa coletiva 150,sala,biblioteca,Art/Environment/Salao178/mesa_coletiva_150.fbx,1.5,0.69,0.79,Casa Faria 1; Salão 2,3,178,Interior | mesa coletiva 150
 cadeira madeira,sala,biblioteca,Art/Environment/Salao178/cadeira_madeira.fbx,0.42,0.42,0.88,Casa Neves 1; Salão 2,3,178,Interior | cadeira de madeira
 poltrona,sala,modelado nas specs,Art/Environment/CasaFaria185/poltrona.fbx,0.72,0.71,1.0,Casa Faria 1; Casa Moura 1; Casa Seixas 2,4,185,
@@ -50,7 +52,7 @@ radio,sala,modelado nas specs,Art/Environment/CasaNeves187/radio.fbx,0.36,0.22,0
 lareira compacta 104,sala,biblioteca,só na biblioteca: Interior | lareira compacta 104,1.13,0.7,1.89,,0,152,Interior | lareira compacta 104
 sofa,sala,modelado nas specs,Art/Environment/CasaNogueira192/sofa.fbx,1.45,0.73,0.83,Casa Nogueira 1,1,192,
 aparador contas,sala,modelado nas specs,Art/Environment/CasaNogueira192/aparador_contas.fbx,1.46,0.46,0.95,Casa Nogueira 1,1,192,
-grupo livros,trabalho/oficina,biblioteca,Art/Environment/CasaFaria185/grupo_livros.fbx,0.54,0.16,0.24,Casa Batista 2; Casa Costa 2; Casa Faria 10; Casa Moura 1; Casa Neves 3; Casa Seixas 2,20,185,Interior | grupo de livros
+grupo livros,trabalho/oficina,biblioteca,Art/Environment/CasaFaria185/grupo_livros.fbx,0.54,0.16,0.24,Casa Batista 2; Casa Costa 2; Casa Faria 10; Casa Marçal (Raul) 2; Casa Moura 1; Casa Neves 3; Casa Seixas 2,22,185,Interior | grupo de livros
 papeis,trabalho/oficina,kit B2,Art/Environment/B2Modular158/papeis.fbx,0.35,0.29,0.01,Armazém 2; Casa B2 (piloto) 1; Casa Batista 1; Casa Faria 1; Casa Gomes 1; Casa Marçal 2; Casa Moura 4; Casa Nogueira 1,13,158,
 atas amarradas,trabalho/oficina,modelado nas specs,Art/Environment/CasaMoura186/atas_amarradas.fbx,0.36,0.26,0.2,Casa Moura 7,7,186,
 interior caderno de chegadas,trabalho/oficina,modelado nas specs,Art/Environment/CaisModular171/interior_caderno_de_chegadas.fbx,0.37,0.25,0.05,Armazém 1; Casa Marçal 1; Galpão do cais 1; Igreja 1; Salão 1; Venda 1,6,171,Interior | caderno de chegadas
@@ -66,7 +68,7 @@ cavalete oficina 105,trabalho/oficina,biblioteca,Art/Environment/ArmazemModular1
 estojo facas,trabalho/oficina,modelado nas specs,Art/Environment/CasaGomes176/estojo_facas.fbx,0.53,0.15,0.08,Casa Gomes 1,1,176,
 expositor caixas 300,trabalho/oficina,biblioteca,Art/Environment/Venda177/expositor_caixas_300.fbx,3.0,0.64,0.74,Venda 1,1,177,Expositor de caixas 300
 mapa ilha,trabalho/oficina,modelado nas specs,Art/Environment/Salao178/mapa_ilha.fbx,1.3,0.04,0.9,Salão 1,1,178,
-motor de popa,trabalho/oficina,modelado nas specs,Art/Environment/ArmazemModular172/motor_de_popa.fbx,1.04,0.32,0.4,Armazém 1,1,172,
+motor de popa,trabalho/oficina,modelado nas specs,Art/Environment/ArmazemModular172/motor_de_popa.fbx,1.04,0.32,0.4,Armazém 1; Casa Marçal (Raul) 1,2,172,
 painel ferramentas,trabalho/oficina,biblioteca,Art/Environment/Ruina179/painel_ferramentas.fbx,1.1,0.14,0.57,Ruína 1,1,179,Painel de ferramentas manuais
 quadro escalas,trabalho/oficina,modelado nas specs,Art/Environment/CasaMoura186/quadro_escalas.fbx,1.3,0.05,0.9,Casa Moura 1,1,186,
 enxadas,trabalho/oficina,modelado nas specs,Art/Environment/CasaNeves187/enxadas.fbx,0.46,0.4,1.3,Casa Neves 1,1,187,
@@ -100,7 +102,7 @@ castiçais de altar,igreja/escola,biblioteca,só na biblioteca: Interior | casti
 pano de altar 114,igreja/escola,biblioteca,só na biblioteca: Interior | pano de altar 114,1.14,0.54,0.25,,0,152,Interior | pano de altar 114
 caixa,depósito/pesca,kit B2,Art/Environment/B2Modular158/caixa.fbx,0.61,0.41,0.33,Armazém 2; Casa B2 (piloto) 1; Casa Costa 5; Casa Faria 5; Casa Gomes 2; Casa Marçal 3; Casa Moura 9; Casa Neves 1; Casa Seixas 1; Venda 1,30,158,
 pier caixa de pesca reaproveitada,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/pier_caixa_de_pesca_reaproveitada.fbx,0.61,0.49,0.45,Armazém 8; Galpão do cais 6; Venda 5,19,171,
-interior estante 125,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/interior_estante_125.fbx,1.25,0.41,1.69,Armazém 1; Casa Batista 1; Casa Costa 2; Casa Faria 2; Casa Moura 1; Casa Neves 2; Casa Seixas 1; Galpão do cais 1; Salão 2; Venda 4,17,171,Interior | estante 125
+interior estante 125,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/interior_estante_125.fbx,1.25,0.41,1.69,Armazém 1; Casa Batista 1; Casa Costa 2; Casa Faria 2; Casa Marçal (Raul) 1; Casa Moura 1; Casa Neves 2; Casa Seixas 1; Galpão do cais 1; Salão 2; Venda 4,18,171,Interior | estante 125
 barril baixo,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/barril_baixo.fbx,0.51,0.51,0.65,Armazém 1; Casa Gomes 1; Casa Marçal 1; Galpão do cais 3; Venda 2,8,171,
 cesto,depósito/pesca,kit B2,Art/Environment/B2Modular158/cesto.fbx,0.42,0.41,0.22,Casa B2 (piloto) 1; Casa Batista 1; Casa Faria 1; Casa Gomes 1; Casa Marçal 1; Padaria 3; Salão 1,9,158,
 pier corda enrolada reaproveitada,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/pier_corda_enrolada_reaproveitada.fbx,0.6,0.6,0.04,Armazém 1; Casa Gomes 1; Casa Marçal 2; Galpão do cais 2,6,171,
@@ -125,14 +127,14 @@ estante de carga reforçada 180,depósito/pesca,biblioteca,só na biblioteca: In
 gancho de carga de parede,depósito/pesca,biblioteca,só na biblioteca: Interior | gancho de carga de parede,0.17,0.08,0.27,,0,152,Interior | gancho de carga de parede
 piso,estrutura,Tripo,Prefabs/CasasTripo147/Kit/Piso.prefab,1.0,1.0,0.08,Casa Tripo A2 30; Casa Tripo A3 20; Casa Tripo A4 20; Casa Tripo B2 20; Casa Tripo B3 21; Casa Tripo B4 24; Casa Tripo L1 24; Casa Tripo L2 16; Casa Tripo L3 25; Casa Tripo L4 13,213,147,
 forro,estrutura,Tripo,Prefabs/CasasTripo147/Kit/Forro.prefab,1.0,1.0,0.12,Casa Tripo A2 30; Casa Tripo A3 20; Casa Tripo A4 20; Casa Tripo B2 20; Casa Tripo B3 20; Casa Tripo B4 24; Casa Tripo L1 24; Casa Tripo L2 15; Casa Tripo L3 25; Casa Tripo L4 12,210,147,
-piso,estrutura,kit B2,Art/Environment/B2Modular158/piso.fbx,1.8,1.8,0.11,Armazém 20; Casa B2 (piloto) 6; Casa Batista 26; Casa Costa 20; Casa Faria 26; Casa Gomes 18; Casa Marçal 27; Casa Moura 20; Casa Neves 26; Casa Nogueira 26; Casa Seixas 20; Igreja 37; Padaria 9; Salão 24; Venda 12,317,158,
+piso,estrutura,kit B2,Art/Environment/B2Modular158/piso.fbx,1.8,1.8,0.11,Armazém 20; Casa B2 (piloto) 6; Casa Batista 26; Casa Costa 20; Casa Faria 26; Casa Gomes 18; Casa Marçal 27; Casa Marçal (Raul) 20; Casa Moura 20; Casa Neves 26; Casa Nogueira 26; Casa Seixas 20; Igreja 37; Padaria 9; Salão 24; Venda 12,337,158,
 parede interna,estrutura,Tripo,Prefabs/CasasTripo147/Kit/Parede_Interna.prefab,1.0,0.09,1.0,Casa Tripo A2 17; Casa Tripo A3 18; Casa Tripo A4 14; Casa Tripo B2 18; Casa Tripo B3 12; Casa Tripo B4 14; Casa Tripo L1 12; Casa Tripo L2 12; Casa Tripo L3 9; Casa Tripo L4 8,134,147,
-divisoria,estrutura,kit B2,Art/Environment/B2Modular158/divisoria.fbx,1.8,0.1,2.6,Casa B2 (piloto) 2; Casa Batista 12; Casa Costa 12; Casa Faria 21; Casa Gomes 4; Casa Marçal 11; Casa Moura 14; Casa Neves 19; Casa Nogueira 12; Casa Seixas 12; Salão 10; Venda 3,132,158,
+divisoria,estrutura,kit B2,Art/Environment/B2Modular158/divisoria.fbx,1.8,0.1,2.6,Casa B2 (piloto) 2; Casa Batista 12; Casa Costa 12; Casa Faria 21; Casa Gomes 4; Casa Marçal 11; Casa Marçal (Raul) 12; Casa Moura 14; Casa Neves 19; Casa Nogueira 12; Casa Seixas 12; Salão 10; Venda 3,144,158,
 janela interna,estrutura,Tripo,Prefabs/CasasTripo147/Kit/Janela_Interna.prefab,1.0,0.08,1.0,Casa Tripo A2 4; Casa Tripo A3 4; Casa Tripo A4 3; Casa Tripo B2 5; Casa Tripo B3 2; Casa Tripo B4 3; Casa Tripo L1 2; Casa Tripo L2 2; Casa Tripo L3 1; Casa Tripo L4 1,27,147,
 divisoria vao,estrutura,kit B2,Art/Environment/B2Modular158/divisoria_vao.fbx,1.8,0.1,2.6,Casa B2 (piloto) 2; Casa Gomes 3; Salão 4; Venda 1,10,158,
 escora torta a,estrutura,modelado nas specs,Art/Environment/Tunel183Rustico/escora_torta_a.fbx,0.23,1.95,2.16,Túnel da mina 8,8,183,
 escora torta b,estrutura,modelado nas specs,Art/Environment/Tunel183Rustico/escora_torta_b.fbx,0.27,2.0,2.16,Túnel da mina 8,8,183,
-lance interno,estrutura,biblioteca,Art/Environment/CasaMarcal173/lance_interno.fbx,0.9,1.62,1.48,Casa Batista 2; Casa Costa 2; Casa Faria 2; Casa Gomes 2; Casa Marçal 2; Casa Moura 2; Casa Neves 2; Casa Nogueira 2; Casa Seixas 2,18,173,Lance interno 7 espelhos
+lance interno,estrutura,biblioteca,Art/Environment/CasaMarcal173/lance_interno.fbx,0.9,1.62,1.48,Casa Batista 2; Casa Costa 2; Casa Faria 2; Casa Gomes 2; Casa Marçal 2; Casa Marçal (Raul) 2; Casa Moura 2; Casa Neves 2; Casa Nogueira 2; Casa Seixas 2,20,173,Lance interno 7 espelhos
 trilhos tortos b,estrutura,modelado nas specs,Art/Environment/Tunel183Rustico/trilhos_tortos_b.fbx,1.82,1.06,0.14,Túnel da mina 8,8,183,
 trilhos tortos a,estrutura,modelado nas specs,Art/Environment/Tunel183Rustico/trilhos_tortos_a.fbx,1.82,1.2,0.14,Túnel da mina 5,5,183,
 escora quebrada,estrutura,modelado nas specs,Art/Environment/Tunel183Rustico/escora_quebrada.fbx,0.57,2.39,2.04,Túnel da mina 4,4,183,
@@ -145,7 +147,7 @@ escora tunel,estrutura,modelado nas specs,Art/Environment/Tunel183/escora_tunel.
 sala 540,estrutura,modelado nas specs,Art/Environment/Tunel183/sala_540.fbx,6.4,6.4,3.5,,0,183,
 segmento tunel 180,estrutura,modelado nas specs,Art/Environment/Tunel183/segmento_tunel_180.fbx,1.8,2.8,3.1,,0,183,
 trilhos 180,estrutura,modelado nas specs,Art/Environment/Tunel183/trilhos_180.fbx,1.8,1.2,0.14,,0,183,
-lanterna,iluminação,kit B2,Art/Environment/B2Modular158/lanterna.fbx,0.17,0.25,0.29,Armazém 1; Casa B2 (piloto) 1; Casa Costa 3; Casa Faria 1; Casa Gomes 1; Casa Moura 1; Igreja 1; Padaria 1; Salão 2; Venda 1,13,158,
+lanterna,iluminação,kit B2,Art/Environment/B2Modular158/lanterna.fbx,0.17,0.25,0.29,Armazém 1; Casa B2 (piloto) 1; Casa Costa 3; Casa Faria 1; Casa Gomes 1; Casa Marçal (Raul) 1; Casa Moura 1; Igreja 1; Padaria 1; Salão 2; Venda 1,14,158,
 lampiao mina,iluminação,modelado nas specs,Art/Environment/Tunel183Rustico/lampiao_mina.fbx,0.15,0.15,0.79,Túnel da mina 5,5,183,
 teia canto,outros,modelado nas specs,Art/Environment/Tunel183Rustico/teia_canto.fbx,0.0,0.6,0.6,Túnel da mina 10,10,183,
 entulho pequeno,outros,modelado nas specs,Art/Environment/Tunel183Rustico/entulho_pequeno.fbx,0.73,0.45,0.15,Túnel da mina 5,5,183,
@@ -157,3 +159,4 @@ placa mina grande,outros,modelado nas specs,Art/Environment/Tunel183Rustico/plac
 vagonete virado,outros,modelado nas specs,Art/Environment/Tunel183/vagonete_virado.fbx,1.15,1.09,0.79,Túnel da mina 1,1,183,
 placa mineracao,outros,modelado nas specs,Art/Environment/Tunel183/placa_mineracao.fbx,1.7,0.07,0.7,,0,183,
 lata escondida,outros,modelado nas specs,Art/Environment/CasaNeves187/lata_escondida.fbx,0.38,0.62,0.11,Casa Neves 1,1,187,
+varal,outros,modelado nas specs,Art/Environment/CasaMarcalRaul194/varal.fbx,1.4,0.56,1.49,Casa Marçal (Raul) 1,1,194,

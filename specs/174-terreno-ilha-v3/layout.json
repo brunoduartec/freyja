@@ -25,7 +25,14 @@
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/B4/B4_Tripo_Interior.prefab",
     "y": 0,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Marcal_Raul_194.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 194: casa de Raul e Nina Marçal (planta casa-marcal-raul), 5,4 x 5,4 m com varanda no superior; ocupa 6,15 x 6,93 m no lote de 7,9 x 7,0 m"
+    }
    }
   },
   {
