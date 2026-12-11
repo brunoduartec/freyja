@@ -264,15 +264,22 @@
   },
   {
    "nome": "Batista",
-   "x": -30.0,
+   "x": -31.0,
    "z": 24.0,
-   "largura": 6.0,
-   "profundidade": 7.0,
+   "largura": 8.8,
+   "profundidade": 7.4,
    "tipo": "casa",
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/A3/A3_Tripo_Interior.prefab",
     "y": 0,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Batista_189.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 189: casa dos Batista da planta casa-batista (5,4 × 7,2, dois pisos, escada ao fundo); fachada para o leste, de frente para o caminho; lote de 6 × 7 para 8,8 × 7,4 e 1 m para oeste"
+    }
    }
   },
   {

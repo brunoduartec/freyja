@@ -112,8 +112,8 @@
     },
     {
       "nome": "Batista",
-      "altura": 15.25,
-      "desvio_max_m": 0.0
+      "altura": 15.5,
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Neves",
@@ -236,7 +236,7 @@
       "caminho": "trilha_oeste",
       "comprimento_m": 57.9,
       "inclinacao_max_terreno_graus": 21.0,
-      "folga_min_lote_m": 1.35,
+      "folga_min_lote_m": 0.92,
       "lote_mais_proximo": "Batista",
       "trechos": [
         "0: 12°",
@@ -269,7 +269,8 @@
     "largo_norte ↔ Venda: 0.21 m",
     "rota_fundos ↔ Igreja: 0.60 m",
     "igreja_ruina ↔ Igreja: 0.40 m",
-    "largo_leste ↔ Salão comunitário e escola: 0.73 m"
+    "largo_leste ↔ Salão comunitário e escola: 0.73 m",
+    "trilha_oeste ↔ Batista: 0.92 m"
   ],
   "muros_de_arrimo": 48,
   "segredos": [
@@ -488,8 +489,18 @@
       "prefab": "A3_Tripo_Interior",
       "ocupa_x_m": 5.5,
       "ocupa_z_m": 6.15,
-      "lote_x_m": 6.0,
-      "lote_z_m": 7.0,
+      "lote_x_m": 8.8,
+      "lote_z_m": 7.4,
+      "cabe": true
+    },
+    {
+      "lote": "Batista",
+      "prefab": "Casa_Batista_189",
+      "modular_ativa": true,
+      "ocupa_x_m": 8.27,
+      "ocupa_z_m": 6.15,
+      "lote_x_m": 8.8,
+      "lote_z_m": 7.4,
       "cabe": true
     },
     {
@@ -546,9 +557,9 @@
     "coqueiros": 10,
     "arbustos": 79,
     "flores_campo": 499,
-    "flores": 769,
-    "grama_tufos": 138835,
+    "flores": 771,
+    "grama_tufos": 138429,
     "grama_celulas": 156,
-    "luzes_noite": "40 luminárias de casa/galpão, 8 lampiões de rua/largo, cais: 1"
+    "luzes_noite": "43 luminárias de casa/galpão, 8 lampiões de rua/largo, cais: 1"
   }
 }
