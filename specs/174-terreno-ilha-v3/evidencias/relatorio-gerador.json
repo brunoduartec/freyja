@@ -271,7 +271,7 @@
     "igreja_ruina ↔ Igreja: 0.40 m",
     "largo_leste ↔ Salão comunitário e escola: 0.73 m"
   ],
-  "muros_de_arrimo": 47,
+  "muros_de_arrimo": 48,
   "segredos": [
     {
       "segredo": "A_mare_baixa",
@@ -497,8 +497,18 @@
       "prefab": "A1_Tripo_Interior",
       "ocupa_x_m": 5.61,
       "ocupa_z_m": 5.22,
-      "lote_x_m": 6.0,
-      "lote_z_m": 7.0,
+      "lote_x_m": 7.4,
+      "lote_z_m": 8.8,
+      "cabe": true
+    },
+    {
+      "lote": "Neves",
+      "prefab": "Casa_Neves_187",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.52,
+      "ocupa_z_m": 8.27,
+      "lote_x_m": 7.4,
+      "lote_z_m": 8.8,
       "cabe": true
     },
     {
@@ -535,9 +545,9 @@
     "cais": "Cais_Modular_171 + 2 barcos",
     "arbustos": 79,
     "flores_campo": 499,
-    "flores": 768,
-    "grama_tufos": 139618,
+    "flores": 769,
+    "grama_tufos": 138835,
     "grama_celulas": 156,
-    "luzes_noite": "37 luminárias de casa/galpão, 8 lampiões de rua/largo, cais: 1"
+    "luzes_noite": "40 luminárias de casa/galpão, 8 lampiões de rua/largo, cais: 1"
   }
 }

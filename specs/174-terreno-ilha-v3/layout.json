@@ -277,15 +277,22 @@
   },
   {
    "nome": "Neves",
-   "x": -21.0,
+   "x": -22.0,
    "z": 31.0,
-   "largura": 6.0,
-   "profundidade": 7.0,
+   "largura": 7.4,
+   "profundidade": 8.8,
    "tipo": "casa",
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/A1/A1_Tripo_Interior.prefab",
     "y": 0,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Neves_187.prefab",
+     "y": 0.15,
+     "giro": -90,
+     "ativa": true,
+     "nota": "spec 187: casa dos Neves da planta casa-neves (5,4 × 7,2, dois pisos, escada interna); giro -90: a fachada fica para o norte, do lado da horta, e a porta da horta (parede esquerda) para o leste, para a rota_fundos; lote de 6,0 × 7,0 para 7,4 × 8,8 (casa, beirais e os dois degraus) e recuado 1 m para oeste (passagem de 1,9 m entre a fachada e o muro do terraço sul da horta); a A1 fica no lote desativada (menu Freyja/Casa Neves 187)"
+    }
    }
   },
   {

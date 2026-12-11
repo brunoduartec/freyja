@@ -314,7 +314,9 @@ public static partial class BuildTerrain174
             {
                 var pos = house.TransformPoint(old.InverseTransformPoint(f.position));
                 var rot = house.rotation * (Quaternion.Inverse(old.rotation) * f.rotation);
-                Copy(f, pos, rot, f.name + " (v3 — " + house.parent.name + ")"); houses++;
+                // Spec 187: a luminária da casa antiga só acende quando ela está ativa no lote (a B3 e a A1 ficam desativadas
+                // ao lado das casas modulares 185 e 187; antes a luz da B3 ficava acesa e foi apagada à mão na cena).
+                Copy(f, pos, rot, f.name + " (v3 — " + house.parent.name + ")").SetActive(house.gameObject.activeSelf); houses++;
             }
         }
         houses += GomesLights176(oldRoot.transform, v3Houses, oldInstances, Copy); // spec 176: janelas da casa modular dos Gomes
