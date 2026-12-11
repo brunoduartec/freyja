@@ -1,4 +1,4 @@
-// Specs 176 a 186 (igreja 180, casa Faria 185, casa Moura 186): construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, blocos da Venda e do salão),
+// Specs 176 a 194 (igreja 180, casa Faria 185, casa Moura 186, casa Neves 187, casa Batista 189, casa Costa 190, casa Nogueira 192, casa Seixas 193, casa Marçal (Raul) 194): construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, blocos da Venda e do salão),
 // uma ativa e a outra desativada, com troca por menu e janelas acesas à noite.
 using System;
 using System.Collections.Generic;
@@ -134,6 +134,54 @@ public static partial class BuildTerrain174
     static void MenuMoura186Off() => Debug.Log(SetMoura186(false));
 
     public static string SetMoura186(bool modular) => SetModularLot("Moura (Cecília)", "Casa_Moura_186", modular);
+
+    [MenuItem("Freyja/Casa Neves 187/Usar a casa modular na ilha v3")]
+    static void MenuNeves187On() => Debug.Log(SetNeves187(true));
+
+    [MenuItem("Freyja/Casa Neves 187/Restaurar a A1 na ilha v3")]
+    static void MenuNeves187Off() => Debug.Log(SetNeves187(false));
+
+    public static string SetNeves187(bool modular) => SetModularLot("Neves", "Casa_Neves_187", modular);
+
+    [MenuItem("Freyja/Casa Batista 189/Usar a casa modular na ilha v3")]
+    static void MenuBatista189On() => Debug.Log(SetBatista189(true));
+
+    [MenuItem("Freyja/Casa Batista 189/Restaurar a A3 na ilha v3")]
+    static void MenuBatista189Off() => Debug.Log(SetBatista189(false));
+
+    public static string SetBatista189(bool modular) => SetModularLot("Batista", "Casa_Batista_189", modular);
+
+    [MenuItem("Freyja/Casa Costa 190/Usar a casa modular na ilha v3")]
+    static void MenuCosta190On() => Debug.Log(SetCosta190(true));
+
+    [MenuItem("Freyja/Casa Costa 190/Restaurar a L2 na ilha v3")]
+    static void MenuCosta190Off() => Debug.Log(SetCosta190(false));
+
+    public static string SetCosta190(bool modular) => SetModularLot("Costa", "Casa_Costa_190", modular);
+
+    [MenuItem("Freyja/Casa Nogueira 192/Usar a casa modular na ilha v3")]
+    static void MenuNogueira192On() => Debug.Log(SetNogueira192(true));
+
+    [MenuItem("Freyja/Casa Nogueira 192/Restaurar a L1 na ilha v3")]
+    static void MenuNogueira192Off() => Debug.Log(SetNogueira192(false));
+
+    public static string SetNogueira192(bool modular) => SetModularLot("Nogueira", "Casa_Nogueira_192", modular);
+
+    [MenuItem("Freyja/Casa Seixas 193/Usar a casa modular na ilha v3")]
+    static void MenuSeixas193On() => Debug.Log(SetSeixas193(true));
+
+    [MenuItem("Freyja/Casa Seixas 193/Restaurar a A4 na ilha v3")]
+    static void MenuSeixas193Off() => Debug.Log(SetSeixas193(false));
+
+    public static string SetSeixas193(bool modular) => SetModularLot("Seixas", "Casa_Seixas_193", modular);
+
+    [MenuItem("Freyja/Casa Marçal Raul 194/Usar a casa modular na ilha v3")]
+    static void MenuMarcalRaul194On() => Debug.Log(SetMarcalRaul194(true));
+
+    [MenuItem("Freyja/Casa Marçal Raul 194/Restaurar a B4 na ilha v3")]
+    static void MenuMarcalRaul194Off() => Debug.Log(SetMarcalRaul194(false));
+
+    public static string SetMarcalRaul194(bool modular) => SetModularLot("Marçal (Raul)", "Casa_Marcal_Raul_194", modular);
     public static string SetGomes176(bool modular) => SetModularLot("Gomes", "Casa_Gomes_176", modular);
     public static string SetVenda177(bool modular) => SetModularLot("Venda", "Venda_177", modular);
 

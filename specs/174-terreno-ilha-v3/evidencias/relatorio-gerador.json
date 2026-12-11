@@ -82,7 +82,7 @@
     },
     {
       "nome": "Nogueira",
-      "altura": 4.75,
+      "altura": 5.0,
       "desvio_max_m": 0.001
     },
     {
@@ -112,8 +112,8 @@
     },
     {
       "nome": "Batista",
-      "altura": 15.25,
-      "desvio_max_m": 0.0
+      "altura": 15.5,
+      "desvio_max_m": 0.001
     },
     {
       "nome": "Neves",
@@ -165,8 +165,8 @@
       "caminho": "largo_praia",
       "comprimento_m": 48.4,
       "inclinacao_max_terreno_graus": 14.2,
-      "folga_min_lote_m": 1.37,
-      "lote_mais_proximo": "Padaria",
+      "folga_min_lote_m": 0.92,
+      "lote_mais_proximo": "Nogueira",
       "trechos": [
         "0: 14°",
         "1: 0°",
@@ -236,7 +236,7 @@
       "caminho": "trilha_oeste",
       "comprimento_m": 57.9,
       "inclinacao_max_terreno_graus": 21.0,
-      "folga_min_lote_m": 1.35,
+      "folga_min_lote_m": 0.92,
       "lote_mais_proximo": "Batista",
       "trechos": [
         "0: 12°",
@@ -252,7 +252,7 @@
       "caminho": "trilha_leste",
       "comprimento_m": 70.4,
       "inclinacao_max_terreno_graus": 25.8,
-      "folga_min_lote_m": 1.81,
+      "folga_min_lote_m": 1.37,
       "lote_mais_proximo": "Seixas",
       "trechos": [
         "0: 26° escadaria",
@@ -266,12 +266,14 @@
   "caminhos_encostados_em_lotes_menos_de_1m": [
     "cais_largo ↔ Galpão do cais: 0.35 m",
     "largo_igreja ↔ Igreja: 0.40 m",
+    "largo_praia ↔ Nogueira: 0.92 m",
     "largo_norte ↔ Venda: 0.21 m",
     "rota_fundos ↔ Igreja: 0.60 m",
     "igreja_ruina ↔ Igreja: 0.40 m",
-    "largo_leste ↔ Salão comunitário e escola: 0.73 m"
+    "largo_leste ↔ Salão comunitário e escola: 0.73 m",
+    "trilha_oeste ↔ Batista: 0.92 m"
   ],
-  "muros_de_arrimo": 47,
+  "muros_de_arrimo": 48,
   "segredos": [
     {
       "segredo": "A_mare_baixa",
@@ -341,6 +343,16 @@
       "prefab": "B4_Tripo_Interior",
       "ocupa_x_m": 7.5,
       "ocupa_z_m": 5.94,
+      "lote_x_m": 7.9,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Marçal (Raul)",
+      "prefab": "Casa_Marcal_Raul_194",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.15,
+      "ocupa_z_m": 6.93,
       "lote_x_m": 7.9,
       "lote_z_m": 7.0,
       "cabe": true
@@ -441,8 +453,18 @@
       "prefab": "L1_Tripo_Interior",
       "ocupa_x_m": 5.61,
       "ocupa_z_m": 6.6,
-      "lote_x_m": 6.0,
-      "lote_z_m": 7.0,
+      "lote_x_m": 6.6,
+      "lote_z_m": 8.8,
+      "cabe": true
+    },
+    {
+      "lote": "Nogueira",
+      "prefab": "Casa_Nogueira_192",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.15,
+      "ocupa_z_m": 8.27,
+      "lote_x_m": 6.6,
+      "lote_z_m": 8.8,
       "cabe": true
     },
     {
@@ -469,8 +491,18 @@
       "prefab": "A4_Tripo_Interior",
       "ocupa_x_m": 5.2,
       "ocupa_z_m": 6.15,
-      "lote_x_m": 6.0,
-      "lote_z_m": 7.0,
+      "lote_x_m": 7.4,
+      "lote_z_m": 7.4,
+      "cabe": true
+    },
+    {
+      "lote": "Seixas",
+      "prefab": "Casa_Seixas_193",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.47,
+      "ocupa_z_m": 6.52,
+      "lote_x_m": 7.4,
+      "lote_z_m": 7.4,
       "cabe": true
     },
     {
@@ -488,8 +520,18 @@
       "prefab": "A3_Tripo_Interior",
       "ocupa_x_m": 5.5,
       "ocupa_z_m": 6.15,
-      "lote_x_m": 6.0,
-      "lote_z_m": 7.0,
+      "lote_x_m": 8.8,
+      "lote_z_m": 7.4,
+      "cabe": true
+    },
+    {
+      "lote": "Batista",
+      "prefab": "Casa_Batista_189",
+      "modular_ativa": true,
+      "ocupa_x_m": 8.27,
+      "ocupa_z_m": 6.15,
+      "lote_x_m": 8.8,
+      "lote_z_m": 7.4,
       "cabe": true
     },
     {
@@ -497,8 +539,18 @@
       "prefab": "A1_Tripo_Interior",
       "ocupa_x_m": 5.61,
       "ocupa_z_m": 5.22,
-      "lote_x_m": 6.0,
-      "lote_z_m": 7.0,
+      "lote_x_m": 7.4,
+      "lote_z_m": 8.8,
+      "cabe": true
+    },
+    {
+      "lote": "Neves",
+      "prefab": "Casa_Neves_187",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.52,
+      "ocupa_z_m": 8.27,
+      "lote_x_m": 7.4,
+      "lote_z_m": 8.8,
       "cabe": true
     },
     {
@@ -506,7 +558,17 @@
       "prefab": "L2_Tripo_Interior",
       "ocupa_x_m": 5.5,
       "ocupa_z_m": 4.58,
-      "lote_x_m": 6.0,
+      "lote_x_m": 6.6,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Costa",
+      "prefab": "Casa_Costa_190",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.15,
+      "ocupa_z_m": 6.47,
+      "lote_x_m": 6.6,
       "lote_z_m": 7.0,
       "cabe": true
     },
@@ -533,11 +595,14 @@
   "ambiente": {
     "mar": "plano 800 × 1050 m (x 300–1100), material IslandWaterMain, fundo em rampa em volta do terreno",
     "cais": "Cais_Modular_171 + 2 barcos",
+    "coqueiros": 3,
+    "praia_objetos": 28,
     "arbustos": 79,
     "flores_campo": 499,
-    "flores": 768,
-    "grama_tufos": 139618,
+    "flores": 759,
+    "grama_tufos": 137090,
     "grama_celulas": 156,
-    "luzes_noite": "37 luminárias de casa/galpão, 8 lampiões de rua/largo, cais: 1"
+    "capim_duna": 189,
+    "luzes_noite": "55 luminárias de casa/galpão, 7 lampiões de rua/largo, cais: 1"
   }
 }
