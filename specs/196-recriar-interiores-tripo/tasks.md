@@ -46,3 +46,8 @@
 - [x] T023 Separar os seis volumes pelo MCP do Blender, com bases e pivôs individuais. Render ortográfico das duas faces confirmou as lombadas em -Y no Blender, correspondente a +Z no Unity. São 498 triângulos somados e o mesmo albedo de 256 × 256. Reutilização da malha existente, sem nova geração no Tripo.
 - [x] T024 Posicionar e orientar 132 livros individualmente em 22 conjuntos. São 14 deitados, com lombadas orientadas ao acesso.
 - [x] T025 Validar em Play Mode. As 660 sondagens de apoio passaram, com folga máxima de 1,634 mm. Capturas na mesa e na estante em evidencias/INT-054-livros-individuais-*.png. O Console registrou a exceção conhecida do indexador Unity Search.
+
+### Banco de madeira INT-040
+
+- [x] Gerar pelo Tripo com a referência aprovada e preparar no Blender. Foram 40 créditos para geração e 10 para conversão. Saldo consultado: 655 (US$ 6,55).
+- [x] Substituir 21 ocorrências na cena em Play Mode. O inventário registra 19 por contar o prefab da Casa Marçal uma vez, embora haja duas instâncias ativas. Preservados 21 colisores e validadas 126 amostras sobre as tábuas. Malha com 500 triângulos e textura 256 × 256. [Captura na igreja](evidencias/INT-040-banco-igreja.png). A compilação passou e o Unity Search manteve a exceção preexistente.
