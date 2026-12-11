@@ -14,36 +14,31 @@ public static partial class BuildTerrain174
     const string PalmAsset = "Assets/ThirdParty/Nature032/BeachPalm.fbx";
     const string PalmRootName = "Coqueiros da praia";
 
+    // Spec 191: 3 coqueiros em 2 grupos fixos, alturas e inclinações variadas (a spec 188 tinha 10 em fileira).
     static int Palms()
     {
         var src = AssetDatabase.LoadAssetAtPath<GameObject>(PalmAsset);
         var parent = new GameObject(PalmRootName).transform; parent.SetParent(root, false);
-        var rng = new System.Random(188); var placed = new List<Vector2>();
-        float x0 = beach.Min(v => v.x) - 6, x1 = beach.Max(v => v.x) + 6, z0 = beach.Min(v => v.y) - 6, z1 = beach.Max(v => v.y) + 6;
-        // Grupos: um centro sorteado e de 1 a 3 coqueiros em volta dele.
-        for (int tries = 0; tries < 4000 && placed.Count < 10; tries++)
-        {
-            var c = new Vector2(Mathf.Lerp(x0, x1, (float)rng.NextDouble()), Mathf.Lerp(z0, z1, (float)rng.NextDouble()));
-            if (!PalmOk(c, placed)) continue;
-            int n = 1 + rng.Next(3);
-            for (int i = 0; i < n * 6 && n > 0; i++)
+        var rng = new System.Random(191); int count = 0;
+        foreach (var (cx, cz, n) in new[] { (5f, -35.5f, 2), (42f, -30.5f, 1) })
+            for (int i = 0; i < n; i++)
             {
-                var p = i == 0 ? c : c + Random2(rng) * 5.5f;
-                if (!PalmOk(p, placed)) continue;
-                placed.Add(p); n--;
-                float h = Height(p.x, p.y), k = 1.55f + (float)rng.NextDouble() * 0.55f;
+                float a = (float)(rng.NextDouble() * Mathf.PI * 2), d = i == 0 ? 0 : 1.6f + (float)rng.NextDouble() * 1.6f;
+                var p = new Vector2(cx + Mathf.Cos(a) * d, cz + Mathf.Sin(a) * d);
+                float h = Height(p.x, p.y), k = 1.75f * (0.7f + 0.55f * (float)rng.NextDouble()), tilt = 6 + (float)rng.NextDouble() * 12;
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(src, parent); go.name = "Coqueiro";
                 go.transform.localPosition = new Vector3(p.x, h - 0.15f, p.y);
-                go.transform.localRotation = Quaternion.Euler(270, rng.Next(360), 0);
+                var lean = Quaternion.AngleAxis(tilt, Quaternion.Euler(0, (float)(rng.NextDouble() * 60 - 30), 0) * Vector3.left);
+                go.transform.localRotation = lean * Quaternion.Euler(270, rng.Next(360), 0);
                 go.transform.localScale = src.transform.localScale * k;
                 var col = new GameObject("Colisão do tronco") { layer = 8 }; col.transform.SetParent(go.transform.parent, false);
                 col.transform.localPosition = go.transform.localPosition + Vector3.up * 1.5f;
                 var cc = col.AddComponent<CapsuleCollider>(); cc.radius = 0.22f; cc.height = 3f;
-                col.transform.SetParent(go.transform, true);
+                col.transform.SetParent(go.transform, true); count++;
             }
-        }
-        ambienteRep["coqueiros"] = placed.Count;
-        return placed.Count;
+        ambienteRep["coqueiros"] = count;
+        BeachProps();
+        return count;
     }
 
     static Vector2 Random2(System.Random rng) { float a = (float)(rng.NextDouble() * Mathf.PI * 2); return new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (0.6f + (float)rng.NextDouble() * 0.4f); }
@@ -64,9 +59,9 @@ public static partial class BuildTerrain174
         if (EditorApplication.isPlaying) throw new System.InvalidOperationException("Saia de Play Mode.");
         Load(); ResolveLevels();
         root = SceneRoot(RootName).transform; ambienteRep = new JObject();
-        foreach (var nm in new[] { "Pedras da costa", PalmRootName }) { var old = root.Find(nm); if (old) Object.DestroyImmediate(old.gameObject); }
-        int n = Palms();
+        foreach (var nm in new[] { "Pedras da costa", PalmRootName, BeachPropsName, DunaName }) { var old = root.Find(nm); if (old) Object.DestroyImmediate(old.gameObject); }
+        int n = Palms(); DunaV3();
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-        return $"{n} coqueiros; pedras da costa removidas";
+        return $"{n} coqueiros, objetos de pesca e capim de duna; pedras da costa removidas";
     }
 }

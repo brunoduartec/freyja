@@ -663,7 +663,7 @@ public static partial class BuildTerrain174
             }
         }
 
-        if (GerarAmbiente) { Bushes(rng); Flowers(); GrassV3(terrain); }
+        if (GerarAmbiente) { Bushes(rng); Flowers(); GrassV3(terrain); DunaV3(); }
         if (GerarAmbiente && GerarConstrucoes) NightLightsV3();
 
         var spawn = new GameObject("Spawn174").transform; spawn.SetParent(root, false);
