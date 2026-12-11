@@ -543,6 +543,7 @@
   "ambiente": {
     "mar": "plano 800 × 1050 m (x 300–1100), material IslandWaterMain, fundo em rampa em volta do terreno",
     "cais": "Cais_Modular_171 + 2 barcos",
+    "coqueiros": 10,
     "arbustos": 79,
     "flores_campo": 499,
     "flores": 769,

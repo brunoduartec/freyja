@@ -586,7 +586,8 @@ public static partial class BuildTerrain174
             }
         }
 
-        // Pedras da costa (kit 020), na linha d'água.
+        // Pedras da costa (kit 020), na linha d'água. Desde a spec 188 a ilha v3 não as põe (GerarPedrasCosta),
+        // mas o sorteio continua igual para não mexer nos arbustos que usam o mesmo rng depois.
         var rocks = new GameObject("Pedras da costa").transform; rocks.SetParent(root, false);
         var placed = new List<Vector2>();
         for (float z = MinZ + 2; z < MaxZ - 2; z += 2.5f)
@@ -597,8 +598,11 @@ public static partial class BuildTerrain174
                 if (h < -0.7f || h > 0.5f || Inside(beach, p) || placed.Any(q => (q - p).sqrMagnitude < 16)) continue;
                 if (p.x > -42 && p.x < -24 && p.y < -38) continue; // livre no cais
                 placed.Add(p); float k = 1.1f + (float)rng.NextDouble();
-                Piece(rocks, "Rock_" + (char)('A' + rng.Next(3)), new Vector3(p.x, h - 0.4f, p.y), new Vector3(k, 0.9f + k * .35f, k), rng.Next(360), true);
+                var rockId = "Rock_" + (char)('A' + rng.Next(3)); float rockYaw = rng.Next(360);
+                if (GerarPedrasCosta) Piece(rocks, rockId, new Vector3(p.x, h - 0.4f, p.y), new Vector3(k, 0.9f + k * .35f, k), rockYaw, true);
             }
+        if (!GerarPedrasCosta) UnityEngine.Object.DestroyImmediate(rocks.gameObject);
+        if (GerarAmbiente) Palms();
 
         // Marcadores (sem conteúdo final)
         var marks = new GameObject("Marcadores").transform; marks.SetParent(root, false);
@@ -676,7 +680,7 @@ public static partial class BuildTerrain174
         paintDiag += $" | largo após reaplicar: calçamento={tdf.GetAlphamaps(lx, lz, 1, 1)[0, 0, 2]:0.00}";
         PlaceTunnel183(); // spec 183: túnel da mina até a ilhota
         SyncMinaMouth(); // a boca antiga some enquanto a ruína modular (spec 179) está ativa
-        return $"Ilha v3 gerada: {lots.Count} lotes, {woods.childCount} árvores, {placed.Count} pedras. Relatório em specs/174-terreno-ilha-v3/evidencias/relatorio-gerador.json";
+        return $"Ilha v3 gerada: {lots.Count} lotes, {woods.childCount} árvores, {(GerarPedrasCosta ? placed.Count : 0)} pedras. Relatório em specs/174-terreno-ilha-v3/evidencias/relatorio-gerador.json";
     }
 
     // Spec 175: instancia a construção no lote. A porta dos prefabs fica no −Z local e a frente do lote é +Z,
