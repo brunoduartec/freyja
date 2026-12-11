@@ -1,4 +1,4 @@
-// Specs 176 a 189 (igreja 180, casa Faria 185, casa Moura 186, casa Neves 187, casa Batista 189): construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, blocos da Venda e do salão),
+// Specs 176 a 190 (igreja 180, casa Faria 185, casa Moura 186, casa Neves 187, casa Batista 189, casa Costa 190): construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, blocos da Venda e do salão),
 // uma ativa e a outra desativada, com troca por menu e janelas acesas à noite.
 using System;
 using System.Collections.Generic;
@@ -150,6 +150,14 @@ public static partial class BuildTerrain174
     static void MenuBatista189Off() => Debug.Log(SetBatista189(false));
 
     public static string SetBatista189(bool modular) => SetModularLot("Batista", "Casa_Batista_189", modular);
+
+    [MenuItem("Freyja/Casa Costa 190/Usar a casa modular na ilha v3")]
+    static void MenuCosta190On() => Debug.Log(SetCosta190(true));
+
+    [MenuItem("Freyja/Casa Costa 190/Restaurar a L2 na ilha v3")]
+    static void MenuCosta190Off() => Debug.Log(SetCosta190(false));
+
+    public static string SetCosta190(bool modular) => SetModularLot("Costa", "Casa_Costa_190", modular);
     public static string SetGomes176(bool modular) => SetModularLot("Gomes", "Casa_Gomes_176", modular);
     public static string SetVenda177(bool modular) => SetModularLot("Venda", "Venda_177", modular);
 

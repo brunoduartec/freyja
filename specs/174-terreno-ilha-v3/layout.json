@@ -306,13 +306,20 @@
    "nome": "Costa",
    "x": -31.0,
    "z": 34.0,
-   "largura": 6.0,
+   "largura": 6.6,
    "profundidade": 7.0,
    "tipo": "casa",
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/L2/L2_Tripo_Interior.prefab",
     "y": 0,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Costa_190.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 190: casa das Costa da planta casa-costa (5,4 × 5,4, dois pisos, escada ao fundo); fachada para o sul, a frente que o gerador escolhe; lote de 6,0 para 6,6 de largura"
+    }
    }
   },
   {

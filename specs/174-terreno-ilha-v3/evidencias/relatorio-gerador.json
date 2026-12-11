@@ -527,7 +527,17 @@
       "prefab": "L2_Tripo_Interior",
       "ocupa_x_m": 5.5,
       "ocupa_z_m": 4.58,
-      "lote_x_m": 6.0,
+      "lote_x_m": 6.6,
+      "lote_z_m": 7.0,
+      "cabe": true
+    },
+    {
+      "lote": "Costa",
+      "prefab": "Casa_Costa_190",
+      "modular_ativa": true,
+      "ocupa_x_m": 6.15,
+      "ocupa_z_m": 6.47,
+      "lote_x_m": 6.6,
       "lote_z_m": 7.0,
       "cabe": true
     },
@@ -557,9 +567,9 @@
     "coqueiros": 10,
     "arbustos": 79,
     "flores_campo": 499,
-    "flores": 771,
-    "grama_tufos": 138429,
+    "flores": 763,
+    "grama_tufos": 138045,
     "grama_celulas": 156,
-    "luzes_noite": "43 luminárias de casa/galpão, 8 lampiões de rua/largo, cais: 1"
+    "luzes_noite": "46 luminárias de casa/galpão, 8 lampiões de rua/largo, cais: 1"
   }
 }
