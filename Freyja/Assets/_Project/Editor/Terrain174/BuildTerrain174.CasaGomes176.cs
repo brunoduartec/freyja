@@ -1,4 +1,4 @@
-// Specs 176 a 192 (igreja 180, casa Faria 185, casa Moura 186, casa Neves 187, casa Batista 189, casa Costa 190, casa Nogueira 192): construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, blocos da Venda e do salão),
+// Specs 176 a 193 (igreja 180, casa Faria 185, casa Moura 186, casa Neves 187, casa Batista 189, casa Costa 190, casa Nogueira 192, casa Seixas 193): construção modular na ilha v3 ao lado do que já estava no lote (L3 dos Gomes, blocos da Venda e do salão),
 // uma ativa e a outra desativada, com troca por menu e janelas acesas à noite.
 using System;
 using System.Collections.Generic;
@@ -166,6 +166,14 @@ public static partial class BuildTerrain174
     static void MenuNogueira192Off() => Debug.Log(SetNogueira192(false));
 
     public static string SetNogueira192(bool modular) => SetModularLot("Nogueira", "Casa_Nogueira_192", modular);
+
+    [MenuItem("Freyja/Casa Seixas 193/Usar a casa modular na ilha v3")]
+    static void MenuSeixas193On() => Debug.Log(SetSeixas193(true));
+
+    [MenuItem("Freyja/Casa Seixas 193/Restaurar a A4 na ilha v3")]
+    static void MenuSeixas193Off() => Debug.Log(SetSeixas193(false));
+
+    public static string SetSeixas193(bool modular) => SetModularLot("Seixas", "Casa_Seixas_193", modular);
     public static string SetGomes176(bool modular) => SetModularLot("Gomes", "Casa_Gomes_176", modular);
     public static string SetVenda177(bool modular) => SetModularLot("Venda", "Venda_177", modular);
 

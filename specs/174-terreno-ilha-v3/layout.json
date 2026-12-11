@@ -235,13 +235,20 @@
    "nome": "Seixas",
    "x": 28.0,
    "z": -10.0,
-   "largura": 6.0,
-   "profundidade": 7.0,
+   "largura": 7.4,
+   "profundidade": 7.4,
    "tipo": "casa",
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/A4/A4_Tripo_Interior.prefab",
     "y": 0,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Seixas_193.prefab",
+     "y": 0.15,
+     "giro": 0,
+     "ativa": true,
+     "nota": "spec 193: casa dos Seixas (planta casa-seixas), 5,4 x 5,4 m; lote ampliado de 6 x 7 para 7,4 x 7,4 m para caber a rampa da porta do quintal; fachada para o caminho a oeste, galinheiro nos fundos"
+    }
    }
   },
   {
