@@ -9,3 +9,7 @@ Aplicar o fluxo do piloto à caixa INT-102. Conferir a abertura, a altura do fun
 ## Terceira entrega — caixote fechado
 
 Aplicar a imagem aprovada de INT-103 às 19 instâncias da Ilha v3. Preservar o envelope de 0,614 × 0,490 × 0,450 m e conferir o apoio da caixa aberta no topo da pilha. Validar colisores em Play Mode e capturar as duas variantes no Galpão do cais pela câmera de gameplay.
+
+## Quarta entrega — mesa B2
+
+Recriar a mesa da imagem aprovada, preservar dimensões, pivô, tampo a 0,802 m e vão para as cadeiras. Conferir objetos apoiados e colisão das 25 instâncias da Ilha v3 em Play Mode. Aproximar as cadeiras B2 que compõem esses conjuntos, com o assento parcialmente sob o tampo e sem interpenetração com pés, paredes ou outros objetos. Manter os casos restritos e registrar o motivo. Capturar o conjunto e avaliar se a mesa comporta as cadeiras nas dimensões atuais.

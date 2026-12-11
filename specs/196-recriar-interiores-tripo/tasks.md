@@ -24,3 +24,12 @@
 - [x] T012 Gerar pelo MCP do Tripo e ajustar pelo MCP do Blender. Malha de 500 triângulos e albedo de 256 × 256. Os 25 raios na tampa atingiram a superfície entre 0,411 e 0,450 m, com a moldura no topo original.
 - [x] T013 Substituir as 19 instâncias confirmadas na Ilha v3. Em Play Mode, os 18 raycasts de colisão repetiram o resultado anterior. Na pilha do galpão, as quatro caixas fechadas mantiveram o apoio da caixa aberta, com 36 raios sobre a tampa visual sem interpenetração nos pontos amostrados. A compilação passou. O Console registrou a exceção do indexador interno do Unity Search na inicialização.
 - [x] T014 Dar baixa na fila e no inventário 184. [Captura das duas variantes no Galpão do cais](evidencias/INT-103-caixotes-galpao-do-cais.png).
+
+## Mesa B2
+
+- [x] T015 Registrar a imagem aprovada da mesa INT-041.
+- [x] T016 Gerar a mesa e ajustar o tampo. Malha de 500 triângulos, albedo de 256 × 256 e tampo a 0,802 m nas 25 amostras do Blender. Tripo cobrou 40 créditos pela geração e 10 pela conversão, total de 50. O saldo consultado após a geração foi de 755 (US$ 7,55), sem valor congelado.
+- [x] T017 Substituir 25 mesas na Ilha v3. Em Play Mode foram conferidos 25 colisores, 225 amostras no tampo e 29 pontos sob objetos apoiados. As alturas coincidiram com o original dentro da precisão medida. Ajustadas 22 cadeiras, com 17 assentos cerca de 10,8 cm sob o tampo e cinco cabeceiras aproximadas até a folga disponível. Quatro cabeceiras tiveram a posição preservada para evitar contato com os pés ou travessas. Sete cadeiras ficaram fora do ajuste por cômodo ou desalinhamento.
+  - A mesa manteve as dimensões de 1,05 × 0,52 m. O vão estimado de 0,857 m nos lados longos permite recolher as cadeiras, enquanto as cabeceiras de 0,319 m restringem o encaixe dos assentos de 0,424 m.
+  - A compilação passou. O Console registrou uma exceção do indexador interno do Unity Search.
+- [x] T018 Atualizar a fila e o inventário. Capturas na Casa Nogueira em Play Mode [antes](evidencias/INT-041-casa-nogueira-antes.png) e [depois](evidencias/INT-041-mesa-e-cadeiras-casa-nogueira.png).

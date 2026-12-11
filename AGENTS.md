@@ -16,6 +16,8 @@ Freyja é um jogo 3D de investigação narrativa, low poly com pixels visíveis 
 - Mantenha conteúdo próprio em `Assets/_Project/`, conteúdo de terceiros separado e fontes editáveis em `Source/Blender/`. Versione assets com seus `.meta`, `Packages/` e `ProjectSettings/`, preservando GUIDs, serialização de texto e metadados visíveis. Mantenha caches, logs, builds e arquivos gerados de IDE fora do Git.
 - Use `freyja-unity-edit` ao editar C#, cenas ou prefabs e `freyja-blender-export` ao preparar exports. Mudanças de código exigem checar compilação e Console. Mudanças de cena ou interação exigem Play Mode. Use a câmera real quando a mudança afetar a aparência. Planeje verificações adicionais conforme o risco.
 
+Ao concluir qualquer geração no Tripo, informe os créditos efetivamente cobrados, incluindo tentativas cobradas, e o saldo disponível consultado na conta.
+
 ## Contexto e delegação
 
 - Responda em português. Use buscas e intervalos focados, o resultado necessário de cada ferramenta e o log original quando for preciso diagnosticar. Para comandos shell, leia `~/.codex/RTK.md` uma vez por sessão. Use RTK para saídas volumosas e `rtk proxy` ou o comando nativo quando precisar do conteúdo exato.

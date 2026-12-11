@@ -1,6 +1,6 @@
 # 196 — Recriar itens de interior com Tripo
 
-**Estado** — Cadeira INT-042, caixa aberta INT-102 e caixote fechado INT-103 entregues
+**Estado** — Cadeira INT-042, caixa aberta INT-102, caixote fechado INT-103 e mesa INT-041 entregues
 
 **Inventário de origem** — [Spec 184 e pranchas](../184-inventario-interiores/spec.md) · [CSV de origem](../184-inventario-interiores/inventario-interiores.csv)
 
@@ -45,6 +45,8 @@ O Unity confirmou 19 instâncias na Ilha v3, com oito no Armazém, seis no Galp�
 - **FR-006** — Acompanhar cada item como Pendente, Em andamento, Bloqueado ou Substituído. Em caso de bloqueio ou substituição parcial, registrar o motivo ou as ocorrências faltantes na evidência. Usar Substituído somente após a validação de todo o escopo.
 
 - **FR-007** — Usar malha low poly e texturas pequenas. Como orçamento inicial proposto para props comuns, usar até 500 triângulos e texturas de até 256 × 256 px. Medir o resultado importado e registrar qualquer exceção justificada para aprovação antes da integração.
+
+- **FR-008** — Ao concluir cada geração no Tripo, informar ao Bruno os créditos cobrados por etapa, incluindo tentativas cobradas, o total do item e o saldo disponível consultado na conta. Registrar os valores na evidência do item.
 
 ## Aceite
 
