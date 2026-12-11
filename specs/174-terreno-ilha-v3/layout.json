@@ -183,15 +183,22 @@
   },
   {
    "nome": "Nogueira",
-   "x": 4.0,
+   "x": 3.6,
    "z": -17.0,
-   "largura": 6.0,
-   "profundidade": 7.0,
+   "largura": 6.6,
+   "profundidade": 8.8,
    "tipo": "casa",
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/L1/L1_Tripo_Interior.prefab",
     "y": 0,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Nogueira_192.prefab",
+     "y": 0.15,
+     "giro": 90,
+     "ativa": true,
+     "nota": "spec 192: casa dos Nogueira da planta casa-nogueira (5,4 × 7,2, dois pisos, escada ao fundo), vizinha da padaria; giro 90: a fachada fica para o norte, de frente para o largo (para o oeste, de frente para o caminho, a casa ficava costas com costas com a padaria, sem passagem, e o patamar invadia o largo_praia); lote de 6 × 7 para 6,6 × 8,8 e centro de x 4,0 para 3,6, com 1 m de passagem até a padaria"
+    }
    }
   },
   {
