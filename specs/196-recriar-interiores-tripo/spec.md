@@ -28,6 +28,10 @@ Recriar o asset `pier_caixa_de_pesca_reaproveitada.fbx` como caixote fechado de 
 
 O Unity confirmou 19 instâncias na Ilha v3, com oito no Armazém, seis no Galpão do cais e cinco na Venda. Validar a pilha do galpão em Play Mode e mostrar uma instância fechada ao lado da caixa aberta pela câmera de gameplay.
 
+## Revisão do grupo de livros
+
+Substituir o modelo agrupado INT-054 por seis volumes independentes em cada um dos 22 pontos de uso, com posição e rotação editáveis por livro. Compor cada conjunto sobre o móvel que o recebe. Em estantes, orientar as lombadas para o lado de acesso. Em superfícies abertas, ajustar a orientação ao acesso do jogador e à composição. Conferir o apoio de cada volume e a leitura das lombadas na câmera de gameplay em pelo menos uma mesa e uma estante.
+
 ## Aprovação visual por item
 
 1. Consultar `Referencias/Assets_Freyja/` para a direção de arte. A coluna `referencias_visuais` reúne caminhos relativos à raiz do repositório. Essas imagens podem ser referências de estilo ou candidatas do próprio objeto. A biblioteca está presente no workspace original e seus arquivos não estão versionados.
