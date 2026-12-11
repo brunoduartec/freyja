@@ -13,3 +13,7 @@ Aplicar a imagem aprovada de INT-103 às 19 instâncias da Ilha v3. Preservar o 
 ## Quarta entrega — mesa B2
 
 Recriar a mesa da imagem aprovada, preservar dimensões, pivô, tampo a 0,802 m e vão para as cadeiras. Conferir objetos apoiados e colisão das 25 instâncias da Ilha v3 em Play Mode. Aproximar as cadeiras B2 que compõem esses conjuntos, com o assento parcialmente sob o tampo e sem interpenetração com pés, paredes ou outros objetos. Manter os casos restritos e registrar o motivo. Capturar o conjunto e avaliar se a mesa comporta as cadeiras nas dimensões atuais.
+
+## Quinta entrega — grupo de livros
+
+Gerar a imagem aprovada de INT-054 no Tripo. Conferir os seis volumes, as separações, a orientação das lombadas e a base comum. Preservar o envelope e o pivô do asset de origem. Validar as instâncias na Ilha v3, incluindo apoio e visibilidade nas estantes e mesas.

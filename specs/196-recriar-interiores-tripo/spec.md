@@ -1,6 +1,6 @@
 # 196 — Recriar itens de interior com Tripo
 
-**Estado** — Cadeira INT-042, caixa aberta INT-102, caixote fechado INT-103 e mesa INT-041 entregues
+**Estado** — Cadeira INT-042, caixa aberta INT-102, caixote fechado INT-103, mesa INT-041 e grupo de livros INT-054 entregues
 
 **Inventário de origem** — [Spec 184 e pranchas](../184-inventario-interiores/spec.md) · [CSV de origem](../184-inventario-interiores/inventario-interiores.csv)
 

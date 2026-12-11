@@ -33,3 +33,10 @@
   - A mesa manteve as dimensões de 1,05 × 0,52 m. O vão estimado de 0,857 m nos lados longos permite recolher as cadeiras, enquanto as cabeceiras de 0,319 m restringem o encaixe dos assentos de 0,424 m.
   - A compilação passou. O Console registrou uma exceção do indexador interno do Unity Search.
 - [x] T018 Atualizar a fila e o inventário. Capturas na Casa Nogueira em Play Mode [antes](evidencias/INT-041-casa-nogueira-antes.png) e [depois](evidencias/INT-041-mesa-e-cadeiras-casa-nogueira.png).
+
+## Grupo de livros
+
+- [x] T019 Registrar a imagem aprovada de INT-054.
+- [x] T020 Gerar pelo MCP do Tripo e ajustar os seis volumes e os cinco vãos no Blender. Export com 498 triângulos e albedo de 256 × 256. O Tripo cobrou 40 créditos pela geração e 10 pela conversão, total de 50. O saldo consultado foi de 705 (US$ 7,05), sem valor congelado.
+- [x] T021 Substituir os 22 grupos da Ilha v3 via MCP do Unity. Preservados pivô, limites e poses. Em Play Mode, as 40 sondagens de apoio reproduziram os resultados do original. O Unity importou 498 triângulos e albedo de 256 × 256 com filtro Point. A compilação passou e o Console registrou uma exceção do indexador interno do Unity Search.
+- [x] T022 Registrar a baixa no inventário e guardar a [captura da Casa Faria](evidencias/INT-054-grupo-livros-casa-faria.png).
