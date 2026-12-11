@@ -1,6 +1,6 @@
 # 196 — Recriar itens de interior com Tripo
 
-**Estado** — Piloto INT-042 entregue para avaliação
+**Estado** — Cadeira INT-042 e caixa INT-102 entregues
 
 **Inventário de origem** — [Spec 184 e pranchas](../184-inventario-interiores/spec.md) · [CSV de origem](../184-inventario-interiores/inventario-interiores.csv)
 

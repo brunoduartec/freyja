@@ -13,7 +13,7 @@ Pedido do Bruno: um documento com todos os itens de interior (móveis, objetos e
 - Medidas: L × P × A da peça inteira, sem a escala da montagem; Unity (bounds) ou Blender (itens fora do projeto Unity).
 
 ## Entrega
-- `inventario-interiores.csv`: 161 itens, dos quais 139 têm uso cadastrado e 22 estão sem uso. São 57 da biblioteca, 84 modelados nas specs, 15 do kit B2 e 5 do Tripo. A cadeira do kit B2 foi substituída na Ilha v3 pela [spec 196](../196-recriar-interiores-tripo/spec.md).
+- `inventario-interiores.csv`: 161 itens, dos quais 139 têm uso cadastrado e 22 estão sem uso. São 57 da biblioteca, 84 modelados nas specs, 14 do kit B2 e 6 do Tripo. A cadeira e a caixa do kit B2 foram substituídas na Ilha v3 pela [spec 196](../196-recriar-interiores-tripo/spec.md).
 - `pranchas/`: uma prancha de miniaturas por categoria, numerada na ordem do CSV dentro da categoria.
 - Página privada: https://claude.ai/artifact/LHX3ahducGXUcToNNrGaM4
 
