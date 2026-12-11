@@ -101,7 +101,7 @@ armário baixo de sacristia,igreja/escola,biblioteca,só na biblioteca: Interior
 castiçais de altar,igreja/escola,biblioteca,só na biblioteca: Interior | castiçais de altar,0.65,0.15,0.47,,0,152,Interior | castiçais de altar
 pano de altar 114,igreja/escola,biblioteca,só na biblioteca: Interior | pano de altar 114,1.14,0.54,0.25,,0,152,Interior | pano de altar 114
 caixa,depósito/pesca,Tripo,Art/Environment/B2Modular158/CaixaTripo196/Caixa_B2_Tripo.fbx,0.61,0.41,0.33,Casa Costa 5; Casa Faria 5; Casa Gomes 2; Casa Marçal 3; Casa Moura 9; Casa Neves 1; Casa Pires 1; Casa Seixas 1; Galpão do cais 2; Venda 1,30,196,
-pier caixa de pesca reaproveitada,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/pier_caixa_de_pesca_reaproveitada.fbx,0.61,0.49,0.45,Armazém 8; Galpão do cais 6; Venda 5,19,171,
+pier caixa de pesca reaproveitada,depósito/pesca,Tripo,Art/Environment/CaisModular171/CaixaFechadaTripo196/Caixa_Fechada_Tripo.fbx,0.61,0.49,0.45,Armazém 8; Galpão do cais 6; Venda 5,19,196,
 interior estante 125,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/interior_estante_125.fbx,1.25,0.41,1.69,Armazém 1; Casa Batista 1; Casa Costa 2; Casa Faria 2; Casa Marçal (Raul) 1; Casa Moura 1; Casa Neves 2; Casa Seixas 1; Galpão do cais 1; Salão 2; Venda 4,18,171,Interior | estante 125
 barril baixo,depósito/pesca,modelado nas specs,Art/Environment/CaisModular171/barril_baixo.fbx,0.51,0.51,0.65,Armazém 1; Casa Gomes 1; Casa Marçal 1; Galpão do cais 3; Venda 2,8,171,
 cesto,depósito/pesca,kit B2,Art/Environment/B2Modular158/cesto.fbx,0.42,0.41,0.22,Casa B2 (piloto) 1; Casa Batista 1; Casa Faria 1; Casa Gomes 1; Casa Marçal 1; Padaria 3; Salão 1,9,158,

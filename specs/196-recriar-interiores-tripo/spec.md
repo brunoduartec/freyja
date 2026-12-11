@@ -1,6 +1,6 @@
 # 196 — Recriar itens de interior com Tripo
 
-**Estado** — Cadeira INT-042 e caixa INT-102 entregues
+**Estado** — Cadeira INT-042, caixa aberta INT-102 e caixote fechado INT-103 entregues
 
 **Inventário de origem** — [Spec 184 e pranchas](../184-inventario-interiores/spec.md) · [CSV de origem](../184-inventario-interiores/inventario-interiores.csv)
 
@@ -20,7 +20,13 @@ Recriar os itens de interior da Ilha dos Trinta com o MCP do Tripo e substituí-
 | P4 | 13 | Peças estruturais em uso, sujeitas a revisão de encaixe, colisão e navegação antes de entrar na ordem de produção |
 | Fora da fila | 26 | Quatro itens já vindos do Tripo e 22 sem uso cadastrado |
 
-A fila ordena cada prioridade por número de usos decrescente e, em caso de empate, por nome e posição no inventário de origem. Os primeiros cinco são **cadeira** (33), **caixa** (30), **mesa** (25), **grupo livros** (22) e **banco madeira** (19). O piloto é a cadeira do kit B2. Depois do piloto, a produção continua na ordem do CSV, com reordenação registrada se surgir uma dependência ou um bloqueio.
+A fila usa o número de ocorrências como critério padrão. Depois da cadeira e da caixa aberta, a próxima entrega é o **caixote fechado** (19), adiantado para formar um conjunto visual com a caixa aberta. Seguem **mesa** (25), **grupo livros** (22) e **banco madeira** (19). Registrar mudanças de ordem na fila.
+
+## Variante fechada do caixote
+
+Recriar o asset `pier_caixa_de_pesca_reaproveitada.fbx` como caixote fechado de mantimentos. Manter as dimensões, o pivô, a superfície de apoio e os encaixes do asset atual. Usar tábuas, cantoneiras e textura de madeira visualmente compatíveis com a [caixa aberta](evidencias/INT-102-caixa-galpao-do-cais.png). A imagem candidata é o conceito existente `43-caixote-de-mantimentos.png`, já copiado para a fila de aprovação.
+
+O Unity confirmou 19 instâncias na Ilha v3, com oito no Armazém, seis no Galpão do cais e cinco na Venda. Validar a pilha do galpão em Play Mode e mostrar uma instância fechada ao lado da caixa aberta pela câmera de gameplay.
 
 ## Aprovação visual por item
 
