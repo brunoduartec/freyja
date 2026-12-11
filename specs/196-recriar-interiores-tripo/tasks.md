@@ -1,0 +1,10 @@
+# Tarefas do piloto
+
+- [x] T001 Registrar a imagem aprovada da cadeira INT-042 na fila.
+- [x] T002 Gerar o modelo pelo MCP do Tripo e registrar o identificador. Geração `3e7b70f0-c61b-4224-a40b-d7d86f3db7d3` e conversão `58282a54-3042-4c6d-b849-225e3cfd7267`.
+- [x] T003 Adequar o export ao orçamento via MCP do Blender. Export de 490 triângulos, albedo de 256 × 256 e fonte em `Source/Blender/CadeiraTripo196/`.
+- [x] T004 Substituir as 33 cadeiras da Ilha v3 pelo MCP do Unity. A cena usa overrides de malha e material nas instâncias. A verificação comparou transforms, bounds e colisores com a cena original.
+  - Casa Batista 6, Marçal (Raul) 4, Nogueira 4, Moura 3, Faria 3, Neves 3, Marçal (Artur) 2, Gomes 2, Seixas 2, Costa 2, Pires 1 e Galpão do cais 1.
+- [x] T005 Validar no Unity 6000.3.25f1 em Play Mode. Conferidos 33 alvos da Ilha v3, 490 triângulos, um albedo 256 × 256 com filtro Point e assento a 0,480 m. A busca não encontrou pontos de assento configurados nessas cadeiras. [Captura na Casa Nogueira](evidencias/INT-042-cadeira-casa-nogueira.png).
+  - O Console registrou uma exceção do indexador interno do Unity Search durante a inicialização. A compilação e a validação do piloto foram concluídas.
+- [x] T006 Atualizar a fila e o inventário 184. Baixa de INT-042 registrada em 11/12/2026.
