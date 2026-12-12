@@ -145,10 +145,9 @@ namespace Freyja.Prototype
             recapture = session.IsCaptured;
             panel = next;
             session.SetModalOpen(true);
-            if (next == Panel.Title && boardingNotice != null)
+            if (next == Panel.Title)
             {
-                Vector3 shore = boardingNotice.position;
-                SetView(shore + new Vector3(-14, 3.4f, -18f), shore + new Vector3(-2, 3.4f, 0), 45f);
+                SetView(new Vector3(357f, 9f, -78f), new Vector3(364f, 2f, -51f), 45f);
                 if (lighting != null) lighting.PreviewHour = 6.35f;
             }
 
