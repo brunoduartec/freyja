@@ -56,3 +56,10 @@
 
 - [x] T026 Integrar Bed_Single CC0 do Quaternius nas 15 camas da Ilha v3. Fonte e licença em Assets/ThirdParty/Quaternius/UltimateHouseInterior/ORIGEM.txt. Otimizada para 482 triângulos.
 - [x] T027 Reabrir e conferir em Play Mode. Treze cabeceiras com folga 0–5 mm em três pontos, duas (Nina e Osvaldo) com apoio em dois pontos e abertura no terceiro. Não houve validação completa de navegação ou das aberturas. Console sem erros. [Captura](evidencias/INT-021-cama-quaternius.png).
+
+### Louça INT-001
+
+- [x] T028 Registrar aprovação da imagem de caneca, copo e tigela.
+- [x] T029 Gerar e separar as peças no Blender. Caneca 322, copo 244 e tigela 434 triângulos, textura 256 × 256. Prato Quaternius CC0 com 136 triângulos. Tripo cobrou 40 créditos de geração e 10 de conversão, saldo consultado 605 (US$ 6,05).
+- [x] T030 Substituir os 15 grupos da Ilha v3 por 60 peças individuais. Em Play Mode, 300 sondagens de apoio passaram com variação de até 3 mm. Não foi realizado teste exaustivo de interseção com todos os objetos.
+- [x] T031 Registrar baixa e [captura da Casa Nogueira](evidencias/INT-001-loucas-casa-nogueira.png).

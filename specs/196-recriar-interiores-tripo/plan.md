@@ -25,3 +25,7 @@ Separar a malha existente pelo MCP do Blender e identificar as lombadas comparan
 ## Cama individual Quaternius
 
 Integrar o modelo Bed_Single aprovado, preservando dimensões e colisores, e aproximar a cabeceira da parede nos quartos em que houver espaço. Conferir circulação, contato e limites em cada ocorrência.
+
+## Louça individual
+
+Gerar caneca, copo e tigela a partir da imagem aprovada. Separar e otimizar as peças no Blender. Avaliar pratos gratuitos do Quaternius e compor as louças individualmente nas 15 ocorrências confirmadas, preservando apoio e interações. Validar e capturar em Play Mode.
