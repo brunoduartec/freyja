@@ -21,7 +21,7 @@ Para cada candidato, provar que nenhuma cena, prefab, material, script ou asset 
 Atualizar `docs/ai/project-context.md` e `AGENTS.md` (a cena é só a v3, sem `Island023`), o inventário de interiores (`specs/184-inventario-interiores`) e registrar nesta spec o que foi removido, com tamanhos.
 
 ## Decisão aberta (Bruno)
-Cenas-protótipo `Ilha_Bruta_003`, `Ilha_Relevo_004/005`, `Cais_Caminhada`, `Cais_Iteracao02` e `Grama_Piloto_078`, e `Grama_Piloto_078`: ficam fora desta spec, a menos que o Bruno peça para incluí-las. `NpcAnimation_Demo`, `SmartObjects_Demo` e `WaterShowcase` ficam (os testes de NPCs podem depender delas).
+Cenas-protótipo `Ilha_Bruta_003`, `Ilha_Relevo_004/005`, `Cais_Caminhada`, `Cais_Iteracao02` e `Grama_Piloto_078`: ficam fora desta spec, a menos que o Bruno peça para incluí-las. `NpcAnimation_Demo`, `SmartObjects_Demo` e `WaterShowcase` ficam (os testes de NPCs podem depender delas).
 
 ## Aceite
 1. Fase 1: rodada completa com tudo desligado, sem erro novo no Console.
