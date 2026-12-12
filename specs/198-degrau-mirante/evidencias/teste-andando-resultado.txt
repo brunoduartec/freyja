@@ -1,0 +1,1 @@
+arrived; seconds=43.2; waypoint=16/16; pos=(410.27, 25.54, 49.04); stalls=0; recoveries=0; captured=True; modal=False

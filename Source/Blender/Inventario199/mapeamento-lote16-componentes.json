@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 16,
+    "id": "INT-088",
+    "nome": "estante cadernos pedidos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-088_estante_cadernos_pedidos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-16_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-088_estante_cadernos_pedidos.png",
+    "triangles": 39900,
+    "max_dimension_m_estimada": 1.5
+  },
+  {
+    "lote": 16,
+    "id": "INT-047",
+    "nome": "fotografia salao",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-047_fotografia_salao.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-16_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-047_fotografia_salao.png",
+    "triangles": 6554,
+    "max_dimension_m_estimada": 0.4
+  }
+]

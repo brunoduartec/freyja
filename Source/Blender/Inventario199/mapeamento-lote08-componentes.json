@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 8,
+    "id": "INT-065",
+    "nome": "bancada mineracao",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-065_bancada_mineracao.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-08_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-065_bancada_mineracao.png",
+    "triangles": 43598,
+    "max_dimension_m_estimada": 1.2
+  },
+  {
+    "lote": 8,
+    "id": "INT-075",
+    "nome": "bandeja de ferragens",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-075_bandeja_de_ferragens.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-08_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-075_bandeja_de_ferragens.png",
+    "triangles": 12702,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 8,
+    "id": "INT-039",
+    "nome": "banquinho macacao",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-039_banquinho_macacao.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-08_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-039_banquinho_macacao.png",
+    "triangles": 10764,
+    "max_dimension_m_estimada": 0.45
+  },
+  {
+    "lote": 8,
+    "id": "INT-033",
+    "nome": "berco",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-033_berco.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-08_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-033_berco.png",
+    "triangles": 21130,
+    "max_dimension_m_estimada": 1.2
+  }
+]
