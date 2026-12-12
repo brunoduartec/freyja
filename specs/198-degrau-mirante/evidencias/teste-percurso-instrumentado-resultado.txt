@@ -1,0 +1,1 @@
+arrived; seconds=43.7; waypoint=16/16; pos=(410.38, 25.54, 49.08); stalls=0; recoveries=0; reverse_events_gt_0.08m=0; max_reverse=0.000m; drop_events_gt_0.35m=0; max_drop=0.001m; sample_interval=0.25s; captured=True; modal=False
