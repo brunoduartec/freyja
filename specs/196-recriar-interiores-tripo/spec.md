@@ -48,7 +48,7 @@ Substituir o modelo agrupado INT-054 por seis volumes independentes em cada um d
 - **FR-005** — Registrar o caminho do asset novo, a referência da geração no Tripo, os locais e a quantidade substituída, a contagem final de triângulos, a maior dimensão de textura, a captura de exemplo no cenário, a evidência de validação e a data. Atualizar a referência no inventário 184 quando o item receber baixa.
 - **FR-006** — Acompanhar cada item como Pendente, Em andamento, Bloqueado ou Substituído. Em caso de bloqueio ou substituição parcial, registrar o motivo ou as ocorrências faltantes na evidência. Usar Substituído somente após a validação de todo o escopo.
 
-- **FR-007** — Usar malha low poly e texturas pequenas. Como orçamento inicial proposto para props comuns, usar até 500 triângulos e texturas de até 256 × 256 px. Medir o resultado importado e registrar qualquer exceção justificada para aprovação antes da integração.
+- **FR-007** — Usar malha low poly com detalhe suficiente para preservar a forma aprovada e texturas pequenas. Como referência inicial, usar até 2.000 triângulos por objeto comum e até 3.000 para móveis grandes ou peças com detalhes visíveis. Objetos pequenos e muito repetidos devem usar menos triângulos quando mantiverem a aparência. Usar texturas de até 256 × 256 px como ponto de partida e medir o resultado importado. Avaliar desempenho e aparência na câmera de gameplay.
 
 - **FR-008** — Ao concluir cada geração no Tripo, informar ao Bruno os créditos cobrados por etapa, incluindo tentativas cobradas, o total do item e o saldo disponível consultado na conta. Registrar os valores na evidência do item.
 
