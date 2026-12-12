@@ -63,3 +63,9 @@
 - [x] T029 Gerar e separar as peças no Blender. Caneca 322, copo 244 e tigela 434 triângulos, textura 256 × 256. Prato Quaternius CC0 com 136 triângulos. Tripo cobrou 40 créditos de geração e 10 de conversão, saldo consultado 605 (US$ 6,05).
 - [x] T030 Substituir os 15 grupos da Ilha v3 por 60 peças individuais. Em Play Mode, 300 sondagens de apoio passaram com variação de até 3 mm. Não foi realizado teste exaustivo de interseção com todos os objetos.
 - [x] T031 Registrar baixa e [captura da Casa Nogueira](evidencias/INT-001-loucas-casa-nogueira.png).
+
+### Lote de seis itens
+
+- [x] Gerar seis peças em uma imagem e separar no Blender. Geração 40 créditos e conversão 10, total 50. Saldo consultado 555 créditos (US$ 5,55). Textura compartilhada 256 × 256.
+- [x] Integrar 14 lanternas, 12 pares panela e caneca, 11 grupos de três potes, 11 fogões e 11 pias. Em Play Mode, as pias e fogões foram girados para frente correta e os 22 colisores preservados. Sondagens amostrais validaram apoios; não houve teste exaustivo de interseções.
+- [ ] Cabideiro de parede. A versão gerada é de chão e a conversão não resultou em fixação plausível. Os 12 originais permanecem.
