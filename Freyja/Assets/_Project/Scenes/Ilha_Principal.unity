@@ -34639,7 +34639,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.CaisSessionController
   player: {fileID: 2853086456103773349}
   cameraRig: {fileID: 366683657}
-  spawnPoint: {fileID: 515707225}
+  spawnPoint: {fileID: 1694228469}
   moveAction: {fileID: 11400000, guid: a5e9fee1ac0f9411f8bca99f5b6e3494, type: 2}
   lookAction: {fileID: 11400000, guid: 9a77c5a6b81184856885a29d60113377, type: 2}
   releaseAction: {fileID: 11400000, guid: e31d08d238b8847dfb7e337110e3ba01, type: 2}
@@ -34655,8 +34655,8 @@ MonoBehaviour:
   controlsTitle: "FREYJA \u2014 ILHA"
   fallHeight: -0.5
   recoveryBounds:
-    m_Center: {x: 0, y: 10, z: 0}
-    m_Extent: {x: 90, y: 35, z: 90}
+    m_Center: {x: 400, y: 15, z: 22}
+    m_Extent: {x: 80, y: 30, z: 100}
 --- !u!4 &227909044
 Transform:
   m_ObjectHideFlags: 0
@@ -56457,69 +56457,9 @@ MonoBehaviour:
   minimumPitch: -20
   maximumPitch: 65
   controlEnabled: 0
-  bendView: {fileID: 567307711}
+  bendView: {fileID: 0}
   bendRadius: 10
-  routeViews:
-  - center: {x: 6.01953, y: 8.81348}
-    radius: 9
-    heading: -22.413868
-  - center: {x: -24.23949, y: -19.39112}
-    radius: 5
-    heading: 48
-  - center: {x: -29.76028, y: 0.41235}
-    radius: 5
-    heading: -70.500626
-  - center: {x: -23.65898, y: 6.7146}
-    radius: 5
-    heading: 50.240524
-  - center: {x: -20.3283, y: 20.6497}
-    radius: 5
-    heading: 73.877464
-  - center: {x: 29.92499, y: 10.46389}
-    radius: 5
-    heading: -59.46291
-  - center: {x: 10.82728, y: 3.47764}
-    radius: 5
-    heading: 83.6213
-  - center: {x: 38.66897, y: -3.44276}
-    radius: 5
-    heading: 28.14271
-  - center: {x: 28.57071, y: -22.50818}
-    radius: 5
-    heading: 114.93807
-  - center: {x: -1.16838, y: -28.70573}
-    radius: 5
-    heading: -99.30636
-  - center: {x: 39.79829, y: 21.75276}
-    radius: 5
-    heading: 29.885063
-  - center: {x: -43.79204, y: 30.74579}
-    radius: 5
-    heading: -6.2195687
-  - center: {x: -4.69212, y: -5.5277}
-    radius: 5
-    heading: -26.599623
-  - center: {x: 0, y: -9.66}
-    radius: 5
-    heading: -5.6199427
-  - center: {x: 8.87424, y: -10.27327}
-    radius: 5
-    heading: 66.8192
-  - center: {x: -1.66, y: 25.38711}
-    radius: 5
-    heading: 0
-  - center: {x: -30.78434, y: -41.38017}
-    radius: 5
-    heading: 42.546333
-  - center: {x: 25.22, y: 41.86}
-    radius: 9
-    heading: -56.488983
-  - center: {x: 39.52, y: 8.71}
-    radius: 9
-    heading: 0
-  - center: {x: -26, y: 18.85}
-    radius: 9
-    heading: -55.109303
+  routeViews: []
   initialPitch: 8
   shoulderOffset: 0.65
 --- !u!20 &366683658
@@ -120629,22 +120569,69 @@ MonoBehaviour:
   castGrassShadows: 0
   showRegions: 0
   localLights:
-  - {fileID: 838564988}
-  - {fileID: 635752393}
-  - {fileID: 1133605115}
-  - {fileID: 2143932179}
-  - {fileID: 1143818059}
-  - {fileID: 726632640}
-  - {fileID: 1027156885}
-  - {fileID: 863941976}
-  - {fileID: 2144459531}
-  - {fileID: 108804502}
-  - {fileID: 1030859174}
-  - {fileID: 414134553}
-  - {fileID: 1206500600}
-  - {fileID: 872903784}
-  - {fileID: 283136955}
-  - {fileID: 1621090876}
+  - {fileID: 722278311}
+  - {fileID: 1563306270}
+  - {fileID: 1286255837}
+  - {fileID: 2090474094}
+  - {fileID: 638198421}
+  - {fileID: 1536907261}
+  - {fileID: 2071285673}
+  - {fileID: 1302536891}
+  - {fileID: 1495736841}
+  - {fileID: 1724257293}
+  - {fileID: 1786691235}
+  - {fileID: 640345764}
+  - {fileID: 972456479}
+  - {fileID: 262430666}
+  - {fileID: 1435860984}
+  - {fileID: 1698583431}
+  - {fileID: 1941758400}
+  - {fileID: 1216654899}
+  - {fileID: 1966365979}
+  - {fileID: 1023226773}
+  - {fileID: 1487349744}
+  - {fileID: 474001630}
+  - {fileID: 1481384169}
+  - {fileID: 220705783}
+  - {fileID: 1694702112}
+  - {fileID: 972168356}
+  - {fileID: 1712713468}
+  - {fileID: 745995354}
+  - {fileID: 1246595275}
+  - {fileID: 949211248}
+  - {fileID: 1264249712}
+  - {fileID: 1759919650}
+  - {fileID: 812172124}
+  - {fileID: 317245852}
+  - {fileID: 763175083}
+  - {fileID: 290997911}
+  - {fileID: 427547088}
+  - {fileID: 505946583}
+  - {fileID: 1596081393}
+  - {fileID: 700746191}
+  - {fileID: 1616110406}
+  - {fileID: 419077618}
+  - {fileID: 1210068207}
+  - {fileID: 1189397523}
+  - {fileID: 966426959}
+  - {fileID: 1771388316}
+  - {fileID: 752323141}
+  - {fileID: 2080455176}
+  - {fileID: 1832719784}
+  - {fileID: 1548034062}
+  - {fileID: 2011947571}
+  - {fileID: 2015415349}
+  - {fileID: 1802853371}
+  - {fileID: 1387050408}
+  - {fileID: 1158916632}
+  - {fileID: 1989026056}
+  - {fileID: 1211793850}
+  - {fileID: 816418292}
+  - {fileID: 1947031476}
+  - {fileID: 1516128935}
+  - {fileID: 1083287983}
+  - {fileID: 1833668621}
+  - {fileID: 825648437}
   shortGrass:
     root: {r: 0.28, g: 0.33, b: 0.17, a: 1}
     tip: {r: 0.46, g: 0.52, b: 0.27, a: 1}
@@ -237389,22 +237376,69 @@ MonoBehaviour:
   castGrassShadows: 0
   showRegions: 0
   localLights:
-  - {fileID: 838564988}
-  - {fileID: 635752393}
-  - {fileID: 1133605115}
-  - {fileID: 2143932179}
-  - {fileID: 1143818059}
-  - {fileID: 726632640}
-  - {fileID: 1027156885}
-  - {fileID: 863941976}
-  - {fileID: 2144459531}
-  - {fileID: 108804502}
-  - {fileID: 1030859174}
-  - {fileID: 414134553}
-  - {fileID: 1206500600}
-  - {fileID: 872903784}
-  - {fileID: 283136955}
-  - {fileID: 1621090876}
+  - {fileID: 722278311}
+  - {fileID: 1563306270}
+  - {fileID: 1286255837}
+  - {fileID: 2090474094}
+  - {fileID: 638198421}
+  - {fileID: 1536907261}
+  - {fileID: 2071285673}
+  - {fileID: 1302536891}
+  - {fileID: 1495736841}
+  - {fileID: 1724257293}
+  - {fileID: 1786691235}
+  - {fileID: 640345764}
+  - {fileID: 972456479}
+  - {fileID: 262430666}
+  - {fileID: 1435860984}
+  - {fileID: 1698583431}
+  - {fileID: 1941758400}
+  - {fileID: 1216654899}
+  - {fileID: 1966365979}
+  - {fileID: 1023226773}
+  - {fileID: 1487349744}
+  - {fileID: 474001630}
+  - {fileID: 1481384169}
+  - {fileID: 220705783}
+  - {fileID: 1694702112}
+  - {fileID: 972168356}
+  - {fileID: 1712713468}
+  - {fileID: 745995354}
+  - {fileID: 1246595275}
+  - {fileID: 949211248}
+  - {fileID: 1264249712}
+  - {fileID: 1759919650}
+  - {fileID: 812172124}
+  - {fileID: 317245852}
+  - {fileID: 763175083}
+  - {fileID: 290997911}
+  - {fileID: 427547088}
+  - {fileID: 505946583}
+  - {fileID: 1596081393}
+  - {fileID: 700746191}
+  - {fileID: 1616110406}
+  - {fileID: 419077618}
+  - {fileID: 1210068207}
+  - {fileID: 1189397523}
+  - {fileID: 966426959}
+  - {fileID: 1771388316}
+  - {fileID: 752323141}
+  - {fileID: 2080455176}
+  - {fileID: 1832719784}
+  - {fileID: 1548034062}
+  - {fileID: 2011947571}
+  - {fileID: 2015415349}
+  - {fileID: 1802853371}
+  - {fileID: 1387050408}
+  - {fileID: 1158916632}
+  - {fileID: 1989026056}
+  - {fileID: 1211793850}
+  - {fileID: 816418292}
+  - {fileID: 1947031476}
+  - {fileID: 1516128935}
+  - {fileID: 1083287983}
+  - {fileID: 1833668621}
+  - {fileID: 825648437}
   shortGrass:
     root: {r: 0.28, g: 0.33, b: 0.17, a: 1}
     tip: {r: 0.46, g: 0.52, b: 0.27, a: 1}
@@ -239947,57 +239981,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1571334725}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1572423535
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1572423537}
-  - component: {fileID: 1572423536}
-  m_Layer: 0
-  m_Name: "Visita \xE0 ilha v3 (teste)"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1572423536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572423535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 092c851a15a724e83936414fb2dd21fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IlhaV3Visita
-  session: {fileID: 0}
-  islandName: "Ilha v3 \u2014 teste"
-  arrival: {x: -28.5, y: -44.5}
-  lookAt: {x: -5, y: -9}
-  area:
-    m_Center: {x: 0, y: 15, z: 22}
-    m_Extent: {x: 80, y: 30, z: 100}
---- !u!4 &1572423537
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572423535}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1572590443
 GameObject:
   m_ObjectHideFlags: 0
@@ -259452,8 +259435,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1694228468}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -30, y: 2.1, z: -42}
+  m_LocalRotation: {x: 0, y: 0.28819627, z: 0, w: 0.9575714}
+  m_LocalPosition: {x: -28.5, y: 1, z: -44.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -303328,8 +303311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75ee7edfb5cfc4ca5b5f9feb5b8cf4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.StairFootPlacement
-  stairFlights:
-  - {fileID: 740745232}
+  stairFlights: []
   player: {fileID: 2853086456103773349}
 --- !u!1 &2003227464
 GameObject:
@@ -323602,7 +323584,7 @@ PrefabInstance:
       objectReference: {fileID: 366683659}
     - target: {fileID: 1567742980027145233, guid: ec07383c1b5754a6586cfc27e356da2f, type: 3}
       propertyPath: stairRamps.Array.size
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1567742980027145233, guid: ec07383c1b5754a6586cfc27e356da2f, type: 3}
       propertyPath: m_EditorClassIdentifier
@@ -323797,5 +323779,4 @@ SceneRoots:
   - {fileID: 2009272150}
   - {fileID: 362333986}
   - {fileID: 527518836}
-  - {fileID: 1572423537}
   - {fileID: 2084500753}

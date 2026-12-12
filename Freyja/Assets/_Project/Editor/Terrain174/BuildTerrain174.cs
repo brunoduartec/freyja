@@ -319,24 +319,7 @@ public static partial class BuildTerrain174
     [MenuItem("Freyja/Terreno 174/Gerar ilha v3")]
     public static void MenuBuild() => Debug.Log(Build());
 
-    // Liga/desliga o começo do jogo no cais da ilha v3 (objeto "Visita à ilha v3 (teste)", fora da ilha gerada).
-    // Desligado, o Play Mode começa na ilha atual como antes.
-    const string VisitName = "Visita à ilha v3 (teste)";
-    [MenuItem("Freyja/Terreno 174/Começar o jogo na ilha v3 (liga ou desliga)")]
-    public static void MenuToggleVisit() => Debug.Log(SetVisit(null));
-    public static string SetVisit(bool? on)
-    {
-        var scene = SceneManager.GetActiveScene();
-        var go = scene.GetRootGameObjects().FirstOrDefault(g => g.name == VisitName);
-        if (!go)
-        {
-            go = new GameObject(VisitName); go.AddComponent<Freyja.Prototype.IlhaV3Visita>(); go.SetActive(false);
-            SceneManager.MoveGameObjectToScene(go, scene);
-        }
-        go.SetActive(on ?? !go.activeSelf);
-        EditorSceneManager.MarkSceneDirty(scene);
-        return go.activeSelf ? "Play Mode começa no cais da ilha v3." : "Play Mode começa na ilha atual.";
-    }
+    // Spec 197: o jogo já começa na ilha v3 (Spawn174); o antigo desvio IlhaV3Visita saiu.
 
     [MenuItem("Freyja/Terreno 174/Alternar ilha atual × v3")]
     public static void Toggle()
@@ -667,7 +650,7 @@ public static partial class BuildTerrain174
         if (GerarAmbiente && GerarConstrucoes) NightLightsV3();
 
         var spawn = new GameObject("Spawn174").transform; spawn.SetParent(root, false);
-        spawn.localPosition = new Vector3(-30, Height(-30, -42) + 0.1f, -42); spawn.localRotation = Quaternion.identity;
+        spawn.localPosition = new Vector3(-28.5f, Height(-28.5f, -44.5f) + 0.1f, -44.5f); spawn.localRotation = Quaternion.Euler(0f, 33.5f, 0f); // spec 197: chegada no cais de pedra, de frente para o largo
 
         Physics.SyncTransforms();
         var report = Report();
