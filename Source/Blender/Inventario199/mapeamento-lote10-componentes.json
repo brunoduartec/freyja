@@ -1,0 +1,32 @@
+[
+  {
+    "lote": 10,
+    "id": "INT-155",
+    "nome": "entulho",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-155_entulho.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-10_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-155_entulho.png",
+    "triangles": 51156,
+    "max_dimension_m_estimada": 1.0
+  },
+  {
+    "lote": 10,
+    "id": "INT-073",
+    "nome": "enxadas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-073_enxadas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-10_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-073_enxadas.png",
+    "triangles": 10680,
+    "max_dimension_m_estimada": 0.8
+  },
+  {
+    "lote": 10,
+    "id": "INT-096",
+    "nome": "escada mao",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-096_escada_mao.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-10_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-096_escada_mao.png",
+    "triangles": 13466,
+    "max_dimension_m_estimada": 1.8
+  }
+]

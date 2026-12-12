@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 2,
+    "id": "INT-024",
+    "nome": "cama casal",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-024_cama_casal.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-02_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-024_cama_casal.png",
+    "triangles": 12904,
+    "max_dimension_m_estimada": 2.0
+  },
+  {
+    "lote": 2,
+    "id": "INT-023",
+    "nome": "armario",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-023_armario.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-02_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-023_armario.png",
+    "triangles": 6964,
+    "max_dimension_m_estimada": 1.8
+  },
+  {
+    "lote": 2,
+    "id": "INT-091",
+    "nome": "carteira",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-091_carteira.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-02_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-091_carteira.png",
+    "triangles": 4154,
+    "max_dimension_m_estimada": 0.12
+  },
+  {
+    "lote": 2,
+    "id": "INT-058",
+    "nome": "interior mesa de registro 105",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-058_interior_mesa_de_registro_105.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-02_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-058_interior_mesa_de_registro_105.png",
+    "triangles": 15462,
+    "max_dimension_m_estimada": 1.05
+  }
+]

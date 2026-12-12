@@ -1,0 +1,302 @@
+[
+  {
+    "lote": 7,
+    "id": "INT-116",
+    "nome": "suporte remos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-116_suporte_remos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-07_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-116_suporte_remos.png",
+    "triangles": 15076,
+    "max_dimension_m_estimada": 1.2
+  },
+  {
+    "lote": 7,
+    "id": "INT-094",
+    "nome": "altar 200",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-094_altar_200.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-07_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-094_altar_200.png",
+    "triangles": 31332,
+    "max_dimension_m_estimada": 2.0
+  },
+  {
+    "lote": 7,
+    "id": "INT-086",
+    "nome": "armario enfermagem",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-086_armario_enfermagem.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-07_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-086_armario_enfermagem.png",
+    "triangles": 17788,
+    "max_dimension_m_estimada": 1.8
+  },
+  {
+    "lote": 7,
+    "id": "INT-063",
+    "nome": "balanca pratos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-063_balanca_pratos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-07_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-063_balanca_pratos.png",
+    "triangles": 13524,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 7,
+    "id": "INT-064",
+    "nome": "balcao venda 210",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-064_balcao_venda_210.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-07_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-064_balcao_venda_210.png",
+    "triangles": 12276,
+    "max_dimension_m_estimada": 2.1
+  },
+  {
+    "lote": 7,
+    "id": "INT-087",
+    "nome": "bancada frascos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-087_bancada_frascos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-07_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-087_bancada_frascos.png",
+    "triangles": 26776,
+    "max_dimension_m_estimada": 1.2
+  },
+  {
+    "lote": 9,
+    "id": "INT-121",
+    "nome": "caixa de sementes",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-121_caixa_de_sementes.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-09_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-121_caixa_de_sementes.png",
+    "triangles": 18160,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 9,
+    "id": "INT-066",
+    "nome": "cavalete oficina 105",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-066_cavalete_oficina_105.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-09_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-066_cavalete_oficina_105.png",
+    "triangles": 15276,
+    "max_dimension_m_estimada": 1.05
+  },
+  {
+    "lote": 9,
+    "id": "INT-079",
+    "nome": "cesta de costura",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-079_cesta_de_costura.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-09_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-079_cesta_de_costura.png",
+    "triangles": 23972,
+    "max_dimension_m_estimada": 0.4
+  },
+  {
+    "lote": 9,
+    "id": "INT-123",
+    "nome": "cesto de ovos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-123_cesto_de_ovos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-09_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-123_cesto_de_ovos.png",
+    "triangles": 21038,
+    "max_dimension_m_estimada": 0.4
+  },
+  {
+    "lote": 9,
+    "id": "INT-020",
+    "nome": "cesto pao",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-020_cesto_pao.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-09_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-020_cesto_pao.png",
+    "triangles": 25732,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 9,
+    "id": "INT-117",
+    "nome": "cesto papeis cadernos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-117_cesto_papeis_cadernos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-09_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-117_cesto_papeis_cadernos.png",
+    "triangles": 15454,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 11,
+    "id": "INT-118",
+    "nome": "escoras pilha",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-118_escoras_pilha.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-11_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-118_escoras_pilha.png",
+    "triangles": 22008,
+    "max_dimension_m_estimada": 1.5
+  },
+  {
+    "lote": 11,
+    "id": "INT-067",
+    "nome": "estojo facas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-067_estojo_facas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-11_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-067_estojo_facas.png",
+    "triangles": 12922,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 11,
+    "id": "INT-010",
+    "nome": "estoque despensa",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-010_estoque_despensa.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-11_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-010_estoque_despensa.png",
+    "triangles": 31166,
+    "max_dimension_m_estimada": 1.8
+  },
+  {
+    "lote": 11,
+    "id": "INT-068",
+    "nome": "expositor caixas 300",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-068_expositor_caixas_300.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-11_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-068_expositor_caixas_300.png",
+    "triangles": 30438,
+    "max_dimension_m_estimada": 3.0
+  },
+  {
+    "lote": 11,
+    "id": "INT-011",
+    "nome": "forno pao 130",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-011_forno_pao_130.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-11_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-011_forno_pao_130.png",
+    "triangles": 13252,
+    "max_dimension_m_estimada": 1.3
+  },
+  {
+    "lote": 11,
+    "id": "INT-097",
+    "nome": "globo",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-097_globo.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-11_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-097_globo.png",
+    "triangles": 7008,
+    "max_dimension_m_estimada": 0.4
+  },
+  {
+    "lote": 15,
+    "id": "INT-019",
+    "nome": "utensílios de cozinha",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-019_utensilios_de_cozinha.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-15_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-019_utensilios_de_cozinha.png",
+    "triangles": 21972,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 15,
+    "id": "INT-158",
+    "nome": "vagonete virado",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-158_vagonete_virado.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-15_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-158_vagonete_virado.png",
+    "triangles": 23370,
+    "max_dimension_m_estimada": 1.5
+  },
+  {
+    "lote": 15,
+    "id": "INT-027",
+    "nome": "xale",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-027_xale.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-15_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-027_xale.png",
+    "triangles": 23354,
+    "max_dimension_m_estimada": 1.0
+  },
+  {
+    "lote": 15,
+    "id": "INT-055",
+    "nome": "papeis",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-055_papeis.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-15_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-055_papeis.png",
+    "triangles": 11010,
+    "max_dimension_m_estimada": 0.3
+  },
+  {
+    "lote": 15,
+    "id": "INT-056",
+    "nome": "atas amarradas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-056_atas_amarradas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-15_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-056_atas_amarradas.png",
+    "triangles": 23702,
+    "max_dimension_m_estimada": 0.3
+  },
+  {
+    "lote": 15,
+    "id": "INT-062",
+    "nome": "mural avisos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-062_mural_avisos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-15_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-062_mural_avisos.png",
+    "triangles": 14384,
+    "max_dimension_m_estimada": 0.8
+  },
+  {
+    "lote": 17,
+    "id": "INT-160",
+    "nome": "lata escondida",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-160_lata_escondida.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-17_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-160_lata_escondida.png",
+    "triangles": 13350,
+    "max_dimension_m_estimada": 0.3
+  },
+  {
+    "lote": 17,
+    "id": "INT-089",
+    "nome": "mapa calhas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-089_mapa_calhas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-17_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-089_mapa_calhas.png",
+    "triangles": 10428,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 17,
+    "id": "INT-069",
+    "nome": "mapa ilha",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-069_mapa_ilha.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-17_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-069_mapa_ilha.png",
+    "triangles": 12258,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 17,
+    "id": "INT-036",
+    "nome": "mesinha caderninho",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-036_mesinha_caderninho.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-17_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-036_mesinha_caderninho.png",
+    "triangles": 33076,
+    "max_dimension_m_estimada": 0.8
+  },
+  {
+    "lote": 17,
+    "id": "INT-157",
+    "nome": "placa mina grande",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-157_placa_mina_grande.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-17_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-157_placa_mina_grande.png",
+    "triangles": 26238,
+    "max_dimension_m_estimada": 1.5
+  },
+  {
+    "lote": 17,
+    "id": "INT-072",
+    "nome": "quadro escalas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-072_quadro_escalas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-17_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-072_quadro_escalas.png",
+    "triangles": 22050,
+    "max_dimension_m_estimada": 0.8
+  }
+]

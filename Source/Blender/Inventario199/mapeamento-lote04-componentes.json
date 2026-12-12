@@ -1,0 +1,32 @@
+[
+  {
+    "lote": 4,
+    "id": "INT-113",
+    "nome": "caixa tomates",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-113_caixa_tomates.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-04_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-113_caixa_tomates.png",
+    "triangles": 21292,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 4,
+    "id": "INT-110",
+    "nome": "interior suporte de rede",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-110_interior_suporte_de_rede.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-04_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-110_interior_suporte_de_rede.png",
+    "triangles": 25716,
+    "max_dimension_m_estimada": 1.4
+  },
+  {
+    "lote": 4,
+    "id": "INT-043",
+    "nome": "mesa coletiva 150",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-043_mesa_coletiva_150.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-04_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-043_mesa_coletiva_150.png",
+    "triangles": 27390,
+    "max_dimension_m_estimada": 1.5
+  }
+]

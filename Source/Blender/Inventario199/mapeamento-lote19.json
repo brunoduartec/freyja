@@ -1,0 +1,32 @@
+[
+  {
+    "lote": 19,
+    "id": "INT-137",
+    "nome": "trilhos tortos b",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-137_trilhos_tortos_b.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-19_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-137_trilhos_tortos_b.png",
+    "triangles": 22396,
+    "max_dimension_m_estimada": 2.0
+  },
+  {
+    "lote": 19,
+    "id": "INT-138",
+    "nome": "trilhos tortos a",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-138_trilhos_tortos_a.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-19_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-138_trilhos_tortos_a.png",
+    "triangles": 22780,
+    "max_dimension_m_estimada": 2.0
+  },
+  {
+    "lote": 19,
+    "id": "INT-139",
+    "nome": "escora quebrada",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-139_escora_quebrada.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-19_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-139_escora_quebrada.png",
+    "triangles": 9288,
+    "max_dimension_m_estimada": 1.2
+  }
+]

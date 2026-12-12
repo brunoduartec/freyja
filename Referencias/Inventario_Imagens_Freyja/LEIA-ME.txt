@@ -1,0 +1,3 @@
+Inventário de interiores da spec 184 — 12/12/2026
+
+Abra inventario-imagens.csv em uma planilha. A coluna imagem_arquivo indica o caminho relativo a esta pasta. A coluna posicao_no_bloco conta da esquerda para a direita. Imagens em blocos são referências geradas por IA e devem ser conferidas, pois a ordem ou a forma podem variar. As imagens existentes foram copiadas sem alteração. Itens sem uso não receberam novas imagens. O poço foi incluído por informação do usuário. A poça INT-153 é distinta.

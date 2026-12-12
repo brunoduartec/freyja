@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 12,
+    "id": "INT-012",
+    "nome": "grade resfriamento",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-012_grade_resfriamento.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-12_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-012_grade_resfriamento.png",
+    "triangles": 23034,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 12,
+    "id": "INT-119",
+    "nome": "latas querosene",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-119_latas_querosene.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-12_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-119_latas_querosene.png",
+    "triangles": 18962,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 12,
+    "id": "INT-080",
+    "nome": "maleta de atendimento",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-080_maleta_de_atendimento.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-12_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-080_maleta_de_atendimento.png",
+    "triangles": 15370,
+    "max_dimension_m_estimada": 0.45
+  },
+  {
+    "lote": 12,
+    "id": "INT-084",
+    "nome": "manequim",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-084_manequim.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-12_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-084_manequim.png",
+    "triangles": 8958,
+    "max_dimension_m_estimada": 1.6
+  }
+]
