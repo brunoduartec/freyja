@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 16,
+    "id": "INT-074",
+    "nome": "almanaque",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-074_almanaque.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-16_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-074_almanaque.png",
+    "triangles": 14372,
+    "max_dimension_m_estimada": 0.4
+  },
+  {
+    "lote": 16,
+    "id": "INT-053",
+    "nome": "aparador contas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-053_aparador_contas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-16_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-053_aparador_contas.png",
+    "triangles": 20240,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 16,
+    "id": "INT-038",
+    "nome": "caixa cadeado",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-038_caixa_cadeado.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-16_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-038_caixa_cadeado.png",
+    "triangles": 11470,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 16,
+    "id": "INT-046",
+    "nome": "caixas fotos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-046_caixas_fotos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-16_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-046_caixas_fotos.png",
+    "triangles": 22056,
+    "max_dimension_m_estimada": 0.5
+  }
+]

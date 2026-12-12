@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 5,
+    "id": "INT-025",
+    "nome": "botas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-025_botas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-05_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-025_botas.png",
+    "triangles": 19074,
+    "max_dimension_m_estimada": 0.35
+  },
+  {
+    "lote": 5,
+    "id": "INT-077",
+    "nome": "caixa de peças de calha",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-077_caixa_de_pecas_de_calha.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-05_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-077_caixa_de_pecas_de_calha.png",
+    "triangles": 31656,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 5,
+    "id": "INT-112",
+    "nome": "caixa laranjas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-112_caixa_laranjas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-05_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-112_caixa_laranjas.png",
+    "triangles": 23456,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 5,
+    "id": "INT-092",
+    "nome": "castical",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-092_castical.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-05_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-092_castical.png",
+    "triangles": 10686,
+    "max_dimension_m_estimada": 0.3
+  }
+]

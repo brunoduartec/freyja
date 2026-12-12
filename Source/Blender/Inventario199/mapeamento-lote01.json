@@ -1,0 +1,62 @@
+[
+  {
+    "lote": 1,
+    "id": "INT-104",
+    "nome": "interior estante 125",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-104_interior_estante_125.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-01_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-104_interior_estante_125.png",
+    "triangles": 52148,
+    "max_dimension_m_estimada": 1.25
+  },
+  {
+    "lote": 1,
+    "id": "INT-022",
+    "nome": "cabideiro 080",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-022_cabideiro_080.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-01_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-022_cabideiro_080.png",
+    "triangles": 18644,
+    "max_dimension_m_estimada": 0.8
+  },
+  {
+    "lote": 1,
+    "id": "INT-151",
+    "nome": "teia canto",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-151_teia_canto.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-01_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-151_teia_canto.png",
+    "triangles": 7206,
+    "max_dimension_m_estimada": 0.8
+  },
+  {
+    "lote": 1,
+    "id": "INT-106",
+    "nome": "cesto",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-106_cesto.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-01_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-106_cesto.png",
+    "triangles": 12538,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 1,
+    "id": "INT-090",
+    "nome": "armario alto 090",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-090_armario_alto_090.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-01_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-090_armario_alto_090.png",
+    "triangles": 12286,
+    "max_dimension_m_estimada": 0.9
+  },
+  {
+    "lote": 1,
+    "id": "INT-105",
+    "nome": "barril baixo",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-105_barril_baixo.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-01_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-105_barril_baixo.png",
+    "triangles": 14102,
+    "max_dimension_m_estimada": 0.6
+  }
+]

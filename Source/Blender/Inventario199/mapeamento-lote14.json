@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 14,
+    "id": "INT-050",
+    "nome": "radio",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-050_radio.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-14_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-050_radio.png",
+    "triangles": 15366,
+    "max_dimension_m_estimada": 0.4
+  },
+  {
+    "lote": 14,
+    "id": "INT-049",
+    "nome": "relogio",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-049_relogio.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-14_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-049_relogio.png",
+    "triangles": 7542,
+    "max_dimension_m_estimada": 0.4
+  },
+  {
+    "lote": 14,
+    "id": "INT-085",
+    "nome": "roupas conserto",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-085_roupas_conserto.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-14_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-085_roupas_conserto.png",
+    "triangles": 37444,
+    "max_dimension_m_estimada": 1.0
+  },
+  {
+    "lote": 14,
+    "id": "INT-098",
+    "nome": "sino",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-098_sino.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-14_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-098_sino.png",
+    "triangles": 14788,
+    "max_dimension_m_estimada": 0.6
+  }
+]

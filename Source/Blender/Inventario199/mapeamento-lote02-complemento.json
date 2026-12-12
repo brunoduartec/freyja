@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 2,
+    "id": "INT-152",
+    "nome": "entulho pequeno",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-152_entulho_pequeno.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-02_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-152_entulho_pequeno.png",
+    "triangles": 3084,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 2,
+    "id": "INT-150",
+    "nome": "lampiao mina",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-150_lampiao_mina.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-02_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-150_lampiao_mina.png",
+    "triangles": 9346,
+    "max_dimension_m_estimada": 0.4
+  }
+]

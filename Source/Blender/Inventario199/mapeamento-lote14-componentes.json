@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 14,
+    "id": "INT-052",
+    "nome": "sofa",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-052_sofa.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-14_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-052_sofa.png",
+    "triangles": 24398,
+    "max_dimension_m_estimada": 1.8
+  },
+  {
+    "lote": 14,
+    "id": "INT-120",
+    "nome": "suporte varas 220",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-120_suporte_varas_220.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-14_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-120_suporte_varas_220.png",
+    "triangles": 19032,
+    "max_dimension_m_estimada": 2.2
+  }
+]

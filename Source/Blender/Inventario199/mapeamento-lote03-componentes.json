@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 3,
+    "id": "INT-005",
+    "nome": "prateleira leve 090",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-005_prateleira_leve_090.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-03_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-005_prateleira_leve_090.png",
+    "triangles": 8184,
+    "max_dimension_m_estimada": 0.9
+  },
+  {
+    "lote": 3,
+    "id": "INT-109",
+    "nome": "sacos graos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-109_sacos_graos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-03_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-109_sacos_graos.png",
+    "triangles": 26028,
+    "max_dimension_m_estimada": 0.65
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 12,
+    "id": "INT-048",
+    "nome": "interior cadeira de madeira",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-048_interior_cadeira_de_madeira.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-12_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-048_interior_cadeira_de_madeira.png",
+    "triangles": 17372,
+    "max_dimension_m_estimada": 0.9
+  },
+  {
+    "lote": 12,
+    "id": "INT-156",
+    "nome": "lareira caida",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-156_lareira_caida.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-12_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-156_lareira_caida.png",
+    "triangles": 34046,
+    "max_dimension_m_estimada": 1.2
+  }
+]

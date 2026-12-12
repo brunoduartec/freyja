@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 5,
+    "id": "INT-060",
+    "nome": "balanca",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-060_balanca.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-05_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-060_balanca.png",
+    "triangles": 16906,
+    "max_dimension_m_estimada": 0.45
+  },
+  {
+    "lote": 5,
+    "id": "INT-037",
+    "nome": "bau",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-037_bau.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-05_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-037_bau.png",
+    "triangles": 18222,
+    "max_dimension_m_estimada": 1.0
+  }
+]
