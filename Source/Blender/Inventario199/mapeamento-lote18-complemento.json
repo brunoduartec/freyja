@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 18,
+    "id": "INT-129",
+    "nome": "piso",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-129_piso.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-18_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-129_piso.png",
+    "triangles": 42488,
+    "max_dimension_m_estimada": 1.0
+  },
+  {
+    "lote": 18,
+    "id": "INT-131",
+    "nome": "divisoria",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-131_divisoria.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-18_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-131_divisoria.png",
+    "triangles": 25338,
+    "max_dimension_m_estimada": 1.5
+  },
+  {
+    "lote": 18,
+    "id": "INT-136",
+    "nome": "lance interno",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-136_lance_interno.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-18_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-136_lance_interno.png",
+    "triangles": 12742,
+    "max_dimension_m_estimada": 1.0
+  },
+  {
+    "lote": 18,
+    "id": "INT-133",
+    "nome": "divisoria vao",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-133_divisoria_vao.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-18_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-133_divisoria_vao.png",
+    "triangles": 13568,
+    "max_dimension_m_estimada": 1.5
+  }
+]

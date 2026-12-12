@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 13,
+    "id": "INT-013",
+    "nome": "masseira 220",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-013_masseira_220.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-13_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-013_masseira_220.png",
+    "triangles": 28440,
+    "max_dimension_m_estimada": 2.2
+  },
+  {
+    "lote": 13,
+    "id": "INT-014",
+    "nome": "pa pao",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-014_pa_pao.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-13_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-014_pa_pao.png",
+    "triangles": 4728,
+    "max_dimension_m_estimada": 1.0
+  }
+]

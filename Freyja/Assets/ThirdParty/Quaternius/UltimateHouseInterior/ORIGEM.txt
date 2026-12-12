@@ -1,0 +1,5 @@
+Ultimate House Interior Pack — Quaternius
+Licença: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+Origem: https://quaternius.com/packs/ultimatehomeinterior.html
+Conversão GLB: https://github.com/trebeljahr/quaternius-showcase/tree/main/public/glb/house_interior_pack
+Bed_Single_Optimized.glb: malha reduzida de 536 para 482 triângulos; fonte editável em Source/Blender/Quaternius196/Cama_Individual.blend.

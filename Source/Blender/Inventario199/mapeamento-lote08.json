@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 8,
+    "id": "INT-076",
+    "nome": "caixa de pequenos reparos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-076_caixa_de_pequenos_reparos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-08_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-076_caixa_de_pequenos_reparos.png",
+    "triangles": 11786,
+    "max_dimension_m_estimada": 0.5
+  },
+  {
+    "lote": 8,
+    "id": "INT-078",
+    "nome": "caixa de reparo de luminárias",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-078_caixa_de_reparo_de_luminarias.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-08_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-078_caixa_de_reparo_de_luminarias.png",
+    "triangles": 14148,
+    "max_dimension_m_estimada": 0.5
+  }
+]

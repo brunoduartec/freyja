@@ -1,0 +1,572 @@
+[
+  {
+    "lote": 2,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.2125
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-02-S01.png"
+  },
+  {
+    "lote": 2,
+    "segmento": 2,
+    "bounds": [
+      0.2125,
+      0.4125
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-02-S02.png"
+  },
+  {
+    "lote": 2,
+    "segmento": 3,
+    "bounds": [
+      0.4125,
+      0.6125
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-02-S03.png"
+  },
+  {
+    "lote": 2,
+    "segmento": 4,
+    "bounds": [
+      0.6125,
+      0.7375
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-02-S04.png"
+  },
+  {
+    "lote": 2,
+    "segmento": 5,
+    "bounds": [
+      0.7375,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-02-S05.png"
+  },
+  {
+    "lote": 3,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.175
+    ],
+    "axis": 0,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-03-S01.png"
+  },
+  {
+    "lote": 3,
+    "segmento": 2,
+    "bounds": [
+      0.175,
+      0.575
+    ],
+    "axis": 0,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-03-S02.png"
+  },
+  {
+    "lote": 3,
+    "segmento": 3,
+    "bounds": [
+      0.575,
+      0.7291666666666666
+    ],
+    "axis": 0,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-03-S03.png"
+  },
+  {
+    "lote": 3,
+    "segmento": 4,
+    "bounds": [
+      0.7291666666666666,
+      1.01
+    ],
+    "axis": 0,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-03-S04.png"
+  },
+  {
+    "lote": 4,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.1125
+    ],
+    "axis": 0,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-04-S01.png"
+  },
+  {
+    "lote": 4,
+    "segmento": 2,
+    "bounds": [
+      0.1125,
+      0.25833333333333336
+    ],
+    "axis": 0,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-04-S02.png"
+  },
+  {
+    "lote": 4,
+    "segmento": 3,
+    "bounds": [
+      0.25833333333333336,
+      0.9083333333333333
+    ],
+    "axis": 0,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-04-S03.png"
+  },
+  {
+    "lote": 4,
+    "segmento": 4,
+    "bounds": [
+      0.9083333333333333,
+      1.01
+    ],
+    "axis": 0,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-04-S04.png"
+  },
+  {
+    "lote": 5,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.19583333333333333
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-05-S01.png"
+  },
+  {
+    "lote": 5,
+    "segmento": 2,
+    "bounds": [
+      0.19583333333333333,
+      0.3875
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-05-S02.png"
+  },
+  {
+    "lote": 5,
+    "segmento": 3,
+    "bounds": [
+      0.3875,
+      0.7291666666666666
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-05-S03.png"
+  },
+  {
+    "lote": 5,
+    "segmento": 4,
+    "bounds": [
+      0.7291666666666666,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-05-S04.png"
+  },
+  {
+    "lote": 6,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.19583333333333333
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-06-S01.png"
+  },
+  {
+    "lote": 6,
+    "segmento": 2,
+    "bounds": [
+      0.19583333333333333,
+      0.6
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-06-S02.png"
+  },
+  {
+    "lote": 6,
+    "segmento": 3,
+    "bounds": [
+      0.6,
+      0.8791666666666667
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-06-S03.png"
+  },
+  {
+    "lote": 6,
+    "segmento": 4,
+    "bounds": [
+      0.8791666666666667,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-06-S04.png"
+  },
+  {
+    "lote": 8,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.35833333333333334
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-08-S01.png"
+  },
+  {
+    "lote": 8,
+    "segmento": 2,
+    "bounds": [
+      0.35833333333333334,
+      0.6916666666666667
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-08-S02.png"
+  },
+  {
+    "lote": 8,
+    "segmento": 3,
+    "bounds": [
+      0.6916666666666667,
+      0.8458333333333333
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-08-S03.png"
+  },
+  {
+    "lote": 8,
+    "segmento": 4,
+    "bounds": [
+      0.8458333333333333,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-08-S04.png"
+  },
+  {
+    "lote": 10,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.15416666666666667
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-10-S01.png"
+  },
+  {
+    "lote": 10,
+    "segmento": 2,
+    "bounds": [
+      0.15416666666666667,
+      0.3
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-10-S02.png"
+  },
+  {
+    "lote": 10,
+    "segmento": 3,
+    "bounds": [
+      0.3,
+      0.4666666666666667
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-10-S03.png"
+  },
+  {
+    "lote": 10,
+    "segmento": 4,
+    "bounds": [
+      0.4666666666666667,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-10-S04.png"
+  },
+  {
+    "lote": 12,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.21666666666666667
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-12-S01.png"
+  },
+  {
+    "lote": 12,
+    "segmento": 2,
+    "bounds": [
+      0.21666666666666667,
+      0.5791666666666667
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-12-S02.png"
+  },
+  {
+    "lote": 12,
+    "segmento": 3,
+    "bounds": [
+      0.5791666666666667,
+      0.7375
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-12-S03.png"
+  },
+  {
+    "lote": 12,
+    "segmento": 4,
+    "bounds": [
+      0.7375,
+      0.9125
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-12-S04.png"
+  },
+  {
+    "lote": 12,
+    "segmento": 5,
+    "bounds": [
+      0.9125,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-12-S05.png"
+  },
+  {
+    "lote": 13,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.15
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-13-S01.png"
+  },
+  {
+    "lote": 13,
+    "segmento": 2,
+    "bounds": [
+      0.15,
+      0.475
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-13-S02.png"
+  },
+  {
+    "lote": 13,
+    "segmento": 3,
+    "bounds": [
+      0.475,
+      0.7
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-13-S03.png"
+  },
+  {
+    "lote": 13,
+    "segmento": 4,
+    "bounds": [
+      0.7,
+      0.8875
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-13-S04.png"
+  },
+  {
+    "lote": 13,
+    "segmento": 5,
+    "bounds": [
+      0.8875,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-13-S05.png"
+  },
+  {
+    "lote": 14,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.14583333333333334
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-14-S01.png"
+  },
+  {
+    "lote": 14,
+    "segmento": 2,
+    "bounds": [
+      0.14583333333333334,
+      0.2791666666666667
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-14-S02.png"
+  },
+  {
+    "lote": 14,
+    "segmento": 3,
+    "bounds": [
+      0.2791666666666667,
+      0.4875
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-14-S03.png"
+  },
+  {
+    "lote": 14,
+    "segmento": 4,
+    "bounds": [
+      0.4875,
+      0.6375
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-14-S04.png"
+  },
+  {
+    "lote": 14,
+    "segmento": 5,
+    "bounds": [
+      0.6375,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-14-S05.png"
+  },
+  {
+    "lote": 16,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.14166666666666666
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-16-S01.png"
+  },
+  {
+    "lote": 16,
+    "segmento": 2,
+    "bounds": [
+      0.14166666666666666,
+      0.30833333333333335
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-16-S02.png"
+  },
+  {
+    "lote": 16,
+    "segmento": 3,
+    "bounds": [
+      0.30833333333333335,
+      0.4875
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-16-S03.png"
+  },
+  {
+    "lote": 16,
+    "segmento": 4,
+    "bounds": [
+      0.4875,
+      0.6583333333333333
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-16-S04.png"
+  },
+  {
+    "lote": 16,
+    "segmento": 5,
+    "bounds": [
+      0.6583333333333333,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-16-S05.png"
+  },
+  {
+    "lote": 18,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.36666666666666664
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-18-S01.png"
+  },
+  {
+    "lote": 18,
+    "segmento": 2,
+    "bounds": [
+      0.36666666666666664,
+      0.7583333333333333
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-18-S02.png"
+  },
+  {
+    "lote": 18,
+    "segmento": 3,
+    "bounds": [
+      0.7583333333333333,
+      0.8875
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-18-S03.png"
+  },
+  {
+    "lote": 18,
+    "segmento": 4,
+    "bounds": [
+      0.8875,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-18-S04.png"
+  },
+  {
+    "lote": 19,
+    "segmento": 1,
+    "bounds": [
+      -0.01,
+      0.14583333333333334
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-19-S01.png"
+  },
+  {
+    "lote": 19,
+    "segmento": 2,
+    "bounds": [
+      0.14583333333333334,
+      0.30416666666666664
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-19-S02.png"
+  },
+  {
+    "lote": 19,
+    "segmento": 3,
+    "bounds": [
+      0.30416666666666664,
+      0.44166666666666665
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-19-S03.png"
+  },
+  {
+    "lote": 19,
+    "segmento": 4,
+    "bounds": [
+      0.44166666666666665,
+      1.01
+    ],
+    "axis": 1,
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/analise/Lote-19-S04.png"
+  }
+]

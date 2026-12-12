@@ -1,0 +1,32 @@
+[
+  {
+    "lote": 3,
+    "id": "INT-045",
+    "nome": "poltrona",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-045_poltrona.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-03_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-045_poltrona.png",
+    "triangles": 20148,
+    "max_dimension_m_estimada": 1.0
+  },
+  {
+    "lote": 3,
+    "id": "INT-059",
+    "nome": "arquivo gavetas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-059_arquivo_gavetas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-03_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-059_arquivo_gavetas.png",
+    "triangles": 17270,
+    "max_dimension_m_estimada": 1.4
+  },
+  {
+    "lote": 3,
+    "id": "INT-009",
+    "nome": "bancada preparo 145",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-009_bancada_preparo_145.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-03_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-009_bancada_preparo_145.png",
+    "triangles": 45636,
+    "max_dimension_m_estimada": 1.45
+  }
+]

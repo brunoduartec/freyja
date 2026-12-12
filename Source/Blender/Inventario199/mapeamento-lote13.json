@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 13,
+    "id": "INT-083",
+    "nome": "maquina costura",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-083_maquina_costura.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-13_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-083_maquina_costura.png",
+    "triangles": 25196,
+    "max_dimension_m_estimada": 0.9
+  },
+  {
+    "lote": 13,
+    "id": "INT-071",
+    "nome": "painel ferramentas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-071_painel_ferramentas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-13_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-071_painel_ferramentas.png",
+    "triangles": 24790,
+    "max_dimension_m_estimada": 1.2
+  },
+  {
+    "lote": 13,
+    "id": "INT-015",
+    "nome": "pia bancada 110",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-015_pia_bancada_110.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-13_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-015_pia_bancada_110.png",
+    "triangles": 23276,
+    "max_dimension_m_estimada": 1.1
+  },
+  {
+    "lote": 13,
+    "id": "INT-026",
+    "nome": "prego chapeu",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-026_prego_chapeu.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-13_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-026_prego_chapeu.png",
+    "triangles": 12074,
+    "max_dimension_m_estimada": 0.4
+  }
+]

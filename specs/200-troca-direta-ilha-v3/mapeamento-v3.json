@@ -1,0 +1,2324 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": {
+    "scene": "Assets/_Project/Scenes/Ilha_Principal.unity",
+    "hierarchy": "/Ilha v3 — teste",
+    "inventory": "Referencias/Inventario_Imagens_Freyja/inventario-imagens.csv",
+    "legacyUsage": "specs/184-inventario-interiores/inventario-interiores.csv",
+    "prefabFolder": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs"
+  },
+  "stats": {
+    "sceneRoot": "/Ilha v3 — teste",
+    "sceneNodes": 10240,
+    "prefabs": 114,
+    "matchedPrefabs": 114,
+    "matchedInstances": 789,
+    "unmatchedPrefabs": 0,
+    "structural": 13,
+    "structuralMatched": 13,
+    "nonStructuralPrefabs": 101,
+    "nonStructuralCandidates": 235,
+    "missingINT153": {
+      "id": "INT-153",
+      "item": "poça 140",
+      "prefabPath": null,
+      "prefabAvailable": false,
+      "instances": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/poca_140_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/poca_140_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/poca_140_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/poca_140_04"
+      ],
+      "count": 4,
+      "recommendation": "keep-pending-no-replacement",
+      "evidence": "CSV de inventário marca geometria ausente; o caminho de item é nomeado, mas não há prefab."
+    }
+  },
+  "policy": {
+    "interpretation": "presence paths are candidate instances indicated by semantic name match; this does not authorize replacement. Confirm actual mesh origin, existing final approval, transform/pivot/scale, interaction references, and circulation before replacement.",
+    "structure": "do not replace structural pieces in bulk; defer exact-name matches",
+    "unmatched": "no same-name instance means no safe target established; do not add objects"
+  },
+  "matches": [
+    {
+      "id": "INT-005",
+      "item": "prateleira leve 090",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-005_prateleira_leve_090.prefab",
+      "sceneAlias": "prateleira_leve_090",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Cozinha/prateleira_leve_090_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Cozinha/prateleira_leve_090_02",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Despensa/prateleira_leve_090_01",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/prateleira_leve_090_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-007",
+      "item": "estante paes 180",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-007_estante_paes_180.prefab",
+      "sceneAlias": "estante_paes_180",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/estante_paes_180_01",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/estante_paes_180_02"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-008",
+      "item": "lenha empilhada 140",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-008_lenha_empilhada_140.prefab",
+      "sceneAlias": "lenha_empilhada_140",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Abrigo/lenha_empilhada_140_01",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/lenha_empilhada_140_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-009",
+      "item": "bancada preparo 145",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-009_bancada_preparo_145.prefab",
+      "sceneAlias": "bancada_preparo_145",
+      "instances": 3,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Cozinha/bancada_preparo_145_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Cozinha de conservas/bancada_preparo_145_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Sala/bancada_preparo_145_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-010",
+      "item": "estoque despensa",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-010_estoque_despensa.prefab",
+      "sceneAlias": "estoque_despensa",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Despensa/estoque_despensa_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-011",
+      "item": "forno pao 130",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-011_forno_pao_130.prefab",
+      "sceneAlias": "forno_pao_130",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/forno_pao_130_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-012",
+      "item": "grade resfriamento",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-012_grade_resfriamento.prefab",
+      "sceneAlias": "grade_resfriamento",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/grade_resfriamento_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-013",
+      "item": "masseira 220",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-013_masseira_220.prefab",
+      "sceneAlias": "masseira_220",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/masseira_220_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-014",
+      "item": "pa pao",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-014_pa_pao.prefab",
+      "sceneAlias": "pa_pao",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/pa_pao_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-015",
+      "item": "pia bancada 110",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-015_pia_bancada_110.prefab",
+      "sceneAlias": "pia_bancada_110",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Banheiro/pia_bancada_110_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-019",
+      "item": "utensílios de cozinha",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-019_utensilios_de_cozinha.prefab",
+      "sceneAlias": "utensilios_de_cozinha",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Cozinha/utensilios_cozinha_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-020",
+      "item": "cesto pao",
+      "category": "cozinha",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-020_cesto_pao.prefab",
+      "sceneAlias": "cesto_pao",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Cozinha/cesto_pao_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-022",
+      "item": "cabideiro 080",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-022_cabideiro_080.prefab",
+      "sceneAlias": "cabideiro_080",
+      "instances": 12,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Armário/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília térreo/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília térreo/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Armário/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Armário/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Hall/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Hall/cabideiro_080_02",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Armário/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Armário/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Armário/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Armário/cabideiro_080_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Armário/cabideiro_080_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-023",
+      "item": "armario",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-023_armario.prefab",
+      "sceneAlias": "armario",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília térreo/armario_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília superior/armario_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Cozinha/armario_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Quarto do casal/armario_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-024",
+      "item": "cama casal",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-024_cama_casal.prefab",
+      "sceneAlias": "cama_casal",
+      "instances": 5,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília superior/cama_casal_01",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Quarto do casal/cama_casal_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Quarto do casal/cama_casal_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Quarto de Elisa/cama_casal_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Quarto do casal/cama_casal_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-025",
+      "item": "botas",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-025_botas.prefab",
+      "sceneAlias": "botas",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília térreo/botas_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Sala/botas_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-026",
+      "item": "prego chapeu",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-026_prego_chapeu.prefab",
+      "sceneAlias": "prego_chapeu",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília superior/prego_chapeu_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-027",
+      "item": "xale",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-027_xale.prefab",
+      "sceneAlias": "xale",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Quarto de Teresa/xale_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-028",
+      "item": "chinelos",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-028_chinelos.prefab",
+      "sceneAlias": "chinelos",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Quarto de Elisa/chinelos_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-033",
+      "item": "berco",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-033_berco.prefab",
+      "sceneAlias": "berco",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Quarto do casal/berco_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-034",
+      "item": "mesinha helena",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-034_mesinha_helena.prefab",
+      "sceneAlias": "mesinha_helena",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Quarto de Nina/mesinha_helena_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Quarto do casal/mesinha_helena_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-035",
+      "item": "criado despertador",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-035_criado_despertador.prefab",
+      "sceneAlias": "criado_despertador",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Quarto do casal/criado_despertador_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-036",
+      "item": "mesinha caderninho",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-036_mesinha_caderninho.prefab",
+      "sceneAlias": "mesinha_caderninho",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Quarto de Osvaldo/mesinha_caderninho_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-037",
+      "item": "bau",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-037_bau.prefab",
+      "sceneAlias": "bau",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Quarto de Raul/bau_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Quarto de Dalva/bau_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-038",
+      "item": "caixa cadeado",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-038_caixa_cadeado.prefab",
+      "sceneAlias": "caixa_cadeado",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Quarto de Nina/caixa_cadeado_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-039",
+      "item": "banquinho macacao",
+      "category": "quarto",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-039_banquinho_macacao.prefab",
+      "sceneAlias": "banquinho_macacao",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Quarto de Raul/banquinho_macacao_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-043",
+      "item": "mesa coletiva 150",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-043_mesa_coletiva_150.prefab",
+      "sceneAlias": "mesa_coletiva_150",
+      "instances": 3,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Cozinha/mesa_coletiva_150_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Reuniões/mesa_coletiva_150_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Reuniões/mesa_coletiva_150_02"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-044",
+      "item": "cadeira madeira",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-044_cadeira_madeira.prefab",
+      "sceneAlias": "cadeira_madeira",
+      "instances": 3,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/cadeira_madeira_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Arquivo/cadeira_madeira_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Sala/cadeira_madeira_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-045",
+      "item": "poltrona",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-045_poltrona.prefab",
+      "sceneAlias": "poltrona",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Quarto/poltrona_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Quarto de Teresa/poltrona_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Sala/poltrona_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Sala/poltrona_02"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-046",
+      "item": "caixas fotos",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-046_caixas_fotos.prefab",
+      "sceneAlias": "caixas_fotos",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Arquivo/caixas_fotos_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-047",
+      "item": "fotografia salao",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-047_fotografia_salao.prefab",
+      "sceneAlias": "fotografia_salao",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Reuniões/fotografia_salao_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-048",
+      "item": "interior cadeira de madeira",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-048_interior_cadeira_de_madeira.prefab",
+      "sceneAlias": "interior_cadeira_de_madeira",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Cais_Modular_171/Interior/interior_cadeira_de_madeira_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-049",
+      "item": "relogio",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-049_relogio.prefab",
+      "sceneAlias": "relogio",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília térreo/relogio_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-050",
+      "item": "radio",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-050_radio.prefab",
+      "sceneAlias": "radio",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Sala/radio_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-052",
+      "item": "sofa",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-052_sofa.prefab",
+      "sceneAlias": "sofa",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Sala/sofa_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-053",
+      "item": "aparador contas",
+      "category": "sala",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-053_aparador_contas.prefab",
+      "sceneAlias": "aparador_contas",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Sala/aparador_contas_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-055",
+      "item": "papeis",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-055_papeis.prefab",
+      "sceneAlias": "papeis",
+      "instances": 12,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Registro/papeis_01",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Carga/papeis_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília térreo/papeis_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília superior/papeis_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília superior/papeis_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/papeis_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/papeis_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/papeis_03",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Arquivo pessoal/papeis_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Quarto de Clara/papeis_01",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Quarto de Rita/papeis_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Quarto de Luana/papeis_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-056",
+      "item": "atas amarradas",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-056_atas_amarradas.prefab",
+      "sceneAlias": "atas_amarradas",
+      "instances": 7,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/atas_amarradas_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/atas_amarradas_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/atas_amarradas_03",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/atas_amarradas_04",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Arquivo pessoal/atas_amarradas_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Arquivo pessoal/atas_amarradas_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Arquivo pessoal/atas_amarradas_03"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-058",
+      "item": "interior mesa de registro 105",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-058_interior_mesa_de_registro_105.prefab",
+      "sceneAlias": "interior_mesa_de_registro_105",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Registro/interior_mesa_de_registro_105_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/interior_mesa_de_registro_105_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Arquivo/interior_mesa_de_registro_105_01",
+        "/Ilha v3 — teste/Cais_Modular_171/Interior/interior_mesa_de_registro_105_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-059",
+      "item": "arquivo gavetas",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-059_arquivo_gavetas.prefab",
+      "sceneAlias": "arquivo_gavetas",
+      "instances": 3,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Arquivo/arquivo_gavetas_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Arquivo/arquivo_gavetas_02",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Arquivo/arquivo_gavetas_03"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-060",
+      "item": "balanca",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-060_balanca.prefab",
+      "sceneAlias": "balanca",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Carga/balanca_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-061",
+      "item": "interior mesa de triagem 140",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-061_interior_mesa_de_triagem_140.prefab",
+      "sceneAlias": "interior_mesa_de_triagem_140",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Pescado/interior_mesa_de_triagem_140_01",
+        "/Ilha v3 — teste/Cais_Modular_171/Interior/interior_mesa_de_triagem_140_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-062",
+      "item": "mural avisos",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-062_mural_avisos.prefab",
+      "sceneAlias": "mural_avisos",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/mural_avisos_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Hall/mural_avisos_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-063",
+      "item": "balanca pratos",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-063_balanca_pratos.prefab",
+      "sceneAlias": "balanca_pratos",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/balanca_pratos_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-064",
+      "item": "balcao venda 210",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-064_balcao_venda_210.prefab",
+      "sceneAlias": "balcao_venda_210",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/balcao_venda_210_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-065",
+      "item": "bancada mineracao",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-065_bancada_mineracao.prefab",
+      "sceneAlias": "bancada_mineracao",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Ruína (entrada da mina)/Construção — Ruina_179/Ruína/bancada_mineracao_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-066",
+      "item": "cavalete oficina 105",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-066_cavalete_oficina_105.prefab",
+      "sceneAlias": "cavalete_oficina_105",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Reparo/cavalete_oficina_105_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-067",
+      "item": "estojo facas",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-067_estojo_facas.prefab",
+      "sceneAlias": "estojo_facas",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília superior/estojo_facas_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-068",
+      "item": "expositor caixas 300",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-068_expositor_caixas_300.prefab",
+      "sceneAlias": "expositor_caixas_300",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Banca/expositor_caixas_300_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-069",
+      "item": "mapa ilha",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-069_mapa_ilha.prefab",
+      "sceneAlias": "mapa_ilha",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/mapa_ilha_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-070",
+      "item": "motor de popa",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-070_motor_de_popa.prefab",
+      "sceneAlias": "motor_de_popa",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Reparo/motor_de_popa_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Sala-cozinha/motor_de_popa_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-071",
+      "item": "painel ferramentas",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-071_painel_ferramentas.prefab",
+      "sceneAlias": "painel_ferramentas",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Ruína (entrada da mina)/Construção — Ruina_179/Ruína/painel_ferramentas_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-072",
+      "item": "quadro escalas",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-072_quadro_escalas.prefab",
+      "sceneAlias": "quadro_escalas",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/quadro_escalas_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-073",
+      "item": "enxadas",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-073_enxadas.prefab",
+      "sceneAlias": "enxadas",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Sala/enxadas_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-074",
+      "item": "almanaque",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-074_almanaque.prefab",
+      "sceneAlias": "almanaque",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Quarto de Mauro/almanaque_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-075",
+      "item": "bandeja de ferragens",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-075_bandeja_de_ferragens.prefab",
+      "sceneAlias": "bandeja_de_ferragens",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Depósito/bandeja_ferragens_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-076",
+      "item": "caixa de pequenos reparos",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-076_caixa_de_pequenos_reparos.prefab",
+      "sceneAlias": "caixa_de_pequenos_reparos",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Sala de costura/caixa_pequenos_reparos_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-077",
+      "item": "caixa de peças de calha",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-077_caixa_de_pecas_de_calha.prefab",
+      "sceneAlias": "caixa_de_pecas_de_calha",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Sala/caixa_pecas_calha_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Depósito/caixa_pecas_calha_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-078",
+      "item": "caixa de reparo de luminárias",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-078_caixa_de_reparo_de_luminarias.prefab",
+      "sceneAlias": "caixa_de_reparo_de_luminarias",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Sala/caixa_reparo_luminarias_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-079",
+      "item": "cesta de costura",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-079_cesta_de_costura.prefab",
+      "sceneAlias": "cesta_de_costura",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Sala de costura/cesta_costura_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-080",
+      "item": "maleta de atendimento",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-080_maleta_de_atendimento.prefab",
+      "sceneAlias": "maleta_de_atendimento",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Depósito/maleta_atendimento_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-083",
+      "item": "maquina costura",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-083_maquina_costura.prefab",
+      "sceneAlias": "maquina_costura",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Sala de costura/maquina_costura_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-084",
+      "item": "manequim",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-084_manequim.prefab",
+      "sceneAlias": "manequim",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Sala de costura/manequim_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-085",
+      "item": "roupas conserto",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-085_roupas_conserto.prefab",
+      "sceneAlias": "roupas_conserto",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Sala de costura/roupas_conserto_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-086",
+      "item": "armario enfermagem",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-086_armario_enfermagem.prefab",
+      "sceneAlias": "armario_enfermagem",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Sala/armario_enfermagem_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-087",
+      "item": "bancada frascos",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-087_bancada_frascos.prefab",
+      "sceneAlias": "bancada_frascos",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Sala/bancada_frascos_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-088",
+      "item": "estante cadernos pedidos",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-088_estante_cadernos_pedidos.prefab",
+      "sceneAlias": "estante_cadernos_pedidos",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Quarto de Rita/estante_cadernos_pedidos_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-089",
+      "item": "mapa calhas",
+      "category": "trabalho/oficina",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-089_mapa_calhas.prefab",
+      "sceneAlias": "mapa_calhas",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Sala/mapa_calhas_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-090",
+      "item": "armario alto 090",
+      "category": "igreja/escola",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-090_armario_alto_090.prefab",
+      "sceneAlias": "armario_alto_090",
+      "instances": 8,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Quarto/armario_alto_090_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Quarto de Clara/armario_alto_090_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/armario_alto_090_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/armario_alto_090_02",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Quarto do casal/armario_alto_090_01",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Sacristia/armario_alto_090_01",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Sacristia/armario_alto_090_02",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Quarto do casal/armario_alto_090_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-091",
+      "item": "carteira",
+      "category": "igreja/escola",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-091_carteira.prefab",
+      "sceneAlias": "carteira",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/carteira_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/carteira_02",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/carteira_03",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/carteira_04"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-092",
+      "item": "castical",
+      "category": "igreja/escola",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-092_castical.prefab",
+      "sceneAlias": "castical",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Nave/castical_01",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Nave/castical_02"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-094",
+      "item": "altar 200",
+      "category": "igreja/escola",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-094_altar_200.prefab",
+      "sceneAlias": "altar_200",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Nave/altar_200_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-095",
+      "item": "corda sino",
+      "category": "igreja/escola",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-095_corda_sino.prefab",
+      "sceneAlias": "corda_sino",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Torre/corda_sino_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-096",
+      "item": "escada mao",
+      "category": "igreja/escola",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-096_escada_mao.prefab",
+      "sceneAlias": "escada_mao",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Torre/escada_mao_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-097",
+      "item": "globo",
+      "category": "igreja/escola",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-097_globo.prefab",
+      "sceneAlias": "globo",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/globo_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-098",
+      "item": "sino",
+      "category": "igreja/escola",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-098_sino.prefab",
+      "sceneAlias": "sino",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Torre/sino_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-104",
+      "item": "interior estante 125",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-104_interior_estante_125.prefab",
+      "sceneAlias": "interior_estante_125",
+      "instances": 18,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Reparo/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Sala-cozinha/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Quarto de Teresa/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Sótão de livros/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/interior_estante_125_02",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/interior_estante_125_03",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/interior_estante_125_04",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Reuniões/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Reuniões/interior_estante_125_02",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Quarto de Osvaldo/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Quarto de Luana/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Sala/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Quarto de Duda/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Quarto do casal/interior_estante_125_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Depósito/interior_estante_125_01",
+        "/Ilha v3 — teste/Cais_Modular_171/Interior/interior_estante_125_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": "Estante atual anteriormente aprovada; modelo adicional recebido no lote 1."
+    },
+    {
+      "id": "INT-105",
+      "item": "barril baixo",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-105_barril_baixo.prefab",
+      "sceneAlias": "barril_baixo",
+      "instances": 8,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Fachada/barril_baixo_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Abrigo/barril_baixo_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília térreo/barril_baixo_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/barril_baixo_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/barril_baixo_02",
+        "/Ilha v3 — teste/Cais_Modular_171/Objetos/barril_baixo_01",
+        "/Ilha v3 — teste/Cais_Modular_171/Objetos/barril_baixo_02",
+        "/Ilha v3 — teste/Cais_Modular_171/Objetos/barril_baixo_03"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-106",
+      "item": "cesto",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-106_cesto.prefab",
+      "sceneAlias": "cesto",
+      "instances": 8,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Mobília térreo/cesto_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília térreo/cesto_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Cozinha/cesto_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Escola/cesto_01",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/cesto_01",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/cesto_02",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/cesto_03",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Sala de costura/cesto_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-109",
+      "item": "sacos graos",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-109_sacos_graos.prefab",
+      "sceneAlias": "sacos_graos",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/sacos_graos_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/sacos_graos_02",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Estoque/sacos_graos_01",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Padaria/sacos_graos_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-110",
+      "item": "interior suporte de rede",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-110_interior_suporte_de_rede.prefab",
+      "sceneAlias": "interior_suporte_de_rede",
+      "instances": 3,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Pescado/interior_suporte_de_rede_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília térreo/interior_suporte_de_rede_01",
+        "/Ilha v3 — teste/Cais_Modular_171/Interior/interior_suporte_de_rede_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-111",
+      "item": "caixa couves",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-111_caixa_couves.prefab",
+      "sceneAlias": "caixa_couves",
+      "instances": 3,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/caixa_couves_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Banca/caixa_couves_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Cozinha de conservas/caixa_couves_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-112",
+      "item": "caixa laranjas",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-112_caixa_laranjas.prefab",
+      "sceneAlias": "caixa_laranjas",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Loja/caixa_laranjas_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Banca/caixa_laranjas_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-113",
+      "item": "caixa tomates",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-113_caixa_tomates.prefab",
+      "sceneAlias": "caixa_tomates",
+      "instances": 3,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Estoque/caixa_tomates_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Banca/caixa_tomates_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Cozinha de conservas/caixa_tomates_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-114",
+      "item": "estrado carga 090",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-114_estrado_carga_090.prefab",
+      "sceneAlias": "estrado_carga_090",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Estoque/estrado_carga_090_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Estoque/estrado_carga_090_02"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-116",
+      "item": "suporte remos",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-116_suporte_remos.prefab",
+      "sceneAlias": "suporte_remos",
+      "instances": 2,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília térreo/suporte_remos_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília térreo/suporte_remos_02"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-117",
+      "item": "cesto papeis cadernos",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-117_cesto_papeis_cadernos.prefab",
+      "sceneAlias": "cesto_papeis_cadernos",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escritório de avisos/cesto_papeis_cadernos_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-118",
+      "item": "escoras pilha",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-118_escoras_pilha.prefab",
+      "sceneAlias": "escoras_pilha",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/escoras_pilha_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-119",
+      "item": "latas querosene",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-119_latas_querosene.prefab",
+      "sceneAlias": "latas_querosene",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Estoque/latas_querosene_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-120",
+      "item": "suporte varas 220",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-120_suporte_varas_220.prefab",
+      "sceneAlias": "suporte_varas_220",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Mobília térreo/suporte_varas_220_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-121",
+      "item": "caixa de sementes",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-121_caixa_de_sementes.prefab",
+      "sceneAlias": "caixa_de_sementes",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Quarto de Elisa/caixa_sementes_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-123",
+      "item": "cesto de ovos",
+      "category": "depósito/pesca",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-123_cesto_de_ovos.prefab",
+      "sceneAlias": "cesto_de_ovos",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Cozinha/cesto_ovos_01"
+      ],
+      "matchConfidence": "equivalent scene alias confirmed by path semantics; verify mesh origin visually",
+      "recommendation": "candidate-review",
+      "notes": "",
+      "evidence": "CSV item and existing v3 hierarchy use distinct but semantically equivalent names; confirm identity and final status before replacement."
+    },
+    {
+      "id": "INT-129",
+      "item": "piso",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-129_piso.prefab",
+      "sceneAlias": "piso",
+      "instances": 337,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_01",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_02",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_03",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_04",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_05",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_06",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_07",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_08",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_09",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_10",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_11",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_12",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_13",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_14",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_15",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_16",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_17",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_18",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_19",
+        "/Ilha v3 — teste/Lotes/Galpão do cais/Construção — Armazem_Modular_172/Piso/piso_20",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/piso_11",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_10",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_11",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/piso_12",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_11",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_12",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_13",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_14",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/piso_15",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/piso_01",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/piso_02",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/piso_03",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/piso_04",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/piso_05",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/piso_06",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/piso_11",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_10",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_11",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/piso_12",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_11",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_12",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_13",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/piso_14",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_02",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_03",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_04",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_05",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_06",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_07",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_08",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_09",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_10",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_11",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Piso/piso_12",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_02",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_03",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_04",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_05",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_06",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_07",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_08",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_09",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_10",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_11",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_12",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_13",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_14",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_15",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_16",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_17",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_18",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_19",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_20",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_21",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_22",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_23",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Piso/piso_24",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_10",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_11",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/piso_12",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_11",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_12",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_13",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/piso_14",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_01",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_02",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_03",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_04",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_05",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_06",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_07",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_08",
+        "/Ilha v3 — teste/Lotes/Padaria/Construção — Padaria_181/Piso/piso_09",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/piso_11",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_01",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_02",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_03",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_04",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_05",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_06",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_07",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_08",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_09",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_10",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_11",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_12",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_13",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_14",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_15",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_16",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_17",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_18",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_19",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_20",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_21",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_22",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_23",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_24",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_25",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_26",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_27",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_28",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_29",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_30",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_31",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_32",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_33",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Piso/piso_34",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Presbitério/piso_01",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Presbitério/piso_02",
+        "/Ilha v3 — teste/Lotes/Igreja/Construção — Igreja_180/Presbitério/piso_03",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_10",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_11",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/piso_12",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_11",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_12",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_13",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/piso_14",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_10",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_11",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/piso_12",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_11",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_12",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_13",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/piso_14",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_02",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_03",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_04",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_05",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_06",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_07",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_08",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/piso_09",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_02",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_03",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_04",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_05",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_06",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_07",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_08",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_09",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_10",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/piso_11"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-131",
+      "item": "divisoria",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-131_divisoria.prefab",
+      "sceneAlias": "divisoria",
+      "instances": 144,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Piso superior/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Térreo/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Piso superior/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Térreo/divisoria_11",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Piso superior/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Divisória/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Divisória/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Divisória/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Piso superior/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Piso superior/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Piso superior/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Térreo/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_10",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_11",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_12",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_13",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_14",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Piso superior/divisoria_15",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Térreo/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_02",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_03",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_04",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_05",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_06",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_07",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_08",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_09",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Piso superior/divisoria_10"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-133",
+      "item": "divisoria vao",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-133_divisoria_vao.prefab",
+      "sceneAlias": "divisoria_vao",
+      "instances": 10,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Térreo/divisoria_vao_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/divisoria_vao_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Piso superior/divisoria_vao_02",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/divisoria_vao_01",
+        "/Ilha v3 — teste/Lotes/Pires/Construção — B2_Modular_158/divisoria_vao_02",
+        "/Ilha v3 — teste/Lotes/Venda/Construção — Venda_177/Divisória/divisoria_vao_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_vao_01",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_vao_02",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_vao_03",
+        "/Ilha v3 — teste/Lotes/Salão comunitário e escola/Construção — Salao_178/Divisórias/divisoria_vao_04"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-134",
+      "item": "escora torta a",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-134_escora_torta_a.prefab",
+      "sceneAlias": "escora_torta_a",
+      "instances": 8,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_a_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_a_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_a_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_a_04",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_a_05",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_a_06",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_a_07",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_a_08"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-135",
+      "item": "escora torta b",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-135_escora_torta_b.prefab",
+      "sceneAlias": "escora_torta_b",
+      "instances": 8,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_b_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_b_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_b_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_b_04",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_b_05",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_b_06",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_b_07",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_torta_b_08"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-136",
+      "item": "lance interno",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-136_lance_interno.prefab",
+      "sceneAlias": "lance_interno",
+      "instances": 20,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Raul)/Construção — Casa_Marcal_Raul_194/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Marçal (Artur)/Construção — Casa_Marcal_173/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Moura (Cecília)/Construção — Casa_Moura_186/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Faria (Teresa)/Construção — Casa_Faria_185/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Nogueira/Construção — Casa_Nogueira_192/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Seixas/Construção — Casa_Seixas_193/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Batista/Construção — Casa_Batista_189/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Escada/lance_interno_02",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Escada/lance_interno_01",
+        "/Ilha v3 — teste/Lotes/Costa/Construção — Casa_Costa_190/Escada/lance_interno_02"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-137",
+      "item": "trilhos tortos b",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-137_trilhos_tortos_b.prefab",
+      "sceneAlias": "trilhos_tortos_b",
+      "instances": 8,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_b_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_b_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_b_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_b_04",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_b_05",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_b_06",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_b_07",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_b_08"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-138",
+      "item": "trilhos tortos a",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-138_trilhos_tortos_a.prefab",
+      "sceneAlias": "trilhos_tortos_a",
+      "instances": 5,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_a_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_a_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_a_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_a_04",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_a_05"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-139",
+      "item": "escora quebrada",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-139_escora_quebrada.prefab",
+      "sceneAlias": "escora_quebrada",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_quebrada_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_quebrada_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_quebrada_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/escora_quebrada_04"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-140",
+      "item": "trilhos tortos c",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-140_trilhos_tortos_c.prefab",
+      "sceneAlias": "trilhos_tortos_c",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_c_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_c_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_c_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Trilhos/trilhos_tortos_c_04"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-141",
+      "item": "viga rachada",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-141_viga_rachada.prefab",
+      "sceneAlias": "viga_rachada",
+      "instances": 4,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/viga_rachada_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/viga_rachada_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/viga_rachada_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Escoras/viga_rachada_04"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-142",
+      "item": "galeria tunel",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-142_galeria_tunel.prefab",
+      "sceneAlias": "galeria_tunel",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Galeria/galeria_tunel_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-143",
+      "item": "guarda escada 324",
+      "category": "estrutura",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-143_guarda_escada_324.prefab",
+      "sceneAlias": "guarda_escada_324",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Gomes/Construção — Casa_Gomes_176/Escada/guarda_escada_324_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "hold-structural",
+      "notes": ""
+    },
+    {
+      "id": "INT-150",
+      "item": "lampiao mina",
+      "category": "iluminação",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-150_lampiao_mina.prefab",
+      "sceneAlias": "lampiao_mina",
+      "instances": 5,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Lampiões/lampiao_mina_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Lampiões/lampiao_mina_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Lampiões/lampiao_mina_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Lampiões/lampiao_mina_04",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Lampiões/lampiao_mina_05"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-151",
+      "item": "teia canto",
+      "category": "outros",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-151_teia_canto.prefab",
+      "sceneAlias": "teia_canto",
+      "instances": 10,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_04",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_05",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_06",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_07",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_08",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_09",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Teias/teia_canto_10"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-152",
+      "item": "entulho pequeno",
+      "category": "outros",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-152_entulho_pequeno.prefab",
+      "sceneAlias": "entulho_pequeno",
+      "instances": 5,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/entulho_pequeno_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/entulho_pequeno_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/entulho_pequeno_03",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/entulho_pequeno_04",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/entulho_pequeno_05"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-154",
+      "item": "pedras caidas",
+      "category": "outros",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-154_pedras_caidas.prefab",
+      "sceneAlias": "pedras_caidas",
+      "instances": 3,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/pedras_caidas_01",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/pedras_caidas_02",
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/pedras_caidas_03"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-155",
+      "item": "entulho",
+      "category": "outros",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-155_entulho.prefab",
+      "sceneAlias": "entulho",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Ruína (entrada da mina)/Construção — Ruina_179/Ruína/entulho_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-156",
+      "item": "lareira caida",
+      "category": "outros",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-156_lareira_caida.prefab",
+      "sceneAlias": "lareira_caida",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Ruína (entrada da mina)/Construção — Ruina_179/Ruína/lareira_caida_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-157",
+      "item": "placa mina grande",
+      "category": "outros",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-157_placa_mina_grande.prefab",
+      "sceneAlias": "placa_mina_grande",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Placa/placa_mina_grande_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-158",
+      "item": "vagonete virado",
+      "category": "outros",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-158_vagonete_virado.prefab",
+      "sceneAlias": "vagonete_virado",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Mina — túnel 183/Tunel_183/Objetos/vagonete_virado_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    },
+    {
+      "id": "INT-160",
+      "item": "lata escondida",
+      "category": "outros",
+      "prefabPath": "Freyja/Assets/_Project/Art/PropsInventario199/Prefabs/INT-160_lata_escondida.prefab",
+      "sceneAlias": "lata_escondida",
+      "instances": 1,
+      "paths": [
+        "/Ilha v3 — teste/Lotes/Neves/Construção — Casa_Neves_187/Quarto de Duda/lata_escondida_01"
+      ],
+      "matchConfidence": "exact semantic name after normalizing Portuguese connectors; instance still needs source/visual check",
+      "recommendation": "candidate-review",
+      "notes": ""
+    }
+  ]
+}
