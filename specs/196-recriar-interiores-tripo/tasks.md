@@ -51,3 +51,8 @@
 
 - [x] Gerar pelo Tripo com a referência aprovada e preparar no Blender. Foram 40 créditos para geração e 10 para conversão. Saldo consultado: 655 (US$ 6,55).
 - [x] Substituir 21 ocorrências na cena em Play Mode. O inventário registra 19 por contar o prefab da Casa Marçal uma vez, embora haja duas instâncias ativas. Preservados 21 colisores e validadas 126 amostras sobre as tábuas. Malha com 500 triângulos e textura 256 × 256. [Captura na igreja](evidencias/INT-040-banco-igreja.png). A compilação passou e o Unity Search manteve a exceção preexistente.
+
+### Cama individual gratuita
+
+- [x] T026 Integrar Bed_Single CC0 do Quaternius nas 15 camas da Ilha v3. Fonte e licença em Assets/ThirdParty/Quaternius/UltimateHouseInterior/ORIGEM.txt. Otimizada para 482 triângulos.
+- [x] T027 Reabrir e conferir em Play Mode. Treze cabeceiras com folga 0–5 mm em três pontos, duas (Nina e Osvaldo) com apoio em dois pontos e abertura no terceiro. Não houve validação completa de navegação ou das aberturas. Console sem erros. [Captura](evidencias/INT-021-cama-quaternius.png).

@@ -21,3 +21,7 @@ Gerar a imagem aprovada de INT-054 no Tripo. Conferir os seis volumes, as separa
 ### Revisão dos livros
 
 Separar a malha existente pelo MCP do Blender e identificar as lombadas comparando as duas faces da textura. Importar seis malhas com pivôs próprios. Posicionar e orientar cada livro individualmente nos 22 pontos da Ilha v3, conferindo apoio e acesso.
+
+## Cama individual Quaternius
+
+Integrar o modelo Bed_Single aprovado, preservando dimensões e colisores, e aproximar a cabeceira da parede nos quartos em que houver espaço. Conferir circulação, contato e limites em cada ocorrência.

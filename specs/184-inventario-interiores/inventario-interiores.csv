@@ -19,7 +19,7 @@ fogão de ferro compacto,cozinha,biblioteca,só na biblioteca: Interior | fogão
 louça e potes,cozinha,biblioteca,só na biblioteca: Interior | louça e potes,0.55,0.26,0.23,,0,152,Interior | louça e potes
 utensílios de cozinha,cozinha,biblioteca,Art/Environment/CasaNogueira192/utensilios_cozinha.fbx,0.36,0.22,0.07,Casa Nogueira 1,1,152,Interior | utensílios de cozinha
 cesto pao,cozinha,modelado nas specs,Art/Environment/CasaNogueira192/cesto_pao.fbx,0.45,0.43,0.7,Casa Nogueira 1,1,192,
-cama individual,quarto,kit B2,Art/Environment/B2Modular158/cama_individual.fbx,0.92,1.78,0.75,Casa B2 (piloto) 1; Casa Batista 1; Casa Faria 2; Casa Gomes 2; Casa Marçal 1; Casa Marçal (Raul) 2; Casa Moura 1; Casa Neves 2; Casa Nogueira 1; Casa Seixas 2,15,158,
+cama individual,quarto,Quaternius,Assets/ThirdParty/Quaternius/UltimateHouseInterior/Bed_Single_Optimized.glb,0.92,1.78,0.75,Casa B2 (piloto) 1; Casa Batista 1; Casa Faria 2; Casa Gomes 2; Casa Marçal 1; Casa Marçal (Raul) 2; Casa Moura 1; Casa Neves 2; Casa Nogueira 1; Casa Seixas 2,15,158,
 cabideiro 080,quarto,biblioteca,Art/Environment/CasaMarcal173/cabideiro_080.fbx; Art/Environment/Salao178/cabideiro_080.fbx,0.78,0.17,0.12,Casa Batista 1; Casa Costa 1; Casa Faria 1; Casa Gomes 1; Casa Marçal 1; Casa Marçal (Raul) 1; Casa Moura 1; Casa Neves 1; Casa Nogueira 1; Casa Seixas 1; Salão 2,12,173,Interior | cabideiro de parede 080
 armario,quarto,kit B2,Art/Environment/B2Modular158/armario.fbx,1.04,0.5,0.92,Casa B2 (piloto) 1; Casa Costa 1; Casa Faria 1; Casa Marçal 2,5,158,
 cama casal,quarto,kit B2,Art/Environment/B2Modular158/cama_casal.fbx,1.38,1.89,0.89,Casa B2 (piloto) 1; Casa Batista 1; Casa Costa 1; Casa Marçal 1; Casa Neves 1; Casa Nogueira 1,6,158,
