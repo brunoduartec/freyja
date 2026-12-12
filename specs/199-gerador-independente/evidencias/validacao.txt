@@ -1,0 +1,11 @@
+Unity 6000.3.25f1 — 12/12/2026
+Projeto: /Users/bruno.duartec/Documents/Projects/Freyja/Freyja
+Cena real: Assets/_Project/Scenes/Ilha_Principal.unity
+
+Referência: código/layout HEAD, geração na cena original em memória. Depois, versão 199 em cópia da cena, removendo Island023, Luzes noturnas da vila, Bote dos visitantes e Barco do pescador. Segunda geração consecutiva na mesma cópia.
+Relatórios das três gerações idênticos: SHA-256 286c251211c440f057898830595c5bb963b440cf5d282613f1506452bb8e35c7. Arquivos relatorio-antes.json e relatorio-depois.json anexos. Ambas geraram 21 lotes, 87 árvores e 0 pedras.
+Comparação dos objetos: para cada Transform, ordenar ordinalmente nome, posição mundial com três casas, quaternion com quatro casas e caminhos dos materiais dos Renderers. Cada uma das três listagens teve 9.886 linhas e SHA-256 3edc5b1e38caa84b1e0e553990352328ec8906269cc69afe7838b5f04a2c8fda. Esse comparativo não prova igualdade de todos os componentes ou propriedades.
+
+Compilação: Unity recompile, 0 erros e 0 avisos. Inspeção SerializedObject dos cinco prefabs, componentes e referências serializadas quebradas: 0. Play Mode iniciado na cópia sem as quatro raízes: cena e raiz v3 presentes, câmera encontrada. Não foi verificado percurso de jogo completo.
+Após limpar Console, ressurgiram erros de meta ausente em org.khronos.unitygltf e erros de referências de NPC hosts e do protótipo ao entrar em Play Mode na cópia sem a ilha antiga; além de erro de comando digitado incorretamente pelo agente. Console limpo não foi alcançado. Integração de NPC é prevista para fase posterior e não foi modificada nesta entrega.
+Ao terminar, backup integral de Assets/_Project/Data/Terrain174 e relatório 174 foi restaurado e comparado sem diferenças; cópia temporária removida. Cena principal reaberta, dirty=false.

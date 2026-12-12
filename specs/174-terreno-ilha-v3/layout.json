@@ -1,4 +1,224 @@
 {
+ "barcos": [
+  {"nome": "Bote dos visitantes", "prefab": "Assets/_Project/Prefabs/Bote_Visitantes.prefab", "dx": -3.0, "y": -0.16, "dz": 4.3, "giro": 90},
+  {"nome": "Barco do pescador", "prefab": "Assets/_Project/Prefabs/Barco_Pescador.prefab", "dx": 1.4, "y": -0.28, "dz": 5.3, "giro": -90}
+ ],
+ "luzes199": {
+ "casas": [
+  {
+   "prefab": "Assets/_Project/Prefabs/Armazem_Modular_172.prefab",
+   "luminaria": "Lampião do percurso 2",
+   "pos": [
+    -1.0,
+    -0.159999967,
+    0.6500015
+   ],
+   "rot": [
+    0.0,
+    0.1305262,
+    0.0,
+    0.9914449
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/B4/B4_Tripo_Interior.prefab",
+   "luminaria": "B4 — Casa da encosta",
+   "pos": [
+    22.1115475,
+    -11.04,
+    -5.556441
+   ],
+   "rot": [
+    0.0,
+    -0.1305262,
+    0.0,
+    0.9914449
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/Casa_Marcal_173.prefab",
+   "luminaria": "B1 — Luz da casa",
+   "pos": [
+    4.50129128,
+    1.40498114,
+    0.119248807
+   ],
+   "rot": [
+    0.0,
+    -1.0,
+    0.0,
+    -6.68747e-08
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/L3/L3_Tripo_Interior.prefab",
+   "luminaria": "L3 — Luz da casa",
+   "pos": [
+    -0.9190099,
+    4.75918,
+    5.280599e-07
+   ],
+   "rot": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/B2_Modular_158.prefab",
+   "luminaria": "B2 — Luz da casa",
+   "pos": [
+    2.989535,
+    1.87619746,
+    -0.0585351
+   ],
+   "rot": [
+    0.0,
+    1.0,
+    0.0,
+    -1.477368e-08
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/B3/B3_Tripo_Interior.prefab",
+   "luminaria": "B3 — Luz da casa",
+   "pos": [
+    1.44483638,
+    2.78302574,
+    -1.339297
+   ],
+   "rot": [
+    0.0,
+    1.00000012,
+    0.0,
+    -5.869912e-08
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/L1/L1_Tripo_Interior.prefab",
+   "luminaria": "L1 — Luz da casa",
+   "pos": [
+    -2.92620635,
+    2.01997471,
+    0.414167553
+   ],
+   "rot": [
+    0.0,
+    -0.7071069,
+    0.0,
+    0.7071067
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/A2/A2_Tripo_Interior.prefab",
+   "luminaria": "A2 — Luz da casa",
+   "pos": [
+    0.687707,
+    4.22546864,
+    -1.92732751
+   ],
+   "rot": [
+    0.0,
+    1.00000012,
+    0.0,
+    -5.869912e-08
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/A4/A4_Tripo_Interior.prefab",
+   "luminaria": "A4 — Luz da casa",
+   "pos": [
+    1.31879854,
+    2.01719713,
+    -1.581058
+   ],
+   "rot": [
+    0.0,
+    1.00000012,
+    0.0,
+    -5.60100482e-08
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/A3/A3_Tripo_Interior.prefab",
+   "luminaria": "A3 — Casa azul",
+   "pos": [
+    -17.552927,
+    -8.04,
+    -3.95200562
+   ],
+   "rot": [
+    0.0,
+    0.08715574,
+    0.0,
+    0.9961947
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/A1/A1_Tripo_Interior.prefab",
+   "luminaria": "A1 — Luz da casa",
+   "pos": [
+    1.038127,
+    1.695817,
+    -1.80244613
+   ],
+   "rot": [
+    0.0,
+    1.0,
+    0.0,
+    -1.48444581e-08
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/L2/L2_Tripo_Interior.prefab",
+   "luminaria": "L2 — Casa de praia",
+   "pos": [
+    1.01760435,
+    -2.825,
+    27.6873379
+   ],
+   "rot": [
+    0.0,
+    -0.08715574,
+    0.0,
+    0.9961947
+   ]
+  },
+  {
+   "prefab": "Assets/_Project/Prefabs/CasasTripo147/L4/L4_Tripo_Interior.prefab",
+   "luminaria": "L4 — Luz da casa",
+   "pos": [
+    1.0308975,
+    1.50838089,
+    -1.26659083
+   ],
+   "rot": [
+    0.0,
+    1.0,
+    0.0,
+    -2.97739575e-08
+   ]
+  }
+ ],
+ "cais_pos": [
+  -7.299998,
+  -0.0200001,
+  -15.6299982
+ ],
+ "cais_rot": [
+  0.0,
+  -0.9914449,
+  0.0,
+  0.130526155
+ ],
+ "gomes_rot": [
+  0.0,
+  -1.0,
+  0.0,
+  -6.68747e-08
+ ]
+},
  "fonte": "planta-ilha-v3 (design/mapa-novo/desenhar.py)",
  "unidade": "m; x leste, z norte; mesma origem da Ilha_Principal",
  "lotes": [
@@ -60,14 +280,7 @@
     "y": 0.0,
     "giro": 0,
     "anexos": {
-     "origem": "Island023/Construções — 12 casas e 5 serviços/L3",
-     "base": "L3_Tripo_Interior",
-     "pecas": [
-      "Fachada e escada L3",
-      "Rampa de colisão L3",
-      "Colisões da varanda L3",
-      "Apoio dos degraus L3"
-     ],
+     "prefab": "Assets/_Project/Prefabs/Anexos_Gomes_L3.prefab",
      "ajustes": [
       {
        "peca": "L3_Paredes/L3_Paredes",

@@ -412,11 +412,10 @@ public static partial class BuildTerrain174
         // Spec 175: chão verde (grama e mata) e areia com as mesmas camadas da ilha atual.
         if (GerarAmbiente)
         {
-            var islandTerrain = Island()?.GetComponentsInChildren<Terrain>(true).FirstOrDefault();
-            var islandLayers = islandTerrain ? islandTerrain.terrainData.terrainLayers : null;
-            TerrainLayer Pick(string ln) => islandLayers?.FirstOrDefault(t => t && t.name == ln);
-            if (Pick("Grass")) { layers[0] = Pick("Grass"); layers[4] = Pick("Grass"); }
-            if (Pick("BeachSand")) layers[1] = Pick("BeachSand");
+            var grass = AssetDatabase.LoadAssetAtPath<TerrainLayer>("Assets/_Project/Art/Environment/Vegetation/Grass032/Ground/Grass.terrainlayer");
+            var sand = AssetDatabase.LoadAssetAtPath<TerrainLayer>("Assets/_Project/WorldBuilder/Demo022/BeachSand.terrainlayer");
+            if (!grass || !sand) throw new InvalidOperationException("Camadas de terreno Grass ou BeachSand ausentes.");
+            layers[0] = layers[4] = grass; layers[1] = sand;
         }
         td.terrainLayers = layers;
         var al = new float[AlphaRes, AlphaRes, 5];
@@ -462,7 +461,7 @@ public static partial class BuildTerrain174
         var tgo = Terrain.CreateTerrainGameObject(td); tgo.name = "Terreno v3 (heightmap)";
         tgo.transform.SetParent(root, false); tgo.transform.localPosition = new Vector3(MinX, BaseY, MinZ); tgo.layer = 8;
         var terrain = tgo.GetComponent<Terrain>(); terrain.heightmapPixelError = 2; terrain.drawInstanced = true;
-        if (GerarAmbiente) { var it = Island()?.GetComponentsInChildren<Terrain>(true).FirstOrDefault(); if (it) terrain.materialTemplate = it.materialTemplate; }
+        if (GerarAmbiente) terrain.materialTemplate = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Terrain-Standard.mat");
 
         // Mar
         if (GerarAmbiente) SeaV3();
@@ -723,18 +722,15 @@ public static partial class BuildTerrain174
         // Anexos copiados da mesma casa na ilha atual (escada, rampa e colisões da varanda), na mesma pose relativa.
         if (l.anexos != null)
         {
-            var src = GameObject.Find((string)l.anexos["origem"])?.transform;
-            var srcBase = src?.Find((string)l.anexos["base"]);
-            if (!srcBase) Debug.LogWarning($"Spec 175: origem dos anexos ausente para {l.name}");
-            else foreach (var n in l.anexos["pecas"])
+            var src = AssetDatabase.LoadAssetAtPath<GameObject>((string)l.anexos["prefab"]);
+            if (!src) throw new InvalidOperationException($"Prefab de anexos ausente para {l.name}");
+            foreach (Transform piece in src.transform)
             {
-                var piece = src.Find((string)n);
-                if (!piece) { Debug.LogWarning($"Spec 175: anexo ausente: {n}"); continue; }
                 var copy = UnityEngine.Object.Instantiate(piece.gameObject, go.transform);
                 copy.name = piece.name;
-                copy.transform.localPosition = srcBase.InverseTransformPoint(piece.position);
-                copy.transform.localRotation = Quaternion.Inverse(srcBase.rotation) * piece.rotation;
-                copy.transform.localScale = piece.lossyScale;
+                copy.transform.localPosition = piece.localPosition;
+                copy.transform.localRotation = piece.localRotation;
+                copy.transform.localScale = piece.localScale;
             }
             // Ajustes só na cópia da v3 (deslocamento no espaço da casa), sem tocar a ilha atual.
             if (l.anexos["ajustes"] != null)
