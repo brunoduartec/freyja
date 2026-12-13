@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 6,
+    "id": "INT-007",
+    "nome": "estante paes 180",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-007_estante_paes_180.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-06_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-007_estante_paes_180.png",
+    "triangles": 31942,
+    "max_dimension_m_estimada": 1.8
+  },
+  {
+    "lote": 6,
+    "id": "INT-070",
+    "nome": "motor de popa",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-070_motor_de_popa.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-06_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-070_motor_de_popa.png",
+    "triangles": 8778,
+    "max_dimension_m_estimada": 1.0
+  }
+]

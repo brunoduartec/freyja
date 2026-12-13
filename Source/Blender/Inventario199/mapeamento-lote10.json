@@ -1,0 +1,32 @@
+[
+  {
+    "lote": 10,
+    "id": "INT-028",
+    "nome": "chinelos",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-028_chinelos.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-10_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-028_chinelos.png",
+    "triangles": 11856,
+    "max_dimension_m_estimada": 0.3
+  },
+  {
+    "lote": 10,
+    "id": "INT-095",
+    "nome": "corda sino",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-095_corda_sino.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-10_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-095_corda_sino.png",
+    "triangles": 13346,
+    "max_dimension_m_estimada": 0.8
+  },
+  {
+    "lote": 10,
+    "id": "INT-035",
+    "nome": "criado despertador",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-035_criado_despertador.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-10_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-035_criado_despertador.png",
+    "triangles": 16678,
+    "max_dimension_m_estimada": 0.6
+  }
+]
