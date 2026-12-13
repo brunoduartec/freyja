@@ -1,6 +1,6 @@
 # Spec 202 — NPCs e rotinas na ilha v3 (E5 da migração 196)
 
-**Branch:** `202-npcs-v3` (sobre `201-pontos-rotina-v3`, pilha local) · **Data:** 12/12/2026 · **Estado:** rascunho, aguardando aprovação do Bruno · **Depende de:** 201
+**Branch:** `202-npcs-v3` · **Data:** 12/12/2026 · **Estado:** aprovada em 13/12/2026 · **Depende de:** trabalho da 201, ainda não validado integralmente
 
 ## Problema
 Todo o elenco vive na ilha antiga: `Elenco da ilha 045` (Artur Marçal, Teresa Faria, Amiga de coral, Amigo de verde) e `Moradores060` (Duda, Elisa, Joaquim e Mauro Neves; Amélia, Sara e Tomás Faria; Helena, Ivo e Luana Batista; Nuno Pires), mais o vendedor Bento Nogueira (`ShopkeeperRoutine`, fora do sistema de agendas). Cada NPC tem `NavMeshAgent`, `IslandWaypointWalker`, `NpcAnimationDriver`, `NpcUnityActivityPorts`, `NpcActivityController` e `NavMeshObstacle`. As 15 agendas JSON existem, mas só rodam na antiga.
@@ -19,7 +19,7 @@ As 15 NPCs com agenda e o Bento passam a existir só na v3, andando pelas suas a
 | Helena, Ivo e Luana Batista | Batista |
 | Nuno Pires | Pires |
 | Bento Nogueira | Venda (dentro do balcão) |
-| Amiga de coral e Amigo de verde | **a definir**: sem casa nas agendas; ficam no largo e na praia, como visitantes |
+| Amiga de coral e Amigo de verde | Largo e praia, respectivamente, como visitantes sem casa nas agendas |
 
 ## Passos
 1. Instanciar os prefabs dos moradores (`Prefabs/Moradores060`, e os de Elenco 045) em `Ilha v3 — teste/Moradores`, em vez de copiar da antiga. Cada um nasce no seu ponto `home` (porta do lote), com `NavMeshAgent` ligado ao NavMesh da v3.
@@ -31,8 +31,11 @@ As 15 NPCs com agenda e o Bento passam a existir só na v3, andando pelas suas a
 ## Aceite
 1. 15 NPCs e o Bento na v3, 0 na ilha antiga; as agendas sem diff.
 2. Dia acelerado inteiro (24 h de jogo) em Play Mode: nenhuma NPC presa por mais de 10 s, caindo, atravessando parede ou fora do NavMesh; relatório `evidencias/dia.json` com a posição de cada NPC de hora em hora e o ponto esperado da agenda.
-3. O Ivo coleta água no chafariz e leva para casa; as NPCs sentam nos bancos do largo.
+3. O Ivo coleta água na cisterna e leva para casa; as NPCs sentam nos bancos do largo.
 4. Console limpo; o prefab de cada NPC não mudou.
 
 ## Fora de escopo
 Diálogos, coletáveis e calendário (E6); NPCs novas para as famílias sem agenda; apagar a antiga (E7).
+
+## Dependência atual
+A implementação da 201 coloca os pontos e objetos na v3, mas as NPCs ainda estão na ilha antiga e não alcançam os quatro objetos de atividade: os 60 caminhos testados foram parciais. A migração precisa validar novamente as duas entregas antes da integração à main. O ponto de água na cisterna foi confirmado por Bruno em 13/12/2026. A região `home` ainda não seleciona uma casa por NPC e deve ser corrigida ou ter o comportamento comprovado para o aceite de entrega de água.
