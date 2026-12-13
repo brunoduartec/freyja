@@ -39,3 +39,6 @@ Diálogos, coletáveis e calendário (E6); NPCs novas para as famílias sem agen
 
 ## Dependência atual
 A implementação da 201 coloca os pontos e objetos na v3, mas as NPCs ainda estão na ilha antiga e não alcançam os quatro objetos de atividade: os 60 caminhos testados foram parciais. A migração precisa validar novamente as duas entregas antes da integração à main. O ponto de água na cisterna foi confirmado por Bruno em 13/12/2026. A região `home` ainda não seleciona uma casa por NPC e deve ser corrigida ou ter o comportamento comprovado para o aceite de entrega de água.
+
+## Travessia de Joaquim — decisão posterior do Bruno
+Joaquim entra na entrada da velha mina, desaparece por alguns segundos e reaparece na saída superior, junto à ilhota onde mora. Para cumprir sua rotina nos dois sentidos, usar a passagem também no retorno. Os extremos devem corresponder à ruína da mina e à saída da ilhota da spec 183; não criar travessia sobre a água. Validar entrada, espera, reaparecimento e retomada do destino em ambos os sentidos.

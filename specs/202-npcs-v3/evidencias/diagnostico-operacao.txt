@@ -1,0 +1,1 @@
+status=Failed reason=path_unreachable elapsedReal=4.20360133399663 elapsedGame=42.8251987670068 walker=Failed walkerReason=no_progress_timeout obstacle=True path=PathComplete position=(430.48, 2.23, -32.00)

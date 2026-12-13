@@ -210,13 +210,7 @@ namespace Freyja.NpcScheduling.Unity
         private bool HasCompletePath(Transform destination)
         {
             if(destination==null||walker==null)return false;
-            NavMeshAgent agent=walker.GetComponent<NavMeshAgent>();
-            if(agent==null)return false;
-            int areaMask=agent.areaMask;
-            if(!NavMesh.SamplePosition(actor.position,out NavMeshHit start,0.75f,areaMask)||
-                !NavMesh.SamplePosition(destination.position,out NavMeshHit end,0.2f,areaMask))return false;
-            var path=new NavMeshPath();
-            return NavMesh.CalculatePath(start.position,end.position,areaMask,path)&&path.status==NavMeshPathStatus.PathComplete;
+            return walker.HasCompleteRoute(actor.position,destination.position);
         }
 
         public IList<string> FindWaypoints(string regionId,string requestedNpcId)

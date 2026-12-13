@@ -75787,6 +75787,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 430350028}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &430416977
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 430416978}
+  m_Layer: 0
+  m_Name: "Acesso NPC \u2014 ru\xEDna"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &430416978
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430416977}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.11999512, y: 24.28, z: 41.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1717423941}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &430780013
 GameObject:
   m_ObjectHideFlags: 0
@@ -121560,6 +121591,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &685979440
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -135990,6 +136024,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &771549087
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -136842,6 +136879,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &774740935
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -161867,6 +161907,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 949154398}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &908790640
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 908790641}
+  m_Layer: 0
+  m_Name: "Acesso NPC \u2014 ilhota"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &908790641
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908790640}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1, y: 3.19, z: 92}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1717423941}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &908848177
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -178046,6 +178117,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1001378404
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -193532,6 +193606,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1079183430
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -237697,6 +237774,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1318473348
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -244306,6 +244386,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1353667871
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -246504,6 +246587,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1365401326
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -271506,7 +271592,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a2b92aa1a2e444ed18082c39ffbfa72b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcScheduleTextAssetProvider
   activityCatalog: {fileID: 4900000, guid: 7f114e5a1c78d4b1b8120f64e6aaf1a9, type: 3}
   templates: []
@@ -271538,7 +271624,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cb9d6585a087c4506ae77b42294d3f05, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcLocationRegistry
   waypointNetwork: {fileID: 537568032}
   points:
@@ -287693,6 +287779,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1591678893
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -299138,6 +299227,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 430416978}
+  mineIsletEntrance: {fileID: 908790641}
+  mineTravelSeconds: 3
 --- !u!195 &1648237454
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -306668,6 +306760,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1690033608
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -311179,6 +311274,8 @@ Transform:
   - {fileID: 321007828}
   - {fileID: 135076061}
   - {fileID: 870270470}
+  - {fileID: 430416978}
+  - {fileID: 908790641}
   m_Father: {fileID: 2084500753}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1717493919
@@ -316417,6 +316514,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1741398944
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -323030,6 +323130,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &1775199299
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -371952,6 +372055,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &2063349047
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -385051,6 +385157,9 @@ MonoBehaviour:
   noProgressTimeout: 4
   pathPendingTimeout: 4
   progressDistanceEpsilon: 0.03
+  mineMainlandEntrance: {fileID: 0}
+  mineIsletEntrance: {fileID: 0}
+  mineTravelSeconds: 3
 --- !u!195 &2138917912
 NavMeshAgent:
   m_ObjectHideFlags: 0

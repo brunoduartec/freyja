@@ -23,6 +23,20 @@ namespace Freyja.Prototype
         [SerializeField, Min(0.1f)] private float pathPendingTimeout = 4f;
         [SerializeField, Min(0.001f)] private float progressDistanceEpsilon = 0.03f;
 
+        [SerializeField] private Transform mineMainlandEntrance;
+        [SerializeField] private Transform mineIsletEntrance;
+        [SerializeField, Min(0.1f)] private float mineTravelSeconds = 3f;
+        private Vector3 mineEntry;
+        private Vector3 mineExit;
+        private float previousStoppingDistance;
+        private bool mineStoppingDistanceChanged;
+        private Collider[] mineColliders;
+        private bool[] mineColliderStates;
+        private bool mineApproaching;
+        private float mineWait;
+        private Renderer[] mineRenderers;
+        private bool[] mineRendererStates;
+
         private NavMeshPath path;
         private NavMeshAgent agent;
         private NavMeshObstacle stationaryObstacle;
@@ -152,6 +166,7 @@ namespace Freyja.Prototype
                 return false;
             }
 
+            mineApproaching = false;
             if (!NavMesh.CalculatePath(start.position, end.position, agent.areaMask, path))
             {
                 lastPathStatus = path.status;
@@ -162,8 +177,11 @@ namespace Freyja.Prototype
             lastPathStatus = path.status;
             if (path.status != NavMeshPathStatus.PathComplete)
             {
-                lastReason = "path_incomplete";
-                return false;
+                if (!TryMineRoute(start.position, end.position, path))
+                {
+                    lastReason = "path_incomplete";
+                    return false;
+                }
             }
 
             effectivePosition = end.position;
@@ -182,10 +200,75 @@ namespace Freyja.Prototype
                 return false;
             }
 
+            if (mineApproaching)
+            {
+                previousStoppingDistance = agent.stoppingDistance;
+                mineStoppingDistanceChanged = true;
+                agent.stoppingDistance = 0f;
+            }
             agent.isStopped = false;
             lastRemainingDistance = agent.remainingDistance;
             lastPosition = transform.position;
             return true;
+        }
+
+        public bool HasCompleteRoute(Vector3 start, Vector3 end)
+        {
+            EnsureNavigationComponentsInitialized();
+            if (agent == null || !NavMesh.SamplePosition(start, out var from, 0.75f, agent.areaMask) ||
+                !NavMesh.SamplePosition(end, out var to, 0.2f, agent.areaMask)) return false;
+            var candidate = new NavMeshPath();
+            if (!NavMesh.CalculatePath(from.position, to.position, agent.areaMask, candidate)) return false;
+            if (candidate.status == NavMeshPathStatus.PathComplete) return true;
+            bool previous = mineApproaching;
+            Vector3 previousEntry = mineEntry;
+            Vector3 previousExit = mineExit;
+            bool result = TryMineRoute(from.position, to.position, candidate);
+            mineApproaching = previous;
+            mineEntry = previousEntry;
+            mineExit = previousExit;
+            return result;
+        }
+
+        private bool TryMineRoute(Vector3 start, Vector3 end, NavMeshPath firstLeg)
+        {
+            if (mineMainlandEntrance == null || mineIsletEntrance == null) return false;
+            if (!NavMesh.SamplePosition(mineMainlandEntrance.position, out var mainland, 0.5f, agent.areaMask) ||
+                !NavMesh.SamplePosition(mineIsletEntrance.position, out var islet, 0.5f, agent.areaMask)) return false;
+            var secondLeg = new NavMeshPath();
+            foreach (bool fromMainland in new[] { true, false })
+            {
+                Vector3 entry = fromMainland ? mainland.position : islet.position;
+                Vector3 exit = fromMainland ? islet.position : mainland.position;
+                if (NavMesh.CalculatePath(start, entry, agent.areaMask, firstLeg) && firstLeg.status == NavMeshPathStatus.PathComplete &&
+                    NavMesh.CalculatePath(exit, end, agent.areaMask, secondLeg) && secondLeg.status == NavMeshPathStatus.PathComplete)
+                {
+                    mineApproaching = true;
+                    mineEntry = entry;
+                    mineExit = exit;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void RestoreMineVisibility()
+        {
+            if (mineRenderers != null)
+                for (int i = 0; i < mineRenderers.Length; i++)
+                    if (mineRenderers[i] != null) mineRenderers[i].enabled = mineRendererStates[i];
+            if (mineColliders != null)
+                for (int i = 0; i < mineColliders.Length; i++)
+                    if (mineColliders[i] != null) mineColliders[i].enabled = mineColliderStates[i];
+            if (mineStoppingDistanceChanged && agent != null)
+                agent.stoppingDistance = previousStoppingDistance;
+            mineStoppingDistanceChanged = false;
+            mineColliders = null;
+            mineColliderStates = null;
+            mineRenderers = null;
+            mineRendererStates = null;
+            mineWait = 0f;
+            mineApproaching = false;
         }
 
         public void Stop()
@@ -198,6 +281,7 @@ namespace Freyja.Prototype
 
         private void StopAgent()
         {
+            RestoreMineVisibility();
             if (agent != null && agent.enabled)
             {
                 if (agent.isOnNavMesh)
@@ -269,6 +353,25 @@ namespace Freyja.Prototype
                 return;
             }
 
+            if (mineWait > 0f)
+            {
+                mineWait -= deltaTime;
+                if (mineWait > 0f) return;
+                agent.enabled = true;
+                if (!agent.isOnNavMesh || !agent.Warp(mineExit) || !agent.SetDestination(effectivePosition))
+                {
+                    FinishMove(WaypointMoveStatus.Failed, "mine_exit_unavailable");
+                    return;
+                }
+                RestoreMineVisibility();
+                agent.isStopped = false;
+                noProgressSeconds = 0f;
+                pathPendingSeconds = 0f;
+                lastRemainingDistance = float.PositiveInfinity;
+                lastPosition = transform.position;
+                return;
+            }
+
             if (agent == null || !agent.enabled || !agent.isOnNavMesh)
             {
                 FinishMove(WaypointMoveStatus.Failed, "agent_unavailable");
@@ -288,6 +391,32 @@ namespace Freyja.Prototype
             if (agent.pathStatus != NavMeshPathStatus.PathComplete)
             {
                 FinishMove(WaypointMoveStatus.Failed, "path_invalid");
+                return;
+            }
+
+            if (mineApproaching && (transform.position - mineEntry).sqrMagnitude <= 0.08f * 0.08f &&
+                agent.velocity.sqrMagnitude <= 0.05f * 0.05f)
+            {
+                mineApproaching = false;
+                mineWait = mineTravelSeconds;
+                mineRenderers = GetComponentsInChildren<Renderer>(true);
+                mineRendererStates = new bool[mineRenderers.Length];
+                for (int i = 0; i < mineRenderers.Length; i++)
+                {
+                    mineRendererStates[i] = mineRenderers[i].enabled;
+                    mineRenderers[i].enabled = false;
+                }
+                mineColliders = GetComponentsInChildren<Collider>(true);
+                mineColliderStates = new bool[mineColliders.Length];
+                for (int i = 0; i < mineColliders.Length; i++)
+                {
+                    mineColliderStates[i] = mineColliders[i].enabled;
+                    mineColliders[i].enabled = false;
+                }
+                agent.isStopped = true;
+                agent.enabled = false;
+                movementDirection = Vector3.zero;
+                SetWalkingAnimation(false);
                 return;
             }
 
