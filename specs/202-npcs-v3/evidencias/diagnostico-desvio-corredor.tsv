@@ -1,0 +1,4 @@
+target	static_path	min_distance_to_blocker	required_clearance	clear_first_hop	detour_candidates	best_clearance
+front_salao	PathComplete	0.050	0.480	12	0	0.050
+front_B3	PathComplete	0.050	0.480	12	0	0.050
+square_largo	PathComplete	0.050	0.480	12	0	0.050

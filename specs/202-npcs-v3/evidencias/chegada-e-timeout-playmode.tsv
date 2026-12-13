@@ -1,0 +1,6 @@
+trial	scale	blocker	first_poll_at_plus_1000_scaled	port_status	port_reason	walker_status	walker_reason	wall_seconds	walker_seconds	end_offset	end_separation	obstacle	collider
+clear	1	False	Running	Succeeded		Succeeded	arrived	1.312	2.417	0.200	5.004	True	True
+occupied_before_start	1	True	Running	Succeeded		Succeeded	arrived_nearby	0.955	0.956	0.898	0.898	True	True
+occupied_after_start	10	True	Running	Succeeded		Succeeded	arrived_nearby	4.584	4.584	0.557	0.557	True	True
+runtime_timeout	10	False	Running	Failed	operation_timeout	Cancelled	cancelled	0.350	0.350	14.274	16.931	True	True
+occupied_before_start_10x	10	True	Running	Succeeded		Succeeded	arrived_nearby	0.096	0.096	0.893	0.893	True	True

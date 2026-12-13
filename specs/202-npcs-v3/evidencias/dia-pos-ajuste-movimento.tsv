@@ -1,0 +1,22 @@
+npc	max_still_seconds	max_y_drop_per_frame	off_navmesh_frames
+world_amelia_faria	4.001	0.1771	0
+world_amiga_coral	4.000	0.2983	0
+world_amigo_verde	0.012	0.0355	0
+world_artur	3.809	0.1007	0
+world_duda_neves	4.000	0.0974	0
+world_elisa_neves	3.999	0.1846	0
+world_helena	4.000	0.0747	0
+world_ivo	0.012	0.1835	0
+world_joaquim_neves	4.000	21.0893	0
+world_luana	0.017	0.1049	0
+world_mauro_neves	0.014	0.1852	0
+world_nuno_pires	0.012	0.0568	0
+world_sara_faria	3.999	0.1164	0
+world_teresa	0.012	0.0427	0
+world_tomas_faria	4.000	0.1855	0
+npc	npc	max_capsule_overlap_frames
+world_artur	world_amelia_faria	1
+world_elisa_neves	world_duda_neves	3
+world_joaquim_neves	world_helena	1
+world_luana	world_helena	1
+frames=382432

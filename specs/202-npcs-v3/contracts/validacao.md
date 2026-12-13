@@ -4,3 +4,5 @@
 
 Aceite: 24 amostras por personagem em horas sucessivas, relógio sem lacunas, nenhuma falha contínua e inspeção visual de trajetos e atividades. Detecção automática de colisão não substitui observação de atravessamentos. Guardar evidências suficientes para reproduzir a execução.
 
+Para comparar a intenção registrada com os blocos horários dos arquivos de agenda, execute `python3 specs/202-npcs-v3/evidencias/conferir-agendas.py specs/202-npcs-v3/evidencias/dia.json` na raiz do repositório. A comparação verifica a seleção da agenda na amostra, enquanto os eventos e as posições verificam a execução.
+

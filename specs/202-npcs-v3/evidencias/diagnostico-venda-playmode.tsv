@@ -1,0 +1,5 @@
+trial	result	port_reason	walker_reason	seconds	blocker_dist	end_to_effective	effective_to_marker
+venda_clear	Succeeded		arrived	0.511	4.613	0.195	0.000
+venda_sara_recorded	Failed	path_unreachable	no_progress_timeout	4.440	0.548	1.452	0.000
+venda_halt_sara	Failed	path_unreachable	no_progress_timeout	4.003	0.548	1.452	0.000
+venda_halt_clear	Succeeded		arrived	0.138	4.615	0.198	0.000

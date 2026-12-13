@@ -1,5 +1,7 @@
 # Tarefas — pontos de rotina v3
 
+Os pontos foram revalidados na cena da spec 202 em um Editor isolado. O [relatório atualizado](../202-npcs-v3/evidencias/ids-201-revalidacao.json) registra 28 IDs, 33 resoluções e seis slots válidos. A maior distância medida à malha da v3 foi de 0,000031 m. As coordenadas de venda e cisterna já incluem os ajustes da 202.
+
 ## Preparação
 - [X] T001 Confirmar aprovação, casa Moura, cisterna e integração de 200 em `specs/201-pontos-rotina-v3/spec.md`.
 - [X] T002 Inventariar resolução de IDs, dados e cena em `specs/201-pontos-rotina-v3/research.md`.
@@ -14,7 +16,7 @@ Aceite: IDs das agendas resolvidos segundo seu tipo, pontos e slots ativos até 
 - [X] T006 [US1] Verificar os IDs, posições e slots no Editor e gerar `specs/201-pontos-rotina-v3/evidencias/ids.json`.
 
 ## Finalização
-- [ ] T007 Verificar ausência de diff em `Freyja/Assets/_Project/NpcScheduling/Data/npcs`, compilação, Console e fluxo em Play Mode; registrar resultados em `specs/201-pontos-rotina-v3/tasks.md`.
+- [X] T007 Verificar ausência de diff nas agendas, compilação, Console e fluxo em Play Mode. A base combinada com a 202 passou na revalidação dos pontos. A [execução isolada](../202-npcs-v3/evidencias/dia-pos-ajuste.json) concluiu a coleta de Ivo e o uso dos bancos. Compilação sem falha e estado final do Console com zero erros e avisos. Os problemas gerais de percurso continuam na 202.
 - [ ] T008 Revisar diff e integrar à `main` após validação em `specs/201-pontos-rotina-v3/tasks.md`.
 
 Sequência T001→T002→T003→T004→T005→T006→T007→T008. Sem edição paralela da cena.

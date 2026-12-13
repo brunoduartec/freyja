@@ -1,5 +1,13 @@
 # Tarefas — NPCs e rotinas na ilha v3
 
+## Revalidação após ajuste de chegadas
+
+Destinos comuns ocupados passaram a permitir chegada próxima, em ponto livre e conectado à malha. Slots de interação preservam a chegada exata. O limite de tempo de caminhada passou a acompanhar o tempo não escalado do walker. Os cinco [ensaios focados](evidencias/chegada-e-timeout-playmode.tsv) passaram, cobrindo destino livre, ocupação antes ou durante a caminhada e timeout a 10×.
+
+O [novo dia de teste](evidencias/dia-pos-ajuste.json) registrou 24 h de jogo, 360 amostras horárias que correspondem aos JSONs das agendas e 24 amostras de Bento. Houve 14 falhas `path_unreachable` contra 39 falhas de atividade no teste anterior. Não houve `operation_timeout`, `destination_unavailable` nem frame com agente em movimento fora da malha. A agenda de Joaquim concluiu os dois trajetos pela mina. O [estado final do Console isolado](evidencias/dia-pos-ajuste-console.json) indicou zero erros e avisos e compilação sem falha. O contador acumulado do buffer indica 12 erros sem mensagens preservadas nessa captura.
+
+O dia reprovou porque Amélia ficou cerca de 29 s sem progredir entre tentativas sucessivas. Quatro pares tiveram sobreposição estimada em até três frames, sem confirmação visual. A [análise do corredor](evidencias/diagnostico-desvio-corredor.tsv) não encontrou desvio com a folga exigida naquele estado. O [teste reduzido da Venda](evidencias/diagnostico-venda-playmode.tsv) não reproduziu o bloqueio do ciclo completo e não sustenta uma mudança de marcadores. As tarefas de aceite geral permanecem abertas.
+
 Revisão independente do ciclo instrumentado: o JSON é válido, com 24 amostras para cada um dos 16 personagens e 39 falhas coerentes com os eventos brutos. As amostras registram Joaquim oculto nos dois extremos e conclusão dos movimentos. `expected_destination` deriva da intenção corrente, sem comparação independente com a agenda; Bento usa rotina independente e destino nulo. A duração de 24,0001 h vem do acumulador; a última amostra bruta é 23,9797 h / 359,60 s. Colisões e quedas não foram monitoradas continuamente, e a aceleração 10x afeta os timeouts. A captura estática não comprova o movimento. O diagnóstico do obstáculo comprova um caso, não a causa das demais falhas.
 
 ## Preparação
@@ -8,10 +16,10 @@ Revisão independente do ciclo instrumentado: o JSON é válido, com 24 amostras
 
 ## US1 — NPCs e rotinas v3
 - [ ] T003 [US1] Instanciar 15 NPCs e Bento nos locais aprovados em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`, sem alterar prefabs ou agendas.
-- [ ] T004 [US1] Configurar rede, registry, provider e relógio nas instâncias da cena e remover instâncias antigas em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`.
+- [X] T004 [US1] Configurar rede, registry, provider e relógio nas instâncias da cena e remover instâncias antigas em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`. A revisão no Editor confirmou as referências v3 nos 15 controladores. O [dia instrumentado](evidencias/dia.json) registrou os 15 hosts e Bento sob o relógio da cena.
 - [ ] T005 [US1] Garantir resolução de casa correta por NPC e acesso aos objetos de atividade na cena e scripts em `Freyja/Assets/_Project/`.
-- [ ] T006 [US1] Verificar dia de 24 horas em Play Mode, registrando eventos e posições em `specs/202-npcs-v3/evidencias/dia.json`.
-- [ ] T007 [US1] Verificar Ivo na cisterna, entrega em casa, bancos e pontos da 201; registrar evidência em `specs/202-npcs-v3/evidencias/`.
+- [X] T006 [US1] Executar e registrar o dia de 24 horas em Play Mode. O [relatório após o ajuste](evidencias/dia-pos-ajuste.json) foi produzido e o resultado reprovado permanece como bloqueio de aceite em T009.
+- [X] T007 [US1] Verificar Ivo na cisterna, entrega em casa, bancos e pontos da 201. Os [eventos após o ajuste](evidencias/dia-pos-ajuste-eventos.tsv) confirmam a conclusão de `collect_water` em `home` e o uso dos dois bancos. [Pontos e slots revalidados](evidencias/ids-201-revalidacao.json).
 
 ## Finalização
 - [ ] T008 Conferir Console, compilação, câmera de jogo e ausência de diff de agendas e prefabs; registrar em `specs/202-npcs-v3/tasks.md`.
@@ -21,7 +29,7 @@ Sequência T001→T002→T003→T004→T005→T006→T007→T008→T009; sem alt
 
 ## Evidência parcial da implementação
 
-As 15 instâncias e Bento foram movidos para `Moradores`, com referências da v3 e destinos por personagem; as instâncias existentes preservam referências e overrides. Onze já são ligadas a prefabs; as quatro de Elenco045 e Bento são objetos de cena com modelos FBX. Isto diverge da recriação por prefab pedida e T003–T004 permanecem abertas para revisão. Agendas e prefabs sem diff.
+As 15 instâncias e Bento foram movidos para `Moradores`, com referências da v3 e destinos por personagem. Onze mantêm o vínculo de prefab e os overrides existentes. As quatro de Elenco045 e Bento são objetos de cena com modelos FBX, sem prefab equivalente identificado. T003 permanece aberta pela divergência com a recriação prevista. Agendas e prefabs sem diff.
 
 Ivo concluiu a coleta e entrega em casa com o relógio pausado às 10h30: [eventos](evidencias/ivo-playmode.json). Helena e Luana sentaram no banco com relógio ajustado às 11h06: [eventos](evidencias/bancos-playmode.json), [câmera de gameplay](evidencias/bancos-game.png). A imagem foi enquadrada posicionando temporariamente o jogador. Rotas focadas antes/depois em [caminhos](evidencias/caminhos-focados.json).
 

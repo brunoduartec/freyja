@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,6 +11,8 @@ namespace Freyja.Prototype
     {
         private static readonly int Walking = Animator.StringToHash("Walking");
         private static readonly int WalkRate = Animator.StringToHash("WalkRate");
+        private static readonly HashSet<IslandWaypointWalker> activeWalkers = new HashSet<IslandWaypointWalker>();
+        private const float NearbyArrivalMaxOffset = 1.4f;
 
         [SerializeField] private IslandWaypointNetwork network;
         // Retained for older serialized actors while animation ownership moves to the shared driver.
@@ -52,6 +55,9 @@ namespace Freyja.Prototype
         private WaypointMoveStatus moveStatus;
         private Vector3 requestedPosition;
         private Vector3 effectivePosition;
+        private Vector3 waypointPosition;
+        private bool allowNearbyArrival;
+        private bool retriedArrival;
         private Vector3 lastPosition;
         private Vector3 movementDirection;
         private NavMeshPathStatus lastPathStatus = NavMeshPathStatus.PathInvalid;
@@ -85,6 +91,7 @@ namespace Freyja.Prototype
         private void OnEnable()
         {
             EnsureNavigationComponentsInitialized();
+            activeWalkers.Add(this);
             if (moveStatus != WaypointMoveStatus.Running) StopAgent();
         }
 
@@ -96,7 +103,7 @@ namespace Freyja.Prototype
             return TryBeginMove(waypoint, out _);
         }
 
-        public bool TryBeginMove(Transform waypoint, out long operationId)
+        public bool TryBeginMove(Transform waypoint, out long operationId, bool allowNearbyArrival = false)
         {
             EnsureNavigationComponentsInitialized();
             if (moveStatus == WaypointMoveStatus.Running)
@@ -108,6 +115,8 @@ namespace Freyja.Prototype
             destination = waypoint;
             requestedPosition = waypoint != null ? waypoint.position : Vector3.zero;
             effectivePosition = Vector3.zero;
+            this.allowNearbyArrival = allowNearbyArrival;
+            retriedArrival = false;
             lastPosition = transform.position;
             movementDirection = Vector3.zero;
             noProgressSeconds = 0f;
@@ -166,8 +175,14 @@ namespace Freyja.Prototype
                 return false;
             }
 
+            waypointPosition = end.position;
+            effectivePosition = waypointPosition;
+            if (allowNearbyArrival && IsArrivalOccupied(waypointPosition, planning: true) &&
+                TryFindNearbyArrival(start.position, out Vector3 nearby))
+                effectivePosition = nearby;
+
             mineApproaching = false;
-            if (!NavMesh.CalculatePath(start.position, end.position, agent.areaMask, path))
+            if (!NavMesh.CalculatePath(start.position, effectivePosition, agent.areaMask, path))
             {
                 lastPathStatus = path.status;
                 lastReason = "path_invalid";
@@ -177,14 +192,13 @@ namespace Freyja.Prototype
             lastPathStatus = path.status;
             if (path.status != NavMeshPathStatus.PathComplete)
             {
-                if (!TryMineRoute(start.position, end.position, path))
+                if (!TryMineRoute(start.position, effectivePosition, path))
                 {
                     lastReason = "path_incomplete";
                     return false;
                 }
             }
 
-            effectivePosition = end.position;
             stationaryObstacle.enabled = false;
             agent.enabled = true;
             // A Smart Object pose can sit inside the carved footprint of a seat. Reposition the
@@ -207,6 +221,74 @@ namespace Freyja.Prototype
                 agent.stoppingDistance = 0f;
             }
             agent.isStopped = false;
+            lastRemainingDistance = agent.remainingDistance;
+            lastPosition = transform.position;
+            return true;
+        }
+
+        private bool IsArrivalOccupied(Vector3 position, bool planning)
+        {
+            foreach (IslandWaypointWalker other in activeWalkers)
+            {
+                if (other == this || other.agent == null) continue;
+                float spacing = agent.radius + Mathf.Max(other.agent.radius, other.stationaryObstacle.radius);
+                if (planning && other.IsWalking)
+                {
+                    if (NearArrival(position, other.effectivePosition, spacing + horizontalArrivalTolerance +
+                        other.horizontalArrivalTolerance))
+                        return true;
+                    continue;
+                }
+                if (other.mineWait <= 0f && NearArrival(position, other.transform.position,
+                    spacing + (planning ? horizontalArrivalTolerance : 0f)))
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool NearArrival(Vector3 first, Vector3 second, float spacing)
+        {
+            Vector3 offset = first - second;
+            return Mathf.Abs(offset.y) < 0.75f && offset.x * offset.x + offset.z * offset.z < spacing * spacing;
+        }
+
+        private bool TryFindNearbyArrival(Vector3 from, out Vector3 result)
+        {
+            result = waypointPosition;
+            for (float radius = 0.7f; radius <= NearbyArrivalMaxOffset; radius += 0.35f)
+            {
+                float nearestDistance = float.PositiveInfinity;
+                for (int direction = 0; direction < 8; direction++)
+                {
+                    float angle = direction * Mathf.PI / 4f;
+                    Vector3 sample = waypointPosition + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
+                    if (!NavMesh.SamplePosition(sample, out NavMeshHit hit, 0.2f, agent.areaMask) ||
+                        !NearArrival(hit.position, waypointPosition, NearbyArrivalMaxOffset + 0.001f) ||
+                        IsArrivalOccupied(hit.position, planning: true) ||
+                        NavMesh.Raycast(waypointPosition, hit.position, out _, agent.areaMask))
+                        continue;
+
+                    float distance = (from - hit.position).sqrMagnitude;
+                    if (distance >= nearestDistance) continue;
+                    nearestDistance = distance;
+                    result = hit.position;
+                }
+                if (nearestDistance < float.PositiveInfinity) return true;
+            }
+            return false;
+        }
+
+        private bool TryRetargetArrival()
+        {
+            if (!allowNearbyArrival || retriedArrival || mineApproaching || !IsArrivalOccupied(effectivePosition, planning: false) ||
+                !TryFindNearbyArrival(agent.nextPosition, out Vector3 nearby) ||
+                nearby == effectivePosition ||
+                !agent.CalculatePath(nearby, path) || path.status != NavMeshPathStatus.PathComplete || !agent.SetPath(path))
+                return false;
+
+            retriedArrival = true;
+            effectivePosition = nearby;
+            noProgressSeconds = 0f;
             lastRemainingDistance = agent.remainingDistance;
             lastPosition = transform.position;
             return true;
@@ -324,6 +406,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            activeWalkers.Remove(this);
             if (moveStatus == WaypointMoveStatus.Running)
                 FinishMove(WaypointMoveStatus.Cancelled, "walker_disabled");
             else
@@ -422,11 +505,15 @@ namespace Freyja.Prototype
 
             Vector3 offset = transform.position - effectivePosition;
             float horizontalDistanceSquared = offset.x * offset.x + offset.z * offset.z;
-            if (horizontalDistanceSquared <= horizontalArrivalTolerance * horizontalArrivalTolerance &&
+            if (!mineApproaching && horizontalDistanceSquared <= horizontalArrivalTolerance * horizontalArrivalTolerance &&
                 Mathf.Abs(offset.y) <= verticalArrivalTolerance)
             {
-                FinishMove(WaypointMoveStatus.Succeeded, "arrived");
-                return;
+                if (!allowNearbyArrival || !IsArrivalOccupied(transform.position, planning: false))
+                {
+                    FinishMove(WaypointMoveStatus.Succeeded, effectivePosition == waypointPosition ? "arrived" : "arrived_nearby");
+                    return;
+                }
+                if (TryRetargetArrival()) return;
             }
 
             float remainingDistance = agent.remainingDistance;
@@ -449,7 +536,7 @@ namespace Freyja.Prototype
                 : Vector3.zero;
             SetWalkingAnimation(velocity.sqrMagnitude > 0.01f);
 
-            if (noProgressSeconds >= noProgressTimeout)
+            if (noProgressSeconds >= noProgressTimeout && !TryRetargetArrival())
                 FinishMove(WaypointMoveStatus.Failed, "no_progress_timeout");
         }
 
