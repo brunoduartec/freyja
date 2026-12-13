@@ -1,0 +1,22 @@
+[
+  {
+    "lote": 18,
+    "id": "INT-134",
+    "nome": "escora torta a",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-134_escora_torta_a.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-18_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-134_escora_torta_a.png",
+    "triangles": 11448,
+    "max_dimension_m_estimada": 1.5
+  },
+  {
+    "lote": 18,
+    "id": "INT-135",
+    "nome": "escora torta b",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-135_escora_torta_b.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-18_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-135_escora_torta_b.png",
+    "triangles": 11524,
+    "max_dimension_m_estimada": 1.5
+  }
+]

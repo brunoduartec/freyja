@@ -1,0 +1,19 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine;
+using UnityEditor;
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=scene.GetRootGameObjects().First(g=>g.name=="Ilha v3 — teste").transform;
+string PathOf(Transform t){ if(!t)return "null"; var parts=new List<string>(); while(t){parts.Add(t.name+"["+t.GetSiblingIndex()+"]"); t=t.parent;} parts.Reverse(); return string.Join("/",parts); }
+string Ref(UnityEngine.Object o){ if(!o)return "null"; var p=AssetDatabase.GetAssetPath(o); if(!string.IsNullOrEmpty(p))return "asset:"+p+":"+o.name; if(o is Component c)return "scene:"+PathOf(c.transform)+":"+c.GetType().FullName; if(o is GameObject g)return "scene:"+PathOf(g.transform); return "object:"+o.GetType().FullName+":"+o.name; }
+string Scalar(SerializedProperty p){switch(p.propertyType){case SerializedPropertyType.Integer: return p.longValue.ToString();case SerializedPropertyType.Boolean:return p.boolValue.ToString();case SerializedPropertyType.Float:return p.doubleValue.ToString("R",CultureInfo.InvariantCulture);case SerializedPropertyType.String:return p.stringValue;case SerializedPropertyType.Enum:return p.intValue.ToString();case SerializedPropertyType.ObjectReference:return Ref(p.objectReferenceValue);case SerializedPropertyType.Color:return p.colorValue.ToString("F6");case SerializedPropertyType.Vector2:return p.vector2Value.ToString("F6");case SerializedPropertyType.Vector3:return p.vector3Value.ToString("F6");case SerializedPropertyType.Vector4:return p.vector4Value.ToString("F6");case SerializedPropertyType.Quaternion:return p.quaternionValue.ToString("F6");case SerializedPropertyType.Rect:return p.rectValue.ToString("F6");case SerializedPropertyType.Bounds:return p.boundsValue.ToString("F6");case SerializedPropertyType.LayerMask:return p.intValue.ToString();case SerializedPropertyType.ArraySize:return p.intValue.ToString();default:return null;}}
+var lines=new List<string>(); var unknown=new SortedSet<string>();
+foreach(var t in root.GetComponentsInChildren<Transform>(true)){
+ string path=PathOf(t);var g=t.gameObject;
+ lines.Add("G|"+path+"|active="+g.activeSelf+"|layer="+g.layer+"|tag="+g.tag+"|static="+g.isStatic+"|pos="+t.localPosition.ToString("F6")+"|rot="+t.localRotation.ToString("F6")+"|scale="+t.localScale.ToString("F6"));
+ var comps=g.GetComponents<Component>(); var counts=new Dictionary<string,int>();
+ foreach(var c in comps){if(!c){lines.Add("M|"+path);continue;} if(c is Transform)continue; string ty=c.GetType().FullName; int i=counts.ContainsKey(ty)?counts[ty]:0; counts[ty]=i+1; string key="C|"+path+"|"+ty+"|"+i; lines.Add(key);var so=new SerializedObject(c);var prop=so.GetIterator();while(prop.Next(true)){var n=prop.propertyPath;if(n=="m_ObjectHideFlags"||n=="m_CorrespondingSourceObject"||n=="m_PrefabInstance"||n=="m_PrefabAsset"||n=="m_GameObject"||n=="m_Script")continue; var v=Scalar(prop);if(v!=null)lines.Add(key+"|"+n+"="+v);else if(prop.propertyType!=SerializedPropertyType.Generic)unknown.Add(prop.propertyType.ToString());}}
+}
+lines.Sort(StringComparer.Ordinal); System.IO.File.WriteAllLines("/tmp/freyja199-review/"+(System.IO.File.Exists("/tmp/freyja199-review/before.txt")?"after.txt":"before.txt"),lines);return "objects="+root.GetComponentsInChildren<Transform>(true).Length+" lines="+lines.Count+" unsupported="+string.Join(",",unknown);

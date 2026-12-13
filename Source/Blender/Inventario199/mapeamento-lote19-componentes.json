@@ -1,0 +1,32 @@
+[
+  {
+    "lote": 19,
+    "id": "INT-140",
+    "nome": "trilhos tortos c",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-140_trilhos_tortos_c.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-19_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-140_trilhos_tortos_c.png",
+    "triangles": 25588,
+    "max_dimension_m_estimada": 2.0
+  },
+  {
+    "lote": 19,
+    "id": "INT-141",
+    "nome": "viga rachada",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-141_viga_rachada.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-19_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-141_viga_rachada.png",
+    "triangles": 7758,
+    "max_dimension_m_estimada": 1.0
+  },
+  {
+    "lote": 19,
+    "id": "INT-142",
+    "nome": "galeria tunel",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-142_galeria_tunel.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-19_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-142_galeria_tunel.png",
+    "triangles": 31580,
+    "max_dimension_m_estimada": 1.8
+  }
+]

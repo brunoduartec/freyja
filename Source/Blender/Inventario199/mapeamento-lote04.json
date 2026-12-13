@@ -1,0 +1,32 @@
+[
+  {
+    "lote": 4,
+    "id": "INT-044",
+    "nome": "cadeira madeira",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-044_cadeira_madeira.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-04_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-044_cadeira_madeira.png",
+    "triangles": 14136,
+    "max_dimension_m_estimada": 0.9
+  },
+  {
+    "lote": 4,
+    "id": "INT-111",
+    "nome": "caixa couves",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-111_caixa_couves.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-04_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-111_caixa_couves.png",
+    "triangles": 25946,
+    "max_dimension_m_estimada": 0.6
+  },
+  {
+    "lote": 4,
+    "id": "INT-154",
+    "nome": "pedras caidas",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-154_pedras_caidas.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-04_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-154_pedras_caidas.png",
+    "triangles": 3724,
+    "max_dimension_m_estimada": 0.8
+  }
+]
