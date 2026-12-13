@@ -66484,7 +66484,7 @@ Transform:
   m_GameObject: {fileID: 369809756}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.01828, y: 7.045337, z: 5.0303946}
+  m_LocalPosition: {x: -7.0599976, y: 7.04, z: 4.86}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -93222,15 +93222,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1682926889105883567, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.5
+      value: 2.2000122
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682926889105883567, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0000009536743
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682926889105883567, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.030000687
       objectReference: {fileID: 0}
     - target: {fileID: 3578540034812039093, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.480011
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3578540034812039093, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0000009536743
       objectReference: {fileID: 0}
     - target: {fileID: 3578540034812039093, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.6053772
+      value: -0.030000687
       objectReference: {fileID: 0}
     - target: {fileID: 5847541144531794968, guid: 56ebe00558bf54b17a4b93ceaa8d346f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -104258,6 +104270,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 597259768}
   m_Mesh: {fileID: -662222845983184875, guid: 33d4189fd52464eeca9f31d3701ef880, type: 3}
+--- !u!1 &597277182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 597277183}
+  m_Layer: 0
+  m_Name: Ponto - joaquim_home
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &597277183
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 597277182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6, y: 3.29, z: 93}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1216576893}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &597809304
 GameObject:
   m_ObjectHideFlags: 0
@@ -107359,6 +107402,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1051586437232914164, guid: d6cb345b7be514c3b98c0cda43e14323, type: 3}
   m_PrefabInstance: {fileID: 613102365}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &614208708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 614208709}
+  m_Layer: 0
+  m_Name: Moradores
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &614208709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614208708}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1690033605}
+  - {fileID: 771549084}
+  - {fileID: 1001378401}
+  - {fileID: 1365401323}
+  - {fileID: 1353667868}
+  - {fileID: 1028402174}
+  - {fileID: 774740932}
+  - {fileID: 1591678890}
+  - {fileID: 685979437}
+  - {fileID: 2138917909}
+  - {fileID: 1741398941}
+  - {fileID: 947130734}
+  - {fileID: 808371070}
+  - {fileID: 1318473345}
+  - {fileID: 2063349044}
+  - {fileID: 1309491831}
+  m_Father: {fileID: 2084500753}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &614680792
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -121366,7 +121456,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 2265145618601765656, guid: 1c7454b1464f64940a8585f7c956067e, type: 3}
       propertyPath: m_Name
@@ -121374,15 +121464,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5520100957653678859, guid: 1c7454b1464f64940a8585f7c956067e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11
+      value: -29.5
       objectReference: {fileID: 0}
     - target: {fileID: 5520100957653678859, guid: 1c7454b1464f64940a8585f7c956067e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.9492464
+      value: 15.500002
       objectReference: {fileID: 0}
     - target: {fileID: 5520100957653678859, guid: 1c7454b1464f64940a8585f7c956067e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.800003
+      value: 20.2
       objectReference: {fileID: 0}
     - target: {fileID: 5520100957653678859, guid: 1c7454b1464f64940a8585f7c956067e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -121460,7 +121550,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 1707088201}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -121570,8 +121660,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_ivo
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 685979441}
   animatorBindings: {fileID: 1707088202}
   logTransitions: 1
@@ -135796,7 +135886,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 1580948052312367242, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
       propertyPath: m_Name
@@ -135804,15 +135894,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1951881973783419783, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.4000053
+      value: -18.410004
       objectReference: {fileID: 0}
     - target: {fileID: 1951881973783419783, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.941694
+      value: 18.515003
       objectReference: {fileID: 0}
     - target: {fileID: 1951881973783419783, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.9000015
+      value: 28.732569
       objectReference: {fileID: 0}
     - target: {fileID: 1951881973783419783, guid: 8a1e9f6eb1b6c46f9b25a68551afe8d2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -135890,7 +135980,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 881239139}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -135939,7 +136029,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_A2
+  idleDestinationPointId: front_A1
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -136000,8 +136090,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_elisa_neves
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 771549088}
   animatorBindings: {fileID: 881239140}
   logTransitions: 1
@@ -136648,7 +136738,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 2433990629126586114, guid: 7831c11f1bf0c498d8983444e83c5515, type: 3}
       propertyPath: m_Name
@@ -136656,15 +136746,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7277352207870789064, guid: 7831c11f1bf0c498d8983444e83c5515, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 15
+      value: -28.200012
       objectReference: {fileID: 0}
     - target: {fileID: 7277352207870789064, guid: 7831c11f1bf0c498d8983444e83c5515, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.969451
+      value: 15.500002
       objectReference: {fileID: 0}
     - target: {fileID: 7277352207870789064, guid: 7831c11f1bf0c498d8983444e83c5515, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.799999
+      value: 20.2
       objectReference: {fileID: 0}
     - target: {fileID: 7277352207870789064, guid: 7831c11f1bf0c498d8983444e83c5515, type: 3}
       propertyPath: m_LocalRotation.w
@@ -136742,7 +136832,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 368855778}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -136787,8 +136877,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_luana
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 774740938}
   animatorBindings: {fileID: 774740937}
   logTransitions: 1
@@ -143093,19 +143183,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 238117484143366692, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -32.5
+      value: -29.15216
       objectReference: {fileID: 0}
     - target: {fileID: 238117484143366692, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8685929
+      value: 3.7738903
       objectReference: {fileID: 0}
     - target: {fileID: 238117484143366692, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -41.5
+      value: -21.623775
       objectReference: {fileID: 0}
     - target: {fileID: 238117484143366692, guid: 056e6046bb2c74ed2912690fc4ceff3c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -143555,7 +143645,7 @@ Transform:
   m_GameObject: {fileID: 809762331}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.01828, y: 7.045337, z: 5.0303946}
+  m_LocalPosition: {x: -7.0599976, y: 7.04, z: 4.86}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -147923,7 +148013,6 @@ Transform:
   - {fileID: 1596664010}
   - {fileID: 1354872756}
   - {fileID: 1321624443}
-  - {fileID: 1309491831}
   m_Father: {fileID: 81877786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &830301901
@@ -169302,7 +169391,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 4457870809074463237, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
       propertyPath: m_Name
@@ -169310,15 +169399,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8168061655263885349, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.799999
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8168061655263885349, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 14.066453
+      value: 3.2900002
       objectReference: {fileID: 0}
     - target: {fileID: 8168061655263885349, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 22.200005
+      value: 93
       objectReference: {fileID: 0}
     - target: {fileID: 8168061655263885349, guid: 6272b50ca0e55440a97eea11c0bd7e68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -173260,7 +173349,7 @@ Transform:
   m_GameObject: {fileID: 971702738}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10, y: 10.280001, z: 10.530001}
+  m_LocalPosition: {x: 12.200012, y: 10.28, z: 10.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -177905,12 +177994,12 @@ Transform:
   m_GameObject: {fileID: 1001378400}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9998477, z: -0, w: -0.017452352}
-  m_LocalPosition: {x: -31, y: 1.9707632, z: -41.5}
+  m_LocalPosition: {x: -20.1026, y: 1.7750015, z: -40.40865}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1799703287}
-  m_Father: {fileID: 1158804717}
+  m_Father: {fileID: 614208709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &1001378402
 CapsuleCollider:
@@ -177947,7 +178036,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 1799703288}
   locomotionController: {fileID: 0}
   locomotionIdle: {fileID: 0}
@@ -177996,7 +178085,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_L4
+  idleDestinationPointId: front_B1
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -178057,8 +178146,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_artur
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1001378405}
   animatorBindings: {fileID: 1799703290}
   logTransitions: 1
@@ -184144,19 +184233,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 8915920085958639185, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8
+      value: 19.190308
       objectReference: {fileID: 0}
     - target: {fileID: 8915920085958639185, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.0460906
+      value: 8.750002
       objectReference: {fileID: 0}
     - target: {fileID: 8915920085958639185, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12
+      value: 2.142939
       objectReference: {fileID: 0}
     - target: {fileID: 8915920085958639185, guid: 99134a6ce9a2f44c29abf0134de6b688, type: 3}
       propertyPath: m_LocalRotation.w
@@ -193433,7 +193522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 1193487340}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -193482,7 +193571,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_A3
+  idleDestinationPointId: front_A2
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -193543,8 +193632,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_tomas_faria
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1079183431}
   animatorBindings: {fileID: 1193487341}
   logTransitions: 1
@@ -208685,11 +208774,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1591678890}
-  - {fileID: 1741398941}
-  - {fileID: 1001378401}
-  - {fileID: 2063349044}
+  m_Children: []
   m_Father: {fileID: 81877786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1158916630
@@ -220048,6 +220133,7 @@ Transform:
   - {fileID: 957762372}
   - {fileID: 33423115}
   - {fileID: 971702739}
+  - {fileID: 597277183}
   m_Father: {fileID: 537568031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1216654897
@@ -236212,12 +236298,12 @@ Transform:
   m_GameObject: {fileID: 1309491830}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9914449, z: -0, w: 0.13052626}
-  m_LocalPosition: {x: -10.35, y: 6.9788494, z: -1.75}
+  m_LocalPosition: {x: -9.649994, y: 7.17, z: 1.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1923154305}
-  m_Father: {fileID: 830297983}
+  m_Father: {fileID: 614208709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1309491832
 MonoBehaviour:
@@ -236232,7 +236318,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.ShopkeeperRoutine
   animator: {fileID: 1923154306}
-  counterEnd: {x: -8.2, y: 6.9727716, z: -1.94}
+  counterEnd: {x: 389.55, y: 7.17, z: 1.3}
   speed: 0.85
   pauseSeconds: 3
 --- !u!136 &1309491833
@@ -237507,19 +237593,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 3996936911459280260, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11
+      value: 18.901184
       objectReference: {fileID: 0}
     - target: {fileID: 3996936911459280260, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.0391197
+      value: 8.750002
       objectReference: {fileID: 0}
     - target: {fileID: 3996936911459280260, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.599998
+      value: 2.8465612
       objectReference: {fileID: 0}
     - target: {fileID: 3996936911459280260, guid: 3b096eea186a940bc9e6fc8c801c9066, type: 3}
       propertyPath: m_LocalRotation.w
@@ -237601,7 +237687,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 427284726}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -237665,7 +237751,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_B3
+  idleDestinationPointId: front_A2
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -237726,8 +237812,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_amelia_faria
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1318473350}
   animatorBindings: {fileID: 1318473349}
   logTransitions: 1
@@ -244116,7 +244202,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 3697980494592841954, guid: 5c338800dda994fb6bc250ce7cb9351e, type: 3}
       propertyPath: m_Name
@@ -244124,15 +244210,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4884030729946521238, guid: 5c338800dda994fb6bc250ce7cb9351e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 18.299995
+      value: -28.974854
       objectReference: {fileID: 0}
     - target: {fileID: 4884030729946521238, guid: 5c338800dda994fb6bc250ce7cb9351e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.004466
+      value: 15.500002
       objectReference: {fileID: 0}
     - target: {fileID: 4884030729946521238, guid: 5c338800dda994fb6bc250ce7cb9351e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.199997
+      value: 20.864
       objectReference: {fileID: 0}
     - target: {fileID: 4884030729946521238, guid: 5c338800dda994fb6bc250ce7cb9351e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -244210,7 +244296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 469223814}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -244335,8 +244421,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_helena
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1353667873}
   animatorBindings: {fileID: 1353667872}
   logTransitions: 1
@@ -246314,7 +246400,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 810700389992453286, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
       propertyPath: m_Name
@@ -246322,15 +246408,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1663327340005646061, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.000004
+      value: -19.209991
       objectReference: {fileID: 0}
     - target: {fileID: 1663327340005646061, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 13.468173
+      value: 18.515003
       objectReference: {fileID: 0}
     - target: {fileID: 1663327340005646061, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 20
+      value: 28.980001
       objectReference: {fileID: 0}
     - target: {fileID: 1663327340005646061, guid: ef32c4ae46de543a1a330b1ccaf4c2cf, type: 3}
       propertyPath: m_LocalRotation.w
@@ -246408,7 +246494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 1546649998}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -246518,8 +246604,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_duda_neves
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1365401327}
   animatorBindings: {fileID: 1546649999}
   logTransitions: 1
@@ -271543,6 +271629,9 @@ MonoBehaviour:
   - pointId: well_water
     regionId: well
     point: {fileID: 971702739}
+  - pointId: joaquim_home
+    regionId: home_joaquim
+    point: {fileID: 597277183}
 --- !u!1 &1507332272
 GameObject:
   m_ObjectHideFlags: 0
@@ -287552,12 +287641,12 @@ Transform:
   m_GameObject: {fileID: 1591678889}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.95371693, z: -0, w: -0.3007058}
-  m_LocalPosition: {x: -28.4, y: 1.9697399, z: -41.9}
+  m_LocalPosition: {x: 0, y: 7.040001, z: -2.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 122146122}
-  m_Father: {fileID: 1158804717}
+  m_Father: {fileID: 614208709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &1591678891
 CapsuleCollider:
@@ -287594,7 +287683,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 718731796}
   locomotionController: {fileID: 0}
   locomotionIdle: {fileID: 0}
@@ -287643,7 +287732,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_B1
+  idleDestinationPointId: square_largo
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -287704,8 +287793,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_amiga_coral
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1591678894}
   animatorBindings: {fileID: 718731797}
   logTransitions: 1
@@ -299039,7 +299128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 1083168329}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -299088,7 +299177,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_L1
+  idleDestinationPointId: joaquim_home
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -299149,8 +299238,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_joaquim_neves
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1648237455}
   animatorBindings: {fileID: 1083168330}
   logTransitions: 1
@@ -306475,19 +306564,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 752162599459651158, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10
+      value: -19.209991
       objectReference: {fileID: 0}
     - target: {fileID: 752162599459651158, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 13.823832
+      value: 18.515003
       objectReference: {fileID: 0}
     - target: {fileID: 752162599459651158, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 20.199997
+      value: 28.732569
       objectReference: {fileID: 0}
     - target: {fileID: 752162599459651158, guid: fa55ba22ea0574141919d0d2d116ffa1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -306569,7 +306658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 1641880719}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -306633,7 +306722,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_L2
+  idleDestinationPointId: front_A1
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -306694,8 +306783,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_mauro_neves
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1690033610}
   animatorBindings: {fileID: 1690033609}
   logTransitions: 1
@@ -316276,12 +316365,12 @@ Transform:
   m_GameObject: {fileID: 1741398940}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.8290376, z: -0, w: -0.55919284}
-  m_LocalPosition: {x: -26.4, y: 1.7945046, z: -42.8}
+  m_LocalPosition: {x: 30, y: 2.259013, z: -32}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 185267784}
-  m_Father: {fileID: 1158804717}
+  m_Father: {fileID: 614208709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &1741398942
 CapsuleCollider:
@@ -316318,7 +316407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 794656372}
   locomotionController: {fileID: 0}
   locomotionIdle: {fileID: 0}
@@ -316363,8 +316452,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_amigo_verde
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1741398946}
   animatorBindings: {fileID: 794656373}
   logTransitions: 1
@@ -316385,7 +316474,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_B2
+  idleDestinationPointId: beach_center
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -322931,7 +323020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 1169726050}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -322980,7 +323069,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_L3
+  idleDestinationPointId: front_B2
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -323041,8 +323130,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_nuno_pires
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 1775199300}
   animatorBindings: {fileID: 1169726051}
   logTransitions: 1
@@ -326460,18 +326549,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1365401323}
-  - {fileID: 771549084}
-  - {fileID: 947130734}
-  - {fileID: 1690033605}
-  - {fileID: 1318473345}
-  - {fileID: 2138917909}
-  - {fileID: 1028402174}
-  - {fileID: 1353667868}
-  - {fileID: 685979437}
-  - {fileID: 774740932}
-  - {fileID: 808371070}
+  m_Children: []
   m_Father: {fileID: 81877786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1796679110
@@ -371822,12 +371900,12 @@ Transform:
   m_GameObject: {fileID: 2063349043}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9396927, z: -0, w: -0.34202015}
-  m_LocalPosition: {x: 17.05, y: 6.015418, z: -8.55}
+  m_LocalPosition: {x: -13.98999, y: 9.785002, z: 1.0036927}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1731419821}
-  m_Father: {fileID: 1158804717}
+  m_Father: {fileID: 614208709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &2063349045
 CapsuleCollider:
@@ -371864,7 +371942,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 1856693972}
   locomotionController: {fileID: 0}
   locomotionIdle: {fileID: 0}
@@ -371913,7 +371991,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_A4
+  idleDestinationPointId: front_B3
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -371974,8 +372052,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_teresa
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 2063349048}
   animatorBindings: {fileID: 1856693973}
   logTransitions: 1
@@ -376037,6 +376115,7 @@ Transform:
   - {fileID: 1694228469}
   - {fileID: 1717423941}
   - {fileID: 537568031}
+  - {fileID: 614208709}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2087206019
@@ -384868,7 +384947,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1796074752}
+    m_TransformParent: {fileID: 614208709}
     m_Modifications:
     - target: {fileID: 3471844174051570434, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
       propertyPath: m_Name
@@ -384876,15 +384955,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8837959689443919416, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.5
+      value: 20.300018
       objectReference: {fileID: 0}
     - target: {fileID: 8837959689443919416, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.9539037
+      value: 8.750002
       objectReference: {fileID: 0}
     - target: {fileID: 8837959689443919416, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -11.5
+      value: 1.98
       objectReference: {fileID: 0}
     - target: {fileID: 8837959689443919416, guid: 94d3936257a694d97b5239bd77c56180, type: 3}
       propertyPath: m_LocalRotation.w
@@ -384962,7 +385041,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e375b5393af14a578624fe83c74aa68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandWaypointWalker
-  network: {fileID: 1508762166}
+  network: {fileID: 537568032}
   animator: {fileID: 889434964}
   locomotionController: {fileID: 9100000, guid: ecc1a4fed4e7f40c89d29a0a304ce5cc, type: 2}
   locomotionIdle: {fileID: -2576967968662016515, guid: 56fd86b76fc74d24d83522069f5deb9b, type: 3}
@@ -385026,7 +385105,7 @@ MonoBehaviour:
   moveTimeoutSeconds: 90
   arrivalTolerance: 0.3
   alignmentTolerance: 1.6
-  idleDestinationPointId: front_B4
+  idleDestinationPointId: front_A2
   activityPropPrefab: {fileID: 0}
   activityPropHand: 18
   activityPropLocalPosition: {x: 0, y: 0, z: 0}
@@ -385087,8 +385166,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcActivityController
   npcId: world_sara_faria
-  dataProvider: {fileID: 1453852830}
-  locations: {fileID: 1453852831}
+  dataProvider: {fileID: 1507063681}
+  locations: {fileID: 1507063682}
   activityPorts: {fileID: 2138917914}
   animatorBindings: {fileID: 2138917913}
   logTransitions: 1

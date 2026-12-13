@@ -1,0 +1,119 @@
+{
+  "clock": "11:06",
+  "events": [
+    {
+      "timestampUtc": "2026-12-13T11:24:47.417933Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=find_target reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418018Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418126Z",
+      "message": "NPC_ACTIVITY event=ResourceReserved npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418203Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.41828Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418435Z",
+      "message": "NPC_ACTIVITY event=ActivityStarted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=village_square step=- reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418519Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=village_square step=find_target reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418756Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=find_target reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418829Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418918Z",
+      "message": "NPC_ACTIVITY event=ResourceReserved npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.418998Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:24:47.419089Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:16.96333Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:16.963471Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=align_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:16.963843Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=align_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:16.963926Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=occupy_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:16.964474Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=occupy_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:16.964561Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=play_animation reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:17.013435Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:17.013572Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=align_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:17.013665Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=align_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:17.013743Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=occupy_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:17.013824Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=occupy_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:17.01391Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=play_animation reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:18.354959Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=play_animation reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:18.355087Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=wait reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:18.404897Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=play_animation reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:25:18.405027Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000002 intended=sit executed=sit target=npc_world_bench_west step=wait reason=-"
+    }
+  ],
+  "image": "bancos-game.png",
+  "note": "Relógio e jogador posicionados temporariamente em Play Mode; captura pela câmera de gameplay."
+}

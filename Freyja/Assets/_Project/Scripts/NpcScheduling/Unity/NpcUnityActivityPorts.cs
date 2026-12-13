@@ -220,7 +220,13 @@ namespace Freyja.NpcScheduling.Unity
         }
 
         public IList<string> FindWaypoints(string regionId,string requestedNpcId)
-        { return IsNpc(requestedNpcId)&&locations!=null?locations.FindWaypointIds(regionId):new List<string>(); }
+        {
+            if(!IsNpc(requestedNpcId)||locations==null)return new List<string>();
+            if(String.Equals(regionId,"home",StringComparison.Ordinal)&&
+                locations.TryGetPoint(idleDestinationPointId,out _))
+                return new List<string>{idleDestinationPointId};
+            return locations.FindWaypointIds(regionId);
+        }
 
         public bool TryReserve(ActivityCandidate candidate,string requestedNpcId,string executionId,out string token)
         {
