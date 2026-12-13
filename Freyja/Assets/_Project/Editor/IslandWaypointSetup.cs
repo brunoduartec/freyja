@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Freyja.Prototype;
 using UnityEditor;
-using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
@@ -11,7 +13,8 @@ using UnityEngine.SceneManagement;
 public static class IslandWaypointSetup
 {
     private const string ScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
-    private const string DataPath = "Assets/_Project/Data/IlhaWaypointNavigation.asset";
+    private const string DataPath = "Assets/_Project/Data/NavegacaoV3.asset";
+    private const string V3RootName = "Ilha v3 — teste";
     private const string NetworkName = "Waypoints da ilha";
     private const int Walkable = 1;
 
@@ -22,31 +25,55 @@ public static class IslandWaypointSetup
     {
         var scene = SceneManager.GetActiveScene();
         if (scene.path != ScenePath || EditorApplication.isPlaying)
-            throw new System.InvalidOperationException("Abra a cena principal em Edit Mode.");
+            throw new InvalidOperationException("Abra a cena principal em Edit Mode.");
 
-        var island = GameObject.Find("Island023").transform;
-        var buildings = island.Find("Construções — 12 casas e 5 serviços");
-        var cast = island.Find("Elenco da ilha 045");
-        var residents = island.Find("Moradores060");
-        var pier = island.Find("Cais e píer");
-        var terrain = island.GetComponentInChildren<Terrain>();
+        var rootObject = GameObject.Find(V3RootName);
+        if (rootObject == null)
+            throw new InvalidOperationException($"Raiz {V3RootName} ausente.");
+
+        var root = rootObject.transform;
+        var terrain = root.Find("Terreno v3 (heightmap)")?.GetComponent<Terrain>();
+        var lots = root.Find("Lotes");
+        if (terrain == null || lots == null)
+            throw new InvalidOperationException("Terreno ou lotes da v3 ausentes.");
+
+        var repositoryRoot = Directory.GetParent(Application.dataPath).Parent.FullName;
+        var layoutPath = Path.Combine(repositoryRoot, "specs/174-terreno-ilha-v3/layout.json");
+        if (!File.Exists(layoutPath))
+            throw new FileNotFoundException("layout.json da ilha v3 ausente.", layoutPath);
+        var layoutJson = File.ReadAllText(layoutPath);
+        var layout = JsonUtility.FromJson<IslandLayout>(layoutJson);
 
         var sources = new List<NavMeshBuildSource>();
-        NavMeshBuilder.CollectSources(island, -1, NavMeshCollectGeometry.PhysicsColliders, 0,
+        NavMeshBuilder.CollectSources(root, -1, NavMeshCollectGeometry.PhysicsColliders, 0,
             new List<NavMeshBuildMarkup>(), sources);
-        sources.RemoveAll(source => source.component is Collider c &&
-            (c.isTrigger || c.transform.IsChildOf(cast) || c.transform.IsChildOf(residents) ||
-             c.GetComponentInParent<ShopkeeperRoutine>() != null));
+        sources.RemoveAll(source => source.component is Collider collider && collider.isTrigger);
+
+        int notWalkable = NavMesh.GetAreaFromName("Not Walkable");
         for (int i = 0; i < sources.Count; i++)
         {
-            var source = sources[i];
-            var target = source.component.transform;
-            if (target.parent == buildings || target == pier.Find("Colisão do galpão"))
+            if (!(sources[i].component is Collider collider))
+                continue;
+
+            var top = collider.transform;
+            while (top.parent != null && top.parent != lots)
+                top = top.parent;
+            if (top.parent == lots)
             {
-                source.area = NavMesh.GetAreaFromName("Not Walkable");
+                var source = sources[i];
+                source.area = notWalkable;
                 sources[i] = source;
             }
         }
+
+        // O terreno continua até y=0 sob a água. Este volume corta apenas a faixa submersa.
+        sources.Add(new NavMeshBuildSource
+        {
+            shape = NavMeshBuildSourceShape.ModifierBox,
+            area = notWalkable,
+            size = new Vector3(180f, 16f, 220f),
+            transform = Matrix4x4.TRS(new Vector3(400f, -8f, 22f), Quaternion.identity, Vector3.one)
+        });
 
         var settings = NavMesh.GetSettingsByIndex(0);
         settings.agentRadius = 0.25f;
@@ -57,163 +84,244 @@ public static class IslandWaypointSetup
         settings.voxelSize = 0.09f;
         settings.minRegionArea = 1f;
 
-        // The terrain collider continues under the sea at y = 0.
-        var bounds = new Bounds(new Vector3(0f, 15.5f, -8f), new Vector3(170f, 30f, 150f));
+        var bounds = terrain.GetComponent<TerrainCollider>().bounds;
+        bounds.Expand(new Vector3(10f, 4f, 10f));
         var data = NavMeshBuilder.BuildNavMeshData(settings, sources, bounds, Vector3.zero, Quaternion.identity);
         if (data == null)
-            throw new System.InvalidOperationException("A malha de navegação não foi gerada.");
-
-        var networkRoot = GameObject.Find(NetworkName);
-        if (networkRoot == null)
-            networkRoot = new GameObject(NetworkName);
-        var network = networkRoot.GetComponent<IslandWaypointNetwork>();
-        if (network == null)
-            network = networkRoot.AddComponent<IslandWaypointNetwork>();
+            throw new InvalidOperationException("A malha de navegação v3 não foi gerada.");
 
         var previous = AssetDatabase.LoadAssetAtPath<NavMeshData>(DataPath);
         if (previous == null)
         {
+            data.name = "NavegacaoV3";
             AssetDatabase.CreateAsset(data, DataPath);
         }
         else
         {
+            data.name = "NavegacaoV3";
             EditorUtility.CopySerialized(data, previous);
-            Object.DestroyImmediate(data);
+            previous.name = "NavegacaoV3";
+            UnityEngine.Object.DestroyImmediate(data);
             data = previous;
         }
 
-        var networkProperties = new SerializedObject(network);
-        networkProperties.FindProperty("navigation").objectReferenceValue = data;
-        networkProperties.ApplyModifiedProperties();
+        var networkRoot = root.Find(NetworkName);
+        if (networkRoot == null)
+        {
+            networkRoot = new GameObject(NetworkName).transform;
+            networkRoot.SetParent(root, false);
+        }
+
+        var network = networkRoot.GetComponent<IslandWaypointNetwork>();
+        if (network == null)
+            network = networkRoot.gameObject.AddComponent<IslandWaypointNetwork>();
+        bool networkWasEnabled = network.enabled;
+        network.enabled = false;
+        var properties = new SerializedObject(network);
+        properties.FindProperty("navigation").objectReferenceValue = data;
+        properties.ApplyModifiedPropertiesWithoutUndo();
+
+        var otherNetworks = UnityEngine.Object.FindObjectsByType<IslandWaypointNetwork>(FindObjectsSortMode.None)
+            .Where(item => item != network && item.enabled).ToArray();
+        foreach (var item in otherNetworks)
+            item.enabled = false;
 
         var instance = NavMesh.AddNavMeshData(data);
         string report;
         try
         {
-            var landmarks = Group(networkRoot.transform, "Destinos principais");
-            var entrances = Group(networkRoot.transform, "Acessos");
-            var grid = Group(networkRoot.transform, "Distribuição pelo terreno");
-            var isolated = Group(networkRoot.transform, "Áreas isoladas");
-            var expected = new Dictionary<string, Vector3>
-            {
-                { "Largo", new Vector3(-2, 7, -3) },
-                { "Píer — convés", new Vector3(-36.73f, 1.84f, -55.8f) },
-                { "Píer — saída", new Vector3(-32.5f, 1.87f, -41.5f) },
-                { "Curva do cais", Ground(terrain, -39, -32) },
-                { "Venda — banca", new Vector3(-8, 7, -1) },
-                { "Igreja — patamar", new Vector3(-1.66f, 14.9f, 25) },
-                { "Rua leste — praia", Ground(terrain, 27, -22) },
-                { "Rua leste — subida", Ground(terrain, 42, 12) },
-                { "Casa isolada — ramal", Ground(terrain, -43, 30) },
-                { "Colina — crista", Ground(terrain, 5, 50) },
-                { "L3 — pé da escada", new Vector3(35.047f, 14.118f, 26.012f) },
-                { "L3 — varanda", new Vector3(40.639f, 16.82f, 24.415f) }
-            };
-
-            if (!NavMesh.SamplePosition(expected["Largo"], out var center, 0.5f, Walkable))
-                throw new System.InvalidOperationException("Largo ausente da malha.");
-
-            var route = new NavMeshPath();
-            var failures = new List<string>();
-            var activeGroups = new HashSet<Transform> { landmarks, entrances, grid, isolated };
-            var retained = new HashSet<Transform>();
-            foreach (var point in expected)
-                AddPoint(point.Key, point.Value, 2.2f, landmarks);
-
-            foreach (Transform building in buildings)
-            {
-                var door = building.Find("Door023");
-                if (door == null)
-                    continue;
-                var relative = Vector3.ProjectOnPlane(door.position - building.position, Vector3.up);
-                Vector3 outward = relative.sqrMagnitude > 0.01f ? relative.normalized : -building.forward;
-                Vector3 approach = door.position + outward * 1.2f;
-                if (building.name == "L1")
-                    approach = new Vector3(34f, 3.5f, -26f);
-                AddPoint(building.name, approach, 3f, entrances);
-            }
-
-            for (int x = -75; x <= 75; x += 5)
-            for (int z = -80; z <= 70; z += 5)
-            {
-                var ground = Ground(terrain, x, z);
-                if (ground.y >= 0.5f)
-                    AddPoint($"Terreno {x}, {z}", ground, 0.8f, grid);
-            }
-
-            foreach (Transform group in networkRoot.transform)
-                if (activeGroups.Contains(group))
-                    foreach (var old in group.Cast<Transform>().Where(t => !retained.Contains(t)).ToArray())
-                        Undo.DestroyObjectImmediate(old.gameObject);
-
-            report = $"{landmarks.childCount} destinos principais, {entrances.childCount} acessos, " +
-                     $"{grid.childCount} pontos no terreno e {isolated.childCount} pontos isolados. " +
-                     $"Acessos sem projeção: {string.Join(", ", failures)}";
-
-            void AddPoint(string name, Vector3 origin, float distance, Transform group)
-            {
-                if (!NavMesh.SamplePosition(origin, out var hit, distance, Walkable))
-                {
-                    if (group != grid)
-                        failures.Add(name);
-                    return;
-                }
-
-                bool connected = NavMesh.CalculatePath(center.position, hit.position, Walkable, route) &&
-                                 route.status == NavMeshPathStatus.PathComplete;
-                var targetGroup = connected ? group : isolated;
-                var oldGroup = connected ? isolated : group;
-                var marker = targetGroup.Find(name) ?? oldGroup.Find(name);
-                if (marker == null)
-                    marker = new GameObject(name).transform;
-                marker.SetParent(targetGroup, false);
-                marker.position = hit.position;
-                retained.Add(marker);
-            }
+            report = GenerateWaypoints(root, lots, terrain, layout, layoutJson, networkRoot, data);
         }
         finally
         {
             instance.Remove();
-        }
-
-        var locomotion = AssetDatabase.LoadAssetAtPath<AnimatorController>(
-            "Assets/_Project/Art/Environment/Islands/Ilha_Tripo_011/Protagonista.controller");
-        var idle = (AnimationClip)locomotion.layers[0].stateMachine.defaultState.motion;
-        foreach (var actor in cast.Cast<Transform>().Concat(residents.Cast<Transform>()))
-        {
-            var walker = actor.GetComponent<IslandWaypointWalker>();
-            if (walker == null)
-                walker = actor.gameObject.AddComponent<IslandWaypointWalker>();
-
-            var agent = actor.GetComponent<NavMeshAgent>();
-            agent.enabled = false;
-            agent.speed = 1.6f;
-            agent.angularSpeed = 540f;
-            agent.acceleration = 8f;
-            agent.stoppingDistance = 0.12f;
-            agent.radius = settings.agentRadius;
-            agent.height = settings.agentHeight;
-            agent.areaMask = Walkable;
-            agent.autoTraverseOffMeshLink = false;
-            EditorUtility.SetDirty(agent);
-
-            var animator = actor.GetComponentInChildren<Animator>();
-            var properties = new SerializedObject(walker);
-            properties.FindProperty("network").objectReferenceValue = network;
-            properties.FindProperty("animator").objectReferenceValue = animator;
-            if (animator != null && !animator.parameters.Any(p => p.name == "Walking"))
-            {
-                properties.FindProperty("locomotionController").objectReferenceValue = locomotion;
-                properties.FindProperty("locomotionIdle").objectReferenceValue = idle;
-            }
-            properties.ApplyModifiedProperties();
+            foreach (var item in otherNetworks)
+                item.enabled = true;
+            network.enabled = networkWasEnabled;
         }
 
         AssetDatabase.SaveAssets();
         EditorSceneManager.MarkSceneDirty(scene);
-        Selection.activeGameObject = networkRoot;
+        Selection.activeGameObject = networkRoot.gameObject;
         Debug.Log(report, networkRoot);
         return report;
+    }
+
+    private static string GenerateWaypoints(Transform root, Transform lots, Terrain terrain, IslandLayout layout,
+        string layoutJson, Transform networkRoot, NavMeshData data)
+    {
+        var destinations = Group(networkRoot, "Destinos principais");
+        var entrances = Group(networkRoot, "Acessos");
+        var distribution = Group(networkRoot, "Distribuição pelo terreno");
+        var isolated = Group(networkRoot, "Áreas isoladas");
+        Clear(destinations);
+        Clear(entrances);
+        Clear(distribution);
+        Clear(isolated);
+
+        Vector3 center = Vector3.zero;
+        AddPoint("Largo", Other(layout, "Largo"), 3f, destinations, isolated);
+        center = FindPoint(networkRoot, "Largo");
+        AddPoint("Praia", LastPathPoint(layoutJson, "largo_praia"), 4f, destinations, isolated);
+        AddPoint("Saída do cais", FirstPathPoint(layoutJson, "cais_largo"), 5f, destinations, isolated);
+        var pier = root.Find("Cais_Modular_171");
+        if (pier != null && NavMesh.SamplePosition(pier.position, out var pierHit, 2f, Walkable))
+        {
+            var pierPath = new NavMeshPath();
+            bool pierConnected = NavMesh.CalculatePath(center, pierHit.position, Walkable, pierPath) &&
+                                 pierPath.status == NavMeshPathStatus.PathComplete;
+            CreatePoint("Cais", pierHit.position, pierConnected ? destinations : isolated);
+        }
+        AddPoint("Igreja", Lot(layout, "Igreja"), 4f, destinations, isolated);
+        AddPoint("Horta", Other(layout, "Horta"), 4f, destinations, isolated);
+        AddPoint("Ruína", Lot(layout, "Ruína (entrada da mina)"), 5f, destinations, isolated);
+        AddPoint("Mirante", Other(layout, "Mirante"), 4f, destinations, isolated);
+        AddPoint("Ilhota", Other(layout, "Ilhota"), 5f, destinations, isolated);
+
+        var entrancesByName = new Dictionary<string, Vector3>();
+        var missingEntrances = new List<string>();
+        foreach (var lot in layout.lotes.Where(item => item.tipo == "casa"))
+        {
+            var building = lots.Find(lot.nome);
+            if (building == null)
+                continue;
+            var door = FindFrontDoor(building);
+            if (door == null)
+                continue;
+
+            var outward = Vector3.ProjectOnPlane(door.position - building.position, Vector3.up);
+            if (outward.sqrMagnitude < 0.01f)
+                outward = Vector3.forward;
+            outward.Normalize();
+            var approach = door.position + outward * 1.3f;
+            if (!NavMesh.SamplePosition(approach, out var accessHit, 5f, Walkable))
+            {
+                missingEntrances.Add(lot.nome);
+                continue;
+            }
+            var connection = new NavMeshPath();
+            bool connected = NavMesh.CalculatePath(center, accessHit.position, Walkable, connection) &&
+                             connection.status == NavMeshPathStatus.PathComplete;
+            entrancesByName[lot.nome] = accessHit.position;
+            CreatePoint(lot.nome, accessHit.position, connected ? entrances : isolated);
+        }
+
+        for (int x = -75; x <= 75; x += 5)
+        for (int z = -70; z <= 110; z += 5)
+        {
+            var point = SurfacePoint(root, terrain, x, z);
+            if (point.y < 0.5f)
+                continue;
+            if (NavMesh.SamplePosition(point, out var hit, 0.8f, Walkable))
+                CreatePoint($"Terreno {x}, {z}", hit.position, distribution);
+        }
+
+        var paths = new List<PathResult>();
+        foreach (var entrance in entrancesByName)
+        {
+            foreach (string destination in new[] { "Largo", "Praia", "Cais" })
+                paths.Add(Measure(entrance.Key, entrance.Value, destination,
+                    FindPoint(networkRoot, destination), terrain));
+        }
+
+        paths.Add(Measure("Cais", FindPoint(networkRoot, "Cais"), "Largo",
+            FindPoint(networkRoot, "Largo"), terrain));
+        paths.Add(Measure("Saída do cais", FindPoint(networkRoot, "Saída do cais"), "Largo",
+            FindPoint(networkRoot, "Largo"), terrain));
+        paths.Add(Measure("Ilhota", FindPoint(networkRoot, "Ilhota"), "Largo",
+            FindPoint(networkRoot, "Largo"), terrain));
+        paths.Add(Measure("Mirante", FindPoint(networkRoot, "Mirante"), "Largo",
+            FindPoint(networkRoot, "Largo"), terrain));
+
+        var triangulation = NavMesh.CalculateTriangulation();
+        var report = new GenerationReport
+        {
+            project = Application.dataPath,
+            scene = SceneManager.GetActiveScene().path,
+            source = "Ilha v3 — teste",
+            layout = "specs/174-terreno-ilha-v3/layout.json",
+            originX = root.position.x,
+            vertices = triangulation.vertices.Length,
+            triangles = triangulation.indices.Length / 3,
+            destinations = destinations.childCount,
+            entrances = entrances.childCount,
+            distributionPoints = distribution.childCount,
+            isolatedPoints = isolated.childCount,
+            missingEntrances = missingEntrances.ToArray(),
+            paths = paths.ToArray()
+        };
+        var repositoryRoot = Directory.GetParent(Application.dataPath).Parent.FullName;
+        var folder = Path.Combine(repositoryRoot, "specs/200-navegacao-v3/evidencias");
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder, "caminhos.json"), JsonUtility.ToJson(report, true));
+        return $"Navegação v3: {report.vertices} vértices, {report.triangles} triângulos, " +
+               $"{report.destinations} destinos, {report.entrances} acessos, " +
+               $"{report.distributionPoints} pontos e {report.isolatedPoints} isolados. " +
+               $"Rede antiga preservada; asset: {DataPath}.";
+
+        void AddPoint(string name, Vector2 layoutPoint, float radius, Transform group, Transform isolatedGroup)
+        {
+            var origin = SurfacePoint(root, terrain, layoutPoint.x, layoutPoint.y);
+            if (!NavMesh.SamplePosition(origin, out var hit, radius, Walkable))
+                return;
+            var path = new NavMeshPath();
+            bool connected = name == "Largo" ||
+                             (center != Vector3.zero && NavMesh.CalculatePath(center, hit.position, Walkable, path) &&
+                              path.status == NavMeshPathStatus.PathComplete);
+            CreatePoint(name, hit.position, connected ? group : isolatedGroup);
+        }
+    }
+
+    private static PathResult Measure(string fromName, Vector3 from, string toName, Vector3 to, Terrain terrain)
+    {
+        var result = new PathResult { from = fromName, to = toName, start = from, end = to };
+        if (from == Vector3.zero || to == Vector3.zero ||
+            !NavMesh.SamplePosition(from, out var start, 2f, Walkable) ||
+            !NavMesh.SamplePosition(to, out var end, 2f, Walkable))
+        {
+            result.status = "endpoint-not-sampled";
+            return result;
+        }
+
+        var path = new NavMeshPath();
+        NavMesh.CalculatePath(start.position, end.position, Walkable, path);
+        result.start = start.position;
+        result.end = end.position;
+        result.status = path.status.ToString();
+        result.corners = path.corners;
+        for (int i = 1; i < path.corners.Length; i++)
+            result.length += Vector3.Distance(path.corners[i - 1], path.corners[i]);
+        result.secondsAtWalkSpeed = result.length / 1.6f;
+        result.minimumY = path.corners.Length == 0 ? 0f : path.corners.Min(point => point.y);
+        result.waterCrossing = path.corners.Any(point => point.y <= 0.05f);
+        return result;
+    }
+
+    private static Transform FindFrontDoor(Transform building)
+    {
+        var candidates = building.GetComponentsInChildren<Transform>(true)
+            .Where(item => item.name.IndexOf("Porta", StringComparison.Ordinal) >= 0 &&
+                           item.name.IndexOf("parede", StringComparison.OrdinalIgnoreCase) < 0 &&
+                           item.name.IndexOf("folha", StringComparison.OrdinalIgnoreCase) < 0 &&
+                           item.name.IndexOf("rampa", StringComparison.OrdinalIgnoreCase) < 0 &&
+                           item.name.IndexOf("quintal", StringComparison.OrdinalIgnoreCase) < 0 &&
+                           item.name.IndexOf("horta", StringComparison.OrdinalIgnoreCase) < 0 &&
+                           item.name.IndexOf("varanda", StringComparison.OrdinalIgnoreCase) < 0)
+            .ToArray();
+        var marker = candidates.OrderBy(item => item.name.Contains("_Porta") || item.name == "Porta" ? 0 : 1)
+            .ThenBy(item => Vector3.Distance(item.position, building.position)).FirstOrDefault();
+        if (marker != null)
+            return marker;
+        return building.GetComponentsInChildren<Transform>(true)
+            .Where(item => item.name.IndexOf("folha_porta", StringComparison.OrdinalIgnoreCase) >= 0)
+            .OrderBy(item => Vector3.Distance(item.position, building.position)).FirstOrDefault();
+    }
+
+    private static Vector3 SurfacePoint(Transform root, Terrain terrain, float x, float z)
+    {
+        var point = root.TransformPoint(new Vector3(x, 0f, z));
+        point.y = terrain.SampleHeight(point) + terrain.transform.position.y;
+        return point;
     }
 
     private static Transform Group(Transform parent, string name)
@@ -227,10 +335,85 @@ public static class IslandWaypointSetup
         return group;
     }
 
-    private static Vector3 Ground(Terrain terrain, float x, float z)
+    private static void Clear(Transform group)
     {
-        var point = new Vector3(x, 0f, z);
-        point.y = terrain.SampleHeight(point) + terrain.transform.position.y;
-        return point;
+        for (int i = group.childCount - 1; i >= 0; i--)
+            UnityEngine.Object.DestroyImmediate(group.GetChild(i).gameObject);
+    }
+
+    private static void CreatePoint(string name, Vector3 position, Transform parent)
+    {
+        var marker = new GameObject(name).transform;
+        marker.SetParent(parent, true);
+        marker.position = position;
+    }
+
+    private static Vector3 FindPoint(Transform root, string name)
+    {
+        foreach (Transform group in root)
+        {
+            var point = group.Find(name);
+            if (point != null)
+                return point.position;
+        }
+        return Vector3.zero;
+    }
+
+    private static Vector2 Other(IslandLayout layout, string name)
+    {
+        var item = layout.outros.FirstOrDefault(candidate => candidate.nome == name);
+        if (item == null)
+            throw new InvalidOperationException($"Local {name} ausente em layout.json.");
+        return new Vector2(item.x, item.z);
+    }
+
+    private static Vector2 Lot(IslandLayout layout, string name)
+    {
+        var item = layout.lotes.FirstOrDefault(candidate => candidate.nome == name);
+        if (item == null)
+            throw new InvalidOperationException($"Lote {name} ausente em layout.json.");
+        return new Vector2(item.x, item.z);
+    }
+
+    private static Vector2 FirstPathPoint(string json, string name) => PathPoint(json, name, false);
+    private static Vector2 LastPathPoint(string json, string name) => PathPoint(json, name, true);
+
+    private static Vector2 PathPoint(string json, string name, bool last)
+    {
+        int keyIndex = json.IndexOf("\"" + name + "\"", StringComparison.Ordinal);
+        int start = keyIndex < 0 ? -1 : json.IndexOf('[', keyIndex);
+        if (start < 0)
+            throw new InvalidOperationException($"Caminho {name} ausente em layout.json.");
+        int depth = 0;
+        int end = start;
+        for (; end < json.Length; end++)
+        {
+            if (json[end] == '[') depth++;
+            else if (json[end] == ']' && --depth == 0) break;
+        }
+        var points = Regex.Matches(json.Substring(start, end - start + 1),
+            "\\[\\s*(-?[0-9.]+)\\s*,\\s*(-?[0-9.]+)\\s*\\]");
+        if (points.Count == 0)
+            throw new InvalidOperationException($"Caminho {name} ausente em layout.json.");
+        var point = points[last ? points.Count - 1 : 0];
+        return new Vector2(float.Parse(point.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture),
+            float.Parse(point.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    [Serializable] private sealed class IslandLayout { public LayoutLot[] lotes; public LayoutOther[] outros; }
+    [Serializable] private sealed class LayoutLot { public string nome; public string tipo; public float x; public float z; }
+    [Serializable] private sealed class LayoutOther { public string nome; public float x; public float z; }
+    [Serializable] private sealed class GenerationReport
+    {
+        public string project; public string scene; public string source; public string layout;
+        public float originX; public int vertices; public int triangles; public int destinations;
+        public int entrances; public int distributionPoints; public int isolatedPoints;
+        public string[] missingEntrances; public PathResult[] paths;
+    }
+    [Serializable] private sealed class PathResult
+    {
+        public string from; public string to; public string status; public Vector3 start; public Vector3 end;
+        public Vector3[] corners; public float length; public float secondsAtWalkSpeed;
+        public float minimumY; public bool waterCrossing;
     }
 }
