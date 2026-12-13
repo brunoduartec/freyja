@@ -18,6 +18,7 @@ namespace Freyja.Prototype
 
         public float EffectiveSpeed { get; private set; }
         public string InitializationError { get; private set; }
+        internal bool IsPerformingAction => animationOperationActive;
 
         private void Awake()
         {
@@ -37,7 +38,7 @@ namespace Freyja.Prototype
         {
             if (!ready || animationOperationActive || walker == null || animator == null || !animator.isActiveAndEnabled) return;
             EffectiveSpeed = NpcAnimationProfile.ResolveLocomotionSpeed(
-                walker.MoveStatus == WaypointMoveStatus.Running,
+                walker.IsLocomoting,
                 walker.IsPathPending,
                 walker.Velocity.magnitude,
                 profile.StopThreshold);

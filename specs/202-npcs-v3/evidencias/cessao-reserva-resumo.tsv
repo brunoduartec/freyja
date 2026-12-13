@@ -1,0 +1,2 @@
+test	phase_sequence	Amelia	Helena	min_separation	max_penetration	colliders_lost	off_navmesh	retreat_distance	tickets_preserved
+occupied-smart-object	ordinary	Failed/no_progress_timeout	Failed/target_removed	0.4797	0.0000	0	0	0.000	True

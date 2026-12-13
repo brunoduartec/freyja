@@ -84,6 +84,8 @@ namespace Freyja.NpcScheduling.Unity
         private Transform actor;
         private long candidateSequence,operationSequence,claimSequence;
 
+        internal bool HoldsSmartObject => claims.Count > 0;
+
         private sealed class TerminalOperation
         {
             public string ExecutionId;

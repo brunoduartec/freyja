@@ -42,3 +42,7 @@ A implementação da 201 coloca os pontos e objetos na v3, mas as NPCs ainda est
 
 ## Travessia de Joaquim — decisão posterior do Bruno
 Joaquim entra na entrada da velha mina, desaparece por alguns segundos e reaparece na saída superior, junto à ilhota onde mora. Para cumprir sua rotina nos dois sentidos, usar a passagem também no retorno. Os extremos devem corresponder à ruína da mina e à saída da ilhota da spec 183; não criar travessia sobre a água. Validar entrada, espera, reaparecimento e retomada do destino em ambos os sentidos.
+
+## Cessão de passagem — decisão aprovada pelo Bruno
+
+Se duas NPCs bloquearem a passagem em um corredor, uma delas recua até um trecho mais largo e espera a outra passar. Depois, ambas retomam seus deslocamentos. A regra deve funcionar com um bloqueador parado, sem sobrepor personagens nem atravessar paredes. Validar o caso observado entre Amélia e Helena e repetir o teste de um dia de jogo.

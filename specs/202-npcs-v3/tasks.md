@@ -1,5 +1,15 @@
 # Tarefas — NPCs e rotinas na ilha v3
 
+## Cessão de passagem
+
+No [ensaio focado](evidencias/cessao-focada-resumo.tsv), com Helena parada, Amélia chegou ao destino tanto em velocidade normal quanto a 10×. Com as duas em movimento, ambas chegaram após Helena recuar cerca de 2,8 m. Os testes confirmaram a preservação dos tickets e dos colisores, sem penetração entre as duas NPCs nem agente ativo fora da malha. Cancelamentos encerraram a manobra correspondente. Uma NPC em animação protegida ficou no lugar. Um [ensaio com reserva real](evidencias/cessao-reserva.tsv) confirmou que Helena permaneceu parada e manteve a reserva até a liberação. As imagens da câmera de jogo, com enquadramento temporário na cópia de teste, registram o [recuo](evidencias/cessao-recuo-camera.png) e a [passagem](evidencias/cessao-passagem-camera.png).
+
+O [dia com cessão](evidencias/cessao-dia.json) registrou nove manobras e oito chegadas ao refúgio, uma falha de percurso e nenhuma série de mais de 10 s sem progresso. Os 360 registros horários das NPCs bateram com os JSONs das agendas. A falha de Joaquim para `front_A3` ocorreu com quatro moradores no corredor. Helena começou a ceder, encontrou Luana no caminho do refúgio e Ivo continuou bloqueando Joaquim. O próximo destino de Joaquim foi concluído. As quatro sobreposições estimadas por um frame cada continuam sem confirmação visual. O teste focado mede penetração física no trecho reproduzido, enquanto o monitoramento do dia usa estimativa de cápsulas.
+
+O [teste reduzido na Batista](evidencias/cessao-batista-chegada-proxima.tsv) concluiu o percurso usando chegada próxima, sem acionar a cessão. Com [chegada exata forçada](evidencias/cessao-batista-destino-exato.tsv), a regra atual liberou Joaquim. Um filtro experimental que evitava terceiros no caminho do recuo escolheu outra NPC para ceder, mas manteve uma bloqueadora no trajeto e o movimento expirou. O filtro ficou no clone de teste.
+
+O [Console do clone](evidencias/cessao-dia-console.json), capturado 1,62 s reais antes do fim, indicou zero erros, dois avisos nativos `JobTempAlloc` e compilação sem falha. O [teste de reservas simultâneas](evidencias/cessao-teste-animacao-smart-object.xml) passou.
+
 ## Revalidação após ajuste de chegadas
 
 Destinos comuns ocupados passaram a permitir chegada próxima, em ponto livre e conectado à malha. Slots de interação preservam a chegada exata. O limite de tempo de caminhada passou a acompanhar o tempo não escalado do walker. Os cinco [ensaios focados](evidencias/chegada-e-timeout-playmode.tsv) passaram, cobrindo destino livre, ocupação antes ou durante a caminhada e timeout a 10×.
@@ -18,6 +28,7 @@ Revisão independente do ciclo instrumentado: o JSON é válido, com 24 amostras
 - [ ] T003 [US1] Instanciar 15 NPCs e Bento nos locais aprovados em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`, sem alterar prefabs ou agendas.
 - [X] T004 [US1] Configurar rede, registry, provider e relógio nas instâncias da cena e remover instâncias antigas em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`. A revisão no Editor confirmou as referências v3 nos 15 controladores. O [dia instrumentado](evidencias/dia.json) registrou os 15 hosts e Bento sob o relógio da cena.
 - [ ] T005 [US1] Garantir resolução de casa correta por NPC e acesso aos objetos de atividade na cena e scripts em `Freyja/Assets/_Project/`.
+- [X] T010 [US1] Implementar e testar a cessão de passagem aprovada. O corredor de Amélia e Helena passou no [ensaio focado](evidencias/cessao-focada-resumo.tsv), e o efeito foi medido em [um dia de jogo](evidencias/cessao-dia.json). O congestionamento com vários moradores continua como limitação de aceite em T009.
 - [X] T006 [US1] Executar e registrar o dia de 24 horas em Play Mode. O [relatório após o ajuste](evidencias/dia-pos-ajuste.json) foi produzido e o resultado reprovado permanece como bloqueio de aceite em T009.
 - [X] T007 [US1] Verificar Ivo na cisterna, entrega em casa, bancos e pontos da 201. Os [eventos após o ajuste](evidencias/dia-pos-ajuste-eventos.tsv) confirmam a conclusão de `collect_water` em `home` e o uso dos dois bancos. [Pontos e slots revalidados](evidencias/ids-201-revalidacao.json).
 

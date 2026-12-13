@@ -7,7 +7,7 @@ namespace Freyja.Prototype
     public enum WaypointMoveStatus { Unknown, Running, Succeeded, Failed, Cancelled }
 
     [RequireComponent(typeof(NavMeshAgent))]
-    public sealed class IslandWaypointWalker : MonoBehaviour
+    public sealed partial class IslandWaypointWalker : MonoBehaviour
     {
         private static readonly int Walking = Animator.StringToHash("Walking");
         private static readonly int WalkRate = Animator.StringToHash("WalkRate");
@@ -64,6 +64,7 @@ namespace Freyja.Prototype
         private string lastReason = "none";
 
         public bool IsWalking => moveStatus == WaypointMoveStatus.Running;
+        internal bool IsLocomoting => IsWalking || passage?.Yielder == this;
         public IslandWaypointNetwork Network => network;
         public long ActiveOperationId => activeMoveId;
         public WaypointMoveStatus MoveStatus => moveStatus;
@@ -106,6 +107,7 @@ namespace Freyja.Prototype
         public bool TryBeginMove(Transform waypoint, out long operationId, bool allowNearbyArrival = false)
         {
             EnsureNavigationComponentsInitialized();
+            EndPassage(this);
             if (moveStatus == WaypointMoveStatus.Running)
                 FinishMove(WaypointMoveStatus.Cancelled, "replaced_by_new_operation");
 
@@ -117,6 +119,7 @@ namespace Freyja.Prototype
             effectivePosition = Vector3.zero;
             this.allowNearbyArrival = allowNearbyArrival;
             retriedArrival = false;
+            nextPassageAttempt = PassageDelay;
             lastPosition = transform.position;
             movementDirection = Vector3.zero;
             noProgressSeconds = 0f;
@@ -355,6 +358,7 @@ namespace Freyja.Prototype
 
         public void Stop()
         {
+            EndPassage(this);
             if (moveStatus == WaypointMoveStatus.Running)
                 CancelMove(activeMoveId);
             else
@@ -397,6 +401,7 @@ namespace Freyja.Prototype
 
         private void FinishMove(WaypointMoveStatus status, string reason)
         {
+            EndPassage(this);
             moveStatus = status;
             lastReason = reason;
             if (agent != null && agent.enabled && agent.isOnNavMesh)
@@ -406,6 +411,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            EndPassage(this);
             activeWalkers.Remove(this);
             if (moveStatus == WaypointMoveStatus.Running)
                 FinishMove(WaypointMoveStatus.Cancelled, "walker_disabled");
@@ -424,6 +430,8 @@ namespace Freyja.Prototype
 
         private void Update()
         {
+            if (UpdatePassage())
+                return;
             if (moveStatus != WaypointMoveStatus.Running)
                 return;
 
@@ -522,6 +530,7 @@ namespace Freyja.Prototype
             if (madeProgress)
             {
                 noProgressSeconds = 0f;
+                nextPassageAttempt = PassageDelay;
                 lastRemainingDistance = remainingDistance;
                 lastPosition = transform.position;
             }
@@ -535,6 +544,12 @@ namespace Freyja.Prototype
                 ? velocity.normalized
                 : Vector3.zero;
             SetWalkingAnimation(velocity.sqrMagnitude > 0.01f);
+
+            if (!mineApproaching && passage == null && noProgressSeconds >= nextPassageAttempt)
+            {
+                nextPassageAttempt = noProgressSeconds + PassageDelay;
+                if (TryGiveWay()) return;
+            }
 
             if (noProgressSeconds >= noProgressTimeout && !TryRetargetArrival())
                 FinishMove(WaypointMoveStatus.Failed, "no_progress_timeout");

@@ -29,3 +29,5 @@ O desenho mantém o GDD e o elenco, usa Unity e exige evidências rastreáveis. 
 
 Cena principal e componentes em `Freyja/Assets/_Project/Scripts/NpcScheduling/Unity/` e `Scripts/Prototype/`; documentação e evidências em `specs/202-npcs-v3/`. Executar compilação e checar Console; validar Play Mode, câmera real, atividades e navegação. Aceite: 15 NPCs mais Bento, zero duplicatas na antiga, sem NPC presa mais de 10 segundos enquanto deveria progredir, quedas, atravessamentos ou saída do NavMesh. Ver [pesquisa](research.md), [modelo](data-model.md), [contrato](contracts/validacao.md) e [validação](quickstart.md).
 
+Para a cessão de passagem, reproduzir primeiro o bloqueio de Amélia e Helena nas posições registradas. Verificar no Play Mode que o recuo usa um percurso físico navegável, libera o corredor, mantém colisões e permite retomar os destinos. Incluir no novo ciclo os eventos de cessão e as métricas de progresso, para comparar com as 14 falhas restantes do ciclo anterior.
+
