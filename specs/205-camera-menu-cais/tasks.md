@@ -8,11 +8,11 @@
 Aceite independente: menu em duas proporções mostra cais e barco, sem prejudicar texto e transição.
 
 - [X] T002 [US1] Ajustar enquadramento do menu na cena ou em seu controlador em `Freyja/Assets/_Project/`.
-- [X] T003 [US1] Capturar visão real do menu em duas proporções em `specs/201-camera-menu-cais/evidencias/`.
-- [ ] T004 [US1] Verificar opções e transição de Novo jogo em Play Mode e registrar em `specs/201-camera-menu-cais/evidencias/`.
+- [X] T003 [US1] Capturar visão real do menu em duas proporções em `specs/205-camera-menu-cais/evidencias/`.
+- [ ] T004 [US1] Verificar opções e transição de Novo jogo em Play Mode e registrar em `specs/205-camera-menu-cais/evidencias/`.
 
 ## Finalização
-- [ ] T005 Conferir compilação e Console e registrar resultado em `specs/201-camera-menu-cais/tasks.md`.
+- [ ] T005 Conferir compilação e Console e registrar resultado em `specs/205-camera-menu-cais/tasks.md`.
 - [ ] T006 Revisar alterações e integrar a entrega validada à main, conforme `AGENTS.md`.
 
 Dependências: T001 → T002 → T003 e T004 → T005 → T006. Entrega única, sem fases paralelas que alterem a cena.
