@@ -1,0 +1,42 @@
+[
+  {
+    "lote": 6,
+    "id": "INT-114",
+    "nome": "estrado carga 090",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-114_estrado_carga_090.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-06_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-114_estrado_carga_090.png",
+    "triangles": 10328,
+    "max_dimension_m_estimada": 0.9
+  },
+  {
+    "lote": 6,
+    "id": "INT-061",
+    "nome": "interior mesa de triagem 140",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-061_interior_mesa_de_triagem_140.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-06_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-061_interior_mesa_de_triagem_140.png",
+    "triangles": 42422,
+    "max_dimension_m_estimada": 1.4
+  },
+  {
+    "lote": 6,
+    "id": "INT-008",
+    "nome": "lenha empilhada 140",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-008_lenha_empilhada_140.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-06_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-008_lenha_empilhada_140.png",
+    "triangles": 17806,
+    "max_dimension_m_estimada": 1.4
+  },
+  {
+    "lote": 6,
+    "id": "INT-034",
+    "nome": "mesinha helena",
+    "fbx": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/INT-034_mesinha_helena.fbx",
+    "basecolor": "/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Art/PropsInventario199/Models/Lote-06_BaseColor.png",
+    "preview": "/Users/bruno.duartec/Documents/Projects/Freyja/Source/Blender/Inventario199/revisao/INT-034_mesinha_helena.png",
+    "triangles": 8222,
+    "max_dimension_m_estimada": 0.6
+  }
+]

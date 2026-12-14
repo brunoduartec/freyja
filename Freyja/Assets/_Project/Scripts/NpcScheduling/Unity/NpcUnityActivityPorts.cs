@@ -55,6 +55,7 @@ namespace Freyja.NpcScheduling.Unity
             public string NpcId, ExecutionId;
             public Transform Target;
             public long MoveTicket;
+            public bool AllowsNearbyArrival;
             public NpcAnimationTicket AnimationTicket;
             public string StudioActionToken;
             // spec 128: chave do prop da ação na execução (ExecutionId/studio/<actionId>) e se o prop sobrevive ao trecho.
@@ -82,6 +83,8 @@ namespace Freyja.NpcScheduling.Unity
         private IslandWaypointWalker walker;
         private Transform actor;
         private long candidateSequence,operationSequence,claimSequence;
+
+        internal bool HoldsSmartObject => claims.Count > 0;
 
         private sealed class TerminalOperation
         {
@@ -210,17 +213,17 @@ namespace Freyja.NpcScheduling.Unity
         private bool HasCompletePath(Transform destination)
         {
             if(destination==null||walker==null)return false;
-            NavMeshAgent agent=walker.GetComponent<NavMeshAgent>();
-            if(agent==null)return false;
-            int areaMask=agent.areaMask;
-            if(!NavMesh.SamplePosition(actor.position,out NavMeshHit start,0.75f,areaMask)||
-                !NavMesh.SamplePosition(destination.position,out NavMeshHit end,0.2f,areaMask))return false;
-            var path=new NavMeshPath();
-            return NavMesh.CalculatePath(start.position,end.position,areaMask,path)&&path.status==NavMeshPathStatus.PathComplete;
+            return walker.HasCompleteRoute(actor.position,destination.position);
         }
 
         public IList<string> FindWaypoints(string regionId,string requestedNpcId)
-        { return IsNpc(requestedNpcId)&&locations!=null?locations.FindWaypointIds(regionId):new List<string>(); }
+        {
+            if(!IsNpc(requestedNpcId)||locations==null)return new List<string>();
+            if(String.Equals(regionId,"home",StringComparison.Ordinal)&&
+                locations.TryGetPoint(idleDestinationPointId,out _))
+                return new List<string>{idleDestinationPointId};
+            return locations.FindWaypointIds(regionId);
+        }
 
         public bool TryReserve(ActivityCandidate candidate,string requestedNpcId,string executionId,out string token)
         {
@@ -292,18 +295,28 @@ namespace Freyja.NpcScheduling.Unity
             if(active.Status==OperationStatus.Succeeded)return SucceedAndForget(active);
             if(HasOwnedClaim(executionId)&&!IsOwnedClaimValid(executionId))
                 return active.Value.Action=="move_to"?FailMovementAndForget(active,"reservation_invalid"):FailOperation(active,"reservation_invalid");
-            if(nowSeconds-active.Value.StartedAt>moveTimeoutSeconds&&!active.UntilStop)
-                return active.Value.Action=="move_to"?FailMovementAndForget(active,"operation_timeout"):FailOperation(active,"operation_timeout");
-
             if(active.Value.Action=="move_to")
             {
                 WaypointMoveStatus status=walker.GetMoveStatus(active.MoveTicket);
-                if(status==WaypointMoveStatus.Running)return ActivityOperationResult.Running;
+                // Use the same unscaled runtime clock as the walker's progress watchdog and mine passage.
+                if(status==WaypointMoveStatus.Running)
+                    return walker.ElapsedSeconds>moveTimeoutSeconds?
+                        FailMovementAndForget(active,"operation_timeout"):ActivityOperationResult.Running;
                 if(status!=WaypointMoveStatus.Succeeded){SetFailed(active,status==WaypointMoveStatus.Unknown?"movement_operation_stale":"path_unreachable");return FailAndForget(active,active.Reason);}
-                if(Vector3.Distance(actor.position,active.Target.position)>arrivalTolerance){SetFailed(active,"arrival_tolerance_not_met");return FailAndForget(active,active.Reason);}
+                Vector3 arrival=active.Target.position;
+                if(active.AllowsNearbyArrival&&walker.LastReason=="arrived_nearby")
+                {
+                    if(Vector3.Distance(arrival,walker.RequestedPosition)>arrivalTolerance)
+                        return FailAndForgetAfterSet(active,"destination_moved");
+                    arrival=walker.EffectivePosition;
+                }
+                if(Vector3.Distance(actor.position,arrival)>arrivalTolerance){SetFailed(active,"arrival_tolerance_not_met");return FailAndForget(active,active.Reason);}
                 active.Status=OperationStatus.Succeeded;
                 return SucceedAndForget(active);
             }
+
+            if(nowSeconds-active.Value.StartedAt>moveTimeoutSeconds&&!active.UntilStop)
+                return FailOperation(active,"operation_timeout");
 
             if(active.Value.Action=="play_animation")
             {
@@ -366,7 +379,8 @@ namespace Freyja.NpcScheduling.Unity
             string resolved=pointId=="target"?
                 (String.IsNullOrWhiteSpace(targetId)?idleDestinationPointId:targetId):pointId;
             if(!TryResolvePoint(resolved,out Transform target)){SetFailed(operation,"destination_unavailable");return;}
-            if(!walker.TryBeginMove(target,out long ticket)){SetFailed(operation,"path_unavailable");return;}
+            operation.AllowsNearbyArrival=!smartObjectPoints.ContainsKey(resolved);
+            if(!walker.TryBeginMove(target,out long ticket,operation.AllowsNearbyArrival)){SetFailed(operation,"path_unavailable");return;}
             operation.Target=target;operation.MoveTicket=ticket;
         }
 

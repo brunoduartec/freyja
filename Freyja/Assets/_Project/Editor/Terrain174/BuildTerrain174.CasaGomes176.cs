@@ -47,16 +47,14 @@ public static partial class BuildTerrain174
     }
 
     // Janelas acesas da casa nova: a luminária da janela da Casa Marçal (mesma janela B2), nas marcas do prefab.
-    static int GomesLights176(Transform oldRoot, List<Transform> v3Houses, List<Transform> oldInstances,
+    static int GomesLights176(Transform oldRoot, List<Transform> v3Houses, Quaternion relative,
         Func<Transform, Vector3, Quaternion, string, GameObject> copy)
     {
         var template = oldRoot.Find("B1 — Luz da casa");
-        var marcal = oldInstances.FirstOrDefault(t => t.name.StartsWith("Casa_Marcal_173"));
         int n = 0;
         foreach (var house in v3Houses.Where(h => h.Cast<Transform>().Any(c => c.name.StartsWith("Janela acesa"))))
         {
-            if (!template || !marcal) { Debug.LogWarning("Spec 176: luminária de janela de referência ausente."); break; }
-            var relative = Quaternion.Inverse(marcal.rotation) * template.rotation;
+            if (!template) { Debug.LogWarning("Spec 176: luminária de janela de referência ausente."); break; }
             foreach (Transform mark in house)
             {
                 if (!mark.name.StartsWith("Janela acesa")) continue;

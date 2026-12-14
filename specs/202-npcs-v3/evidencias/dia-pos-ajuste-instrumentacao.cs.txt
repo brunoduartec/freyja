@@ -1,0 +1,87 @@
+using System;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class Rotinas202Evidence
+{
+    private static string Output => System.IO.Path.GetFullPath("../evidence");
+    static Rotinas202Evidence() => EditorApplication.playModeStateChanged+=OnPlayModeChanged;
+    public static void Launch()
+    {
+        var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_Project/Scenes/Ilha_Principal.unity");
+        Debug.Log("ROTINAS_PROJECT "+Application.dataPath+" "+scene.path+" dirty="+scene.isDirty);
+        Debug.Log("ROTINAS_201 "+Check201.Main());
+        SessionState.SetBool("Rotinas202Evidence",true);
+        EditorApplication.isPlaying = true;
+    }
+    private static void OnPlayModeChanged(PlayModeStateChange state)
+    {
+        if(state!=PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool("Rotinas202Evidence", false)) return;
+        EditorApplication.delayCall+=RunDay;
+    }
+    private static void RunDay()
+    {
+var clock=UnityEngine.Object.FindAnyObjectByType<Freyja.Environment.CoastalDayNight>();
+var so=new UnityEditor.SerializedObject(clock);so.FindProperty("cycleSeconds").floatValue=3600f;so.ApplyModifiedProperties();clock.AdvancesAutomatically=true;clock.IsPaused=false;
+UnityEngine.Time.timeScale=10f;
+var driver=UnityEngine.Object.FindAnyObjectByType<Freyja.NpcScheduling.Unity.NpcWorldRuntimeDriver>();
+var hosts=driver.EditorGetHosts();if(hosts.Length!=15) throw new System.Exception("invalid host count "+hosts.Length);
+var bento=UnityEngine.Object.FindObjectsByType<Transform>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).First(x=>x.name=="Bento Nogueira");
+string dir=Output;System.IO.Directory.CreateDirectory(dir);
+System.IO.File.WriteAllText(dir+"/samples.tsv","real\tgameHours\tclock\tnpc\tx\ty\tz\tmove\tvisible\tagent\tonMesh\tactivity\ttarget\tactivityState\toperation\treason\n");
+System.IO.File.WriteAllText(dir+"/events.tsv","real\tnpc\tkind\tactivity\ttarget\tstep\treason\n");
+var agentList=hosts.Select(h=>h.GetComponent<UnityEngine.AI.NavMeshAgent>()).ToArray();
+var walkers=hosts.Select(h=>h.GetComponent<Freyja.Prototype.IslandWaypointWalker>()).ToArray();
+var colliders=hosts.Select(h=>h.GetComponent<CapsuleCollider>()).ToArray();
+var stall=hosts.Select(h=>new { position=h.transform.position }).Select(x=>x.position).ToArray();
+var last=stall.ToArray();
+var lastMoved=new double[hosts.Length];
+var maxStall=new double[hosts.Length];
+var maxDrop=new float[hosts.Length];
+var maxOverlapFrames=new int[hosts.Length,hosts.Length];
+var overlapFrames=new int[hosts.Length,hosts.Length];
+var offNav=new int[hosts.Length];
+int frames=0;
+double began=UnityEditor.EditorApplication.timeSinceStartup,next=0;float previous=clock.Hour;double passed=0;int lastHour=-1;
+System.Action<Freyja.NpcScheduling.Execution.ActivityExecutionEvent> handler=null;
+handler=e=>{System.IO.File.AppendAllText(dir+"/events.tsv",(UnityEditor.EditorApplication.timeSinceStartup-began).ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+"\t"+e.NpcId+"\t"+e.Kind+"\t"+e.ExecutedActivityId+"\t"+e.TargetId+"\t"+e.Step+"\t"+e.ReasonCode+"\n");};
+Freyja.NpcScheduling.Unity.NpcActivityController.EditorActivityEvent+=handler;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{if(!UnityEditor.EditorApplication.isPlaying){Freyja.NpcScheduling.Unity.NpcActivityController.EditorActivityEvent-=handler;UnityEditor.EditorApplication.update-=tick;return;}double now=UnityEditor.EditorApplication.timeSinceStartup-began;frames++;
+for(int i=0;i<hosts.Length;i++){
+    var p=hosts[i].transform.position;
+    var a=agentList[i];
+    if(a.enabled&&!a.isOnNavMesh)offNav[i]++;
+    if(colliders[i]&&colliders[i].enabled&&a.enabled){
+        maxDrop[i]=Mathf.Max(maxDrop[i],last[i].y-p.y);
+        for(int j=0;j<i;j++){
+            Vector3 offset=p-hosts[j].transform.position;
+            float minSep=colliders[j] ? colliders[j].radius+colliders[i].radius : 0;
+            bool touching=colliders[j]&&colliders[j].enabled&&Mathf.Abs(offset.y)<0.3f&&
+                offset.x*offset.x+offset.z*offset.z<(minSep-0.01f)*(minSep-0.01f);
+            overlapFrames[i,j]=touching?overlapFrames[i,j]+1:0;
+            maxOverlapFrames[i,j]=Mathf.Max(maxOverlapFrames[i,j],overlapFrames[i,j]);
+        }
+    }
+    if((p-stall[i]).sqrMagnitude>=0.0009f||!walkers[i].IsWalking||!a.enabled){lastMoved[i]=now;stall[i]=p;}
+    maxStall[i]=System.Math.Max(maxStall[i],now-lastMoved[i]);
+    last[i]=p;
+}
+float hour=clock.Hour;float delta=hour-previous;if(delta< -12f)delta+=24f; if(delta>=0&&delta<1)passed+=delta;previous=hour;if(now>=next){next=now+0.5;var buffer=new System.Text.StringBuilder();foreach(var h in hosts){if(!h)continue;var p=h.transform.position;var w=h.GetComponent<Freyja.Prototype.IslandWaypointWalker>();var a=h.GetComponent<UnityEngine.AI.NavMeshAgent>();var s=h.CurrentActivitySnapshot;var i=h.CurrentIntent;int visible=System.Linq.Enumerable.Count(h.GetComponentsInChildren<UnityEngine.Renderer>(true),r=>r.enabled);buffer.AppendFormat(System.Globalization.CultureInfo.InvariantCulture,"{0:F2}\t{1:F4}\t{2:F4}\t{3}\t{4:F3}\t{5:F3}\t{6:F3}\t{7}\t{8}\t{9}\t{10}\t{11}\t{12}\t{13}\t{14}\t{15}\n",now,passed,hour,h.NpcId,p.x,p.y,p.z,w.MoveStatus,visible,a.enabled,a.enabled&&a.isOnNavMesh,i==null?"":i.ActivityId,i==null?"":i.TargetId,s==null?"":s.State.ToString(),s==null?"":s.CurrentOperation,w.LastReason);}var bp=bento.position;buffer.AppendFormat(System.Globalization.CultureInfo.InvariantCulture,"{0:F2}\t{1:F4}\t{2:F4}\tbento\t{3:F3}\t{4:F3}\t{5:F3}\tindependent\tunknown\tunknown\tunknown\t\t\tindependent\t\t\n",now,passed,hour,bp.x,bp.y,bp.z);System.IO.File.AppendAllText(dir+"/samples.tsv",buffer.ToString());}if((int)passed>lastHour){lastHour=(int)passed;System.IO.File.WriteAllText(dir+"/progress.txt",passed.ToString("F3",System.Globalization.CultureInfo.InvariantCulture)+" hours; real="+now.ToString("F1",System.Globalization.CultureInfo.InvariantCulture));}if(passed>=24){
+var motion=new System.Text.StringBuilder("npc\tmax_still_seconds\tmax_y_drop_per_frame\toff_navmesh_frames\n");
+for(int i=0;i<hosts.Length;i++)
+    motion.AppendFormat(System.Globalization.CultureInfo.InvariantCulture,"{0}\t{1:F3}\t{2:F4}\t{3}\n",hosts[i].NpcId,maxStall[i],maxDrop[i],offNav[i]);
+motion.AppendLine("npc\tnpc\tmax_capsule_overlap_frames");
+for(int i=0;i<hosts.Length;i++)
+    for(int j=0;j<i;j++)
+        if(maxOverlapFrames[i,j]>0) motion.AppendLine(hosts[i].NpcId+"\t"+hosts[j].NpcId+"\t"+maxOverlapFrames[i,j]);
+motion.AppendLine("frames="+frames);
+System.IO.File.WriteAllText(dir+"/motion.tsv",motion.ToString());
+System.IO.File.WriteAllText(dir+"/completed.txt","hours="+passed+" real="+now);Freyja.NpcScheduling.Unity.NpcActivityController.EditorActivityEvent-=handler;UnityEditor.EditorApplication.update-=tick;UnityEngine.Time.timeScale=1f;clock.AdvancesAutomatically=false; EditorApplication.delayCall+=()=>EditorApplication.Exit(0);}};
+UnityEditor.EditorApplication.update+=tick;
+Debug.Log("ROTINAS_DAY_START hosts="+hosts.Length+" startHour="+clock.Hour+" cycle=3600 timeScale=10 project="+UnityEngine.Application.dataPath);
+
+    }
+}

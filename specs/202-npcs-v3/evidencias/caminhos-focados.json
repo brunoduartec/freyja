@@ -1,0 +1,106 @@
+{
+  "project": "Freyja/Freyja",
+  "scene": "Assets/_Project/Scenes/Ilha_Principal.unity",
+  "method": "NavMesh.SamplePosition e NavMesh.CalculatePath no Editor com NavegacaoV3",
+  "before": [
+    {
+      "start": [
+        370.5,
+        15.5,
+        20.2
+      ],
+      "end": [
+        411.48,
+        10.28,
+        12.14
+      ],
+      "status": "PathPartial",
+      "lastCorner": [
+        412.47,
+        10.28,
+        12.14
+      ]
+    },
+    {
+      "start": [
+        420.3,
+        8.75,
+        1.98
+      ],
+      "end": [
+        389.98,
+        7.05,
+        5.03
+      ],
+      "status": "PathPartial",
+      "lastCorner": [
+        392.94,
+        7.04,
+        4.86
+      ]
+    },
+    {
+      "start": [
+        406,
+        3.29,
+        93
+      ],
+      "end": [
+        400,
+        7.04,
+        -2.5
+      ],
+      "status": "PathPartial",
+      "lastCorner": [
+        401.94,
+        2.95,
+        90.54
+      ]
+    }
+  ],
+  "after": [
+    {
+      "start": [
+        370.5,
+        15.5,
+        20.2
+      ],
+      "end": [
+        412.5,
+        10.28,
+        10.5
+      ],
+      "status": "PathComplete",
+      "target": "cisterna approach"
+    },
+    {
+      "start": [
+        370.5,
+        15.5,
+        20.2
+      ],
+      "end": [
+        412.2,
+        10.28,
+        10.5
+      ],
+      "status": "PathComplete",
+      "target": "cisterna pose"
+    },
+    {
+      "start": [
+        420.3,
+        8.75,
+        1.98
+      ],
+      "end": [
+        392.94,
+        7.04,
+        4.86
+      ],
+      "status": "PathComplete",
+      "target": "venda"
+    }
+  ],
+  "limitations": "A rota de Joaquim continua parcial; os testes de caminhos não demonstram ausência de atravessamentos nem substituem observação visual."
+}

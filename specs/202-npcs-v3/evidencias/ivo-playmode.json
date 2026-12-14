@@ -1,0 +1,120 @@
+{
+  "project": "Freyja/Freyja",
+  "scene": "Assets/_Project/Scenes/Ilha_Principal.unity",
+  "clock": "10:30 pausado",
+  "evidence": "Eventos do Console após ajuste da cisterna; não substitui inspeção visual ou 24 horas.",
+  "events": [
+    {
+      "timestampUtc": "2026-12-13T11:22:19.393579Z",
+      "message": "NPC_ACTIVITY event=ActivityStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=- reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:19.393763Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=find_target reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:19.397058Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=find_target reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:19.397169Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:19.398909Z",
+      "message": "NPC_ACTIVITY event=ResourceReserved npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:19.398994Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:19.399095Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=equip_prop reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:19.402121Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=equip_prop reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:19.402794Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:55.551749Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:55.551884Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=align_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:55.552308Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=align_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:55.55239Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=occupy_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:55.552946Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=occupy_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:55.553019Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=play_animation reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.459184Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=play_animation reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.459307Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.66239Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.662513Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=release_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.663496Z",
+      "message": "NPC_ACTIVITY event=ResourceReleased npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=release_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.663577Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=release_slot reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.663648Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=find_waypoints reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.663731Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=home step=find_waypoints reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:22:56.663807Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=home step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:23:31.790776Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=home step=move_to reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:23:31.790896Z",
+      "message": "NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=home step=unequip_prop reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:23:31.79123Z",
+      "message": "NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=home step=unequip_prop reason=-"
+    },
+    {
+      "timestampUtc": "2026-12-13T11:23:31.791366Z",
+      "message": "NPC_ACTIVITY event=ActivityCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=home step=- reason=-"
+    }
+  ]
+}

@@ -198,6 +198,7 @@ public static partial class BuildTerrain174
         return PeakH * ridge * S(6, 16, z);
     }
 
+    static bool miranteRamp = true;
     static float Height(float x, float z)
     {
         float h = Base(x, z);
@@ -225,7 +226,50 @@ public static partial class BuildTerrain174
             var (dist, y) = RoadSample(r, p);
             h = Mathf.Lerp(h, y, (1 - S(r.width * 0.5f, r.width * 0.5f + 1.8f, dist)) * keep);
         }
+        if (!miranteRamp) return h;
+        // Rampa contínua no acesso ao mirante, preservando os lotes próximos.
+        var start = new Vector2(12.5f, 40f); var end = new Vector2(11f, 47f);
+        var axis = end - start; float length = axis.magnitude; var direction = axis / length;
+        float along = Vector2.Dot(p - start, direction);
+        float side = Mathf.Abs((p.x - start.x) * direction.y - (p.y - start.y) * direction.x);
+        float weight = (1 - S(4f, 5.5f, side)) * S(-2f, 0f, along) * (1 - S(length + 1f, length + 3f, along));
+        foreach (var lot in lots) weight *= S(0.5f, 1.5f, RectDist(p, lot.c, lot.w, lot.d));
+        float startY = RoadSample(roads.First(r => r.name == "rota_fundos"), start).Item2;
+        float endY = extras.First(l => l.name == "Mirante").y;
+        h = Mathf.Lerp(h, Mathf.Lerp(startY, endY, along / length), weight);
         return h;
+    }
+
+    // Atualiza somente a área da rampa no asset existente, sem reconstruir a cena.
+    [MenuItem("Freyja/Terreno 174/Atualizar acesso ao mirante")]
+    public static void UpdateMiranteAccess()
+    {
+        if (EditorApplication.isPlaying || SceneManager.GetActiveScene().name != "Ilha_Principal")
+            throw new InvalidOperationException("Abra Ilha_Principal em Edit Mode.");
+        var terrain = AssetDatabase.LoadAssetAtPath<TerrainData>(Data + "Terrain174.asset");
+        if (!terrain || terrain.heightmapResolution != Res) throw new InvalidOperationException("Terrain174 incompatível.");
+        Load(); ResolveLevels();
+        const int x0 = 270, z0 = 290, width = 57, height = 54;
+        var heights = terrain.GetHeights(x0, z0, width, height);
+        try
+        {
+            for (int z = 0; z < height; z++) for (int x = 0; x < width; x++)
+            {
+                float px = Mathf.Lerp(MinX, MaxX, (x0 + x) / (float)(Res - 1));
+                float pz = Mathf.Lerp(MinZ, MaxZ, (z0 + z) / (float)(Res - 1));
+                miranteRamp = false; float before = Height(px, pz);
+                miranteRamp = true; float after = Height(px, pz);
+                if (Mathf.Abs(after - before) < 0.0001f) continue;
+                float current = BaseY + heights[z, x] * SizeY;
+                if (Mathf.Min(Mathf.Abs(current - before), Mathf.Abs(current - after)) > 0.01f)
+                    throw new InvalidOperationException($"Terreno alterado em ({px:F2}, {pz:F2}); atualização cancelada.");
+                heights[z, x] = (after - BaseY) / SizeY;
+            }
+        }
+        finally { miranteRamp = true; }
+        terrain.SetHeights(x0, z0, heights);
+        EditorUtility.SetDirty(terrain);
+        AssetDatabase.SaveAssetIfDirty(terrain);
     }
 
     static IEnumerable<Lot> Plateaus()
@@ -368,11 +412,10 @@ public static partial class BuildTerrain174
         // Spec 175: chão verde (grama e mata) e areia com as mesmas camadas da ilha atual.
         if (GerarAmbiente)
         {
-            var islandTerrain = Island()?.GetComponentsInChildren<Terrain>(true).FirstOrDefault();
-            var islandLayers = islandTerrain ? islandTerrain.terrainData.terrainLayers : null;
-            TerrainLayer Pick(string ln) => islandLayers?.FirstOrDefault(t => t && t.name == ln);
-            if (Pick("Grass")) { layers[0] = Pick("Grass"); layers[4] = Pick("Grass"); }
-            if (Pick("BeachSand")) layers[1] = Pick("BeachSand");
+            var grass = AssetDatabase.LoadAssetAtPath<TerrainLayer>("Assets/_Project/Art/Environment/Vegetation/Grass032/Ground/Grass.terrainlayer");
+            var sand = AssetDatabase.LoadAssetAtPath<TerrainLayer>("Assets/_Project/WorldBuilder/Demo022/BeachSand.terrainlayer");
+            if (!grass || !sand) throw new InvalidOperationException("Camadas de terreno Grass ou BeachSand ausentes.");
+            layers[0] = layers[4] = grass; layers[1] = sand;
         }
         td.terrainLayers = layers;
         var al = new float[AlphaRes, AlphaRes, 5];
@@ -418,7 +461,7 @@ public static partial class BuildTerrain174
         var tgo = Terrain.CreateTerrainGameObject(td); tgo.name = "Terreno v3 (heightmap)";
         tgo.transform.SetParent(root, false); tgo.transform.localPosition = new Vector3(MinX, BaseY, MinZ); tgo.layer = 8;
         var terrain = tgo.GetComponent<Terrain>(); terrain.heightmapPixelError = 2; terrain.drawInstanced = true;
-        if (GerarAmbiente) { var it = Island()?.GetComponentsInChildren<Terrain>(true).FirstOrDefault(); if (it) terrain.materialTemplate = it.materialTemplate; }
+        if (GerarAmbiente) terrain.materialTemplate = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Terrain-Standard.mat");
 
         // Mar
         if (GerarAmbiente) SeaV3();
@@ -679,18 +722,15 @@ public static partial class BuildTerrain174
         // Anexos copiados da mesma casa na ilha atual (escada, rampa e colisões da varanda), na mesma pose relativa.
         if (l.anexos != null)
         {
-            var src = GameObject.Find((string)l.anexos["origem"])?.transform;
-            var srcBase = src?.Find((string)l.anexos["base"]);
-            if (!srcBase) Debug.LogWarning($"Spec 175: origem dos anexos ausente para {l.name}");
-            else foreach (var n in l.anexos["pecas"])
+            var src = AssetDatabase.LoadAssetAtPath<GameObject>((string)l.anexos["prefab"]);
+            if (!src) throw new InvalidOperationException($"Prefab de anexos ausente para {l.name}");
+            foreach (Transform piece in src.transform)
             {
-                var piece = src.Find((string)n);
-                if (!piece) { Debug.LogWarning($"Spec 175: anexo ausente: {n}"); continue; }
                 var copy = UnityEngine.Object.Instantiate(piece.gameObject, go.transform);
                 copy.name = piece.name;
-                copy.transform.localPosition = srcBase.InverseTransformPoint(piece.position);
-                copy.transform.localRotation = Quaternion.Inverse(srcBase.rotation) * piece.rotation;
-                copy.transform.localScale = piece.lossyScale;
+                copy.transform.localPosition = piece.localPosition;
+                copy.transform.localRotation = piece.localRotation;
+                copy.transform.localScale = piece.localScale;
             }
             // Ajustes só na cópia da v3 (deslocamento no espaço da casa), sem tocar a ilha atual.
             if (l.anexos["ajustes"] != null)

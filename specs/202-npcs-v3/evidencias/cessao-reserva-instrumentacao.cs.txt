@@ -1,0 +1,162 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.AI;
+using Freyja.Prototype;
+using Freyja.NpcScheduling.Unity;
+
+[InitializeOnLoad]
+public static class Passage202Evidence
+{
+    private static string Output => Path.GetFullPath("../evidence-reservation");
+    static Passage202Evidence() => EditorApplication.playModeStateChanged += state =>
+    {
+        if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool("Passage202", false))
+            EditorApplication.update += StartWhenReady;
+    };
+
+    public static void Launch()
+    {
+        var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_Project/Scenes/Ilha_Principal.unity");
+        Debug.Log("PASSAGE_PROJECT " + Application.dataPath + " " + scene.path + " dirty=" + scene.isDirty);
+        SessionState.SetBool("Passage202", true);
+        EditorApplication.isPlaying = true;
+    }
+
+    private static void StartWhenReady()
+    {
+        var driver = UnityEngine.Object.FindAnyObjectByType<NpcWorldRuntimeDriver>();
+        if (driver == null || !driver.IsReady) return;
+        EditorApplication.update -= StartWhenReady;
+        Run();
+    }
+
+    private static void Run()
+    {
+        Directory.CreateDirectory(Output);
+        string file = Path.Combine(Output, "focused.tsv");
+        string summary = Path.Combine(Output, "summary.tsv");
+        File.WriteAllText(file, "test\treal\tphase\tyielder\ta_status\th_status\ta_x\ta_y\ta_z\th_x\th_y\th_z\tseparation\tpenetration\tcolliders\tnavmesh\n");
+        File.WriteAllText(summary, "test\tphase_sequence\tAmelia\tHelena\tmin_separation\tmax_penetration\tcolliders_lost\toff_navmesh\tretreat_distance\ttickets_preserved\n");
+        var driver = UnityEngine.Object.FindAnyObjectByType<NpcWorldRuntimeDriver>();
+        var hosts = driver.EditorGetHosts();
+        var a = hosts.First(h => h.NpcId == "world_amelia_faria");
+        var h = hosts.First(n => n.NpcId == "world_helena");
+        driver.enabled = false;
+        foreach (var npc in hosts)
+        {
+            npc.enabled = false;
+            if (npc != a && npc != h) npc.gameObject.SetActive(false);
+        }
+        var wa = a.GetComponent<IslandWaypointWalker>();
+        var wh = h.GetComponent<IslandWaypointWalker>();
+        var aa = a.GetComponent<NavMeshAgent>();
+        var ah = h.GetComponent<NavMeshAgent>();
+        var ac = a.GetComponent<CapsuleCollider>();
+        var hc = h.GetComponent<CapsuleCollider>();
+        var anim = h.GetComponent<NpcAnimationDriver>();
+        var registry = UnityEngine.Object.FindObjectsByType<NpcLocationRegistry>(FindObjectsSortMode.None)
+            .First(r => r.TryGetPoint("front_salao", out Transform t) && t.position.x > 300f);
+        registry.TryGetPoint("front_salao", out Transform target);
+        var back = new GameObject("opposite direction").transform;
+        back.position = new Vector3(419.549f, 6.437f, -5.234f);
+        var a0 = new Vector3(417.080f, 7.043f, 0.692f);
+        var h0 = new Vector3(416.615f, 7.051f, 0.810f);
+        var passageField = typeof(IslandWaypointWalker).GetField("passage", BindingFlags.Instance | BindingFlags.NonPublic);
+        var config = new[]{"occupied-smart-object"};
+        var ports = h.GetComponent<NpcUnityActivityPorts>();
+        const string execution = "corridor-reservation-test";
+        string reservation = null;
+        void Claim()
+        {
+            var candidate = ports.FindTargets("water_source_square", "collect_water", h.NpcId).FirstOrDefault();
+            if (candidate == null || !ports.TryReserve(candidate, h.NpcId, execution, out reservation) ||
+                !ports.Occupy(reservation, h.NpcId, execution))
+                throw new InvalidOperationException("Could not occupy the authored water slot.");
+        }
+        int trial = -1, colliderFrames = 0, offMesh = 0;
+        float minSep = 10f, maxDepth = 0f, retreatDistance = 0f;
+        long aticket = 0, hticket = 0;
+        bool cancelled = false, ticketPreserved = true;
+        double began = 0, last = 0, lastWrite = 0;
+        string phase = "", phases = "";
+        void Start()
+        {
+            trial++;
+            Time.timeScale = trial == 1 ? 10f : 1f;
+            wa.Stop(); wh.Stop();
+            a.transform.position = a0;
+            h.transform.position = h0;
+            Physics.SyncTransforms();
+            wa.TryBeginMove(target, out aticket);
+            if (trial == 2 || trial == 4)
+                wh.TryBeginMove(back, out hticket);
+            else
+                wh.TryBeginMove(null, out hticket);
+            anim.SetAnimationOperationActive(trial == 5);
+            began = EditorApplication.timeSinceStartup;
+            last = lastWrite = 0;
+            phase = phases = "";
+            minSep = 10f; maxDepth = 0f; retreatDistance = 0f;
+            colliderFrames = offMesh = 0;
+            cancelled = false; ticketPreserved = true;
+        }
+        Start();
+        Claim();
+        EditorApplication.CallbackFunction tick = null;
+        tick = () =>
+        {
+            double now = EditorApplication.timeSinceStartup - began;
+            if (now - last < 0.014) return;
+            last = now;
+            Vector3 ap = a.transform.position, hp = h.transform.position;
+            float sep = Vector2.Distance(new Vector2(ap.x, ap.z), new Vector2(hp.x, hp.z));
+            minSep = Mathf.Min(sep, minSep);
+            Physics.ComputePenetration(ac, ap, a.transform.rotation, hc, hp, h.transform.rotation, out _, out float depth);
+            maxDepth = Mathf.Max(depth, maxDepth);
+            bool colliders = ac.enabled && hc.enabled;
+            bool onNavMesh = (!aa.enabled || aa.isOnNavMesh) && (!ah.enabled || ah.isOnNavMesh);
+            if (!colliders) colliderFrames++;
+            if (!onNavMesh) offMesh++;
+            var passage = passageField.GetValue(wa) ?? passageField.GetValue(wh);
+            string current = "ordinary", yielder = "";
+            if (passage != null)
+            {
+                var type = passage.GetType();
+                yielder = ((IslandWaypointWalker)type.GetField("Yielder").GetValue(passage)).gameObject.name;
+                current = (bool)type.GetField("ReachedRefuge").GetValue(passage) ? "wait" : "retreat";
+                retreatDistance = Mathf.Max(retreatDistance, (hp - h0).magnitude);
+            }
+            if (current != phase) { phases += (phases.Length > 0 ? "," : "") + current; phase = current; lastWrite = -1; }
+            ticketPreserved &= wa.ActiveOperationId == aticket && wh.ActiveOperationId == hticket;
+            if (now - lastWrite >= 0.1)
+            {
+                lastWrite = now;
+                File.AppendAllText(file, FormattableString.Invariant($"{config[trial]}\t{now:F3}\t{current}\t{yielder}\t{wa.MoveStatus}/{wa.LastReason}\t{wh.MoveStatus}/{wh.LastReason}\t{ap.x:F4}\t{ap.y:F4}\t{ap.z:F4}\t{hp.x:F4}\t{hp.y:F4}\t{hp.z:F4}\t{sep:F4}\t{depth:F4}\t{colliders}\t{onNavMesh}\n"));
+            }
+            if (!cancelled && current == "retreat" && retreatDistance > 0.15f)
+            {
+                if (trial == 3) cancelled = wa.CancelMove(aticket);
+                if (trial == 4) cancelled = wh.CancelMove(hticket);
+            }
+            if (now < 18 && (wa.IsWalking || wh.IsWalking || passage != null)) return;
+            File.AppendAllText(summary, FormattableString.Invariant($"{config[trial]}\t{phases}\t{wa.MoveStatus}/{wa.LastReason}\t{wh.MoveStatus}/{wh.LastReason}\t{minSep:F4}\t{maxDepth:F4}\t{colliderFrames}\t{offMesh}\t{retreatDistance:F3}\t{ticketPreserved}\n"));
+            if (trial + 1 < config.Length) Start();
+            else
+            {
+                bool stillValid = ports.IsReservationValid(reservation, h.NpcId, execution);
+                bool released = ports.Release(reservation, h.NpcId, execution);
+                File.WriteAllText(Path.Combine(Output, "reservation.tsv"),
+                    "valid_after_probe\treleased\tblocker_displacement\n" +
+                    FormattableString.Invariant($"{stillValid}\t{released}\t{(h.transform.position-h0).magnitude:F4}\n"));
+                EditorApplication.update -= tick;
+                Time.timeScale = 1f;
+                EditorApplication.delayCall += () => EditorApplication.Exit(0);
+            }
+        };
+        EditorApplication.update += tick;
+    }
+}

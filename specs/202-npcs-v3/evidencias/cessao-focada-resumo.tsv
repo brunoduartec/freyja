@@ -1,0 +1,7 @@
+test	phase_sequence	Amelia	Helena	min_separation	max_penetration	colliders_lost	off_navmesh	retreat_distance	tickets_preserved
+stationary-failed-1x	ordinary,retreat,wait,ordinary	Succeeded/arrived	Failed/target_removed	0.4797	0.0000	0	0	2.755	True
+stationary-failed-10x	ordinary,retreat,wait,ordinary	Succeeded/arrived	Failed/target_removed	0.4799	0.0000	0	0	2.755	True
+head-on	ordinary,retreat,wait,ordinary	Succeeded/arrived	Succeeded/arrived	0.4999	0.0000	0	0	2.764	True
+cancel-winner	ordinary,retreat,ordinary	Cancelled/cancelled	Failed/target_removed	0.4800	0.0000	0	0	0.156	True
+cancel-yielder	ordinary,retreat,ordinary,retreat,wait,ordinary	Succeeded/arrived	Cancelled/cancelled	0.4800	0.0000	0	0	2.905	True
+action-protected	ordinary	Failed/no_progress_timeout	Failed/target_removed	0.4798	0.0000	0	0	0.000	True

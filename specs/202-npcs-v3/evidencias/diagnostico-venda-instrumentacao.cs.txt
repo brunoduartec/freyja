@@ -1,0 +1,173 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.AI;
+using Freyja.NpcScheduling.Execution;
+using Freyja.NpcScheduling.Unity;
+using Freyja.Prototype;
+
+[InitializeOnLoad]
+public static class Venda202Evidence
+{
+    private static string Output => Path.GetFullPath("../evidence");
+    static Venda202Evidence() => EditorApplication.update+=StartWhenReady;
+
+    public static void Launch()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_Project/Scenes/Ilha_Principal.unity");
+        SessionState.SetBool("RunVenda202Evidence",true);
+        EditorApplication.isPlaying=true;
+    }
+
+    private static void StartWhenReady()
+    {
+        if(!EditorApplication.isPlaying || !SessionState.GetBool("RunVenda202Evidence",false)) return;
+        var driver=UnityEngine.Object.FindAnyObjectByType<NpcWorldRuntimeDriver>();
+        if(driver==null || driver.EditorGetHosts().Length!=15) return;
+        SessionState.SetBool("RunVenda202Evidence",false);
+        EditorApplication.update-=StartWhenReady;
+        Run(driver);
+    }
+
+    private static void Run(NpcWorldRuntimeDriver driver)
+    {
+        Directory.CreateDirectory(Output);
+        Time.timeScale=10f;
+        driver.enabled=false;
+        var actor=GameObject.Find("Tomás Faria");
+        var blocker=GameObject.Find("Sara Faria");
+        foreach(var controller in UnityEngine.Object.FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None))
+        {
+            if(controller.gameObject!=actor && controller.gameObject!=blocker)
+                controller.gameObject.SetActive(false);
+        }
+
+        var host=actor.GetComponent<NpcActivityController>();
+        var ports=actor.GetComponent<NpcUnityActivityPorts>();
+        var walk=actor.GetComponent<IslandWaypointWalker>();
+        var blockerWalk=blocker.GetComponent<IslandWaypointWalker>();
+        var agent=actor.GetComponent<NavMeshAgent>();
+        var front=UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Single(t=>t.name=="front_venda"&&t.position.x>300);
+        var square=UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Single(t=>t.name=="square_venda"&&t.position.x>300);
+        Vector3 origin=new Vector3(393.404f,9.040f,7.362f);
+        Vector3 blocked=new Vector3(394.184f,7.269f,4.873f);
+        NavMesh.SamplePosition(origin,out NavMeshHit start,0.75f,agent.areaMask);
+        var candidateReport=new List<string>{"ID\tx\ty\tz\tedge_clearance\tdirect_from_front\tpath_from_ramp"};
+        var halt=new Vector3(394.214f,7.534f,5.352f);
+        var trials=new List<(string label,Vector3 blocker,Vector3 target,Vector3 start)>() {
+            ("venda_clear",new Vector3(390.2f,7.17f,1.3f),front.position,start.position),
+            ("venda_sara_recorded",blocked,front.position,start.position),
+            ("venda_halt_sara",blocked,front.position,halt),
+            ("venda_halt_clear",new Vector3(390.2f,7.17f,1.3f),front.position,halt)
+        };
+        for(int i=0;i<8;i++)
+        {
+            float angle=i*Mathf.PI/4f;
+            Vector3 query=square.position+new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle))*1.15f;
+            if(!NavMesh.SamplePosition(query,out var hit,0.28f,agent.areaMask)) continue;
+            if(!NavMesh.FindClosestEdge(hit.position,out var edge,agent.areaMask)) continue;
+            bool direct=!NavMesh.Raycast(front.position,hit.position,out _,agent.areaMask);
+            var route=new NavMeshPath();
+            NavMesh.CalculatePath(start.position,hit.position,agent.areaMask,route);
+            candidateReport.Add(FormattableString.Invariant($"{i}\t{hit.position.x:F3}\t{hit.position.y:F3}\t{hit.position.z:F3}\t{edge.distance:F3}\t{direct}\t{route.status}"));
+            if(!direct||edge.distance<0.28f||route.status!=NavMeshPathStatus.PathComplete) continue;
+            trials.Add(("front_with_square_"+i,hit.position,front.position,start.position));
+            trials.Add(("square_"+i+"_with_front",front.position,hit.position,start.position));
+        }
+        File.WriteAllLines(Output+"/spatial.tsv",candidateReport);
+        File.WriteAllText(Output+"/trials.tsv","trial\tresult\tport_reason\twalker_reason\tseconds\tblocker_dist\tend_to_effective\teffective_to_marker\n");
+        int index=-1;
+        double began=0;
+        ActivityOperation operation=null;
+        string execution=null;
+        Action next=()=>{
+            index++;
+            walk.Stop();
+            blockerWalk.Stop();
+            var trial=trials[index];
+            actor.transform.position=trial.start;
+            blocker.transform.position=trial.blocker;
+            square.position=trial.target;
+            execution="venda-"+index;
+            operation=ports.Begin("move_to",host.NpcId,execution,trial.label.StartsWith("square_")?"square_venda":"front_venda","target",null,Time.timeAsDouble);
+            began=EditorApplication.timeSinceStartup;
+            if(operation==null) throw new Exception("No ticket: "+trial.label);
+        };
+        EditorApplication.CallbackFunction tick=null;
+        tick=()=>{
+            double elapsed=EditorApplication.timeSinceStartup-began;
+            var result=ports.Poll(operation,host.NpcId,execution,Time.timeAsDouble);
+            if(result.Status==OperationStatus.Running && elapsed<8) return;
+            var trial=trials[index];
+            File.AppendAllText(Output+"/trials.tsv",FormattableString.Invariant(
+                $"{trial.label}\t{result.Status}\t{result.ReasonCode}\t{walk.LastReason}\t{elapsed:F3}\t{Vector3.Distance(actor.transform.position,blocker.transform.position):F3}\t{Vector3.Distance(actor.transform.position,walk.EffectivePosition):F3}\t{Vector3.Distance(trial.target,walk.EffectivePosition):F3}\n"));
+            if(result.Status==OperationStatus.Running)ports.Cancel(operation,host.NpcId,execution,Time.timeAsDouble);
+            if(index+1<trials.Count)next();
+            else
+            {
+                EditorApplication.update-=tick;
+                InspectTransit();
+                EditorApplication.Exit(0);
+            }
+        };
+        next();
+        EditorApplication.update+=tick;
+    }
+    private static void InspectTransit()
+    {
+if (!UnityEditor.EditorApplication.isPlaying || !UnityEngine.Application.dataPath.Contains("202-venda.beieSK")) throw new System.Exception("wrong editor");
+var from = new UnityEngine.Vector3(417.080f,7.043f,0.692f);
+var blocker = new UnityEngine.Vector3(416.615f,7.051f,0.810f);
+var actor = UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Transform>().First(t=>t.name=="Amélia Faria"&&t.gameObject.scene.IsValid());
+var agent = actor.GetComponent<UnityEngine.AI.NavMeshAgent>();
+var other = UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Transform>().First(t=>t.name=="Helena Batista"&&t.gameObject.scene.IsValid());
+float clearance=agent.radius+other.GetComponent<UnityEngine.AI.NavMeshObstacle>().radius;
+int mask=agent.areaMask;
+if(!UnityEngine.AI.NavMesh.SamplePosition(from,out var start,0.2f,mask))throw new System.Exception("from is outside mesh");
+float DistanceToSegment(UnityEngine.Vector3 position,UnityEngine.Vector3 a,UnityEngine.Vector3 b)
+{
+    UnityEngine.Vector2 offset=new UnityEngine.Vector2(position.x-a.x,position.z-a.z);
+    UnityEngine.Vector2 segment=new UnityEngine.Vector2(b.x-a.x,b.z-a.z);
+    float fraction=segment.sqrMagnitude==0?0:UnityEngine.Mathf.Clamp01(UnityEngine.Vector2.Dot(offset,segment)/segment.sqrMagnitude);
+    return (offset-fraction*segment).magnitude;
+}
+string[] destinations={"front_salao","front_B3","square_largo"};
+string output=System.IO.Path.GetFullPath("../evidence/transito.tsv");
+var lines=new System.Collections.Generic.List<string>{"target\tstatic_path\tmin_distance_to_blocker\trequired_clearance\tclear_first_hop\tdetour_candidates\tbest_clearance"};
+foreach(var id in destinations)
+{
+    var registry=UnityEngine.Object.FindObjectsByType<Freyja.NpcScheduling.Unity.NpcLocationRegistry>(UnityEngine.FindObjectsSortMode.None).First(r=>r.TryGetPoint(id,out var p)&&p.position.x>300f);
+    registry.TryGetPoint(id,out var destination);
+    if(!UnityEngine.AI.NavMesh.SamplePosition(destination.position,out var end,0.2f,mask))throw new System.Exception("target is outside mesh");
+    var initial=new UnityEngine.AI.NavMeshPath();
+    UnityEngine.AI.NavMesh.CalculatePath(start.position,end.position,mask,initial);
+    float min=float.PositiveInfinity;
+    for(int i=1;i<initial.corners.Length;i++) min=UnityEngine.Mathf.Min(min,DistanceToSegment(blocker,initial.corners[i-1],initial.corners[i]));
+    int count=0;int firstHops=0;float best=0;
+    float firstHopClearance=UnityEngine.Mathf.Min(clearance,DistanceToSegment(blocker,start.position,start.position))-0.01f;
+    foreach(float radius in new[]{0.7f,1f,1.4f,1.8f,2.2f})
+    for(int i=0;i<16;i++)
+    {
+        float angle=i*UnityEngine.Mathf.PI/8f;
+        var test=blocker+new UnityEngine.Vector3(UnityEngine.Mathf.Cos(angle),0,UnityEngine.Mathf.Sin(angle))*radius;
+        if(!UnityEngine.AI.NavMesh.SamplePosition(test,out var hit,0.2f,mask)||UnityEngine.AI.NavMesh.Raycast(start.position,hit.position,out _,mask))continue;
+        if(DistanceToSegment(blocker,start.position,hit.position)<firstHopClearance)continue;
+        firstHops++;
+        var recovery=new UnityEngine.AI.NavMeshPath();
+        if(!UnityEngine.AI.NavMesh.CalculatePath(hit.position,end.position,mask,recovery)||recovery.status!=UnityEngine.AI.NavMeshPathStatus.PathComplete)continue;
+        float detourClearance=float.PositiveInfinity;
+        for(int j=1;j<recovery.corners.Length;j++)detourClearance=UnityEngine.Mathf.Min(detourClearance,DistanceToSegment(blocker,recovery.corners[j-1],recovery.corners[j]));
+        if(detourClearance>=clearance)count++;
+        best=UnityEngine.Mathf.Max(best,detourClearance);
+    }
+    lines.Add(System.FormattableString.Invariant($"{id}\t{initial.status}\t{min:F3}\t{clearance:F3}\t{firstHops}\t{count}\t{best:F3}"));
+}
+System.IO.File.WriteAllLines(output,lines);
+
+
+    }
+}

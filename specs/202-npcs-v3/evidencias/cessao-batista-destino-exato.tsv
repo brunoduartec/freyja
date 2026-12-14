@@ -1,0 +1,56 @@
+mode	real	phase	yielder	refuge	Joaquim	Helena	Ivo	Luana	result
+branch	0.2718	ordinary			(371.497, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	0.4223	ordinary			(370.759, 15.500, 20.761)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	0.5726	ordinary			(370.749, 15.500, 20.798)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	0.7227	ordinary			(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	0.8728	ordinary			(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	1.0231	ordinary			(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	1.1682	retreat	Helena Batista	(371.967, 15.500, 20.906)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/0 refuges
+branch	1.2317	wait	Helena Batista	(371.967, 15.500, 20.906)	(370.769, 15.500, 20.808)	(371.909, 15.500, 20.907)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+branch	1.2454	ordinary			(370.831, 15.500, 20.827)	(371.961, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Succeeded/arrived, 1 attempts/1 refuges
+filtro_experimental	0.0006	ordinary			(371.499, 15.500, 20.522)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.1510	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.3016	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.4519	ordinary			(371.499, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.6023	ordinary			(371.499, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.7526	ordinary			(371.499, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.9029	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.0533	ordinary			(371.499, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.2037	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.3539	ordinary			(371.499, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.5043	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.6545	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.8046	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.9548	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	2.1049	ordinary			(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	2.1149	retreat	Ivo Batista	(370.528, 15.500, 19.844)	(371.500, 15.500, 20.520)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/0 refuges
+filtro_experimental	2.1793	wait	Ivo Batista	(370.528, 15.500, 19.844)	(371.450, 15.500, 20.486)	(371.217, 15.500, 20.906)	(370.584, 15.500, 19.864)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	2.3297	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.826, 15.500, 20.627)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	2.4797	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.754, 15.500, 20.779)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	2.6300	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.749, 15.500, 20.800)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	2.7805	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	2.9306	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	3.0807	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	3.2307	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	3.3807	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	3.5309	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	3.6814	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	3.8314	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	3.9815	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	4.1318	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	4.2822	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	4.4323	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	4.5826	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	4.7328	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	4.8832	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.749, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	5.0335	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	5.1837	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	5.3340	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	5.4843	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	5.6344	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	5.7846	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	5.9348	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	6.0851	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	6.2356	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	6.3858	wait	Ivo Batista	(370.528, 15.500, 19.844)	(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Running/none, 1 attempts/1 refuges
+filtro_experimental	6.4827	ordinary			(370.748, 15.500, 20.803)	(371.217, 15.500, 20.906)	(370.528, 15.500, 19.844)	(370.240, 15.500, 20.464)	Failed/no_progress_timeout, 1 attempts/1 refuges

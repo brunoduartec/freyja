@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5125116004715629326
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7559069711677938651}
+  - component: {fileID: 2527425800755225032}
+  m_Layer: 0
+  m_Name: Preset_Grama_199
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7559069711677938651
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5125116004715629326}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2527425800755225032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5125116004715629326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9e016b0d8c5844d88e9000ed82e368c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Environment.CoastalGrass
+  litMaterial: {fileID: 2100000, guid: 14d1b16ad1d3348069cedeed6279a55e, type: 2}
+  authoredLayout: {fileID: 11400000, guid: 7589d104975194eca82df03a13c4574f, type: 2}
+  surfaceMask: {fileID: 11400000, guid: ad6b0facb4cb149e0bfe11c93fdd2934, type: 2}
+  densityLayout: {fileID: 11400000, guid: bcac70f52b14642249ec9be01c04d668, type: 2}
+  quality: 2
+  variationSeed: 78
+  castGrassShadows: 0
+  showRegions: 0
+  localLights:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  shortGrass:
+    root: {r: 0.28, g: 0.33, b: 0.17, a: 1}
+    tip: {r: 0.46, g: 0.52, b: 0.27, a: 1}
+    normalUp: 0.42
+    width: 0.95
+    height: 0.76
+    bend: 0.07
+    translucency: 0.23
+  wildGrass:
+    root: {r: 0.23, g: 0.31, b: 0.14, a: 1}
+    tip: {r: 0.44, g: 0.5, b: 0.22, a: 1}
+    normalUp: 0.38
+    width: 1.13
+    height: 1.27
+    bend: 0.11
+    translucency: 0.31
+  coastalGrass:
+    root: {r: 0.32, g: 0.34, b: 0.16, a: 1}
+    tip: {r: 0.55, g: 0.53, b: 0.3, a: 1}
+    normalUp: 0.34
+    width: 0.85
+    height: 1.04
+    bend: 0.1
+    translucency: 0.3
+  lodRangeScale: 1
+  coastalElevation: 3.7
+  wildElevation: 7.5
+  gameplayCamera: {fileID: 0}
+  layout: {fileID: 11400000, guid: daeaee3b90f534c93b340b6e7f96fc4b, type: 2}
+  grassMaterial: {fileID: 2100000, guid: 697443096d6064cfe9dbd53c388fda89, type: 2}
+  tuftMeshes:
+  - {fileID: -960934668486067687, guid: 33d4189fd52464eeca9f31d3701ef880, type: 3}
+  - {fileID: -662222845983184875, guid: 33d4189fd52464eeca9f31d3701ef880, type: 3}
+  - {fileID: -1837534624896009964, guid: 33d4189fd52464eeca9f31d3701ef880, type: 3}
+  mode: 0

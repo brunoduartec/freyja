@@ -1,0 +1,2 @@
+stage=0 status=Cancelled visible=1 colliders=1 agent=False obstacle=True reason=cancelled
+stage=1 status=Cancelled visible=1 colliders=1 agent=False obstacle=True reason=walker_disabled

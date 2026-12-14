@@ -1,0 +1,24 @@
+mode	real	phase	yielder	refuge	Joaquim	Helena	Ivo	Luana	result
+branch	0.2790	ordinary			(380.979, 18.515, 28.797)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	0.4291	ordinary			(381.902, 18.502, 30.225)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	0.5794	ordinary			(383.155, 17.440, 29.635)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	0.7297	ordinary			(383.730, 16.394, 27.527)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	0.8802	ordinary			(384.011, 15.366, 25.464)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	1.0304	ordinary			(381.689, 15.290, 24.881)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	1.1807	ordinary			(379.357, 15.391, 24.307)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	1.3307	ordinary			(377.026, 15.487, 23.734)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	1.4809	ordinary			(374.813, 15.560, 22.931)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	1.6309	ordinary			(373.105, 15.500, 21.338)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+branch	1.7694	ordinary			(372.275, 15.500, 20.870)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Succeeded/arrived_nearby, 0 attempts/0 refuges
+filtro_experimental	0.0006	ordinary			(380.979, 18.515, 28.797)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.1510	ordinary			(381.741, 18.515, 29.677)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.3010	ordinary			(383.018, 17.698, 30.142)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.4513	ordinary			(383.592, 16.643, 28.038)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.6015	ordinary			(384.125, 15.640, 25.930)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.7518	ordinary			(382.254, 15.268, 25.021)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	0.9018	ordinary			(379.925, 15.363, 24.448)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.0560	ordinary			(377.545, 15.463, 23.862)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.2065	ordinary			(375.207, 15.548, 23.267)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.3568	ordinary			(373.446, 15.500, 21.687)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.5069	ordinary			(372.381, 15.500, 20.874)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Running/none, 0 attempts/0 refuges
+filtro_experimental	1.5286	ordinary			(372.273, 15.500, 20.863)	(371.217, 15.500, 20.906)	(371.221, 15.500, 20.131)	(370.240, 15.500, 20.464)	Succeeded/arrived_nearby, 0 attempts/0 refuges

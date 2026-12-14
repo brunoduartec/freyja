@@ -1,6 +1,6 @@
 # Spec 200 — Navegação da ilha v3: NavMesh e rede de caminhos (E3 da migração 196)
 
-**Branch:** `200-navegacao-v3` (sobre `199-gerador-independente`, pilha local) · **Data:** 12/12/2026 · **Estado:** rascunho, aguardando aprovação do Bruno · **Depende de:** 198 (degrau do mirante) e 199 (gerador independente)
+**Branch:** `200-navegacao-v3` (sobre `199-gerador-independente`, pilha local) · **Data:** 12/12/2026 · **Estado:** aprovada pelo Bruno em 12/12/2026 · **Depende de:** 198 (degrau do mirante) e 199 (gerador independente)
 
 ## Problema
 A v3 não tem NavMesh nem rede de caminhos. `IslandWaypointSetup` (menu Freyja/Navegação/Gerar waypoints da ilha) só sabe ler `Island023`: monta o NavMesh a partir dos colisores dela, marca os prédios como "Not Walkable" e gera a rede `Waypoints da ilha` (12 destinos, 17 acessos a portas, 340 pontos de distribuição, 1 área isolada, 21 pontos de locais). Sem isso as NPCs da v3 não andam.

@@ -1,0 +1,38 @@
+{
+  "entries": [],
+  "cursor": 2148,
+  "session": "b6f8274f1768483fb41fa1fc9c0f5251",
+  "returned": 0,
+  "dropped": false,
+  "reset": false,
+  "counts": {
+    "error": 0,
+    "warn": 2,
+    "log": 1998
+  },
+  "groundTruth": {
+    "sampledUtc": "2026-12-13T18:07:19.263727Z",
+    "ageMs": 156,
+    "compilationFailed": false,
+    "compiling": false,
+    "consoleErrors": 0,
+    "consoleWarnings": 2,
+    "consoleLogs": 2132,
+    "seeded": true
+  },
+  "progress_at_capture": "23.000 hours; real=345.0",
+  "completed_utc": "2026-12-13T18:07:20.883829+00:00",
+  "seconds_before_completion": 1.62,
+  "capture_note": "A cada hora inteira, o harness atualiza progress.txt. O carimbo da captura no Console antecede em 1,620 s reais a escrita da conclusão.",
+  "startup_buffer_errors": {
+    "count": 12,
+    "source": "Importador do pacote org.khronos.unitygltf; arquivos sem .meta em pasta imutável."
+  },
+  "log_native_warnings": [
+    "Internal: JobTempAlloc has allocations that are more than the maximum lifespan of 4 frames old - this is not allowed and likely a leak",
+    "To Debug, run app with -diag-job-temp-memory-leak-validation cmd line argument. This will output the callstacks of the leaked allocations."
+  ],
+  "log_harness_compile_warning": "Assets/Editor/Rotinas202Evidence.cs(71,12): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'",
+  "log_has_compile_errors": false,
+  "log_has_gameplay_exception_or_logerror": false
+}
