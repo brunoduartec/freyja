@@ -1,0 +1,56 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public static class Audit204
+{
+    static string PathOf(Transform t) { string p=t.name; while(t.parent) {t=t.parent;p=t.name+"/"+p;} return p; }
+    public static void DisableOld()
+    {
+        if (!Application.dataPath.EndsWith("/Freyja203Unity/Assets")) throw new Exception("Wrong project");
+        var scene=EditorSceneManager.OpenScene("Assets/_Project/Scenes/Ilha_Principal.unity");
+        var roots=scene.GetRootGameObjects();
+        string[] names={"Island023","Luzes noturnas da vila","Vegetação 032","Bote dos visitantes","Barco do pescador","Waypoints da ilha"};
+        foreach(var name in names) roots.Single(r=>r.name==name).SetActive(false);
+        EditorSceneManager.MarkSceneDirty(scene);
+        if(!EditorSceneManager.SaveScene(scene)) throw new Exception("Scene save failed");
+        Debug.Log("204 disabled six old roots in isolated copy only");
+    }
+    public static void Inspect()
+    {
+        if (!Application.dataPath.EndsWith("/Freyja203Unity/Assets")) throw new Exception("Wrong project");
+        var scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/Ilha_Principal.unity");
+        var roots=scene.GetRootGameObjects();
+        var lines = new List<string>{"project="+Application.dataPath, "scene="+scene.path};
+        foreach (var root in roots) lines.Add("ROOT | "+root.name+" | active="+root.activeSelf+" | position="+root.transform.position);
+        var joaquim=roots.Single(r=>r.name=="Ilha v3 — teste").GetComponentsInChildren<Transform>(true).Single(t=>t.name=="Joaquim Neves");
+        var walker=joaquim.GetComponents<MonoBehaviour>().Single(m=>m && m.GetType().Name=="IslandWaypointWalker");
+        var walkerObject=new SerializedObject(walker);
+        foreach(var name in new[]{"mineMainlandEntrance","mineIsletEntrance"}) { var t=walkerObject.FindProperty(name).objectReferenceValue as Transform; lines.Add("MINE | "+name+" | "+(t ? PathOf(t)+" | position="+t.position : "null")); }
+        var types=new[]{"CaisSessionController","IslandDialogue","IslandInventory","PlayerInteractionPrompt"};
+        foreach(var c in roots.SelectMany(r=>r.GetComponentsInChildren<MonoBehaviour>(true)).Where(c=>c && types.Contains(c.GetType().Name))) {
+            var s=new SerializedObject(c); var p=s.GetIterator();
+            while(p.Next(true)) if(p.propertyType==SerializedPropertyType.ObjectReference && p.objectReferenceValue) {
+                var obj=p.objectReferenceValue; var target=obj as Component; var go=obj as GameObject;
+                if(target) go=target.gameObject;
+                if(go && go.scene==scene) lines.Add("REF | "+c.GetType().Name+" | "+p.propertyPath+" | "+PathOf(go.transform));
+            }
+        }
+        var oldNames=new[]{"Island023","Luzes noturnas da vila","Vegetação 032","Bote dos visitantes","Barco do pescador","Waypoints da ilha"};
+        var oldRoots=roots.Where(r=>oldNames.Contains(r.name)).ToArray();
+        foreach (var c in roots.SelectMany(r=>r.GetComponentsInChildren<MonoBehaviour>(true)).Where(c=>c && !oldRoots.Any(r=>c.transform.IsChildOf(r.transform)))) {
+            var s=new SerializedObject(c);var p=s.GetIterator();
+            while(p.Next(true)) if(p.propertyType==SerializedPropertyType.ObjectReference && p.objectReferenceValue) {
+                var target=p.objectReferenceValue as Component; var go=p.objectReferenceValue as GameObject;if(target)go=target.gameObject;
+                if(go && oldRoots.Any(r=>go.transform.IsChildOf(r.transform))) lines.Add("DEPENDENCY | "+PathOf(c.transform)+" | "+c.GetType().Name+" | "+p.propertyPath+" | "+PathOf(go.transform));
+            }
+        }
+        File.WriteAllLines("/tmp/freyja204-audit.txt",lines);
+        Debug.Log("204 audit written");
+    }
+}

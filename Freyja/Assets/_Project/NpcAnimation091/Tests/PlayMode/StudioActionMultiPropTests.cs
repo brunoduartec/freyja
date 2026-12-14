@@ -460,7 +460,7 @@ namespace Freyja.NpcAnimation.Tests
 
         private (GameObject go, Component ports, Component bindings) Ivo()
         {
-            var go = GameObject.Find("Ivo Batista");
+            var go = GameObject.Find("/Ilha v3 — teste/Moradores/Ivo Batista");
             Assert.That(go, Is.Not.Null, "Ivo Batista na Ilha_Principal");
             var ctrl = go.GetComponent(Find("Freyja.NpcScheduling.Unity.NpcActivityController"));
             if (ctrl) { controller = ctrl; controllerWasEnabled = ((Behaviour)ctrl).enabled; ((Behaviour)ctrl).enabled = false; }
@@ -471,7 +471,7 @@ namespace Freyja.NpcAnimation.Tests
             var bindings = go.GetComponentInChildren(Find("Freyja.NpcScheduling.Unity.NpcAnimatorBindings"), true);
             if (ports && Get(ports, "npcId") == null)
             {
-                var registry = UnityEngine.Object.FindFirstObjectByType(Find("Freyja.NpcScheduling.Unity.NpcLocationRegistry"));
+                var registry = GameObject.Find("/Ilha v3 — teste/Waypoints da ilha/NPC World Integration v3").GetComponent(Find("Freyja.NpcScheduling.Unity.NpcLocationRegistry"));
                 var owner = go.GetComponent<SmartObjectReservationOwner>();
                 ports.GetType().GetMethod("Initialize").Invoke(ports, new object[] { "world_ivo", owner, registry, bindings, go.transform });
             }

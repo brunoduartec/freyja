@@ -1,0 +1,2000 @@
+real	npc	kind	activity	target	step	reason
+0.22	world_elisa_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+0.22	world_elisa_neves	StepStarted	stroll_to_point	front_A1	wait	
+1.46	world_amigo_verde	StepCompleted	stroll_to_point	beach_east	move_to	
+1.46	world_amigo_verde	StepStarted	stroll_to_point	beach_east	wait	
+1.52	world_amelia_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+1.52	world_amelia_faria	StepStarted	stroll_to_point	square_largo	wait	
+1.93	world_tomas_faria	StepCompleted	stroll_to_point	front_venda	move_to	
+1.93	world_tomas_faria	StepStarted	stroll_to_point	front_venda	wait	
+2.01	world_nuno_pires	StepCompleted	stroll_to_point	front_L3	move_to	
+2.01	world_nuno_pires	StepStarted	stroll_to_point	front_L3	wait	
+2.46	world_artur	StepCompleted	stroll_to_point	beach_west	move_to	
+2.46	world_artur	StepStarted	stroll_to_point	beach_west	wait	
+2.58	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+2.58	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+3.24	world_luana	StepCompleted	wander	village_square	move_to	
+3.24	world_luana	StepStarted	wander	village_square	wait	
+3.34	world_helena	StepCompleted	wander	village_square	move_to	
+3.34	world_helena	StepStarted	wander	village_square	wait	
+3.62	world_amiga_coral	StepCompleted	stroll_to_point	beach_center	move_to	
+3.62	world_amiga_coral	StepStarted	stroll_to_point	beach_center	wait	
+4.03	world_ivo	StepCompleted	collect_water	water_source_square	move_to	
+4.03	world_ivo	StepStarted	collect_water	water_source_square	align_to	
+4.03	world_ivo	StepCompleted	collect_water	water_source_square	align_to	
+4.03	world_ivo	StepStarted	collect_water	water_source_square	occupy_slot	
+4.03	world_ivo	StepCompleted	collect_water	water_source_square	occupy_slot	
+4.03	world_ivo	StepStarted	collect_water	water_source_square	play_animation	
+4.11	world_ivo	StepCompleted	collect_water	water_source_square	play_animation	
+4.11	world_ivo	StepStarted	collect_water	water_source_square	move_to	
+4.13	world_ivo	StepCompleted	collect_water	water_source_square	move_to	
+4.13	world_ivo	StepStarted	collect_water	water_source_square	release_slot	
+4.13	world_ivo	ResourceReleased	collect_water	water_source_square	release_slot	
+4.13	world_ivo	StepCompleted	collect_water	water_source_square	release_slot	
+4.13	world_ivo	StepStarted	collect_water	water_source_square	find_waypoints	
+4.13	world_ivo	StepCompleted	collect_water	home	find_waypoints	
+4.13	world_ivo	StepStarted	collect_water	home	move_to	
+4.97	world_duda_neves	StepCompleted	stroll_to_point	front_B2	move_to	
+4.97	world_duda_neves	StepStarted	stroll_to_point	front_B2	wait	
+5.04	world_mauro_neves	StepCompleted	stroll_to_point	front_L1	move_to	
+5.05	world_mauro_neves	StepStarted	stroll_to_point	front_L1	wait	
+6.55	world_teresa	StepCompleted	stroll_to_point	beach_east_path	move_to	
+6.55	world_teresa	StepStarted	stroll_to_point	beach_east_path	wait	
+7.56	world_helena	ActivityCancelled	wander	village_square		schedule_expired
+7.56	world_luana	ActivityCancelled	wander	village_square		schedule_expired
+7.56	world_duda_neves	ActivityCancelled	stroll_to_point	front_B2		schedule_expired
+7.56	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+7.56	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A4		intent_replaced
+7.56	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L1		schedule_expired
+7.56	world_amelia_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+7.56	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+7.56	world_tomas_faria	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+7.56	world_nuno_pires	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+7.56	world_teresa	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+7.56	world_artur	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+7.56	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+7.56	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+7.56	world_helena	ActivityStarted	sit	village_square		
+7.56	world_helena	StepStarted	sit	village_square	find_target	
+7.56	world_helena	StepCompleted	sit	npc_world_bench_east	find_target	
+7.56	world_helena	StepStarted	sit	npc_world_bench_east	reserve_slot	
+7.56	world_helena	ResourceReserved	sit	npc_world_bench_east	reserve_slot	
+7.56	world_helena	StepCompleted	sit	npc_world_bench_east	reserve_slot	
+7.56	world_helena	StepStarted	sit	npc_world_bench_east	move_to	
+7.56	world_luana	ActivityStarted	sit	village_square		
+7.56	world_luana	StepStarted	sit	village_square	find_target	
+7.56	world_luana	StepCompleted	sit	npc_world_bench_east	find_target	
+7.56	world_luana	StepStarted	sit	npc_world_bench_east	reserve_slot	
+7.56	world_luana	ResourceReserved	sit	npc_world_bench_east	reserve_slot	
+7.56	world_luana	StepCompleted	sit	npc_world_bench_east	reserve_slot	
+7.56	world_luana	StepStarted	sit	npc_world_bench_east	move_to	
+7.56	world_duda_neves	ActivityStarted	stroll_to_point	square_venda		
+7.56	world_duda_neves	StepStarted	stroll_to_point	square_venda	move_to	
+7.56	world_elisa_neves	ActivityStarted	stroll_to_point	front_venda		
+7.56	world_elisa_neves	StepStarted	stroll_to_point	front_venda	move_to	
+7.56	world_joaquim_neves	ActivityStarted	stroll_to_point	beach_east_path		
+7.56	world_joaquim_neves	StepStarted	stroll_to_point	beach_east_path	move_to	
+7.56	world_mauro_neves	ActivityStarted	stroll_to_point	front_A1		
+7.56	world_mauro_neves	StepStarted	stroll_to_point	front_A1	move_to	
+7.56	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+7.56	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+7.56	world_sara_faria	ActivityStarted	stroll_to_point	front_B4		
+7.56	world_sara_faria	StepStarted	stroll_to_point	front_B4	move_to	
+7.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_salao		
+7.56	world_tomas_faria	StepStarted	stroll_to_point	front_salao	move_to	
+7.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_oficina		
+7.56	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	move_to	
+7.56	world_teresa	ActivityStarted	stroll_to_point	beach_center		
+7.56	world_teresa	StepStarted	stroll_to_point	beach_center	move_to	
+7.56	world_artur	ActivityStarted	stroll_to_point	front_armazem_cais		
+7.56	world_artur	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+7.56	world_amiga_coral	ActivityStarted	stroll_to_point	well_water		
+7.56	world_amiga_coral	StepStarted	stroll_to_point	well_water	move_to	
+7.56	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+7.56	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+7.63	world_ivo	StepCompleted	collect_water	home	move_to	
+7.63	world_ivo	StepStarted	collect_water	home	unequip_prop	
+7.63	world_ivo	StepCompleted	collect_water	home	unequip_prop	
+7.63	world_ivo	ActivityCompleted	collect_water	home		
+7.74	world_helena	StepCompleted	sit	npc_world_bench_east	move_to	
+7.74	world_helena	StepStarted	sit	npc_world_bench_east	align_to	
+7.74	world_helena	StepCompleted	sit	npc_world_bench_east	align_to	
+7.74	world_helena	StepStarted	sit	npc_world_bench_east	occupy_slot	
+7.74	world_helena	StepCompleted	sit	npc_world_bench_east	occupy_slot	
+7.74	world_helena	StepStarted	sit	npc_world_bench_east	play_animation	
+7.85	world_luana	StepCompleted	sit	npc_world_bench_east	move_to	
+7.86	world_luana	StepStarted	sit	npc_world_bench_east	align_to	
+7.86	world_luana	StepCompleted	sit	npc_world_bench_east	align_to	
+7.86	world_luana	StepStarted	sit	npc_world_bench_east	occupy_slot	
+7.86	world_luana	StepCompleted	sit	npc_world_bench_east	occupy_slot	
+7.86	world_luana	StepStarted	sit	npc_world_bench_east	play_animation	
+7.88	world_helena	StepCompleted	sit	npc_world_bench_east	play_animation	
+7.88	world_helena	StepStarted	sit	npc_world_bench_east	wait	
+7.89	world_teresa	StepCompleted	stroll_to_point	beach_center	move_to	
+7.89	world_teresa	StepStarted	stroll_to_point	beach_center	wait	
+7.99	world_luana	StepCompleted	sit	npc_world_bench_east	play_animation	
+7.99	world_luana	StepStarted	sit	npc_world_bench_east	wait	
+8.62	world_tomas_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+8.62	world_tomas_faria	StepStarted	stroll_to_point	front_salao	wait	
+9.70	world_joaquim_neves	StepCompleted	stroll_to_point	beach_east_path	move_to	
+9.70	world_joaquim_neves	StepStarted	stroll_to_point	beach_east_path	wait	
+9.98	world_elisa_neves	StepCompleted	stroll_to_point	front_venda	move_to	
+9.98	world_elisa_neves	StepStarted	stroll_to_point	front_venda	wait	
+10.09	world_artur	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+10.09	world_artur	StepStarted	stroll_to_point	front_armazem_cais	wait	
+10.38	world_nuno_pires	StepCompleted	stroll_to_point	front_oficina	move_to	
+10.38	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	wait	
+10.64	world_sara_faria	StepCompleted	stroll_to_point	front_B4	move_to	
+10.64	world_sara_faria	StepStarted	stroll_to_point	front_B4	wait	
+10.78	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+10.78	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+10.98	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+10.98	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+11.42	world_mauro_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+11.42	world_mauro_neves	StepStarted	stroll_to_point	front_A1	wait	
+11.57	world_amiga_coral	StepCompleted	stroll_to_point	well_water	move_to	
+11.57	world_amiga_coral	StepStarted	stroll_to_point	well_water	wait	
+14.51	world_duda_neves	StepCompleted	stroll_to_point	square_venda	move_to	
+14.51	world_duda_neves	StepStarted	stroll_to_point	square_venda	wait	
+15.06	world_duda_neves	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+15.06	world_elisa_neves	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+15.06	world_joaquim_neves	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+15.06	world_mauro_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+15.06	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+15.06	world_sara_faria	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+15.06	world_tomas_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+15.06	world_nuno_pires	ActivityCancelled	stroll_to_point	front_oficina		schedule_expired
+15.06	world_teresa	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+15.06	world_artur	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+15.06	world_amiga_coral	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+15.06	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired
+15.06	world_duda_neves	ActivityStarted	stroll_to_point	front_B3		
+15.06	world_duda_neves	StepStarted	stroll_to_point	front_B3	move_to	
+15.06	world_elisa_neves	ActivityStarted	stroll_to_point	front_A2		
+15.06	world_elisa_neves	StepStarted	stroll_to_point	front_A2	move_to	
+15.06	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A4		
+15.06	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	move_to	
+15.06	world_mauro_neves	ActivityStarted	stroll_to_point	well_water		
+15.06	world_mauro_neves	StepStarted	stroll_to_point	well_water	move_to	
+15.06	world_amelia_faria	ActivityStarted	stroll_to_point	front_igreja		
+15.06	world_amelia_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+15.06	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+15.06	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+15.06	world_tomas_faria	ActivityStarted	stroll_to_point	front_A3		
+15.06	world_tomas_faria	StepStarted	stroll_to_point	front_A3	move_to	
+15.06	world_nuno_pires	ActivityStarted	stroll_to_point	square_largo		
+15.06	world_nuno_pires	StepStarted	stroll_to_point	square_largo	move_to	
+15.06	world_teresa	ActivityStarted	stroll_to_point	beach_west		
+15.06	world_teresa	StepStarted	stroll_to_point	beach_west	move_to	
+15.06	world_artur	ActivityStarted	stroll_to_point	beach_east_path		
+15.06	world_artur	StepStarted	stroll_to_point	beach_east_path	move_to	
+15.06	world_amiga_coral	ActivityStarted	stroll_to_point	beach_center		
+15.06	world_amiga_coral	StepStarted	stroll_to_point	beach_center	move_to	
+15.06	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east		
+15.06	world_amigo_verde	StepStarted	stroll_to_point	beach_east	move_to	
+15.56	world_nuno_pires	StepCompleted	stroll_to_point	square_largo	move_to	
+15.56	world_nuno_pires	StepStarted	stroll_to_point	square_largo	wait	
+16.31	world_teresa	StepCompleted	stroll_to_point	beach_west	move_to	
+16.31	world_teresa	StepStarted	stroll_to_point	beach_west	wait	
+16.72	world_joaquim_neves	StepCompleted	stroll_to_point	front_A4	move_to	
+16.72	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	wait	
+16.73	world_elisa_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+16.73	world_elisa_neves	StepStarted	stroll_to_point	front_A2	wait	
+17.92	world_duda_neves	StepCompleted	stroll_to_point	front_B3	move_to	
+17.92	world_duda_neves	StepStarted	stroll_to_point	front_B3	wait	
+18.04	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+18.04	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+18.49	world_mauro_neves	StepCompleted	stroll_to_point	well_water	move_to	
+18.49	world_mauro_neves	StepStarted	stroll_to_point	well_water	wait	
+18.50	world_tomas_faria	StepCompleted	stroll_to_point	front_A3	move_to	
+18.50	world_tomas_faria	StepStarted	stroll_to_point	front_A3	wait	
+18.52	world_amigo_verde	StepCompleted	stroll_to_point	beach_east	move_to	
+18.52	world_amigo_verde	StepStarted	stroll_to_point	beach_east	wait	
+18.96	world_amelia_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+18.96	world_amelia_faria	StepStarted	stroll_to_point	front_igreja	wait	
+19.11	world_amiga_coral	StepCompleted	stroll_to_point	beach_center	move_to	
+19.11	world_amiga_coral	StepStarted	stroll_to_point	beach_center	wait	
+19.12	world_artur	StepCompleted	stroll_to_point	beach_east_path	move_to	
+19.12	world_artur	StepStarted	stroll_to_point	beach_east_path	wait	
+22.55	world_duda_neves	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+22.56	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+22.56	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A4		schedule_expired
+22.56	world_mauro_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+22.56	world_amelia_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+22.56	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+22.56	world_tomas_faria	ActivityCancelled	stroll_to_point	front_A3		schedule_expired
+22.56	world_nuno_pires	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+22.56	world_teresa	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+22.56	world_artur	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+22.56	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+22.56	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+22.56	world_duda_neves	ActivityStarted	stroll_to_point	front_B2		
+22.56	world_duda_neves	StepStarted	stroll_to_point	front_B2	move_to	
+22.56	world_elisa_neves	ActivityStarted	stroll_to_point	front_A1		
+22.56	world_elisa_neves	StepStarted	stroll_to_point	front_A1	move_to	
+22.56	world_joaquim_neves	ActivityStarted	stroll_to_point	square_largo		
+22.56	world_joaquim_neves	StepStarted	stroll_to_point	square_largo	move_to	
+22.56	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+22.56	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+22.56	world_amelia_faria	ActivityStarted	stroll_to_point	beach_center		
+22.56	world_amelia_faria	StepStarted	stroll_to_point	beach_center	move_to	
+22.56	world_sara_faria	ActivityStarted	stroll_to_point	front_B4		
+22.56	world_sara_faria	StepStarted	stroll_to_point	front_B4	move_to	
+22.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+22.56	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+22.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_L3		
+22.56	world_nuno_pires	StepStarted	stroll_to_point	front_L3	move_to	
+22.56	world_teresa	ActivityStarted	stroll_to_point	beach_east_path		
+22.56	world_teresa	StepStarted	stroll_to_point	beach_east_path	move_to	
+22.56	world_artur	ActivityStarted	stroll_to_point	front_venda		
+22.56	world_artur	StepStarted	stroll_to_point	front_venda	move_to	
+22.56	world_amiga_coral	ActivityStarted	stroll_to_point	beach_west		
+22.56	world_amiga_coral	StepStarted	stroll_to_point	beach_west	move_to	
+22.56	world_amigo_verde	ActivityStarted	stroll_to_point	front_armazem_cais		
+22.56	world_amigo_verde	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+23.79	world_amiga_coral	StepCompleted	stroll_to_point	beach_west	move_to	
+23.80	world_amiga_coral	StepStarted	stroll_to_point	beach_west	wait	
+24.14	world_teresa	StepCompleted	stroll_to_point	beach_east_path	move_to	
+24.14	world_teresa	StepStarted	stroll_to_point	beach_east_path	wait	
+24.43	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+24.43	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+24.53	world_joaquim_neves	StepCompleted	stroll_to_point	square_largo	move_to	
+24.53	world_joaquim_neves	StepStarted	stroll_to_point	square_largo	wait	
+24.95	world_nuno_pires	StepCompleted	stroll_to_point	front_L3	move_to	
+24.95	world_nuno_pires	StepStarted	stroll_to_point	front_L3	wait	
+25.50	world_duda_neves	StepCompleted	stroll_to_point	front_B2	move_to	
+25.50	world_duda_neves	StepStarted	stroll_to_point	front_B2	wait	
+25.52	world_sara_faria	StepCompleted	stroll_to_point	front_B4	move_to	
+25.52	world_sara_faria	StepStarted	stroll_to_point	front_B4	wait	
+26.42	world_elisa_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+26.42	world_elisa_neves	StepStarted	stroll_to_point	front_A1	wait	
+26.84	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+26.84	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+27.23	world_amigo_verde	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+27.23	world_amigo_verde	StepStarted	stroll_to_point	front_armazem_cais	wait	
+27.49	world_artur	StepCompleted	stroll_to_point	front_venda	move_to	
+27.49	world_artur	StepStarted	stroll_to_point	front_venda	wait	
+28.10	world_amelia_faria	StepCompleted	stroll_to_point	beach_center	move_to	
+28.10	world_amelia_faria	StepStarted	stroll_to_point	beach_center	wait	
+30.06	world_ivo	ActivityStarted	sit	village_square		
+30.06	world_ivo	StepStarted	sit	village_square	find_target	
+30.06	world_ivo	StepCompleted	sit	npc_world_bench_west	find_target	
+30.06	world_ivo	StepStarted	sit	npc_world_bench_west	reserve_slot	
+30.06	world_ivo	ResourceReserved	sit	npc_world_bench_west	reserve_slot	
+30.06	world_ivo	StepCompleted	sit	npc_world_bench_west	reserve_slot	
+30.06	world_ivo	StepStarted	sit	npc_world_bench_west	move_to	
+30.06	world_duda_neves	ActivityCancelled	stroll_to_point	front_B2		schedule_expired
+30.06	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+30.06	world_joaquim_neves	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+30.06	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+30.06	world_amelia_faria	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+30.06	world_sara_faria	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+30.06	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+30.06	world_nuno_pires	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+30.06	world_teresa	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+30.06	world_artur	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+30.06	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+30.06	world_amigo_verde	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+30.06	world_duda_neves	ActivityStarted	stroll_to_point	well_water		
+30.06	world_duda_neves	StepStarted	stroll_to_point	well_water	move_to	
+30.06	world_elisa_neves	ActivityStarted	stroll_to_point	front_venda		
+30.06	world_elisa_neves	StepStarted	stroll_to_point	front_venda	move_to	
+30.06	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A4		
+30.06	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	move_to	
+30.06	world_mauro_neves	ActivityStarted	stroll_to_point	front_L3		
+30.06	world_mauro_neves	StepStarted	stroll_to_point	front_L3	move_to	
+30.06	world_amelia_faria	ActivityStarted	stroll_to_point	front_igreja		
+30.06	world_amelia_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+30.06	world_sara_faria	ActivityStarted	stroll_to_point	front_salao		
+30.06	world_sara_faria	StepStarted	stroll_to_point	front_salao	move_to	
+30.06	world_tomas_faria	ActivityStarted	stroll_to_point	square_largo		
+30.06	world_tomas_faria	StepStarted	stroll_to_point	square_largo	move_to	
+30.06	world_nuno_pires	ActivityStarted	stroll_to_point	beach_east		
+30.06	world_nuno_pires	StepStarted	stroll_to_point	beach_east	move_to	
+30.06	world_teresa	ActivityStarted	stroll_to_point	beach_west		
+30.06	world_teresa	StepStarted	stroll_to_point	beach_west	move_to	
+30.06	world_artur	ActivityStarted	stroll_to_point	front_armazem_cais		
+30.06	world_artur	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+30.06	world_amiga_coral	ActivityStarted	stroll_to_point	beach_center		
+30.06	world_amiga_coral	StepStarted	stroll_to_point	beach_center	move_to	
+30.06	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east_path		
+30.06	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	move_to	
+31.29	world_amiga_coral	StepCompleted	stroll_to_point	beach_center	move_to	
+31.29	world_amiga_coral	StepStarted	stroll_to_point	beach_center	wait	
+31.65	world_teresa	StepCompleted	stroll_to_point	beach_west	move_to	
+31.65	world_teresa	StepStarted	stroll_to_point	beach_west	wait	
+31.96	world_joaquim_neves	StepCompleted	stroll_to_point	front_A4	move_to	
+31.96	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	wait	
+32.30	world_tomas_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+32.30	world_tomas_faria	StepStarted	stroll_to_point	square_largo	wait	
+32.44	world_elisa_neves	StepCompleted	stroll_to_point	front_venda	move_to	
+32.44	world_elisa_neves	StepStarted	stroll_to_point	front_venda	wait	
+32.98	world_ivo	StepCompleted	sit	npc_world_bench_west	move_to	
+32.98	world_ivo	StepStarted	sit	npc_world_bench_west	align_to	
+32.98	world_ivo	StepCompleted	sit	npc_world_bench_west	align_to	
+32.98	world_ivo	StepStarted	sit	npc_world_bench_west	occupy_slot	
+32.98	world_ivo	StepCompleted	sit	npc_world_bench_west	occupy_slot	
+32.98	world_ivo	StepStarted	sit	npc_world_bench_west	play_animation	
+33.08	world_sara_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+33.08	world_sara_faria	StepStarted	stroll_to_point	front_salao	wait	
+33.11	world_ivo	StepCompleted	sit	npc_world_bench_west	play_animation	
+33.11	world_ivo	StepStarted	sit	npc_world_bench_west	wait	
+33.43	world_nuno_pires	StepCompleted	stroll_to_point	beach_east	move_to	
+33.44	world_nuno_pires	StepStarted	stroll_to_point	beach_east	wait	
+33.85	world_artur	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+33.85	world_artur	StepStarted	stroll_to_point	front_armazem_cais	wait	
+33.92	world_duda_neves	StepCompleted	stroll_to_point	well_water	move_to	
+33.92	world_duda_neves	StepStarted	stroll_to_point	well_water	wait	
+34.13	world_amigo_verde	StepCompleted	stroll_to_point	beach_east_path	move_to	
+34.13	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	wait	
+34.67	world_amelia_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+34.67	world_amelia_faria	StepStarted	stroll_to_point	front_igreja	wait	
+35.98	world_mauro_neves	StepCompleted	stroll_to_point	front_L3	move_to	
+35.98	world_mauro_neves	StepStarted	stroll_to_point	front_L3	wait	
+37.56	world_helena	StepCompleted	sit	npc_world_bench_east	wait	
+37.56	world_helena	StepStarted	sit	npc_world_bench_east	play_animation	
+37.56	world_luana	StepCompleted	sit	npc_world_bench_east	wait	
+37.56	world_luana	StepStarted	sit	npc_world_bench_east	play_animation	
+37.56	world_duda_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+37.56	world_elisa_neves	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+37.56	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A4		schedule_expired
+37.56	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+37.56	world_amelia_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+37.56	world_sara_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+37.56	world_tomas_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+37.56	world_nuno_pires	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+37.56	world_teresa	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+37.56	world_artur	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+37.56	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+37.56	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+37.56	world_duda_neves	ActivityStarted	stroll_to_point	front_B4		
+37.56	world_duda_neves	StepStarted	stroll_to_point	front_B4	move_to	
+37.56	world_elisa_neves	ActivityStarted	stroll_to_point	beach_center		
+37.56	world_elisa_neves	StepStarted	stroll_to_point	beach_center	move_to	
+37.56	world_joaquim_neves	ActivityStarted	stroll_to_point	beach_west		
+37.56	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	move_to	
+37.56	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+37.56	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+37.56	world_amelia_faria	ActivityStarted	stroll_to_point	square_largo		
+37.56	world_amelia_faria	StepStarted	stroll_to_point	square_largo	move_to	
+37.56	world_sara_faria	ActivityStarted	stroll_to_point	front_igreja		
+37.56	world_sara_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+37.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_A3		
+37.56	world_tomas_faria	StepStarted	stroll_to_point	front_A3	move_to	
+37.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_venda		
+37.56	world_nuno_pires	StepStarted	stroll_to_point	front_venda	move_to	
+37.56	world_teresa	ActivityStarted	stroll_to_point	beach_east_path		
+37.56	world_teresa	StepStarted	stroll_to_point	beach_east_path	move_to	
+37.56	world_artur	ActivityStarted	stroll_to_point	front_oficina		
+37.56	world_artur	StepStarted	stroll_to_point	front_oficina	move_to	
+37.56	world_amiga_coral	ActivityStarted	stroll_to_point	beach_east		
+37.56	world_amiga_coral	StepStarted	stroll_to_point	beach_east	move_to	
+37.56	world_amigo_verde	ActivityStarted	stroll_to_point	front_armazem_cais		
+37.56	world_amigo_verde	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+37.66	world_helena	StepCompleted	sit	npc_world_bench_east	play_animation	
+37.66	world_helena	StepStarted	sit	npc_world_bench_east	move_to	
+37.66	world_luana	StepCompleted	sit	npc_world_bench_east	play_animation	
+37.66	world_luana	StepStarted	sit	npc_world_bench_east	move_to	
+37.70	world_luana	StepCompleted	sit	npc_world_bench_east	move_to	
+37.70	world_luana	StepStarted	sit	npc_world_bench_east	release_slot	
+37.70	world_luana	ResourceReleased	sit	npc_world_bench_east	release_slot	
+37.70	world_luana	StepCompleted	sit	npc_world_bench_east	release_slot	
+37.70	world_luana	ActivityCompleted	sit	npc_world_bench_east		
+37.70	world_helena	StepCompleted	sit	npc_world_bench_east	move_to	
+37.70	world_helena	StepStarted	sit	npc_world_bench_east	release_slot	
+37.70	world_helena	ResourceReleased	sit	npc_world_bench_east	release_slot	
+37.70	world_helena	StepCompleted	sit	npc_world_bench_east	release_slot	
+37.70	world_helena	ActivityCompleted	sit	npc_world_bench_east		
+37.70	world_luana	ActivityStarted	wander	beach		
+37.70	world_luana	StepStarted	wander	beach	find_waypoints	
+37.70	world_luana	StepCompleted	wander	beach	find_waypoints	
+37.70	world_luana	StepStarted	wander	beach	move_to	
+37.70	world_helena	ActivityStarted	wander	beach		
+37.70	world_helena	StepStarted	wander	beach	find_waypoints	
+37.70	world_helena	StepCompleted	wander	beach	find_waypoints	
+37.70	world_helena	StepStarted	wander	beach	move_to	
+38.52	world_amiga_coral	StepCompleted	stroll_to_point	beach_east	move_to	
+38.52	world_amiga_coral	StepStarted	stroll_to_point	beach_east	wait	
+39.15	world_teresa	StepCompleted	stroll_to_point	beach_east_path	move_to	
+39.15	world_teresa	StepStarted	stroll_to_point	beach_east_path	wait	
+39.76	world_amelia_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+39.76	world_amelia_faria	StepStarted	stroll_to_point	square_largo	wait	
+39.79	world_joaquim_neves	StepCompleted	stroll_to_point	beach_west	move_to	
+39.79	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	wait	
+39.92	world_sara_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+39.92	world_sara_faria	StepStarted	stroll_to_point	front_igreja	wait	
+40.54	world_tomas_faria	StepCompleted	stroll_to_point	front_A3	move_to	
+40.54	world_tomas_faria	StepStarted	stroll_to_point	front_A3	wait	
+40.84	world_luana	StepCompleted	wander	beach	move_to	
+40.84	world_luana	StepStarted	wander	beach	wait	
+40.95	world_helena	StepCompleted	wander	beach	move_to	
+40.95	world_helena	StepStarted	wander	beach	wait	
+41.18	world_elisa_neves	StepCompleted	stroll_to_point	beach_center	move_to	
+41.18	world_elisa_neves	StepStarted	stroll_to_point	beach_center	wait	
+41.42	world_nuno_pires	StepCompleted	stroll_to_point	front_venda	move_to	
+41.42	world_nuno_pires	StepStarted	stroll_to_point	front_venda	wait	
+41.44	world_artur	StepCompleted	stroll_to_point	front_oficina	move_to	
+41.44	world_artur	StepStarted	stroll_to_point	front_oficina	wait	
+41.73	world_amigo_verde	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+41.73	world_amigo_verde	StepStarted	stroll_to_point	front_armazem_cais	wait	
+41.90	world_duda_neves	StepCompleted	stroll_to_point	front_B4	move_to	
+41.90	world_duda_neves	StepStarted	stroll_to_point	front_B4	wait	
+43.46	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+43.47	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+45.06	world_duda_neves	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+45.06	world_elisa_neves	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+45.06	world_joaquim_neves	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+45.06	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+45.06	world_amelia_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+45.06	world_sara_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+45.06	world_tomas_faria	ActivityCancelled	stroll_to_point	front_A3		schedule_expired
+45.06	world_nuno_pires	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+45.06	world_teresa	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+45.06	world_artur	ActivityCancelled	stroll_to_point	front_oficina		schedule_expired
+45.06	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+45.06	world_amigo_verde	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+45.06	world_duda_neves	ActivityStarted	stroll_to_point	front_B2		
+45.06	world_duda_neves	StepStarted	stroll_to_point	front_B2	move_to	
+45.06	world_elisa_neves	ActivityStarted	stroll_to_point	square_largo		
+45.06	world_elisa_neves	StepStarted	stroll_to_point	square_largo	move_to	
+45.06	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A2		
+45.06	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	move_to	
+45.06	world_mauro_neves	ActivityStarted	stroll_to_point	front_A1		
+45.06	world_mauro_neves	StepStarted	stroll_to_point	front_A1	move_to	
+45.06	world_amelia_faria	ActivityStarted	stroll_to_point	beach_center		
+45.06	world_amelia_faria	StepStarted	stroll_to_point	beach_center	move_to	
+45.06	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+45.06	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+45.06	world_tomas_faria	ActivityStarted	stroll_to_point	front_venda		
+45.06	world_tomas_faria	StepStarted	stroll_to_point	front_venda	move_to	
+45.06	world_nuno_pires	ActivityStarted	stroll_to_point	beach_east		
+45.06	world_nuno_pires	StepStarted	stroll_to_point	beach_east	move_to	
+45.06	world_teresa	ActivityStarted	stroll_to_point	beach_west		
+45.06	world_teresa	StepStarted	stroll_to_point	beach_west	move_to	
+45.06	world_artur	ActivityStarted	stroll_to_point	front_armazem_cais		
+45.06	world_artur	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+45.06	world_amiga_coral	ActivityStarted	stroll_to_point	well_water		
+45.06	world_amiga_coral	StepStarted	stroll_to_point	well_water	move_to	
+45.06	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east_path		
+45.06	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	move_to	
+45.51	world_duda_neves	StepCompleted	stroll_to_point	front_B2	move_to	
+45.51	world_duda_neves	StepStarted	stroll_to_point	front_B2	wait	
+46.05	world_mauro_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+46.05	world_mauro_neves	StepStarted	stroll_to_point	front_A1	wait	
+46.65	world_teresa	StepCompleted	stroll_to_point	beach_west	move_to	
+46.65	world_teresa	StepStarted	stroll_to_point	beach_west	wait	
+47.34	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+47.34	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+48.17	world_amelia_faria	StepCompleted	stroll_to_point	beach_center	move_to	
+48.17	world_amelia_faria	StepStarted	stroll_to_point	beach_center	wait	
+48.20	world_joaquim_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+48.20	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	wait	
+48.42	world_elisa_neves	StepCompleted	stroll_to_point	square_largo	move_to	
+48.42	world_elisa_neves	StepStarted	stroll_to_point	square_largo	wait	
+48.57	world_tomas_faria	StepCompleted	stroll_to_point	front_venda	move_to	
+48.57	world_tomas_faria	StepStarted	stroll_to_point	front_venda	wait	
+48.85	world_nuno_pires	StepCompleted	stroll_to_point	beach_east	move_to	
+48.85	world_nuno_pires	StepStarted	stroll_to_point	beach_east	wait	
+48.96	world_artur	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+48.96	world_artur	StepStarted	stroll_to_point	front_armazem_cais	wait	
+49.18	world_amigo_verde	StepCompleted	stroll_to_point	beach_east_path	move_to	
+49.18	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	wait	
+49.30	world_amiga_coral	StepCompleted	stroll_to_point	well_water	move_to	
+49.30	world_amiga_coral	StepStarted	stroll_to_point	well_water	wait	
+52.56	world_duda_neves	ActivityCancelled	stroll_to_point	front_B2		schedule_expired
+52.56	world_elisa_neves	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+52.56	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+52.56	world_mauro_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+52.56	world_amelia_faria	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+52.56	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+52.56	world_tomas_faria	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+52.56	world_nuno_pires	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+52.56	world_teresa	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+52.56	world_artur	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+52.56	world_amiga_coral	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+52.56	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+52.56	world_duda_neves	ActivityStarted	stroll_to_point	square_venda		
+52.56	world_duda_neves	StepStarted	stroll_to_point	square_venda	move_to	
+52.56	world_elisa_neves	ActivityStarted	stroll_to_point	front_A1		
+52.56	world_elisa_neves	StepStarted	stroll_to_point	front_A1	move_to	
+52.56	world_joaquim_neves	ActivityStarted	stroll_to_point	beach_west		
+52.56	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	move_to	
+52.56	world_mauro_neves	ActivityStarted	stroll_to_point	well_water		
+52.56	world_mauro_neves	StepStarted	stroll_to_point	well_water	move_to	
+52.56	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+52.56	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+52.56	world_sara_faria	ActivityStarted	stroll_to_point	front_salao		
+52.56	world_sara_faria	StepStarted	stroll_to_point	front_salao	move_to	
+52.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+52.56	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+52.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_venda		
+52.56	world_nuno_pires	StepStarted	stroll_to_point	front_venda	move_to	
+52.56	world_teresa	ActivityStarted	stroll_to_point	beach_east		
+52.56	world_teresa	StepStarted	stroll_to_point	beach_east	move_to	
+52.56	world_artur	ActivityStarted	stroll_to_point	square_largo		
+52.56	world_artur	StepStarted	stroll_to_point	square_largo	move_to	
+52.56	world_amiga_coral	ActivityStarted	stroll_to_point	front_armazem_cais		
+52.56	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+52.57	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+52.57	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+53.59	world_sara_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+53.59	world_sara_faria	StepStarted	stroll_to_point	front_salao	wait	
+54.71	world_teresa	StepCompleted	stroll_to_point	beach_east	move_to	
+54.71	world_teresa	StepStarted	stroll_to_point	beach_east	wait	
+54.88	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+54.88	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+55.01	world_duda_neves	StepCompleted	stroll_to_point	square_venda	move_to	
+55.01	world_duda_neves	StepStarted	stroll_to_point	square_venda	wait	
+55.61	world_elisa_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+55.61	world_elisa_neves	StepStarted	stroll_to_point	front_A1	wait	
+55.74	world_joaquim_neves	StepCompleted	stroll_to_point	beach_west	move_to	
+55.74	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	wait	
+55.80	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+55.80	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+55.96	world_artur	StepCompleted	stroll_to_point	square_largo	move_to	
+55.96	world_artur	StepStarted	stroll_to_point	square_largo	wait	
+56.02	world_mauro_neves	StepCompleted	stroll_to_point	well_water	move_to	
+56.02	world_mauro_neves	StepStarted	stroll_to_point	well_water	wait	
+57.27	world_nuno_pires	StepCompleted	stroll_to_point	front_venda	move_to	
+57.27	world_nuno_pires	StepStarted	stroll_to_point	front_venda	wait	
+57.59	world_amiga_coral	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+57.59	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	wait	
+58.21	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+58.21	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+60.06	world_ivo	StepCompleted	sit	npc_world_bench_west	wait	
+60.06	world_ivo	StepStarted	sit	npc_world_bench_west	play_animation	
+60.06	world_duda_neves	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+60.06	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+60.06	world_joaquim_neves	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+60.06	world_mauro_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+60.06	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+60.06	world_sara_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+60.06	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+60.06	world_nuno_pires	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+60.06	world_teresa	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+60.06	world_artur	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+60.06	world_amiga_coral	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+60.06	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired
+60.06	world_duda_neves	ActivityStarted	stroll_to_point	front_B3		
+60.06	world_duda_neves	StepStarted	stroll_to_point	front_B3	move_to	
+60.06	world_elisa_neves	ActivityStarted	stroll_to_point	well_water		
+60.06	world_elisa_neves	StepStarted	stroll_to_point	well_water	move_to	
+60.06	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A1		
+60.06	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	move_to	
+60.06	world_mauro_neves	ActivityStarted	stroll_to_point	front_L1		
+60.06	world_mauro_neves	StepStarted	stroll_to_point	front_L1	move_to	
+60.06	world_amelia_faria	ActivityStarted	stroll_to_point	front_salao		
+60.06	world_amelia_faria	StepStarted	stroll_to_point	front_salao	move_to	
+60.06	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+60.06	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+60.06	world_tomas_faria	ActivityStarted	stroll_to_point	front_A3		
+60.06	world_tomas_faria	StepStarted	stroll_to_point	front_A3	move_to	
+60.06	world_nuno_pires	ActivityStarted	stroll_to_point	square_largo		
+60.06	world_nuno_pires	StepStarted	stroll_to_point	square_largo	move_to	
+60.06	world_teresa	ActivityStarted	stroll_to_point	front_armazem_cais		
+60.06	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+60.06	world_artur	ActivityStarted	stroll_to_point	beach_center		
+60.06	world_artur	StepStarted	stroll_to_point	beach_center	move_to	
+60.06	world_amiga_coral	ActivityStarted	stroll_to_point	beach_west		
+60.06	world_amiga_coral	StepStarted	stroll_to_point	beach_west	move_to	
+60.06	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east_path		
+60.06	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	move_to	
+60.16	world_ivo	StepCompleted	sit	npc_world_bench_west	play_animation	
+60.16	world_ivo	StepStarted	sit	npc_world_bench_west	move_to	
+60.19	world_ivo	StepCompleted	sit	npc_world_bench_west	move_to	
+60.20	world_ivo	StepStarted	sit	npc_world_bench_west	release_slot	
+60.20	world_ivo	ResourceReleased	sit	npc_world_bench_west	release_slot	
+60.20	world_ivo	StepCompleted	sit	npc_world_bench_west	release_slot	
+60.20	world_ivo	ActivityCompleted	sit	npc_world_bench_west		
+60.20	world_ivo	ActivityStarted	wander	beach		
+60.20	world_ivo	StepStarted	wander	beach	find_waypoints	
+60.20	world_ivo	StepCompleted	wander	beach	find_waypoints	
+60.20	world_ivo	StepStarted	wander	beach	move_to	
+60.67	world_nuno_pires	StepCompleted	stroll_to_point	square_largo	move_to	
+60.67	world_nuno_pires	StepStarted	stroll_to_point	square_largo	wait	
+61.12	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+61.12	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+61.92	world_tomas_faria	StepCompleted	stroll_to_point	front_A3	move_to	
+61.92	world_tomas_faria	StepStarted	stroll_to_point	front_A3	wait	
+62.55	world_mauro_neves	StepCompleted	stroll_to_point	front_L1	move_to	
+62.55	world_mauro_neves	StepStarted	stroll_to_point	front_L1	wait	
+62.57	world_amiga_coral	StepCompleted	stroll_to_point	beach_west	move_to	
+62.57	world_amiga_coral	StepStarted	stroll_to_point	beach_west	wait	
+62.82	world_duda_neves	StepCompleted	stroll_to_point	front_B3	move_to	
+62.82	world_duda_neves	StepStarted	stroll_to_point	front_B3	wait	
+63.16	world_artur	StepCompleted	stroll_to_point	beach_center	move_to	
+63.16	world_artur	StepStarted	stroll_to_point	beach_center	wait	
+63.32	world_elisa_neves	StepCompleted	stroll_to_point	well_water	move_to	
+63.32	world_elisa_neves	StepStarted	stroll_to_point	well_water	wait	
+63.35	world_amigo_verde	StepCompleted	stroll_to_point	beach_east_path	move_to	
+63.35	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	wait	
+63.71	world_ivo	StepCompleted	wander	beach	move_to	
+63.71	world_ivo	StepStarted	wander	beach	wait	
+63.72	world_amelia_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+63.72	world_amelia_faria	StepStarted	stroll_to_point	front_salao	wait	
+65.06	world_teresa	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+65.06	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	wait	
+65.64	world_joaquim_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+65.64	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	wait	
+67.56	world_duda_neves	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+67.56	world_elisa_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+67.56	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+67.56	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L1		schedule_expired
+67.56	world_amelia_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+67.56	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+67.56	world_tomas_faria	ActivityCancelled	stroll_to_point	front_A3		schedule_expired
+67.56	world_nuno_pires	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+67.56	world_teresa	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+67.56	world_artur	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+67.56	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+67.56	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+67.56	world_duda_neves	ActivityStarted	stroll_to_point	front_B4		
+67.56	world_duda_neves	StepStarted	stroll_to_point	front_B4	move_to	
+67.56	world_elisa_neves	ActivityStarted	stroll_to_point	front_A1		
+67.56	world_elisa_neves	StepStarted	stroll_to_point	front_A1	move_to	
+67.56	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A3		
+67.56	world_joaquim_neves	StepStarted	stroll_to_point	front_A3	move_to	
+67.56	world_mauro_neves	ActivityStarted	stroll_to_point	front_L3		
+67.56	world_mauro_neves	StepStarted	stroll_to_point	front_L3	move_to	
+67.56	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+67.56	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+67.56	world_sara_faria	ActivityStarted	stroll_to_point	square_largo		
+67.56	world_sara_faria	StepStarted	stroll_to_point	square_largo	move_to	
+67.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_venda		
+67.56	world_tomas_faria	StepStarted	stroll_to_point	front_venda	move_to	
+67.56	world_nuno_pires	ActivityStarted	stroll_to_point	beach_east		
+67.56	world_nuno_pires	StepStarted	stroll_to_point	beach_east	move_to	
+67.56	world_teresa	ActivityStarted	stroll_to_point	beach_west		
+67.56	world_teresa	StepStarted	stroll_to_point	beach_west	move_to	
+67.56	world_artur	ActivityStarted	stroll_to_point	beach_east_path		
+67.56	world_artur	StepStarted	stroll_to_point	beach_east_path	move_to	
+67.56	world_amiga_coral	ActivityStarted	stroll_to_point	front_armazem_cais		
+67.56	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+67.56	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+67.56	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+67.89	world_artur	StepCompleted	stroll_to_point	beach_east_path	move_to	
+67.89	world_artur	StepStarted	stroll_to_point	beach_east_path	wait	
+68.15	world_sara_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+68.15	world_sara_faria	StepStarted	stroll_to_point	square_largo	wait	
+69.09	world_joaquim_neves	StepCompleted	stroll_to_point	front_A3	move_to	
+69.09	world_joaquim_neves	StepStarted	stroll_to_point	front_A3	wait	
+69.30	world_mauro_neves	StepCompleted	stroll_to_point	front_L3	move_to	
+69.30	world_mauro_neves	StepStarted	stroll_to_point	front_L3	wait	
+70.09	world_teresa	StepCompleted	stroll_to_point	beach_west	move_to	
+70.09	world_teresa	StepStarted	stroll_to_point	beach_west	wait	
+70.09	world_tomas_faria	StepCompleted	stroll_to_point	front_venda	move_to	
+70.09	world_tomas_faria	StepStarted	stroll_to_point	front_venda	wait	
+70.09	world_amiga_coral	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+70.09	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	wait	
+70.80	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+70.80	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+70.95	world_duda_neves	StepCompleted	stroll_to_point	front_B4	move_to	
+70.95	world_duda_neves	StepStarted	stroll_to_point	front_B4	wait	
+70.96	world_elisa_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+70.96	world_elisa_neves	StepStarted	stroll_to_point	front_A1	wait	
+71.15	world_nuno_pires	StepCompleted	stroll_to_point	beach_east	move_to	
+71.15	world_nuno_pires	StepStarted	stroll_to_point	beach_east	wait	
+71.19	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+71.19	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+75.06	world_duda_neves	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+75.06	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+75.06	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A3		schedule_expired
+75.06	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+75.06	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+75.06	world_sara_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+75.06	world_tomas_faria	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+75.06	world_nuno_pires	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+75.06	world_teresa	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+75.06	world_artur	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+75.06	world_amiga_coral	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+75.06	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired
+75.06	world_duda_neves	ActivityStarted	stroll_to_point	front_B2		
+75.06	world_duda_neves	StepStarted	stroll_to_point	front_B2	move_to	
+75.06	world_elisa_neves	ActivityStarted	stroll_to_point	front_venda		
+75.06	world_elisa_neves	StepStarted	stroll_to_point	front_venda	move_to	
+75.06	world_joaquim_neves	ActivityStarted	stroll_to_point	beach_east_path		
+75.06	world_joaquim_neves	StepStarted	stroll_to_point	beach_east_path	move_to	
+75.06	world_mauro_neves	ActivityStarted	stroll_to_point	front_L1		
+75.06	world_mauro_neves	StepStarted	stroll_to_point	front_L1	move_to	
+75.06	world_amelia_faria	ActivityStarted	stroll_to_point	beach_center		
+75.06	world_amelia_faria	StepStarted	stroll_to_point	beach_center	move_to	
+75.06	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+75.06	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+75.06	world_tomas_faria	ActivityStarted	stroll_to_point	front_A3		
+75.06	world_tomas_faria	StepStarted	stroll_to_point	front_A3	move_to	
+75.06	world_nuno_pires	ActivityStarted	stroll_to_point	front_L3		
+75.06	world_nuno_pires	StepStarted	stroll_to_point	front_L3	move_to	
+75.06	world_teresa	ActivityStarted	stroll_to_point	beach_east		
+75.06	world_teresa	StepStarted	stroll_to_point	beach_east	move_to	
+75.06	world_artur	ActivityStarted	stroll_to_point	square_largo		
+75.06	world_artur	StepStarted	stroll_to_point	square_largo	move_to	
+75.06	world_amiga_coral	ActivityStarted	stroll_to_point	well_water		
+75.06	world_amiga_coral	StepStarted	stroll_to_point	well_water	move_to	
+75.06	world_amigo_verde	ActivityStarted	stroll_to_point	front_armazem_cais		
+75.06	world_amigo_verde	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+75.51	world_duda_neves	StepCompleted	stroll_to_point	front_B2	move_to	
+75.51	world_duda_neves	StepStarted	stroll_to_point	front_B2	wait	
+75.74	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+75.74	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+76.74	world_mauro_neves	StepCompleted	stroll_to_point	front_L1	move_to	
+76.74	world_mauro_neves	StepStarted	stroll_to_point	front_L1	wait	
+77.21	world_teresa	StepCompleted	stroll_to_point	beach_east	move_to	
+77.21	world_teresa	StepStarted	stroll_to_point	beach_east	wait	
+77.75	world_amigo_verde	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+77.75	world_amigo_verde	StepStarted	stroll_to_point	front_armazem_cais	wait	
+78.43	world_nuno_pires	StepCompleted	stroll_to_point	front_L3	move_to	
+78.43	world_nuno_pires	StepStarted	stroll_to_point	front_L3	wait	
+78.55	world_artur	StepCompleted	stroll_to_point	square_largo	move_to	
+78.55	world_artur	StepStarted	stroll_to_point	square_largo	wait	
+80.09	world_amiga_coral	StepCompleted	stroll_to_point	well_water	move_to	
+80.09	world_amiga_coral	StepStarted	stroll_to_point	well_water	wait	
+80.68	world_amelia_faria	StepCompleted	stroll_to_point	beach_center	move_to	
+80.68	world_amelia_faria	StepStarted	stroll_to_point	beach_center	wait	
+82.55	world_duda_neves	ActivityCancelled	stroll_to_point	front_B2		schedule_expired
+82.56	world_elisa_neves	ActivityCancelled	stroll_to_point	front_venda		intent_replaced
+82.56	world_joaquim_neves	ActivityCancelled	stroll_to_point	beach_east_path		intent_replaced
+82.56	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L1		schedule_expired
+82.56	world_amelia_faria	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+82.56	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+82.56	world_tomas_faria	ActivityCancelled	stroll_to_point	front_A3		intent_replaced
+82.56	world_nuno_pires	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+82.56	world_teresa	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+82.56	world_artur	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+82.56	world_amiga_coral	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+82.56	world_amigo_verde	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+82.56	world_duda_neves	ActivityStarted	stroll_to_point	front_B1		
+82.56	world_duda_neves	StepStarted	stroll_to_point	front_B1	move_to	
+82.56	world_elisa_neves	ActivityStarted	stroll_to_point	beach_center		
+82.56	world_elisa_neves	StepStarted	stroll_to_point	beach_center	move_to	
+82.56	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A1		
+82.56	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	move_to	
+82.56	world_mauro_neves	ActivityStarted	stroll_to_point	square_largo		
+82.56	world_mauro_neves	StepStarted	stroll_to_point	square_largo	move_to	
+82.56	world_amelia_faria	ActivityStarted	stroll_to_point	front_salao		
+82.56	world_amelia_faria	StepStarted	stroll_to_point	front_salao	move_to	
+82.56	world_sara_faria	ActivityStarted	stroll_to_point	front_B4		
+82.56	world_sara_faria	StepStarted	stroll_to_point	front_B4	move_to	
+82.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_venda		
+82.56	world_tomas_faria	StepStarted	stroll_to_point	front_venda	move_to	
+82.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_oficina		
+82.56	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	move_to	
+82.56	world_teresa	ActivityStarted	stroll_to_point	beach_east_path		
+82.56	world_teresa	StepStarted	stroll_to_point	beach_east_path	move_to	
+82.56	world_artur	ActivityStarted	stroll_to_point	front_armazem_cais		
+82.56	world_artur	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+82.56	world_amiga_coral	ActivityStarted	stroll_to_point	beach_west		
+82.56	world_amiga_coral	StepStarted	stroll_to_point	beach_west	move_to	
+82.56	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east		
+82.56	world_amigo_verde	StepStarted	stroll_to_point	beach_east	move_to	
+83.17	world_teresa	StepCompleted	stroll_to_point	beach_east_path	move_to	
+83.17	world_teresa	StepStarted	stroll_to_point	beach_east_path	wait	
+83.36	world_mauro_neves	StepCompleted	stroll_to_point	square_largo	move_to	
+83.36	world_mauro_neves	StepStarted	stroll_to_point	square_largo	wait	
+83.77	world_joaquim_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+83.77	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	wait	
+83.78	world_tomas_faria	StepCompleted	stroll_to_point	front_venda	move_to	
+83.79	world_tomas_faria	StepStarted	stroll_to_point	front_venda	wait	
+84.39	world_duda_neves	StepCompleted	stroll_to_point	front_B1	move_to	
+84.39	world_duda_neves	StepStarted	stroll_to_point	front_B1	wait	
+85.39	world_nuno_pires	StepCompleted	stroll_to_point	front_oficina	move_to	
+85.39	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	wait	
+85.52	world_sara_faria	StepCompleted	stroll_to_point	front_B4	move_to	
+85.52	world_sara_faria	StepStarted	stroll_to_point	front_B4	wait	
+85.78	world_amelia_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+85.78	world_amelia_faria	StepStarted	stroll_to_point	front_salao	wait	
+86.00	world_artur	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+86.00	world_artur	StepStarted	stroll_to_point	front_armazem_cais	wait	
+86.84	world_amiga_coral	StepCompleted	stroll_to_point	beach_west	move_to	
+86.84	world_amiga_coral	StepStarted	stroll_to_point	beach_west	wait	
+87.19	world_amigo_verde	StepCompleted	stroll_to_point	beach_east	move_to	
+87.19	world_amigo_verde	StepStarted	stroll_to_point	beach_east	wait	
+87.44	world_elisa_neves	StepCompleted	stroll_to_point	beach_center	move_to	
+87.44	world_elisa_neves	StepStarted	stroll_to_point	beach_center	wait	
+90.05	world_duda_neves	ActivityCancelled	stroll_to_point	front_B1		schedule_expired
+90.05	world_elisa_neves	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+90.05	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+90.05	world_mauro_neves	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+90.05	world_amelia_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+90.05	world_sara_faria	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+90.05	world_tomas_faria	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+90.05	world_nuno_pires	ActivityCancelled	stroll_to_point	front_oficina		schedule_expired
+90.05	world_teresa	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+90.05	world_artur	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+90.05	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+90.05	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+90.06	world_duda_neves	ActivityStarted	stroll_to_point	front_B3		
+90.06	world_duda_neves	StepStarted	stroll_to_point	front_B3	move_to	
+90.06	world_elisa_neves	ActivityStarted	stroll_to_point	front_A2		
+90.06	world_elisa_neves	StepStarted	stroll_to_point	front_A2	move_to	
+90.06	world_joaquim_neves	ActivityStarted	stroll_to_point	beach_west		
+90.06	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	move_to	
+90.06	world_mauro_neves	ActivityStarted	stroll_to_point	front_L1		
+90.06	world_mauro_neves	StepStarted	stroll_to_point	front_L1	move_to	
+90.06	world_amelia_faria	ActivityStarted	stroll_to_point	front_salao		
+90.06	world_amelia_faria	StepStarted	stroll_to_point	front_salao	move_to	
+90.06	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+90.06	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+90.06	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+90.06	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+90.06	world_nuno_pires	ActivityStarted	stroll_to_point	square_largo		
+90.06	world_nuno_pires	StepStarted	stroll_to_point	square_largo	move_to	
+90.06	world_teresa	ActivityStarted	stroll_to_point	front_armazem_cais		
+90.06	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+90.06	world_artur	ActivityStarted	stroll_to_point	front_L3		
+90.06	world_artur	StepStarted	stroll_to_point	front_L3	move_to	
+90.06	world_amiga_coral	ActivityStarted	stroll_to_point	beach_center		
+90.06	world_amiga_coral	StepStarted	stroll_to_point	beach_center	move_to	
+90.06	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east_path		
+90.06	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	move_to	
+90.06	world_amelia_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+90.06	world_amelia_faria	StepStarted	stroll_to_point	front_salao	wait	
+90.55	world_nuno_pires	StepCompleted	stroll_to_point	square_largo	move_to	
+90.55	world_nuno_pires	StepStarted	stroll_to_point	square_largo	wait	
+90.67	world_amigo_verde	StepCompleted	stroll_to_point	beach_east_path	move_to	
+90.67	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	wait	
+90.83	world_mauro_neves	StepCompleted	stroll_to_point	front_L1	move_to	
+90.83	world_mauro_neves	StepStarted	stroll_to_point	front_L1	wait	
+91.33	world_amiga_coral	StepCompleted	stroll_to_point	beach_center	move_to	
+91.33	world_amiga_coral	StepStarted	stroll_to_point	beach_center	wait	
+91.49	world_artur	StepCompleted	stroll_to_point	front_L3	move_to	
+91.49	world_artur	StepStarted	stroll_to_point	front_L3	wait	
+92.37	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+92.37	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+92.75	world_elisa_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+92.75	world_elisa_neves	StepStarted	stroll_to_point	front_A2	wait	
+92.97	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+92.97	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+94.19	world_teresa	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+94.19	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	wait	
+94.37	world_duda_neves	StepCompleted	stroll_to_point	front_B3	move_to	
+94.37	world_duda_neves	StepStarted	stroll_to_point	front_B3	wait	
+95.58	world_joaquim_neves	StepCompleted	stroll_to_point	beach_west	move_to	
+95.58	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	wait	
+97.55	world_luana	ActivityCancelled	wander	beach		schedule_expired
+97.55	world_duda_neves	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+97.55	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+97.55	world_joaquim_neves	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+97.55	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L1		schedule_expired
+97.55	world_amelia_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+97.55	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+97.55	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+97.55	world_nuno_pires	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+97.55	world_teresa	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+97.55	world_artur	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+97.55	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+97.55	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+97.55	world_luana	ActivityStarted	idle			
+97.55	world_luana	StepStarted	idle		move_to	
+97.55	world_duda_neves	ActivityStarted	stroll_to_point	front_B4		
+97.55	world_duda_neves	StepStarted	stroll_to_point	front_B4	move_to	
+97.55	world_elisa_neves	ActivityStarted	stroll_to_point	front_igreja		
+97.55	world_elisa_neves	StepStarted	stroll_to_point	front_igreja	move_to	
+97.55	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A2		
+97.55	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	move_to	
+97.56	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+97.56	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+97.56	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+97.56	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+97.56	world_sara_faria	ActivityStarted	stroll_to_point	square_largo		
+97.56	world_sara_faria	StepStarted	stroll_to_point	square_largo	move_to	
+97.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_venda		
+97.56	world_tomas_faria	StepStarted	stroll_to_point	front_venda	move_to	
+97.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_L3		
+97.56	world_nuno_pires	StepStarted	stroll_to_point	front_L3	move_to	
+97.56	world_teresa	ActivityStarted	stroll_to_point	beach_west		
+97.56	world_teresa	StepStarted	stroll_to_point	beach_west	move_to	
+97.56	world_artur	ActivityStarted	stroll_to_point	beach_center		
+97.56	world_artur	StepStarted	stroll_to_point	beach_center	move_to	
+97.56	world_amiga_coral	ActivityStarted	stroll_to_point	well_water		
+97.56	world_amiga_coral	StepStarted	stroll_to_point	well_water	move_to	
+97.56	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+97.56	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+98.11	world_sara_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+98.11	world_sara_faria	StepStarted	stroll_to_point	square_largo	wait	
+99.90	world_tomas_faria	StepCompleted	stroll_to_point	front_venda	move_to	
+99.90	world_tomas_faria	StepStarted	stroll_to_point	front_venda	wait	
+99.93	world_nuno_pires	StepCompleted	stroll_to_point	front_L3	move_to	
+99.93	world_nuno_pires	StepStarted	stroll_to_point	front_L3	wait	
+100.02	world_teresa	StepCompleted	stroll_to_point	beach_west	move_to	
+100.02	world_teresa	StepStarted	stroll_to_point	beach_west	wait	
+100.03	world_elisa_neves	StepCompleted	stroll_to_point	front_igreja	move_to	
+100.03	world_elisa_neves	StepStarted	stroll_to_point	front_igreja	wait	
+100.09	world_artur	StepCompleted	stroll_to_point	beach_center	move_to	
+100.09	world_artur	StepStarted	stroll_to_point	beach_center	wait	
+100.70	world_joaquim_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+100.70	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	wait	
+100.80	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+100.80	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+100.91	world_duda_neves	StepCompleted	stroll_to_point	front_B4	move_to	
+100.91	world_duda_neves	StepStarted	stroll_to_point	front_B4	wait	
+101.19	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+101.19	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+101.59	world_amiga_coral	StepCompleted	stroll_to_point	well_water	move_to	
+101.59	world_amiga_coral	StepStarted	stroll_to_point	well_water	wait	
+102.29	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+102.29	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+103.75	world_luana	StepCompleted	idle	world_luana_home	move_to	
+103.75	world_luana	StepStarted	idle	world_luana_home	wait	
+105.05	world_duda_neves	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+105.05	world_elisa_neves	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+105.05	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+105.05	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+105.05	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+105.05	world_sara_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+105.05	world_tomas_faria	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+105.05	world_nuno_pires	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+105.05	world_teresa	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+105.05	world_artur	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+105.05	world_amiga_coral	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+105.05	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired
+105.05	world_duda_neves	ActivityStarted	stroll_to_point	front_venda		
+105.05	world_duda_neves	StepStarted	stroll_to_point	front_venda	move_to	
+105.05	world_elisa_neves	ActivityStarted	stroll_to_point	front_A2		
+105.05	world_elisa_neves	StepStarted	stroll_to_point	front_A2	move_to	
+105.05	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A1		
+105.05	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	move_to	
+105.05	world_mauro_neves	ActivityStarted	stroll_to_point	well_water		
+105.05	world_mauro_neves	StepStarted	stroll_to_point	well_water	move_to	
+105.06	world_amelia_faria	ActivityStarted	stroll_to_point	front_salao		
+105.06	world_amelia_faria	StepStarted	stroll_to_point	front_salao	move_to	
+105.06	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+105.06	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+105.06	world_tomas_faria	ActivityStarted	stroll_to_point	square_largo		
+105.06	world_tomas_faria	StepStarted	stroll_to_point	square_largo	move_to	
+105.06	world_nuno_pires	ActivityStarted	stroll_to_point	front_oficina		
+105.06	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	move_to	
+105.06	world_teresa	ActivityStarted	stroll_to_point	front_armazem_cais		
+105.06	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+105.06	world_artur	ActivityStarted	stroll_to_point	beach_east_path		
+105.06	world_artur	StepStarted	stroll_to_point	beach_east_path	move_to	
+105.06	world_amiga_coral	ActivityStarted	stroll_to_point	beach_west		
+105.06	world_amiga_coral	StepStarted	stroll_to_point	beach_west	move_to	
+105.06	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east		
+105.06	world_amigo_verde	StepStarted	stroll_to_point	beach_east	move_to	
+105.45	world_artur	StepCompleted	stroll_to_point	beach_east_path	move_to	
+105.45	world_artur	StepStarted	stroll_to_point	beach_east_path	wait	
+105.69	world_tomas_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+105.69	world_tomas_faria	StepStarted	stroll_to_point	square_largo	wait	
+105.71	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+105.71	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+107.55	world_elisa_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+107.55	world_elisa_neves	StepStarted	stroll_to_point	front_A2	wait	
+107.59	world_teresa	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+107.59	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	wait	
+107.90	world_nuno_pires	StepCompleted	stroll_to_point	front_oficina	move_to	
+107.90	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	wait	
+107.96	world_duda_neves	StepCompleted	stroll_to_point	front_venda	move_to	
+107.96	world_duda_neves	StepStarted	stroll_to_point	front_venda	wait	
+108.51	world_amigo_verde	StepCompleted	stroll_to_point	beach_east	move_to	
+108.51	world_amigo_verde	StepStarted	stroll_to_point	beach_east	wait	
+108.59	world_amelia_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+108.59	world_amelia_faria	StepStarted	stroll_to_point	front_salao	wait	
+108.93	world_joaquim_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+108.93	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	wait	
+109.34	world_amiga_coral	StepCompleted	stroll_to_point	beach_west	move_to	
+109.34	world_amiga_coral	StepStarted	stroll_to_point	beach_west	wait	
+109.44	world_mauro_neves	StepCompleted	stroll_to_point	well_water	move_to	
+109.44	world_mauro_neves	StepStarted	stroll_to_point	well_water	wait	
+112.55	world_ivo	ActivityCancelled	wander	beach		schedule_expired
+112.55	world_duda_neves	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+112.55	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+112.55	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+112.55	world_mauro_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+112.55	world_amelia_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+112.55	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+112.55	world_tomas_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+112.55	world_nuno_pires	ActivityCancelled	stroll_to_point	front_oficina		schedule_expired
+112.55	world_teresa	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+112.55	world_artur	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+112.55	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+112.55	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+112.55	world_ivo	ActivityStarted	idle			
+112.56	world_ivo	StepStarted	idle		move_to	
+112.56	world_duda_neves	ActivityStarted	stroll_to_point	well_water		
+112.56	world_duda_neves	StepStarted	stroll_to_point	well_water	move_to	
+112.56	world_elisa_neves	ActivityStarted	stroll_to_point	square_largo		
+112.56	world_elisa_neves	StepStarted	stroll_to_point	square_largo	move_to	
+112.56	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A3		
+112.56	world_joaquim_neves	StepStarted	stroll_to_point	front_A3	move_to	
+112.56	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+112.56	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+112.56	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+112.56	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+112.56	world_sara_faria	ActivityStarted	stroll_to_point	front_salao		
+112.56	world_sara_faria	StepStarted	stroll_to_point	front_salao	move_to	
+112.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+112.56	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+112.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_venda		
+112.56	world_nuno_pires	StepStarted	stroll_to_point	front_venda	move_to	
+112.56	world_teresa	ActivityStarted	stroll_to_point	beach_center		
+112.56	world_teresa	StepStarted	stroll_to_point	beach_center	move_to	
+112.56	world_artur	ActivityStarted	stroll_to_point	beach_west		
+112.56	world_artur	StepStarted	stroll_to_point	beach_west	move_to	
+112.56	world_amiga_coral	ActivityStarted	stroll_to_point	front_armazem_cais		
+112.56	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+112.56	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east_path		
+112.56	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	move_to	
+113.00	world_nuno_pires	StepCompleted	stroll_to_point	front_venda	move_to	
+113.00	world_nuno_pires	StepStarted	stroll_to_point	front_venda	wait	
+113.17	world_amigo_verde	StepCompleted	stroll_to_point	beach_east_path	move_to	
+113.17	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	wait	
+113.67	world_sara_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+113.67	world_sara_faria	StepStarted	stroll_to_point	front_salao	wait	
+113.80	world_elisa_neves	StepCompleted	stroll_to_point	square_largo	move_to	
+113.80	world_elisa_neves	StepStarted	stroll_to_point	square_largo	wait	
+114.07	world_artur	StepCompleted	stroll_to_point	beach_west	move_to	
+114.07	world_artur	StepStarted	stroll_to_point	beach_west	wait	
+114.29	world_duda_neves	StepCompleted	stroll_to_point	well_water	move_to	
+114.29	world_duda_neves	StepStarted	stroll_to_point	well_water	wait	
+114.77	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+114.77	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+114.92	world_joaquim_neves	StepCompleted	stroll_to_point	front_A3	move_to	
+114.92	world_joaquim_neves	StepStarted	stroll_to_point	front_A3	wait	
+115.10	world_amiga_coral	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+115.10	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	wait	
+116.19	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+116.19	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+116.24	world_teresa	StepCompleted	stroll_to_point	beach_center	move_to	
+116.24	world_teresa	StepStarted	stroll_to_point	beach_center	wait	
+116.84	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+116.84	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+119.50	world_ivo	StepCompleted	idle	world_ivo_home	move_to	
+119.51	world_ivo	StepStarted	idle	world_ivo_home	wait	
+120.05	world_duda_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+120.05	world_elisa_neves	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+120.05	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A3		schedule_expired
+120.05	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+120.05	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+120.05	world_sara_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+120.05	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+120.05	world_nuno_pires	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+120.05	world_teresa	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+120.05	world_artur	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+120.05	world_amiga_coral	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+120.05	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+120.05	world_duda_neves	ActivityStarted	stroll_to_point	square_venda		
+120.05	world_duda_neves	StepStarted	stroll_to_point	square_venda	move_to	
+120.05	world_elisa_neves	ActivityStarted	stroll_to_point	front_igreja		
+120.05	world_elisa_neves	StepStarted	stroll_to_point	front_igreja	move_to	
+120.06	world_joaquim_neves	ActivityStarted	stroll_to_point	square_largo		
+120.06	world_joaquim_neves	StepStarted	stroll_to_point	square_largo	move_to	
+120.06	world_mauro_neves	ActivityStarted	stroll_to_point	front_L1		
+120.06	world_mauro_neves	StepStarted	stroll_to_point	front_L1	move_to	
+120.06	world_amelia_faria	ActivityStarted	stroll_to_point	beach_center		
+120.06	world_amelia_faria	StepStarted	stroll_to_point	beach_center	move_to	
+120.06	world_sara_faria	ActivityStarted	stroll_to_point	front_B4		
+120.06	world_sara_faria	StepStarted	stroll_to_point	front_B4	move_to	
+120.06	world_tomas_faria	ActivityStarted	stroll_to_point	front_salao		
+120.06	world_tomas_faria	StepStarted	stroll_to_point	front_salao	move_to	
+120.06	world_nuno_pires	ActivityStarted	stroll_to_point	front_oficina		
+120.06	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	move_to	
+120.06	world_teresa	ActivityStarted	stroll_to_point	front_armazem_cais		
+120.06	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+120.06	world_artur	ActivityStarted	stroll_to_point	beach_east_path		
+120.06	world_artur	StepStarted	stroll_to_point	beach_east_path	move_to	
+120.06	world_amiga_coral	ActivityStarted	stroll_to_point	beach_west		
+120.06	world_amiga_coral	StepStarted	stroll_to_point	beach_west	move_to	
+120.06	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+120.06	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+120.49	world_nuno_pires	StepCompleted	stroll_to_point	front_oficina	move_to	
+120.49	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	wait	
+121.54	world_artur	StepCompleted	stroll_to_point	beach_east_path	move_to	
+121.54	world_artur	StepStarted	stroll_to_point	beach_east_path	wait	
+121.79	world_duda_neves	StepCompleted	stroll_to_point	square_venda	move_to	
+121.80	world_duda_neves	StepStarted	stroll_to_point	square_venda	wait	
+122.29	world_elisa_neves	StepCompleted	stroll_to_point	front_igreja	move_to	
+122.29	world_elisa_neves	StepStarted	stroll_to_point	front_igreja	wait	
+122.33	world_tomas_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+122.33	world_tomas_faria	StepStarted	stroll_to_point	front_salao	wait	
+122.57	world_amiga_coral	StepCompleted	stroll_to_point	beach_west	move_to	
+122.57	world_amiga_coral	StepStarted	stroll_to_point	beach_west	wait	
+123.07	world_joaquim_neves	StepCompleted	stroll_to_point	square_largo	move_to	
+123.07	world_joaquim_neves	StepStarted	stroll_to_point	square_largo	wait	
+123.11	world_sara_faria	StepCompleted	stroll_to_point	front_B4	move_to	
+123.11	world_sara_faria	StepStarted	stroll_to_point	front_B4	wait	
+123.30	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+123.30	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+124.10	world_teresa	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+124.10	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	wait	
+124.73	world_mauro_neves	StepCompleted	stroll_to_point	front_L1	move_to	
+124.73	world_mauro_neves	StepStarted	stroll_to_point	front_L1	wait	
+125.68	world_amelia_faria	StepCompleted	stroll_to_point	beach_center	move_to	
+125.68	world_amelia_faria	StepStarted	stroll_to_point	beach_center	wait	
+127.55	world_helena	ActivityCancelled	wander	beach		schedule_expired
+127.55	world_duda_neves	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+127.55	world_elisa_neves	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+127.55	world_joaquim_neves	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+127.55	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L1		schedule_expired
+127.55	world_amelia_faria	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+127.55	world_sara_faria	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+127.55	world_tomas_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+127.55	world_nuno_pires	ActivityCancelled	stroll_to_point	front_oficina		schedule_expired
+127.55	world_teresa	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+127.55	world_artur	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+127.55	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+127.55	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired
+127.55	world_helena	ActivityStarted	idle			
+127.55	world_helena	StepStarted	idle		move_to	
+127.55	world_duda_neves	ActivityStarted	stroll_to_point	front_B1		
+127.55	world_duda_neves	StepStarted	stroll_to_point	front_B1	move_to	
+127.55	world_elisa_neves	ActivityStarted	stroll_to_point	beach_center		
+127.55	world_elisa_neves	StepStarted	stroll_to_point	beach_center	move_to	
+127.55	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A1		
+127.55	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	move_to	
+127.56	world_mauro_neves	ActivityStarted	stroll_to_point	well_water		
+127.56	world_mauro_neves	StepStarted	stroll_to_point	well_water	move_to	
+127.56	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+127.56	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+127.56	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+127.56	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+127.56	world_tomas_faria	ActivityStarted	stroll_to_point	square_largo		
+127.56	world_tomas_faria	StepStarted	stroll_to_point	square_largo	move_to	
+127.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_L3		
+127.56	world_nuno_pires	StepStarted	stroll_to_point	front_L3	move_to	
+127.56	world_teresa	ActivityStarted	stroll_to_point	front_armazem_cais		
+127.56	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+127.56	world_artur	ActivityStarted	stroll_to_point	beach_west		
+127.56	world_artur	StepStarted	stroll_to_point	beach_west	move_to	
+127.56	world_amiga_coral	ActivityStarted	stroll_to_point	beach_east		
+127.56	world_amiga_coral	StepStarted	stroll_to_point	beach_east	move_to	
+127.56	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east_path		
+127.56	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	move_to	
+127.61	world_teresa	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+127.61	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	wait	
+128.08	world_tomas_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+128.08	world_tomas_faria	StepStarted	stroll_to_point	square_largo	wait	
+129.03	world_artur	StepCompleted	stroll_to_point	beach_west	move_to	
+129.03	world_artur	StepStarted	stroll_to_point	beach_west	wait	
+129.73	world_amiga_coral	StepCompleted	stroll_to_point	beach_east	move_to	
+129.73	world_amiga_coral	StepStarted	stroll_to_point	beach_east	wait	
+130.05	world_mauro_neves	StepCompleted	stroll_to_point	well_water	move_to	
+130.05	world_mauro_neves	StepStarted	stroll_to_point	well_water	wait	
+130.43	world_nuno_pires	StepCompleted	stroll_to_point	front_L3	move_to	
+130.43	world_nuno_pires	StepStarted	stroll_to_point	front_L3	wait	
+130.54	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+130.54	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+130.58	world_joaquim_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+130.58	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	wait	
+130.68	world_duda_neves	StepCompleted	stroll_to_point	front_B1	move_to	
+130.68	world_duda_neves	StepStarted	stroll_to_point	front_B1	wait	
+130.85	world_amigo_verde	StepCompleted	stroll_to_point	beach_east_path	move_to	
+130.85	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	wait	
+133.10	world_elisa_neves	StepCompleted	stroll_to_point	beach_center	move_to	
+133.10	world_elisa_neves	StepStarted	stroll_to_point	beach_center	wait	
+133.20	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+133.20	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+134.78	world_helena	StepCompleted	idle	world_helena_home	move_to	
+134.78	world_helena	StepStarted	idle	world_helena_home	wait	
+135.05	world_duda_neves	ActivityCancelled	stroll_to_point	front_B1		schedule_expired
+135.05	world_elisa_neves	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+135.05	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+135.05	world_mauro_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+135.05	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+135.05	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+135.05	world_tomas_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+135.05	world_nuno_pires	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+135.05	world_teresa	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+135.05	world_artur	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+135.05	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+135.05	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+135.05	world_duda_neves	ActivityStarted	stroll_to_point	well_water		
+135.05	world_duda_neves	StepStarted	stroll_to_point	well_water	move_to	
+135.05	world_elisa_neves	ActivityStarted	stroll_to_point	front_A2		
+135.05	world_elisa_neves	StepStarted	stroll_to_point	front_A2	move_to	
+135.05	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A4		
+135.05	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	move_to	
+135.05	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+135.05	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+135.05	world_amelia_faria	ActivityStarted	stroll_to_point	beach_center		
+135.05	world_amelia_faria	StepStarted	stroll_to_point	beach_center	move_to	
+135.05	world_sara_faria	ActivityStarted	stroll_to_point	front_salao		
+135.05	world_sara_faria	StepStarted	stroll_to_point	front_salao	move_to	
+135.05	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+135.05	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+135.05	world_nuno_pires	ActivityStarted	stroll_to_point	front_venda		
+135.05	world_nuno_pires	StepStarted	stroll_to_point	front_venda	move_to	
+135.05	world_teresa	ActivityStarted	stroll_to_point	beach_west		
+135.05	world_teresa	StepStarted	stroll_to_point	beach_west	move_to	
+135.05	world_artur	ActivityStarted	stroll_to_point	beach_east_path		
+135.05	world_artur	StepStarted	stroll_to_point	beach_east_path	move_to	
+135.05	world_amiga_coral	ActivityStarted	stroll_to_point	beach_east		
+135.06	world_amiga_coral	StepStarted	stroll_to_point	beach_east	move_to	
+135.06	world_amigo_verde	ActivityStarted	stroll_to_point	front_armazem_cais		
+135.06	world_amigo_verde	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+135.06	world_amiga_coral	StepCompleted	stroll_to_point	beach_east	move_to	
+135.06	world_amiga_coral	StepStarted	stroll_to_point	beach_east	wait	
+136.17	world_sara_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+136.17	world_sara_faria	StepStarted	stroll_to_point	front_salao	wait	
+136.55	world_artur	StepCompleted	stroll_to_point	beach_east_path	move_to	
+136.55	world_artur	StepStarted	stroll_to_point	beach_east_path	wait	
+137.27	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+137.27	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+137.58	world_teresa	StepCompleted	stroll_to_point	beach_west	move_to	
+137.58	world_teresa	StepStarted	stroll_to_point	beach_west	wait	
+137.77	world_elisa_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+137.77	world_elisa_neves	StepStarted	stroll_to_point	front_A2	wait	
+137.82	world_nuno_pires	StepCompleted	stroll_to_point	front_venda	move_to	
+137.82	world_nuno_pires	StepStarted	stroll_to_point	front_venda	wait	
+139.21	world_amigo_verde	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+139.21	world_amigo_verde	StepStarted	stroll_to_point	front_armazem_cais	wait	
+139.29	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+139.29	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+139.56	world_duda_neves	StepCompleted	stroll_to_point	well_water	move_to	
+139.56	world_duda_neves	StepStarted	stroll_to_point	well_water	wait	
+139.64	world_joaquim_neves	StepCompleted	stroll_to_point	front_A4	move_to	
+139.64	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	wait	
+140.69	world_amelia_faria	StepCompleted	stroll_to_point	beach_center	move_to	
+140.69	world_amelia_faria	StepStarted	stroll_to_point	beach_center	wait	
+142.55	world_duda_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+142.55	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+142.55	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A4		schedule_expired
+142.55	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+142.55	world_amelia_faria	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+142.55	world_sara_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+142.55	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+142.55	world_nuno_pires	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+142.55	world_teresa	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+142.55	world_artur	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+142.55	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+142.55	world_amigo_verde	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+142.77	world_duda_neves	ActivityStarted	stroll_to_point	front_B3		
+142.77	world_duda_neves	StepStarted	stroll_to_point	front_B3	move_to	
+142.77	world_elisa_neves	ActivityStarted	stroll_to_point	front_igreja		
+142.77	world_elisa_neves	StepStarted	stroll_to_point	front_igreja	move_to	
+142.77	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A1		
+142.77	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	move_to	
+142.77	world_mauro_neves	ActivityStarted	stroll_to_point	square_largo		
+142.77	world_mauro_neves	StepStarted	stroll_to_point	square_largo	move_to	
+142.77	world_amelia_faria	ActivityStarted	stroll_to_point	front_salao		
+142.77	world_amelia_faria	StepStarted	stroll_to_point	front_salao	move_to	
+142.77	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+142.77	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+142.78	world_tomas_faria	ActivityStarted	stroll_to_point	front_A3		
+142.78	world_tomas_faria	StepStarted	stroll_to_point	front_A3	move_to	
+142.78	world_nuno_pires	ActivityStarted	stroll_to_point	front_oficina		
+142.78	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	move_to	
+142.78	world_teresa	ActivityStarted	stroll_to_point	front_armazem_cais		
+142.78	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+142.78	world_artur	ActivityStarted	stroll_to_point	beach_center		
+142.78	world_artur	StepStarted	stroll_to_point	beach_center	move_to	
+142.78	world_amiga_coral	ActivityStarted	stroll_to_point	beach_west		
+142.78	world_amiga_coral	StepStarted	stroll_to_point	beach_west	move_to	
+142.78	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+142.78	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+143.08	world_artur	StepCompleted	stroll_to_point	beach_center	move_to	
+143.08	world_artur	StepStarted	stroll_to_point	beach_center	wait	
+143.21	world_nuno_pires	StepCompleted	stroll_to_point	front_oficina	move_to	
+143.21	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	wait	
+143.83	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+143.83	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+144.64	world_tomas_faria	StepCompleted	stroll_to_point	front_A3	move_to	
+144.64	world_tomas_faria	StepStarted	stroll_to_point	front_A3	wait	
+144.92	world_amiga_coral	StepCompleted	stroll_to_point	beach_west	move_to	
+144.92	world_amiga_coral	StepStarted	stroll_to_point	beach_west	wait	
+145.25	world_elisa_neves	StepCompleted	stroll_to_point	front_igreja	move_to	
+145.25	world_elisa_neves	StepStarted	stroll_to_point	front_igreja	wait	
+145.36	world_teresa	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+145.36	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	wait	
+145.44	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+145.44	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+145.97	world_amelia_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+145.97	world_amelia_faria	StepStarted	stroll_to_point	front_salao	wait	
+146.70	world_mauro_neves	StepCompleted	stroll_to_point	square_largo	move_to	
+146.70	world_mauro_neves	StepStarted	stroll_to_point	square_largo	wait	
+147.03	world_duda_neves	StepCompleted	stroll_to_point	front_B3	move_to	
+147.03	world_duda_neves	StepStarted	stroll_to_point	front_B3	wait	
+147.49	world_joaquim_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+147.49	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	wait	
+150.05	world_duda_neves	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+150.05	world_elisa_neves	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+150.05	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+150.05	world_mauro_neves	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+150.05	world_amelia_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+150.05	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+150.05	world_tomas_faria	ActivityCancelled	stroll_to_point	front_A3		schedule_expired
+150.05	world_nuno_pires	ActivityCancelled	stroll_to_point	front_oficina		schedule_expired
+150.05	world_teresa	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+150.05	world_artur	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+150.05	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+150.05	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired
+150.05	world_duda_neves	ActivityStarted	stroll_to_point	front_B4		
+150.05	world_duda_neves	StepStarted	stroll_to_point	front_B4	move_to	
+150.05	world_elisa_neves	ActivityStarted	stroll_to_point	front_venda		
+150.05	world_elisa_neves	StepStarted	stroll_to_point	front_venda	move_to	
+150.06	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A3		
+150.06	world_joaquim_neves	StepStarted	stroll_to_point	front_A3	move_to	
+150.06	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+150.06	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+150.06	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+150.06	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+150.06	world_sara_faria	ActivityStarted	stroll_to_point	front_igreja		
+150.06	world_sara_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+150.06	world_tomas_faria	ActivityStarted	stroll_to_point	front_salao		
+150.06	world_tomas_faria	StepStarted	stroll_to_point	front_salao	move_to	
+150.06	world_nuno_pires	ActivityStarted	stroll_to_point	square_largo		
+150.06	world_nuno_pires	StepStarted	stroll_to_point	square_largo	move_to	
+150.06	world_teresa	ActivityStarted	stroll_to_point	beach_center		
+150.06	world_teresa	StepStarted	stroll_to_point	beach_center	move_to	
+150.06	world_artur	ActivityStarted	stroll_to_point	beach_west		
+150.06	world_artur	StepStarted	stroll_to_point	beach_west	move_to	
+150.06	world_amiga_coral	ActivityStarted	stroll_to_point	front_armazem_cais		
+150.06	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+150.06	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east		
+150.06	world_amigo_verde	StepStarted	stroll_to_point	beach_east	move_to	
+150.56	world_nuno_pires	StepCompleted	stroll_to_point	square_largo	move_to	
+150.56	world_nuno_pires	StepStarted	stroll_to_point	square_largo	wait	
+151.32	world_artur	StepCompleted	stroll_to_point	beach_west	move_to	
+151.32	world_artur	StepStarted	stroll_to_point	beach_west	wait	
+152.33	world_sara_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+152.33	world_sara_faria	StepStarted	stroll_to_point	front_igreja	wait	
+152.49	world_elisa_neves	StepCompleted	stroll_to_point	front_venda	move_to	
+152.49	world_elisa_neves	StepStarted	stroll_to_point	front_venda	wait	
+152.61	world_amiga_coral	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+152.61	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	wait	
+153.41	world_duda_neves	StepCompleted	stroll_to_point	front_B4	move_to	
+153.41	world_duda_neves	StepStarted	stroll_to_point	front_B4	wait	
+153.51	world_tomas_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+153.51	world_tomas_faria	StepStarted	stroll_to_point	front_salao	wait	
+153.52	world_amigo_verde	StepCompleted	stroll_to_point	beach_east	move_to	
+153.52	world_amigo_verde	StepStarted	stroll_to_point	beach_east	wait	
+153.74	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+153.74	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+153.74	world_teresa	StepCompleted	stroll_to_point	beach_center	move_to	
+153.74	world_teresa	StepStarted	stroll_to_point	beach_center	wait	
+154.06	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+154.06	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+156.73	world_joaquim_neves	ActivityFailed	stroll_to_point	front_A3		path_unreachable
+156.74	world_joaquim_neves	ActivityStarted	idle	front_A3		
+156.74	world_joaquim_neves	StepStarted	idle	front_A3	move_to	
+156.76	world_joaquim_neves	StepCompleted	idle	front_A3	move_to	
+156.77	world_joaquim_neves	StepStarted	idle	front_A3	wait	
+157.55	world_duda_neves	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+157.55	world_elisa_neves	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+157.55	world_joaquim_neves	StepCompleted	idle	front_A3	wait	
+157.55	world_joaquim_neves	ActivityCompleted	idle	front_A3		
+157.55	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+157.55	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+157.55	world_sara_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+157.55	world_tomas_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+157.55	world_nuno_pires	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+157.55	world_teresa	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+157.55	world_artur	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+157.55	world_amiga_coral	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+157.55	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+157.55	world_duda_neves	ActivityStarted	stroll_to_point	square_venda		
+157.55	world_duda_neves	StepStarted	stroll_to_point	square_venda	move_to	
+157.55	world_elisa_neves	ActivityStarted	stroll_to_point	front_A1		
+157.55	world_elisa_neves	StepStarted	stroll_to_point	front_A1	move_to	
+157.55	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A2		
+157.55	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	move_to	
+157.56	world_mauro_neves	ActivityStarted	stroll_to_point	front_L3		
+157.56	world_mauro_neves	StepStarted	stroll_to_point	front_L3	move_to	
+157.56	world_amelia_faria	ActivityStarted	stroll_to_point	square_largo		
+157.56	world_amelia_faria	StepStarted	stroll_to_point	square_largo	move_to	
+157.56	world_sara_faria	ActivityStarted	stroll_to_point	front_salao		
+157.56	world_sara_faria	StepStarted	stroll_to_point	front_salao	move_to	
+157.56	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+157.56	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+157.56	world_nuno_pires	ActivityStarted	stroll_to_point	front_venda		
+157.56	world_nuno_pires	StepStarted	stroll_to_point	front_venda	move_to	
+157.56	world_teresa	ActivityStarted	stroll_to_point	beach_east_path		
+157.56	world_teresa	StepStarted	stroll_to_point	beach_east_path	move_to	
+157.56	world_artur	ActivityStarted	stroll_to_point	front_armazem_cais		
+157.56	world_artur	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+157.56	world_amiga_coral	ActivityStarted	stroll_to_point	beach_west		
+157.56	world_amiga_coral	StepStarted	stroll_to_point	beach_west	move_to	
+157.56	world_amigo_verde	ActivityStarted	stroll_to_point	beach_center		
+157.56	world_amigo_verde	StepStarted	stroll_to_point	beach_center	move_to	
+157.95	world_teresa	StepCompleted	stroll_to_point	beach_east_path	move_to	
+157.95	world_teresa	StepStarted	stroll_to_point	beach_east_path	wait	
+158.23	world_nuno_pires	StepCompleted	stroll_to_point	front_venda	move_to	
+158.23	world_nuno_pires	StepStarted	stroll_to_point	front_venda	wait	
+158.49	world_amigo_verde	StepCompleted	stroll_to_point	beach_center	move_to	
+158.49	world_amigo_verde	StepStarted	stroll_to_point	beach_center	wait	
+159.81	world_sara_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+159.81	world_sara_faria	StepStarted	stroll_to_point	front_salao	wait	
+159.90	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+159.90	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+160.07	world_elisa_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+160.07	world_elisa_neves	StepStarted	stroll_to_point	front_A1	wait	
+160.08	world_amiga_coral	StepCompleted	stroll_to_point	beach_west	move_to	
+160.08	world_amiga_coral	StepStarted	stroll_to_point	beach_west	wait	
+160.15	world_artur	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+160.15	world_artur	StepStarted	stroll_to_point	front_armazem_cais	wait	
+160.46	world_duda_neves	StepCompleted	stroll_to_point	square_venda	move_to	
+160.46	world_duda_neves	StepStarted	stroll_to_point	square_venda	wait	
+160.62	world_amelia_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+160.62	world_amelia_faria	StepStarted	stroll_to_point	square_largo	wait	
+161.44	world_joaquim_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+161.44	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	wait	
+163.47	world_mauro_neves	StepCompleted	stroll_to_point	front_L3	move_to	
+163.47	world_mauro_neves	StepStarted	stroll_to_point	front_L3	wait	
+165.05	world_duda_neves	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+165.05	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+165.05	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+165.05	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+165.05	world_amelia_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+165.05	world_sara_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+165.05	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+165.05	world_nuno_pires	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+165.05	world_teresa	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+165.05	world_artur	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+165.05	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+165.05	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+165.05	world_duda_neves	ActivityStarted	stroll_to_point	front_B1		
+165.05	world_duda_neves	StepStarted	stroll_to_point	front_B1	move_to	
+165.05	world_elisa_neves	ActivityStarted	stroll_to_point	front_A2		
+165.05	world_elisa_neves	StepStarted	stroll_to_point	front_A2	move_to	
+165.05	world_joaquim_neves	ActivityStarted	stroll_to_point	beach_west		
+165.05	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	move_to	
+165.06	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+165.06	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+165.06	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+165.06	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+165.06	world_sara_faria	ActivityStarted	stroll_to_point	front_igreja		
+165.06	world_sara_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+165.06	world_tomas_faria	ActivityStarted	stroll_to_point	front_salao		
+165.06	world_tomas_faria	StepStarted	stroll_to_point	front_salao	move_to	
+165.06	world_nuno_pires	ActivityStarted	stroll_to_point	front_oficina		
+165.06	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	move_to	
+165.06	world_teresa	ActivityStarted	stroll_to_point	front_armazem_cais		
+165.06	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+165.06	world_artur	ActivityStarted	stroll_to_point	square_largo		
+165.06	world_artur	StepStarted	stroll_to_point	square_largo	move_to	
+165.06	world_amiga_coral	ActivityStarted	stroll_to_point	beach_center		
+165.06	world_amiga_coral	StepStarted	stroll_to_point	beach_center	move_to	
+165.06	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east		
+165.06	world_amigo_verde	StepStarted	stroll_to_point	beach_east	move_to	
+165.49	world_nuno_pires	StepCompleted	stroll_to_point	front_oficina	move_to	
+165.49	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	wait	
+165.99	world_amigo_verde	StepCompleted	stroll_to_point	beach_east	move_to	
+165.99	world_amigo_verde	StepStarted	stroll_to_point	beach_east	wait	
+166.26	world_amiga_coral	StepCompleted	stroll_to_point	beach_center	move_to	
+166.26	world_amiga_coral	StepStarted	stroll_to_point	beach_center	wait	
+167.33	world_tomas_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+167.33	world_tomas_faria	StepStarted	stroll_to_point	front_salao	wait	
+167.41	world_sara_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+167.41	world_sara_faria	StepStarted	stroll_to_point	front_igreja	wait	
+168.17	world_duda_neves	StepCompleted	stroll_to_point	front_B1	move_to	
+168.17	world_duda_neves	StepStarted	stroll_to_point	front_B1	wait	
+168.21	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+168.21	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+168.21	world_joaquim_neves	StepCompleted	stroll_to_point	beach_west	move_to	
+168.21	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	wait	
+168.41	world_artur	StepCompleted	stroll_to_point	square_largo	move_to	
+168.41	world_artur	StepStarted	stroll_to_point	square_largo	wait	
+168.97	world_elisa_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+168.97	world_elisa_neves	StepStarted	stroll_to_point	front_A2	wait	
+169.22	world_teresa	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+169.22	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	wait	
+170.94	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+170.94	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+172.55	world_duda_neves	ActivityCancelled	stroll_to_point	front_B1		schedule_expired
+172.55	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+172.55	world_joaquim_neves	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+172.55	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+172.55	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+172.55	world_sara_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+172.55	world_tomas_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+172.55	world_nuno_pires	ActivityCancelled	stroll_to_point	front_oficina		schedule_expired
+172.55	world_teresa	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+172.55	world_artur	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+172.55	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+172.55	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+172.55	world_duda_neves	ActivityStarted	idle			
+172.55	world_duda_neves	StepStarted	idle		move_to	
+172.55	world_elisa_neves	ActivityStarted	idle			
+172.55	world_elisa_neves	StepStarted	idle		move_to	
+172.55	world_joaquim_neves	ActivityStarted	idle			
+172.56	world_joaquim_neves	StepStarted	idle		move_to	
+172.56	world_mauro_neves	ActivityStarted	idle			
+172.56	world_mauro_neves	StepStarted	idle		move_to	
+172.56	world_amelia_faria	ActivityStarted	idle			
+172.56	world_amelia_faria	StepStarted	idle		move_to	
+172.56	world_sara_faria	ActivityStarted	idle			
+172.56	world_sara_faria	StepStarted	idle		move_to	
+172.56	world_tomas_faria	ActivityStarted	idle			
+172.56	world_tomas_faria	StepStarted	idle		move_to	
+172.56	world_nuno_pires	ActivityStarted	idle			
+172.56	world_nuno_pires	StepStarted	idle		move_to	
+172.56	world_teresa	ActivityStarted	idle			
+172.56	world_teresa	StepStarted	idle		move_to	
+172.56	world_artur	ActivityStarted	idle			
+172.56	world_artur	StepStarted	idle		move_to	
+172.56	world_amiga_coral	ActivityStarted	idle			
+172.56	world_amiga_coral	StepStarted	idle		move_to	
+172.56	world_amigo_verde	ActivityStarted	idle			
+172.56	world_amigo_verde	StepStarted	idle		move_to	
+173.46	world_mauro_neves	StepCompleted	idle	front_A1	move_to	
+173.46	world_mauro_neves	StepStarted	idle	front_A1	wait	
+173.49	world_amigo_verde	StepCompleted	idle	beach_center	move_to	
+173.49	world_amigo_verde	StepStarted	idle	beach_center	wait	
+173.49	world_tomas_faria	StepCompleted	idle	front_A2	move_to	
+173.49	world_tomas_faria	StepStarted	idle	front_A2	wait	
+174.96	world_sara_faria	StepCompleted	idle	front_A2	move_to	
+174.96	world_sara_faria	StepStarted	idle	front_A2	wait	
+175.16	world_nuno_pires	StepCompleted	idle	front_B2	move_to	
+175.16	world_nuno_pires	StepStarted	idle	front_B2	wait	
+175.34	world_artur	StepCompleted	idle	front_B1	move_to	
+175.34	world_artur	StepStarted	idle	front_B1	wait	
+176.01	world_amiga_coral	StepCompleted	idle	square_largo	move_to	
+176.01	world_amiga_coral	StepStarted	idle	square_largo	wait	
+176.46	world_elisa_neves	StepCompleted	idle	front_A1	move_to	
+176.46	world_elisa_neves	StepStarted	idle	front_A1	wait	
+176.83	world_amelia_faria	StepCompleted	idle	front_A2	move_to	
+176.83	world_amelia_faria	StepStarted	idle	front_A2	wait	
+177.36	world_teresa	StepCompleted	idle	front_B3	move_to	
+177.36	world_teresa	StepStarted	idle	front_B3	wait	
+177.88	world_duda_neves	StepCompleted	idle	front_A1	move_to	
+177.88	world_duda_neves	StepStarted	idle	front_A1	wait	
+182.79	world_joaquim_neves	StepCompleted	idle	joaquim_home	move_to	
+182.79	world_joaquim_neves	StepStarted	idle	joaquim_home	wait	
+307.54	world_ivo	StepCompleted	idle	world_ivo_home	wait	
+307.54	world_ivo	ActivityCompleted	idle	world_ivo_home		
+307.54	world_luana	StepCompleted	idle	world_luana_home	wait	
+307.54	world_luana	ActivityCompleted	idle	world_luana_home		
+307.54	world_duda_neves	StepCompleted	idle	front_A1	wait	
+307.54	world_duda_neves	ActivityCompleted	idle	front_A1		
+307.54	world_elisa_neves	StepCompleted	idle	front_A1	wait	
+307.54	world_elisa_neves	ActivityCompleted	idle	front_A1		
+307.55	world_joaquim_neves	StepCompleted	idle	joaquim_home	wait	
+307.55	world_joaquim_neves	ActivityCompleted	idle	joaquim_home		
+307.55	world_mauro_neves	StepCompleted	idle	front_A1	wait	
+307.55	world_mauro_neves	ActivityCompleted	idle	front_A1		
+307.55	world_amelia_faria	StepCompleted	idle	front_A2	wait	
+307.55	world_amelia_faria	ActivityCompleted	idle	front_A2		
+307.55	world_sara_faria	StepCompleted	idle	front_A2	wait	
+307.55	world_sara_faria	ActivityCompleted	idle	front_A2		
+307.55	world_tomas_faria	StepCompleted	idle	front_A2	wait	
+307.55	world_tomas_faria	ActivityCompleted	idle	front_A2		
+307.55	world_nuno_pires	StepCompleted	idle	front_B2	wait	
+307.55	world_nuno_pires	ActivityCompleted	idle	front_B2		
+307.55	world_teresa	StepCompleted	idle	front_B3	wait	
+307.55	world_teresa	ActivityCompleted	idle	front_B3		
+307.55	world_artur	StepCompleted	idle	front_B1	wait	
+307.55	world_artur	ActivityCompleted	idle	front_B1		
+307.55	world_amiga_coral	StepCompleted	idle	square_largo	wait	
+307.55	world_amiga_coral	ActivityCompleted	idle	square_largo		
+307.55	world_amigo_verde	StepCompleted	idle	beach_center	wait	
+307.55	world_amigo_verde	ActivityCompleted	idle	beach_center		
+307.55	world_ivo	ActivityStarted	wander	village_square		
+307.55	world_ivo	StepStarted	wander	village_square	find_waypoints	
+307.55	world_ivo	StepCompleted	wander	village_square	find_waypoints	
+307.55	world_ivo	StepStarted	wander	village_square	move_to	
+307.55	world_luana	ActivityStarted	wander	village_square		
+307.55	world_luana	StepStarted	wander	village_square	find_waypoints	
+307.55	world_luana	StepCompleted	wander	village_square	find_waypoints	
+307.55	world_luana	StepStarted	wander	village_square	move_to	
+307.55	world_duda_neves	ActivityStarted	stroll_to_point	beach_west		
+307.55	world_duda_neves	StepStarted	stroll_to_point	beach_west	move_to	
+307.55	world_elisa_neves	ActivityStarted	stroll_to_point	beach_center		
+307.55	world_elisa_neves	StepStarted	stroll_to_point	beach_center	move_to	
+307.55	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A2		
+307.55	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	move_to	
+307.55	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+307.55	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+307.55	world_amelia_faria	ActivityStarted	stroll_to_point	front_igreja		
+307.55	world_amelia_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+307.55	world_sara_faria	ActivityStarted	stroll_to_point	front_B4		
+307.55	world_sara_faria	StepStarted	stroll_to_point	front_B4	move_to	
+307.55	world_tomas_faria	ActivityStarted	stroll_to_point	front_venda		
+307.55	world_tomas_faria	StepStarted	stroll_to_point	front_venda	move_to	
+307.55	world_nuno_pires	ActivityStarted	stroll_to_point	front_L3		
+307.55	world_nuno_pires	StepStarted	stroll_to_point	front_L3	move_to	
+307.55	world_teresa	ActivityStarted	stroll_to_point	beach_east		
+307.55	world_teresa	StepStarted	stroll_to_point	beach_east	move_to	
+307.55	world_artur	ActivityStarted	stroll_to_point	square_largo		
+307.55	world_artur	StepStarted	stroll_to_point	square_largo	move_to	
+307.55	world_amiga_coral	ActivityStarted	stroll_to_point	front_armazem_cais		
+307.55	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+307.55	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+307.55	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+308.49	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+308.49	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+309.11	world_tomas_faria	StepCompleted	stroll_to_point	front_venda	move_to	
+309.11	world_tomas_faria	StepStarted	stroll_to_point	front_venda	wait	
+309.23	world_nuno_pires	StepCompleted	stroll_to_point	front_L3	move_to	
+309.23	world_nuno_pires	StepStarted	stroll_to_point	front_L3	wait	
+309.98	world_amelia_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+309.98	world_amelia_faria	StepStarted	stroll_to_point	front_igreja	wait	
+310.32	world_artur	StepCompleted	stroll_to_point	square_largo	move_to	
+310.32	world_artur	StepStarted	stroll_to_point	square_largo	wait	
+310.47	world_ivo	StepCompleted	wander	village_square	move_to	
+310.47	world_ivo	StepStarted	wander	village_square	wait	
+310.55	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+310.55	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+310.64	world_luana	StepCompleted	wander	village_square	move_to	
+310.64	world_luana	StepStarted	wander	village_square	wait	
+310.95	world_amiga_coral	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+310.95	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	wait	
+311.54	world_sara_faria	StepCompleted	stroll_to_point	front_B4	move_to	
+311.54	world_sara_faria	StepStarted	stroll_to_point	front_B4	wait	
+313.15	world_duda_neves	StepCompleted	stroll_to_point	beach_west	move_to	
+313.16	world_duda_neves	StepStarted	stroll_to_point	beach_west	wait	
+313.80	world_teresa	StepCompleted	stroll_to_point	beach_east	move_to	
+313.80	world_teresa	StepStarted	stroll_to_point	beach_east	wait	
+313.95	world_elisa_neves	StepCompleted	stroll_to_point	beach_center	move_to	
+313.95	world_elisa_neves	StepStarted	stroll_to_point	beach_center	wait	
+314.84	world_joaquim_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+314.84	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	wait	
+315.04	world_duda_neves	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+315.04	world_elisa_neves	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+315.04	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+315.04	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+315.04	world_amelia_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+315.05	world_sara_faria	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+315.05	world_tomas_faria	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+315.05	world_nuno_pires	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+315.05	world_teresa	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+315.05	world_artur	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+315.05	world_amiga_coral	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+315.05	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired
+315.05	world_duda_neves	ActivityStarted	stroll_to_point	front_B2		
+315.05	world_duda_neves	StepStarted	stroll_to_point	front_B2	move_to	
+315.05	world_elisa_neves	ActivityStarted	stroll_to_point	front_venda		
+315.05	world_elisa_neves	StepStarted	stroll_to_point	front_venda	move_to	
+315.05	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A4		
+315.05	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	move_to	
+315.05	world_mauro_neves	ActivityStarted	stroll_to_point	front_L1		
+315.05	world_mauro_neves	StepStarted	stroll_to_point	front_L1	move_to	
+315.05	world_amelia_faria	ActivityStarted	stroll_to_point	square_largo		
+315.05	world_amelia_faria	StepStarted	stroll_to_point	square_largo	move_to	
+315.05	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+315.05	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+315.05	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+315.05	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+315.05	world_nuno_pires	ActivityStarted	stroll_to_point	beach_east		
+315.05	world_nuno_pires	StepStarted	stroll_to_point	beach_east	move_to	
+315.05	world_teresa	ActivityStarted	stroll_to_point	beach_west		
+315.05	world_teresa	StepStarted	stroll_to_point	beach_west	move_to	
+315.05	world_artur	ActivityStarted	stroll_to_point	beach_east_path		
+315.05	world_artur	StepStarted	stroll_to_point	beach_east_path	move_to	
+315.05	world_amiga_coral	ActivityStarted	stroll_to_point	well_water		
+315.05	world_amiga_coral	StepStarted	stroll_to_point	well_water	move_to	
+315.05	world_amigo_verde	ActivityStarted	stroll_to_point	beach_center		
+315.05	world_amigo_verde	StepStarted	stroll_to_point	beach_center	move_to	
+316.41	world_joaquim_neves	StepCompleted	stroll_to_point	front_A4	move_to	
+316.41	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	wait	
+317.20	world_teresa	StepCompleted	stroll_to_point	beach_west	move_to	
+317.20	world_teresa	StepStarted	stroll_to_point	beach_west	wait	
+317.24	world_amelia_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+317.24	world_amelia_faria	StepStarted	stroll_to_point	square_largo	wait	
+317.38	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+317.38	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+317.90	world_duda_neves	StepCompleted	stroll_to_point	front_B2	move_to	
+317.90	world_duda_neves	StepStarted	stroll_to_point	front_B2	wait	
+318.03	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+318.03	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+318.06	world_amigo_verde	StepCompleted	stroll_to_point	beach_center	move_to	
+318.06	world_amigo_verde	StepStarted	stroll_to_point	beach_center	wait	
+318.30	world_artur	StepCompleted	stroll_to_point	beach_east_path	move_to	
+318.30	world_artur	StepStarted	stroll_to_point	beach_east_path	wait	
+318.46	world_nuno_pires	StepCompleted	stroll_to_point	beach_east	move_to	
+318.46	world_nuno_pires	StepStarted	stroll_to_point	beach_east	wait	
+318.80	world_elisa_neves	StepCompleted	stroll_to_point	front_venda	move_to	
+318.80	world_elisa_neves	StepStarted	stroll_to_point	front_venda	wait	
+319.70	world_mauro_neves	StepCompleted	stroll_to_point	front_L1	move_to	
+319.70	world_mauro_neves	StepStarted	stroll_to_point	front_L1	wait	
+320.10	world_amiga_coral	StepCompleted	stroll_to_point	well_water	move_to	
+320.10	world_amiga_coral	StepStarted	stroll_to_point	well_water	wait	
+322.54	world_helena	StepCompleted	idle	world_helena_home	wait	
+322.54	world_helena	ActivityCompleted	idle	world_helena_home		
+322.54	world_duda_neves	ActivityCancelled	stroll_to_point	front_B2		schedule_expired
+322.54	world_elisa_neves	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+322.54	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A4		schedule_expired
+322.54	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L1		schedule_expired
+322.54	world_amelia_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+322.55	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+322.55	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+322.55	world_nuno_pires	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+322.55	world_teresa	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+322.55	world_artur	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+322.55	world_amiga_coral	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+322.55	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+322.55	world_helena	ActivityStarted	wander	village_square		
+322.55	world_helena	StepStarted	wander	village_square	find_waypoints	
+322.55	world_helena	StepCompleted	wander	village_square	find_waypoints	
+322.55	world_helena	StepStarted	wander	village_square	move_to	
+322.55	world_duda_neves	ActivityStarted	stroll_to_point	front_B4		
+322.55	world_duda_neves	StepStarted	stroll_to_point	front_B4	move_to	
+322.55	world_elisa_neves	ActivityStarted	stroll_to_point	front_A2		
+322.55	world_elisa_neves	StepStarted	stroll_to_point	front_A2	move_to	
+322.55	world_joaquim_neves	ActivityStarted	stroll_to_point	beach_west		
+322.55	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	move_to	
+322.55	world_mauro_neves	ActivityStarted	stroll_to_point	well_water		
+322.55	world_mauro_neves	StepStarted	stroll_to_point	well_water	move_to	
+322.55	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+322.55	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+322.55	world_sara_faria	ActivityStarted	stroll_to_point	front_igreja		
+322.55	world_sara_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+322.55	world_tomas_faria	ActivityStarted	stroll_to_point	front_salao		
+322.55	world_tomas_faria	StepStarted	stroll_to_point	front_salao	move_to	
+322.55	world_nuno_pires	ActivityStarted	stroll_to_point	square_largo		
+322.55	world_nuno_pires	StepStarted	stroll_to_point	square_largo	move_to	
+322.55	world_teresa	ActivityStarted	stroll_to_point	beach_east_path		
+322.55	world_teresa	StepStarted	stroll_to_point	beach_east_path	move_to	
+322.55	world_artur	ActivityStarted	stroll_to_point	front_armazem_cais		
+322.55	world_artur	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+322.55	world_amiga_coral	ActivityStarted	stroll_to_point	beach_center		
+322.55	world_amiga_coral	StepStarted	stroll_to_point	beach_center	move_to	
+322.55	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+322.55	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+323.06	world_duda_neves	StepCompleted	stroll_to_point	front_B4	move_to	
+323.06	world_duda_neves	StepStarted	stroll_to_point	front_B4	wait	
+324.09	world_teresa	StepCompleted	stroll_to_point	beach_east_path	move_to	
+324.09	world_teresa	StepStarted	stroll_to_point	beach_east_path	wait	
+324.14	world_elisa_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+324.14	world_elisa_neves	StepStarted	stroll_to_point	front_A2	wait	
+324.80	world_joaquim_neves	StepCompleted	stroll_to_point	beach_west	move_to	
+324.80	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	wait	
+324.82	world_tomas_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+324.82	world_tomas_faria	StepStarted	stroll_to_point	front_salao	wait	
+324.91	world_sara_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+324.91	world_sara_faria	StepStarted	stroll_to_point	front_igreja	wait	
+325.09	world_mauro_neves	StepCompleted	stroll_to_point	well_water	move_to	
+325.09	world_mauro_neves	StepStarted	stroll_to_point	well_water	wait	
+325.53	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+325.53	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+325.72	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+325.72	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+325.84	world_helena	StepCompleted	wander	village_square	move_to	
+325.84	world_helena	StepStarted	wander	village_square	wait	
+326.00	world_nuno_pires	StepCompleted	stroll_to_point	square_largo	move_to	
+326.00	world_nuno_pires	StepStarted	stroll_to_point	square_largo	wait	
+326.59	world_amiga_coral	StepCompleted	stroll_to_point	beach_center	move_to	
+326.59	world_amiga_coral	StepStarted	stroll_to_point	beach_center	wait	
+326.71	world_artur	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+326.71	world_artur	StepStarted	stroll_to_point	front_armazem_cais	wait	
+330.04	world_duda_neves	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+330.04	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+330.04	world_joaquim_neves	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+330.04	world_mauro_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+330.04	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+330.04	world_sara_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+330.04	world_tomas_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+330.04	world_nuno_pires	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+330.04	world_teresa	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+330.04	world_artur	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+330.04	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+330.04	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired
+330.05	world_duda_neves	ActivityStarted	stroll_to_point	front_B3		
+330.05	world_duda_neves	StepStarted	stroll_to_point	front_B3	move_to	
+330.05	world_elisa_neves	ActivityStarted	stroll_to_point	well_water		
+330.05	world_elisa_neves	StepStarted	stroll_to_point	well_water	move_to	
+330.05	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A1		
+330.05	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	move_to	
+330.05	world_mauro_neves	ActivityStarted	stroll_to_point	front_L2		
+330.05	world_mauro_neves	StepStarted	stroll_to_point	front_L2	move_to	
+330.05	world_amelia_faria	ActivityStarted	stroll_to_point	square_largo		
+330.05	world_amelia_faria	StepStarted	stroll_to_point	square_largo	move_to	
+330.05	world_sara_faria	ActivityStarted	stroll_to_point	square_venda		
+330.05	world_sara_faria	StepStarted	stroll_to_point	square_venda	move_to	
+330.05	world_tomas_faria	ActivityStarted	stroll_to_point	front_A3		
+330.05	world_tomas_faria	StepStarted	stroll_to_point	front_A3	move_to	
+330.05	world_nuno_pires	ActivityStarted	stroll_to_point	front_venda		
+330.05	world_nuno_pires	StepStarted	stroll_to_point	front_venda	move_to	
+330.05	world_teresa	ActivityStarted	stroll_to_point	beach_east		
+330.05	world_teresa	StepStarted	stroll_to_point	beach_east	move_to	
+330.05	world_artur	ActivityStarted	stroll_to_point	beach_west		
+330.05	world_artur	StepStarted	stroll_to_point	beach_west	move_to	
+330.05	world_amiga_coral	ActivityStarted	stroll_to_point	front_armazem_cais		
+330.05	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+330.05	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east_path		
+330.05	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	move_to	
+330.67	world_nuno_pires	StepCompleted	stroll_to_point	front_venda	move_to	
+330.67	world_nuno_pires	StepStarted	stroll_to_point	front_venda	wait	
+330.71	world_teresa	StepCompleted	stroll_to_point	beach_east	move_to	
+330.71	world_teresa	StepStarted	stroll_to_point	beach_east	wait	
+331.84	world_elisa_neves	StepCompleted	stroll_to_point	well_water	move_to	
+331.84	world_elisa_neves	StepStarted	stroll_to_point	well_water	wait	
+332.56	world_artur	StepCompleted	stroll_to_point	beach_west	move_to	
+332.56	world_artur	StepStarted	stroll_to_point	beach_west	wait	
+333.08	world_amelia_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+333.08	world_amelia_faria	StepStarted	stroll_to_point	square_largo	wait	
+333.33	world_sara_faria	StepCompleted	stroll_to_point	square_venda	move_to	
+333.33	world_sara_faria	StepStarted	stroll_to_point	square_venda	wait	
+333.33	world_amigo_verde	StepCompleted	stroll_to_point	beach_east_path	move_to	
+333.33	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	wait	
+333.48	world_tomas_faria	StepCompleted	stroll_to_point	front_A3	move_to	
+333.48	world_tomas_faria	StepStarted	stroll_to_point	front_A3	wait	
+333.53	world_duda_neves	StepCompleted	stroll_to_point	front_B3	move_to	
+333.53	world_duda_neves	StepStarted	stroll_to_point	front_B3	wait	
+333.93	world_amiga_coral	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+333.93	world_amiga_coral	StepStarted	stroll_to_point	front_armazem_cais	wait	
+334.33	world_mauro_neves	StepCompleted	stroll_to_point	front_L2	move_to	
+334.33	world_mauro_neves	StepStarted	stroll_to_point	front_L2	wait	
+335.62	world_joaquim_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+335.62	world_joaquim_neves	StepStarted	stroll_to_point	front_A1	wait	
+337.54	world_duda_neves	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+337.54	world_elisa_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+337.54	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+337.54	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L2		schedule_expired
+337.54	world_amelia_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+337.54	world_sara_faria	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+337.54	world_tomas_faria	ActivityCancelled	stroll_to_point	front_A3		schedule_expired
+337.54	world_nuno_pires	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+337.54	world_teresa	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+337.54	world_artur	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+337.54	world_amiga_coral	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+337.54	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+337.55	world_duda_neves	ActivityStarted	stroll_to_point	front_venda		
+337.55	world_duda_neves	StepStarted	stroll_to_point	front_venda	move_to	
+337.55	world_elisa_neves	ActivityStarted	stroll_to_point	front_A1		
+337.55	world_elisa_neves	StepStarted	stroll_to_point	front_A1	move_to	
+337.55	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A2		
+337.55	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	move_to	
+337.55	world_mauro_neves	ActivityStarted	stroll_to_point	front_L3		
+337.55	world_mauro_neves	StepStarted	stroll_to_point	front_L3	move_to	
+337.55	world_amelia_faria	ActivityStarted	stroll_to_point	front_salao		
+337.55	world_amelia_faria	StepStarted	stroll_to_point	front_salao	move_to	
+337.55	world_sara_faria	ActivityStarted	stroll_to_point	front_B4		
+337.55	world_sara_faria	StepStarted	stroll_to_point	front_B4	move_to	
+337.55	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+337.55	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+337.55	world_nuno_pires	ActivityStarted	stroll_to_point	square_largo		
+337.55	world_nuno_pires	StepStarted	stroll_to_point	square_largo	move_to	
+337.55	world_teresa	ActivityStarted	stroll_to_point	beach_east_path		
+337.55	world_teresa	StepStarted	stroll_to_point	beach_east_path	move_to	
+337.55	world_artur	ActivityStarted	stroll_to_point	front_armazem_cais		
+337.55	world_artur	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+337.55	world_amiga_coral	ActivityStarted	stroll_to_point	beach_east		
+337.55	world_amiga_coral	StepStarted	stroll_to_point	beach_east	move_to	
+337.55	world_amigo_verde	ActivityStarted	stroll_to_point	beach_center		
+337.55	world_amigo_verde	StepStarted	stroll_to_point	beach_center	move_to	
+337.88	world_amigo_verde	StepCompleted	stroll_to_point	beach_center	move_to	
+337.88	world_amigo_verde	StepStarted	stroll_to_point	beach_center	wait	
+338.11	world_amelia_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+338.11	world_amelia_faria	StepStarted	stroll_to_point	front_salao	wait	
+338.11	world_nuno_pires	StepCompleted	stroll_to_point	square_largo	move_to	
+338.11	world_nuno_pires	StepStarted	stroll_to_point	square_largo	wait	
+338.11	world_teresa	StepCompleted	stroll_to_point	beach_east_path	move_to	
+338.11	world_teresa	StepStarted	stroll_to_point	beach_east_path	wait	
+339.41	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+339.42	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+340.13	world_duda_neves	StepCompleted	stroll_to_point	front_venda	move_to	
+340.13	world_duda_neves	StepStarted	stroll_to_point	front_venda	wait	
+340.14	world_artur	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+340.14	world_artur	StepStarted	stroll_to_point	front_armazem_cais	wait	
+340.51	world_sara_faria	StepCompleted	stroll_to_point	front_B4	move_to	
+340.51	world_sara_faria	StepStarted	stroll_to_point	front_B4	wait	
+341.01	world_elisa_neves	StepCompleted	stroll_to_point	front_A1	move_to	
+341.01	world_elisa_neves	StepStarted	stroll_to_point	front_A1	wait	
+341.40	world_joaquim_neves	StepCompleted	stroll_to_point	front_A2	move_to	
+341.40	world_joaquim_neves	StepStarted	stroll_to_point	front_A2	wait	
+342.18	world_amiga_coral	StepCompleted	stroll_to_point	beach_east	move_to	
+342.18	world_amiga_coral	StepStarted	stroll_to_point	beach_east	wait	
+343.45	world_mauro_neves	StepCompleted	stroll_to_point	front_L3	move_to	
+343.46	world_mauro_neves	StepStarted	stroll_to_point	front_L3	wait	
+345.04	world_duda_neves	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+345.04	world_elisa_neves	ActivityCancelled	stroll_to_point	front_A1		schedule_expired
+345.04	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A2		schedule_expired
+345.04	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+345.04	world_amelia_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+345.04	world_sara_faria	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+345.04	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+345.04	world_nuno_pires	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+345.05	world_teresa	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+345.05	world_artur	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+345.05	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+345.05	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+345.05	world_duda_neves	ActivityStarted	stroll_to_point	square_venda		
+345.05	world_duda_neves	StepStarted	stroll_to_point	square_venda	move_to	
+345.05	world_elisa_neves	ActivityStarted	stroll_to_point	front_venda		
+345.05	world_elisa_neves	StepStarted	stroll_to_point	front_venda	move_to	
+345.05	world_joaquim_neves	ActivityStarted	stroll_to_point	front_A4		
+345.05	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	move_to	
+345.05	world_mauro_neves	ActivityStarted	stroll_to_point	front_L1		
+345.05	world_mauro_neves	StepStarted	stroll_to_point	front_L1	move_to	
+345.05	world_amelia_faria	ActivityStarted	stroll_to_point	square_largo		
+345.05	world_amelia_faria	StepStarted	stroll_to_point	square_largo	move_to	
+345.05	world_sara_faria	ActivityStarted	stroll_to_point	front_salao		
+345.05	world_sara_faria	StepStarted	stroll_to_point	front_salao	move_to	
+345.05	world_tomas_faria	ActivityStarted	stroll_to_point	front_A3		
+345.05	world_tomas_faria	StepStarted	stroll_to_point	front_A3	move_to	
+345.05	world_nuno_pires	ActivityStarted	stroll_to_point	front_oficina		
+345.05	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	move_to	
+345.05	world_teresa	ActivityStarted	stroll_to_point	beach_east		
+345.05	world_teresa	StepStarted	stroll_to_point	beach_east	move_to	
+345.05	world_artur	ActivityStarted	stroll_to_point	beach_west		
+345.05	world_artur	StepStarted	stroll_to_point	beach_west	move_to	
+345.05	world_amiga_coral	ActivityStarted	stroll_to_point	beach_center		
+345.05	world_amiga_coral	StepStarted	stroll_to_point	beach_center	move_to	
+345.05	world_amigo_verde	ActivityStarted	stroll_to_point	beach_east_path		
+345.05	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	move_to	
+345.14	world_duda_neves	StepCompleted	stroll_to_point	square_venda	move_to	
+345.14	world_duda_neves	StepStarted	stroll_to_point	square_venda	wait	
+345.37	world_amigo_verde	StepCompleted	stroll_to_point	beach_east_path	move_to	
+345.37	world_amigo_verde	StepStarted	stroll_to_point	beach_east_path	wait	
+345.52	world_nuno_pires	StepCompleted	stroll_to_point	front_oficina	move_to	
+345.52	world_nuno_pires	StepStarted	stroll_to_point	front_oficina	wait	
+345.54	world_amelia_faria	StepCompleted	stroll_to_point	square_largo	move_to	
+345.54	world_amelia_faria	StepStarted	stroll_to_point	square_largo	wait	
+345.64	world_teresa	StepCompleted	stroll_to_point	beach_east	move_to	
+345.64	world_teresa	StepStarted	stroll_to_point	beach_east	wait	
+345.98	world_amiga_coral	StepCompleted	stroll_to_point	beach_center	move_to	
+345.98	world_amiga_coral	StepStarted	stroll_to_point	beach_center	wait	
+346.38	world_joaquim_neves	StepCompleted	stroll_to_point	front_A4	move_to	
+346.38	world_joaquim_neves	StepStarted	stroll_to_point	front_A4	wait	
+346.72	world_mauro_neves	StepCompleted	stroll_to_point	front_L1	move_to	
+346.72	world_mauro_neves	StepStarted	stroll_to_point	front_L1	wait	
+346.89	world_tomas_faria	StepCompleted	stroll_to_point	front_A3	move_to	
+346.89	world_tomas_faria	StepStarted	stroll_to_point	front_A3	wait	
+347.52	world_elisa_neves	StepCompleted	stroll_to_point	front_venda	move_to	
+347.52	world_elisa_neves	StepStarted	stroll_to_point	front_venda	wait	
+347.56	world_artur	StepCompleted	stroll_to_point	beach_west	move_to	
+347.56	world_artur	StepStarted	stroll_to_point	beach_west	wait	
+348.07	world_sara_faria	StepCompleted	stroll_to_point	front_salao	move_to	
+348.07	world_sara_faria	StepStarted	stroll_to_point	front_salao	wait	
+352.54	world_duda_neves	ActivityCancelled	stroll_to_point	square_venda		schedule_expired
+352.54	world_elisa_neves	ActivityCancelled	stroll_to_point	front_venda		schedule_expired
+352.54	world_joaquim_neves	ActivityCancelled	stroll_to_point	front_A4		schedule_expired
+352.54	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L1		schedule_expired
+352.54	world_amelia_faria	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+352.54	world_sara_faria	ActivityCancelled	stroll_to_point	front_salao		schedule_expired
+352.54	world_tomas_faria	ActivityCancelled	stroll_to_point	front_A3		schedule_expired
+352.54	world_nuno_pires	ActivityCancelled	stroll_to_point	front_oficina		schedule_expired
+352.54	world_teresa	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+352.54	world_artur	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+352.54	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_center		schedule_expired
+352.55	world_amigo_verde	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+352.55	world_duda_neves	ActivityStarted	stroll_to_point	front_B1		
+352.55	world_duda_neves	StepStarted	stroll_to_point	front_B1	move_to	
+352.55	world_elisa_neves	ActivityStarted	stroll_to_point	well_water		
+352.55	world_elisa_neves	StepStarted	stroll_to_point	well_water	move_to	
+352.55	world_joaquim_neves	ActivityStarted	stroll_to_point	beach_west		
+352.55	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	move_to	
+352.55	world_mauro_neves	ActivityStarted	stroll_to_point	front_L3		
+352.55	world_mauro_neves	StepStarted	stroll_to_point	front_L3	move_to	
+352.55	world_amelia_faria	ActivityStarted	stroll_to_point	front_B3		
+352.55	world_amelia_faria	StepStarted	stroll_to_point	front_B3	move_to	
+352.55	world_sara_faria	ActivityStarted	stroll_to_point	front_B4		
+352.55	world_sara_faria	StepStarted	stroll_to_point	front_B4	move_to	
+352.55	world_tomas_faria	ActivityStarted	stroll_to_point	front_igreja		
+352.55	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	move_to	
+352.55	world_nuno_pires	ActivityStarted	stroll_to_point	square_largo		
+352.55	world_nuno_pires	StepStarted	stroll_to_point	square_largo	move_to	
+352.55	world_teresa	ActivityStarted	stroll_to_point	front_armazem_cais		
+352.55	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	move_to	
+352.55	world_artur	ActivityStarted	stroll_to_point	beach_east_path		
+352.55	world_artur	StepStarted	stroll_to_point	beach_east_path	move_to	
+352.55	world_amiga_coral	ActivityStarted	stroll_to_point	beach_east		
+352.55	world_amiga_coral	StepStarted	stroll_to_point	beach_east	move_to	
+352.55	world_amigo_verde	ActivityStarted	stroll_to_point	front_L4		
+352.55	world_amigo_verde	StepStarted	stroll_to_point	front_L4	move_to	
+353.01	world_nuno_pires	StepCompleted	stroll_to_point	square_largo	move_to	
+353.01	world_nuno_pires	StepStarted	stroll_to_point	square_largo	wait	
+353.48	world_amiga_coral	StepCompleted	stroll_to_point	beach_east	move_to	
+353.48	world_amiga_coral	StepStarted	stroll_to_point	beach_east	wait	
+354.15	world_artur	StepCompleted	stroll_to_point	beach_east_path	move_to	
+354.15	world_artur	StepStarted	stroll_to_point	beach_east_path	wait	
+354.24	world_elisa_neves	StepCompleted	stroll_to_point	well_water	move_to	
+354.24	world_elisa_neves	StepStarted	stroll_to_point	well_water	wait	
+354.29	world_mauro_neves	StepCompleted	stroll_to_point	front_L3	move_to	
+354.29	world_mauro_neves	StepStarted	stroll_to_point	front_L3	wait	
+354.41	world_tomas_faria	StepCompleted	stroll_to_point	front_igreja	move_to	
+354.41	world_tomas_faria	StepStarted	stroll_to_point	front_igreja	wait	
+354.78	world_joaquim_neves	StepCompleted	stroll_to_point	beach_west	move_to	
+354.78	world_joaquim_neves	StepStarted	stroll_to_point	beach_west	wait	
+355.61	world_sara_faria	StepCompleted	stroll_to_point	front_B4	move_to	
+355.61	world_sara_faria	StepStarted	stroll_to_point	front_B4	wait	
+355.71	world_duda_neves	StepCompleted	stroll_to_point	front_B1	move_to	
+355.71	world_duda_neves	StepStarted	stroll_to_point	front_B1	wait	
+355.77	world_amelia_faria	StepCompleted	stroll_to_point	front_B3	move_to	
+355.77	world_amelia_faria	StepStarted	stroll_to_point	front_B3	wait	
+355.78	world_amigo_verde	StepCompleted	stroll_to_point	front_L4	move_to	
+355.78	world_amigo_verde	StepStarted	stroll_to_point	front_L4	wait	
+357.27	world_teresa	StepCompleted	stroll_to_point	front_armazem_cais	move_to	
+357.27	world_teresa	StepStarted	stroll_to_point	front_armazem_cais	wait	
+360.04	world_ivo	ActivityCancelled	wander	village_square		schedule_expired
+360.05	world_duda_neves	ActivityCancelled	stroll_to_point	front_B1		schedule_expired
+360.05	world_elisa_neves	ActivityCancelled	stroll_to_point	well_water		schedule_expired
+360.05	world_joaquim_neves	ActivityCancelled	stroll_to_point	beach_west		schedule_expired
+360.05	world_mauro_neves	ActivityCancelled	stroll_to_point	front_L3		schedule_expired
+360.05	world_amelia_faria	ActivityCancelled	stroll_to_point	front_B3		schedule_expired
+360.05	world_sara_faria	ActivityCancelled	stroll_to_point	front_B4		schedule_expired
+360.05	world_tomas_faria	ActivityCancelled	stroll_to_point	front_igreja		schedule_expired
+360.05	world_nuno_pires	ActivityCancelled	stroll_to_point	square_largo		schedule_expired
+360.05	world_teresa	ActivityCancelled	stroll_to_point	front_armazem_cais		schedule_expired
+360.05	world_artur	ActivityCancelled	stroll_to_point	beach_east_path		schedule_expired
+360.05	world_amiga_coral	ActivityCancelled	stroll_to_point	beach_east		schedule_expired
+360.05	world_amigo_verde	ActivityCancelled	stroll_to_point	front_L4		schedule_expired

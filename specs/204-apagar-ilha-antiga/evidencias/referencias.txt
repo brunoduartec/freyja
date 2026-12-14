@@ -1,0 +1,49 @@
+project=/private/tmp/Freyja203Unity/Assets
+scene=Assets/_Project/Scenes/Ilha_Principal.unity
+ROOT | Coastal Sun | active=True | position=(0.00, 0.00, 0.00)
+ROOT | PlayerPrototype | active=True | position=(36.50, 16.00, 27.50)
+ROOT | Cais Gameplay Camera | active=True | position=(31.55, 18.05, 26.85)
+ROOT | Controls HUD | active=True | position=(320.00, 240.00, 0.00)
+ROOT | Cais Session | active=True | position=(0.00, 0.00, 0.00)
+ROOT | Island023 | active=False | position=(0.00, 0.00, 0.00)
+ROOT | Luzes noturnas da vila | active=False | position=(0.00, 0.00, 0.00)
+ROOT | Vegetação 032 | active=False | position=(0.00, 0.00, 0.00)
+ROOT | Bote dos visitantes | active=False | position=(-36.90, -0.16, -59.50)
+ROOT | Barco do pescador | active=False | position=(-32.50, -0.28, -58.50)
+ROOT | Gaivotas da enseada | active=True | position=(400.00, 0.00, 0.00)
+ROOT | Inventário 065 — coletáveis | active=True | position=(0.00, 0.00, 0.00)
+ROOT | Waypoints da ilha | active=False | position=(0.00, 0.00, 0.00)
+ROOT | NPC Integration Bench — West | active=True | position=(392.00, 5.90, -5.00)
+ROOT | NPC Integration Bench — East | active=True | position=(400.00, 5.89, -5.00)
+ROOT | Smart Object - Pier Fishing | active=True | position=(364.00, 1.51, -61.00)
+ROOT | StoneWell_CollectWater | active=True | position=(410.00, 10.28, 10.53)
+ROOT | Ilha v3 — teste | active=True | position=(400.00, 0.00, 0.00)
+MINE | mineMainlandEntrance | Ilha v3 — teste/Mina — túnel 183/Acesso NPC — ruína | position=(400.12, 24.28, 41.55)
+MINE | mineIsletEntrance | Ilha v3 — teste/Mina — túnel 183/Acesso NPC — ilhota | position=(399.00, 3.19, 92.00)
+REF | PlayerInteractionPrompt | m_GameObject | Controls HUD/InteractionPrompt
+REF | PlayerInteractionPrompt | interaction | PlayerPrototype
+REF | PlayerInteractionPrompt | session | Cais Session
+REF | PlayerInteractionPrompt | promptText | Controls HUD/InteractionPrompt
+REF | PlayerInteractionPrompt | dialogue | Cais Session
+REF | PlayerInteractionPrompt | panels | Cais Session
+REF | PlayerInteractionPrompt | clock | Coastal Sun
+REF | PlayerInteractionPrompt | calendar | Ilha v3 — teste/Waypoints da ilha/NPC World Integration v3
+REF | CaisSessionController | m_GameObject | Cais Session
+REF | CaisSessionController | player | PlayerPrototype
+REF | CaisSessionController | cameraRig | Cais Gameplay Camera
+REF | CaisSessionController | spawnPoint | Ilha v3 — teste/Spawn174
+REF | CaisSessionController | controlsText | Controls HUD/Instruction Panel/Controls Text
+REF | CaisSessionController | controlsPanel | Controls HUD/Instruction Panel
+REF | CaisSessionController | worldClock | Coastal Sun
+REF | IslandDialogue | m_GameObject | Cais Session
+REF | IslandDialogue | session | Cais Session
+REF | IslandDialogue | player | PlayerPrototype
+REF | IslandDialogue | inventory | Cais Session
+REF | IslandDialogue | nuno | Ilha v3 — teste/Moradores/Nuno Pires
+REF | IslandDialogue | luana | Ilha v3 — teste/Moradores/Luana Batista
+REF | IslandDialogue | ivo | Ilha v3 — teste/Moradores/Ivo Batista
+REF | IslandDialogue | routinesPausedInConversation.Array.data[0] | Ilha v3 — teste/Moradores/Nuno Pires
+REF | IslandInventory | m_GameObject | Cais Session
+REF | IslandInventory | pickups.Array.data[0] | Inventário 065 — coletáveis/Carretel de linha — pier-spool
+REF | IslandInventory | pickups.Array.data[1] | Inventário 065 — coletáveis/Boia de pesca — pier-float
+REF | IslandInventory | pickups.Array.data[2] | Inventário 065 — coletáveis/Carretel de linha — square-spool

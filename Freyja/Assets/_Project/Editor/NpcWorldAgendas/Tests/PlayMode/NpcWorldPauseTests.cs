@@ -14,7 +14,7 @@ namespace Freyja.NpcWorldAgendas.Tests
     public sealed class NpcWorldPauseTests
     {
         private const string IslandPath = "Assets/_Project/Scenes/Ilha_Principal.unity";
-        private const string NunoPath = "/Island023/Moradores060/Nuno Pires";
+        private const string NunoPath = "/Ilha v3 — teste/Moradores/Nuno Pires";
         private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
 
         private static Type Find(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).First(t => t != null);

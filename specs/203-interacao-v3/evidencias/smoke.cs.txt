@@ -1,0 +1,54 @@
+using System;
+using System.Collections;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+public class Spec203SmokeTests
+{
+    const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+    static Type Find(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).First(t => t != null);
+    static object Get(object o, string name) => o.GetType().GetField(name, Flags).GetValue(o);
+    static object Call(object o, string name, params object[] args) => o.GetType().GetMethod(name, Flags).Invoke(o, args);
+
+    [UnityTest]
+    public IEnumerator DialogueAndInventory()
+    {
+        LogAssert.ignoreFailingMessages = true;
+        yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Project/Scenes/Ilha_Principal.unity", new LoadSceneParameters(LoadSceneMode.Single));
+        yield return null;
+        var session = GameObject.Find("Cais Session");
+        var dialogue = session.GetComponent(Find("Freyja.Prototype.IslandDialogue"));
+        var inventory = session.GetComponent(Find("Freyja.Prototype.IslandInventory"));
+        var residents = (Array)Get(dialogue, "residents");
+        string[] names = { "Nuno Pires", "Luana Batista", "Ivo Batista" };
+        for (int i = 0; i < names.Length; i++) {
+            object resident = residents.GetValue(i);
+            Assert.AreEqual(names[i], Get(resident, "Name"));
+            var anchor = (Transform)Get(resident, "Anchor");
+            Assert.IsTrue(anchor.IsChildOf(GameObject.Find("Ilha v3 — teste").transform));
+            Assert.IsNotEmpty((string)Get(resident, "Greeting"));
+            Call(dialogue, "OpenConversation", resident);
+            Assert.IsTrue((bool)dialogue.GetType().GetProperty("HasLocalModal").GetValue(dialogue));
+            Assert.IsNotNull(Get(dialogue, "framing"));
+            Call(dialogue, "ClosePanel");
+            Assert.IsFalse((bool)dialogue.GetType().GetProperty("HasLocalModal").GetValue(dialogue));
+        }
+        var pickups = (Array)Get(inventory, "pickups");
+        string[] ids = { "pier-spool", "pier-float", "square-spool" };
+        for (int i = 0; i < ids.Length; i++) {
+            object pickup = pickups.GetValue(i);
+            Assert.AreEqual(ids[i], Get(pickup, "pickupId"));
+            string item = (string)Get(pickup, "itemId");
+            int before = (int)Call(inventory, "GetQuantity", item);
+            Assert.IsTrue((bool)Call(inventory, "TryCollect", pickup));
+            Assert.AreEqual(before + 1, (int)Call(inventory, "GetQuantity", item));
+            Assert.IsFalse(((Component)pickup).gameObject.activeSelf);
+        }
+        LogAssert.ignoreFailingMessages = false;
+    }
+}

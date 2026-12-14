@@ -66,7 +66,7 @@ namespace Freyja.NpcAnimation.Tests
         // Ivo da cena com o controlador de rotina desligado; devolve os componentes usados pelo teste.
         private (GameObject go, Component ports, Component bindings, Transform actor) Ivo()
         {
-            var go = GameObject.Find("Ivo Batista");
+            var go = GameObject.Find("/Ilha v3 — teste/Moradores/Ivo Batista");
             Assert.That(go, Is.Not.Null, "Ivo Batista na Ilha_Principal");
             var ctrl = go.GetComponent(Find("Freyja.NpcScheduling.Unity.NpcActivityController"));
             if (ctrl) { controller = ctrl; controllerWasEnabled = ((Behaviour)ctrl).enabled; ((Behaviour)ctrl).enabled = false; }
@@ -78,7 +78,7 @@ namespace Freyja.NpcAnimation.Tests
             // Sem o controlador, os portos podem não ter sido inicializados: inicializa com o mesmo contrato do jogo.
             if (ports && Get(ports, "npcId") == null)
             {
-                var registry = UnityEngine.Object.FindFirstObjectByType(Find("Freyja.NpcScheduling.Unity.NpcLocationRegistry"));
+                var registry = GameObject.Find("/Ilha v3 — teste/Waypoints da ilha/NPC World Integration v3").GetComponent(Find("Freyja.NpcScheduling.Unity.NpcLocationRegistry"));
                 var owner = go.GetComponent<Freyja.SmartObjects.SmartObjectReservationOwner>();
                 ports.GetType().GetMethod("Initialize").Invoke(ports, new object[] { "world_ivo", owner, registry, bindings, go.transform });
             }

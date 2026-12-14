@@ -354,7 +354,7 @@ namespace Freyja.NpcAnimation.Tests
         // Ivo da cena com os controladores e o driver da cena desligados (só o NPC do teste roda); voltam no TearDown.
         private void ConnectIvo()
         {
-            ivo = GameObject.Find("Ivo Batista");
+            ivo = GameObject.Find("/Ilha v3 — teste/Moradores/Ivo Batista");
             Assert.That(ivo, Is.Not.Null, "Ivo Batista na Ilha_Principal");
             DisableAll(Find("Freyja.NpcScheduling.Unity.NpcActivityController"));
             DisableAll(Find("Freyja.NpcScheduling.Unity.NpcWorldRuntimeDriver"));
@@ -371,7 +371,7 @@ namespace Freyja.NpcAnimation.Tests
             Assert.That(owner, Is.Not.Null, "dono de reserva do Ivo");
             if (Get(ports, "npcId") == null)
             {
-                var registry = UnityEngine.Object.FindFirstObjectByType(Find("Freyja.NpcScheduling.Unity.NpcLocationRegistry"));
+                var registry = GameObject.Find("/Ilha v3 — teste/Waypoints da ilha/NPC World Integration v3").GetComponent(Find("Freyja.NpcScheduling.Unity.NpcLocationRegistry"));
                 ports.GetType().GetMethod("Initialize").Invoke(ports, new object[] { "world_ivo", owner, registry, bindings, ivo.transform });
             }
             npcId = (string)Get(ports, "npcId");

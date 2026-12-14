@@ -142914,7 +142914,7 @@ Transform:
   m_GameObject: {fileID: 806361697}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -32.5, y: 1.8510536, z: -42.8}
+  m_LocalPosition: {x: 367.5, y: 2.167801, z: -42.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -262448,7 +262448,6 @@ GameObject:
   - component: {fileID: 1453852828}
   - component: {fileID: 1453852831}
   - component: {fileID: 1453852830}
-  - component: {fileID: 1453852829}
   m_Layer: 0
   m_Name: NPC World Integration
   m_TagString: Untagged
@@ -262474,37 +262473,6 @@ Transform:
   - {fileID: 1906680175}
   m_Father: {fileID: 1508762167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1453852829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1453852827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01cc4863d246646b8a5b426f50f64827, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcWorldRuntimeDriver
-  clock: {fileID: 1210352135}
-  hosts:
-  - {fileID: 685979444}
-  - {fileID: 1353667876}
-  - {fileID: 774740936}
-  - {fileID: 1365401330}
-  - {fileID: 771549091}
-  - {fileID: 1648237458}
-  - {fileID: 1690033613}
-  - {fileID: 1318473353}
-  - {fileID: 2138917917}
-  - {fileID: 1079183434}
-  - {fileID: 1775199303}
-  - {fileID: 2063349051}
-  - {fileID: 1001378408}
-  - {fileID: 1591678897}
-  - {fileID: 1741398945}
-  weather: clear
-  runtimeStatus: 
 --- !u!114 &1453852830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271560,6 +271528,7 @@ GameObject:
   - component: {fileID: 1507063680}
   - component: {fileID: 1507063682}
   - component: {fileID: 1507063681}
+  - component: {fileID: 1453852829}
   m_Layer: 0
   m_Name: NPC World Integration v3
   m_TagString: Untagged
@@ -271718,6 +271687,37 @@ MonoBehaviour:
   - pointId: joaquim_home
     regionId: home_joaquim
     point: {fileID: 597277183}
+--- !u!114 &1453852829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1507063679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01cc4863d246646b8a5b426f50f64827, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.NpcScheduling.Unity.NpcWorldRuntimeDriver
+  clock: {fileID: 1210352135}
+  hosts:
+  - {fileID: 685979444}
+  - {fileID: 1353667876}
+  - {fileID: 774740936}
+  - {fileID: 1365401330}
+  - {fileID: 771549091}
+  - {fileID: 1648237458}
+  - {fileID: 1690033613}
+  - {fileID: 1318473353}
+  - {fileID: 2138917917}
+  - {fileID: 1079183434}
+  - {fileID: 1775199303}
+  - {fileID: 2063349051}
+  - {fileID: 1001378408}
+  - {fileID: 1591678897}
+  - {fileID: 1741398945}
+  weather: clear
+  runtimeStatus:
 --- !u!1 &1507332272
 GameObject:
   m_ObjectHideFlags: 0
@@ -316057,7 +316057,7 @@ Transform:
   m_GameObject: {fileID: 1736594715}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.35836798, z: -0, w: 0.93358046}
-  m_LocalPosition: {x: 3.199997, y: 7.0803, z: 6.0999985}
+  m_LocalPosition: {x: 403.19455, y: 7.2633257, z: 5.5800004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -381954,7 +381954,7 @@ Transform:
   m_GameObject: {fileID: 2118786610}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 400, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -382752,7 +382752,7 @@ Transform:
   m_GameObject: {fileID: 2126740692}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.1305262, z: -0, w: 0.9914449}
-  m_LocalPosition: {x: -34.62, y: 1.818, z: -59.94}
+  m_LocalPosition: {x: 364.12878, y: 1.6250011, z: -59.950512}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 03:21:30Z" end-time="2026-12-14 03:21:35Z" duration="5.4778204">
+  <test-suite type="TestSuite" id="1130" name="Freyja" fullname="Freyja" runstate="Runnable" testcasecount="85" result="Passed" start-time="2026-12-14 03:21:30Z" end-time="2026-12-14 03:21:35Z" duration="5.477820" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1092" name="Freyja.NpcAnimation.PlayModeTests.dll" fullname="/private/tmp/Freyja203Unity/Library/ScriptAssemblies/Freyja.NpcAnimation.PlayModeTests.dll" runstate="Runnable" testcasecount="75" result="Passed" start-time="2026-12-14 03:21:30Z" end-time="2026-12-14 03:21:35Z" duration="5.469855" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="49968" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="Spec203SmokeTests" fullname="Spec203SmokeTests" classname="Spec203SmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 03:21:30Z" end-time="2026-12-14 03:21:31Z" duration="1.542425" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="DialogueAndInventory" fullname="Spec203SmokeTests.DialogueAndInventory" methodname="DialogueAndInventory" classname="Spec203SmokeTests" runstate="Runnable" seed="1820303902" result="Passed" start-time="2026-12-14 03:21:30Z" end-time="2026-12-14 03:21:31Z" duration="1.534411" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+NPC world_ivo loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_elisa_neves loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_luana loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_artur loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_tomas_faria loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_amelia_faria loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_helena loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_duda_neves loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_amiga_coral loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_joaquim_neves loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_mauro_neves loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_amigo_verde loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_nuno_pires loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_teresa loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_sara_faria loaded schedule/recipe data; waiting for real world snapshots.
+NPC_ACTIVITY event=ActivityStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=find_target reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=find_target reason=-
+NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-
+NPC_ACTIVITY event=ResourceReserved npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-
+NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=equip_prop reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=equip_prop reason=-
+NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=find_waypoints reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=find_waypoints reason=-
+NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=find_waypoints reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=find_waypoints reason=-
+NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_duda_neves exec=world_duda_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_B2 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_duda_neves exec=world_duda_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_B2 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_joaquim_neves exec=world_joaquim_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A4 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_joaquim_neves exec=world_joaquim_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A4 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_mauro_neves exec=world_mauro_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L1 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_mauro_neves exec=world_mauro_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L1 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_amelia_faria exec=world_amelia_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_largo step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_amelia_faria exec=world_amelia_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_largo step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_sara_faria exec=world_sara_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_venda step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_sara_faria exec=world_sara_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_venda step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_tomas_faria exec=world_tomas_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_venda step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_tomas_faria exec=world_tomas_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_venda step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_nuno_pires exec=world_nuno_pires-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L3 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_nuno_pires exec=world_nuno_pires-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L3 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_teresa exec=world_teresa-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east_path step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_teresa exec=world_teresa-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east_path step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_artur exec=world_artur-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_west step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_artur exec=world_artur-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_west step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_amiga_coral exec=world_amiga_coral-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_center step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_amiga_coral exec=world_amiga_coral-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_center step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_amigo_verde exec=world_amigo_verde-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_amigo_verde exec=world_amigo_verde-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east step=move_to reason=-
+NPC_ACTIVITY event=ActivityCancelled npc=world_nuno_pires exec=world_nuno_pires-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L3 step=- reason=conversation
+
+IgnoreFailingMessages:false
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1003" name="Spec204RuntimeTests" fullname="Spec204RuntimeTests" classname="Spec204RuntimeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 03:21:31Z" end-time="2026-12-14 03:21:35Z" duration="3.925246" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[NPC_ACTIVITY event=StepCompleted npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=move_to reason=-
+NPC_ACTIVITY event=StepStarted npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=wait reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_nuno_pires exec=world_nuno_pires-exec-000002 intended=stroll_to_point executed=stroll_to_point target=front_L3 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_nuno_pires exec=world_nuno_pires-exec-000002 intended=stroll_to_point executed=stroll_to_point target=front_L3 step=move_to reason=-
+]]></output>
+        <test-case id="1004" name="SixOldRootsDisabled_RuntimeDriverAndConsole" fullname="Spec204RuntimeTests.SixOldRootsDisabled_RuntimeDriverAndConsole" methodname="SixOldRootsDisabled_RuntimeDriverAndConsole" classname="Spec204RuntimeTests" runstate="Runnable" seed="445635680" result="Passed" start-time="2026-12-14 03:21:31Z" end-time="2026-12-14 03:21:35Z" duration="3.920405" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+NPC_ACTIVITY event=ResourceReleased npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=release_slot reason=-
+NPC_ACTIVITY event=ActivityCancelled npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_duda_neves exec=world_duda_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_B2 step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_joaquim_neves exec=world_joaquim_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A4 step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_mauro_neves exec=world_mauro_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L1 step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_amelia_faria exec=world_amelia_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_largo step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_sara_faria exec=world_sara_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_venda step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_tomas_faria exec=world_tomas_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_venda step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_nuno_pires exec=world_nuno_pires-exec-000002 intended=stroll_to_point executed=stroll_to_point target=front_L3 step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_teresa exec=world_teresa-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east_path step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_artur exec=world_artur-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_west step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_amiga_coral exec=world_amiga_coral-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_center step=- reason=world_driver_disabled
+NPC_ACTIVITY event=ActivityCancelled npc=world_amigo_verde exec=world_amigo_verde-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east step=- reason=world_driver_disabled
+NPC world_ivo loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_elisa_neves loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_luana loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_artur loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_tomas_faria loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_amelia_faria loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_helena loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_duda_neves loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_amiga_coral loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_joaquim_neves loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_mauro_neves loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_amigo_verde loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_nuno_pires loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_teresa loaded schedule/recipe data; waiting for real world snapshots.
+NPC world_sara_faria loaded schedule/recipe data; waiting for real world snapshots.
+NPC_ACTIVITY event=ActivityStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=find_target reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=find_target reason=-
+NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-
+NPC_ACTIVITY event=ResourceReserved npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=reserve_slot reason=-
+NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=equip_prop reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=equip_prop reason=-
+NPC_ACTIVITY event=StepStarted npc=world_ivo exec=world_ivo-exec-000001 intended=collect_water executed=collect_water target=water_source_square step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=find_waypoints reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=find_waypoints reason=-
+NPC_ACTIVITY event=StepStarted npc=world_helena exec=world_helena-exec-000001 intended=wander executed=wander target=village_square step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=find_waypoints reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=find_waypoints reason=-
+NPC_ACTIVITY event=StepStarted npc=world_luana exec=world_luana-exec-000001 intended=wander executed=wander target=village_square step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_duda_neves exec=world_duda_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_B2 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_duda_neves exec=world_duda_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_B2 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_joaquim_neves exec=world_joaquim_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A4 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_joaquim_neves exec=world_joaquim_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A4 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_mauro_neves exec=world_mauro_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L1 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_mauro_neves exec=world_mauro_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L1 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_amelia_faria exec=world_amelia_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_largo step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_amelia_faria exec=world_amelia_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_largo step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_sara_faria exec=world_sara_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_venda step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_sara_faria exec=world_sara_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=square_venda step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_tomas_faria exec=world_tomas_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_venda step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_tomas_faria exec=world_tomas_faria-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_venda step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_nuno_pires exec=world_nuno_pires-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L3 step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_nuno_pires exec=world_nuno_pires-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_L3 step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_teresa exec=world_teresa-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east_path step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_teresa exec=world_teresa-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east_path step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_artur exec=world_artur-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_west step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_artur exec=world_artur-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_west step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_amiga_coral exec=world_amiga_coral-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_center step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_amiga_coral exec=world_amiga_coral-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_center step=move_to reason=-
+NPC_ACTIVITY event=ActivityStarted npc=world_amigo_verde exec=world_amigo_verde-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east step=- reason=-
+NPC_ACTIVITY event=StepStarted npc=world_amigo_verde exec=world_amigo_verde-exec-000001 intended=stroll_to_point executed=stroll_to_point target=beach_east step=move_to reason=-
+NPC_ACTIVITY event=StepCompleted npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=move_to reason=-
+NPC_ACTIVITY event=StepStarted npc=world_elisa_neves exec=world_elisa_neves-exec-000001 intended=stroll_to_point executed=stroll_to_point target=front_A1 step=wait reason=-
+
+IgnoreFailingMessages:false
+Saving results to: /Users/bruno.duartec/Library/Application Support/DefaultCompany/Freyja/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

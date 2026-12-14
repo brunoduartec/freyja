@@ -1,0 +1,39 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+public class Spec204RuntimeTests
+{
+    [UnityTest]
+    public IEnumerator SixOldRootsDisabled_RuntimeDriverAndConsole()
+    {
+        var errors = new List<string>();
+        Application.LogCallback record = (message, stack, type) => { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors.Add(type+": "+message); };
+        Application.logMessageReceived += record;
+        LogAssert.ignoreFailingMessages = true;
+        try {
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Project/Scenes/Ilha_Principal.unity",new LoadSceneParameters(LoadSceneMode.Single));
+            var roots=SceneManager.GetActiveScene().GetRootGameObjects();
+            foreach (var name in new[]{"Island023","Luzes noturnas da vila","Vegetação 032","Bote dos visitantes","Barco do pescador","Waypoints da ilha"})
+                Assert.IsFalse(roots.Single(r=>r.name==name).activeSelf,name);
+            foreach (var name in new[]{"Coastal Sun","Gaivotas da enseada","Inventário 065 — coletáveis","NPC Integration Bench — West","NPC Integration Bench — East","Smart Object - Pier Fishing","StoneWell_CollectWater","Ilha v3 — teste"})
+                Assert.IsTrue(roots.Single(r=>r.name==name).activeSelf,name);
+            yield return new WaitForSeconds(3f);
+            var driverType=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("Freyja.NpcScheduling.Unity.NpcWorldRuntimeDriver")).First(t=>t!=null);
+            var drivers=UnityEngine.Object.FindObjectsByType(driverType,FindObjectsSortMode.None);
+            Assert.AreEqual(1,drivers.Length,"driver ativo único");
+            var driver=drivers[0];
+            Assert.IsTrue((bool)driverType.GetProperty("IsReady").GetValue(driver),"runtime pronto");
+            Assert.AreEqual(15,(int)driverType.GetProperty("EditorConfiguredHostCount").GetValue(driver),"hosts configurados");
+            Assert.AreEqual(0,(int)driverType.GetProperty("EditorRejectedHostCount").GetValue(driver),"hosts rejeitados");
+            Assert.AreEqual(0,(int)driverType.GetProperty("EditorInactiveHostCount").GetValue(driver),"hosts inativos");
+            Assert.IsEmpty(errors,string.Join("\n",errors));
+        } finally { Application.logMessageReceived -= record; LogAssert.ignoreFailingMessages=false; }
+    }
+}
