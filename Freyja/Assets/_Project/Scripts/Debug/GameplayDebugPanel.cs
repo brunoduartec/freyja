@@ -29,6 +29,7 @@ namespace Freyja.Diagnostics
         private bool panelOpen;
         private bool restoreCapture;
         private bool showColliders;
+        private Vector2 cameraScroll;
 
         private void OnEnable()
         {
@@ -120,6 +121,59 @@ namespace Freyja.Diagnostics
             timeSlider.SetValueWithoutNotify(clock.Hour);
             autoLabel.text = clock.AdvancesAutomatically ? "Ciclo automático ligado" : "Ciclo automático pausado";
             colliderLabel.text = showColliders ? "Ocultar colisores" : "Mostrar colisores";
+        }
+
+        private void OnGUI()
+        {
+            if (!panelOpen || session.CameraRig == null) return;
+            CaisCameraRig rig = session.CameraRig;
+            float width = Mathf.Min(360f, Screen.width * 0.45f);
+            GUILayout.BeginArea(new Rect(Screen.width - width - 12f, 12f, width, Screen.height - 24f), GUI.skin.box);
+            cameraScroll = GUILayout.BeginScrollView(cameraScroll);
+            GUILayout.Label("Câmera experimental");
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Original")) rig.SetExperimental(false);
+            if (GUILayout.Button("A")) rig.ApplyExperimentalPreset(0);
+            if (GUILayout.Button("B")) rig.ApplyExperimentalPreset(1);
+            if (GUILayout.Button("C")) rig.ApplyExperimentalPreset(2);
+            GUILayout.EndHorizontal();
+            GUILayout.Label(rig.Experimental ? "Experimental ativa" : "Original ativa");
+            rig.ExperimentalOrthographic = GUILayout.Toggle(rig.ExperimentalOrthographic, "Projeção ortográfica (desmarque para perspectiva)");
+            rig.ExperimentalPitch = CameraSlider("Inclinação", rig.ExperimentalPitch, 0f, 85f);
+            rig.ExperimentalYaw = CameraSlider("Rotação horizontal", rig.ExperimentalYaw, 0f, 360f);
+            rig.ExperimentalSize = CameraSlider("Tamanho ortográfico", rig.ExperimentalSize, 1f, 25f);
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("5")) rig.ExperimentalSize = 5f;
+            if (GUILayout.Button("8")) rig.ExperimentalSize = 8f;
+            if (GUILayout.Button("12")) rig.ExperimentalSize = 12f;
+            GUILayout.EndHorizontal();
+            rig.ExperimentalFov = CameraSlider("FOV", rig.ExperimentalFov, 10f, 60f);
+            rig.ExperimentalDistance = CameraSlider("Distância", rig.ExperimentalDistance, 1f, 60f);
+            Vector3 offset = rig.ExperimentalOffset;
+            offset.x = CameraSlider("Offset X", offset.x, -10f, 10f);
+            offset.y = CameraSlider("Offset Y", offset.y, -10f, 10f);
+            offset.z = CameraSlider("Offset Z", offset.z, -10f, 10f);
+            rig.ExperimentalOffset = offset;
+            rig.ExperimentalSmoothing = CameraSlider("Suavização (0 = imediata)", rig.ExperimentalSmoothing, 0f, 20f);
+            GUI.enabled = rig.Experimental;
+            if (GUILayout.Button("Copiar valores experimentais"))
+            {
+                var c = System.Globalization.CultureInfo.InvariantCulture;
+                GUIUtility.systemCopyBuffer = string.Format(c,
+                    "Câmera={0}; projeção={1}; inclinação={2:F2}; rotação={3:F2}; tamanho={4:F2}; FOV={5:F2}; distância={6:F2}; offset=({7:F2}, {8:F2}, {9:F2}); suavização={10:F2}",
+                    "experimental", rig.ExperimentalOrthographic ? "ortográfica" : "perspectiva",
+                    rig.ExperimentalPitch, rig.ExperimentalYaw, rig.ExperimentalSize, rig.ExperimentalFov, rig.ExperimentalDistance,
+                    offset.x, offset.y, offset.z, rig.ExperimentalSmoothing);
+            }
+            GUI.enabled = true;
+            GUILayout.EndScrollView();
+            GUILayout.EndArea();
+        }
+
+        private static float CameraSlider(string label, float value, float min, float max)
+        {
+            GUILayout.Label($"{label}: {value:F2}");
+            return GUILayout.HorizontalSlider(value, min, max);
         }
 
         private void Close() => SetPanelOpen(false);

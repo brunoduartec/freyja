@@ -62,6 +62,70 @@ namespace Freyja.Prototype
         private float conversationFov;
         private float explorationFov;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private bool experimental;
+        private bool originalOrthographic;
+        private float originalFov;
+        private float originalSize;
+        private bool conversationOrthographic;
+        public bool Experimental => experimental;
+        public bool ExperimentalOrthographic = true;
+        public float ExperimentalPitch = 35.26f;
+        public float ExperimentalYaw = 45f;
+        public float ExperimentalSize = 8f;
+        public float ExperimentalFov = 20f;
+        public float ExperimentalDistance = 20f;
+        public Vector3 ExperimentalOffset = new Vector3(0f, 1f, 0f);
+        public float ExperimentalSmoothing = 8f;
+
+        public void SetExperimental(bool value)
+        {
+            if (experimental == value || ViewCamera == null) return;
+            if (value)
+            {
+                originalOrthographic = ViewCamera.orthographic;
+                originalFov = ViewCamera.fieldOfView;
+                originalSize = ViewCamera.orthographicSize;
+            }
+            else
+            {
+                ViewCamera.orthographic = originalOrthographic;
+                ViewCamera.fieldOfView = originalFov;
+                ViewCamera.orthographicSize = originalSize;
+            }
+            experimental = value;
+            pendingLookInput = Vector2.zero;
+            hasPendingLookInput = false;
+            if (!conversation && !value) SnapToView();
+        }
+
+        public void ApplyExperimentalPreset(int preset)
+        {
+            ExperimentalPitch = preset == 0 ? 35.26f : preset == 1 ? 45f : 40f;
+            ExperimentalYaw = 45f;
+            ExperimentalOrthographic = preset != 2;
+            ExperimentalSize = 8f;
+            ExperimentalFov = 20f;
+            ExperimentalDistance = 20f;
+            ExperimentalOffset = new Vector3(0f, 1f, 0f);
+            ExperimentalSmoothing = 8f;
+            SetExperimental(true);
+        }
+
+        private void TickExperimental(float dt)
+        {
+            Camera cameraToUse = ViewCamera;
+            cameraToUse.orthographic = ExperimentalOrthographic;
+            cameraToUse.orthographicSize = Mathf.Max(0.1f, ExperimentalSize);
+            cameraToUse.fieldOfView = Mathf.Clamp(ExperimentalFov, 1f, 179f);
+            Quaternion rotation = Quaternion.Euler(ExperimentalPitch, ExperimentalYaw, 0f);
+            Vector3 position = target.position + ExperimentalOffset - rotation * Vector3.forward * Mathf.Max(0.1f, ExperimentalDistance);
+            float blend = ExperimentalSmoothing <= 0f ? 1f : 1f - Mathf.Exp(-ExperimentalSmoothing * Mathf.Max(0f, dt));
+            transform.SetPositionAndRotation(Vector3.Lerp(transform.position, position, blend),
+                Quaternion.Slerp(transform.rotation, rotation, blend));
+        }
+#endif
+
         public Transform Target
         {
             get => target;
@@ -109,6 +173,9 @@ namespace Freyja.Prototype
 
         public void SetLookInput(Vector2 delta)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (experimental) return;
+#endif
             if (!controlEnabled)
                 return;
 
@@ -137,7 +204,13 @@ namespace Freyja.Prototype
         internal void ShowConversation(Vector3 position, Quaternion rotation, float fov)
         {
             if (!conversation)
+            {
                 explorationFov = ViewCamera.fieldOfView;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                conversationOrthographic = ViewCamera.orthographic;
+                if (experimental) ViewCamera.orthographic = false;
+#endif
+            }
             conversationPosition = position;
             conversationRotation = rotation;
             conversationFov = fov;
@@ -149,6 +222,14 @@ namespace Freyja.Prototype
             if (!conversation) return;
             conversation = false;
             ViewCamera.fieldOfView = explorationFov;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            ViewCamera.orthographic = conversationOrthographic;
+            if (experimental)
+            {
+                TickExperimental(1f);
+                return;
+            }
+#endif
             SnapToView();
         }
 
@@ -166,6 +247,13 @@ namespace Freyja.Prototype
                 return;
             }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (experimental)
+            {
+                TickExperimental(dt);
+                return;
+            }
+#endif
             if (controlEnabled && hasPendingLookInput)
             {
                 requestedYaw += pendingLookInput.x * lookSensitivity;
