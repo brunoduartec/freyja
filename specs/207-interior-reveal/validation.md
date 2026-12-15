@@ -45,7 +45,9 @@ De dia, manter as sombras evita o recorte de sol forte dentro da casa. Sem bloqu
 
 - **Game Designer.** A primeira comparação misturava tratamento e alcance. Para investigação, manter o alcance por cômodo nas duas alternativas, comparar corte total com mureta de 50 cm e só depois mudar para casa inteira. A porta precisa convidar à exploração sem denunciar uma pista por meio da interface. O alcance reduzido dos bancos protege este arranjo específico.
 
-Para uma entrega futura, testar primeiro o corte total e a mureta de 50 cm com o mesmo alcance e câmera. Comparar fade curto como acabamento da transição. A decisão permanece aberta ao teste do usuário.
+## Preferência após o teste de 15/12/2026
+
+Bruno preferiu **muretas de 20 cm e a casa inteira revelada ao entrar**. Sala e quarto ficam visíveis desde a passagem pela porta externa. Essa combinação passa a ser a referência visual para a próxima avaliação. [Captura 11](captures/11-mureta-20cm.png)
 
 ## Validação final em 15/12/2026
 

@@ -34,3 +34,7 @@
 - [x] Sentar e levantar no banco da sala.
 - [x] Banco do quarto corrigido. Ambos chegaram a InUse e voltaram a Idle. Console com zero erros. [Resultado MCP](play-mode.json).
 - [x] Registrar o roteiro de uso em [quickstart.md](quickstart.md). Branch integrada à main local e ancestralidade verificada em 15/12/2026.
+
+## Avaliação do usuário
+
+- [x] Registrar a preferência por muretas de 20 cm com revelação da casa inteira ao entrar em [validation.md](validation.md#preferência-após-o-teste-de-15122026).
