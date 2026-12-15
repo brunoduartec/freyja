@@ -117,7 +117,7 @@ namespace Freyja.Debugging
         [SerializeField, Range(0.02f, 0.5f)] private float nightPivot = 0.12f;
         [SerializeField, Range(0f, 0.8f)] private float nightRamp = 0.35f;
         [SerializeField, Range(0f, 0.6f)] private float nightSaturation = 0.25f;
-        [SerializeField, Range(0f, 1f)] private float nightInkLight = 0.6f;
+        [SerializeField, Range(0f, 1f)] private float nightInkLight = 0f;
         private float nightFactor;
         [SerializeField, Range(0f, 2f)] private float saturation = 1.1f;
         [SerializeField, Range(0.5f, 1.5f)] private float contrast = 1.08f;
