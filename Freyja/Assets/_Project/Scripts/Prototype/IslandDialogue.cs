@@ -15,8 +15,6 @@ namespace Freyja.Prototype
         [SerializeField] private Transform luana;
         [SerializeField] private Transform ivo;
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
-        // spec 128 (US5): rotinas de morador que pausam enquanto o residente da conversa fala com o jogador.
-        [SerializeField] private NpcActivityController[] routinesPausedInConversation = System.Array.Empty<NpcActivityController>();
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
         private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture }
@@ -43,13 +41,15 @@ namespace Freyja.Prototype
         {
             public readonly Transform Anchor;
             public readonly string Name;
+            public readonly string Portrait;
             public readonly string Greeting;
             public readonly Topic[] Topics;
 
-            public Resident(Transform anchor, string name, string greeting, params Topic[] topics)
+            public Resident(Transform anchor, string name, string portrait, string greeting, params Topic[] topics)
             {
                 Anchor = anchor;
                 Name = name;
+                Portrait = portrait;
                 Greeting = greeting;
                 Topics = topics;
             }
@@ -59,7 +59,6 @@ namespace Freyja.Prototype
         private Resident nearby;
         private Resident speaker;
         private ConversationFraming framing;
-        private Topic reply;
         private bool readingNotebook;
         private bool readingInventory;
         private Vector2 inventoryScroll;
@@ -71,9 +70,7 @@ namespace Freyja.Prototype
         private GUIStyle promptStyle;
         private GUIStyle inventoryTitle, inventoryName, inventoryQuantity, inventoryBack;
         private Texture2D inventoryPouch, floatIcon, spoolIcon;
-        private GUIStyle subtitleName, subtitleLine, subtitleChoice, subtitleFocus, subtitleExit;
-        private Texture2D subtitleGradient, choiceBackground, focusBackground;
-        private int focusedChoice = -1;
+        private Texture2D focusBackground;
 
         public bool HasLocalModal => speaker != null || readingNotebook || readingInventory;
 
@@ -102,15 +99,15 @@ namespace Freyja.Prototype
             calendar = FindFirstObjectByType<NpcWorldRuntimeDriver>();
             residents = new[]
             {
-                new Resident(nuno, "Nuno Pires", "Se é sobre o barco, fale baixo, por favor.",
+                new Resident(nuno, "Nuno Pires", "RetratoNuno", "Se é sobre o barco, fale baixo, por favor.",
                     new Topic("Quando sai o próximo barco?",
                         "O barco do continente volta antes do nascimento. Artur e eu combinamos de pôr Ivo a bordo nessa viagem.",
                         EntryId.NextBoat)),
-                new Resident(luana, "Luana Batista", "Se está procurando meu pai, deve estar nos degraus.",
+                new Resident(luana, "Luana Batista", "RetratoLuana", "Se está procurando meu pai, deve estar nos degraus.",
                     new Topic("Como está Helena?",
                         "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora.",
                         EntryId.Helena)),
-                new Resident(ivo, "Ivo Batista", "Cuidado com a beirada. Ainda falta firmar umas pedras.",
+                new Resident(ivo, "Ivo Batista", "RetratoIvo", "Cuidado com a beirada. Ainda falta firmar umas pedras.",
                     new Topic("O que você está fazendo?",
                         "Consertando os degraus. Quero deixar o caminho em ordem para Helena e Luana."),
                     new Topic("Observar a manga",
@@ -138,8 +135,6 @@ namespace Freyja.Prototype
                     ClosePanel();
                 else if (escape && choosingEvidence)
                     choosingEvidence = false;
-                else if (escape && shownEvidence != null)
-                    shownEvidence = null;
                 else if (readingNotebook && keyboard?.mKey.wasPressedThisFrame == true)
                     SelectNotebookView(notebookView == NotebookView.Map ? NotebookView.Questions : NotebookView.Map);
                 else if (escape && readingNotebook && notebookView == NotebookView.Map)
@@ -235,16 +230,12 @@ namespace Freyja.Prototype
             return result;
         }
 
-        // Cancela a rotina só das rotinas listadas cujo transform é o do residente; null-safe e sem efeito nos demais.
+        // Quem conversa para de andar, para não sair do alcance e encerrar a conversa (spec 215).
         private void PauseRoutinesAt(Transform anchor)
         {
-            if (routinesPausedInConversation == null || anchor == null) return;
-            foreach (NpcActivityController routine in routinesPausedInConversation)
-            {
-                if (routine == null || !routine.isActiveAndEnabled || routine.transform != anchor) continue;
-                if (routine.CancelExternal("conversation") != null && !pausedRoutines.Contains(routine))
-                    pausedRoutines.Add(routine);
-            }
+            if (anchor == null || !anchor.TryGetComponent(out NpcActivityController routine)) return;
+            if (!routine.isActiveAndEnabled || pausedRoutines.Contains(routine)) return;
+            if (routine.CancelExternal("conversation") != null) pausedRoutines.Add(routine);
         }
 
         // Retoma as rotinas pausadas pela conversa (a atividade atual é retomada pelo próprio controlador).
@@ -263,10 +254,9 @@ namespace Freyja.Prototype
         {
             PauseRoutinesAt(resident.Anchor);
             speaker = resident;
-            reply = null;
-            focusedChoice = -1;
+            StartConversationLines();
             session.SetModalOpen(true);
-            framing = ConversationFraming.Begin(session.CameraRig, player, resident.Anchor);
+            framing = ConversationFraming.Begin(session.CameraRig, player, resident.Anchor, true, ClearScreenCenter);
         }
 
         private void ClosePanel()
@@ -274,10 +264,11 @@ namespace Freyja.Prototype
             ResumeRoutines();
             framing?.End();
             framing = null;
+            // A coluna já mostrou o selo do caderno na própria fala.
+            if (speaker != null) pendingNotebookNotice = false;
             speaker = nearby = null;
-            reply = null;
+            conversationLines.Clear();
             readingNotebook = readingInventory = choosingEvidence = false;
-            shownEvidence = null;
             nearbyPickup = null;
             session.SetModalOpen(false);
         }
@@ -294,60 +285,20 @@ namespace Freyja.Prototype
         private void SelectTopic(Topic topic)
         {
             if (speaker == null || !IsAvailable(topic)) return;
-            reply = topic;
-            focusedChoice = -1;
-            if (topic.Entry == EntryId.None) return;
-            string source = topic.Kind == EntryKind.Observação ? "Manga de Ivo Batista" : speaker.Name;
-            RegisterEntry(topic.Entry.ToString(), topic.Kind, source,
-                FindNearestLandmark(speaker.Anchor.position).Name, topic.Answer);
-        }
-
-        private void HandleChoiceInput(Keyboard keyboard)
-        {
-            if (shownEvidence != null)
+            bool observation = topic.Kind == EntryKind.Observação;
+            bool registered = false;
+            if (topic.Entry != EntryId.None)
             {
-                if (keyboard.enterKey.wasPressedThisFrame)
-                    shownEvidence = null;
-                return;
+                string source = observation ? "Manga de Ivo Batista" : speaker.Name;
+                registered = RegisterEntry(topic.Entry.ToString(), topic.Kind, source,
+                    FindNearestLandmark(speaker.Anchor.position).Name, topic.Answer);
             }
 
-            int count = CountChoices();
-            if (keyboard.downArrowKey.wasPressedThisFrame)
-                focusedChoice = (focusedChoice + 1) % count;
-            if (keyboard.upArrowKey.wasPressedThisFrame)
-                focusedChoice = focusedChoice < 0 ? count - 1 : (focusedChoice + count - 1) % count;
-
-            if (!keyboard.enterKey.wasPressedThisFrame) return;
-            if (reply != null && focusedChoice < 0)
-            {
-                reply = null;
-                return;
-            }
-
-            int chosen = Mathf.Max(0, focusedChoice);
-            if (chosen == count - 1)
-            {
-                OpenEvidencePicker();
-                return;
-            }
-
-            foreach (var topic in speaker.Topics)
-            {
-                if (IsAvailable(topic) && chosen-- == 0)
-                {
-                    SelectTopic(topic);
-                    return;
-                }
-            }
-        }
-
-        private int CountChoices()
-        {
-            int count = 1;
-            if (reply == null)
-                foreach (var topic in speaker.Topics)
-                    if (IsAvailable(topic)) count++;
-            return count;
+            BeginExchange();
+            if (!observation) AddLine(LineKind.Question, topic.Question);
+            AddLine(observation ? LineKind.Observation : LineKind.Speech, topic.Answer, registered);
+            askedTopics.Add(topic);
+            FocusNextTopic();
         }
 
         private void OnDisable()
@@ -358,8 +309,8 @@ namespace Freyja.Prototype
 
         private void OnDestroy()
         {
-            Destroy(subtitleGradient);
-            Destroy(choiceBackground);
+            Destroy(columnShade);
+            foreach (Texture2D portrait in tonedPortraits) Destroy(portrait);
             Destroy(focusBackground);
             DestroyNotebookStyles();
         }
@@ -383,7 +334,7 @@ namespace Freyja.Prototype
             else if (readingInventory)
                 DrawInventoryPanel(width, height);
             else if (speaker != null)
-                DrawConversation(width, height);
+                DrawConversationColumn(width, height);
             else if (exploring)
                 DrawExplorationPrompts(width, height);
 
@@ -486,126 +437,14 @@ namespace Freyja.Prototype
             inventoryBack.hover.textColor = inventoryBack.active.textColor = Color.white;
         }
 
-        private void DrawConversation(float width, float height)
-        {
-            const float rowHeight = 26f;
-            const float rowPitch = 30f;
-            const float actionHeight = 24f;
-            const float bottom = 18f;
-
-            float textWidth = Mathf.Min(640f, width - 70f);
-            float left = (width - textWidth) * 0.5f;
-            subtitleLine.fontSize = Mathf.RoundToInt(24f * IslandInterfacePanels.SubtitleScale);
-            string reaction = shownEvidence == null ? null : ReactionTo(shownEvidence);
-            string line = reaction ?? reply?.Answer ?? speaker.Greeting;
-            float lineHeight = subtitleLine.CalcHeight(new GUIContent(line), textWidth);
-            bool hasReply = reply != null || shownEvidence != null;
-            int choiceCount = shownEvidence != null ? 0 : CountChoices();
-            float actionsY = height - bottom - actionHeight;
-            float choicesY = actionsY - choiceCount * rowPitch;
-            float lineY = choicesY - lineHeight - 9f;
-            float nameY = lineY - 23f;
-
-            GUI.DrawTexture(new Rect(0, nameY - 42f, width, height - nameY + 42f), subtitleGradient);
-            GUI.Label(new Rect(left, nameY, textWidth, 21f),
-                reaction == null && reply?.Kind == EntryKind.Observação ? "Observação" : speaker.Name, subtitleName);
-            if (shownEvidence != null && reaction == null)
-                GUI.Label(new Rect(left + textWidth - 260f, nameY, 260f, 21f),
-                    "Pista mostrada · " + shownEvidence.Source, subtitleExit);
-            GUI.Label(new Rect(left, lineY, textWidth, lineHeight), line, subtitleLine);
-
-            if (GUI.Button(new Rect(left + textWidth - 156f, actionsY, 156f, actionHeight),
-                    shownEvidence != null ? "Encerrar conversa" : "Encerrar conversa  ·  Esc", subtitleExit))
-            {
-                ClosePanel();
-                return;
-            }
-
-            if (hasReply && GUI.Button(new Rect(left, actionsY, 180f, actionHeight),
-                    shownEvidence != null ? "‹  Voltar à conversa" : "‹  Voltar aos assuntos", subtitleChoice))
-            {
-                if (shownEvidence != null)
-                    shownEvidence = null;
-                else
-                {
-                    reply = null;
-                    focusedChoice = -1;
-                }
-                return;
-            }
-
-            if (shownEvidence != null) return;
-
-            int index = 0;
-            if (reply == null)
-            {
-                foreach (var topic in speaker.Topics)
-                {
-                    if (!IsAvailable(topic)) continue;
-                    var style = index == Mathf.Max(0, focusedChoice) ? subtitleFocus : subtitleChoice;
-                    var row = new Rect(left, choicesY + index * rowPitch, textWidth, rowHeight);
-                    if (GUI.Button(row, topic.Question, style))
-                    {
-                        SelectTopic(topic);
-                        return;
-                    }
-                    index++;
-                }
-            }
-
-            if (GUI.Button(new Rect(left, choicesY + index * rowPitch, textWidth, rowHeight),
-                    "Mostrar pista", index == focusedChoice ? subtitleFocus : subtitleChoice))
-                OpenEvidencePicker();
-        }
-
         private void InitializeStyles()
         {
             if (promptStyle != null) return;
             promptStyle = new GUIStyle(GUI.skin.box) { fontSize = 17, alignment = TextAnchor.MiddleCenter };
             promptStyle.normal.textColor = new Color(0.92f, 0.93f, 0.87f);
 
-            subtitleGradient = CreateGradient();
-            choiceBackground = CreateSwatch(new Color(0.025f, 0.045f, 0.055f, 0.42f));
             focusBackground = CreateSwatch(new Color(0.17f, 0.32f, 0.40f, 0.94f));
-            subtitleName = new GUIStyle(GUI.skin.label) { fontSize = 18, fontStyle = FontStyle.Bold };
-            subtitleName.normal.textColor = new Color(0.68f, 0.84f, 0.92f);
-            subtitleLine = new GUIStyle(GUI.skin.label) { fontSize = 24, wordWrap = true };
-            subtitleLine.normal.textColor = IslandUiArt.Ivory;
-            subtitleLine.font = subtitleName.font = IslandUiArt.Serif;
-            subtitleChoice = new GUIStyle
-            {
-                font = GUI.skin.label.font,
-                fontSize = 16,
-                alignment = TextAnchor.MiddleLeft,
-                padding = new RectOffset(10, 10, 0, 0)
-            };
-            subtitleChoice.normal.background = choiceBackground;
-            subtitleChoice.normal.textColor = new Color(0.91f, 0.94f, 0.95f);
-            subtitleChoice.hover.background = subtitleChoice.active.background = focusBackground;
-            subtitleChoice.hover.textColor = subtitleChoice.active.textColor = Color.white;
-            subtitleFocus = new GUIStyle(subtitleChoice);
-            subtitleFocus.normal.background = focusBackground;
-            subtitleFocus.normal.textColor = Color.white;
-            subtitleExit = new GUIStyle(subtitleChoice) { fontSize = 13, alignment = TextAnchor.MiddleRight };
-            subtitleExit.normal.background = null;
-            subtitleExit.normal.textColor = new Color(0.77f, 0.83f, 0.85f);
-        }
-
-        private static Texture2D CreateGradient()
-        {
-            const int height = 64;
-            var gradient = new Texture2D(1, height, TextureFormat.RGBA32, false)
-            {
-                wrapMode = TextureWrapMode.Clamp,
-                filterMode = FilterMode.Bilinear
-            };
-            for (int y = 0; y < height; y++)
-            {
-                float opacity = 0.98f * Mathf.SmoothStep(0f, 1f, (1f - y / (height - 1f)) * 1.17f);
-                gradient.SetPixel(0, y, new Color(0.018f, 0.029f, 0.036f, opacity));
-            }
-            gradient.Apply(false, true);
-            return gradient;
+            InitializeConversationStyles();
         }
 
         private static Texture2D CreateSwatch(Color color)
