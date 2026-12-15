@@ -6,4 +6,4 @@
 - [x] T004 Compilação e Console.
 - [x] T005 Play Mode: três moradores, quatro rotações, venda, 16:9 e 4:3, 100% e 140%.
 - [x] T006 Capturas e validation.md.
-- [ ] T007 Integração verificada na main.
+- [x] T007 Integração verificada na main.
