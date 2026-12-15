@@ -35,6 +35,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofInkFade;     // x = início do fade (m), y = fim (m), z = opacidade mínima
     float4 _ProofDither;      // x = níveis por canal, y = tamanho do bloco (px), z = força, w = mistura monocromática
     float4 _ProofHalftone;    // x = célula (px), y = limiar de luminância, z = força, w = hachura (0..1)
+    float4 _ProofGradeEx;     // x = pivô do contraste (0,5 de dia; desce à noite para não esmagar os pretos)
     float4 _ProofDitherOff;   // xy = deslocamento do padrão em pixels (ancora na cena)
     float4 _ProofInkTime;     // x = quadro (boil), y = oscilação, z = falhas no traço
 
@@ -216,7 +217,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
         float3 rgb = c.rgb * _ProofGrade.w;
         float lum = dot(rgb, float3(0.299, 0.587, 0.114));
         rgb = lerp(lum.xxx, rgb, _ProofGrade.x);
-        rgb = (rgb - 0.5) * _ProofGrade.y + 0.5;
+        rgb = (rgb - _ProofGradeEx.x) * _ProofGrade.y + _ProofGradeEx.x;
         float lum2 = dot(saturate(rgb), float3(0.299, 0.587, 0.114));
         rgb += _ProofVignette.w * (1.0 - saturate(rgb)) * (1.0 - lum2); // levanta as sombras
         rgb *= float3(1.0 + _ProofGrade.z * 0.12, 1.0, 1.0 - _ProofGrade.z * 0.12);

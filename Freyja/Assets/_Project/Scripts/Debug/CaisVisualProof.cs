@@ -74,6 +74,7 @@ namespace Freyja.Debugging
         private static readonly int InkParams = Shader.PropertyToID("_ProofInk");
         private static readonly int InkFade = Shader.PropertyToID("_ProofInkFade");
         private static readonly int HalftoneParams = Shader.PropertyToID("_ProofHalftone");
+        private static readonly int GradeEx = Shader.PropertyToID("_ProofGradeEx");
         private static readonly int DitherParams = Shader.PropertyToID("_ProofDither");
         private static readonly int DitherOffset = Shader.PropertyToID("_ProofDitherOff");
         private static readonly int InkTime = Shader.PropertyToID("_ProofInkTime");
@@ -109,6 +110,12 @@ namespace Freyja.Debugging
         [SerializeField, Range(0.2f, 1.4f)] private float vignetteRadius = 0.7f;
         [SerializeField, Range(0.05f, 1f)] private float vignetteSoftness = 0.6f;
         [SerializeField, Range(0f, 0.6f)] private float gradeLift = 0f;
+        [SerializeField, Range(0f, 1f)] private float nightBoost = 0f; // reforço automático quando o ambiente escurece (noite/entardecer)
+        [SerializeField, Range(0f, 1f)] private float nightExposure = 0.5f;
+        [SerializeField, Range(0f, 0.3f)] private float nightLift = 0.03f;
+        [SerializeField, Range(0f, 0.6f)] private float nightBloom = 0.1f;
+        [SerializeField, Range(0.02f, 0.5f)] private float nightPivot = 0.12f;
+        private float nightFactor;
         [SerializeField, Range(0f, 2f)] private float saturation = 1.1f;
         [SerializeField, Range(0.5f, 1.5f)] private float contrast = 1.08f;
         [SerializeField, Range(-1f, 1f)] private float temperature = 0.15f;
@@ -207,7 +214,7 @@ namespace Freyja.Debugging
         {
             aoRadius = 0.5f; aoIntensity = 0.4f; aoBias = 0.03f;
             bloomThreshold = 0.65f; bloomKnee = 0.5f; bloomIntensity = 0.6f; bloomRadius = 2f; bloomIterations = 3;
-            vignetteIntensity = 0.3f; vignetteRadius = 0.75f; vignetteSoftness = 0.6f; gradeLift = 0.1f;
+            vignetteIntensity = 0.3f; vignetteRadius = 0.75f; vignetteSoftness = 0.6f; gradeLift = 0.1f; nightBoost = 1f;
             saturation = 1.15f; contrast = 1.08f; temperature = 0.2f; exposure = 1.05f;
             fogStart = 40f; fogEnd = 140f; fogStrength = 0.2f;
             rampStrength = 0.12f;
@@ -299,6 +306,8 @@ namespace Freyja.Debugging
             // A cor da névoa acompanha a hora do dia (ambiente do relógio).
             Color ambient = RenderSettings.ambientEquatorColor;
             Shader.SetGlobalColor(FogColor, Color.Lerp(ambient, Color.white, 0.35f));
+            // Fator de noite 0..1 a partir da luminância do ambiente (meio-dia ≈ 0,53; 18 h ≈ 0,40; 22 h ≈ 0,38).
+            nightFactor = Mathf.Round(Mathf.Clamp01((0.5f - ambient.grayscale) / 0.12f) * 20f) / 20f * nightBoost;
 
             if ((effects & Effects.Ramp) != 0) UpdateRamp();
             if ((effects & (Effects.Dither | Effects.Halftone)) != 0)
@@ -373,11 +382,12 @@ namespace Freyja.Debugging
                 h = h * 31 + (debugView ? 1 : 0);
                 h = h * 31 + aoSamples;
                 h = h * 31 + bloomIterations;
-                Add(cam.fieldOfView); Add(cam.orthographicSize); Add(cam.farClipPlane);
+                Add(cam.fieldOfView); Add(cam.orthographicSize); Add(cam.farClipPlane); Add(nightFactor);
                 Add(aoRadius); Add(aoIntensity); Add(aoBias);
                 Add(bloomThreshold); Add(bloomKnee); Add(bloomIntensity); Add(bloomRadius);
                 Add(vignetteIntensity); Add(vignetteRadius); Add(vignetteSoftness);
                 Add(saturation); Add(contrast); Add(temperature); Add(exposure);
+                Add(gradeLift); Add(nightBoost); Add(nightExposure); Add(nightLift); Add(nightBloom); Add(nightPivot);
                 Add(fogStart); Add(fogEnd); Add(fogStrength);
                 Add(outlineThickness); Add(outlineDepth); Add(outlineNormal); Add(outlineStrength);
                 Add(dofFocus); Add(dofRange); Add(dofStrength); Add(dofRadius);
@@ -447,7 +457,7 @@ namespace Freyja.Debugging
 
             void ComputeBloomMap(RenderTargetIdentifier src)
             {
-                buffer.SetGlobalVector(BloomParams, new Vector4(bloomThreshold, bloomKnee, bloomIntensity, bloomRadius));
+                buffer.SetGlobalVector(BloomParams, new Vector4(Mathf.Max(0f, bloomThreshold - nightBloom * nightFactor), bloomKnee, bloomIntensity * (1f + nightBloom * 2f * nightFactor), bloomRadius));
                 buffer.SetGlobalVector(Texel, fullTexel);
                 buffer.Blit(src, BloomA, material, PassBloomPre);
                 buffer.SetGlobalVector(Texel, halfTexel);
@@ -535,8 +545,9 @@ namespace Freyja.Debugging
                 if ((effects & Effects.Grade) != 0)
                     steps.Add((src, dst) =>
                     {
-                        buffer.SetGlobalVector(GradeParams, new Vector4(saturation, contrast, temperature, exposure));
-                        buffer.SetGlobalVector(VignetteParams, new Vector4(vignetteIntensity, vignetteRadius, vignetteSoftness, gradeLift));
+                        buffer.SetGlobalVector(GradeEx, new Vector4(Mathf.Lerp(0.5f, nightPivot, nightFactor), 0f, 0f, 0f));
+                        buffer.SetGlobalVector(GradeParams, new Vector4(saturation, contrast, temperature, exposure * (1f + nightExposure * nightFactor)));
+                        buffer.SetGlobalVector(VignetteParams, new Vector4(vignetteIntensity, vignetteRadius, vignetteSoftness, Mathf.Lerp(gradeLift, nightLift, nightFactor)));
                         buffer.Blit(src, dst, material, PassGrade);
                     });
             }
@@ -578,7 +589,7 @@ namespace Freyja.Debugging
             return $"effects={effects} debugView={debugView} " +
                    $"ao(radius={F(aoRadius)}, intensity={F(aoIntensity)}, bias={F(aoBias)}, samples={aoSamples}) " +
                    $"bloom(threshold={F(bloomThreshold)}, knee={F(bloomKnee)}, intensity={F(bloomIntensity)}, radius={F(bloomRadius)}, iterations={bloomIterations}) " +
-                   $"grade(lift={F(gradeLift)}, vignette={F(vignetteIntensity)}/{F(vignetteRadius)}/{F(vignetteSoftness)}, sat={F(saturation)}, contrast={F(contrast)}, temp={F(temperature)}, exposure={F(exposure)}) " +
+                   $"grade(lift={F(gradeLift)}, nightBoost={F(nightBoost)}/{F(nightExposure)}/{F(nightLift)}/{F(nightBloom)}, vignette={F(vignetteIntensity)}/{F(vignetteRadius)}/{F(vignetteSoftness)}, sat={F(saturation)}, contrast={F(contrast)}, temp={F(temperature)}, exposure={F(exposure)}) " +
                    $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
                    $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
                    $"ramp(strength={F(rampStrength)}) bands(count={bandCount}, softness={F(bandSoftness)}, strength={F(bandStrength)}) " +
@@ -698,6 +709,11 @@ namespace Freyja.Debugging
                 vignetteRadius = Slider("Raio", vignetteRadius, 0.2f, 1.4f);
                 vignetteSoftness = Slider("Suavidade", vignetteSoftness, 0.05f, 1f);
                 gradeLift = Slider("Levantar sombras", gradeLift, 0f, 0.6f);
+                nightBoost = Slider("Reforço à noite (auto)", nightBoost, 0f, 1f);
+                nightExposure = Slider("  noite: exposição", nightExposure, 0f, 1f);
+                nightLift = Slider("  noite: levantar sombras", nightLift, 0f, 0.3f);
+                nightBloom = Slider("  noite: bloom", nightBloom, 0f, 0.6f);
+                nightPivot = Slider("  noite: pivô do contraste", nightPivot, 0.02f, 0.5f);
                 saturation = Slider("Saturação", saturation, 0f, 2f);
                 contrast = Slider("Contraste", contrast, 0.5f, 1.5f);
                 temperature = Slider("Temperatura", temperature, -1f, 1f);
