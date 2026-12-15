@@ -70,6 +70,7 @@ namespace Freyja.Debugging
         private static readonly int RampLight = Shader.PropertyToID("_ProofRampLight");
         private static readonly int BandsParams = Shader.PropertyToID("_ProofBands");
         private static readonly int InkParams = Shader.PropertyToID("_ProofInk");
+        private static readonly int InkFade = Shader.PropertyToID("_ProofInkFade");
         private static readonly int InkTime = Shader.PropertyToID("_ProofInkTime");
 
         // Paleta por hora (0, 6, 12, 18 h): sombra e luz. O meio é a média.
@@ -131,6 +132,9 @@ namespace Freyja.Debugging
         [SerializeField, Range(0f, 24f)] private float inkBoilFps = 10f;
         [SerializeField, Range(0f, 1f)] private float inkWobble = 0.5f;
         [SerializeField, Range(0f, 1f)] private float inkGaps = 0.3f;
+        [SerializeField, Range(0f, 150f)] private float inkFadeStart = 20f;
+        [SerializeField, Range(1f, 200f)] private float inkFadeEnd = 90f;
+        [SerializeField, Range(0f, 1f)] private float inkFadeMin = 0.1f;
         [SerializeField, Range(1, 8)] private int paintRadius = 3;
         [SerializeField, Range(0f, 1f)] private float paintStrength = 1f;
 
@@ -237,6 +241,7 @@ namespace Freyja.Debugging
 
             if ((effects & Effects.Ramp) != 0) UpdateRamp();
             if ((effects & Effects.Ink) != 0)
+                Shader.SetGlobalVector(InkFade, new Vector4(inkFadeStart, inkFadeEnd, inkFadeMin, 0f));
                 Shader.SetGlobalVector(InkTime, new Vector4(inkBoilFps > 0f ? Mathf.Floor(Time.unscaledTime * inkBoilFps) : 0f, inkWobble, inkGaps, 0f));
 
             int hash = ComputeHash();
@@ -490,7 +495,7 @@ namespace Freyja.Debugging
                    $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
                    $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
                    $"ramp(strength={F(rampStrength)}) bands(count={bandCount}, softness={F(bandSoftness)}, strength={F(bandStrength)}) " +
-                   $"ink(thickness={F(inkThickness)}, depth={F(inkDepth)}, normal={F(inkNormal)}, strength={F(inkStrength)}, boilFps={F(inkBoilFps)}, wobble={F(inkWobble)}, gaps={F(inkGaps)}) " +
+                   $"ink(thickness={F(inkThickness)}, depth={F(inkDepth)}, normal={F(inkNormal)}, strength={F(inkStrength)}, boilFps={F(inkBoilFps)}, wobble={F(inkWobble)}, gaps={F(inkGaps)}, fadeStart={F(inkFadeStart)}, fadeEnd={F(inkFadeEnd)}, fadeMin={F(inkFadeMin)}) " +
                    $"paint(radius={paintRadius}, strength={F(paintStrength)}) " +
                    $"dof(focus={F(dofFocus)}, range={F(dofRange)}, strength={F(dofStrength)}, radius={F(dofRadius)}) " +
                    $"hora={(holdHour ? F(heldHour) : "livre")} camera(ortho={cam.orthographic}, size={F(cam.orthographicSize)}, fov={F(cam.fieldOfView)}, {cam.pixelWidth}x{cam.pixelHeight})";
@@ -549,6 +554,9 @@ namespace Freyja.Debugging
                 inkBoilFps = Slider("Boil (quadros/s)", inkBoilFps, 0f, 24f);
                 inkWobble = Slider("Oscilação", inkWobble, 0f, 1f);
                 inkGaps = Slider("Falhas no traço", inkGaps, 0f, 1f);
+                inkFadeStart = Slider("Fade: início (m)", inkFadeStart, 0f, 150f);
+                inkFadeEnd = Slider("Fade: fim (m)", inkFadeEnd, 1f, 200f);
+                inkFadeMin = Slider("Fade: opacidade mín.", inkFadeMin, 0f, 1f);
             }
 
             if (EffectToggle(Effects.Paint, "Filtro pictórico (Kuwahara)"))

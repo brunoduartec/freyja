@@ -32,6 +32,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofRampLight;
     float4 _ProofBands;       // x = nº de bandas, y = suavidade, z = força
     float4 _ProofInk;         // x = espessura (px), y = limiar de profundidade, z = limiar de normal, w = força
+    float4 _ProofInkFade;     // x = início do fade (m), y = fim (m), z = opacidade mínima
     float4 _ProofInkTime;     // x = quadro (boil), y = oscilação, z = falhas no traço
 
     struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -342,7 +343,8 @@ Shader "Hidden/Freyja/CaisVisualProof"
         float gap = Hash1(cell + 17.0, frame * 1.7);
         edge *= lerp(1.0, step(0.3, gap), _ProofInkTime.z); // falhas no traço
         float3 ink = c.rgb * 0.12 + float3(0.02, 0.015, 0.035);
-        c.rgb = lerp(c.rgb, ink, edge * _ProofInk.w);
+        float fade = lerp(1.0, _ProofInkFade.z, smoothstep(_ProofInkFade.x, max(_ProofInkFade.y, _ProofInkFade.x + 0.01), dC)); // Sable: traço some com a distância
+        c.rgb = lerp(c.rgb, ink, edge * _ProofInk.w * fade);
         return c;
     }
     ENDCG

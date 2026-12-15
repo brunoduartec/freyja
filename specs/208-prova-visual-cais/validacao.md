@@ -73,3 +73,9 @@ Três efeitos novos no painel F4, sem borrar a imagem: **Rampa de cor por hora**
 - **Rampa** (`ink-1-rampa.png`): com força 0,45 desbotava as cores; padrão baixou para 0,3. Efeito discreto, mais útil à noite/entardecer.
 - **Os três juntos** (`ink-5-combinado-v2.png`): sombras muito escuras, fachadas claras estouradas e cor perdida — passa do ponto. Recomendável usar a tinta sozinha ou com rampa leve.
 Console: sem erro novo dos efeitos. Medição de custo não refeita para estes passes.
+
+## Contorno de tinta com fade por distância (ref. Sable) — 2026-12-15
+- Novo `_ProofInkFade` (início 20 m, fim 90 m, opacidade mín. 0,1) no passe de tinta; 3 sliders no painel F4 e no "Copiar valores".
+- Shader e componente compilam sem erro; Console sem erros após Play limpo (o flood de `CoastalGrass.cs:81` só aparece no primeiro Play após recompilar, pré-existente).
+- Evidência: `evidencias/ink-7-fade.png` (com fade) vs `evidencias/ink-7-sem-fade.png` (opacidade mín. 1). Com fade, a vila e a colina ao fundo perdem o traço; o píer segue marcado.
+- Não medido: custo em ms; câmera de gameplay isométrica; noite.
