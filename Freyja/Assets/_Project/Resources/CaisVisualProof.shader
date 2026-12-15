@@ -1,7 +1,7 @@
 // Prova visual 208: ambient occlusion e bloom escritos à mão para o pipeline Built-in.
 // Passes (índice): 0 AO, 1 AO blur H, 2 AO blur V, 3 AO aplicar,
 // 4 bloom prefiltro, 5 blur H (bloom/DoF), 6 blur V (bloom/DoF), 7 bloom compor, 8 só bloom (depuração),
-// 9 reduzir (DoF), 10 DoF compor, 11 vinheta + correção de cor, 12 névoa, 13 contorno, 14 filtro pictórico (Kuwahara).
+// 9 reduzir (DoF), 10 DoF compor, 11 vinheta + correção de cor, 12 névoa, 13 contorno, 14 filtro pictórico (Kuwahara), 15 rampa de cor por hora, 16 bandas de sombra, 17 contorno de tinta (irregular, com boil).
 Shader "Hidden/Freyja/CaisVisualProof"
 {
     Properties { _MainTex ("Image", 2D) = "white" {} }
@@ -26,6 +26,13 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofFogParams;   // x = início (m), y = fim (m), z = força
     float4 _ProofOutline;     // x = espessura (px), y = limiar de profundidade, z = limiar de normal, w = força
     float4 _ProofPaint;       // x = raio (px, inteiro), y = força (mistura com o original)
+    float4 _ProofRamp;        // x = força
+    float4 _ProofRampShadow;  // rgb por hora
+    float4 _ProofRampMid;
+    float4 _ProofRampLight;
+    float4 _ProofBands;       // x = nº de bandas, y = suavidade, z = força
+    float4 _ProofInk;         // x = espessura (px), y = limiar de profundidade, z = limiar de normal, w = força
+    float4 _ProofInkTime;     // x = quadro (boil), y = oscilação, z = falhas no traço
 
     struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
 
@@ -281,6 +288,63 @@ Shader "Hidden/Freyja/CaisVisualProof"
         original.rgb = lerp(original.rgb, result, _ProofPaint.y);
         return original;
     }
+
+    fixed4 fragRamp(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float3 w = float3(0.299, 0.587, 0.114);
+        float lum = dot(c.rgb, w);
+        float3 ramp = lum < 0.5 ? lerp(_ProofRampShadow.rgb, _ProofRampMid.rgb, lum * 2.0)
+                                : lerp(_ProofRampMid.rgb, _ProofRampLight.rgb, (lum - 0.5) * 2.0);
+        ramp *= lum / max(dot(ramp, w), 1e-3); // mantém a luminância, troca só o matiz
+        c.rgb = lerp(c.rgb, saturate(ramp), _ProofRamp.x);
+        return c;
+    }
+
+    fixed4 fragBands(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float lum = dot(c.rgb, float3(0.299, 0.587, 0.114));
+        float b = lum * _ProofBands.x;
+        float level = (floor(b) + smoothstep(1.0 - max(_ProofBands.y, 0.01), 1.0, frac(b))) / _ProofBands.x;
+        float scale = level / max(lum, 1e-3);
+        c.rgb *= lerp(1.0, scale, _ProofBands.z);
+        return c;
+    }
+
+    float Hash1(float2 p, float k)
+    {
+        return frac(sin(dot(p, float2(127.1, 311.7)) + k * 74.7) * 43758.5453);
+    }
+
+    fixed4 fragInk(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float3 nC;
+        float dC = SampleDepthNormal(i.uv, nC);
+        if (dC >= _ProjectionParams.z * 0.999) return c;
+        float2 pix = floor(i.uv / _ProofTexel.xy);
+        float2 cell = floor(pix / 4.0);                 // traços em blocos de 4 px
+        float frame = _ProofInkTime.x;
+        float edge = 0.0;
+        float2 dirs[4] = { float2(1, 0), float2(-1, 0), float2(0, 1), float2(0, -1) };
+        for (int k = 0; k < 4; k++)
+        {
+            float wob = 1.0 + (Hash1(cell, k + frame * 3.1) - 0.5) * 2.0 * _ProofInkTime.y;
+            float2 o = round(dirs[k] * max(_ProofInk.x * wob, 1.0)) * _ProofTexel.xy; // sempre em pixels inteiros
+            float3 n;
+            float d = SampleDepthNormal(i.uv + o, n);
+            float rel = abs(d - dC) / max(dC, 0.1);
+            float de = smoothstep(_ProofInk.y, _ProofInk.y * 2.0, rel);
+            float ne = smoothstep(_ProofInk.z, _ProofInk.z + 0.3, 1.0 - dot(n, nC));
+            edge = max(edge, max(de, ne));
+        }
+        float gap = Hash1(cell + 17.0, frame * 1.7);
+        edge *= lerp(1.0, step(0.3, gap), _ProofInkTime.z); // falhas no traço
+        float3 ink = c.rgb * 0.12 + float3(0.02, 0.015, 0.035);
+        c.rgb = lerp(c.rgb, ink, edge * _ProofInk.w);
+        return c;
+    }
     ENDCG
 
     SubShader
@@ -352,6 +416,19 @@ Shader "Hidden/Freyja/CaisVisualProof"
             #pragma vertex vert
             #pragma fragment fragKuwahara
             #pragma target 3.5
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragRamp
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragBands
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragInk
+            #pragma target 3.0
         ENDCG }
     }
     Fallback Off

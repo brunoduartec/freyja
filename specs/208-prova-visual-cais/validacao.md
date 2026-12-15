@@ -65,3 +65,11 @@ Novo efeito **Filtro pictórico (Kuwahara, 4 quadrantes)** no painel F4 (raio 1�
 - Limitação: o filtro age em toda a imagem. Para manter o personagem nítido seria preciso mascarar por camada ou profundidade.
 - Custo não medido neste efeito; raio 6 faz 4×(raio+1)² ≈ 196 amostras por pixel (de ~100 no raio 4).
 Console: sem erros do filtro. Observado de novo uma rajada de `NullReferenceException` em `CoastalGrass.LateUpdate` ao sair do primeiro Play Mode após recompilar; um Play/Stop seguinte, sem mudanças, saiu limpo. Código preexistente, não relacionado à prova.
+
+## Atualização — caminho "pixel + atmosfera" (2026-12-15)
+Três efeitos novos no painel F4, sem borrar a imagem: **Rampa de cor por hora** (passe 15), **Bandas de sombra** (16) e **Contorno de tinta** (17: espessura em pixels inteiros, oscilação por bloco de 4 px, falhas no traço e "boil" a 10 quadros/s). Capturas `ink-*.png` (vista de exploração às 10 h e cais do menu).
+- **Tinta sozinha** (`ink-6-tinta-v2.png`): o melhor resultado — linhas escuras irregulares nas casas, janelas e beirais, com falhas, sem tocar na cor nem na nitidez do personagem.
+- **Bandas** (`ink-2-bandas.png`): visual gráfico e ilustrado, mas achata a textura da areia e deixa pontilhado onde a luminância cai perto de um limiar; padrão de suavidade subiu para 0,3.
+- **Rampa** (`ink-1-rampa.png`): com força 0,45 desbotava as cores; padrão baixou para 0,3. Efeito discreto, mais útil à noite/entardecer.
+- **Os três juntos** (`ink-5-combinado-v2.png`): sombras muito escuras, fachadas claras estouradas e cor perdida — passa do ponto. Recomendável usar a tinta sozinha ou com rampa leve.
+Console: sem erro novo dos efeitos. Medição de custo não refeita para estes passes.

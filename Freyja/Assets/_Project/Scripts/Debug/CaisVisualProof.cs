@@ -30,13 +30,16 @@ namespace Freyja.Debugging
             Outline = 1 << 4,
             Dof = 1 << 5,
             Paint = 1 << 6,   // filtro pictórico (Kuwahara)
-            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint
+            Ramp = 1 << 7,    // rampa de cor por hora do dia
+            Bands = 1 << 8,   // bandas de luminância
+            Ink = 1 << 9,     // contorno de tinta irregular com boil
+            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint | Ramp | Bands | Ink
         }
 
         // Passes do shader.
         private const int PassAo = 0, PassAoBlurH = 1, PassAoBlurV = 2, PassAoApply = 3,
             PassBloomPre = 4, PassBlurH = 5, PassBlurV = 6, PassBloomCompose = 7, PassBloomOnly = 8,
-            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14;
+            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17;
 
         private const string IslandScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
         private const int CostWindowFrames = 120;
@@ -61,6 +64,25 @@ namespace Freyja.Debugging
         private static readonly int FogParams = Shader.PropertyToID("_ProofFogParams");
         private static readonly int OutlineParams = Shader.PropertyToID("_ProofOutline");
         private static readonly int PaintParams = Shader.PropertyToID("_ProofPaint");
+        private static readonly int RampParams = Shader.PropertyToID("_ProofRamp");
+        private static readonly int RampShadow = Shader.PropertyToID("_ProofRampShadow");
+        private static readonly int RampMid = Shader.PropertyToID("_ProofRampMid");
+        private static readonly int RampLight = Shader.PropertyToID("_ProofRampLight");
+        private static readonly int BandsParams = Shader.PropertyToID("_ProofBands");
+        private static readonly int InkParams = Shader.PropertyToID("_ProofInk");
+        private static readonly int InkTime = Shader.PropertyToID("_ProofInkTime");
+
+        // Paleta por hora (0, 6, 12, 18 h): sombra e luz. O meio é a média.
+        private static readonly Color[] RampShadowKeys =
+        {
+            new Color(0.07f, 0.08f, 0.24f), new Color(0.30f, 0.20f, 0.40f),
+            new Color(0.17f, 0.25f, 0.42f), new Color(0.26f, 0.14f, 0.34f)
+        };
+        private static readonly Color[] RampLightKeys =
+        {
+            new Color(0.55f, 0.62f, 0.90f), new Color(1.00f, 0.72f, 0.55f),
+            new Color(1.00f, 0.95f, 0.80f), new Color(1.00f, 0.60f, 0.36f)
+        };
 
         [SerializeField] private Effects effects = Effects.None;
         [SerializeField] private bool debugView;
@@ -98,6 +120,17 @@ namespace Freyja.Debugging
         [SerializeField, Range(0f, 1f)] private float dofStrength = 0.8f;
         [SerializeField, Range(0.5f, 4f)] private float dofRadius = 2f;
 
+        [SerializeField, Range(0f, 1f)] private float rampStrength = 0.3f;
+        [SerializeField, Range(2, 8)] private int bandCount = 4;
+        [SerializeField, Range(0.01f, 0.5f)] private float bandSoftness = 0.3f;
+        [SerializeField, Range(0f, 1f)] private float bandStrength = 0.7f;
+        [SerializeField, Range(1f, 3f)] private float inkThickness = 2f;
+        [SerializeField, Range(0.002f, 0.2f)] private float inkDepth = 0.012f;
+        [SerializeField, Range(0.05f, 1f)] private float inkNormal = 0.2f;
+        [SerializeField, Range(0f, 1f)] private float inkStrength = 1f;
+        [SerializeField, Range(0f, 24f)] private float inkBoilFps = 10f;
+        [SerializeField, Range(0f, 1f)] private float inkWobble = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float inkGaps = 0.3f;
         [SerializeField, Range(1, 8)] private int paintRadius = 3;
         [SerializeField, Range(0f, 1f)] private float paintStrength = 1f;
 
@@ -202,6 +235,10 @@ namespace Freyja.Debugging
             Color ambient = RenderSettings.ambientEquatorColor;
             Shader.SetGlobalColor(FogColor, Color.Lerp(ambient, Color.white, 0.35f));
 
+            if ((effects & Effects.Ramp) != 0) UpdateRamp();
+            if ((effects & Effects.Ink) != 0)
+                Shader.SetGlobalVector(InkTime, new Vector4(inkBoilFps > 0f ? Mathf.Floor(Time.unscaledTime * inkBoilFps) : 0f, inkWobble, inkGaps, 0f));
+
             int hash = ComputeHash();
             if (!attached || hash != appliedHash)
             {
@@ -232,6 +269,21 @@ namespace Freyja.Debugging
             }
         }
 
+        // Cores da rampa acompanham a hora do dia (PreviewHour da prova ou hora real do relógio).
+        private void UpdateRamp()
+        {
+            float hour = clock != null ? (clock.PreviewHour ?? clock.Hour) : 12f;
+            float phase = Mathf.Repeat(hour, 24f) / 6f;
+            int a = Mathf.FloorToInt(phase) % 4;
+            int b = (a + 1) % 4;
+            float t = Mathf.SmoothStep(0f, 1f, phase - Mathf.Floor(phase));
+            Color shadow = Color.Lerp(RampShadowKeys[a], RampShadowKeys[b], t);
+            Color light = Color.Lerp(RampLightKeys[a], RampLightKeys[b], t);
+            Shader.SetGlobalColor(RampShadow, shadow);
+            Shader.SetGlobalColor(RampLight, light);
+            Shader.SetGlobalColor(RampMid, Color.Lerp(shadow, light, 0.5f));
+        }
+
         private int ComputeHash()
         {
             unchecked
@@ -253,6 +305,8 @@ namespace Freyja.Debugging
                 Add(outlineThickness); Add(outlineDepth); Add(outlineNormal); Add(outlineStrength);
                 Add(dofFocus); Add(dofRange); Add(dofStrength); Add(dofRadius);
                 h = h * 31 + paintRadius; Add(paintStrength);
+                h = h * 31 + bandCount; Add(rampStrength); Add(bandSoftness); Add(bandStrength);
+                Add(inkThickness); Add(inkDepth); Add(inkNormal); Add(inkStrength); Add(inkWobble); Add(inkGaps);
                 return h;
             }
         }
@@ -360,6 +414,13 @@ namespace Freyja.Debugging
                         buffer.SetGlobalVector(OutlineParams, new Vector4(outlineThickness, outlineDepth, outlineNormal, outlineStrength));
                         buffer.Blit(src, dst, material, PassOutline);
                     });
+                if ((effects & Effects.Ink) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(Texel, fullTexel);
+                        buffer.SetGlobalVector(InkParams, new Vector4(inkThickness, inkDepth, inkNormal, inkStrength));
+                        buffer.Blit(src, dst, material, PassInk);
+                    });
                 if (dof)
                     steps.Add((src, dst) =>
                     {
@@ -375,6 +436,18 @@ namespace Freyja.Debugging
                     });
                 if (bloom)
                     steps.Add((src, dst) => { ComputeBloomMap(src); buffer.Blit(src, dst, material, PassBloomCompose); });
+                if ((effects & Effects.Bands) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(BandsParams, new Vector4(bandCount, bandSoftness, bandStrength, 0f));
+                        buffer.Blit(src, dst, material, PassBands);
+                    });
+                if ((effects & Effects.Ramp) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(RampParams, new Vector4(rampStrength, 0f, 0f, 0f));
+                        buffer.Blit(src, dst, material, PassRamp);
+                    });
                 if ((effects & Effects.Grade) != 0)
                     steps.Add((src, dst) =>
                     {
@@ -416,6 +489,8 @@ namespace Freyja.Debugging
                    $"grade(vignette={F(vignetteIntensity)}/{F(vignetteRadius)}/{F(vignetteSoftness)}, sat={F(saturation)}, contrast={F(contrast)}, temp={F(temperature)}, exposure={F(exposure)}) " +
                    $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
                    $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
+                   $"ramp(strength={F(rampStrength)}) bands(count={bandCount}, softness={F(bandSoftness)}, strength={F(bandStrength)}) " +
+                   $"ink(thickness={F(inkThickness)}, depth={F(inkDepth)}, normal={F(inkNormal)}, strength={F(inkStrength)}, boilFps={F(inkBoilFps)}, wobble={F(inkWobble)}, gaps={F(inkGaps)}) " +
                    $"paint(radius={paintRadius}, strength={F(paintStrength)}) " +
                    $"dof(focus={F(dofFocus)}, range={F(dofRange)}, strength={F(dofStrength)}, radius={F(dofRadius)}) " +
                    $"hora={(holdHour ? F(heldHour) : "livre")} camera(ortho={cam.orthographic}, size={F(cam.orthographicSize)}, fov={F(cam.fieldOfView)}, {cam.pixelWidth}x{cam.pixelHeight})";
@@ -454,6 +529,27 @@ namespace Freyja.Debugging
             foreach (float preset in new[] { 6f, 9f, 12f, 18f, 22f })
                 if (GUILayout.Button(preset.ToString("0") + "h")) { heldHour = preset; holdHour = true; }
             GUILayout.EndHorizontal();
+
+            if (EffectToggle(Effects.Ramp, "Rampa de cor por hora"))
+                rampStrength = Slider("Força", rampStrength, 0f, 1f);
+
+            if (EffectToggle(Effects.Bands, "Bandas de sombra"))
+            {
+                bandCount = Mathf.RoundToInt(Slider("Nº de bandas", bandCount, 2, 8));
+                bandSoftness = Slider("Suavidade", bandSoftness, 0.01f, 0.5f);
+                bandStrength = Slider("Força", bandStrength, 0f, 1f);
+            }
+
+            if (EffectToggle(Effects.Ink, "Contorno de tinta (boil)"))
+            {
+                inkThickness = Slider("Espessura (px)", inkThickness, 1f, 3f);
+                inkDepth = Slider("Lim. profundidade", inkDepth, 0.002f, 0.2f);
+                inkNormal = Slider("Lim. normal", inkNormal, 0.05f, 1f);
+                inkStrength = Slider("Força", inkStrength, 0f, 1f);
+                inkBoilFps = Slider("Boil (quadros/s)", inkBoilFps, 0f, 24f);
+                inkWobble = Slider("Oscilação", inkWobble, 0f, 1f);
+                inkGaps = Slider("Falhas no traço", inkGaps, 0f, 1f);
+            }
 
             if (EffectToggle(Effects.Paint, "Filtro pictórico (Kuwahara)"))
             {
