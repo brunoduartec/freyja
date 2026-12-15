@@ -111,3 +111,10 @@ Console: sem erro novo dos efeitos. Medição de custo não refeita para estes p
 - **Iteração** (evidências `rue-0` a `rue-7` em `evidencias/`): o primeiro ajuste, com bandas, rampa 0,35 e meio-tom 0,35, esmagou a cena e o personagem virou silhueta (`rue-1`). Isolando por partes, as bandas e a rampa forte escureciam e dessaturavam (`rue-5`); tinta + grade + névoa sozinhos ficaram bons (`rue-4`). O resultado final é `rue-7-preset-final.png`.
 - Não verificado: noite e outras horas, outras áreas (praia, interior, ruas estreitas), movimento (estabilidade do meio-tom e do boil), custo em ms, legibilidade de rostos de NPCs e UI.
 - Observação do ambiente: havia dois processos do Unity abertos no mesmo projeto (PIDs 42825 e 47112); não foram iniciados por mim e não foram alterados. Algumas chamadas do MCP responderam com um assembly desatualizado até forçar a recompilação.
+
+## Preset Rue Valley — cena escura demais para 10h30 (feedback do usuário) — 2026-12-15
+- Medido nas capturas (luminância média / p10 das sombras): base sem efeitos **0,40 / 0,23**; preset anterior **0,30 / 0,07** (pretos esmagados, queda de 25%); tentativa com `levantar sombras 0,2` e exposição 1,15 **0,57 / 0,49** (lavado, sem contraste).
+- Novo parâmetro de correção de cor **"Levantar sombras"** (`gradeLift`, no F4 e em "Copiar valores"): `rgb += lift·(1−rgb)·(1−lum)`.
+- Preset final: lift 0,1, exposição 1,05, contraste 1,08, vinheta 0,3, névoa 0,2, meio-tom 0,25. Medido em `evidencias/rue-9-meio-termo.png` (hora 10,5): **média 0,46 / p10 0,33 / p90 0,62**, mais claro que a base e com contraste preservado. `rue-7` (antes) e `rue-8` (lavado) ficam como comparação.
+- Ocorrência do ambiente: a cena `Ilha_Principal` apareceu carregada com 0 objetos no Editor (arquivo no disco intacto, 13,8 MB, sem diff); reabri a cena do disco (`OpenScene`, sem alterações pendentes) e voltou com 18 raízes. Causa não investigada; havia dois processos do Unity no projeto.
+- Não verificado: outras horas (entardecer/noite) com o novo lift, outras áreas, movimento, custo em ms.

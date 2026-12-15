@@ -108,6 +108,7 @@ namespace Freyja.Debugging
         [SerializeField, Range(0f, 1.5f)] private float vignetteIntensity = 0.45f;
         [SerializeField, Range(0.2f, 1.4f)] private float vignetteRadius = 0.7f;
         [SerializeField, Range(0.05f, 1f)] private float vignetteSoftness = 0.6f;
+        [SerializeField, Range(0f, 0.6f)] private float gradeLift = 0f;
         [SerializeField, Range(0f, 2f)] private float saturation = 1.1f;
         [SerializeField, Range(0.5f, 1.5f)] private float contrast = 1.08f;
         [SerializeField, Range(-1f, 1f)] private float temperature = 0.15f;
@@ -206,14 +207,14 @@ namespace Freyja.Debugging
         {
             aoRadius = 0.5f; aoIntensity = 0.4f; aoBias = 0.03f;
             bloomThreshold = 0.65f; bloomKnee = 0.5f; bloomIntensity = 0.6f; bloomRadius = 2f; bloomIterations = 3;
-            vignetteIntensity = 0.5f; vignetteRadius = 0.7f; vignetteSoftness = 0.6f;
-            saturation = 1.15f; contrast = 1.1f; temperature = 0.2f; exposure = 1.12f;
-            fogStart = 40f; fogEnd = 140f; fogStrength = 0.35f;
+            vignetteIntensity = 0.3f; vignetteRadius = 0.75f; vignetteSoftness = 0.6f; gradeLift = 0.1f;
+            saturation = 1.15f; contrast = 1.08f; temperature = 0.2f; exposure = 1.05f;
+            fogStart = 40f; fogEnd = 140f; fogStrength = 0.2f;
             rampStrength = 0.12f;
             inkThickness = 2f; inkDepth = 0.012f; inkNormal = 0.55f; inkStrength = 0.9f;
             inkBoilFps = 8f; inkWobble = 0.6f; inkGaps = 0.35f;
             inkFadeStart = 25f; inkFadeEnd = 100f; inkFadeMin = 0.15f;
-            halftoneCell = 6; halftoneThreshold = 0.2f; halftoneStrength = 0.35f; halftoneHatch = 0.7f;
+            halftoneCell = 6; halftoneThreshold = 0.2f; halftoneStrength = 0.25f; halftoneHatch = 0.7f;
             SetEffects(Effects.AO | Effects.Bloom | Effects.Grade | Effects.Fog | Effects.Ramp | Effects.Halftone | Effects.Ink);
             ApplyRueValleyCamera();
         }
@@ -535,7 +536,7 @@ namespace Freyja.Debugging
                     steps.Add((src, dst) =>
                     {
                         buffer.SetGlobalVector(GradeParams, new Vector4(saturation, contrast, temperature, exposure));
-                        buffer.SetGlobalVector(VignetteParams, new Vector4(vignetteIntensity, vignetteRadius, vignetteSoftness, 0f));
+                        buffer.SetGlobalVector(VignetteParams, new Vector4(vignetteIntensity, vignetteRadius, vignetteSoftness, gradeLift));
                         buffer.Blit(src, dst, material, PassGrade);
                     });
             }
@@ -577,7 +578,7 @@ namespace Freyja.Debugging
             return $"effects={effects} debugView={debugView} " +
                    $"ao(radius={F(aoRadius)}, intensity={F(aoIntensity)}, bias={F(aoBias)}, samples={aoSamples}) " +
                    $"bloom(threshold={F(bloomThreshold)}, knee={F(bloomKnee)}, intensity={F(bloomIntensity)}, radius={F(bloomRadius)}, iterations={bloomIterations}) " +
-                   $"grade(vignette={F(vignetteIntensity)}/{F(vignetteRadius)}/{F(vignetteSoftness)}, sat={F(saturation)}, contrast={F(contrast)}, temp={F(temperature)}, exposure={F(exposure)}) " +
+                   $"grade(lift={F(gradeLift)}, vignette={F(vignetteIntensity)}/{F(vignetteRadius)}/{F(vignetteSoftness)}, sat={F(saturation)}, contrast={F(contrast)}, temp={F(temperature)}, exposure={F(exposure)}) " +
                    $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
                    $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
                    $"ramp(strength={F(rampStrength)}) bands(count={bandCount}, softness={F(bandSoftness)}, strength={F(bandStrength)}) " +
@@ -696,6 +697,7 @@ namespace Freyja.Debugging
                 vignetteIntensity = Slider("Vinheta", vignetteIntensity, 0f, 1.5f);
                 vignetteRadius = Slider("Raio", vignetteRadius, 0.2f, 1.4f);
                 vignetteSoftness = Slider("Suavidade", vignetteSoftness, 0.05f, 1f);
+                gradeLift = Slider("Levantar sombras", gradeLift, 0f, 0.6f);
                 saturation = Slider("Saturação", saturation, 0f, 2f);
                 contrast = Slider("Contraste", contrast, 0.5f, 1.5f);
                 temperature = Slider("Temperatura", temperature, -1f, 1f);

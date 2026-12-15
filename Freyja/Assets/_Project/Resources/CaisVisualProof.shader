@@ -217,6 +217,8 @@ Shader "Hidden/Freyja/CaisVisualProof"
         float lum = dot(rgb, float3(0.299, 0.587, 0.114));
         rgb = lerp(lum.xxx, rgb, _ProofGrade.x);
         rgb = (rgb - 0.5) * _ProofGrade.y + 0.5;
+        float lum2 = dot(saturate(rgb), float3(0.299, 0.587, 0.114));
+        rgb += _ProofVignette.w * (1.0 - saturate(rgb)) * (1.0 - lum2); // levanta as sombras
         rgb *= float3(1.0 + _ProofGrade.z * 0.12, 1.0, 1.0 - _ProofGrade.z * 0.12);
         float dist = length((i.uv - 0.5) * 2.0);
         float vig = smoothstep(_ProofVignette.y, _ProofVignette.y + max(_ProofVignette.z, 0.01), dist);
