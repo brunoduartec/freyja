@@ -57,3 +57,11 @@ Capturas (hora 12, menu do cais; `fx-base/grade/fog/outline/dof/todos.png`) com 
 Verificado: compilação e shader sem mensagens; `Effects.None` remove o buffer (0 buffers), `All` anexa 1; Play Mode limpo sem erros novos. Custo com o Editor a ~19 fps: sem efeitos 51,4 ms, todos 52,1 ms (+0,7 ms; inconclusivo, medir em build).
 Observado uma vez: rajada de `NullReferenceException` em `CoastalGrass.LateUpdate` (código existente, `submissions` nulo) durante uma recarga de scripts em Play Mode; não reproduz em Play Mode limpo.
 Não verificado: efeitos em movimento no gameplay, câmera experimental perspectiva/ortográfica com os novos efeitos, redimensionamento, noite com os novos efeitos.
+
+## Atualização — filtro pictórico (2026-12-15)
+Novo efeito **Filtro pictórico (Kuwahara, 4 quadrantes)** no painel F4 (raio 1–8 px, força 0–1), pass 14 do shader, aplicado logo depois do AO e antes de névoa/contorno. Capturas na vista de exploração (hora 12): `paint-0-base.png`, `paint-1-r3.png`, `paint-2-r6.png`.
+- Raio 3: suaviza o tijolo e as texturas, ainda legível; mudança modesta.
+- Raio 6: pedras viram manchas com aspecto de pincelada — o efeito "pintado" aparece —, mas **o personagem e detalhes pequenos perdem legibilidade** e as bordas do pavimento ficam borradas.
+- Limitação: o filtro age em toda a imagem. Para manter o personagem nítido seria preciso mascarar por camada ou profundidade.
+- Custo não medido neste efeito; raio 6 faz 4×(raio+1)² ≈ 196 amostras por pixel (de ~100 no raio 4).
+Console: sem erros do filtro. Observado de novo uma rajada de `NullReferenceException` em `CoastalGrass.LateUpdate` ao sair do primeiro Play Mode após recompilar; um Play/Stop seguinte, sem mudanças, saiu limpo. Código preexistente, não relacionado à prova.

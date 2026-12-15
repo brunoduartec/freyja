@@ -1,7 +1,7 @@
 // Prova visual 208: ambient occlusion e bloom escritos à mão para o pipeline Built-in.
 // Passes (índice): 0 AO, 1 AO blur H, 2 AO blur V, 3 AO aplicar,
 // 4 bloom prefiltro, 5 blur H (bloom/DoF), 6 blur V (bloom/DoF), 7 bloom compor, 8 só bloom (depuração),
-// 9 reduzir (DoF), 10 DoF compor, 11 vinheta + correção de cor, 12 névoa, 13 contorno.
+// 9 reduzir (DoF), 10 DoF compor, 11 vinheta + correção de cor, 12 névoa, 13 contorno, 14 filtro pictórico (Kuwahara).
 Shader "Hidden/Freyja/CaisVisualProof"
 {
     Properties { _MainTex ("Image", 2D) = "white" {} }
@@ -25,6 +25,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofFogColor;    // rgb
     float4 _ProofFogParams;   // x = início (m), y = fim (m), z = força
     float4 _ProofOutline;     // x = espessura (px), y = limiar de profundidade, z = limiar de normal, w = força
+    float4 _ProofPaint;       // x = raio (px, inteiro), y = força (mistura com o original)
 
     struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
 
@@ -245,6 +246,41 @@ Shader "Hidden/Freyja/CaisVisualProof"
         c.rgb = lerp(c.rgb, c.rgb * 0.2, edge * _ProofOutline.w);
         return c;
     }
+
+    // Filtro de Kuwahara (4 quadrantes): escolhe a média do quadrante de menor variância de luminância.
+    // Achata o detalhe em manchas, preservando as bordas fortes — efeito de pintura.
+    fixed4 fragKuwahara(v2f i) : SV_Target
+    {
+        fixed4 original = tex2D(_MainTex, i.uv);
+        int r = (int)_ProofPaint.x;
+        float2 t = _ProofTexel.xy;
+        float3 sumC[4] = { float3(0,0,0), float3(0,0,0), float3(0,0,0), float3(0,0,0) };
+        float sumL[4] = { 0, 0, 0, 0 };
+        float sumL2[4] = { 0, 0, 0, 0 };
+        [loop] for (int y = -r; y <= r; y++)
+        {
+            [loop] for (int x = -r; x <= r; x++)
+            {
+                float3 c = tex2Dlod(_MainTex, float4(i.uv + float2(x, y) * t, 0, 0)).rgb;
+                float l = dot(c, float3(0.299, 0.587, 0.114));
+                if (x <= 0 && y <= 0) { sumC[0] += c; sumL[0] += l; sumL2[0] += l * l; }
+                if (x >= 0 && y <= 0) { sumC[1] += c; sumL[1] += l; sumL2[1] += l * l; }
+                if (x <= 0 && y >= 0) { sumC[2] += c; sumL[2] += l; sumL2[2] += l * l; }
+                if (x >= 0 && y >= 0) { sumC[3] += c; sumL[3] += l; sumL2[3] += l * l; }
+            }
+        }
+        float n = (r + 1.0) * (r + 1.0);
+        float best = 1e9;
+        float3 result = original.rgb;
+        for (int k = 0; k < 4; k++)
+        {
+            float mean = sumL[k] / n;
+            float variance = sumL2[k] / n - mean * mean;
+            if (variance < best) { best = variance; result = sumC[k] / n; }
+        }
+        original.rgb = lerp(original.rgb, result, _ProofPaint.y);
+        return original;
+    }
     ENDCG
 
     SubShader
@@ -311,6 +347,11 @@ Shader "Hidden/Freyja/CaisVisualProof"
             #pragma vertex vert
             #pragma fragment fragOutline
             #pragma target 3.0
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragKuwahara
+            #pragma target 3.5
         ENDCG }
     }
     Fallback Off

@@ -29,13 +29,14 @@ namespace Freyja.Debugging
             Fog = 1 << 3,
             Outline = 1 << 4,
             Dof = 1 << 5,
-            All = AO | Bloom | Grade | Fog | Outline | Dof
+            Paint = 1 << 6,   // filtro pictórico (Kuwahara)
+            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint
         }
 
         // Passes do shader.
         private const int PassAo = 0, PassAoBlurH = 1, PassAoBlurV = 2, PassAoApply = 3,
             PassBloomPre = 4, PassBlurH = 5, PassBlurV = 6, PassBloomCompose = 7, PassBloomOnly = 8,
-            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13;
+            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14;
 
         private const string IslandScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
         private const int CostWindowFrames = 120;
@@ -59,6 +60,7 @@ namespace Freyja.Debugging
         private static readonly int FogColor = Shader.PropertyToID("_ProofFogColor");
         private static readonly int FogParams = Shader.PropertyToID("_ProofFogParams");
         private static readonly int OutlineParams = Shader.PropertyToID("_ProofOutline");
+        private static readonly int PaintParams = Shader.PropertyToID("_ProofPaint");
 
         [SerializeField] private Effects effects = Effects.None;
         [SerializeField] private bool debugView;
@@ -95,6 +97,9 @@ namespace Freyja.Debugging
         [SerializeField, Range(1f, 100f)] private float dofRange = 15f;
         [SerializeField, Range(0f, 1f)] private float dofStrength = 0.8f;
         [SerializeField, Range(0.5f, 4f)] private float dofRadius = 2f;
+
+        [SerializeField, Range(1, 8)] private int paintRadius = 3;
+        [SerializeField, Range(0f, 1f)] private float paintStrength = 1f;
 
         private Camera cam;
         private Freyja.Environment.CoastalDayNight clock;
@@ -247,6 +252,7 @@ namespace Freyja.Debugging
                 Add(fogStart); Add(fogEnd); Add(fogStrength);
                 Add(outlineThickness); Add(outlineDepth); Add(outlineNormal); Add(outlineStrength);
                 Add(dofFocus); Add(dofRange); Add(dofStrength); Add(dofRadius);
+                h = h * 31 + paintRadius; Add(paintStrength);
                 return h;
             }
         }
@@ -334,6 +340,13 @@ namespace Freyja.Debugging
             {
                 if (ao)
                     steps.Add((src, dst) => { ComputeAoMap(src); buffer.Blit(src, dst, material, PassAoApply); });
+                if ((effects & Effects.Paint) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(Texel, fullTexel);
+                        buffer.SetGlobalVector(PaintParams, new Vector4(paintRadius, paintStrength, 0f, 0f));
+                        buffer.Blit(src, dst, material, PassPaint);
+                    });
                 if ((effects & Effects.Fog) != 0)
                     steps.Add((src, dst) =>
                     {
@@ -403,6 +416,7 @@ namespace Freyja.Debugging
                    $"grade(vignette={F(vignetteIntensity)}/{F(vignetteRadius)}/{F(vignetteSoftness)}, sat={F(saturation)}, contrast={F(contrast)}, temp={F(temperature)}, exposure={F(exposure)}) " +
                    $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
                    $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
+                   $"paint(radius={paintRadius}, strength={F(paintStrength)}) " +
                    $"dof(focus={F(dofFocus)}, range={F(dofRange)}, strength={F(dofStrength)}, radius={F(dofRadius)}) " +
                    $"hora={(holdHour ? F(heldHour) : "livre")} camera(ortho={cam.orthographic}, size={F(cam.orthographicSize)}, fov={F(cam.fieldOfView)}, {cam.pixelWidth}x{cam.pixelHeight})";
         }
@@ -440,6 +454,12 @@ namespace Freyja.Debugging
             foreach (float preset in new[] { 6f, 9f, 12f, 18f, 22f })
                 if (GUILayout.Button(preset.ToString("0") + "h")) { heldHour = preset; holdHour = true; }
             GUILayout.EndHorizontal();
+
+            if (EffectToggle(Effects.Paint, "Filtro pictórico (Kuwahara)"))
+            {
+                paintRadius = Mathf.RoundToInt(Slider("Raio (px)", paintRadius, 1, 8));
+                paintStrength = Slider("Força", paintStrength, 0f, 1f);
+            }
 
             if (EffectToggle(Effects.AO, "AO (oclusão ambiente)"))
             {
