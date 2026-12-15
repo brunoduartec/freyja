@@ -28,9 +28,20 @@ namespace Freyja.Prototype
         private static readonly Color Navy = new Color32(13, 28, 39, 244);
         private static readonly Color Focus = new Color32(49, 88, 110, 255);
 
+        // Vista de chegada do menu: manhã com o sol atrás da câmera, batendo de frente na vila.
+        private const float TitleHour = 7.2f;
+        private const float TitleFov = 45f;
+        private const float TitleDriftSeconds = 48f;
+        private static readonly Vector3 TitleEye = new Vector3(353f, 10.5f, -87f);
+        private static readonly Vector3 TitleFocus = new Vector3(362f, 6f, -51f);
+
         internal static float SubtitleScale { get; private set; } = 1f;
         private Panel panel;
         private Panel returnTo;
+        private int selected;
+        private Vector2 lastPointer;
+        private float menuOpenedAt;
+        private bool titleView;
         private bool started;
         private bool enlarged;
         private bool recapture;
@@ -73,10 +84,20 @@ namespace Freyja.Prototype
                 return;
             }
 
+            if (titleView) DriftTitleView();
+
             var keyboard = Keyboard.current;
+            if (keyboard != null && panel is Panel.Title or Panel.Pause)
+            {
+                int count = MenuLabels.Length;
+                if (keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame)
+                    selected = (selected + 1) % count;
+                if (keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame)
+                    selected = (selected + count - 1) % count;
+            }
             if (keyboard?.enterKey.wasPressedThisFrame == true)
             {
-                if (panel is Panel.Title or Panel.Pause) Close(true);
+                if (panel is Panel.Title or Panel.Pause) ActivateMenu(selected);
                 else if (panel == Panel.DayEnd) AdvanceDay();
                 else if (panel == Panel.Inspection) enlarged = true;
                 return;
@@ -144,14 +165,26 @@ namespace Freyja.Prototype
 
             recapture = session.IsCaptured;
             panel = next;
+            selected = 0;
+            menuOpenedAt = Time.unscaledTime;
             session.SetModalOpen(true);
             if (next == Panel.Title)
             {
-                SetView(new Vector3(357f, 9f, -78f), new Vector3(364f, 2f, -51f), 45f);
-                if (lighting != null) lighting.PreviewHour = 6.35f;
+                titleView = true;
+                DriftTitleView();
+                if (lighting != null) lighting.PreviewHour = TitleHour;
             }
 
             return true;
+        }
+
+        private void DriftTitleView()
+        {
+            float phase = (Time.unscaledTime - menuOpenedAt) * 2f * Mathf.PI / TitleDriftSeconds;
+            var sway = new Vector3(Mathf.Sin(phase) * 1.6f, Mathf.Sin(phase * 2f) * 0.25f, 0f);
+            // Em telas mais estreitas a ilha vai para a direita, deixando céu e mar atrás do título.
+            float narrow = Mathf.InverseLerp(2f, 1.6f, Screen.width / (float)Mathf.Max(1, Screen.height));
+            SetView(TitleEye + sway, TitleFocus + sway * 0.4f + Vector3.left * (4.5f * narrow), TitleFov);
         }
 
         private void SetView(Vector3 position, Vector3 focus, float fov)
@@ -163,6 +196,7 @@ namespace Freyja.Prototype
 
         private void RestoreView()
         {
+            titleView = false;
             if (lighting != null) lighting.PreviewHour = null;
             deliveryFraming?.End();
             deliveryFraming = null;
@@ -203,35 +237,85 @@ namespace Freyja.Prototype
             GUI.matrix = previous;
         }
 
-        private void DrawMenu(float width, float height)
+        private static readonly string[] TitleLabels = { "Novo jogo", "Configurações", "Sair" };
+        private static readonly string[] PauseLabels = { "Continuar", "Configurações" };
+        private string[] MenuLabels => panel == Panel.Title ? TitleLabels : PauseLabels;
+
+        private void ActivateMenu(int option)
         {
-            bool titleScreen = panel == Panel.Title;
-            IslandUiArt.SideShade(new Rect(0, 0, width * .72f, height));
-            var area = new Rect(48, height * .135f, Mathf.Min(340, width * .50f), 340);
-            GUILayout.BeginArea(area);
-            GUILayout.Label(titleScreen ? "FREYJA" : "Pausa", title);
-            GUILayout.Space(19);
-            if (MenuOption(titleScreen ? "Novo jogo" : "Continuar", true))
-                Close(true);
-            if (MenuOption("Configurações"))
+            if (option == 0) Close(true);
+            else if (option == 1)
             {
                 returnTo = panel;
                 panel = Panel.Settings;
             }
-            if (titleScreen && MenuOption("Sair"))
-                Application.Quit();
-            GUILayout.EndArea();
+            else Application.Quit();
         }
 
-        private bool MenuOption(string label, bool primary = false)
+        private void DrawMenu(float width, float height)
         {
-            Rect row = GUILayoutUtility.GetRect(150, 40, GUILayout.ExpandWidth(true));
-            bool highlighted = primary || row.Contains(Event.current.mousePosition);
-            bool pressed = GUI.Button(row, label, menuOption);
+            bool titleScreen = panel == Panel.Title;
+            float age = titleScreen ? Time.unscaledTime - menuOpenedAt : 10f;
+            if (titleScreen)
+            {
+                // A câmera chega ao enquadramento sob o escuro e a cena se abre em seguida.
+                IslandUiArt.Fill(new Rect(0, 0, width, height), new Color(.026f, .038f, .05f, 1f - Ease(age, .45f, 1.6f)));
+                IslandUiArt.SideShade(new Rect(0, 0, width * .42f, height), .42f * Ease(age, .6f, 1.2f));
+            }
+            else IslandUiArt.SideShade(new Rect(0, 0, width * .72f, height));
+
+            float left = 64f;
+            float y = height * .15f;
+            float shown = Ease(age, .9f, 1.1f);
+            ShadowLabel(new Rect(left - 4, y + (1f - shown) * 10f, 480, 112), titleScreen ? "FREYJA" : "Pausa", title, shown);
+            y += 112;
+            IslandUiArt.Fill(new Rect(left, y, 208f * shown, 1.5f), Fade(Ivory, .75f * shown));
+            y += 26;
+
+            string[] labels = MenuLabels;
+            Vector2 pointer = Event.current.mousePosition;
+            bool pointerMoved = (pointer - lastPointer).sqrMagnitude > .01f;
+            if (Event.current.type == EventType.Repaint) lastPointer = pointer;
+            int chosen = -1;
+            for (int i = 0; i < labels.Length; i++)
+            {
+                var row = new Rect(left, y + i * 46, 230, 42);
+                if (pointerMoved && row.Contains(pointer)) selected = i;
+                float visible = Ease(age, 1.3f + i * .14f, .7f);
+                if (DrawOption(row, labels[i], i == selected, visible)) chosen = i;
+            }
+            if (chosen >= 0) ActivateMenu(chosen);
+        }
+
+        // A opção destacada avança um pouco e ganha o traço azul; as outras ficam mais discretas.
+        private bool DrawOption(Rect row, string label, bool highlighted, float visible)
+        {
+            bool pressed = GUI.Button(row, GUIContent.none, GUIStyle.none);
+            float indent = highlighted ? 22f : 0f;
             if (highlighted)
-                IslandUiArt.Fill(new Rect(row.x + 2, row.yMax - 3, menuOption.CalcSize(new GUIContent(label)).x, 2),
-                    IslandUiArt.Blue);
+                IslandUiArt.Fill(new Rect(row.x, row.center.y, 13f * visible, 2f), Fade(IslandUiArt.Blue, visible));
+            ShadowLabel(new Rect(row.x + indent, row.y, row.width, row.height), label, menuOption,
+                visible * (highlighted ? 1f : .82f));
             return pressed;
+        }
+
+        private static float Ease(float age, float delay, float duration) =>
+            Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((age - delay) / duration));
+
+        private static Color Fade(Color color, float alpha) => new Color(color.r, color.g, color.b, color.a * alpha);
+
+        private static void ShadowLabel(Rect area, string text, GUIStyle style, float alpha)
+        {
+            if (alpha <= 0f) return;
+            Color previous = GUI.color;
+            Color ink = style.normal.textColor;
+            GUI.color = new Color(1f, 1f, 1f, alpha * .55f);
+            style.normal.textColor = new Color(.026f, .038f, .05f, 1f);
+            GUI.Label(new Rect(area.x + 1.5f, area.y + 2f, area.width, area.height), text, style);
+            GUI.color = new Color(1f, 1f, 1f, alpha);
+            style.normal.textColor = ink;
+            GUI.Label(area, text, style);
+            GUI.color = previous;
         }
 
         private void DrawSettings(float width, float height)
@@ -318,11 +402,20 @@ namespace Freyja.Prototype
             GUILayout.EndScrollView();
             GUILayout.BeginHorizontal();
             GUILayout.FlexibleSpace();
-            bool advance = MenuOption("Continuar", true);
+            bool advance = MenuOption("Continuar");
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
             GUILayout.EndArea();
             if (advance) AdvanceDay();
+        }
+
+        private bool MenuOption(string label)
+        {
+            Rect row = GUILayoutUtility.GetRect(150, 40, GUILayout.ExpandWidth(true));
+            bool pressed = GUI.Button(row, label, menuOption);
+            IslandUiArt.Fill(new Rect(row.x + 2, row.yMax - 3, menuOption.CalcSize(new GUIContent(label)).x, 2),
+                IslandUiArt.Blue);
+            return pressed;
         }
 
         private void AdvanceDay()
@@ -345,13 +438,13 @@ namespace Freyja.Prototype
         {
             if (heading != null) return;
             heading = MakeLabel(25, Ivory, FontStyle.Bold);
-            title = MakeLabel(72, Ivory, FontStyle.Normal);
+            title = MakeLabel(88, Ivory, FontStyle.Normal);
             title.font = heading.font = IslandUiArt.Serif;
             outcomeHeading = new GUIStyle(heading) { alignment = TextAnchor.MiddleCenter, fontSize = 33 };
             outcomeLine = new GUIStyle(MakeLabel(22, Ivory, FontStyle.Normal)) { alignment = TextAnchor.MiddleCenter };
-            menuOption = new GUIStyle(MakeLabel(23, Ivory, FontStyle.Normal))
+            menuOption = new GUIStyle(MakeLabel(26, Ivory, FontStyle.Normal))
             {
-                font = IslandUiArt.Serif, alignment = TextAnchor.MiddleLeft
+                font = IslandUiArt.Serif, alignment = TextAnchor.MiddleLeft, wordWrap = false
             };
             line = MakeLabel(19, Ivory, FontStyle.Normal);
             paperHeading = MakeLabel(32, Ink, FontStyle.Bold);

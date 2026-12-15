@@ -96,10 +96,13 @@ namespace Freyja.Prototype
             GUI.DrawTexture(rect, bottom);
         }
 
-        internal static void SideShade(Rect rect)
+        internal static void SideShade(Rect rect, float strength = 1f)
         {
             if (side == null) side = Gradient(true);
+            Color color = GUI.color;
+            GUI.color = new Color(1f, 1f, 1f, strength);
             GUI.DrawTexture(rect, side);
+            GUI.color = color;
         }
 
         private static Texture2D Gradient(bool horizontal)

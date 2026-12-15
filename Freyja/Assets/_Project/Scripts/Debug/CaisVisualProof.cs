@@ -435,7 +435,7 @@ namespace Freyja.Debugging
         }
 
         // Fixa a hora do dia pelo PreviewHour do relógio, devolvendo o valor anterior ao soltar
-        // (o menu inicial usa 6,35). O relógio continua intacto fora da prova.
+        // (o menu inicial usa a própria prévia). O relógio continua intacto fora da prova.
         private void UpdateHour()
         {
             if (clock == null) clock = FindFirstObjectByType<Freyja.Environment.CoastalDayNight>();

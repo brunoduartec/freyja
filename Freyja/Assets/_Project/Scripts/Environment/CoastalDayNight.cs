@@ -40,6 +40,7 @@ namespace Freyja.Environment
         }
 
         private static readonly int Zenith = Shader.PropertyToID("_Zenith");
+        private static readonly int Middle = Shader.PropertyToID("_Middle");
         private static readonly int Horizon = Shader.PropertyToID("_Horizon");
         private static readonly int CloudLight = Shader.PropertyToID("_CloudLight");
         private static readonly int CloudShade = Shader.PropertyToID("_CloudShade");
@@ -49,19 +50,22 @@ namespace Freyja.Environment
 
         private static readonly Palette[] Palettes =
         {
-            new Palette(new Color(0.052f, 0.09f, 0.21f), new Color(0.23f, 0.34f, 0.53f),
-                new Color(0.28f, 0.37f, 0.55f), new Color(0.13f, 0.20f, 0.34f),
+            // Meia-noite, 6 h, 12 h e 18 h: alto, meio, horizonte, nuvem clara, nuvem escura, ambiente, sol.
+            new Palette(new Color(0.03f, 0.055f, 0.16f), new Color(0.06f, 0.12f, 0.28f), new Color(0.13f, 0.25f, 0.42f),
+                new Color(0.28f, 0.39f, 0.60f), new Color(0.09f, 0.16f, 0.33f),
                 new Color(0.34f, 0.44f, 0.64f), new Color(1f, 0.50f, 0.22f)),
-            new Palette(new Color(0.29f, 0.48f, 0.72f), new Color(0.96f, 0.67f, 0.44f),
-                new Color(1f, 0.85f, 0.68f), new Color(0.50f, 0.50f, 0.67f),
+            new Palette(new Color(0.16f, 0.45f, 0.70f), new Color(0.50f, 0.76f, 0.82f), new Color(1f, 0.77f, 0.57f),
+                new Color(1f, 0.93f, 0.80f), new Color(0.70f, 0.61f, 0.73f),
                 new Color(0.56f, 0.57f, 0.63f), new Color(1f, 0.72f, 0.45f)),
-            new Palette(new Color(0.20f, 0.51f, 0.78f), new Color(0.69f, 0.85f, 0.92f),
-                new Color(1f, 0.98f, 0.89f), new Color(0.55f, 0.68f, 0.79f),
+            new Palette(new Color(0.13f, 0.42f, 0.74f), new Color(0.36f, 0.68f, 0.88f), new Color(0.72f, 0.89f, 0.93f),
+                new Color(1f, 0.98f, 0.92f), new Color(0.57f, 0.70f, 0.84f),
                 new Color(0.63f, 0.71f, 0.79f), new Color(1f, 0.96f, 0.79f)),
-            new Palette(new Color(0.30f, 0.28f, 0.55f), new Color(0.96f, 0.48f, 0.31f),
-                new Color(1f, 0.70f, 0.48f), new Color(0.49f, 0.33f, 0.50f),
+            new Palette(new Color(0.24f, 0.24f, 0.52f), new Color(0.76f, 0.42f, 0.52f), new Color(1f, 0.62f, 0.38f),
+                new Color(1f, 0.74f, 0.50f), new Color(0.50f, 0.33f, 0.54f),
                 new Color(0.50f, 0.44f, 0.56f), new Color(1f, 0.48f, 0.24f))
         };
+
+        private const float CloudTurnsPerSecond = 0.0004f;
 
         private Material runtimeSky;
         private Material previousSky;
@@ -113,7 +117,8 @@ namespace Freyja.Environment
             if (advanceClock && !IsPaused)
                 hour = Mathf.Repeat(hour + calendarDelta * 24f / Mathf.Max(1f, cycleSeconds), 24f);
 
-            cloudTravel = Mathf.Repeat(cloudTravel + delta * 0.004f, 10f);
+            // Em voltas do céu: cada camada gira um número inteiro de vezes, então o reinício não salta.
+            cloudTravel = Mathf.Repeat(cloudTravel + delta * CloudTurnsPerSecond, 1f);
             ApplyLighting();
         }
 
@@ -150,6 +155,11 @@ namespace Freyja.Environment
             float phase = visualHour / 6f;
             int index = Mathf.Min(Mathf.FloorToInt(phase), Palettes.Length - 1);
             float blend = Mathf.SmoothStep(0f, 1f, phase - index);
+            // O céu anoitece mais cedo e clareia mais tarde que a luz: noite plena entre 21 h e 3 h.
+            float skyPhase = phase - index;
+            if (index == 3) skyPhase = Mathf.Clamp01(skyPhase * 2f);
+            else if (index == 0) skyPhase = Mathf.Clamp01(skyPhase * 2f - 1f);
+            float skyBlend = Mathf.SmoothStep(0f, 1f, skyPhase);
             Palette from = Palettes[index];
             Palette to = Palettes[(index + 1) % Palettes.Length];
 
@@ -170,10 +180,11 @@ namespace Freyja.Environment
             RenderSettings.ambientEquatorColor = ambient * Mathf.Lerp(0.86f, 0.76f, daylight);
             RenderSettings.ambientGroundColor = ambient * Mathf.Lerp(0.68f, 0.56f, daylight);
 
-            runtimeSky.SetColor(Zenith, Color.Lerp(from.Zenith, to.Zenith, blend));
-            runtimeSky.SetColor(Horizon, Color.Lerp(from.Horizon, to.Horizon, blend));
-            runtimeSky.SetColor(CloudLight, Color.Lerp(from.CloudLight, to.CloudLight, blend));
-            runtimeSky.SetColor(CloudShade, Color.Lerp(from.CloudShade, to.CloudShade, blend));
+            runtimeSky.SetColor(Zenith, Color.Lerp(from.Zenith, to.Zenith, skyBlend));
+            runtimeSky.SetColor(Middle, Color.Lerp(from.Middle, to.Middle, skyBlend));
+            runtimeSky.SetColor(Horizon, Color.Lerp(from.Horizon, to.Horizon, skyBlend));
+            runtimeSky.SetColor(CloudLight, Color.Lerp(from.CloudLight, to.CloudLight, skyBlend));
+            runtimeSky.SetColor(CloudShade, Color.Lerp(from.CloudShade, to.CloudShade, skyBlend));
             runtimeSky.SetColor(SolarTint, sunlight);
             runtimeSky.SetVector(SolarDirection, new Vector4(direction.x, direction.y, direction.z, 0f));
             runtimeSky.SetFloat(CloudDrift, cloudTravel);
@@ -182,15 +193,18 @@ namespace Freyja.Environment
         private readonly struct Palette
         {
             public readonly Color Zenith;
+            public readonly Color Middle;
             public readonly Color Horizon;
             public readonly Color CloudLight;
             public readonly Color CloudShade;
             public readonly Color Ambient;
             public readonly Color Sun;
 
-            public Palette(Color zenith, Color horizon, Color cloudLight, Color cloudShade, Color ambient, Color sun)
+            public Palette(Color zenith, Color middle, Color horizon, Color cloudLight, Color cloudShade,
+                Color ambient, Color sun)
             {
                 Zenith = zenith;
+                Middle = middle;
                 Horizon = horizon;
                 CloudLight = cloudLight;
                 CloudShade = cloudShade;
