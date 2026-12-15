@@ -86,3 +86,8 @@ Console: sem erro novo dos efeitos. Medição de custo não refeita para estes p
 - Evidências: `evidencias/dither-1-cores4.png` (4 níveis, cores) e `evidencias/dither-2-mono-tinta.png` (mono + tinta, 3 níveis).
 - Achados: em cores, lê como impressão retrô e preserva a cena; em mono, as sombras viram mancha azul e o contorno de tinta se perde.
 - Não verificado: estabilidade em movimento (câmera de gameplay), perspectiva (ancoragem aproximada), custo em ms, noite.
+
+## Dithering — padrões mais sutis (feedback: "muito forte, não dá pra ver nada") — 2026-12-15
+- Padrões trocados de níveis 4 / bloco 2 / força 1,0 para **níveis 8 / bloco 1 / força 0,5**. Para o look forte, é só subir os sliders no F4.
+- Evidência: `evidencias/dither-3-suave.png` (cena legível, padrão só como textura fina nas sombras e na água).
+- Mesmas limitações da seção anterior (movimento, perspectiva, custo, noite).
