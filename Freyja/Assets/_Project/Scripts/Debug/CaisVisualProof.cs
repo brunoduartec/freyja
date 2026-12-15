@@ -34,13 +34,14 @@ namespace Freyja.Debugging
             Bands = 1 << 8,   // bandas de luminância
             Ink = 1 << 9,     // contorno de tinta irregular com boil
             Dither = 1 << 10, // dithering ordenado + paleta limitada (Obra Dinn)
-            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint | Ramp | Bands | Ink | Dither
+            Halftone = 1 << 11, // meio-tom + hachura nas sombras (quadrinho)
+            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint | Ramp | Bands | Ink | Dither | Halftone
         }
 
         // Passes do shader.
         private const int PassAo = 0, PassAoBlurH = 1, PassAoBlurV = 2, PassAoApply = 3,
             PassBloomPre = 4, PassBlurH = 5, PassBlurV = 6, PassBloomCompose = 7, PassBloomOnly = 8,
-            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17, PassDither = 18;
+            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17, PassDither = 18, PassHalftone = 19;
 
         private const string IslandScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
         private const int CostWindowFrames = 120;
@@ -72,6 +73,7 @@ namespace Freyja.Debugging
         private static readonly int BandsParams = Shader.PropertyToID("_ProofBands");
         private static readonly int InkParams = Shader.PropertyToID("_ProofInk");
         private static readonly int InkFade = Shader.PropertyToID("_ProofInkFade");
+        private static readonly int HalftoneParams = Shader.PropertyToID("_ProofHalftone");
         private static readonly int DitherParams = Shader.PropertyToID("_ProofDither");
         private static readonly int DitherOffset = Shader.PropertyToID("_ProofDitherOff");
         private static readonly int InkTime = Shader.PropertyToID("_ProofInkTime");
@@ -125,6 +127,10 @@ namespace Freyja.Debugging
         [SerializeField, Range(0.5f, 4f)] private float dofRadius = 2f;
 
         [SerializeField, Range(0f, 1f)] private float rampStrength = 0.3f;
+        [SerializeField, Range(3, 12)] private int halftoneCell = 5;
+        [SerializeField, Range(0.1f, 0.9f)] private float halftoneThreshold = 0.45f;
+        [SerializeField, Range(0f, 1f)] private float halftoneStrength = 0.8f;
+        [SerializeField, Range(0f, 1f)] private float halftoneHatch = 0.6f;
         [SerializeField, Range(2, 16)] private int ditherLevels = 16;
         [SerializeField, Range(1, 4)] private int ditherBlock = 1;
         [SerializeField, Range(0f, 1f)] private float ditherStrength = 0.3f;
@@ -248,7 +254,7 @@ namespace Freyja.Debugging
             Shader.SetGlobalColor(FogColor, Color.Lerp(ambient, Color.white, 0.35f));
 
             if ((effects & Effects.Ramp) != 0) UpdateRamp();
-            if ((effects & Effects.Dither) != 0)
+            if ((effects & (Effects.Dither | Effects.Halftone)) != 0)
             {
                 // Ancora o padrão na cena: em câmera ortográfica, o pan vira deslocamento exato em pixels.
                 Vector2 off = Vector2.zero;
@@ -472,6 +478,13 @@ namespace Freyja.Debugging
                         buffer.SetGlobalVector(RampParams, new Vector4(rampStrength, 0f, 0f, 0f));
                         buffer.Blit(src, dst, material, PassRamp);
                     });
+                if ((effects & Effects.Halftone) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(Texel, fullTexel);
+                        buffer.SetGlobalVector(HalftoneParams, new Vector4(halftoneCell, halftoneThreshold, halftoneStrength, halftoneHatch));
+                        buffer.Blit(src, dst, material, PassHalftone);
+                    });
                 if ((effects & Effects.Grade) != 0)
                     steps.Add((src, dst) =>
                     {
@@ -522,7 +535,7 @@ namespace Freyja.Debugging
                    $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
                    $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
                    $"ramp(strength={F(rampStrength)}) bands(count={bandCount}, softness={F(bandSoftness)}, strength={F(bandStrength)}) " +
-                   $"ink(thickness={F(inkThickness)}, depth={F(inkDepth)}, normal={F(inkNormal)}, strength={F(inkStrength)}, boilFps={F(inkBoilFps)}, wobble={F(inkWobble)}, gaps={F(inkGaps)}, fadeStart={F(inkFadeStart)}, fadeEnd={F(inkFadeEnd)}, fadeMin={F(inkFadeMin)}) dither(levels={ditherLevels}, block={ditherBlock}, strength={F(ditherStrength)}, mono={F(ditherMono)}, anchor={ditherAnchor}) " +
+                   $"ink(thickness={F(inkThickness)}, depth={F(inkDepth)}, normal={F(inkNormal)}, strength={F(inkStrength)}, boilFps={F(inkBoilFps)}, wobble={F(inkWobble)}, gaps={F(inkGaps)}, fadeStart={F(inkFadeStart)}, fadeEnd={F(inkFadeEnd)}, fadeMin={F(inkFadeMin)}) halftone(cell={halftoneCell}, threshold={F(halftoneThreshold)}, strength={F(halftoneStrength)}, hatch={F(halftoneHatch)}) dither(levels={ditherLevels}, block={ditherBlock}, strength={F(ditherStrength)}, mono={F(ditherMono)}, anchor={ditherAnchor}) " +
                    $"paint(radius={paintRadius}, strength={F(paintStrength)}) " +
                    $"dof(focus={F(dofFocus)}, range={F(dofRange)}, strength={F(dofStrength)}, radius={F(dofRadius)}) " +
                    $"hora={(holdHour ? F(heldHour) : "livre")} camera(ortho={cam.orthographic}, size={F(cam.orthographicSize)}, fov={F(cam.fieldOfView)}, {cam.pixelWidth}x{cam.pixelHeight})";
@@ -570,6 +583,14 @@ namespace Freyja.Debugging
                 bandCount = Mathf.RoundToInt(Slider("Nº de bandas", bandCount, 2, 8));
                 bandSoftness = Slider("Suavidade", bandSoftness, 0.01f, 0.5f);
                 bandStrength = Slider("Força", bandStrength, 0f, 1f);
+            }
+
+            if (EffectToggle(Effects.Halftone, "Meio-tom + hachura (quadrinho)"))
+            {
+                halftoneCell = Mathf.RoundToInt(Slider("Célula (px)", halftoneCell, 3, 12));
+                halftoneThreshold = Slider("Limiar de sombra", halftoneThreshold, 0.1f, 0.9f);
+                halftoneStrength = Slider("Força", halftoneStrength, 0f, 1f);
+                halftoneHatch = Slider("Hachura", halftoneHatch, 0f, 1f);
             }
 
             if (EffectToggle(Effects.Dither, "Dithering + paleta limitada (Obra Dinn)"))

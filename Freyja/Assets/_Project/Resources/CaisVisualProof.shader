@@ -34,6 +34,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofInk;         // x = espessura (px), y = limiar de profundidade, z = limiar de normal, w = força
     float4 _ProofInkFade;     // x = início do fade (m), y = fim (m), z = opacidade mínima
     float4 _ProofDither;      // x = níveis por canal, y = tamanho do bloco (px), z = força, w = mistura monocromática
+    float4 _ProofHalftone;    // x = célula (px), y = limiar de luminância, z = força, w = hachura (0..1)
     float4 _ProofDitherOff;   // xy = deslocamento do padrão em pixels (ancora na cena)
     float4 _ProofInkTime;     // x = quadro (boil), y = oscilação, z = falhas no traço
 
@@ -321,6 +322,29 @@ Shader "Hidden/Freyja/CaisVisualProof"
     }
 
 
+
+    fixed4 fragHalftone(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float lum = dot(c.rgb, float3(0.299, 0.587, 0.114));
+        float thr = max(_ProofHalftone.y, 0.01);
+        float d = saturate((thr - lum) / thr);              // 0 = claro, 1 = bem escuro
+        float2 pix = floor(i.uv / _ProofTexel.xy) - _ProofDitherOff.xy;
+        float cs = max(_ProofHalftone.x, 2.0);
+        // grade de pontos girada 45°, alinhada à grade de pixels
+        float2 r = float2(pix.x + pix.y, pix.x - pix.y) / 1.41421;
+        float2 f = frac(r / cs) - 0.5;
+        float dot_ = step(length(f), sqrt(d) * 0.62);        // raio cresce com a escuridão
+        // hachura diagonal cruzada nas sombras mais profundas
+        float h1 = step(frac((pix.x + pix.y) / (cs * 0.9)), 0.28) * step(0.55, d);
+        float h2 = step(frac((pix.x - pix.y) / (cs * 0.9)), 0.28) * step(0.8, d);
+        float hatch = saturate(h1 + h2) * _ProofHalftone.w;
+        float m = saturate(max(dot_, hatch)) * _ProofHalftone.z * step(0.02, d);
+        float3 ink = c.rgb * 0.3 + float3(0.01, 0.01, 0.03);
+        c.rgb = lerp(c.rgb, ink, m);
+        return c;
+    }
+
     float Bayer2(float2 a) { a = floor(a); return frac(a.x * 0.5 + a.y * a.y * 0.75); }
     float Bayer8(float2 a) { return Bayer2(a * 0.25) * 0.0625 + Bayer2(a * 0.5) * 0.25 + Bayer2(a); }
 
@@ -457,6 +481,10 @@ Shader "Hidden/Freyja/CaisVisualProof"
         Pass { CGPROGRAM
             #pragma vertex vert
             #pragma fragment fragDither
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragHalftone
         ENDCG }
     }
     Fallback Off

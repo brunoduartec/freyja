@@ -95,3 +95,11 @@ Console: sem erro novo dos efeitos. Medição de custo não refeita para estes p
 ## Dithering — segundo ajuste (feedback: "no jogo ainda está muito forte") — 2026-12-15
 - Padrões agora **níveis 16 / bloco 1 / força 0,3** (eram 8 / 1 / 0,5). Evidência: `evidencias/dither-4-minimo.png` (padrão só visível de perto, nas sombras escuras).
 - Limitação: a captura é da câmera do menu. Não rodei na câmera de gameplay, onde o usuário viu o excesso. A causa provável é o tamanho do pixel na tela, o que não confirmei.
+
+## Meio-tom + hachura nas sombras (ref. Spider-Verse / quadrinho) — 2026-12-15
+- Novo passe 19 `fragHalftone`: grade de pontos girada 45° cujo raio cresce com a escuridão (limiar de luminância), mais hachura diagonal cruzada nas sombras profundas. Padrão ancorado na cena como o dither (mesmo deslocamento). Roda antes do Grade.
+- Padrões: célula 5 px, limiar 0,45, força 0,8, hachura 0,6. Sliders no F4 e em "Copiar valores".
+- Compila sem erro; Console sem erros do nosso código após o Play.
+- Evidências: `evidencias/halftone-1.png` (sozinho) e `evidencias/halftone-2-com-tinta.png` (com tinta).
+- Achados: pontos nas fachadas à sombra, na água e na areia sombreada; com a tinta, o conjunto lê como quadrinho. A hachura quase não aparece, pois poucas áreas passam do limiar de 0,55 de escuridão.
+- Não verificado: câmera de gameplay, movimento, custo em ms, noite, legibilidade dos personagens.
