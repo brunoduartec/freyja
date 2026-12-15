@@ -1,6 +1,6 @@
 # Testar a revelação de interiores
 
-1. Abra o projeto `Freyja/` no Unity 6000.3.25f1 e a cena [InteriorRevealPOC](/Users/bruno.duartec/Documents/Projects/Freyja/Freyja/Assets/_Project/Scenes/InteriorRevealPOC.unity). Entre em Play Mode e clique na Game View para controlar o personagem.
+1. Abra o projeto `Freyja/` no Unity 6000.3.25f1 e a cena [InteriorRevealPOC](../../Freyja/Assets/_Project/Scenes/InteriorRevealPOC.unity). Entre em Play Mode e clique na Game View para controlar o personagem.
 2. Use **WASD** para cruzar a porta da frente, seguir pela sala, cruzar a porta interna e voltar. As folhas ficam abertas. Encoste numa parede visualmente cortada para sentir que ela continua sólida. **E** interage com os bancos quando o aviso aparece. **Esc** libera o cursor.
 3. Pressione **F4** para abrir ou fechar o painel. Compare **Corte completo**, **Mureta** e **Fade**. As muretas têm botões de 20, 50 e 80 cm e ajuste contínuo. O fade usa **Opacidade após o fade** e **Duração da transição**. A duração também afeta a mureta. O corte completo alterna a visibilidade em um passo.
 4. Ligue **Revelar por cômodo** e **Encobrir cômodo adjacente**. Pare na soleira interna e recue. O cômodo só troca depois de cruzar a faixa. Desligue **Responder à passagem do jogador** para selecionar **Exterior**, **Sala** ou **Quarto** manualmente. **Forçar casa fechada** tem prioridade sobre a abertura visual.
