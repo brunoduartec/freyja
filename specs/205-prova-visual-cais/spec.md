@@ -2,7 +2,7 @@
 
 **Branch:** `205-prova-visual-cais`  
 **Criada:** 2026-12-15 · **Revisada:** 2026-12-15  
-**Estado:** proposta para aprovação  
+**Estado:** aprovada pelo Bruno em 2026-12-15  
 **Pedido:** Bruno, em 15/12, a partir da direção visual inspirada em Rue Valley (documento "Freyja: direção visual inspirada em Rue Valley") e da conversa "Renderização no Unity" com o ChatGPT. Na revisão, Bruno pediu que a spec inclua os efeitos que o ChatGPT propôs (ambient occlusion e os demais).  
 **Número:** 205, porque as branches remotas `202-npcs-v3`, `203-interacao-v3` e `204-apagar-ilha-antiga` já usam 202 a 204.
 
