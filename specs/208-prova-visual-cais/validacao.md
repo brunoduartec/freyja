@@ -91,3 +91,7 @@ Console: sem erro novo dos efeitos. Medição de custo não refeita para estes p
 - Padrões trocados de níveis 4 / bloco 2 / força 1,0 para **níveis 8 / bloco 1 / força 0,5**. Para o look forte, é só subir os sliders no F4.
 - Evidência: `evidencias/dither-3-suave.png` (cena legível, padrão só como textura fina nas sombras e na água).
 - Mesmas limitações da seção anterior (movimento, perspectiva, custo, noite).
+
+## Dithering — segundo ajuste (feedback: "no jogo ainda está muito forte") — 2026-12-15
+- Padrões agora **níveis 16 / bloco 1 / força 0,3** (eram 8 / 1 / 0,5). Evidência: `evidencias/dither-4-minimo.png` (padrão só visível de perto, nas sombras escuras).
+- Limitação: a captura é da câmera do menu. Não rodei na câmera de gameplay, onde o usuário viu o excesso. A causa provável é o tamanho do pixel na tela, o que não confirmei.

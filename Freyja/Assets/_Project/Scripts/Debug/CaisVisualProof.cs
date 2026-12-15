@@ -125,9 +125,9 @@ namespace Freyja.Debugging
         [SerializeField, Range(0.5f, 4f)] private float dofRadius = 2f;
 
         [SerializeField, Range(0f, 1f)] private float rampStrength = 0.3f;
-        [SerializeField, Range(2, 16)] private int ditherLevels = 8;
+        [SerializeField, Range(2, 16)] private int ditherLevels = 16;
         [SerializeField, Range(1, 4)] private int ditherBlock = 1;
-        [SerializeField, Range(0f, 1f)] private float ditherStrength = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float ditherStrength = 0.3f;
         [SerializeField, Range(0f, 1f)] private float ditherMono = 0f;
         [SerializeField] private bool ditherAnchor = true;
         [SerializeField, Range(2, 8)] private int bandCount = 4;
