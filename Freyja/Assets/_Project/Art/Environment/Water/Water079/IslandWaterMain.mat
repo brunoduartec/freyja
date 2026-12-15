@@ -22,25 +22,26 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
-    - _Coast:
-        m_Texture: {fileID: 2800000, guid: 01e8c2716338f403180517bd56d0bda9, type: 2}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _PierOcclusion:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+    m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _CausticStrength: 0.12
-    - _DepthRange: 7
-    - _FoamWidth: 0.35
+    - _CausticStrength: 0.18
+    - _CrestScale: 2.6
+    - _CrestStrength: 0.62
+    - _CrestWidth: 0.055
+    - _DepthRange: 3
+    - _FoamWidth: 0.3
+    - _GlintStrength: 0.8
+    - _LampStrength: 0.95
     - _PreviewTime: -1
-    - _WaveHeight: 0.065
+    - _ShallowAlpha: 0.45
+    - _SwellContrast: 0.16
+    - _WaveHeight: 0.08
     m_Colors:
-    - _Deep: {r: 0.035, g: 0.18, b: 0.24, a: 1}
-    - _Shallow: {r: 0.17, g: 0.47, b: 0.51, a: 1}
-    - _WaterColor: {r: 0.17, g: 0.47, b: 0.51, a: 1}
+    - _CrestColor: {r: 0.6, g: 0.85, b: 0.85, a: 1}
+    - _Deep: {r: 0.04, g: 0.25, b: 0.38, a: 1}
+    - _FoamColor: {r: 0.95, g: 0.98, b: 0.93, a: 1}
+    - _Mid: {r: 0.1, g: 0.47, b: 0.56, a: 1}
+    - _Shallow: {r: 0.3, g: 0.69, b: 0.66, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

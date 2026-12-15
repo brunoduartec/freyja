@@ -1,4 +1,3 @@
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -207,9 +206,11 @@ namespace Freyja.Debugging
         private CommandBuffer buffer;
         private bool attached;
         private int appliedHash;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         private bool panelOpen;
         private Rect panelRect = new Rect(12, 12, 320, 10);
         private Vector2 scroll;
+#endif
 
         private float baselineMs;
         private float currentMs;
@@ -276,6 +277,7 @@ namespace Freyja.Debugging
             rig.ExperimentalDistance = 20f;
             rig.ExperimentalOffset = new Vector3(0f, 1f, 0f);
             rig.ExperimentalSmoothing = 8f;
+            rig.IndoorFallback = true;
             rig.SetExperimental(true);
         }
 
@@ -308,6 +310,9 @@ namespace Freyja.Debugging
             appliedHash = int.MinValue;
         }
 
+        // O preset é o visual padrão do jogo: vale por cima dos valores antigos salvos na cena.
+        private void Start() => ApplyRueValley();
+
         private void OnDisable()
         {
             ApplyCameraState(false);
@@ -319,8 +324,10 @@ namespace Freyja.Debugging
 
         private void Update()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.f4Key.wasPressedThisFrame) panelOpen = !panelOpen;
+#endif
             UpdateHour();
 
             costAccum += Time.unscaledDeltaTime;
@@ -342,7 +349,7 @@ namespace Freyja.Debugging
             }
             ApplyCameraState(true);
 
-            cam.depthTextureMode |= DepthTextureMode.DepthNormals;
+            cam.depthTextureMode |= DepthTextureMode.Depth | DepthTextureMode.DepthNormals;
             // A cor da névoa acompanha a hora do dia (ambiente do relógio).
             Color ambient = RenderSettings.ambientEquatorColor;
             Shader.SetGlobalColor(FogColor, Color.Lerp(ambient, Color.white, 0.35f));
@@ -694,6 +701,7 @@ namespace Freyja.Debugging
             attached = true;
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         private string Snapshot()
         {
             CultureInfo c = CultureInfo.InvariantCulture;
@@ -906,6 +914,6 @@ namespace Freyja.Debugging
             GUILayout.EndHorizontal();
             return value;
         }
+#endif
     }
 }
-#endif

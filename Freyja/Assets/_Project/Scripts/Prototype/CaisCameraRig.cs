@@ -62,13 +62,20 @@ namespace Freyja.Prototype
         private float conversationFov;
         private float explorationFov;
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
         private bool experimental;
         private bool originalOrthographic;
         private float originalFov;
         private float originalSize;
         private bool conversationOrthographic;
         public bool Experimental => experimental;
+        /// <summary>Em interior, onde o telhado esconderia o jogador, devolve a câmera de ombro até ele sair.</summary>
+        public bool IndoorFallback { get; set; }
+        private const float CoverHeight = 60f;
+        private const float EnterIndoorSeconds = 0.15f;
+        private const float LeaveIndoorSeconds = 0.35f;
+        private bool indoors;
+        private float indoorTimer;
+        private bool UsesExperimentalView => experimental && !indoors;
         public bool ExperimentalOrthographic = true;
         public float ExperimentalPitch = 35.26f;
         public float ExperimentalYaw = 45f;
@@ -84,7 +91,8 @@ namespace Freyja.Prototype
             if (value)
             {
                 originalOrthographic = ViewCamera.orthographic;
-                originalFov = ViewCamera.fieldOfView;
+                // O título e as conversas emprestam o FOV; guarda o da exploração.
+                originalFov = conversation ? explorationFov : ViewCamera.fieldOfView;
                 originalSize = ViewCamera.orthographicSize;
             }
             else
@@ -94,6 +102,8 @@ namespace Freyja.Prototype
                 ViewCamera.orthographicSize = originalSize;
             }
             experimental = value;
+            indoors = false;
+            indoorTimer = 0f;
             pendingLookInput = Vector2.zero;
             hasPendingLookInput = false;
             if (!conversation && !value) SnapToView();
@@ -112,6 +122,41 @@ namespace Freyja.Prototype
             SetExperimental(true);
         }
 
+        // Coberto por cima e fora da linha de visão isométrica. Os raios vêm de fora, pois as malhas só colidem por fora.
+        private bool IsHiddenIndoors()
+        {
+            Vector3 chest = target.position + Vector3.up * 1.1f;
+            if (!Physics.Raycast(chest + Vector3.up * CoverHeight, Vector3.down, CoverHeight - 1.2f, obstacleMask,
+                    QueryTriggerInteraction.Ignore)) return false;
+            Vector3 toTarget = Quaternion.Euler(ExperimentalPitch, ExperimentalYaw, 0f) * Vector3.forward;
+            return Physics.Raycast(chest - toTarget * CoverHeight, toTarget, CoverHeight - 0.6f, obstacleMask,
+                QueryTriggerInteraction.Ignore);
+        }
+
+        private void UpdateIndoors(float dt, bool immediate)
+        {
+            bool hidden = IndoorFallback && IsHiddenIndoors();
+            if (hidden == indoors)
+            {
+                indoorTimer = 0f;
+                return;
+            }
+            indoorTimer += Mathf.Max(0f, dt);
+            if (!immediate && indoorTimer < (hidden ? EnterIndoorSeconds : LeaveIndoorSeconds)) return;
+
+            indoorTimer = 0f;
+            indoors = hidden;
+            if (immediate) return;
+            if (indoors) ResetView(target.eulerAngles.y);
+            else TickExperimental(1f);
+        }
+
+        private void ApplyIndoorLens()
+        {
+            ViewCamera.orthographic = originalOrthographic;
+            ViewCamera.fieldOfView = originalFov;
+        }
+
         private void TickExperimental(float dt)
         {
             Camera cameraToUse = ViewCamera;
@@ -124,7 +169,6 @@ namespace Freyja.Prototype
             transform.SetPositionAndRotation(Vector3.Lerp(transform.position, position, blend),
                 Quaternion.Slerp(transform.rotation, rotation, blend));
         }
-#endif
 
         public Transform Target
         {
@@ -173,9 +217,7 @@ namespace Freyja.Prototype
 
         public void SetLookInput(Vector2 delta)
         {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (experimental) return;
-#endif
+            if (UsesExperimentalView) return;
             if (!controlEnabled)
                 return;
 
@@ -206,10 +248,8 @@ namespace Freyja.Prototype
             if (!conversation)
             {
                 explorationFov = ViewCamera.fieldOfView;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
                 conversationOrthographic = ViewCamera.orthographic;
                 if (experimental) ViewCamera.orthographic = false;
-#endif
             }
             conversationPosition = position;
             conversationRotation = rotation;
@@ -222,14 +262,7 @@ namespace Freyja.Prototype
             if (!conversation) return;
             conversation = false;
             ViewCamera.fieldOfView = explorationFov;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
             ViewCamera.orthographic = conversationOrthographic;
-            if (experimental)
-            {
-                TickExperimental(1f);
-                return;
-            }
-#endif
             SnapToView();
         }
 
@@ -247,13 +280,15 @@ namespace Freyja.Prototype
                 return;
             }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (experimental)
             {
-                TickExperimental(dt);
-                return;
+                UpdateIndoors(dt, immediate: false);
+                if (!indoors)
+                {
+                    TickExperimental(dt);
+                    return;
+                }
             }
-#endif
             if (controlEnabled && hasPendingLookInput)
             {
                 requestedYaw += pendingLookInput.x * lookSensitivity;
@@ -531,6 +566,16 @@ namespace Freyja.Prototype
             hasLastFreeCameraPosition = false;
             recoveringOrbit = false;
             reportedNoFreeInitialPosition = false;
+            if (experimental && !conversation)
+            {
+                UpdateIndoors(0f, immediate: true);
+                if (!indoors)
+                {
+                    TickExperimental(1f);
+                    return;
+                }
+                ApplyIndoorLens();
+            }
             ResolveOrbit(1f, 1f, snap: true);
         }
     }
