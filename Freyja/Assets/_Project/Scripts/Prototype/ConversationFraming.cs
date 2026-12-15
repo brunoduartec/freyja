@@ -21,7 +21,8 @@ namespace Freyja.Prototype
             residentRotation = resident.rotation;
         }
 
-        public static ConversationFraming Begin(CaisCameraRig rig, Transform player, Transform resident)
+        public static ConversationFraming Begin(CaisCameraRig rig, Transform player, Transform resident,
+            bool keepElevatedView = false, float screenCenter = 0.5f)
         {
             if (rig == null || rig.ViewCamera == null) return null;
 
@@ -34,6 +35,20 @@ namespace Freyja.Prototype
                 across = player.right;
 
             Vector3 midpoint = (firstFace + secondFace) * 0.5f;
+            if (keepElevatedView && rig.UsesElevatedView)
+            {
+                var elevated = new ConversationFraming(rig, player, resident);
+                player.rotation = Quaternion.LookRotation(across);
+                resident.rotation = Quaternion.LookRotation(-across);
+                Vector3 pair = (player.position + resident.position) * 0.5f + Vector3.up;
+                rig.ShowElevatedConversation(pair, screenCenter);
+                return elevated;
+            }
+
+            // Parte da largura que a coluna deixa livre e o recuo vertical que a legenda exigia.
+            float freeWidth = 2f * (1f - screenCenter);
+            float footer = screenCenter > 0.5f ? 0.1f : 0.47f;
+            float widestFov = screenCenter > 0.5f ? 80f : 64f;
             Vector3 front = Vector3.Cross(across.normalized, Vector3.up);
             float baseDistance = Mathf.Max(2.38f, across.magnitude * 1.5f);
             float aspect = Mathf.Max(1f, rig.ViewCamera.aspect);
@@ -52,10 +67,10 @@ namespace Freyja.Prototype
                     var right = Vector3.Cross(Vector3.up, heading);
                     float width = Mathf.Abs(Vector3.Dot(secondFace - firstFace, right));
                     float shoulderWidth = width + 0.82f;
-                    float fov = Mathf.Clamp(2f * Mathf.Atan(shoulderWidth / (.86f * distance * aspect))
-                        * Mathf.Rad2Deg, 42f, 64f);
+                    float fov = Mathf.Clamp(2f * Mathf.Atan(shoulderWidth / (.86f * freeWidth * distance * aspect))
+                        * Mathf.Rad2Deg, 42f, widestFov);
                     float halfHeight = distance * Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad);
-                    Vector3 focus = midpoint - Vector3.up * (halfHeight * 0.47f);
+                    Vector3 focus = midpoint - Vector3.up * (halfHeight * footer);
                     bool firstClear = IsClear(position, firstFace, player, resident);
                     bool secondClear = IsClear(position, secondFace, player, resident);
                     float separation = width / across.magnitude;
@@ -75,7 +90,10 @@ namespace Freyja.Prototype
             var framing = new ConversationFraming(rig, player, resident);
             FaceConversation(player, across, bestPosition);
             FaceConversation(resident, -across, bestPosition);
-            rig.ShowConversation(bestPosition, Quaternion.LookRotation(bestFocus - bestPosition), bestFov);
+            float pan = Mathf.Atan((screenCenter * 2f - 1f) * aspect * Mathf.Tan(bestFov * 0.5f * Mathf.Deg2Rad))
+                * Mathf.Rad2Deg;
+            rig.ShowConversation(bestPosition,
+                Quaternion.AngleAxis(-pan, Vector3.up) * Quaternion.LookRotation(bestFocus - bestPosition), bestFov);
             return framing;
         }
 

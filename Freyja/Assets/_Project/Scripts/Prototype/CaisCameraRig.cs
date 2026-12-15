@@ -86,7 +86,25 @@ namespace Freyja.Prototype
         public float ExperimentalSmoothing = 8f;
 
         public bool FreeRotation;
-        public bool CanRotateView => UsesExperimentalView && !conversation && target != null;
+        public bool CanRotateView => UsesExperimentalView && !conversation && !elevatedConversation && target != null;
+
+        // Conversa na vista elevada (spec 215): só foco e zoom mudam; projeção, inclinação e rotação ficam.
+        private const float ElevatedConversationSeconds = 0.45f;
+        private const float ElevatedConversationSize = 4f;
+        private const float ElevatedConversationZoom = 0.9f;
+        private bool elevatedConversation;
+        private float elevatedWeight;
+        private Vector3 elevatedFocus;
+        private float elevatedCenter = 0.5f;
+        internal bool UsesElevatedView => UsesExperimentalView && target != null;
+
+        /// <param name="screenCenter">Posição horizontal da dupla na tela, de 0 a 1.</param>
+        internal void ShowElevatedConversation(Vector3 focus, float screenCenter)
+        {
+            elevatedFocus = focus;
+            elevatedCenter = screenCenter;
+            elevatedConversation = true;
+        }
 
         private float orbitYaw;
         private Vector3 orbitFocus;
@@ -146,6 +164,8 @@ namespace Freyja.Prototype
                 ViewCamera.orthographicSize = originalSize;
             }
             experimental = value;
+            elevatedConversation = false;
+            elevatedWeight = 0f;
             orbitReady = false;
             EnterOrLeave(null);
             if (!experimental)
@@ -190,7 +210,7 @@ namespace Freyja.Prototype
             EnterOrLeave(interiorFraming);
             bool hidden = IndoorFallback && !adapted && IsHiddenIndoors();
             if (adapted) immediate = true;
-            if (hidden == indoors)
+            if (hidden == indoors || elevatedConversation)
             {
                 indoorTimer = 0f;
                 return;
@@ -216,7 +236,13 @@ namespace Freyja.Prototype
         {
             Camera cameraToUse = ViewCamera;
             cameraToUse.orthographic = ExperimentalOrthographic;
-            cameraToUse.orthographicSize = Mathf.Max(0.1f, ExperimentalSize);
+            elevatedWeight = Mathf.MoveTowards(elevatedWeight, elevatedConversation ? 1f : 0f,
+                Mathf.Max(0f, dt) / ElevatedConversationSeconds);
+            float talk = Mathf.SmoothStep(0f, 1f, elevatedWeight);
+            float exploringSize = Mathf.Max(0.1f, ExperimentalSize);
+            float talkingSize = Mathf.Min(exploringSize, ElevatedConversationSize) * ElevatedConversationZoom;
+            float viewSize = Mathf.Lerp(exploringSize, talkingSize, talk);
+            cameraToUse.orthographicSize = viewSize;
             cameraToUse.fieldOfView = Mathf.Clamp(ExperimentalFov, 1f, 179f);
             // Suavizar o pivô, nunca interpolar em linha reta entre posições da órbita.
             Vector3 focus = target.position + ExperimentalOffset;
@@ -235,7 +261,19 @@ namespace Freyja.Prototype
             orbitReady = true;
             Quaternion rotation = Quaternion.Euler(ExperimentalPitch, orbitYaw, 0f);
             Vector3 forward = rotation * Vector3.forward;
-            transform.SetPositionAndRotation(orbitFocus - forward * Mathf.Max(0.1f, ExperimentalDistance), rotation);
+            float viewDistance = Mathf.Max(0.1f, ExperimentalDistance);
+            Vector3 viewFocus = orbitFocus;
+            if (talk > 0f)
+            {
+                if (!ExperimentalOrthographic)
+                {
+                    viewDistance *= viewSize / exploringSize;
+                    viewSize = viewDistance * Mathf.Tan(cameraToUse.fieldOfView * 0.5f * Mathf.Deg2Rad);
+                }
+                float shift = (elevatedCenter * 2f - 1f) * viewSize * cameraToUse.aspect;
+                viewFocus = Vector3.Lerp(orbitFocus, elevatedFocus - rotation * Vector3.right * shift, talk);
+            }
+            transform.SetPositionAndRotation(viewFocus - forward * viewDistance, rotation);
             if (interiorFraming != null) interiorFraming.FaceCamera(-forward);
         }
 
@@ -328,6 +366,7 @@ namespace Freyja.Prototype
 
         internal void EndConversation()
         {
+            elevatedConversation = false;
             if (!conversation) return;
             conversation = false;
             ViewCamera.fieldOfView = explorationFov;

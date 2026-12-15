@@ -41,7 +41,7 @@ namespace Freyja.Prototype
         private CoastalDayNight clock;
         private NpcWorldRuntimeDriver calendar;
         private NotebookView notebookView;
-        private NotebookEntry selectedEntry, pinnedEntry, shownEvidence;
+        private NotebookEntry selectedEntry, pinnedEntry;
         private bool choosingEvidence;
         private string hypothesis = string.Empty;
         private GUIStyle hypothesisField;
@@ -82,11 +82,14 @@ namespace Freyja.Prototype
 
         private void ShowEvidence(NotebookEntry entry)
         {
-            shownEvidence = entry;
             choosingEvidence = false;
-            if (speaker.Anchor == nuno && entry.Id == "E01")
+            string reaction = ReactionTo(entry);
+            bool registered = speaker.Anchor == nuno && entry.Id == "E01" &&
                 RegisterEntry("E05", EntryKind.Depoimento, speaker.Name,
                     FindNearestLandmark(speaker.Anchor.position).Name, NoticeReaction);
+            BeginExchange();
+            AddLine(LineKind.Question, "Pista mostrada · " + entry.Source);
+            if (reaction != null) AddLine(LineKind.Speech, reaction, registered);
         }
 
         private void DrawEvidencePicker(float width, float height)
