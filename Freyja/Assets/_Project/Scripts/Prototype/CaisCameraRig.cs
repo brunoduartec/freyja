@@ -102,6 +102,8 @@ namespace Freyja.Prototype
                 ViewCamera.orthographicSize = originalSize;
             }
             experimental = value;
+            if (!experimental)
+                BuildingReveal.UpdateFor(target, false, 0f, true, out interiorFraming);
             indoors = false;
             indoorTimer = 0f;
             pendingLookInput = Vector2.zero;
@@ -133,9 +135,13 @@ namespace Freyja.Prototype
                 QueryTriggerInteraction.Ignore);
         }
 
+        private BuildingReveal interiorFraming;
+
         private void UpdateIndoors(float dt, bool immediate)
         {
-            bool hidden = IndoorFallback && IsHiddenIndoors();
+            bool adapted = BuildingReveal.UpdateFor(target, experimental, dt, immediate, out interiorFraming);
+            bool hidden = IndoorFallback && !adapted && IsHiddenIndoors();
+            if (adapted) immediate = true;
             if (hidden == indoors)
             {
                 indoorTimer = 0f;
@@ -163,8 +169,19 @@ namespace Freyja.Prototype
             cameraToUse.orthographic = ExperimentalOrthographic;
             cameraToUse.orthographicSize = Mathf.Max(0.1f, ExperimentalSize);
             cameraToUse.fieldOfView = Mathf.Clamp(ExperimentalFov, 1f, 179f);
-            Quaternion rotation = Quaternion.Euler(ExperimentalPitch, ExperimentalYaw, 0f);
-            Vector3 position = target.position + ExperimentalOffset - rotation * Vector3.forward * Mathf.Max(0.1f, ExperimentalDistance);
+            float elevation = ExperimentalPitch;
+            Vector3 focus = target.position + ExperimentalOffset;
+            if (interiorFraming != null)
+            {
+                float amount = interiorFraming.RevealAmount;
+                elevation = Mathf.Lerp(elevation, Mathf.Max(elevation, interiorFraming.InteriorPitch), amount);
+                Vector3 center = interiorFraming.transform.TransformPoint(interiorFraming.Interior.center);
+                center.y = target.position.y;
+                focus = Vector3.Lerp(focus, center, 0.68f * amount);
+                cameraToUse.orthographicSize += 0.65f * amount;
+            }
+            Quaternion rotation = Quaternion.Euler(elevation, ExperimentalYaw, 0f);
+            Vector3 position = focus - rotation * Vector3.forward * Mathf.Max(0.1f, ExperimentalDistance);
             float blend = ExperimentalSmoothing <= 0f ? 1f : 1f - Mathf.Exp(-ExperimentalSmoothing * Mathf.Max(0f, dt));
             transform.SetPositionAndRotation(Vector3.Lerp(transform.position, position, blend),
                 Quaternion.Slerp(transform.rotation, rotation, blend));
@@ -269,7 +286,10 @@ namespace Freyja.Prototype
         public void Tick(float dt)
         {
             if (target == null)
+            {
+                BuildingReveal.UpdateFor(null, false, 0f, true, out interiorFraming);
                 return;
+            }
 
             if (conversation)
             {
