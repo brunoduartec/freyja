@@ -209,23 +209,23 @@ namespace Freyja.Debugging
         public void SetDebugView(bool value) => debugView = value;
 
         /// <summary>
-        /// Preset "Rue Valley": ilustração em quadrinho sobre geometria 3D — contorno de tinta com boil,
-        /// rampa de cor leve por hora, meio-tom só nas sombras profundas e névoa leve. Sem bandas (escurecem a cena).
-        /// Mantém os pixels visíveis (sem Kuwahara/dither/DoF) para a leitura de silhueta do Freyja.
+        /// Preset "Rue Valley": prioriza DETALHE. Só AO, bloom, correção de cor e contorno fino de tinta com boil.
+        /// Halftone, névoa e rampa de cor ficam desligados por padrão (mediram -15% de bordas e -33% de nitidez
+        /// e pintam um véu leitoso); continuam disponíveis no painel F4. Sem bandas/Kuwahara/dither/DoF.
         /// </summary>
         public void ApplyRueValley()
         {
-            aoRadius = 0.5f; aoIntensity = 0.4f; aoBias = 0.03f;
+            aoRadius = 0.5f; aoIntensity = 0.35f; aoBias = 0.03f;
             bloomThreshold = 0.65f; bloomKnee = 0.5f; bloomIntensity = 0.6f; bloomRadius = 2f; bloomIterations = 3;
-            vignetteIntensity = 0.3f; vignetteRadius = 0.75f; vignetteSoftness = 0.6f; gradeLift = 0.1f; nightBoost = 1f;
-            saturation = 1.15f; contrast = 1.08f; temperature = 0.2f; exposure = 1.05f;
+            vignetteIntensity = 0.1f; vignetteRadius = 0.75f; vignetteSoftness = 0.6f; gradeLift = 0.05f; nightBoost = 1f;
+            saturation = 1.15f; contrast = 1.1f; temperature = 0.15f; exposure = 1.12f;
             fogStart = 40f; fogEnd = 140f; fogStrength = 0.2f;
             rampStrength = 0.12f;
-            inkThickness = 2f; inkDepth = 0.012f; inkNormal = 0.55f; inkStrength = 0.9f;
+            inkThickness = 1f; inkDepth = 0.012f; inkNormal = 0.55f; inkStrength = 0.8f;
             inkBoilFps = 8f; inkWobble = 0.6f; inkGaps = 0.35f;
             inkFadeStart = 25f; inkFadeEnd = 100f; inkFadeMin = 0.15f;
             halftoneCell = 6; halftoneThreshold = 0.2f; halftoneStrength = 0.25f; halftoneHatch = 0.7f;
-            SetEffects(Effects.AO | Effects.Bloom | Effects.Grade | Effects.Fog | Effects.Ramp | Effects.Halftone | Effects.Ink);
+            SetEffects(Effects.AO | Effects.Bloom | Effects.Grade | Effects.Ink);
             ApplyRueValleyCamera();
         }
 
