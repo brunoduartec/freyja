@@ -1,6 +1,6 @@
 // Prova visual 208: ambient occlusion e bloom escritos à mão para o pipeline Built-in.
 // Passes (índice): 0 AO, 1 AO blur H, 2 AO blur V, 3 AO aplicar,
-// 4 bloom prefiltro, 5 bloom blur H, 6 bloom blur V, 7 bloom compor.
+// 4 bloom prefiltro, 5 bloom blur H, 6 bloom blur V, 7 bloom compor, 8 só bloom (depuração).
 Shader "Hidden/Freyja/CaisVisualProof"
 {
     Properties { _MainTex ("Image", 2D) = "white" {} }
@@ -161,6 +161,11 @@ Shader "Hidden/Freyja/CaisVisualProof"
         c.rgb += tex2D(_ProofBloom, i.uv).rgb * _ProofBloomParams.z;
         return c;
     }
+
+    fixed4 fragBloomOnly(v2f i) : SV_Target
+    {
+        return fixed4(tex2D(_ProofBloom, i.uv).rgb * _ProofBloomParams.z, 1);
+    }
     ENDCG
 
     SubShader
@@ -200,6 +205,10 @@ Shader "Hidden/Freyja/CaisVisualProof"
         Pass { CGPROGRAM
             #pragma vertex vert
             #pragma fragment fragBloomCompose
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragBloomOnly
         ENDCG }
     }
     Fallback Off

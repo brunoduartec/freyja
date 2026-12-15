@@ -40,3 +40,8 @@ Janela de 120 quadros por modo: Off 36,22 · AO 36,30 · Bloom 36,28 · AO+Bloom
 
 ## Atualização — seletor de hora (2026-12-15)
 O painel F4 ganhou "Fixar hora" com slider 0–24 h e atalhos 6/9/12/18/22 h. Usa o `PreviewHour` do `CoastalDayNight` e devolve o valor anterior (6,35 no menu) ao soltar. Painel com rolagem para janelas pequenas. Verificado em Play Mode: 12 h (dia), 22 h (noite), 18 h (pôr do sol); capturas `seletor-*.png`. O painel F3 "Debug do jogo" (spec 133/136) já tinha Meio-dia/Meia-noite e hora da ilha.
+
+## Atualização — bloom (2026-12-15)
+Com os valores iniciais (limiar 0,9) o bloom quase não aparecia: a cena é LDR e pouco brilhante. Padrões novos: limiar 0,5, intensidade 1, raio 2, 3 iterações. Novo botão **"Só o efeito"** (AO em cinza; bloom sobre preto) para depuração.
+Verificado em Play Mode: com limiar 0,02 o bloom desfoca a imagem toda (efeito funciona); **de dia** (12 h, limiar 0,55, intensidade 1,5) o brilho em paredes claras, areia e céu é visível (`bloom2-dia-*.png`); **à noite** mesmo com limiar 0,25 o efeito é mínimo (`bloom2-noite-*.png`), pois quase nada passa do limiar.
+Conclusão: o bloom só rende onde há luz acima de ~0,5. Para brilho noturno (lampiões, janelas, espuma) seria preciso materiais emissivos mais fortes ou câmera HDR; fica como hipótese para decisão do usuário.

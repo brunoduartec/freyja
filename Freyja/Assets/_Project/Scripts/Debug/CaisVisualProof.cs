@@ -39,11 +39,12 @@ namespace Freyja.Debugging
         [SerializeField, Range(0f, 3f)] private float aoIntensity = 1f;
         [SerializeField, Range(0f, 0.2f)] private float aoBias = 0.03f;
         [SerializeField] private int aoSamples = 12;
-        [SerializeField, Range(0f, 2f)] private float bloomThreshold = 0.9f;
+        [SerializeField] private bool debugView;
+        [SerializeField, Range(0f, 2f)] private float bloomThreshold = 0.5f;
         [SerializeField, Range(0f, 1f)] private float bloomKnee = 0.5f;
-        [SerializeField, Range(0f, 2f)] private float bloomIntensity = 0.6f;
-        [SerializeField, Range(0.5f, 4f)] private float bloomRadius = 1.5f;
-        [SerializeField, Range(1, 4)] private int bloomIterations = 2;
+        [SerializeField, Range(0f, 2f)] private float bloomIntensity = 1f;
+        [SerializeField, Range(0.5f, 4f)] private float bloomRadius = 2f;
+        [SerializeField, Range(1, 4)] private int bloomIterations = 3;
 
         private Camera cam;
         private Freyja.Environment.CoastalDayNight clock;
@@ -184,6 +185,7 @@ namespace Freyja.Debugging
                 h = h * 31 + bloomIntensity.GetHashCode();
                 h = h * 31 + bloomRadius.GetHashCode();
                 h = h * 31 + bloomIterations;
+                h = h * 31 + (debugView ? 1 : 0);
                 return h;
             }
         }
@@ -231,7 +233,11 @@ namespace Freyja.Debugging
                 buffer.Blit(AoA, AoB, material, 1);
                 buffer.Blit(AoB, AoA, material, 2);
                 buffer.SetGlobalTexture(AoTex, AoA);
-                if (bloom)
+                if (debugView && !bloom)
+                {
+                    buffer.Blit(AoA, BuiltinRenderTextureType.CameraTarget);
+                }
+                else if (bloom)
                 {
                     buffer.Blit(current, SceneB, material, 3);
                     current = SceneB;
@@ -257,7 +263,7 @@ namespace Freyja.Debugging
                     buffer.Blit(BloomB, BloomA, material, 6);
                 }
                 buffer.SetGlobalTexture(BloomTex, BloomA);
-                buffer.Blit(current, BuiltinRenderTextureType.CameraTarget, material, 7);
+                buffer.Blit(current, BuiltinRenderTextureType.CameraTarget, material, debugView ? 8 : 7);
                 buffer.ReleaseTemporaryRT(BloomA);
                 buffer.ReleaseTemporaryRT(BloomB);
             }
@@ -278,7 +284,7 @@ namespace Freyja.Debugging
         {
             CultureInfo c = CultureInfo.InvariantCulture;
             return $"mode={mode} ao(radius={aoRadius.ToString("0.###", c)}, intensity={aoIntensity.ToString("0.###", c)}, bias={aoBias.ToString("0.###", c)}, samples={aoSamples}) " +
-                   $"bloom(threshold={bloomThreshold.ToString("0.###", c)}, knee={bloomKnee.ToString("0.###", c)}, intensity={bloomIntensity.ToString("0.###", c)}, radius={bloomRadius.ToString("0.###", c)}, iterations={bloomIterations}) " +
+                   $"debugView={debugView} bloom(threshold={bloomThreshold.ToString("0.###", c)}, knee={bloomKnee.ToString("0.###", c)}, intensity={bloomIntensity.ToString("0.###", c)}, radius={bloomRadius.ToString("0.###", c)}, iterations={bloomIterations}) " +
                    $"camera(ortho={cam.orthographic}, size={cam.orthographicSize.ToString("0.##", c)}, fov={cam.fieldOfView.ToString("0.#", c)}, {cam.pixelWidth}x{cam.pixelHeight})";
         }
 
@@ -300,6 +306,8 @@ namespace Freyja.Debugging
                 if (GUILayout.Toggle(mode == m, label, GUI.skin.button)) SetMode(m);
             }
             GUILayout.EndHorizontal();
+
+            debugView = GUILayout.Toggle(debugView, "Só o efeito (AO em cinza; bloom sobre preto)");
 
             GUILayout.Label("Hora do dia");
             holdHour = GUILayout.Toggle(holdHour, "Fixar hora");
