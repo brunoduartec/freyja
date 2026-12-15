@@ -32,7 +32,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofRampLight;
     float4 _ProofBands;       // x = nº de bandas, y = suavidade, z = força
     float4 _ProofInk;         // x = espessura (px), y = limiar de profundidade, z = limiar de normal, w = força
-    float4 _ProofInkFade;     // x = início do fade (m), y = fim (m), z = opacidade mínima
+    float4 _ProofInkFade;     // x = início do fade (m), y = fim (m), z = opacidade mínima, w = contorno claro à noite (0..1)
     float4 _ProofDither;      // x = níveis por canal, y = tamanho do bloco (px), z = força, w = mistura monocromática
     float4 _ProofHalftone;    // x = célula (px), y = limiar de luminância, z = força, w = hachura (0..1)
     float4 _ProofGradeEx;     // x = pivô do contraste (0,5 de dia; desce à noite para não esmagar os pretos)
@@ -392,6 +392,8 @@ Shader "Hidden/Freyja/CaisVisualProof"
         float gap = Hash1(cell + 17.0, frame * 1.7);
         edge *= lerp(1.0, step(0.3, gap), _ProofInkTime.z); // falhas no traço
         float3 ink = c.rgb * 0.12 + float3(0.02, 0.015, 0.035);
+        float3 inkLight = saturate(c.rgb * 1.9 + float3(0.05, 0.04, 0.09)); // contorno claro (luz de borda) à noite
+        ink = lerp(ink, inkLight, _ProofInkFade.w);
         float fade = lerp(1.0, _ProofInkFade.z, smoothstep(_ProofInkFade.x, max(_ProofInkFade.y, _ProofInkFade.x + 0.01), dC)); // Sable: traço some com a distância
         c.rgb = lerp(c.rgb, ink, edge * _ProofInk.w * fade);
         return c;

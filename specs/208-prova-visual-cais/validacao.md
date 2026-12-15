@@ -126,3 +126,11 @@ Console: sem erro novo dos efeitos. Medição de custo não refeita para estes p
 - **Medido no mesmo ponto às 22 h** (luminância média / p10): base `noite-7` **0,17 / 0,10**; preset com reforço `noite-11` **0,26 / 0,20** (+50%, sem lavar). Às 10h30 o dia ficou **igual** ao anterior (`dia-final-10h30`: 0,459 / 0,333).
 - Tentativas descartadas: `noite-2` a `noite-5` (reforço aditivo forte, lavado e enevoado), `noite-8` (levantar sombras 0,16 somado, média 0,42, lavado).
 - Limitações: o personagem fica pouco marcado à noite (a tinta é fraca no escuro); só testei às 22 h neste ponto (sem entardecer, sem outro ponto com luz acesa); não medi custo em ms; o meio-tom segue desligado de fato à noite apenas por ser escuro (não há ajuste automático dele).
+
+## Preset Rue Valley — ajustes noturnos a partir das referências — 2026-12-15
+- Referências vistas: galeria da RPGFan (capturas 1, 2, 3, 6 e 10 são noturnas). Leitura (não medição): sombras azul-violeta saturadas, poças de luz coloridas (magenta, ciano, âmbar), bloom forte nas luzes, personagem legível por luz local/contorno claro, personagem ~20–25% da altura da tela nas cenas próximas, perspectiva leve em vez de ortografia pura.
+- Aplicado ao preset (todos escalam com o fator de noite e aparecem no F4): saturação +25%, rampa violeta +0,35, bloom noturno 0,2, **contorno claro** (a tinta vira luz de borda no escuro, `nightInkLight` 0,6) e **câmera tamanho 4** (era 5; personagem ≈19% da altura em vez de 15%).
+- Evidência: `evidencias/noite-12-referencia-rue.png`. Medido no mesmo ponto às 22 h: média 0,27 / p10 0,19 (igual ao ajuste anterior, 0,26 / 0,20; base sem efeitos 0,17 / 0,10), saturação média 0,53 (base 0,78).
+- Achado: os postes de luz do cais **não emitem luz** à noite; o ganho que falta é de iluminação de cena, não de filtro. Pedido do usuário (mais postes e pontos de luz externos) registrado como nova entrega, fora desta spec.
+- Não verificado: dia com a câmera tamanho 4 (a média não deve mudar, só o enquadramento); entardecer; ponto com luzes acesas; custo em ms.
+- Ocorrência: `CoastalDayNight.ApplyLighting` (linha 151, `Palettes[index]`, arquivo não alterado por mim) lançou `IndexOutOfRangeException` em enxurrada (cerca de 1.870 no contador da sessão) por volta de 20:45; causa não determinada; ocorre quando a hora visual sai de 0–24. Não corrigido.
