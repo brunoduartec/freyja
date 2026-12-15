@@ -92,6 +92,7 @@ namespace Freyja.Debugging
 
         [SerializeField] private Effects effects = Effects.None;
         [SerializeField] private bool debugView;
+        [SerializeField, Range(3f, 12f)] private float rueValleyOrthoSize = 5f;
 
         [SerializeField, Range(0.05f, 2f)] private float aoRadius = 0.4f;
         [SerializeField, Range(0f, 3f)] private float aoIntensity = 1f;
@@ -195,6 +196,51 @@ namespace Freyja.Debugging
         public void Toggle(Effects effect, bool on) => SetEffects(on ? effects | effect : effects & ~effect);
 
         public void SetDebugView(bool value) => debugView = value;
+
+        /// <summary>
+        /// Preset "Rue Valley": ilustração em quadrinho sobre geometria 3D — contorno de tinta com boil,
+        /// rampa de cor leve por hora, meio-tom só nas sombras profundas e névoa leve. Sem bandas (escurecem a cena).
+        /// Mantém os pixels visíveis (sem Kuwahara/dither/DoF) para a leitura de silhueta do Freyja.
+        /// </summary>
+        public void ApplyRueValley()
+        {
+            aoRadius = 0.5f; aoIntensity = 0.4f; aoBias = 0.03f;
+            bloomThreshold = 0.65f; bloomKnee = 0.5f; bloomIntensity = 0.6f; bloomRadius = 2f; bloomIterations = 3;
+            vignetteIntensity = 0.5f; vignetteRadius = 0.7f; vignetteSoftness = 0.6f;
+            saturation = 1.15f; contrast = 1.1f; temperature = 0.2f; exposure = 1.12f;
+            fogStart = 40f; fogEnd = 140f; fogStrength = 0.35f;
+            rampStrength = 0.12f;
+            inkThickness = 2f; inkDepth = 0.012f; inkNormal = 0.55f; inkStrength = 0.9f;
+            inkBoilFps = 8f; inkWobble = 0.6f; inkGaps = 0.35f;
+            inkFadeStart = 25f; inkFadeEnd = 100f; inkFadeMin = 0.15f;
+            halftoneCell = 6; halftoneThreshold = 0.2f; halftoneStrength = 0.35f; halftoneHatch = 0.7f;
+            SetEffects(Effects.AO | Effects.Bloom | Effects.Grade | Effects.Fog | Effects.Ramp | Effects.Halftone | Effects.Ink);
+            ApplyRueValleyCamera();
+        }
+
+        /// <summary>
+        /// Câmera do preset: ortográfica isométrica (35,26°/45°) mais próxima que a original (tamanho 5 em vez de 8),
+        /// para o personagem ocupar cerca de 14% da altura da tela. Usa o rig experimental da spec 206 (reversível).
+        /// </summary>
+        public void ApplyRueValleyCamera()
+        {
+            Freyja.Prototype.CaisCameraRig rig = FindFirstObjectByType<Freyja.Prototype.CaisCameraRig>();
+            if (rig == null) return;
+            rig.ExperimentalOrthographic = true;
+            rig.ExperimentalPitch = 35.26f;
+            rig.ExperimentalYaw = 45f;
+            rig.ExperimentalSize = rueValleyOrthoSize;
+            rig.ExperimentalDistance = 20f;
+            rig.ExperimentalOffset = new Vector3(0f, 1f, 0f);
+            rig.ExperimentalSmoothing = 8f;
+            rig.SetExperimental(true);
+        }
+
+        public void RestoreOriginalCamera()
+        {
+            Freyja.Prototype.CaisCameraRig rig = FindFirstObjectByType<Freyja.Prototype.CaisCameraRig>();
+            if (rig != null) rig.SetExperimental(false);
+        }
 
         public void HoldHour(float hour)
         {
@@ -563,7 +609,9 @@ namespace Freyja.Debugging
 
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Tudo desligado")) SetEffects(Effects.None);
+            if (GUILayout.Button("Preset Rue Valley")) ApplyRueValley();
             if (GUILayout.Button("Tudo ligado")) SetEffects(Effects.All);
+            if (GUILayout.Button("Câmera original")) RestoreOriginalCamera();
             GUILayout.EndHorizontal();
             debugView = GUILayout.Toggle(debugView, "Só o efeito (AO em cinza; bloom sobre preto)");
 

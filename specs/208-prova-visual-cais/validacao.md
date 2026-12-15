@@ -103,3 +103,11 @@ Console: sem erro novo dos efeitos. Medição de custo não refeita para estes p
 - Evidências: `evidencias/halftone-1.png` (sozinho) e `evidencias/halftone-2-com-tinta.png` (com tinta).
 - Achados: pontos nas fachadas à sombra, na água e na areia sombreada; com a tinta, o conjunto lê como quadrinho. A hachura quase não aparece, pois poucas áreas passam do limiar de 0,55 de escuridão.
 - Não verificado: câmera de gameplay, movimento, custo em ms, noite, legibilidade dos personagens.
+
+## Preset "Rue Valley" (filtros + câmera + escala do personagem) — 2026-12-15
+- Botões novos no F4: **Preset Rue Valley** (`ApplyRueValley()`) e **Câmera original** (`RestoreOriginalCamera()`). O preset ajusta os filtros e liga a câmera experimental da spec 206 (reversível) via `CaisCameraRig`.
+- **Câmera**: ortográfica, 35,26°/45° (config A da spec 206), **tamanho 5** em vez de 8. Medido no Editor: o personagem (1,84 m) passa de **9,3% para 15,0%** da altura da tela. Os valores de câmera e de escala são hipóteses nossas: o ângulo, o FOV e a proporção da câmera de Rue Valley não são publicados e não foram verificados.
+- **Filtros ligados**: AO (0,4), bloom, vinheta + correção de cor (exposição 1,12), névoa 0,35, rampa de cor 0,12, meio-tom (limiar 0,2, força 0,35, hachura 0,7) e tinta (normal 0,55, boil 8 fps, fade 25/100 m). **Desligados**: bandas, contorno por profundidade, Kuwahara, dither e profundidade de campo.
+- **Iteração** (evidências `rue-0` a `rue-7` em `evidencias/`): o primeiro ajuste, com bandas, rampa 0,35 e meio-tom 0,35, esmagou a cena e o personagem virou silhueta (`rue-1`). Isolando por partes, as bandas e a rampa forte escureciam e dessaturavam (`rue-5`); tinta + grade + névoa sozinhos ficaram bons (`rue-4`). O resultado final é `rue-7-preset-final.png`.
+- Não verificado: noite e outras horas, outras áreas (praia, interior, ruas estreitas), movimento (estabilidade do meio-tom e do boil), custo em ms, legibilidade de rostos de NPCs e UI.
+- Observação do ambiente: havia dois processos do Unity abertos no mesmo projeto (PIDs 42825 e 47112); não foram iniciados por mim e não foram alterados. Algumas chamadas do MCP responderam com um assembly desatualizado até forçar a recompilação.
