@@ -79,3 +79,10 @@ Console: sem erro novo dos efeitos. Medição de custo não refeita para estes p
 - Shader e componente compilam sem erro; Console sem erros após Play limpo (o flood de `CoastalGrass.cs:81` só aparece no primeiro Play após recompilar, pré-existente).
 - Evidência: `evidencias/ink-7-fade.png` (com fade) vs `evidencias/ink-7-sem-fade.png` (opacidade mín. 1). Com fade, a vila e a colina ao fundo perdem o traço; o píer segue marcado.
 - Não medido: custo em ms; câmera de gameplay isométrica; noite.
+
+## Dithering + paleta limitada (ref. Obra Dinn) — 2026-12-15
+- Novo passe 18 `fragDither`: Bayer 8×8, níveis por canal (2–16, padrão 4), bloco 1–4 px, força, mistura "duas tintas" (mono) e opção de ancorar o padrão na cena (desloca o padrão pelo ponto de tela da origem do mundo, em pixels inteiros; exato só para pan em câmera ortográfica).
+- Compila sem erro; Console sem erros do nosso código após o Play.
+- Evidências: `evidencias/dither-1-cores4.png` (4 níveis, cores) e `evidencias/dither-2-mono-tinta.png` (mono + tinta, 3 níveis).
+- Achados: em cores, lê como impressão retrô e preserva a cena; em mono, as sombras viram mancha azul e o contorno de tinta se perde.
+- Não verificado: estabilidade em movimento (câmera de gameplay), perspectiva (ancoragem aproximada), custo em ms, noite.

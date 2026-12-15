@@ -33,13 +33,14 @@ namespace Freyja.Debugging
             Ramp = 1 << 7,    // rampa de cor por hora do dia
             Bands = 1 << 8,   // bandas de luminância
             Ink = 1 << 9,     // contorno de tinta irregular com boil
-            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint | Ramp | Bands | Ink
+            Dither = 1 << 10, // dithering ordenado + paleta limitada (Obra Dinn)
+            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint | Ramp | Bands | Ink | Dither
         }
 
         // Passes do shader.
         private const int PassAo = 0, PassAoBlurH = 1, PassAoBlurV = 2, PassAoApply = 3,
             PassBloomPre = 4, PassBlurH = 5, PassBlurV = 6, PassBloomCompose = 7, PassBloomOnly = 8,
-            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17;
+            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17, PassDither = 18;
 
         private const string IslandScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
         private const int CostWindowFrames = 120;
@@ -71,6 +72,8 @@ namespace Freyja.Debugging
         private static readonly int BandsParams = Shader.PropertyToID("_ProofBands");
         private static readonly int InkParams = Shader.PropertyToID("_ProofInk");
         private static readonly int InkFade = Shader.PropertyToID("_ProofInkFade");
+        private static readonly int DitherParams = Shader.PropertyToID("_ProofDither");
+        private static readonly int DitherOffset = Shader.PropertyToID("_ProofDitherOff");
         private static readonly int InkTime = Shader.PropertyToID("_ProofInkTime");
 
         // Paleta por hora (0, 6, 12, 18 h): sombra e luz. O meio é a média.
@@ -122,6 +125,11 @@ namespace Freyja.Debugging
         [SerializeField, Range(0.5f, 4f)] private float dofRadius = 2f;
 
         [SerializeField, Range(0f, 1f)] private float rampStrength = 0.3f;
+        [SerializeField, Range(2, 16)] private int ditherLevels = 4;
+        [SerializeField, Range(1, 4)] private int ditherBlock = 2;
+        [SerializeField, Range(0f, 1f)] private float ditherStrength = 1f;
+        [SerializeField, Range(0f, 1f)] private float ditherMono = 0f;
+        [SerializeField] private bool ditherAnchor = true;
         [SerializeField, Range(2, 8)] private int bandCount = 4;
         [SerializeField, Range(0.01f, 0.5f)] private float bandSoftness = 0.3f;
         [SerializeField, Range(0f, 1f)] private float bandStrength = 0.7f;
@@ -240,6 +248,17 @@ namespace Freyja.Debugging
             Shader.SetGlobalColor(FogColor, Color.Lerp(ambient, Color.white, 0.35f));
 
             if ((effects & Effects.Ramp) != 0) UpdateRamp();
+            if ((effects & Effects.Dither) != 0)
+            {
+                // Ancora o padrão na cena: em câmera ortográfica, o pan vira deslocamento exato em pixels.
+                Vector2 off = Vector2.zero;
+                if (ditherAnchor)
+                {
+                    Vector3 sp = cam.WorldToScreenPoint(Vector3.zero);
+                    off = new Vector2(Mathf.Round(sp.x), Mathf.Round(sp.y));
+                }
+                Shader.SetGlobalVector(DitherOffset, new Vector4(off.x, off.y, 0f, 0f));
+            }
             if ((effects & Effects.Ink) != 0)
                 Shader.SetGlobalVector(InkFade, new Vector4(inkFadeStart, inkFadeEnd, inkFadeMin, 0f));
                 Shader.SetGlobalVector(InkTime, new Vector4(inkBoilFps > 0f ? Mathf.Floor(Time.unscaledTime * inkBoilFps) : 0f, inkWobble, inkGaps, 0f));
@@ -462,6 +481,14 @@ namespace Freyja.Debugging
                     });
             }
 
+            if ((effects & Effects.Dither) != 0)
+                steps.Add((src, dst) =>
+                {
+                    buffer.SetGlobalVector(Texel, fullTexel);
+                    buffer.SetGlobalVector(DitherParams, new Vector4(ditherLevels, ditherBlock, ditherStrength, ditherMono));
+                    buffer.Blit(src, dst, material, PassDither);
+                });
+
             buffer.Blit(BuiltinRenderTextureType.CameraTarget, SceneA);
             RenderTargetIdentifier current = SceneA;
             int currentId = SceneA;
@@ -495,7 +522,7 @@ namespace Freyja.Debugging
                    $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
                    $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
                    $"ramp(strength={F(rampStrength)}) bands(count={bandCount}, softness={F(bandSoftness)}, strength={F(bandStrength)}) " +
-                   $"ink(thickness={F(inkThickness)}, depth={F(inkDepth)}, normal={F(inkNormal)}, strength={F(inkStrength)}, boilFps={F(inkBoilFps)}, wobble={F(inkWobble)}, gaps={F(inkGaps)}, fadeStart={F(inkFadeStart)}, fadeEnd={F(inkFadeEnd)}, fadeMin={F(inkFadeMin)}) " +
+                   $"ink(thickness={F(inkThickness)}, depth={F(inkDepth)}, normal={F(inkNormal)}, strength={F(inkStrength)}, boilFps={F(inkBoilFps)}, wobble={F(inkWobble)}, gaps={F(inkGaps)}, fadeStart={F(inkFadeStart)}, fadeEnd={F(inkFadeEnd)}, fadeMin={F(inkFadeMin)}) dither(levels={ditherLevels}, block={ditherBlock}, strength={F(ditherStrength)}, mono={F(ditherMono)}, anchor={ditherAnchor}) " +
                    $"paint(radius={paintRadius}, strength={F(paintStrength)}) " +
                    $"dof(focus={F(dofFocus)}, range={F(dofRange)}, strength={F(dofStrength)}, radius={F(dofRadius)}) " +
                    $"hora={(holdHour ? F(heldHour) : "livre")} camera(ortho={cam.orthographic}, size={F(cam.orthographicSize)}, fov={F(cam.fieldOfView)}, {cam.pixelWidth}x{cam.pixelHeight})";
@@ -543,6 +570,15 @@ namespace Freyja.Debugging
                 bandCount = Mathf.RoundToInt(Slider("Nº de bandas", bandCount, 2, 8));
                 bandSoftness = Slider("Suavidade", bandSoftness, 0.01f, 0.5f);
                 bandStrength = Slider("Força", bandStrength, 0f, 1f);
+            }
+
+            if (EffectToggle(Effects.Dither, "Dithering + paleta limitada (Obra Dinn)"))
+            {
+                ditherLevels = Mathf.RoundToInt(Slider("Níveis por canal", ditherLevels, 2, 16));
+                ditherBlock = Mathf.RoundToInt(Slider("Bloco (px)", ditherBlock, 1, 4));
+                ditherStrength = Slider("Força do dither", ditherStrength, 0f, 1f);
+                ditherMono = Slider("Duas tintas (mono)", ditherMono, 0f, 1f);
+                ditherAnchor = GUILayout.Toggle(ditherAnchor, "Ancorar na cena (estável ao mover)");
             }
 
             if (EffectToggle(Effects.Ink, "Contorno de tinta (boil)"))

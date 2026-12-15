@@ -33,6 +33,8 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofBands;       // x = nº de bandas, y = suavidade, z = força
     float4 _ProofInk;         // x = espessura (px), y = limiar de profundidade, z = limiar de normal, w = força
     float4 _ProofInkFade;     // x = início do fade (m), y = fim (m), z = opacidade mínima
+    float4 _ProofDither;      // x = níveis por canal, y = tamanho do bloco (px), z = força, w = mistura monocromática
+    float4 _ProofDitherOff;   // xy = deslocamento do padrão em pixels (ancora na cena)
     float4 _ProofInkTime;     // x = quadro (boil), y = oscilação, z = falhas no traço
 
     struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -318,6 +320,26 @@ Shader "Hidden/Freyja/CaisVisualProof"
         return frac(sin(dot(p, float2(127.1, 311.7)) + k * 74.7) * 43758.5453);
     }
 
+
+    float Bayer2(float2 a) { a = floor(a); return frac(a.x * 0.5 + a.y * a.y * 0.75); }
+    float Bayer8(float2 a) { return Bayer2(a * 0.25) * 0.0625 + Bayer2(a * 0.5) * 0.25 + Bayer2(a); }
+
+    fixed4 fragDither(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float2 pix = floor(i.uv / _ProofTexel.xy) - _ProofDitherOff.xy;
+        float2 cell = floor(pix / max(_ProofDither.y, 1.0));
+        float b = Bayer8(cell) + 1.0 / 128.0;            // limiar ordenado 0..1
+        float t = lerp(0.5, b, _ProofDither.z);
+        float L = max(_ProofDither.x - 1.0, 1.0);
+        float3 q = floor(c.rgb * L + t) / L;             // paleta limitada por canal
+        float lum = dot(c.rgb, float3(0.299, 0.587, 0.114));
+        float ql = floor(lum * L + t) / L;                // duas/poucas tintas (Obra Dinn)
+        float3 mono = lerp(float3(0.07, 0.06, 0.09), float3(0.93, 0.88, 0.74), saturate(ql));
+        c.rgb = lerp(saturate(q), mono, _ProofDither.w);
+        return c;
+    }
+
     fixed4 fragInk(v2f i) : SV_Target
     {
         fixed4 c = tex2D(_MainTex, i.uv);
@@ -431,6 +453,10 @@ Shader "Hidden/Freyja/CaisVisualProof"
             #pragma vertex vert
             #pragma fragment fragInk
             #pragma target 3.0
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragDither
         ENDCG }
     }
     Fallback Off
