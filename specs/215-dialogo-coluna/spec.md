@@ -1,6 +1,6 @@
 # Diálogo em coluna com câmera isométrica
 
-**215-dialogo-coluna** · 15/12/2026 · Aprovada pelo Bruno em 15/12/2026
+**215-dialogo-coluna** · 15/12/2026 · Aprovada e implementada em 15/12/2026, aguardando avaliação. Ver [validation.md](validation.md)
 
 Pedido: definir como os diálogos aparecem na nova perspectiva, com referências, usando a ilha nova.
 
