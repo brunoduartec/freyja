@@ -24,7 +24,7 @@
 
 ## Entrega
 
-- [ ] T008 Atualizar roteiro em `specs/207-interior-reveal/quickstart.md` e integrar a branch validada à main.
+- [x] T008 Atualizar roteiro em `specs/207-interior-reveal/quickstart.md` e integrar a branch validada à main.
 
 ### Verificações da T005
 
@@ -33,4 +33,4 @@
 - [x] Confirmar ausência de aviso na soleira interna e fora da parede oeste com alcance local de 1,10 m.
 - [x] Sentar e levantar no banco da sala.
 - [x] Banco do quarto corrigido. Ambos chegaram a InUse e voltaram a Idle. Console com zero erros. [Resultado MCP](play-mode.json).
-- [x] Registrar o roteiro de uso em [quickstart.md](quickstart.md). A integração depende da T005.
+- [x] Registrar o roteiro de uso em [quickstart.md](quickstart.md). Branch integrada à main local e ancestralidade verificada em 15/12/2026.
