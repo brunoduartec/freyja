@@ -36,3 +36,9 @@
 - [X] T023 Painel F4: caixa por efeito com seus parâmetros; "Tudo ligado/desligado"; "Só o efeito".
 - [X] T024 Verificar cada efeito sozinho e todos juntos em Play Mode; buffer removido ao desligar.
 - [ ] T025 Validador independente revisar o diff e as capturas `fx-*.png` (junto com T018).
+
+## Ajuste do preset Rue Valley (2026-12-15)
+- [X] T026 Acender os lampiões com a hora fixada no F4 (`VisualHour`).
+- [X] T027 Criar Tom nítido, Nitidez e Luz dos personagens; neutralizar véu e grão no preset.
+- [X] T028 Capturar dia, entardecer e noite; conferir reversão e Console.
+- [ ] T029 Avaliação do Bruno em movimento, interiores e mina.

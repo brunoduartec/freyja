@@ -1,7 +1,8 @@
 // Prova visual 208: ambient occlusion e bloom escritos à mão para o pipeline Built-in.
 // Passes (índice): 0 AO, 1 AO blur H, 2 AO blur V, 3 AO aplicar,
 // 4 bloom prefiltro, 5 blur H (bloom/DoF), 6 blur V (bloom/DoF), 7 bloom compor, 8 só bloom (depuração),
-// 9 reduzir (DoF), 10 DoF compor, 11 vinheta + correção de cor, 12 névoa, 13 contorno, 14 filtro pictórico (Kuwahara), 15 rampa de cor por hora, 16 bandas de sombra, 17 contorno de tinta (irregular, com boil).
+// 9 reduzir (DoF), 10 DoF compor, 11 vinheta + correção de cor, 12 névoa, 13 contorno, 14 filtro pictórico (Kuwahara), 15 rampa de cor por hora, 16 bandas de sombra, 17 contorno de tinta (irregular, com boil),
+// 18 dithering, 19 meio-tom, 20 tom nítido, 21 nitidez.
 Shader "Hidden/Freyja/CaisVisualProof"
 {
     Properties { _MainTex ("Image", 2D) = "white" {} }
@@ -37,6 +38,10 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofHalftone;    // x = célula (px), y = limiar de luminância, z = força, w = hachura (0..1)
     float4 _ProofGradeEx;     // x = pivô do contraste (0,5 de dia; desce à noite para não esmagar os pretos)
     float4 _ProofDitherOff;   // xy = deslocamento do padrão em pixels (ancora na cena)
+    float4 _ProofTone;        // x = exposição, y = contraste, z = saturação, w = abertura das sombras (0..1)
+    float4 _ProofToneEx;      // x = temperatura, y = joelho dos realces, z = vinheta, w = raio da vinheta
+    float4 _ProofToneNight;   // x = azul-violeta nas sombras, y = núcleo claro das luzes (0..1)
+    float4 _ProofSharpen;     // x = força, y = folga além dos vizinhos (limita halo)
     float4 _ProofInkTime;     // x = quadro (boil), y = oscilação, z = falhas no traço
 
     struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -398,6 +403,59 @@ Shader "Hidden/Freyja/CaisVisualProof"
         c.rgb = lerp(c.rgb, ink, edge * _ProofInk.w * fade);
         return c;
     }
+
+    // Tom nítido: comprime realces preservando o matiz (lampião continua âmbar, não branco) e aplica
+    // contraste/sombras em espaço perceptual, para não esmagar nem lavar a noite.
+    fixed4 fragTone(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float3 w = float3(0.2126, 0.7152, 0.0722);
+        float3 rgb = max(c.rgb, 0.0) * _ProofTone.x;
+        float m = max(rgb.r, max(rgb.g, rgb.b));
+        float knee = clamp(_ProofToneEx.y, 0.1, 0.95);
+        if (m > knee) rgb *= (knee + (1.0 - knee) * (1.0 - exp(-(m - knee) / (1.0 - knee)))) / m;
+
+        // só o que passa de 1 (vidro do lampião, janela acesa) clareia para um núcleo quente
+        float hot = smoothstep(1.0, 2.2, m) * _ProofToneNight.y;
+        rgb = lerp(rgb, float3(1.0, 0.93, 0.72), hot);
+
+        float lum = dot(rgb, w);
+        float g = sqrt(saturate(lum));
+        float t = pow(g, lerp(1.0, 0.6, _ProofTone.w));              // abre as sombras sem somar cinza
+        t = lerp(t, g, smoothstep(0.35, 0.85, g));                   // realces ficam onde estão
+        float s = t * t * (3.0 - 2.0 * t);                           // curva em S: preto e branco fixos
+        t = lerp(t, s, _ProofTone.y);
+        rgb *= (t * t) / max(lum, 1e-4);
+
+        float l2 = dot(rgb, w);
+        float3 cool = rgb * float3(0.62, 0.92, 1.75);                // sombra fria, mesma luminância
+        cool *= l2 / max(dot(cool, w), 1e-4);
+        rgb = lerp(rgb, cool, _ProofToneNight.x * (1.0 - smoothstep(0.02, 0.22, l2)));
+        rgb = max(lerp(l2.xxx, rgb, _ProofTone.z), 0.0);
+        rgb *= float3(1.0 + _ProofToneEx.x * 0.12, 1.0, 1.0 - _ProofToneEx.x * 0.12);
+        float m2 = max(rgb.r, max(rgb.g, rgb.b));
+        rgb /= max(m2, 1.0);                                         // satura sem virar o matiz
+        float vig = smoothstep(_ProofToneEx.w, _ProofToneEx.w + 0.7, length((i.uv - 0.5) * 2.0));
+        c.rgb = rgb * (1.0 - _ProofToneEx.z * vig);
+        return c;
+    }
+
+    // Nitidez de 1 px limitada à faixa dos vizinhos: define bordas sem halo claro.
+    fixed4 fragSharpen(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float2 o = _ProofTexel.xy;
+        float3 e = sqrt(saturate(c.rgb));
+        float3 a = sqrt(saturate(tex2D(_MainTex, i.uv + float2(o.x, 0)).rgb));
+        float3 b = sqrt(saturate(tex2D(_MainTex, i.uv - float2(o.x, 0)).rgb));
+        float3 d = sqrt(saturate(tex2D(_MainTex, i.uv + float2(0, o.y)).rgb));
+        float3 f = sqrt(saturate(tex2D(_MainTex, i.uv - float2(0, o.y)).rgb));
+        float3 lo = min(e, min(min(a, b), min(d, f))) - _ProofSharpen.y;
+        float3 hi = max(e, max(max(a, b), max(d, f))) + _ProofSharpen.y;
+        float3 r = clamp(e + (e - (a + b + d + f) * 0.25) * _ProofSharpen.x, max(lo, 0.0), hi);
+        c.rgb = r * r;
+        return c;
+    }
     ENDCG
 
     SubShader
@@ -490,6 +548,14 @@ Shader "Hidden/Freyja/CaisVisualProof"
         Pass { CGPROGRAM
             #pragma vertex vert
             #pragma fragment fragHalftone
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragTone
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragSharpen
         ENDCG }
     }
     Fallback Off

@@ -157,3 +157,14 @@ Console: sem erro novo dos efeitos. Medição de custo não refeita para estes p
 - Queixa: de noite o personagem aparecia com linhas brancas, como um fantasma. Causa: o **contorno claro noturno** (`nightInkLight`, 0,6) que eu adicionei no ajuste anterior, que troca a tinta escura por uma linha clara em toda borda detectada. `evidencias/noite-13-fantasma-contorno-claro-0.6.png` mostra as pernas e o corpo do personagem com esse traço.
 - Rue Valley: essa decisão foi minha leitura de uma captura (personagem legível por luz local), não algo confirmado. Não verifiquei que o jogo tenha linha clara em volta dos personagens, então não deve ser tratado como fato.
 - Correção: padrão de `nightInkLight` agora 0 (slider no F4 continua). Compila sem erro. **Não consegui capturar o resultado final**: o Unity é compartilhado com a sessão da spec 209, que está editando `Ilha_Principal.unity` e voltou a cena para a câmera de abertura durante o teste.
+
+## Preset Rue Valley: luzes definidas, noite legível, tudo nítido — 2026-12-15
+- Critério do usuário: luzes nítidas, noite não muito escura, personagens e cenário nítidos. Criação de efeitos novos autorizada.
+- Referências: galeria da RPGFan (capturas 1, 2, 3, 4, 6, 10). Leitura visual: sombra azul-violeta, poça de luz colorida, só o núcleo da fonte quase branco.
+- **Causa 1**: `VillageNightLights` lia `clock.Hour` e o F4 muda `PreviewHour`; "Fixar hora" mostrava a noite com os lampiões apagados. Agora usa `CoastalDayNight.VisualHour`. O mesmo ajuste limita o índice da paleta (provável origem do `IndexOutOfRange` em 24 h; não reproduzi o erro original).
+- **Causa 2**: o acabamento retrô roda depois dos filtros, em espaço linear, e soma azul e grão às sombras. `_FreyjaCleanFinish` o neutraliza só com o preset ligado (padrão 0 = imagem de antes).
+- **Efeitos novos (F4)**: Tom nítido (passe 20), Nitidez de 1 px sem halo (21), Luz dos personagens (direcional por SH, camada 31 só em execução, só à noite) e HDR para o bloom. O Grade antigo saiu do preset.
+- Medido no cais, 22 h, sem filtros → preset: média 0,33 → 0,38; p10 0,14 → 0,21; pixels estourados 0%; gradiente mediano (grão em áreas lisas) 0,0087 → 0,0012.
+- Verificado em Play Mode: 10h30, 18 h e 22 h; cais, vila e praia; ao desligar, HDR, camadas, buffer e acabamento voltam ao original; Console sem erros.
+- Evidências: `nitido-*.png` (vila e entardecer com luz dos personagens 1,6; o preset ficou em 1,2).
+- Não verificado: personagem andando, interiores, mina, diálogos, custo em ms.

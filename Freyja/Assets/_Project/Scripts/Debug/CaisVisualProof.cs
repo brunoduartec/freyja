@@ -35,13 +35,16 @@ namespace Freyja.Debugging
             Ink = 1 << 9,     // contorno de tinta irregular com boil
             Dither = 1 << 10, // dithering ordenado + paleta limitada (Obra Dinn)
             Halftone = 1 << 11, // meio-tom + hachura nas sombras (quadrinho)
-            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint | Ramp | Bands | Ink | Dither | Halftone
+            Tone = 1 << 12,   // tom nítido: noite legível e realces com cor
+            Sharpen = 1 << 13, // nitidez de 1 px sem halo
+            CharacterLight = 1 << 14, // luz de preenchimento noturna só nos personagens
+            All = AO | Bloom | Grade | Fog | Outline | Dof | Paint | Ramp | Bands | Ink | Dither | Halftone | Tone | Sharpen | CharacterLight
         }
 
         // Passes do shader.
         private const int PassAo = 0, PassAoBlurH = 1, PassAoBlurV = 2, PassAoApply = 3,
             PassBloomPre = 4, PassBlurH = 5, PassBlurV = 6, PassBloomCompose = 7, PassBloomOnly = 8,
-            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17, PassDither = 18, PassHalftone = 19;
+            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17, PassDither = 18, PassHalftone = 19, PassTone = 20, PassSharpen = 21;
 
         private const string IslandScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
         private const int CostWindowFrames = 120;
@@ -77,6 +80,11 @@ namespace Freyja.Debugging
         private static readonly int GradeEx = Shader.PropertyToID("_ProofGradeEx");
         private static readonly int DitherParams = Shader.PropertyToID("_ProofDither");
         private static readonly int DitherOffset = Shader.PropertyToID("_ProofDitherOff");
+        private static readonly int ToneParams = Shader.PropertyToID("_ProofTone");
+        private static readonly int ToneEx = Shader.PropertyToID("_ProofToneEx");
+        private static readonly int ToneNight = Shader.PropertyToID("_ProofToneNight");
+        private static readonly int SharpenParams = Shader.PropertyToID("_ProofSharpen");
+        private static readonly int CleanFinish = Shader.PropertyToID("_FreyjaCleanFinish");
         private static readonly int InkTime = Shader.PropertyToID("_ProofInkTime");
 
         // Paleta por hora (0, 6, 12, 18 h): sombra e luz. O meio é a média.
@@ -161,6 +169,31 @@ namespace Freyja.Debugging
         [SerializeField, Range(0f, 150f)] private float inkFadeStart = 20f;
         [SerializeField, Range(1f, 200f)] private float inkFadeEnd = 90f;
         [SerializeField, Range(0f, 1f)] private float inkFadeMin = 0.1f;
+        [SerializeField, Range(0.5f, 3f)] private float toneExposure = 1.1f;
+        [SerializeField, Range(0f, 1f)] private float toneContrast = 0.25f;
+        [SerializeField, Range(0f, 2f)] private float toneSaturation = 1.1f;
+        [SerializeField, Range(0f, 1f)] private float toneShadows = 0.1f;
+        [SerializeField, Range(0.1f, 0.95f)] private float toneKnee = 0.6f;
+        [SerializeField, Range(0f, 1f)] private float toneVignette = 0.1f;
+        [SerializeField, Range(-1f, 1f)] private float toneTemperature = 0.1f;
+        [SerializeField, Range(0.5f, 4f)] private float toneNightExposure = 1.5f;
+        [SerializeField, Range(0f, 1f)] private float toneNightShadows = 0.3f;
+        [SerializeField, Range(0f, 1f)] private float toneNightCool = 0.6f; // azul-violeta só nas sombras
+        [SerializeField, Range(0f, 1f)] private float toneHotCore = 0.8f;
+        [SerializeField, Range(0f, 2f)] private float sharpenStrength = 0.6f;
+        [SerializeField, Range(0f, 0.1f)] private float sharpenSlack = 0.02f;
+        [SerializeField, Range(0f, 1f)] private float cleanFinish = 0f; // 1 = sem véu nem grão do acabamento retrô
+        [SerializeField] private bool hdr; // luzes acima de 1 alimentam o bloom sem estourar paredes claras
+        private bool hdrForced;
+
+        // Camada sem nome no projeto, usada só em execução para a luz não atingir o cenário.
+        private const int CharacterLayer = 31;
+        private const float CharacterScanSeconds = 1f;
+        [SerializeField, Range(0f, 2f)] private float characterLight = 1.2f;
+        private Light fillLight;
+        private float nextCharacterScan;
+        private readonly Dictionary<GameObject, int> characterLayers = new Dictionary<GameObject, int>();
+
         [SerializeField, Range(1, 8)] private int paintRadius = 3;
         [SerializeField, Range(0f, 1f)] private float paintStrength = 1f;
 
@@ -209,23 +242,22 @@ namespace Freyja.Debugging
         public void SetDebugView(bool value) => debugView = value;
 
         /// <summary>
-        /// Preset "Rue Valley": prioriza DETALHE. Só AO, bloom, correção de cor e contorno fino de tinta com boil.
-        /// Halftone, névoa e rampa de cor ficam desligados por padrão (mediram -15% de bordas e -33% de nitidez
-        /// e pintam um véu leitoso); continuam disponíveis no painel F4. Sem bandas/Kuwahara/dither/DoF.
+        /// Preset "Rue Valley": luzes definidas e coloridas, noite legível, personagem e cenário nítidos.
+        /// HDR separa lampiões de paredes claras; o tom abre as sombras sem somar cinza; o véu e o grão
+        /// do acabamento retrô saem. Halftone, névoa, rampa e o Grade antigo ficam só no painel F4.
         /// </summary>
         public void ApplyRueValley()
         {
+            hdr = true; cleanFinish = 1f; nightBoost = 1f;
             aoRadius = 0.5f; aoIntensity = 0.35f; aoBias = 0.03f;
-            bloomThreshold = 0.65f; bloomKnee = 0.5f; bloomIntensity = 0.6f; bloomRadius = 2f; bloomIterations = 3;
-            vignetteIntensity = 0.1f; vignetteRadius = 0.75f; vignetteSoftness = 0.6f; gradeLift = 0.05f; nightBoost = 1f;
-            saturation = 1.15f; contrast = 1.1f; temperature = 0.15f; exposure = 1.12f;
-            fogStart = 40f; fogEnd = 140f; fogStrength = 0.2f;
-            rampStrength = 0.12f;
-            inkThickness = 1f; inkDepth = 0.012f; inkNormal = 0.55f; inkStrength = 0.8f;
-            inkBoilFps = 8f; inkWobble = 0.6f; inkGaps = 0.35f;
+            bloomThreshold = 0.95f; bloomKnee = 0.3f; bloomIntensity = 0.35f; bloomRadius = 1.5f; bloomIterations = 2; nightBloom = 0.2f;
+            toneExposure = 1.25f; toneContrast = 0.35f; toneSaturation = 0.95f; toneShadows = 0.2f; toneKnee = 0.5f;
+            toneVignette = 0.1f; toneTemperature = 0.1f; toneNightExposure = 0.55f; toneNightShadows = 0.75f; toneNightCool = 1f; toneHotCore = 0.8f; characterLight = 1.2f;
+            sharpenStrength = 0.6f; sharpenSlack = 0.02f;
+            inkThickness = 1f; inkDepth = 0.012f; inkNormal = 0.55f; inkStrength = 0.7f;
+            inkBoilFps = 8f; inkWobble = 0.3f; inkGaps = 0.15f; nightInkLight = 0f;
             inkFadeStart = 25f; inkFadeEnd = 100f; inkFadeMin = 0.15f;
-            halftoneCell = 6; halftoneThreshold = 0.2f; halftoneStrength = 0.25f; halftoneHatch = 0.7f;
-            SetEffects(Effects.AO | Effects.Bloom | Effects.Grade | Effects.Ink);
+            SetEffects(Effects.AO | Effects.Bloom | Effects.Ink | Effects.Tone | Effects.Sharpen | Effects.CharacterLight);
             ApplyRueValleyCamera();
         }
 
@@ -278,6 +310,8 @@ namespace Freyja.Debugging
 
         private void OnDisable()
         {
+            ApplyCameraState(false);
+            ReleaseCharacterLight();
             if (hourHeld && clock != null) clock.PreviewHour = hourBeforeHold;
             hourHeld = false;
             Detach(destroyBuffer: true);
@@ -302,8 +336,11 @@ namespace Freyja.Debugging
             if (effects == Effects.None)
             {
                 if (attached) Detach(destroyBuffer: false);
+                ApplyCameraState(false);
+                ReleaseCharacterLight();
                 return;
             }
+            ApplyCameraState(true);
 
             cam.depthTextureMode |= DepthTextureMode.DepthNormals;
             // A cor da névoa acompanha a hora do dia (ambiente do relógio).
@@ -312,6 +349,7 @@ namespace Freyja.Debugging
             // Fator de noite 0..1 a partir da luminância do ambiente (meio-dia ≈ 0,53; 18 h ≈ 0,40; 22 h ≈ 0,38).
             nightFactor = Mathf.Round(Mathf.Clamp01((0.5f - ambient.grayscale) / 0.12f) * 20f) / 20f * nightBoost;
 
+            UpdateCharacterLight();
             if ((effects & Effects.Ramp) != 0) UpdateRamp();
             if ((effects & (Effects.Dither | Effects.Halftone)) != 0)
             {
@@ -334,6 +372,59 @@ namespace Freyja.Debugging
                 Rebuild();
                 appliedHash = hash;
             }
+        }
+
+        // Acompanha a câmera, de frente e de cima, para o personagem não virar silhueta longe dos lampiões.
+        private void UpdateCharacterLight()
+        {
+            if ((effects & Effects.CharacterLight) == 0 || nightFactor <= 0f)
+            {
+                ReleaseCharacterLight();
+                return;
+            }
+            if (fillLight == null)
+            {
+                fillLight = new GameObject("Luz dos personagens (prova 208)") { hideFlags = HideFlags.DontSave }.AddComponent<Light>();
+                fillLight.type = LightType.Directional;
+                fillLight.shadows = LightShadows.None;
+                fillLight.renderMode = LightRenderMode.ForceVertex; // entra por SH: não disputa a vaga do sol nem cria passe extra
+                fillLight.cullingMask = 1 << CharacterLayer;
+                fillLight.color = new Color(1f, 0.93f, 0.84f);
+            }
+            fillLight.transform.rotation = cam.transform.rotation * Quaternion.Euler(10f, 30f, 0f);
+            fillLight.intensity = characterLight * nightFactor;
+
+            if (Time.unscaledTime < nextCharacterScan) return;
+            nextCharacterScan = Time.unscaledTime + CharacterScanSeconds;
+            foreach (SkinnedMeshRenderer body in FindObjectsByType<SkinnedMeshRenderer>(FindObjectsSortMode.None))
+            {
+                GameObject go = body.gameObject;
+                // Objeto com colisor guarda a camada original: trocá-la mudaria a física.
+                if (go.layer == CharacterLayer || go.TryGetComponent<Collider>(out _)) continue;
+                characterLayers[go] = go.layer;
+                go.layer = CharacterLayer;
+            }
+        }
+
+        private void ReleaseCharacterLight()
+        {
+            if (fillLight != null) Destroy(fillLight.gameObject);
+            fillLight = null;
+            nextCharacterScan = 0f;
+            foreach (KeyValuePair<GameObject, int> entry in characterLayers)
+                if (entry.Key != null) entry.Key.layer = entry.Value;
+            characterLayers.Clear();
+        }
+
+        // HDR e acabamento limpo só valem com efeitos ligados; ao desligar, a câmera volta ao original.
+        private void ApplyCameraState(bool active)
+        {
+            Shader.SetGlobalFloat(CleanFinish, active ? cleanFinish : 0f);
+            bool want = active && hdr;
+            if (cam == null || want == hdrForced) return;
+            if (want && cam.allowHDR) return; // já era HDR: nada a devolver depois
+            cam.allowHDR = want;
+            hdrForced = want;
         }
 
         // Fixa a hora do dia pelo PreviewHour do relógio, devolvendo o valor anterior ao soltar
@@ -383,6 +474,7 @@ namespace Freyja.Debugging
                 h = h * 31 + cam.pixelHeight;
                 h = h * 31 + (cam.orthographic ? 1 : 0);
                 h = h * 31 + (debugView ? 1 : 0);
+                h = h * 31 + (cam.allowHDR ? 1 : 0);
                 h = h * 31 + aoSamples;
                 h = h * 31 + bloomIterations;
                 Add(cam.fieldOfView); Add(cam.orthographicSize); Add(cam.farClipPlane); Add(nightFactor);
@@ -394,6 +486,8 @@ namespace Freyja.Debugging
                 Add(fogStart); Add(fogEnd); Add(fogStrength);
                 Add(outlineThickness); Add(outlineDepth); Add(outlineNormal); Add(outlineStrength);
                 Add(dofFocus); Add(dofRange); Add(dofStrength); Add(dofRadius);
+                Add(toneExposure); Add(toneContrast); Add(toneSaturation); Add(toneShadows); Add(toneKnee); Add(toneVignette); Add(toneTemperature);
+                Add(toneNightExposure); Add(toneNightShadows); Add(toneNightCool); Add(toneHotCore); Add(sharpenStrength); Add(sharpenSlack);
                 h = h * 31 + paintRadius; Add(paintStrength);
                 h = h * 31 + bandCount; Add(rampStrength); Add(bandSoftness); Add(bandStrength);
                 Add(inkThickness); Add(inkDepth); Add(inkNormal); Add(inkStrength); Add(inkWobble); Add(inkGaps);
@@ -553,6 +647,21 @@ namespace Freyja.Debugging
                         buffer.SetGlobalVector(VignetteParams, new Vector4(vignetteIntensity, vignetteRadius, vignetteSoftness, Mathf.Lerp(gradeLift, nightLift, nightFactor)));
                         buffer.Blit(src, dst, material, PassGrade);
                     });
+                if ((effects & Effects.Tone) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(ToneParams, new Vector4(toneExposure * Mathf.Lerp(1f, toneNightExposure, nightFactor), toneContrast, toneSaturation, Mathf.Lerp(toneShadows, toneNightShadows, nightFactor)));
+                        buffer.SetGlobalVector(ToneEx, new Vector4(toneTemperature * (1f - nightFactor), toneKnee, toneVignette, 0.75f));
+                        buffer.SetGlobalVector(ToneNight, new Vector4(toneNightCool * nightFactor, toneHotCore, 0f, 0f));
+                        buffer.Blit(src, dst, material, PassTone);
+                    });
+                if ((effects & Effects.Sharpen) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(Texel, fullTexel);
+                        buffer.SetGlobalVector(SharpenParams, new Vector4(sharpenStrength, sharpenSlack, 0f, 0f));
+                        buffer.Blit(src, dst, material, PassSharpen);
+                    });
             }
 
             if ((effects & Effects.Dither) != 0)
@@ -593,6 +702,7 @@ namespace Freyja.Debugging
                    $"ao(radius={F(aoRadius)}, intensity={F(aoIntensity)}, bias={F(aoBias)}, samples={aoSamples}) " +
                    $"bloom(threshold={F(bloomThreshold)}, knee={F(bloomKnee)}, intensity={F(bloomIntensity)}, radius={F(bloomRadius)}, iterations={bloomIterations}) " +
                    $"grade(lift={F(gradeLift)}, nightBoost={F(nightBoost)}/{F(nightExposure)}/{F(nightLift)}/{F(nightBloom)}/{F(nightPivot)}/{F(nightSaturation)}/{F(nightRamp)}/{F(nightInkLight)}, vignette={F(vignetteIntensity)}/{F(vignetteRadius)}/{F(vignetteSoftness)}, sat={F(saturation)}, contrast={F(contrast)}, temp={F(temperature)}, exposure={F(exposure)}) " +
+                   $"tone(exposure={F(toneExposure)}, contrast={F(toneContrast)}, sat={F(toneSaturation)}, shadows={F(toneShadows)}, knee={F(toneKnee)}, vignette={F(toneVignette)}, temp={F(toneTemperature)}, night={F(toneNightExposure)}/{F(toneNightShadows)}/{F(toneNightCool)}, hot={F(toneHotCore)}) sharpen({F(sharpenStrength)}/{F(sharpenSlack)}) characterLight={F(characterLight)} clean={F(cleanFinish)} hdr={hdr} " +
                    $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
                    $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
                    $"ramp(strength={F(rampStrength)}) bands(count={bandCount}, softness={F(bandSoftness)}, strength={F(bandStrength)}) " +
@@ -725,6 +835,33 @@ namespace Freyja.Debugging
                 temperature = Slider("Temperatura", temperature, -1f, 1f);
                 exposure = Slider("Exposição", exposure, 0.5f, 1.5f);
             }
+
+            if (EffectToggle(Effects.Tone, "Tom nítido (noite legível)"))
+            {
+                toneExposure = Slider("Exposição", toneExposure, 0.5f, 3f);
+                toneContrast = Slider("Contraste", toneContrast, 0f, 1f);
+                toneSaturation = Slider("Saturação", toneSaturation, 0f, 2f);
+                toneShadows = Slider("Abrir sombras", toneShadows, 0f, 1f);
+                toneKnee = Slider("Joelho das luzes", toneKnee, 0.1f, 0.95f);
+                toneVignette = Slider("Vinheta", toneVignette, 0f, 1f);
+                toneTemperature = Slider("Temperatura (dia)", toneTemperature, -1f, 1f);
+                toneNightExposure = Slider("  noite: exposição ×", toneNightExposure, 0.5f, 4f);
+                toneNightShadows = Slider("  noite: sombras", toneNightShadows, 0f, 1f);
+                toneNightCool = Slider("  noite: azul", toneNightCool, 0f, 1f);
+                toneHotCore = Slider("Núcleo das luzes", toneHotCore, 0f, 1f);
+            }
+
+            if (EffectToggle(Effects.Sharpen, "Nitidez (1 px, sem halo)"))
+            {
+                sharpenStrength = Slider("Força", sharpenStrength, 0f, 2f);
+                sharpenSlack = Slider("Folga", sharpenSlack, 0f, 0.1f);
+            }
+
+            if (EffectToggle(Effects.CharacterLight, "Luz dos personagens (só à noite)"))
+                characterLight = Slider("Intensidade", characterLight, 0f, 2f);
+
+            cleanFinish = Slider("Sem véu/grão retrô", cleanFinish, 0f, 1f);
+            hdr = GUILayout.Toggle(hdr, "HDR (luzes alimentam o bloom)");
 
             if (EffectToggle(Effects.Fog, "Névoa de profundidade"))
             {

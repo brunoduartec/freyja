@@ -26,12 +26,12 @@ namespace Freyja.Environment
             }
 
             glassProperties ??= new MaterialPropertyBlock();
-            ApplyHour(clock.Hour);
+            ApplyHour(clock.VisualHour);
         }
 
         private void LateUpdate()
         {
-            ApplyHour(clock.Hour);
+            ApplyHour(clock.VisualHour);
         }
 
         private void OnDisable()

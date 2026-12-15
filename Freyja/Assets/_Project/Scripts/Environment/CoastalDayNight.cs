@@ -24,6 +24,8 @@ namespace Freyja.Environment
         public float Hour => Mathf.Repeat(hour, 24f);
         public bool IsPaused { get; set; }
         internal float? PreviewHour { get; set; }
+        /// <summary>Hora mostrada na tela: a prévia (menu, painel F4), se houver, ou a hora real.</summary>
+        public float VisualHour => Mathf.Repeat(PreviewHour ?? hour, 24f);
         public bool AdvancesAutomatically
         {
             get => advanceClock;
@@ -144,9 +146,9 @@ namespace Freyja.Environment
 
         private void ApplyLighting()
         {
-            float visualHour = PreviewHour ?? Hour;
+            float visualHour = VisualHour;
             float phase = visualHour / 6f;
-            int index = Mathf.FloorToInt(phase);
+            int index = Mathf.Min(Mathf.FloorToInt(phase), Palettes.Length - 1);
             float blend = Mathf.SmoothStep(0f, 1f, phase - index);
             Palette from = Palettes[index];
             Palette to = Palettes[(index + 1) % Palettes.Length];
