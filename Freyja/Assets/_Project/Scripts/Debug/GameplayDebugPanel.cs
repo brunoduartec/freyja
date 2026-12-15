@@ -128,7 +128,12 @@ namespace Freyja.Diagnostics
             if (!panelOpen || session.CameraRig == null) return;
             CaisCameraRig rig = session.CameraRig;
             float width = Mathf.Min(360f, Screen.width * 0.45f);
-            GUILayout.BeginArea(new Rect(Screen.width - width - 12f, 12f, width, Screen.height - 24f), GUI.skin.box);
+            var area = new Rect(12f, 12f, width, Screen.height - 24f);
+            Color previous = GUI.color;
+            GUI.color = new Color(0.06f, 0.08f, 0.11f, 0.92f);
+            GUI.DrawTexture(area, Texture2D.whiteTexture);
+            GUI.color = previous;
+            GUILayout.BeginArea(area, GUI.skin.box);
             cameraScroll = GUILayout.BeginScrollView(cameraScroll);
             GUILayout.Label("Câmera experimental");
             GUILayout.BeginHorizontal();
@@ -138,6 +143,15 @@ namespace Freyja.Diagnostics
             if (GUILayout.Button("C")) rig.ApplyExperimentalPreset(2);
             GUILayout.EndHorizontal();
             GUILayout.Label(rig.Experimental ? "Experimental ativa" : "Original ativa");
+            GUILayout.Label("Giro horizontal");
+            bool free = GUILayout.Toolbar(rig.FreeRotation ? 1 : 0, RotationModes) == 1;
+            if (rig.FreeRotation && !free)
+                rig.ExperimentalYaw = Mathf.Repeat(45f + 90f * Mathf.Round((rig.ExperimentalYaw - 45f) / 90f), 360f);
+            rig.FreeRotation = free;
+            GUILayout.Label(rig.FreeRotation
+                ? "Segure Z/X, mova o analógico direito ou arraste com o botão central."
+                : "Use Z/X ou mova o analógico direito e volte ao centro entre giros.");
+            GUILayout.Label("Dois cliques no botão central restauram a orientação.");
             rig.ExperimentalOrthographic = GUILayout.Toggle(rig.ExperimentalOrthographic, "Projeção ortográfica (desmarque para perspectiva)");
             rig.ExperimentalPitch = CameraSlider("Inclinação", rig.ExperimentalPitch, 0f, 85f);
             rig.ExperimentalYaw = CameraSlider("Rotação horizontal", rig.ExperimentalYaw, 0f, 360f);
@@ -169,6 +183,8 @@ namespace Freyja.Diagnostics
             GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
+
+        private static readonly string[] RotationModes = { "Passos de 90°", "Giro livre" };
 
         private static float CameraSlider(string label, float value, float min, float max)
         {
