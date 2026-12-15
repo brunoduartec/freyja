@@ -85,6 +85,50 @@ namespace Freyja.Prototype
         public Vector3 ExperimentalOffset = new Vector3(0f, 1f, 0f);
         public float ExperimentalSmoothing = 8f;
 
+        public bool FreeRotation;
+        public bool CanRotateView => UsesExperimentalView && !conversation && target != null;
+
+        private float orbitYaw;
+        private Vector3 orbitFocus;
+        private bool orbitReady;
+        private float? exteriorYaw;
+        private float autoYaw;
+        private BuildingReveal occupiedBuilding;
+
+        public void RotateView(float degrees)
+        {
+            if (!CanRotateView) return;
+            float origin = exteriorYaw.HasValue && orbitReady ? orbitYaw : ExperimentalYaw;
+            exteriorYaw = null;
+            ExperimentalYaw = Mathf.Repeat(origin + degrees, 360f);
+        }
+
+        public void ResetRotation()
+        {
+            if (!CanRotateView) return;
+            exteriorYaw = null;
+            ExperimentalYaw = 45f;
+        }
+
+        private void EnterOrLeave(BuildingReveal building)
+        {
+            // O slider do painel também pode substituir a orientação automática.
+            if (exteriorYaw.HasValue && !Mathf.Approximately(ExperimentalYaw, autoYaw))
+                exteriorYaw = null;
+            if (ReferenceEquals(occupiedBuilding, building)) return;
+            if (exteriorYaw.HasValue) ExperimentalYaw = exteriorYaw.Value;
+            exteriorYaw = null;
+            occupiedBuilding = building;
+            if (building == null || !building.AdjustOnEntry) return;
+
+            autoYaw = Mathf.Repeat(building.transform.eulerAngles.y + building.LocalViewYaw, 360f);
+            // Janela desobstruída medida no largo. A orientação escolhida tem prioridade.
+            float offset = Mathf.DeltaAngle(autoYaw, ExperimentalYaw);
+            if (offset >= -55f && offset <= 30f) return;
+            exteriorYaw = ExperimentalYaw;
+            ExperimentalYaw = autoYaw;
+        }
+
         public void SetExperimental(bool value)
         {
             if (experimental == value || ViewCamera == null) return;
@@ -102,6 +146,8 @@ namespace Freyja.Prototype
                 ViewCamera.orthographicSize = originalSize;
             }
             experimental = value;
+            orbitReady = false;
+            EnterOrLeave(null);
             if (!experimental)
                 BuildingReveal.UpdateFor(target, false, 0f, true, out interiorFraming);
             indoors = false;
@@ -113,6 +159,7 @@ namespace Freyja.Prototype
 
         public void ApplyExperimentalPreset(int preset)
         {
+            exteriorYaw = null;
             ExperimentalPitch = preset == 0 ? 35.26f : preset == 1 ? 45f : 40f;
             ExperimentalYaw = 45f;
             ExperimentalOrthographic = preset != 2;
@@ -140,6 +187,7 @@ namespace Freyja.Prototype
         private void UpdateIndoors(float dt, bool immediate)
         {
             bool adapted = BuildingReveal.UpdateFor(target, experimental, dt, immediate, out interiorFraming);
+            EnterOrLeave(interiorFraming);
             bool hidden = IndoorFallback && !adapted && IsHiddenIndoors();
             if (adapted) immediate = true;
             if (hidden == indoors)
@@ -152,6 +200,7 @@ namespace Freyja.Prototype
 
             indoorTimer = 0f;
             indoors = hidden;
+            orbitReady = false;
             if (immediate) return;
             if (indoors) ResetView(target.eulerAngles.y);
             else TickExperimental(1f);
@@ -169,22 +218,25 @@ namespace Freyja.Prototype
             cameraToUse.orthographic = ExperimentalOrthographic;
             cameraToUse.orthographicSize = Mathf.Max(0.1f, ExperimentalSize);
             cameraToUse.fieldOfView = Mathf.Clamp(ExperimentalFov, 1f, 179f);
-            float elevation = ExperimentalPitch;
+            // Suavizar o pivô, nunca interpolar em linha reta entre posições da órbita.
             Vector3 focus = target.position + ExperimentalOffset;
-            if (interiorFraming != null)
-            {
-                float amount = interiorFraming.RevealAmount;
-                elevation = Mathf.Lerp(elevation, Mathf.Max(elevation, interiorFraming.InteriorPitch), amount);
-                Vector3 center = interiorFraming.transform.TransformPoint(interiorFraming.Interior.center);
-                center.y = target.position.y;
-                focus = Vector3.Lerp(focus, center, 0.68f * amount);
-                cameraToUse.orthographicSize += 0.65f * amount;
-            }
-            Quaternion rotation = Quaternion.Euler(elevation, ExperimentalYaw, 0f);
-            Vector3 position = focus - rotation * Vector3.forward * Mathf.Max(0.1f, ExperimentalDistance);
-            float blend = ExperimentalSmoothing <= 0f ? 1f : 1f - Mathf.Exp(-ExperimentalSmoothing * Mathf.Max(0f, dt));
-            transform.SetPositionAndRotation(Vector3.Lerp(transform.position, position, blend),
-                Quaternion.Slerp(transform.rotation, rotation, blend));
+            float blend = !orbitReady || ExperimentalSmoothing <= 0f || dt >= 1f
+                ? 1f : 1f - Mathf.Exp(-ExperimentalSmoothing * Mathf.Max(0f, dt));
+            orbitFocus = Vector3.Lerp(orbitFocus, focus, blend);
+            float nextYaw;
+            if (exteriorYaw.HasValue && interiorFraming != null)
+                nextYaw = Mathf.LerpAngle(exteriorYaw.Value, autoYaw, interiorFraming.RevealAmount);
+            else
+                nextYaw = !orbitReady || dt >= 1f ? ExperimentalYaw
+                    : Mathf.MoveTowardsAngle(orbitYaw, ExperimentalYaw, 240f * Mathf.Max(0f, dt));
+            if (orbitReady && Mathf.Abs(Mathf.DeltaAngle(orbitYaw, nextYaw)) > 0.01f)
+                followedPlayer?.KeepMovementHeading();
+            orbitYaw = nextYaw;
+            orbitReady = true;
+            Quaternion rotation = Quaternion.Euler(ExperimentalPitch, orbitYaw, 0f);
+            Vector3 forward = rotation * Vector3.forward;
+            transform.SetPositionAndRotation(orbitFocus - forward * Mathf.Max(0.1f, ExperimentalDistance), rotation);
+            if (interiorFraming != null) interiorFraming.FaceCamera(-forward);
         }
 
         public Transform Target
@@ -287,6 +339,8 @@ namespace Freyja.Prototype
         {
             if (target == null)
             {
+                EnterOrLeave(null);
+                orbitReady = false;
                 BuildingReveal.UpdateFor(null, false, 0f, true, out interiorFraming);
                 return;
             }

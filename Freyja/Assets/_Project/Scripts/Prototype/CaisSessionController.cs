@@ -8,6 +8,14 @@ namespace Freyja.Prototype
     [UnityEngine.Scripting.APIUpdating.MovedFrom("IlhaMisterio.Prototype")]
     public sealed class CaisSessionController : MonoBehaviour
     {
+        private const float RotationStep = 90f;
+        private const float RotationSpeed = 120f;
+        private const float MouseDegreesPerPixel = 0.25f;
+        private const float StickNeutral = 0.25f;
+        private const float StickEngage = 0.6f;
+        private const float DoubleClickSeconds = 0.3f;
+        private const float DragThresholdPixels = 5f;
+
         [SerializeField] private CaisPlayerController player;
         [SerializeField] private CaisCameraRig cameraRig;
         [SerializeField] private Transform spawnPoint;
@@ -28,6 +36,9 @@ namespace Freyja.Prototype
         private InputAction move, look, release, resume, sprint, jump;
         private bool focused, captured, initialized, suppressFirstSample;
         private bool modalOpen;
+        private bool stickReady, middlePressed, middleDragging;
+        private Vector2 middleDisplacement;
+        private float lastMiddleClick = float.NegativeInfinity;
         private int modalClosedFrame = -1;
         private Vector3 safePosition;
         private Quaternion safeRotation;
@@ -124,6 +135,89 @@ namespace Freyja.Prototype
             player.SetMoveInput(move.ReadValue<Vector2>());
             player.SetTraversalInput(sprint?.IsPressed() == true, jump?.WasPressedThisFrame() == true);
             cameraRig.SetLookInput(look.ReadValue<Vector2>());
+            UpdateRotationInput();
+        }
+
+        private void UpdateRotationInput()
+        {
+            if (!cameraRig.CanRotateView)
+            {
+                ClearRotationInput();
+                return;
+            }
+
+            bool free = cameraRig.FreeRotation;
+            if (UpdateMiddleButton(free)) return;
+
+            Keyboard keyboard = Keyboard.current;
+            float stick = Gamepad.current?.rightStick.x.ReadValue() ?? 0f;
+            float magnitude = Mathf.Abs(stick);
+            if (magnitude <= StickNeutral) stickReady = true;
+            if (free)
+            {
+                int keys = keyboard == null ? 0
+                    : (keyboard.xKey.isPressed ? 1 : 0) - (keyboard.zKey.isPressed ? 1 : 0);
+                float analog = Mathf.Sign(stick) * Mathf.InverseLerp(StickNeutral, 1f, magnitude);
+                float direction = keys != 0 ? keys : analog;
+                if (direction != 0f) cameraRig.RotateView(direction * RotationSpeed * Time.deltaTime);
+                if (magnitude > StickNeutral) stickReady = false;
+                return;
+            }
+
+            int steps = keyboard == null ? 0
+                : (keyboard.xKey.wasPressedThisFrame ? 1 : 0) - (keyboard.zKey.wasPressedThisFrame ? 1 : 0);
+            if (stickReady && magnitude >= StickEngage)
+            {
+                stickReady = false;
+                if (steps == 0) steps = stick > 0f ? 1 : -1;
+            }
+            if (steps != 0) cameraRig.RotateView(steps * RotationStep);
+        }
+
+        private bool UpdateMiddleButton(bool free)
+        {
+            Mouse mouse = Mouse.current;
+            if (mouse == null) return false;
+            if (mouse.middleButton.wasPressedThisFrame)
+            {
+                middlePressed = true;
+                middleDragging = false;
+                middleDisplacement = Vector2.zero;
+            }
+            if (!middlePressed) return false;
+
+            Vector2 delta = mouse.delta.ReadValue();
+            middleDisplacement += delta;
+            if (middleDisplacement.sqrMagnitude >= DragThresholdPixels * DragThresholdPixels)
+                middleDragging = true;
+            if (mouse.middleButton.wasReleasedThisFrame)
+            {
+                middlePressed = false;
+                if (middleDragging)
+                {
+                    lastMiddleClick = float.NegativeInfinity;
+                }
+                else
+                {
+                    float now = Time.unscaledTime;
+                    if (now - lastMiddleClick <= DoubleClickSeconds)
+                    {
+                        lastMiddleClick = float.NegativeInfinity;
+                        cameraRig.ResetRotation();
+                        return true;
+                    }
+                    lastMiddleClick = now;
+                }
+            }
+            if (!free || !middleDragging) return false;
+            if (delta.x != 0f) cameraRig.RotateView(delta.x * MouseDegreesPerPixel);
+            return true;
+        }
+
+        private void ClearRotationInput()
+        {
+            stickReady = middlePressed = middleDragging = false;
+            lastMiddleClick = float.NegativeInfinity;
         }
 
         /// <summary>Volumes fora da área de recuperação onde o jogador pode estar (spec 183: túnel da mina).</summary>
@@ -171,6 +265,7 @@ namespace Freyja.Prototype
         {
             captured = false;
             suppressFirstSample = true;
+            ClearRotationInput();
             if (player != null)
             {
                 player.ControlEnabled = false;

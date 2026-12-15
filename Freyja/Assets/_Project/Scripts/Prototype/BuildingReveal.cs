@@ -18,14 +18,76 @@ namespace Freyja.Prototype
 
         [Tooltip("Volume local dos pés do personagem. Inclua tolerância vertical em torno do piso.")]
         public Bounds Interior;
-        [Tooltip("Inclinação mínima para enxergar por cima dos imóveis vizinhos. Zero mantém a câmera exterior.")]
-        [Range(0, 85)] public float InteriorPitch;
+        public bool AdjustOnEntry;
+        public float LocalViewYaw;
         public float RevealAmount => Mathf.SmoothStep(0f, 1f, progress);
-        public Renderer[] Structure;
-        public Transform[] LowWalls;
 
-        private RendererState[] structureStates;
-        private WallState[] wallStates;
+        [System.Flags]
+        public enum Face { Always = 0, Left = 1, Right = 2, Front = 4, Back = 8 }
+
+        [System.Serializable]
+        public sealed class Section
+        {
+            public Face Faces;
+            public Renderer[] Structure = System.Array.Empty<Renderer>();
+            public Transform[] LowWalls = System.Array.Empty<Transform>();
+        }
+
+        [System.Serializable]
+        public sealed class Foreground
+        {
+            public Transform Building;
+            public Transform[] Windows;
+            private Bounds bounds;
+            private Renderer[] meshes;
+            private readonly List<RendererState> hidden = new List<RendererState>();
+
+            public void Check(Vector3 feet, Vector3 toCamera)
+            {
+                if (Building == null) return;
+                if (meshes == null)
+                {
+                    var parts = new List<Renderer>(Building.GetComponentsInChildren<Renderer>());
+                    if (parts.Count == 0) return;
+                    bounds = parts[0].bounds;
+                    foreach (Renderer part in parts) bounds.Encapsulate(part.bounds);
+                    bounds.Expand(0.4f);
+                    foreach (Transform window in Windows)
+                        if (window != null) parts.AddRange(window.GetComponentsInChildren<Renderer>(true));
+                    meshes = parts.ToArray();
+                }
+
+                if (!bounds.IntersectRay(new Ray(feet + Vector3.up * 0.25f, toCamera)))
+                {
+                    Restore();
+                    return;
+                }
+                if (hidden.Count != 0) return;
+                foreach (Renderer mesh in meshes)
+                {
+                    if (mesh == null) continue;
+                    var state = new RendererState(mesh, Face.Always);
+                    hidden.Add(state);
+                    state.SetHidden(true);
+                }
+            }
+
+            public void Restore()
+            {
+                if (hidden.Count == 0) return;
+                foreach (RendererState state in hidden) state.SetHidden(false);
+                hidden.Clear();
+            }
+        }
+
+        [Tooltip("Vizinhos da instância que podem encobrir o personagem durante a órbita.")]
+        public Foreground[] Neighbors = System.Array.Empty<Foreground>();
+        public Transform[] SceneWindows = System.Array.Empty<Transform>();
+        public Section[] Sections = System.Array.Empty<Section>();
+        private readonly List<RendererState> renderers = new List<RendererState>();
+        private readonly List<WallState> walls = new List<WallState>();
+        private Face visibleCuts;
+        private float appliedProgress = -1f;
         private Transform lastTarget;
         private bool occupied;
         private float progress;
@@ -53,7 +115,7 @@ namespace Freyja.Prototype
             {
                 BuildingReveal building = ActiveBuildings[i];
                 keepElevated |= building.UpdateReveal(target, elevated, dt, immediate);
-                if (building.InteriorPitch > 0f && building.progress > 0f &&
+                if (building.progress > 0f &&
                     (framing == null || building.progress > framing.progress))
                     framing = building;
             }
@@ -78,12 +140,8 @@ namespace Freyja.Prototype
             {
                 if (next == 0f)
                     RestoreVisuals();
-                else
-                {
-                    if (progress == 0f)
-                        CaptureVisuals();
-                    SetWallHeight(Mathf.Lerp(WallHeight, RevealedHeight, next));
-                }
+                else if (progress == 0f)
+                    CaptureVisuals();
                 progress = next;
             }
 
@@ -102,68 +160,82 @@ namespace Freyja.Prototype
 
         private void CaptureVisuals()
         {
-            structureStates = new RendererState[Structure?.Length ?? 0];
-            for (int i = 0; i < structureStates.Length; i++)
+            foreach (Section section in Sections)
             {
-                Renderer renderer = Structure[i];
-                if (renderer == null) continue;
-
-                structureStates[i] = new RendererState(renderer);
-                if (renderer.shadowCastingMode == ShadowCastingMode.Off)
+                foreach (Renderer renderer in section.Structure)
                 {
-                    if (!renderer.forceRenderingOff) renderer.forceRenderingOff = true;
+                    if (renderer == null) continue;
+                    renderers.Add(new RendererState(renderer, section.Faces));
+                    // A instância da ilha pode substituir a malha original por filhos visuais.
+                    if (renderer.enabled || renderer.transform.childCount == 0) continue;
+                    foreach (Renderer replacement in renderer.GetComponentsInChildren<Renderer>(true))
+                        if (replacement != renderer) renderers.Add(new RendererState(replacement, section.Faces));
                 }
-                else if (renderer.shadowCastingMode != ShadowCastingMode.ShadowsOnly)
-                    renderer.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
+                foreach (Transform wall in section.LowWalls)
+                    if (wall != null) walls.Add(new WallState(wall, section.Faces));
             }
 
-            wallStates = new WallState[LowWalls?.Length ?? 0];
-            for (int i = 0; i < wallStates.Length; i++)
+            // Os vidros iluminados são objetos da cena, fora da hierarquia do imóvel.
+            foreach (Transform window in SceneWindows)
             {
-                Transform wall = LowWalls[i];
-                if (wall != null) wallStates[i] = new WallState(wall);
+                if (window == null) continue;
+                foreach (Renderer glass in window.GetComponentsInChildren<Renderer>(true))
+                {
+                    Vector3 offset = transform.InverseTransformPoint(glass.bounds.center) - Interior.center;
+                    float dx = Interior.extents.x - Mathf.Abs(offset.x);
+                    float dz = Interior.extents.z - Mathf.Abs(offset.z);
+                    Face side = dx < dz ? (offset.x < 0 ? Face.Left : Face.Right)
+                        : (offset.z < 0 ? Face.Front : Face.Back);
+                    renderers.Add(new RendererState(glass, side));
+                }
             }
         }
 
-        private void SetWallHeight(float height)
+        public void FaceCamera(Vector3 toCamera)
         {
-            foreach (WallState state in wallStates)
+            foreach (Foreground neighbor in Neighbors) neighbor.Check(lastTarget.position, toCamera);
+            Vector3 dir = transform.InverseTransformDirection(toCamera);
+            Face cuts = Face.Always;
+            // Perto de uma vista de perfil, baixar ambas as faces para liberar a soleira.
+            const float edge = 0.12f;
+            if (dir.x < edge) cuts |= Face.Left;
+            if (dir.x > -edge) cuts |= Face.Right;
+            if (dir.z < edge) cuts |= Face.Front;
+            if (dir.z > -edge) cuts |= Face.Back;
+            if (cuts != visibleCuts || appliedProgress < 0f)
+            {
+                foreach (RendererState state in renderers)
+                    state.SetHidden(state.Faces == Face.Always || (state.Faces & cuts) != 0);
+            }
+            else if (progress == appliedProgress) return;
+
+            visibleCuts = cuts;
+            appliedProgress = progress;
+            float height = Mathf.Lerp(WallHeight, RevealedHeight, RevealAmount);
+            foreach (WallState state in walls)
             {
                 if (state.Wall == null) continue;
+                bool active = state.Faces == Face.Always || (state.Faces & cuts) != 0;
                 Vector3 scale = state.Scale;
-                scale.y = height;
+                if (active) scale.y = height;
                 state.Wall.localScale = scale;
-                if (!state.Wall.gameObject.activeSelf)
-                    state.Wall.gameObject.SetActive(true);
+                state.Wall.gameObject.SetActive(active);
             }
         }
 
         private void RestoreVisuals()
         {
-            if (wallStates != null)
+            foreach (Foreground neighbor in Neighbors) neighbor.Restore();
+            foreach (WallState state in walls)
             {
-                foreach (WallState state in wallStates)
-                {
-                    if (state.Wall == null) continue;
-                    state.Wall.gameObject.SetActive(state.Active);
-                    state.Wall.localScale = state.Scale;
-                }
-                wallStates = null;
+                if (state.Wall == null) continue;
+                state.Wall.gameObject.SetActive(state.Active);
+                state.Wall.localScale = state.Scale;
             }
-
-            if (structureStates != null)
-            {
-                for (int i = structureStates.Length - 1; i >= 0; i--)
-                {
-                    RendererState state = structureStates[i];
-                    if (state.Renderer == null) continue;
-                    if (state.Renderer.shadowCastingMode != state.ShadowMode)
-                        state.Renderer.shadowCastingMode = state.ShadowMode;
-                    if (state.Renderer.forceRenderingOff != state.RenderingOff)
-                        state.Renderer.forceRenderingOff = state.RenderingOff;
-                }
-                structureStates = null;
-            }
+            foreach (RendererState state in renderers) state.SetHidden(false);
+            walls.Clear();
+            renderers.Clear();
+            appliedProgress = -1f;
         }
 
         private readonly struct RendererState
@@ -172,8 +244,19 @@ namespace Freyja.Prototype
             public readonly ShadowCastingMode ShadowMode;
             public readonly bool RenderingOff;
 
-            public RendererState(Renderer renderer)
+            public readonly Face Faces;
+
+            public void SetHidden(bool hidden)
             {
+                if (Renderer == null) return;
+                Renderer.shadowCastingMode = hidden && ShadowMode != ShadowCastingMode.Off
+                    ? ShadowCastingMode.ShadowsOnly : ShadowMode;
+                Renderer.forceRenderingOff = RenderingOff || (hidden && ShadowMode == ShadowCastingMode.Off);
+            }
+
+            public RendererState(Renderer renderer, Face faces)
+            {
+                Faces = faces;
                 Renderer = renderer;
                 ShadowMode = renderer.shadowCastingMode;
                 RenderingOff = renderer.forceRenderingOff;
@@ -186,8 +269,11 @@ namespace Freyja.Prototype
             public readonly Vector3 Scale;
             public readonly bool Active;
 
-            public WallState(Transform wall)
+            public readonly Face Faces;
+
+            public WallState(Transform wall, Face faces)
             {
+                Faces = faces;
                 Wall = wall;
                 Scale = wall.localScale;
                 Active = wall.gameObject.activeSelf;

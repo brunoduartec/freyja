@@ -20,6 +20,9 @@ namespace Freyja.Prototype
 
         private CharacterController body;
         private Vector2 moveInput;
+        private Vector2 heldInput;
+        private Vector3 heldForward;
+
         private Vector3 planarVelocity;
         private Vector3 stairGroundNormal;
         private float verticalVelocity;
@@ -73,9 +76,17 @@ namespace Freyja.Prototype
                 ReportMissingCamera();
         }
 
+        internal void KeepMovementHeading()
+        {
+            if (!ControlEnabled || cameraTransform == null || moveInput == Vector2.zero || heldInput != Vector2.zero) return;
+            heldInput = moveInput.normalized;
+            heldForward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
+        }
+
         public void SetMoveInput(Vector2 input)
         {
             moveInput = Vector2.ClampMagnitude(input, 1f);
+            if (Vector2.Dot(heldInput, moveInput.normalized) < 0.99f) heldInput = Vector2.zero;
         }
 
         public void SetTraversalInput(bool run, bool jump)
@@ -92,6 +103,7 @@ namespace Freyja.Prototype
             bool wasEnabled = body.enabled;
             body.enabled = false;
             transform.SetPositionAndRotation(feetPosition, rotation);
+            heldInput = Vector2.zero;
             moveInput = Vector2.zero;
             planarVelocity = Vector3.zero;
             stairGroundNormal = Vector3.zero;
@@ -122,8 +134,10 @@ namespace Freyja.Prototype
                 }
                 else
                 {
-                    Vector3 forward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
-                    Vector3 right = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
+                    Vector3 forward = heldInput != Vector2.zero ? heldForward
+                        : Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
+                    Vector3 right = heldInput != Vector2.zero ? Vector3.Cross(Vector3.up, forward)
+                        : Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
                     Vector2 clampedInput = Vector2.ClampMagnitude(moveInput, 1f);
                     Vector3 direction = forward * clampedInput.y + right * clampedInput.x;
                     float speed = moveSpeed * (runHeld ? runSpeedMultiplier : 1f);
@@ -229,6 +243,7 @@ namespace Freyja.Prototype
         private void OnDisable()
         {
             GroundSpeed = 0f;
+            heldInput = Vector2.zero;
             moveInput = Vector2.zero;
             planarVelocity = Vector3.zero;
             stairGroundNormal = Vector3.zero;
