@@ -1,0 +1,39 @@
+# Validação — prova visual no cais
+
+**Data**: 2026-12-15 · **Editor**: Unity 6000.3.25f1 (MCP, projeto `Freyja/Freyja`) · **Máquina**: Apple M4 Pro, Game view 1280×720 (janela 1762×1111).
+
+## Entregue
+- `Assets/_Project/Resources/CaisVisualProof.shader` (8 passes: AO, blur H/V, aplicar; bloom prefiltro, blur H/V, compor).
+- `Assets/_Project/Scripts/Debug/CaisVisualProof.cs`: componente na câmera principal da `Ilha_Principal`, **desligado por padrão**, só no Editor/build de desenvolvimento, painel em **F4**, botão "Copiar valores", custo de quadro por modo.
+- Sem pacote novo; `Packages/` e `ProjectSettings/` sem diff; cena `Ilha_Principal` sem alteração.
+
+## O que foi verificado (no Editor)
+- Compilação sem erro; shader sem erros nem avisos (um aviso de loop com gradiente foi corrigido com `tex2Dlod`).
+- Console após compilar, durante dois ciclos de Play Mode e ao sair: nenhum erro ou aviso novo atribuível à prova. Permanecem ruídos preexistentes (meta ausente em `org.khronos.unitygltf`, aviso de conta do assistente, "Graphics Ring Buffer" uma vez).
+- Quatro modos alternam em execução sem reinício. Em Off o `CommandBuffer` é removido da câmera (0 buffers), logo a imagem é a do jogo sem a prova (verificado por contagem de buffers, não por diff de pixels, pois gaivotas e água animam).
+- Câmera ortográfica (tamanho 8) com AO+Bloom renderiza sem artefato visível (`alvorecer-ortho-aobloom.png`).
+
+## Capturas (`evidencias/`)
+Menu do jogo (câmera do cais da spec 205), 1280×720, mesmo ponto: `dia-*` (hora 12), `noite-*` (hora 22), `alvorecer-*` (hora 6,35, estado original do menu) para off/ao/bloom/aobloom. Para fixar a hora usei `PreviewHour` por reflexão, só na sessão de teste (o menu fixa 6,35 e sobrepõe `SetHour`).
+
+Diferença em relação ao Off (ruído de animação incluído):
+
+| Cena | Modo | |Δ| médio | % pixels Δ>8 | Δ luminância |
+|---|---|---|---|---|
+| dia | AO | 2,94 | 9,4 | −1,54 |
+| dia | Bloom | 1,93 | 3,6 | +0,12 |
+| dia | AO+Bloom | 3,11 | 8,5 | −1,15 |
+| noite | AO | 0,88 | 2,2 | −0,66 |
+| noite | Bloom | 0,35 | 0,4 | 0,00 |
+| noite | AO+Bloom | 1,14 | 2,4 | −0,67 |
+
+Leitura: o AO é o efeito dominante e é visível (escurece encontros de estaca, deque e beirais); o bloom é sutil com os valores iniciais (limiar 0,9), quase nulo à noite. A avaliação estética é do usuário.
+
+## Custo de quadro (inconclusivo)
+Janela de 120 quadros por modo: Off 36,22 · AO 36,30 · Bloom 36,28 · AO+Bloom 36,59 ms. O Editor rodou a ~27 fps com vsync, então o número é dominado pelo Editor; só indica que o acréscimo é pequeno (≤ ~0,4 ms). Medir em build de desenvolvimento ou com o Profiler/Frame Debugger antes de qualquer decisão.
+
+## Limitações e pendências
+- **Não feito**: validação independente (T018, agente `validator`); redimensionamento da janela; teste no gameplay em movimento (só o menu/câmera do cais foi capturado); câmera experimental da spec 206 via painel F3 (testei ortográfica alterando a câmera por script).
+- AO em água e superfícies transparentes não foi avaliado de perto.
+- Valores iniciais são hipóteses: AO raio 0,4 m, intensidade 1, bias 0,03, 12 amostras; bloom limiar 0,9, knee 0,5, intensidade 0,6, raio 1,5, 2 iterações.
+- Bloom usa prefiltro com 4 taps bilineares (não amostragem em ponto como no plano).
