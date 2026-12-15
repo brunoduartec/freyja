@@ -5,7 +5,7 @@
 - `Freyja/Assets/_Project/Scenes/InteriorRevealPOC.unity` contém a casa de 7,2 × 5,4 m, de um pavimento, com fundação, dois pisos, quatro faces, divisória, duas portas abertas, janelas, mobiliário e duas luzes internas. A estrutura usa primitivas e um telhado em duas águas. Mesa, armário, cama, caixa, papéis e lanterna vêm do B2Modular158. Os bancos vêm de `BenchProvisional.prefab`, com identificadores locais e altura corrigida para o piso.
 - `Freyja/Assets/_Project/Art/InteriorRevealPOC/` contém materiais, a malha de empena e a NavMesh local. A ilha, o terreno e os assets originais ficam fora do ensaio.
 - `Freyja/Assets/_Project/Scripts/Prototype/InteriorRevealExperiment.cs` é o controlador local. Usa o alvo jogável do rig existente, evita alternância na borda da entrada e na divisória, controla renderizadores sem mover colisores e ajusta o enquadramento temporariamente. O modo por cômodo oculta conteúdo e personagens de teste do recinto adjacente e marca seu piso. O relógio costeiro existente fornece dia e noite. A cena usa o jogador, a sessão de exploração, o rig, o prompt físico, os bancos Smart Objects e Artur com o walker e o driver de animação já existentes.
-- Cena e assets foram gravados pelas APIs do Editor via Unity Pipeline. O Editor principal estava sem resposta em `unity status`. A cópia isolada `/tmp/freyja-camera.Q35ULn/Freyja` abriu o projeto, compilou e executou a POC com Unity 6000.3.25f1. Os PNGs foram gravados na pasta desta spec pelo MCP direcionado explicitamente à cópia. Banco e folhas foram reposicionados após interferirem no percurso. A primeira máscara cobria o vizinho na altura do teto e escondia o jogador no vão interno. A versão registrada usa máscara no piso e corte da divisória pelo ângulo.
+- Cena e assets foram gravados pelas APIs do Editor via Unity Pipeline. A primeira série usou uma cópia isolada enquanto o Editor principal estava inacessível. Em 15/12, as 16 capturas e os testes finais foram executados via Unity MCP no projeto principal com Unity 6000.3.25f1. Banco e folhas foram reposicionados após interferirem no percurso. A primeira máscara cobria o vizinho na altura do teto e escondia o jogador no vão interno. A versão registrada usa máscara no piso e corte da divisória pelo ângulo.
 
 ## Capturas em Play Mode
 
@@ -16,7 +16,7 @@
 | Paredes oclusoras ocultas | [03](captures/03-corte-completo.png) |
 | Paredes rebaixadas | [20 cm](captures/11-mureta-20cm.png) · [50 cm](captures/04-mureta-50cm.png) · [80 cm](captures/12-mureta-80cm.png) |
 | Transparência | [05](captures/05-transparencia.png) |
-| Sala revelada, quarto oculto | [06](captures/06-primeiro-comodo.png) |
+| Sala revelada, quarto oculto | [Mureta](captures/06-primeiro-comodo.png) · [Corte completo](captures/16-corte-por-comodo.png) |
 | Porta interna | [07](captures/07-porta-interna.png) |
 | Saída em transição | [08](captures/08-saida.png) |
 | Dia com e sem sombra estrutural | [09](captures/09-dia-com-sombras.png) · [14](captures/14-dia-sem-sombras.png) |
@@ -43,11 +43,20 @@ De dia, manter as sombras evita o recorte de sol forte dentro da casa. Sem bloqu
 - **Validador.** A tem a leitura mais limpa. A mureta intermediária mantém o limite; 20 cm se aproxima de A e 80 cm pesa no primeiro plano. A transparência persistente introduz linhas duplicadas. A máscara de piso corrigiu a obstrução do jogador na travessia e preservou o vão. Priorizar o bloqueio da luz solar na comparação diurna. O seletor de Smart Objects usa distância planar e, em futuras casas, pode oferecer interações através de divisórias se os pontos estiverem dentro do alcance.
 - **Implementador.** Renderizadores e colisores permanecem separados por componente. A é a referência de complexidade. B usa uma forma visual própria interpolada. C usa material Fade local no Built-in. A verificação do seletor encontrou ausência de filtro por cômodo ou linha de visão. Nesta cena os bancos ficam recuados em relação à divisória e o alcance do componente foi ajustado apenas na instância de teste.
 
-A hipótese de comparação para uma entrega futura é **seleção manual + corte total** como referência e **mureta de 50 cm + revelação por cômodo** como concorrente para legibilidade espacial e mistério. Comparar fade curto como acabamento da transição. A decisão permanece aberta ao teste do usuário.
+- **Game Designer.** A primeira comparação misturava tratamento e alcance. Para investigação, manter o alcance por cômodo nas duas alternativas, comparar corte total com mureta de 50 cm e só depois mudar para casa inteira. A porta precisa convidar à exploração sem denunciar uma pista por meio da interface. O alcance reduzido dos bancos protege este arranjo específico.
 
-## Estado da validação
+Para uma entrega futura, testar primeiro o corte total e a mureta de 50 cm com o mesmo alcance e câmera. Comparar fade curto como acabamento da transição. A decisão permanece aberta ao teste do usuário.
 
-- Compilação no Editor terminou sem falhas de C#. O Console já tinha um erro antes da POC. O estado medido após a série de capturas ainda tinha um erro. A investigação de logs e os testes complementares são registrados abaixo conforme concluídos.
-- A sequência final de capturas confirmou passagem pelas duas portas com o controlador original, restauração em transição, atualização de cômodo e modos de iluminação. A primeira NavMesh local apresentou caminho incompleto. Foi rebakeada com raio 0,25 m, altura 1,70 m, subida 0,28 m e voxel de 0,075 m para corresponder à escala do ensaio. O reteste de NPC, colisões e bancos está em andamento.
-- O alvo do controlador é o personagem acompanhado pelo rig. A cena tem um único personagem jogável, então não há troca real para exercitar no ensaio. Artur tem apenas a rota da POC. A rotina da ilha e a execução de uma ação do Action Runtime ainda carecem de evidência direta desta cena.
-- O smoke test temporário está em `/tmp/freyja-207-rue/test.cs` e usa o MCP fixado ao projeto isolado. As saídas de captura e verificação estão em `/tmp/freyja-207-rue/final-captures.log` e `/tmp/freyja-207-rue/verify.log`. Antes de integrar, fechar a segunda banca, registrar o resultado dos testes complementares, verificar diff e integrar somente quando a validação estiver concluída.
+## Validação final em 15/12/2026
+
+[Resultado do teste via MCP](play-mode.json) · [Roteiro](quickstart.md)
+
+- Cada um dos três tratamentos passou nos dois alcances. O CharacterController cruzou os vãos, manteve o cômodo ao recuar na soleira e parou na parede frontal em z = −2,27 m. Nos seis retornos, o exterior voltou ao estado fechado, com zero recuperações de posição. Em teste adicional, a reversão do fade a 27,4% terminou no exterior com o telhado restaurado.
+- A 45°, a seleção automática cortou frente e oeste. A −45°, passou para frente e leste. A seleção manual conservou as faces configuradas. Desativar a resposta à entrada manteve o cômodo escolhido ao sair.
+- A primeira NavMesh resultou em caminho incompleto. A malha local recalculada usa raio de 0,25 m, altura de 1,70 m, subida de 0,28 m e voxel de 0,075 m. Artur completou sala, quarto e pátio com PathComplete e o jogador no exterior. O NPC sozinho manteve a casa fechada.
+- A cama sobrepunha o ponto de aproximação do banco do quarto. Seu z passou de 1,32 para 2,49 m e a NavMesh foi recalculada. Os dois bancos chegaram a InUse e voltaram a Idle. Com alcance de 1,10 m na instância local, o teste não encontrou aviso de interação na soleira interna nem no pátio junto à parede oeste.
+- Compilação sem falha e zero erros de Console no fim da verificação e das capturas. O Console registrou dois avisos no teste e três após as capturas. O ensaio usou controle por script para movimentação, interação e opções do painel. A captura 15 mostra a interface em execução. A operação manual pelo teclado e pelo mouse ainda depende da avaliação do usuário.
+
+### Limites
+
+As folhas ficam abertas. Há um único personagem jogável e Artur usa três destinos experimentais. A troca real de personagem, as agendas completas da ilha e uma ação via Action Runtime ficaram fora da cobertura direta. O teste dos bancos cobre Smart Objects. A redução de alcance vale para esta planta. Uma pista junto a outra porta ainda exige verificação de interação e visibilidade. A POC usa transparência Standard como alternativa gradual. Dither e dissolve ficaram como possibilidades para reduzir a sobreposição de superfícies, com risco de ruído e custo de shader próprio.
