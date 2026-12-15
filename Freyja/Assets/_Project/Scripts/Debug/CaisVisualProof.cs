@@ -46,12 +46,18 @@ namespace Freyja.Debugging
         [SerializeField, Range(1, 4)] private int bloomIterations = 2;
 
         private Camera cam;
+        private Freyja.Environment.CoastalDayNight clock;
+        private bool holdHour;
+        private bool hourHeld;
+        private float heldHour = 12f;
+        private float? hourBeforeHold;
         private Material material;
         private CommandBuffer buffer;
         private bool attached;
         private int appliedHash;
         private bool panelOpen;
         private Rect panelRect = new Rect(12, 12, 300, 10);
+        private Vector2 scroll;
 
         private readonly float[] costMs = new float[4];
         private int costFrames;
@@ -92,12 +98,18 @@ namespace Freyja.Debugging
             appliedHash = int.MinValue;
         }
 
-        private void OnDisable() => Detach(destroyBuffer: true);
+        private void OnDisable()
+        {
+            if (hourHeld && clock != null) clock.PreviewHour = hourBeforeHold;
+            hourHeld = false;
+            Detach(destroyBuffer: true);
+        }
 
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.f4Key.wasPressedThisFrame) panelOpen = !panelOpen;
+            UpdateHour();
 
             costAccum += Time.unscaledDeltaTime;
             if (++costFrames >= CostWindowFrames)
@@ -121,6 +133,36 @@ namespace Freyja.Debugging
                 appliedHash = hash;
             }
         }
+
+        // Fixa a hora do dia pelo PreviewHour do relógio, devolvendo o valor anterior ao soltar
+        // (o menu inicial usa 6,35). O relógio continua intacto fora da prova.
+        private void UpdateHour()
+        {
+            if (clock == null) clock = FindFirstObjectByType<Freyja.Environment.CoastalDayNight>();
+            if (clock == null) return;
+            if (holdHour)
+            {
+                if (!hourHeld)
+                {
+                    hourBeforeHold = clock.PreviewHour;
+                    hourHeld = true;
+                }
+                clock.PreviewHour = heldHour;
+            }
+            else if (hourHeld)
+            {
+                clock.PreviewHour = hourBeforeHold;
+                hourHeld = false;
+            }
+        }
+
+        public void HoldHour(float hour)
+        {
+            heldHour = Mathf.Repeat(hour, 24f);
+            holdHour = true;
+        }
+
+        public void ReleaseHour() => holdHour = false;
 
         private int ComputeHash()
         {
@@ -243,17 +285,28 @@ namespace Freyja.Debugging
         private void OnGUI()
         {
             if (!panelOpen) return;
+            panelRect.width = 300f;
+            panelRect.height = Mathf.Min(620f, Screen.height - 24f);
             panelRect = GUILayout.Window(0x208, panelRect, DrawPanel, "Prova visual no cais (F4)");
         }
 
         private void DrawPanel(int id)
         {
+            scroll = GUILayout.BeginScrollView(scroll, GUILayout.Height(panelRect.height - 28f));
             GUILayout.BeginHorizontal();
             foreach (Mode m in new[] { Mode.Off, Mode.AO, Mode.Bloom, Mode.AOBloom })
             {
                 string label = m == Mode.AOBloom ? "AO+Bloom" : m.ToString();
                 if (GUILayout.Toggle(mode == m, label, GUI.skin.button)) SetMode(m);
             }
+            GUILayout.EndHorizontal();
+
+            GUILayout.Label("Hora do dia");
+            holdHour = GUILayout.Toggle(holdHour, "Fixar hora");
+            heldHour = Slider("Hora", heldHour, 0f, 24f);
+            GUILayout.BeginHorizontal();
+            foreach (float preset in new[] { 6f, 9f, 12f, 18f, 22f })
+                if (GUILayout.Button(preset.ToString("0") + "h")) { heldHour = preset; holdHour = true; }
             GUILayout.EndHorizontal();
 
             GUILayout.Label("AO");
@@ -279,7 +332,8 @@ namespace Freyja.Debugging
             GUILayout.Label("(inclui vsync; use ordem relativa)");
 
             if (GUILayout.Button("Copiar valores")) GUIUtility.systemCopyBuffer = Snapshot();
-            GUI.DragWindow();
+            GUILayout.EndScrollView();
+            GUI.DragWindow(new Rect(0, 0, 10000, 20));
         }
 
         private static float Slider(string label, float value, float min, float max)
