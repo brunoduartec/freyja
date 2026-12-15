@@ -1,5 +1,7 @@
 # Prova visual no cais
 
+> **Emenda 2026-12-15** (pedido do usuário): além de AO e bloom, a prova inclui vinheta + correção de cor, névoa de profundidade, contorno por profundidade/normais e profundidade de campo, como efeitos independentes e combináveis. Mesmas restrições (Built-in, sem pacote, desligados por padrão). RF-08 e CS-06 abaixo.
+
 **Branch**: `208-prova-visual-cais`
 
 **Data**: 2026-12-15
@@ -28,6 +30,8 @@
 - **RF-06**: Entregar capturas por combinação (dia e noite), parâmetros reproduzíveis, medição de desempenho, riscos e recomendação para o usuário experimentar.
 - **RF-07**: Escopo: o cais. Excluir pós-processamento global do jogo, URP/HDRP, novos pacotes, mudanças de terreno, assets, Tripo e decisão definitiva de estilo.
 
+- **RF-08** (emenda): efeitos adicionais independentes, cada um com parâmetros ajustáveis no painel F4: vinheta + correção de cor (saturação, contraste, temperatura, exposição), névoa por profundidade, contorno por profundidade e normais (1 px, preserva o pixel), profundidade de campo (foco, faixa, força). Seletor de hora e visão "só o efeito" no painel.
+
 ## Critérios de sucesso
 
 - **CS-01**: Compilação sem erros e Play Mode sem novos erros ou avisos de Console atribuíveis à prova.
@@ -35,6 +39,8 @@
 - **CS-03**: Ao menos oito capturas (quatro combinações × dia e noite) com câmera, resolução e posição equivalentes.
 - **CS-04**: Nenhum pacote adicionado e `git diff` sem alterações em `Packages/`.
 - **CS-05**: Custo de quadro de cada combinação registrado, com a máquina e a resolução usadas.
+
+- **CS-06** (emenda): cada efeito novo liga e desliga em execução, sozinho e combinado com os demais, sem erro de Console; ao desligar todos, o buffer é removido da câmera.
 
 ## Premissas
 

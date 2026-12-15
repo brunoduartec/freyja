@@ -1,6 +1,7 @@
 // Prova visual 208: ambient occlusion e bloom escritos à mão para o pipeline Built-in.
 // Passes (índice): 0 AO, 1 AO blur H, 2 AO blur V, 3 AO aplicar,
-// 4 bloom prefiltro, 5 bloom blur H, 6 bloom blur V, 7 bloom compor, 8 só bloom (depuração).
+// 4 bloom prefiltro, 5 blur H (bloom/DoF), 6 blur V (bloom/DoF), 7 bloom compor, 8 só bloom (depuração),
+// 9 reduzir (DoF), 10 DoF compor, 11 vinheta + correção de cor, 12 névoa, 13 contorno.
 Shader "Hidden/Freyja/CaisVisualProof"
 {
     Properties { _MainTex ("Image", 2D) = "white" {} }
@@ -17,6 +18,13 @@ Shader "Hidden/Freyja/CaisVisualProof"
     float4 _ProofView;    // xy = escala de visão (tan(fov/2)*aspect, tan(fov/2)) ou (ortho*aspect, ortho); z = 1 se ortográfica
     float4 _ProofAOParams;    // x = raio (m), y = intensidade, z = bias, w = amostras
     float4 _ProofBloomParams; // x = limiar, y = knee, z = intensidade, w = raio
+    sampler2D _ProofDof;
+    float4 _ProofDofParams;   // x = foco (m), y = faixa (m), z = força
+    float4 _ProofGrade;       // x = saturação, y = contraste, z = temperatura (-1..1), w = exposição
+    float4 _ProofVignette;    // x = intensidade, y = raio, z = suavidade
+    float4 _ProofFogColor;    // rgb
+    float4 _ProofFogParams;   // x = início (m), y = fim (m), z = força
+    float4 _ProofOutline;     // x = espessura (px), y = limiar de profundidade, z = limiar de normal, w = força
 
     struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
 
@@ -166,6 +174,77 @@ Shader "Hidden/Freyja/CaisVisualProof"
     {
         return fixed4(tex2D(_ProofBloom, i.uv).rgb * _ProofBloomParams.z, 1);
     }
+
+    fixed4 fragDownsample(v2f i) : SV_Target
+    {
+        float2 t = _ProofTexel.xy * 0.5;
+        float3 c = tex2D(_MainTex, i.uv + float2(-t.x, -t.y)).rgb
+                 + tex2D(_MainTex, i.uv + float2( t.x, -t.y)).rgb
+                 + tex2D(_MainTex, i.uv + float2(-t.x,  t.y)).rgb
+                 + tex2D(_MainTex, i.uv + float2( t.x,  t.y)).rgb;
+        return fixed4(c * 0.25, 1);
+    }
+
+    fixed4 fragDofCompose(v2f i) : SV_Target
+    {
+        float3 n;
+        float d = SampleDepthNormal(i.uv, n);
+        fixed4 sharp = tex2D(_MainTex, i.uv);
+        float3 blur = tex2D(_ProofDof, i.uv).rgb;
+        // fora de foco: depois da faixa; céu conta como distante
+        float coc = saturate((abs(d - _ProofDofParams.x) - _ProofDofParams.y * 0.5) / max(_ProofDofParams.y, 0.01));
+        coc = smoothstep(0.0, 1.0, coc) * _ProofDofParams.z;
+        sharp.rgb = lerp(sharp.rgb, blur, saturate(coc));
+        return sharp;
+    }
+
+    fixed4 fragGrade(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float3 rgb = c.rgb * _ProofGrade.w;
+        float lum = dot(rgb, float3(0.299, 0.587, 0.114));
+        rgb = lerp(lum.xxx, rgb, _ProofGrade.x);
+        rgb = (rgb - 0.5) * _ProofGrade.y + 0.5;
+        rgb *= float3(1.0 + _ProofGrade.z * 0.12, 1.0, 1.0 - _ProofGrade.z * 0.12);
+        float dist = length((i.uv - 0.5) * 2.0);
+        float vig = smoothstep(_ProofVignette.y, _ProofVignette.y + max(_ProofVignette.z, 0.01), dist);
+        rgb *= 1.0 - _ProofVignette.x * vig;
+        c.rgb = saturate(rgb);
+        return c;
+    }
+
+    fixed4 fragFog(v2f i) : SV_Target
+    {
+        float3 n;
+        float d = SampleDepthNormal(i.uv, n);
+        fixed4 c = tex2D(_MainTex, i.uv);
+        if (d >= _ProjectionParams.z * 0.999) return c; // céu intacto
+        float f = saturate((d - _ProofFogParams.x) / max(_ProofFogParams.y - _ProofFogParams.x, 0.01)) * _ProofFogParams.z;
+        c.rgb = lerp(c.rgb, _ProofFogColor.rgb, f);
+        return c;
+    }
+
+    fixed4 fragOutline(v2f i) : SV_Target
+    {
+        fixed4 c = tex2D(_MainTex, i.uv);
+        float3 nC;
+        float dC = SampleDepthNormal(i.uv, nC);
+        if (dC >= _ProjectionParams.z * 0.999) return c;
+        float2 o = _ProofTexel.xy * _ProofOutline.x;
+        float2 offs[4] = { float2(o.x, 0), float2(-o.x, 0), float2(0, o.y), float2(0, -o.y) };
+        float edge = 0.0;
+        for (int k = 0; k < 4; k++)
+        {
+            float3 n;
+            float d = SampleDepthNormal(i.uv + offs[k], n);
+            float rel = abs(d - dC) / max(dC, 0.1);
+            float de = smoothstep(_ProofOutline.y, _ProofOutline.y * 2.0, rel);
+            float ne = smoothstep(_ProofOutline.z, _ProofOutline.z + 0.3, 1.0 - dot(n, nC));
+            edge = max(edge, max(de, ne));
+        }
+        c.rgb = lerp(c.rgb, c.rgb * 0.2, edge * _ProofOutline.w);
+        return c;
+    }
     ENDCG
 
     SubShader
@@ -209,6 +288,29 @@ Shader "Hidden/Freyja/CaisVisualProof"
         Pass { CGPROGRAM
             #pragma vertex vert
             #pragma fragment fragBloomOnly
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragDownsample
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragDofCompose
+            #pragma target 3.0
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragGrade
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragFog
+            #pragma target 3.0
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragOutline
+            #pragma target 3.0
         ENDCG }
     }
     Fallback Off

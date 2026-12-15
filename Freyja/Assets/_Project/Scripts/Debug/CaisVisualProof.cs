@@ -1,4 +1,6 @@
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System;
+using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,15 +10,32 @@ using UnityEngine.SceneManagement;
 namespace Freyja.Debugging
 {
     /// <summary>
-    /// Prova visual (spec 208): ambient occlusion e bloom escritos à mão para o pipeline Built-in.
-    /// Desligado por padrão; F4 abre o painel. Roda em CameraEvent.BeforeImageEffects, antes do
-    /// acabamento retro (OnRenderImage), sem depender da ordem dos componentes.
+    /// Prova visual (spec 208): efeitos de imagem escritos à mão para o pipeline Built-in
+    /// (AO, bloom, vinheta + correção de cor, névoa, contorno, profundidade de campo).
+    /// Todos desligados por padrão; F4 abre o painel. Roda em CameraEvent.BeforeImageEffects,
+    /// antes do acabamento retro (OnRenderImage), sem depender da ordem dos componentes.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Camera))]
     public sealed class CaisVisualProof : MonoBehaviour
     {
-        public enum Mode { Off, AO, Bloom, AOBloom }
+        [Flags]
+        public enum Effects
+        {
+            None = 0,
+            AO = 1 << 0,
+            Bloom = 1 << 1,
+            Grade = 1 << 2,   // vinheta + correção de cor
+            Fog = 1 << 3,
+            Outline = 1 << 4,
+            Dof = 1 << 5,
+            All = AO | Bloom | Grade | Fog | Outline | Dof
+        }
+
+        // Passes do shader.
+        private const int PassAo = 0, PassAoBlurH = 1, PassAoBlurV = 2, PassAoApply = 3,
+            PassBloomPre = 4, PassBlurH = 5, PassBlurV = 6, PassBloomCompose = 7, PassBloomOnly = 8,
+            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13;
 
         private const string IslandScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
         private const int CostWindowFrames = 120;
@@ -29,22 +48,53 @@ namespace Freyja.Debugging
         private static readonly int BloomB = Shader.PropertyToID("_ProofBloomB");
         private static readonly int AoTex = Shader.PropertyToID("_ProofAO");
         private static readonly int BloomTex = Shader.PropertyToID("_ProofBloom");
+        private static readonly int DofTex = Shader.PropertyToID("_ProofDof");
         private static readonly int Texel = Shader.PropertyToID("_ProofTexel");
         private static readonly int View = Shader.PropertyToID("_ProofView");
         private static readonly int AoParams = Shader.PropertyToID("_ProofAOParams");
         private static readonly int BloomParams = Shader.PropertyToID("_ProofBloomParams");
+        private static readonly int DofParams = Shader.PropertyToID("_ProofDofParams");
+        private static readonly int GradeParams = Shader.PropertyToID("_ProofGrade");
+        private static readonly int VignetteParams = Shader.PropertyToID("_ProofVignette");
+        private static readonly int FogColor = Shader.PropertyToID("_ProofFogColor");
+        private static readonly int FogParams = Shader.PropertyToID("_ProofFogParams");
+        private static readonly int OutlineParams = Shader.PropertyToID("_ProofOutline");
 
-        [SerializeField] private Mode mode = Mode.Off;
+        [SerializeField] private Effects effects = Effects.None;
+        [SerializeField] private bool debugView;
+
         [SerializeField, Range(0.05f, 2f)] private float aoRadius = 0.4f;
         [SerializeField, Range(0f, 3f)] private float aoIntensity = 1f;
         [SerializeField, Range(0f, 0.2f)] private float aoBias = 0.03f;
         [SerializeField] private int aoSamples = 12;
-        [SerializeField] private bool debugView;
+
         [SerializeField, Range(0f, 2f)] private float bloomThreshold = 0.5f;
         [SerializeField, Range(0f, 1f)] private float bloomKnee = 0.5f;
         [SerializeField, Range(0f, 2f)] private float bloomIntensity = 1f;
         [SerializeField, Range(0.5f, 4f)] private float bloomRadius = 2f;
         [SerializeField, Range(1, 4)] private int bloomIterations = 3;
+
+        [SerializeField, Range(0f, 1.5f)] private float vignetteIntensity = 0.45f;
+        [SerializeField, Range(0.2f, 1.4f)] private float vignetteRadius = 0.7f;
+        [SerializeField, Range(0.05f, 1f)] private float vignetteSoftness = 0.6f;
+        [SerializeField, Range(0f, 2f)] private float saturation = 1.1f;
+        [SerializeField, Range(0.5f, 1.5f)] private float contrast = 1.08f;
+        [SerializeField, Range(-1f, 1f)] private float temperature = 0.15f;
+        [SerializeField, Range(0.5f, 1.5f)] private float exposure = 1f;
+
+        [SerializeField, Range(0f, 200f)] private float fogStart = 35f;
+        [SerializeField, Range(1f, 400f)] private float fogEnd = 140f;
+        [SerializeField, Range(0f, 1f)] private float fogStrength = 0.55f;
+
+        [SerializeField, Range(1f, 3f)] private float outlineThickness = 1f;
+        [SerializeField, Range(0.002f, 0.2f)] private float outlineDepth = 0.02f;
+        [SerializeField, Range(0.05f, 1f)] private float outlineNormal = 0.35f;
+        [SerializeField, Range(0f, 1f)] private float outlineStrength = 0.8f;
+
+        [SerializeField, Range(1f, 150f)] private float dofFocus = 25f;
+        [SerializeField, Range(1f, 100f)] private float dofRange = 15f;
+        [SerializeField, Range(0f, 1f)] private float dofStrength = 0.8f;
+        [SerializeField, Range(0.5f, 4f)] private float dofRadius = 2f;
 
         private Camera cam;
         private Freyja.Environment.CoastalDayNight clock;
@@ -57,15 +107,17 @@ namespace Freyja.Debugging
         private bool attached;
         private int appliedHash;
         private bool panelOpen;
-        private Rect panelRect = new Rect(12, 12, 300, 10);
+        private Rect panelRect = new Rect(12, 12, 320, 10);
         private Vector2 scroll;
 
-        private readonly float[] costMs = new float[4];
+        private float baselineMs;
+        private float currentMs;
         private int costFrames;
         private float costAccum;
 
-        public Mode CurrentMode => mode;
-        public float LastCostMs(Mode m) => costMs[(int)m];
+        public Effects Active => effects;
+        public float BaselineMs => baselineMs;
+        public float CurrentMs => currentMs;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -76,13 +128,25 @@ namespace Freyja.Debugging
             camera.gameObject.AddComponent<CaisVisualProof>();
         }
 
-        public void SetMode(Mode value)
+        public void SetEffects(Effects value)
         {
-            if (mode == value) return;
-            mode = value;
+            if (effects == value) return;
+            effects = value;
             costFrames = 0;
             costAccum = 0f;
         }
+
+        public void Toggle(Effects effect, bool on) => SetEffects(on ? effects | effect : effects & ~effect);
+
+        public void SetDebugView(bool value) => debugView = value;
+
+        public void HoldHour(float hour)
+        {
+            heldHour = Mathf.Repeat(hour, 24f);
+            holdHour = true;
+        }
+
+        public void ReleaseHour() => holdHour = false;
 
         private void OnEnable()
         {
@@ -115,18 +179,24 @@ namespace Freyja.Debugging
             costAccum += Time.unscaledDeltaTime;
             if (++costFrames >= CostWindowFrames)
             {
-                costMs[(int)mode] = costAccum / costFrames * 1000f;
+                float ms = costAccum / costFrames * 1000f;
+                if (effects == Effects.None) baselineMs = ms;
+                currentMs = ms;
                 costFrames = 0;
                 costAccum = 0f;
             }
 
-            if (mode == Mode.Off)
+            if (effects == Effects.None)
             {
                 if (attached) Detach(destroyBuffer: false);
                 return;
             }
 
             cam.depthTextureMode |= DepthTextureMode.DepthNormals;
+            // A cor da névoa acompanha a hora do dia (ambiente do relógio).
+            Color ambient = RenderSettings.ambientEquatorColor;
+            Shader.SetGlobalColor(FogColor, Color.Lerp(ambient, Color.white, 0.35f));
+
             int hash = ComputeHash();
             if (!attached || hash != appliedHash)
             {
@@ -157,35 +227,26 @@ namespace Freyja.Debugging
             }
         }
 
-        public void HoldHour(float hour)
-        {
-            heldHour = Mathf.Repeat(hour, 24f);
-            holdHour = true;
-        }
-
-        public void ReleaseHour() => holdHour = false;
-
         private int ComputeHash()
         {
             unchecked
             {
-                int h = (int)mode;
+                int h = (int)effects;
+                void Add(float f) => h = h * 31 + f.GetHashCode();
                 h = h * 31 + cam.pixelWidth;
                 h = h * 31 + cam.pixelHeight;
                 h = h * 31 + (cam.orthographic ? 1 : 0);
-                h = h * 31 + cam.fieldOfView.GetHashCode();
-                h = h * 31 + cam.orthographicSize.GetHashCode();
-                h = h * 31 + cam.farClipPlane.GetHashCode();
-                h = h * 31 + aoRadius.GetHashCode();
-                h = h * 31 + aoIntensity.GetHashCode();
-                h = h * 31 + aoBias.GetHashCode();
-                h = h * 31 + aoSamples;
-                h = h * 31 + bloomThreshold.GetHashCode();
-                h = h * 31 + bloomKnee.GetHashCode();
-                h = h * 31 + bloomIntensity.GetHashCode();
-                h = h * 31 + bloomRadius.GetHashCode();
-                h = h * 31 + bloomIterations;
                 h = h * 31 + (debugView ? 1 : 0);
+                h = h * 31 + aoSamples;
+                h = h * 31 + bloomIterations;
+                Add(cam.fieldOfView); Add(cam.orthographicSize); Add(cam.farClipPlane);
+                Add(aoRadius); Add(aoIntensity); Add(aoBias);
+                Add(bloomThreshold); Add(bloomKnee); Add(bloomIntensity); Add(bloomRadius);
+                Add(vignetteIntensity); Add(vignetteRadius); Add(vignetteSoftness);
+                Add(saturation); Add(contrast); Add(temperature); Add(exposure);
+                Add(fogStart); Add(fogEnd); Add(fogStrength);
+                Add(outlineThickness); Add(outlineDepth); Add(outlineNormal); Add(outlineStrength);
+                Add(dofFocus); Add(dofRange); Add(dofStrength); Add(dofRadius);
                 return h;
             }
         }
@@ -208,6 +269,7 @@ namespace Freyja.Debugging
             buffer.Clear();
 
             int w = cam.pixelWidth, h = cam.pixelHeight;
+            int hw = Mathf.Max(1, w / 2), hh = Mathf.Max(1, h / 2);
             RenderTextureFormat hdr = cam.allowHDR ? RenderTextureFormat.DefaultHDR : RenderTextureFormat.Default;
             float tan = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
             Vector2 scale = cam.orthographic
@@ -215,66 +277,117 @@ namespace Freyja.Debugging
                 : new Vector2(tan * cam.aspect, tan);
             buffer.SetGlobalVector(View, new Vector4(scale.x, scale.y, cam.orthographic ? 1f : 0f, 0f));
 
-            bool ao = mode == Mode.AO || mode == Mode.AOBloom;
-            bool bloom = mode == Mode.Bloom || mode == Mode.AOBloom;
+            bool ao = (effects & Effects.AO) != 0;
+            bool bloom = (effects & Effects.Bloom) != 0;
+            bool dof = (effects & Effects.Dof) != 0;
 
             buffer.GetTemporaryRT(SceneA, w, h, 0, FilterMode.Bilinear, hdr);
-            buffer.Blit(BuiltinRenderTextureType.CameraTarget, SceneA);
-            int current = SceneA;
-
+            buffer.GetTemporaryRT(SceneB, w, h, 0, FilterMode.Bilinear, hdr);
             if (ao)
             {
                 buffer.GetTemporaryRT(AoA, w, h, 0, FilterMode.Bilinear, RenderTextureFormat.ARGB32);
                 buffer.GetTemporaryRT(AoB, w, h, 0, FilterMode.Bilinear, RenderTextureFormat.ARGB32);
-                buffer.GetTemporaryRT(SceneB, w, h, 0, FilterMode.Bilinear, hdr);
-                buffer.SetGlobalVector(Texel, new Vector4(1f / w, 1f / h, 0, 0));
-                buffer.SetGlobalVector(AoParams, new Vector4(aoRadius, aoIntensity, aoBias, aoSamples));
-                buffer.Blit(current, AoA, material, 0);
-                buffer.Blit(AoA, AoB, material, 1);
-                buffer.Blit(AoB, AoA, material, 2);
-                buffer.SetGlobalTexture(AoTex, AoA);
-                if (debugView && !bloom)
-                {
-                    buffer.Blit(AoA, BuiltinRenderTextureType.CameraTarget);
-                }
-                else if (bloom)
-                {
-                    buffer.Blit(current, SceneB, material, 3);
-                    current = SceneB;
-                }
-                else
-                {
-                    buffer.Blit(current, BuiltinRenderTextureType.CameraTarget, material, 3);
-                }
             }
-
-            if (bloom)
+            if (bloom || dof)
             {
-                int hw = Mathf.Max(1, w / 2), hh = Mathf.Max(1, h / 2);
                 buffer.GetTemporaryRT(BloomA, hw, hh, 0, FilterMode.Bilinear, hdr);
                 buffer.GetTemporaryRT(BloomB, hw, hh, 0, FilterMode.Bilinear, hdr);
-                buffer.SetGlobalVector(BloomParams, new Vector4(bloomThreshold, bloomKnee, bloomIntensity, bloomRadius));
-                buffer.SetGlobalVector(Texel, new Vector4(1f / w, 1f / h, 0, 0));
-                buffer.Blit(current, BloomA, material, 4);
-                buffer.SetGlobalVector(Texel, new Vector4(1f / hw, 1f / hh, 0, 0));
-                for (int i = 0; i < bloomIterations; i++)
-                {
-                    buffer.Blit(BloomA, BloomB, material, 5);
-                    buffer.Blit(BloomB, BloomA, material, 6);
-                }
-                buffer.SetGlobalTexture(BloomTex, BloomA);
-                buffer.Blit(current, BuiltinRenderTextureType.CameraTarget, material, debugView ? 8 : 7);
-                buffer.ReleaseTemporaryRT(BloomA);
-                buffer.ReleaseTemporaryRT(BloomB);
             }
 
-            if (ao)
+            Vector4 fullTexel = new Vector4(1f / w, 1f / h, 0f, 0f);
+            Vector4 halfTexel = new Vector4(1f / hw, 1f / hh, 0f, 0f);
+            var steps = new List<Action<RenderTargetIdentifier, RenderTargetIdentifier>>();
+
+            void ComputeAoMap(RenderTargetIdentifier src)
             {
-                buffer.ReleaseTemporaryRT(AoA);
-                buffer.ReleaseTemporaryRT(AoB);
-                buffer.ReleaseTemporaryRT(SceneB);
+                buffer.SetGlobalVector(Texel, fullTexel);
+                buffer.SetGlobalVector(AoParams, new Vector4(aoRadius, aoIntensity, aoBias, aoSamples));
+                buffer.Blit(src, AoA, material, PassAo);
+                buffer.Blit(AoA, AoB, material, PassAoBlurH);
+                buffer.Blit(AoB, AoA, material, PassAoBlurV);
+                buffer.SetGlobalTexture(AoTex, AoA);
             }
+
+            void ComputeBloomMap(RenderTargetIdentifier src)
+            {
+                buffer.SetGlobalVector(BloomParams, new Vector4(bloomThreshold, bloomKnee, bloomIntensity, bloomRadius));
+                buffer.SetGlobalVector(Texel, fullTexel);
+                buffer.Blit(src, BloomA, material, PassBloomPre);
+                buffer.SetGlobalVector(Texel, halfTexel);
+                for (int i = 0; i < bloomIterations; i++)
+                {
+                    buffer.Blit(BloomA, BloomB, material, PassBlurH);
+                    buffer.Blit(BloomB, BloomA, material, PassBlurV);
+                }
+                buffer.SetGlobalTexture(BloomTex, BloomA);
+            }
+
+            if (debugView && ao)
+            {
+                steps.Add((src, dst) => { ComputeAoMap(src); buffer.Blit(AoA, dst); });
+            }
+            else if (debugView && bloom)
+            {
+                steps.Add((src, dst) => { ComputeBloomMap(src); buffer.Blit(src, dst, material, PassBloomOnly); });
+            }
+            else
+            {
+                if (ao)
+                    steps.Add((src, dst) => { ComputeAoMap(src); buffer.Blit(src, dst, material, PassAoApply); });
+                if ((effects & Effects.Fog) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(FogParams, new Vector4(fogStart, Mathf.Max(fogEnd, fogStart + 1f), fogStrength, 0f));
+                        buffer.Blit(src, dst, material, PassFog);
+                    });
+                if ((effects & Effects.Outline) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(Texel, fullTexel);
+                        buffer.SetGlobalVector(OutlineParams, new Vector4(outlineThickness, outlineDepth, outlineNormal, outlineStrength));
+                        buffer.Blit(src, dst, material, PassOutline);
+                    });
+                if (dof)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(BloomParams, new Vector4(0f, 0f, 0f, dofRadius));
+                        buffer.SetGlobalVector(Texel, fullTexel);
+                        buffer.Blit(src, BloomA, material, PassDown);
+                        buffer.SetGlobalVector(Texel, halfTexel);
+                        buffer.Blit(BloomA, BloomB, material, PassBlurH);
+                        buffer.Blit(BloomB, BloomA, material, PassBlurV);
+                        buffer.SetGlobalTexture(DofTex, BloomA);
+                        buffer.SetGlobalVector(DofParams, new Vector4(dofFocus, dofRange, dofStrength, 0f));
+                        buffer.Blit(src, dst, material, PassDof);
+                    });
+                if (bloom)
+                    steps.Add((src, dst) => { ComputeBloomMap(src); buffer.Blit(src, dst, material, PassBloomCompose); });
+                if ((effects & Effects.Grade) != 0)
+                    steps.Add((src, dst) =>
+                    {
+                        buffer.SetGlobalVector(GradeParams, new Vector4(saturation, contrast, temperature, exposure));
+                        buffer.SetGlobalVector(VignetteParams, new Vector4(vignetteIntensity, vignetteRadius, vignetteSoftness, 0f));
+                        buffer.Blit(src, dst, material, PassGrade);
+                    });
+            }
+
+            buffer.Blit(BuiltinRenderTextureType.CameraTarget, SceneA);
+            RenderTargetIdentifier current = SceneA;
+            int currentId = SceneA;
+            for (int i = 0; i < steps.Count; i++)
+            {
+                bool last = i == steps.Count - 1;
+                int nextId = currentId == SceneA ? SceneB : SceneA;
+                RenderTargetIdentifier dst = last ? (RenderTargetIdentifier)BuiltinRenderTextureType.CameraTarget : nextId;
+                steps[i](current, dst);
+                current = nextId;
+                currentId = nextId;
+            }
+
             buffer.ReleaseTemporaryRT(SceneA);
+            buffer.ReleaseTemporaryRT(SceneB);
+            if (ao) { buffer.ReleaseTemporaryRT(AoA); buffer.ReleaseTemporaryRT(AoB); }
+            if (bloom || dof) { buffer.ReleaseTemporaryRT(BloomA); buffer.ReleaseTemporaryRT(BloomB); }
 
             cam.AddCommandBuffer(CameraEvent.BeforeImageEffects, buffer);
             attached = true;
@@ -283,30 +396,41 @@ namespace Freyja.Debugging
         private string Snapshot()
         {
             CultureInfo c = CultureInfo.InvariantCulture;
-            return $"mode={mode} ao(radius={aoRadius.ToString("0.###", c)}, intensity={aoIntensity.ToString("0.###", c)}, bias={aoBias.ToString("0.###", c)}, samples={aoSamples}) " +
-                   $"debugView={debugView} bloom(threshold={bloomThreshold.ToString("0.###", c)}, knee={bloomKnee.ToString("0.###", c)}, intensity={bloomIntensity.ToString("0.###", c)}, radius={bloomRadius.ToString("0.###", c)}, iterations={bloomIterations}) " +
-                   $"camera(ortho={cam.orthographic}, size={cam.orthographicSize.ToString("0.##", c)}, fov={cam.fieldOfView.ToString("0.#", c)}, {cam.pixelWidth}x{cam.pixelHeight})";
+            string F(float f) => f.ToString("0.###", c);
+            return $"effects={effects} debugView={debugView} " +
+                   $"ao(radius={F(aoRadius)}, intensity={F(aoIntensity)}, bias={F(aoBias)}, samples={aoSamples}) " +
+                   $"bloom(threshold={F(bloomThreshold)}, knee={F(bloomKnee)}, intensity={F(bloomIntensity)}, radius={F(bloomRadius)}, iterations={bloomIterations}) " +
+                   $"grade(vignette={F(vignetteIntensity)}/{F(vignetteRadius)}/{F(vignetteSoftness)}, sat={F(saturation)}, contrast={F(contrast)}, temp={F(temperature)}, exposure={F(exposure)}) " +
+                   $"fog(start={F(fogStart)}, end={F(fogEnd)}, strength={F(fogStrength)}) " +
+                   $"outline(thickness={F(outlineThickness)}, depth={F(outlineDepth)}, normal={F(outlineNormal)}, strength={F(outlineStrength)}) " +
+                   $"dof(focus={F(dofFocus)}, range={F(dofRange)}, strength={F(dofStrength)}, radius={F(dofRadius)}) " +
+                   $"hora={(holdHour ? F(heldHour) : "livre")} camera(ortho={cam.orthographic}, size={F(cam.orthographicSize)}, fov={F(cam.fieldOfView)}, {cam.pixelWidth}x{cam.pixelHeight})";
         }
 
         private void OnGUI()
         {
             if (!panelOpen) return;
-            panelRect.width = 300f;
-            panelRect.height = Mathf.Min(620f, Screen.height - 24f);
+            panelRect.width = 320f;
+            panelRect.height = Mathf.Min(680f, Screen.height - 24f);
             panelRect = GUILayout.Window(0x208, panelRect, DrawPanel, "Prova visual no cais (F4)");
+        }
+
+        private bool EffectToggle(Effects effect, string label)
+        {
+            bool on = (effects & effect) != 0;
+            bool now = GUILayout.Toggle(on, label);
+            if (now != on) Toggle(effect, now);
+            return now;
         }
 
         private void DrawPanel(int id)
         {
             scroll = GUILayout.BeginScrollView(scroll, GUILayout.Height(panelRect.height - 28f));
-            GUILayout.BeginHorizontal();
-            foreach (Mode m in new[] { Mode.Off, Mode.AO, Mode.Bloom, Mode.AOBloom })
-            {
-                string label = m == Mode.AOBloom ? "AO+Bloom" : m.ToString();
-                if (GUILayout.Toggle(mode == m, label, GUI.skin.button)) SetMode(m);
-            }
-            GUILayout.EndHorizontal();
 
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Tudo desligado")) SetEffects(Effects.None);
+            if (GUILayout.Button("Tudo ligado")) SetEffects(Effects.All);
+            GUILayout.EndHorizontal();
             debugView = GUILayout.Toggle(debugView, "Só o efeito (AO em cinza; bloom sobre preto)");
 
             GUILayout.Label("Hora do dia");
@@ -317,29 +441,68 @@ namespace Freyja.Debugging
                 if (GUILayout.Button(preset.ToString("0") + "h")) { heldHour = preset; holdHour = true; }
             GUILayout.EndHorizontal();
 
-            GUILayout.Label("AO");
-            aoRadius = Slider("Raio (m)", aoRadius, 0.05f, 2f);
-            aoIntensity = Slider("Intensidade", aoIntensity, 0f, 3f);
-            aoBias = Slider("Bias", aoBias, 0f, 0.2f);
-            GUILayout.BeginHorizontal();
-            GUILayout.Label("Amostras", GUILayout.Width(90));
-            foreach (int s in new[] { 8, 12, 16 })
-                if (GUILayout.Toggle(aoSamples == s, s.ToString(), GUI.skin.button)) aoSamples = s;
-            GUILayout.EndHorizontal();
+            if (EffectToggle(Effects.AO, "AO (oclusão ambiente)"))
+            {
+                aoRadius = Slider("Raio (m)", aoRadius, 0.05f, 2f);
+                aoIntensity = Slider("Intensidade", aoIntensity, 0f, 3f);
+                aoBias = Slider("Bias", aoBias, 0f, 0.2f);
+                GUILayout.BeginHorizontal();
+                GUILayout.Label("Amostras", GUILayout.Width(90));
+                foreach (int s in new[] { 8, 12, 16 })
+                    if (GUILayout.Toggle(aoSamples == s, s.ToString(), GUI.skin.button)) aoSamples = s;
+                GUILayout.EndHorizontal();
+            }
 
-            GUILayout.Label("Bloom");
-            bloomThreshold = Slider("Limiar", bloomThreshold, 0f, 2f);
-            bloomKnee = Slider("Knee", bloomKnee, 0f, 1f);
-            bloomIntensity = Slider("Intensidade", bloomIntensity, 0f, 2f);
-            bloomRadius = Slider("Raio", bloomRadius, 0.5f, 4f);
-            bloomIterations = Mathf.RoundToInt(Slider("Iterações", bloomIterations, 1, 4));
+            if (EffectToggle(Effects.Bloom, "Bloom"))
+            {
+                bloomThreshold = Slider("Limiar", bloomThreshold, 0f, 2f);
+                bloomKnee = Slider("Knee", bloomKnee, 0f, 1f);
+                bloomIntensity = Slider("Intensidade", bloomIntensity, 0f, 2f);
+                bloomRadius = Slider("Raio", bloomRadius, 0.5f, 4f);
+                bloomIterations = Mathf.RoundToInt(Slider("Iterações", bloomIterations, 1, 4));
+            }
+
+            if (EffectToggle(Effects.Grade, "Vinheta + correção de cor"))
+            {
+                vignetteIntensity = Slider("Vinheta", vignetteIntensity, 0f, 1.5f);
+                vignetteRadius = Slider("Raio", vignetteRadius, 0.2f, 1.4f);
+                vignetteSoftness = Slider("Suavidade", vignetteSoftness, 0.05f, 1f);
+                saturation = Slider("Saturação", saturation, 0f, 2f);
+                contrast = Slider("Contraste", contrast, 0.5f, 1.5f);
+                temperature = Slider("Temperatura", temperature, -1f, 1f);
+                exposure = Slider("Exposição", exposure, 0.5f, 1.5f);
+            }
+
+            if (EffectToggle(Effects.Fog, "Névoa de profundidade"))
+            {
+                fogStart = Slider("Início (m)", fogStart, 0f, 200f);
+                fogEnd = Slider("Fim (m)", fogEnd, 1f, 400f);
+                fogStrength = Slider("Força", fogStrength, 0f, 1f);
+            }
+
+            if (EffectToggle(Effects.Outline, "Contorno"))
+            {
+                outlineThickness = Mathf.Round(Slider("Espessura (px)", outlineThickness, 1f, 3f));
+                outlineDepth = Slider("Lim. profundidade", outlineDepth, 0.002f, 0.2f);
+                outlineNormal = Slider("Lim. normal", outlineNormal, 0.05f, 1f);
+                outlineStrength = Slider("Força", outlineStrength, 0f, 1f);
+            }
+
+            if (EffectToggle(Effects.Dof, "Profundidade de campo"))
+            {
+                dofFocus = Slider("Foco (m)", dofFocus, 1f, 150f);
+                dofRange = Slider("Faixa nítida (m)", dofRange, 1f, 100f);
+                dofStrength = Slider("Força", dofStrength, 0f, 1f);
+                dofRadius = Slider("Raio do desfoque", dofRadius, 0.5f, 4f);
+            }
 
             GUILayout.Space(4);
-            foreach (Mode m in new[] { Mode.Off, Mode.AO, Mode.Bloom, Mode.AOBloom })
-                GUILayout.Label($"{m}: {(costMs[(int)m] > 0 ? costMs[(int)m].ToString("0.00", CultureInfo.InvariantCulture) + " ms/quadro" : "—")}");
+            string baseline = baselineMs > 0 ? baselineMs.ToString("0.00", CultureInfo.InvariantCulture) : "—";
+            string current = currentMs > 0 ? currentMs.ToString("0.00", CultureInfo.InvariantCulture) : "—";
+            GUILayout.Label($"Sem efeitos: {baseline} ms · atual: {current} ms");
             GUILayout.Label("(inclui vsync; use ordem relativa)");
-
             if (GUILayout.Button("Copiar valores")) GUIUtility.systemCopyBuffer = Snapshot();
+
             GUILayout.EndScrollView();
             GUI.DragWindow(new Rect(0, 0, 10000, 20));
         }
@@ -347,7 +510,7 @@ namespace Freyja.Debugging
         private static float Slider(string label, float value, float min, float max)
         {
             GUILayout.BeginHorizontal();
-            GUILayout.Label(label, GUILayout.Width(90));
+            GUILayout.Label(label, GUILayout.Width(110));
             value = GUILayout.HorizontalSlider(value, min, max);
             GUILayout.Label(value.ToString("0.00", CultureInfo.InvariantCulture), GUILayout.Width(40));
             GUILayout.EndHorizontal();

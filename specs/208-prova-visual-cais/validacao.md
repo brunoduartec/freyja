@@ -45,3 +45,15 @@ O painel F4 ganhou "Fixar hora" com slider 0–24 h e atalhos 6/9/12/18/22 h. Us
 Com os valores iniciais (limiar 0,9) o bloom quase não aparecia: a cena é LDR e pouco brilhante. Padrões novos: limiar 0,5, intensidade 1, raio 2, 3 iterações. Novo botão **"Só o efeito"** (AO em cinza; bloom sobre preto) para depuração.
 Verificado em Play Mode: com limiar 0,02 o bloom desfoca a imagem toda (efeito funciona); **de dia** (12 h, limiar 0,55, intensidade 1,5) o brilho em paredes claras, areia e céu é visível (`bloom2-dia-*.png`); **à noite** mesmo com limiar 0,25 o efeito é mínimo (`bloom2-noite-*.png`), pois quase nada passa do limiar.
 Conclusão: o bloom só rende onde há luz acima de ~0,5. Para brilho noturno (lampiões, janelas, espuma) seria preciso materiais emissivos mais fortes ou câmera HDR; fica como hipótese para decisão do usuário.
+
+## Atualização — outros efeitos (2026-12-15)
+Adicionados no mesmo shader (14 passes) e no painel F4, como efeitos independentes: **vinheta + correção de cor**, **névoa de profundidade**, **contorno** (1 px, por profundidade e normais) e **profundidade de campo** (desfoque a meia resolução por faixa de distância). Pipeline em etapas: AO → névoa → contorno → DoF → bloom → correção de cor.
+Capturas (hora 12, menu do cais; `fx-base/grade/fog/outline/dof/todos.png`) com os padrões *anteriores* de névoa (início 25, fim 90, força 0,7) e DoF (força 1). Os padrões foram suavizados depois (névoa 35/140/0,55; DoF 0,8) e **não** recapturados.
+- Vinheta + cor: bordas escurecidas, tom mais quente e saturado — claro.
+- Névoa: casas distantes desbotam para o tom do ambiente; no menu estava forte demais (corrigido nos padrões).
+- Contorno: linha escura nas bordas do deque e das paredes; sutil com os padrões.
+- DoF: deque nítido, vila e mar desfocados — o mais dramático dos efeitos.
+- Todos juntos: funciona, mas o conjunto fica carregado; use por efeito.
+Verificado: compilação e shader sem mensagens; `Effects.None` remove o buffer (0 buffers), `All` anexa 1; Play Mode limpo sem erros novos. Custo com o Editor a ~19 fps: sem efeitos 51,4 ms, todos 52,1 ms (+0,7 ms; inconclusivo, medir em build).
+Observado uma vez: rajada de `NullReferenceException` em `CoastalGrass.LateUpdate` (código existente, `submissions` nulo) durante uma recarga de scripts em Play Mode; não reproduz em Play Mode limpo.
+Não verificado: efeitos em movimento no gameplay, câmera experimental perspectiva/ortográfica com os novos efeitos, redimensionamento, noite com os novos efeitos.

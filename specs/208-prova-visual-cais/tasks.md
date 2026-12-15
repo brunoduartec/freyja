@@ -29,3 +29,10 @@
 ## Encerramento
 - [X] T019 Confirmar `git diff` sem alterações em `Packages/` e na cena.
 - [X] T020 Escrever `validacao.md` com evidências, limitações e recomendação; atualizar esta lista.
+
+## Emenda — outros efeitos (2026-12-15)
+- [X] T021 Shader: passes de vinheta + correção de cor, névoa, contorno, redução e composição de profundidade de campo.
+- [X] T022 Refatorar o componente: efeitos como marcadores combináveis (`Effects`), pipeline em etapas com ping-pong entre buffers.
+- [X] T023 Painel F4: caixa por efeito com seus parâmetros; "Tudo ligado/desligado"; "Só o efeito".
+- [X] T024 Verificar cada efeito sozinho e todos juntos em Play Mode; buffer removido ao desligar.
+- [ ] T025 Validador independente revisar o diff e as capturas `fx-*.png` (junto com T018).
