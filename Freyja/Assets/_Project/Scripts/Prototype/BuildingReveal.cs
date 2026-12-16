@@ -13,6 +13,7 @@ namespace Freyja.Prototype
         private const float TransitionSeconds = 0.3f;
         private const float WallHeight = 2.6f;
         private const float RevealedHeight = 0.2f;
+        private const float FloorSwitchMargin = 0.14f;
 
         private static readonly List<BuildingReveal> ActiveBuildings = new List<BuildingReveal>();
 
@@ -34,6 +35,18 @@ namespace Freyja.Prototype
         }
 
         [System.Serializable]
+        public sealed class Floor
+        {
+            public Bounds Interior;
+            public float Elevation;
+            public Bounds[] Areas = System.Array.Empty<Bounds>();
+            public Transform[] Details = System.Array.Empty<Transform>();
+            public Renderer[] Hidden = System.Array.Empty<Renderer>();
+            public Transform[] LowWalls = System.Array.Empty<Transform>();
+            public Section[] Sections = System.Array.Empty<Section>();
+        }
+
+        [System.Serializable]
         public sealed class Foreground
         {
             public Transform Building;
@@ -42,7 +55,7 @@ namespace Freyja.Prototype
             private Renderer[] meshes;
             private readonly List<RendererState> hidden = new List<RendererState>();
 
-            public void Check(Vector3 feet, Vector3 toCamera)
+            public void Check(Camera camera, Vector3 feet, Vector3 center, Vector3 halfWidth, Vector3 halfDepth)
             {
                 if (Building == null) return;
                 if (meshes == null)
@@ -52,12 +65,20 @@ namespace Freyja.Prototype
                     bounds = parts[0].bounds;
                     foreach (Renderer part in parts) bounds.Encapsulate(part.bounds);
                     bounds.Expand(0.4f);
-                    foreach (Transform window in Windows)
-                        if (window != null) parts.AddRange(window.GetComponentsInChildren<Renderer>(true));
+                    if (Windows != null)
+                        foreach (Transform window in Windows)
+                            if (window != null) parts.AddRange(window.GetComponentsInChildren<Renderer>(true));
                     meshes = parts.ToArray();
                 }
 
-                if (!bounds.IntersectRay(new Ray(feet + Vector3.up * 0.25f, toCamera)))
+                Vector3 x = halfWidth * 0.96f;
+                Vector3 z = halfDepth * 0.96f;
+                if (!Occludes(camera, feet) &&
+                    !Occludes(camera, center) &&
+                    !Occludes(camera, center + x + z) &&
+                    !Occludes(camera, center + x - z) &&
+                    !Occludes(camera, center - x + z) &&
+                    !Occludes(camera, center - x - z))
                 {
                     Restore();
                     return;
@@ -72,6 +93,15 @@ namespace Freyja.Prototype
                 }
             }
 
+            private bool Occludes(Camera camera, Vector3 point)
+            {
+                Vector3 offset = camera.transform.position - point;
+                Vector3 direction = camera.orthographic ? -camera.transform.forward : offset.normalized;
+                float distance = Vector3.Dot(offset, direction);
+                return distance > 0f &&
+                    bounds.IntersectRay(new Ray(point, direction), out float hitDistance) && hitDistance < distance;
+            }
+
             public void Restore()
             {
                 if (hidden.Count == 0) return;
@@ -84,13 +114,17 @@ namespace Freyja.Prototype
         public Foreground[] Neighbors = System.Array.Empty<Foreground>();
         public Transform[] SceneWindows = System.Array.Empty<Transform>();
         public Section[] Sections = System.Array.Empty<Section>();
+        public Floor[] Floors = System.Array.Empty<Floor>();
         private readonly List<RendererState> renderers = new List<RendererState>();
+        private readonly List<WallState> details = new List<WallState>();
         private readonly List<WallState> walls = new List<WallState>();
         private Face visibleCuts;
         private float appliedProgress = -1f;
         private Transform lastTarget;
         private bool occupied;
         private float progress;
+        private Floor activeFloor;
+        private bool HasFloors => Floors != null && Floors.Length > 0;
 
         private void OnEnable()
         {
@@ -104,6 +138,7 @@ namespace Freyja.Prototype
             lastTarget = null;
             occupied = false;
             progress = 0f;
+            activeFloor = null;
         }
 
         // True enquanto a câmera elevada deve ignorar o fallback de interior.
@@ -111,15 +146,40 @@ namespace Freyja.Prototype
         {
             framing = null;
             bool keepElevated = false;
-            for (int i = 0; i < ActiveBuildings.Count; i++)
+            BuildingReveal nextBuilding = null;
+            if (elevated && target != null)
             {
-                BuildingReveal building = ActiveBuildings[i];
-                keepElevated |= building.UpdateReveal(target, elevated, dt, immediate);
+                foreach (BuildingReveal building in ActiveBuildings)
+                {
+                    if (!building.ContainsTarget(target)) continue;
+                    nextBuilding = building;
+                    if (building.occupied) break;
+                }
+            }
+
+            // Restore a previous foreground cut before capturing the next building's renderers.
+            if (nextBuilding != null)
+                foreach (BuildingReveal building in ActiveBuildings)
+                    if (building != nextBuilding && building.progress > 0f)
+                        building.UpdateReveal(null, false, 0f, true);
+
+            foreach (BuildingReveal building in ActiveBuildings)
+            {
+                Transform allowed = nextBuilding == null || nextBuilding == building ? target : null;
+                keepElevated |= building.UpdateReveal(allowed, elevated, dt, immediate);
                 if (building.progress > 0f &&
-                    (framing == null || building.progress > framing.progress))
+                    (framing == null || (building.occupied != framing.occupied
+                        ? building.occupied : building.progress > framing.progress)))
                     framing = building;
             }
             return keepElevated;
+        }
+
+        private bool ContainsTarget(Transform target)
+        {
+            Vector3 feet = transform.InverseTransformPoint(target.position);
+            float margin = occupied && target == lastTarget ? OccupancyMargin : -OccupancyMargin;
+            return HasFloors ? FindFloor(feet, margin) != null : ContainsFeet(Interior, feet, margin);
         }
 
         private bool UpdateReveal(Transform target, bool elevated, float dt, bool immediate)
@@ -132,58 +192,119 @@ namespace Freyja.Prototype
                 occupied = false;
             }
 
-            occupied = hasTarget && ContainsFeet(feet, occupied ? OccupancyMargin : -OccupancyMargin);
+            float margin = occupied ? OccupancyMargin : -OccupancyMargin;
+            Floor nextFloor = hasTarget && HasFloors ? FindFloor(feet, margin) : null;
+            occupied = hasTarget && (HasFloors ? nextFloor != null : ContainsFeet(Interior, feet, margin));
+            if (elevated && nextFloor != null && nextFloor != activeFloor)
+            {
+                RestoreVisuals();
+                activeFloor = nextFloor;
+                if (progress > 0f) CaptureVisuals();
+            }
             float endpoint = elevated && occupied ? 1f : 0f;
             float next = immediate ? endpoint : Mathf.MoveTowards(progress, endpoint,
                 Mathf.Max(0f, dt) / TransitionSeconds);
             if (next != progress)
             {
                 if (next == 0f)
+                {
                     RestoreVisuals();
+                    activeFloor = null;
+                }
                 else if (progress == 0f)
                     CaptureVisuals();
                 progress = next;
             }
 
             float cameraMargin = progress > 0f ? ExitCameraMargin : CameraMargin;
-            return elevated && hasTarget && ContainsFeet(feet, cameraMargin);
+            if (!elevated || !hasTarget) return false;
+            if (!HasFloors) return ContainsFeet(Interior, feet, cameraMargin);
+            foreach (Floor floor in Floors)
+                if (floor != null && ContainsFloor(floor, feet, cameraMargin)) return true;
+            return false;
         }
 
-        private bool ContainsFeet(Vector3 feet, float margin)
+        private Floor FindFloor(Vector3 feet, float margin)
         {
-            Vector3 offset = feet - Interior.center;
-            Vector3 extents = Interior.extents;
+            Floor best = null;
+            float bestDistance = float.PositiveInfinity;
+            foreach (Floor floor in Floors)
+            {
+                if (floor == null) continue;
+                bool retaining = occupied && floor == activeFloor;
+                if (!ContainsFloor(floor, feet, margin, retaining ? FloorSwitchMargin : 0f)) continue;
+                float distance = Mathf.Abs(feet.y - floor.Elevation);
+                if (retaining) distance -= 2f * FloorSwitchMargin;
+                if (distance >= bestDistance) continue;
+                best = floor;
+                bestDistance = distance;
+            }
+            return best;
+        }
+
+        private static bool ContainsFloor(Floor floor, Vector3 feet, float margin, float verticalMargin = 0f)
+        {
+            if (floor.Areas.Length == 0)
+                return ContainsFeet(floor.Interior, feet, margin, verticalMargin);
+            foreach (Bounds area in floor.Areas)
+                if (ContainsFeet(area, feet, margin, verticalMargin)) return true;
+            return false;
+        }
+
+        private static bool ContainsFeet(Bounds interior, Vector3 feet, float margin, float verticalMargin = 0f)
+        {
+            Vector3 offset = feet - interior.center;
+            Vector3 extents = interior.extents;
             return Mathf.Abs(offset.x) <= Mathf.Max(0f, extents.x + margin)
-                && Mathf.Abs(offset.y) <= extents.y
+                && Mathf.Abs(offset.y) <= extents.y + verticalMargin
                 && Mathf.Abs(offset.z) <= Mathf.Max(0f, extents.z + margin);
+        }
+
+        internal bool TryGetFraming(out Vector3 center, out Vector3 halfWidth, out Vector3 halfDepth)
+        {
+            center = halfWidth = halfDepth = Vector3.zero;
+            if (activeFloor == null) return false;
+            Bounds bounds = activeFloor.Interior;
+            Vector3 localCenter = bounds.center;
+            localCenter.y = activeFloor.Elevation;
+            center = transform.TransformPoint(localCenter);
+            halfWidth = transform.TransformVector(Vector3.right * bounds.extents.x);
+            halfDepth = transform.TransformVector(Vector3.forward * bounds.extents.z);
+            return true;
         }
 
         private void CaptureVisuals()
         {
-            foreach (Section section in Sections)
+            if (activeFloor != null)
             {
-                foreach (Renderer renderer in section.Structure)
+                CaptureSection(Face.Always, activeFloor.Hidden, activeFloor.LowWalls);
+                foreach (Transform detail in activeFloor.Details)
                 {
-                    if (renderer == null) continue;
-                    renderers.Add(new RendererState(renderer, section.Faces));
-                    // A instância da ilha pode substituir a malha original por filhos visuais.
-                    if (renderer.enabled || renderer.transform.childCount == 0) continue;
-                    foreach (Renderer replacement in renderer.GetComponentsInChildren<Renderer>(true))
-                        if (replacement != renderer) renderers.Add(new RendererState(replacement, section.Faces));
+                    if (detail == null) continue;
+                    details.Add(new WallState(detail, Face.Always));
+                    detail.gameObject.SetActive(true);
                 }
-                foreach (Transform wall in section.LowWalls)
-                    if (wall != null) walls.Add(new WallState(wall, section.Faces));
+                foreach (Section section in activeFloor.Sections)
+                    if (section != null) CaptureSection(section.Faces, section.Structure, section.LowWalls);
+            }
+            else
+            {
+                foreach (Section section in Sections)
+                    if (section != null) CaptureSection(section.Faces, section.Structure, section.LowWalls);
             }
 
             // Os vidros iluminados são objetos da cena, fora da hierarquia do imóvel.
+            Bounds interior = activeFloor != null ? activeFloor.Interior : Interior;
             foreach (Transform window in SceneWindows)
             {
                 if (window == null) continue;
                 foreach (Renderer glass in window.GetComponentsInChildren<Renderer>(true))
                 {
-                    Vector3 offset = transform.InverseTransformPoint(glass.bounds.center) - Interior.center;
-                    float dx = Interior.extents.x - Mathf.Abs(offset.x);
-                    float dz = Interior.extents.z - Mathf.Abs(offset.z);
+                    Vector3 offset = transform.InverseTransformPoint(glass.bounds.center) - interior.center;
+                    // Vidros de pisos superiores devem estar nos renderizadores explícitos de cada piso.
+                    if (activeFloor != null && Mathf.Abs(offset.y) > interior.extents.y) continue;
+                    float dx = interior.extents.x - Mathf.Abs(offset.x);
+                    float dz = interior.extents.z - Mathf.Abs(offset.z);
                     Face side = dx < dz ? (offset.x < 0 ? Face.Left : Face.Right)
                         : (offset.z < 0 ? Face.Front : Face.Back);
                     renderers.Add(new RendererState(glass, side));
@@ -191,9 +312,34 @@ namespace Freyja.Prototype
             }
         }
 
-        public void FaceCamera(Vector3 toCamera)
+        private void CaptureSection(Face faces, Renderer[] structure, Transform[] shortWalls)
         {
-            foreach (Foreground neighbor in Neighbors) neighbor.Check(lastTarget.position, toCamera);
+            foreach (Renderer renderer in structure)
+            {
+                if (renderer == null) continue;
+                renderers.Add(new RendererState(renderer, faces));
+                // A instância da ilha pode substituir a malha original por filhos visuais.
+                if (renderer.enabled || renderer.transform.childCount == 0) continue;
+                foreach (Renderer replacement in renderer.GetComponentsInChildren<Renderer>(true))
+                    if (replacement != renderer) renderers.Add(new RendererState(replacement, faces));
+            }
+            foreach (Transform wall in shortWalls)
+                if (wall != null) walls.Add(new WallState(wall, faces));
+        }
+
+        public void FaceCamera(Camera camera)
+        {
+            Vector3 toCamera = -camera.transform.forward;
+            if (lastTarget != null && Neighbors.Length != 0)
+            {
+                Vector3 feet = lastTarget.position + Vector3.up * 0.25f;
+                if (!TryGetFraming(out Vector3 center, out Vector3 halfWidth, out Vector3 halfDepth))
+                    center = feet;
+                else
+                    center += Vector3.up * 0.25f;
+                foreach (Foreground neighbor in Neighbors)
+                    neighbor.Check(camera, feet, center, halfWidth, halfDepth);
+            }
             Vector3 dir = transform.InverseTransformDirection(toCamera);
             Face cuts = Face.Always;
             // Perto de uma vista de perfil, baixar ambas as faces para liberar a soleira.
@@ -226,6 +372,9 @@ namespace Freyja.Prototype
         private void RestoreVisuals()
         {
             foreach (Foreground neighbor in Neighbors) neighbor.Restore();
+            foreach (WallState detail in details)
+                if (detail.Wall != null) detail.Wall.gameObject.SetActive(detail.Active);
+            details.Clear();
             foreach (WallState state in walls)
             {
                 if (state.Wall == null) continue;

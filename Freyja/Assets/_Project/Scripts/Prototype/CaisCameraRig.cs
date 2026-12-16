@@ -108,6 +108,8 @@ namespace Freyja.Prototype
 
         private float orbitYaw;
         private Vector3 orbitFocus;
+        private float orbitSize;
+        private float orbitDistance;
         private bool orbitReady;
         private float? exteriorYaw;
         private float autoYaw;
@@ -239,16 +241,9 @@ namespace Freyja.Prototype
             elevatedWeight = Mathf.MoveTowards(elevatedWeight, elevatedConversation ? 1f : 0f,
                 Mathf.Max(0f, dt) / ElevatedConversationSeconds);
             float talk = Mathf.SmoothStep(0f, 1f, elevatedWeight);
-            float exploringSize = Mathf.Max(0.1f, ExperimentalSize);
-            float talkingSize = Mathf.Min(exploringSize, ElevatedConversationSize) * ElevatedConversationZoom;
-            float viewSize = Mathf.Lerp(exploringSize, talkingSize, talk);
-            cameraToUse.orthographicSize = viewSize;
             cameraToUse.fieldOfView = Mathf.Clamp(ExperimentalFov, 1f, 179f);
-            // Suavizar o pivô, nunca interpolar em linha reta entre posições da órbita.
-            Vector3 focus = target.position + ExperimentalOffset;
             float blend = !orbitReady || ExperimentalSmoothing <= 0f || dt >= 1f
                 ? 1f : 1f - Mathf.Exp(-ExperimentalSmoothing * Mathf.Max(0f, dt));
-            orbitFocus = Vector3.Lerp(orbitFocus, focus, blend);
             float nextYaw;
             if (exteriorYaw.HasValue && interiorFraming != null)
                 nextYaw = Mathf.LerpAngle(exteriorYaw.Value, autoYaw, interiorFraming.RevealAmount);
@@ -262,6 +257,38 @@ namespace Freyja.Prototype
             Quaternion rotation = Quaternion.Euler(ExperimentalPitch, orbitYaw, 0f);
             Vector3 forward = rotation * Vector3.forward;
             float viewDistance = Mathf.Max(0.1f, ExperimentalDistance);
+            float exploringSize = Mathf.Max(0.1f, ExperimentalSize);
+            // Suavizar o pivô, nunca interpolar em linha reta entre posições da órbita.
+            Vector3 focus = target.position + ExperimentalOffset;
+            if (interiorFraming != null &&
+                interiorFraming.TryGetFraming(out Vector3 center, out Vector3 halfWidth, out Vector3 halfDepth))
+            {
+                const float padding = 1f;
+                float reveal = interiorFraming.RevealAmount;
+                focus = Vector3.Lerp(focus, center + Vector3.up * 0.55f, reveal);
+                float aspect = Mathf.Max(0.01f, cameraToUse.aspect);
+                float width = ProjectedExtent(rotation * Vector3.right, halfWidth, halfDepth);
+                float height = ProjectedExtent(rotation * Vector3.up, halfWidth, halfDepth);
+                float fitSize = Mathf.Max((width + padding) / aspect, height + padding);
+                if (ExperimentalOrthographic)
+                    exploringSize = Mathf.Lerp(exploringSize, Mathf.Max(exploringSize, fitSize), reveal);
+                else
+                {
+                    float halfFov = cameraToUse.fieldOfView * 0.5f * Mathf.Deg2Rad;
+                    float depth = ProjectedExtent(forward, halfWidth, halfDepth);
+                    float fitDistance = fitSize / Mathf.Tan(halfFov) + depth;
+                    viewDistance = Mathf.Lerp(viewDistance, Mathf.Max(viewDistance, fitDistance), reveal);
+                }
+            }
+
+            orbitFocus = Vector3.Lerp(orbitFocus, focus, blend);
+            orbitSize = Mathf.Lerp(orbitSize, exploringSize, blend);
+            orbitDistance = Mathf.Lerp(orbitDistance, viewDistance, blend);
+            exploringSize = orbitSize;
+            viewDistance = orbitDistance;
+            float talkingSize = Mathf.Min(exploringSize, ElevatedConversationSize) * ElevatedConversationZoom;
+            float viewSize = Mathf.Lerp(exploringSize, talkingSize, talk);
+            cameraToUse.orthographicSize = viewSize;
             Vector3 viewFocus = orbitFocus;
             if (talk > 0f)
             {
@@ -274,7 +301,12 @@ namespace Freyja.Prototype
                 viewFocus = Vector3.Lerp(orbitFocus, elevatedFocus - rotation * Vector3.right * shift, talk);
             }
             transform.SetPositionAndRotation(viewFocus - forward * viewDistance, rotation);
-            if (interiorFraming != null) interiorFraming.FaceCamera(-forward);
+            if (interiorFraming != null) interiorFraming.FaceCamera(cameraToUse);
+        }
+
+        private static float ProjectedExtent(Vector3 axis, Vector3 halfWidth, Vector3 halfDepth)
+        {
+            return Mathf.Abs(Vector3.Dot(axis, halfWidth)) + Mathf.Abs(Vector3.Dot(axis, halfDepth));
         }
 
         public Transform Target
