@@ -4,4 +4,4 @@
 - [x] T002 Implementar revelação seletiva de piso e enquadramento em BuildingReveal e CaisCameraRig.
 - [x] T003 Configurar todos os imóveis acessíveis na cena principal.
 - [x] T004 Validar os imóveis e a troca de piso em Play Mode. Registrar evidências.
-- [ ] T005 Integrar o resultado validado à main.
+- [x] T005 Integrar o resultado validado à main.
