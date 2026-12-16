@@ -21,7 +21,7 @@ O jogador vê rochedos que parecem sair da encosta e acompanha o caminho do cais
 
 ## Requisitos
 
-- **FR-001** — Introduzir dois perfis no trecho piloto, uma formação costeira alta e um afloramento baixo em terra, seguindo a composição da [referência da vila](../017-referencia-terreno-tripo/vila-casa-isolada.png).
+- **FR-001** — Introduzir dois perfis no trecho piloto, uma formação costeira alta e um afloramento baixo em terra, seguindo a composição da [referência da vila](../arquivo/017-referencia-terreno-tripo/vila-casa-isolada.png).
 - **FR-002** — Variar altura, silhueta e espaçamento dos blocos, com faces facetadas em tons quentes de pedra e vegetação pontual nas transições.
 - **FR-003** — Preservar as passagens, as entradas dos edifícios e a faixa livre de areia no trecho.
 

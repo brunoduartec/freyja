@@ -15,7 +15,7 @@ Em 1.486 pontos caminháveis ao ar livre, o corpo fica todo encoberto em 4,6% a 
 ## Cenários de aceite
 
 1. **Explorar (P1).** Ao passar por trás de uma casa, a janela abre ao redor do jogador, acompanha a caminhada e fecha quando ele volta a aparecer.
-2. **Conversar (P1).** Se o jogador ou o morador estiver encoberto, a janela mostra os dois. A coluna, o enquadramento e o ângulo da [215](../215-dialogo-coluna/spec.md) não mudam.
+2. **Conversar (P1).** Se o jogador ou o morador estiver encoberto, a janela mostra os dois. A coluna, o enquadramento e o ângulo da [215](../arquivo/215-dialogo-coluna/spec.md) não mudam.
 3. **Preservar o mistério (P1).** A janela mostra o que está atrás da casa, nunca o interior dela. Cômodos, móveis, pistas e moradores lá dentro continuam ocultos.
 
 ## Requisitos
@@ -42,8 +42,8 @@ Personagens encobertos pelo relevo, outros moradores fora de conversa, recorte d
 
 ## Decisões consideradas
 
-- **Transparência da casa inteira:** a [POC 207](../207-interior-reveal/validation.md) observou linhas duplicadas e pior leitura.
-- **Sumir com a casa:** a venda já faz isso com vizinhos, e a [213](../213-girar-camera-venda/validation.md) registrou aparição abrupta.
+- **Transparência da casa inteira:** a [POC 207](../arquivo/207-interior-reveal/validation.md) observou linhas duplicadas e pior leitura.
+- **Sumir com a casa:** a venda já faz isso com vizinhos, e a [213](../arquivo/213-girar-camera-venda/validation.md) registrou aparição abrupta.
 - **Só o contorno do personagem:** mais simples e não altera a casa, mas esconde rosto e gestos na conversa. Fica como alternativa se a janela não agradar.
 
 Referências em [referencias.md](referencias.md).

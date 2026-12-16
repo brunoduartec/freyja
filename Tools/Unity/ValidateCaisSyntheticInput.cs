@@ -303,7 +303,7 @@ public sealed class CaisSyntheticInputProbe : MonoBehaviour
 }
 
 if (!EditorApplication.isPlaying) throw new InvalidOperationException("Inicie Play Mode antes do eval.");
-var outputRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "specs", "003-ilha-bruta", "evidence"));
+var outputRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "specs", "arquivo", "003-ilha-bruta", "evidence"));
 var output = Path.Combine(outputRoot, "synthetic-input-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss") + ".json");
 var probeObject = new GameObject("Temporary Cais Synthetic Input Probe");
 UnityEngine.Object.DontDestroyOnLoad(probeObject);

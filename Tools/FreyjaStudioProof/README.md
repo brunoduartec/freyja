@@ -251,7 +251,7 @@ No Studio, use **Conectar** ao lado do indicador **Autoria** no cabeçalho (o di
 
 ## Action Foundation · API v1
 
-A API local de ações usa a mesma credencial do Studio. `POST /api/actions` cria uma definição de um clip, `GET /api/actions/{id}` lê, `PUT /api/actions/{id}` exige `If-Match` com o ETag da leitura, `POST /api/actions/validate` valida sem gravar e `GET /api/actions/{id}/export?revision=<revisão>` exporta somente a revisão atual. Exemplos, limites, erros e identidade estão em [`specs/106-action-foundation/contracts/action-api.md`](../../specs/106-action-foundation/contracts/action-api.md).
+A API local de ações usa a mesma credencial do Studio. `POST /api/actions` cria uma definição de um clip, `GET /api/actions/{id}` lê, `PUT /api/actions/{id}` exige `If-Match` com o ETag da leitura, `POST /api/actions/validate` valida sem gravar e `GET /api/actions/{id}/export?revision=<revisão>` exporta somente a revisão atual. Exemplos, limites, erros e identidade estão em [`specs/arquivo/106-action-foundation/contracts/action-api.md`](../../specs/arquivo/106-action-foundation/contracts/action-api.md).
 
 A ação referencia clip e rig de uma geração de fontes preparada no Studio; abrir ou salvar um nome não resolve referência quebrada. Publique a animação compatível no catálogo antes de criar ou exportar. O documento de ação é salvo em `Freyja/Assets/_Project/Studio/Actions/Definitions/`, ou em `STUDIO_ACTIONS_ROOT` se configurado; em modo de teste com `STUDIO_WORKSPACE`, a raiz padrão é `data/actions` dentro dele. Docker monta uma pasta dedicada para ações; inicie uma única instância escritora por raiz. `If-Match` evita perda entre clientes do serviço; edição simultânea por outro processo não é coordenada.
 

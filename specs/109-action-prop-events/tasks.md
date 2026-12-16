@@ -12,7 +12,7 @@
 
 **Purpose**: Comprovar bases aprovadas antes de ampliar o documento e preparar uma fonte de prop real.
 
-- [X] T001 Antes de iniciar qualquer implementação, verificar que 08.2/107 foi implementada, aceita e integrada, registrando os commits e evidência em `specs/107-action-sequence-authoring/quickstart.md`; verificar também conclusão/aceite de T019/T020 da 108 em `specs/108-studio-selection-ux/tasks.md` e `specs/108-studio-selection-ux/report.md`. Se algum gate faltar, interromper 109 sem alterar código.
+- [X] T001 Antes de iniciar qualquer implementação, verificar que 08.2/107 foi implementada, aceita e integrada, registrando os commits e evidência em `specs/arquivo/107-action-sequence-authoring/quickstart.md`; verificar também conclusão/aceite de T019/T020 da 108 em `specs/108-studio-selection-ux/tasks.md` e `specs/108-studio-selection-ux/report.md`. Se algum gate faltar, interromper 109 sem alterar código.
 - [X] T002 Identificar um prop pronto e autorizado na geração do catálogo da ação; confirmar que o anchor existe no rig e que o fit é válido; registrar tipo, GUID, local file ID, geração, prefab e evidência de compatibilidade em `specs/109-action-prop-events/research.md`.
 
 **Gate**: T001 e T002 precisam passar antes de tarefas de contrato, UI, preview ou Unity.

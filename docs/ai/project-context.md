@@ -1,6 +1,6 @@
 # Freyja — índice de contexto para agentes
 
-Regras: `AGENTS.md` (fonte única; `CLAUDE.md` só o importa). Design: `GDD.md`, `.specify/memory/constitution.md`, `specs/<NNN>-*/{spec,plan,tasks}.md`.
+Estado atual: `NOTES.md`. Regras: `AGENTS.md` (fonte única; `CLAUDE.md` só o importa). Design: `GDD.md`, `.specify/memory/constitution.md`, `specs/<NNN>-*/{spec,plan,tasks}.md` (concluídas em `specs/arquivo/`).
 
 | Área | Caminho |
 | --- | --- |

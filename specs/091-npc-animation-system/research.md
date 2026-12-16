@@ -2,9 +2,9 @@
 
 ## Contratos existentes verificados
 
-- `specs/085-smart-objects-foundation/`: descoberta de candidatos, slots independentes e reservation handles exatos.
-- `specs/086-npc-schedule-core/`: resolve agenda em `ActivityIntent`; animação não decide calendário.
-- `specs/087-npc-activity-execution-core/contracts/execution-contract.md`: estados terminais determinísticos, propriedade por identidade e cleanup antes de substituição; o Core chama `stand_up` antes de liberar claim ocupada.
+- `specs/arquivo/085-smart-objects-foundation/`: descoberta de candidatos, slots independentes e reservation handles exatos.
+- `specs/arquivo/086-npc-schedule-core/`: resolve agenda em `ActivityIntent`; animação não decide calendário.
+- `specs/arquivo/087-npc-activity-execution-core/contracts/execution-contract.md`: estados terminais determinísticos, propriedade por identidade e cleanup antes de substituição; o Core chama `stand_up` antes de liberar claim ocupada.
 - `specs/089-npc-navigation-system/contracts/navigation-operation.md`: ticket de navegação exato, rejeição de resultado obsoleto e Navigation como autoridade de movimento. `IslandWaypointWalker` expõe `Velocity`, `Direction`, `MoveStatus`, `TryBeginMove`, `GetMoveStatus` e `CancelMove`.
 - `NpcAnimatorBindings` e `NpcUnityActivityPorts` adaptam `play_animation`, `move_to`, `align_to`, reservations e polling por `ActivityOperation`.
 

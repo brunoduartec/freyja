@@ -1,6 +1,6 @@
 """Gera montagem.json do salão comunitário e escola (spec 178). Rodar na raiz do repositório.
 
-Coordenadas da página 15 de plantas-freyja.pdf (ver specs/178-salao-comunitario/planta.md):
+Coordenadas da página 15 de plantas-freyja.pdf (ver specs/arquivo/178-salao-comunitario/planta.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173,
 g = CasaGomes176, v = Venda177, c = peças novas desta entrega (Salao178).

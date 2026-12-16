@@ -30,7 +30,7 @@ O jogador vê os três visitantes desembarcarem do bote azul. Três moradores da
 | Item | Situação |
 | --- | --- |
 | Protagonista, amiga de coral e amigo de verde | Modelos existentes. Reaproveitar caminhada e repouso onde couber. Conferir poses a bordo e clipes de saída do bote. |
-| Pai com faixa, mãe e filha | Modelos 3D correspondentes não localizados. O projeto tem referências da família B2 em `specs/010-diversidade-visual-moradores/revisao/B2/`. Validar se é a família pretendida antes de modelar. |
+| Pai com faixa, mãe e filha | Modelos 3D correspondentes não localizados. O projeto tem referências da família B2 em `specs/arquivo/010-diversidade-visual-moradores/revisao/B2/`. Validar se é a família pretendida antes de modelar. |
 | Píer, galpão, bote azul, barco do pescador, mar e gaivotas | Presentes na cena principal. As entregas 048–051 registram balanço dos cascos, ondulação e iluminação do píer. |
 | Desembarque e reação | Prever pose a bordo, passagem do casco ao piso, caminhada curta, espera e reação. Conferir o desnível antes de decidir se um apoio físico deve aparecer. |
 | Amarração e efeitos | Conferir cabo, ponto de amarração e necessidade de espuma local pelo enquadramento. Esteira de navegação depende de mostrar a aproximação. |

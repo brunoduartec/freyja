@@ -1,6 +1,6 @@
 """Gera montagem.json da venda do largo (spec 177). Rodar na raiz do repositório.
 
-Coordenadas da página 14 de plantas-freyja.pdf (ver specs/177-venda/planta.md):
+Coordenadas da página 14 de plantas-freyja.pdf (ver specs/arquivo/177-venda/planta.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173,
 g = CasaGomes176, c = peças novas desta entrega (Venda177).

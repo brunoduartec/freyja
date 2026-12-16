@@ -40,7 +40,7 @@ O estado implementável desta versão depende da conclusão/aceite da 107, que d
 }
 ```
 
-Exemplo esquemático: valores de identidade precisam resolver no catálogo e nos assets Unity reais; completar campos de segmento v2 conforme [a spec 107](../107-action-sequence-authoring/data-model.md).
+Exemplo esquemático: valores de identidade precisam resolver no catálogo e nos assets Unity reais; completar campos de segmento v2 conforme [a spec 107](../arquivo/107-action-sequence-authoring/data-model.md).
 
 ## Prop e encaixe
 

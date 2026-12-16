@@ -1,6 +1,6 @@
 """Gera montagem.json da casa dos Nogueira, Bento, Joana e Rita (spec 192). Rodar na raiz do repositório.
 
-Coordenadas da planta design/plantas/casa-nogueira (ver specs/192-casa-nogueira/spec.md):
+Coordenadas da planta design/plantas/casa-nogueira (ver specs/arquivo/192-casa-nogueira/spec.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Casca igual à da Casa Batista (mesmas paredes, janelas, escada, lavabo e armário).
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173, s = Salao178, f = CasaFaria185,

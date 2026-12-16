@@ -15,7 +15,7 @@ Em 1.496 pontos caminháveis ao ar livre, barrancos e muros cobrem a maior parte
 ## Cenários de aceite
 
 1. **Explorar (P1).** Ao passar atrás de um barranco, o jogador vira uma silhueta que acompanha sua pose e some quando ele reaparece.
-2. **Conversar (P1).** Se o jogador ou o morador estiver encoberto, a silhueta marca quem está escondido. Rosto e nome continuam na coluna da [215](../215-dialogo-coluna/spec.md).
+2. **Conversar (P1).** Se o jogador ou o morador estiver encoberto, a silhueta marca quem está escondido. Rosto e nome continuam na coluna da [215](../arquivo/215-dialogo-coluna/spec.md).
 3. **Casa e barranco juntos (P1).** A janela da casa continua fechada e a silhueta aparece por cima dos dois.
 
 ## Requisitos

@@ -1,9 +1,8 @@
 # Constituição de Freyja
 
-1. O GDD guarda as decisões do jogo. Cada spec descreve uma entrega verificável e identifica propostas que ainda precisam de decisão.
-2. Unity via MCP é o ambiente de implementação e teste do jogo. Blender via MCP é o ambiente de produção dos gráficos, modelos e animações.
-3. A direção usa 3D low poly com renderização direta pela câmera de gameplay na resolução da área de exibição. Validar a legibilidade de rostos e pistas na câmera do jogo.
-4. Pistas sustentam deduções. Registrar a diferença entre fatos observados, depoimentos e hipóteses. A vila tem 30 moradores, desencoraja visitantes e não tem hospedaria.
-5. Cada tarefa concluída aponta para a cena, arquivo ou evidência de teste correspondente. O próximo modelo deve poder retomar pelo estado dos arquivos.
+1. O GDD guarda as decisões do jogo. Specs marcam o que ainda é proposta.
+2. 3D low poly, renderizado direto pela câmera de gameplay na resolução da tela. Rostos e pistas precisam ser legíveis nessa câmera.
+3. Pistas sustentam deduções. Fatos observados, depoimentos e hipóteses ficam separados.
+4. A vila tem 30 moradores, desencoraja visitantes e não tem hospedaria.
 
-Versão 1.1.0 · 2026-12-07
+Versão 1.2.0 · 2026-12-16

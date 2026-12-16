@@ -1,6 +1,6 @@
 """Gera montagem.json da ruína da entrada da mina (spec 179). Rodar na raiz do repositório.
 
-Coordenadas da página 21 de plantas-freyja.pdf (ver specs/179-ruina-mina/planta.md):
+Coordenadas da página 21 de plantas-freyja.pdf (ver specs/arquivo/179-ruina-mina/planta.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 c = peças desta entrega (Ruina179). Muros nos eixos da planta (origem no início, crescem em +X; giro 90 → +Y).
 Giro das outras peças: 0 deixa a frente para -Y (fachada).

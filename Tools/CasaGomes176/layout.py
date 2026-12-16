@@ -1,6 +1,6 @@
 """Gera montagem.json da casa dos Gomes (spec 176). Rodar na raiz do repositório.
 
-Coordenadas da página 11 de plantas-freyja.pdf (ver specs/176-casa-gomes/planta.md):
+Coordenadas da página 11 de plantas-freyja.pdf (ver specs/arquivo/176-casa-gomes/planta.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173,
 c = peças novas desta entrega (CasaGomes176).

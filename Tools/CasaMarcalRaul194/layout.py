@@ -1,6 +1,6 @@
 """Gera montagem.json da casa de Raul e Nina Marçal (spec 194). Rodar na raiz do repositório.
 
-Coordenadas da planta design/plantas/casa-marcal-raul (ver specs/194-casa-marcal-raul/spec.md):
+Coordenadas da planta design/plantas/casa-marcal-raul (ver specs/arquivo/194-casa-marcal-raul/spec.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Base da Casa Seixas/Costa (mesmas paredes do superior, escada e lavabo), com a varanda da Casa Gomes na frente do superior.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, a = ArmazemModular172, m = CasaMarcal173, g = CasaGomes176,

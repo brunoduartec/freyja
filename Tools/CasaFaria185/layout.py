@@ -1,6 +1,6 @@
 """Gera montagem.json da casa das Faria (spec 185). Rodar na raiz do repositório.
 
-Coordenadas da página 4 de plantas-freyja.pdf (ver specs/185-casa-faria/spec.md):
+Coordenadas da página 4 de plantas-freyja.pdf (ver specs/arquivo/185-casa-faria/spec.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173,
 p = Padaria181, s = Salao178, c = peças novas desta entrega (CasaFaria185).

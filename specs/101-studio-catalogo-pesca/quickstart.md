@@ -12,7 +12,7 @@ Este roteiro é para executar após implementar a R4.
 
 1. Abrir a vara, pausar a pesca e escolher a outra mão. Ajustar posição, rotação e escala pelo gizmo e pelos campos. Cobrir salvar, descartar e cancelar ao trocar com rascunho. Salvar a revisão desejada, reabrir e conferir identidade, TRS, mão e revisão. Conferir um conflito com outra sessão no mesmo documento e uma gravação da outra peça que não cause conflito.
 2. Capturar revisões autorizadas das duas amostras. Conferir prop, mão, geração e revisão. Abrir o diff de pesca no Unity, aplicar, reaplicar, desfazer e refazer. Conferir que o selo da água jamais confirma a vara e que os campos e a revisão do balde permanecem iguais.
-3. Em Play Mode, chegar à pesca, ver `fish_begin` e `fish_loop` com a vara nova na mão escolhida e observar a câmera do jogo. Reusar o [roteiro da 096](../096-npc-first-professional-activity/evidence/test-summary.md) para fim de janela e cancelamento em duas execuções. Checar remoção da vara e liberação da reserva. Executar a coleta com seu balde anterior e verificar a limpeza. Conferir o fallback da pesca sem override em fixture ou estado descartável.
+3. Em Play Mode, chegar à pesca, ver `fish_begin` e `fish_loop` com a vara nova na mão escolhida e observar a câmera do jogo. Reusar o [roteiro da 096](../arquivo/096-npc-first-professional-activity/evidence/test-summary.md) para fim de janela e cancelamento em duas execuções. Checar remoção da vara e liberação da reserva. Executar a coleta com seu balde anterior e verificar a limpeza. Conferir o fallback da pesca sem override em fixture ou estado descartável.
 
 ## US2 · Trocar e reexportar
 

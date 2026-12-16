@@ -1,6 +1,6 @@
 """Gera montagem.json da casa dos Batista (spec 189). Rodar na raiz do repositório.
 
-Coordenadas da planta design/plantas/casa-batista (ver specs/189-casa-batista/spec.md):
+Coordenadas da planta design/plantas/casa-batista (ver specs/arquivo/189-casa-batista/spec.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173,
 p = Padaria181, s = Salao178, v = Venda177, f = CasaFaria185, n = CasaNeves187, t = peças novas desta entrega (CasaBatista189).

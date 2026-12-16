@@ -8,18 +8,18 @@ Fonte: `freyja-action-composer-prompts.zip` (SHA-256 `ac0d3a53…eb74689f7`), av
 
 | Ordem | Spec | Prompt | Schema | Depende de | Branch |
 |---|---|---|---|---|---|
-| ✔ | [106 · Action Foundation](../../106-action-foundation/spec.md) | 08.1 | v1 | — | entregue |
-| ✔ | [107 · Sequência simples](../../107-action-sequence-authoring/spec.md) | 08.2 (parte) | v2 | 106 | entregue, validada 01/12 |
+| ✔ | [106 · Action Foundation](../../arquivo/106-action-foundation/spec.md) | 08.1 | v1 | — | entregue |
+| ✔ | [107 · Sequência simples](../../arquivo/107-action-sequence-authoring/spec.md) | 08.2 (parte) | v2 | 106 | entregue, validada 01/12 |
 | 1 | [109 · Prop e eventos](../../109-action-prop-events/spec.md) | 08.3 + 08.4 (parte) | v3 | 107 | `109-action-prop-events` |
-| 2 | [114 · Ciclo de vida](../../114-action-lifecycle/spec.md) | 08.4 | v4 | 109 | `114-action-lifecycle` |
+| 2 | [114 · Ciclo de vida](../../arquivo/114-action-lifecycle/spec.md) | 08.4 | v4 | 109 | `114-action-lifecycle` |
 | 3 | [115 · Ação na rotina](../../115-action-in-routine/spec.md) | 08.5 | — | 114 | `115-action-in-routine` |
 | 4 | [116 · MCP e aceite ponta a ponta](../../116-action-mcp-e2e/spec.md) | 08.6 | — | 115 | `116-action-mcp-e2e` |
-| 5 | [117 · Biblioteca e timeline](../../117-action-library-timeline/spec.md) | 08.1/08.2/08.3 (adiados) | — | 114 | `117-action-library-timeline` |
+| 5 | [117 · Biblioteca e timeline](../../arquivo/117-action-library-timeline/spec.md) | 08.1/08.2/08.3 (adiados) | — | 114 | `117-action-library-timeline` |
 | 6 | [118 · Tempo do segmento](../../118-segment-timing/spec.md) | 08.2 (adiado) | v5 | 114 (+115) | `118-segment-timing` |
 | 7 | [129 · Templates no Composer e reprodução da ação](../../129-template-in-composer/spec.md) | pedido do usuário (01/12) | — | 117, 118 | `129-template-in-composer` |
-| 8 | [127 · Rotina do dia no Studio](../../127-routine-day-view/spec.md) | estudo de visualização | — | 117 | `127-routine-day-view` |
-| 9 | [128 · Passo de deslocamento (goto)](../../128-action-goto/spec.md) | pedido do usuário (01/12) | v6 | 114, 115, 117 | `128-action-goto` |
-| 10 | [119 · Vários props](../../119-multiple-props/spec.md) | 08.3 (adiado) | v7 | 109, 114 | `119-multiple-props` |
+| 8 | [127 · Rotina do dia no Studio](../../arquivo/127-routine-day-view/spec.md) | estudo de visualização | — | 117 | `127-routine-day-view` |
+| 9 | [128 · Passo de deslocamento (goto)](../../arquivo/128-action-goto/spec.md) | pedido do usuário (01/12) | v6 | 114, 115, 117 | `128-action-goto` |
+| 10 | [119 · Vários props](../../arquivo/119-multiple-props/spec.md) | 08.3 (adiado) | v7 | 109, 114 | `119-multiple-props` |
 
 **MVP do composer** = 109 → 114 → 115 → 116. As 117–119 fecham os itens que o ZIP pediu e o roadmap adiou; 117 pode ser antecipada (só depende da 114) se a falta de lista de ações atrapalhar.
 

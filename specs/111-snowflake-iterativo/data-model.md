@@ -45,7 +45,7 @@ Os documentos são arquivos editoriais versionados, não conteúdo de runtime. T
 
 ## Leitor local
 
-Todos os personagens citados no conto incluem `portrait` com caminho do asset e estado visual. As 16 pessoas das famílias revistas usam cópias das poses aprovadas em `Lore/assets/referencias-familias/`; os demais usam retratos conceituais em atlas e Maura tem retrato conceitual próprio. As seis famílias seguem `specs/010-diversidade-visual-moradores/`. `reader.js` carrega os JSONs de personagem, ficha e conto; `index.html` apresenta os retratos e a história na mesma página. A página não duplica o texto final e requer HTTP local para carregar os JSONs.
+Todos os personagens citados no conto incluem `portrait` com caminho do asset e estado visual. As 16 pessoas das famílias revistas usam cópias das poses aprovadas em `Lore/assets/referencias-familias/`; os demais usam retratos conceituais em atlas e Maura tem retrato conceitual próprio. As seis famílias seguem `specs/arquivo/010-diversidade-visual-moradores/`. `reader.js` carrega os JSONs de personagem, ficha e conto; `index.html` apresenta os retratos e a história na mesma página. A página não duplica o texto final e requer HTTP local para carregar os JSONs.
 
 ## Regras de consistência
 

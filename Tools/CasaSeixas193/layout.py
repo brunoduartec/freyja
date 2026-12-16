@@ -1,6 +1,6 @@
 """Gera montagem.json da casa dos Seixas, Dalva e Osvaldo (spec 193). Rodar na raiz do repositório.
 
-Coordenadas da planta design/plantas/casa-seixas (ver specs/193-casa-seixas/spec.md):
+Coordenadas da planta design/plantas/casa-seixas (ver specs/arquivo/193-casa-seixas/spec.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Base da Casa Costa (mesmas paredes do superior, escada e lavabo), com a porta lateral da Casa Neves espelhada.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173, f = CasaFaria185, k = CasaCosta190,

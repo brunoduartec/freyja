@@ -18,7 +18,7 @@ O Game Designer recomenda avançar para `npc-debug-tools`, mantendo pendente a r
 - HEAD inicial: `90c6b2744100bc7e293650465128cebd49122103`.
 - Unity: `6000.3.25f1`, Built-in. Editor principal único; estado final `ready`, Play Mode parado, sem compilação em curso.
 - Cena ativa: `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`.
-- Inicialmente já existiam itens não rastreados `.codex-attachments/...` (anexo fornecido) e `prompts/`; foram preservados. O diff final contém apenas dois scripts de lifecycle e um teste de regressão; nenhuma cena, JSON ou configuração de projeto foi alterada. Os artefatos desta validação estão em `specs/093-npc-integration-validation/` e este relatório na raiz.
+- Inicialmente já existiam itens não rastreados `.codex-attachments/...` (anexo fornecido) e `prompts/`; foram preservados. O diff final contém apenas dois scripts de lifecycle e um teste de regressão; nenhuma cena, JSON ou configuração de projeto foi alterada. Os artefatos desta validação estão em `specs/arquivo/093-npc-integration-validation/` e este relatório na raiz.
 - O relógio temporário foi restaurado e salvo com `hour=10.5`, `cycleSeconds=96`, `advanceClock=false`; `Time.timeScale=1`. Não houve mudança persistente na cena. Nenhum commit, push ou merge foi feito.
 - Driver de produção `/Waypoints da ilha/NPC World Integration`: clock `/Coastal Sun`, três hosts únicos `world_ivo`, `world_helena`, `world_luana`, JSONs individuais e registry/ports/bindings reais. Smart Objects observados: `npc_world_bench_west` e `npc_world_bench_east`, dois slots `sit` cada. As posições e referências foram lidas da cena aberta; não foram usados NPCs fakes para a prova física.
 - Unity MCP inicialmente teve falhas de transporte; o Editor existente foi recuperado pela Unity CLI/MCP, sem iniciar outra instância. Versão CLI observada: 1.0.1; atualização 1.1.0 disponível e não instalada.
@@ -41,16 +41,16 @@ Total na regressão final: 49 testes Unity (40 Edit Mode + 9 Play Mode), todos p
 
 ### Play Mode
 
-- Longa duração: três NPCs na cena principal, início em Day 1 10:30, relógio de cena em avanço automático, `cycleSeconds=96`, `Time.timeScale=1`. O runtime passou de Day 12 14:20 (mais de 11 dias completos de calendário de jogo) e ciclos de idle, wander e sit foram registrados. A duração exata de parede não foi instrumentada; consulte [evidências resumidas](specs/093-npc-integration-validation/evidence/physical-playmode.md).
+- Longa duração: três NPCs na cena principal, início em Day 1 10:30, relógio de cena em avanço automático, `cycleSeconds=96`, `Time.timeScale=1`. O runtime passou de Day 12 14:20 (mais de 11 dias completos de calendário de jogo) e ciclos de idle, wander e sit foram registrados. A duração exata de parede não foi instrumentada; consulte [evidências resumidas](specs/arquivo/093-npc-integration-validation/evidence/physical-playmode.md).
 - Concorrência física: no smoke focado com relógio a 600 s/dia, as três rotinas agendadas entraram em `sit`; Ivo e Helena usaram slots separados de West, Luana usou East. Os logs correlacionados mostram reservas, chegada, alinhamento, ocupação, animação e espera. O snapshot anterior registrou três claims distintos e posições nos assentos.
 - Mudança de horário: na janela de 13:00, cancelamentos substituíram a execução de sit/wander e a intenção atual foi iniciada; o recurso permaneceu reservado enquanto a saída segura terminava e foi liberado pelo cleanup retry. Um hook de validação interrompeu Ivo e retomou o compromisso vigente.
 - Tempo: em `Time.timeScale=0`, hora de jogo e `Time.timeAsDouble` ficaram parados durante espera não escalada; em `Time.timeScale=2`, ambos avançaram em proporção à escala. Não foi feita revisão visual isolada de Animator e timeouts em todas as escalas.
 - Não foi testado nesta sessão um caminho físico bloqueado por obstáculo nem destruição/disable de GameObject durante ação. Esses casos seguem parciais, reaproveitando apenas os testes isolados indicados na matriz e no W01–W19.
-- A imagem [playmode-day2-morning-travel.png](specs/093-npc-integration-validation/evidence/playmode-day2-morning-travel.png) é uma captura do Game View do cenário/personagem e HUD; não prova pose ou locomoção dos NPCs. A captura Scene View de assento não estava enquadrada de modo legível e não foi mantida como prova.
+- A imagem [playmode-day2-morning-travel.png](specs/arquivo/093-npc-integration-validation/evidence/playmode-day2-morning-travel.png) é uma captura do Game View do cenário/personagem e HUD; não prova pose ou locomoção dos NPCs. A captura Scene View de assento não estava enquadrada de modo legível e não foi mantida como prova.
 
 ### Unity Profiler
 
-Capturas no Editor, três NPCs, `Time.timeScale=1`. Amostras: movimento 100 frames, idle 20, três NPCs em assentos simultâneos 20. O ciclo de 600 s/dia foi usado na captura de assentos. Median CPU: 4,627 ms (movimento), 4,448 ms (idle), 4,438 ms (assentos). GC Alloc mediano: 12.345, 12.305 e 12.305 bytes/frame, respectivamente. Nenhuma amostra ultrapassou a referência de 16,667 ms nesses recortes; não há budget oficial aprovado. Resumo por amostra em [profiler-summary.md](specs/093-npc-integration-validation/evidence/profiler-summary.md).
+Capturas no Editor, três NPCs, `Time.timeScale=1`. Amostras: movimento 100 frames, idle 20, três NPCs em assentos simultâneos 20. O ciclo de 600 s/dia foi usado na captura de assentos. Median CPU: 4,627 ms (movimento), 4,448 ms (idle), 4,438 ms (assentos). GC Alloc mediano: 12.345, 12.305 e 12.305 bytes/frame, respectivamente. Nenhuma amostra ultrapassou a referência de 16,667 ms nesses recortes; não há budget oficial aprovado. Resumo por amostra em [profiler-summary.md](specs/arquivo/093-npc-integration-validation/evidence/profiler-summary.md).
 
 As capturas são do Editor e não estimam desempenho final de build. Não há contador de requests NavMesh/path exposto pela ferramenta nesta configuração. Memória do Editor variou aproximadamente entre 4,34 e 4,35 GB residente, sem atribuição específica aos NPCs; heap Mono ficou perto de 1,3–1,4 GB. Esses valores não justificam otimização nesta etapa. Dumps binários de Profiler foram removidos após sumarização.
 
@@ -59,7 +59,7 @@ As capturas são do Editor e não estimam desempenho final de build. Não há co
 | ID | Ambiente | Status | Observado e evidência |
 |---|---|---|---|
 | V01 | Unity Editor/Play Mode | PASS | Unity 6000.3.25f1, cena principal aberta, referências reais dos três hosts; após correção, recompile limpa, `compilationFailed=false` e 0 erros atuais no Console. Os erros `animator_unavailable` anteriores ao fix estão documentados em V27. |
-| V02 | .NET, Edit Mode, Play Mode | PARTIAL | 174 assertions, 24 Edit Mode e 8 Play Mode passaram. Não existem suítes Unity descobertas para Schedule, Activity, Navigation e World Integration. [Resumo de testes](specs/093-npc-integration-validation/evidence/test-summary.md). |
+| V02 | .NET, Edit Mode, Play Mode | PARTIAL | 174 assertions, 24 Edit Mode e 8 Play Mode passaram. Não existem suítes Unity descobertas para Schedule, Activity, Navigation e World Integration. [Resumo de testes](specs/arquivo/093-npc-integration-validation/evidence/test-summary.md). |
 | V03 | Play Mode | PASS | Iniciou em 10:30 com a intenção válida corrente, sem reproduzir atividades anteriores; W04 e run físico da cena. |
 | V04 | Play Mode | PASS | Três IDs/hosts únicos seguiram seus JSONs e destinos próprios durante mais de 11 dias físicos; logs/snapshots do runtime e W02/W17. |
 | V05 | Play Mode/JSON | PASS | W16 mudou `world_ivo.json` de `beach` para `village_square`, recarregou pelo mecanismo existente, observou o destino e restaurou o fixture sem edição C#. |
@@ -118,9 +118,9 @@ Pendências abertas: pose/facing/loop de assento sem aceite visual próximo; JSO
 
 ## Artefatos e tarefas Spec Kit
 
-- [Spec](specs/093-npc-integration-validation/spec.md), [plano](specs/093-npc-integration-validation/plan.md), [tarefas](specs/093-npc-integration-validation/tasks.md) e requisitos fonte do anexo.
-- [Resumo de testes](specs/093-npc-integration-validation/evidence/test-summary.md), [execução física](specs/093-npc-integration-validation/evidence/physical-playmode.md) e [métricas do Profiler](specs/093-npc-integration-validation/evidence/profiler-summary.md).
-- [Captura Game View de viagem](specs/093-npc-integration-validation/evidence/playmode-day2-morning-travel.png) é contexto do cenário/HUD, não prova de pose de NPC.
+- [Spec](specs/arquivo/093-npc-integration-validation/spec.md), [plano](specs/arquivo/093-npc-integration-validation/plan.md), [tarefas](specs/arquivo/093-npc-integration-validation/tasks.md) e requisitos fonte do anexo.
+- [Resumo de testes](specs/arquivo/093-npc-integration-validation/evidence/test-summary.md), [execução física](specs/arquivo/093-npc-integration-validation/evidence/physical-playmode.md) e [métricas do Profiler](specs/arquivo/093-npc-integration-validation/evidence/profiler-summary.md).
+- [Captura Game View de viagem](specs/arquivo/093-npc-integration-validation/evidence/playmode-day2-morning-travel.png) é contexto do cenário/HUD, não prova de pose de NPC.
 - A branch continua local e separada. Como a matriz mantém itens PARTIAL/NOT RUN, a feature não foi marcada como aceite integral nem integrada à `main`.
 
 **Gate seguinte:** avançar para `npc-debug-tools` é aceitável para a estabilidade operacional observada, mantendo revisão visual do assento e falhas de lifecycle como pendências explícitas. Não avançar para novas atividades ou expansão populacional com base apenas nesta validação.

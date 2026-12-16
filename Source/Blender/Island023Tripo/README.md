@@ -20,7 +20,7 @@ A casa isolada do velho, as outras casas sem peça própria, venda, oficina, sal
 
 O arquivo `PecasIlha.blend` é a fonte editável desta conversão. O arquivo `pieces.json` registra os GLBs, dimensões de origem e a contagem de faces de cada export. As texturas de terreno permanecem em 32/64 px. Cada modelo Tripo reúne as cores de todas as faces numa única textura de 256 × 256 px, com filtro Point. A conversão reduziu a malha das construções para cerca de 26 mil triângulos por peça e manteve a geometria original do píer. O visual foi verificado no editor e a malha ainda pode receber uma redução adicional para produção.
 
-Os marcos da ilha vêm da composição anterior, `specs/017-referencia-terreno-tripo/vila-casa-isolada.png`. A folha nova identifica as peças e suas relações. O terreno tem pintura própria para que as transições fiquem no chão, sem recortes causados por malhas sobrepostas.
+Os marcos da ilha vêm da composição anterior, `specs/arquivo/017-referencia-terreno-tripo/vila-casa-isolada.png`. A folha nova identifica as peças e suas relações. O terreno tem pintura própria para que as transições fiquem no chão, sem recortes causados por malhas sobrepostas.
 
 As capturas, a relação das peças por lote, o teste das portas e o backup da cena anterior estão em `Artifacts/Island023/Tripo/`. A validação de porta percorre cada trecho desde a rua com o controlador do jogo. A casa 6 tem duas entradas na malha. O alvo testado foi a porta térrea. Interiores ficam fora deste trecho de composição.
 

@@ -1,6 +1,6 @@
 """Gera montagem.json da casa das Costa, Inês e Marina (spec 190). Rodar na raiz do repositório.
 
-Coordenadas da planta design/plantas/casa-costa (ver specs/190-casa-costa/spec.md):
+Coordenadas da planta design/plantas/casa-costa (ver specs/arquivo/190-casa-costa/spec.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173, g = CasaGomes176,
 s = Salao178, f = CasaFaria185, c = CasaMoura186, k = peças novas desta entrega (CasaCosta190).

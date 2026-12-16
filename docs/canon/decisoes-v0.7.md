@@ -157,7 +157,7 @@ Não decididos aqui: duração real de cada dia, dificuldade e número de pistas
 
 | Tema | Arquivos que citam o termo |
 | --- | --- |
-| Idoso / Joaquim | `GDD.md`, `Lore/plano_missoes.md`, `Lore/continuidade_edicao_editorial.md`, `Lore/relatorio_edicao_editorial.md`, `Lore/snowflake/{00,01,02,03,04,05,07}`, `specs/009`, `specs/110-lore-snowflake/research.md` |
+| Idoso / Joaquim | `GDD.md`, `Lore/plano_missoes.md`, `Lore/continuidade_edicao_editorial.md`, `Lore/relatorio_edicao_editorial.md`, `Lore/snowflake/{00,01,02,03,04,05,07}`, `specs/009`, `specs/arquivo/110-lore-snowflake/research.md` |
 | Sorteio e alvos | `GDD.md`, `Lore/plano_missoes.md`, `Lore/snowflake/{05,06,09}`, `specs/009/{spec,research,checklists}` |
 | Reinício e morte | `GDD.md`, `Lore/plano_missoes.md`, `specs/009/{spec,plan,tasks,data-model,quickstart,contracts/web-mvp}` |
 | Casa afastada | `GDD.md`, `Lore/relatorio_edicao_editorial.md`, `Lore/snowflake/00_brainstorms.json`, `specs/009/spec.md`, `docs/ROADMAP.md` |

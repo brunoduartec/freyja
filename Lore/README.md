@@ -26,7 +26,7 @@ Separe `canone`, `crenca`, `depoimento`, `hipotese`, `proposta` e `pendencia`. A
 
 ## Personagens e retratos
 
-`03_personagens.json` inclui os 30 moradores canônicos, os três visitantes e Maura e Celina, figuras do passado da ilha. Celina aparece com a inicial enquanto não houver retrato aprovado. As 16 pessoas das famílias revistas usam as poses aprovadas em `assets/referencias-familias/`; as demais usam retratos conceituais em atlas, e Maura tem um retrato conceitual individual. Os retratos aprovados preservam a revisão de diversidade em `specs/010-diversidade-visual-moradores/`; a página enquadra o rosto e identifica a origem visual de cada imagem. As seis famílias revistas seguem a especificação aprovada em `specs/010-diversidade-visual-moradores/`: Batista, Neves e Costa são negras; Pires, Seixas e Gomes têm ascendência leste-asiática. Maura, que não possui modelo de jogo, usa retrato conceitual próprio.
+`03_personagens.json` inclui os 30 moradores canônicos, os três visitantes e Maura e Celina, figuras do passado da ilha. Celina aparece com a inicial enquanto não houver retrato aprovado. As 16 pessoas das famílias revistas usam as poses aprovadas em `assets/referencias-familias/`; as demais usam retratos conceituais em atlas, e Maura tem um retrato conceitual individual. Os retratos aprovados preservam a revisão de diversidade em `specs/arquivo/010-diversidade-visual-moradores/`; a página enquadra o rosto e identifica a origem visual de cada imagem. As seis famílias revistas seguem a especificação aprovada em `specs/arquivo/010-diversidade-visual-moradores/`: Batista, Neves e Costa são negras; Pires, Seixas e Gomes têm ascendência leste-asiática. Maura, que não possui modelo de jogo, usa retrato conceitual próprio.
 
 ## Ler a novela
 

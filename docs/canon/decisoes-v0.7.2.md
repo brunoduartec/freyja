@@ -10,7 +10,7 @@
 - **Supera:** a decisão 8 de `decisoes-v0.7.md` (escolha "A", 05/12/2026: Joaquim na L4 e Cecília na B3).
 - **Supera também:** a ideia de 09/12/2026 de transformar o lote Moura numa casa abandonada de um morador morto numa possessão. A casa abandonada e esse morador ficam para redefinir depois, em outro lote ou de outro jeito.
 - **Motivo:** a Cecília não tinha laço com as Faria que justificasse morar com elas, e a função dela (reuniões, avisos do largo e escalas dos mutirões) pede um espaço próprio de trabalho.
-- **Invalida:** a linha 77 do `GDD.md` e as fichas da B3/L4 (atualizadas); `specs/185-casa-faria/spec.md` (divergência sobre a Cecília, ajustada).
+- **Invalida:** a linha 77 do `GDD.md` e as fichas da B3/L4 (atualizadas); `specs/arquivo/185-casa-faria/spec.md` (divergência sobre a Cecília, ajustada).
 
 ## Pontos que ficam em aberto (não resolvidos aqui)
 

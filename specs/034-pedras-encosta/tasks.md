@@ -1,6 +1,6 @@
 # Tarefas — Pedras da encosta
 
-> Execução interrompida antes de editar a cena. A avaliação passou a tratar do [relevo da encosta](../036-relevo-encosta/spec.md). As [capturas de referência](../../Artifacts/Encosta034/) registram o estado inicial.
+> Execução interrompida antes de editar a cena. A avaliação passou a tratar do [relevo da encosta](../arquivo/036-relevo-encosta/spec.md). As [capturas de referência](../../Artifacts/Encosta034/) registram o estado inicial.
 
 ## Preparação
 

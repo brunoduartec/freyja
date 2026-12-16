@@ -85,12 +85,12 @@ Pode restaurar a casa anterior e confirmar o acesso pelo mesmo percurso.
 
 ## Referências e premissas
 
-- [Implantação residencial da spec 147](../147-interiores-casas-ilha/implantacao.json)
+- [Implantação residencial da spec 147](../arquivo/147-interiores-casas-ilha/implantacao.json)
   para a associação B2 e Tripo 03.
 - [Evidência do piloto B2 da spec 148](../148-consolidar-kit-casas/validacao.md)
   para a passagem já observada. O resultado da nova montagem será medido
   separadamente.
-- [Catálogo de interiores da spec 152](../152-interiores-dezoito-construcoes/catalogo-interiores.md)
+- [Catálogo de interiores da spec 152](../arquivo/152-interiores-dezoito-construcoes/catalogo-interiores.md)
   e [GDD](../../GDD.md) para os moradores, as rotinas e o kit de interiores.
 - Escopo restrito a uma montagem de prova. Uma decisão sobre permanência
   da nova B2 e eventual expansão para outros lotes vem após a avaliação.

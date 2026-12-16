@@ -16,7 +16,7 @@ A ação real **continua em v4** nesta entrega. Não foi republicada. Os testes 
 
 ## Gates da 114 e da 115 (T001)
 
-- 114 (ciclo de vida, v4): implementada e com relatório (`specs/114-action-lifecycle/report.md`); a autorização de implementar a 118 foi dada pelo usuário em 01/12/2026.
+- 114 (ciclo de vida, v4): implementada e com relatório (`specs/arquivo/114-action-lifecycle/report.md`); a autorização de implementar a 118 foi dada pelo usuário em 01/12/2026.
 - 115 (ação em rotina, relatório de equivalência): `specs/115-action-in-routine/report.md`. Pela 115, `SampleAnimation` e `AnimationMode` no Editor não movem a mão do rig; a equivalência desta entrega é medida em Play Mode.
 
 ## Ferramentas

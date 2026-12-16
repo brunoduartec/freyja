@@ -360,7 +360,7 @@ public sealed class IlhaBrutaRouteDriver : MonoBehaviour
 
 // Run this file via Unity MCP eval. The two JSON files are external to Assets/.
 var repoRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
-var evidenceDir = Path.Combine(repoRoot, "specs", "003-ilha-bruta", "evidence");
+var evidenceDir = Path.Combine(repoRoot, "specs", "arquivo", "003-ilha-bruta", "evidence");
 var configPath = Path.Combine(evidenceDir, "validation-config.json");
 var runConfig = JsonConvert.DeserializeObject<IlhaBrutaRouteConfig>(File.ReadAllText(configPath));
 var modeArg = runConfig == null ? "unknown" : runConfig.mode;

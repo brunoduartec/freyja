@@ -13,7 +13,7 @@ Itens deixados de fora para não misturar com o MCP de ações e o aceite. Cada 
 
 ## 2. Migração do Schedule Editor
 
-Promovida: a visualização virou a spec [127 · Rotina do dia no Studio](../../127-routine-day-view/spec.md) (somente leitura). A **edição da agenda na Rotina** (arrastar horário, soltar ação num bloco, diff e gravação pelo caminho validado) fica para a entrega seguinte à 127.
+Promovida: a visualização virou a spec [127 · Rotina do dia no Studio](../../arquivo/127-routine-day-view/spec.md) (somente leitura). A **edição da agenda na Rotina** (arrastar horário, soltar ação num bloco, diff e gravação pelo caminho validado) fica para a entrega seguinte à 127.
 
 ## 3. Pendências ligadas ao aceite da 116
 

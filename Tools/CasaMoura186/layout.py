@@ -1,6 +1,6 @@
 """Gera montagem.json da casa da Cecília Moura (spec 186). Rodar na raiz do repositório.
 
-Coordenadas da página 12 de plantas-freyja.pdf (ver specs/186-casa-moura/spec.md):
+Coordenadas da página 12 de plantas-freyja.pdf (ver specs/arquivo/186-casa-moura/spec.md):
 X para a direita de quem olha a fachada, Y para dentro (0 = fachada), Z acima, em metros.
 Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171, m = CasaMarcal173, g = CasaGomes176,
 s = Salao178, f = CasaFaria185, c = peças novas desta entrega (CasaMoura186).

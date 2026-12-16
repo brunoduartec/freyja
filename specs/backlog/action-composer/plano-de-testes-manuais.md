@@ -35,7 +35,7 @@
 
 ## 114 · Ciclo de vida da ação
 
-Branch `114-action-lifecycle`. Automação verificada em 01/12: npm 90/90, Edit Mode 113/113, Play Mode 27/27, navegador 16/16, Player OK. Relatório: `specs/114-action-lifecycle/report.md`.
+Branch `114-action-lifecycle`. Automação verificada em 01/12: npm 90/90, Edit Mode 113/113, Play Mode 27/27, navegador 16/16, Player OK. Relatório: `specs/arquivo/114-action-lifecycle/report.md`.
 
 - [ ] **Avaliar as 8 decisões fora do plano** listadas no `report.md` (principalmente: desanexo automático no corte; pedido de término ignorado em `once`/`count`; v4 aceita vários pares attach/detach mas a UI edita um).
 - [x] **Preview — término**: no Composer, abrir/criar ação com Entrada, Execução `até a agenda pedir término` e Saída; reproduzir 3 iterações; clicar "Pedir término" no meio de uma iteração com prazo 5 s → a saída começa no fim da iteração; repetir com prazo 0,5 s → corte imediato para a saída. — **validado 01/12** (por mim): `Artifacts/validacao-manual/114-ciclo/20a`–`20e`: com prazo de 5 s a Saída começa no fim da iteração em curso (≈ 4,88 s, esperado ≈ 4,83 s) e com prazo de 0,5 s o corte é imediato (Saída 0,05 s depois do pedido); a linha vermelha tracejada marca o pedido e o prop fica "Solto".
@@ -74,7 +74,7 @@ Branch `116-action-mcp-e2e`. Automação verificada em 01/12: npm 133/133, Edit 
 
 ## 117 · Biblioteca de ações e timeline
 
-Branch `117-action-library-timeline`. Automação verificada em 01/12: npm 150/150, `ui-action-timeline` 18/18, smoke MCP 12/12. Relatório: `specs/117-action-library-timeline/report.md`.
+Branch `117-action-library-timeline`. Automação verificada em 01/12: npm 150/150, `ui-action-timeline` 18/18, smoke MCP 12/12. Relatório: `specs/arquivo/117-action-library-timeline/report.md`.
 
 - [ ] **Avaliar as 6 decisões fora do plano** no `report.md`.
 - [x] **Biblioteca**: buscar por nome, Abrir, Duplicar (abrir a cópia), "Carregar mais" com muitas ações. — **validado 01/12** (por mim): `Artifacts/validacao-manual/117-biblioteca/08a`–`08e`; paginação (Carregar mais), busca, Abrir e Duplicar.
@@ -124,7 +124,7 @@ Branch `129-template-in-composer`. Automação em 01/12: npm 204/204, Play Mode 
 
 ## 127 · Rotina do dia
 
-Branch `127-routine-day-view`. Automação em 01/12: npm 224/224, Edit Mode 170/170, Play Mode 42/42, `ui-routine-day` 35/35. Relatório: `specs/127-routine-day-view/report.md`. Evidência: `Artifacts/validacao-manual/127-rotina/`.
+Branch `127-routine-day-view`. Automação em 01/12: npm 224/224, Edit Mode 170/170, Play Mode 42/42, `ui-routine-day` 35/35. Relatório: `specs/arquivo/127-routine-day-view/report.md`. Evidência: `Artifacts/validacao-manual/127-rotina/`.
 
 - [ ] **Avaliar as decisões fora do plano** no `report.md` (SC-002 só para NPCs do mundo, retrato sem nome/rótulo, clima só `clear`/`rain`).
 - [x] **Dados reais**: abrir `/rotina` com o Unity aberto; Ivo, Helena e Luana sem problema. — **validado 01/12** (por mim): `127-rotina/01-dados-reais.png`; demos aparecem com `recipe_missing`.
@@ -137,7 +137,7 @@ Branch `127-routine-day-view`. Automação em 01/12: npm 224/224, Edit Mode 170/
 
 ## 128 · Ir até, pontos e moradores
 
-Branch `128-action-goto`. Automação em 02/12: npm 245/245, Edit Mode 201/201, Play Mode 47/47, `ui-action-goto` 21/21, smoke MCP 21/21. Relatório: `specs/128-action-goto/report.md`. Evidência: `Artifacts/validacao-manual/128-pontos/`, `128-goto/`, `128-moradores/`.
+Branch `128-action-goto`. Automação em 02/12: npm 245/245, Edit Mode 201/201, Play Mode 47/47, `ui-action-goto` 21/21, smoke MCP 21/21. Relatório: `specs/arquivo/128-action-goto/report.md`. Evidência: `Artifacts/validacao-manual/128-pontos/`, `128-goto/`, `128-moradores/`.
 
 - [ ] **Avaliar as decisões fora do plano** no `report.md` (regra extra de repetição, `stroll_to_point`, Bento fora, gancho do Nuno).
 - [ ] **Compor "Ir ao cais e pescar"** em `/avancado`: Ir até → local `pier_fishing_point`, depois Lançar a vara e Pescar com vara; salvar, reabrir, ver o bloco tracejado e a confirmação de upgrade para v6.
@@ -150,7 +150,7 @@ Branch `128-action-goto`. Automação em 02/12: npm 245/245, Edit Mode 201/201, 
 
 ## 119 · Vários props
 
-Branch `119-multiple-props`. Automação em 02/12: npm 273/273, Edit Mode 222/222, Play Mode 57/57, `ui-action-multiprop` 16/16, smoke MCP 21/21. Relatório: `specs/119-multiple-props/report.md`. Evidência: `Artifacts/validacao-manual/119-props/`.
+Branch `119-multiple-props`. Automação em 02/12: npm 273/273, Edit Mode 222/222, Play Mode 57/57, `ui-action-multiprop` 16/16, smoke MCP 21/21. Relatório: `specs/arquivo/119-multiple-props/report.md`. Evidência: `Artifacts/validacao-manual/119-props/`.
 
 - [ ] **Avaliar as decisões fora do plano** no `report.md` (transfer recusado, desempate no mesmo instante).
 - [ ] **Montar "Buscar água e pescar"** na aba Ação: adicionar "Pescar com vara" e depois "Pegar balde" (a segunda entra como nova instância); salvar, reabrir, ver "2 props", confirmar o upgrade para v7.
@@ -162,7 +162,7 @@ Branch `119-multiple-props`. Automação em 02/12: npm 273/273, Edit Mode 222/22
 
 ## 130 · Catálogo de animações
 
-Branch `130-catalogo-todas-animacoes`. Automação em 02/12: npm 301/301, Edit Mode 240/240, Play Mode 57/57, `ui-animation-catalog` 33/33. Relatório: `specs/130-catalogo-todas-animacoes/report.md`. Evidência: `Artifacts/validacao-manual/130-pacotes/`.
+Branch `130-catalogo-todas-animacoes`. Automação em 02/12: npm 301/301, Edit Mode 240/240, Play Mode 57/57, `ui-animation-catalog` 33/33. Relatório: `specs/arquivo/130-catalogo-todas-animacoes/report.md`. Evidência: `Artifacts/validacao-manual/130-pacotes/`.
 
 - [ ] **Avaliar as decisões e o risco da geração do catálogo** no `report.md` (ações ficam "obsoletas" a cada publicação do Unity).
 - [ ] **Template Editor**: abrir `/` e ver o seletor de animações com ~174 clipes agrupados por pacote; buscar "fishing", filtrar por estado e por loop; escolher um clipe a preparar.
@@ -174,7 +174,7 @@ Branch `130-catalogo-todas-animacoes`. Automação em 02/12: npm 301/301, Edit M
 
 ## 131 · Re-baseline de ações
 
-Branch `131-rebaseline-acoes`. Automação em 02/12: npm 318/318, Edit Mode 258/258, Play Mode 57/57, `ui-action-rebaseline` 9/9. Relatório: `specs/131-rebaseline-acoes/report.md`.
+Branch `131-rebaseline-acoes`. Automação em 02/12: npm 318/318, Edit Mode 258/258, Play Mode 57/57, `ui-action-rebaseline` 9/9. Relatório: `specs/arquivo/131-rebaseline-acoes/report.md`.
 
 - [ ] **Avaliar as limitações** no `report.md` (duração-base e loop não guardados em v5+; `ui-action-lifecycle` 15/16 já existente).
 - [ ] **Ações continuam válidas**: salvar uma ação, preparar outro clipe (a geração do catálogo muda) e ver que a ação não aparece como "Referência obsoleta", abre, duplica, captura e importa, com a mesma revisão.
@@ -197,7 +197,7 @@ Branch `131-rebaseline-acoes`. Automação em 02/12: npm 318/318, Edit Mode 258/
 
 ## 145 · Aba Ação simplificada
 
-Só o que depende de você (o automatizado está em `specs/145-action-composer-simplify/report.md`):
+Só o que depende de você (o automatizado está em `specs/arquivo/145-action-composer-simplify/report.md`):
 
 - [ ] Abrir a aba Ação no Studio em uso: ver nome, "Ações salvas · Abrir…", "+ Adicionar", "Props e eventos", "Repetição" e "Salvar ação" sem rolar. Confirmar que o painel ficou claro.
 - [ ] Montar "clip + Ir até + clip" só pelo "+ Adicionar", salvar, reabrir: mesma ação do fluxo antigo.

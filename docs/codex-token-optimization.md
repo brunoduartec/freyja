@@ -1,6 +1,6 @@
 # Otimização do Codex no Freyja
 
-Auditoria e configuração de 25/11/2026 na branch `075-otimizacao-codex`, baseada no estado publicado `26ac056`. A [spec aprovada](../specs/075-otimizacao-codex/spec.md) define o escopo. Abra uma nova sessão Codex na raiz do Freyja com esta branch selecionada para usar o perfil.
+Auditoria e configuração de 25/11/2026 na branch `075-otimizacao-codex`, baseada no estado publicado `26ac056`. A [spec aprovada](../specs/arquivo/075-otimizacao-codex/spec.md) define o escopo. Abra uma nova sessão Codex na raiz do Freyja com esta branch selecionada para usar o perfil.
 
 ## Inventário e decisões
 
@@ -68,6 +68,6 @@ Para medir na próxima entrega, use uma tarefa C# isolada, uma de gameplay e uma
 
 A cópia privada local está em `.git/freyja-codex-075.HoIKUY/`. Ela inclui o `AGENTS.md` original, o ponteiro 074, o TOML de usuário anterior, hashes e logs das sondagens. A pasta está fora dos arquivos versionados.
 
-- **Branch e Spec Kit** — Confirme que as suas mudanças locais estão preservadas. Use `git switch 074-guia-unity` para voltar ao trabalho anterior. Na raiz, recupere o ponteiro 074 com `cp .git/freyja-codex-075.HoIKUY/feature.json .specify/feature.json`. Ao retornar à 075, o gerador da spec ou um ponteiro com `{"feature_directory":"specs/075-otimizacao-codex"}` recupera o contexto ativo.
+- **Branch e Spec Kit** — Confirme que as suas mudanças locais estão preservadas. Use `git switch 074-guia-unity` para voltar ao trabalho anterior. Na raiz, recupere o ponteiro 074 com `cp .git/freyja-codex-075.HoIKUY/feature.json .specify/feature.json`. Ao retornar à 075, o gerador da spec ou um ponteiro com `{"feature_directory":"specs/arquivo/075-otimizacao-codex"}` recupera o contexto ativo.
 - **Reverter a entrega versionada** — Identifique o commit desta configuração com `git log --oneline --grep="Configura o Codex para o Freyja" 075-otimizacao-codex` e use `git revert <commit>` na branch em que quiser retirar a mudança. Isso reverte perfil, agentes, skills, guia e documentos da entrega. O ponteiro local é independente do Git.
 - **Instalação no perfil de usuário** — Remova apenas a instalação desta entrega com `codex plugin remove unity@unity-agent-plugin` e depois `codex plugin marketplace remove unity-agent-plugin`. Os dois comandos removem as entradas adicionadas pela instalação e preservam outras mudanças no perfil.

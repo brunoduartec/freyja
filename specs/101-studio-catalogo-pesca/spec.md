@@ -3,9 +3,9 @@
 **Branch** `101-studio-catalogo-pesca`\
 **Data** 29/11/2026\
 **Estado** Planejamento autorizado. Implementação aguarda troca da sessão para Luna.\
-**Base** [Roadmap do Studio](../../docs/freyja-studio/FREYJA_STUDIO_ROADMAP.md#etapas-revisadas) e [entrega R3](../100-studio-revisao-visual/report.md)
+**Base** [Roadmap do Studio](../../docs/freyja-studio/FREYJA_STUDIO_ROADMAP.md#etapas-revisadas) e [entrega R3](../arquivo/100-studio-revisao-visual/report.md)
 
-A R4 prova que o Studio atende duas atividades reais de Ivo. O autor ajusta o novo modelo de vara fornecido pelo usuário e leva a revisão ao jogo pelo mesmo fluxo usado para o balde. A atividade de pesca e sua vara anterior já foram verificadas na [R2](../099-studio-encaixe-no-jogo/report.md).
+A R4 prova que o Studio atende duas atividades reais de Ivo. O autor ajusta o novo modelo de vara fornecido pelo usuário e leva a revisão ao jogo pelo mesmo fluxo usado para o balde. A atividade de pesca e sua vara anterior já foram verificadas na [R2](../arquivo/099-studio-encaixe-no-jogo/report.md).
 
 ## Cenários de uso e verificação
 
