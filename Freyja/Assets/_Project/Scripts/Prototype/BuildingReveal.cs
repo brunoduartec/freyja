@@ -182,6 +182,25 @@ namespace Freyja.Prototype
             return HasFloors ? FindFloor(feet, margin) != null : ContainsFeet(Interior, feet, margin);
         }
 
+        internal bool ContainsPoint(Vector3 world)
+        {
+            Vector3 feet = transform.InverseTransformPoint(world);
+            if (!HasFloors) return ContainsFeet(Interior, feet, OccupancyMargin);
+            foreach (Floor floor in Floors)
+                if (floor != null && ContainsFloor(floor, feet, OccupancyMargin)) return true;
+            return false;
+        }
+
+        // Só a planta: serve para objetos acima ou abaixo da altura dos pés.
+        internal bool ContainsColumn(Vector3 world, float margin)
+        {
+            Vector3 point = transform.InverseTransformPoint(world);
+            if (!HasFloors) return ContainsFeet(Interior, point, margin, 100f);
+            foreach (Floor floor in Floors)
+                if (floor != null && ContainsFloor(floor, point, margin, 100f)) return true;
+            return false;
+        }
+
         private bool UpdateReveal(Transform target, bool elevated, float dt, bool immediate)
         {
             bool hasTarget = target != null;

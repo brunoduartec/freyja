@@ -96,11 +96,14 @@ namespace Freyja.Prototype
         private float elevatedWeight;
         private Vector3 elevatedFocus;
         private float elevatedCenter = 0.5f;
+        private Transform elevatedResident;
+        private OccluderWindow window;
         internal bool UsesElevatedView => UsesExperimentalView && target != null;
 
         /// <param name="screenCenter">Posição horizontal da dupla na tela, de 0 a 1.</param>
-        internal void ShowElevatedConversation(Vector3 focus, float screenCenter)
+        internal void ShowElevatedConversation(Vector3 focus, float screenCenter, Transform resident)
         {
+            elevatedResident = resident;
             elevatedFocus = focus;
             elevatedCenter = screenCenter;
             elevatedConversation = true;
@@ -352,6 +355,26 @@ namespace Freyja.Prototype
         private void LateUpdate()
         {
             Tick(Time.deltaTime);
+            UpdateWindow(Time.deltaTime);
+        }
+
+        private void OnDisable()
+        {
+            window?.Dispose();
+            window = null;
+        }
+
+        // Janela nas construções que encobrem os personagens (spec 216). Interiores têm a própria revelação.
+        private void UpdateWindow(float dt)
+        {
+            if (!experimental || conversation || indoors || target == null || ViewCamera == null)
+            {
+                window?.Clear();
+                return;
+            }
+            window ??= new OccluderWindow(ViewCamera);
+            window.Tick(target, elevatedConversation ? elevatedResident : null, obstacleMask,
+                interiorFraming == null, dt);
         }
 
         public void SetLookInput(Vector2 delta)
