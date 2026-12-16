@@ -41,7 +41,7 @@ namespace Freyja.Prototype
                 player.rotation = Quaternion.LookRotation(across);
                 resident.rotation = Quaternion.LookRotation(-across);
                 Vector3 pair = (player.position + resident.position) * 0.5f + Vector3.up;
-                rig.ShowElevatedConversation(pair, screenCenter);
+                rig.ShowElevatedConversation(pair, screenCenter, resident);
                 return elevated;
             }
 
