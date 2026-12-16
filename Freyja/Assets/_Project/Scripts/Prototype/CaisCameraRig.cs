@@ -98,6 +98,7 @@ namespace Freyja.Prototype
         private float elevatedCenter = 0.5f;
         private Transform elevatedResident;
         private OccluderWindow window;
+        private OccludedSilhouette silhouette;
         internal bool UsesElevatedView => UsesExperimentalView && target != null;
 
         /// <param name="screenCenter">Posição horizontal da dupla na tela, de 0 a 1.</param>
@@ -362,19 +363,25 @@ namespace Freyja.Prototype
         {
             window?.Dispose();
             window = null;
+            silhouette?.Dispose();
+            silhouette = null;
         }
 
-        // Janela nas construções que encobrem os personagens (spec 216). Interiores têm a própria revelação.
+        // Janela nas construções (spec 216) e silhueta atrás de relevo e muros (spec 218).
+        // Interiores têm a própria revelação.
         private void UpdateWindow(float dt)
         {
             if (!experimental || conversation || indoors || target == null || ViewCamera == null)
             {
                 window?.Clear();
+                silhouette?.Clear();
                 return;
             }
             window ??= new OccluderWindow(ViewCamera);
-            window.Tick(target, elevatedConversation ? elevatedResident : null, obstacleMask,
-                interiorFraming == null, dt);
+            silhouette ??= new OccludedSilhouette(ViewCamera);
+            Transform partner = elevatedConversation ? elevatedResident : null;
+            window.Tick(target, partner, obstacleMask, interiorFraming == null, dt);
+            silhouette.Tick(target, window.NeedsSilhouette(0), partner, window.NeedsSilhouette(1), dt);
         }
 
         public void SetLookInput(Vector2 delta)
