@@ -6,4 +6,4 @@
 - [x] T004 Teste por pixels nos casos medidos e nas rotações.
 - [x] T005 Caminhadas, conversa, noite, interiores e mina.
 - [x] T006 Regressão da 216, custo, testes e evidências.
-- [ ] T007 Integração verificada na main.
+- [x] T007 Integração verificada na main.
