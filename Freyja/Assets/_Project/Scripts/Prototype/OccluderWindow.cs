@@ -11,6 +11,7 @@ namespace Freyja.Prototype
     {
         private const float FadeSeconds = 0.3f;
         private const float HoldSeconds = 0.2f;
+        private const float DelaySeconds = 0.12f; // passar rente a uma quina não abre a janela
         private const float ResidentCheckSeconds = 0.25f;
         private const float GlassMargin = 0.5f;
         private const float CoveredFar = 60f;
@@ -33,6 +34,7 @@ namespace Freyja.Prototype
         private readonly Dictionary<Transform, Group> groups = new Dictionary<Transform, Group>();
         private readonly List<Group> open = new List<Group>();
         private readonly Transform[] actors = new Transform[2];
+        private readonly float[] coveredTime = new float[2];
         private readonly Vector3[] centers = new Vector3[2];
         private readonly Vector4[] ellipses = new Vector4[2];
         private readonly RaycastHit[] hits = new RaycastHit[32];
@@ -65,9 +67,10 @@ namespace Freyja.Prototype
                 if (allowed && actor != null)
                     foreach (float height in BodyHeights)
                         if (FindBlockers(actor, actor.position + Vector3.up * height, mask)) covered++;
+                coveredTime[k] = covered >= 2 ? coveredTime[k] + dt : 0f;
                 foreach (Group group in blocking)
                 {
-                    if (covered < 2 && group.Open[k] <= 0f) continue;
+                    if (coveredTime[k] < DelaySeconds && group.Open[k] <= 0f) continue;
                     // Quem está dentro da própria casa não abre a casa por fora.
                     if (group.Reveal != null && group.Reveal.ContainsPoint(actor.position)) continue;
                     if (!open.Contains(group))
@@ -128,6 +131,9 @@ namespace Freyja.Prototype
             // De fora para dentro: as malhas só colidem pela face externa.
             int count = Physics.RaycastNonAlloc(point - direction * distance, direction, hits, distance - 0.25f, mask,
                 QueryTriggerInteraction.Ignore);
+            // Com um morro na frente, recortar a casa não mostraria o personagem.
+            for (int i = 0; i < count; i++)
+                if (hits[i].collider is TerrainCollider) return false;
             bool found = false;
             for (int i = 0; i < count; i++)
             {
