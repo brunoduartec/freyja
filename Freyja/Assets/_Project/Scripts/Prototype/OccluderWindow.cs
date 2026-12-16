@@ -17,11 +17,13 @@ namespace Freyja.Prototype
         private const float CoveredFar = 60f;
         private const int DepthNormalsPass = 3;
         private const string LotsName = "Lotes";
+        private const string WallsName = "Muros de arrimo";
         // Nove amostras do corpo: três alturas, no eixo e nos dois ombros.
         private static readonly float[] BodyHeights = { 0.3f, 0.9f, 1.5f };
         private static readonly float[] BodySides = { -0.18f, 0f, 0.18f };
         private const int CoveredToOpen = 5;
         private const int BlockedToJoin = 2;
+        private const int SolidToKeep = 3;
         private static readonly Vector2 Radius = new Vector2(1.3f, 1.55f);
 
         private static readonly int ViewProjectionId = Shader.PropertyToID("_WindowViewProjection");
@@ -45,10 +47,16 @@ namespace Freyja.Prototype
         private readonly HashSet<Group> blocking = new HashSet<Group>();
         private MeshRenderer[] sceneMeshes;
         private NpcActivityController[] residents;
+        private Transform walls;
+        private readonly float[] solidTime = new float[2];
+        private readonly float[] solidHold = new float[2];
         private bool attached;
         private int sample;
 
         internal bool IsOpen => open.Count > 0;
+
+        // Relevo ou muro cobre o personagem e a janela não resolve: cabe à silhueta (spec 218).
+        internal bool NeedsSilhouette(int actor) => solidHold[actor] > 0f;
 
         internal OccluderWindow(Camera camera)
         {
@@ -62,6 +70,8 @@ namespace Freyja.Prototype
         {
             foreach (BuildingReveal reveal in Object.FindObjectsByType<BuildingReveal>(FindObjectsSortMode.None))
                 AddGroup(reveal.transform, reveal);
+            GameObject retaining = GameObject.Find(WallsName);
+            if (retaining != null) walls = retaining.transform;
             GameObject lots = GameObject.Find(LotsName);
             if (lots == null) return;
             foreach (Transform lot in lots.transform)
@@ -93,20 +103,36 @@ namespace Freyja.Prototype
                 blocking.Clear();
                 Transform actor = actors[k];
                 int covered = 0;
+                int solid = 0;
                 // Ao sair da conversa, o recorte do morador fecha no último lugar dele.
                 if (actor != null) centers[k] = actor.position + Vector3.up * 0.95f;
                 if (allowed && actor != null)
                     foreach (float height in BodyHeights)
                         foreach (float side in BodySides)
-                            if (FindBlockers(actor, actor.position + Vector3.up * height +
-                                camera.transform.right * side, mask)) covered++;
+                        {
+                            Cover cover = FindBlockers(actor, actor.position + Vector3.up * height +
+                                camera.transform.right * side, mask);
+                            if (cover == Cover.Building) covered++;
+                            else if (cover == Cover.Solid) solid++;
+                        }
                 bool windowOpen = false;
                 foreach (Group group in open) windowOpen |= group.Open[k] > 0f;
-                coveredTime[k] = covered >= CoveredToOpen ? coveredTime[k] + dt : 0f;
+                // A maioria decide entre abrir a casa e desenhar a silhueta.
+                bool hidden = covered + solid >= CoveredToOpen;
+                coveredTime[k] = hidden && covered >= solid ? coveredTime[k] + dt : 0f;
+                solidTime[k] = hidden && solid > covered ? solidTime[k] + dt : 0f;
+                if (coveredTime[k] >= DelaySeconds || !allowed || actor == null) solidHold[k] = 0f;
+                else if (solidTime[k] >= DelaySeconds || (solidHold[k] > 0f && solid >= SolidToKeep))
+                    solidHold[k] = HoldSeconds;
+                else solidHold[k] -= dt;
+                // Com a silhueta, a janela dá lugar a ela.
+                if (solidHold[k] > 0f)
+                    foreach (Group group in open) group.Hold[k] = 0f;
                 foreach (Group group in blocking)
                 {
                     int blocked = group.Blocked;
                     group.Blocked = 0;
+                    if (solidHold[k] > 0f) continue;
                     // Com a janela já aberta, a casa vizinha que cobre parte do corpo se junta a ela.
                     if (group.Open[k] <= 0f && (blocked < BlockedToJoin ||
                         (!windowOpen && coveredTime[k] < DelaySeconds))) continue;
@@ -150,6 +176,7 @@ namespace Freyja.Prototype
         {
             foreach (Group group in open) group.Restore();
             open.Clear();
+            solidHold[0] = solidHold[1] = solidTime[0] = solidTime[1] = 0f;
             Attach(false);
         }
 
@@ -162,16 +189,16 @@ namespace Freyja.Prototype
             normals.Release();
         }
 
-        private bool FindBlockers(Transform actor, Vector3 point, LayerMask mask)
+        private Cover FindBlockers(Transform actor, Vector3 point, LayerMask mask)
         {
             Vector3 offset = point - camera.transform.position;
             Vector3 direction = camera.orthographic ? camera.transform.forward : offset.normalized;
             float distance = Mathf.Min(CoveredFar, Vector3.Dot(offset, direction));
-            // Com um morro na frente, recortar a casa não mostraria o personagem.
+            // Com um morro ou muro na frente, recortar a casa não mostraria o personagem.
             int count = Physics.RaycastNonAlloc(point - direction * distance, direction, hits, distance - 0.25f, mask,
                 QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
-                if (hits[i].collider is TerrainCollider) return false;
+                if (IsSolid(hits[i].collider)) return Cover.Solid;
             sample++;
             bool found = false;
             for (int i = 0; i < count; i++)
@@ -180,7 +207,13 @@ namespace Freyja.Prototype
             var ray = new Ray(point, -direction);
             foreach (Group group in groups.Values)
                 if (group.Sample != sample && group.Covers(ray, distance)) found |= Block(group);
-            return found;
+            return found ? Cover.Building : Cover.None;
+        }
+
+        // Só relevo e muros de arrimo. Móveis, redes e guinchos soltos não contam (spec 218).
+        private bool IsSolid(Collider collider)
+        {
+            return collider is TerrainCollider || (walls != null && collider.transform.IsChildOf(walls));
         }
 
         private bool Block(Group group)
@@ -290,6 +323,8 @@ namespace Freyja.Prototype
             Shader.SetGlobalVector(ScreenId, new Vector4(camera.pixelWidth / cell, camera.pixelHeight / cell));
             Shader.SetGlobalVectorArray(EllipsesId, ellipses);
         }
+
+        private enum Cover { None, Building, Solid }
 
         private sealed class Group
         {
