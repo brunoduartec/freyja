@@ -82,6 +82,7 @@ Shader "Hidden/Freyja/OccluderWindow"
             #pragma multi_compile_local _ _EMISSION
             #pragma multi_compile_local _ _METALLICGLOSSMAP
             #pragma multi_compile_local _ _ALPHAPREMULTIPLY_ON
+            #pragma multi_compile_local _ _ALPHATEST_ON
             #pragma multi_compile_fwdbase nolightmap nodirlightmap nodynlightmap
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
@@ -114,6 +115,7 @@ Shader "Hidden/Freyja/OccluderWindow"
             #pragma multi_compile_local _ _NORMALMAP
             #pragma multi_compile_local _ _METALLICGLOSSMAP
             #pragma multi_compile_local _ _ALPHAPREMULTIPLY_ON
+            #pragma multi_compile_local _ _ALPHATEST_ON
             #pragma multi_compile_fwdadd_fullshadows
             #pragma multi_compile_fog
             #include "UnityStandardCore.cginc"
@@ -137,19 +139,32 @@ Shader "Hidden/Freyja/OccluderWindow"
             #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_local _ _ALPHATEST_ON
             #pragma multi_compile_shadowcaster
             #pragma multi_compile_instancing
-            struct Varyings { V2F_SHADOW_CASTER; float3 window : TEXCOORD1; };
+            struct Varyings { V2F_SHADOW_CASTER; float3 window : TEXCOORD1; float2 uv : TEXCOORD2; };
+            sampler2D _MainTex;
+            float4 _MainTex_ST;
+            fixed4 _Color;
+            half _Cutoff;
+            void ClipCutout(float2 uv)
+            {
+                #if defined(_ALPHATEST_ON)
+                clip(tex2D(_MainTex, uv).a * _Color.a - _Cutoff);
+                #endif
+            }
             Varyings vert(appdata_base v)
             {
                 Varyings o;
                 UNITY_SETUP_INSTANCE_ID(v);
                 TRANSFER_SHADOW_CASTER_NORMALOFFSET(o)
                 o.window = WindowWorld(v.vertex);
+                o.uv = TRANSFORM_TEX(v.texcoord, _MainTex);
                 return o;
             }
             float4 frag(Varyings i) : SV_Target
             {
+                ClipCutout(i.uv);
                 // A profundidade da câmera usa este mesmo passe: recortar ali, nunca no mapa de sombras.
                 float3 eye = mul(UNITY_MATRIX_V, float4(_WindowEye.xyz, 1)).xyz;
                 if (dot(eye, eye) < 0.0025) CutWindow(i.window);
@@ -167,7 +182,18 @@ Shader "Hidden/Freyja/OccluderWindow"
             #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
-            struct Varyings { float4 pos : SV_POSITION; float4 nz : TEXCOORD0; float3 window : TEXCOORD1; };
+            #pragma multi_compile_local _ _ALPHATEST_ON
+            struct Varyings { float4 pos : SV_POSITION; float4 nz : TEXCOORD0; float3 window : TEXCOORD1; float2 uv : TEXCOORD2; };
+            sampler2D _MainTex;
+            float4 _MainTex_ST;
+            fixed4 _Color;
+            half _Cutoff;
+            void ClipCutout(float2 uv)
+            {
+                #if defined(_ALPHATEST_ON)
+                clip(tex2D(_MainTex, uv).a * _Color.a - _Cutoff);
+                #endif
+            }
             Varyings vert(appdata_base v)
             {
                 Varyings o;
@@ -175,9 +201,10 @@ Shader "Hidden/Freyja/OccluderWindow"
                 o.nz.xyz = COMPUTE_VIEW_NORMAL;
                 o.nz.w = COMPUTE_DEPTH_01;
                 o.window = WindowWorld(v.vertex);
+                o.uv = TRANSFORM_TEX(v.texcoord, _MainTex);
                 return o;
             }
-            float4 frag(Varyings i) : SV_Target { CutWindow(i.window); return EncodeDepthNormal(i.nz.w, i.nz.xyz); }
+            float4 frag(Varyings i) : SV_Target { ClipCutout(i.uv); CutWindow(i.window); return EncodeDepthNormal(i.nz.w, i.nz.xyz); }
             ENDCG
         }
     }

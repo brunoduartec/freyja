@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 
 namespace Freyja.Prototype
 {
-    // Abre uma janela nas construções que encobrem o jogador ou quem conversa com ele (spec 216).
+    // Abre uma janela nas construções e árvores que encobrem o jogador ou quem conversa com ele (spec 216).
     internal sealed class OccluderWindow
     {
         private const float FadeSeconds = 0.3f;
@@ -18,6 +18,9 @@ namespace Freyja.Prototype
         private const int DepthNormalsPass = 3;
         private const string LotsName = "Lotes";
         private const string WallsName = "Muros de arrimo";
+        private static readonly string[] TreesNames = { "Matas", "Coqueiros da praia" };
+        private const float LeavesToCover = 2f; // área de folhas por área do raio que esconde o corpo
+        private const float LeavesToJoin = 0.5f;
         // Nove amostras do corpo: três alturas, no eixo e nos dois ombros.
         private static readonly float[] BodyHeights = { 0.3f, 0.9f, 1.5f };
         private static readonly float[] BodySides = { -0.18f, 0f, 0.18f };
@@ -72,6 +75,16 @@ namespace Freyja.Prototype
                 AddGroup(reveal.transform, reveal);
             GameObject retaining = GameObject.Find(WallsName);
             if (retaining != null) walls = retaining.transform;
+            foreach (string name in TreesNames)
+            {
+                GameObject trees = GameObject.Find(name);
+                if (trees == null) continue;
+                foreach (Transform tree in trees.transform)
+                {
+                    TreeCover cover = tree.gameObject.activeInHierarchy ? TreeCover.Create(tree) : null;
+                    if (cover != null && !groups.ContainsKey(tree)) groups.Add(tree, new Group(tree, null, shader, cover));
+                }
+            }
             GameObject lots = GameObject.Find(LotsName);
             if (lots == null) return;
             foreach (Transform lot in lots.transform)
@@ -205,8 +218,21 @@ namespace Freyja.Prototype
                 if (!hits[i].collider.transform.IsChildOf(actor)) found |= Block(GroupFor(hits[i].collider));
             // Telhados, empenas e toldos não têm colisor: vale a forma visível.
             var ray = new Ray(point, -direction);
+            float leaves = 0f;
             foreach (Group group in groups.Values)
-                if (group.Sample != sample && group.Covers(ray, distance)) found |= Block(group);
+            {
+                if (group.Sample == sample) continue;
+                if (group.Tree == null)
+                {
+                    if (group.Covers(ray, distance)) found |= Block(group);
+                    continue;
+                }
+                // Copas ralas escondem juntas o que cada uma deixaria ver.
+                float along = group.Tree.Along(ray, distance);
+                leaves += along;
+                if (along >= LeavesToJoin) Block(group);
+            }
+            found |= leaves >= LeavesToCover;
             return found ? Cover.Building : Cover.None;
         }
 
@@ -329,6 +355,7 @@ namespace Freyja.Prototype
         private sealed class Group
         {
             internal readonly BuildingReveal Reveal;
+            internal readonly TreeCover Tree;
             internal readonly float[] Open = new float[2];
             internal readonly float[] Hold = new float[2];
             internal readonly float[] Floor = { -100000f, -100000f };
@@ -345,11 +372,13 @@ namespace Freyja.Prototype
             private List<Part> parts;
             private bool shown;
 
-            internal Group(Transform root, BuildingReveal reveal, Shader shader)
+            internal Group(Transform root, BuildingReveal reveal, Shader shader, TreeCover tree = null)
             {
                 this.root = root;
                 this.shader = shader;
                 Reveal = reveal;
+                Tree = tree;
+                if (tree != null) return;
                 foreach (MeshRenderer mesh in root.GetComponentsInChildren<MeshRenderer>())
                 {
                     if (!mesh.enabled || !mesh.gameObject.activeInHierarchy || !Solid.IsLarge(mesh.bounds.size) || HasCollider(mesh.transform)) continue;
