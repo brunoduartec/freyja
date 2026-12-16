@@ -6,4 +6,4 @@
 - [x] T004 Compilação, Console e restauração dos materiais.
 - [x] T005 Play Mode: pontos medidos, três casas, conversas, dia e noite, interiores.
 - [x] T006 Tempo de quadro, capturas e vídeo.
-- [ ] T007 Integração verificada na main.
+- [x] T007 Integração na main: pasta `Freyja/` idêntica à versão validada.
