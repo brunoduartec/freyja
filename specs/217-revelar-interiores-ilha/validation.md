@@ -11,3 +11,9 @@ Unity 6000.3.25f1, cena Ilha_Principal e câmera de gameplay. A integração do 
 A [matriz por piso](cobertura.md) referencia os pares de capturas.
 
 A rodada final passou nos 29 pisos. Na Casa Moura, o giro de 90° e o ajuste livre de 23° mantiveram a inclinação em 35,26°. A escolha manual de 68° permaneceu ao sair, com a casa fechada. Console final do Editor com zero erros e dois avisos.
+
+## Correção do galpão do píer
+
+O relato confirmou o personagem em x −0,188, y 0,040 e z −15,165 locais, dentro de Cais_Modular_171. A instância estava fora do grupo de nomes usado na seleção inicial. O prefab agora inclui o corte no volume do galpão e mantém deque e mobília independentes. O inventário da entrega passa a 20 construções e 30 pavimentos verificados.
+
+Em Play Mode, com o mesmo prefab e deslocamento pelo CharacterController, a sequência deque → dentro → deque produziu progresso 0 → 1 → 0 e contagem de renderizadores ocultos 0 → 26 → 0. Os dez colisores do galpão permaneceram ativos. A sessão pausada foi mantida e a posição original do personagem foi restaurada. O Console continha mensagens preexistentes de metadados do UnityGLTF, repetidas no reimport. A travessia não gerou outros erros.

@@ -31,3 +31,4 @@
 | Ruina 179 | 1 | OK | OK | [Fechado](captures/Ruina_179-0-fechado.jpg) · [Aberto](captures/Ruina_179-0.jpg) |
 | Salao 178 | 1 | OK | OK | [Fechado](captures/Salao_178-0-fechado.jpg) · [Aberto](captures/Salao_178-0.jpg) |
 | Venda 177 | 1 | OK | OK | [Fechado](captures/Venda_177-0-fechado.jpg) · [Aberto](captures/Venda_177-0.jpg) |
+| Galpão do píer | 1 | OK | OK | [Fechado](captures/Cais_Modular_171-0-fechado.png) · [Aberto](captures/Cais_Modular_171-0.png) |
