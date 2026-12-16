@@ -365,13 +365,6 @@ public static partial class BuildTerrain174
 
     // Spec 197: o jogo já começa na ilha v3 (Spawn174); o antigo desvio IlhaV3Visita saiu.
 
-    [MenuItem("Freyja/Terreno 174/Alternar ilha atual × v3")]
-    public static void Toggle()
-    {
-        var v3 = SceneManager.GetActiveScene().GetRootGameObjects().FirstOrDefault(g => g.name == RootName);
-        if (v3) { v3.SetActive(!v3.activeSelf); EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene()); }
-    }
-
     public static string Build()
     {
         if (EditorApplication.isPlaying) throw new InvalidOperationException("Saia de Play Mode.");
