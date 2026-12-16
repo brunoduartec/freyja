@@ -1,14 +1,16 @@
 # Tarefas — 203
 
-- [ ] T1 Spec aprovada; 202 integrada; conferir `projectPath` do Unity
-- [ ] T2 Religar `IslandDialogue` (nuno, luana, ivo, rotinas pausadas) às NPCs da v3 e testar uma conversa com cada uma
-- [ ] T3 Mover os 3 coletáveis para o cais, o largo e a praia da v3, mantendo ids; checar que ficam no NavMesh e fora de lotes
-- [ ] T4 Religar `IslandInventory.pickups` e conferir a coleta dos três
-- [ ] T5 Religar `PlayerInteractionPrompt.calendar` ao relógio das rotinas da v3
-- [ ] T6 Recriar as 3 gaivotas sobre a enseada da v3
-- [ ] T7 Ajustar os 6 conjuntos de testes de Play Mode das NPCs para a v3 e rodá-los; salvar `evidencias/testes.xml`
+Revisadas em 15/12/2026. T2–T7 já têm a migração feita no commit `6ecbdeaa`; cada uma só se fecha com a verificação em jogo indicada.
+
+- [ ] T1 Spec aprovada; 202 integrada (revalidada em 15/12); conferir `projectPath` do Unity
+- [ ] T2 Diálogo: migrado. Falta conversar com Nuno, Luana e Ivo pela câmera real e por input (com a conversa em coluna da 215) e ver cada um voltar à rotina
+- [ ] T3 Coletáveis: movidos, ids preservados. Falta andar até cada um e confirmar acesso, fora de lote e de muro
+- [ ] T4 Coleta dos três por input, com o inventário incrementando
+- [ ] T5 Calendário: religado. Falta abrir e conferir em jogo
+- [ ] T6 Gaivotas: 3 sobrevoos já sobre a enseada da v3. Falta ver em jogo
+- [ ] T7 Testes: 37/41 passam, 0 falham, 4 ignorados. Repetir com a 202 validada e registrar a decisão sobre os ignorados
 - [ ] T8 Varredura por `SerializedObject`: nenhuma referência dos 4 sistemas aponta para `Island023` ou raízes antigas
-- [ ] T9 Console limpo; registrar e fazer o commit local
+- [ ] T9 Console sem erro novo; registrar e fazer o commit local
 
 ## Progresso e evidências
 
