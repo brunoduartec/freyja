@@ -17,7 +17,11 @@ namespace Freyja.Prototype
         private const float CoveredFar = 60f;
         private const int DepthNormalsPass = 3;
         private const string LotsName = "Lotes";
+        // Nove amostras do corpo: três alturas, no eixo e nos dois ombros.
         private static readonly float[] BodyHeights = { 0.3f, 0.9f, 1.5f };
+        private static readonly float[] BodySides = { -0.18f, 0f, 0.18f };
+        private const int CoveredToOpen = 5;
+        private const int BlockedToJoin = 2;
         private static readonly Vector2 Radius = new Vector2(1.3f, 1.55f);
 
         private static readonly int ViewProjectionId = Shader.PropertyToID("_WindowViewProjection");
@@ -37,11 +41,12 @@ namespace Freyja.Prototype
         private readonly float[] coveredTime = new float[2];
         private readonly Vector3[] centers = new Vector3[2];
         private readonly Vector4[] ellipses = new Vector4[2];
-        private readonly RaycastHit[] hits = new RaycastHit[32];
+        private readonly RaycastHit[] hits = new RaycastHit[64];
         private readonly HashSet<Group> blocking = new HashSet<Group>();
         private MeshRenderer[] sceneMeshes;
         private NpcActivityController[] residents;
         private bool attached;
+        private int sample;
 
         internal bool IsOpen => open.Count > 0;
 
@@ -49,6 +54,32 @@ namespace Freyja.Prototype
         {
             this.camera = camera;
             shader = Resources.Load<Shader>("OccluderWindow");
+            FindBuildings();
+        }
+
+        // Toda construção da ilha entra aqui: as que têm interior revelável e as demais filhas dos lotes.
+        private void FindBuildings()
+        {
+            foreach (BuildingReveal reveal in Object.FindObjectsByType<BuildingReveal>(FindObjectsSortMode.None))
+                AddGroup(reveal.transform, reveal);
+            GameObject lots = GameObject.Find(LotsName);
+            if (lots == null) return;
+            foreach (Transform lot in lots.transform)
+            {
+                if (lot.GetComponentInChildren<BuildingReveal>(true) == null)
+                {
+                    AddGroup(lot, null);
+                    continue;
+                }
+                foreach (Transform part in lot)
+                    if (part.GetComponentInChildren<BuildingReveal>(true) == null) AddGroup(part, null);
+            }
+        }
+
+        private void AddGroup(Transform root, BuildingReveal reveal)
+        {
+            // As versões antigas das casas continuam desativadas na cena.
+            if (root.gameObject.activeInHierarchy && !groups.ContainsKey(root)) groups.Add(root, new Group(root, reveal, shader));
         }
 
         internal void Tick(Transform player, Transform partner, LayerMask mask, bool allowed, float dt)
@@ -66,11 +97,19 @@ namespace Freyja.Prototype
                 if (actor != null) centers[k] = actor.position + Vector3.up * 0.95f;
                 if (allowed && actor != null)
                     foreach (float height in BodyHeights)
-                        if (FindBlockers(actor, actor.position + Vector3.up * height, mask)) covered++;
-                coveredTime[k] = covered >= 2 ? coveredTime[k] + dt : 0f;
+                        foreach (float side in BodySides)
+                            if (FindBlockers(actor, actor.position + Vector3.up * height +
+                                camera.transform.right * side, mask)) covered++;
+                bool windowOpen = false;
+                foreach (Group group in open) windowOpen |= group.Open[k] > 0f;
+                coveredTime[k] = covered >= CoveredToOpen ? coveredTime[k] + dt : 0f;
                 foreach (Group group in blocking)
                 {
-                    if (coveredTime[k] < DelaySeconds && group.Open[k] <= 0f) continue;
+                    int blocked = group.Blocked;
+                    group.Blocked = 0;
+                    // Com a janela já aberta, a casa vizinha que cobre parte do corpo se junta a ela.
+                    if (group.Open[k] <= 0f && (blocked < BlockedToJoin ||
+                        (!windowOpen && coveredTime[k] < DelaySeconds))) continue;
                     // Quem está dentro da própria casa não abre a casa por fora.
                     if (group.Reveal != null && group.Reveal.ContainsPoint(actor.position)) continue;
                     if (!open.Contains(group))
@@ -128,23 +167,30 @@ namespace Freyja.Prototype
             Vector3 offset = point - camera.transform.position;
             Vector3 direction = camera.orthographic ? camera.transform.forward : offset.normalized;
             float distance = Mathf.Min(CoveredFar, Vector3.Dot(offset, direction));
-            // De fora para dentro: as malhas só colidem pela face externa.
+            // Com um morro na frente, recortar a casa não mostraria o personagem.
             int count = Physics.RaycastNonAlloc(point - direction * distance, direction, hits, distance - 0.25f, mask,
                 QueryTriggerInteraction.Ignore);
-            // Com um morro na frente, recortar a casa não mostraria o personagem.
             for (int i = 0; i < count; i++)
                 if (hits[i].collider is TerrainCollider) return false;
+            sample++;
             bool found = false;
             for (int i = 0; i < count; i++)
-            {
-                Collider collider = hits[i].collider;
-                if (collider.transform.IsChildOf(actor)) continue;
-                Group group = GroupFor(collider);
-                if (group == null) continue;
-                blocking.Add(group);
-                found = true;
-            }
+                if (!hits[i].collider.transform.IsChildOf(actor)) found |= Block(GroupFor(hits[i].collider));
+            // Telhados, empenas e toldos não têm colisor: vale a forma visível.
+            var ray = new Ray(point, -direction);
+            foreach (Group group in groups.Values)
+                if (group.Sample != sample && group.Covers(ray, distance)) found |= Block(group);
             return found;
+        }
+
+        private bool Block(Group group)
+        {
+            if (group == null) return false;
+            if (group.Sample == sample) return true;
+            group.Sample = sample;
+            group.Blocked++;
+            blocking.Add(group);
+            return true;
         }
 
         private bool StandsOn(Transform actor, Group group, LayerMask mask)
@@ -165,23 +211,8 @@ namespace Freyja.Prototype
         private Group GroupFor(Collider collider)
         {
             if (groupOf.TryGetValue(collider, out Group group)) return group;
-            Transform root = null;
-            var reveal = collider.GetComponentInParent<BuildingReveal>(true);
-            if (reveal != null) root = reveal.transform;
-            else
-            {
-                // Construções sem interior (oficina, torre, mirante) são filhas diretas dos lotes.
-                Transform child = null;
-                for (Transform t = collider.transform; t != null; child = t, t = t.parent)
-                    if (t.parent != null && t.parent.name == LotsName)
-                    {
-                        bool shared = child != null && t.GetComponentInChildren<BuildingReveal>(true) != null;
-                        root = shared ? child : t;
-                        break;
-                    }
-            }
-            if (root != null && !groups.TryGetValue(root, out group))
-                groups.Add(root, group = new Group(root, reveal, shader));
+            for (Transform t = collider.transform; t != null && group == null; t = t.parent)
+                groups.TryGetValue(t, out group);
             groupOf.Add(collider, group);
             return group;
         }
@@ -267,11 +298,15 @@ namespace Freyja.Prototype
             internal readonly float[] Hold = new float[2];
             internal readonly float[] Floor = { -100000f, -100000f };
             internal float ResidentTimer;
+            internal int Sample;
+            internal int Blocked;
             internal bool Collected => parts != null;
             private readonly Transform root;
             private readonly Shader shader;
             private readonly Dictionary<Material, Material> cuts = new Dictionary<Material, Material>();
             private readonly Dictionary<Transform, List<Part>> inside = new Dictionary<Transform, List<Part>>();
+            private readonly List<Solid> solids = new List<Solid>();
+            private readonly Bounds solidBounds;
             private List<Part> parts;
             private bool shown;
 
@@ -280,6 +315,31 @@ namespace Freyja.Prototype
                 this.root = root;
                 this.shader = shader;
                 Reveal = reveal;
+                foreach (MeshRenderer mesh in root.GetComponentsInChildren<MeshRenderer>())
+                {
+                    if (!mesh.enabled || !mesh.gameObject.activeInHierarchy || !Solid.IsLarge(mesh.bounds.size) || HasCollider(mesh.transform)) continue;
+                    if (solids.Count == 0) solidBounds = mesh.bounds;
+                    else solidBounds.Encapsulate(mesh.bounds);
+                    solids.Add(new Solid(mesh));
+                }
+            }
+
+            private bool HasCollider(Transform part)
+            {
+                for (Transform t = part; t != null; t = t.parent)
+                {
+                    if (t.TryGetComponent(out Collider collider) && !collider.isTrigger) return true;
+                    if (t == root) break;
+                }
+                return false;
+            }
+
+            internal bool Covers(Ray ray, float distance)
+            {
+                if (solids.Count == 0 || !solidBounds.IntersectRay(ray, out float near) || near > distance) return false;
+                foreach (Solid solid in solids)
+                    if (solid.Blocks(ray, distance)) return true;
+                return false;
             }
 
             internal void Collect(MeshRenderer[] scene)
@@ -383,6 +443,52 @@ namespace Freyja.Prototype
                 cut.CopyPropertiesFromMaterial(source);
                 cut.shader = shader;
                 cut.renderQueue = source.renderQueue;
+            }
+        }
+
+        // Caixa orientada de uma peça visível. Acompanha a inclinação de cada água do telhado.
+        private readonly struct Solid
+        {
+            private const float Skin = 0.05f;
+            private readonly Matrix4x4 toLocal;
+            private readonly Vector3 min;
+            private readonly Vector3 max;
+
+            internal Solid(MeshRenderer mesh)
+            {
+                toLocal = mesh.transform.worldToLocalMatrix;
+                min = mesh.localBounds.min;
+                max = mesh.localBounds.max;
+            }
+
+            // Postes, vasos e molduras não escondem um corpo.
+            internal static bool IsLarge(Vector3 size)
+            {
+                float largest = Mathf.Max(size.x, Mathf.Max(size.y, size.z));
+                float smallest = Mathf.Min(size.x, Mathf.Min(size.y, size.z));
+                return largest > 0.8f && size.x + size.y + size.z - largest - smallest > 0.5f;
+            }
+
+            internal bool Blocks(Ray ray, float distance)
+            {
+                // Sem normalizar a direção local, a distância continua em metros do mundo.
+                Vector3 origin = toLocal.MultiplyPoint3x4(ray.origin);
+                Vector3 direction = toLocal.MultiplyVector(ray.direction);
+                float near = float.NegativeInfinity;
+                float far = float.PositiveInfinity;
+                for (int axis = 0; axis < 3; axis++)
+                {
+                    if (Mathf.Abs(direction[axis]) < 1e-7f)
+                    {
+                        if (origin[axis] < min[axis] || origin[axis] > max[axis]) return false;
+                        continue;
+                    }
+                    float a = (min[axis] - origin[axis]) / direction[axis];
+                    float b = (max[axis] - origin[axis]) / direction[axis];
+                    near = Mathf.Max(near, Mathf.Min(a, b));
+                    far = Mathf.Min(far, Mathf.Max(a, b));
+                }
+                return near <= far && near > Skin && near < distance;
             }
         }
 

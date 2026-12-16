@@ -2,7 +2,25 @@
 
 Unity 6000.3.25f1, `Ilha_Principal` em Play Mode, numa worktree sobre a `main` com a 217.
 
-## Pontos medidos
+## Correção de 16/12: telhados
+
+O Bruno notou casas em que a janela não abria. Causa: a detecção usava colisores e os telhados não têm nenhum. A medição abaixo, feita com os mesmos colisores, não podia ver a falha. Agora, onde falta colisor, vale a forma de cada peça visível (águas, empenas, toldos), e o corpo é amostrado em nove pontos. As versões antigas das casas, desativadas na cena, ficam de fora.
+
+Novo teste **pelos pixels do jogador**, atrás de 23 construções, a 45°, 135°, 225°, 315°, 20° e 100°. Entram os casos em que sobrava até 40% do corpo à vista:
+
+| | Casos |
+|---|---|
+| Total | 3.338 |
+| Pelo menos 75% do corpo visível com a janela | 3.207 |
+| Ainda encobertos, com barranco ou muro de arrimo na linha | 78 |
+| Outros: com janela, parcialmente encobertos (quina vizinha, guindaste, pessoa na frente) | 33 |
+| Outros: sem janela, todos com pelo menos 14% do corpo à vista | 20 |
+
+- Em 41 de 113 posições junto a casas com o jogador já à vista, a janela abriu sem necessidade, perto de beirais e pontas de telhado.
+- [Venda e Armazém](captures/telhados-venda-armazem.jpg), antes e depois. Caminhadas e conversas repetidas, sem piscar.
+- Custo da janela aberta: +0,1 a 0,2 ms por quadro no Editor.
+
+## Pontos medidos na primeira versão (por colisores)
 
 Mesmo sorteio da spec, nas quatro rotações, com raios de 20 m (distância real da câmera). Cada caso é um ponto num ângulo.
 
