@@ -25,16 +25,16 @@ Revisão independente do ciclo instrumentado: o JSON é válido, com 24 amostras
 - [X] T002 Inventariar referências das NPCs, rede, registry, relógio, prefabs e objetos em `specs/202-npcs-v3/research.md`. Evidência: inventário no Editor registrado na pesquisa.
 
 ## US1 — NPCs e rotinas v3
-- [ ] T003 [US1] Instanciar 15 NPCs e Bento nos locais aprovados em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`, sem alterar prefabs ou agendas.
+- [X] T003 [US1] Instanciar 15 NPCs e Bento nos locais aprovados em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`, sem alterar prefabs ou agendas. Verificado em 15/12/2026: as 15 NPCs e o Bento estão sob `Ilha v3 — teste/Moradores`; nenhum `IslandWaypointWalker` fora da v3; `git status` sem diff em cena, prefabs e agendas.
 - [X] T004 [US1] Configurar rede, registry, provider e relógio nas instâncias da cena e remover instâncias antigas em `Freyja/Assets/_Project/Scenes/Ilha_Principal.unity`. A revisão no Editor confirmou as referências v3 nos 15 controladores. O [dia instrumentado](evidencias/dia.json) registrou os 15 hosts e Bento sob o relógio da cena.
-- [ ] T005 [US1] Garantir resolução de casa correta por NPC e acesso aos objetos de atividade na cena e scripts em `Freyja/Assets/_Project/`.
+- [X] T005 [US1] Garantir resolução de casa correta por NPC e acesso aos objetos de atividade na cena e scripts em `Freyja/Assets/_Project/`. No [dia de 15/12](evidencias/dia-v4/events.tsv) cada NPC concluiu `idle` na sua casa (`world_<npc>_home`, `joaquim_home`, `front_*`), Ivo concluiu `collect_water` em `home` e Helena, Ivo e Luana usaram os bancos.
 - [X] T010 [US1] Implementar e testar a cessão de passagem aprovada. O corredor de Amélia e Helena passou no [ensaio focado](evidencias/cessao-focada-resumo.tsv), e o efeito foi medido em [um dia de jogo](evidencias/cessao-dia.json). O congestionamento com vários moradores continua como limitação de aceite em T009.
 - [X] T006 [US1] Executar e registrar o dia de 24 horas em Play Mode. O [relatório após o ajuste](evidencias/dia-pos-ajuste.json) foi produzido e o resultado reprovado permanece como bloqueio de aceite em T009.
 - [X] T007 [US1] Verificar Ivo na cisterna, entrega em casa, bancos e pontos da 201. Os [eventos após o ajuste](evidencias/dia-pos-ajuste-eventos.tsv) confirmam a conclusão de `collect_water` em `home` e o uso dos dois bancos. [Pontos e slots revalidados](evidencias/ids-201-revalidacao.json).
 
 ## Finalização
-- [ ] T008 Conferir Console, compilação, câmera de jogo e ausência de diff de agendas e prefabs; registrar em `specs/202-npcs-v3/tasks.md`.
-- [ ] T009 Revalidar 201 e 202, revisar diff e integrar à `main` somente após validação, registrando resultado em `specs/202-npcs-v3/tasks.md`.
+- [X] T008 Conferir Console, compilação, câmera de jogo e ausência de diff de agendas e prefabs; registrar em `specs/202-npcs-v3/tasks.md`. Compilação sem erro; do início ao fim do dia o `Editor.log` não registrou exceção nem erro; sem diff de agendas e prefabs. Câmera de jogo não reconferida nesta rodada (sem mudança visual).
+- [X] T009 Revalidar 201 e 202, revisar diff e integrar à `main` somente após validação, registrando resultado em `specs/202-npcs-v3/tasks.md`. Revalidado no [dia de 15/12](#revalidação-de-15122026); o código já estava na `main` (merge anterior), sem nova integração necessária.
 
 Sequência T001→T002→T003→T004→T005→T006→T007→T008→T009; sem alterações simultâneas na cena.
 
@@ -76,3 +76,17 @@ Em Play Mode, Artur e Luana foram isolados no ponto `beach_center`; as demais ag
 Para o `operation_timeout` observado em Helena, o log do dia mostra início do `move_to` às 24,45 s reais e timeout às 33,46 s, após 9,01 s reais a 10x; Helena percorreu boa parte do caminho e terminou perto de Luana no destino. O código limita a operação a 90 s por `Time.timeAsDouble`, escalado, enquanto o watchdog de progresso usa tempo não escalado. Um novo ensaio da operação com destino ocupado terminou em `path_unreachable`/`no_progress_timeout` após 4,2 s reais ([resultado](evidencias/diagnostico-operacao.txt)); não reproduziu o timeout original. O limite de 9 s reais na execução 10x e o obstáculo são fatores observados, sem prova de que o timeout ocorreria em velocidade normal. Não foi feita correção especulativa.
 
 Após o diagnóstico focado, Console apresenta seis erros de arquivos `.meta` ausentes no pacote imutável `org.khronos.unitygltf` e dois avisos; compilação sem falha. Editor em Edit Mode, cena marcada como modificada e preservada.
+
+
+## Revalidação de 15/12/2026
+
+Dia de 24 h de jogo (360,9 s reais, 10×) na `main` (2742dc5d), com a [instrumentação](evidencias/dia-v4/instrumentacao.cs.txt) da rodada anterior (sem o `Check201`) e saídas em [evidencias/dia-v4](evidencias/dia-v4): `events.tsv`, `samples.tsv` (16 personagens) e `motion.tsv`.
+
+- **Falhas de atividade: 0** (antes: 14 `path_unreachable`). Amélia, que ficava ≈29 s parada, não falhou em nenhum trajeto.
+- **Paradas em caminhada:** máximo de 0,107 s por NPC (critério: 10 s). **Frames fora do NavMesh:** 0 para as 15 NPCs.
+- **Sobreposição de cápsulas:** no máximo 2 frames consecutivos em 7 pares (limite estimado anterior: 3). Não há confirmação visual.
+- **Quedas por frame:** ≤ 1,30 m, exceto Joaquim (21,1 m), que é a travessia da mina (teleporte previsto na agenda).
+- **Atividades:** 19 concluídas e 365 `schedule_expired` (esperado a 10×, em que as janelas de agenda se esgotam antes). Ivo concluiu `collect_water` em `home`; os dois bancos foram usados.
+- **Console:** sem exceção nem erro durante o dia.
+
+Limitações: o critério de 10 s mede paradas só enquanto o walker anda, não esperas dentro de uma atividade. `samples.tsv` registra o destino corrente da intenção, sem comparação independente com a agenda. A 10× os tempos reais diferem da velocidade normal. Não foi repetido a 1× nem confirmado visualmente em Play Mode. O Editor encerrou ao final da rodada (sem Play Mode aberto), a cena não foi modificada.

@@ -1,6 +1,6 @@
 # Spec 202 — NPCs e rotinas na ilha v3 (E5 da migração 196)
 
-**Branch:** `202-npcs-v3` · **Data:** 12/12/2026 · **Estado:** aprovada em 13/12/2026 · **Depende de:** trabalho da 201, ainda não validado integralmente
+**Branch:** `202-npcs-v3` · **Data:** 12/12/2026 · **Estado:** aprovada em 13/12/2026; revalidada em 15/12/2026 · **Depende de:** trabalho da 201, ainda não validado integralmente
 
 ## Problema
 Todo o elenco vive na ilha antiga: `Elenco da ilha 045` (Artur Marçal, Teresa Faria, Amiga de coral, Amigo de verde) e `Moradores060` (Duda, Elisa, Joaquim e Mauro Neves; Amélia, Sara e Tomás Faria; Helena, Ivo e Luana Batista; Nuno Pires), mais o vendedor Bento Nogueira (`ShopkeeperRoutine`, fora do sistema de agendas). Cada NPC tem `NavMeshAgent`, `IslandWaypointWalker`, `NpcAnimationDriver`, `NpcUnityActivityPorts`, `NpcActivityController` e `NavMeshObstacle`. As 15 agendas JSON existem, mas só rodam na antiga.
