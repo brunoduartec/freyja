@@ -1,6 +1,6 @@
 # Spec 203 — Diálogo, coletáveis, calendário, gaivotas e testes na ilha v3 (E6 da migração 196)
 
-**Branch:** `203-interacao-v3` (sobre `202-npcs-v3`, pilha local) · **Data:** 12/12/2026 · **Estado:** revisada em 15/12/2026, aguardando aprovação do Bruno para fechar o que falta · **Depende de:** 202 (revalidada em 15/12, na `main`)
+**Branch:** `203-interacao-v3` (sobre `202-npcs-v3`, pilha local) · **Data:** 12/12/2026 · **Estado:** aprovada em 15/12/2026 e entregue com as limitações registradas em `tasks.md` · **Depende de:** 202 (revalidada em 15/12, na `main`)
 
 ## Situação em 15/12/2026 (o que a migração parcial de 14/12 já fez)
 O commit `6ecbdeaa` já religou boa parte da lista. Esta spec passa a cobrir **só o que falta comprovar ou fazer**, sem refazer o que está feito.
