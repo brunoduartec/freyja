@@ -7,3 +7,4 @@
 - [x] T005 Play Mode: pontos medidos, três casas, conversas, dia e noite, interiores.
 - [x] T006 Tempo de quadro, capturas e vídeo.
 - [x] T007 Integração na main: pasta `Freyja/` idêntica à versão validada.
+- [x] T008 Correção: telhados sem colisor, meio corpo em quinas e casas antigas desativadas.
