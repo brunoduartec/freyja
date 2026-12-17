@@ -242,6 +242,7 @@ namespace Freyja.Prototype
             bodyGraph.Play();
             bodyGraph.Evaluate(0f);
 
+            RestOnGround(animator);
             Vector3 focus = animator.GetBoneTransform(HumanBodyBones.Hips).position;
             Vector3 chest = Vector3.Lerp(focus, animator.GetBoneTransform(HumanBodyBones.Head).position, .6f);
             if (blood != null)
@@ -261,6 +262,30 @@ namespace Freyja.Prototype
             Vector3 eye = focus + spot.rotation * bodyCameraOffset;
             session.CameraRig.ShowConversation(eye, Quaternion.LookRotation(focus - eye), bodyFov);
             session.CameraRig.Tick(1f);
+        }
+
+        // Inclina o corpo conforme o chão sob cabeça, pés e mãos e o ergue se alguma ponta ainda afundar.
+        private void RestOnGround(Animator animator)
+        {
+            const float clearance = .07f;
+            LayerMask ground = session.CameraRig.ObstacleMask;
+            Vector3 Bone(HumanBodyBones bone) => animator.GetBoneTransform(bone).position;
+            Vector3 Ground(Vector3 point) => BloodPool.OnGround(point, body.transform.position.y, ground);
+
+            Vector3 feet = (Bone(HumanBodyBones.LeftFoot) + Bone(HumanBodyBones.RightFoot)) * .5f;
+            Vector3 along = Ground(Bone(HumanBodyBones.Head)) - Ground(feet);
+            Vector3 across = Ground(Bone(HumanBodyBones.LeftHand)) - Ground(Bone(HumanBodyBones.RightHand));
+            Vector3 normal = Vector3.Cross(along, across).normalized;
+            if (normal.y < 0f) normal = -normal;
+            Vector3 hips = Bone(HumanBodyBones.Hips);
+            Quaternion tilt = Quaternion.FromToRotation(body.transform.up, normal);
+            body.transform.SetPositionAndRotation(hips + tilt * (body.transform.position - hips), tilt * body.transform.rotation);
+
+            float lift = float.NegativeInfinity;
+            foreach (HumanBodyBones bone in new[] { HumanBodyBones.Head, HumanBodyBones.LeftHand, HumanBodyBones.RightHand,
+                         HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot, HumanBodyBones.Hips })
+                lift = Mathf.Max(lift, Ground(Bone(bone)).y + clearance - Bone(bone).y);
+            body.transform.position += Vector3.up * lift;
         }
 
         private void RemoveBody()

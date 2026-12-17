@@ -59,7 +59,7 @@ namespace Freyja.Prototype
             Object.Destroy(pool);
         }
 
-        private static Vector3 OnGround(Vector3 point, float height, LayerMask ground)
+        internal static Vector3 OnGround(Vector3 point, float height, LayerMask ground)
         {
             point.y = height;
             if (Physics.Raycast(point + Vector3.up * .8f, Vector3.down, out RaycastHit hit, 2f, ground,
