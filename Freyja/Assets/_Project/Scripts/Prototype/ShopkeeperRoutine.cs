@@ -16,6 +16,14 @@ namespace Freyja.Prototype
         private Quaternion restRotation;
         private float pauseRemaining;
         private bool towardEnd = true;
+        private bool held;
+
+        // Para atrás do balcão enquanto conversa.
+        public void SetHeld(bool value)
+        {
+            held = value;
+            if (held && animator != null) animator.SetBool(Walking, false);
+        }
 
         private void Start()
         {
@@ -33,6 +41,7 @@ namespace Freyja.Prototype
 
         private void Update()
         {
+            if (held) return;
             float dt = Time.deltaTime;
             if (pauseRemaining > 0f)
             {

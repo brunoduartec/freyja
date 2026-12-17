@@ -56,6 +56,7 @@ namespace Freyja.Prototype
         }
 
         private Resident[] residents;
+        private ShopkeeperRoutine heldShopkeeper;
         private Resident nearby;
         private Resident speaker;
         private ConversationFraming framing;
@@ -116,6 +117,9 @@ namespace Freyja.Prototype
                         "O bebê passa a contar quando nasce. A vila já me escolheu para partir antes. Queria estar aqui com Helena e Luana quando ele chegasse.",
                         EntryId.IvoDeparture))
             };
+            var everyone = new List<Resident>(residents);
+            everyone.AddRange(AmbientCast());
+            residents = everyone.ToArray();
         }
 
         private void Update()
@@ -233,7 +237,10 @@ namespace Freyja.Prototype
         // Quem conversa para de andar, para não sair do alcance e encerrar a conversa (spec 215).
         private void PauseRoutinesAt(Transform anchor)
         {
-            if (anchor == null || !anchor.TryGetComponent(out NpcActivityController routine)) return;
+            if (anchor == null) return;
+            if (anchor.TryGetComponent(out heldShopkeeper) || (heldShopkeeper = anchor.GetComponentInChildren<ShopkeeperRoutine>()) != null)
+                heldShopkeeper.SetHeld(true);
+            if (!anchor.TryGetComponent(out NpcActivityController routine)) return;
             if (!routine.isActiveAndEnabled || pausedRoutines.Contains(routine)) return;
             if (routine.CancelExternal("conversation") != null) pausedRoutines.Add(routine);
         }
@@ -248,6 +255,8 @@ namespace Freyja.Prototype
                     routine.Resume(routine.CurrentIntent);
             }
             pausedRoutines.Clear();
+            if (heldShopkeeper != null) heldShopkeeper.SetHeld(false);
+            heldShopkeeper = null;
         }
 
         private void OpenConversation(Resident resident)

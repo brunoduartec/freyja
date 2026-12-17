@@ -1,0 +1,117 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Freyja.Prototype
+{
+    // Falas de ambiente do restante do elenco. Nenhuma registra pista no caderno.
+    public sealed partial class IslandDialogue
+    {
+        private IEnumerable<Resident> AmbientCast()
+        {
+            Transform cast = nuno != null ? nuno.parent : null;
+            if (cast == null) yield break;
+
+            // sceneName é o nome do objeto na cena; name é o que aparece na conversa.
+            Resident Line(string sceneName, string portrait, string greeting, string question, string answer,
+                string name = null) =>
+                new Resident(cast.Find(sceneName), name ?? sceneName, "Retrato" + portrait, greeting,
+                    new Topic(question, answer));
+
+            // Visitantes
+            yield return Line("Amiga de coral", "Lara", "Nilo! Já viu a cara que fazem quando a gente diz que vai ficar?",
+                "O que você está achando da ilha?",
+                "Linda. Mas três pessoas já me perguntaram que horas a gente vai embora. E uma me deu pão para a viagem.",
+                "Lara");
+            yield return Line("Amigo de verde", "Breno", "Se alguém perguntar, a ideia de atracar foi sua.",
+                "Quer ir embora?",
+                "Depois do almoço. Ou depois de descobrir quem faz o almoço.", "Breno");
+
+            // Casas baixas
+            yield return Line("Artur Marçal", "Artur", "Ainda está claro. Dá tempo de soltar as amarras.",
+                "Que horas são?",
+                "Hora de anotar no caderno. Vocês chegaram... e ainda não saíram.");
+            yield return Line("Rosa Marçal", "Rosa", "Comeu? Não minta, eu vejo pela cara.",
+                "Precisa de ajuda com as redes?",
+                "Sabe dar nó? Não? Então ajuda não atrapalhando.");
+            yield return Line("Caio Marçal", "Caio", "Precisa de alguma coisa no cais? Eu resolvo!",
+                "Sabe amarrar um barco?",
+                "De olhos fechados. Só não conte ao meu pai do barco que fugiu na terça.");
+            yield return Line("Lídia Pires", "Lidia", "Se veio fazer pedido, a fila começa atrás de quem chegou antes.",
+                "Não tem fila nenhuma.",
+                "Então você é o primeiro. Aproveite, isso não acontece desde março.");
+            yield return Line("Bia Pires", "Bia", "Fica parado. Estou desenhando.",
+                "Está me desenhando?",
+                "Não, o barco de vocês. Você só ficou na frente.");
+            yield return Line("Teresa Faria", "Teresa", "Visitante que lê é visita. Visitante que não lê é móvel.",
+                "Tem algum livro para emprestar?",
+                "Um sobre marés. Ninguém termina. Devolva antes de ir, o que espero que seja logo.");
+            yield return Line("Clara Faria", "Clara", "Oi. Pode falar, só não mexa na panela.",
+                "O que você está cozinhando?",
+                "Caldo de peixe. Ontem foi ensopado de peixe. Amanhã eu faço surpresa. De peixe.");
+            yield return Line("Raul Marçal", "Raul", "Se quebrou, me mostre. Se não quebrou, não mexa.",
+                "Que barulho é esse no motor?",
+                "Barulho de motor.");
+            yield return Line("Nina Marçal", "Nina", "Viu uma chave de boca por aí? Meu pai jura que não pegou.",
+                "Posso ajudar?",
+                "Pode. Fique aí e concorde quando eu disser que a ideia foi minha.");
+
+            // Casas altas
+            yield return Line("Joaquim Neves", "Joaquim", "Senta. Conversa apressada dá que nem muda mal plantada.",
+                "Há quanto tempo mora aí?",
+                "Umas tantas colheitas. Parei de contar numa época de abóbora.");
+            yield return Line("Elisa Neves", "Elisa", "Antes de perguntar, come um figo em conserva.",
+                "Eu não estou com fome.",
+                "Ninguém está, até provar. Leve o pote de volta, o vidro não nasce em pé.");
+            yield return Line("Mauro Neves", "Mauro", "Se for sobre os legumes, ainda dá para todo mundo.",
+                "Quer ajuda na horta?",
+                "Obrigado, eu me viro. Bom... se pegar aquele cesto. E aquele. E o outro.");
+            yield return Line("Duda Neves", "Duda", "Deixa eu adivinhar: avisaram para você ir embora.",
+                "Como você sabe?",
+                "É o bom-dia daqui. O boa-tarde é igual, só que mais nervoso.");
+            yield return Line("Amélia Faria", "Amelia", "Cuidado com essa mão. Foto antiga não gosta de dedo.",
+                "Posso ver o arquivo?",
+                "Quem indicou você? \"Ninguém\" não é uma fonte.");
+            yield return Line("Sara Faria", "Sara", "Comece do começo, por favor. Ajuda a entender.",
+                "Só vim dizer oi.",
+                "Ótimo. Início, meio e fim. Poucos alunos conseguem.");
+            yield return Line("Tomás Faria", "Tomas", "Você é o goleiro!",
+                "Desde quando?",
+                "Desde agora. E já tomou dois gols.");
+            yield return Line("Helena Batista", "Helena", "Entre na luz um pouco. Essa sua manga está pedindo ponto.",
+                "Você conserta roupa de visitante?",
+                "Conserto. Visitante rasgado embarca do mesmo jeito, mas fica feio para a vila.");
+            yield return Line("Dalva Seixas", "Dalva", "Ah, o da jaqueta azul! Já me falaram de você. Fui eu mesma que falei.",
+                "Os ovos são frescos?",
+                "Perguntei à galinha e ela confirmou.");
+            yield return Line("Osvaldo Seixas", "Osvaldo", "Shh. Ouviu essa calha?",
+                "Não ouvi nada.",
+                "Pois é. Ontem ela pingava.");
+
+            // Casas do leste
+            yield return Line("Bento Nogueira", "Bento", "Bom dia, freguês! Freguês de passagem, mas freguês.",
+                "O que você vende?",
+                "Anzol, pão, linha e conversa. Só a conversa eu não anoto na conta.");
+            yield return Line("Joana Nogueira", "Joana", "Chegou na hora da fornada. Segure aqui um instante.",
+                "O pão é para quem?",
+                "Para quem chega agitado. Você pode pegar dois.");
+            yield return Line("Rita Nogueira", "Rita", "Posso anotar seu pedido, ou só a sua cara de perdido.",
+                "Você ouve muita coisa no balcão?",
+                "Ouço. E lembro. Cuidado com o que pede.");
+            yield return Line("Inês Costa", "Ines", "Posso fazer uma pergunta pessoal? Você passou protetor?",
+                "Não passei.",
+                "Então sombra, água, e volte se arder. Prometo não dizer que avisei.");
+            yield return Line("Marina Costa", "Marina", "Se a lâmpada do cais piscar, não fui eu.",
+                "Quem foi, então?",
+                "A maresia. Ela nunca assina o serviço.");
+            yield return Line("Vítor Gomes", "Vitor", "Vento de sudeste.",
+                "Isso é bom ou ruim?",
+                "Para quem vai embora, bom.");
+            yield return Line("André Gomes", "Andre", "Meu pai falou do vento? Ele quis dizer bom dia.",
+                "Como vai a pesca?",
+                "O peixe veio. Agora falta limpar. Sempre falta limpar.");
+            yield return Line("Cecília Moura", "Cecilia", "Bem-vindo. Temos uma reunião sobre visitantes. É curta se vocês forem cedo.",
+                "Posso participar da reunião?",
+                "Pode ouvir. Falar, só na sua vez, e a sua vez é depois do embarque.");
+        }
+    }
+}

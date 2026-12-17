@@ -19,7 +19,7 @@
 - output/Freyja-Props-Tripo-21-23.zip reúne as pranchas e a ordem de recorte. Originais em Referencias/Inventario_Imagens_Freyja/Props-Tripo/.
 - Fila dos 12 props em docs/freyja-studio/props-para-acoes.md. Testar Caixa_Mudas com Walk_Carry_Loop antes de gerar.
 - Lote 23 inclui peixe e lápis. As fontes GLB de TripoAi/ ficam locais. Os modelos editáveis estão em Source/Blender/NovosMoradores/.
-- Todos os 30 moradores, Lara e Breno têm saudação e uma pergunta (`IslandDialogue.Cast.cs`, achados pelo nome do objeto em `Moradores`), com retrato em `Resources/IslandUI`. Sem commit, aguardando avaliação.
+- Todos os 30 moradores, Lara e Breno têm saudação e uma pergunta (`IslandDialogue.Cast.cs`, achados pelo nome do objeto em `Moradores`), com retrato em `Resources/IslandUI`. Commit na main em 17/12, ainda sem avaliação em Play Mode.
 - Studio (16/12): +44 templates e +54 ações criados pela API, ajuste inicial sem calibração e sem publicar; "(provisória)" = clipe substituto.
 - Pontos (17/12): 23 prefabs provisórios em Prefabs/SmartObjectsStudio (fora da cena) e 25 atividades publicadas; 25 perfis/36 posições no Studio, sem aplicar. Sem rotinas ligadas.
 - Corrigido BOM na resposta de publicação (StudioProofActionPublishBridge).
