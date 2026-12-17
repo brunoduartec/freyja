@@ -1,6 +1,6 @@
 # Spec 221 — Dia de Artur
 
-**Branch** `221-dia-de-artur` · **Data** 17/12/2026 · **Estado** rascunho, aguarda aprovação do Bruno
+**Branch** `221-dia-de-artur` · **Data** 17/12/2026 · **Estado** decisões respondidas, implementação aguarda o playtest da 161
 
 Primeiro ciclo jogável completo no Unity: um dia com começo, investigação, decisão e consequência. Base: `docs/design/biblia-mecanicas.md` (§1–§4, §8), `matriz-sinais-dia1.md`, `mecanica-conclusao.md` (§4) e o caso `dia1` de `Tools/MysteryWeb`.
 
@@ -28,8 +28,8 @@ Dias 2 e 3, festa, persistência da morte, luto, as demais pistas do Dia 1, conf
 
 Testes de EditMode: fim do dia único, pausas, entrega certa e errada, sorteio das três vítimas e reinício limpo. Em Play Mode na `Ilha_Principal`: uma partida com cura, uma com erro seguido de cura e uma com morte e reinício, sem erros novos no Console.
 
-## Decisões pendentes do Bruno
+## Decisões do Bruno (17/12/2026)
 
-1. **Duração do dia.** Proposta: 15 min, a calibrar em playtest.
-2. **Recomeçar o dia.** O cânone (v0.7) diz que falhar no Dia 1 não é fim de jogo: a morte persiste e o Dia 2 começa. Proposta: recomeçar só enquanto o Dia 2 não existir.
-3. **Ordem em relação ao playtest web (161).** Proposta: rodá-lo antes de implementar, porque pode mudar pistas e custos.
+1. **Duração do dia.** 15 min como ponto de partida, configurável, a calibrar em playtest.
+2. **Recomeçar o dia.** Vale só enquanto o Dia 2 não existir. Depois segue o cânone v0.7: a morte persiste e o jogo continua.
+3. **Playtest web (161) antes.** A implementação espera o resultado, que pode mudar pistas e custos.
