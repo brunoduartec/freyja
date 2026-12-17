@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "8dee9aba-b94e-4672-a5d7-cc6893a4a95c",
+  "name": "Segurar balde",
+  "revision": "db11d513-fbc2-469c-9ba7-6cc8b1bc1ebe",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "7994627924475153551",
+    "name": "Armature|Idle_Loop"
+  },
+  "prop": {
+    "guid": "826ebb9a2405a464499eea74d99b54b9",
+    "localFileId": "9157383773947639731",
+    "name": "WaterBucket",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0.028104,
+    0.351637,
+    0.028524
+  ],
+  "localRotation": [
+    0.06271498610803633,
+    -0.7856478259715621,
+    0.6101668648422578,
+    0.0807509821128923
+  ],
+  "localScale": [
+    1.487832,
+    1.487832,
+    1.487832
+  ],
+  "localPivot": [
+    0,
+    0.002709,
+    0.176409
+  ]
+}

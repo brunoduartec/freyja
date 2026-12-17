@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 5,
+  "name": "Extra · Descansar sentado",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "184b8d50-211a-45e9-a520-99bb0c16296e",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7860179187555574969"
+      },
+      "durationSeconds": 1.3000000715255737,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter",
+      "clipIn": 0,
+      "clipOut": 1.3000000715255737,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "aaa889e8-77ac-481f-a20e-cbf5c24a68f8",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "-6676812269523803463"
+      },
+      "durationSeconds": 1.6666667461395264,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 1.6666667461395264,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "40c58d03-91e4-49b4-8017-069ba31e70b4",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "497093190674883199"
+      },
+      "durationSeconds": 1.033333420753479,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit",
+      "clipIn": 0,
+      "clipOut": 1.033333420753479,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "dad61fc7-d502-4ef1-9a52-fedb7fd5415c",
+  "revision": "8325bdc37558bb61ff42c1db01873857cfbb392ddaea61b818ce030499a39791"
+}

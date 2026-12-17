@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "cdb7312d-7c1a-4a7e-819e-d915520c110c",
+  "name": "Brigar com o peixe",
+  "revision": "58ce06e3-0107-4bc8-aa2f-cf8635d5929a",
+  "animation": {
+    "guid": "844e01aa6b8ba794eabc10f35f50c919",
+    "localFileId": "3094330708855449807",
+    "name": "HumanF@FishingFighting01"
+  },
+  "prop": {
+    "guid": "a9f6c24c6df9c4116935f548b73be357",
+    "localFileId": "2304344848807131956",
+    "name": "FishingRod",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    -0.445334,
+    0.732144,
+    0.197347
+  ],
+  "localRotation": [
+    -0.40171022114675986,
+    0.6255483443725905,
+    -0.6498213577352036,
+    -0.158273087131416
+  ],
+  "localScale": [
+    1.087129,
+    1.087129,
+    1.087129
+  ],
+  "localPivot": [
+    -0.215516,
+    -0.082715,
+    0.720098
+  ]
+}

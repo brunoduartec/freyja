@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 5,
+  "name": "08 · Amarrar barco (provisória)",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "70f30b9a-c35b-4435-9d37-6089402848a7",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "3659977189094709723"
+      },
+      "durationSeconds": 5.200000286102295,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 5.200000286102295,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "1283e3c8-66b0-4891-895f-5f8a4c2ae0f9",
+  "revision": "c22ba7255212ec32029d7eff23a5690c6415d3e6fe721da8ca71eb3d5493dadf"
+}

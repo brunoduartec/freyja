@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "61ed3a96-efb1-4d4f-9928-a76d90cd54b1",
+  "name": "Despejar balde",
+  "revision": "d94ba98f-53a0-4377-9e2e-e5e7a36b7da5",
+  "animation": {
+    "guid": "e649771da2bc6457599a1672621ede83",
+    "localFileId": "1090947340732559904",
+    "name": "Armature|Farm_Watering"
+  },
+  "prop": {
+    "guid": "826ebb9a2405a464499eea74d99b54b9",
+    "localFileId": "9157383773947639731",
+    "name": "WaterBucket",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    -0.028104,
+    0.351637,
+    0.028524
+  ],
+  "localRotation": [
+    0.06271498610803633,
+    0.7856478259715621,
+    -0.6101668648422578,
+    0.0807509821128923
+  ],
+  "localScale": [
+    1.487832,
+    1.487832,
+    1.487832
+  ],
+  "localPivot": [
+    0,
+    0.002709,
+    0.176409
+  ]
+}

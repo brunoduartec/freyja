@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "bfa4a02f-d3b0-4a76-9c5a-327554dbbf35",
+  "name": "Carregar balde agachado",
+  "revision": "a57e3d04-bd20-4dcc-95e8-a65e6d086911",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "4366774653929184976",
+    "name": "Armature|Crouch_Fwd_Loop"
+  },
+  "prop": {
+    "guid": "826ebb9a2405a464499eea74d99b54b9",
+    "localFileId": "9157383773947639731",
+    "name": "WaterBucket",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0.028104,
+    0.351637,
+    0.028524
+  ],
+  "localRotation": [
+    0.06271498610803633,
+    -0.7856478259715621,
+    0.6101668648422578,
+    0.0807509821128923
+  ],
+  "localScale": [
+    1.487832,
+    1.487832,
+    1.487832
+  ],
+  "localPivot": [
+    0,
+    0.002709,
+    0.176409
+  ]
+}

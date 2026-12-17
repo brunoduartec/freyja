@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "1a893a3d-2ce0-4215-9016-852285b7d047",
+  "name": "Caminhar com enxada",
+  "revision": "ebda5a44-c97f-4aaf-86a2-a38f6af1892a",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "-7003542030617561338",
+    "name": "Armature|Walk_Loop"
+  },
+  "prop": {
+    "guid": "9cde4ad87eb784fff99b18519243755d",
+    "localFileId": "4710003060301619451",
+    "name": "Enxada",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    0.12408377758366408,
+    -0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.891125,
+    0.1175
+  ]
+}

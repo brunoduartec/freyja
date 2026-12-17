@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 5,
+  "name": "Extra · Dançar",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "39b69a36-ca4e-4546-83d9-b00175d57d37",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "8800687838965813479"
+      },
+      "durationSeconds": 1,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 1,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "d5b0ae58-118b-4f5a-b073-5bb758460fb6",
+  "revision": "69778596c73c6db3c6355b1b990ff7b4562a74ac3b003174cbe8e4c29e3704d0"
+}

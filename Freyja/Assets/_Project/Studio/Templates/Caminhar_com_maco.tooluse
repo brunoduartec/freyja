@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "aab23ca4-30fa-4d33-9312-e4141afa9327",
+  "name": "Caminhar com maco",
+  "revision": "7ac0130a-a978-4782-95f6-af5da04065fc",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "-7003542030617561338",
+    "name": "Armature|Walk_Loop"
+  },
+  "prop": {
+    "guid": "1738d5490fefb4852af051dcffbcefe1",
+    "localFileId": "57300042521681044",
+    "name": "Maco",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    0.12408377758366408,
+    -0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.146133,
+    0
+  ]
+}

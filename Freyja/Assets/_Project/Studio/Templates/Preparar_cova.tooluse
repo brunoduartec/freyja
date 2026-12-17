@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "5aefef32-4851-4f89-8c98-321c5e3313dd",
+  "name": "Preparar cova",
+  "revision": "b5df405b-a9b1-4080-89e1-5e082cf47d2b",
+  "animation": {
+    "guid": "e649771da2bc6457599a1672621ede83",
+    "localFileId": "-6793541716566796758",
+    "name": "Armature|Farm_PlantSeed"
+  },
+  "prop": {
+    "guid": "9cde4ad87eb784fff99b18519243755d",
+    "localFileId": "4710003060301619451",
+    "name": "Enxada",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    0.12408377758366408,
+    -0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.891125,
+    0.1175
+  ]
+}

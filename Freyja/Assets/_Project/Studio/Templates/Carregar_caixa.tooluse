@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "560ee463-98e1-46de-a7dc-7539b3652995",
+  "name": "Carregar caixa",
+  "revision": "5c174a58-311c-476b-b5a2-f5eeaec39b39",
+  "animation": {
+    "guid": "e649771da2bc6457599a1672621ede83",
+    "localFileId": "4786625530542965921",
+    "name": "Armature|Walk_Carry_Loop"
+  },
+  "prop": {
+    "guid": "0a5887b56f3754b3d9b7b0cf18d6158b",
+    "localFileId": "7685013955131670537",
+    "name": "Caixa_Mudas",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    0.12408377758366408,
+    -0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0.1815,
+    0.05225,
+    0
+  ]
+}

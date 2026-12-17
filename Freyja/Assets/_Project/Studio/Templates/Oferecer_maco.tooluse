@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "03b0a52a-3734-4cf6-b4b9-a62791abf5a9",
+  "name": "Oferecer maco",
+  "revision": "4676e0b1-e653-4a80-a59b-5726e3e8f846",
+  "animation": {
+    "guid": "264a8d7bf87f14746a0ae4631e369ae6",
+    "localFileId": "7400000",
+    "name": "Interact"
+  },
+  "prop": {
+    "guid": "1738d5490fefb4852af051dcffbcefe1",
+    "localFileId": "57300042521681044",
+    "name": "Maco",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    -0.12408377758366408,
+    0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.146133,
+    0
+  ]
+}

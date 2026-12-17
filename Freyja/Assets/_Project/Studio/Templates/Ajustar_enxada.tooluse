@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "607249c8-301a-4fba-9b79-c1981e7b47da",
+  "name": "Ajustar enxada",
+  "revision": "d2a473d4-f649-432f-83e5-48e451ed670f",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "3659977189094709723",
+    "name": "Armature|Fixing_Kneeling"
+  },
+  "prop": {
+    "guid": "9cde4ad87eb784fff99b18519243755d",
+    "localFileId": "4710003060301619451",
+    "name": "Enxada",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    0.12408377758366408,
+    -0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.891125,
+    0.1175
+  ]
+}

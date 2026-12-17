@@ -205,7 +205,7 @@ namespace Freyja.StudioProof.Editor
             try
             {
                 var settings = new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore, Formatting = Formatting.Indented };
-                File.WriteAllText(temporary, JsonConvert.SerializeObject(response, settings), Encoding.UTF8);
+                File.WriteAllText(temporary, JsonConvert.SerializeObject(response, settings), new UTF8Encoding(false));
                 if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
             }
             finally

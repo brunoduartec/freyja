@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 5,
+  "name": "11 · Inspecionar instalação baixa",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "72e54af2-2959-4900-8d40-61855f3a8dd4",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "3659977189094709723"
+      },
+      "durationSeconds": 5.200000286102295,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 5.200000286102295,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "4b3031cc-0472-4749-9115-25ce7581130a",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7994627924475153551"
+      },
+      "durationSeconds": 2.500000238418579,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.500000238418579,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "bd2fd0fd-0dcd-4021-9dfb-08a0234942d6",
+  "revision": "533abbb72bf424c8f7d835894b1fa68e0f92b321a13224d3303db038f95741d6"
+}

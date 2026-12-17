@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 5,
+  "name": "Extra · Jogar pedrinha no mar",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "99f3f3a9-eefe-4a5c-83e7-89ad4309a92d",
+      "clip": {
+        "guid": "e649771da2bc6457599a1672621ede83",
+        "localFileId": "-7816163768055700239"
+      },
+      "durationSeconds": 1.3333333730697632,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 1.3333333730697632,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "once",
+    "count": null,
+    "stop": null
+  },
+  "id": "f27a4969-e17b-4c09-adfa-9ce77430c810",
+  "revision": "d377c540e7783cc4ad25c56fba93d9d2888ce10f3f005fbc7f6e62f85d918d3e"
+}

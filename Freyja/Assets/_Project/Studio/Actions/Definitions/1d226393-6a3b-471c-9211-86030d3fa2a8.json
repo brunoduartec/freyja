@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 5,
+  "name": "26 · Jogar bola (provisória)",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "a1935f96-6364-4ae0-8a0b-1f9d4fe12378",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7994627924475153551"
+      },
+      "durationSeconds": 2.500000238418579,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.500000238418579,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "1802d3b5-d0cd-4dd6-b778-ad16da76fa8b",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "-8815886378510225334"
+      },
+      "durationSeconds": 0.9333333969116211,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 0.9333333969116211,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "1d226393-6a3b-471c-9211-86030d3fa2a8",
+  "revision": "0830f3e180d605b0ee45a28fca58aeee9f44f865d78ede9b48c2f0330abec4db"
+}

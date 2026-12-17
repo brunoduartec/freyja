@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "05e27bdf-8824-4cda-af38-c5eb92c59c29",
+  "name": "Recolher linha",
+  "revision": "32ddeded-fed6-49e3-a487-c72e160564e0",
+  "animation": {
+    "guid": "45ad824ed003504429169c12c75109e7",
+    "localFileId": "3094330708855449807",
+    "name": "HumanF@Fishing01 - Stop"
+  },
+  "prop": {
+    "guid": "a9f6c24c6df9c4116935f548b73be357",
+    "localFileId": "2304344848807131956",
+    "name": "FishingRod",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    -0.445334,
+    0.732144,
+    0.197347
+  ],
+  "localRotation": [
+    -0.40171022114675986,
+    0.6255483443725905,
+    -0.6498213577352036,
+    -0.158273087131416
+  ],
+  "localScale": [
+    1.087129,
+    1.087129,
+    1.087129
+  ],
+  "localPivot": [
+    -0.215516,
+    -0.082715,
+    0.720098
+  ]
+}

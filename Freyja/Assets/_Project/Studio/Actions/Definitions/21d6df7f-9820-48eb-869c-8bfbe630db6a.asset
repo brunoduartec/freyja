@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e25be9c10e4880bc1339dbb0eb1fe4, type: 3}
+  m_Name: 21d6df7f-9820-48eb-869c-8bfbe630db6a
+  m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
+  actionId: 21d6df7f-9820-48eb-869c-8bfbe630db6a
+  actionName: "22 \xB7 Plantar muda"
+  revision: cc860931e38193d32baab43acba0e94899d9a323eaa2d90dd653a054331eef00
+  catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
+  rigGuid: 1c7454b1464f64940a8585f7c956067e
+  rigLocalFileId: 2265145618601765656
+  rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  segmentId: 6056353f-b944-4cb6-bff4-2fb6f7c9a1c5
+  clipGuid: e649771da2bc6457599a1672621ede83
+  clipLocalFileId: -6793541716566796758
+  durationSeconds: 2.766667
+  clip: {fileID: -6793541716566796758, guid: e649771da2bc6457599a1672621ede83, type: 3}
+  segments:
+  - segmentId: 6056353f-b944-4cb6-bff4-2fb6f7c9a1c5
+    clipGuid: e649771da2bc6457599a1672621ede83
+    clipLocalFileId: -6793541716566796758
+    durationSeconds: 2.766667
+    clip: {fileID: -6793541716566796758, guid: e649771da2bc6457599a1672621ede83, type: 3}
+    phase: execute
+    speed: 1
+    clipIn: 0
+    clipOut: 2.766667
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: c6104c635a7d11a50c077dccc7cd620ae992980c5a894aaa7302f4e4945480de
+  propInstanceId: 30e9fc91-614e-4aff-8798-895dd993057d
+  propAnchorSemanticId: RightHand
+  propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand
+  propPrefab: {fileID: 5836505791429204957, guid: c663a6c125c4448b28de963d637220d1, type: 3}
+  propLocalPosition: {x: 0, y: 0.00085, z: 0.00025}
+  propLocalPivot: {x: 0, y: 0.018205, z: 0}
+  propLocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  propLocalRotation: {x: 0.10144576, y: 0.12408378, z: -0.98699003, w: 0.012753375}
+  events:
+  - eventId: 4fa45bb0-018c-4900-bd1e-5fee4ea08405
+    propInstanceId: 30e9fc91-614e-4aff-8798-895dd993057d
+    eventType: attach
+    segmentId: 6056353f-b944-4cb6-bff4-2fb6f7c9a1c5
+    globalTimeSeconds: 0
+    localTimeSeconds: 0
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  - eventId: 0b6bc708-dbbd-42fa-84ca-2f9c10484307
+    propInstanceId: 30e9fc91-614e-4aff-8798-895dd993057d
+    eventType: detach
+    segmentId: 6056353f-b944-4cb6-bff4-2fb6f7c9a1c5
+    globalTimeSeconds: 0
+    localTimeSeconds: 2.766667
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  schemaVersion: 5
+  repeatMode: once
+  repeatCount: 0
+  stopMaxWaitSeconds: 0
+  props: []

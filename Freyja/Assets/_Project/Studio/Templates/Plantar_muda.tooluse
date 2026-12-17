@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "e7449045-dcb2-4515-8c1a-d5663ce714d0",
+  "name": "Plantar muda",
+  "revision": "b4af69a9-bf86-4fa8-9e6c-2a58a2d3d9dd",
+  "animation": {
+    "guid": "e649771da2bc6457599a1672621ede83",
+    "localFileId": "-6793541716566796758",
+    "name": "Armature|Farm_PlantSeed"
+  },
+  "prop": {
+    "guid": "c663a6c125c4448b28de963d637220d1",
+    "localFileId": "5836505791429204957",
+    "name": "Muda",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    0.12408377758366408,
+    -0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.018205,
+    0
+  ]
+}

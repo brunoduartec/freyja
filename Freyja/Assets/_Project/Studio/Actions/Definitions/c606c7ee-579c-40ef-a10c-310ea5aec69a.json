@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 5,
+  "name": "20 · Estudar à mesa (provisória)",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "ba886701-584b-49e3-8ca6-5a4ed77380fc",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7860179187555574969"
+      },
+      "durationSeconds": 1.3000000715255737,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter",
+      "clipIn": 0,
+      "clipOut": 1.3000000715255737,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "3ef94068-e38a-4a06-b0ef-f03acf1b09f0",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "-6676812269523803463"
+      },
+      "durationSeconds": 1.6666667461395264,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 1.6666667461395264,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "cfb10856-a426-43f9-bc2d-220e1cce31f2",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "497093190674883199"
+      },
+      "durationSeconds": 1.033333420753479,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit",
+      "clipIn": 0,
+      "clipOut": 1.033333420753479,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "c606c7ee-579c-40ef-a10c-310ea5aec69a",
+  "revision": "608dd0b414888fb3144990e07d6efd673e05f5eaf9e8d148d2d115adb83fe967"
+}

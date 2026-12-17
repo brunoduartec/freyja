@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 5,
+  "name": "01 · Separar produtos",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "f4a60fe9-9378-4027-a296-cf35c4e807c7",
+      "clip": {
+        "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 0.8333333730697632,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 0.8333333730697632,
+      "transitionIn": {
+        "kind": "cut"
+      },
+      "source": {
+        "kind": "tooluse",
+        "templateId": "139fc239-2de2-4e48-888b-592e5330d0e8",
+        "revision": "1d8441ed-2b7c-4279-92b5-e3e1165fc312"
+      }
+    },
+    {
+      "id": "560bb985-118c-41bb-a21b-01dead797689",
+      "clip": {
+        "guid": "264a8d7bf87f14746a0ae4631e369ae6",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 2,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": {
+    "id": "4d770fd7-c421-4c0d-a280-c287b2275761",
+    "asset": {
+      "guid": "1738d5490fefb4852af051dcffbcefe1",
+      "localFileId": "57300042521681044"
+    },
+    "anchor": {
+      "semanticId": "LeftHand",
+      "nodePath": "IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand"
+    },
+    "fit": {
+      "localPosition": [
+        0,
+        0.0008500000000000001,
+        0.00025
+      ],
+      "localRotation": [
+        0.10144575899851237,
+        -0.12408377758366408,
+        0.9869900331542564,
+        0.012753375080487142
+      ],
+      "localScale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "localPivot": [
+        0,
+        0.146133,
+        0
+      ]
+    },
+    "source": {
+      "kind": "tooluse",
+      "templateId": "139fc239-2de2-4e48-888b-592e5330d0e8",
+      "revision": "1d8441ed-2b7c-4279-92b5-e3e1165fc312"
+    }
+  },
+  "events": [
+    {
+      "id": "cce1faed-abce-4ea5-9953-0deca8b0f90f",
+      "propInstanceId": "4d770fd7-c421-4c0d-a280-c287b2275761",
+      "type": "attach",
+      "segmentId": "f4a60fe9-9378-4027-a296-cf35c4e807c7",
+      "clipTimeSeconds": 0
+    },
+    {
+      "id": "38ba4ed3-280e-47ba-b63a-268f3374fb95",
+      "propInstanceId": "4d770fd7-c421-4c0d-a280-c287b2275761",
+      "type": "detach",
+      "segmentId": "560bb985-118c-41bb-a21b-01dead797689",
+      "clipTimeSeconds": 2
+    }
+  ],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "4c31cd22-69d3-4d4a-a250-2103ccb0d201",
+  "revision": "fe086d7231c8cddf7d9838d9d4e08516152c4d8aef66da33811dee9e33be3289"
+}

@@ -107,6 +107,331 @@
         { "action": "play_animation", "animation": "studio:7f4f937b-e00c-4d05-827c-631a9bb76aa7" },
         { "action": "release_slot" }
       ]
+    },
+    {
+      "activityId": "studio_separar",
+      "source": { "actionId": "4c31cd22-69d3-4d4a-a250-2103ccb0d201", "revision": "fe086d7231c8cddf7d9838d9d4e08516152c4d8aef66da33811dee9e33be3289", "template": "at_slot", "hash": "b7ae192635c3c0c55dc46fe1a407dbce542aaee5a34fdfe38189cda35cde159d" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_separar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:4c31cd22-69d3-4d4a-a250-2103ccb0d201", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_pegar_caixa",
+      "source": { "actionId": "a63fd0ee-2497-43b5-a6eb-7bbc4c67d100", "revision": "fbd6cbe24023b7a8ae31c754764723f1fcbdb2c1aa2b572dde67aae79ca415fe", "template": "at_slot", "hash": "0fbfbb6e8e36a1ce54f7bf9af9ced0d8ed461be440fd08573c5704f8b891ec0c" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_pegar_caixa", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:a63fd0ee-2497-43b5-a6eb-7bbc4c67d100" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_depositar_caixa",
+      "source": { "actionId": "e6373a93-1146-4eb9-a536-083bacb11315", "revision": "64587aaa73e7aaca416f2432bfef547e4f7ac9408440c476eee5fec1b9139927", "template": "at_slot", "hash": "b0e0b9751b621598dcee8fe48bd2b3c71a3bb194a419dcb3c1a3d79179cba267" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_depositar_caixa", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:e6373a93-1146-4eb9-a536-083bacb11315" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_atender",
+      "source": { "actionId": "c7fa6459-730d-439a-8311-b1f2eb2fdaf3", "revision": "0668b18913a4493349b131685dc353c16e88488f2910602c7d59c0fa1b963483", "template": "at_slot", "hash": "8036d71ba3be0aa81b5e047de8f02ea5e496481fbefb6040470dd09b8d0dc2ee" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_atender", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:c7fa6459-730d-439a-8311-b1f2eb2fdaf3", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_conversar",
+      "source": { "actionId": "2ff2cf75-2620-4879-a4dd-388982fe4033", "revision": "3ea1c8faec6979fe5508ca5da7ea4e8487d8af02f48d3f9e37dc4554d0ed1f73", "template": "at_slot", "hash": "ca8a5d9a1a45cd76cf4567d7badd97397ceaea7c4a9fb5b4e4da64f9341b2a36" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_conversar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:2ff2cf75-2620-4879-a4dd-388982fe4033", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_porcoes",
+      "source": { "actionId": "9992827c-ce11-4332-8652-8c80b7cb97ee", "revision": "dfc52a7c2b6d2cb725edc4faf61d6c0d7de75e17a615899d361683b2293f998c", "template": "at_slot", "hash": "84ffac5b8c41a56d99a9e2492a07cffac5132cbcdb7d960469ad279394cdff21" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_porcoes", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:9992827c-ce11-4332-8652-8c80b7cb97ee", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_amassar",
+      "source": { "actionId": "6d3a5889-71da-4dba-a81a-b53f962c3cc9", "revision": "2e00787beec1710ab1f9da7c2fdae4bd6a494978d27bff4b7f795b19a492259a", "template": "at_slot", "hash": "3c91a13b7628a559361d2772da39f8dc255035ab567221c6fd7cbb6b058b5598" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_amassar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:6d3a5889-71da-4dba-a81a-b53f962c3cc9", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_anotar",
+      "source": { "actionId": "ef1611f5-4286-4c79-95b6-ce6a78e4c26b", "revision": "c7a168543ccc29d48afd3bb35134573d4e4ecceef3609092f81d34d756bc1680", "template": "at_slot", "hash": "de35c19cb30d5ff1bf76dc1a7803ab5af8ff6fea2ec740a10b774194d7f7bedc" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_anotar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:ef1611f5-4286-4c79-95b6-ce6a78e4c26b", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_comer",
+      "source": { "actionId": "bef6741c-6ad8-468c-b64c-56457023d9df", "revision": "de8917ed3a1fe6a21d7c6811cf232205392ca04c8a9d68b5632fe3555d05859e", "template": "at_slot", "hash": "a154cbde33996f9d9e33978c565f29e3b42104925c992aa59efeabed73fd3380" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_comer", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:bef6741c-6ad8-468c-b64c-56457023d9df", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_estudar",
+      "source": { "actionId": "c606c7ee-579c-40ef-a10c-310ea5aec69a", "revision": "608dd0b414888fb3144990e07d6efd673e05f5eaf9e8d148d2d115adb83fe967", "template": "at_slot", "hash": "08d77259b463dc73d509a12efe99ca2530c3523c6370732bb7c5caef11668c06" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_estudar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:c606c7ee-579c-40ef-a10c-310ea5aec69a", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_dar_aula",
+      "source": { "actionId": "9286fa24-50da-4462-80ed-a1ca4e94a01e", "revision": "58fc902279e153283891e93f5221f13a40c6c34cd37c31803a67d51481fd0870", "template": "at_slot", "hash": "1d4cd15e745ce92e9a30db2ffb6f9b9f07ac118bc67a48733fe47cfbdac43e2b" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_dar_aula", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:9286fa24-50da-4462-80ed-a1ca4e94a01e", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_afixar_aviso",
+      "source": { "actionId": "b356b534-0621-4a63-a7ae-16aae75021d5", "revision": "7dce3979ea6f95f39d24533303dbd2dd477f3a234b12fa7319bd73d36dc31ebc", "template": "at_slot", "hash": "ea69dbc27beef9a02556af80d0578d544a4f4b510c51c3e21f0d7f85a6ddee4d" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_afixar_aviso", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:b356b534-0621-4a63-a7ae-16aae75021d5" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_organizar",
+      "source": { "actionId": "bc7cb92b-f331-4a06-bc28-f2f3e92860bb", "revision": "d307ef89af6facc02fcad7919e6caa6e59952e60614317f23159fba6cc7165b3", "template": "at_slot", "hash": "15cde7ba668b7fa4b9ef744ccd49ad1fca5cf86931ceab7246e5adf65016e154" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_organizar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:bc7cb92b-f331-4a06-bc28-f2f3e92860bb", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_remendar",
+      "source": { "actionId": "d999edc4-5ff3-4d5f-b169-0fae053586db", "revision": "818e3ee75791af4989bac37942ba63eec404b5b31a0eac133d10708253d72797", "template": "at_slot", "hash": "0c3f86e08892c452d3b332ab65059b6f86cabe91245b7ba5cf6a1b70b9f5dba0" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_remendar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:d999edc4-5ff3-4d5f-b169-0fae053586db", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_bancada",
+      "source": { "actionId": "2ea8d1c2-2f4a-41c9-b955-7817423acf63", "revision": "79867563805da7bf81f467fb1cc29b443c4bd6b763fea69aa7f51471feb61345", "template": "at_slot", "hash": "aa88e518850808417f9aabc9968d91ec2dae0b9c914b0bf557269113ea8c4667" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_bancada", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:2ea8d1c2-2f4a-41c9-b955-7817423acf63", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_enfermagem",
+      "source": { "actionId": "27d96f96-6eec-4499-a424-9f6e57185340", "revision": "8a99f11d0dc10fe9182b7dc7268124ec8484100a3f3e203c9d8e74c8fd6a1521", "template": "at_slot", "hash": "92aa5098d7a5a60babad89297c69de6415c5bc8e3c3c28c28426621ebec6d933" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_enfermagem", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:27d96f96-6eec-4499-a424-9f6e57185340", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_costurar",
+      "source": { "actionId": "58fa5bb3-21c6-40bf-9401-35489dff474c", "revision": "beb5cb88eab3dbe2f920f89982b6ac7b997837527392ca2ed8df27bb038fa817", "template": "at_slot", "hash": "fc1bb7cc4bbbccccf0278d6867f58b540c6c5be4af8f5c60a2e1828e7b26c836" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_costurar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:58fa5bb3-21c6-40bf-9401-35489dff474c", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_plantar",
+      "source": { "actionId": "21d6df7f-9820-48eb-869c-8bfbe630db6a", "revision": "cc860931e38193d32baab43acba0e94899d9a323eaa2d90dd653a054331eef00", "template": "at_slot", "hash": "b52b97967c2fb70ac6b18cb184d69c030a227e1120b73049587e728128ee5433" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_plantar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:21d6df7f-9820-48eb-869c-8bfbe630db6a" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_regar",
+      "source": { "actionId": "8a518138-a132-4dd5-aa0b-47bbcfa94acf", "revision": "8e254a81ba471e0dbe612d3c6fd5b4759edf82fe81d8cc4a1854472fdad8dbc2", "template": "at_slot", "hash": "a2bea80d34b9bf2742d8168801cc00a13ab53295e27fda7a1f5ad165ed58690b" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_regar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:8a518138-a132-4dd5-aa0b-47bbcfa94acf", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_colher",
+      "source": { "actionId": "be37e1c2-3786-4ef8-b500-39a9dd75bf4f", "revision": "30315472f5e777d9282afc17b30f1157df5d42bd0c4e89ac9e3b6888ac1cf244", "template": "at_slot", "hash": "f1e36fb019ffd23fed5bc157aa67008b5e729f8c6511cf7efeb4c1fbc9ca9db2" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_colher", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:be37e1c2-3786-4ef8-b500-39a9dd75bf4f", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_recolher_ovos",
+      "source": { "actionId": "b1dd3162-6082-4bed-b9d3-e79198f66dd2", "revision": "82a1bdacb895657bd0cf64809209a04b679d0c67f1b913bdef865f58138272c9", "template": "at_slot", "hash": "5e94831eb3c6b94b9e694b4da8738559c029dc3ca6fad5e7ca6fed467eff622a" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_recolher_ovos", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:b1dd3162-6082-4bed-b9d3-e79198f66dd2", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_amarrar",
+      "source": { "actionId": "1283e3c8-66b0-4891-895f-5f8a4c2ae0f9", "revision": "c22ba7255212ec32029d7eff23a5690c6415d3e6fe721da8ca71eb3d5493dadf", "template": "at_slot", "hash": "09eebc51dd88bbc474a7673832716c3c56cb5273bc4a26117eb54a588c060bbc" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_amarrar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:1283e3c8-66b0-4891-895f-5f8a4c2ae0f9", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_pescar",
+      "source": { "actionId": "f29fb453-7b5c-43a6-a0a9-21235a9261b6", "revision": "ea67d382b82949d8a91942a8ef639c747bc1a0f8b6ad34e481ac97019bde4dc3", "template": "at_slot", "hash": "3d51899a45708f83f29de6aff2a22c27d8a477d6d354168cba37ac7f2a678f19" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_pescar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:f29fb453-7b5c-43a6-a0a9-21235a9261b6", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_mureta",
+      "source": { "actionId": "9873ca80-d681-472a-be73-0185a0519d8b", "revision": "a6ea4ac31133be8304695950e3fe4e90d833a7e43c965ea5c89534d51f7a03e2", "template": "at_slot", "hash": "791895dfe7ea700d47ee9478c1a482b0b81fb1819c0f37c152a00311fb8746c2" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_mureta", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:9873ca80-d681-472a-be73-0185a0519d8b", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
+    },
+    {
+      "activityId": "studio_bola",
+      "source": { "actionId": "1d226393-6a3b-471c-9211-86030d3fa2a8", "revision": "0830f3e180d605b0ee45a28fca58aeee9f44f865d78ede9b48c2f0330abec4db", "template": "at_slot", "hash": "05c6079eaa597ad6b43efaf96c17be5ea8efd5c463e389727afd04027d9aaa02" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_bola", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:1d226393-6a3b-471c-9211-86030d3fa2a8", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
     }
   ]
 }

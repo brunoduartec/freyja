@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "139fc239-2de2-4e48-888b-592e5330d0e8",
+  "name": "Pegar maco",
+  "revision": "1d8441ed-2b7c-4279-92b5-e3e1165fc312",
+  "animation": {
+    "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+    "localFileId": "7400000",
+    "name": "PickUp_Table"
+  },
+  "prop": {
+    "guid": "1738d5490fefb4852af051dcffbcefe1",
+    "localFileId": "57300042521681044",
+    "name": "Maco",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    -0.12408377758366408,
+    0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.146133,
+    0
+  ]
+}

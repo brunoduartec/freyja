@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 5,
+  "name": "Extra · Chamar da amurada",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "5de6c4e1-16b2-4922-a8f0-5f1ab3010394",
+      "clip": {
+        "guid": "e649771da2bc6457599a1672621ede83",
+        "localFileId": "-4514217109003146267"
+      },
+      "durationSeconds": 2.500000238418579,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.500000238418579,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "once",
+    "count": null,
+    "stop": null
+  },
+  "id": "4c5bd85c-458f-4e8e-af39-ea7f74f7e07a",
+  "revision": "6428d71780f9bfae13c97ee5f61be72d5f8b2421a123c4a66ef2d2c193631280"
+}

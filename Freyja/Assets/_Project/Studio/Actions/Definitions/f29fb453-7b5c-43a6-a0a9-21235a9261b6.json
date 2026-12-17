@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 5,
+  "id": "f29fb453-7b5c-43a6-a0a9-21235a9261b6",
+  "name": "Pescar na margem (ponto)",
+  "catalogGenerationId": "220c150b68ff49beb0be19560f262bba",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "7f3dbde1-d47a-44b2-abec-2fa650da0d8e",
+      "clip": {
+        "guid": "c0b5dc44defdb45769a32163b0f49e09",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 1.3000000715255737,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 1.3000000715255737,
+      "transitionIn": {
+        "kind": "cut"
+      },
+      "source": {
+        "kind": "tooluse",
+        "templateId": "826f756a-9099-49cd-bba5-811281808413",
+        "revision": "ef2e9686-afe3-4a65-9abc-cbb4c3f5e5c1"
+      }
+    },
+    {
+      "id": "f465c7a7-aaf2-4aa5-9a03-99fe101a0640",
+      "clip": {
+        "guid": "594d029f9dcf844f196258ad05f9aea8",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 4,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 4,
+      "transitionIn": {
+        "kind": "cut"
+      },
+      "source": {
+        "kind": "tooluse",
+        "templateId": "1d216243-c7a5-4153-b284-a0cb7e45d94f",
+        "revision": "ecc55973-da94-444e-86e7-4c04cc35ee90"
+      }
+    }
+  ],
+  "prop": {
+    "id": "7e04ead0-69ec-4107-a351-1d292ec7a5ba",
+    "asset": {
+      "guid": "a9f6c24c6df9c4116935f548b73be357",
+      "localFileId": "2304344848807131956"
+    },
+    "anchor": {
+      "semanticId": "RightHand",
+      "nodePath": "IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand"
+    },
+    "fit": {
+      "localPosition": [
+        -0.0044533393319991,
+        0.007321438901784164,
+        0.001973469703979544
+      ],
+      "localRotation": [
+        -0.40171022114675986,
+        0.6255483443725905,
+        -0.6498213577352036,
+        -0.158273087131416
+      ],
+      "localScale": [
+        0.010871288369306745,
+        0.010871288369306745,
+        0.010871288369306745
+      ],
+      "localPivot": [
+        -0.215516,
+        -0.082715,
+        0.720098
+      ]
+    },
+    "source": {
+      "kind": "tooluse",
+      "templateId": "1d216243-c7a5-4153-b284-a0cb7e45d94f",
+      "revision": "ecc55973-da94-444e-86e7-4c04cc35ee90"
+    }
+  },
+  "events": [
+    {
+      "id": "f986a4fc-8732-4001-9357-768ac1e04f47",
+      "propInstanceId": "7e04ead0-69ec-4107-a351-1d292ec7a5ba",
+      "type": "attach",
+      "segmentId": "7f3dbde1-d47a-44b2-abec-2fa650da0d8e",
+      "clipTimeSeconds": 0
+    },
+    {
+      "id": "37b8c18d-21fe-4b7c-981e-f22cb92ce300",
+      "propInstanceId": "7e04ead0-69ec-4107-a351-1d292ec7a5ba",
+      "type": "detach",
+      "segmentId": "f465c7a7-aaf2-4aa5-9a03-99fe101a0640",
+      "clipTimeSeconds": 4
+    }
+  ],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "revision": "ea67d382b82949d8a91942a8ef639c747bc1a0f8b6ad34e481ac97019bde4dc3"
+}

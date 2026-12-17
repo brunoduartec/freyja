@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e25be9c10e4880bc1339dbb0eb1fe4, type: 3}
+  m_Name: d999edc4-5ff3-4d5f-b169-0fae053586db
+  m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
+  actionId: d999edc4-5ff3-4d5f-b169-0fae053586db
+  actionName: "07 \xB7 Remendar rede sentado (provis\xF3ria)"
+  revision: 818e3ee75791af4989bac37942ba63eec404b5b31a0eac133d10708253d72797
+  catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
+  rigGuid: 1c7454b1464f64940a8585f7c956067e
+  rigLocalFileId: 2265145618601765656
+  rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  segmentId: 76c0c81f-6618-4033-a9ca-30248a99e74a
+  clipGuid: 5e220a3c389264677988ae10c5482184
+  clipLocalFileId: 7860179187555574969
+  durationSeconds: 1.3000001
+  clip: {fileID: 7860179187555574969, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+  segments:
+  - segmentId: 76c0c81f-6618-4033-a9ca-30248a99e74a
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 7860179187555574969
+    durationSeconds: 1.3000001
+    clip: {fileID: 7860179187555574969, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: enter
+    speed: 1
+    clipIn: 0
+    clipOut: 1.3000001
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: b1269cec-fd2a-4e3d-80b5-d2b1ecbaaef9
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: -6676812269523803463
+    durationSeconds: 1.6666667
+    clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: execute
+    speed: 1
+    clipIn: 0
+    clipOut: 1.6666667
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: 36f7ad20-f47f-4f15-8536-a315d4236f18
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 497093190674883199
+    durationSeconds: 1.0333334
+    clip: {fileID: 497093190674883199, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: exit
+    speed: 1
+    clipIn: 0
+    clipOut: 1.0333334
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: bc99f0febe51f2acf3116abbbd66e7bbc642a779004f5a33b12cfa1c22d4d927
+  propInstanceId: 
+  propAnchorSemanticId: 
+  propAnchorNodePath: 
+  propPrefab: {fileID: 0}
+  propLocalPosition: {x: 0, y: 0, z: 0}
+  propLocalPivot: {x: 0, y: 0, z: 0}
+  propLocalScale: {x: 1, y: 1, z: 1}
+  propLocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  events: []
+  schemaVersion: 5
+  repeatMode: until_stop
+  repeatCount: 0
+  stopMaxWaitSeconds: 5
+  props: []

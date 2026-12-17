@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e25be9c10e4880bc1339dbb0eb1fe4, type: 3}
+  m_Name: e6373a93-1146-4eb9-a536-083bacb11315
+  m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
+  actionId: e6373a93-1146-4eb9-a536-083bacb11315
+  actionName: "04 \xB7 Depositar caixa (provis\xF3ria)"
+  revision: 64587aaa73e7aaca416f2432bfef547e4f7ac9408440c476eee5fec1b9139927
+  catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
+  rigGuid: 1c7454b1464f64940a8585f7c956067e
+  rigLocalFileId: 2265145618601765656
+  rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  segmentId: 3cd751c1-1a19-45eb-9712-ebe8a6e70348
+  clipGuid: 264a8d7bf87f14746a0ae4631e369ae6
+  clipLocalFileId: 7400000
+  durationSeconds: 2
+  clip: {fileID: 7400000, guid: 264a8d7bf87f14746a0ae4631e369ae6, type: 2}
+  segments:
+  - segmentId: 3cd751c1-1a19-45eb-9712-ebe8a6e70348
+    clipGuid: 264a8d7bf87f14746a0ae4631e369ae6
+    clipLocalFileId: 7400000
+    durationSeconds: 2
+    clip: {fileID: 7400000, guid: 264a8d7bf87f14746a0ae4631e369ae6, type: 2}
+    phase: execute
+    speed: 1
+    clipIn: 0
+    clipOut: 2
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: 56aee425fd729ed6fd1d021fbe8caf32eb5eb17aff802dc9f71ae8814c5ed331
+  propInstanceId: f2f46b54-24b1-4f27-96cc-c49ca721765a
+  propAnchorSemanticId: LeftHand
+  propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand
+  propPrefab: {fileID: 7685013955131670537, guid: 0a5887b56f3754b3d9b7b0cf18d6158b, type: 3}
+  propLocalPosition: {x: 0, y: 0.00085, z: 0.00025}
+  propLocalPivot: {x: -0.1815, y: 0.05225, z: 0}
+  propLocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  propLocalRotation: {x: 0.10144576, y: -0.12408378, z: 0.98699003, w: 0.012753375}
+  events:
+  - eventId: 6cd037ff-9520-4c06-ad81-186dce413074
+    propInstanceId: f2f46b54-24b1-4f27-96cc-c49ca721765a
+    eventType: attach
+    segmentId: 3cd751c1-1a19-45eb-9712-ebe8a6e70348
+    globalTimeSeconds: 0
+    localTimeSeconds: 0
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  - eventId: 1288cbb4-385f-4a1c-906d-1a66e8ada3c1
+    propInstanceId: f2f46b54-24b1-4f27-96cc-c49ca721765a
+    eventType: detach
+    segmentId: 3cd751c1-1a19-45eb-9712-ebe8a6e70348
+    globalTimeSeconds: 0
+    localTimeSeconds: 2
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  schemaVersion: 5
+  repeatMode: once
+  repeatCount: 0
+  stopMaxWaitSeconds: 0
+  props: []

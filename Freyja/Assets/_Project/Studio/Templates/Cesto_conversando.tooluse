@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "45041b87-df19-47d9-a800-4d681cd37be0",
+  "name": "Cesto conversando",
+  "revision": "4687f12a-aa2e-42da-9672-e24e9a1cf2e2",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "6476497563760123848",
+    "name": "Armature|Idle_Talking_Loop"
+  },
+  "prop": {
+    "guid": "b04c81f28ada24f929710a04129b87d9",
+    "localFileId": "1743190426735162910",
+    "name": "Cesto",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    -0.12408377758366408,
+    0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.471082,
+    0
+  ]
+}

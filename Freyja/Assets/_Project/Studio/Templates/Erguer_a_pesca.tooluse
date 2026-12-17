@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "d2580a49-83a0-44bb-ae9f-c986bdc482da",
+  "name": "Erguer a pesca",
+  "revision": "55f9703e-3e07-4c30-8d7f-ce109f447d86",
+  "animation": {
+    "guid": "b92f2eb24b30bc44b863dca50db84399",
+    "localFileId": "3094330708855449807",
+    "name": "HumanF@FishingPullOut02 - Loop"
+  },
+  "prop": {
+    "guid": "a9f6c24c6df9c4116935f548b73be357",
+    "localFileId": "2304344848807131956",
+    "name": "FishingRod",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    -0.445334,
+    0.732144,
+    0.197347
+  ],
+  "localRotation": [
+    -0.40171022114675986,
+    0.6255483443725905,
+    -0.6498213577352036,
+    -0.158273087131416
+  ],
+  "localScale": [
+    1.087129,
+    1.087129,
+    1.087129
+  ],
+  "localPivot": [
+    -0.215516,
+    -0.082715,
+    0.720098
+  ]
+}

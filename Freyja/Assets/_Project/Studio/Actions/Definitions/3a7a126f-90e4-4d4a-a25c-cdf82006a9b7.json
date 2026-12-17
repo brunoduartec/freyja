@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 5,
+  "name": "04 · Depositar cesto (provisória)",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "3e98c037-e79a-4ff0-b5a3-fd56e7032bfc",
+      "clip": {
+        "guid": "264a8d7bf87f14746a0ae4631e369ae6",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 2,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2,
+      "transitionIn": {
+        "kind": "cut"
+      },
+      "source": {
+        "kind": "tooluse",
+        "templateId": "eeb58632-5fdd-415a-a12a-ff13ec87c975",
+        "revision": "bd58dc40-af12-4533-b03c-c63c8735e918"
+      }
+    }
+  ],
+  "prop": {
+    "id": "9697cf14-e1f3-42a7-9ca4-4a1546395cda",
+    "asset": {
+      "guid": "b04c81f28ada24f929710a04129b87d9",
+      "localFileId": "1743190426735162910"
+    },
+    "anchor": {
+      "semanticId": "LeftHand",
+      "nodePath": "IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand"
+    },
+    "fit": {
+      "localPosition": [
+        0,
+        0.0008500000000000001,
+        0.00025
+      ],
+      "localRotation": [
+        0.10144575899851237,
+        -0.12408377758366408,
+        0.9869900331542564,
+        0.012753375080487142
+      ],
+      "localScale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "localPivot": [
+        0,
+        0.471082,
+        0
+      ]
+    },
+    "source": {
+      "kind": "tooluse",
+      "templateId": "eeb58632-5fdd-415a-a12a-ff13ec87c975",
+      "revision": "bd58dc40-af12-4533-b03c-c63c8735e918"
+    }
+  },
+  "events": [
+    {
+      "id": "25ebd3a8-87d8-4efb-aef4-fbd67071ae6f",
+      "propInstanceId": "9697cf14-e1f3-42a7-9ca4-4a1546395cda",
+      "type": "attach",
+      "segmentId": "3e98c037-e79a-4ff0-b5a3-fd56e7032bfc",
+      "clipTimeSeconds": 0
+    },
+    {
+      "id": "3082174a-8182-4107-af61-e2667340e1c0",
+      "propInstanceId": "9697cf14-e1f3-42a7-9ca4-4a1546395cda",
+      "type": "detach",
+      "segmentId": "3e98c037-e79a-4ff0-b5a3-fd56e7032bfc",
+      "clipTimeSeconds": 2
+    }
+  ],
+  "repeat": {
+    "mode": "once",
+    "count": null,
+    "stop": null
+  },
+  "id": "3a7a126f-90e4-4d4a-a25c-cdf82006a9b7",
+  "revision": "83fd8458bbbb20d2b96033b7f0cdaae909420d9308b1af7b980b584d525462ff"
+}

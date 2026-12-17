@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e25be9c10e4880bc1339dbb0eb1fe4, type: 3}
+  m_Name: be37e1c2-3786-4ef8-b500-39a9dd75bf4f
+  m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
+  actionId: be37e1c2-3786-4ef8-b500-39a9dd75bf4f
+  actionName: "23 \xB7 Colher verduras"
+  revision: 30315472f5e777d9282afc17b30f1157df5d42bd0c4e89ac9e3b6888ac1cf244
+  catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
+  rigGuid: 1c7454b1464f64940a8585f7c956067e
+  rigLocalFileId: 2265145618601765656
+  rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  segmentId: 7705fe05-8b8f-41ea-b380-29c2a5078846
+  clipGuid: e649771da2bc6457599a1672621ede83
+  clipLocalFileId: -2760357578015435623
+  durationSeconds: 2.5000002
+  clip: {fileID: -2760357578015435623, guid: e649771da2bc6457599a1672621ede83, type: 3}
+  segments:
+  - segmentId: 7705fe05-8b8f-41ea-b380-29c2a5078846
+    clipGuid: e649771da2bc6457599a1672621ede83
+    clipLocalFileId: -2760357578015435623
+    durationSeconds: 2.5000002
+    clip: {fileID: -2760357578015435623, guid: e649771da2bc6457599a1672621ede83, type: 3}
+    phase: execute
+    speed: 1
+    clipIn: 0
+    clipOut: 2.5000002
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: 4a988ab8b66120db15bae0d0ecdc9fa1947da958ef4b7723f951cce612f73c29
+  propInstanceId: 576df26e-987d-44ae-9f09-213c6c9bd955
+  propAnchorSemanticId: RightHand
+  propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand
+  propPrefab: {fileID: 57300042521681044, guid: 1738d5490fefb4852af051dcffbcefe1, type: 3}
+  propLocalPosition: {x: 0, y: 0.00085, z: 0.00025}
+  propLocalPivot: {x: 0, y: 0.146133, z: 0}
+  propLocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  propLocalRotation: {x: 0.10144576, y: 0.12408378, z: -0.98699003, w: 0.012753375}
+  events:
+  - eventId: edef847e-7ce2-4b3e-a40d-1b8551ac54d4
+    propInstanceId: 576df26e-987d-44ae-9f09-213c6c9bd955
+    eventType: attach
+    segmentId: 7705fe05-8b8f-41ea-b380-29c2a5078846
+    globalTimeSeconds: 0
+    localTimeSeconds: 0
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  - eventId: 2e97d985-e673-427e-b861-00df4f9b75fe
+    propInstanceId: 576df26e-987d-44ae-9f09-213c6c9bd955
+    eventType: detach
+    segmentId: 7705fe05-8b8f-41ea-b380-29c2a5078846
+    globalTimeSeconds: 0
+    localTimeSeconds: 2.5000002
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  schemaVersion: 5
+  repeatMode: until_stop
+  repeatCount: 0
+  stopMaxWaitSeconds: 5
+  props: []

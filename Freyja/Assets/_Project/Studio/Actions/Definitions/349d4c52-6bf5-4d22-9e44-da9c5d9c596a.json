@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 5,
+  "name": "10 · Trabalhar na bancada em pé (provisória)",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "533c4a86-4fb8-4db6-94be-2e865350981b",
+      "clip": {
+        "guid": "264a8d7bf87f14746a0ae4631e369ae6",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 2,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "dbed04c4-3792-47d5-9087-90f61a073841",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7994627924475153551"
+      },
+      "durationSeconds": 2.500000238418579,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.500000238418579,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "349d4c52-6bf5-4d22-9e44-da9c5d9c596a",
+  "revision": "7f2ebdfd8fd7bc849dcfdb88d938475850c8dd4dd8f67bdfe9fc29c5328c8226"
+}

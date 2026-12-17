@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 5,
+  "name": "07 · Remendar rede sentado (provisória)",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "76c0c81f-6618-4033-a9ca-30248a99e74a",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7860179187555574969"
+      },
+      "durationSeconds": 1.3000000715255737,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter",
+      "clipIn": 0,
+      "clipOut": 1.3000000715255737,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "b1269cec-fd2a-4e3d-80b5-d2b1ecbaaef9",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "-6676812269523803463"
+      },
+      "durationSeconds": 1.6666667461395264,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 1.6666667461395264,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "36f7ad20-f47f-4f15-8536-a315d4236f18",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "497093190674883199"
+      },
+      "durationSeconds": 1.033333420753479,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit",
+      "clipIn": 0,
+      "clipOut": 1.033333420753479,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "d999edc4-5ff3-4d5f-b169-0fae053586db",
+  "revision": "818e3ee75791af4989bac37942ba63eec404b5b31a0eac133d10708253d72797"
+}

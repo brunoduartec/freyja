@@ -513,11 +513,16 @@ namespace Freyja.StudioProof.Editor
 
         // Spec 132 (T005): objetos interativos para o Studio (referencial local e geometria de preview; sem malha no runtime).
         // Seleção fixa e estreita. O cais é objeto de cena, sem prefab, e não entra aqui.
-        internal static readonly string[] InteractionPrefabPaths =
+        // Os provisórios da pasta SmartObjectsStudio entram sozinhos: criar o prefab basta.
+        private const string StudioSmartObjectsFolder = "Assets/_Project/Prefabs/SmartObjectsStudio";
+
+        internal static readonly string[] InteractionPrefabPaths = new[]
         {
             "Assets/_Project/Prefabs/SmartObjects085/BenchProvisional.prefab",
             "Assets/_Project/Art/Environment/CollectWater/StoneWell_CollectWater.prefab",
-        };
+        }.Concat(Directory.Exists(StudioSmartObjectsFolder)
+            ? Directory.GetFiles(StudioSmartObjectsFolder, "*.prefab").Select(path => path.Replace('\\', '/'))
+            : new string[0]).ToArray();
         private const float UniformScaleTolerance = 1e-5f;
 
         /// <summary>Pose local ao SmartObject: posição e quaternion, +Z frente.</summary>

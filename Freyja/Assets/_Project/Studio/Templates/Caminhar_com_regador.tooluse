@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "855457e0-1cc0-440a-b503-936b1b8ac48e",
+  "name": "Caminhar com regador",
+  "revision": "898883dc-5f65-4542-9353-6b3d1e334464",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "-7003542030617561338",
+    "name": "Armature|Walk_Loop"
+  },
+  "prop": {
+    "guid": "b298c149e5b1346ca81e96b7c000325c",
+    "localFileId": "5025199900045544878",
+    "name": "Regador",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    0.12408377758366408,
+    -0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    -0.135052,
+    0.362488,
+    0
+  ]
+}

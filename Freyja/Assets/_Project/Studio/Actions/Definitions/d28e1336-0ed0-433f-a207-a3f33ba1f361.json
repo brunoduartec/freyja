@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 5,
+  "name": "18 · Conversar sentado",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "374153ec-8360-4564-ac17-05f0eb3c8747",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7860179187555574969"
+      },
+      "durationSeconds": 1.3000000715255737,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter",
+      "clipIn": 0,
+      "clipOut": 1.3000000715255737,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "b28673d7-9e10-45a9-b814-00de4d2e8a94",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "4525242936183261023"
+      },
+      "durationSeconds": 2.933333396911621,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.933333396911621,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "c52991eb-b0e6-462a-85b8-70f0df14d75c",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "-6676812269523803463"
+      },
+      "durationSeconds": 1.6666667461395264,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 1.6666667461395264,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "149d2f1e-cebf-4392-97d2-32e5e2ff2337",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "497093190674883199"
+      },
+      "durationSeconds": 1.033333420753479,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit",
+      "clipIn": 0,
+      "clipOut": 1.033333420753479,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "d28e1336-0ed0-433f-a207-a3f33ba1f361",
+  "revision": "7991be30319a0239b2436cf706ba45371b8ee8eae5bd667f6e3bb30758215015"
+}

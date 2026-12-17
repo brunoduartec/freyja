@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "158fb771-d665-4e9f-b429-91f52fa05fcf",
+  "name": "Capinar",
+  "revision": "c59facae-12a3-40e4-b948-4447a17769be",
+  "animation": {
+    "guid": "e649771da2bc6457599a1672621ede83",
+    "localFileId": "2903320853443471174",
+    "name": "Armature|TreeChopping_Loop"
+  },
+  "prop": {
+    "guid": "9cde4ad87eb784fff99b18519243755d",
+    "localFileId": "4710003060301619451",
+    "name": "Enxada",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    0.12408377758366408,
+    -0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.891125,
+    0.1175
+  ]
+}

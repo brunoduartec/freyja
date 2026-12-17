@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "28bf159f-5f52-4193-97a4-992ad0b598ba",
+  "name": "Caminhar com vara",
+  "revision": "2bc4f5fc-9e7d-462b-a6a0-93a2478d5c2f",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "-7003542030617561338",
+    "name": "Armature|Walk_Loop"
+  },
+  "prop": {
+    "guid": "a9f6c24c6df9c4116935f548b73be357",
+    "localFileId": "2304344848807131956",
+    "name": "FishingRod",
+    "preparedScaleFactor": 1
+  },
+  "hand": "RightHand",
+  "localPosition": [
+    -0.445334,
+    0.732144,
+    0.197347
+  ],
+  "localRotation": [
+    -0.40171022114675986,
+    0.6255483443725905,
+    -0.6498213577352036,
+    -0.158273087131416
+  ],
+  "localScale": [
+    1.087129,
+    1.087129,
+    1.087129
+  ],
+  "localPivot": [
+    -0.215516,
+    -0.082715,
+    0.720098
+  ]
+}

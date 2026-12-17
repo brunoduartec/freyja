@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e25be9c10e4880bc1339dbb0eb1fe4, type: 3}
+  m_Name: 6d3a5889-71da-4dba-a81a-b53f962c3cc9
+  m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
+  actionId: 6d3a5889-71da-4dba-a81a-b53f962c3cc9
+  actionName: "12 \xB7 Amassar p\xE3o (provis\xF3ria)"
+  revision: 2e00787beec1710ab1f9da7c2fdae4bd6a494978d27bff4b7f795b19a492259a
+  catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
+  rigGuid: 1c7454b1464f64940a8585f7c956067e
+  rigLocalFileId: 2265145618601765656
+  rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  segmentId: ed0ab505-2631-4011-a0b0-ac83edd84fad
+  clipGuid: 5e220a3c389264677988ae10c5482184
+  clipLocalFileId: 2931362099718132477
+  durationSeconds: 2.6666667
+  clip: {fileID: 2931362099718132477, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+  segments:
+  - segmentId: ed0ab505-2631-4011-a0b0-ac83edd84fad
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 2931362099718132477
+    durationSeconds: 2.6666667
+    clip: {fileID: 2931362099718132477, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: execute
+    speed: 1
+    clipIn: 0
+    clipOut: 2.6666667
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: 255608231f91a2c1e11d38406dce2b45296081c225e8533830e14530a7b34d75
+  propInstanceId: 
+  propAnchorSemanticId: 
+  propAnchorNodePath: 
+  propPrefab: {fileID: 0}
+  propLocalPosition: {x: 0, y: 0, z: 0}
+  propLocalPivot: {x: 0, y: 0, z: 0}
+  propLocalScale: {x: 1, y: 1, z: 1}
+  propLocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  events: []
+  schemaVersion: 5
+  repeatMode: until_stop
+  repeatCount: 0
+  stopMaxWaitSeconds: 5
+  props: []

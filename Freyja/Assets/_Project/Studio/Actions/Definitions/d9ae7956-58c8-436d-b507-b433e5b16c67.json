@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 5,
+  "name": "Extra · Esperar de pé",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "c0c2fcb7-b558-4aea-baaa-344b2ab0f057",
+      "clip": {
+        "guid": "56fd86b76fc74d24d83522069f5deb9b",
+        "localFileId": "-2576967968662016515"
+      },
+      "durationSeconds": 2.700000047683716,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.700000047683716,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "0eb4c083-e340-4bbc-a49c-d76970a19bac",
+      "clip": {
+        "guid": "9508ccae6dd32b54cb61bd81eda00380",
+        "localFileId": "3094330708855449807"
+      },
+      "durationSeconds": 2.700000047683716,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.700000047683716,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "d9ae7956-58c8-436d-b507-b433e5b16c67",
+  "revision": "752e20d79ffdcc2465b87759823d70fb0fcb7822f0afe0642dc4b6d951081b2f"
+}

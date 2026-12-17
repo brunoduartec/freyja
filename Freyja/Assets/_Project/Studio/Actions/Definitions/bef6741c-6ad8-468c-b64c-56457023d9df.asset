@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e25be9c10e4880bc1339dbb0eb1fe4, type: 3}
+  m_Name: bef6741c-6ad8-468c-b64c-56457023d9df
+  m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
+  actionId: bef6741c-6ad8-468c-b64c-56457023d9df
+  actionName: "27 \xB7 Comer sentado (provis\xF3ria)"
+  revision: de8917ed3a1fe6a21d7c6811cf232205392ca04c8a9d68b5632fe3555d05859e
+  catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
+  rigGuid: 1c7454b1464f64940a8585f7c956067e
+  rigLocalFileId: 2265145618601765656
+  rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  segmentId: 5a3bf231-28fa-45d9-a26a-5133d007e2f7
+  clipGuid: 5e220a3c389264677988ae10c5482184
+  clipLocalFileId: 7860179187555574969
+  durationSeconds: 1.3000001
+  clip: {fileID: 7860179187555574969, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+  segments:
+  - segmentId: 5a3bf231-28fa-45d9-a26a-5133d007e2f7
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 7860179187555574969
+    durationSeconds: 1.3000001
+    clip: {fileID: 7860179187555574969, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: enter
+    speed: 1
+    clipIn: 0
+    clipOut: 1.3000001
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: 129b0066-a6ac-4cad-8313-575306dacbe6
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: -6676812269523803463
+    durationSeconds: 1.6666667
+    clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: execute
+    speed: 1
+    clipIn: 0
+    clipOut: 1.6666667
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: 0696a981-ebcb-45c9-be57-104c07a5bfc7
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 497093190674883199
+    durationSeconds: 1.0333334
+    clip: {fileID: 497093190674883199, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: exit
+    speed: 1
+    clipIn: 0
+    clipOut: 1.0333334
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: d485eb9c11ee158421050d2e7756bb4b67271748c741ded339f5a678ed825f7c
+  propInstanceId: 
+  propAnchorSemanticId: 
+  propAnchorNodePath: 
+  propPrefab: {fileID: 0}
+  propLocalPosition: {x: 0, y: 0, z: 0}
+  propLocalPivot: {x: 0, y: 0, z: 0}
+  propLocalScale: {x: 1, y: 1, z: 1}
+  propLocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  events: []
+  schemaVersion: 5
+  repeatMode: until_stop
+  repeatCount: 0
+  stopMaxWaitSeconds: 5
+  props: []

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 5,
+  "name": "06 · Atender no balcão",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "d5dfddc2-054d-4718-a708-cd45d05e1136",
+      "clip": {
+        "guid": "264a8d7bf87f14746a0ae4631e369ae6",
+        "localFileId": "7400000"
+      },
+      "durationSeconds": 2,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "f7734779-93b5-4446-892b-ebd80804129a",
+      "clip": {
+        "guid": "ef7fc1c2505f93948addc245824a58b1",
+        "localFileId": "3094330708855449807"
+      },
+      "durationSeconds": 2.266666889190674,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.266666889190674,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "f6458158-9706-405e-82c9-b9325403a4a8",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "7994627924475153551"
+      },
+      "durationSeconds": 2.500000238418579,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 0,
+      "clipOut": 2.500000238418579,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": null,
+  "events": [],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "c7fa6459-730d-439a-8311-b1f2eb2fdaf3",
+  "revision": "0668b18913a4493349b131685dc353c16e88488f2910602c7d59c0fa1b963483"
+}

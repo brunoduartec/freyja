@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "fd0b6c7f-967f-47e8-bf48-dde170b877eb",
+  "name": "Pegar muda",
+  "revision": "152afc16-77d3-46dd-8bda-6b398f500db6",
+  "animation": {
+    "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+    "localFileId": "7400000",
+    "name": "PickUp_Table"
+  },
+  "prop": {
+    "guid": "c663a6c125c4448b28de963d637220d1",
+    "localFileId": "5836505791429204957",
+    "name": "Muda",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0,
+    0.085,
+    0.025
+  ],
+  "localRotation": [
+    0.10144575899851237,
+    -0.12408377758366408,
+    0.9869900331542564,
+    0.012753375080487142
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.018205,
+    0
+  ]
+}
