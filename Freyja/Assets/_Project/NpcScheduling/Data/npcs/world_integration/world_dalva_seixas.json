@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "npcId": "world_dalva_seixas",
+  "entries": [
+    {"id": "repouso", "start": "00:00", "end": "06:15", "activityId": "stroll_to_point", "targetId": "front_A4_posto_1"},
+    {"id": "ovos", "start": "06:15", "end": "09:45", "activityId": "stroll_to_point", "targetId": "front_A4_posto_2"},
+    {"id": "banca_de_ovos", "start": "09:45", "end": "13:30", "activityId": "stroll_to_point", "targetId": "square_largo_posto_4"},
+    {"id": "entrega_das_sobras", "start": "13:30", "end": "15:20", "activityId": "stroll_to_point", "targetId": "front_venda"},
+    {"id": "visita_de_ines", "start": "15:20", "end": "19:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_1"},
+    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_1"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "npcId": "world_rita_nogueira",
+  "entries": [
+    {"id": "repouso", "start": "00:00", "end": "07:30", "activityId": "stroll_to_point", "targetId": "front_L1_posto_3"},
+    {"id": "balcao", "start": "07:30", "end": "13:00", "activityId": "stroll_to_point", "targetId": "front_venda_posto_3"},
+    {"id": "pedidos_de_caio", "start": "13:00", "end": "15:30", "activityId": "stroll_to_point", "targetId": "front_venda_posto_3"},
+    {"id": "lista_para_lidia", "start": "15:30", "end": "17:30", "activityId": "stroll_to_point", "targetId": "front_B2_posto_1"},
+    {"id": "fecha_o_caixa", "start": "17:30", "end": "19:00", "activityId": "stroll_to_point", "targetId": "front_venda_posto_3"},
+    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_3"}
+  ]
+}

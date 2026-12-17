@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "npcId": "world_nina_marcal",
+  "entries": [
+    {"id": "repouso", "start": "00:00", "end": "07:45", "activityId": "stroll_to_point", "targetId": "front_B4_posto_1"},
+    {"id": "ferramentas", "start": "07:45", "end": "11:30", "activityId": "stroll_to_point", "targetId": "front_oficina_posto_3"},
+    {"id": "almoco_com_raul", "start": "11:30", "end": "13:30", "activityId": "stroll_to_point", "targetId": "front_oficina_posto_4"},
+    {"id": "tabuas_do_pier", "start": "13:30", "end": "17:00", "activityId": "stroll_to_point", "targetId": "pier_fishing_point_posto_4"},
+    {"id": "guarda_ferramentas", "start": "17:00", "end": "19:00", "activityId": "stroll_to_point", "targetId": "front_oficina_posto_3"},
+    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B4_posto_1"}
+  ]
+}

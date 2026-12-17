@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "npcId": "world_vitor_gomes",
+  "entries": [
+    {"id": "repouso", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L3_posto_1"},
+    {"id": "pesca_com_andre", "start": "06:00", "end": "10:00", "activityId": "stroll_to_point", "targetId": "beach_west_posto_1"},
+    {"id": "desembarque", "start": "10:00", "end": "13:30", "activityId": "stroll_to_point", "targetId": "front_armazem_cais_posto_1"},
+    {"id": "acerto_com_bento", "start": "13:30", "end": "16:00", "activityId": "stroll_to_point", "targetId": "front_venda_posto_1"},
+    {"id": "redes", "start": "16:00", "end": "19:00", "activityId": "stroll_to_point", "targetId": "pier_fishing_point_posto_1"},
+    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L3_posto_1"}
+  ]
+}

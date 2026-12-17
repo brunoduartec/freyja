@@ -358,7 +358,10 @@ namespace Freyja.NpcScheduling.Unity
             {operations.Remove(active.Value.Id);RememberTerminal(active);return true;}
             if(active.Value.Action=="move_to")
             {
-                if(!walker.CancelMove(active.MoveTicket))return false;
+                // The walker can finish between the last poll and a schedule change.
+                var status = walker.GetMoveStatus(active.MoveTicket);
+                if (status == WaypointMoveStatus.Unknown) return false;
+                if (status == WaypointMoveStatus.Running && !walker.CancelMove(active.MoveTicket)) return false;
                 // spec 128: cancelar no caminho entre trechos solta o prop da execução na hora.
                 ReleaseExecutionActionProps(executionId);
                 active.Status=OperationStatus.Cancelled; operations.Remove(active.Value.Id); RememberTerminal(active); return true;
