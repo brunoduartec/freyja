@@ -44,3 +44,4 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 10px
 dt { color: #9eb4b1; }
 dd { margin: 0; color: #d1e0db; }
 @media (max-width: 860px) { main { grid-template-columns: 1fr; } #viewport { height: 52vh; } }
+#categoryFields[hidden], #nameField[hidden], #animationField[hidden], #membership[hidden], #membership button[hidden] { display: none; }

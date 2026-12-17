@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "e54e1f56-fcd9-4bcf-819d-88152b81280b",
+  "name": "Alça · Pegar · Cesto",
+  "revision": "f9354718-5f32-4d92-bb9a-a93d23264f0e",
+  "animation": {
+    "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+    "localFileId": "7400000",
+    "name": "PickUp_Table"
+  },
+  "prop": {
+    "guid": "b04c81f28ada24f929710a04129b87d9",
+    "localFileId": "1743190426735162910",
+    "name": "Cesto",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0.038995005200651946,
+    0.5775048095039094,
+    0.08094852875803984
+  ],
+  "localRotation": [
+    0.10144599852492446,
+    -0.12408399819575663,
+    0.9869899856486722,
+    0.012752999814565008
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0.49456,
+    0
+  ],
+  "category": "alca"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "c77893cf-14f4-44c8-8655-686b4cf0227a",
+  "name": "Alça · Segurar · Regador",
+  "revision": "74b93e32-d28b-4a23-b3c2-d37b71ac8bd6",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "7994627924475153551",
+    "name": "Armature|Idle_Loop"
+  },
+  "prop": {
+    "guid": "b298c149e5b1346ca81e96b7c000325c",
+    "localFileId": "5025199900045544878",
+    "name": "Regador",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.09838146427083735,
+    0.4784394289032614,
+    0.08364068681390051
+  ],
+  "localRotation": [
+    0.10144599852492446,
+    -0.12408399819575663,
+    0.9869899856486722,
+    0.012752999814565008
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    -0.135052,
+    0.392313,
+    0
+  ],
+  "category": "alca"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "9013e142-0972-46e1-8d4d-5a15b00c17ac",
+  "name": "Alça · Caminhar · Balde",
+  "revision": "0e3a69b3-09d1-489a-9815-6587c50501ac",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "-7003542030617561338",
+    "name": "Armature|Walk_Loop"
+  },
+  "prop": {
+    "guid": "826ebb9a2405a464499eea74d99b54b9",
+    "localFileId": "9157383773947639731",
+    "name": "WaterBucket",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0.028103531380576963,
+    0.3516365919247149,
+    0.02852381400520332
+  ],
+  "localRotation": [
+    0.06271542083186488,
+    -0.7856479483763482,
+    0.6101666752544305,
+    0.08075088613056428
+  ],
+  "localScale": [
+    1.487832,
+    1.487832,
+    1.487832
+  ],
+  "localPivot": [
+    0,
+    0.002709,
+    0.176409
+  ],
+  "category": "alca"
+}

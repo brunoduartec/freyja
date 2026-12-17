@@ -242,6 +242,8 @@ before(async () => {
   await writeFile(join(fixtureRoot, "unity", "execution", "recipes.json"), JSON.stringify({ schemaVersion: 1, recipes: [] }));
   await copyFile(join(sourceDirectory, "server.mjs"), join(fixtureRoot, "server.mjs"));
   await copyFile(join(sourceDirectory, "tool-templates.mjs"), join(fixtureRoot, "tool-templates.mjs"));
+  await copyFile(join(sourceDirectory, "tool-categories.mjs"), join(fixtureRoot, "tool-categories.mjs"));
+  await copyFile(join(sourceDirectory, "category-fit.js"), join(fixtureRoot, "category-fit.js"));
   await copyFile(join(sourceDirectory, "routine-day-service.mjs"), join(fixtureRoot, "routine-day-service.mjs"));
   await copyFile(join(sourceDirectory, "animation-folders-service.mjs"), join(fixtureRoot, "animation-folders-service.mjs"));
   await copyFile(join(sourceDirectory, "prop-size.js"), join(fixtureRoot, "prop-size.js"));

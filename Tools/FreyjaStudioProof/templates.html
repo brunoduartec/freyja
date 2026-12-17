@@ -47,11 +47,24 @@
           <span>Template</span>
           <select id="templateFile"></select>
         </label>
-        <label class="field">
+        <div id="categoryFields" hidden>
+          <label class="field">
+            <span>Template da categoria</span>
+            <select id="categoryTemplate"></select>
+          </label>
+          <div class="field">
+            <span>Ajustar</span>
+            <div class="segmented" role="radiogroup" aria-label="Ajustar">
+              <button type="button" role="radio" data-target="category" aria-checked="true">Categoria</button>
+              <button type="button" role="radio" data-target="object" aria-checked="false">Só este objeto</button>
+            </div>
+          </div>
+        </div>
+        <label class="field" id="nameField">
           <span>Nome</span>
           <input id="name" type="text" maxlength="80" placeholder="Ex.: Carregar balde" autocomplete="off">
         </label>
-        <div class="field">
+        <div class="field" id="animationField">
           <span id="animationLabel">Animação</span>
           <div id="animationPicker"></div>
           <input id="animation" type="hidden" value="">
@@ -60,6 +73,10 @@
           <span>Prop</span>
           <select id="prop"></select>
         </label>
+        <div class="actions" id="membership" hidden>
+          <button type="button" id="include">Incluir na categoria</button>
+          <button type="button" id="exclude">Remover da categoria</button>
+        </div>
         <div class="field">
           <span>Mão</span>
           <div class="segmented" role="radiogroup" aria-label="Mão">

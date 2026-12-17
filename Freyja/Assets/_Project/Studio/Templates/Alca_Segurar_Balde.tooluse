@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "c9f77165-de93-4e42-86ca-84727978d426",
+  "name": "Alça · Segurar · Balde",
+  "revision": "01826d17-4e79-475c-a368-d1951e30e598",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "7994627924475153551",
+    "name": "Armature|Idle_Loop"
+  },
+  "prop": {
+    "guid": "826ebb9a2405a464499eea74d99b54b9",
+    "localFileId": "9157383773947639731",
+    "name": "WaterBucket",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0.028103531380576963,
+    0.3516365919247149,
+    0.02852381400520332
+  ],
+  "localRotation": [
+    0.06271542083186488,
+    -0.7856479483763482,
+    0.6101666752544305,
+    0.08075088613056428
+  ],
+  "localScale": [
+    1.487832,
+    1.487832,
+    1.487832
+  ],
+  "localPivot": [
+    0,
+    0.002709,
+    0.176409
+  ],
+  "category": "alca"
+}

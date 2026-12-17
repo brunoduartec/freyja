@@ -185,7 +185,7 @@ export class TemplateStore {
       try {
         const document = parseTemplate(await readFile(this.path(file), "utf8"));
         result.push({ file, id: document.id, name: document.name, animation: document.animation?.name,
-          prop: document.prop?.name, hand: document.hand, revision: document.revision });
+          prop: document.prop?.name, hand: document.hand, revision: document.revision, category: document.category });
       } catch (error) {
         result.push({ file, error: "Arquivo ilegível: " + error.message });
       }
@@ -212,6 +212,7 @@ export class TemplateStore {
           throw new TemplateError(409, "O template mudou desde que foi aberto. Reabra antes de salvar.", "file");
         }
         previous = current.document;
+        if (previous.category) throw new TemplateError(409, "Este template é gerado por uma categoria. Ajuste a categoria.", "file");
       } else {
         target = templateFileName(input?.name);
         const exists = await readFile(this.path(target)).then(() => true, () => false);

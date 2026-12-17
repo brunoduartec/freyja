@@ -7,10 +7,12 @@ import { IDENTITY_TRANSFORM, canSave, draftFromTemplate, emptyDraft, handBone, i
 import { boneLocalToTemplate, handScaleOf, templateToFit as templateToBoneLocal } from "./template-fit.js";
 import { clampTemplateScale, maxTemplateScale, propSizeReport } from "./prop-size.js";
 import { mountAnimationPicker } from "./animation-picker.js";
+import { categoryFromFit, composeFit, objectFromFit } from "./category-fit.js";
 
 const $ = (id) => document.getElementById(id);
 const NEW = "";
-const state = { library: null, templates: [], draft: null, saved: null, loading: 0 };
+const state = { library: null, templates: [], categories: [], category: null, draft: null, saved: null, loading: 0 };
+const CATEGORY = "category:";
 let transformMode = "translate";
 const OVERSIZE_MESSAGE = "Tamanho reduzido ao limite: o prop ficava maior que o personagem. Salve para gravar.";
 
@@ -69,14 +71,63 @@ function fillSelect(select, items, selected, label = (item) => item.name) {
 
 function renderTemplates() {
   const options = [{ file: NEW, name: "＋ Novo template" }, ...state.templates.filter((item) => !item.error)];
-  $("templateFile").replaceChildren(...options.map((item) =>
-    new Option(item.file === NEW ? item.name : `${item.name} · ${item.prop ?? ""}`, item.file, false, item.file === (state.draft?.file ?? NEW))));
+  const selected = state.category ? CATEGORY + state.category.document.id : state.draft?.file ?? NEW;
+  $("templateFile").replaceChildren(
+    ...state.categories.map((item) => new Option(`Categoria: ${item.name}`, CATEGORY + item.id, false, CATEGORY + item.id === selected)),
+    // Os gerados ficam fora da lista: são editados pela categoria.
+    ...options.filter((item) => !item.category).map((item) =>
+      new Option(item.file === NEW ? item.name : `${item.name} · ${item.prop ?? ""}`, item.file, false, item.file === selected)));
 }
 
 // Spec 130: o seletor recebe todos os clipes do catálogo; só os prontos (state "ready") são escolhíveis.
 // Catálogo antigo, sem a lista completa, usa a lista de utilizáveis.
 const animationCatalog = () => state.library.catalog ?? state.library.animations.map((item) => ({ ...item, state: "ready" }));
 const animationPicker = mountAnimationPicker({ root: $("animationPicker"), input: $("animation"), labelId: "animationLabel", idPrefix: "tpl-clip" });
+
+const isMember = () => state.category?.document.objects.some((item) => item.propId === state.draft.propId);
+const member = () => state.category.document.objects.find((item) => item.propId === state.draft.propId);
+const dirtyNow = () => state.category
+  ? JSON.stringify(state.category.document) !== state.category.saved
+  : Boolean(state.draft) && isDirty(state.draft, state.saved);
+
+/** Monta o rascunho da prévia a partir da categoria, do template e do objeto escolhidos. */
+function composeDraft(propId) {
+  const { document: category, templateKey } = state.category;
+  const object = category.objects.find((item) => item.propId === propId);
+  const template = category.templates.find((item) => item.key === templateKey);
+  state.draft = { ...emptyDraft(state.library), animationId: template.animationId, propId, hand: category.hand,
+    ...(object ? composeFit(category, object) : {}) };
+}
+
+async function openCategory(id, { propId, templateKey } = {}) {
+  const { document: category, etag } = await api("/api/categories/" + encodeURIComponent(id));
+  state.category = { document: category, etag, saved: JSON.stringify(category), target: "category",
+    templateKey: templateKey ?? category.templates[0].key };
+  state.saved = null;
+  composeDraft(propId ?? category.objects[0].propId);
+  setStatus(`Categoria ${category.name}: o ajuste vale para ${category.objects.length} objetos.`);
+}
+
+function renderMode() {
+  const category = state.category;
+  $("categoryFields").hidden = !category;
+  $("membership").hidden = !category;
+  $("nameField").hidden = Boolean(category);
+  $("animationField").hidden = Boolean(category);
+  // Pivô é o ponto de pega (vem do objeto); tamanho também é do objeto.
+  document.querySelector('[data-mode="pivot"]').disabled = Boolean(category);
+  document.querySelector('[data-mode="scale"]').disabled = category?.target === "category";
+  if ((category && transformMode === "pivot") || (category?.target === "category" && transformMode === "scale")) {
+    document.querySelector('[data-mode="translate"]').click();
+  }
+  if (!category) return;
+  fillSelect($("categoryTemplate"), category.document.templates.map((item) => ({ id: item.key, name: item.label })), category.templateKey);
+  for (const button of document.querySelectorAll("[data-target]")) {
+    button.setAttribute("aria-checked", String(button.dataset.target === category.target));
+  }
+  $("include").hidden = isMember();
+  $("exclude").hidden = !isMember() || category.document.objects.length < 2;
+}
 
 function renderForm() {
   const draft = state.draft;
@@ -86,19 +137,20 @@ function renderForm() {
   for (const button of document.querySelectorAll("[data-hand]")) {
     button.setAttribute("aria-checked", String(button.dataset.hand === draft.hand));
   }
+  renderMode();
   renderDirty();
 }
 
 function renderDirty() {
-  const dirty = isDirty(state.draft, state.saved);
-  const problem = canSave(state.draft, state.library);
-  $("save").disabled = Boolean(problem) || (!dirty && Boolean(state.draft.file));
+  const dirty = dirtyNow();
+  const problem = state.category ? "" : canSave(state.draft, state.library);
+  $("save").disabled = Boolean(problem) || (!dirty && Boolean(state.category || state.draft.file));
   $("save").classList.toggle("dirty", dirty);
   $("save").title = problem;
   const d = state.draft;
   const fmt = (values) => values.map((value) => value.toFixed(3)).join(", ");
   $("values").innerHTML = "";
-  for (const [label, value] of [["Arquivo", d.file ?? "(novo)"], ["Posição", fmt(d.localPosition)],
+  for (const [label, value] of [["Arquivo", state.category ? `${state.category.document.id}.toolcategory` : d.file ?? "(novo)"], ["Posição", fmt(d.localPosition)],
     ["Rotação (quat.)", fmt(d.localRotation)], ["Tamanho", fmt(d.localScale)], ["Pivot", fmt(d.localPivot ?? [0, 0, 0])],
     ["Tamanho do prop", propSizeText()]]) {
     $("values").append(Object.assign(document.createElement("dt"), { textContent: label }),
@@ -133,7 +185,8 @@ async function syncPreview({ keepTime = true } = {}) {
     const bone = handBone(animation, state.draft.hand);
     preview.setBone(findNode(preview.character, bone?.nodePath));
     applyAttachmentTransform(preview, { ...templateToBoneLocal(state.draft, handScale()), localPivot: state.draft.localPivot ?? [0, 0, 0] });
-    preview.setTransformControlsEnabled(true);
+    // Prop fora da categoria não tem ponto de pega: só dá para incluir.
+    preview.setTransformControlsEnabled(!state.category || isMember());
     if (reloaded) preview.setViewPreset("context");
   } catch (error) {
     setStatus("Não foi possível montar a prévia: " + error.message, true);
@@ -143,12 +196,21 @@ async function syncPreview({ keepTime = true } = {}) {
 }
 
 async function openTemplate(file) {
-  if (state.draft && isDirty(state.draft, state.saved) &&
-      !confirm("Há alterações não salvas neste template. Descartar?")) {
+  if (state.draft && dirtyNow() && !confirm("Há alterações não salvas. Descartar?")) {
     renderTemplates();
     return;
   }
-  if (file === NEW) {
+  const generated = state.templates.find((item) => item.file === file)?.category;
+  state.category = null;
+  if (file.startsWith(CATEGORY)) {
+    await openCategory(file.slice(CATEGORY.length));
+  } else if (generated) {
+    // Template gerado aberto por link: cai na categoria, no mesmo objeto.
+    const { document: template } = await api("/api/templates/" + encodeURIComponent(file));
+    const { document: category } = await api("/api/categories/" + encodeURIComponent(generated));
+    await openCategory(generated, { propId: template.propId,
+      templateKey: category.templates.find((item) => item.animationId === template.animationId)?.key });
+  } else if (file === NEW) {
     const previous = state.draft;
     state.draft = emptyDraft(state.library);
     if (previous) Object.assign(state.draft, { animationId: previous.animationId, propId: previous.propId, hand: previous.hand });
@@ -173,7 +235,25 @@ async function openTemplate(file) {
   await syncPreview({ keepTime: false });
 }
 
+async function saveCategory() {
+  const category = state.category;
+  $("save").disabled = true;
+  try {
+    const result = await api("/api/categories/" + category.document.id,
+      { method: "PUT", body: JSON.stringify(category.document), headers: { "If-Match": category.etag } });
+    Object.assign(category, { document: result.document, etag: result.etag, saved: JSON.stringify(result.document) });
+    state.templates = (await api("/api/templates")).templates;
+    renderTemplates();
+    renderForm();
+    setStatus(`Categoria salva: ${result.generated.length} templates atualizados.`);
+  } catch (error) {
+    setStatus(error.message, true);
+    renderDirty();
+  }
+}
+
 async function save() {
+  if (state.category) return saveCategory();
   const problem = canSave(state.draft, state.library);
   if (problem) return setStatus(problem, true);
   $("save").disabled = true;
@@ -196,6 +276,14 @@ async function save() {
 
 function updateDraft(patch, { preview: refresh = false } = {}) {
   Object.assign(state.draft, patch);
+  if (state.category && isMember()) {
+    const { document: category, target } = state.category;
+    if (patch.localPosition || patch.localRotation || patch.localScale) {
+      if (target === "category") Object.assign(category, categoryFromFit(state.draft, member()));
+      else Object.assign(member(), objectFromFit(state.draft, category));
+      // O pivô da prévia só muda ao soltar a alça (composeDraft): trocar no meio do arraste desalinharia a conta.
+    }
+  }
   renderDirty();
   if (refresh) syncPreview();
 }
@@ -245,6 +333,7 @@ controls.addEventListener("dragging-changed", (event) => {
     scaleAtDragStart = null;
     pivotDragStart = null;
     preview.endTransformDrag();
+    if (state.category && isMember()) { composeDraft(state.draft.propId); renderDirty(); syncPreview(); }
   }
 });
 
@@ -257,7 +346,11 @@ for (const button of document.querySelectorAll("[data-mode]")) {
 }
 for (const button of document.querySelectorAll("[data-hand]")) {
   button.addEventListener("click", () => {
-    updateDraft({ hand: button.dataset.hand }, { preview: true });
+    if (state.category) {
+      state.category.document.hand = button.dataset.hand;
+      composeDraft(state.draft.propId);
+      syncPreview();
+    } else updateDraft({ hand: button.dataset.hand }, { preview: true });
     renderForm();
   });
 }
@@ -270,23 +363,77 @@ $("name").addEventListener("input", () => updateDraft({ name: $("name").value })
 $("animation").addEventListener("change", () => updateDraft({ animationId: $("animation").value }, { preview: true }));
 $("prop").addEventListener("change", () => {
   const propId = $("prop").value;
+  if (state.category) {
+    composeDraft(propId);
+    renderForm();
+    setStatus(isMember() ? "" : "Este prop não está na categoria.");
+    syncPreview();
+    return;
+  }
   const limited = limitedScale(state.draft.localScale, propId);
   updateDraft({ propId, ...(limited ? { localScale: limited } : {}) }, { preview: true });
   if (limited) setStatus(OVERSIZE_MESSAGE, true);
 });
 $("templateFile").addEventListener("change", () => openTemplate($("templateFile").value).catch((error) => setStatus(error.message, true)));
+$("categoryTemplate").addEventListener("change", () => {
+  state.category.templateKey = $("categoryTemplate").value;
+  composeDraft(state.draft.propId);
+  renderForm();
+  syncPreview({ keepTime: false });
+});
+for (const button of document.querySelectorAll("[data-target]")) {
+  button.addEventListener("click", () => { state.category.target = button.dataset.target; renderForm(); });
+}
+/** Ponto de pega inicial: centro do topo da malha, em coordenadas do prop (Unity). */
+function topCenter() {
+  const root = preview.prop, box = new THREE.Box3();
+  root.updateWorldMatrix(true, true);
+  const inverse = root.matrixWorld.clone().invert();
+  root.traverse((node) => {
+    if (!node.isMesh) return;
+    node.geometry.computeBoundingBox();
+    box.union(node.geometry.boundingBox.clone().applyMatrix4(inverse.clone().multiply(node.matrixWorld)));
+  });
+  // O modelo fica deslocado por -pivô dentro do contêiner; soma de volta.
+  const [px, py, pz] = preview.localPivot.toArray();
+  const center = box.getCenter(new THREE.Vector3());
+  return [-(center.x + px), box.max.y + py, center.z + pz].map((value) => Math.round(value * 1e6) / 1e6);
+}
+$("include").addEventListener("click", () => {
+  const prop = propById(state.draft.propId);
+  state.category.document.objects.push({ propId: prop.id, label: prop.name.slice(0, 30), point: topCenter(), rotation: [0, 0, 0, 1], scale: 1 });
+  composeDraft(prop.id);
+  renderForm();
+  syncPreview();
+  setStatus("Incluído. Marque o ponto de pega em “Só este objeto” e salve.");
+});
+$("exclude").addEventListener("click", () => {
+  const objects = state.category.document.objects;
+  objects.splice(objects.indexOf(member()), 1);
+  composeDraft(objects[0].propId);
+  renderForm();
+  syncPreview();
+});
 $("reset").addEventListener("click", () => {
+  if (state.category) {
+    state.category.document = JSON.parse(state.category.saved);
+    composeDraft(isMember() ? state.draft.propId : state.category.document.objects[0].propId);
+    renderForm();
+    syncPreview();
+    return;
+  }
   const base = state.saved ?? IDENTITY_TRANSFORM;
   updateDraft(structuredClone({ localPosition: base.localPosition, localRotation: base.localRotation, localScale: base.localScale, localPivot: base.localPivot ?? [0, 0, 0] }), { preview: true });
 });
 $("save").addEventListener("click", save);
 window.addEventListener("beforeunload", (event) => {
-  if (state.draft && isDirty(state.draft, state.saved)) event.preventDefault();
+  if (dirtyNow()) event.preventDefault();
 });
 
 async function start() {
   try {
-    const [library, templates] = await Promise.all([api("/api/tools"), api("/api/templates")]);
+    const [library, templates, categories] = await Promise.all([api("/api/tools"), api("/api/templates"), api("/api/categories")]);
+    state.categories = categories.categories;
     state.library = library;
     state.templates = templates.templates;
     $("folders").textContent = `Animações: ${library.folders.animations} · Props: ${library.folders.props} · Templates: ${templates.folder}`;
@@ -296,7 +443,9 @@ async function start() {
     }
     if (library.pending.length) setStatus(`${library.pending.length} item(ns) ainda não preparados no Unity.`, true);
     const requested = new URLSearchParams(location.search).get("template");
-    await openTemplate(templates.templates.some((item) => item.file === requested) ? requested : NEW);
+    const known = templates.templates.some((item) => item.file === requested) ||
+      state.categories.some((item) => CATEGORY + item.id === requested);
+    await openTemplate(known ? requested : NEW);
   } catch (error) {
     $("loading").textContent = error.message;
   }

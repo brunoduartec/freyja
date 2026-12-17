@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { INTERACTION_PROFILE_SCHEMA_VERSION, PROFILE_ID_PATTERN } from "./interaction-profile.js";
 import { InteractionProfileError, InteractionProfileService } from "./interaction-profile-service.mjs";
 import { TemplateError, TemplateStore, toolLibrary } from "./tool-templates.mjs";
+import { CategoryStore } from "./tool-categories.mjs";
 import { applyTemplateAddition, propInstancesOf } from "./template-action.js";
 import { catalogHandScale, planTemplateAddition } from "./template-fit.js";
 import { absoluteTimeAt, resolveLifecycle } from "./action-lifecycle-state.js";
@@ -49,6 +50,7 @@ const timingCapabilitiesPath = resolve(process.env.STUDIO_TIMING_CAPABILITIES_PA
 const templatesRoot = resolve(process.env.STUDIO_TEMPLATES_ROOT ?? (process.env.STUDIO_WORKSPACE
   ? resolve(dataRoot, "templates") : resolve(root, "../../Freyja/Assets/_Project/Studio/Templates")));
 const templateStore = new TemplateStore(templatesRoot);
+const categoryStore = new CategoryStore(templateStore);
 const legacyDocumentsRoot = resolve(dataRoot, "documents");
 const sourceFolderBridgeRoot = resolve(process.env.STUDIO_BRIDGE_ROOT ?? resolve(root, "../../Freyja/Library/FreyjaStudioBridge"));
 const sourceFolderRequestPath = join(sourceFolderBridgeRoot, "folder-selection-request.json");
@@ -125,7 +127,7 @@ async function safePath(base, requested) {
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const staticFiles = new Set(["prop-instances-state.js", "action-panel-state.js", "action-goto.js", "action-catalog-compat.js", "index.html","templates.html", "templates.js", "templates.css",
-  "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-publish-ui-state.js", "action-publish-state.js", "action-timing-state.js", "action-scene-prep.js", "action-timeline.js",
+  "animation-catalog-state.js", "animation-picker.js", "animation-picker.css", "animation-folders-panel.js", "tool-template-state.js", "category-fit.js", "template-fit.js", "template-action.js", "studio-shell.js", "studio-shell.css", "prop-size.js", "app.js", "styles.css", "preview-scene.js", "action-sequence-state.js", "action-event-state.js", "action-lifecycle-state.js", "action-publish-ui-state.js", "action-publish-state.js", "action-timing-state.js", "action-scene-prep.js", "action-timeline.js",
   "attachment-transform.js", "interaction-frame.js", "attachment-preview.js", "authoring-state.js", "source-library-state.js", "workspace-state.js", "capture-preview.html", "capture-preview.js",
   "routine.html", "routine.css", "routine.js", "routine-day-state.js",
   "interaction.html", "interaction.css", "interaction.js", "interaction-editor-state.js", "interaction-editor-view.js", "interaction-playback.js", "interaction-visual.js", "interaction-markers.js", "interaction-publish-state.js", "interaction-publish-ui-state.js"]);
@@ -2415,6 +2417,22 @@ async function handleTemplates(req, res, url) {
     const saved = await templateStore.save(await readBody(req), library);
     return response(res, 201, saved, { ...noStore, ETag: saved.etag });
   }
+  if (url.pathname === "/api/categories" && req.method === "GET") {
+    return response(res, 200, { categories: await categoryStore.list() }, noStore);
+  }
+  if (url.pathname.startsWith("/api/categories/")) {
+    const id = decodeURIComponent(url.pathname.slice("/api/categories/".length));
+    if (req.method === "GET") {
+      const { document, etag } = await categoryStore.read(id);
+      return response(res, 200, { document, etag }, { ...noStore, ETag: etag });
+    }
+    if (req.method === "PUT") {
+      const library = toolLibrary(await readSourceCatalog());
+      const saved = await categoryStore.save(id, await readBody(req), library, { ifMatch: req.headers["if-match"] ?? null });
+      return response(res, 200, saved, { ...noStore, ETag: saved.etag });
+    }
+    throw new TemplateError(405, "Operação de categoria indisponível.");
+  }
   const file = decodeURIComponent(url.pathname.slice("/api/templates/".length));
   if (req.method === "GET") {
     const { document, etag } = await templateStore.read(file);
@@ -2461,7 +2479,8 @@ async function handle(req, res) {
       (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"]))) {
     return response(res, 403, { error: "Origem local inválida." });
   }
-  if (url.pathname === "/api/tools" || url.pathname === "/api/templates" || url.pathname.startsWith("/api/templates/")) {
+  if (url.pathname === "/api/tools" || url.pathname === "/api/templates" || url.pathname.startsWith("/api/templates/") ||
+      url.pathname === "/api/categories" || url.pathname.startsWith("/api/categories/")) {
     // Templates de ferramenta: a origem já é restrita ao loopback acima, então não pedimos a chave de autoria.
     try { await handleTemplates(req, res, url); }
     catch (error) {

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "51b3d60a-2a37-4e23-8cad-efeaec91de2f",
+  "name": "Alça · Pegar · Regador",
+  "revision": "0820dd4c-cf07-4cea-9fe9-b6e37740c438",
+  "animation": {
+    "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+    "localFileId": "7400000",
+    "name": "PickUp_Table"
+  },
+  "prop": {
+    "guid": "b298c149e5b1346ca81e96b7c000325c",
+    "localFileId": "5025199900045544878",
+    "name": "Regador",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.09838146427083735,
+    0.4784394289032614,
+    0.08364068681390051
+  ],
+  "localRotation": [
+    0.10144599852492446,
+    -0.12408399819575663,
+    0.9869899856486722,
+    0.012752999814565008
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    -0.135052,
+    0.392313,
+    0
+  ],
+  "category": "alca"
+}

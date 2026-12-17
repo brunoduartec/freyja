@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "fcf78d9f-c5ca-47ef-89dc-65cc585ee428",
+  "name": "Alça · Pegar · Balde",
+  "revision": "86e3226f-ccba-4a55-a50f-c1b237ad39f2",
+  "animation": {
+    "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+    "localFileId": "7400000",
+    "name": "PickUp_Table"
+  },
+  "prop": {
+    "guid": "826ebb9a2405a464499eea74d99b54b9",
+    "localFileId": "9157383773947639731",
+    "name": "WaterBucket",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    0.028103531380576963,
+    0.3516365919247149,
+    0.02852381400520332
+  ],
+  "localRotation": [
+    0.06271542083186488,
+    -0.7856479483763482,
+    0.6101666752544305,
+    0.08075088613056428
+  ],
+  "localScale": [
+    1.487832,
+    1.487832,
+    1.487832
+  ],
+  "localPivot": [
+    0,
+    0.002709,
+    0.176409
+  ],
+  "category": "alca"
+}

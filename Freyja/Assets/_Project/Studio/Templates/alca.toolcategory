@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.toolcategory",
+  "id": "alca",
+  "name": "Alça",
+  "hand": "LeftHand",
+  "position": [
+    0.014094,
+    0.098335,
+    -0.038909
+  ],
+  "rotation": [
+    0.101446,
+    -0.124084,
+    0.98699,
+    0.012753
+  ],
+  "templates": [
+    {
+      "key": "pegar",
+      "label": "Pegar",
+      "animationId": "78f3864d163274d24afc2cfa04bd9fe3:7400000"
+    },
+    {
+      "key": "segurar",
+      "label": "Segurar",
+      "animationId": "5e220a3c389264677988ae10c5482184:7994627924475153551"
+    },
+    {
+      "key": "caminhar",
+      "label": "Caminhar",
+      "animationId": "5e220a3c389264677988ae10c5482184:-7003542030617561338"
+    }
+  ],
+  "objects": [
+    {
+      "propId": "826ebb9a2405a464499eea74d99b54b9:9157383773947639731",
+      "label": "Balde",
+      "point": [
+        0,
+        0.002709,
+        0.176409
+      ],
+      "rotation": [
+        0.707107,
+        0,
+        0,
+        0.707107
+      ],
+      "scale": 1.487832
+    },
+    {
+      "propId": "b04c81f28ada24f929710a04129b87d9:1743190426735162910",
+      "label": "Cesto",
+      "point": [
+        0,
+        0.49456,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1
+    },
+    {
+      "propId": "b298c149e5b1346ca81e96b7c000325c:5025199900045544878",
+      "label": "Regador",
+      "point": [
+        -0.135052,
+        0.392313,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1
+    }
+  ]
+}
