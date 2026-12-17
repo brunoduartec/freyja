@@ -382,7 +382,15 @@
    "z": 9.5,
    "largura": 6.0,
    "profundidade": 5.0,
-   "tipo": "trab"
+   "tipo": "trab",
+   "construcao": {
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Oficina_Nina_220.prefab",
+     "y": 0,
+     "giro": -90,
+     "ativa": true
+    }
+   }
   },
   {
    "nome": "Salão comunitário e escola",
@@ -448,7 +456,13 @@
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/A2/A2_Tripo_Interior.prefab",
     "y": 0,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Amelia_220.prefab",
+     "y": 0,
+     "giro": 0,
+     "ativa": true
+    }
    }
   },
   {
@@ -477,7 +491,15 @@
    "z": -10.0,
    "largura": 4.0,
    "profundidade": 4.0,
-   "tipo": "trab"
+   "tipo": "trab",
+   "construcao": {
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Galinheiro_Seixas_220.prefab",
+     "y": 0,
+     "giro": -90,
+     "ativa": true
+    }
+   }
   },
   {
    "nome": "Igreja",
@@ -583,7 +605,13 @@
    "construcao": {
     "prefab": "Assets/_Project/Prefabs/CasasTripo147/L4/L4_Tripo_Interior.prefab",
     "y": 0,
-    "giro": 0
+    "giro": 0,
+    "modular": {
+     "prefab": "Assets/_Project/Prefabs/Casa_Joaquim_220.prefab",
+     "y": 0,
+     "giro": 0,
+     "ativa": true
+    }
    }
   }
  ],
