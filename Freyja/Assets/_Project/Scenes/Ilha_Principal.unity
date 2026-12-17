@@ -4562,6 +4562,85 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1216576893}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &33741574
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1150042928}
+    m_Modifications:
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.142
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771091787928289351, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+      propertyPath: m_Name
+      value: Lagarto_Rosa_Walk
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -4161369568681901532, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+--- !u!95 &33741575 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: -4748361991329772099, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+  m_PrefabInstance: {fileID: 33741574}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &33741576 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+  m_PrefabInstance: {fileID: 33741574}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &34150559
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -150179,6 +150258,89 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1397749462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1150042925
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1150042928}
+  - component: {fileID: 1150042927}
+  - component: {fileID: 1150042926}
+  m_Layer: 0
+  m_Name: Lagarto Rosa
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1150042926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150042925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63f019f71918a48c0a0630ad3b402e72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.LizardPatrol
+  animator: {fileID: 33741575}
+  walk: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+  stops:
+  - {x: 351, y: 6.1949325, z: -5}
+  - {x: 355.14005, y: 13.836584, z: 13.428693}
+  - {x: 391, y: 13.790001, z: 23.130001}
+  - {x: 410, y: 10.499964, z: 15.5}
+  - {x: 408.24002, y: 24.275002, z: 39.5}
+  - {x: 388, y: 24.78965, z: 38.5}
+  - {x: 426.15002, y: 16.625, z: 41.22}
+  - {x: 441, y: 11.577629, z: 17}
+  - {x: 432, y: 5.628486, z: -5}
+  - {x: 418.14005, y: 7.4000015, z: -11.070001}
+  - {x: 405, y: 7.040001, z: -1}
+  strideLength: 0.18
+--- !u!195 &1150042927
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150042925}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.11
+  m_Speed: 0.36
+  m_Acceleration: 2.5
+  avoidancePriority: 80
+  m_AngularSpeed: 460
+  m_StoppingDistance: 0.16
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 0
+  m_AutoRepath: 1
+  m_Height: 0.3
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!4 &1150042928
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150042925}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.73275906, z: 0, w: 0.68048817}
+  m_LocalPosition: {x: 405, y: 7.040001, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 33741576}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1151376324
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -287513,3 +287675,4 @@ SceneRoots:
   - {fileID: 527518836}
   - {fileID: 2084500753}
   - {fileID: 260516256}
+  - {fileID: 1150042928}

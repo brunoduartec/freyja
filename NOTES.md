@@ -1,6 +1,10 @@
 # Notas — Freyja (16/12/2026)
-
 ## Estado
+- Lagarto rosa `ea819123`: `TripoAi/Lagarto_Rosa_Walk.glb` tem ciclo `Walk` e rig de 24 ossos. Fonte animada em `Source/Blender/Animais/Lagarto_Rosa/Lagarto_Rosa_Walk.blend`.
+  `Ilha_Principal` usa a navegação v3 para patrulhar os 11 pontos. Volta completa validada em Play Mode acelerado e câmera real em `output/Lagarto-Rosa-PlayMode.png`.
+- Referência low poly em `TripoAi/Galinha-referencia.png`. Spec 221 integrou cinco galinhas marrons e cinco brancas, texturizadas e rigadas no Tripo. Caminhada validada por 60 s junto ao galinheiro dos Seixas.
+- Galo c740f5ce (17/12) em TripoAi/Galo_Rig.glb, 29.950 triângulos, textura 2K e 16 ossos.
+  Fonte em Source/Blender/Galo_Rig.blend. Pesos e poses verificados no Blender, sem importação no Unity. Cópia de 4.000 triângulos em Source/Blender/Animais/Galo/Galo.blend. Bico sem osso e fechado, asas com poucos pesos.
 - `Ilha_Principal` usa só a ilha v3. A antiga saiu na 204.
 - Câmera isométrica com giro, conversa em coluna (215) e interiores revelados (217).
 - Personagem encoberto: círculo nas casas (216) e nas árvores, silhueta em barrancos e muros (218).
@@ -22,18 +26,14 @@
 - Corrigido BOM na resposta de publicação (StudioProofActionPublishBridge).
 - Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
 - Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Commit e push na main em 17/12; falta o ajuste fino dos pontos de pega.
-
 - Playtest de 17/12: aviso de embarque no galpão do píer, relógio ligado por padrão (96 s por dia, F3 pausa), `Marcadores` somem ao jogar (`EditorOnlyMarkers`) e o E prefere quem está à frente (`ConversationCost`).
-
 ## Pendente
 - 221 (Dia de Artur): spec na branch `221-dia-de-artur`. Implementar só depois do playtest do protótipo web (161).
 - Erro raro na rotina da Helena: `residual_cleanup_failed: intent_replaced`, causa não isolada.
-- Spec 220: Amélia, Joaquim, oficina da Nina e galinheiro dos Seixas em prefabs modulares na Ilha_Principal.
-- Play Mode validou percursos e corte de interior. Acesso à oficina pela escadaria da igreja. Aguardando avaliação.
+- Spec 220: Amélia, Joaquim, oficina da Nina e galinheiro dos Seixas em prefabs modulares na Ilha_Principal. Play Mode validou percursos e corte de interior. Acesso à oficina pela escadaria da igreja. Aguardando avaliação.
 - Avaliação da 218 e do círculo nas árvores (`TreeCover.cs`; árvore nova precisa de malha com Read/Write).
 - 199: luminárias e geração em cópia (T006, T009–T012).
 - 208, 209 e 210: avaliação em movimento.
-
 ## Cuidados
 - `BuildTerrain174.Build` apaga NPCs e rotinas colocados à mão.
 - Não apagar `Island023Tripo`, os materiais de `Island023` nem `Relevo037`.
