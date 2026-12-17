@@ -30,6 +30,8 @@ namespace Freyja.Diagnostics
         private bool restoreCapture;
         private bool showColliders;
         private Vector2 cameraScroll;
+        private DayTransitionSequence dayTransition;
+        private OpeningSequence opening;
 
         private void OnEnable()
         {
@@ -44,6 +46,8 @@ namespace Freyja.Diagnostics
             }
 
             physicsOverlay = new PhysicsDebugOverlay(colliderShader);
+            dayTransition = FindFirstObjectByType<DayTransitionSequence>();
+            opening = FindFirstObjectByType<OpeningSequence>();
             timeSlider.onValueChanged.AddListener(HoldAt);
             noonButton.onClick.AddListener(SelectNoon);
             midnightButton.onClick.AddListener(SelectMidnight);
@@ -135,6 +139,20 @@ namespace Freyja.Diagnostics
             GUI.color = previous;
             GUILayout.BeginArea(area, GUI.skin.box);
             cameraScroll = GUILayout.BeginScrollView(cameraScroll);
+            if (dayTransition != null)
+            {
+                GUILayout.Label("Virada do dia");
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Sem morte")) PlayTransition(false, false);
+                if (GUILayout.Button("Com morte")) PlayTransition(true, false);
+                if (GUILayout.Button("Possessão")) PlayTransition(false, true);
+                GUILayout.EndHorizontal();
+            }
+            if (opening != null && GUILayout.Button("Abertura: tempestade e chegada"))
+            {
+                Close();
+                opening.Play();
+            }
             GUILayout.Label("Câmera experimental");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Original")) rig.SetExperimental(false);
@@ -190,6 +208,12 @@ namespace Freyja.Diagnostics
         {
             GUILayout.Label($"{label}: {value:F2}");
             return GUILayout.HorizontalSlider(value, min, max);
+        }
+
+        private void PlayTransition(bool death, bool possessed)
+        {
+            Close();
+            dayTransition.Play(death ? dayTransition.RandomVictim() : null, possessed);
         }
 
         private void Close() => SetPanelOpen(false);

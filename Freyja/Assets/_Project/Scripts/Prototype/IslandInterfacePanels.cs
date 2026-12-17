@@ -22,6 +22,8 @@ namespace Freyja.Prototype
         [SerializeField] private Transform player;
         [SerializeField] private Transform boardingNotice;
         [SerializeField, Min(0.5f)] private float inspectionRange = 2f;
+        [Tooltip("Toca ao escolher Novo jogo. Vazio: vai direto ao cais.")]
+        [SerializeField] private OpeningSequence opening;
 
         private static readonly Color Ivory = new Color32(248, 238, 217, 255);
         private static readonly Color Ink = IslandUiArt.Ink;
@@ -243,7 +245,12 @@ namespace Freyja.Prototype
 
         private void ActivateMenu(int option)
         {
-            if (option == 0) Close(true);
+            if (option == 0)
+            {
+                bool newGame = panel == Panel.Title;
+                Close(true);
+                if (newGame && opening != null) opening.Play();
+            }
             else if (option == 1)
             {
                 returnTo = panel;
