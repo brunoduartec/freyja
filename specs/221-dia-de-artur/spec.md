@@ -18,8 +18,8 @@ Primeiro ciclo jogável completo no Unity: um dia com começo, investigação, d
 - **FR-003 Caminho até a lagarta.** Rosa (E13), Caio (E14) ou o rastro rosa na horta (E15) indicam o lugar. Joaquim (E24) ou Rosa (E25) contam que ela cura. A lagarta pode ser pega após qualquer uma de E13–E15 e aparece no inventário.
 - **FR-004 Entrega.** Com a lagarta em posse, a conversa oferece entregá-la e abre a tela de entrega existente, com peças opcionais do caderno. Duas pistas de origens distintas tornam a escolha "sustentada". Sem elas, a entrega certa também cura e fica registrada como chute.
 - **FR-005 Fim e reinício.** Usar a tela de fim de dia existente. "Começar novo dia" zera relógio, caderno, inventário, lagarta, sinais e moradores, com novo sorteio.
-- **FR-007 Cena do corpo.** Corte curto (alguns segundos, sem controle do jogador) com câmera fixa e luz baixa. Pontos candidatos cadastrados como os da lagarta, longe de paredes e da água. Pose de caído: último quadro de um clipe de morte do pacote de animações, se existir; senão, pose estática feita no Blender. A morte em si nunca aparece.
-- **FR-006 Dados e regras.** Textos e pistas vêm do caso `dia1`. As regras ficam separadas da cena, testáveis em EditMode com semente fixa.
+- **FR-006 Cena do corpo.** Corte curto (alguns segundos, sem controle do jogador) com câmera fixa e luz baixa. Pontos candidatos cadastrados como os da lagarta, longe de paredes e da água. Pose de caído: último quadro de um clipe de morte do pacote de animações, se existir; senão, pose estática feita no Blender. A morte em si nunca aparece.
+- **FR-007 Dados e regras.** Textos e pistas vêm do caso `dia1`. As regras ficam separadas da cena, testáveis em EditMode com semente fixa.
 
 ## Fora do escopo
 
