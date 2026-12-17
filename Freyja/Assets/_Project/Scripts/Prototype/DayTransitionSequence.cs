@@ -80,6 +80,7 @@ namespace Freyja.Prototype
         private float cardTop;
         private bool recapture;
         private bool holdsSession;
+        private bool dawnOnly;
 
         public bool IsPlaying { get; private set; }
 
@@ -91,9 +92,7 @@ namespace Freyja.Prototype
         /// <returns>Falso se outra tela estiver aberta ou se a vítima não estiver cadastrada.</returns>
         public bool Play(string victimName = null, bool possessed = false, Action onFinished = null)
         {
-            if (IsPlaying || !isActiveAndEnabled || session == null || !session.IsInitialized || session.IsModalOpen ||
-                session.CameraRig == null || clock == null || rooster == null || wideView == null || closeView == null)
-                return false;
+            if (!CanPlay) return false;
 
             Victim victim = default;
             if (victimName != null)
@@ -106,12 +105,43 @@ namespace Freyja.Prototype
                 }
             }
 
+            Begin(onFinished);
+            dawnOnly = false;
+            StartCoroutine(Run(victim, victimName != null, possessed));
+            return true;
+        }
+
+        /// <summary>Só o galo, a partir do escuro e sem "Novo dia": encerra a abertura do Dia 1 (spec 222).</summary>
+        public bool PlayDawn(bool possessed, Action onFinished = null)
+        {
+            if (!CanPlay) return false;
+            Begin(onFinished);
+            dawnOnly = true;
+            shade = 1f;
+            labelAlpha = 0f;
+            StartCoroutine(RunDawn(possessed));
+            return true;
+        }
+
+        /// <summary>Pula o que falta do galo e entrega o mesmo estado final. Vale só na abertura.</summary>
+        public void SkipDawn()
+        {
+            if (!IsPlaying || !dawnOnly) return;
+            StopAllCoroutines();
+            if (voice != null) voice.Stop();
+            StartCoroutine(Finish());
+        }
+
+        private bool CanPlay => !IsPlaying && isActiveAndEnabled && session != null && session.IsInitialized &&
+            !session.IsModalOpen && session.CameraRig != null && clock != null && rooster != null && wideView != null &&
+            closeView != null;
+
+        private void Begin(Action onFinished)
+        {
             finished = onFinished;
             recapture = session.IsCaptured;
             session.SetModalOpen(true);
             IsPlaying = holdsSession = true;
-            StartCoroutine(Run(victim, victimName != null, possessed));
-            return true;
         }
 
         private IEnumerator Run(Victim victim, bool death, bool possessed)
@@ -139,20 +169,26 @@ namespace Freyja.Prototype
             }
 
             yield return Animate(fadeSeconds * .5f, t => labelAlpha = 1f - t);
+            label = "Novo dia";
+            cardTop = .1f; // No céu, sem cobrir o galinheiro.
+            yield return RunDawn(possessed);
+        }
+
+        private IEnumerator RunDawn(bool possessed)
+        {
             clock.PreviewHour = dawnHour;
             SetOutline(possessed);
             rooster.Play(IdleState, 0, 0f);
             Frame(0f, true);
-            label = "Novo dia";
-            cardTop = .1f; // No céu, sem cobrir o galinheiro.
-            yield return Animate(fadeSeconds, t => { labelAlpha = t; shade = 1f - t; });
-            yield return new WaitForSeconds(newDayCardSeconds);
+            float card = dawnOnly ? 0f : 1f;
+            yield return Animate(fadeSeconds, t => { labelAlpha = t * card; shade = 1f - t; });
+            if (!dawnOnly) yield return new WaitForSeconds(newDayCardSeconds);
 
             bool sang = false;
             float length = Mathf.Max(zoomSeconds, crowDelay + crowSeconds);
             for (float time = 0f; time < length; time += Time.deltaTime)
             {
-                labelAlpha = 1f - Mathf.Clamp01(time / .5f);
+                labelAlpha = card * (1f - Mathf.Clamp01(time / .5f));
                 Frame(Mathf.SmoothStep(0f, 1f, time / zoomSeconds), false);
                 if (!sang && time >= crowDelay)
                 {
@@ -162,7 +198,13 @@ namespace Freyja.Prototype
                 yield return null;
             }
 
-            yield return Animate(fadeSeconds * .6f, t => shade = t);
+            yield return Finish();
+        }
+
+        private IEnumerator Finish()
+        {
+            float from = shade;
+            yield return Animate(fadeSeconds * .6f, t => shade = Mathf.Lerp(from, 1f, t));
             yield return AdvanceCalendar();
             ReleaseSession();
             yield return Animate(fadeSeconds, t => shade = 1f - t);

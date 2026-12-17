@@ -22,12 +22,12 @@ namespace Freyja.Prototype
                 "O que você está achando da ilha?",
                 "Linda. Mas três pessoas já me perguntaram que horas a gente vai embora. E uma me deu pão para a viagem.",
                 "Lara");
-            yield return Line("Amigo de verde", "Breno", "Se alguém perguntar, a ideia de atracar foi sua.",
+            yield return Line("Amigo de verde", "Breno", "Se alguém perguntar, o remo já estava assim.",
                 "Quer ir embora?",
                 "Depois do almoço. Ou depois de descobrir quem faz o almoço.", "Breno");
 
             // Casas baixas
-            yield return Line("Artur Marçal", "Artur", "Ainda está claro. Dá tempo de soltar as amarras.",
+            yield return Line("Artur Marçal", "Artur", "Esse bote não volta ao mar assim. Conserte logo, enquanto há luz.",
                 "Que horas são?",
                 "Hora de anotar no caderno. Vocês chegaram... e ainda não saíram.");
             yield return Line("Rosa Marçal", "Rosa", "Comeu? Não minta, eu vejo pela cara.",

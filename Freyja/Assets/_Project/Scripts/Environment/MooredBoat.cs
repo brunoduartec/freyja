@@ -10,6 +10,10 @@ namespace Freyja.Environment
         private Quaternion heading;
         private float amplitude;
 
+        internal Vector3 Berth => berth;
+        internal Quaternion Heading => heading;
+        internal float Amplitude => amplitude;
+
         private void Awake()
         {
             berth = transform.position;
@@ -19,16 +23,7 @@ namespace Freyja.Environment
 
         private void LateUpdate()
         {
-            // Same world-space phases and derivatives as ShelteredSea.shader.
-            float time = Time.timeSinceLevelLoad;
-            float a = .43f * berth.x + .20f * berth.z - 1.04f * time;
-            float b = -.19f * berth.x + .36f * berth.z - .76f * time;
-            float height = amplitude * (.72f * Mathf.Sin(a) + .28f * Mathf.Sin(b));
-            float da = amplitude * .72f * Mathf.Cos(a) * tiltResponse;
-            float db = amplitude * .28f * Mathf.Cos(b) * tiltResponse;
-            var normal = new Vector3(-.43f * da + .19f * db, 1, -.20f * da - .36f * db);
-            transform.SetPositionAndRotation(berth + Vector3.up * height,
-                Quaternion.FromToRotation(Vector3.up, normal.normalized) * heading);
+            SeaSwell.Float(transform, berth, heading, amplitude, Time.timeSinceLevelLoad, tiltResponse);
         }
     }
 }

@@ -31,6 +31,7 @@ namespace Freyja.Diagnostics
         private bool showColliders;
         private Vector2 cameraScroll;
         private DayTransitionSequence dayTransition;
+        private OpeningSequence opening;
 
         private void OnEnable()
         {
@@ -46,6 +47,7 @@ namespace Freyja.Diagnostics
 
             physicsOverlay = new PhysicsDebugOverlay(colliderShader);
             dayTransition = FindFirstObjectByType<DayTransitionSequence>();
+            opening = FindFirstObjectByType<OpeningSequence>();
             timeSlider.onValueChanged.AddListener(HoldAt);
             noonButton.onClick.AddListener(SelectNoon);
             midnightButton.onClick.AddListener(SelectMidnight);
@@ -145,6 +147,11 @@ namespace Freyja.Diagnostics
                 if (GUILayout.Button("Com morte")) PlayTransition(true, false);
                 if (GUILayout.Button("Possessão")) PlayTransition(false, true);
                 GUILayout.EndHorizontal();
+            }
+            if (opening != null && GUILayout.Button("Abertura: tempestade e chegada"))
+            {
+                Close();
+                opening.Play();
             }
             GUILayout.Label("Câmera experimental");
             GUILayout.BeginHorizontal();

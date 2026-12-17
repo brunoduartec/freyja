@@ -1,0 +1,520 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Freyja.Environment;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+
+namespace Freyja.Prototype
+{
+    /// <summary>
+    /// Abertura do jogo (spec 222): tempestade em mar aberto, clarão, chegada calma, desembarque no píer e, só com
+    /// os três em terra, o galo vermelho de <see cref="DayTransitionSequence"/>. Termina com o controle no cais.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class OpeningSequence : MonoBehaviour
+    {
+        [Serializable]
+        private struct Shot
+        {
+            [Tooltip("Posição da câmera no referencial do bote parado (Z: proa).")]
+            public Vector3 From, To;
+            public Vector3 Focus;
+            [Range(10f, 70f)] public float Fov;
+            [Min(.1f)] public float Seconds;
+        }
+
+        private static readonly int WaveHeight = Shader.PropertyToID("_WaveHeight");
+        private static readonly int WaterClock = Shader.PropertyToID("_PreviewTime");
+        private static readonly int Wind = Shader.PropertyToID("_FreyjaWind");
+        private static readonly int WindGust = Shader.PropertyToID("_FreyjaWindGust");
+        private static readonly Color Night = new Color(.003f, .005f, .008f, 1f);
+
+        [SerializeField] private CaisSessionController session;
+        [SerializeField] private CoastalDayNight clock;
+        [SerializeField] private DayTransitionSequence dawn;
+
+        [Header("Elenco e bote")]
+        [SerializeField] private GameObject stage;
+        [SerializeField] private Transform boat;
+        [SerializeField] private MeshFilter hull;
+        [SerializeField] private Mesh intactHull;
+        [SerializeField] private Mesh damagedHull;
+        [SerializeField] private BoatPassenger[] passengers = Array.Empty<BoatPassenger>();
+        [SerializeField] private MooredBoat mooredBoat;
+        [Tooltip("Jogador e moradores: ninguém vê a chegada, e os três não aparecem em dobro.")]
+        [SerializeField] private Transform[] absent = Array.Empty<Transform>();
+
+        [Header("Tempestade")]
+        [SerializeField] private Vector3 openSea = new Vector3(800f, 0f, -250f);
+        [SerializeField, Range(0f, 360f)] private float stormHeading = 250f;
+        [SerializeField] private Renderer calmSea;
+        [SerializeField] private Material stormSea;
+        [SerializeField] private Material boatMask;
+        [SerializeField, Range(0f, 2f)] private float waveHeight = .95f;
+        [SerializeField, Range(.5f, 3f)] private float waveSpeed = 1.5f;
+        [SerializeField] private GameObject weather;
+        [SerializeField] private LineRenderer bolt;
+        [SerializeField] private Light lantern;
+        [SerializeField] private Shot[] stormShots = Array.Empty<Shot>();
+        [SerializeField] private float[] strikes = { 2.2f, 6.4f, 9.6f };
+
+        [Header("Chegada")]
+        [SerializeField, Range(0f, 24f)] private float arrivalHour = 6.4f;
+        [SerializeField] private Vector3 approach = new Vector3(0f, 0f, -13f);
+        [SerializeField] private Shot arrivalShot;
+        [SerializeField] private Transform pierView;
+        [SerializeField, Range(10f, 70f)] private float pierFov = 40f;
+        [SerializeField] private Transform[] landings = Array.Empty<Transform>();
+        [SerializeField, Min(.1f)] private float walkSpeed = 1.15f;
+        [SerializeField, Min(.1f)] private float landingSeconds = 4.5f;
+
+        [Header("Sons provisórios")]
+        [SerializeField] private AudioSource ambience;
+        [SerializeField] private AudioSource thunder;
+        [SerializeField] private AudioClip stormLoop;
+        [SerializeField] private AudioClip thunderClap;
+        [SerializeField] private AudioClip calmLoop;
+
+        private readonly List<Renderer> hidden = new List<Renderer>();
+        private Action finished;
+        private Material sea;
+        private Mesh seaMesh, maskMesh;
+        private GameObject seaPatch, mask;
+        private GUIStyle hint;
+        private bool storm, holdsSession, handedOver, recapture;
+        private float flash, shade, white, startedAt, stormTime;
+
+        public bool IsPlaying { get; private set; }
+
+        /// <returns>Falso se outra tela estiver aberta ou se a cena estiver incompleta.</returns>
+        public bool Play(Action onFinished = null)
+        {
+            if (IsPlaying || !isActiveAndEnabled || session == null || !session.IsInitialized || session.IsModalOpen ||
+                session.CameraRig == null || clock == null || dawn == null || dawn.IsPlaying) return false;
+            if (stage == null || boat == null || mooredBoat == null || pierView == null || stormShots.Length == 0 ||
+                passengers.Length == 0 || landings.Length < passengers.Length)
+            {
+                Debug.LogError("Abertura: referência de cena ausente.", this);
+                return false;
+            }
+
+            finished = onFinished;
+            recapture = session.IsCaptured;
+            session.SetModalOpen(true);
+            IsPlaying = holdsSession = true;
+            handedOver = false;
+            startedAt = Time.unscaledTime;
+            shade = 1f;
+            white = flash = 0f;
+            StartCoroutine(Run());
+            return true;
+        }
+
+        private IEnumerator Run()
+        {
+            Hide(mooredBoat.transform);
+            foreach (Transform group in absent) Hide(group);
+            stage.SetActive(true);
+
+            StartStorm();
+            float length = 0f;
+            foreach (Shot shot in stormShots) length += shot.Seconds;
+            StartCoroutine(Strike(length));
+            float elapsed = 0f;
+            foreach (Shot shot in stormShots)
+                for (float time = 0f; time < shot.Seconds; time += Time.deltaTime, elapsed += Time.deltaTime)
+                {
+                    shade = 1f - Mathf.SmoothStep(0f, 1f, elapsed / 1.2f);
+                    RideStorm();
+                    Aim(shot, time / shot.Seconds, openSea, Quaternion.Euler(0f, stormHeading, 0f), time <= 0f, .45f);
+                    yield return null;
+                }
+
+            // O raio final cega a tela. Tudo muda no auge do branco.
+            for (float time = 0f; time < .12f; time += Time.deltaTime)
+            {
+                white = time / .12f;
+                RideStorm();
+                yield return null;
+            }
+            white = 1f;
+            EndStorm();
+            StartArrival();
+            for (float time = 0f; time < arrivalShot.Seconds; time += Time.deltaTime)
+            {
+                white = 1f - Mathf.SmoothStep(0f, 1f, (time - .5f) / 1.4f);
+                Sail(time / (arrivalShot.Seconds - .8f));
+                Aim(arrivalShot, time / arrivalShot.Seconds, mooredBoat.Berth, Heading, time <= 0f, 0f);
+                yield return null;
+            }
+            white = 0f;
+            yield return Fade(1f, .3f);
+
+            StartLanding();
+            for (float time = 0f; time < landingSeconds; time += Time.deltaTime)
+            {
+                shade = Mathf.Max(1f - time / .3f, (time - landingSeconds + .5f) / .5f);
+                Sail(1f);
+                foreach (BoatPassenger passenger in passengers)
+                    passenger.transform.position += passenger.transform.forward * (walkSpeed * Time.deltaTime);
+                yield return null;
+            }
+            HandOver();
+        }
+
+        private Quaternion Heading => Quaternion.LookRotation(mooredBoat.Heading * Vector3.right);
+
+        private void Update()
+        {
+            if (!IsPlaying || Time.unscaledTime - startedAt < .5f || !SkipPressed()) return;
+            if (handedOver)
+            {
+                dawn.SkipDawn();
+                return;
+            }
+            HandOver();
+            dawn.SkipDawn();
+        }
+
+        private static bool SkipPressed()
+        {
+            Keyboard keyboard = Keyboard.current;
+            Gamepad pad = Gamepad.current;
+            return keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame ||
+                       keyboard.escapeKey.wasPressedThisFrame) ||
+                   pad != null && (pad.buttonSouth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame);
+        }
+
+        // Os três já estão em terra: desmonta a cena e passa a sessão ao galo, que entrega o controle às 8h.
+        private void HandOver()
+        {
+            Dismantle();
+            ReleaseSession();
+            handedOver = true;
+            if (dawn.PlayDawn(true, Complete)) return;
+            Debug.LogError("Abertura: o galo do amanhecer não pôde tocar.", this);
+            Complete();
+        }
+
+        private void Complete()
+        {
+            IsPlaying = false;
+            Action callback = finished;
+            finished = null;
+            callback?.Invoke();
+        }
+
+        private void StartStorm()
+        {
+            storm = true;
+            stormTime = 20f;
+            clock.PreviewHour = 0f;
+            hull.sharedMesh = intactHull;
+            weather.SetActive(true);
+            weather.transform.position = openSea;
+            if (lantern != null) lantern.enabled = true;
+            if (calmSea != null && !calmSea.forceRenderingOff)
+            {
+                calmSea.forceRenderingOff = true;
+                hidden.Add(calmSea);
+            }
+            sea = new Material(stormSea);
+            seaMesh = BuildSea(150f, 220);
+            seaPatch = Show("Mar da tempestade", seaMesh, sea, transform);
+            seaPatch.transform.position = new Vector3(openSea.x, 0f, openSea.z);
+            maskMesh = BuildMask();
+            mask = Show("Água fora do bote", maskMesh, boatMask, boat);
+            foreach (BoatPassenger passenger in passengers)
+            {
+                passenger.Brace = 1f;
+                passenger.Sit();
+            }
+            RideStorm();
+            PlayLoop(stormLoop);
+        }
+
+        private void RideStorm()
+        {
+            stormTime += Time.deltaTime * waveSpeed;
+            Vector4 wind = Shader.GetGlobalVector(Wind);
+            float gust = Mathf.Clamp01(Shader.GetGlobalVector(WindGust).y);
+            // Mesma escala de WindAmplitudeScale() no shader, para o casco acompanhar a superfície.
+            float scale = 1f + Mathf.Clamp01(wind.z) * (.12f + .04f * Mathf.Sin(wind.w) * gust);
+            sea.SetFloat(WaveHeight, waveHeight);
+            sea.SetFloat(WaterClock, stormTime);
+            SeaSwell.Float(boat, openSea, Quaternion.Euler(0f, stormHeading, 0f), waveHeight * scale, stormTime, 1.15f);
+        }
+
+        private void EndStorm()
+        {
+            storm = false;
+            flash = 0f;
+            if (bolt != null) bolt.enabled = false;
+            if (weather != null) weather.SetActive(false);
+            if (lantern != null) lantern.enabled = false;
+            if (calmSea != null && hidden.Remove(calmSea)) calmSea.forceRenderingOff = false;
+            Destroy(seaPatch);
+            Destroy(mask);
+            Destroy(sea);
+            Destroy(seaMesh);
+            Destroy(maskMesh);
+        }
+
+        private void StartArrival()
+        {
+            clock.PreviewHour = arrivalHour;
+            hull.sharedMesh = damagedHull;
+            foreach (BoatPassenger passenger in passengers) passenger.Brace = 0f;
+            Sail(0f);
+            PlayLoop(calmLoop);
+        }
+
+        private void Sail(float progress)
+        {
+            float left = 1f - Mathf.Clamp01(progress);
+            Vector3 position = mooredBoat.Berth + Heading * (approach * (left * left));
+            SeaSwell.Float(boat, position, Heading, mooredBoat.Amplitude, Time.timeSinceLevelLoad);
+        }
+
+        private void StartLanding()
+        {
+            for (int i = 0; i < passengers.Length; i++)
+            {
+                passengers[i].Walk();
+                passengers[i].transform.SetPositionAndRotation(landings[i].position, landings[i].rotation);
+            }
+            session.CameraRig.ShowConversation(pierView.position, pierView.rotation, pierFov);
+            session.CameraRig.Tick(1f);
+        }
+
+        private void Aim(Shot shot, float progress, Vector3 origin, Quaternion heading, bool cut, float shake)
+        {
+            float ease = Mathf.SmoothStep(0f, 1f, progress);
+            Vector3 eye = origin + heading * Vector3.Lerp(shot.From, shot.To, ease);
+            Vector3 focus = boat.position + heading * shot.Focus;
+            float time = Time.time * 1.6f;
+            eye += new Vector3(Mathf.PerlinNoise(time, 0f) - .5f, Mathf.PerlinNoise(0f, time) - .5f, 0f) * shake;
+            if (storm) eye.y += (boat.position.y - origin.y) * .5f;
+            Vector3 up = Quaternion.AngleAxis((Mathf.PerlinNoise(time * .6f, 5f) - .5f) * shake * 14f, focus - eye) * Vector3.up;
+            session.CameraRig.ShowConversation(eye, Quaternion.LookRotation(focus - eye, up), shot.Fov);
+            if (cut) session.CameraRig.Tick(1f);
+        }
+
+        private IEnumerator Strike(float length)
+        {
+            float start = Time.time;
+            foreach (float moment in strikes)
+            {
+                while (storm && Time.time - start < moment) yield return null;
+                if (!storm) yield break;
+                StartCoroutine(Flash());
+            }
+            while (storm && Time.time - start < length - .05f) yield return null;
+            if (storm && thunder != null && thunderClap != null) thunder.PlayOneShot(thunderClap);
+        }
+
+        private IEnumerator Flash()
+        {
+            DrawBolt();
+            bool rumbled = false;
+            for (float time = 0f; storm && time < 1.2f; time += Time.deltaTime)
+            {
+                flash = Mathf.Max(Mathf.Exp(-time * 10f), time > .16f ? .85f * Mathf.Exp(-(time - .16f) * 6f) : 0f);
+                if (bolt != null) bolt.enabled = time < .07f || time > .16f && time < .3f;
+                if (!rumbled && time > .45f)
+                {
+                    rumbled = true;
+                    if (thunder != null && thunderClap != null) thunder.PlayOneShot(thunderClap, .7f);
+                }
+                yield return null;
+            }
+            flash = 0f;
+            if (bolt != null) bolt.enabled = false;
+        }
+
+        // Atrás do bote, dentro do quadro e do alcance da câmera.
+        private void DrawBolt()
+        {
+            if (bolt == null) return;
+            Transform view = session.CameraRig.ViewCamera.transform;
+            Vector3 ahead = Vector3.ProjectOnPlane(view.forward, Vector3.up).normalized;
+            Vector3 side = Vector3.Cross(Vector3.up, ahead);
+            Vector3 foot = view.position + ahead * 120f + side * UnityEngine.Random.Range(-22f, 22f);
+            foot.y = 0f;
+            const int points = 14;
+            bolt.positionCount = points;
+            float drift = 0f;
+            for (int i = 0; i < points; i++)
+            {
+                bolt.SetPosition(i, foot + side * drift + Vector3.up * (62f * (1f - i / (points - 1f))));
+                drift += UnityEngine.Random.Range(-4.5f, 4.5f);
+            }
+        }
+
+        // CoastalDayNight refaz céu e luz a cada Update. O que muda aqui vale só para o quadro da tempestade.
+        private void LateUpdate()
+        {
+            if (!storm) return;
+            Material sky = RenderSettings.skybox;
+            Color Lit(Color dark, Color bright) => Color.Lerp(dark, bright, flash);
+            sky.SetColor("_Zenith", Lit(new Color(.018f, .026f, .045f), new Color(.40f, .46f, .62f)));
+            sky.SetColor("_Middle", Lit(new Color(.035f, .052f, .080f), new Color(.60f, .68f, .84f)));
+            sky.SetColor("_Horizon", Lit(new Color(.060f, .085f, .115f), new Color(.78f, .85f, .96f)));
+            sky.SetColor("_CloudLight", Lit(new Color(.085f, .105f, .140f), new Color(.92f, .95f, 1f)));
+            sky.SetColor("_CloudShade", Lit(new Color(.030f, .042f, .065f), new Color(.45f, .52f, .68f)));
+            sky.SetColor("_SolarTint", Color.black);
+            // Sol fictício logo acima do horizonte e fora do quadro: sem lua nem estrelas na tempestade.
+            Vector3 back = -session.CameraRig.ViewCamera.transform.forward;
+            sky.SetVector("_SolarDirection", new Vector3(back.x, .06f, back.z).normalized);
+
+            Color ambient = Lit(new Color(.15f, .20f, .29f), new Color(.75f, .82f, 1f));
+            RenderSettings.ambientSkyColor = ambient;
+            RenderSettings.ambientEquatorColor = ambient * .8f;
+            RenderSettings.ambientGroundColor = ambient * .55f;
+            Light sun = RenderSettings.sun;
+            sun.transform.rotation = Quaternion.Euler(38f, stormHeading + 130f, 0f);
+            sun.color = new Color(.72f, .82f, 1f);
+            sun.intensity = .16f + flash * 1.5f;
+            sun.shadowStrength = .6f;
+        }
+
+        private static GameObject Show(string name, Mesh mesh, Material material, Transform parent)
+        {
+            var item = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+            item.transform.SetParent(parent, false);
+            item.GetComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = item.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            return item;
+        }
+
+        // O mar da ilha tem um vértice a cada 3–4 m, pouco para ondas altas.
+        private static Mesh BuildSea(float halfSize, int cells)
+        {
+            int row = cells + 1;
+            var vertices = new Vector3[row * row];
+            var triangles = new int[cells * cells * 6];
+            for (int z = 0; z < row; z++)
+                for (int x = 0; x < row; x++)
+                    vertices[z * row + x] = new Vector3(x * 2f / cells - 1f, 0f, z * 2f / cells - 1f) * halfSize;
+            for (int z = 0, t = 0; z < cells; z++)
+                for (int x = 0; x < cells; x++)
+                {
+                    int i = z * row + x;
+                    triangles[t++] = i; triangles[t++] = i + row; triangles[t++] = i + 1;
+                    triangles[t++] = i + 1; triangles[t++] = i + row; triangles[t++] = i + row + 1;
+                }
+            var mesh = new Mesh { name = "Mar da tempestade", vertices = vertices, triangles = triangles };
+            mesh.RecalculateNormals();
+            mesh.bounds = new Bounds(Vector3.zero, new Vector3(halfSize * 2f, 8f, halfSize * 2f));
+            return mesh;
+        }
+
+        // Tampa invisível na altura da borda: a onda não aparece dentro do casco.
+        private static Mesh BuildMask()
+        {
+            var outline = new[] { new Vector2(1.72f, .03f), new Vector2(1.4f, .28f), new Vector2(1f, .45f), new Vector2(.5f, .57f),
+                new Vector2(0f, .61f), new Vector2(-.5f, .60f), new Vector2(-1.2f, .50f), new Vector2(-1.7f, .34f) };
+            var vertices = new Vector3[outline.Length * 2];
+            var triangles = new List<int>();
+            for (int i = 0; i < outline.Length; i++)
+            {
+                vertices[i * 2] = new Vector3(-outline[i].y, .55f, outline[i].x);
+                vertices[i * 2 + 1] = new Vector3(outline[i].y, .55f, outline[i].x);
+                if (i == 0) continue;
+                int a = i * 2 - 2;
+                triangles.AddRange(new[] { a, a + 1, a + 2, a + 1, a + 3, a + 2 });
+            }
+            var mesh = new Mesh { name = "Borda do bote", vertices = vertices };
+            mesh.SetTriangles(triangles, 0);
+            return mesh;
+        }
+
+        private void PlayLoop(AudioClip clip)
+        {
+            if (ambience == null) return;
+            ambience.Stop();
+            ambience.clip = clip;
+            ambience.loop = true;
+            if (clip != null) ambience.Play();
+        }
+
+        private IEnumerator Fade(float target, float seconds)
+        {
+            float from = shade;
+            for (float time = 0f; time < seconds; time += Time.deltaTime)
+            {
+                shade = Mathf.Lerp(from, target, time / seconds);
+                Sail(1f);
+                yield return null;
+            }
+            shade = target;
+        }
+
+        private void Hide(Transform root)
+        {
+            if (root == null) return;
+            foreach (Renderer part in root.GetComponentsInChildren<Renderer>(true))
+            {
+                if (part.forceRenderingOff) continue;
+                part.forceRenderingOff = true;
+                hidden.Add(part);
+            }
+        }
+
+        private void Dismantle()
+        {
+            StopAllCoroutines();
+            if (storm) EndStorm();
+            if (ambience != null) ambience.Stop();
+            if (thunder != null) thunder.Stop();
+            foreach (BoatPassenger passenger in passengers) passenger.Stop();
+            if (stage != null) stage.SetActive(false);
+            foreach (Renderer part in hidden)
+                if (part != null) part.forceRenderingOff = false;
+            hidden.Clear();
+            shade = white = flash = 0f;
+        }
+
+        private void ReleaseSession()
+        {
+            if (!holdsSession) return;
+            holdsSession = false;
+            if (clock != null) clock.PreviewHour = null;
+            if (session == null) return;
+            if (session.CameraRig != null) session.CameraRig.EndConversation();
+            session.SetModalOpen(false, recapture);
+        }
+
+        private void OnDisable()
+        {
+            if (!IsPlaying) return;
+            Dismantle();
+            ReleaseSession();
+            IsPlaying = false;
+            finished = null;
+        }
+
+        private void OnGUI()
+        {
+            if (!IsPlaying || Event.current.type != EventType.Repaint) return;
+            GUI.depth = -110;
+            var screen = new Rect(0f, 0f, Screen.width, Screen.height);
+            if (shade > 0f) IslandUiArt.Fill(screen, new Color(Night.r, Night.g, Night.b, Mathf.Clamp01(shade)));
+            if (white > 0f) IslandUiArt.Fill(screen, new Color(1f, 1f, 1f, Mathf.Clamp01(white)));
+
+            float age = Time.unscaledTime - startedAt;
+            float visible = Mathf.Clamp01((age - 1.5f) / .6f) * Mathf.Clamp01((6f - age) / .6f) * .75f;
+            if (visible <= 0f) return;
+            hint ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerRight };
+            hint.fontSize = Mathf.RoundToInt(Screen.height * .03f);
+            Color ivory = IslandUiArt.Ivory;
+            hint.normal.textColor = new Color(ivory.r, ivory.g, ivory.b, visible);
+            float margin = Screen.height * .04f;
+            GUI.Label(new Rect(0f, 0f, Screen.width - margin, Screen.height - margin), "Espaço para pular", hint);
+        }
+    }
+}
