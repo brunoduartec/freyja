@@ -47,6 +47,8 @@ namespace Freyja.Prototype
         [SerializeField] private Victim[] victims = Array.Empty<Victim>();
         [SerializeField] private AnimationClip fallenPose;
         [SerializeField] private Transform[] bodySpots = Array.Empty<Transform>();
+        [SerializeField] private Material blood;
+        [SerializeField, Min(.1f)] private float poolRadius = .8f;
         [SerializeField] private Vector3 bodyCameraOffset = new Vector3(2.4f, 1.9f, -2.6f);
         [SerializeField, Range(10f, 70f)] private float bodyFov = 42f;
 
@@ -69,6 +71,7 @@ namespace Freyja.Prototype
         private Action finished;
         private SkinnedMeshRenderer outline;
         private GameObject body;
+        private GameObject pool;
         private PlayableGraph bodyGraph;
         private GUIStyle card;
         private string label = string.Empty;
@@ -122,8 +125,12 @@ namespace Freyja.Prototype
             {
                 ShowBody(victim);
                 yield return Animate(fadeSeconds * .5f, t => labelAlpha = 1f - t);
-                yield return Animate(fadeSeconds, t => shade = 1f - t);
-                yield return new WaitForSeconds(bodySeconds);
+                float shown = fadeSeconds + bodySeconds;
+                yield return Animate(shown, t =>
+                {
+                    shade = 1f - Mathf.SmoothStep(0f, 1f, t * shown / fadeSeconds);
+                    if (pool != null) pool.transform.localScale = Vector3.one * Mathf.Lerp(.6f, 1f, t);
+                });
                 yield return Animate(fadeSeconds * .6f, t => shade = t);
                 RemoveBody();
                 label = $"{victim.Name} morreu";
@@ -230,11 +237,27 @@ namespace Freyja.Prototype
             var pose = AnimationClipPlayable.Create(bodyGraph, fallenPose);
             pose.SetTime(fallenPose.length);
             pose.SetSpeed(0d);
+            pose.SetApplyFootIK(false); // A pose não tem alvos de pé. Com IK, as pernas dobram sob o corpo.
             AnimationPlayableOutput.Create(bodyGraph, "Pose", animator).SetSourcePlayable(pose);
             bodyGraph.Play();
             bodyGraph.Evaluate(0f);
 
             Vector3 focus = animator.GetBoneTransform(HumanBodyBones.Hips).position;
+            Vector3 chest = Vector3.Lerp(focus, animator.GetBoneTransform(HumanBodyBones.Head).position, .6f);
+            if (blood != null)
+            {
+                pool = BloodPool.Create(new Vector3(chest.x, spot.position.y, chest.z), poolRadius, blood,
+                    session.CameraRig.ObstacleMask);
+                pool.transform.localScale = Vector3.one * .6f;
+            }
+            // O capim alto esconderia a poça.
+            foreach (CoastalGrass grass in FindObjectsByType<CoastalGrass>(FindObjectsSortMode.None))
+            {
+                var clearing = new GameObject("Clareira").AddComponent<GrassExclusionVolume>();
+                clearing.transform.SetParent(body.transform, false);
+                clearing.transform.position = chest;
+                clearing.Configure(grass, Vector3.zero, new Vector3(poolRadius * 2.1f, 2f, poolRadius * 2.1f));
+            }
             Vector3 eye = focus + spot.rotation * bodyCameraOffset;
             session.CameraRig.ShowConversation(eye, Quaternion.LookRotation(focus - eye), bodyFov);
             session.CameraRig.Tick(1f);
@@ -243,6 +266,8 @@ namespace Freyja.Prototype
         private void RemoveBody()
         {
             if (bodyGraph.IsValid()) bodyGraph.Destroy();
+            BloodPool.Remove(pool);
+            pool = null;
             if (body != null) Destroy(body);
             body = null;
             foreach (Renderer character in absent)

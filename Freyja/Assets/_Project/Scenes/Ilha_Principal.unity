@@ -93494,13 +93494,15 @@ MonoBehaviour:
   - Name: Marina
     Model: {fileID: 919132149155446097, guid: 1614830ce9aa244b1a42e882703e2a75, type: 3}
     Skin: {fileID: 2100000, guid: bd93a55118d9f44b7843b54448055502, type: 2}
-  fallenPose: {fileID: 3532616527226485280, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+  fallenPose: {fileID: 7400000, guid: 0db218cff9c334fec891719ba9404d5b, type: 2}
   bodySpots:
   - {fileID: 212297651}
   - {fileID: 947512652}
   - {fileID: 969053431}
   - {fileID: 895516640}
   - {fileID: 567457546}
+  blood: {fileID: 2100000, guid: f4d38e2d2e10745a8a3377a03b1da9dd, type: 2}
+  poolRadius: 0.8
   bodyCameraOffset: {x: 2.4, y: 1.9, z: -2.6}
   bodyFov: 42
   bodyHour: 20
@@ -121976,8 +121978,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 947512651}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0019744562, y: 0.5735748, z: -0.0013825292, w: 0.81914973}
-  m_LocalPosition: {x: 380, y: 11.00032, z: 9.999992}
+  m_LocalRotation: {x: 0.05104794, y: 0.57204986, z: -0.052060034, w: 0.81697184}
+  m_LocalPosition: {x: 422, y: 11.526604, z: 17.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

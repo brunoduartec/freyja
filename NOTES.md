@@ -23,7 +23,7 @@
 - Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
 - Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Commit e push na main em 17/12; falta o ajuste fino dos pontos de pega.
 
-- Virada do dia (221): `DayTransitionSequence` no objeto `Virada do dia` da Ilha_Principal, testável no F3 (sem morte, com morte, possessão). Passa o relógio pela meia-noite para as rotinas aceitarem o dia novo. Galo em `Source/Blender/Animais/Galo`, bico fechado por decisão. Falta ligar ao fim das 18h e trocar os sons de `Audio/Provisorio`.
+- Virada do dia (221): `DayTransitionSequence` no objeto `Virada do dia` da Ilha_Principal, testável no F3 (sem morte, com morte, possessão). Passa o relógio pela meia-noite para as rotinas aceitarem o dia novo. Galo em `Source/Blender/Animais/Galo`, bico fechado por decisão. Corpo de bruços (`Corpo_DeBrucos.anim`) com poça (`BloodPool`). Falta ligar ao fim das 18h e trocar os sons de `Audio/Provisorio`.
 - Playtest de 17/12: aviso de embarque no galpão do píer, relógio ligado por padrão (96 s por dia, F3 pausa), `Marcadores` somem ao jogar (`EditorOnlyMarkers`) e o E prefere quem está à frente (`ConversationCost`).
 ## Pendente
 - 221 (Dia de Artur): virada do dia feita; relógio, possessão e lagarta esperam o playtest web (161).
