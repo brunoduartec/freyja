@@ -9,7 +9,7 @@ Primeiro ciclo jogável completo no Unity: um dia com começo, investigação, d
 - **P1 · O dia passa e acaba.** "Novo jogo" inicia o Dia 1 às 8h. O relógio corre ao andar e investigar e para em conversa, caderno, inventário, menu e leitura. O HUD avisa "Anoitecendo" às 17h30. Às 18h o dia termina uma única vez. Se uma conversa estiver aberta, o fim espera ela fechar.
 - **P1 · Curar Artur.** O jogador percebe sinais, pega a lagarta na horta e a entrega a Artur antes das 18h. Artur volta ao normal, ninguém morre e a tela de fim de dia mostra a cura.
 - **P1 · Errar e tentar de novo.** Entregue a outra pessoa, a lagarta escapa e volta à horta, e o relógio avança 1h15 (1/8 do dia, como no protótipo). O inocente fica bem. O jogo não diz quem está possuído.
-- **P1 · Falhar e recomeçar.** Sem cura até as 18h, morre fora de cena Raul, Lídia ou Marina, por sorteio. A tela informa o nome e oferece "Recomeçar o dia".
+- **P1 · Falhar e recomeçar.** Sem cura até as 18h, morre fora de cena Raul, Lídia ou Marina, por sorteio. A tela escurece e corta para o corpo da vítima caído, com pouca luz, num ponto sorteado de uma lista cadastrada. Depois aparece "[nome] morreu" e a tela de fim de dia oferece "Começar novo dia", que por ora recomeça o Dia 1.
 
 ## Requisitos
 
@@ -17,7 +17,8 @@ Primeiro ciclo jogável completo no Unity: um dia com começo, investigação, d
 - **FR-002 Sinais.** Artur começa o dia possuído. Os quatro sinais do protótipo viram pistas no caderno: folha rasgada no cais (E11), mudança de fala e rotina de Artur (E12), relato de Caio (E22, só após mostrar E23 a ele) e relato de Rosa (E23).
 - **FR-003 Caminho até a lagarta.** Rosa (E13), Caio (E14) ou o rastro rosa na horta (E15) indicam o lugar. Joaquim (E24) ou Rosa (E25) contam que ela cura. A lagarta pode ser pega após qualquer uma de E13–E15 e aparece no inventário.
 - **FR-004 Entrega.** Com a lagarta em posse, a conversa oferece entregá-la e abre a tela de entrega existente, com peças opcionais do caderno. Duas pistas de origens distintas tornam a escolha "sustentada". Sem elas, a entrega certa também cura e fica registrada como chute.
-- **FR-005 Fim e reinício.** Usar a tela de fim de dia existente. Recomeçar zera relógio, caderno, inventário, lagarta, sinais e moradores, com novo sorteio.
+- **FR-005 Fim e reinício.** Usar a tela de fim de dia existente. "Começar novo dia" zera relógio, caderno, inventário, lagarta, sinais e moradores, com novo sorteio.
+- **FR-007 Cena do corpo.** Corte curto (alguns segundos, sem controle do jogador) com câmera fixa e luz baixa. Pontos candidatos cadastrados como os da lagarta, longe de paredes e da água. Pose de caído: último quadro de um clipe de morte do pacote de animações, se existir; senão, pose estática feita no Blender. A morte em si nunca aparece.
 - **FR-006 Dados e regras.** Textos e pistas vêm do caso `dia1`. As regras ficam separadas da cena, testáveis em EditMode com semente fixa.
 
 ## Fora do escopo
@@ -33,3 +34,4 @@ Testes de EditMode: fim do dia único, pausas, entrega certa e errada, sorteio d
 1. **Duração do dia.** 15 min como ponto de partida, configurável, a calibrar em playtest.
 2. **Recomeçar o dia.** Vale só enquanto o Dia 2 não existir. Depois segue o cânone v0.7: a morte persiste e o jogo continua.
 3. **Playtest web (161) antes.** A implementação espera o resultado, que pode mudar pistas e custos.
+4. **Corpo da vítima (17/12).** Cena curta às 18h com o corpo caído e pouca luz num ponto sorteado, depois a mensagem e o novo dia. Escolhida a opção mais simples, em vez de o jogador achar o corpo na manhã seguinte.
