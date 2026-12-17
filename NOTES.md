@@ -7,26 +7,27 @@
 - Specs concluídas ficam em `specs/arquivo/`. Spec Kit só para features grandes.
 - 16 novos prefabs em NovosMoradores, rotinas em world_integration e 56 pontos de encontro. André e Vítor usam o rig de Raul.
 - Play Mode validou 78 trechos e o retorno dos 16 às casas. Troca de rotina aceita deslocamento já concluído.
-
 - Guia móvel das 27 ações em output/pdf/Freyja-Studio-Guia-Mobile.pdf. Fonte em ACOES-FREYJA-STUDIO.md.
 - Auditoria em output/pdf/Freyja-Studio-Animacoes-Disponiveis.pdf e no Markdown. Priorizar conversa e rega.
 - Revisar apoio dos pés de Ivo em Farm_PlantSeed, Farm_Harvest e Fixing_Kneeling antes de encaixar props.
-
 - Inventário móvel em output/pdf/Freyja-Studio-Inventario-de-Props.pdf. Oito props preparados e 36 modelos para adaptar.
 - Freyja-Tripo-Interiores-114-Recortes.pdf reúne os 20 lotes. 114 FBXs com uma malha cada, INT-153 ausente.
 - Reaproveitar INT-077, 009 e 036. INT-091 parece carteira de bolso, não a escolar.
-
 - output/Freyja-Props-Tripo-21-23.zip reúne as pranchas e a ordem de recorte. Originais em Referencias/Inventario_Imagens_Freyja/Props-Tripo/.
 - Fila dos 12 props em docs/freyja-studio/props-para-acoes.md. Testar Caixa_Mudas com Walk_Carry_Loop antes de gerar.
 - Lote 23 inclui peixe e lápis. As fontes GLB de TripoAi/ ficam locais. Os modelos editáveis estão em Source/Blender/NovosMoradores/.
-- Todos os 30 moradores, Lara e Breno têm saudação e uma pergunta (`IslandDialogue.Cast.cs`, achados pelo nome do objeto em `Moradores`), com retrato em `Resources/IslandUI`. Commit na main em 17/12, ainda sem avaliação em Play Mode.
+- Todos os 30 moradores, Lara e Breno têm saudação e uma pergunta (`IslandDialogue.Cast.cs`, achados pelo nome do objeto em `Moradores`), com retrato em `Resources/IslandUI`. Amostra de 7 conferida em Play Mode em 17/12.
 - Studio (16/12): +44 templates e +54 ações criados pela API, ajuste inicial sem calibração e sem publicar; "(provisória)" = clipe substituto.
 - Pontos (17/12): 23 prefabs provisórios em Prefabs/SmartObjectsStudio (fora da cena) e 25 atividades publicadas; 25 perfis/36 posições no Studio, sem aplicar. Sem rotinas ligadas.
 - Corrigido BOM na resposta de publicação (StudioProofActionPublishBridge).
 - Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
 - Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Commit e push na main em 17/12; falta o ajuste fino dos pontos de pega.
 
+- Playtest de 17/12: aviso de embarque no galpão do píer, relógio ligado por padrão (96 s por dia, F3 pausa), `Marcadores` somem ao jogar (`EditorOnlyMarkers`) e o E prefere quem está à frente (`ConversationCost`).
+
 ## Pendente
+- 221 (Dia de Artur): spec na branch `221-dia-de-artur`. Implementar só depois do playtest do protótipo web (161).
+- Erro raro na rotina da Helena: `residual_cleanup_failed: intent_replaced`, causa não isolada.
 - Spec 220: Amélia, Joaquim, oficina da Nina e galinheiro dos Seixas em prefabs modulares na Ilha_Principal.
 - Play Mode validou percursos e corte de interior. Acesso à oficina pela escadaria da igreja. Aguardando avaliação.
 - Avaliação da 218 e do círculo nas árvores (`TreeCover.cs`; árvore nova precisa de malha com Read/Write).
@@ -36,4 +37,4 @@
 ## Cuidados
 - `BuildTerrain174.Build` apaga NPCs e rotinas colocados à mão.
 - Não apagar `Island023Tripo`, os materiais de `Island023` nem `Relevo037`.
-- 11 testes de Editor já falhavam antes da 216.
+- 13 testes de Editor falham sem relação com o jogo: 10 antigos e 3 do conteúdo novo do Studio (17/12).

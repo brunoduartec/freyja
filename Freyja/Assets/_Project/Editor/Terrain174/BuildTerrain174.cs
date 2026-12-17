@@ -624,7 +624,7 @@ public static partial class BuildTerrain174
         if (GerarAmbiente) Palms();
 
         // Marcadores (sem conteúdo final)
-        var marks = new GameObject("Marcadores").transform; marks.SetParent(root, false);
+        var marks = new GameObject("Marcadores", typeof(Freyja.Environment.EditorOnlyMarkers)) { tag = "EditorOnly" }.transform; marks.SetParent(root, false);
         var layout = JObject.Parse(File.ReadAllText(Path.Combine(SpecDir, "layout.json")));
         var pink = Mat("Lagarta", new Color(1f, .37f, .66f), "Unlit/Color"); var gold = Mat("Segredo", new Color(1f, .83f, .3f), "Unlit/Color");
         int n = 1;

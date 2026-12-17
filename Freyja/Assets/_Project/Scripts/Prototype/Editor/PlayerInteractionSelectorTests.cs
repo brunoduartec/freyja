@@ -135,6 +135,24 @@ namespace Freyja.Prototype.Tests
             Assert.That(PlayerInteractionSelector.Select(Origin, Forward, 2f, candidates, null, null), Is.EqualTo(-1));
         }
 
+        [Test]
+        public void ConversationPrefersWhoeverIsAheadOverSomeoneCloserAside()
+        {
+            float ahead = PlayerInteractionSelector.ConversationCost(Origin, Vector3.forward, 2.5f, new Vector3(0f, 0f, 1.7f));
+            float aside = PlayerInteractionSelector.ConversationCost(Origin, Vector3.forward, 2.5f, new Vector3(0.8f, 0f, 0.8f));
+            float behind = PlayerInteractionSelector.ConversationCost(Origin, Vector3.forward, 2.5f, new Vector3(0f, 0f, -0.6f));
+            Assert.That(ahead, Is.LessThan(aside));
+            Assert.That(aside, Is.LessThan(behind));
+        }
+
+        [Test]
+        public void ConversationPrefersNearestInTheSameDirection()
+        {
+            float near = PlayerInteractionSelector.ConversationCost(Origin, Vector3.forward, 2.5f, new Vector3(0f, 0f, 1f));
+            float far = PlayerInteractionSelector.ConversationCost(Origin, Vector3.forward, 2.5f, new Vector3(0f, 0f, 2f));
+            Assert.That(near, Is.LessThan(far));
+        }
+
         private static PlayerInteractionCandidate Candidate(string objectId, string slotId, Vector3 position, bool available = true)
         {
             return new PlayerInteractionCandidate(objectId, slotId, position, available);
