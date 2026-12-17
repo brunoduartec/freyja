@@ -34,6 +34,17 @@
           <button type="button" id="viewHand" aria-label="Vista da mão" title="Vista da mão"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V3.5a1.5 1.5 0 0 1 3 0V11M14 11V5a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.3-1.9L8 13"/></svg><span class="sr-only">Vista da mão</span></button>
           <button type="button" id="viewBody" aria-label="Vista do corpo" title="Vista do corpo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M9 10h6l1 11h-2l-1-6-1 6H9l-1-11z"/></svg><span class="sr-only">Vista do corpo</span></button>
         </div>
+        <div class="views" role="radiogroup" aria-label="Vista da câmera">
+          <button type="button" role="radio" data-view="perspective" aria-checked="true">Perspectiva</button>
+          <button type="button" role="radio" data-view="front" aria-checked="false">Frente</button>
+          <button type="button" role="radio" data-view="top" aria-checked="false">Cima</button>
+          <button type="button" role="radio" data-view="right" aria-checked="false" title="Lado direito do personagem">Direita</button>
+          <button type="button" role="radio" data-view="left" aria-checked="false" title="Lado esquerdo do personagem">Esquerda</button>
+        </div>
+        <div id="scope" class="scope" data-scope="single" hidden>
+          <p><strong id="scopeTitle"></strong><span id="scopeDetail"></span></p>
+          <button type="button" id="scopeGo" hidden></button>
+        </div>
         <div id="viewport"><p id="loading">Carregando…</p></div>
         <div class="playback">
           <button type="button" id="play" aria-label="Reproduzir">▶</button>
@@ -52,13 +63,6 @@
             <span>Template da categoria</span>
             <select id="categoryTemplate"></select>
           </label>
-          <div class="field">
-            <span>Ajustar</span>
-            <div class="segmented" role="radiogroup" aria-label="Ajustar">
-              <button type="button" role="radio" data-target="category" aria-checked="true">Categoria</button>
-              <button type="button" role="radio" data-target="object" aria-checked="false">Só este objeto</button>
-            </div>
-          </div>
         </div>
         <label class="field" id="nameField">
           <span>Nome</span>
@@ -70,15 +74,22 @@
           <input id="animation" type="hidden" value="">
         </div>
         <label class="field">
-          <span>Prop</span>
+          <span id="propLabel">Prop</span>
           <select id="prop"></select>
         </label>
         <div class="actions" id="membership" hidden>
           <button type="button" id="include">Incluir na categoria</button>
           <button type="button" id="exclude">Remover da categoria</button>
         </div>
+        <div class="field" id="targetField" hidden>
+          <span>O que você quer editar?</span>
+          <div class="segmented scope-choice" role="radiogroup" aria-label="O que você quer editar?">
+            <button type="button" role="radio" data-target="category" aria-checked="true"><strong>Categoria inteira</strong><small id="categoryCount"></small></button>
+            <button type="button" role="radio" data-target="object" aria-checked="false"><strong>Só um objeto</strong><small id="objectName"></small></button>
+          </div>
+        </div>
         <div class="field">
-          <span>Mão</span>
+          <span id="handLabel">Mão</span>
           <div class="segmented" role="radiogroup" aria-label="Mão">
             <button type="button" role="radio" data-hand="RightHand" aria-checked="true">Direita</button>
             <button type="button" role="radio" data-hand="LeftHand" aria-checked="false">Esquerda</button>

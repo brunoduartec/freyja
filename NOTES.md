@@ -24,6 +24,7 @@
 - Pontos (17/12): 23 prefabs provisórios em Prefabs/SmartObjectsStudio (fora da cena) e 25 atividades publicadas; 25 perfis/36 posições no Studio, sem aplicar. Sem rotinas ligadas.
 - Corrigido BOM na resposta de publicação (StudioProofActionPublishBridge).
 - Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
+- Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Sem commit, aguardando avaliação.
 
 ## Pendente
 - Avaliação da 218 e do círculo nas árvores (`TreeCover.cs`; árvore nova precisa de malha com Read/Write).

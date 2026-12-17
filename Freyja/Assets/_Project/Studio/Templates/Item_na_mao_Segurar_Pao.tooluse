@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "ba7bd94c-644c-48c5-859d-3e41d6cb7c57",
+  "name": "Item na mão · Segurar · Pão",
+  "revision": "ac874a23-e372-4e5c-b379-a357df54ce93",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "7994627924475153551",
+    "name": "Armature|Idle_Loop"
+  },
+  "prop": {
+    "guid": "7bb0d48455ddc45febe7ee15f585f099",
+    "localFileId": "6308556940182421549",
+    "name": "Pao",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "localRotation": [
+    -0.9869050074269536,
+    0.14530400109348524,
+    -0.049838000375055876,
+    0.04920800037031481
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0,
+    0
+  ],
+  "category": "item"
+}

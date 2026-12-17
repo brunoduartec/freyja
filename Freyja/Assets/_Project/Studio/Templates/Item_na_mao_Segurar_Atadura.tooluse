@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "adf4ff4e-97a7-46cc-80d9-55f9d44d8751",
+  "name": "Item na mão · Segurar · Atadura",
+  "revision": "3f30a7e0-301a-41e8-a4f4-35112838631b",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "7994627924475153551",
+    "name": "Armature|Idle_Loop"
+  },
+  "prop": {
+    "guid": "f738d765c148640e9814d251b6470157",
+    "localFileId": "3830521989984799990",
+    "name": "Atadura",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "localRotation": [
+    -0.9869050074269536,
+    0.14530400109348524,
+    -0.049838000375055876,
+    0.04920800037031481
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0,
+    0
+  ],
+  "category": "item"
+}

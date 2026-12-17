@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "0de074e5-6848-4eba-85e4-df5bb5ef245f",
+  "name": "Item na mão · Caminhar · Peixe",
+  "revision": "d4b37a73-65d2-4bd3-bc41-dd6c84c4c8a5",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "-7003542030617561338",
+    "name": "Armature|Walk_Loop"
+  },
+  "prop": {
+    "guid": "de436abf65c284c90b10a3069d51241c",
+    "localFileId": "5964293143482602910",
+    "name": "Peixe",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "localRotation": [
+    -0.9869050074269536,
+    0.14530400109348524,
+    -0.049838000375055876,
+    0.04920800037031481
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0,
+    0
+  ],
+  "category": "item"
+}

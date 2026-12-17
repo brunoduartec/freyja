@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "f867b2a4-6db9-494e-83f7-f299957f9325",
+  "name": "Item na mão · Pegar · Bola",
+  "revision": "59085d8e-926f-4b70-9ff7-7bd659839ddf",
+  "animation": {
+    "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+    "localFileId": "7400000",
+    "name": "PickUp_Table"
+  },
+  "prop": {
+    "guid": "8e8339dd489f14a9895f4546b5e01dc9",
+    "localFileId": "779123340850321911",
+    "name": "Bola",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "localRotation": [
+    -0.9869050074269536,
+    0.14530400109348524,
+    -0.049838000375055876,
+    0.04920800037031481
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0,
+    0
+  ],
+  "category": "item"
+}

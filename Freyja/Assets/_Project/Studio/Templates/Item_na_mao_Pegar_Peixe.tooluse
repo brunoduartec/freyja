@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "06b7e614-123d-4da1-8ac3-5a62bee8cb2e",
+  "name": "Item na mão · Pegar · Peixe",
+  "revision": "38d89e76-1961-4c8f-9ab1-a4b617ac6ab5",
+  "animation": {
+    "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+    "localFileId": "7400000",
+    "name": "PickUp_Table"
+  },
+  "prop": {
+    "guid": "de436abf65c284c90b10a3069d51241c",
+    "localFileId": "5964293143482602910",
+    "name": "Peixe",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "localRotation": [
+    -0.9869050074269536,
+    0.14530400109348524,
+    -0.049838000375055876,
+    0.04920800037031481
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0,
+    0
+  ],
+  "category": "item"
+}

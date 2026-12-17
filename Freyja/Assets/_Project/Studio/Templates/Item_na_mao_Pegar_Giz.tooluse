@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "51a9299b-ea27-4097-85bf-28481b55cd09",
+  "name": "Item na mão · Pegar · Giz",
+  "revision": "69716097-b376-49c5-bb5d-bcb4299e0cbd",
+  "animation": {
+    "guid": "78f3864d163274d24afc2cfa04bd9fe3",
+    "localFileId": "7400000",
+    "name": "PickUp_Table"
+  },
+  "prop": {
+    "guid": "cfad1012d0b3341178dfb7f2444fdcc3",
+    "localFileId": "5505578866461788943",
+    "name": "Giz",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "localRotation": [
+    -0.9869050074269536,
+    0.14530400109348524,
+    -0.049838000375055876,
+    0.04920800037031481
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0,
+    0
+  ],
+  "category": "item"
+}

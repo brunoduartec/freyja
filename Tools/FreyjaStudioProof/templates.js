@@ -73,10 +73,55 @@ function renderTemplates() {
   const options = [{ file: NEW, name: "＋ Novo template" }, ...state.templates.filter((item) => !item.error)];
   const selected = state.category ? CATEGORY + state.category.document.id : state.draft?.file ?? NEW;
   $("templateFile").replaceChildren(
-    ...state.categories.map((item) => new Option(`Categoria: ${item.name}`, CATEGORY + item.id, false, CATEGORY + item.id === selected)),
+    optionGroup("Categorias (vários objetos)", state.categories.map((item) =>
+      new Option(`Categoria: ${item.name}`, CATEGORY + item.id, false, CATEGORY + item.id === selected))),
     // Os gerados ficam fora da lista: são editados pela categoria.
-    ...options.filter((item) => !item.category).map((item) =>
-      new Option(item.file === NEW ? item.name : `${item.name} · ${item.prop ?? ""}`, item.file, false, item.file === selected)));
+    optionGroup("Templates avulsos (um objeto)", options.filter((item) => !item.category).map((item) =>
+      new Option(item.file === NEW ? item.name : `${item.name} · ${item.prop ?? ""}`, item.file, false, item.file === selected))));
+}
+
+function optionGroup(label, options) {
+  const group = Object.assign(document.createElement("optgroup"), { label });
+  group.append(...options);
+  return group;
+}
+
+function fillProps(selected) {
+  const category = state.category?.document;
+  if (!category) return fillSelect($("prop"), state.library.props, selected);
+  const members = new Set(category.objects.map((item) => item.propId));
+  const option = (item) => new Option(item.name, item.id, false, item.id === selected);
+  $("prop").replaceChildren(
+    optionGroup(`Na categoria ${category.name}`, state.library.props.filter((item) => members.has(item.id)).map(option)),
+    optionGroup("Fora desta categoria", state.library.props.filter((item) => !members.has(item.id)).map(option)));
+}
+
+/** Diz na tela o que a alteração atinge e oferece o atalho para a categoria do prop. */
+function renderScope() {
+  const category = state.category;
+  const prop = propById(state.draft.propId);
+  const name = prop?.name ?? "o objeto";
+  const owner = state.categories.find((item) => item.id !== category?.document.id && item.propIds.includes(state.draft.propId));
+  let scope = "single", title = "Editando um template avulso", detail = `Vale só para ${name}, com esta animação.`;
+  if (category && !isMember()) {
+    scope = "outside";
+    title = `${name} não é da categoria ${category.document.name}`;
+    detail = owner ? `Para ajustar, abra a categoria ${owner.name}.` : "Para ajustar, clique em “Incluir na categoria”.";
+  } else if (category) {
+    const count = category.document.objects.length;
+    scope = category.target;
+    title = scope === "category" ? `Editando a categoria ${category.document.name} inteira` : `Editando só ${name}`;
+    detail = scope === "category"
+      ? `A posição na mão muda nos ${count} objetos.`
+      : `Muda o ponto de pega, o giro e o tamanho deste objeto. Os outros ${count - 1} não mudam.`;
+  }
+  $("scope").hidden = false;
+  $("scope").dataset.scope = scope;
+  $("scopeTitle").textContent = title;
+  $("scopeDetail").textContent = detail;
+  $("scopeGo").hidden = !owner;
+  $("scopeGo").dataset.category = owner?.id ?? "";
+  $("scopeGo").textContent = owner ? `Abrir categoria ${owner.name}` : "";
 }
 
 // Spec 130: o seletor recebe todos os clipes do catálogo; só os prontos (state "ready") são escolhíveis.
@@ -105,13 +150,19 @@ async function openCategory(id, { propId, templateKey } = {}) {
     templateKey: templateKey ?? category.templates[0].key };
   state.saved = null;
   composeDraft(propId ?? category.objects[0].propId);
-  setStatus(`Categoria ${category.name}: o ajuste vale para ${category.objects.length} objetos.`);
+  setStatus("");
 }
 
 function renderMode() {
   const category = state.category;
   $("categoryFields").hidden = !category;
   $("membership").hidden = !category;
+  $("targetField").hidden = !category || !isMember();
+  $("propLabel").textContent = category ? "Objeto" : "Prop";
+  $("handLabel").textContent = category ? "Mão (vale para a categoria toda)" : "Mão";
+  $("save").textContent = category ? "Salvar categoria" : "Salvar";
+  for (const button of document.querySelectorAll("[data-hand]")) button.disabled = Boolean(category) && !isMember();
+  renderScope();
   $("nameField").hidden = Boolean(category);
   $("animationField").hidden = Boolean(category);
   // Pivô é o ponto de pega (vem do objeto); tamanho também é do objeto.
@@ -125,6 +176,8 @@ function renderMode() {
   for (const button of document.querySelectorAll("[data-target]")) {
     button.setAttribute("aria-checked", String(button.dataset.target === category.target));
   }
+  $("categoryCount").textContent = `${category.document.objects.length} objetos`;
+  $("objectName").textContent = propById(state.draft.propId)?.name ?? "";
   $("include").hidden = isMember();
   $("exclude").hidden = !isMember() || category.document.objects.length < 2;
 }
@@ -133,7 +186,7 @@ function renderForm() {
   const draft = state.draft;
   $("name").value = draft.name;
   animationPicker.setItems(animationCatalog(), { selectedId: draft.animationId });
-  fillSelect($("prop"), state.library.props, draft.propId);
+  fillProps(draft.propId);
   for (const button of document.querySelectorAll("[data-hand]")) {
     button.setAttribute("aria-checked", String(button.dataset.hand === draft.hand));
   }
@@ -187,7 +240,7 @@ async function syncPreview({ keepTime = true } = {}) {
     applyAttachmentTransform(preview, { ...templateToBoneLocal(state.draft, handScale()), localPivot: state.draft.localPivot ?? [0, 0, 0] });
     // Prop fora da categoria não tem ponto de pega: só dá para incluir.
     preview.setTransformControlsEnabled(!state.category || isMember());
-    if (reloaded) preview.setViewPreset("context");
+    if (reloaded) frame("context");
   } catch (error) {
     setStatus("Não foi possível montar a prévia: " + error.message, true);
   } finally {
@@ -243,6 +296,7 @@ async function saveCategory() {
       { method: "PUT", body: JSON.stringify(category.document), headers: { "If-Match": category.etag } });
     Object.assign(category, { document: result.document, etag: result.etag, saved: JSON.stringify(result.document) });
     state.templates = (await api("/api/templates")).templates;
+    state.categories = (await api("/api/categories")).categories;
     renderTemplates();
     renderForm();
     setStatus(`Categoria salva: ${result.generated.length} templates atualizados.`);
@@ -354,8 +408,23 @@ for (const button of document.querySelectorAll("[data-hand]")) {
     renderForm();
   });
 }
-$("viewHand").addEventListener("click", () => preview.setViewPreset("detail"));
-$("viewBody").addEventListener("click", () => preview.setViewPreset("context"));
+let viewAngle = "perspective";
+function showViewAngle() {
+  for (const button of document.querySelectorAll("[data-view]")) button.setAttribute("aria-checked", String(button.dataset.view === viewAngle));
+}
+/** Enquadra a mão ou o corpo mantendo a vista escolhida. */
+function frame(preset) {
+  preview.setViewPreset(preset);
+  preview.setViewAngle(viewAngle);
+}
+for (const button of document.querySelectorAll("[data-view]")) {
+  button.addEventListener("click", () => { viewAngle = button.dataset.view; preview.setViewAngle(viewAngle); showViewAngle(); });
+}
+preview.controls.addEventListener("end", () => {
+  if (preview.releaseViewAngle()) { viewAngle = "perspective"; showViewAngle(); }
+});
+$("viewHand").addEventListener("click", () => frame("detail"));
+$("viewBody").addEventListener("click", () => frame("context"));
 $("play").addEventListener("click", () => preview.togglePlaying());
 $("timeline").addEventListener("input", () => { timelineDragging = true; preview.setPlaying(false); preview.seek(Number($("timeline").value)); });
 $("timeline").addEventListener("change", () => { timelineDragging = false; });
@@ -366,7 +435,7 @@ $("prop").addEventListener("change", () => {
   if (state.category) {
     composeDraft(propId);
     renderForm();
-    setStatus(isMember() ? "" : "Este prop não está na categoria.");
+    setStatus("");
     syncPreview();
     return;
   }
@@ -384,7 +453,7 @@ $("categoryTemplate").addEventListener("change", () => {
 for (const button of document.querySelectorAll("[data-target]")) {
   button.addEventListener("click", () => { state.category.target = button.dataset.target; renderForm(); });
 }
-/** Ponto de pega inicial: centro do topo da malha, em coordenadas do prop (Unity). */
+/** Ponto de pega inicial: centro do topo da malha (ou o meio), em coordenadas do prop (Unity). */
 function topCenter() {
   const root = preview.prop, box = new THREE.Box3();
   root.updateWorldMatrix(true, true);
@@ -397,7 +466,9 @@ function topCenter() {
   // O modelo fica deslocado por -pivô dentro do contêiner; soma de volta.
   const [px, py, pz] = preview.localPivot.toArray();
   const center = box.getCenter(new THREE.Vector3());
-  return [-(center.x + px), box.max.y + py, center.z + pz].map((value) => Math.round(value * 1e6) / 1e6);
+  // Na categoria "item" a mão envolve o corpo do objeto: o ponto é o meio, não o topo.
+  const height = state.category.document.id === "item" ? center.y : box.max.y;
+  return [-(center.x + px), height + py, center.z + pz].map((value) => Math.round(value * 1e6) / 1e6);
 }
 $("include").addEventListener("click", () => {
   const prop = propById(state.draft.propId);
@@ -405,7 +476,7 @@ $("include").addEventListener("click", () => {
   composeDraft(prop.id);
   renderForm();
   syncPreview();
-  setStatus("Incluído. Marque o ponto de pega em “Só este objeto” e salve.");
+  setStatus("Incluído. Marque o ponto de pega em “Só um objeto” e salve.");
 });
 $("exclude").addEventListener("click", () => {
   const objects = state.category.document.objects;
@@ -426,6 +497,13 @@ $("reset").addEventListener("click", () => {
   updateDraft(structuredClone({ localPosition: base.localPosition, localRotation: base.localRotation, localScale: base.localScale, localPivot: base.localPivot ?? [0, 0, 0] }), { preview: true });
 });
 $("save").addEventListener("click", save);
+$("scopeGo").addEventListener("click", () => {
+  const propId = state.draft.propId;
+  if (dirtyNow() && !confirm("Há alterações não salvas. Descartar?")) return;
+  openCategory($("scopeGo").dataset.category, { propId })
+    .then(() => { renderTemplates(); renderForm(); return syncPreview({ keepTime: false }); })
+    .catch((error) => setStatus(error.message, true));
+});
 window.addEventListener("beforeunload", (event) => {
   if (dirtyNow()) event.preventDefault();
 });

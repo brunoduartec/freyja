@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "07571557-c7a4-4abc-8177-1961b7b9fc28",
+  "name": "Item na mão · Segurar · Bola",
+  "revision": "e4020e7d-2d43-4f2f-8f8d-abdc04204c15",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "7994627924475153551",
+    "name": "Armature|Idle_Loop"
+  },
+  "prop": {
+    "guid": "8e8339dd489f14a9895f4546b5e01dc9",
+    "localFileId": "779123340850321911",
+    "name": "Bola",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "localRotation": [
+    -0.9869050074269536,
+    0.14530400109348524,
+    -0.049838000375055876,
+    0.04920800037031481
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0,
+    0
+  ],
+  "category": "item"
+}

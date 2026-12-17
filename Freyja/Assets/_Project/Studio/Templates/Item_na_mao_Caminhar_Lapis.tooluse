@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.tooluse",
+  "id": "73722161-50e5-4772-8030-250422c232a1",
+  "name": "Item na mão · Caminhar · Lápis",
+  "revision": "1fd82853-055d-43c2-a8ac-821c6de699f9",
+  "animation": {
+    "guid": "5e220a3c389264677988ae10c5482184",
+    "localFileId": "-7003542030617561338",
+    "name": "Armature|Walk_Loop"
+  },
+  "prop": {
+    "guid": "f5f925d48f84f49bc94a0bc6a37e3c25",
+    "localFileId": "8034781009183146283",
+    "name": "Lapis",
+    "preparedScaleFactor": 1
+  },
+  "hand": "LeftHand",
+  "localPosition": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "localRotation": [
+    -0.9869050074269536,
+    0.14530400109348524,
+    -0.049838000375055876,
+    0.04920800037031481
+  ],
+  "localScale": [
+    1,
+    1,
+    1
+  ],
+  "localPivot": [
+    0,
+    0,
+    0
+  ],
+  "category": "item"
+}

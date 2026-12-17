@@ -1,9 +1,69 @@
 {
     "schemaVersion": 1,
     "category": "prop",
-    "generationId": "98474d3eabad4d9196a3e205c4ca2415",
-    "generatedAtUtc": "2026-12-05T18:19:38.7701370Z",
+    "generationId": "fa7a9530a41b4fb38cc1f73eaad88498",
+    "generatedAtUtc": "2026-12-17T11:56:57.5233450Z",
     "items": [
+        {
+            "id": "f738d765c148640e9814d251b6470157:3830521989984799990",
+            "name": "Atadura",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Pegar/Atadura.prefab",
+            "previewPath": "generations/sources/fa7a9530a41b4fb38cc1f73eaad88498/f738d765c148640e9814d251b6470157_3830521989984799990.glb",
+            "previewHash": "d7c06daaca80cf28524509b0e43f6838189a87ae5532bd2ff89c4c2fbb347f59",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "f738d765c148640e9814d251b6470157",
+                "localFileId": "3830521989984799990"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.08995895832777024,
+                0.10999999940395355,
+                0.10309065878391266
+            ]
+        },
+        {
+            "id": "8e8339dd489f14a9895f4546b5e01dc9:779123340850321911",
+            "name": "Bola",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Pegar/Bola.prefab",
+            "previewPath": "generations/sources/fa7a9530a41b4fb38cc1f73eaad88498/8e8339dd489f14a9895f4546b5e01dc9_779123340850321911.glb",
+            "previewHash": "095d9a133af5a3f541df201a7f183aa0401b0fe134ffa72745df64440a2b3a1e",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "8e8339dd489f14a9895f4546b5e01dc9",
+                "localFileId": "779123340850321911"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.21857571601867677,
+                0.2098834216594696,
+                0.2199999988079071
+            ]
+        },
         {
             "id": "0a5887b56f3754b3d9b7b0cf18d6158b:7685013955131670537",
             "name": "Caixa_Mudas",
@@ -125,6 +185,66 @@
             ]
         },
         {
+            "id": "cfad1012d0b3341178dfb7f2444fdcc3:5505578866461788943",
+            "name": "Giz",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Pegar/Giz.prefab",
+            "previewPath": "generations/sources/fa7a9530a41b4fb38cc1f73eaad88498/cfad1012d0b3341178dfb7f2444fdcc3_5505578866461788943.glb",
+            "previewHash": "91f2a6251d9b7aab7e552a72a1aa253ed659ec1cf4ae51b7371d1a4e84aafffa",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "cfad1012d0b3341178dfb7f2444fdcc3",
+                "localFileId": "5505578866461788943"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.07023988664150238,
+                0.08999999612569809,
+                0.08218391239643097
+            ]
+        },
+        {
+            "id": "f5f925d48f84f49bc94a0bc6a37e3c25:8034781009183146283",
+            "name": "Lapis",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Pegar/Lapis.prefab",
+            "previewPath": "generations/sources/fa7a9530a41b4fb38cc1f73eaad88498/f5f925d48f84f49bc94a0bc6a37e3c25_8034781009183146283.glb",
+            "previewHash": "6a4aeb89e394501459235beb980b24851c96d6a7ce4e8f261fb0193f6be43744",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "f5f925d48f84f49bc94a0bc6a37e3c25",
+                "localFileId": "8034781009183146283"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.08090214431285858,
+                0.18000000715255738,
+                0.08479062467813492
+            ]
+        },
+        {
             "id": "1738d5490fefb4852af051dcffbcefe1:57300042521681044",
             "name": "Maco",
             "sourcePath": "Assets/_Project/Art/Props/Tools/Horta/Maco.prefab",
@@ -182,6 +302,66 @@
                 0.15289726853370667,
                 0.09102720022201538,
                 0.15289725363254548
+            ]
+        },
+        {
+            "id": "7bb0d48455ddc45febe7ee15f585f099:6308556940182421549",
+            "name": "Pao",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Pegar/Pao.prefab",
+            "previewPath": "generations/sources/fa7a9530a41b4fb38cc1f73eaad88498/7bb0d48455ddc45febe7ee15f585f099_6308556940182421549.glb",
+            "previewHash": "8d91bf329055825e88596d249e5ed9d561af624009b6e2ff5f1a77a43f4a7e9a",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "7bb0d48455ddc45febe7ee15f585f099",
+                "localFileId": "6308556940182421549"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.23999997973442079,
+                0.1693546622991562,
+                0.23146507143974305
+            ]
+        },
+        {
+            "id": "de436abf65c284c90b10a3069d51241c:5964293143482602910",
+            "name": "Peixe",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Pegar/Peixe.prefab",
+            "previewPath": "generations/sources/fa7a9530a41b4fb38cc1f73eaad88498/de436abf65c284c90b10a3069d51241c_5964293143482602910.glb",
+            "previewHash": "8b81a3df72469598ce61831bb7c07015dc46bf1ea0c492f915a33aa031e29abf",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "de436abf65c284c90b10a3069d51241c",
+                "localFileId": "5964293143482602910"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.30000001192092898,
+                0.24420452117919923,
+                0.13351550698280335
             ]
         },
         {

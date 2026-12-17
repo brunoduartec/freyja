@@ -79,7 +79,7 @@ export class CategoryStore {
     const result = [];
     for (const file of entries.filter((entry) => entry.endsWith(".toolcategory")).sort()) {
       const { document } = await this.read(file.slice(0, -".toolcategory".length));
-      result.push({ id: document.id, name: document.name });
+      result.push({ id: document.id, name: document.name, propIds: document.objects.map((item) => item.propId) });
     }
     return result;
   }

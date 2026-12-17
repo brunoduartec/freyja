@@ -11,6 +11,15 @@ import { lifecycleSpan, resolveLifecycle } from "./action-lifecycle-state.js";
 import { effectiveDuration, effectiveToClipTime, validateSegmentTiming } from "./action-timing-state.js";
 import { handScaleOf } from "./template-fit.js";
 
+const PERSPECTIVE_FOV = 35;
+// Vistas quase sem perspectiva: lente bem fechada e câmera longe, sem trocar de câmera nem de controles.
+const FLAT_FOV = 4;
+// Direção do alvo até a câmera. O personagem olha para +Z, então o lado direito dele é -X.
+// O Z mínimo em "top" mantém o personagem de frente para a base da tela.
+const VIEW_DIRECTIONS = {
+  perspective: [1.6, 0.55, 2.4], front: [0, 0, 1], top: [0, 1, 0.0001], right: [-1, 0, 0], left: [1, 0, 0],
+};
+
 function assetUrl(path) {
   return "/api/preview/" + path.split("/").map(encodeURIComponent).join("/");
 }
@@ -637,8 +646,41 @@ export class PreviewScene {
   setViewPreset(preset) {
     if (preset !== "detail" && preset !== "context") throw new TypeError("A vista precisa ser detail ou context.");
     this.viewPreset = preset;
+    this.camera.fov = PERSPECTIVE_FOV;
     if (preset === "detail") this.frameHand();
     else this.frameContext();
+  }
+
+  /** Muda o ângulo sem mudar o alvo nem o tamanho do que está em quadro. */
+  setViewAngle(angle) {
+    if (!Object.hasOwn(VIEW_DIRECTIONS, angle)) throw new TypeError("Vista desconhecida: " + angle);
+    this.placeCamera(new THREE.Vector3(...VIEW_DIRECTIONS[angle]).normalize(), angle !== "perspective");
+    this.viewAngle = angle;
+  }
+
+  placeCamera(direction, flat) {
+    const halfTan = (fov) => Math.tan(THREE.MathUtils.degToRad(fov) * 0.5);
+    const target = this.controls.target;
+    const size = this.camera.position.distanceTo(target) * halfTan(this.camera.fov);
+    this.camera.fov = flat ? FLAT_FOV : PERSPECTIVE_FOV;
+    const distance = size / halfTan(this.camera.fov);
+    this.camera.position.copy(target).addScaledVector(direction, distance);
+    this.camera.near = flat ? distance * 0.02 : 0.005;
+    this.camera.far = Math.max(50, distance * 4);
+    this.camera.updateProjectionMatrix();
+    // Nas vistas fixas as alças seguem os eixos da tela; em perspectiva, os do objeto.
+    this.transformControls.setSpace(flat ? "world" : "local");
+    this.controls.update();
+  }
+
+  /** Depois de um gesto de câmera: se o usuário girou para fora de uma vista fixa, volta à perspectiva. */
+  releaseViewAngle() {
+    if (!this.viewAngle || this.viewAngle === "perspective") return false;
+    const direction = this.camera.position.clone().sub(this.controls.target).normalize();
+    if (direction.angleTo(new THREE.Vector3(...VIEW_DIRECTIONS[this.viewAngle]).normalize()) < 0.01) return false;
+    this.placeCamera(direction, false);
+    this.viewAngle = "perspective";
+    return true;
   }
 
   async capture({ clip, timeSeconds, cameraPreset, width, height }) {

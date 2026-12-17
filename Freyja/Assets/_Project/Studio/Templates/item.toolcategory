@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "freyja.toolcategory",
+  "id": "item",
+  "name": "Item na mão",
+  "hand": "LeftHand",
+  "position": [
+    -0.004106,
+    0.088741,
+    -0.00187
+  ],
+  "rotation": [
+    -0.986905,
+    0.145304,
+    -0.049838,
+    0.049208
+  ],
+  "templates": [
+    {
+      "key": "pegar",
+      "label": "Pegar",
+      "animationId": "78f3864d163274d24afc2cfa04bd9fe3:7400000"
+    },
+    {
+      "key": "segurar",
+      "label": "Segurar",
+      "animationId": "5e220a3c389264677988ae10c5482184:7994627924475153551"
+    },
+    {
+      "key": "caminhar",
+      "label": "Caminhar",
+      "animationId": "5e220a3c389264677988ae10c5482184:-7003542030617561338"
+    }
+  ],
+  "objects": [
+    {
+      "propId": "de436abf65c284c90b10a3069d51241c:5964293143482602910",
+      "label": "Peixe",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1
+    },
+    {
+      "propId": "f5f925d48f84f49bc94a0bc6a37e3c25:8034781009183146283",
+      "label": "Lápis",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1
+    },
+    {
+      "propId": "cfad1012d0b3341178dfb7f2444fdcc3:5505578866461788943",
+      "label": "Giz",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1
+    },
+    {
+      "propId": "8e8339dd489f14a9895f4546b5e01dc9:779123340850321911",
+      "label": "Bola",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1
+    },
+    {
+      "propId": "7bb0d48455ddc45febe7ee15f585f099:6308556940182421549",
+      "label": "Pão",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1
+    },
+    {
+      "propId": "f738d765c148640e9814d251b6470157:3830521989984799990",
+      "label": "Atadura",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1
+    }
+  ]
+}
