@@ -14,6 +14,7 @@ namespace Freyja.Prototype
         {
             public LineKind Kind;
             public string Text;
+            public Resident Speaker;
             public bool Registered;
             public float AddedAt;
         }
@@ -53,7 +54,7 @@ namespace Freyja.Prototype
         private static float ColumnRight(float width) => Mathf.Min(ColumnMaxRight, width * ColumnMaxShare);
 
         // Centro da área livre à direita da coluna, em fração da largura da tela.
-        private static float ClearScreenCenter
+        internal static float ClearScreenCenter
         {
             get
             {
@@ -81,6 +82,42 @@ namespace Freyja.Prototype
                 Kind = kind, Text = text, Registered = registered, AddedAt = Time.unscaledTime
             });
             followLatestLine = true;
+        }
+
+        // Cenas sem controle usam a mesma coluna, com rosto em todas as falas, e cuidam do próprio tempo.
+        internal void SayInScene(string name, string portrait, string text)
+        {
+            BeginExchange();
+            AddLine(LineKind.Speech, text);
+            conversationLines[^1].Speaker = new Resident(null, name, portrait, null);
+        }
+
+        internal void ClearSceneLines()
+        {
+            conversationLines.Clear();
+            conversationScroll = Vector2.zero;
+        }
+
+        internal void DrawSceneLines()
+        {
+            if (conversationLines.Count == 0) return;
+            InitializeStyles();
+            Matrix4x4 previous = GUI.matrix;
+            float scale = Mathf.Min(Screen.width / 900f, Screen.height / 560f);
+            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+            float height = Screen.height / scale;
+            float right = ColumnRight(Screen.width / scale);
+            ScaleLineFonts();
+            GUI.DrawTexture(new Rect(0f, 0f, right * 1.3f, height), columnShade);
+            DrawLines(new Rect(ColumnMargin, 14f, right - ColumnMargin + 4f, height - ColumnMargin - 14f));
+            GUI.matrix = previous;
+        }
+
+        private void ScaleLineFonts()
+        {
+            float text = IslandInterfacePanels.SubtitleScale;
+            lineText.fontSize = Mathf.RoundToInt(15f * text);
+            lineName.fontSize = lineStamp.fontSize = Mathf.RoundToInt(11.5f * text);
         }
 
         private void FocusNextTopic()
@@ -146,10 +183,9 @@ namespace Freyja.Prototype
         private void DrawConversationColumn(float width, float height)
         {
             float text = IslandInterfacePanels.SubtitleScale;
-            lineText.fontSize = Mathf.RoundToInt(15f * text);
+            ScaleLineFonts();
             lineQuestion.fontSize = choiceText.fontSize = choiceAsked.fontSize = choiceNumber.fontSize =
                 Mathf.RoundToInt(14f * text);
-            lineName.fontSize = lineStamp.fontSize = Mathf.RoundToInt(11.5f * text);
             choiceExit.fontSize = Mathf.RoundToInt(13f * text);
 
             float right = ColumnRight(width);
@@ -227,7 +263,7 @@ namespace Freyja.Prototype
                 if (conversationLines[i].Kind == LineKind.Speech) latestSpeech = i;
             }
             for (int i = 0; i < conversationLines.Count; i++)
-                contentHeight += LineHeight(conversationLines[i], innerWidth, i == latestSpeech) + LineGap;
+                contentHeight += LineHeight(conversationLines[i], innerWidth, ShowsFace(i, latestSpeech)) + LineGap;
             contentHeight -= LineGap;
 
             float overflow = Mathf.Max(0f, contentHeight - area.height);
@@ -246,9 +282,9 @@ namespace Freyja.Prototype
             for (int i = 0; i < conversationLines.Count; i++)
             {
                 ConversationLine line = conversationLines[i];
-                float lineHeight = LineHeight(line, innerWidth, i == latestSpeech);
+                float lineHeight = LineHeight(line, innerWidth, ShowsFace(i, latestSpeech));
                 if (y + lineHeight > 0f && y < area.height)
-                    DrawLine(line, y, innerWidth, i < currentExchange, i == latestSpeech);
+                    DrawLine(line, y, innerWidth, i < currentExchange, ShowsFace(i, latestSpeech));
                 y += lineHeight + LineGap;
             }
             GUI.EndGroup();
@@ -258,6 +294,9 @@ namespace Freyja.Prototype
             float offset = (area.height - thumb) * (conversationScroll.y / overflow);
             IslandUiArt.Fill(new Rect(area.x - 9f, area.y + offset, 2f, thumb), Tone(new Color(0.98f, 0.93f, 0.85f, 0.6f)));
         }
+
+        private bool ShowsFace(int index, int latestSpeech) =>
+            index == latestSpeech || conversationLines[index].Speaker != null;
 
         private float LineHeight(ConversationLine line, float width, bool portrait)
         {
@@ -298,7 +337,7 @@ namespace Freyja.Prototype
             float x = card.x + PaddingX;
             float inner = card.width - PaddingX * 2f;
             float nameHeight = lineName.lineHeight + 2f;
-            GUI.Label(new Rect(x, y + PaddingY - 1f, inner, nameHeight), observation ? "Observação" : speaker.Name, lineName);
+            GUI.Label(new Rect(x, y + PaddingY - 1f, inner, nameHeight), observation ? "Observação" : (line.Speaker ?? speaker).Name, lineName);
             float textHeight = lineText.CalcHeight(new GUIContent(line.Text), inner);
             GUI.Label(new Rect(x, y + PaddingY + nameHeight - 1f, inner, textHeight), line.Text, lineText);
             if (line.Registered)
@@ -309,7 +348,7 @@ namespace Freyja.Prototype
                     + (observation ? string.Empty : " · depoimento"), lineStamp);
             }
 
-            Texture2D face = portrait ? PortraitOf(speaker) : null;
+            Texture2D face = portrait ? PortraitOf(line.Speaker ?? speaker) : null;
             if (face != null)
             {
                 var frame = new Rect(0f, y, PortraitWidth, PortraitHeight);

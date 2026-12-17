@@ -26,7 +26,7 @@
 - Virada do dia (221): `DayTransitionSequence` no objeto `Virada do dia` da Ilha_Principal, testável no F3 (sem morte, com morte, possessão). Passa o relógio pela meia-noite para as rotinas aceitarem o dia novo. Galo em `Source/Blender/Animais/Galo`, bico fechado por decisão. Corpo de bruços (`Corpo_DeBrucos.anim`) com poça (`BloodPool`). Falta ligar ao fim das 18h e trocar os sons de `Audio/Provisorio`.
 - Playtest de 17/12: aviso de embarque no galpão do píer, relógio ligado por padrão (96 s por dia, F3 pausa), `Marcadores` somem ao jogar (`EditorOnlyMarkers`) e o E prefere quem está à frente (`ConversationCost`).
 ## Pendente
-- 221 (Dia de Artur): virada do dia feita; relógio, possessão e lagarta esperam o playtest web (161). Spec 222 (abertura): `OpeningSequence` no objeto `Abertura`, toca em "Novo jogo" e no F3. A cena agora começa às 7h54. Em 17/12 ganhou falas na tempestade. Aguarda avaliação do Bruno.
+- 221 (Dia de Artur): virada do dia feita; relógio, possessão e lagarta esperam o playtest web (161). Spec 222 (abertura): `OpeningSequence` no objeto `Abertura`, toca em "Novo jogo" e no F3. A cena agora começa às 7h54. Em 17/12 ganhou falas na tempestade, com rosto (`IslandDialogue.SayInScene`, `RetratoNilo`). Aguarda avaliação do Bruno.
 - Erro raro na rotina da Helena: `residual_cleanup_failed: intent_replaced`, causa não isolada.
 - Spec 220: Amélia, Joaquim, oficina da Nina e galinheiro dos Seixas em prefabs modulares na Ilha_Principal.
 - Play Mode validou percursos e corte de interior. Acesso à oficina pela escadaria da igreja. Aguardando avaliação.

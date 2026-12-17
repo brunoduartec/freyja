@@ -166124,6 +166124,7 @@ MonoBehaviour:
   session: {fileID: 227909043}
   clock: {fileID: 1210352135}
   dawn: {fileID: 733279047}
+  dialogue: {fileID: 227909045}
   stage: {fileID: 440985379}
   boat: {fileID: 14705617}
   hull: {fileID: 1839230774}
@@ -166166,23 +166167,18 @@ MonoBehaviour:
   - Speaker: Breno
     Text: "A previs\xE3o era de sol!"
     Start: 1.4
-    Seconds: 2.4
   - Speaker: Lara
     Text: "L\xE1 vem outra! Segurem firme!"
     Start: 4.2
-    Seconds: 2.5
   - Speaker: Nilo
     Text: "N\xE3o enxergo mais a costa!"
     Start: 7
-    Seconds: 2.4
   - Speaker: Breno
     Text: "Algu\xE9m anota: da pr\xF3xima, a gente vai de \xF4nibus!"
     Start: 9.6
-    Seconds: 3.1
   - Speaker: Lara
     Text: Nilo, o remo! Segura o remo!
     Start: 13
-    Seconds: 2.8
   arrivalHour: 6.4
   approach: {x: 0, y: 0, z: -13}
   arrivalShot:

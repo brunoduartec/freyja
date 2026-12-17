@@ -26,13 +26,12 @@ namespace Freyja.Prototype
         }
 
         [Serializable]
-        private struct Subtitle
+        private struct Line
         {
             public string Speaker;
             public string Text;
             [Tooltip("Segundos desde o começo da tempestade.")]
             [Min(0f)] public float Start;
-            [Min(.5f)] public float Seconds;
         }
 
         private static readonly int WaveHeight = Shader.PropertyToID("_WaveHeight");
@@ -44,6 +43,7 @@ namespace Freyja.Prototype
         [SerializeField] private CaisSessionController session;
         [SerializeField] private CoastalDayNight clock;
         [SerializeField] private DayTransitionSequence dawn;
+        [SerializeField] private IslandDialogue dialogue;
 
         [Header("Elenco e bote")]
         [SerializeField] private GameObject stage;
@@ -69,7 +69,7 @@ namespace Freyja.Prototype
         [SerializeField] private Light lantern;
         [SerializeField] private Shot[] stormShots = Array.Empty<Shot>();
         [SerializeField] private float[] strikes = { 2.2f, 7.6f, 11.2f };
-        [SerializeField] private Subtitle[] lines = Array.Empty<Subtitle>();
+        [SerializeField] private Line[] lines = Array.Empty<Line>();
 
         [Header("Chegada")]
         [SerializeField, Range(0f, 24f)] private float arrivalHour = 6.4f;
@@ -95,8 +95,8 @@ namespace Freyja.Prototype
         private GameObject seaPatch, mask;
         private GUIStyle hint;
         private bool storm, holdsSession, handedOver, recapture;
-        private float flash, shade, white, startedAt, stormTime, stormElapsed;
-        private GUIStyle speaker, speech;
+        private float flash, shade, white, startedAt, stormTime;
+        private int spoken;
 
         public bool IsPlaying { get; private set; }
 
@@ -138,7 +138,7 @@ namespace Freyja.Prototype
             foreach (Shot shot in stormShots)
                 for (float time = 0f; time < shot.Seconds; time += Time.deltaTime, elapsed += Time.deltaTime)
                 {
-                    stormElapsed = elapsed;
+                    Speak(elapsed);
                     shade = 1f - Mathf.SmoothStep(0f, 1f, elapsed / 1.2f);
                     RideStorm();
                     Aim(shot, time / shot.Seconds, openSea, Quaternion.Euler(0f, stormHeading, 0f), time <= 0f, .45f);
@@ -221,7 +221,7 @@ namespace Freyja.Prototype
         {
             storm = true;
             stormTime = 20f;
-            stormElapsed = 0f;
+            spoken = 0;
             clock.PreviewHour = 0f;
             hull.sharedMesh = intactHull;
             weather.SetActive(true);
@@ -247,6 +247,13 @@ namespace Freyja.Prototype
             PlayLoop(stormLoop);
         }
 
+        private void Speak(float elapsed)
+        {
+            if (dialogue == null || spoken >= lines.Length || elapsed < lines[spoken].Start) return;
+            Line line = lines[spoken++];
+            dialogue.SayInScene(line.Speaker, "Retrato" + line.Speaker, line.Text);
+        }
+
         private void RideStorm()
         {
             stormTime += Time.deltaTime * waveSpeed;
@@ -263,6 +270,7 @@ namespace Freyja.Prototype
         {
             storm = false;
             flash = 0f;
+            if (dialogue != null) dialogue.ClearSceneLines();
             if (bolt != null) bolt.enabled = false;
             if (weather != null) weather.SetActive(false);
             if (lantern != null) lantern.enabled = false;
@@ -310,7 +318,15 @@ namespace Freyja.Prototype
             eye += new Vector3(Mathf.PerlinNoise(time, 0f) - .5f, Mathf.PerlinNoise(0f, time) - .5f, 0f) * shake;
             if (storm) eye.y += (boat.position.y - origin.y) * .5f;
             Vector3 up = Quaternion.AngleAxis((Mathf.PerlinNoise(time * .6f, 5f) - .5f) * shake * 14f, focus - eye) * Vector3.up;
-            session.CameraRig.ShowConversation(eye, Quaternion.LookRotation(focus - eye, up), shot.Fov);
+            Quaternion view = Quaternion.LookRotation(focus - eye, up);
+            if (storm)
+            {
+                // O bote fica no meio da área que a coluna de falas deixa livre.
+                float aside = (IslandDialogue.ClearScreenCenter * 2f - 1f) * Mathf.Tan(shot.Fov * .5f * Mathf.Deg2Rad) *
+                    Screen.width / Screen.height;
+                view *= Quaternion.Euler(0f, -Mathf.Atan(aside) * Mathf.Rad2Deg, 0f);
+            }
+            session.CameraRig.ShowConversation(eye, view, shot.Fov);
             if (cut) session.CameraRig.Tick(1f);
         }
 
@@ -510,41 +526,13 @@ namespace Freyja.Prototype
             finished = null;
         }
 
-        private void DrawSubtitle()
-        {
-            foreach (Subtitle entry in lines)
-            {
-                float age = stormElapsed - entry.Start;
-                if (age < 0f || age > entry.Seconds) continue;
-                float alpha = Mathf.Clamp01(age / .2f) * Mathf.Clamp01((entry.Seconds - age) / .25f);
-                float unit = Screen.height / 100f;
-                float scale = IslandInterfacePanels.SubtitleScale;
-                speaker ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerCenter };
-                speech ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.UpperCenter, wordWrap = true };
-                speaker.fontSize = Mathf.RoundToInt(unit * 3.6f * scale);
-                speech.fontSize = Mathf.RoundToInt(unit * 5.2f * scale);
-                float left = Screen.width * .14f, width = Screen.width * .72f, middle = Screen.height - unit * 15f * scale;
-                ShadowLabel(new Rect(left, middle - unit * 8f, width, unit * 8f), entry.Speaker, speaker, IslandUiArt.Blue, alpha);
-                ShadowLabel(new Rect(left, middle, width, unit * 15f * scale), entry.Text, speech, IslandUiArt.Ivory, alpha);
-            }
-        }
-
-        private static void ShadowLabel(Rect area, string text, GUIStyle style, Color color, float alpha)
-        {
-            float offset = Mathf.Max(1f, Screen.height * .003f);
-            style.normal.textColor = new Color(Night.r, Night.g, Night.b, alpha * .85f);
-            GUI.Label(new Rect(area.x + offset, area.y + offset, area.width, area.height), text, style);
-            style.normal.textColor = new Color(color.r, color.g, color.b, alpha);
-            GUI.Label(area, text, style);
-        }
-
         private void OnGUI()
         {
             if (!IsPlaying || Event.current.type != EventType.Repaint) return;
             GUI.depth = -110;
             var screen = new Rect(0f, 0f, Screen.width, Screen.height);
             if (shade > 0f) IslandUiArt.Fill(screen, new Color(Night.r, Night.g, Night.b, Mathf.Clamp01(shade)));
-            if (storm) DrawSubtitle();
+            if (storm && dialogue != null) dialogue.DrawSceneLines();
             if (white > 0f) IslandUiArt.Fill(screen, new Color(1f, 1f, 1f, Mathf.Clamp01(white)));
 
             float age = Time.unscaledTime - startedAt;
