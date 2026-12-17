@@ -1,6 +1,8 @@
 # GDD — Freyja
 
-*Versão 0.7.2 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+*Versão 0.7.3 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+
+**Changelog v0.7.3 (2026-12-17; `docs/canon/decisoes-v0.7.3.md`).** Uma tempestade provocada por Maura arrasta os visitantes até a ilha e danifica o barco; o conserto passa a ser motivo físico para ficar, somado ao vínculo com Ivo e Luana. A autoria de Maura é revelada tarde.
 
 **Changelog v0.7.2 (2026-12-10; `docs/canon/decisoes-v0.7.2.md`).** Cecília Moura volta a morar sozinha na L4 (lote Moura); Joaquim Neves vive na casa da ilhota; a B3 fica com Teresa e Clara.
 
@@ -16,11 +18,11 @@ A direção combina exploração a pé, conversas e observação. O jogador deve
 
 ## Abertura e segredo
 
-O protagonista, Nilo, e os amigos Lara e Breno exploram as ilhas da região num barco pequeno. Atracam sem aviso e desembarcam antes que Artur, responsável pelo cais, os veja. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e oferece ajuda para soltarem as amarras enquanto ainda há luz. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
+O protagonista, Nilo, e os amigos Lara e Breno navegam pela região num barco pequeno quando uma tempestade os arrasta até a ilha e danifica o barco. Desembarcam antes que Artur, responsável pelo cais, os veja. A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
 
 Maura, uma bruxa, amaldiçoou o povoado a nunca crescer. Os moradores associam as mortes ao canto do galo nos dias em que há mais de trinta pessoas em terra e ainda esperam descobrir a causa. A história da bruxa circula entre eles com diferentes graus de crença. A verdade da maldição e o que cada morador sabe devem ser tratados separadamente nos diálogos.
 
-Os moradores estão presos à ilha. Se alguém tenta cruzar a enseada sem ter sido escolhido, por mais que reme, acaba avistando o mesmo píer à frente. A escolha da vila abre a passagem para aquela pessoa. A tira azul torna a escolha pública. Os visitantes contam enquanto estão em terra, mas podem voltar ao mar no próprio barco.
+Os moradores estão presos à ilha. Se alguém tenta cruzar a enseada sem ter sido escolhido, por mais que reme, acaba avistando o mesmo píer à frente. A escolha da vila abre a passagem para aquela pessoa. A tira azul torna a escolha pública. Os visitantes contam enquanto estão em terra e podem voltar ao mar no próprio barco quando ele estiver consertado.
 
 Quem parte sabe que, se voltar a pisar em terra, alguém vai morrer. O retorno de um escolhido tem esse preço mesmo que haja uma vaga. Para as famílias, a marca significa uma despedida definitiva. A forma como a maldição cobra esse retorno fica em aberto.
 
@@ -28,7 +30,7 @@ Quando uma gravidez é anunciada, a vila escolhe quem vai partir e prende uma ti
 
 Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Quando embarcar, vai se despedir de Helena e Luana. Ele sabe que voltar para conhecer o bebê custaria uma vida.
 
-A chegada abre com a abertura da Lore (missão M01, *Trinta e três*): Artur conta a população, o aviso de embarque e a tira azul de Ivo dão ao jogador uma pergunta humana antes do sobrenatural (por que Ivo precisa deixar a família e por que Artur quer que os visitantes saiam). O motivo para permanecer é o vínculo com Ivo e Luana, sem impedimento físico: os visitantes continuam livres para voltar ao mar.
+A chegada abre com a abertura da Lore (missão M01, *Trinta e três*): Artur conta a população, o aviso de embarque e a tira azul de Ivo dão ao jogador uma pergunta humana antes do sobrenatural (por que Ivo precisa deixar a família e por que Artur quer que os visitantes saiam). O motivo para permanecer é o barco danificado pela tempestade, que precisa de conserto, somado ao vínculo com Ivo e Luana.
 
 ## Origem da maldição e condição de encerramento
 
@@ -264,6 +266,8 @@ A câmera de gameplay renderiza diretamente na resolução da área de exibiçã
 A primeira versão passa quando o jogador encontra o largo a pé, reconhece os personagens pelo visual, consegue abrir uma conversa e registrar uma pista que dá motivo para voltar a um morador. O trecho deve poder ser jogado do início ao fim a partir da cena de teste na Unity.
 
 ## Decisões em aberto
+
+- Tempestade (v0.7.3): quem conserta o barco, quanto tempo leva e se o conserto se liga ao fim da campanha.
 
 - Duração real de cada dia e dificuldade (playtest).
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
