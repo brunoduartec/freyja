@@ -41,7 +41,7 @@ Play Mode na `Ilha_Principal`: abertura inteira, pulo em cada plano e repetiçã
 Bruno aprovou a spec com as quatro propostas. O assistente do projeto repassou depois o ajuste dele na ordem (item 3).
 
 1. **Dano no barco.** Um remo partido e uma tábua rachada na proa. Ninguém comenta.
-2. **Falas.** Nenhuma durante a abertura.
+2. **Falas.** Cinco falas curtas com legenda, só na tempestade (pedido do Bruno em 17/12, substitui a proposta sem falas): Breno "A previsão era de sol!"; Lara "Lá vem outra! Segurem firme!"; Nilo "Não enxergo mais a costa!"; Breno "Alguém anota: da próxima, a gente vai de ônibus!"; Lara "Nilo, o remo! Segura o remo!".
 3. **Ordem com o galo.** O galo só canta depois que os três pisam no píer: tempestade → clarão → chegada → desembarque → galo → controle.
 4. **Hora da chegada.** Por volta das 6h, antes do canto. Pelo GDD, a possessão exige mais de 30 pessoas em terra ao amanhecer.
 5. **Falas antigas.** Breno e Artur ajustados ao cânone v0.7.3.

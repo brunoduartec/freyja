@@ -20,8 +20,12 @@ namespace Freyja.Prototype
         [SerializeField] private AnimationClip walking;
         [SerializeField] private Vector3 feet = new Vector3(.13f, -.24f, .5f);
         [SerializeField, Range(0f, 45f)] private float braceLean = 24f;
+        [Tooltip("Metros por segundo do passo no clipe, medidos neste corpo. Evita pés deslizando.")]
+        [SerializeField, Min(.1f)] private float strideSpeed = .8f;
 
         private PlayableGraph graph;
+        private AnimationClipPlayable playable;
+        private float walkSpeed;
         private bool seated;
         private float seed;
 
@@ -34,10 +38,21 @@ namespace Freyja.Prototype
             Loop(sitting);
         }
 
-        public void Walk()
+        public void Walk(float metersPerSecond)
         {
             seated = false;
+            walkSpeed = metersPerSecond;
             Loop(walking);
+            playable.SetSpeed(metersPerSecond / strideSpeed);
+        }
+
+        // O clipe de caminhada não é importado como repetição: sem voltar ao início, as pernas congelam.
+        private void Update()
+        {
+            if (!graph.IsValid()) return;
+            double length = playable.GetAnimationClip().length;
+            if (playable.GetTime() >= length) playable.SetTime(playable.GetTime() % length);
+            if (!seated) transform.position += transform.forward * (walkSpeed * Time.deltaTime);
         }
 
         private void Loop(AnimationClip clip)
@@ -47,7 +62,7 @@ namespace Freyja.Prototype
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             graph = PlayableGraph.Create(name);
-            var playable = AnimationClipPlayable.Create(graph, clip);
+            playable = AnimationClipPlayable.Create(graph, clip);
             playable.SetApplyFootIK(false);
             playable.SetTime(seed % clip.length);
             AnimationPlayableOutput.Create(graph, "Corpo", animator).SetSourcePlayable(playable);

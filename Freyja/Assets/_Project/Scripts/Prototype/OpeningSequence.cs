@@ -25,6 +25,16 @@ namespace Freyja.Prototype
             [Min(.1f)] public float Seconds;
         }
 
+        [Serializable]
+        private struct Subtitle
+        {
+            public string Speaker;
+            public string Text;
+            [Tooltip("Segundos desde o começo da tempestade.")]
+            [Min(0f)] public float Start;
+            [Min(.5f)] public float Seconds;
+        }
+
         private static readonly int WaveHeight = Shader.PropertyToID("_WaveHeight");
         private static readonly int WaterClock = Shader.PropertyToID("_PreviewTime");
         private static readonly int Wind = Shader.PropertyToID("_FreyjaWind");
@@ -58,7 +68,8 @@ namespace Freyja.Prototype
         [SerializeField] private LineRenderer bolt;
         [SerializeField] private Light lantern;
         [SerializeField] private Shot[] stormShots = Array.Empty<Shot>();
-        [SerializeField] private float[] strikes = { 2.2f, 6.4f, 9.6f };
+        [SerializeField] private float[] strikes = { 2.2f, 7.6f, 11.2f };
+        [SerializeField] private Subtitle[] lines = Array.Empty<Subtitle>();
 
         [Header("Chegada")]
         [SerializeField, Range(0f, 24f)] private float arrivalHour = 6.4f;
@@ -67,7 +78,7 @@ namespace Freyja.Prototype
         [SerializeField] private Transform pierView;
         [SerializeField, Range(10f, 70f)] private float pierFov = 40f;
         [SerializeField] private Transform[] landings = Array.Empty<Transform>();
-        [SerializeField, Min(.1f)] private float walkSpeed = 1.15f;
+        [SerializeField, Min(.1f)] private float walkSpeed = 1f;
         [SerializeField, Min(.1f)] private float landingSeconds = 4.5f;
 
         [Header("Sons provisórios")]
@@ -84,7 +95,8 @@ namespace Freyja.Prototype
         private GameObject seaPatch, mask;
         private GUIStyle hint;
         private bool storm, holdsSession, handedOver, recapture;
-        private float flash, shade, white, startedAt, stormTime;
+        private float flash, shade, white, startedAt, stormTime, stormElapsed;
+        private GUIStyle speaker, speech;
 
         public bool IsPlaying { get; private set; }
 
@@ -126,6 +138,7 @@ namespace Freyja.Prototype
             foreach (Shot shot in stormShots)
                 for (float time = 0f; time < shot.Seconds; time += Time.deltaTime, elapsed += Time.deltaTime)
                 {
+                    stormElapsed = elapsed;
                     shade = 1f - Mathf.SmoothStep(0f, 1f, elapsed / 1.2f);
                     RideStorm();
                     Aim(shot, time / shot.Seconds, openSea, Quaternion.Euler(0f, stormHeading, 0f), time <= 0f, .45f);
@@ -157,8 +170,6 @@ namespace Freyja.Prototype
             {
                 shade = Mathf.Max(1f - time / .3f, (time - landingSeconds + .5f) / .5f);
                 Sail(1f);
-                foreach (BoatPassenger passenger in passengers)
-                    passenger.transform.position += passenger.transform.forward * (walkSpeed * Time.deltaTime);
                 yield return null;
             }
             HandOver();
@@ -210,6 +221,7 @@ namespace Freyja.Prototype
         {
             storm = true;
             stormTime = 20f;
+            stormElapsed = 0f;
             clock.PreviewHour = 0f;
             hull.sharedMesh = intactHull;
             weather.SetActive(true);
@@ -282,7 +294,7 @@ namespace Freyja.Prototype
         {
             for (int i = 0; i < passengers.Length; i++)
             {
-                passengers[i].Walk();
+                passengers[i].Walk(walkSpeed);
                 passengers[i].transform.SetPositionAndRotation(landings[i].position, landings[i].rotation);
             }
             session.CameraRig.ShowConversation(pierView.position, pierView.rotation, pierFov);
@@ -498,12 +510,41 @@ namespace Freyja.Prototype
             finished = null;
         }
 
+        private void DrawSubtitle()
+        {
+            foreach (Subtitle entry in lines)
+            {
+                float age = stormElapsed - entry.Start;
+                if (age < 0f || age > entry.Seconds) continue;
+                float alpha = Mathf.Clamp01(age / .2f) * Mathf.Clamp01((entry.Seconds - age) / .25f);
+                float unit = Screen.height / 100f;
+                float scale = IslandInterfacePanels.SubtitleScale;
+                speaker ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerCenter };
+                speech ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.UpperCenter, wordWrap = true };
+                speaker.fontSize = Mathf.RoundToInt(unit * 3.6f * scale);
+                speech.fontSize = Mathf.RoundToInt(unit * 5.2f * scale);
+                float left = Screen.width * .14f, width = Screen.width * .72f, middle = Screen.height - unit * 15f * scale;
+                ShadowLabel(new Rect(left, middle - unit * 8f, width, unit * 8f), entry.Speaker, speaker, IslandUiArt.Blue, alpha);
+                ShadowLabel(new Rect(left, middle, width, unit * 15f * scale), entry.Text, speech, IslandUiArt.Ivory, alpha);
+            }
+        }
+
+        private static void ShadowLabel(Rect area, string text, GUIStyle style, Color color, float alpha)
+        {
+            float offset = Mathf.Max(1f, Screen.height * .003f);
+            style.normal.textColor = new Color(Night.r, Night.g, Night.b, alpha * .85f);
+            GUI.Label(new Rect(area.x + offset, area.y + offset, area.width, area.height), text, style);
+            style.normal.textColor = new Color(color.r, color.g, color.b, alpha);
+            GUI.Label(area, text, style);
+        }
+
         private void OnGUI()
         {
             if (!IsPlaying || Event.current.type != EventType.Repaint) return;
             GUI.depth = -110;
             var screen = new Rect(0f, 0f, Screen.width, Screen.height);
             if (shade > 0f) IslandUiArt.Fill(screen, new Color(Night.r, Night.g, Night.b, Mathf.Clamp01(shade)));
+            if (storm) DrawSubtitle();
             if (white > 0f) IslandUiArt.Fill(screen, new Color(1f, 1f, 1f, Mathf.Clamp01(white)));
 
             float age = Time.unscaledTime - startedAt;

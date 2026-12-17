@@ -166152,16 +166152,37 @@ MonoBehaviour:
     To: {x: -11, y: 3.4, z: 9.5}
     Focus: {x: 0, y: 0.6, z: 0}
     Fov: 40
-    Seconds: 4.5
+    Seconds: 5
   - From: {x: -4.2, y: 2.4, z: 4.4}
     To: {x: -3.3, y: 2.1, z: 3.7}
     Focus: {x: 0, y: 0.95, z: -0.3}
     Fov: 44
-    Seconds: 8.5
+    Seconds: 10.6
   strikes:
   - 2.2
-  - 6.4
-  - 9.6
+  - 7.6
+  - 11.2
+  lines:
+  - Speaker: Breno
+    Text: "A previs\xE3o era de sol!"
+    Start: 1.4
+    Seconds: 2.4
+  - Speaker: Lara
+    Text: "L\xE1 vem outra! Segurem firme!"
+    Start: 4.2
+    Seconds: 2.5
+  - Speaker: Nilo
+    Text: "N\xE3o enxergo mais a costa!"
+    Start: 7
+    Seconds: 2.4
+  - Speaker: Breno
+    Text: "Algu\xE9m anota: da pr\xF3xima, a gente vai de \xF4nibus!"
+    Start: 9.6
+    Seconds: 3.1
+  - Speaker: Lara
+    Text: Nilo, o remo! Segura o remo!
+    Start: 13
+    Seconds: 2.8
   arrivalHour: 6.4
   approach: {x: 0, y: 0, z: -13}
   arrivalShot:
@@ -166176,8 +166197,8 @@ MonoBehaviour:
   - {fileID: 629561536}
   - {fileID: 1337745289}
   - {fileID: 652115436}
-  walkSpeed: 1.15
-  landingSeconds: 4.5
+  walkSpeed: 1
+  landingSeconds: 5
   ambience: {fileID: 1269055120}
   thunder: {fileID: 1269055119}
   stormLoop: {fileID: 8300000, guid: 52b5c11dd7dca4c6a8a09cf78149882e, type: 3}
@@ -200981,6 +201002,7 @@ MonoBehaviour:
   walking: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   feet: {x: 0.13, y: -0.24, z: 0.5}
   braceLean: 24
+  strideSpeed: 0.82
 --- !u!1 &1539072848
 GameObject:
   m_ObjectHideFlags: 0
@@ -248436,6 +248458,7 @@ MonoBehaviour:
   walking: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   feet: {x: 0.13, y: -0.24, z: 0.5}
   braceLean: 24
+  strideSpeed: 0.8
 --- !u!1 &1827662943
 GameObject:
   m_ObjectHideFlags: 0
@@ -277972,6 +277995,7 @@ MonoBehaviour:
   walking: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   feet: {x: 0.13, y: -0.24, z: 0.5}
   braceLean: 24
+  strideSpeed: 0.75
 --- !u!1 &2048008877
 GameObject:
   m_ObjectHideFlags: 0

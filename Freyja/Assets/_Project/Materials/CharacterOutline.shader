@@ -27,6 +27,9 @@ Shader "Freyja/Character Outline"
                 normal *= float2(_ScreenParams.x / _ScreenParams.y, 1);
                 normal /= max(length(normal), 1e-4);
                 position.xy += normal * float2(_ScreenParams.y / _ScreenParams.x, 1) * (_Width / 135) * position.w;
+                // Só a profundidade recua: o casco fica atrás do corpo inteiro e não vaza vermelho entre as penas.
+                float4 behind = mul(UNITY_MATRIX_P, float4(UnityObjectToViewPos(v.vertex) - float3(0, 0, .45), 1));
+                position.z = behind.z / behind.w * position.w;
                 return position;
             }
 
