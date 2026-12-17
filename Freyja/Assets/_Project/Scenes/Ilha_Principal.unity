@@ -158298,7 +158298,7 @@ MonoBehaviour:
   sky: {fileID: 2100000, guid: 53c83a2308a874ebf80041b7740f2869, type: 2}
   hour: 10.5
   cycleSeconds: 96
-  advanceClock: 0
+  advanceClock: 1
   sunriseAzimuth: 155
 --- !u!23 &1210699684 stripped
 MeshRenderer:
@@ -179668,7 +179668,7 @@ Transform:
   m_GameObject: {fileID: 1395264054}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: -32.42, y: 2.51, z: -52.62}
+  m_LocalPosition: {x: 364.6, y: 2.28, z: -48.55}
   m_LocalScale: {x: 0.37, y: 0.29, z: 0.018}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -179758,7 +179758,7 @@ Transform:
   m_GameObject: {fileID: 1395264064}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -32.42, y: 2.05, z: -52.600002}
+  m_LocalPosition: {x: 364.6, y: 1.82, z: -48.53}
   m_LocalScale: {x: 0.47, y: 0.64, z: 0.45}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -238141,9 +238141,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1794854396}
+  - component: {fileID: 1794854397}
   m_Layer: 0
   m_Name: Marcadores
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -238180,6 +238181,18 @@ Transform:
   - {fileID: 1205556166}
   m_Father: {fileID: 2084500753}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1794854397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794854395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9c547df10a1d4f4fb81b64fb9856995, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Environment.EditorOnlyMarkers
 --- !u!23 &1796693219 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1260093973525841622, guid: 211f9515399544b8989e6c2cc6150f1f, type: 3}

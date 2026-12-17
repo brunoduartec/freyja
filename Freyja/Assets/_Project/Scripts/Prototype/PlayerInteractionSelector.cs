@@ -63,6 +63,17 @@ namespace Freyja.Prototype
             return best;
         }
 
+        // Graus fora da frente do jogador que pesam tanto quanto todo o alcance da conversa.
+        private const float ConversationAngleWeight = 45f;
+
+        // Custo para escolher com quem conversar em grupo: menor e melhor. Quem esta a frente vence quem esta
+        // um pouco mais perto, mas ao lado ou atras.
+        public static float ConversationCost(Vector3 origin, Vector3 forward, float range, Vector3 position)
+        {
+            float angle = Mathf.Acos(Mathf.Clamp(Facing(origin, forward, position), -1f, 1f)) * Mathf.Rad2Deg;
+            return PlanarDistance(origin, position) / Mathf.Max(0.01f, range) + angle / ConversationAngleWeight;
+        }
+
         private static bool IsBetter(Vector3 origin, Vector3 forward, PlayerInteractionCandidate candidate, float distance, PlayerInteractionCandidate other, float otherDistance)
         {
             if (distance != otherDistance) return distance < otherDistance;

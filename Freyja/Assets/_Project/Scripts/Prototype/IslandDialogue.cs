@@ -222,14 +222,15 @@ namespace Freyja.Prototype
         private Resident FindNearby()
         {
             Resident result = null;
-            float closest = float.PositiveInfinity;
+            float lowest = float.PositiveInfinity;
             foreach (var resident in residents)
             {
                 if (!InReach(resident)) continue;
-                float distance = (resident.Anchor.position - player.position).sqrMagnitude;
-                if (distance >= closest) continue;
+                float cost = PlayerInteractionSelector.ConversationCost(player.position, player.forward,
+                    talkDistance, resident.Anchor.position);
+                if (cost >= lowest) continue;
                 result = resident;
-                closest = distance;
+                lowest = cost;
             }
             return result;
         }
