@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Freyja.Environment;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace Freyja.Prototype
 {
@@ -38,6 +39,7 @@ namespace Freyja.Prototype
         private static readonly Vector3 TitleFocus = new Vector3(362f, 6f, -51f);
 
         internal static float SubtitleScale { get; private set; } = 1f;
+        private static bool restartIntoOpening;
         private Panel panel;
         private Panel returnTo;
         private int selected;
@@ -76,12 +78,18 @@ namespace Freyja.Prototype
             SubtitleScale = Mathf.Clamp(PlayerPrefs.GetFloat(SubtitlePreference, 1f), 1f, 1.4f);
         }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRestartRequest() => restartIntoOpening = false;
+
         private void Update()
         {
             if (session == null || !session.IsInitialized) return;
             if (!started)
             {
                 started = true;
+                bool playOpening = restartIntoOpening;
+                restartIntoOpening = false;
+                if (playOpening && opening != null && opening.Play()) return;
                 Open(Panel.Title);
                 return;
             }
@@ -241,7 +249,9 @@ namespace Freyja.Prototype
 
         private static readonly string[] TitleLabels = { "Novo jogo", "Configurações", "Sair" };
         private static readonly string[] PauseLabels = { "Continuar", "Configurações" };
-        private string[] MenuLabels => panel == Panel.Title ? TitleLabels : PauseLabels;
+        private static readonly string[] PauseLabelsWithOpening = { "Continuar", "Configurações", "Reiniciar e ver abertura" };
+        private string[] MenuLabels => panel == Panel.Title ? TitleLabels :
+            opening != null ? PauseLabelsWithOpening : PauseLabels;
 
         private void ActivateMenu(int option)
         {
@@ -256,7 +266,12 @@ namespace Freyja.Prototype
                 returnTo = panel;
                 panel = Panel.Settings;
             }
-            else Application.Quit();
+            else if (panel == Panel.Title) Application.Quit();
+            else if (panel == Panel.Pause && opening != null && !restartIntoOpening)
+            {
+                restartIntoOpening = true;
+                SceneManager.LoadScene(gameObject.scene.buildIndex);
+            }
         }
 
         private void DrawMenu(float width, float height)
@@ -286,7 +301,7 @@ namespace Freyja.Prototype
             int chosen = -1;
             for (int i = 0; i < labels.Length; i++)
             {
-                var row = new Rect(left, y + i * 46, 230, 42);
+                var row = new Rect(left, y + i * 46, titleScreen ? 230 : 340, 42);
                 if (pointerMoved && row.Contains(pointer)) selected = i;
                 float visible = Ease(age, 1.3f + i * .14f, .7f);
                 if (DrawOption(row, labels[i], i == selected, visible)) chosen = i;

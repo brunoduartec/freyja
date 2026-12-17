@@ -4,7 +4,7 @@
   `Ilha_Principal` usa a navegação v3 para patrulhar os 11 pontos. Volta completa validada em Play Mode acelerado e câmera real em `output/Lagarto-Rosa-PlayMode.png`.
 - Referência low poly em `TripoAi/Galinha-referencia.png`. Spec 221 integrou cinco galinhas marrons e cinco brancas, texturizadas e rigadas no Tripo. Caminhada validada por 60 s junto ao galinheiro dos Seixas.
 - Galo c740f5ce: fonte do rig em `Source/Blender/Galo_Rig.blend` (29.950 triângulos, textura 2K, 16 ossos). A versão animada e reduzida fica em `Source/Blender/Animais/Galo/`.
-- Integração 221/222 em 17/12: `Virada do dia` (corpo, poça e galo) e `Abertura` (tempestade, chegada e desembarque) na cena principal. Ambas testáveis no F3.
+- Integração 221/222 em 17/12: virada do dia e abertura validadas em Play Mode com a fauna ativa. F3 testa as duas, e `Esc` → `Reiniciar e ver abertura` recarrega o Dia 1 e toca a sequência direto.
 - `Ilha_Principal` usa só a ilha v3. A antiga saiu na 204.
 - Câmera isométrica com giro, conversa em coluna (215) e interiores revelados (217).
 - Personagem encoberto: círculo nas casas (216) e nas árvores, silhueta em barrancos e muros (218).
