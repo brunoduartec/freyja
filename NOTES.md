@@ -26,7 +26,7 @@
 - Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
 - Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Commit e push na main em 17/12; falta o ajuste fino dos pontos de pega.
 
-- Galo do amanhecer (221): fonte e script em `Source/Blender/Animais/Galo`, FBX em `Art/Characters/Animals/Galo`, clipes `Galo_Canto` (2,8 s) e `Galo_Idle` (3 s, loop), 0,55 m. Bico fechado por decisão. Faltam cena, contorno vermelho e sons.
+- Virada do dia (221): `DayTransitionSequence` no objeto `Virada do dia` da Ilha_Principal, testável no F3 (sem morte, com morte, possessão). Passa o relógio pela meia-noite para as rotinas aceitarem o dia novo. Galo em `Source/Blender/Animais/Galo`, bico fechado por decisão. Falta ligar ao fim das 18h e trocar os sons de `Audio/Provisorio`.
 ## Pendente
 - Spec 220: Amélia, Joaquim, oficina da Nina e galinheiro dos Seixas em prefabs modulares na Ilha_Principal.
 - Play Mode validou percursos e corte de interior. Acesso à oficina pela escadaria da igreja. Aguardando avaliação.
