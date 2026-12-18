@@ -52,6 +52,14 @@ namespace Freyja.Prototype
                 service = gameObject.AddComponent<NpcAnimatorBindings>();
                 service.BindAnimator(animator);
             }
+            var counter = GameObject.Find("Vida_Pao");
+            if (counter)
+            {
+                var anchor = counter.transform;
+                var center = anchor.position - anchor.forward * .57f;
+                transform.SetPositionAndRotation(center - anchor.right * .65f, anchor.rotation);
+                counterEnd = center + anchor.right * .65f;
+            }
             counterStart = transform.position;
             restRotation = transform.rotation;
             pauseRemaining = pauseSeconds;

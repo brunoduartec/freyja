@@ -21,6 +21,22 @@ public static class IslandWaypointSetup
     [MenuItem("Freyja/Navegação/Gerar waypoints da ilha")]
     private static void GenerateFromMenu() => Generate();
 
+    // Só o piso térreo e a entrada dos locais de trabalho aceitam rotas.
+    // Móveis, paredes, andares superiores e lotes sem rotina continuam bloqueados.
+    private static bool IsWorkplaceFloor(Collider collider)
+    {
+        if (!(collider.name.StartsWith("piso_", StringComparison.Ordinal) ||
+              collider.name == "Assoalho" || collider.name == "Rampa da entrada" ||
+              collider.name.StartsWith("soleira_", StringComparison.Ordinal))) return false;
+        var building = collider.GetComponentInParent<BuildingReveal>();
+        if (!building || collider.bounds.min.y > building.transform.position.y + 0.2f) return false;
+        return building.name is "Construção — Salao_178" or "Construção — Venda_177" or
+            "Construção — Armazem_Modular_172" or "Construção — Oficina_Nina_220" or
+            "Construção — Casa_Batista_189" or "Construção — Casa_Seixas_193" or
+            "Construção — Casa_Costa_190" or "Construção — Padaria_181" or
+            "Construção — Casa_Neves_187" or "Construção — Casa_Faria_185";
+    }
+
     // Refaz só a malha de navegação (NavegacaoV3). Não gera waypoints nem apaga grupos.
     public static NavMeshData BakeNavMesh()
     {
@@ -52,7 +68,7 @@ public static class IslandWaypointSetup
             var top = collider.transform;
             while (top.parent != null && top.parent != lots)
                 top = top.parent;
-            if (top.parent == lots)
+            if (top.parent == lots && !IsWorkplaceFloor(collider))
             {
                 var source = sources[i];
                 source.area = notWalkable;

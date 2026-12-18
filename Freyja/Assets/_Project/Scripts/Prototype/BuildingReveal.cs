@@ -193,6 +193,13 @@ namespace Freyja.Prototype
             return HasFloors ? FindFloor(feet, margin) != null : ContainsFeet(Interior, feet, margin);
         }
 
+        internal static bool SameInterior(Vector3 from, Vector3 to)
+        {
+            foreach (var building in ActiveBuildings)
+                if (building.ContainsPoint(from) != building.ContainsPoint(to)) return false;
+            return true;
+        }
+
         internal bool ContainsPoint(Vector3 world)
         {
             Vector3 feet = transform.InverseTransformPoint(world);

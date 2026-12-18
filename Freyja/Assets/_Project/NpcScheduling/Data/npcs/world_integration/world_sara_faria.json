@@ -4,7 +4,7 @@
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
     {"id": "vida_quadro_studio_dar_aula", "start": "06:00", "end": "13:00", "activityId": "studio_dar_aula", "targetId": "vida_quadro"},
-    {"id": "vida_arquivo_studio_organizar", "start": "13:00", "end": "19:00", "activityId": "studio_organizar", "targetId": "vida_arquivo"},
+    {"id": "vida_preparo_aula_studio_organizar", "start": "13:00", "end": "19:00", "activityId": "studio_organizar", "targetId": "vida_preparo_aula"},
     {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
   ]
 }

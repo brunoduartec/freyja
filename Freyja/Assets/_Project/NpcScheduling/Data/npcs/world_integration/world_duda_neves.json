@@ -3,8 +3,8 @@
   "npcId": "world_duda_neves",
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_aluna_studio_estudar", "start": "06:00", "end": "11:00", "activityId": "studio_estudar", "targetId": "vida_aluna"},
-    {"id": "vida_colheita_studio_colher", "start": "11:00", "end": "19:00", "activityId": "studio_colher", "targetId": "vida_colheita"},
+    {"id": "vida_aluna_studio_estudar", "start": "06:00", "end": "10:30", "activityId": "studio_estudar", "targetId": "vida_aluna"},
+    {"id": "vida_colheita_studio_colher", "start": "10:30", "end": "19:00", "activityId": "studio_colher", "targetId": "vida_colheita"},
     {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
   ]
 }

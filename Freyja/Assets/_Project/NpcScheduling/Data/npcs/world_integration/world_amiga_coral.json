@@ -3,8 +3,8 @@
   "npcId": "world_amiga_coral",
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_visitantes_studio_conversar", "start": "06:00", "end": "10:00", "activityId": "studio_conversar", "targetId": "vida_visitantes"},
-    {"id": "vida_vizinha_studio_conversar", "start": "10:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_vizinha"},
+    {"id": "vida_visitantes_studio_conversar", "start": "06:00", "end": "09:00", "activityId": "studio_conversar", "targetId": "vida_visitantes"},
+    {"id": "vida_vizinha_studio_conversar", "start": "09:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_vizinha"},
     {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
   ]
 }

@@ -49,6 +49,7 @@ namespace Freyja.Prototype
         private float noProgressSeconds;
         private float pathPendingSeconds;
         private float elapsedSeconds;
+        private Transform player;
         private float lastRemainingDistance;
         private long moveSequence;
         private long activeMoveId;
@@ -569,7 +570,18 @@ namespace Freyja.Prototype
             }
 
             if (noProgressSeconds >= noProgressTimeout && !TryRetargetArrival())
+            {
+                // Uma porta ou corredor estreito pode estar ocupado pelo jogador.
+                // A troca de turno e o limite total do percurso continuam valendo.
+                if (!player) player = FindFirstObjectByType<CaisPlayerController>()?.transform;
+                if (player && NearArrival(player.position, transform.position, 1.25f) &&
+                    Vector3.Dot(agent.steeringTarget - transform.position, player.position - transform.position) > 0f)
+                {
+                    noProgressSeconds = 0f;
+                    return;
+                }
                 FinishMove(WaypointMoveStatus.Failed, "no_progress_timeout");
+            }
         }
 
         private void SetWalkingAnimation(bool walking)

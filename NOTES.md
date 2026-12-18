@@ -21,8 +21,8 @@
 - Fila dos 12 props em docs/freyja-studio/props-para-acoes.md. Testar Caixa_Mudas com Walk_Carry_Loop antes de gerar.
 - Lote 23 inclui peixe e lápis. As fontes GLB de TripoAi/ ficam locais. Os modelos editáveis estão em Source/Blender/NovosMoradores/.
 - Todos os 30 moradores, Lara e Breno têm saudação e uma pergunta (`IslandDialogue.Cast.cs`, achados pelo nome do objeto em `Moradores`), com retrato em `Resources/IslandUI`. Amostra de 7 conferida em Play Mode em 17/12.
-- 225 (18/12): 29 moradores e dois visitantes usam rotinas do Studio. Bento atende no balcão. IslandWorkplaces entra na Ilha_Principal em runtime. Nilo usa registro, mural, livro, desenho, pão e mudas.
-- A ação studio_desenhar foi publicada pelo Studio. Agendas e pontos em specs/225-vida-na-ilha. Há clipes substitutos e encaixes a refinar.
+- 225: escola, venda, armazém, oficina, padaria e tarefas domésticas usam os interiores. Refeita a navegação nos pisos térreos e ajustados os turnos. A feira, a pesca e a horta seguem ao ar livre.
+- 225: studio_desenhar publicado pelo MCP. Nilo interage no ambiente do objeto e não através das paredes. Evidências em specs/225-vida-na-ilha.
 - Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
 - Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Commit e push na main em 17/12; falta o ajuste fino dos pontos de pega.
 - Playtest de 17/12: aviso de embarque no galpão do píer, relógio ligado por padrão (96 s por dia, F3 pausa), `Marcadores` somem ao jogar (`EditorOnlyMarkers`) e o E prefere quem está à frente (`ConversationCost`).

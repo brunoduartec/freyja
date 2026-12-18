@@ -41,13 +41,13 @@ namespace Freyja.Prototype
 
         private void Start()
         {
-            var table = Vector3.up * .85f;
+            var table = Vector3.up * .829f;
             AddUse("Vida_Registro", "Consultar registro", "Entradas e saídas de barcos.", table);
-            AddUse("Vida_Mural", "Ler mural", "Aviso de troca de livros no largo.", Vector3.up * 1.36f);
+            AddUse("Vida_Mural", "Ler mural", "Aviso de troca de livros no largo.", Vector3.up * 1.45f);
             AddUse("Vida_Livro", "Folhear livro", "Há desenhos de peixes nas margens.", table);
-            drawing = AddUse("Vida_Desenho", "Examinar desenho", "O mesmo barco desenhado a lápis.", table);
+            drawing = AddUse("Vida_Desenho", "Examinar desenho", "O mesmo barco desenhado a lápis.", Vector3.up * .77f);
             if (drawing != null) drawing.Prop.gameObject.SetActive(false);
-            AddUse("Vida_Pao", "Manusear pão", "A casca ainda está quente.", table + Vector3.up * .1f);
+            AddUse("Vida_Pao", "Manusear pão", "A casca ainda está quente.", Vector3.up * 1.105f);
             AddUse("Vida_Mudas", "Regar mudas", "A água escorre entre as folhas.", new Vector3(.42f, .2f, 0));
         }
 
@@ -64,7 +64,8 @@ namespace Freyja.Prototype
         private const float UseRange = 1.9f;
 
         private bool InUseRange(IslandUse use) => use.Prop != null && use.Prop.gameObject.activeInHierarchy &&
-            (use.Point.position - player.position).sqrMagnitude <= UseRange * UseRange;
+            (use.Point.position - player.position).sqrMagnitude <= UseRange * UseRange &&
+            ClearInteractionPath(use.Point.position);
 
         private IslandUse FindNearbyUse()
         {

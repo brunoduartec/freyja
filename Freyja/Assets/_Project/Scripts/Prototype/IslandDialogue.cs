@@ -227,7 +227,19 @@ namespace Freyja.Prototype
 
         private bool InReach(Resident resident) =>
             resident.Anchor != null && resident.Anchor.gameObject.activeInHierarchy &&
-            (resident.Anchor.position - player.position).sqrMagnitude <= talkDistance * talkDistance;
+            (resident.Anchor.position - player.position).sqrMagnitude <= talkDistance * talkDistance &&
+            ClearInteractionPath(resident.Anchor.position);
+
+        private bool ClearInteractionPath(Vector3 target)
+        {
+            var origin = player.position;
+            if (!BuildingReveal.SameInterior(origin, target)) return false;
+            // Acima de tampos e bancos. Os corpos de outros moradores não são divisórias.
+            var eye = Vector3.up * 1.35f;
+            return !Physics.Linecast(origin + eye, target + eye, out var hit, Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore) || hit.collider.GetComponentInParent<NpcActivityController>() ||
+                hit.collider.GetComponentInParent<ShopkeeperRoutine>();
+        }
 
         private Resident FindNearby()
         {
