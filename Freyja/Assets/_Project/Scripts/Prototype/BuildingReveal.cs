@@ -21,6 +21,17 @@ namespace Freyja.Prototype
         public Bounds Interior;
         public bool AdjustOnEntry;
         public float LocalViewYaw;
+        [Tooltip("Nome mostrado na tela enquanto o jogador está dentro. Vazio usa o nome do lote.")]
+        public string PlaceName;
+
+        public string DisplayName
+        {
+            get
+            {
+                if (!string.IsNullOrWhiteSpace(PlaceName)) return PlaceName;
+                return transform.parent != null ? transform.parent.name : name;
+            }
+        }
         public float RevealAmount => Mathf.SmoothStep(0f, 1f, progress);
 
         [System.Flags]

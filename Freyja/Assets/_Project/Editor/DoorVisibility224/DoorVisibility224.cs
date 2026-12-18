@@ -105,6 +105,59 @@ namespace Freyja.EditorTools
         [MenuItem("Freyja/Portas visíveis/Pintar caminhos que faltam (todas as portas)")]
         private static void PintarCaminhos() => Execute("pintar-caminhos", Array.Empty<Change>(), true, true);
 
+        [MenuItem("Freyja/Portas visíveis/Simular escadas soltas")]
+        private static void SimularEscadas() => LinkStairs(false);
+
+        [MenuItem("Freyja/Portas visíveis/Ligar escadas aos caminhos")]
+        private static void LigarEscadas() => LinkStairs(true);
+
+        // Cada ponta de escadaria (degrau mais baixo e mais alto) precisa chegar a um caminho.
+        private static void LinkStairs(bool apply)
+        {
+            string refusal = Refusal();
+            if (refusal != null) { Debug.LogWarning("[Portas 224] " + refusal); return; }
+            string action = apply ? "ligar-escadas" : "simular-escadas";
+            var log = new List<string>();
+            var errors = new List<string>();
+            GameObject root = GameObject.Find("Ilha v3 — teste/Escadarias");
+            Terrain terrain = FindTerrain();
+            if (root == null || terrain == null) { Debug.LogWarning("[Portas 224] Escadarias ou terreno ausentes."); return; }
+
+            var spots = new List<DoorSpot>();
+            foreach (Transform stair in root.transform)
+            {
+                if (!stair.gameObject.activeInHierarchy) continue;
+                Renderer[] rs = stair.GetComponentsInChildren<Renderer>();
+                if (rs.Length < 2) continue;
+                Vector3 low = rs.OrderBy(r => r.bounds.center.y).First().bounds.center;
+                Vector3 high = rs.OrderByDescending(r => r.bounds.center.y).First().bounds.center;
+                Vector3 run = high - low;
+                run.y = 0f;
+                if (run.sqrMagnitude < 0.01f) continue;
+                run.Normalize();
+                spots.Add(new DoorSpot { Name = stair.name + " (embaixo)", Pos = low - run * 0.6f, Out = -run });
+                spots.Add(new DoorSpot { Name = stair.name + " (em cima)", Pos = high + run * 0.6f, Out = run });
+            }
+
+            TerrainWork tw = TerrainWork.Load(terrain);
+            PaintMissingPaths(tw, spots, log, out int painted, out int linked, out int noRoute);
+            string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+            if (apply)
+            {
+                Commit(tw, action, stamp, errors);
+                EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            }
+            var sb = new StringBuilder();
+            sb.AppendLine($"# Ferramenta 224 — {action}");
+            sb.AppendLine();
+            sb.AppendLine(apply ? "Modo: aplicar (terreno com backup; cena não salva)." : "Modo: simular. Nada é gravado.");
+            sb.AppendLine();
+            foreach (string line in log) sb.AppendLine(line);
+            foreach (string e in errors) sb.AppendLine("- ERRO: " + e);
+            WriteSpecReport(action, sb.ToString());
+            Debug.Log($"[Portas 224] {action}: {spots.Count} pontas, {linked} já ligadas, {painted} pintadas, {noRoute} sem rota.");
+        }
+
         private static void RunStage(int stage, bool apply)
         {
             string action = (apply ? "aplicar" : "simular") + "-etapa-" + stage;

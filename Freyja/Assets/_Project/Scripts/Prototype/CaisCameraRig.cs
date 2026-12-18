@@ -123,6 +123,9 @@ namespace Freyja.Prototype
         private float autoYaw;
         private BuildingReveal occupiedBuilding;
 
+        /// <summary>Construção em que o jogador está agora, ou null do lado de fora.</summary>
+        public BuildingReveal OccupiedBuilding => occupiedBuilding;
+
         public void RotateView(float degrees)
         {
             if (!CanRotateView) return;

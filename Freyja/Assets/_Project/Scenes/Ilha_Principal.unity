@@ -3413,7 +3413,7 @@ Transform:
   m_GameObject: {fileID: 24134172}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.849976, y: 10.640001, z: 9.72}
+  m_LocalPosition: {x: -9.849976, y: 10.55864, z: 9.72}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5560,6 +5560,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11537,6 +11541,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13535,6 +13543,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000012, y: 1.3399999, z: 2.699004}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Padaria
   Neighbors:
   - Building: {fileID: 648434767}
     Windows:
@@ -13733,7 +13742,7 @@ Transform:
   m_GameObject: {fileID: 112062327}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -15, y: 9.785002, z: -5.130001}
+  m_LocalPosition: {x: -15, y: 6.6617603, z: -5.130001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23670,7 +23679,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &186729682
 Transform:
   m_ObjectHideFlags: 0
@@ -37804,6 +37813,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39224,6 +39237,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000036, y: 0.98999995, z: 2.6990004}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: "Casa de Raul Mar\xE7al"
   Neighbors:
   - Building: {fileID: 1863203643}
     Windows: []
@@ -42265,6 +42279,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45700,6 +45718,7 @@ MonoBehaviour:
   panels: {fileID: 227909048}
   clock: {fileID: 1210352135}
   calendar: {fileID: 1453852829}
+  cameraRig: {fileID: 0}
 --- !u!114 &346907032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52526,8 +52545,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 398932461}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.007574428, y: 0.98387045, z: -0.04295671, w: -0.17348292}
-  m_LocalPosition: {x: 438.83682, y: 8.427979, z: -0.106889725}
+  m_LocalRotation: {x: -0.007574429, y: 0.9838704, z: -0.042956706, w: -0.17348291}
+  m_LocalPosition: {x: 438.83682, y: 8.427979, z: -0.106903076}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -61765,11 +61784,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.347795
+      value: -18.347809
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.421116
+      value: 10.089767
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -62050,11 +62069,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.429981
+      value: -17.429993
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.527581
+      value: 10.472527
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -65632,11 +65651,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.200661
+      value: -15.200653
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.385809
+      value: 11.285442
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -71772,6 +71791,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000031, y: 0.98999995, z: 3.5990007}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: "Casa de Artur Mar\xE7al"
   Neighbors:
   - Building: {fileID: 1863203643}
     Windows: []
@@ -74048,6 +74068,7 @@ MonoBehaviour:
     m_Extent: {x: 5.400001, y: 1.3399999, z: 3.5989988}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: "Sal\xE3o comunit\xE1rio e escola"
   Neighbors:
   - Building: {fileID: 1686350514}
     Windows:
@@ -75326,11 +75347,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -22.234411
+      value: -22.234406
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.933652
+      value: 9.862604
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -76657,11 +76678,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -22.209438
+      value: -22.209442
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.216748
+      value: 9.906069
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -80143,11 +80164,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.203919
+      value: -15.203918
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.858879
+      value: 10.591167
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -86886,11 +86907,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.376339
+      value: -19.376343
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.42631
+      value: 10.298853
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -93007,8 +93028,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 722762224}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 432.05, y: 5.5059695, z: -11.225388}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 435.32538, y: 5.5059695, z: -12.050018}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -95448,11 +95469,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -22.275652
+      value: -22.275665
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.410242
+      value: 9.804728
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -95821,7 +95842,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8933302746734871476, guid: 577325a4238b04f858e923f930518a75, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.145
+      value: 7.2043495
       objectReference: {fileID: 0}
     - target: {fileID: 8933302746734871476, guid: 577325a4238b04f858e923f930518a75, type: 3}
       propertyPath: m_LocalPosition.z
@@ -97132,7 +97153,7 @@ Transform:
   m_GameObject: {fileID: 757973358}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -20.019989, y: 9.785002, z: 0}
+  m_LocalPosition: {x: -20.019989, y: 8.657019, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -97398,6 +97419,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000003, y: 0.98999995, z: 2.6990037}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa dos Gomes
   Neighbors:
   - Building: {fileID: 1863203643}
     Windows: []
@@ -101865,6 +101887,7 @@ MonoBehaviour:
     m_Extent: {x: 3.6, y: 1.3399999, z: 2.7}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: "Ru\xEDna da mina"
   Neighbors: []
   SceneWindows: []
   Sections: []
@@ -108876,11 +108899,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.256912
+      value: -15.256897
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.123055
+      value: 10.197796
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -110412,11 +110435,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.293917
+      value: -13.293915
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7
+      value: 9.03306
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -112435,7 +112458,7 @@ Transform:
   m_GameObject: {fileID: 862317289}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10, y: 6.830144, z: -5}
+  m_LocalPosition: {x: -10, y: 6.739193, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -112942,6 +112965,10 @@ PrefabInstance:
     - target: {fileID: 1036161292866786463, guid: ac6c06848e99740d8988455c29389e6f, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876901216822202852, guid: ac6c06848e99740d8988455c29389e6f, type: 3}
+      propertyPath: PlaceName
+      value: "Galp\xE3o do cais"
       objectReference: {fileID: 0}
     - target: {fileID: 2037006283848036373, guid: ac6c06848e99740d8988455c29389e6f, type: 3}
       propertyPath: m_Materials.Array.size
@@ -115480,8 +115507,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 888451114}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 434.44128, y: 5.5059695, z: -12.25}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 436.35, y: 5.5059695, z: -9.658722}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -120662,6 +120689,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -120987,6 +121018,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -123452,11 +123487,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16.910725
+      value: -16.910736
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.128493
+      value: 9.760031
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -126838,8 +126873,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 974094206}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0060602347, y: 0.98420787, z: -0.034369297, w: -0.17354243}
-  m_LocalPosition: {x: 435.5512, y: 7.5069284, z: -4.4754252}
+  m_LocalRotation: {x: -0.0060602347, y: 0.98420787, z: -0.034369297, w: -0.17354245}
+  m_LocalPosition: {x: 435.5512, y: 7.5069284, z: -4.475434}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -127204,11 +127239,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.516683
+      value: -14.516693
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.11659
+      value: 9.9749565
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -133870,11 +133905,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -21.383278
+      value: -21.38327
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.3924055
+      value: 10.228016
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -140057,6 +140092,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -141004,6 +141043,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000012, y: 0.9900002, z: 3.5989978}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa dos Batista
   Neighbors:
   - Building: {fileID: 1763244843}
     Windows:
@@ -142518,6 +142558,7 @@ MonoBehaviour:
     m_Extent: {x: 5.400002, y: 1.3399999, z: 8.098998}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Igreja
   Neighbors:
   - Building: {fileID: 1721826390}
     Windows:
@@ -145872,11 +145913,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.17356
+      value: -19.173553
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.578794
+      value: 10.500284
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -154364,6 +154405,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000008, y: 1.3399999, z: 1.7989943}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa dos Pires
   Neighbors:
   - Building: {fileID: 1863203643}
     Windows: []
@@ -157350,6 +157392,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -157864,11 +157910,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -22.600597
+      value: -22.600586
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.91022
+      value: 9.849173
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -158603,8 +158649,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1206692095}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.88188505, z: -0, w: -0.47146448}
-  m_LocalPosition: {x: 436.6894, y: 5.5048423, z: -12.749416}
+  m_LocalRotation: {x: -0, y: 0.95696265, z: -0, w: 0.2902112}
+  m_LocalPosition: {x: 436.84943, y: 5.5048423, z: -7.410614}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -161209,8 +161255,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1221304485}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 436.14996, y: 5.5059695, z: -10.5446205}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 434.64462, y: 5.5059695, z: -7.9500427}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -163211,7 +163257,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.374225
+      value: 10.2107315
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -164239,11 +164285,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.417777
+      value: -12.417786
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.2968817
+      value: 8.817364
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -164344,11 +164390,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.170235
+      value: -19.170227
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.55416
+      value: 10.429157
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -168708,11 +168754,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.776259
+      value: -14.776245
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.396048
+      value: 9.751034
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -169283,11 +169329,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.5678005
+      value: -12.56781
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.8742723
+      value: 6.6559677
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -173743,11 +173789,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.103456
+      value: -15.103455
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.564745
+      value: 9.718111
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -178630,11 +178676,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -22.22566
+      value: -22.225647
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.708998
+      value: 9.33622
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -179007,7 +179053,7 @@ Transform:
   m_GameObject: {fileID: 1367877606}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.000092, y: 7.0451536, z: 5.0307255}
+  m_LocalPosition: {x: -10.000092, y: 7.2329483, z: 5.0307255}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -181343,11 +181389,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -21.950333
+      value: -21.950317
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.67626
+      value: 10.113068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -183630,8 +183676,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1402788502}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.9569741, z: -0, w: -0.29017347}
-  m_LocalPosition: {x: 432.19055, y: 5.5059695, z: -7.890587}
+  m_LocalRotation: {x: -0, y: 0.8818665, z: -0, w: 0.47149923}
+  m_LocalPosition: {x: 431.9906, y: 5.5059695, z: -11.909454}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -185489,11 +185535,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.927555
+      value: -20.927551
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.955255
+      value: 10.901918
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -192286,6 +192332,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -193604,6 +193654,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -199403,11 +199457,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -21.115053
+      value: -21.115051
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.778244
+      value: 10.6623745
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -199639,6 +199693,10 @@ PrefabInstance:
     - target: {fileID: 1643367386340619702, guid: 0e25463eadc5144c49935c4a1cdf7820, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3827807626373743579, guid: 0e25463eadc5144c49935c4a1cdf7820, type: 3}
+      propertyPath: PlaceName
+      value: Casa de Joaquim
       objectReference: {fileID: 0}
     - target: {fileID: 4829150624591141435, guid: 0e25463eadc5144c49935c4a1cdf7820, type: 3}
       propertyPath: m_Name
@@ -200438,11 +200496,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -21.779291
+      value: -21.779297
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.205298
+      value: 9.638182
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -201934,7 +201992,7 @@ Transform:
   m_GameObject: {fileID: 1531620266}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -20, y: 9.788003, z: -5}
+  m_LocalPosition: {x: -20, y: 6.92918, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -204047,6 +204105,7 @@ MonoBehaviour:
     m_Extent: {x: 2.700001, y: 0.9900002, z: 2.699004}
   AdjustOnEntry: 1
   LocalViewYaw: 45
+  PlaceName: "Casa de Cec\xEDlia Moura"
   Neighbors:
   - Building: {fileID: 337904459}
     Windows:
@@ -211872,6 +211931,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -211934,6 +211997,7 @@ MonoBehaviour:
     m_Extent: {x: 4.5000067, y: 1.3399999, z: 3.599001}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: "Armaz\xE9m do cais"
   Neighbors:
   - Building: {fileID: 337904459}
     Windows:
@@ -214914,6 +214978,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -216269,8 +216337,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1627306683}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 432.28998, y: 5.5059695, z: -12.889999}
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
+  m_LocalPosition: {x: 436.99, y: 5.5059695, z: -11.810028}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -219982,7 +220050,7 @@ Transform:
   m_GameObject: {fileID: 1652793308}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -20, y: 11.078369, z: 10}
+  m_LocalPosition: {x: -20, y: 11.00032, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -224615,6 +224683,7 @@ MonoBehaviour:
     m_Extent: {x: 2.6227477, y: 1.3399999, z: 2.2757652}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: "Casa de Am\xE9lia Faria"
   Neighbors:
   - Building: {fileID: 648434767}
     Windows:
@@ -226579,6 +226648,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000008, y: 0.9900002, z: 2.6990037}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa dos Seixas
   Neighbors:
   - Building: {fileID: 1686350514}
     Windows:
@@ -227274,11 +227344,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16.296528
+      value: -16.29654
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.162441
+      value: 10.054407
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -228060,11 +228130,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.055694
+      value: -15.055695
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.9447017
+      value: 9.2526245
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -233341,8 +233411,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738358749}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 431.38998, y: 5.5059695, z: -9.380287}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 433.4803, y: 5.5059695, z: -12.710022}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -234251,11 +234321,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -21.497078
+      value: -21.49707
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.545362
+      value: 10.284769
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -234768,11 +234838,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.206287
+      value: -18.206299
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.467595
+      value: 10.336657
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -236815,6 +236885,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -239317,6 +239391,7 @@ MonoBehaviour:
     m_Extent: {x: 1.896058, y: 1.3399999, z: 1.436194}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa de Joaquim
   Neighbors: []
   SceneWindows: []
   Sections: []
@@ -240598,8 +240673,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1782732354}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 435.53345, y: 5.5059695, z: -7.75}
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
+  m_LocalPosition: {x: 431.85, y: 5.5059695, z: -8.566559}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -244292,11 +244367,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.526669
+      value: -13.526672
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.6947303
+      value: 9.558783
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -245112,6 +245187,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5ab4cf7114e5845378363a9ed3586ec5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -250221,6 +250300,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000046, y: 0.98999995, z: 3.5990021}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa dos Nogueira
   Neighbors:
   - Building: {fileID: 1686350514}
     Windows:
@@ -256410,11 +256490,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -22.419582
+      value: -22.419586
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.424603
+      value: 9.881088
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -259555,11 +259635,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.349064
+      value: -14.34906
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.5337596
+      value: 8.867517
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -259710,8 +259790,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1896987212}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 436.82996, y: 5.5059695, z: -8.416286}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 432.5163, y: 5.5059695, z: -7.27005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -262059,6 +262139,10 @@ PrefabInstance:
     - target: {fileID: 5993006523453046923, guid: 049612e3d88d246c8abc38847766cf5e, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7237032809013000163, guid: 049612e3d88d246c8abc38847766cf5e, type: 3}
+      propertyPath: PlaceName
+      value: Venda
       objectReference: {fileID: 0}
     - target: {fileID: 7237032809013000163, guid: 049612e3d88d246c8abc38847766cf5e, type: 3}
       propertyPath: Floors.Array.size
@@ -269105,11 +269189,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -22.630474
+      value: -22.630463
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.417328
+      value: 9.849173
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -270406,6 +270490,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000031, y: 0.9900002, z: 2.6990006}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa dos Costa
   Neighbors:
   - Building: {fileID: 138438664}
     Windows:
@@ -270871,6 +270956,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000031, y: 0.9900002, z: 3.5990002}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa de Teresa Faria
   Neighbors:
   - Building: {fileID: 138438664}
     Windows:
@@ -271508,7 +271594,7 @@ Transform:
   m_GameObject: {fileID: 1979273577}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -15, y: 11.525348, z: 10}
+  m_LocalPosition: {x: -15, y: 11.443171, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -273054,6 +273140,10 @@ PrefabInstance:
     - target: {fileID: 729927776441619860, guid: 52da6884e51e24d0a8bca5d70fb7951b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8228658688861672738, guid: 52da6884e51e24d0a8bca5d70fb7951b, type: 3}
+      propertyPath: PlaceName
+      value: Oficina da Nina
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -278291,8 +278381,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2029313299}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 34, y: 5.5, z: -10}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 34.100006, y: 5.5, z: -10.100006}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -282836,7 +282926,7 @@ Transform:
   m_GameObject: {fileID: 2063349043}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9396927, z: -0, w: -0.34202015}
-  m_LocalPosition: {x: -13.98999, y: 9.785002, z: 1.0036927}
+  m_LocalPosition: {x: -13.98999, y: 7.435425, z: 1.0036927}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -286726,6 +286816,7 @@ MonoBehaviour:
     m_Extent: {x: 2.7000046, y: 0.9900002, z: 3.5990028}
   AdjustOnEntry: 0
   LocalViewYaw: 0
+  PlaceName: Casa dos Neves
   Neighbors:
   - Building: {fileID: 138438664}
     Windows:
@@ -291511,11 +291602,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.93946
+      value: -15.939453
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.451137
+      value: 9.508062
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -292504,11 +292595,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16.728523
+      value: -16.728516
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.093286
+      value: 9.738586
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -293835,6 +293926,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Constru\xE7\xE3o \u2014 Casa_Amelia_220"
       objectReference: {fileID: 0}
+    - target: {fileID: 1758134794848226459, guid: f8426a2f7a82645cfab89536ecf1bb76, type: 3}
+      propertyPath: PlaceName
+      value: "Casa de Am\xE9lia Faria"
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -294325,8 +294420,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2147221604}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 433.55, y: 5.5059695, z: -7.1100006}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 431.21002, y: 5.5059695, z: -10.550018}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

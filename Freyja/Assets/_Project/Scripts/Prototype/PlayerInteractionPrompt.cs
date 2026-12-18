@@ -20,6 +20,7 @@ namespace Freyja.Prototype
         [SerializeField] private IslandInterfacePanels panels;
         [SerializeField] private CoastalDayNight clock;
         [SerializeField] private NpcWorldRuntimeDriver calendar;
+        [SerializeField] private CaisCameraRig cameraRig;
 
         private static readonly Color Ink = new Color32(244, 233, 210, 255);
         private static readonly Color Plate = new Color32(18, 34, 43, 235);
@@ -30,6 +31,7 @@ namespace Freyja.Prototype
         private Text clockLabel;
         private Text noticeLabel;
         private Text notebookHint;
+        private Text placeLabel;
         private int displayedDay;
         private int displayedMinute = -1;
 
@@ -57,6 +59,9 @@ namespace Freyja.Prototype
             notebookHint = CreateLabel("Atalhos", Vector2.right, new Vector2(-22, 20),
                 new Vector2(242, 30), 16);
             notebookHint.text = "[Tab] Caderno   [I] Inventário";
+            placeLabel = CreateLabel("Lugar", new Vector2(.5f, 1), new Vector2(0, -20),
+                new Vector2(300, 40), 24);
+            if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
         }
 
         private Text CreateLabel(string name, Vector2 anchor, Vector2 offset, Vector2 size, int fontSize)
@@ -147,6 +152,7 @@ namespace Freyja.Prototype
 
             if (clockLabel == null) return;
             RefreshClock(exploring);
+            RefreshPlace(exploring);
             string notice = exploring && dialogue != null ? dialogue.ExplorationNotice : null;
             if (notice != null && noticeLabel.text != notice) noticeLabel.text = notice;
             SetVisible(noticeLabel, notice != null);
@@ -182,6 +188,20 @@ namespace Freyja.Prototype
             ((RectTransform)clockLabel.transform.parent).SetSizeWithCurrentAnchors(
                 RectTransform.Axis.Horizontal, warning.Length == 0 ? 150 : 250);
             clockLabel.text = $"Dia {day} · {minute / 60:00}:{minute % 60:00}{warning}";
+        }
+
+        // Enquanto o jogador está dentro de uma construção, o nome do lugar fica no alto da tela.
+        private void RefreshPlace(bool exploring)
+        {
+            BuildingReveal building = exploring && cameraRig != null ? cameraRig.OccupiedBuilding : null;
+            string place = building != null ? building.DisplayName : null;
+            if (place != null && placeLabel.text != place)
+            {
+                placeLabel.text = place;
+                ((RectTransform)placeLabel.transform.parent).SetSizeWithCurrentAnchors(
+                    RectTransform.Axis.Horizontal, Mathf.Clamp(place.Length * 13 + 50, 160, 420));
+            }
+            SetVisible(placeLabel, place != null);
         }
 
         private static void SetVisible(Text label, bool visible)
@@ -223,6 +243,7 @@ namespace Freyja.Prototype
                 SetVisible(noticeLabel, false);
                 SetVisible(clockLabel, false);
                 SetVisible(notebookHint, false);
+                if (placeLabel != null) SetVisible(placeLabel, false);
             }
             else if (promptText != null)
             {
