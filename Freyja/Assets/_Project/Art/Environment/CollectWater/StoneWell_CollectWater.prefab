@@ -62,6 +62,80 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5847541144531794968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2215036658797630092
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5847541144531794968}
+    m_Modifications:
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.55
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.55
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.55
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0047409534
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0046833158
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0056019425
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771091787928289351, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+      propertyPath: m_Name
+      value: "Po\xE7o (Tripo)"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -4161369568681901532, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+--- !u!4 &6270201159902812872 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: f81e4456df6924470a7993555ffa8c57, type: 3}
+  m_PrefabInstance: {fileID: 2215036658797630092}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6245396251159895027
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127,7 +201,8 @@ PrefabInstance:
       value: StoneWell_CollectWater
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4556609962424542875, guid: 42969238a617142858c6c8c4f3d9d959, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 42969238a617142858c6c8c4f3d9d959, type: 3}
       insertIndex: -1
@@ -135,6 +210,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 42969238a617142858c6c8c4f3d9d959, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1682926889105883567}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 42969238a617142858c6c8c4f3d9d959, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6270201159902812872}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42969238a617142858c6c8c4f3d9d959, type: 3}
       insertIndex: -1
