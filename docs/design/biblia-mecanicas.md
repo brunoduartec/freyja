@@ -27,7 +27,7 @@
 
 ## 2. Estado da partida
 
-**Dados:** dia atual, moradores vivos, moradores mortos, visitantes em terra, pessoa possuída hoje, lagarta (posição, estado), conhecimento do caderno, marcadores de conversa, estado de ato (cura concluída), eventos do dia.
+**Dados:** dia atual, moradores vivos, moradores mortos, visitantes em terra, pessoa possuída hoje, lagarto (posição, estado), conhecimento do caderno, marcadores de conversa, estado de ato (cura concluída), eventos do dia.
 
 **Persistência (decisão 2):** morte persiste entre dias. Curas concluídas mudam falas e relações como "estado de ato". Reinício: só pelo game over (seção 9).
 
@@ -37,7 +37,7 @@
 
 ## 3. Possessão
 
-**Estados do possuído:** `Normal` → `Possuído` (amanhecer) → `Curado` (lagarta antes do pôr do sol) ou `Assassino` (pôr do sol sem cura).
+**Estados do possuído:** `Normal` → `Possuído` (amanhecer) → `Curado` (lagarto antes do pôr do sol) ou `Assassino` (pôr do sol sem cura).
 
 | Regra | Valor |
 | --- | --- |
@@ -57,20 +57,20 @@
 
 **Exemplo.** Dia 2: Luana possuída e sem cura. Teresa, Clara e Joana estão vivas; o jogo sorteia uma, por exemplo Clara, o aviso do pôr do sol informa "Clara morreu".
 
-## 4. Lagarta rosa
+## 4. Lagarto rosa
 
-**Estados:** `Escondida` → `Encontrada` → `Em posse` → `Entregue (certa)` ou `Entregue (errada)` → `Escapada` → `Encontrada`.
+**Estados:** `Escondido` → `Encontrado` → `Em posse` → `Entregue (certa)` ou `Entregue (errada)` → `Escapado` → `Encontrado`.
 
 | Evento | Resultado |
 | --- | --- |
 | Encontrar na horta (rota explorada ou indicada) | `Em posse` |
-| Entregar ao possuído antes do pôr do sol | Cura. Fim da lagarta no dia |
-| Entregar a outra pessoa | A lagarta escapa. O inocente segue vivo. O possuído continua ameaçado |
-| Pôr do sol com a lagarta em posse | *(proposta da bíblia, confirmar no playtest)* Perde o efeito do dia; nova lagarta no dia seguinte |
+| Entregar ao possuído antes do pôr do sol | Cura. Fim do lagarto no dia |
+| Entregar a outra pessoa | O lagarto escapa. O inocente segue vivo. O possuído continua ameaçado |
+| Pôr do sol com o lagarto em posse | *(proposta da bíblia, confirmar no playtest)* Perde o efeito do dia; novo lagarto no dia seguinte |
 
 **Casos de borda.** (a) Escapou perto do pôr do sol: o jogador pode ter tempo só para procurar de novo; sem tempo extra. (b) Entrega durante diálogo: o diálogo pausa o relógio, mas a entrega só vale com o relógio em `Correndo` antes do pôr do sol. (c) Possuído a quem se tenta entregar está em local inacessível (casa trancada): o jogo oferece uma saída por diálogo, nunca um impasse.
 
-**Exemplo.** Entrega errada a Rosa às 17h de um dia que termina às 18h: a lagarta escapa e reaparece na horta; sobra 1 h para nova tentativa.
+**Exemplo.** Entrega errada a Rosa às 17h de um dia que termina às 18h: o lagarto escapa e reaparece na horta; sobra 1 h para nova tentativa.
 
 ## 5. Caderno
 
@@ -110,7 +110,7 @@
 
 ## 8. Resolução do pôr do sol
 
-1. Se a lagarta curou o possuído: mensagem de cura; a vila muda (estado de ato).
+1. Se o lagarto curou o possuído: mensagem de cura; a vila muda (estado de ato).
 2. Se não: o possuído mata uma vítima sorteada das 3; mensagem de morte ("[nome] morreu"), fora de cena; a possessão termina.
 3. Gravar o estado do dia seguinte (mortos, visitantes em terra, atos).
 4. Dia 3: depois do pôr do sol o relógio segue até a meia-noite só para a festa (seção 7). Festa concluída → vitória; senão, fim do jogo (seção 9).

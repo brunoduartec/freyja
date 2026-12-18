@@ -1,6 +1,6 @@
 # Notas — Freyja (16/12/2026)
 ## Estado
-- Lagarto rosa `ea819123`: `TripoAi/Lagarto_Rosa_Walk.glb` tem ciclo `Walk` e rig de 24 ossos. Fonte animada em `Source/Blender/Animais/Lagarto_Rosa/Lagarto_Rosa_Walk.blend`.
+- Lagarto rosa (nome oficial desde 18/12; GDD, bíblia e spec 221 trocaram "lagarta") `ea819123`: `TripoAi/Lagarto_Rosa_Walk.glb` tem ciclo `Walk` e rig de 24 ossos. Fonte animada em `Source/Blender/Animais/Lagarto_Rosa/Lagarto_Rosa_Walk.blend`.
   `Ilha_Principal` usa a navegação v3 para patrulhar os 11 pontos. Volta completa validada em Play Mode acelerado e câmera real em `output/Lagarto-Rosa-PlayMode.png`.
 - Referência low poly em `TripoAi/Galinha-referencia.png`. Spec 221 integrou cinco galinhas marrons e cinco brancas, texturizadas e rigadas no Tripo. Caminhada validada por 60 s junto ao galinheiro dos Seixas.
 - Galo c740f5ce: fonte do rig em `Source/Blender/Galo_Rig.blend` (29.950 triângulos, textura 2K, 16 ossos). A versão animada e reduzida fica em `Source/Blender/Animais/Galo/`.
