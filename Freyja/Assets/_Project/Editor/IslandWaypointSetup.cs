@@ -21,7 +21,8 @@ public static class IslandWaypointSetup
     [MenuItem("Freyja/Navegação/Gerar waypoints da ilha")]
     private static void GenerateFromMenu() => Generate();
 
-    public static string Generate()
+    // Refaz só a malha de navegação (NavegacaoV3). Não gera waypoints nem apaga grupos.
+    public static NavMeshData BakeNavMesh()
     {
         var scene = SceneManager.GetActiveScene();
         if (scene.path != ScenePath || EditorApplication.isPlaying)
@@ -36,13 +37,6 @@ public static class IslandWaypointSetup
         var lots = root.Find("Lotes");
         if (terrain == null || lots == null)
             throw new InvalidOperationException("Terreno ou lotes da v3 ausentes.");
-
-        var repositoryRoot = Directory.GetParent(Application.dataPath).Parent.FullName;
-        var layoutPath = Path.Combine(repositoryRoot, "specs/174-terreno-ilha-v3/layout.json");
-        if (!File.Exists(layoutPath))
-            throw new FileNotFoundException("layout.json da ilha v3 ausente.", layoutPath);
-        var layoutJson = File.ReadAllText(layoutPath);
-        var layout = JsonUtility.FromJson<IslandLayout>(layoutJson);
 
         var sources = new List<NavMeshBuildSource>();
         NavMeshBuilder.CollectSources(root, -1, NavMeshCollectGeometry.PhysicsColliders, 0,
@@ -120,6 +114,41 @@ public static class IslandWaypointSetup
         var properties = new SerializedObject(network);
         properties.FindProperty("navigation").objectReferenceValue = data;
         properties.ApplyModifiedPropertiesWithoutUndo();
+        network.enabled = networkWasEnabled;
+
+        AssetDatabase.SaveAssets();
+        EditorSceneManager.MarkSceneDirty(scene);
+        return data;
+    }
+
+    public static string Generate()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (scene.path != ScenePath || EditorApplication.isPlaying)
+            throw new InvalidOperationException("Abra a cena principal em Edit Mode.");
+
+        var rootObject = GameObject.Find(V3RootName);
+        if (rootObject == null)
+            throw new InvalidOperationException($"Raiz {V3RootName} ausente.");
+
+        var root = rootObject.transform;
+        var terrain = root.Find("Terreno v3 (heightmap)")?.GetComponent<Terrain>();
+        var lots = root.Find("Lotes");
+        if (terrain == null || lots == null)
+            throw new InvalidOperationException("Terreno ou lotes da v3 ausentes.");
+
+        var repositoryRoot = Directory.GetParent(Application.dataPath).Parent.FullName;
+        var layoutPath = Path.Combine(repositoryRoot, "specs/174-terreno-ilha-v3/layout.json");
+        if (!File.Exists(layoutPath))
+            throw new FileNotFoundException("layout.json da ilha v3 ausente.", layoutPath);
+        var layoutJson = File.ReadAllText(layoutPath);
+        var layout = JsonUtility.FromJson<IslandLayout>(layoutJson);
+
+        var data = BakeNavMesh();
+        var networkRoot = root.Find(NetworkName);
+        var network = networkRoot.GetComponent<IslandWaypointNetwork>();
+        bool networkWasEnabled = network.enabled;
+        network.enabled = false;
 
         var otherNetworks = UnityEngine.Object.FindObjectsByType<IslandWaypointNetwork>(FindObjectsSortMode.None)
             .Where(item => item != network && item.enabled).ToArray();

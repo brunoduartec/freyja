@@ -23,11 +23,11 @@
 - Todos os 30 moradores, Lara e Breno têm saudação e uma pergunta (`IslandDialogue.Cast.cs`, achados pelo nome do objeto em `Moradores`), com retrato em `Resources/IslandUI`. Amostra de 7 conferida em Play Mode em 17/12.
 - Studio (16/12): +44 templates e +54 ações criados pela API, ajuste inicial sem calibração e sem publicar; "(provisória)" = clipe substituto.
 - Pontos (17/12): 23 prefabs provisórios em Prefabs/SmartObjectsStudio (fora da cena) e 25 atividades publicadas; 25 perfis/36 posições no Studio, sem aplicar. Sem rotinas ligadas.
-- Corrigido BOM na resposta de publicação (StudioProofActionPublishBridge).
 - Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
 - Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Commit e push na main em 17/12; falta o ajuste fino dos pontos de pega.
 - Playtest de 17/12: aviso de embarque no galpão do píer, relógio ligado por padrão (96 s por dia, F3 pausa), `Marcadores` somem ao jogar (`EditorOnlyMarkers`) e o E prefere quem está à frente (`ConversationCost`).
 ## Pendente
+- Specs 223 e 224 (branch `224-portas-visiveis`, sem commit): câmera fixa + auditoria pelo marcador `Entrada`; ferramenta `Freyja/Portas visíveis/` gira ou muda casas com pontos, luzes, caminho e NavMesh. Etapas 1–3 e caminhos aplicados e salvos: 22/22 portas visíveis, todas as ativas com caminho, 10/92 pontos encobertos; chão escondido 8,5% (base 7,8%). Pendentes: banco oeste do largo atrás da Moura; validação do usuário e integração à main.
 - 221 (Dia de Artur): falta ligar a virada ao fim das 18h e trocar os sons provisórios. Progressão e possessão aguardam o playtest web (161). Abertura 222 aguarda avaliação de ritmo, sons e falas.
 - Erro raro na rotina da Helena: `residual_cleanup_failed: intent_replaced`, causa não isolada.
 - Spec 220: Amélia, Joaquim, oficina da Nina e galinheiro dos Seixas em prefabs modulares na Ilha_Principal. Play Mode validou percursos e corte de interior. Acesso à oficina pela escadaria da igreja. Aguardando avaliação.

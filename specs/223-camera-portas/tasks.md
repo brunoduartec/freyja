@@ -1,0 +1,11 @@
+# Tarefas — 223
+
+- [X] T001 `CaisCameraRig`: campo `PlayerRotation` (padrão false); `EnterOrLeave` sem giro automático quando desligado; yaw inicial 45°. Evidência: CaisCameraRig.cs:88-91 (campo), :150 (`if (!PlayerRotation) return;` após `occupiedBuilding = building;`); ExperimentalYaw = 45f já em :81.
+- [X] T002 `CaisSessionController`: `UpdateRotationInput` e `UpdateMiddleButton` respeitam `PlayerRotation`, incluindo o recentrar. Evidência: CaisSessionController.cs:143 (`!cameraRig.PlayerRotation ||` antes de CanRotateView); ClearRotationInput (:217) já zera middlePressed/middleDragging/stickReady/lastMiddleClick.
+- [X] T003 `GameplayDebugPanel`: seletor "Giro do jogador" no F3. Evidência: GameplayDebugPanel.cs:164 (toggle antes da toolbar de RotationModes).
+- [X] T004 Compilar e conferir o Console. Evidência (18/12): 6 erros de `FindObjectsByType` sem `UnityEngine.Object.` na auditoria corrigidos; `compilationFailed=false`, 0 erros novos no Console.
+- [X] T005 `Editor/FixedCameraAudit/FixedCameraAudit.cs`: menu, portas, chão por célula, `InteractionSlot`/`NpcLocationPoint` e ranking de encobridores. Evidência: Editor/FixedCameraAudit/FixedCameraAudit.cs (menu, portas, chão, pontos, encobridores); sem asmdef em Editor/, compila em Assembly-CSharp-Editor; .meta criados. Compilado após T004.
+- [X] T006 Rodar a auditoria na Ilha_Principal, gerar `auditoria-base.md` e conferir com o diagnóstico. Evidência: portas 12/6/4 + 1 sem porta (igual); chão encoberto 7,8% (diagnóstico 7%, dentro de ±2); novo: 27 de 92 pontos de NPC/interação encobertos.
+- [X] T007 GDD: subseção "Câmera" com a decisão e as regras. Evidência: GDD.md:249 (subseção "### Câmera" com decisão de 18/12/2026 e 6 regras).
+- [X] T008 Play Mode com a câmera real: entradas de giro inertes, Venda e Moura sem giro, conversa e interior iguais, F3 religa o giro. Evidência: X simulado com giro desligado manteve 45°; com `PlayerRotation` ligado foi a 135°. Na Venda (`AdjustOnEntry`), yaw 45 e revelação 1,00 (`output/estudo-camera/223-venda-interior-fixa.png`). Conversa com Bento em coluna e zoom, yaw 45 (`223-conversa-fixa.png`). Console sem erros novos. Moura não testada à parte: mesmo caminho de código da Venda.
+- [X] T009 Atualizar NOTES.md e o plano de testes manual, se houver, e entregar com as evidências. Evidência: NOTES.md e `testes-manuais.md`.
