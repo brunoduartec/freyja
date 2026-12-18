@@ -140,7 +140,7 @@ namespace Freyja.Prototype
 
         private void UpdateRotationInput()
         {
-            if (!cameraRig.CanRotateView)
+            if (!cameraRig.PlayerRotation || !cameraRig.CanRotateView)
             {
                 ClearRotationInput();
                 return;

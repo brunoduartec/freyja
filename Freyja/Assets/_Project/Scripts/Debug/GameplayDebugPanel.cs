@@ -161,6 +161,7 @@ namespace Freyja.Diagnostics
             if (GUILayout.Button("C")) rig.ApplyExperimentalPreset(2);
             GUILayout.EndHorizontal();
             GUILayout.Label(rig.Experimental ? "Experimental ativa" : "Original ativa");
+            rig.PlayerRotation = GUILayout.Toggle(rig.PlayerRotation, "Giro do jogador (depuração)");
             GUILayout.Label("Giro horizontal");
             bool free = GUILayout.Toolbar(rig.FreeRotation ? 1 : 0, RotationModes) == 1;
             if (rig.FreeRotation && !free)

@@ -86,6 +86,10 @@ namespace Freyja.Prototype
         public float ExperimentalSmoothing = 8f;
 
         public bool FreeRotation;
+
+        [Tooltip("Spec 223: câmera isométrica fixa. Ligado só para depuração (F3).")]
+        public bool PlayerRotation;
+
         public bool CanRotateView => UsesExperimentalView && !conversation && !elevatedConversation && target != null;
 
         // Conversa na vista elevada (spec 215): só foco e zoom mudam; projeção, inclinação e rotação ficam.
@@ -143,6 +147,7 @@ namespace Freyja.Prototype
             if (exteriorYaw.HasValue) ExperimentalYaw = exteriorYaw.Value;
             exteriorYaw = null;
             occupiedBuilding = building;
+            if (!PlayerRotation) return;
             if (building == null || !building.AdjustOnEntry) return;
 
             autoYaw = Mathf.Repeat(building.transform.eulerAngles.y + building.LocalViewYaw, 360f);

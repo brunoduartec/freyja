@@ -246,6 +246,17 @@ A referência visual é o litoral ensolarado da opção A. Fachadas creme, telha
 
 Como proposta de áudio, usar ondas, madeira do píer, vento e trabalho no cais para situar o jogador. Usar mudanças pontuais nesses sons para acompanhar momentos de tensão.
 
+### Câmera
+
+Decisão de 18/12/2026: isométrica clássica fixa, ortográfica, com 45° de rotação e 35,26° de inclinação. Não há giro em jogo; o cenário é composto para esse ângulo.
+
+1. A câmera olha do sudoeste. Só as faces sul (−Z) e oeste (−X) das construções aparecem.
+2. Portas, pistas e pontos de interação ficam nessas faces. Toda porta tem um caminho de terra ou de tijolo/piso, ligado à rede de ruas, que chega até ela pela frente.
+3. Nada importante fica logo a nordeste de algo alto. Rua ou ponto atrás de uma construção alta precisa de recuo ou de corte.
+4. Subir para o norte e o leste afasta da câmera e fica bem visível. Evitar ruas e escadas que descem para longe dela.
+5. As faces norte e leste quase não aparecem. Podem ter menos detalhe, mas sem buracos.
+6. Sem giro, a orientação vem de marcos fixos (igreja, mar, píer) sempre num mesmo lado da tela.
+
 ## Produção em Unity e Blender
 
 | Ferramenta | Uso |
