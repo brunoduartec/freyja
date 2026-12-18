@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="469" viewBox="0 0 1000 469" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><pattern id="hach" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b8b0a4" stroke-width="2"/></pattern></defs>
+<rect width="1000" height="469" fill="#fbf8f2"/>
+<text x="50" y="38" font-size="22" font-weight="bold" fill="#2f2a24">Galpãozinho da horta · Mauro</text>
+<text x="50" y="62" font-size="13" fill="#6b6257">Base externa 2,7 × 1,8 m · grade de 0,90 m (linhas fortes a cada 1,80 m, um painel) · medidas de eixo a eixo das paredes</text>
+<text x="50.0" y="100" font-size="15" font-weight="bold" fill="#2f2a24">Térreo</text>
+<line x1="18.5" y1="110.0" x2="18.5" y2="299.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="81.5" y1="110.0" x2="81.5" y2="299.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="144.5" y1="110.0" x2="144.5" y2="299.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="207.5" y1="110.0" x2="207.5" y2="299.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="270.5" y1="110.0" x2="270.5" y2="299.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="330.5" x2="302.0" y2="330.5" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="267.5" x2="302.0" y2="267.5" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="50.0" y1="204.5" x2="302.0" y2="204.5" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="141.5" x2="302.0" y2="141.5" stroke="#d6cbb8" stroke-width="1"/>
+<rect x="81.5" y="141.5" width="189.0" height="126.0" fill="#ffffff"/>
+<rect x="88.5" y="183.5" width="38.5" height="70.0" fill="#d9714e" stroke="#9c3f22" stroke-width="1.2" rx="2"/>
+<rect x="134.0" y="148.5" width="70.0" height="24.5" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="214.5" y="148.5" width="42.0" height="28.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="236.2" y="190.5" width="28.0" height="63.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="81.5" y="141.5" width="189.0" height="126.0" fill="none" stroke="#2a241e" stroke-width="14.0"/>
+<rect x="144.5" y="259.1" width="63.0" height="16.8" fill="#ffffff" stroke="none"/>
+<line x1="144.5" y1="267.5" x2="144.5" y2="204.5" stroke="#7a4a2a" stroke-width="2"/>
+<path d="M144.5,204.5 A63.0,63.0 0 0 1 207.5,267.5" fill="none" stroke="#b08a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<g transform="rotate(-90 107.8 218.5)">
+<text x="107.8" y="216.2" font-size="10" fill="#ffffff" font-weight="normal" text-anchor="middle">bandejas</text>
+<text x="107.8" y="227.8" font-size="10" fill="#ffffff" font-weight="normal" text-anchor="middle">de mudas</text>
+</g>
+<text x="169.0" y="164.2" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">enxadas</text>
+<text x="235.5" y="165.1" font-size="7.5" fill="#4a3f33" font-weight="normal" text-anchor="middle">regadores</text>
+<g transform="rotate(-90 250.2 222.0)">
+<text x="250.2" y="225.5" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">prateleira</text>
+</g>
+<text x="176.0" y="321.0" font-size="12" fill="#6b6257" text-anchor="middle">▲ frente (fachada principal)</text>
+<g transform="translate(50,369)">
+<rect x="0" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<rect x="70" y="0" width="70" height="8" fill="#ffffff" stroke="#2f2a24" stroke-width="1"/>
+<rect x="140" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<rect x="210" y="0" width="70" height="8" fill="#ffffff" stroke="#2f2a24" stroke-width="1"/>
+<rect x="280" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<text x="0" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">0</text>
+<text x="70" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">1</text>
+<text x="140" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">2</text>
+<text x="210" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">3</text>
+<text x="280" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">4</text>
+<text x="350" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">5</text>
+<text x="362" y="10" font-size="11" fill="#2f2a24">m</text>
+<g transform="translate(0,46)">
+<rect x="0" y="-2" width="16" height="12" fill="#e8dcc4" stroke="#7a6a55"/>
+<text x="22" y="9" font-size="11" fill="#2f2a24">móvel</text>
+<rect x="79.0" y="-2" width="16" height="12" fill="#8a6f5a" stroke="#7a6a55"/>
+<text x="101.0" y="9" font-size="11" fill="#2f2a24">fogão, forno</text>
+<rect x="204.2" y="-2" width="16" height="12" fill="#a9cfd6" stroke="#7a6a55"/>
+<text x="226.2" y="9" font-size="11" fill="#2f2a24">pia, água</text>
+<rect x="309.6" y="-2" width="16" height="12" fill="#d9714e" stroke="#7a6a55"/>
+<text x="331.6" y="9" font-size="11" fill="#2f2a24">objeto de missão ou pista</text>
+<rect x="520.6" y="-2" width="16" height="12" fill="url(#hach)" stroke="#7a6a55"/>
+<text x="542.6" y="9" font-size="11" fill="#2f2a24">porta fechada, sem interior</text>
+</g></g>
+<defs><marker id="seta" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b4a36"/></marker></defs>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="721" viewBox="0 0 1000 721" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><pattern id="hach" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b8b0a4" stroke-width="2"/></pattern></defs>
+<rect width="1000" height="721" fill="#fbf8f2"/>
+<text x="50" y="38" font-size="22" font-weight="bold" fill="#2f2a24">Oficina da Nina · Nina</text>
+<text x="50" y="62" font-size="13" fill="#6b6257">Base externa 5,4 × 5,4 m · grade de 0,90 m (linhas fortes a cada 1,80 m, um painel) · medidas de eixo a eixo das paredes</text>
+<text x="50.0" y="100" font-size="15" font-weight="bold" fill="#2f2a24">Térreo</text>
+<line x1="18.5" y1="110.0" x2="18.5" y2="551.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="81.5" y1="110.0" x2="81.5" y2="551.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="144.5" y1="110.0" x2="144.5" y2="551.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="207.5" y1="110.0" x2="207.5" y2="551.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="270.5" y1="110.0" x2="270.5" y2="551.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="333.5" y1="110.0" x2="333.5" y2="551.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="396.5" y1="110.0" x2="396.5" y2="551.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="459.5" y1="110.0" x2="459.5" y2="551.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="50.0" y1="582.5" x2="491.0" y2="582.5" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="519.5" x2="491.0" y2="519.5" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="50.0" y1="456.5" x2="491.0" y2="456.5" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="393.5" x2="491.0" y2="393.5" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="50.0" y1="330.5" x2="491.0" y2="330.5" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="267.5" x2="491.0" y2="267.5" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="50.0" y1="204.5" x2="491.0" y2="204.5" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="141.5" x2="491.0" y2="141.5" stroke="#d6cbb8" stroke-width="1"/>
+<rect x="81.5" y="141.5" width="378.0" height="378.0" fill="#ffffff"/>
+<rect x="87.8" y="253.5" width="56.0" height="182.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="89.9" y="386.5" width="38.5" height="35.0" fill="#d9714e" stroke="#9c3f22" stroke-width="1.2" rx="2"/>
+<rect x="89.9" y="267.5" width="38.5" height="38.5" fill="#d9714e" stroke="#9c3f22" stroke-width="1.2" rx="2"/>
+<rect x="221.5" y="330.5" width="126.0" height="56.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="432.2" y="351.5" width="21.0" height="140.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="396.5" y="253.5" width="35.0" height="35.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="81.5" y="141.5" width="378.0" height="105.0" fill="none" stroke="#8a7d6b" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="81.5" y1="246.5" x2="459.5" y2="141.5" stroke="#c9bca7" stroke-width="1"/>
+<line x1="81.5" y1="141.5" x2="459.5" y2="246.5" stroke="#c9bca7" stroke-width="1"/>
+<rect x="81.5" y="141.5" width="378.0" height="378.0" fill="none" stroke="#2a241e" stroke-width="14.0"/>
+<rect x="73.8" y="299.0" width="15.4" height="63.0" fill="#ffffff" stroke="none"/>
+<line x1="78.0" y1="362.0" x2="78.0" y2="299.0" stroke="#4f8fa0" stroke-width="2"/>
+<line x1="85.0" y1="362.0" x2="85.0" y2="299.0" stroke="#4f8fa0" stroke-width="2"/>
+<rect x="451.8" y="299.0" width="15.4" height="63.0" fill="#ffffff" stroke="none"/>
+<line x1="456.0" y1="362.0" x2="456.0" y2="299.0" stroke="#4f8fa0" stroke-width="2"/>
+<line x1="463.0" y1="362.0" x2="463.0" y2="299.0" stroke="#4f8fa0" stroke-width="2"/>
+<rect x="207.5" y="511.1" width="126.0" height="16.8" fill="#ffffff" stroke="none"/>
+<line x1="207.5" y1="519.5" x2="207.5" y2="456.5" stroke="#7a4a2a" stroke-width="2"/>
+<path d="M207.5,456.5 A63.0,63.0 0 0 1 270.5,519.5" fill="none" stroke="#b08a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="333.5" y1="519.5" x2="333.5" y2="456.5" stroke="#7a4a2a" stroke-width="2"/>
+<path d="M333.5,456.5 A63.0,63.0 0 0 0 270.5,519.5" fill="none" stroke="#b08a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="270.5" y="548.0" font-size="10" fill="#7a4a2a" text-anchor="middle">porta dupla</text>
+<text x="115.8" y="342.2" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">bancada</text>
+<text x="115.8" y="353.8" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">+ morsa</text>
+<text x="109.2" y="434.0" font-size="9" fill="#9c3f22" text-anchor="middle" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">lanterna desmontada</text>
+<text x="109.2" y="261.0" font-size="9" fill="#9c3f22" text-anchor="middle" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">caixa de peças (falta 1)</text>
+<text x="284.5" y="362.0" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">cavalete + porta</text>
+<g transform="rotate(-90 442.7 421.5)">
+<text x="442.7" y="425.0" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">ripas</text>
+</g>
+<text x="414.0" y="274.2" font-size="9.0" fill="#4a3f33" font-weight="normal" text-anchor="middle">escada</text>
+<text x="270.5" y="198.0" font-size="10" fill="#8a7d6b" text-anchor="middle">Jirau a 2,1 m</text>
+<text x="270.5" y="573.0" font-size="12" fill="#6b6257" text-anchor="middle">▲ frente (fachada principal)</text>
+<g transform="translate(50,621)">
+<rect x="0" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<rect x="70" y="0" width="70" height="8" fill="#ffffff" stroke="#2f2a24" stroke-width="1"/>
+<rect x="140" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<rect x="210" y="0" width="70" height="8" fill="#ffffff" stroke="#2f2a24" stroke-width="1"/>
+<rect x="280" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<text x="0" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">0</text>
+<text x="70" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">1</text>
+<text x="140" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">2</text>
+<text x="210" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">3</text>
+<text x="280" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">4</text>
+<text x="350" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">5</text>
+<text x="362" y="10" font-size="11" fill="#2f2a24">m</text>
+<g transform="translate(0,46)">
+<rect x="0" y="-2" width="16" height="12" fill="#e8dcc4" stroke="#7a6a55"/>
+<text x="22" y="9" font-size="11" fill="#2f2a24">móvel</text>
+<rect x="79.0" y="-2" width="16" height="12" fill="#8a6f5a" stroke="#7a6a55"/>
+<text x="101.0" y="9" font-size="11" fill="#2f2a24">fogão, forno</text>
+<rect x="204.2" y="-2" width="16" height="12" fill="#a9cfd6" stroke="#7a6a55"/>
+<text x="226.2" y="9" font-size="11" fill="#2f2a24">pia, água</text>
+<rect x="309.6" y="-2" width="16" height="12" fill="#d9714e" stroke="#7a6a55"/>
+<text x="331.6" y="9" font-size="11" fill="#2f2a24">objeto de missão ou pista</text>
+<rect x="520.6" y="-2" width="16" height="12" fill="url(#hach)" stroke="#7a6a55"/>
+<text x="542.6" y="9" font-size="11" fill="#2f2a24">porta fechada, sem interior</text>
+</g></g>
+<defs><marker id="seta" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b4a36"/></marker></defs>
+</svg>
