@@ -46,6 +46,7 @@ namespace Freyja.NpcScheduling.Execution
         }
 
         public bool IsTerminal { get { return State==ActivityState.Completed || State==ActivityState.Cancelled || State==ActivityState.Failed; } }
+        internal bool EndsWithSchedule => CurrentAction == "wait" || IsScheduleStopStep(stepIndex);
         public string CurrentAction { get { return operation==null ? (stepIndex<recipe.Steps.Count?recipe.Steps[stepIndex].Action:null) : operation.Action; } }
 
         public void UpdateIntent(ActivityIntent updated) { if(updated==null)throw new ArgumentNullException("updated"); intent=updated; }
@@ -258,6 +259,15 @@ namespace Freyja.NpcScheduling.Execution
         private string CurrentToken(){return resources.Count==0?null:resources[resources.Count-1];}
         private OperationStatus PollPoseRestore(double now)
         {
+            // O Playable do Studio já devolve o controle ao Animator ao ser cancelado.
+            // stand_up pertence às poses legadas, não a todo objeto ocupado.
+            if (stepIndex < recipe.Steps.Count &&
+                recipe.Steps[stepIndex].Animation?.StartsWith("studio:", StringComparison.Ordinal) == true
+                && String.IsNullOrWhiteSpace(recipe.CleanupAnimation))
+            {
+                occupied = false;
+                return OperationStatus.Succeeded;
+            }
             if(operation==null)
             {
                 string cleanupAnimation=String.IsNullOrWhiteSpace(recipe.CleanupAnimation)?"stand_up":recipe.CleanupAnimation;
@@ -329,7 +339,7 @@ namespace Freyja.NpcScheduling.Execution
                 }
                 if(SameCommitment(activeIntent,intent)||ContinuesAtMidnight(activeIntent,intent))
                 {activeIntent=intent;active.UpdateIntent(intent);active.Tick(now,time);if(active.IsTerminal)terminalOccurrence=Occurrence(intent);return active.Snapshot;}
-                bool naturalExit=active.CurrentAction=="wait"&&HasExpired(activeIntent,time);
+                bool naturalExit=active.EndsWithSchedule&&HasExpired(activeIntent,time);
                 pendingIntent=intent;
                 if(naturalExit)
                 {

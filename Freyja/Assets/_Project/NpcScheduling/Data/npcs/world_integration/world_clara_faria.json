@@ -2,12 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_clara_faria",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "07:00", "activityId": "stroll_to_point", "targetId": "front_B3_posto_1"},
-    {"id": "cozinha", "start": "07:00", "end": "11:30", "activityId": "stroll_to_point", "targetId": "front_B3_posto_2"},
-    {"id": "entrega_almocos", "start": "11:30", "end": "13:00", "activityId": "stroll_to_point", "targetId": "front_oficina_posto_1"},
-    {"id": "descanso", "start": "13:00", "end": "15:00", "activityId": "stroll_to_point", "targetId": "square_largo_posto_3"},
-    {"id": "vasilhas", "start": "15:00", "end": "16:30", "activityId": "stroll_to_point", "targetId": "front_oficina_posto_1"},
-    {"id": "compras", "start": "16:30", "end": "19:00", "activityId": "stroll_to_point", "targetId": "front_venda_posto_1"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B3_posto_1"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B3_posto_1"},
+    {"id": "vida_cozinha_studio_porcoes", "start": "06:00", "end": "11:00", "activityId": "studio_porcoes", "targetId": "vida_cozinha"},
+    {"id": "vida_recados_studio_conversar", "start": "11:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_recados"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B3_posto_1"}
   ]
 }

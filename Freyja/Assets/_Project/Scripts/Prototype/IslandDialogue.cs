@@ -82,7 +82,9 @@ namespace Freyja.Prototype
             get
             {
                 if (!CanExplore) return null;
+                if (activeUse != null) return "Interromper";
                 if (nearbyPickup != null) return "Pegar " + nearbyPickup.DisplayName;
+                if (nearbyUse != null) return nearbyUse.Label;
                 return nearby != null ? "Conversar com " + nearby.Name : null;
             }
         }
@@ -124,6 +126,7 @@ namespace Freyja.Prototype
 
         private void Update()
         {
+            UpdateIslandUses();
             if (session == null || player == null || !session.IsInitialized) return;
             var keyboard = Keyboard.current;
             if (HasLocalModal)
@@ -158,6 +161,7 @@ namespace Freyja.Prototype
                 ? inventory.FindNearby(player.position, residentDistance)
                 : null;
             if (!CanExplore) return;
+            nearbyUse = FindNearbyUse();
             if (pendingNotebookNotice)
             {
                 pendingNotebookNotice = false;
@@ -194,6 +198,11 @@ namespace Freyja.Prototype
         public bool TryExplorationAction()
         {
             if (!CanExplore) return false;
+            if (activeUse != null)
+            {
+                EndUse();
+                return true;
+            }
             if (nearbyPickup != null)
             {
                 var pickup = nearbyPickup;
@@ -204,6 +213,7 @@ namespace Freyja.Prototype
                 return true;
             }
 
+            if (nearbyUse != null) return BeginUse(nearbyUse);
             if (nearby == null || !InReach(nearby)) return false;
             OpenConversation(nearby);
             return true;
@@ -313,6 +323,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            EndUse();
             if ((speaker != null || readingNotebook || readingInventory) && session != null)
                 ClosePanel();
         }

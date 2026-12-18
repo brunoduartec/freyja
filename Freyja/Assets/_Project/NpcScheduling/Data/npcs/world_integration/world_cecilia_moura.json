@@ -2,11 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_cecilia_moura",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "07:30", "activityId": "stroll_to_point", "targetId": "front_L4_posto_1"},
-    {"id": "avisos", "start": "07:30", "end": "10:00", "activityId": "stroll_to_point", "targetId": "front_L4_posto_2"},
-    {"id": "reuniao", "start": "10:00", "end": "14:30", "activityId": "stroll_to_point", "targetId": "front_salao_posto_4"},
-    {"id": "recebe_osvaldo", "start": "14:30", "end": "17:00", "activityId": "stroll_to_point", "targetId": "square_largo_posto_7"},
-    {"id": "escala_de_mutiroes", "start": "17:00", "end": "19:00", "activityId": "stroll_to_point", "targetId": "square_largo_posto_8"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L4_posto_1"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L4_posto_1"},
+    {"id": "vida_mural_studio_afixar_aviso", "start": "06:00", "end": "11:00", "activityId": "studio_afixar_aviso", "targetId": "vida_mural"},
+    {"id": "vida_vizinha_studio_conversar", "start": "11:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_vizinha"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L4_posto_1"}
   ]
 }

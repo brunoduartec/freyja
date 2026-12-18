@@ -225,6 +225,11 @@
       "id": "studio_bola",
       "targetKind": "object",
       "label": "Studio: 1d226393-6a3b-471c-9211-86030d3fa2a8"
+    },
+    {
+      "id": "studio_desenhar",
+      "targetKind": "object",
+      "label": "Studio: e117a1a2-7eb8-479d-bd17-135e14fa44c8"
     }
   ]
 }

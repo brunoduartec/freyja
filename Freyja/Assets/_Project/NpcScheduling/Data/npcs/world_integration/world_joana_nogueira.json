@@ -2,11 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_joana_nogueira",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "06:30", "activityId": "stroll_to_point", "targetId": "front_L1_posto_1"},
-    {"id": "fornada", "start": "06:30", "end": "10:50", "activityId": "stroll_to_point", "targetId": "front_L1_posto_2"},
-    {"id": "entrega_do_pao", "start": "10:50", "end": "13:15", "activityId": "stroll_to_point", "targetId": "front_venda_posto_1"},
-    {"id": "recolhe_cestos", "start": "13:15", "end": "16:00", "activityId": "stroll_to_point", "targetId": "front_salao_posto_1"},
-    {"id": "encomendas", "start": "16:00", "end": "19:00", "activityId": "stroll_to_point", "targetId": "square_largo_posto_1"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_1"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_1"},
+    {"id": "vida_massa_studio_amassar", "start": "06:00", "end": "09:00", "activityId": "studio_amassar", "targetId": "vida_massa"},
+    {"id": "vida_venda_studio_conversar", "start": "09:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_venda"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_1"}
   ]
 }

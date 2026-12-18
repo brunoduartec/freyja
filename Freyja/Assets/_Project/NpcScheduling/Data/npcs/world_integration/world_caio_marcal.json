@@ -2,11 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_caio_marcal",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "06:40", "activityId": "stroll_to_point", "targetId": "front_B1_posto_2"},
-    {"id": "amarracoes", "start": "06:40", "end": "11:30", "activityId": "stroll_to_point", "targetId": "pier_fishing_point_posto_2"},
-    {"id": "almoco_com_rosa", "start": "11:30", "end": "13:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_2"},
-    {"id": "pedidos_para_rita", "start": "13:00", "end": "15:00", "activityId": "stroll_to_point", "targetId": "front_venda_posto_2"},
-    {"id": "lista_do_cais", "start": "15:00", "end": "19:00", "activityId": "stroll_to_point", "targetId": "pier_fishing_point_posto_3"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_2"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_2"},
+    {"id": "vida_corda_studio_amarrar", "start": "06:00", "end": "09:00", "activityId": "studio_amarrar", "targetId": "vida_corda"},
+    {"id": "vida_recados_studio_conversar", "start": "09:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_recados"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_2"}
   ]
 }

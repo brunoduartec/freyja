@@ -432,6 +432,19 @@
         { "action": "play_animation", "animation": "studio:1d226393-6a3b-471c-9211-86030d3fa2a8", "until": "schedule_end" },
         { "action": "release_slot" }
       ]
+    },
+    {
+      "activityId": "studio_desenhar",
+      "source": { "actionId": "e117a1a2-7eb8-479d-bd17-135e14fa44c8", "revision": "0e8676a40a87a14aadc9d066e832ed4ee7b28bf9544119948c175ecf7d6accd6", "template": "at_slot", "hash": "509a75881fca633b6a35f480daa7861306bfdf8e175ca65d19a466f13f95d362" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_desenhar", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:e117a1a2-7eb8-479d-bd17-135e14fa44c8", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
     }
   ]
 }

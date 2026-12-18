@@ -180,22 +180,44 @@ namespace Freyja.NpcWorldAgendas.Tests
         }
 
         [Test]
-        public void NoTwoNpcsShareAPointInTheSameBlock()
+        public void WorldAgendasRespectPointCapacityThroughoutTheDay()
         {
-            var byBlock = new Dictionary<string, List<string>>(StringComparer.Ordinal);
-            foreach (string file in NewNpcFiles)
-                foreach (Entry e in ParseEntries(ReadAsset(WorldDir + "/world_" + file + ".json")))
-                {
-                    if (e.ActivityId != "stroll_to_point") continue;
-                    string key = e.Start + "-" + e.End;
-                    if (!byBlock.TryGetValue(key, out List<string> list)) byBlock[key] = list = new List<string>();
-                    list.Add(e.TargetId);
-                }
-            Assert.Greater(byBlock.Count, 0, "nenhum bloco de caminhada");
-            foreach (var pair in byBlock)
+            var root = UnityEngine.Resources.Load<UnityEngine.GameObject>("IslandWorkplaces");
+            Assert.IsNotNull(root);
+            var entries = new List<Entry>();
+            var files = Directory.GetFiles(Path.Combine(ProjectRoot, WorldDir), "world_*.json");
+            Assert.AreEqual(31, files.Length, "29 moradores com agenda e dois visitantes");
+            foreach (var file in files)
             {
-                Assert.AreEqual(12, pair.Value.Count, pair.Key + ": bloco sem os 12 moradores");
-                Assert.AreEqual(pair.Value.Count, pair.Value.Distinct().Count(), pair.Key + ": ponto repetido no mesmo bloco");
+                var day = ParseEntries(File.ReadAllText(file));
+                Assert.IsTrue(day.Any(e => e.ActivityId.StartsWith("studio_")), file);
+                entries.AddRange(day.Where(e => e.TargetId != null));
+            }
+
+            // Os turnos têm durações distintas. Conferir a ocupação a cada chegada.
+            foreach (var group in entries.GroupBy(e => (e.ActivityId, e.TargetId)))
+            {
+                int capacity = 1;
+                if (group.Key.ActivityId.StartsWith("studio_"))
+                {
+                    var point = root.transform.Find(group.Key.TargetId);
+                    Assert.IsNotNull(point, group.Key.TargetId);
+                    var smart = point.GetComponent("SmartObject");
+                    Assert.IsNotNull(smart, group.Key.TargetId);
+                    var slots = new UnityEditor.SerializedObject(smart).FindProperty("slots");
+                    capacity = 0;
+                    for (int i = 0; i < slots.arraySize; ++i)
+                    {
+                        var slot = slots.GetArrayElementAtIndex(i);
+                        var ids = slot.FindPropertyRelative("activityIds");
+                        if (slot.FindPropertyRelative("enabled").boolValue &&
+                            Enumerable.Range(0, ids.arraySize).Any(j =>
+                                ids.GetArrayElementAtIndex(j).stringValue == group.Key.ActivityId)) capacity++;
+                    }
+                }
+                foreach (var entry in group)
+                    Assert.LessOrEqual(group.Count(e => e.StartMinute <= entry.StartMinute &&
+                        entry.StartMinute < e.EndMinute), capacity, entry.Id);
             }
         }
 

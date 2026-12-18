@@ -2,11 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_ines_costa",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "07:00", "activityId": "stroll_to_point", "targetId": "front_L2_posto_1"},
-    {"id": "materiais", "start": "07:00", "end": "10:30", "activityId": "stroll_to_point", "targetId": "front_L2_posto_1"},
-    {"id": "visita_a_teresa", "start": "10:30", "end": "14:30", "activityId": "stroll_to_point", "targetId": "front_B3_posto_3"},
-    {"id": "visita_aos_seixas", "start": "14:30", "end": "17:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_5"},
-    {"id": "retorno", "start": "17:00", "end": "19:00", "activityId": "stroll_to_point", "targetId": "front_L2_posto_1"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L2_posto_1"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L2_posto_1"},
+    {"id": "vida_remedios_studio_enfermagem", "start": "06:00", "end": "15:00", "activityId": "studio_enfermagem", "targetId": "vida_remedios"},
+    {"id": "vida_consulta_studio_conversar", "start": "15:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_consulta"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L2_posto_1"}
   ]
 }

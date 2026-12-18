@@ -171,7 +171,9 @@ namespace Freyja.Prototype
                 return false;
             }
 
-            if (!NavMesh.SamplePosition(waypoint.position, out var end, 0.2f, agent.areaMask) ||
+            // Algumas entradas ficam no recorte da soleira. Só destinos flexíveis aceitam a borda.
+            float sampleRadius = allowNearbyArrival ? 0.65f : 0.2f;
+            if (!NavMesh.SamplePosition(waypoint.position, out var end, sampleRadius, agent.areaMask) ||
                 !NavMesh.SamplePosition(transform.position, out var start, 0.75f, agent.areaMask))
             {
                 lastReason = "path_invalid";
@@ -266,7 +268,7 @@ namespace Freyja.Prototype
                     float angle = direction * Mathf.PI / 4f;
                     Vector3 sample = waypointPosition + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
                     if (!NavMesh.SamplePosition(sample, out NavMeshHit hit, 0.2f, agent.areaMask) ||
-                        !NearArrival(hit.position, waypointPosition, NearbyArrivalMaxOffset + 0.001f) ||
+                        !NearArrival(hit.position, requestedPosition, NearbyArrivalMaxOffset + 0.001f) ||
                         IsArrivalOccupied(hit.position, planning: true) ||
                         NavMesh.Raycast(waypointPosition, hit.position, out _, agent.areaMask))
                         continue;
@@ -518,7 +520,9 @@ namespace Freyja.Prototype
             {
                 if (!allowNearbyArrival || !IsArrivalOccupied(transform.position, planning: false))
                 {
-                    FinishMove(WaypointMoveStatus.Succeeded, effectivePosition == waypointPosition ? "arrived" : "arrived_nearby");
+                    bool nearby = effectivePosition != waypointPosition ||
+                        (allowNearbyArrival && (requestedPosition - waypointPosition).sqrMagnitude > .04f);
+                    FinishMove(WaypointMoveStatus.Succeeded, nearby ? "arrived_nearby" : "arrived");
                     return;
                 }
                 if (TryRetargetArrival()) return;
@@ -549,6 +553,19 @@ namespace Freyja.Prototype
             {
                 nextPassageAttempt = noProgressSeconds + PassageDelay;
                 if (TryGiveWay()) return;
+            }
+
+            // A família pode chegar junta à mesma porta. Aceitar o espaço livre já
+            // alcançado apenas se o caminho restante também couber nessa distância.
+            if (allowNearbyArrival && !mineApproaching && noProgressSeconds >= PassageDelay &&
+                remainingDistance <= NearbyArrivalMaxOffset &&
+                NearArrival(transform.position, requestedPosition, NearbyArrivalMaxOffset) &&
+                !IsArrivalOccupied(transform.position, planning: false) &&
+                !NavMesh.Raycast(agent.nextPosition, waypointPosition, out _, agent.areaMask))
+            {
+                effectivePosition = transform.position;
+                FinishMove(WaypointMoveStatus.Succeeded, "arrived_nearby");
+                return;
             }
 
             if (noProgressSeconds >= noProgressTimeout && !TryRetargetArrival())

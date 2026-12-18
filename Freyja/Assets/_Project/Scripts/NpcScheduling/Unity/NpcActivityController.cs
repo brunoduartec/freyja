@@ -109,6 +109,11 @@ namespace Freyja.NpcScheduling.Unity
                 {
                     ResolutionResult result=resolver.Resolve(npcId,time,context);
                     currentIntent=result.Intent;
+                    // Na abertura o turno da manhã já começou. Nunca reposicionar em trocas de turno.
+                    if (!placedAtOpening && !hasSnapshot && time.MinuteOfDay >= 360 && time.MinuteOfDay < 540 &&
+                        currentIntent.TargetId != null && currentIntent.TargetId.StartsWith("vida_", StringComparison.Ordinal))
+                        PlaceAtOpening(currentIntent);
+                    placedAtOpening = true;
                     lastResolutionTrace=result.Trace;
                     if(logTransitions)
                     {
@@ -121,8 +126,36 @@ namespace Freyja.NpcScheduling.Unity
             lastTime=time; lastContext=context; lastOperationalSeconds=operationalSeconds; hasSnapshot=true;
             ActivitySnapshot beforeTick=coordinator.Snapshot;
             if(IsTerminalResidual(beforeTick))RetryResidualCleanup(time,operationalSeconds);
-            try { coordinator.Tick(currentIntent,time,operationalSeconds); return true; }
+            try
+            {
+                coordinator.Tick(currentIntent,time,operationalSeconds);
+                if (currentIntent.ActivityId == "studio_desenhar" &&
+                    coordinator.Snapshot?.ExecutedActivityId == currentIntent.ActivityId &&
+                    animatorBindings.ActionState == "running" &&
+                    animatorBindings.ActionSegmentIndex == 1 && drawingDay != time.AbsoluteDay)
+                {
+                    drawingDay = time.AbsoluteDay;
+                    Freyja.Prototype.IslandDialogue.MarkDrawingReady();
+                }
+                return true;
+            }
             catch(Exception exception){return Fail("activity_tick_failed: "+exception.Message);}
+        }
+
+        private bool placedAtOpening;
+        private int drawingDay = -1;
+
+        private void PlaceAtOpening(ActivityIntent intent)
+        {
+            var objects = SmartObjectRegistry.GetRegisteredObjects(objectId: intent.TargetId);
+            if (objects.Count != 1) return;
+            foreach (var slot in objects[0].Slots)
+            {
+                if (!slot.SupportsActivity(intent.ActivityId) || !slot.Approach) continue;
+                if ((npcId == "world_andre_gomes" || npcId == "world_amigo_verde") && slot == objects[0].Slots[0]) continue;
+                transform.SetPositionAndRotation(slot.Approach.position, slot.Approach.rotation);
+                break;
+            }
         }
 
         public ActivitySnapshot CancelExternal(string reason)

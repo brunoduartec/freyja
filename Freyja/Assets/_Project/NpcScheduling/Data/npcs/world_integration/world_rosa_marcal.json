@@ -2,11 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_rosa_marcal",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "07:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"},
-    {"id": "remendo_de_redes", "start": "07:00", "end": "11:30", "activityId": "stroll_to_point", "targetId": "pier_fishing_point_posto_1"},
-    {"id": "almoco_com_caio", "start": "11:30", "end": "14:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"},
-    {"id": "recebe_de_andre", "start": "14:00", "end": "15:30", "activityId": "stroll_to_point", "targetId": "front_armazem_cais_posto_4"},
-    {"id": "pescado_na_venda", "start": "15:30", "end": "19:00", "activityId": "stroll_to_point", "targetId": "front_venda_posto_2"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"},
+    {"id": "vida_rede_studio_remendar", "start": "06:00", "end": "14:00", "activityId": "studio_remendar", "targetId": "vida_rede"},
+    {"id": "vida_triagem_studio_separar", "start": "14:00", "end": "19:00", "activityId": "studio_separar", "targetId": "vida_triagem"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"}
   ]
 }

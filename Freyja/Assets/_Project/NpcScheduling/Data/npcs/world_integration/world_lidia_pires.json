@@ -2,11 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_lidia_pires",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "07:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"},
-    {"id": "pedidos_das_familias", "start": "07:00", "end": "10:30", "activityId": "stroll_to_point", "targetId": "square_largo_posto_2"},
-    {"id": "carga_do_cais", "start": "10:30", "end": "14:30", "activityId": "stroll_to_point", "targetId": "front_armazem_cais_posto_5"},
-    {"id": "confere_lista_com_rita", "start": "14:30", "end": "17:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"},
-    {"id": "desenhos_de_bia", "start": "17:00", "end": "19:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_3"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"},
+    {"id": "vida_lista_studio_anotar", "start": "06:00", "end": "13:00", "activityId": "studio_anotar", "targetId": "vida_lista"},
+    {"id": "vida_inspecao_studio_separar", "start": "13:00", "end": "19:00", "activityId": "studio_separar", "targetId": "vida_inspecao"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"}
   ]
 }

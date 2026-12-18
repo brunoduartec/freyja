@@ -77,6 +77,7 @@ namespace Freyja.NpcScheduling.Unity
         // Recebe cada evento attach/detach cruzado na ordem do tempo global; retorna motivo de falha ou null.
         public Func<StudioActionEvent,string> ActionEventSink { get; set; }
         // spec 115: leitura do Avatar humanoide válido do animator deste NPC; não altera o Animator.
+        internal void BindAnimator(Animator value) => animator = value;
         public bool HasHumanoidAvatar => animator && animator.avatar && animator.avatar.isValid && animator.isHuman;
         public string ActionState { get; private set; } = "idle";
         public string ActionFailure { get; private set; }

@@ -2,10 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_bia_pires",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "08:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"},
-    {"id": "aula", "start": "08:00", "end": "12:00", "activityId": "stroll_to_point", "targetId": "front_salao_posto_2"},
-    {"id": "barcos_da_enseada", "start": "12:00", "end": "16:15", "activityId": "stroll_to_point", "targetId": "beach_west_posto_3"},
-    {"id": "mostra_desenhos", "start": "16:15", "end": "19:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"},
+    {"id": "vida_bia_studio_estudar", "start": "06:00", "end": "11:00", "activityId": "studio_estudar", "targetId": "vida_bia"},
+    {"id": "vida_desenho_studio_desenhar", "start": "11:00", "end": "19:00", "activityId": "studio_desenhar", "targetId": "vida_desenho"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"}
   ]
 }

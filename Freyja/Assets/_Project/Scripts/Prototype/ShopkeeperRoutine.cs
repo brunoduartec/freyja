@@ -1,3 +1,5 @@
+using Freyja.NpcScheduling.Unity;
+using Freyja.Studio.Actions;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -17,11 +19,21 @@ namespace Freyja.Prototype
         private float pauseRemaining;
         private bool towardEnd = true;
         private bool held;
+        private NpcAnimatorBindings service;
+        private StudioAction serve;
+        private const string ServiceToken = "bento_counter";
+        private void OnDisable() => StopServing();
+
+        private void StopServing()
+        {
+            if (service && service.ActionState == "running") service.CancelAction(ServiceToken);
+        }
 
         // Para atrás do balcão enquanto conversa.
         public void SetHeld(bool value)
         {
             held = value;
+            if (held) StopServing();
             if (held && animator != null) animator.SetBool(Walking, false);
         }
 
@@ -33,6 +45,13 @@ namespace Freyja.Prototype
                 return;
             }
 
+            var library = FindFirstObjectByType<NpcUnityActivityPorts>()?.Library;
+            serve = library ? library.Find("c7fa6459-730d-439a-8311-b1f2eb2fdaf3") : null;
+            if (serve)
+            {
+                service = gameObject.AddComponent<NpcAnimatorBindings>();
+                service.BindAnimator(animator);
+            }
             counterStart = transform.position;
             restRotation = transform.rotation;
             pauseRemaining = pauseSeconds;
@@ -45,11 +64,14 @@ namespace Freyja.Prototype
             float dt = Time.deltaTime;
             if (pauseRemaining > 0f)
             {
+                if (serve && service.ActionState != "running" && !service.TryBeginAction(serve, ServiceToken, out _))
+                    serve = null;
                 pauseRemaining -= dt;
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, restRotation, 150f * dt);
                 return;
             }
 
+            StopServing();
             Vector3 destination = towardEnd ? counterEnd : counterStart;
             Vector3 direction = Vector3.ProjectOnPlane(destination - transform.position, Vector3.up);
             if (direction.sqrMagnitude > 0.0001f)

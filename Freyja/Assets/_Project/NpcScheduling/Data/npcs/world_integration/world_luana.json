@@ -2,10 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_luana",
   "entries": [
-    { "id": "home_morning", "start": "00:00", "end": "07:00", "activityId": "idle" },
-    { "id": "square_morning", "start": "07:00", "end": "11:00", "activityId": "wander", "targetId": "village_square" },
-    { "id": "square_sit", "start": "11:00", "end": "13:00", "activityId": "sit", "targetId": "village_square" },
-    { "id": "beach_afternoon", "start": "13:00", "end": "17:00", "activityId": "wander", "targetId": "beach" },
-    { "id": "home_evening", "start": "17:00", "end": "24:00", "activityId": "idle" }
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
+    {"id": "vida_estante_studio_organizar", "start": "06:00", "end": "10:00", "activityId": "studio_organizar", "targetId": "vida_estante"},
+    {"id": "vida_material_studio_organizar", "start": "10:00", "end": "19:00", "activityId": "studio_organizar", "targetId": "vida_material"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
   ]
 }

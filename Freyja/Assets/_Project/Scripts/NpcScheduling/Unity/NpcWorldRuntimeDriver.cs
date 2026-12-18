@@ -60,6 +60,18 @@ namespace Freyja.NpcScheduling.Unity
         }
 #endif
 
+        private void Awake()
+        {
+            if (gameObject.scene.name != "Ilha_Principal") return;
+            var workplaces = Resources.Load<GameObject>("IslandWorkplaces");
+            if (!workplaces) return;
+            var points = Instantiate(workplaces, Vector3.zero, Quaternion.identity, transform).transform;
+            // Quem compartilha a mesma porta recebe espaço próprio para voltar para casa.
+            foreach (var host in hosts)
+                if (host && host.TryGetComponent<NpcUnityActivityPorts>(out var ports))
+                    ports.HomePosition = points.Find("Home_" + host.NpcId);
+        }
+
         private void OnEnable()
         {
             projection = new WorldClockProjection();

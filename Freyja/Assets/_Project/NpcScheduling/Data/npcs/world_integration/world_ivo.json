@@ -2,11 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_ivo",
   "entries": [
-    { "id": "home_morning", "start": "00:00", "end": "07:00", "activityId": "idle" },
-    { "id": "square_morning", "start": "07:00", "end": "10:30", "activityId": "wander", "targetId": "village_square" },
-    { "id": "well_collect_water", "start": "10:30", "end": "12:30", "activityId": "collect_water", "targetId": "water_source_square", "deliveryTargetId": "home" },
-    { "id": "square_sit", "start": "12:30", "end": "14:30", "activityId": "sit", "targetId": "village_square" },
-    { "id": "beach_afternoon", "start": "14:30", "end": "18:00", "activityId": "wander", "targetId": "beach" },
-    { "id": "home_evening", "start": "18:00", "end": "24:00", "activityId": "idle" }
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
+    {"id": "vida_degrau_studio_mureta", "start": "06:00", "end": "14:00", "activityId": "studio_mureta", "targetId": "vida_degrau"},
+    {"id": "vida_familia_studio_conversar", "start": "14:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_familia"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
   ]
 }

@@ -14,6 +14,8 @@ namespace Freyja.NpcScheduling.Unity
     public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts, ITargetDiagnosticPorts
     {
         [SerializeField] private StudioAction[] studioActions = Array.Empty<StudioAction>();
+        internal Transform HomePosition { get; set; }
+        internal StudioActionLibrary Library => studioActionLibrary;
         // spec 115: biblioteca única de ações Studio, consultada depois da lista local.
         [SerializeField] private StudioActionLibrary studioActionLibrary;
         [SerializeField,Min(0.01f)] private float moveTimeoutSeconds = 90f;
@@ -580,6 +582,11 @@ namespace Freyja.NpcScheduling.Unity
 
         private bool TryResolvePoint(string pointId,out Transform point)
         {
+            if (HomePosition && pointId == idleDestinationPointId)
+            {
+                point = HomePosition;
+                return true;
+            }
             if(smartObjectPoints.TryGetValue(pointId??String.Empty,out point)&&point!=null&&point.gameObject.activeInHierarchy)return true;
             return locations!=null&&locations.TryGetPoint(pointId,out point);
         }

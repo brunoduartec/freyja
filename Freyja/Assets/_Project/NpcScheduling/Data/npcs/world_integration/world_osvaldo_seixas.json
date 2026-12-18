@@ -2,10 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_osvaldo_seixas",
   "entries": [
-    {"id": "repouso", "start": "00:00", "end": "07:15", "activityId": "stroll_to_point", "targetId": "front_A4_posto_3"},
-    {"id": "calhas", "start": "07:15", "end": "10:30", "activityId": "stroll_to_point", "targetId": "front_A4_posto_4"},
-    {"id": "cisterna", "start": "10:30", "end": "15:00", "activityId": "stroll_to_point", "targetId": "well_water_posto_1"},
-    {"id": "relato_a_cecilia", "start": "15:00", "end": "19:00", "activityId": "stroll_to_point", "targetId": "square_largo_posto_5"},
-    {"id": "volta_para_casa", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_3"}
+    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_3"},
+    {"id": "vida_cisterna_studio_mureta", "start": "06:00", "end": "19:00", "activityId": "studio_mureta", "targetId": "vida_cisterna"},
+    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_3"}
   ]
 }
