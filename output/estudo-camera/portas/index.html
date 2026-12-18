@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portas à vista</title>
+<meta name="claude:search" content="Proposta de reorganização das construções de uma vila numa ilha de jogo 3D, para que todas as portas fiquem visíveis numa câmera isométrica fixa. Mostra o mapa visto de cima com setas da porta atual e da proposta, a regra de ruas e praças para a câmera e uma tabela por construção. Parece uma prancha de urbanismo ou um plano de level design.">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0c2a31);--ink:light-dark(#152226,#eef3f1);--soft:light-dark(#4d5d61,#a9bdbd);--sea:#0e4650;--card:light-dark(#fff,#123a43);--line:light-dark(#dcd5c8,#24515b);--bad:#e04a2a;--ok:#2fd29a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,34px)}
+p{max-width:70ch}
+header{background:var(--sea);color:#eef3f1}
+header p{color:#cfe0df}
+header b{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.map{position:relative;border-radius:8px;overflow:hidden;background:#0b3640}
+.map img{display:block;width:100%;height:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:10px 12px;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:10px;color:#cfe0df}
+.key i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+.big div b{display:block;font:700 44px/1 Spectral,Georgia,serif;color:#fff}
+.big div span{font-size:14px;color:#cfe0df}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.rule svg{width:100%;height:auto;display:block;margin-bottom:8px}
+.rule b{display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.t-bad{color:var(--bad);font-weight:600}.t-ok{color:light-dark(#137a58,var(--ok));font-weight:600}
+.note{color:var(--soft);font-size:14px}
+ul.r{padding-left:1.1em}ul.r li{margin:.3em 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<div class="in hero">
+<div>
+<h1>Portas à vista: a ilha para a câmera fixa</h1>
+<p><b>Aplicado na cena em 18/12: as 22 portas aparecem na câmera fixa, e toda casa ativa tem caminho de terra ou piso até a rua.</b> Nenhuma porta trocou de face: as casas giraram ou mudaram de lugar inteiras, com interior, luzes da noite e pontos dos moradores.</p>
+<p>A auditoria passou a usar o marcador <code>Entrada</code> de cada casa. Isso mostrou a entrada real de Batista, Neves, Nogueira e Marçal/Raul, e por isso 13 construções foram mexidas, não 10.</p>
+<div class="big"><div><b>22/22</b><span>portas visíveis</span></div><div><b>20/20</b><span>casas ativas com caminho</span></div><div><b>27 → 10</b><span>pontos de moradores encobertos</span></div><div><b>8,5%</b><span>chão escondido (era 7,8%)</span></div></div>
+</div>
+<div>
+<div class="map"><img src="vila-de-cima.jpg" alt="Vila vista de cima com setas das portas"><svg id="ov" viewBox="0 0 745 850" aria-hidden="true"></svg></div>
+<div class="key"><span><i style="background:#2fd29a"></i>porta visível</span><span><i style="background:#ff5a36"></i>porta escondida hoje</span><span><i style="background:#ffe14d"></i>porta proposta</span></div>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="in">
+<h2>A regra: a câmera olha do sudoeste</h2>
+<p>Com a câmera fixa a 45°, só as faces sul e oeste de cada construção aparecem. Ruas e praças se organizam a partir disso.</p>
+<div class="rules">
+<div class="rule"><svg viewBox="0 0 220 120"><rect x="10" y="62" width="200" height="16" fill="#d8b27a"/><g fill="#d9572b"><rect x="25" y="22" width="40" height="34"/><rect x="90" y="22" width="40" height="34"/><rect x="155" y="22" width="40" height="34"/></g><g fill="#7a8a8c"><rect x="40" y="84" width="40" height="30"/><rect x="140" y="84" width="40" height="30"/></g><g fill="#2fd29a"><rect x="40" y="54" width="10" height="5"/><rect x="105" y="54" width="10" height="5"/><rect x="170" y="54" width="10" height="5"/></g></svg><b>Rua leste–oeste</b>Casas do lado norte, com a porta para a rua ao sul. Do lado sul da rua, só fundos e muros baixos.</div>
+<div class="rule"><svg viewBox="0 0 220 120"><rect x="92" y="5" width="18" height="110" fill="#d8b27a"/><g fill="#d9572b"><rect x="118" y="10" width="40" height="30"/><rect x="118" y="48" width="40" height="30"/><rect x="118" y="86" width="40" height="28"/></g><g fill="#7a8a8c"><rect x="40" y="20" width="40" height="30"/><rect x="40" y="70" width="40" height="30"/></g><g fill="#2fd29a"><rect x="114" y="20" width="5" height="10"/><rect x="114" y="58" width="5" height="10"/><rect x="114" y="95" width="5" height="10"/></g></svg><b>Rua norte–sul</b>Casas do lado leste, com a porta para a rua a oeste. Do lado oeste, só fundos.</div>
+<div class="rule"><svg viewBox="0 0 220 120"><rect x="45" y="35" width="120" height="70" fill="#d8b27a"/><circle cx="95" cy="72" r="8" fill="#4fb7d6"/><g fill="#d9572b"><rect x="45" y="6" width="50" height="26"/><rect x="105" y="6" width="60" height="26"/><rect x="170" y="35" width="40" height="70"/></g><g fill="#2fd29a"><rect x="65" y="30" width="10" height="5"/><rect x="130" y="30" width="10" height="5"/><rect x="165" y="65" width="5" height="10"/></g></svg><b>Praça</b>Fachadas nas bordas norte e leste. As bordas sul e oeste ficam abertas ou com muros baixos e bancos.</div>
+<div class="rule"><svg viewBox="0 0 220 120"><polygon points="10,110 210,110 210,20 150,20 150,50 90,50 90,80 10,80" fill="#8fae6a"/><g fill="#d9572b"><rect x="20" y="62" width="34" height="18"/><rect x="100" y="32" width="34" height="18"/><rect x="160" y="4" width="34" height="16"/></g></svg><b>Subir para longe</b>O terreno sobe para o norte, afastando-se da câmera, em patamares. Cada patamar mostra sua frente. Escadas sobem em direção ao fundo da tela.</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="in">
+<h2>Construção por construção</h2>
+<div class="scroll"><table class="stack" id="tb"></table></div>
+<p class="note">Simulado na Ilha_Principal em 18/12 com colisão, terreno sob a planta, 3 m de chão andável em frente à porta, linha de visão até a câmera e sem tapar a porta de outra casa. A simulação ignora objetos sem colisor, como plantas.</p>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="in">
+<h2>O que vem junto com cada giro</h2>
+<ul class="r">
+<li><b>Caminho até a porta:</b> degrau ou rampa, trecho de calçada e portão no muro, quando houver quintal.</li>
+<li><b>Moradores:</b> os pontos em frente às casas (<code>front_*</code>, 27 deles hoje encobertos) mudam para a nova frente, e as rotinas são revalidadas.</li>
+<li><b>Navegação:</b> a malha de navegação dos moradores é um asset pronto e precisa ser gerada de novo depois dos giros.</li>
+<li><b>Interiores:</b> giram junto com a casa. A revelação de paredes (216–218) é recalculada pela câmera e não muda.</li>
+<li><b>Cuidado:</b> <code>BuildTerrain174.Build</code> apaga NPCs e rotinas colocados à mão. Não usar sem antes salvar.</li>
+</ul>
+<h3 style="margin-top:24px">Também entra</h3>
+<p>A auditoria passa a reconhecer a entrada principal pelos marcadores <code>Entrada</code> e <code>Rampa da entrada</code>. Ela tinha contado uma porta lateral da Igreja como se fosse a entrada.</p></div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="in">
+<h2>Depois de aplicar, na câmera real</h2>
+<div class="shots">
+<figure><img src="etapa1-largo.jpg" alt="Largo"><figcaption><b>Etapa 1, largo.</b> Venda, Moura, Nogueira e Padaria com a porta de frente.</figcaption></figure>
+<figure><img src="etapa1-faria.jpg" alt="Faria"><figcaption><b>Faria no lote novo.</b> Porta ao sul e caminho de terra até a trilha.</figcaption></figure>
+<figure><img src="etapa2-encosta.jpg" alt="Encosta"><figcaption><b>Etapa 2, encosta.</b> Igreja (porta na torre), Oficina, Batista e Neves.</figcaption></figure>
+<figure><img src="etapa3-cais.jpg" alt="Cais"><figcaption><b>Etapa 3, cais.</b> Gomes, B2 e Marçal/Raul.</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="in">
+<h2>Simulação anterior (18/12)</h2>
+<p class="note">Teste no Play Mode, desfeito ao sair, sem aplainar o terreno. O relógio correu entre as capturas, por isso a luz muda.</p>
+<div class="shots">
+<figure><img src="largo-antes.jpg" alt="Largo antes"><figcaption><b>Largo, antes.</b> As portas da Venda, da Faria e da Moura não aparecem.</figcaption></figure>
+<figure><img src="conjunto-largo.jpg" alt="Largo depois"><figcaption><b>Largo, depois.</b> Venda com o toldo para o chafariz, Moura com a porta a oeste e a Faria no lote novo, à esquerda.</figcaption></figure>
+<figure><img src="conjunto-igreja.jpg" alt="Igreja antes"><figcaption><b>Igreja, antes de girar.</b> A fachada oeste não tem porta.</figcaption></figure>
+<figure><img src="conjunto-igreja-girada.jpg" alt="Igreja girada"><figcaption><b>Igreja girada 180°.</b> A torre com a entrada fica de frente, onde chega a escadaria.</figcaption></figure>
+<figure><img src="conjunto-faria.jpg" alt="Faria no lote novo"><figcaption><b>Faria no lote novo.</b> Porta ao sul, visível. O patamar antigo, murado, fica vazio no centro.</figcaption></figure>
+</div>
+</div>
+</section>
+<script>
+{
+const P=(x,z)=>[(x-304)*7.2917-255,(118-z)*7.2917-490];
+const D={S:[0,-1],O:[-1,0],N:[0,1],L:[1,0]};
+const B=[
+["Armazém",372,-38.5,-0.37,-0.93,23],["B2",373,-25,-0.69,0.72,91,"O","Girar −90°, 1 m a leste","Caminho novo até a rua (9,6 m)."],
+["Amélia",422,5,-0.26,-0.97,30],["Batista",369,24,-0.64,0.77,94,"O","Girar −90°","Piso 0,8 m mais baixo e terreno aplainado (±0,6 m). Degrau de 0,6 m."],
+["Costa",369,34,-0.24,-0.97,30],["Faria",383,-1,0.46,0.89,162,"S","Mudar 11 m a oeste e girar 180°","Lote livre em (374, 5), na mesma altura. Aplainar ±1 m. Caminho a 1,5 m. O patamar antigo vira quintal.",374,5],
+["Gomes",388,-40.4,0.97,-0.24,120,"S","Girar 90°","Porta para o caminho da praia."],["Joaquim",406,97,-0.39,-0.92,22],
+["Marçal",380,-36,-0.17,-0.98,34],["Marçal/Raul",364,-30,-0.92,-0.39,22],
+["Moura",386,-10,0.97,-0.24,120,"O","Girar 180°","Caminho até a rua do largo (7,7 m)."],
+["Neves",378,31,0.94,-0.33,115,"O","Girar 180°","Caminho até a escadaria (7 m)."],
+["Nogueira",403.6,-17,-0.77,-0.64,4],["Seixas",428,-10,-0.22,-0.97,32],
+["Igreja",399,19.2,1,0,180,"O","Girar 180° no lugar","A entrada principal (torre e rampa) passa de leste para oeste, onde chega a escadaria. Ajustar o terreno, que sobe até 1,5 m em frente à rampa."],
+["Oficina da Nina",399.9,9.5,-0.54,0.84,102,"O","Girar −90°, 1 m a leste","Abrir passagem no muro de arrimo baixo em frente."],
+["Padaria",411,-18.5,0.97,-0.24,120,"S","Girar 90°, 1 m ao norte","Porta para a rua de baixo."],
+["Ruína",403,42.5,0,0,-1],["Salão",413,-5,-0.97,-0.23,31],
+["Venda",390.3,1,0.72,-0.69,91,"S","Girar 90°, 1 m a leste","Toldo e porta voltados para o chafariz. O patamar vazio da Faria tapa a parte baixa da porta; baixar esse patamar."],["Galpão",364.5,-46.5,-0.46,-0.89,17]
+];
+const arrow=(x,y,dx,dy,c,len,dash)=>{const x2=x+dx*len,y2=y-dy*len,a=Math.atan2(-dy,dx),h=7;return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round"${dash?' stroke-dasharray="6 5"':''}/><polygon points="${x2+Math.cos(a)*h},${y2+Math.sin(a)*h} ${x2+Math.cos(a+2.4)*h},${y2+Math.sin(a+2.4)*h} ${x2+Math.cos(a-2.4)*h},${y2+Math.sin(a-2.4)*h}" fill="${c}"/>`};
+let s='';
+for(const b of B){const [px,py]=P(b[1],b[2]);
+ if(b[5]<0){s+=`<circle cx="${px}" cy="${py}" r="4" fill="#fff"/>`;}
+ else if(b[5]<=60 && !b[6]){s+=arrow(px,py,b[3],b[4],'#2fd29a',18);}
+ else{const d=D[b[6]];s+=arrow(px,py,b[3],b[4],'#ff5a36',20);if(b[9]!==undefined){const [nx,ny]=P(b[9],b[10]);s+=`<line x1="${px}" y1="${py}" x2="${nx}" y2="${ny}" stroke="#ffe14d" stroke-width="2" stroke-dasharray="3 4"/><rect x="${nx-20}" y="${ny-16}" width="40" height="32" fill="none" stroke="#ffe14d" stroke-width="2"/>`;s+=arrow(nx,ny,d[0],d[1],'#ffe14d',24,1);}else s+=arrow(px,py,d[0],d[1],'#ffe14d',24,1);}
+ s+=`<text x="${px+8}" y="${py-8}" font-size="13" font-weight="600" fill="#fff" stroke="#0b2a30" stroke-width="3" paint-order="stroke" font-family="Inter,sans-serif">${b[0]}</text>`;
+}
+const [cx,cy]=[40,800];
+s+=`<g><circle cx="${cx}" cy="${cy}" r="22" fill="#0b2a30" opacity=".8"/>${arrow(cx-8,cy+8,0.7071,0.7071,'#fff',18)}<text x="${cx+26}" y="${cy+5}" font-size="14" font-weight="600" fill="#fff" stroke="#0b2a30" stroke-width="3" paint-order="stroke" font-family="Inter,sans-serif">câmera olha daqui</text></g>`;
+s+=`<text x="715" y="26" font-size="15" font-weight="700" fill="#fff" stroke="#0b2a30" stroke-width="3" paint-order="stroke" font-family="Inter,sans-serif">N ↑</text>`;
+document.getElementById('ov').innerHTML=s;
+const card=d=>({S:'sul',O:'oeste',N:'norte',L:'leste'}[d]);
+const dirName=(x,z)=>{const a=(Math.atan2(x,z)*180/Math.PI+360)%360;return['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'][Math.round(a/45)%8]};
+const rows=B.filter(b=>b[6]).sort((a,b)=>b[5]-a[5]).map(b=>`<tr><td><b>${b[0]}</b></td><td class="t-bad">${dirName(b[3],b[4])} · ${b[5]}°</td><td class="t-ok">${b[7]} → ${card(b[6])}</td><td>${b[8]}</td></tr>`);
+const ok=B.filter(b=>!b[6]).map(b=>b[0]).join(', ');
+document.getElementById('tb').innerHTML=`<thead><tr><th>Construção</th><th>Porta hoje</th><th>Proposta</th><th>O que acompanha</th></tr></thead><tbody>${rows.join('')}<tr><td><b>Ficam como estão</b></td><td colspan="3">${ok}</td></tr></tbody>`;
+}
+</script>
+</body>
+</html>

@@ -1,19 +1,20 @@
 # Notas — Freyja (18/12/2026)
 ## Estado
-- Lagarto rosa `ea819123`: `TripoAi/Lagarto_Rosa_Walk.glb` tem ciclo `Walk` e rig de 24 ossos. Fonte animada em `Source/Blender/Animais/Lagarto_Rosa/Lagarto_Rosa_Walk.blend`.
-  `Ilha_Principal` usa a navegação v3 para patrulhar os 11 pontos. Volta completa validada em Play Mode acelerado e câmera real em `output/Lagarto-Rosa-PlayMode.png`.
+- Dez pombos em voo sobre o cais. Modelo `fa175bc0`, rig de 32 ossos, textura 2K e ciclo `Fly` em `Source/Blender/Animais/Pombo/Pombo_Voo.blend`; Auto Rig no Tripo custou 20 créditos (saldo 80).
+  Volta completa validada em Play Mode; menor distância entre aves 1,10 m, com captura em `output/Pombos-Ilha-PlayMode.png`. Referência em `Referencias/Fauna/Pombo_Asas_Abertas.png`.
+- Quatro gatos em `Ilha_Principal`, nas imediações do largo, padaria, igreja e cais. `IslandCat` carrega com a navegação da ilha e usa um FBX com quatro materiais e o ciclo `Walk` de `Source/Blender/Animais/Gato_Ruivo/Gato_Caminhada.blend`.
+  Play Mode (58 s): os quatro alternaram 3–5 destinos e pausas, percorreram 17–19 m e ficaram na NavMesh. Capturas da câmera do jogo em `output/Gatos-Ilha-PlayMode.png` e `output/Gato-Branco-Ilha.png` (bigodinho perto da igreja).
+- Gato ruivo `4033e086`: Auto Rig no Tripo Studio (20 créditos, saldo 125). `TripoAi/Gato_Ruivo_Rig.glb` e fonte em `Source/Blender/Animais/Gato_Ruivo/`. Blender confirmou 25 ossos, pesos em todos os vértices e deformação de cabeça, cauda e pata dianteira.
+  A textura 2K original foi extraída para `Texturas/Gato_Ruivo_BaseColor.jpg` na pasta da fonte para criar variações com o mesmo mapa UV.
+- Variantes do gato na pasta da fonte: `Gata_Preta_Rig.blend` (olhos verde-amarelados) e `Gato_Bigodinho_Rig.blend` (manchas marrons nas patas traseiras com pontas brancas), com texturas 2K e prévias em `output/`.
+- Lagarto rosa `ea819123`: `TripoAi/Lagarto_Rosa_Walk.glb` com `Walk` e 24 ossos, fonte em `Source/Blender/Animais/Lagarto_Rosa/`. Volta pelos 11 pontos da navegação v3 validada em Play Mode acelerado com câmera real (`output/Lagarto-Rosa-PlayMode.png`).
 - Referência low poly em `TripoAi/Galinha-referencia.png`. Spec 221 integrou cinco galinhas marrons e cinco brancas, texturizadas e rigadas no Tripo. Caminhada validada por 60 s junto ao galinheiro dos Seixas.
 - Galo c740f5ce: fonte do rig em `Source/Blender/Galo_Rig.blend` (29.950 triângulos, textura 2K, 16 ossos). A versão animada e reduzida fica em `Source/Blender/Animais/Galo/`.
 - Integração 221/222 em 17/12: virada do dia e abertura validadas em Play Mode com a fauna ativa. F3 testa as duas, e `Esc` → `Reiniciar e ver abertura` recarrega o Dia 1 e toca a sequência direto.
-- `Ilha_Principal` usa só a ilha v3. A antiga saiu na 204.
-- Câmera isométrica com giro, conversa em coluna (215) e interiores revelados (217).
 - Personagem encoberto: círculo nas casas (216) e nas árvores, silhueta em barrancos e muros (218).
-- Specs concluídas ficam em `specs/arquivo/`. Spec Kit só para features grandes.
 - 16 prefabs em NovosMoradores, agendas em world_integration. André e Vítor usam o rig de Raul.
 - Play Mode validou 78 trechos e o retorno dos 16 às casas. Troca de rotina aceita deslocamento já concluído.
-- Guia móvel das 27 ações em output/pdf/Freyja-Studio-Guia-Mobile.pdf. Fonte em ACOES-FREYJA-STUDIO.md.
-- Auditoria em output/pdf/Freyja-Studio-Animacoes-Disponiveis.pdf e no Markdown. Priorizar conversa e rega.
-- Revisar apoio dos pés de Ivo em Farm_PlantSeed, Farm_Harvest e Fixing_Kneeling antes de encaixar props.
+- Guias de ações e animações em `output/pdf/`: `Freyja-Studio-Guia-Mobile.pdf` (fonte `ACOES-FREYJA-STUDIO.md`) e `Freyja-Studio-Animacoes-Disponiveis.pdf`. Priorizar conversa e rega. Revisar os pés de Ivo em Farm_PlantSeed, Farm_Harvest e Fixing_Kneeling antes de encaixar props.
 - Inventário móvel em output/pdf/Freyja-Studio-Inventario-de-Props.pdf. Oito props preparados e 36 modelos para adaptar.
 - Freyja-Tripo-Interiores-114-Recortes.pdf reúne os 20 lotes. 114 FBXs com uma malha cada, INT-153 ausente.
 - Reaproveitar INT-077, 009 e 036. INT-091 parece carteira de bolso, não a escolar.
@@ -33,7 +34,6 @@
 - Spec 220: Amélia, Joaquim, oficina da Nina e galinheiro dos Seixas em prefabs modulares na Ilha_Principal. Play Mode validou percursos e corte de interior. Acesso à oficina pela escadaria da igreja. Aguardando avaliação.
 - Avaliação da 218 e do círculo nas árvores (`TreeCover.cs`; árvore nova precisa de malha com Read/Write).
 - 199: luminárias e geração em cópia (T006, T009–T012).
-- 208, 209 e 210: avaliação em movimento.
 ## Cuidados
 - `BuildTerrain174.Build` apaga NPCs e rotinas colocados à mão.
 - Não apagar `Island023Tripo`, os materiais de `Island023` nem `Relevo037`.

@@ -8,6 +8,7 @@ namespace Freyja.Prototype
         [SerializeField] private NavMeshData navigation;
 
         private NavMeshDataInstance instance;
+        private GameObject islandCats;
 
         public bool IsReady => instance.valid;
 
@@ -15,10 +16,18 @@ namespace Freyja.Prototype
         {
             if (navigation != null)
                 instance = NavMesh.AddNavMeshData(navigation);
+            if (instance.valid)
+                islandCats = CatWander.SpawnOnIsland(gameObject.scene);
         }
 
         private void OnDisable()
         {
+            if (islandCats != null)
+            {
+                islandCats.SetActive(false);
+                Destroy(islandCats);
+                islandCats = null;
+            }
             if (instance.valid)
                 instance.Remove();
         }

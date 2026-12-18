@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo de câmera</title>
+<meta name="claude:search" content="Estudo comparativo de seis tipos de câmera, com 17 jogos de investigação em 3D como referência, para um jogo 3D de investigação numa vila de ilha. Mostra capturas do mesmo ponto do jogo em quatro câmeras, critérios tirados do documento de design, notas por critério e uma recomendação com protótipo de teste. Parece um relatório de direção de câmera, com fotos do jogo e barras de comparação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0c2a31);--ink:light-dark(#152226,#eef3f1);--soft:light-dark(#4d5d61,#a9bdbd);--sea:#0e4650;--card:light-dark(#ffffff,#123a43);--line:light-dark(#dcd5c8,#24515b);--acc:#d9572b;--good:light-dark(#1f7a78,#5fd0c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+p{max-width:70ch}
+header{background:var(--sea);color:#eef3f1}
+header p{color:#cfe0df;font-size:17px}
+header b{color:#fff}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+figure{margin:0;background:#082a30;border-radius:6px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 12px;font-size:14px;color:#cfe0df}
+figcaption b{color:#fff}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:3px;margin-right:6px}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.crit div{border-top:3px solid var(--acc);padding-top:10px}
+.crit b{display:block;margin-bottom:4px}
+.crit span{color:var(--soft);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:20px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.opt.rec{border:2px solid var(--acc)}
+.opt h3 small{display:block;font:600 13px Inter,sans-serif;color:var(--acc);margin-top:6px}
+.opt .ref{color:var(--soft);font-size:14px;margin:.2em 0 .8em}
+.opt ul{margin:.3em 0 .6em;padding-left:1.1em}
+.opt li{margin:.15em 0}
+.pl{color:var(--good);font-weight:600}.mi{color:var(--acc);font-weight:600}
+.matrix{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:middle}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n{white-space:nowrap}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--good)}
+tr.rec td{background:light-dark(#fbe9e1,#1b4650)}
+.tot{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.steps b{display:block;margin-bottom:6px}
+.note{color:var(--soft);font-size:14px}
+nav.scroll{display:flex;gap:18px;flex-wrap:nowrap;margin-top:18px;font-size:15px}
+nav a{color:#fff;opacity:.85}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.fam{margin-top:28px}
+.fam>p{color:var(--soft)}
+.game{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.game h4{margin:0 0 2px;font:700 18px Spectral,Georgia,serif}
+.game .meta{font-size:13px;color:var(--soft);margin-bottom:6px}
+.game p{margin:.3em 0;font-size:15px}
+.game .li{color:var(--acc);font-weight:600}
+.game.near{border-color:var(--acc)}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.take div{border-top:3px solid var(--good);padding-top:10px}
+.take b{display:block;margin-bottom:4px}
+.src{font-size:13px;color:var(--soft);margin-top:20px}
+.src a{color:inherit}
+@media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<h1>Estudo de câmera do Freyja</h1>
+<p><b>Direção escolhida em 18/12:</b> isométrica clássica fixa, sem giro, com o cenário composto para ela (opção A). Jogos de investigação com rotinas, como The Sexy Brutale e Disco Elysium, seguem esse caminho. Eles completam a câmera fixa com cortes de parede e com destaque do que é interativo. As referências estão abaixo, para confirmar a escolha.</p>
+<div class="shots" id="shots"></div>
+<nav class="scroll"><a href="#criterios">Critérios</a><a href="#referencias">Referências</a><a href="#opcoes">Opções</a><a href="#comparacao">Comparação</a><a href="#proximo">Próximo passo</a></nav>
+</div>
+</header>
+
+<section class="band" id="criterios">
+<div class="in">
+<h2>O que o jogo pede da câmera</h2>
+<p>Critérios tirados do GDD e da constituição. Um jogo de investigação numa vila viva precisa ao mesmo tempo de visão de conjunto e de proximidade.</p>
+<div class="crit" id="crit"></div>
+</div>
+</section>
+
+<section class="band" id="referencias" style="padding-top:0">
+<div class="in">
+<h2>Como outros jogos de investigação em 3D resolvem a câmera</h2>
+<p>São 17 jogos, agrupados pelo tipo de câmera. Os de borda laranja são os mais próximos do Freyja: rotinas, ciclo de dias, vila ou ilha. A câmera de The Sexy Brutale, Chants of Sennaar, Lorelei and the Laser Eyes e Harold Halibut foi conferida em críticas. As demais descrições são de memória.</p>
+<div id="fams"></div>
+<h3 style="margin-top:36px">O que os de câmera fixa fazem para nada ficar escondido</h3>
+<div class="take" id="take"></div>
+<p class="src">Fontes conferidas: <a href="https://www.gameinformer.com/games/the_sexy_brutale/b/pc/archive/2017/04/10/the-sexy-brutale-game-informer-review.aspx">Game Informer, The Sexy Brutale</a> · <a href="https://www.pcgamer.com/the-sexy-brutale-review/">PC Gamer, The Sexy Brutale</a> · <a href="https://gameluster.com/chants-of-sennaar-review-quintetlingo/">Gameluster, Chants of Sennaar</a> · <a href="https://digitaltrends.com/gaming/lorelei-and-the-laser-eyes-review-pc">Digital Trends, Lorelei</a> · <a href="https://mssv.net/2024/07/16/lorelei-and-the-laser-eyes/">MSSV, Lorelei</a> · <a href="https://www.gameboomers.com/reviews/Hh/HaroldHalibutReview/HaroldReview.htm">GameBoomers, Harold Halibut</a></p>
+</div>
+</section>
+
+<section class="band" id="opcoes" style="padding-top:0">
+<div class="in">
+<h2>Seis caminhos possíveis</h2>
+<p>As referências são exemplos conhecidos do gênero, citados de memória e sem pesquisa nova.</p>
+<div class="opts" id="opts"></div>
+</div>
+</section>
+
+<section class="band" id="comparacao" style="padding-top:0">
+<div class="in">
+<h2>Comparação por critério</h2>
+<p>As notas vão de 1 a 3 e são estimativas minhas. Não somei os critérios, porque eles não pesam igual: achar portas e ler rostos importam mais que custo. O playtest é que decide.</p>
+<div class="matrix"><table id="mx"></table></div>
+</div>
+</section>
+
+<section class="band" id="proximo" style="padding-top:0">
+<div class="in">
+<h2>Se ainda houver dúvida: testar antes de fixar</h2>
+<p>Câmera é sensação e não se decide no papel. Antes de mexer nas casas, um modo de comparação no Play Mode resolve qualquer dúvida que sobrar.</p>
+<div class="steps" id="steps"></div>
+<p class="note">A spec 223, na branch <code>223-camera-portas</code>, foi reescrita para a opção A: câmera fixa e portas nas faces sul e oeste. Medição de 17/12: das 23 construções com interior, 12 mostram a porta a 45°, 6 de lado e 4 só de costas. As capturas são do mesmo ponto em frente à Padaria, uma casa de porta de costas. O relógio correu entre elas, por isso a luz muda.</p>
+</div>
+</section>
+
+<script>
+{
+const shots=[
+['1-atual-iso45.jpg','A2 · Atual','Isométrica a 45°. O personagem está na porta da Padaria, mas ela fica atrás do telhado.'],
+['2-iso-girada-porta.jpg','C · Isométrica girada','Mesma projeção, girada para a porta. A porta aparece, mas a ilha some do quadro.'],
+['3-perspectiva-34.jpg','D · 3/4 em perspectiva','Perspectiva leve (FOV 35°, 38° de inclinação). Profundidade, fachada e arredores juntos.'],
+['4-terceira-pessoa.jpg','E · Terceira pessoa','Câmera baixa atrás do personagem. Vila, horizonte e interior visíveis, sem visão de conjunto.']
+];
+document.getElementById('shots').innerHTML=shots.map(s=>`<figure><img src="${s[0]}" alt="${s[1]}" loading="lazy"><figcaption><span class="tag">${s[1]}</span>${s[2]}</figcaption></figure>`).join('');
+
+const crit=[
+['Achar lugares e portas','Chegar ao largo em cerca de 1 min e percorrer os pontos em 3 a 4 min a pé.'],
+['Ver a vila viva','Observar rotinas e notar quem saiu do padrão. Pede visão de conjunto.'],
+['Ler rostos e pausas','A possessão aparece em pausas e olhares. Rostos e pistas precisam ser legíveis.'],
+['Reaproveitar o que existe','Conversa em coluna (215), círculo e silhueta (216/218), interiores revelados (217).'],
+['Custo de cenário','O que a câmera mostra precisa estar modelado: fundos das casas, horizonte, detalhes.'],
+['Controle confortável','O movimento não pode mudar de eixo sem aviso nem exigir trabalho de câmera.']
+];
+document.getElementById('crit').innerHTML=crit.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+
+const opts=[
+{k:'A',t:'Isométrica fixa, cenário composto para ela',ref:'Hades, Diablo, Disco Elysium, Death\'s Door',
+d:'Um ângulo só. Toda porta e pista importante fica nas duas faces visíveis.',
+p:['Leitura instantânea, nada escondido','Mantém tudo de 215 a 218','Controles nunca mudam de eixo'],
+m:['Refazer 10 fachadas ou girar casas, mexendo em rotas e lotes','A ilha vira diorama e perde horizonte','Rostos só de perto, na conversa'],c:'Cenário alto, código baixo'},
+{k:'B',t:'Isométrica com giro livre',ref:'The Sims, Don\'t Starve (giro em passos)',
+d:'O que existe hoje: ângulo padrão e giro com Q/E ou mouse.',
+p:['Já está pronto','Qualquer fachada fica alcançável'],
+m:['O jogador faz trabalho de câmera o tempo todo','O giro desorienta numa ilha sem eixos claros','É o problema relatado'],c:'Nenhum'},
+{k:'C',t:'Isométrica + giro contextual',ref:'Spec 223',
+d:'Isométrica a 45°, que gira sozinha na zona em frente à porta e volta ao sair.',
+p:['Corrige as portas sem mexer no cenário','Muda pouco do que existe'],
+m:['A ilha gira sob o jogador perto de cada casa','Não melhora rostos nem horizonte','Remenda o sintoma, a câmera segue sem identidade'],c:'Código médio'},
+{k:'D',t:'3/4 guiada em perspectiva',ref:'Animal Crossing: New Horizons, Tunic, A Short Hike',rec:true,
+d:'Perspectiva leve e elevada. O ângulo vem da área (cais, largo, casas altas) e se ajusta à porta mais próxima. Giro manual em passos de 90° só como recurso.',
+p:['Fachadas e portas de frente, com profundidade','Mostra arredores e um pouco de horizonte','Reaproveita oclusão e conversa; interiores precisam de revalidação'],
+m:['Precisa autorar o ângulo de cada área','Fundos das casas às vezes aparecem','Perde um pouco da nitidez da ortográfica nas silhuetas'],c:'Código médio, autoria leve'},
+{k:'E',t:'Terceira pessoa livre',ref:'Jogos de aventura em terceira pessoa em geral',
+d:'Câmera atrás do personagem, orbitada pelo jogador. Foi a câmera do Freyja antes da isométrica.',
+p:['Rostos, horizonte e escala da vila','Controle que todo jogador conhece'],
+m:['Perde a visão de conjunto das rotinas','Telhados e paredes revelados deixam de fazer sentido','Cenário inteiro vira primeiro plano, custo de arte alto','Colisão de câmera em vielas e escadas'],c:'Código e cenário altos'},
+{k:'F',t:'Câmeras autorais por área',ref:'Survival horror clássico, aventuras cinematográficas',
+d:'Cada trecho tem um enquadramento composto à mão, que troca ao cruzar limites.',
+p:['Cada quadro é composto como uma cena','Forte para tensão e possessão'],
+m:['Dezenas de câmeras para autorar e manter','A troca de eixo confunde o controle','Pouco compatível com uma ilha aberta e um relógio correndo'],c:'Autoria muito alta'}
+];
+document.getElementById('opts').innerHTML=opts.map(o=>`<article class="opt${o.rec?' rec':''}"><h3>${o.k} · ${o.t}${o.rec?'<small>Aposta para testar contra C</small>':''}</h3><div class="ref">${o.ref}</div><p>${o.d}</p><ul>${o.p.map(x=>`<li><span class="pl">+</span> ${x}</li>`).join('')}${o.m.map(x=>`<li><span class="mi">−</span> ${x}</li>`).join('')}</ul><div class="note">Custo: ${o.c}</div></article>`).join('');
+
+const heads=['Achar portas','Vila viva','Rostos','Reaproveitar','Cenário','Controle'];
+const rows=[
+['A · Iso fixa + cenário',[3,3,1,3,1,3]],
+['B · Iso giro livre (hoje)',[1,3,2,3,3,1]],
+['C · Iso + giro contextual',[2,3,2,3,3,2]],
+['D · 3/4 guiada',[3,2,2,2,2,2],1],
+['E · Terceira pessoa',[3,1,3,1,1,3]],
+['F · Câmeras por área',[3,2,3,1,1,1]]
+];
+const dots=n=>`<span class="dots" aria-label="${n} de 3">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+document.getElementById('mx').innerHTML=`<thead><tr><th>Opção</th>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${r[2]?'rec':''}"><td>${r[0]}</td>${r[1].map(n=>`<td class="n">${dots(n)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+const steps=[
+['Modo de comparação','Teclas de 1 a 4 no Play Mode alternam A2 (atual), C, D e E sobre o mesmo rig. São só parâmetros, sem mexer na cena.'],
+['Roteiro fixo','Cais → largo → Venda → Padaria → Faria → conversa com um morador. Cerca de 5 min por câmera.'],
+['O que observar','Quantas vezes precisou girar, se achou cada porta de primeira, se reconheceu o morador antes de falar e se o controle trocou de eixo.'],
+['Decidir e fixar','Com a câmera escolhida, criar a regra de cenário (a porta numa face visível) e retomar ou reescrever a spec 223.']
+];
+
+const fams=[
+{t:'Isométrica ou elevada, fixa',d:'A câmera nunca gira. O cenário é composto para ela, e paredes e tetos somem para mostrar o interior.',g:[
+['The Sexy Brutale','2017 · Tequila Works','Mansão presa num ciclo de 12 horas. O jogador observa as rotinas dos convidados sem ser visto, para impedir assassinatos.','Visto de cima como uma casa de bonecas. Críticos dizem que a câmera imóvel faz alguns detalhes passarem despercebidos.',1],
+['Disco Elysium','2019 · ZA/UM','Investigação de um assassinato num bairro portuário, quase toda em conversas.','Câmera isométrica fixa com zoom e cenário pintado para esse ângulo. Uma tecla destaca tudo com que se pode interagir.',1],
+['12 Minutes','2021 · Luis Antonio','Um apartamento num ciclo de tempo. Repetir o dia revela o que aconteceu.','Vista de cima, fixa. Mostra que uma câmera distante ainda funciona para drama se a encenação for clara.',0]
+]},
+{t:'Câmera fixa por enquadramento',d:'Cada trecho tem um quadro composto à mão, que troca quando o personagem cruza um limite.',g:[
+['Lorelei and the Laser Eyes','2024 · Simogo','Quebra-cabeças e mistério num hotel.','Ângulos fixos inspirados no Resident Evil clássico. Elogiados por guiar o olhar, criticados quando escondem um detalhe necessário.',0],
+['Chants of Sennaar','2023 · Rundisc','Decifrar línguas a partir de pistas no cenário.','Câmera fixa e muito composta. Críticos elogiam a beleza, mas notam que nas fugas o inimigo pode estar fora do quadro.',0],
+['Harold Halibut','2024 · Slow Bros.','Uma comunidade fechada num navio. Conversar com todos e entender o lugar.','Quase sempre de lado, como um diorama. Alguns críticos acham que limita o mundo.',1],
+['The Wolf Among Us','2013 · Telltale','Detetive noir em episódios, com escolhas.','Planos cinematográficos por cena. Bom para rostos, mas a exploração é guiada e pequena.',0]
+]},
+{t:'Terceira pessoa',d:'O jogador controla o ângulo atrás do personagem. Ganha rostos e horizonte e perde a visão de conjunto.',g:[
+['The Legend of Zelda: Majora\'s Mask','2000 · Nintendo','Ciclo de três dias, cidade com moradores de horários fixos e um caderno que registra as rotinas.','Câmera atrás do personagem, centrada por um botão. É a referência mais próxima da estrutura do Freyja.',1],
+['Shenmue','1999 · Sega','Investigação numa cidade, perguntando aos moradores, que seguem rotinas e horários de loja.','Terceira pessoa livre. Conversas em plano próximo, com rostos bem visíveis.',1],
+['L.A. Noire','2011 · Team Bondi','Interrogatórios que dependem de ler o rosto do suspeito.','Terceira pessoa na cidade e câmera próxima no rosto ao interrogar. Mostra o valor de mudar de plano na conversa.',0],
+['Sherlock Holmes Chapter One','2021 · Frogwares','Ilha mediterrânea aberta, com casos e um palácio mental.','Terceira pessoa sobre o ombro. Uma ilha grande e detalhada custa muito cenário.',1],
+['Deadly Premonition','2010 · Access Games','Agente do FBI numa cidade pequena, com moradores de rotinas próprias.','Terceira pessoa. A cidade com horários é o paralelo mais claro.',0]
+]},
+{t:'Primeira pessoa',d:'Os olhos do personagem. Muita imersão e nenhuma visão de conjunto.',g:[
+['Paradise Killer','2020 · Kaizen','Investigação livre numa ilha, com suspeitos espalhados e um julgamento no fim.','Primeira pessoa num mundo aberto e colorido. Ilha e liberdade de ordem, como no Freyja.',1],
+['Frog Detective','2018 · Worm Club','Mistério curto numa ilha, com moradores excêntricos e visual low poly.','Primeira pessoa simples. Prova que uma ilha low poly cabe num jogo de detetive.',1],
+['Return of the Obra Dinn','2018 · Lucas Pope','Deduzir o destino de toda a tripulação de um navio.','Primeira pessoa num navio. A identificação de rostos e silhuetas é o centro do jogo.',0],
+['The Forgotten City','2021 · Modern Storyteller','Cidade romana num ciclo de tempo, com moradores e regras.','Primeira pessoa. Ciclo, cidade pequena e moradores com histórias.',0]
+]}
+];
+document.getElementById('fams').innerHTML=fams.map(f=>`<div class="fam"><h3>${f.t}</h3><p>${f.d}</p><div class="refs">${f.g.map(g=>`<article class="game${g[4]?' near':''}"><h4>${g[0]}</h4><div class="meta">${g[1]}</div><p>${g[2]}</p><p><span class="li">Câmera:</span> ${g[3]}</p></article>`).join('')}</div></div>`).join('');
+const take=[
+['Compor o cenário para o ângulo','Portas, pistas e caminhos ficam nas faces que a câmera vê. É a regra da spec 223.'],
+['Cortar o que encobre','Paredes e tetos somem perto do personagem. O Freyja já faz isso (216, 217 e 218).'],
+['Destacar o que é interativo','Uma tecla mostra portas e objetos com que se pode interagir. No Freyja não existe; seria barato.'],
+['Mudar de plano na conversa','Câmera mais próxima para ler rostos e pausas. O Freyja já aproxima na conversa (215).']
+];
+document.getElementById('take').innerHTML=take.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join('');
+document.getElementById('steps').innerHTML=steps.map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
+}
+</script>
+</body>
+</html>
