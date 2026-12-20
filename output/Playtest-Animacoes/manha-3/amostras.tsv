@@ -1,0 +1,32 @@
+tag	frame	hora	morador	atividade	ponto	estado	acao	clipe	t_clipe	vao_piso_cm	pe_E_cm	pe_D_cm	quadril_piso_cm	obj_E	mao_obj_E_cm	obj_D	mao_obj_D_cm	diag_obj_cm	alvo_E_cm	alvo_D_cm	foto
+manha-3	3090	7.90	world_amelia_faria	studio_organizar	vida_arquivo	running	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	0.61	0.1	12.2	11.4	84.5						3.6		world_amelia_faria-manha-3-3090.jpg
+manha-3	3090	7.90	world_amiga_coral	studio_conversar	vida_visitantes	running	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	0.87	-8.9	25.6	12.9	100.7								world_amiga_coral-manha-3-3090.jpg
+manha-3	3090	7.90	world_amigo_verde	studio_conversar	vida_visitantes	running	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	0.87	5.2	18.4	24.2	101.7								world_amigo_verde-manha-3-3090.jpg
+manha-3	3090	7.90	world_andre_gomes	studio_pescar	vida_barcos	running	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	0.11	-0.1	15.2	15.9	94.2	(FishingRod)	33.7	FishingRod	0.0	152.5			world_andre_gomes-manha-3-3090.jpg
+manha-3	3090	7.90	world_artur	studio_anotar	vida_registro	running	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	1.21	1.6	10.4	10.1	89.8						7.2		world_artur-manha-3-3090.jpg
+manha-3	3090	7.90	world_bia_pires	studio_estudar	vida_bia	running	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	0.97	5.3	16.3	17.8	53.9							2.7	world_bia_pires-manha-3-3090.jpg
+manha-3	3090	7.90	world_caio_marcal	studio_amarrar	vida_corda	running	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	3.61	0.0	12.8	14.3	51.7						3.3	3.0	world_caio_marcal-manha-3-3090.jpg
+manha-3	3090	7.90	world_cecilia_moura	studio_afixar_aviso	vida_mural	completed		[ctl]HumanM@Idle01		0.5	12.8	13.0	87.1								world_cecilia_moura-manha-3-3090.jpg
+manha-3	3090	7.90	world_clara_faria	studio_porcoes	vida_cozinha	running	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	1.44	1.0	13.6	14.0	85.6						4.5		world_clara_faria-manha-3-3090.jpg
+manha-3	3090	7.90	world_dalva_seixas	studio_recolher_ovos	vida_ovos	running	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	0.71	0.0	11.6	10.5	65.1	Cesto	0.0	(Cesto)	16.2	70.3			world_dalva_seixas-manha-3-3090.jpg
+manha-3	3090	7.90	world_duda_neves	studio_estudar	vida_aluna	running	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	1.08	4.5	18.4	19.9	55.3							2.4	world_duda_neves-manha-3-3090.jpg
+manha-3	3090	7.90	world_elisa_neves	studio_porcoes	vida_conservas	running	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	1.44	1.7	13.9	14.5	85.4						2.3		world_elisa_neves-manha-3-3090.jpg
+manha-3	3090	7.90	world_helena	studio_costurar	vida_costura	running	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	0.97	8.3	19.3	20.8	62.0						2.7	2.5	world_helena-manha-3-3090.jpg
+manha-3	3090	7.90	world_ines_costa	studio_enfermagem	vida_remedios	running	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	2.38	1.5	12.9	12.6	91.1								world_ines_costa-manha-3-3090.jpg
+manha-3	3090	7.90	world_ivo	studio_mureta	vida_degrau	running	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	3.71	0.0	17.1	18.9	51.2							5.0	world_ivo-manha-3-3090.jpg
+manha-3	3090	7.90	world_joana_nogueira	studio_amassar	vida_massa	running	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	1.61	2.7	20.0	17.5	71.7								world_joana_nogueira-manha-3-3090.jpg
+manha-3	3090	7.90	world_joaquim_neves	studio_regar	vida_mudas	running	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	3.21	3.0	17.8	17.6	93.8	(Regador)	20.3	Regador	0.0	91.1			world_joaquim_neves-manha-3-3090.jpg
+manha-3	3090	7.90	world_lidia_pires	studio_anotar	vida_lista	running	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	1.11	1.0	14.4	15.1	88.9						4.5		world_lidia_pires-manha-3-3090.jpg
+manha-3	3090	7.90	world_luana	studio_organizar	vida_estante	running	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	0.61	-0.5	13.8	14.6	89.8						2.7		world_luana-manha-3-3090.jpg
+manha-3	3090	7.90	world_marina_costa	studio_bancada	vida_luz	running	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	3.61	0.0	15.4	8.7	46.6						2.6		world_marina_costa-manha-3-3090.jpg
+manha-3	3090	7.90	world_mauro_neves	studio_colher	vida_horta	running	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	0.71	0.0	14.5	12.9	73.8	(Maco)	36.7	Maco	0.0	48.6			world_mauro_neves-manha-3-3090.jpg
+manha-3	3090	7.90	world_nina_marcal	studio_bancada	vida_reparo	running	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	3.71	0.0	15.7	11.8	47.5							3.3	world_nina_marcal-manha-3-3090.jpg
+manha-3	3090	7.90	world_nuno_pires	studio_separar	vida_carga	running	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	0.61	2.8	16.8	16.2	92.2	Maco	0.0	(Maco)	63.4	47.7			world_nuno_pires-manha-3-3090.jpg
+manha-3	3090	7.90	world_osvaldo_seixas	studio_mureta	vida_cisterna	running	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	3.61	0.0	15.4	7.8	46.3						2.6		world_osvaldo_seixas-manha-3-3090.jpg
+manha-3	3090	7.90	world_raul_marcal	studio_bancada	vida_motor	running	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	3.61	0.0	16.9	16.7	51.1							3.9	world_raul_marcal-manha-3-3090.jpg
+manha-3	3090	7.90	world_rita_nogueira	studio_anotar	vida_pedidos	running	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	1.21	-0.9	12.2	12.4	86.2						2.9		world_rita_nogueira-manha-3-3090.jpg
+manha-3	3090	7.90	world_rosa_marcal	studio_remendar	vida_rede	running	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	0.97	7.7	21.1	22.3	64.4						3.1	2.8	world_rosa_marcal-manha-3-3090.jpg
+manha-3	3090	7.90	world_sara_faria	studio_dar_aula	vida_quadro	running	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	1.18	0.2	11.8	11.7	91.2								world_sara_faria-manha-3-3090.jpg
+manha-3	3090	7.90	world_teresa	studio_organizar	vida_livros	running	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	0.71	-0.4	11.4	10.4	-3.5						2.5		world_teresa-manha-3-3090.jpg
+manha-3	3090	7.90	world_tomas_faria	studio_estudar	vida_aluno	running	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	0.97	9.4	19.5	21.0	53.1							1.8	world_tomas_faria-manha-3-3090.jpg
+manha-3	3090	7.90	world_vitor_gomes	studio_pescar	vida_barcos	running	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	0.21	-0.2	14.5	15.5	91.6	(FishingRod)	56.8	FishingRod	0.0	129.8			world_vitor_gomes-manha-3-3090.jpg

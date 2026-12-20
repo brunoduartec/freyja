@@ -132,7 +132,7 @@ namespace Freyja.NpcScheduling.Unity
                 actionExecutionId=executionId;
                 activeStudioAction=action;
                 actionIndices=indices; actionEvents=events;
-                actionLifecycle=lifecycle; lifecycleElapsed=0;
+                actionLifecycle=lifecycle; lifecycleElapsed=0; reachBlend=0f;
                 actionDuration=totalDuration; actionElapsed=0; actionSegmentIndex=-1;
                 actionGraph=PlayableGraph.Create("Freyja action " + executionId);
                 actionGraph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
@@ -194,6 +194,15 @@ namespace Freyja.NpcScheduling.Unity
 
         private HandReach leftReach, rightReach;
         private Transform spine;
+        private float reachBlend;
+
+        private bool HasEnterPhase()
+        {
+            if (activeStudioAction == null) return false;
+            for (int i = 0; i < activeStudioAction.SegmentCount; i++)
+                if (activeStudioAction.GetSegment(i).Phase == "enter") return true;
+            return false;
+        }
 
         internal void BindWorkplace(Transform pose)
         {
@@ -205,12 +214,23 @@ namespace Freyja.NpcScheduling.Unity
         private void LateUpdate()
         {
             actionGrounding?.Apply();
-            if ((leftReach == null && rightReach == null) || !actionClip.IsValid()) return;
+            if ((leftReach == null && rightReach == null) || !actionClip.IsValid() || actionSegmentIndex < 0) return;
             var segment = SegmentAt(actionSegmentIndex);
-            if (segment.Phase != "execute") return;
-            float progress = ((float)actionClip.GetTime() - segment.ClipIn) / (segment.ClipOut - segment.ClipIn);
-            // Aproximar e retirar a mão sem prender o braço nas trocas de trecho.
-            float weight = Mathf.SmoothStep(0f, 1f, Mathf.Min(progress, 1f - progress) * 4f);
+            float weight;
+            if (HasEnterPhase())
+            {
+                // Com entrada e saída próprias, o trecho de execução repete em laço: a mão chega depois
+                // da entrada, fica no ponto entre as repetições e só sai quando começa a saída.
+                reachBlend = Mathf.MoveTowards(reachBlend, segment.Phase == "execute" ? 1f : 0f, Time.deltaTime / .45f);
+                weight = Mathf.SmoothStep(0f, 1f, reachBlend);
+            }
+            else
+            {
+                if (segment.Phase != "execute") return;
+                float progress = ((float)actionClip.GetTime() - segment.ClipIn) / (segment.ClipOut - segment.ClipIn);
+                // Aproximar e retirar a mão sem prender o braço nas trocas de trecho.
+                weight = Mathf.SmoothStep(0f, 1f, Mathf.Min(progress, 1f - progress) * 4f);
+            }
             if (weight <= 0f) return;
             var reach = leftReach ?? rightReach;
             if (spine && reach.Target)

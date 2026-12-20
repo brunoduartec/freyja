@@ -1,0 +1,110 @@
+using UnityEngine.Playables; using UnityEngine; using System; using System.Linq; using System.Text; using System.IO; using System.Collections.Generic; using System.Reflection;
+using Freyja.NpcScheduling.Unity;
+void Run(){
+// Amostra todos os moradores: atividade, clipe, vão até o piso, mãos x objeto, mãos x ponto de contato. Grava TSV e capturas.
+string outDir = "/Users/bruno.duartec/Documents/Projects/Freyja/output/Playtest-Animacoes/" + (Environment.GetEnvironmentVariable("FREYJA_TAG") ?? "");
+string tag = System.IO.File.Exists("/private/tmp/claude-501/s/267092694828/scratchpad/tag.txt") ? System.IO.File.ReadAllText("/private/tmp/claude-501/s/267092694828/scratchpad/tag.txt").Trim() : "x";
+bool shots = !tag.EndsWith("-n");
+outDir = "/Users/bruno.duartec/Documents/Projects/Freyja/output/Playtest-Animacoes/" + tag.Replace("-n","");
+Directory.CreateDirectory(outDir);
+var d = UnityEngine.Object.FindFirstObjectByType<NpcWorldRuntimeDriver>();
+var clock = UnityEngine.Object.FindFirstObjectByType<Freyja.Environment.CoastalDayNight>();
+var bf = BindingFlags.NonPublic | BindingFlags.Instance;
+var sb = new StringBuilder();
+string tsv = Path.Combine(outDir, "amostras.tsv");
+if (!File.Exists(tsv)) sb.Append("tag\tframe\thora\tmorador\tatividade\tponto\testado\tacao\tclipe\tt_clipe\tvao_piso_cm\tpe_E_cm\tpe_D_cm\tquadril_piso_cm\tobj_E\tmao_obj_E_cm\tobj_D\tmao_obj_D_cm\tdiag_obj_cm\talvo_E_cm\talvo_D_cm\tfoto\n");
+var cam = new GameObject("ProbeCam").AddComponent<Camera>(); cam.enabled = false; cam.fieldOfView = 35; cam.nearClipPlane = .05f;
+var rt = new RenderTexture(640, 640, 24); cam.targetTexture = rt; var tex = new Texture2D(640, 640, TextureFormat.RGB24, false);
+var summary = new List<string>(); int n = 0;
+float Ground(Vector3 p, Transform self, float up = .35f)
+{
+    var hits = Physics.RaycastAll(p + Vector3.up * up, Vector3.down, 4f, ~0, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance);
+    foreach (var h in hits) { if (h.collider.transform.IsChildOf(self)) continue; return h.point.y; }
+    return float.NaN;
+}
+string Cm(float v) => float.IsNaN(v) ? "" : (v * 100f).ToString("0.0");
+foreach (var host in d.EditorGetHosts())
+{
+    if (!host || !host.gameObject.activeInHierarchy) continue;
+    var anim = host.GetComponentInChildren<Animator>(); var bind = host.GetComponentInChildren<NpcAnimatorBindings>();
+    if (!anim) continue;
+    var it = host.CurrentIntent;
+    string actName = "", clipName = "", ct = "";
+    if (bind)
+    {
+        var sa = typeof(NpcAnimatorBindings).GetField("activeStudioAction", bf).GetValue(bind) as UnityEngine.Object; actName = sa ? sa.name : "";
+        var ac = (UnityEngine.Animations.AnimationClipPlayable)typeof(NpcAnimatorBindings).GetField("actionClip", bf).GetValue(bind);
+        if (ac.IsValid()) { var c = ac.GetAnimationClip(); clipName = c ? c.name : ""; ct = ac.GetTime().ToString("0.00"); }
+    }
+    if (clipName == "") { var ci = anim.GetCurrentAnimatorClipInfo(0); if (ci.Length > 0) clipName = "[ctl]" + ci.OrderByDescending(x => x.weight).First().clip.name; }
+    // ponto mais baixo da malha deformada
+    float low = float.MaxValue; Vector3 lowP = Vector3.zero; var m = new Mesh();
+    foreach (var smr in host.GetComponentsInChildren<SkinnedMeshRenderer>())
+    {
+        if (!smr.enabled || smr.GetComponentInParent<Transform>().name.StartsWith("FreyjaActionProp")) continue;
+        smr.BakeMesh(m, true); var v = m.vertices; var mtx = smr.transform.localToWorldMatrix;
+        for (int i = 0; i < v.Length; i += 3) { var w = mtx.MultiplyPoint3x4(v[i]); if (w.y < low) { low = w.y; lowP = w; } }
+    }
+    float g = Ground(lowP, host.transform);
+    var hips = anim.GetBoneTransform(HumanBodyBones.Hips); var fl = anim.GetBoneTransform(HumanBodyBones.LeftFoot); var fr = anim.GetBoneTransform(HumanBodyBones.RightFoot);
+    float gl = fl ? fl.position.y - Ground(fl.position, host.transform) : float.NaN, gr = fr ? fr.position.y - Ground(fr.position, host.transform) : float.NaN;
+    float gh = hips.position.y - Ground(hips.position, host.transform, .05f);
+    string[] objN = { "", "" }; float[] objD = { float.NaN, float.NaN }; float diag = float.NaN;
+    var hands = new[] { anim.GetBoneTransform(HumanBodyBones.LeftHand), anim.GetBoneTransform(HumanBodyBones.RightHand) };
+    var props = host.GetComponentsInChildren<Transform>().Where(t => t.name == "FreyjaActionProp").ToArray();
+    foreach (var p in props)
+    {
+        var rs = p.GetComponentsInChildren<Renderer>(); if (rs.Length == 0) continue;
+        var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds); diag = b.size.magnitude;
+        int side = p.IsChildOf(hands[0]) ? 0 : 1; objN[side] = p.childCount > 0 ? p.GetChild(0).name.Replace("(Clone)", "") : "?";
+        for (int s = 0; s < 2; s++)
+        {
+            var mid = anim.GetBoneTransform(s == 0 ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal) ?? hands[s];
+            float dist = Vector3.Distance(b.ClosestPoint(mid.position), mid.position);
+            if (s == side || float.IsNaN(objD[s]) || dist < objD[s]) { if (objN[s] == "") objN[s] = "(" + objN[side] + ")"; objD[s] = dist; }
+        }
+    }
+    float[] alvo = { float.NaN, float.NaN };
+    if (bind)
+    {
+        foreach (var (fname, s) in new[] { ("leftReach", 0), ("rightReach", 1) })
+        {
+            var r = typeof(NpcAnimatorBindings).GetField(fname, bf).GetValue(bind);
+            if (r == null) continue; var tgt = (Transform)r.GetType().GetField("Target", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(r);
+            var mid = anim.GetBoneTransform(s == 0 ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal);
+            if (tgt && mid) alvo[s] = Vector3.Distance(tgt.position, mid.position);
+        }
+    }
+    string foto = "";
+    if (shots)
+    {
+        var c0 = hips.position + Vector3.up * .1f; Vector3 best = Vector3.zero; bool ok = false;
+        foreach (float dist in new[] { 1.9f, 1.4f, 1.0f, .75f })
+        { for (int k = 0; k < 12 && !ok; k++)
+          { float a = (k * 30f + 35f) * Mathf.Deg2Rad; var dir = (host.transform.forward * Mathf.Cos(a) + host.transform.right * Mathf.Sin(a)).normalized;
+            var pos = c0 + dir * dist + Vector3.up * (.35f + dist * .35f);
+            bool blocked = Physics.Linecast(c0, pos, out var hit, ~0, QueryTriggerInteraction.Ignore) && !hit.collider.transform.IsChildOf(host.transform);
+            if (!blocked && !Physics.CheckSphere(pos, .12f, ~0, QueryTriggerInteraction.Ignore)) { best = pos; ok = true; } }
+          if (ok) break; }
+        if (!ok) best = c0 + host.transform.forward * .8f + Vector3.up * .5f;
+        cam.transform.position = best; cam.transform.LookAt(c0 + Vector3.down * .25f); cam.fieldOfView = 50;
+        cam.Render(); RenderTexture.active = rt; tex.ReadPixels(new Rect(0, 0, 640, 640), 0, 0); tex.Apply(); RenderTexture.active = null;
+        foto = $"{host.NpcId}-{tag.Replace("-n", "")}-{Time.frameCount}.jpg"; File.WriteAllBytes(Path.Combine(outDir, foto), tex.EncodeToJPG(82));
+    }
+    float vao = low - g;
+    sb.Append($"{tag}\t{Time.frameCount}\t{clock.Hour:0.00}\t{host.NpcId}\t{it?.ActivityId}\t{it?.TargetId}\t{bind?.ActionState}\t{actName}\t{clipName}\t{ct}\t{Cm(vao)}\t{Cm(gl)}\t{Cm(gr)}\t{Cm(gh)}\t{objN[0]}\t{Cm(objD[0])}\t{objN[1]}\t{Cm(objD[1])}\t{Cm(diag)}\t{Cm(alvo[0])}\t{Cm(alvo[1])}\t{foto}\n");
+    n++;
+    bool flag = Math.Abs(vao) > .07f || (!float.IsNaN(objD[0]) && objD[0] > .07f && objN[0] != "" && !objN[0].StartsWith("(")) || (!float.IsNaN(objD[1]) && objD[1] > .07f && !objN[1].StartsWith("(")) || alvo.Any(a => a > .12f) || (diag < .05f);
+    if (flag) summary.Add($"{host.NpcId}|{it?.ActivityId}|{clipName}|vao={Cm(vao)}|mE={Cm(objD[0])}|mD={Cm(objD[1])}|diag={Cm(diag)}|aE={Cm(alvo[0])}|aD={Cm(alvo[1])}");
+}
+UnityEngine.Object.Destroy(cam.gameObject); rt.Release();
+var hz=d.EditorGetHosts().Where(h=>h&&h.gameObject.activeInHierarchy).ToArray();
+for(int i=0;i<hz.Length;i++)for(int j=i+1;j<hz.Length;j++){var a=hz[i].GetComponentInChildren<Animator>().GetBoneTransform(HumanBodyBones.Hips).position; var b=hz[j].GetComponentInChildren<Animator>().GetBoneTransform(HumanBodyBones.Hips).position; var dd=Vector2.Distance(new Vector2(a.x,a.z),new Vector2(b.x,b.z)); if(dd<.55f) summary.Add($"SOBREPOSTOS {hz[i].NpcId}({hz[i].CurrentIntent?.TargetId}) x {hz[j].NpcId}({hz[j].CurrentIntent?.TargetId}) {dd*100:0}cm");}
+File.AppendAllText(tsv, sb.ToString());
+File.WriteAllText("/private/tmp/claude-501/s/267092694828/scratchpad/result.txt", $"h={clock.Hour:0.00} n={n} alertas={summary.Count}\n" + string.Join("\n", summary));
+
+}
+UnityEngine.Events.UnityAction once=null; bool done=false; UnityEngine.Events.UnityAction cb=null; cb=()=>{ if(done) return; done=true; Application.onBeforeRender-=cb; try{Run();}catch(Exception e){File.WriteAllText("/private/tmp/claude-501/s/267092694828/scratchpad/result.txt","ERRO "+e);} };
+File.Delete("/private/tmp/claude-501/s/267092694828/scratchpad/result.txt");
+Application.onBeforeRender+=cb;
+return "agendado";

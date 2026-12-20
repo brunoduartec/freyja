@@ -1,0 +1,32 @@
+world_luana vida_estante
+world_teresa vida_livros
+f1450 caio_marcal t=3.5 quadril=48 ivo t=3.7 quadril=51 raul_marcal t=3.5 quadril=49
+f1460 caio_marcal t=4.1 quadril=47 ivo t=4.3 quadril=51 raul_marcal t=4.1 quadril=48
+f1470 caio_marcal t=4.8 quadril=91 ivo t=4.9 quadril=96 raul_marcal t=4.8 quadril=93
+f1480 caio_marcal t=0.2 quadril=85 ivo t=0.3 quadril=79 raul_marcal t=0.2 quadril=86
+f1490 caio_marcal t=0.8 quadril=47 ivo t=0.9 quadril=51 raul_marcal t=0.8 quadril=47
+f1500 caio_marcal t=1.4 quadril=48 ivo t=1.5 quadril=51 raul_marcal t=1.4 quadril=49
+f1510 caio_marcal t=2.0 quadril=48 ivo t=2.1 quadril=52 raul_marcal t=2.0 quadril=49
+f1520 caio_marcal t=2.6 quadril=48 ivo t=2.7 quadril=52 raul_marcal t=2.6 quadril=49
+f1530 caio_marcal t=3.2 quadril=48 ivo t=3.3 quadril=51 raul_marcal t=3.2 quadril=48
+f1540 caio_marcal t=3.8 quadril=48 ivo t=3.9 quadril=51 raul_marcal t=3.8 quadril=49
+f1550 caio_marcal t=4.4 quadril=52 ivo t=4.5 quadril=70 raul_marcal t=4.4 quadril=53
+f1560 caio_marcal t=5.0 quadril=91 ivo t=5.1 quadril=95 raul_marcal t=5.0 quadril=93
+f1570 caio_marcal t=0.4 quadril=66 ivo t=0.5 quadril=59 raul_marcal t=0.4 quadril=67
+f1580 caio_marcal t=1.0 quadril=48 ivo t=1.1 quadril=51 raul_marcal t=1.0 quadril=49
+f1590 caio_marcal t=1.6 quadril=48 ivo t=1.7 quadril=51 raul_marcal t=1.6 quadril=48
+f1600 caio_marcal t=2.2 quadril=48 ivo t=2.3 quadril=52 raul_marcal t=2.2 quadril=49
+f1610 caio_marcal t=2.8 quadril=48 ivo t=2.9 quadril=51 raul_marcal t=2.8 quadril=49
+f1620 caio_marcal t=3.4 quadril=48 ivo t=3.5 quadril=51 raul_marcal t=3.4 quadril=49
+f1630 caio_marcal t=4.0 quadril=48 ivo t=4.1 quadril=51 raul_marcal t=4.0 quadril=49
+f1640 caio_marcal t=4.6 quadril=78 ivo t=4.7 quadril=94 raul_marcal t=4.6 quadril=80
+f1650 caio_marcal t=5.2 quadril=90 ivo t=0.1 quadril=91 raul_marcal t=5.2 quadril=92
+f1660 caio_marcal t=0.6 quadril=49 ivo t=0.7 quadril=50 raul_marcal t=0.6 quadril=49
+f1670 caio_marcal t=1.2 quadril=48 ivo t=1.3 quadril=51 raul_marcal t=1.2 quadril=49
+f1680 caio_marcal t=1.8 quadril=48 ivo t=1.9 quadril=51 raul_marcal t=1.8 quadril=49
+f1690 caio_marcal t=2.4 quadril=48 ivo t=2.5 quadril=52 raul_marcal t=2.4 quadril=49
+f1700 caio_marcal t=3.0 quadril=48 ivo t=3.1 quadril=51 raul_marcal t=3.0 quadril=49
+f1710 caio_marcal t=3.6 quadril=48 ivo t=3.7 quadril=51 raul_marcal t=3.6 quadril=49
+f1720 caio_marcal t=4.2 quadril=47 ivo t=4.3 quadril=53 raul_marcal t=4.2 quadril=48
+f1730 caio_marcal t=4.8 quadril=91 ivo t=4.9 quadril=96 raul_marcal t=4.8 quadril=94
+f1740 caio_marcal t=0.2 quadril=80 ivo t=0.3 quadril=74 raul_marcal t=0.2 quadril=82
