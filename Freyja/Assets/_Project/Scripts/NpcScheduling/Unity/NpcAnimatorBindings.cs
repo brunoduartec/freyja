@@ -192,7 +192,36 @@ namespace Freyja.NpcScheduling.Unity
             AdvanceAction(Time.deltaTime);
         }
 
-        private void LateUpdate() => actionGrounding?.Apply();
+        private HandReach leftReach, rightReach;
+        private Transform spine;
+
+        internal void BindWorkplace(Transform pose)
+        {
+            leftReach = HandReach.Create(animator, pose.Find("Contato_E"), true);
+            rightReach = HandReach.Create(animator, pose.Find("Contato_D"), false);
+            spine = animator.GetBoneTransform(HumanBodyBones.Spine);
+        }
+
+        private void LateUpdate()
+        {
+            actionGrounding?.Apply();
+            if ((leftReach == null && rightReach == null) || !actionClip.IsValid()) return;
+            var segment = SegmentAt(actionSegmentIndex);
+            if (segment.Phase != "execute") return;
+            float progress = ((float)actionClip.GetTime() - segment.ClipIn) / (segment.ClipOut - segment.ClipIn);
+            // Aproximar e retirar a mão sem prender o braço nas trocas de trecho.
+            float weight = Mathf.SmoothStep(0f, 1f, Mathf.Min(progress, 1f - progress) * 4f);
+            if (weight <= 0f) return;
+            var reach = leftReach ?? rightReach;
+            if (spine && reach.Target)
+            {
+                float excess = reach.Excess;
+                if (excess > 0f)
+                    spine.rotation = Quaternion.AngleAxis(weight * Mathf.Min(29f, excess * 155f), transform.right) * spine.rotation;
+            }
+            leftReach?.Apply(weight);
+            rightReach?.Apply(weight);
+        }
 
         private void AdvanceAction(float deltaSeconds)
         {
@@ -348,6 +377,8 @@ namespace Freyja.NpcScheduling.Unity
             {
                 actionGrounding?.Dispose();
                 actionGrounding=null;
+                leftReach = rightReach = null;
+                spine = null;
                 if (actionGraph.IsValid()) actionGraph.Destroy();
                 if (animator) animator.applyRootMotion=actionRootMotion;
                 SetAnimationOperationActive(false);

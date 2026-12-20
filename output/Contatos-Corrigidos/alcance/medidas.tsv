@@ -1,0 +1,30 @@
+turno	frame	ponto	clipe	mao	alvo_local_m	vertice_local_m	distancia_cm_e_malha	distancia_alvo_cm
+01-amelia_faria	8	vida_arquivo	PickUp_Table	Contato_E	(-0.120, 0.800, 0.390)	(-0.124, 0.808, 0.385)	0.0 mesa	1.0
+02-amelia_faria	1182	vida_livros	Interact	Contato_E	(-0.140, 1.080, 0.450)	(-0.138, 1.087, 0.441)	0.0 INT-104_interior_estante_125	1.2
+08-andre_gomes	711	vida_peixe	Interact	Contato_E	(-0.090, 0.880, 0.400)	(-0.076, 0.885, 0.403)	0.0 interior_mesa_de_triagem_140	1.5
+09-artur	48	vida_registro	Interact	Contato_E	(-0.120, 0.800, 0.390)	(-0.101, 0.788, 0.385)	0.1 interior_mesa_de_registro_105	2.3
+10-artur	769	vida_corda	Armature|Fixing_Kneeling	Contato_E	(-0.060, 0.400, 0.430)	(-0.070, 0.401, 0.435)	0.0 Visual	1.1
+11-bia_pires	30	vida_bia	Armature|Sitting_Idle_Loop	Contato_D	(0.100, 0.690, 0.200)	(0.095, 0.694, 0.201)	0.0 carteira	0.6
+12-bia_pires	713	vida_desenho	Interact	Contato_E	(-0.090, 0.780, 0.310)	(-0.093, 0.783, 0.302)	0.0 carteira	0.9
+13-caio_marcal	34	vida_corda	Armature|Fixing_Kneeling	Contato_E	(-0.060, 0.400, 0.430)	(-0.057, 0.407, 0.425)	0.0 Visual	1.0
+15-cecilia_moura	10	vida_mural	Interact	Contato_E	(-0.090, 1.220, 0.500)	(-0.077, 1.222, 0.498)	0.2 divisoria	1.3
+17-clara_faria	12	vida_cozinha	Interact	Contato_E	(-0.120, 0.790, 0.380)	(-0.112, 0.786, 0.376)	0.2 mesa_coletiva_150	1.0
+22-duda_neves	30	vida_aluna	Armature|Sitting_Idle_Loop	Contato_D	(0.100, 0.710, 0.210)	(0.093, 0.708, 0.215)	0.0 carteira	0.9
+24-elisa_neves	12	vida_conservas	Interact	Contato_E	(-0.120, 0.920, 0.370)	(-0.120, 0.929, 0.364)	0.0 bancada_preparo_145	1.0
+26-helena	315	vida_costura	Armature|Sitting_Idle_Loop	Contato_E	(-0.100, 0.760, 0.270)	(-0.108, 0.766, 0.267)	0.2 maquina_costura	1.0
+30-ivo	305	vida_degrau	Armature|Fixing_Kneeling	Contato_D	(0.090, 0.320, 0.540)	(0.088, 0.318, 0.539)	0.1 parede_janela	0.3
+36-lidia_pires	50	vida_lista	Interact	Contato_E	(-0.120, 0.810, 0.400)	(-0.113, 0.813, 0.401)	0.1 mesa	0.7
+38-luana	8	vida_estante	PickUp_Table	Contato_E	(-0.120, 1.140, 0.450)	(-0.121, 1.142, 0.445)	0.0 INT-104_interior_estante_125	0.6
+39-luana	491	vida_material	PickUp_Table	Contato_D	(0.130, 1.120, 0.490)	(0.127, 1.126, 0.478)	0.0 INT-104_interior_estante_125	1.4
+40-marina_costa	34	vida_luz	Armature|Fixing_Kneeling	Contato_E	(-0.110, 0.450, 0.390)	(-0.104, 0.456, 0.382)	0.3 INT-009_bancada_preparo_145	1.2
+41-marina_costa	495	vida_poste	Armature|Fixing_Kneeling	Contato_D	(0.100, 0.450, 0.390)	(0.100, 0.450, 0.384)	0.1 bancada_preparo_145	0.6
+44-nina_marcal	32	vida_reparo	Armature|Fixing_Kneeling	Contato_D	(0.160, 0.460, 0.390)	(0.156, 0.465, 0.388)	0.0 bancada_preparo_145	0.7
+46-nuno_pires	779	vida_lista	Interact	Contato_E	(-0.120, 0.810, 0.400)	(-0.104, 0.809, 0.392)	0.0 mesa	1.8
+47-osvaldo_seixas	34	vida_cisterna	Armature|Fixing_Kneeling	Contato_E	(-0.150, 0.320, 0.390)	(-0.144, 0.317, 0.387)	0.1 Poço (Tripo)	0.7
+48-raul_marcal	34	vida_motor	Armature|Fixing_Kneeling	Contato_D	(0.150, 0.350, 0.500)	(0.150, 0.362, 0.497)	0.2 INT-066_cavalete_oficina_105	1.2
+50-rita_nogueira	48	vida_pedidos	Interact	Contato_E	(-0.100, 0.970, 0.390)	(-0.089, 0.968, 0.390)	0.0 INT-064_balcao_venda_210	1.1
+52-rosa_marcal	30	vida_rede	Armature|Sitting_Idle_Loop	Contato_E	(-0.100, 0.890, 0.430)	(-0.095, 0.897, 0.434)	0.0 interior_suporte_de_rede	0.9
+55-sara_faria	1184	vida_preparo_aula	Interact	Contato_E	(-0.110, 0.810, 0.390)	(-0.095, 0.815, 0.388)	0.1 interior_mesa_de_registro_105	1.6
+56-teresa	6	vida_livros	PickUp_Table	Contato_E	(-0.140, 1.080, 0.450)	(-0.139, 1.078, 0.439)	0.0 INT-104_interior_estante_125	1.1
+57-teresa	709	vida_estante	Interact	Contato_E	(-0.120, 1.140, 0.450)	(-0.122, 1.137, 0.439)	0.0 INT-104_interior_estante_125	1.2
+58-tomas_faria	30	vida_aluno	Armature|Sitting_Idle_Loop	Contato_D	(0.100, 0.640, 0.200)	(0.100, 0.645, 0.206)	0.0 carteira	0.8

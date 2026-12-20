@@ -49,6 +49,7 @@ namespace Freyja.NpcScheduling.Unity
             public SmartObjectReservationOwner Owner;
             public string NpcId, ExecutionId;
             public string ActivityId;
+            public Transform Pose;
             public bool IsOccupied;
         }
         private sealed class Operation
@@ -240,7 +241,7 @@ namespace Freyja.NpcScheduling.Unity
                 return false;
             }
             token=npcId+"/"+executionId+"/claim_"+(++claimSequence).ToString("D8");
-            claims.Add(token,new Claim{Handle=handle,Owner=owner,NpcId=npcId,ExecutionId=executionId,ActivityId=source.ActivityId});
+            claims.Add(token,new Claim{Handle=handle,Owner=owner,NpcId=npcId,ExecutionId=executionId,ActivityId=source.ActivityId,Pose=source.Slot.Pose});
             return true;
         }
 
@@ -421,6 +422,8 @@ namespace Freyja.NpcScheduling.Unity
                 operation.PropKey=propKey;
                 operation.KeepsProp=selected.HasGoto&&piece>=0&&!selected.IsLastPiece(piece);
                 if(!animations.TryBeginActionPiece(selected,piece,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
+                if(!selected.HasProp && TryGetOwnedClaim(executionId,out var claim) && claim.IsOccupied && claim.Pose)
+                    animations.BindWorkplace(claim.Pose);
                 operation.StudioActionToken=token;
                 return;
             }
