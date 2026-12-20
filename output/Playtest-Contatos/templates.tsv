@@ -1,0 +1,963 @@
+chave	nome_ou_id	clipe	fase	amostra	tempo_clipe_s	corpo_plano_cm	quadril_cm	objeto	mao	objeto_E	objeto_D	raiz_cm	origem_clipe
+templates/001-0	Ajeitar_caixa	Interact		0	0.000	-2.3	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		1	0.167	-1.9	92.8	Caixa_Mudas	LeftHand	0.0 Terra.001	24.6 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		2	0.333	-1.5	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		3	0.500	-1.7	92.4	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		4	0.667	-2.1	92.3	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		5	0.833	-2.5	92.3	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		6	1.000	-2.7	92.4	Caixa_Mudas	LeftHand	0.0 Terra.001	55.9 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		7	1.167	-2.4	92.6	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		8	1.333	-2.2	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		9	1.500	-2.1	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		10	1.667	-2.2	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		11	1.833	-2.3	92.8	Caixa_Mudas	LeftHand	0.0 Fundo.001	28.4 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/001-0	Ajeitar_caixa	Interact		12	1.990	-2.3	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		0	0.000	-2.3	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		1	0.433	24.0	89.4	Enxada	RightHand	22.1 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		2	0.867	39.2	90.5	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		3	1.300	39.7	90.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		4	1.733	39.5	90.6	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		5	2.167	39.2	90.9	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		6	2.600	39.0	90.8	Enxada	RightHand	24.5 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		7	3.033	39.5	90.6	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		8	3.467	39.7	90.7	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		9	3.900	39.6	91.0	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		10	4.333	39.2	92.4	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		11	4.767	-2.0	93.6	Enxada	RightHand	25.3 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/002-0	Ajustar_enxada	Armature|Fixing_Kneeling		12	5.174	-2.3	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		0	0.000	-3.0	92.0	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		1	0.111	-0.5	91.9	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Caminhar · Balde)	45.6 WaterBucket (Alça · Caminhar · Balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		2	0.222	-3.2	92.0	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		3	0.333	-5.3	91.7	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		4	0.444	-5.1	91.3	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		5	0.556	-1.8	91.7	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		6	0.667	-2.9	92.1	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Caminhar · Balde)	44.7 WaterBucket (Alça · Caminhar · Balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		7	0.778	-0.8	91.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		8	0.889	-3.1	91.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		9	1.000	-5.0	91.6	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		10	1.111	-5.1	91.3	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		11	1.222	-2.1	91.7	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Caminhar · Balde)	37.1 WaterBucket (Alça · Caminhar · Balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/003-0	Alca_Caminhar_Balde	Armature|Walk_Loop		12	1.327	-2.9	92.0	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		0	0.000	-3.0	92.0	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		1	0.111	-0.5	91.9	Cesto	LeftHand	0.0 Alca.015	45.7 Alca.016	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		2	0.222	-3.2	92.0	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		3	0.333	-5.3	91.7	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		4	0.444	-5.1	91.3	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		5	0.556	-1.8	91.7	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		6	0.667	-2.9	92.1	Cesto	LeftHand	0.0 Alca.015	45.7 Alca.014	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		7	0.778	-0.8	91.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		8	0.889	-3.1	91.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		9	1.000	-5.0	91.6	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		10	1.111	-5.1	91.3	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		11	1.222	-2.1	91.7	Cesto	LeftHand	0.0 Alca.015	39.7 Alca.016	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/004-0	Alca_Caminhar_Cesto	Armature|Walk_Loop		12	1.327	-2.9	92.0	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		0	0.000	-3.0	92.0	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		1	0.111	-0.5	91.9	Regador	LeftHand	0.0 Alca.003	38.7 Borda	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		2	0.222	-3.2	92.0	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		3	0.333	-5.3	91.7	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		4	0.444	-5.1	91.3	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		5	0.556	-1.8	91.7	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		6	0.667	-2.9	92.1	Regador	LeftHand	0.0 Alca.003	48.6 Crivo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		7	0.778	-0.8	91.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		8	0.889	-3.1	91.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		9	1.000	-5.0	91.6	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		10	1.111	-5.1	91.3	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		11	1.222	-2.1	91.7	Regador	LeftHand	0.0 Alca.003	31.1 Borda	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/005-0	Alca_Caminhar_Regador	Armature|Walk_Loop		12	1.327	-2.9	92.0	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		0	0.000	-2.3	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		1	0.069	-2.4	92.7	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Pegar · Balde)	46.4 WaterBucket (Alça · Pegar · Balde)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		2	0.139	-2.4	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		3	0.208	-2.2	93.0	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		4	0.278	-2.2	93.0	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		5	0.347	-2.6	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		6	0.417	-3.0	92.7	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Pegar · Balde)	41.5 WaterBucket (Alça · Pegar · Balde)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		7	0.486	-3.1	92.5	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		8	0.556	-3.0	92.6	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		9	0.625	-2.7	92.6	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		10	0.694	-2.4	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		11	0.764	-2.3	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Pegar · Balde)	29.3 WaterBucket (Alça · Pegar · Balde)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/006-0	Alca_Pegar_Balde	PickUp_Table		12	0.829	-2.3	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		0	0.000	-2.3	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		1	0.069	-2.4	92.7	Cesto	LeftHand	0.0 Alca.015	48.4 Alca.015	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		2	0.139	-2.4	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		3	0.208	-2.2	93.0	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		4	0.278	-2.2	93.0	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		5	0.347	-2.6	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		6	0.417	-3.0	92.7	Cesto	LeftHand	0.0 Alca.015	42.1 Alca.013	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		7	0.486	-3.1	92.5	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		8	0.556	-3.0	92.6	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		9	0.625	-2.7	92.6	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		10	0.694	-2.4	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		11	0.764	-2.3	92.8	Cesto	LeftHand	0.0 Alca.015	33.1 Alca.014	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/007-0	Alca_Pegar_Cesto	PickUp_Table		12	0.829	-2.3	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		0	0.000	-2.3	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		1	0.069	-2.4	92.7	Regador	LeftHand	0.0 Alca.003	45.8 Borda	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		2	0.139	-2.4	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		3	0.208	-2.2	93.0	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		4	0.278	-2.2	93.0	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		5	0.347	-2.6	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		6	0.417	-3.0	92.7	Regador	LeftHand	0.0 Alca.003	39.1 Crivo	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		7	0.486	-3.1	92.5	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		8	0.556	-3.0	92.6	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		9	0.625	-2.7	92.6	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		10	0.694	-2.4	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		11	0.764	-2.3	92.8	Regador	LeftHand	0.0 Alca.003	29.9 Borda	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/008-0	Alca_Pegar_Regador	PickUp_Table		12	0.829	-2.3	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		0	0.000	-2.2	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		1	0.208	-1.9	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Segurar · Balde)	39.6 WaterBucket (Alça · Segurar · Balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		2	0.417	-1.5	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		3	0.625	-1.3	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		4	0.833	-1.6	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		5	1.042	-2.0	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		6	1.250	-2.2	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Segurar · Balde)	39.9 WaterBucket (Alça · Segurar · Balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		7	1.458	-1.9	92.9	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		8	1.667	-1.5	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		9	1.875	-1.3	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		10	2.083	-1.5	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		11	2.292	-2.0	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Alça · Segurar · Balde)	38.7 WaterBucket (Alça · Segurar · Balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/009-0	Alca_Segurar_Balde	Armature|Idle_Loop		12	2.488	-2.2	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		0	0.000	-2.2	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		1	0.208	-1.9	92.8	Cesto	LeftHand	0.0 Alca.015	41.2 Alca.015	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		2	0.417	-1.5	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		3	0.625	-1.3	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		4	0.833	-1.6	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		5	1.042	-2.0	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		6	1.250	-2.2	92.8	Cesto	LeftHand	0.0 Alca.015	41.7 Alca.015	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		7	1.458	-1.9	92.9	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		8	1.667	-1.5	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		9	1.875	-1.3	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		10	2.083	-1.5	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		11	2.292	-2.0	92.8	Cesto	LeftHand	0.0 Alca.015	40.4 Alca.015	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/010-0	Alca_Segurar_Cesto	Armature|Idle_Loop		12	2.488	-2.2	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		0	0.000	-2.2	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		1	0.208	-1.9	92.8	Regador	LeftHand	0.0 Alca.003	37.9 Borda	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		2	0.417	-1.5	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		3	0.625	-1.3	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		4	0.833	-1.6	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		5	1.042	-2.0	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		6	1.250	-2.2	92.8	Regador	LeftHand	0.0 Alca.003	37.9 Borda	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		7	1.458	-1.9	92.9	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		8	1.667	-1.5	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		9	1.875	-1.3	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		10	2.083	-1.5	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		11	2.292	-2.0	92.8	Regador	LeftHand	0.0 Alca.003	36.8 Borda	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/011-0	Alca_Segurar_Regador	Armature|Idle_Loop		12	2.488	-2.2	92.8	Regador	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		0	0.000	-0.6	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		1	0.172	0.0	89.4	FishingRod	RightHand	2.7 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		2	0.344	-0.2	89.7	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		3	0.517	-0.7	89.1	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		4	0.689	-0.2	89.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		5	0.861	0.0	90.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		6	1.033	0.0	88.6	FishingRod	RightHand	3.5 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		7	1.206	0.1	88.9	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		8	1.378	0.4	89.6	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		9	1.550	-0.2	88.4	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		10	1.722	-1.1	90.1	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		11	1.894	-0.9	92.5	FishingRod	RightHand	1.0 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/012-0	Brigar_com_o_peixe	HumanF@FishingFighting01		12	2.056	-0.6	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingFighting01.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		0	0.000	-3.0	92.0	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		1	0.111	-0.5	91.9	WaterBucket	LeftHand	0.0 WaterBucket (Caminhar com balde)	45.6 WaterBucket (Caminhar com balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		2	0.222	-3.2	92.0	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		3	0.333	-5.3	91.7	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		4	0.444	-5.1	91.3	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		5	0.556	-1.8	91.7	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		6	0.667	-2.9	92.1	WaterBucket	LeftHand	0.0 WaterBucket (Caminhar com balde)	44.7 WaterBucket (Caminhar com balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		7	0.778	-0.8	91.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		8	0.889	-3.1	91.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		9	1.000	-5.0	91.6	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		10	1.111	-5.1	91.3	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		11	1.222	-2.1	91.7	WaterBucket	LeftHand	0.0 WaterBucket (Caminhar com balde)	37.1 WaterBucket (Caminhar com balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/013-0	Caminhar_com_balde	Armature|Walk_Loop		12	1.327	-2.9	92.0	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		0	0.000	-3.0	92.0	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		1	0.111	-0.5	91.9	Cesto	RightHand	20.9 Trama.034	0.0 Fundo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		2	0.222	-3.2	92.0	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		3	0.333	-5.3	91.7	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		4	0.444	-5.1	91.3	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		5	0.556	-1.8	91.7	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		6	0.667	-2.9	92.1	Cesto	RightHand	27.5 Trama.008	0.0 Fundo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		7	0.778	-0.8	91.8	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		8	0.889	-3.1	91.8	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		9	1.000	-5.0	91.6	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		10	1.111	-5.1	91.3	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		11	1.222	-2.1	91.7	Cesto	RightHand	18.0 Trama.010	0.0 Fundo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/014-0	Caminhar_com_cesto	Armature|Walk_Loop		12	1.327	-2.9	92.0	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		0	0.000	-3.0	92.0	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		1	0.111	-0.5	91.9	Enxada	RightHand	20.6 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		2	0.222	-3.2	92.0	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		3	0.333	-5.3	91.7	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		4	0.444	-5.1	91.3	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		5	0.556	-1.8	91.7	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		6	0.667	-2.9	92.1	Enxada	RightHand	25.5 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		7	0.778	-0.8	91.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		8	0.889	-3.1	91.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		9	1.000	-5.0	91.6	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		10	1.111	-5.1	91.3	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		11	1.222	-2.1	91.7	Enxada	RightHand	15.1 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/015-0	Caminhar_com_enxada	Armature|Walk_Loop		12	1.327	-2.9	92.0	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		0	0.000	-3.0	92.0	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		1	0.111	-0.5	91.9	Maco	RightHand	26.2 Folha.015	0.0 Amarra	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		2	0.222	-3.2	92.0	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		3	0.333	-5.3	91.7	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		4	0.444	-5.1	91.3	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		5	0.556	-1.8	91.7	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		6	0.667	-2.9	92.1	Maco	RightHand	34.2 Folha.014	0.0 Talo.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		7	0.778	-0.8	91.8	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		8	0.889	-3.1	91.8	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		9	1.000	-5.0	91.6	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		10	1.111	-5.1	91.3	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		11	1.222	-2.1	91.7	Maco	RightHand	25.7 Folha.015	0.0 Talo.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/016-0	Caminhar_com_maco	Armature|Walk_Loop		12	1.327	-2.9	92.0	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		0	0.000	-3.0	92.0	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		1	0.111	-0.5	91.9	Muda	RightHand	40.2 Folha.047	0.0 Folha.041	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		2	0.222	-3.2	92.0	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		3	0.333	-5.3	91.7	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		4	0.444	-5.1	91.3	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		5	0.556	-1.8	91.7	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		6	0.667	-2.9	92.1	Muda	RightHand	43.8 Folha.046	0.0 Folha.041	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		7	0.778	-0.8	91.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		8	0.889	-3.1	91.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		9	1.000	-5.0	91.6	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		10	1.111	-5.1	91.3	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		11	1.222	-2.1	91.7	Muda	RightHand	34.9 Folha.047	0.0 Folha.041	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/017-0	Caminhar_com_muda	Armature|Walk_Loop		12	1.327	-2.9	92.0	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		0	0.000	-3.0	92.0	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		1	0.111	-0.5	91.9	Regador	RightHand	29.5 Crivo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		2	0.222	-3.2	92.0	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		3	0.333	-5.3	91.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		4	0.444	-5.1	91.3	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		5	0.556	-1.8	91.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		6	0.667	-2.9	92.1	Regador	RightHand	35.5 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		7	0.778	-0.8	91.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		8	0.889	-3.1	91.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		9	1.000	-5.0	91.6	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		10	1.111	-5.1	91.3	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		11	1.222	-2.1	91.7	Regador	RightHand	26.9 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/018-0	Caminhar_com_regador	Armature|Walk_Loop		12	1.327	-2.9	92.0	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		0	0.000	-3.0	92.0	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		1	0.111	-0.5	91.9	FishingRod	RightHand	44.8 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		2	0.222	-3.2	92.0	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		3	0.333	-5.3	91.7	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		4	0.444	-5.1	91.3	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		5	0.556	-1.8	91.7	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		6	0.667	-2.9	92.1	FishingRod	RightHand	35.5 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		7	0.778	-0.8	91.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		8	0.889	-3.1	91.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		9	1.000	-5.0	91.6	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		10	1.111	-5.1	91.3	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		11	1.222	-2.1	91.7	FishingRod	RightHand	38.7 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/019-0	Caminhar_com_vara	Armature|Walk_Loop		12	1.327	-2.9	92.0	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		0	0.000	0.0	85.0	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		1	0.081	1.1	85.4	Enxada	RightHand	67.8 Cabo	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		2	0.161	2.7	87.3	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		3	0.242	2.7	87.3	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		4	0.322	3.0	87.4	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		5	0.403	3.1	87.1	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		6	0.483	2.5	86.4	Enxada	RightHand	58.6 Cabo	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		7	0.564	1.7	85.7	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		8	0.644	1.0	85.3	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		9	0.725	0.6	85.2	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		10	0.806	0.3	85.1	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		11	0.886	0.2	85.0	Enxada	RightHand	56.0 Cabo	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/020-0	Capinar	Armature|TreeChopping_Loop		12	0.962	0.0	85.0	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		0	0.000	-10.0	50.7	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		1	0.167	-10.3	51.4	WaterBucket	LeftHand	0.0 WaterBucket (Carregar balde agachado)	51.2 WaterBucket (Carregar balde agachado)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		2	0.333	-11.3	51.6	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		3	0.500	-12.4	49.5	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		4	0.667	-8.5	50.0	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		5	0.833	-3.6	50.4	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		6	1.000	-7.6	51.2	WaterBucket	LeftHand	0.0 WaterBucket (Carregar balde agachado)	53.4 WaterBucket (Carregar balde agachado)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		7	1.167	-9.3	51.6	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		8	1.333	-9.1	52.1	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		9	1.500	-9.4	50.6	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		10	1.667	-7.8	50.3	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		11	1.833	-7.0	50.1	WaterBucket	LeftHand	0.0 WaterBucket (Carregar balde agachado)	56.1 WaterBucket (Carregar balde agachado)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/021-0	Carregar_balde_agachado	Armature|Crouch_Fwd_Loop		12	1.990	-9.7	50.6	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		0	0.000	-2.2	86.6	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		1	0.167	-0.8	86.4	Caixa_Mudas	RightHand	7.2 Ponta.001	0.0 Terra.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		2	0.333	-4.5	86.9	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		3	0.500	-7.5	87.0	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		4	0.667	-7.1	86.6	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		5	0.833	-3.4	86.7	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		6	1.000	-2.3	86.6	Caixa_Mudas	RightHand	6.6 Ponta.001	0.0 Terra.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		7	1.167	-0.8	86.4	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		8	1.333	-4.4	86.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		9	1.500	-7.4	87.0	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		10	1.667	-7.3	86.6	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		11	1.833	-4.0	86.7	Caixa_Mudas	RightHand	7.3 Ponta.001	0.0 Terra.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/022-0	Carregar_caixa	Armature|Walk_Carry_Loop		12	1.990	-2.1	86.6	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		0	0.000	-2.2	86.6	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		1	0.167	-0.8	86.4	Cesto	RightHand	9.6 Fundo	0.0 Fundo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		2	0.333	-4.5	86.9	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		3	0.500	-7.5	87.0	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		4	0.667	-7.1	86.6	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		5	0.833	-3.4	86.7	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		6	1.000	-2.3	86.6	Cesto	RightHand	9.1 Fundo	0.0 Fundo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		7	1.167	-0.8	86.4	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		8	1.333	-4.4	86.8	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		9	1.500	-7.4	87.0	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		10	1.667	-7.3	86.6	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		11	1.833	-4.0	86.7	Cesto	RightHand	9.7 Fundo	0.0 Fundo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/023-0	Carregar_cesto	Armature|Walk_Carry_Loop		12	1.990	-2.1	86.6	Cesto	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		0	0.000	-2.0	93.0	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		1	0.244	-1.7	92.9	Cesto	LeftHand	0.0 Fundo	3.6 Fundo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		2	0.489	-1.4	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		3	0.733	-1.4	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		4	0.978	-1.6	92.9	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		5	1.222	-1.7	93.0	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		6	1.467	-1.9	92.9	Cesto	LeftHand	0.0 Fundo	9.2 Fundo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		7	1.711	-1.6	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		8	1.956	-1.3	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		9	2.200	-1.4	92.7	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		10	2.444	-1.7	92.7	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		11	2.689	-1.9	92.8	Cesto	LeftHand	0.0 Fundo	1.4 Trama.002	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/024-0	Cesto_conversando	Armature|Idle_Talking_Loop		12	2.919	-2.0	93.0	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		0	0.000	-2.2	92.8	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		1	0.208	2.6	92.4	Maco	RightHand	31.7 Folha.014	0.0 Folha.010	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		2	0.417	13.7	95.1	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		3	0.625	22.6	101.1	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		4	0.833	21.5	103.3	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		5	1.042	24.7	101.5	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		6	1.250	25.3	101.3	Maco	RightHand	40.3 Folha.008	0.0 Amarra.002	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		7	1.458	16.7	98.7	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		8	1.667	15.8	94.4	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		9	1.875	8.7	91.1	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		10	2.083	2.2	92.0	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		11	2.292	-2.1	92.8	Maco	RightHand	33.7 Folha.014	0.0 Talo.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/025-0	Colher_maco	Armature|Farm_Harvest		12	2.488	-2.2	92.8	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		0	0.000	-2.2	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		1	0.208	2.6	92.4	Cesto	LeftHand	0.0 Fundo	16.2 Trama.027	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		2	0.417	13.7	95.1	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		3	0.625	22.6	101.1	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		4	0.833	21.5	103.3	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		5	1.042	24.7	101.5	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		6	1.250	25.3	101.3	Cesto	LeftHand	0.0 Fundo	34.5 Trama.016	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		7	1.458	16.7	98.7	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		8	1.667	15.8	94.4	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		9	1.875	8.7	91.1	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		10	2.083	2.2	92.0	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		11	2.292	-2.1	92.8	Cesto	LeftHand	0.0 Fundo	17.9 Trama.027	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/026-0	Colher_no_cesto	Armature|Farm_Harvest		12	2.488	-2.2	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		0	0.000	-2.2	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		1	0.208	-1.9	92.8	Enxada	RightHand	23.5 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		2	0.417	-1.5	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		3	0.625	-1.3	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		4	0.833	-1.6	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		5	1.042	-2.0	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		6	1.250	-2.2	92.8	Enxada	RightHand	23.6 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		7	1.458	-1.9	92.9	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		8	1.667	-1.5	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		9	1.875	-1.3	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		10	2.083	-1.5	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		11	2.292	-2.0	92.8	Enxada	RightHand	22.8 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/027-0	Descansar_com_enxada	Armature|Idle_Loop		12	2.488	-2.2	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		0	0.000	-2.2	92.8	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		1	0.231	8.6	91.1	Caixa_Mudas	LeftHand	0.0 Fundo.001	31.2 Lateral.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		2	0.461	27.4	88.5	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		3	0.692	39.3	87.9	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		4	0.922	41.1	88.5	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		5	1.153	41.6	88.3	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		6	1.383	42.4	88.6	Caixa_Mudas	LeftHand	0.0 Terra.001	43.8 Lateral.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		7	1.614	42.5	88.6	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		8	1.844	39.6	88.2	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		9	2.075	15.5	90.5	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		10	2.306	-1.8	92.8	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		11	2.536	-2.2	92.8	Caixa_Mudas	LeftHand	0.0 Fundo.001	32.2 Lateral.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/028-0	Descarregar_mudas	Armature|Farm_PlantSeed		12	2.753	-2.2	92.8	Caixa_Mudas	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		0	0.000	-2.2	92.8	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		1	0.317	-1.6	92.8	WaterBucket	RightHand	42.4 WaterBucket (Despejar balde)	0.0 WaterBucket (Despejar balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		2	0.633	-0.9	92.7	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		3	0.950	-0.9	92.7	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		4	1.267	-0.9	92.6	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		5	1.583	-0.9	92.6	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		6	1.900	-0.9	92.6	WaterBucket	RightHand	62.7 WaterBucket (Despejar balde)	0.0 WaterBucket (Despejar balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		7	2.217	-1.0	92.7	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		8	2.533	-1.1	92.7	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		9	2.850	-1.0	92.6	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		10	3.167	-1.3	92.7	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		11	3.483	-2.0	92.8	WaterBucket	RightHand	36.8 WaterBucket (Despejar balde)	0.0 WaterBucket (Despejar balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/029-0	Despejar_balde	Armature|Farm_Watering		12	3.781	-2.2	92.8	WaterBucket	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/030-0	Entregar_balde	Interact		0	0.000	-2.3	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		1	0.167	-1.9	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Entregar balde)	32.0 WaterBucket (Entregar balde)	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		2	0.333	-1.5	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		3	0.500	-1.7	92.4	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		4	0.667	-2.1	92.3	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		5	0.833	-2.5	92.3	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		6	1.000	-2.7	92.4	WaterBucket	LeftHand	0.0 WaterBucket (Entregar balde)	70.7 WaterBucket (Entregar balde)	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		7	1.167	-2.4	92.6	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		8	1.333	-2.2	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		9	1.500	-2.1	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		10	1.667	-2.2	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		11	1.833	-2.3	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Entregar balde)	31.9 WaterBucket (Entregar balde)	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/030-0	Entregar_balde	Interact		12	1.990	-2.3	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		0	0.000	-2.3	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		1	0.167	-1.9	92.8	Cesto	LeftHand	0.0 Fundo	14.4 Trama.027	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		2	0.333	-1.5	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		3	0.500	-1.7	92.4	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		4	0.667	-2.1	92.3	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		5	0.833	-2.5	92.3	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		6	1.000	-2.7	92.4	Cesto	LeftHand	0.0 Fundo	34.7 Alca.017	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		7	1.167	-2.4	92.6	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		8	1.333	-2.2	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		9	1.500	-2.1	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		10	1.667	-2.2	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		11	1.833	-2.3	92.8	Cesto	LeftHand	0.0 Fundo	16.5 Trama.027	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/031-0	Entregar_cesto	Interact		12	1.990	-2.3	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		0	0.000	-0.2	93.4	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		1	0.167	-0.1	93.3	FishingRod	RightHand	37.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		2	0.333	-0.1	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		3	0.500	0.0	92.5	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		4	0.667	-0.1	92.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		5	0.833	-0.1	91.7	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		6	1.000	-0.2	91.7	FishingRod	RightHand	38.9 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		7	1.167	-0.3	91.8	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		8	1.333	-0.4	92.1	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		9	1.500	-0.4	92.6	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		10	1.667	-0.3	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		11	1.833	-0.2	93.3	FishingRod	RightHand	37.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/032-0	Erguer_a_pesca	HumanF@FishingPullOut02 - Loop		12	1.990	-0.2	93.4	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut02 - Loop.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		0	0.000	-2.2	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		1	0.208	-1.9	92.8	FishingRod	RightHand	30.1 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		2	0.417	-1.5	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		3	0.625	-1.3	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		4	0.833	-1.6	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		5	1.042	-2.0	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		6	1.250	-2.2	92.8	FishingRod	RightHand	30.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		7	1.458	-1.9	92.9	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		8	1.667	-1.5	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		9	1.875	-1.3	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		10	2.083	-1.5	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		11	2.292	-2.0	92.8	FishingRod	RightHand	29.4 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/033-0	Esperar_com_vara	Armature|Idle_Loop		12	2.488	-2.2	92.8	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		0	0.000	-0.7	95.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		1	0.042	-0.6	94.9	FishingRod	RightHand	42.8 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		2	0.083	-0.6	94.4	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		3	0.125	-0.5	93.7	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		4	0.167	-0.4	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		5	0.208	-0.3	92.5	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		6	0.250	-0.3	92.3	FishingRod	RightHand	18.5 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		7	0.292	-0.3	92.2	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		8	0.333	-0.4	92.3	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		9	0.375	-0.5	92.5	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		10	0.417	-0.5	92.7	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		11	0.458	-0.6	92.9	FishingRod	RightHand	1.2 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/034-0	Iniciar_pesca	HumanF@Fishing01 - Begin		12	0.498	-0.6	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Begin.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		0	0.000	-3.0	92.0	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		1	0.111	-0.5	91.9	Atadura	LeftHand	0.0 Atadura	46.8 Atadura	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		2	0.222	-3.2	92.0	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		3	0.333	-5.3	91.7	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		4	0.444	-5.1	91.3	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		5	0.556	-1.8	91.7	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		6	0.667	-2.9	92.1	Atadura	LeftHand	0.0 Atadura	45.4 Atadura	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		7	0.778	-0.8	91.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		8	0.889	-3.1	91.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		9	1.000	-5.0	91.6	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		10	1.111	-5.1	91.3	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		11	1.222	-2.1	91.7	Atadura	LeftHand	0.0 Atadura	41.3 Atadura	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/035-0	Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop		12	1.327	-2.9	92.0	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		0	0.000	-3.0	92.0	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		1	0.111	-0.5	91.9	Bola	LeftHand	0.3 Bola	41.7 Bola	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		2	0.222	-3.2	92.0	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		3	0.333	-5.3	91.7	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		4	0.444	-5.1	91.3	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		5	0.556	-1.8	91.7	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		6	0.667	-2.9	92.1	Bola	LeftHand	0.0 Bola	39.9 Bola	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		7	0.778	-0.8	91.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		8	0.889	-3.1	91.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		9	1.000	-5.0	91.6	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		10	1.111	-5.1	91.3	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		11	1.222	-2.1	91.7	Bola	LeftHand	0.0 Bola	35.9 Bola	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/036-0	Item_na_mao_Caminhar_Bola	Armature|Walk_Loop		12	1.327	-2.9	92.0	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		0	0.000	-3.0	92.0	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		1	0.111	-0.5	91.9	Giz	LeftHand	0.0 Giz	50.5 Giz	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		2	0.222	-3.2	92.0	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		3	0.333	-5.3	91.7	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		4	0.444	-5.1	91.3	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		5	0.556	-1.8	91.7	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		6	0.667	-2.9	92.1	Giz	LeftHand	0.0 Giz	47.9 Giz	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		7	0.778	-0.8	91.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		8	0.889	-3.1	91.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		9	1.000	-5.0	91.6	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		10	1.111	-5.1	91.3	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		11	1.222	-2.1	91.7	Giz	LeftHand	0.0 Giz	45.3 Giz	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/037-0	Item_na_mao_Caminhar_Giz	Armature|Walk_Loop		12	1.327	-2.9	92.0	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		0	0.000	-3.0	92.0	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		1	0.111	-0.5	91.9	Lapis	LeftHand	0.0 Lapis	49.2 Lapis	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		2	0.222	-3.2	92.0	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		3	0.333	-5.3	91.7	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		4	0.444	-5.1	91.3	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		5	0.556	-1.8	91.7	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		6	0.667	-2.9	92.1	Lapis	LeftHand	0.0 Lapis	49.5 Lapis	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		7	0.778	-0.8	91.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		8	0.889	-3.1	91.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		9	1.000	-5.0	91.6	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		10	1.111	-5.1	91.3	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		11	1.222	-2.1	91.7	Lapis	LeftHand	0.0 Lapis	44.8 Lapis	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/038-0	Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop		12	1.327	-2.9	92.0	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		0	0.000	-3.0	92.0	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		1	0.111	-0.5	91.9	Pao	LeftHand	0.0 Pao	43.0 Pao	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		2	0.222	-3.2	92.0	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		3	0.333	-5.3	91.7	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		4	0.444	-5.1	91.3	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		5	0.556	-1.8	91.7	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		6	0.667	-2.9	92.1	Pao	LeftHand	0.0 Pao	41.8 Pao	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		7	0.778	-0.8	91.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		8	0.889	-3.1	91.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		9	1.000	-5.0	91.6	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		10	1.111	-5.1	91.3	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		11	1.222	-2.1	91.7	Pao	LeftHand	0.0 Pao	35.9 Pao	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/039-0	Item_na_mao_Caminhar_Pao	Armature|Walk_Loop		12	1.327	-2.9	92.0	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		0	0.000	-3.0	92.0	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		1	0.111	-0.5	91.9	Peixe	LeftHand	0.0 Peixe	39.4 Peixe	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		2	0.222	-3.2	92.0	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		3	0.333	-5.3	91.7	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		4	0.444	-5.1	91.3	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		5	0.556	-1.8	91.7	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		6	0.667	-2.9	92.1	Peixe	LeftHand	0.0 Peixe	45.0 Peixe	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		7	0.778	-0.8	91.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		8	0.889	-3.1	91.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		9	1.000	-5.0	91.6	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		10	1.111	-5.1	91.3	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		11	1.222	-2.1	91.7	Peixe	LeftHand	0.0 Peixe	36.9 Peixe	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/040-0	Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop		12	1.327	-2.9	92.0	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		0	0.000	-2.3	92.8	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		1	0.069	-2.4	92.7	Atadura	LeftHand	0.0 Atadura	46.8 Atadura	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		2	0.139	-2.4	92.8	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		3	0.208	-2.2	93.0	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		4	0.278	-2.2	93.0	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		5	0.347	-2.6	92.8	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		6	0.417	-3.0	92.7	Atadura	LeftHand	0.0 Atadura	45.5 Atadura	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		7	0.486	-3.1	92.5	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		8	0.556	-3.0	92.6	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		9	0.625	-2.7	92.6	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		10	0.694	-2.4	92.8	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		11	0.764	-2.3	92.8	Atadura	LeftHand	0.0 Atadura	33.2 Atadura	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/041-0	Item_na_mao_Pegar_Atadura	PickUp_Table		12	0.829	-2.3	92.8	Atadura	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		0	0.000	-2.3	92.8	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		1	0.069	-2.4	92.7	Bola	LeftHand	0.0 Bola	41.4 Bola	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		2	0.139	-2.4	92.8	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		3	0.208	-2.2	93.0	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		4	0.278	-2.2	93.0	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		5	0.347	-2.6	92.8	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		6	0.417	-3.0	92.7	Bola	LeftHand	0.1 Bola	40.1 Bola	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		7	0.486	-3.1	92.5	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		8	0.556	-3.0	92.6	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		9	0.625	-2.7	92.6	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		10	0.694	-2.4	92.8	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		11	0.764	-2.3	92.8	Bola	LeftHand	0.2 Bola	27.5 Bola	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/042-0	Item_na_mao_Pegar_Bola	PickUp_Table		12	0.829	-2.3	92.8	Bola	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		0	0.000	-2.3	92.8	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		1	0.069	-2.4	92.7	Giz	LeftHand	0.1 Giz	50.7 Giz	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		2	0.139	-2.4	92.8	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		3	0.208	-2.2	93.0	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		4	0.278	-2.2	93.0	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		5	0.347	-2.6	92.8	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		6	0.417	-3.0	92.7	Giz	LeftHand	0.0 Giz	46.8 Giz	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		7	0.486	-3.1	92.5	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		8	0.556	-3.0	92.6	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		9	0.625	-2.7	92.6	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		10	0.694	-2.4	92.8	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		11	0.764	-2.3	92.8	Giz	LeftHand	0.0 Giz	35.2 Giz	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/043-0	Item_na_mao_Pegar_Giz	PickUp_Table		12	0.829	-2.3	92.8	Giz	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		0	0.000	-2.3	92.8	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		1	0.069	-2.4	92.7	Lapis	LeftHand	0.1 Lapis	50.4 Lapis	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		2	0.139	-2.4	92.8	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		3	0.208	-2.2	93.0	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		4	0.278	-2.2	93.0	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		5	0.347	-2.6	92.8	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		6	0.417	-3.0	92.7	Lapis	LeftHand	0.0 Lapis	47.2 Lapis	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		7	0.486	-3.1	92.5	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		8	0.556	-3.0	92.6	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		9	0.625	-2.7	92.6	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		10	0.694	-2.4	92.8	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		11	0.764	-2.3	92.8	Lapis	LeftHand	0.0 Lapis	36.3 Lapis	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/044-0	Item_na_mao_Pegar_Lapis	PickUp_Table		12	0.829	-2.3	92.8	Lapis	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		0	0.000	-2.3	92.8	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		1	0.069	-2.4	92.7	Pao	LeftHand	0.0 Pao	43.0 Pao	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		2	0.139	-2.4	92.8	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		3	0.208	-2.2	93.0	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		4	0.278	-2.2	93.0	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		5	0.347	-2.6	92.8	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		6	0.417	-3.0	92.7	Pao	LeftHand	0.0 Pao	40.0 Pao	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		7	0.486	-3.1	92.5	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		8	0.556	-3.0	92.6	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		9	0.625	-2.7	92.6	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		10	0.694	-2.4	92.8	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		11	0.764	-2.3	92.8	Pao	LeftHand	0.0 Pao	27.7 Pao	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/045-0	Item_na_mao_Pegar_Pao	PickUp_Table		12	0.829	-2.3	92.8	Pao	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		0	0.000	-2.3	92.8	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		1	0.069	-2.4	92.7	Peixe	LeftHand	0.0 Peixe	43.6 Peixe	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		2	0.139	-2.4	92.8	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		3	0.208	-2.2	93.0	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		4	0.278	-2.2	93.0	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		5	0.347	-2.6	92.8	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		6	0.417	-3.0	92.7	Peixe	LeftHand	0.0 Peixe	46.5 Peixe	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		7	0.486	-3.1	92.5	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		8	0.556	-3.0	92.6	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		9	0.625	-2.7	92.6	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		10	0.694	-2.4	92.8	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		11	0.764	-2.3	92.8	Peixe	LeftHand	0.0 Peixe	31.1 Peixe	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/046-0	Item_na_mao_Pegar_Peixe	PickUp_Table		12	0.829	-2.3	92.8	Peixe	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		0	0.000	-2.2	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		1	0.208	-1.9	92.8	Atadura	LeftHand	0.0 Atadura	39.9 Atadura	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		2	0.417	-1.5	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		3	0.625	-1.3	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		4	0.833	-1.6	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		5	1.042	-2.0	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		6	1.250	-2.2	92.8	Atadura	LeftHand	0.0 Atadura	40.5 Atadura	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		7	1.458	-1.9	92.9	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		8	1.667	-1.5	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		9	1.875	-1.3	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		10	2.083	-1.5	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		11	2.292	-2.0	92.8	Atadura	LeftHand	0.0 Atadura	39.2 Atadura	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/047-0	Item_na_mao_Segurar_Atadura	Armature|Idle_Loop		12	2.488	-2.2	92.8	Atadura	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		0	0.000	-2.2	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		1	0.208	-1.9	92.8	Bola	LeftHand	0.2 Bola	34.6 Bola	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		2	0.417	-1.5	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		3	0.625	-1.3	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		4	0.833	-1.6	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		5	1.042	-2.0	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		6	1.250	-2.2	92.8	Bola	LeftHand	0.2 Bola	35.2 Bola	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		7	1.458	-1.9	92.9	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		8	1.667	-1.5	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		9	1.875	-1.3	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		10	2.083	-1.5	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		11	2.292	-2.0	92.8	Bola	LeftHand	0.2 Bola	33.8 Bola	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/048-0	Item_na_mao_Segurar_Bola	Armature|Idle_Loop		12	2.488	-2.2	92.8	Bola	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		0	0.000	-2.2	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		1	0.208	-1.9	92.8	Giz	LeftHand	0.0 Giz	43.8 Giz	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		2	0.417	-1.5	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		3	0.625	-1.3	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		4	0.833	-1.6	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		5	1.042	-2.0	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		6	1.250	-2.2	92.8	Giz	LeftHand	0.0 Giz	44.4 Giz	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		7	1.458	-1.9	92.9	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		8	1.667	-1.5	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		9	1.875	-1.3	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		10	2.083	-1.5	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		11	2.292	-2.0	92.8	Giz	LeftHand	0.0 Giz	43.0 Giz	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/049-0	Item_na_mao_Segurar_Giz	Armature|Idle_Loop		12	2.488	-2.2	92.8	Giz	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		0	0.000	-2.2	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		1	0.208	-1.9	92.8	Lapis	LeftHand	0.0 Lapis	43.7 Lapis	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		2	0.417	-1.5	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		3	0.625	-1.3	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		4	0.833	-1.6	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		5	1.042	-2.0	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		6	1.250	-2.2	92.8	Lapis	LeftHand	0.0 Lapis	44.3 Lapis	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		7	1.458	-1.9	92.9	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		8	1.667	-1.5	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		9	1.875	-1.3	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		10	2.083	-1.5	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		11	2.292	-2.0	92.8	Lapis	LeftHand	0.0 Lapis	43.0 Lapis	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/050-0	Item_na_mao_Segurar_Lapis	Armature|Idle_Loop		12	2.488	-2.2	92.8	Lapis	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		0	0.000	-2.2	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		1	0.208	-1.9	92.8	Pao	LeftHand	0.0 Pao	35.9 Pao	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		2	0.417	-1.5	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		3	0.625	-1.3	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		4	0.833	-1.6	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		5	1.042	-2.0	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		6	1.250	-2.2	92.8	Pao	LeftHand	0.0 Pao	36.4 Pao	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		7	1.458	-1.9	92.9	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		8	1.667	-1.5	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		9	1.875	-1.3	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		10	2.083	-1.5	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		11	2.292	-2.0	92.8	Pao	LeftHand	0.0 Pao	35.1 Pao	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/051-0	Item_na_mao_Segurar_Pao	Armature|Idle_Loop		12	2.488	-2.2	92.8	Pao	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		0	0.000	-2.2	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		1	0.208	-1.9	92.8	Peixe	LeftHand	0.0 Peixe	36.5 Peixe	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		2	0.417	-1.5	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		3	0.625	-1.3	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		4	0.833	-1.6	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		5	1.042	-2.0	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		6	1.250	-2.2	92.8	Peixe	LeftHand	0.0 Peixe	37.0 Peixe	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		7	1.458	-1.9	92.9	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		8	1.667	-1.5	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		9	1.875	-1.3	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		10	2.083	-1.5	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		11	2.292	-2.0	92.8	Peixe	LeftHand	0.0 Peixe	35.7 Peixe	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/052-0	Item_na_mao_Segurar_Peixe	Armature|Idle_Loop		12	2.488	-2.2	92.8	Peixe	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/053-0	Lancar_a_vara	FishingThrow01		0	0.000	-0.7	95.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		1	0.108	-0.5	94.1	FishingRod	RightHand	64.7 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		2	0.217	-0.7	94.6	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		3	0.325	-0.8	94.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		4	0.433	-1.0	94.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		5	0.542	-1.1	90.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		6	0.650	-1.0	90.3	FishingRod	RightHand	55.2 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		7	0.758	-0.8	90.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		8	0.867	-0.7	91.6	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		9	0.975	-0.5	92.4	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		10	1.083	-0.5	92.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		11	1.192	-0.5	93.0	FishingRod	RightHand	1.5 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/053-0	Lancar_a_vara	FishingThrow01		12	1.294	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		0	0.000	-2.0	93.0	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		1	0.244	-1.7	92.9	Maco	LeftHand	0.0 Amarra.002	14.5 Amarra	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		2	0.489	-1.4	92.8	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		3	0.733	-1.4	92.8	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		4	0.978	-1.6	92.9	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		5	1.222	-1.7	93.0	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		6	1.467	-1.9	92.9	Maco	LeftHand	0.0 Amarra.002	14.9 Amarra	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		7	1.711	-1.6	92.8	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		8	1.956	-1.3	92.8	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		9	2.200	-1.4	92.7	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		10	2.444	-1.7	92.7	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		11	2.689	-1.9	92.8	Maco	LeftHand	0.0 Amarra	13.3 Folha.010	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/054-0	Maco_conversando	Armature|Idle_Talking_Loop		12	2.919	-2.0	93.0	Maco	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/055-0	Mostrar_muda	Interact		0	0.000	-2.3	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		1	0.167	-1.9	92.8	Muda	LeftHand	0.0 Folha.047	34.4 Folha.043	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		2	0.333	-1.5	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		3	0.500	-1.7	92.4	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		4	0.667	-2.1	92.3	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		5	0.833	-2.5	92.3	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		6	1.000	-2.7	92.4	Muda	LeftHand	0.0 Miolo.023	66.7 Folha.043	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		7	1.167	-2.4	92.6	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		8	1.333	-2.2	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		9	1.500	-2.1	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		10	1.667	-2.2	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		11	1.833	-2.3	92.8	Muda	LeftHand	0.0 Folha.047	35.2 Folha.042	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/055-0	Mostrar_muda	Interact		12	1.990	-2.3	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		0	0.000	-2.3	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		1	0.167	-1.9	92.8	Maco	LeftHand	0.0 Amarra.002	22.6 Folha.011	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		2	0.333	-1.5	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		3	0.500	-1.7	92.4	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		4	0.667	-2.1	92.3	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		5	0.833	-2.5	92.3	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		6	1.000	-2.7	92.4	Maco	LeftHand	0.0 Amarra.002	49.0 Folha.011	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		7	1.167	-2.4	92.6	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		8	1.333	-2.2	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		9	1.500	-2.1	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		10	1.667	-2.2	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		11	1.833	-2.3	92.8	Maco	LeftHand	0.0 Amarra.002	22.2 Folha.010	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/056-0	Oferecer_maco	Interact		12	1.990	-2.3	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+templates/057-0	Pegar_balde	PickUp_Table		0	0.000	-2.3	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		1	0.069	-2.4	92.7	WaterBucket	LeftHand	0.0 WaterBucket (Pegar balde)	46.4 WaterBucket (Pegar balde)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		2	0.139	-2.4	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		3	0.208	-2.2	93.0	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		4	0.278	-2.2	93.0	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		5	0.347	-2.6	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		6	0.417	-3.0	92.7	WaterBucket	LeftHand	0.0 WaterBucket (Pegar balde)	41.5 WaterBucket (Pegar balde)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		7	0.486	-3.1	92.5	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		8	0.556	-3.0	92.6	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		9	0.625	-2.7	92.6	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		10	0.694	-2.4	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		11	0.764	-2.3	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Pegar balde)	29.3 WaterBucket (Pegar balde)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/057-0	Pegar_balde	PickUp_Table		12	0.829	-2.3	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		0	0.000	-2.3	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		1	0.069	-2.4	92.7	Caixa_Mudas	LeftHand	0.0 Fundo.001	38.7 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		2	0.139	-2.4	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		3	0.208	-2.2	93.0	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		4	0.278	-2.2	93.0	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		5	0.347	-2.6	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		6	0.417	-3.0	92.7	Caixa_Mudas	LeftHand	0.0 Fundo.001	33.4 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		7	0.486	-3.1	92.5	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		8	0.556	-3.0	92.6	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		9	0.625	-2.7	92.6	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		10	0.694	-2.4	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		11	0.764	-2.3	92.8	Caixa_Mudas	LeftHand	0.0 Fundo.001	27.5 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/058-0	Pegar_caixa	PickUp_Table		12	0.829	-2.3	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		0	0.000	-2.3	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		1	0.069	-2.4	92.7	Cesto	LeftHand	0.0 Fundo	22.6 Trama.027	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		2	0.139	-2.4	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		3	0.208	-2.2	93.0	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		4	0.278	-2.2	93.0	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		5	0.347	-2.6	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		6	0.417	-3.0	92.7	Cesto	LeftHand	0.0 Fundo	24.8 Trama.025	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		7	0.486	-3.1	92.5	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		8	0.556	-3.0	92.6	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		9	0.625	-2.7	92.6	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		10	0.694	-2.4	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		11	0.764	-2.3	92.8	Cesto	LeftHand	0.0 Fundo	14.2 Trama.026	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/059-0	Pegar_cesto	PickUp_Table		12	0.829	-2.3	92.8	Cesto	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		0	0.000	-2.3	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		1	0.069	-2.4	92.7	Maco	LeftHand	0.0 Amarra.002	29.2 Folha.010	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		2	0.139	-2.4	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		3	0.208	-2.2	93.0	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		4	0.278	-2.2	93.0	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		5	0.347	-2.6	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		6	0.417	-3.0	92.7	Maco	LeftHand	0.0 Amarra.002	31.9 Folha.009	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		7	0.486	-3.1	92.5	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		8	0.556	-3.0	92.6	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		9	0.625	-2.7	92.6	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		10	0.694	-2.4	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		11	0.764	-2.3	92.8	Maco	LeftHand	0.0 Amarra.002	19.2 Folha.010	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/060-0	Pegar_maco	PickUp_Table		12	0.829	-2.3	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		0	0.000	-2.3	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		1	0.069	-2.4	92.7	Muda	LeftHand	0.0 Folha.043	46.1 Folha.042	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		2	0.139	-2.4	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		3	0.208	-2.2	93.0	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		4	0.278	-2.2	93.0	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		5	0.347	-2.6	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		6	0.417	-3.0	92.7	Muda	LeftHand	0.0 Folha.047	45.2 Folha.041	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		7	0.486	-3.1	92.5	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		8	0.556	-3.0	92.6	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		9	0.625	-2.7	92.6	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		10	0.694	-2.4	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		11	0.764	-2.3	92.8	Muda	LeftHand	0.0 Folha.041	33.1 Folha.042	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/061-0	Pegar_muda	PickUp_Table		12	0.829	-2.3	92.8	Muda	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		0	0.000	-2.3	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		1	0.069	-2.4	92.7	Regador	LeftHand	0.0 Corpo	33.5 Borda	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		2	0.139	-2.4	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		3	0.208	-2.2	93.0	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		4	0.278	-2.2	93.0	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		5	0.347	-2.6	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		6	0.417	-3.0	92.7	Regador	LeftHand	0.0 Corpo	37.3 Corpo	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		7	0.486	-3.1	92.5	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		8	0.556	-3.0	92.6	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		9	0.625	-2.7	92.6	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		10	0.694	-2.4	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		11	0.764	-2.3	92.8	Regador	LeftHand	0.0 Corpo	25.5 Corpo	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/062-0	Pegar_regador	PickUp_Table		12	0.829	-2.3	92.8	Regador	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		0	0.000	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		1	0.333	-0.6	92.7	FishingRod	RightHand	0.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		2	0.667	-0.6	91.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		3	1.000	-0.6	90.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		4	1.333	-0.6	89.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		5	1.667	-0.6	88.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		6	2.000	-0.6	88.7	FishingRod	RightHand	0.5 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		7	2.333	-0.6	88.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		8	2.667	-0.6	89.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		9	3.000	-0.6	90.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		10	3.333	-0.6	92.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		11	3.667	-0.6	92.7	FishingRod	RightHand	0.7 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/063-0	Pescar_com_vara	Fishing01_Loop		12	3.980	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		0	0.000	-2.2	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		1	0.231	8.6	91.1	Muda	RightHand	37.1 Folha.046	0.0 Folha.040	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		2	0.461	27.4	88.5	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		3	0.692	39.3	87.9	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		4	0.922	41.1	88.5	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		5	1.153	41.6	88.3	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		6	1.383	42.4	88.6	Muda	RightHand	56.2 Folha.046	0.0 Miolo.023	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		7	1.614	42.5	88.6	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		8	1.844	39.6	88.2	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		9	2.075	15.5	90.5	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		10	2.306	-1.8	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		11	2.536	-2.2	92.8	Muda	RightHand	40.1 Folha.046	0.0 Folha.046	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/064-0	Plantar_muda	Armature|Farm_PlantSeed		12	2.753	-2.2	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		0	0.000	-2.2	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		1	0.231	8.6	91.1	Enxada	RightHand	17.2 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		2	0.461	27.4	88.5	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		3	0.692	39.3	87.9	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		4	0.922	41.1	88.5	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		5	1.153	41.6	88.3	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		6	1.383	42.4	88.6	Enxada	RightHand	34.3 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		7	1.614	42.5	88.6	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		8	1.844	39.6	88.2	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		9	2.075	15.5	90.5	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		10	2.306	-1.8	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		11	2.536	-2.2	92.8	Enxada	RightHand	22.6 Lamia	0.0 Lamia	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/065-0	Preparar_cova	Armature|Farm_PlantSeed		12	2.753	-2.2	92.8	Enxada	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		0	0.000	-0.6	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		1	0.131	-0.9	89.9	FishingRod	RightHand	3.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		2	0.261	-0.5	93.8	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		3	0.392	-0.1	92.1	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		4	0.522	-0.7	91.5	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		5	0.653	-0.9	91.2	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		6	0.783	-1.0	91.1	FishingRod	RightHand	3.1 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		7	0.914	-0.9	91.2	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		8	1.044	-0.7	91.6	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		9	1.175	-0.5	92.2	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		10	1.306	-0.4	93.5	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		11	1.436	-0.3	94.1	FishingRod	RightHand	32.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/066-0	Puxar_o_peixe	HumanF@FishingPullOut01		12	1.559	-0.3	93.9	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@FishingPullOut01.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		0	0.000	-0.6	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		1	0.042	-0.6	92.9	FishingRod	RightHand	1.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		2	0.083	-0.6	92.8	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		3	0.125	-0.5	92.6	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		4	0.167	-0.5	92.5	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		5	0.208	-0.4	92.4	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		6	0.250	-0.4	92.5	FishingRod	RightHand	16.8 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		7	0.292	-0.4	92.7	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		8	0.333	-0.3	93.0	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		9	0.375	-0.3	93.3	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		10	0.417	-0.3	93.6	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		11	0.458	-0.3	93.8	FishingRod	RightHand	34.0 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/067-0	Recolher_linha	HumanF@Fishing01 - Stop		12	0.498	-0.3	93.9	FishingRod	RightHand			0.0	Assets/Kevin Iglesias/Human Animations/Animations/Female/Work/Fishing/HumanF@Fishing01 - Stop.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		0	0.000	-2.2	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		1	0.317	-1.6	92.8	Regador	RightHand	30.2 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		2	0.633	-0.9	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		3	0.950	-0.9	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		4	1.267	-0.9	92.6	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		5	1.583	-0.9	92.6	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		6	1.900	-0.9	92.6	Regador	RightHand	44.5 Crivo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		7	2.217	-1.0	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		8	2.533	-1.1	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		9	2.850	-1.0	92.6	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		10	3.167	-1.3	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		11	3.483	-2.0	92.8	Regador	RightHand	30.1 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/068-0	Regar_canteiro	Armature|Farm_Watering		12	3.781	-2.2	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		0	0.000	-2.2	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		1	0.208	-1.9	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Segurar balde)	39.6 WaterBucket (Segurar balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		2	0.417	-1.5	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		3	0.625	-1.3	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		4	0.833	-1.6	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		5	1.042	-2.0	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		6	1.250	-2.2	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Segurar balde)	39.9 WaterBucket (Segurar balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		7	1.458	-1.9	92.9	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		8	1.667	-1.5	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		9	1.875	-1.3	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		10	2.083	-1.5	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		11	2.292	-2.0	92.8	WaterBucket	LeftHand	0.0 WaterBucket (Segurar balde)	38.7 WaterBucket (Segurar balde)	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/069-0	Segurar_balde	Armature|Idle_Loop		12	2.488	-2.2	92.8	WaterBucket	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		0	0.000	-2.2	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		1	0.208	-1.9	92.8	Caixa_Mudas	RightHand	32.0 Lateral	0.0 Fundo.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		2	0.417	-1.5	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		3	0.625	-1.3	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		4	0.833	-1.6	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		5	1.042	-2.0	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		6	1.250	-2.2	92.8	Caixa_Mudas	RightHand	32.4 Lateral	0.0 Fundo.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		7	1.458	-1.9	92.9	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		8	1.667	-1.5	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		9	1.875	-1.3	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		10	2.083	-1.5	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		11	2.292	-2.0	92.8	Caixa_Mudas	RightHand	31.1 Lateral	0.0 Fundo.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/070-0	Segurar_caixa	Armature|Idle_Loop		12	2.488	-2.2	92.8	Caixa_Mudas	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		0	0.000	-2.2	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		1	0.208	-1.9	92.8	Cesto	LeftHand	0.0 Fundo	17.0 Trama.027	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		2	0.417	-1.5	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		3	0.625	-1.3	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		4	0.833	-1.6	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		5	1.042	-2.0	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		6	1.250	-2.2	92.8	Cesto	LeftHand	0.0 Fundo	17.8 Trama.027	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		7	1.458	-1.9	92.9	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		8	1.667	-1.5	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		9	1.875	-1.3	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		10	2.083	-1.5	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		11	2.292	-2.0	92.8	Cesto	LeftHand	0.0 Fundo	16.5 Trama.027	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/071-0	Segurar_cesto	Armature|Idle_Loop		12	2.488	-2.2	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		0	0.000	-2.2	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		1	0.208	-1.9	92.8	Muda	RightHand	38.8 Folha.046	0.0 Folha.044	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		2	0.417	-1.5	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		3	0.625	-1.3	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		4	0.833	-1.6	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		5	1.042	-2.0	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		6	1.250	-2.2	92.8	Muda	RightHand	39.2 Folha.046	0.0 Folha.044	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		7	1.458	-1.9	92.9	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		8	1.667	-1.5	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		9	1.875	-1.3	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		10	2.083	-1.5	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		11	2.292	-2.0	92.8	Muda	RightHand	38.0 Folha.046	0.0 Folha.044	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/072-0	Segurar_muda	Armature|Idle_Loop		12	2.488	-2.2	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		0	0.000	-2.2	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		1	0.208	-1.9	92.8	Regador	RightHand	31.0 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		2	0.417	-1.5	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		3	0.625	-1.3	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		4	0.833	-1.6	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		5	1.042	-2.0	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		6	1.250	-2.2	92.8	Regador	RightHand	31.4 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		7	1.458	-1.9	92.9	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		8	1.667	-1.5	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		9	1.875	-1.3	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		10	2.083	-1.5	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		11	2.292	-2.0	92.8	Regador	RightHand	30.3 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/073-0	Segurar_regador	Armature|Idle_Loop		12	2.488	-2.2	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		0	0.000	-4.4	60.4	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		1	0.139	-4.5	60.4	FishingRod	RightHand	0.1 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		2	0.278	-4.5	60.4	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		3	0.417	-4.5	60.4	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		4	0.556	-4.5	60.5	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		5	0.694	-4.6	60.5	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		6	0.833	-4.6	60.5	FishingRod	RightHand	0.0 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		7	0.972	-4.6	60.5	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		8	1.111	-4.6	60.5	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		9	1.250	-4.5	60.5	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		10	1.389	-4.5	60.4	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		11	1.528	-4.5	60.4	FishingRod	RightHand	0.1 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+templates/074-0	Sentado_com_vara	Armature|Sitting_Idle_Loop		12	1.658	-4.4	60.4	FishingRod	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx

@@ -1,0 +1,103 @@
+00d01a44-e3a4-4ae1-804e-c5349822e788 00d01a44-e3a4-4ae1-804e-c5349822e788 FishingThrow01/Fishing01_Loop FishingRod
+1283e3c8-66b0-4891-895f-5f8a4c2ae0f9 1283e3c8-66b0-4891-895f-5f8a4c2ae0f9 Armature|Fixing_Kneeling 
+1d226393-6a3b-471c-9211-86030d3fa2a8 1d226393-6a3b-471c-9211-86030d3fa2a8 Armature|Idle_Loop/Armature|Jog_Fwd_Loop 
+21d6df7f-9820-48eb-869c-8bfbe630db6a 21d6df7f-9820-48eb-869c-8bfbe630db6a Armature|Farm_PlantSeed Muda
+27d96f96-6eec-4499-a424-9f6e57185340 27d96f96-6eec-4499-a424-9f6e57185340 Interact/Armature|Idle_Talking_Loop/Armature|Yes 
+2ea8d1c2-2f4a-41c9-b955-7817423acf63 2ea8d1c2-2f4a-41c9-b955-7817423acf63 Armature|Fixing_Kneeling 
+2ff2cf75-2620-4879-a4dd-388982fe4033 2ff2cf75-2620-4879-a4dd-388982fe4033 Armature|Idle_Talking_Loop/Armature|Idle_Loop 
+4c31cd22-69d3-4d4a-a250-2103ccb0d201 4c31cd22-69d3-4d4a-a250-2103ccb0d201 PickUp_Table/Interact Maco
+58fa5bb3-21c6-40bf-9401-35489dff474c 58fa5bb3-21c6-40bf-9401-35489dff474c Armature|Sitting_Enter/Armature|Sitting_Idle_Loop/Armature|Sitting_Exit 
+6d3a5889-71da-4dba-a81a-b53f962c3cc9 6d3a5889-71da-4dba-a81a-b53f962c3cc9 Armature|Push_Loop 
+7f4f937b-e00c-4d05-827c-631a9bb76aa7 7f4f937b-e00c-4d05-827c-631a9bb76aa7 PickUp_Table WaterBucket
+864d3158-dbeb-43dd-8312-b23ccce8e85e 864d3158-dbeb-43dd-8312-b23ccce8e85e HumanM@Idle01-Idle02/Armature|Sitting_Enter/Armature|Sitting_Idle_Loop/Armature|Sitting_Exit/HumanM@Idle01-Idle02 
+8a518138-a132-4dd5-aa0b-47bbcfa94acf 8a518138-a132-4dd5-aa0b-47bbcfa94acf Armature|Farm_Watering Regador
+9286fa24-50da-4462-80ed-a1ca4e94a01e 9286fa24-50da-4462-80ed-a1ca4e94a01e Interact/Armature|Idle_Talking_Loop 
+9873ca80-d681-472a-be73-0185a0519d8b 9873ca80-d681-472a-be73-0185a0519d8b Armature|Fixing_Kneeling 
+9992827c-ce11-4332-8652-8c80b7cb97ee 9992827c-ce11-4332-8652-8c80b7cb97ee Interact/PickUp_Table/Armature|Idle_Loop 
+a63fd0ee-2497-43b5-a6eb-7bbc4c67d100 a63fd0ee-2497-43b5-a6eb-7bbc4c67d100 PickUp_Table Caixa_Mudas
+b1dd3162-6082-4bed-b9d3-e79198f66dd2 b1dd3162-6082-4bed-b9d3-e79198f66dd2 Armature|Farm_Harvest Cesto
+b356b534-0621-4a63-a7ae-16aae75021d5 b356b534-0621-4a63-a7ae-16aae75021d5 Interact 
+bc7cb92b-f331-4a06-bc28-f2f3e92860bb bc7cb92b-f331-4a06-bc28-f2f3e92860bb PickUp_Table/Interact 
+be37e1c2-3786-4ef8-b500-39a9dd75bf4f be37e1c2-3786-4ef8-b500-39a9dd75bf4f Armature|Farm_Harvest Maco
+bef6741c-6ad8-468c-b64c-56457023d9df bef6741c-6ad8-468c-b64c-56457023d9df Armature|Sitting_Enter/Armature|Sitting_Idle_Loop/Armature|Sitting_Exit 
+c606c7ee-579c-40ef-a10c-310ea5aec69a c606c7ee-579c-40ef-a10c-310ea5aec69a Armature|Sitting_Enter/Armature|Sitting_Idle_Loop/Armature|Sitting_Exit 
+c7fa6459-730d-439a-8311-b1f2eb2fdaf3 c7fa6459-730d-439a-8311-b1f2eb2fdaf3 Interact/HumanF@Talk01/Armature|Idle_Loop 
+d999edc4-5ff3-4d5f-b169-0fae053586db d999edc4-5ff3-4d5f-b169-0fae053586db Armature|Sitting_Enter/Armature|Sitting_Idle_Loop/Armature|Sitting_Exit 
+e117a1a2-7eb8-479d-bd17-135e14fa44c8 e117a1a2-7eb8-479d-bd17-135e14fa44c8 Armature|Idle_Loop/Interact/Armature|Yes 
+e6373a93-1146-4eb9-a536-083bacb11315 e6373a93-1146-4eb9-a536-083bacb11315 Interact Caixa_Mudas
+ef1611f5-4286-4c79-95b6-ce6a78e4c26b ef1611f5-4286-4c79-95b6-ce6a78e4c26b Armature|Idle_Loop/Interact/Armature|Yes 
+f29fb453-7b5c-43a6-a0a9-21235a9261b6 f29fb453-7b5c-43a6-a0a9-21235a9261b6 FishingThrow01/Fishing01_Loop FishingRod
+Ajeitar_caixa Interact Caixa_Mudas
+Ajustar_enxada Armature|Fixing_Kneeling Enxada
+Alca_Caminhar_Balde Armature|Walk_Loop WaterBucket
+Alca_Caminhar_Cesto Armature|Walk_Loop Cesto
+Alca_Caminhar_Regador Armature|Walk_Loop Regador
+Alca_Pegar_Balde PickUp_Table WaterBucket
+Alca_Pegar_Cesto PickUp_Table Cesto
+Alca_Pegar_Regador PickUp_Table Regador
+Alca_Segurar_Balde Armature|Idle_Loop WaterBucket
+Alca_Segurar_Cesto Armature|Idle_Loop Cesto
+Alca_Segurar_Regador Armature|Idle_Loop Regador
+Brigar_com_o_peixe HumanF@FishingFighting01 FishingRod
+Caminhar_com_balde Armature|Walk_Loop WaterBucket
+Caminhar_com_cesto Armature|Walk_Loop Cesto
+Caminhar_com_enxada Armature|Walk_Loop Enxada
+Caminhar_com_maco Armature|Walk_Loop Maco
+Caminhar_com_muda Armature|Walk_Loop Muda
+Caminhar_com_regador Armature|Walk_Loop Regador
+Caminhar_com_vara Armature|Walk_Loop FishingRod
+Capinar Armature|TreeChopping_Loop Enxada
+Carregar_balde_agachado Armature|Crouch_Fwd_Loop WaterBucket
+Carregar_caixa Armature|Walk_Carry_Loop Caixa_Mudas
+Carregar_cesto Armature|Walk_Carry_Loop Cesto
+Cesto_conversando Armature|Idle_Talking_Loop Cesto
+Colher_maco Armature|Farm_Harvest Maco
+Colher_no_cesto Armature|Farm_Harvest Cesto
+Descansar_com_enxada Armature|Idle_Loop Enxada
+Descarregar_mudas Armature|Farm_PlantSeed Caixa_Mudas
+Despejar_balde Armature|Farm_Watering WaterBucket
+Entregar_balde Interact WaterBucket
+Entregar_cesto Interact Cesto
+Erguer_a_pesca HumanF@FishingPullOut02 - Loop FishingRod
+Esperar_com_vara Armature|Idle_Loop FishingRod
+Iniciar_pesca HumanF@Fishing01 - Begin FishingRod
+Item_na_mao_Caminhar_Atadura Armature|Walk_Loop Atadura
+Item_na_mao_Caminhar_Bola Armature|Walk_Loop Bola
+Item_na_mao_Caminhar_Giz Armature|Walk_Loop Giz
+Item_na_mao_Caminhar_Lapis Armature|Walk_Loop Lapis
+Item_na_mao_Caminhar_Pao Armature|Walk_Loop Pao
+Item_na_mao_Caminhar_Peixe Armature|Walk_Loop Peixe
+Item_na_mao_Pegar_Atadura PickUp_Table Atadura
+Item_na_mao_Pegar_Bola PickUp_Table Bola
+Item_na_mao_Pegar_Giz PickUp_Table Giz
+Item_na_mao_Pegar_Lapis PickUp_Table Lapis
+Item_na_mao_Pegar_Pao PickUp_Table Pao
+Item_na_mao_Pegar_Peixe PickUp_Table Peixe
+Item_na_mao_Segurar_Atadura Armature|Idle_Loop Atadura
+Item_na_mao_Segurar_Bola Armature|Idle_Loop Bola
+Item_na_mao_Segurar_Giz Armature|Idle_Loop Giz
+Item_na_mao_Segurar_Lapis Armature|Idle_Loop Lapis
+Item_na_mao_Segurar_Pao Armature|Idle_Loop Pao
+Item_na_mao_Segurar_Peixe Armature|Idle_Loop Peixe
+Lancar_a_vara FishingThrow01 FishingRod
+Maco_conversando Armature|Idle_Talking_Loop Maco
+Mostrar_muda Interact Muda
+Oferecer_maco Interact Maco
+Pegar_balde PickUp_Table WaterBucket
+Pegar_caixa PickUp_Table Caixa_Mudas
+Pegar_cesto PickUp_Table Cesto
+Pegar_maco PickUp_Table Maco
+Pegar_muda PickUp_Table Muda
+Pegar_regador PickUp_Table Regador
+Pescar_com_vara Fishing01_Loop FishingRod
+Plantar_muda Armature|Farm_PlantSeed Muda
+Preparar_cova Armature|Farm_PlantSeed Enxada
+Puxar_o_peixe HumanF@FishingPullOut01 FishingRod
+Recolher_linha HumanF@Fishing01 - Stop FishingRod
+Regar_canteiro Armature|Farm_Watering Regador
+Segurar_balde Armature|Idle_Loop WaterBucket
+Segurar_caixa Armature|Idle_Loop Caixa_Mudas
+Segurar_cesto Armature|Idle_Loop Cesto
+Segurar_muda Armature|Idle_Loop Muda
+Segurar_regador Armature|Idle_Loop Regador
+Sentado_com_vara Armature|Sitting_Idle_Loop FishingRod

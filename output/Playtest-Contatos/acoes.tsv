@@ -1,0 +1,755 @@
+chave	nome_ou_id	clipe	fase	amostra	tempo_clipe_s	corpo_plano_cm	quadril_cm	objeto	mao	objeto_E	objeto_D	raiz_cm	origem_clipe
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	0	0.000	-0.7	95.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	1	0.108	-0.5	94.1	FishingRod	RightHand	58.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	2	0.217	-0.7	94.6	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	3	0.325	-0.8	94.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	4	0.433	-1.0	94.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	5	0.542	-1.1	90.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	6	0.650	-1.0	90.3	FishingRod	RightHand	53.4 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	7	0.758	-0.8	90.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	8	0.867	-0.7	91.6	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	9	0.975	-0.5	92.4	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	10	1.083	-0.5	92.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	11	1.192	-0.5	93.0	FishingRod	RightHand	0.1 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-0	00d01a44-e3a4-4ae1-804e-c5349822e788	FishingThrow01	execute	12	1.294	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	0	0.000	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	1	0.333	-0.6	92.7	FishingRod	RightHand	0.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	2	0.667	-0.6	91.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	3	1.000	-0.6	90.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	4	1.333	-0.6	89.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	5	1.667	-0.6	88.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	6	2.000	-0.6	88.7	FishingRod	RightHand	0.5 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	7	2.333	-0.6	88.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	8	2.667	-0.6	89.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	9	3.000	-0.6	90.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	10	3.333	-0.6	92.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	11	3.667	-0.6	92.7	FishingRod	RightHand	0.7 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/001-1	00d01a44-e3a4-4ae1-804e-c5349822e788	Fishing01_Loop	execute	12	3.980	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	0	0.000	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	1	0.433	24.0	89.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	2	0.867	39.2	90.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	3	1.300	39.7	90.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	4	1.733	39.5	90.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	5	2.167	39.2	90.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	6	2.600	39.0	90.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	7	3.033	39.5	90.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	8	3.467	39.7	90.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	9	3.900	39.6	91.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	10	4.333	39.2	92.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	11	4.767	-2.0	93.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/002-0	1283e3c8-66b0-4891-895f-5f8a4c2ae0f9	Armature|Fixing_Kneeling	execute	12	5.174	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	1	0.208	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	2	0.417	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	3	0.625	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	4	0.833	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	5	1.042	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	6	1.250	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	7	1.458	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	8	1.667	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	9	1.875	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	10	2.083	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	11	2.292	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-0	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Idle_Loop	execute	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	0	0.000	-0.9	87.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	1	0.078	10.2	86.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	2	0.156	7.5	86.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	3	0.233	13.0	86.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	4	0.311	11.2	86.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	5	0.389	3.9	86.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	6	0.467	-1.2	86.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	7	0.544	9.7	86.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	8	0.622	6.9	86.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	9	0.700	11.4	85.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	10	0.778	11.5	85.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	11	0.856	3.9	86.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/003-1	1d226393-6a3b-471c-9211-86030d3fa2a8	Armature|Jog_Fwd_Loop	execute	12	0.929	-0.8	87.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	0	0.000	-2.2	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	1	0.231	8.6	91.1	Muda	RightHand	37.1 Folha.046	0.0 Folha.040	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	2	0.461	27.4	88.5	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	3	0.692	39.3	87.9	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	4	0.922	41.1	88.5	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	5	1.153	41.6	88.3	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	6	1.383	42.4	88.6	Muda	RightHand	56.2 Folha.046	0.0 Miolo.023	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	7	1.614	42.5	88.6	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	8	1.844	39.6	88.2	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	9	2.075	15.5	90.5	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	10	2.306	-1.8	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	11	2.536	-2.2	92.8	Muda	RightHand	40.1 Folha.046	0.0 Folha.046	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/004-0	21d6df7f-9820-48eb-869c-8bfbe630db6a	Armature|Farm_PlantSeed	execute	12	2.753	-2.2	92.8	Muda	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	1	0.167	-1.9	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	2	0.333	-1.5	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	3	0.500	-1.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	4	0.667	-2.1	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	5	0.833	-2.5	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	6	1.000	-2.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	7	1.167	-2.4	92.6					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	8	1.333	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	9	1.500	-2.1	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	10	1.667	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	11	1.833	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-0	27d96f96-6eec-4499-a424-9f6e57185340	Interact	execute	12	1.990	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	0	0.000	-2.0	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	1	0.244	-1.7	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	2	0.489	-1.4	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	3	0.733	-1.4	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	4	0.978	-1.6	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	5	1.222	-1.7	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	6	1.467	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	7	1.711	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	8	1.956	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	9	2.200	-1.4	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	10	2.444	-1.7	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	11	2.689	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-1	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Idle_Talking_Loop	execute	12	2.919	-2.0	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	1	0.208	-3.3	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	2	0.417	-3.9	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	3	0.625	-2.0	92.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	4	0.833	-2.3	92.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	5	1.042	-2.7	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	6	1.250	-2.9	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	7	1.458	-2.9	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	8	1.667	-2.8	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	9	1.875	-2.4	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	10	2.083	-2.2	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	11	2.292	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/005-2	27d96f96-6eec-4499-a424-9f6e57185340	Armature|Yes	execute	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	0	0.000	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	1	0.433	24.0	89.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	2	0.867	39.2	90.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	3	1.300	39.7	90.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	4	1.733	39.5	90.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	5	2.167	39.2	90.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	6	2.600	39.0	90.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	7	3.033	39.5	90.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	8	3.467	39.7	90.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	9	3.900	39.6	91.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	10	4.333	39.2	92.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	11	4.767	-2.0	93.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/006-0	2ea8d1c2-2f4a-41c9-b955-7817423acf63	Armature|Fixing_Kneeling	execute	12	5.174	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	0	0.000	-2.0	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	1	0.244	-1.7	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	2	0.489	-1.4	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	3	0.733	-1.4	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	4	0.978	-1.6	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	5	1.222	-1.7	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	6	1.467	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	7	1.711	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	8	1.956	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	9	2.200	-1.4	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	10	2.444	-1.7	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	11	2.689	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-0	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Talking_Loop	execute	12	2.919	-2.0	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	1	0.208	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	2	0.417	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	3	0.625	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	4	0.833	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	5	1.042	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	6	1.250	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	7	1.458	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	8	1.667	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	9	1.875	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	10	2.083	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	11	2.292	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/007-1	2ff2cf75-2620-4879-a4dd-388982fe4033	Armature|Idle_Loop	execute	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	0	0.000	-2.3	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	1	0.069	-2.4	92.7	Maco	LeftHand	0.0 Amarra.002	29.2 Folha.010	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	2	0.139	-2.4	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	3	0.208	-2.2	93.0	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	4	0.278	-2.2	93.0	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	5	0.347	-2.6	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	6	0.417	-3.0	92.7	Maco	LeftHand	0.0 Amarra.002	31.9 Folha.009	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	7	0.486	-3.1	92.5	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	8	0.556	-3.0	92.6	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	9	0.625	-2.7	92.6	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	10	0.694	-2.4	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	11	0.764	-2.3	92.8	Maco	LeftHand	0.0 Amarra.002	19.2 Folha.010	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-0	4c31cd22-69d3-4d4a-a250-2103ccb0d201	PickUp_Table	execute	12	0.829	-2.3	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	0	0.000	-2.3	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	1	0.167	-1.9	92.8	Maco	LeftHand	0.0 Amarra.002	22.6 Folha.011	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	2	0.333	-1.5	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	3	0.500	-1.7	92.4	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	4	0.667	-2.1	92.3	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	5	0.833	-2.5	92.3	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	6	1.000	-2.7	92.4	Maco	LeftHand	0.0 Amarra.002	49.0 Folha.011	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	7	1.167	-2.4	92.6	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	8	1.333	-2.2	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	9	1.500	-2.1	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	10	1.667	-2.2	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	11	1.833	-2.3	92.8	Maco	LeftHand	0.0 Amarra.002	22.2 Folha.010	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/008-1	4c31cd22-69d3-4d4a-a250-2103ccb0d201	Interact	execute	12	1.990	-2.3	92.8	Maco	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	1	0.108	-2.7	92.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	2	0.217	-3.3	90.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	3	0.325	-3.8	88.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	4	0.433	-4.0	85.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	5	0.542	-4.2	79.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	6	0.650	-4.6	71.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	7	0.758	-5.0	65.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	8	0.867	-5.5	60.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	9	0.975	-5.3	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	10	1.083	-4.8	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	11	1.192	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-0	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Enter	enter	12	1.294	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	0	0.000	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	1	0.139	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	2	0.278	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	3	0.417	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	4	0.556	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	5	0.694	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	6	0.833	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	7	0.972	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	8	1.111	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	9	1.250	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	10	1.389	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	11	1.528	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-1	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Idle_Loop	execute	12	1.658	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	0	0.000	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	1	0.086	-5.2	59.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	2	0.172	-6.6	59.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	3	0.258	-7.3	60.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	4	0.344	-7.3	63.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	5	0.431	-6.6	68.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	6	0.517	-5.3	74.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	7	0.603	-4.3	80.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	8	0.689	-3.6	86.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	9	0.775	-3.2	89.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	10	0.861	-2.9	91.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	11	0.947	-2.6	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/009-2	58fa5bb3-21c6-40bf-9401-35489dff474c	Armature|Sitting_Exit	exit	12	1.028	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	0	0.000	-1.6	73.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	1	0.222	0.1	73.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	2	0.444	2.6	73.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	3	0.667	4.1	73.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	4	0.889	3.4	72.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	5	1.111	2.5	73.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	6	1.333	1.0	72.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	7	1.556	-0.2	72.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	8	1.778	1.7	72.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	9	2.000	2.9	72.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	10	2.222	2.1	72.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	11	2.444	-0.5	72.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/010-0	6d3a5889-71da-4dba-a81a-b53f962c3cc9	Armature|Push_Loop	execute	12	2.653	-1.7	73.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	0	0.000	-2.3	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	1	0.069	-2.4	92.7	WaterBucket	LeftHand	0.0 WaterBucket(Clone)	46.4 WaterBucket(Clone)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	2	0.139	-2.4	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	3	0.208	-2.2	93.0	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	4	0.278	-2.2	93.0	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	5	0.347	-2.6	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	6	0.417	-3.0	92.7	WaterBucket	LeftHand	0.0 WaterBucket(Clone)	41.5 WaterBucket(Clone)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	7	0.486	-3.1	92.5	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	8	0.556	-3.0	92.6	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	9	0.625	-2.7	92.6	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	10	0.694	-2.4	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	11	0.764	-2.3	92.8	WaterBucket	LeftHand	0.0 WaterBucket(Clone)	29.3 WaterBucket(Clone)	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/011-0	7f4f937b-e00c-4d05-827c-631a9bb76aa7	PickUp_Table	execute	12	0.829	-2.3	92.8	WaterBucket	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	0	0.000	-0.5	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	1	0.056	-0.4	94.1					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	2	0.111	-0.2	94.3					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	3	0.167	0.0	94.6					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	4	0.222	0.1	94.7					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	5	0.278	0.1	94.7					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	6	0.333	0.1	94.6					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	7	0.389	0.0	94.4					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	8	0.444	-0.1	94.2					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	9	0.500	-0.2	94.1					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	10	0.556	-0.3	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	11	0.611	-0.3	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-0	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	enter	12	0.663	-0.3	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	1	0.108	-2.7	92.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	2	0.217	-3.3	90.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	3	0.325	-3.8	88.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	4	0.433	-4.0	85.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	5	0.542	-4.2	79.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	6	0.650	-4.6	71.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	7	0.758	-5.0	65.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	8	0.867	-5.5	60.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	9	0.975	-5.3	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	10	1.083	-4.8	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	11	1.192	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-1	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Enter	enter	12	1.294	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	0	0.000	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	1	0.139	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	2	0.278	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	3	0.417	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	4	0.556	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	5	0.694	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	6	0.833	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	7	0.972	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	8	1.111	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	9	1.250	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	10	1.389	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	11	1.528	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-2	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Idle_Loop	execute	12	1.658	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	0	0.000	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	1	0.086	-5.2	59.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	2	0.172	-6.6	59.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	3	0.258	-7.3	60.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	4	0.344	-7.3	63.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	5	0.431	-6.6	68.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	6	0.517	-5.3	74.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	7	0.603	-4.3	80.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	8	0.689	-3.6	86.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	9	0.775	-3.2	89.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	10	0.861	-2.9	91.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	11	0.947	-2.6	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-3	864d3158-dbeb-43dd-8312-b23ccce8e85e	Armature|Sitting_Exit	exit	12	1.028	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	0	0.000	-0.5	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	1	0.056	-0.4	94.1					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	2	0.111	-0.2	94.3					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	3	0.167	0.0	94.6					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	4	0.222	0.1	94.7					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	5	0.278	0.1	94.7					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	6	0.333	0.1	94.6					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	7	0.389	0.0	94.4					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	8	0.444	-0.1	94.2					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	9	0.500	-0.2	94.1					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	10	0.556	-0.3	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	11	0.611	-0.3	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/012-4	864d3158-dbeb-43dd-8312-b23ccce8e85e	HumanM@Idle01-Idle02	exit	12	0.663	-0.3	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanM@Idle01-Idle02.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	0	0.000	-2.2	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	1	0.317	-1.6	92.8	Regador	RightHand	30.2 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	2	0.633	-0.9	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	3	0.950	-0.9	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	4	1.267	-0.9	92.6	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	5	1.583	-0.9	92.6	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	6	1.900	-0.9	92.6	Regador	RightHand	44.5 Crivo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	7	2.217	-1.0	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	8	2.533	-1.1	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	9	2.850	-1.0	92.6	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	10	3.167	-1.3	92.7	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	11	3.483	-2.0	92.8	Regador	RightHand	30.1 Corpo	0.0 Corpo	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/013-0	8a518138-a132-4dd5-aa0b-47bbcfa94acf	Armature|Farm_Watering	execute	12	3.781	-2.2	92.8	Regador	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	1	0.167	-1.9	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	2	0.333	-1.5	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	3	0.500	-1.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	4	0.667	-2.1	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	5	0.833	-2.5	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	6	1.000	-2.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	7	1.167	-2.4	92.6					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	8	1.333	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	9	1.500	-2.1	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	10	1.667	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	11	1.833	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-0	9286fa24-50da-4462-80ed-a1ca4e94a01e	Interact	execute	12	1.990	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	0	0.000	-2.0	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	1	0.244	-1.7	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	2	0.489	-1.4	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	3	0.733	-1.4	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	4	0.978	-1.6	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	5	1.222	-1.7	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	6	1.467	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	7	1.711	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	8	1.956	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	9	2.200	-1.4	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	10	2.444	-1.7	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	11	2.689	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/014-1	9286fa24-50da-4462-80ed-a1ca4e94a01e	Armature|Idle_Talking_Loop	execute	12	2.919	-2.0	93.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	0	0.000	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	1	0.433	24.0	89.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	2	0.867	39.2	90.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	3	1.300	39.7	90.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	4	1.733	39.5	90.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	5	2.167	39.2	90.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	6	2.600	39.0	90.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	7	3.033	39.5	90.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	8	3.467	39.7	90.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	9	3.900	39.6	91.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	10	4.333	39.2	92.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	11	4.767	-2.0	93.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/015-0	9873ca80-d681-472a-be73-0185a0519d8b	Armature|Fixing_Kneeling	execute	12	5.174	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	1	0.167	-1.9	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	2	0.333	-1.5	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	3	0.500	-1.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	4	0.667	-2.1	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	5	0.833	-2.5	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	6	1.000	-2.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	7	1.167	-2.4	92.6					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	8	1.333	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	9	1.500	-2.1	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	10	1.667	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	11	1.833	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-0	9992827c-ce11-4332-8652-8c80b7cb97ee	Interact	execute	12	1.990	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	1	0.069	-2.4	92.7					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	2	0.139	-2.4	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	3	0.208	-2.2	93.0					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	4	0.278	-2.2	93.0					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	5	0.347	-2.6	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	6	0.417	-3.0	92.7					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	7	0.486	-3.1	92.5					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	8	0.556	-3.0	92.6					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	9	0.625	-2.7	92.6					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	10	0.694	-2.4	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	11	0.764	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-1	9992827c-ce11-4332-8652-8c80b7cb97ee	PickUp_Table	execute	12	0.829	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	1	0.208	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	2	0.417	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	3	0.625	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	4	0.833	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	5	1.042	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	6	1.250	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	7	1.458	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	8	1.667	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	9	1.875	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	10	2.083	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	11	2.292	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/016-2	9992827c-ce11-4332-8652-8c80b7cb97ee	Armature|Idle_Loop	execute	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	0	0.000	-2.3	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	1	0.069	-2.4	92.7	Caixa_Mudas	LeftHand	0.0 Fundo.001	38.7 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	2	0.139	-2.4	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	3	0.208	-2.2	93.0	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	4	0.278	-2.2	93.0	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	5	0.347	-2.6	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	6	0.417	-3.0	92.7	Caixa_Mudas	LeftHand	0.0 Fundo.001	33.4 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	7	0.486	-3.1	92.5	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	8	0.556	-3.0	92.6	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	9	0.625	-2.7	92.6	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	10	0.694	-2.4	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	11	0.764	-2.3	92.8	Caixa_Mudas	LeftHand	0.0 Fundo.001	27.5 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/017-0	a63fd0ee-2497-43b5-a6eb-7bbc4c67d100	PickUp_Table	execute	12	0.829	-2.3	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	0	0.000	-2.2	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	1	0.208	2.6	92.4	Cesto	LeftHand	0.0 Fundo	16.2 Trama.027	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	2	0.417	13.7	95.1	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	3	0.625	22.6	101.1	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	4	0.833	21.5	103.3	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	5	1.042	24.7	101.5	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	6	1.250	25.3	101.3	Cesto	LeftHand	0.0 Fundo	34.5 Trama.016	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	7	1.458	16.7	98.7	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	8	1.667	15.8	94.4	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	9	1.875	8.7	91.1	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	10	2.083	2.2	92.0	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	11	2.292	-2.1	92.8	Cesto	LeftHand	0.0 Fundo	17.9 Trama.027	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/018-0	b1dd3162-6082-4bed-b9d3-e79198f66dd2	Armature|Farm_Harvest	execute	12	2.488	-2.2	92.8	Cesto	LeftHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	1	0.167	-1.9	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	2	0.333	-1.5	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	3	0.500	-1.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	4	0.667	-2.1	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	5	0.833	-2.5	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	6	1.000	-2.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	7	1.167	-2.4	92.6					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	8	1.333	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	9	1.500	-2.1	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	10	1.667	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	11	1.833	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/019-0	b356b534-0621-4a63-a7ae-16aae75021d5	Interact	execute	12	1.990	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	1	0.069	-2.4	92.7					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	2	0.139	-2.4	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	3	0.208	-2.2	93.0					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	4	0.278	-2.2	93.0					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	5	0.347	-2.6	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	6	0.417	-3.0	92.7					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	7	0.486	-3.1	92.5					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	8	0.556	-3.0	92.6					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	9	0.625	-2.7	92.6					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	10	0.694	-2.4	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	11	0.764	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-0	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	PickUp_Table	execute	12	0.829	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/PickUp_Table.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	1	0.167	-1.9	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	2	0.333	-1.5	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	3	0.500	-1.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	4	0.667	-2.1	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	5	0.833	-2.5	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	6	1.000	-2.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	7	1.167	-2.4	92.6					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	8	1.333	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	9	1.500	-2.1	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	10	1.667	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	11	1.833	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/020-1	bc7cb92b-f331-4a06-bc28-f2f3e92860bb	Interact	execute	12	1.990	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	0	0.000	-2.2	92.8	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	1	0.208	2.6	92.4	Maco	RightHand	31.7 Folha.014	0.0 Folha.010	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	2	0.417	13.7	95.1	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	3	0.625	22.6	101.1	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	4	0.833	21.5	103.3	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	5	1.042	24.7	101.5	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	6	1.250	25.3	101.3	Maco	RightHand	40.3 Folha.008	0.0 Amarra.002	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	7	1.458	16.7	98.7	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	8	1.667	15.8	94.4	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	9	1.875	8.7	91.1	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	10	2.083	2.2	92.0	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	11	2.292	-2.1	92.8	Maco	RightHand	33.7 Folha.014	0.0 Talo.001	0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/021-0	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	Armature|Farm_Harvest	execute	12	2.488	-2.2	92.8	Maco	RightHand			0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	1	0.108	-2.7	92.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	2	0.217	-3.3	90.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	3	0.325	-3.8	88.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	4	0.433	-4.0	85.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	5	0.542	-4.2	79.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	6	0.650	-4.6	71.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	7	0.758	-5.0	65.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	8	0.867	-5.5	60.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	9	0.975	-5.3	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	10	1.083	-4.8	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	11	1.192	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-0	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Enter	enter	12	1.294	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	0	0.000	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	1	0.139	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	2	0.278	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	3	0.417	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	4	0.556	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	5	0.694	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	6	0.833	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	7	0.972	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	8	1.111	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	9	1.250	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	10	1.389	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	11	1.528	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-1	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Idle_Loop	execute	12	1.658	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	0	0.000	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	1	0.086	-5.2	59.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	2	0.172	-6.6	59.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	3	0.258	-7.3	60.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	4	0.344	-7.3	63.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	5	0.431	-6.6	68.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	6	0.517	-5.3	74.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	7	0.603	-4.3	80.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	8	0.689	-3.6	86.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	9	0.775	-3.2	89.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	10	0.861	-2.9	91.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	11	0.947	-2.6	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/022-2	bef6741c-6ad8-468c-b64c-56457023d9df	Armature|Sitting_Exit	exit	12	1.028	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	1	0.108	-2.7	92.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	2	0.217	-3.3	90.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	3	0.325	-3.8	88.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	4	0.433	-4.0	85.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	5	0.542	-4.2	79.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	6	0.650	-4.6	71.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	7	0.758	-5.0	65.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	8	0.867	-5.5	60.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	9	0.975	-5.3	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	10	1.083	-4.8	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	11	1.192	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-0	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Enter	enter	12	1.294	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	0	0.000	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	1	0.139	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	2	0.278	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	3	0.417	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	4	0.556	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	5	0.694	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	6	0.833	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	7	0.972	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	8	1.111	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	9	1.250	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	10	1.389	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	11	1.528	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-1	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Idle_Loop	execute	12	1.658	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	0	0.000	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	1	0.086	-5.2	59.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	2	0.172	-6.6	59.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	3	0.258	-7.3	60.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	4	0.344	-7.3	63.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	5	0.431	-6.6	68.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	6	0.517	-5.3	74.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	7	0.603	-4.3	80.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	8	0.689	-3.6	86.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	9	0.775	-3.2	89.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	10	0.861	-2.9	91.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	11	0.947	-2.6	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/023-2	c606c7ee-579c-40ef-a10c-310ea5aec69a	Armature|Sitting_Exit	exit	12	1.028	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	1	0.167	-1.9	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	2	0.333	-1.5	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	3	0.500	-1.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	4	0.667	-2.1	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	5	0.833	-2.5	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	6	1.000	-2.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	7	1.167	-2.4	92.6					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	8	1.333	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	9	1.500	-2.1	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	10	1.667	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	11	1.833	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-0	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Interact	execute	12	1.990	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	0	0.000	-0.7	95.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	1	0.189	-0.8	94.7					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	2	0.378	-0.9	94.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	3	0.567	-0.8	93.2					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	4	0.756	-0.6	92.4					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	5	0.944	-0.6	91.9					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	6	1.133	-0.6	91.9					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	7	1.322	-0.8	92.1					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	8	1.511	-0.8	92.7					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	9	1.700	-0.5	93.5					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	10	1.889	-0.7	94.3					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	11	2.078	-0.7	94.8					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-1	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	HumanF@Talk01	execute	12	2.255	-0.7	95.0					0.0	Assets/ThirdParty/Kevin Iglesias/Human Basic Motions FREE/HumanF@Talk01.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	1	0.208	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	2	0.417	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	3	0.625	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	4	0.833	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	5	1.042	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	6	1.250	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	7	1.458	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	8	1.667	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	9	1.875	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	10	2.083	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	11	2.292	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/024-2	c7fa6459-730d-439a-8311-b1f2eb2fdaf3	Armature|Idle_Loop	execute	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	1	0.108	-2.7	92.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	2	0.217	-3.3	90.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	3	0.325	-3.8	88.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	4	0.433	-4.0	85.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	5	0.542	-4.2	79.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	6	0.650	-4.6	71.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	7	0.758	-5.0	65.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	8	0.867	-5.5	60.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	9	0.975	-5.3	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	10	1.083	-4.8	60.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	11	1.192	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-0	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Enter	enter	12	1.294	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	0	0.000	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	1	0.139	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	2	0.278	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	3	0.417	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	4	0.556	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	5	0.694	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	6	0.833	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	7	0.972	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	8	1.111	-4.6	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	9	1.250	-4.5	60.5					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	10	1.389	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	11	1.528	-4.5	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-1	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Idle_Loop	execute	12	1.658	-4.4	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	0	0.000	-4.2	60.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	1	0.086	-5.2	59.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	2	0.172	-6.6	59.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	3	0.258	-7.3	60.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	4	0.344	-7.3	63.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	5	0.431	-6.6	68.6					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	6	0.517	-5.3	74.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	7	0.603	-4.3	80.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	8	0.689	-3.6	86.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	9	0.775	-3.2	89.4					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	10	0.861	-2.9	91.2					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	11	0.947	-2.6	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/025-2	d999edc4-5ff3-4d5f-b169-0fae053586db	Armature|Sitting_Exit	exit	12	1.028	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	1	0.208	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	2	0.417	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	3	0.625	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	4	0.833	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	5	1.042	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	6	1.250	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	7	1.458	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	8	1.667	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	9	1.875	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	10	2.083	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	11	2.292	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-0	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Idle_Loop	enter	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	1	0.167	-1.9	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	2	0.333	-1.5	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	3	0.500	-1.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	4	0.667	-2.1	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	5	0.833	-2.5	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	6	1.000	-2.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	7	1.167	-2.4	92.6					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	8	1.333	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	9	1.500	-2.1	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	10	1.667	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	11	1.833	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-1	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Interact	execute	12	1.990	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	1	0.208	-3.3	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	2	0.417	-3.9	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	3	0.625	-2.0	92.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	4	0.833	-2.3	92.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	5	1.042	-2.7	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	6	1.250	-2.9	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	7	1.458	-2.9	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	8	1.667	-2.8	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	9	1.875	-2.4	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	10	2.083	-2.2	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	11	2.292	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/026-2	e117a1a2-7eb8-479d-bd17-135e14fa44c8	Armature|Yes	exit	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	0	0.000	-2.3	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	1	0.167	-1.9	92.8	Caixa_Mudas	LeftHand	0.0 Terra.001	24.6 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	2	0.333	-1.5	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	3	0.500	-1.7	92.4	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	4	0.667	-2.1	92.3	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	5	0.833	-2.5	92.3	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	6	1.000	-2.7	92.4	Caixa_Mudas	LeftHand	0.0 Terra.001	55.9 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	7	1.167	-2.4	92.6	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	8	1.333	-2.2	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	9	1.500	-2.1	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	10	1.667	-2.2	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	11	1.833	-2.3	92.8	Caixa_Mudas	LeftHand	0.0 Fundo.001	28.4 Lateral.001	0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/027-0	e6373a93-1146-4eb9-a536-083bacb11315	Interact	execute	12	1.990	-2.3	92.8	Caixa_Mudas	LeftHand			0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	1	0.208	-1.9	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	2	0.417	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	3	0.625	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	4	0.833	-1.6	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	5	1.042	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	6	1.250	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	7	1.458	-1.9	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	8	1.667	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	9	1.875	-1.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	10	2.083	-1.5	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	11	2.292	-2.0	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-0	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Idle_Loop	execute	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library/UAL1_Standard.fbx
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	0	0.000	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	1	0.167	-1.9	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	2	0.333	-1.5	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	3	0.500	-1.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	4	0.667	-2.1	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	5	0.833	-2.5	92.3					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	6	1.000	-2.7	92.4					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	7	1.167	-2.4	92.6					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	8	1.333	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	9	1.500	-2.1	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	10	1.667	-2.2	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	11	1.833	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-1	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Interact	execute	12	1.990	-2.3	92.8					0.0	Assets/_Project/Art/Animations/Tools/Interact.anim
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	0	0.000	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	1	0.208	-3.3	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	2	0.417	-3.9	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	3	0.625	-2.0	92.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	4	0.833	-2.3	92.0					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	5	1.042	-2.7	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	6	1.250	-2.9	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	7	1.458	-2.9	92.1					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	8	1.667	-2.8	92.3					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	9	1.875	-2.4	92.7					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	10	2.083	-2.2	92.9					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	11	2.292	-2.3	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/028-2	ef1611f5-4286-4c79-95b6-ce6a78e4c26b	Armature|Yes	execute	12	2.488	-2.2	92.8					0.0	Assets/ThirdParty/Quaternius/Universal Animation Library 2/UAL2_Standard.fbx
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	0	0.000	-0.7	95.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	1	0.108	-0.5	94.1	FishingRod	RightHand	58.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	2	0.217	-0.7	94.6	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	3	0.325	-0.8	94.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	4	0.433	-1.0	94.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	5	0.542	-1.1	90.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	6	0.650	-1.0	90.3	FishingRod	RightHand	53.4 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	7	0.758	-0.8	90.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	8	0.867	-0.7	91.6	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	9	0.975	-0.5	92.4	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	10	1.083	-0.5	92.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	11	1.192	-0.5	93.0	FishingRod	RightHand	0.1 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-0	f29fb453-7b5c-43a6-a0a9-21235a9261b6	FishingThrow01	execute	12	1.294	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/FishingThrow01.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	0	0.000	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	1	0.333	-0.6	92.7	FishingRod	RightHand	0.6 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	2	0.667	-0.6	91.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	3	1.000	-0.6	90.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	4	1.333	-0.6	89.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	5	1.667	-0.6	88.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	6	2.000	-0.6	88.7	FishingRod	RightHand	0.5 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	7	2.333	-0.6	88.9	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	8	2.667	-0.6	89.7	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	9	3.000	-0.6	90.8	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	10	3.333	-0.6	92.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	11	3.667	-0.6	92.7	FishingRod	RightHand	0.7 TripoFishingRod	0.0 TripoFishingRod	0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim
+acoes/029-1	f29fb453-7b5c-43a6-a0a9-21235a9261b6	Fishing01_Loop	execute	12	3.980	-0.6	93.0	FishingRod	RightHand			0.0	Assets/_Project/Art/Animations/Tools/Fishing01_Loop.anim

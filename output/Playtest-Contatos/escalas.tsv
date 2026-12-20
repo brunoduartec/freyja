@@ -1,0 +1,14 @@
+turno	objeto	osso	escala_mao	escala_mao_ivo	escala_local	razao	diagonal_cm	id_acao	frame
+60-vitor_gomes	FishingRod	mixamorig:RightHand	1.0000	100.0002	0.01087	0.0100	1.43	f29fb453-7b5c-43a6-a0a9-21235a9261b6	1158
+19-dalva_seixas	Cesto	mixamorig:LeftHand	1.0000	100.0001	0.01000	0.0100	1.02	b1dd3162-6082-4bed-b9d3-e79198f66dd2	1158
+34-joaquim_neves	Regador	mixamorig:RightHand	100.0000	100.0002	0.01000	1.0000	91.45	8a518138-a132-4dd5-aa0b-47bbcfa94acf	1158
+07-andre_gomes	FishingRod	mixamorig:RightHand	1.0000	100.0002	0.01087	0.0100	1.43	f29fb453-7b5c-43a6-a0a9-21235a9261b6	1158
+42-mauro_neves	Maco	mixamorig:RightHand	100.0001	100.0002	0.01000	1.0000	71.91	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	1158
+45-nuno_pires	Maco	mixamorig:LeftHand	1.0000	100.0001	0.01000	0.0100	0.71	4c31cd22-69d3-4d4a-a250-2103ccb0d201	1158
+53-rosa_marcal	Maco	mixamorig:LeftHand	1.0000	100.0000	0.01000	0.0100	0.70	4c31cd22-69d3-4d4a-a250-2103ccb0d201	1765
+37-lidia_pires	Maco	mixamorig:LeftHand	1.0000	100.0000	0.01000	0.0100	0.71	4c31cd22-69d3-4d4a-a250-2103ccb0d201	1765
+61-vitor_gomes	Maco	mixamorig:LeftHand	1.0000	100.0000	0.01000	0.0100	0.70	4c31cd22-69d3-4d4a-a250-2103ccb0d201	1765
+35-joaquim_neves	Maco	mixamorig:RightHand	100.0000	100.0000	0.01000	1.0000	70.80	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	1765
+43-mauro_neves	Regador	mixamorig:RightHand	100.0000	100.0000	0.01000	1.0000	88.93	8a518138-a132-4dd5-aa0b-47bbcfa94acf	1765
+23-duda_neves	Maco	mixamorig:RightHand	100.0001	100.0000	0.01000	1.0000	70.97	be37e1c2-3786-4ef8-b500-39a9dd75bf4f	1765
+25-elisa_neves	Maco	mixamorig:LeftHand	100.0001	100.0000	0.01000	1.0000	71.09	4c31cd22-69d3-4d4a-a250-2103ccb0d201	1765
