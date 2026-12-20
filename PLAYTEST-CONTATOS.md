@@ -1,5 +1,23 @@
 # Freyja · Contato dos moradores com o cenário
 
+## Resultado das correções de 20/12
+
+**[Abrir 108 comparações de antes e depois](output/Contatos-Corrigidos/index.html)** · 241 novas capturas. As categorias se sobrepõem. Os números abaixo foram medidos no Play Mode da etapa indicada.
+
+| Commit | Correção | Verificação |
+|---|---|---|
+| `8befef2e` | O importador registra a escala das mãos do autor. Ao prender ou transferir um objeto, o jogo converte o encaixe para as unidades do morador. | [13 turnos](output/Contatos-Corrigidos/escala/comparacao.tsv). A vara de André passou de 1,43 cm para 149,2 cm na diagonal da caixa envolvente. |
+| `c7323a17` | Colheita, plantio e reparo ajustam o quadril pelo ponto inferior da malha e pelo piso local. A raiz de navegação permanece no lugar. | 432 amostras em 12 turnos de [manhã](output/Contatos-Corrigidos/altura/manha.tsv), [meio-dia](output/Contatos-Corrigidos/altura/meio.tsv) e [tarde](output/Contatos-Corrigidos/altura/tarde.tsv), mais [78 poses em seis templates](output/Contatos-Corrigidos/altura/medidas.tsv). A diferença medida até o piso foi 0,0 cm com resolução de 1 mm. |
+| `026c92fd` | Ajustes da posição de três alunos e de Helena. A cadeira da costura foi virada. Rosa ganhou uma cadeira reaproveitada junto à rede. | [Bia](output/Contatos-Corrigidos/assentos/world_bia_pires.jpg), [Duda](output/Contatos-Corrigidos/assentos/world_duda_neves.jpg), [Tomás](output/Contatos-Corrigidos/assentos/world_tomas_faria.jpg), [Helena](output/Contatos-Corrigidos/assentos/world_helena.jpg) e [Rosa](output/Contatos-Corrigidos/assentos/world_rosa_marcal.jpg) chegaram à atividade seguinte. |
+| `49481f08` | Pega, orientação e tamanho em 49 templates. Atualizadas 15 definições de ações, sete ativos publicados e sete referências nas receitas. | [637 poses e 147 instantes de pega em Ivo](output/Contatos-Corrigidos/encaixes/medidas.tsv). A mão auxiliar tocou a caixa e o cesto nas três amostras de cada carga. Os 13 turnos com objeto foram revistos de [manhã](output/Contatos-Corrigidos/encaixes/manha.tsv), [meio-dia](output/Contatos-Corrigidos/encaixes/meio.tsv) e [tarde](output/Contatos-Corrigidos/encaixes/tarde.tsv). |
+| `6f2fe15c` | 28 marcadores de mão em postos de trabalho. O braço segue o alvo durante a execução, com aproximação e afastamento graduais. | [29 turnos](output/Contatos-Corrigidos/alcance/medidas.tsv). Um quadro de contato por turno, com 0 a 3 mm entre a mão medida e a malha próxima. Os 61 turnos mantêm um ponto compatível a menos de 1,35 m da aproximação. |
+
+**Limites da validação.** O zero da altura usa a mesma referência geométrica da correção, com verificação visual complementar. A distância mínima da mão não garante que todos os dedos estejam livres de interseções. Em postos com dois alvos foi medida a mão esquerda. As fotos de cada etapa mostram o estado daquele commit. Algumas peças foram redimensionadas para a pega, inclusive maços, cestos e a caixa de duas mãos. O contato no cais usa o poste já disponível. Não foram criados clipes de escrita, costura ou amarração. A caminhada em terreno irregular continua como observação separada, sem mudança na navegação.
+
+Compilação e Console conferidos no Editor, sem erros na rodada final, com avisos de retarget. O ajuste vertical calcula a malha deformada a cada quadro dos três clipes. O custo em hardware de destino e as combinações de todos os templates com todos os moradores não foram avaliados.
+
+## Registro anterior às correções · `9472d96f`
+
 20/12/2026 · Ilha_Principal · Unity 6000.3.25f1 · main em `5e75669b`, com alterações locais e cena aberta não salva.
 
 [Abrir galeria com 1.442 capturas](output/Playtest-Contatos/index.html) · [Turnos e medidas](output/Playtest-Contatos/ilha.tsv) · [Escala dos objetos](output/Playtest-Contatos/escalas.tsv) · [Detalhes](output/Playtest-Contatos/detalhes.tsv)

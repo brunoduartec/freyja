@@ -1,4 +1,4 @@
-# Notas — Freyja (18/12/2026)
+# Notas — Freyja (20/12/2026)
 ## Estado
 - Dez pombos em voo sobre o cais. Modelo `fa175bc0`, rig de 32 ossos, textura 2K e ciclo `Fly` em `Source/Blender/Animais/Pombo/Pombo_Voo.blend`; Auto Rig no Tripo custou 20 créditos (saldo 80).
   Volta completa validada em Play Mode; menor distância entre aves 1,10 m, com captura em `output/Pombos-Ilha-PlayMode.png`. Referência em `Referencias/Fauna/Pombo_Asas_Abertas.png`.
@@ -12,9 +12,9 @@
 - Galo c740f5ce: fonte do rig em `Source/Blender/Galo_Rig.blend` (29.950 triângulos, textura 2K, 16 ossos). A versão animada e reduzida fica em `Source/Blender/Animais/Galo/`.
 - Integração 221/222 em 17/12: virada do dia e abertura validadas em Play Mode com a fauna ativa. F3 testa as duas, e `Esc` → `Reiniciar e ver abertura` recarrega o Dia 1 e toca a sequência direto.
 - Personagem encoberto: círculo nas casas (216) e nas árvores, silhueta em barrancos e muros (218).
-- 16 prefabs em NovosMoradores, agendas em world_integration. André e Vítor usam o rig de Raul.
-- Play Mode validou 78 trechos e o retorno dos 16 às casas. Troca de rotina aceita deslocamento já concluído.
-- Guias de ações e animações em `output/pdf/`: `Freyja-Studio-Guia-Mobile.pdf` (fonte `ACOES-FREYJA-STUDIO.md`) e `Freyja-Studio-Animacoes-Disponiveis.pdf`. Priorizar conversa e rega. Revisar os pés de Ivo em Farm_PlantSeed, Farm_Harvest e Fixing_Kneeling antes de encaixar props.
+- 16 prefabs em NovosMoradores, agendas em world_integration. André e Vítor usam o rig de Raul. Validados 78 trechos e retorno às casas. Guias do Studio em `output/pdf/`.
+- [Correções de contato](PLAYTEST-CONTATOS.md) de 20/12. Escala, apoio, assentos e 49 templates ajustados. [108 comparações](output/Contatos-Corrigidos/index.html).
+- Play Mode mediu 12 turnos de apoio e 29 de alcance. Avaliar dedos, caminhada em desníveis e custo da malha deformada nos três clipes corrigidos.
 - Inventário móvel em output/pdf/Freyja-Studio-Inventario-de-Props.pdf. Oito props preparados e 36 modelos para adaptar.
 - Freyja-Tripo-Interiores-114-Recortes.pdf reúne os 20 lotes. 114 FBXs com uma malha cada, INT-153 ausente.
 - Reaproveitar INT-077, 009 e 036. INT-091 parece carteira de bolso, não a escolar.
