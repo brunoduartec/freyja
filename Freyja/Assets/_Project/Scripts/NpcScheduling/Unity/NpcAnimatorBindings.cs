@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
 using Freyja.Studio.Actions;
+using Freyja.Studio.ToolUse;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -62,6 +63,7 @@ namespace Freyja.NpcScheduling.Unity
         private PlayableGraph actionGraph;
         private AnimationClipPlayable actionClip;
         private AnimationPlayableOutput actionOutput;
+        private StudioPoseGrounding actionGrounding;
         private StudioAction activeStudioAction;
         private string actionExecutionId;
         private float actionElapsed, actionDuration;
@@ -189,6 +191,8 @@ namespace Freyja.NpcScheduling.Unity
             if (!animator || !animator.isActiveAndEnabled || !actionGraph.IsValid()) { EndAction("failed","animator_unavailable"); return; }
             AdvanceAction(Time.deltaTime);
         }
+
+        private void LateUpdate() => actionGrounding?.Apply();
 
         private void AdvanceAction(float deltaSeconds)
         {
@@ -332,6 +336,8 @@ namespace Freyja.NpcScheduling.Unity
             actionOutput.SetSourcePlayable(next);
             actionClip=next;
             actionSegmentIndex=index;
+            actionGrounding?.Dispose();
+            actionGrounding=StudioPoseGrounding.ForClip(animator,segment.Clip);
             if(previous.IsValid())actionGraph.DestroyPlayable(previous);
         }
 
@@ -340,6 +346,8 @@ namespace Freyja.NpcScheduling.Unity
             actionLifecycle=null;
             try
             {
+                actionGrounding?.Dispose();
+                actionGrounding=null;
                 if (actionGraph.IsValid()) actionGraph.Destroy();
                 if (animator) animator.applyRootMotion=actionRootMotion;
                 SetAnimationOperationActive(false);

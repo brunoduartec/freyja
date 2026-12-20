@@ -1,0 +1,79 @@
+template	clipe	amostra	base_cm	esquerda	direita
+Ajustar_enxada	Armature|Fixing_Kneeling	0	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	1	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	2	0.0	19.2 Lamia	0.0 Lamia
+Ajustar_enxada	Armature|Fixing_Kneeling	3	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	4	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	5	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	6	0.0	24.5 Lamia	0.0 Lamia
+Ajustar_enxada	Armature|Fixing_Kneeling	7	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	8	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	9	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	10	0.0	23.5 Lamia	0.0 Lamia
+Ajustar_enxada	Armature|Fixing_Kneeling	11	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	12	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	0	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	1	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	2	0.0	29.3 Folha.014	0.0 Amarra.002
+Colher_maco	Armature|Farm_Harvest	3	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	4	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	5	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	6	0.0	40.3 Folha.008	0.0 Amarra.002
+Colher_maco	Armature|Farm_Harvest	7	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	8	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	9	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	10	0.0	33.5 Folha.014	0.0 Amarra.002
+Colher_maco	Armature|Farm_Harvest	11	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	12	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	0	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	1	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	2	0.0	0.0 Fundo	21.4 Trama.027
+Colher_no_cesto	Armature|Farm_Harvest	3	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	4	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	5	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	6	0.0	0.0 Fundo	34.5 Trama.016
+Colher_no_cesto	Armature|Farm_Harvest	7	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	8	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	9	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	10	0.0	0.0 Fundo	19.9 Trama.027
+Colher_no_cesto	Armature|Farm_Harvest	11	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	12	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	0	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	1	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	2	0.0	0.0 Divisoria.001	24.6 Lateral.001
+Descarregar_mudas	Armature|Farm_PlantSeed	3	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	4	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	5	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	6	0.0	0.0 Terra.001	43.8 Lateral.001
+Descarregar_mudas	Armature|Farm_PlantSeed	7	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	8	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	9	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	10	0.0	0.0 Fundo.001	31.7 Lateral.001
+Descarregar_mudas	Armature|Farm_PlantSeed	11	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	12	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	0	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	1	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	2	0.0	30.2 Folha.047	0.0 Folha.046
+Plantar_muda	Armature|Farm_PlantSeed	3	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	4	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	5	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	6	0.0	56.2 Folha.046	0.0 Miolo.023
+Plantar_muda	Armature|Farm_PlantSeed	7	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	8	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	9	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	10	0.0	38.5 Folha.047	0.0 Folha.041
+Plantar_muda	Armature|Farm_PlantSeed	11	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	12	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	0	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	1	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	2	0.0	17.2 Lamia	0.0 Lamia
+Preparar_cova	Armature|Farm_PlantSeed	3	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	4	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	5	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	6	0.0	34.3 Lamia	0.0 Lamia
+Preparar_cova	Armature|Farm_PlantSeed	7	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	8	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	9	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	10	0.0	19.6 Lamia	0.0 Lamia
+Preparar_cova	Armature|Farm_PlantSeed	11	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	12	0.0	—	—
