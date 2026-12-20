@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
   actionId: 8a518138-a132-4dd5-aa0b-47bbcfa94acf
   actionName: "22 \xB7 Regar a horta"
-  revision: 8e254a81ba471e0dbe612d3c6fd5b4759edf82fe81d8cc4a1854472fdad8dbc2
+  revision: a634f4f698e8270e30f6b13fc66f30b4485c885d0aeb079a02a3496bbf713de0
   catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
@@ -39,15 +39,15 @@ MonoBehaviour:
     destinationRole: 
     destinationLocation: 
     previewSeconds: 0
-  appliedStateHash: 46ef692fa2d80347a2b887dfa1a5921096c1700d75569fbf479d3a199eec0352
+  appliedStateHash: 6c9bc99634103da2a0a47bcabefe84e6785785c110a029d1fb2b221e13ff1db0
   propInstanceId: ffaef0b4-84c0-4ba7-83ed-a74584c4ade3
   propAnchorSemanticId: RightHand
   propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand
   propPrefab: {fileID: 5025199900045544878, guid: b298c149e5b1346ca81e96b7c000325c, type: 3}
-  propLocalPosition: {x: 0, y: 0.00085, z: 0.00025}
-  propLocalPivot: {x: -0.135052, y: 0.362488, z: 0}
+  propLocalPosition: {x: 0.001474554, y: 0.003335731, z: 0.002608978}
+  propLocalPivot: {x: 0, y: 0.371, z: 0}
   propLocalScale: {x: 0.01, y: 0.01, z: 0.01}
-  propLocalRotation: {x: 0.10144576, y: 0.12408378, z: -0.98699003, w: 0.012753375}
+  propLocalRotation: {x: -0.8887971, y: 0.2795071, z: -0.2261116, w: 0.2842342}
   events:
   - eventId: 5eb0de41-0ea1-4789-9dd4-d63b61646331
     propInstanceId: ffaef0b4-84c0-4ba7-83ed-a74584c4ade3

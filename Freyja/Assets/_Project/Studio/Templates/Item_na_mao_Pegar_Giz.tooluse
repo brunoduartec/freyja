@@ -3,7 +3,7 @@
   "kind": "freyja.tooluse",
   "id": "51a9299b-ea27-4097-85bf-28481b55cd09",
   "name": "Item na mão · Pegar · Giz",
-  "revision": "69716097-b376-49c5-bb5d-bcb4299e0cbd",
+  "revision": "7a5422de-a24b-516a-8a27-698fc9e013ee",
   "animation": {
     "guid": "78f3864d163274d24afc2cfa04bd9fe3",
     "localFileId": "7400000",
@@ -17,24 +17,24 @@
   },
   "hand": "LeftHand",
   "localPosition": [
-    -0.004106,
-    0.088741,
-    -0.00187
+    -0.03016,
+    0.0984878,
+    -0.0183834
   ],
   "localRotation": [
-    -0.9869050074269536,
-    0.14530400109348524,
-    -0.049838000375055876,
-    0.04920800037031481
+    0.0699456,
+    -0.3385184,
+    -0.5790718,
+    -0.7383693
   ],
   "localScale": [
-    1,
-    1,
-    1
+    1.0,
+    1.0,
+    1.0
   ],
   "localPivot": [
     0,
-    0,
+    -0.032,
     0
   ],
   "category": "item"

@@ -3,7 +3,7 @@
   "kind": "freyja.tooluse",
   "id": "54e65a77-e92d-4cf9-89c9-03bbe12cb4d9",
   "name": "Item na mão · Caminhar · Atadura",
-  "revision": "88339dae-50ed-4fda-bbc0-99c0eb0d580d",
+  "revision": "16ef5c53-23a5-5711-aaf7-c069badcff8f",
   "animation": {
     "guid": "5e220a3c389264677988ae10c5482184",
     "localFileId": "-7003542030617561338",
@@ -17,20 +17,20 @@
   },
   "hand": "LeftHand",
   "localPosition": [
-    -0.004106,
-    0.088741,
-    -0.00187
+    -0.0009926,
+    0.1305831,
+    -0.0629982
   ],
   "localRotation": [
-    -0.9869050074269536,
-    0.14530400109348524,
-    -0.049838000375055876,
-    0.04920800037031481
+    -0.986905,
+    0.145304,
+    -0.049838,
+    0.049208
   ],
   "localScale": [
-    1,
-    1,
-    1
+    1.0,
+    1.0,
+    1.0
   ],
   "localPivot": [
     0,

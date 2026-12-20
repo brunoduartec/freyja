@@ -26,7 +26,7 @@
       "source": {
         "kind": "tooluse",
         "templateId": "d73449ba-e0d7-4e64-9e4f-17a4afdf1613",
-        "revision": "e833df9b-f9a9-4ae8-8309-e3961cd75269"
+        "revision": "2e08b0e0-50fa-5c47-9b16-7022509c36fa"
       }
     }
   ],
@@ -42,15 +42,15 @@
     },
     "fit": {
       "localPosition": [
-        0,
-        0.0008500000000000001,
-        0.00025
+        0.004577491,
+        0.000890875,
+        0.000526721
       ],
       "localRotation": [
-        0.10144575899851237,
-        -0.12408377758366408,
-        0.9869900331542564,
-        0.012753375080487142
+        0.6562963,
+        -0.5997752,
+        -0.2648797,
+        -0.3733415
       ],
       "localScale": [
         0.01,
@@ -59,14 +59,14 @@
       ],
       "localPivot": [
         0,
-        0.471082,
+        0.466,
         0
       ]
     },
     "source": {
       "kind": "tooluse",
       "templateId": "d73449ba-e0d7-4e64-9e4f-17a4afdf1613",
-      "revision": "e833df9b-f9a9-4ae8-8309-e3961cd75269"
+      "revision": "2e08b0e0-50fa-5c47-9b16-7022509c36fa"
     }
   },
   "events": [
@@ -91,5 +91,5 @@
     "stop": null
   },
   "id": "9cf28bbe-5b5a-4c9b-9b6e-d7d0763edfc7",
-  "revision": "fdbf97040527c5558463d4056d8dc28f515e3fa4ff37b04be485282e6055a722"
+  "revision": "b9f390939f5b12ccac3e8e21b8424170867f8fb1f67b77f257f7fe00ecacd92d"
 }

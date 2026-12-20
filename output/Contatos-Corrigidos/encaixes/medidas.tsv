@@ -1,0 +1,638 @@
+template	clipe	amostra	base_cm	esquerda	direita
+Ajeitar_caixa	Interact	0	-2.3	—	—
+Ajeitar_caixa	Interact	1	-1.9	—	—
+Ajeitar_caixa	Interact	2	-1.5	0.0 Terra.001	42.5 Lateral
+Ajeitar_caixa	Interact	3	-1.7	—	—
+Ajeitar_caixa	Interact	4	-2.1	—	—
+Ajeitar_caixa	Interact	5	-2.5	—	—
+Ajeitar_caixa	Interact	6	-2.7	0.0 Fundo.001	63.0 Lateral
+Ajeitar_caixa	Interact	7	-2.4	—	—
+Ajeitar_caixa	Interact	8	-2.2	—	—
+Ajeitar_caixa	Interact	9	-2.1	—	—
+Ajeitar_caixa	Interact	10	-2.2	0.0 Terra.001	36.2 Lateral
+Ajeitar_caixa	Interact	11	-2.3	—	—
+Ajeitar_caixa	Interact	12	-2.3	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	0	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	1	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	2	0.0	34.4 Cabo	0.0 Cabo
+Ajustar_enxada	Armature|Fixing_Kneeling	3	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	4	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	5	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	6	0.0	30.8 Lamia	0.0 Cabo
+Ajustar_enxada	Armature|Fixing_Kneeling	7	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	8	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	9	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	10	0.0	42.9 Cabo	0.0 Cabo
+Ajustar_enxada	Armature|Fixing_Kneeling	11	0.0	—	—
+Ajustar_enxada	Armature|Fixing_Kneeling	12	0.0	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	0	-3.0	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	1	-0.5	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	2	-3.2	36.1 Tala_vertical.003	0.0 Alca.014
+Caminhar_com_cesto	Armature|Walk_Loop	3	-5.3	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	4	-5.1	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	5	-1.8	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	6	-2.9	38.7 Tala_vertical.002	0.0 Alca.014
+Caminhar_com_cesto	Armature|Walk_Loop	7	-0.8	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	8	-3.1	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	9	-5.0	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	10	-5.1	31.7 Tala_vertical.003	0.0 Alca.014
+Caminhar_com_cesto	Armature|Walk_Loop	11	-2.1	—	—
+Caminhar_com_cesto	Armature|Walk_Loop	12	-2.9	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	0	-3.0	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	1	-0.5	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	2	-3.2	39.3 Cabo	0.0 Cabo
+Caminhar_com_enxada	Armature|Walk_Loop	3	-5.3	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	4	-5.1	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	5	-1.8	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	6	-2.9	48.3 Cabo	0.0 Cabo
+Caminhar_com_enxada	Armature|Walk_Loop	7	-0.8	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	8	-3.1	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	9	-5.0	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	10	-5.1	36.4 Cabo	0.0 Cabo
+Caminhar_com_enxada	Armature|Walk_Loop	11	-2.1	—	—
+Caminhar_com_enxada	Armature|Walk_Loop	12	-2.9	—	—
+Caminhar_com_maco	Armature|Walk_Loop	0	-3.0	—	—
+Caminhar_com_maco	Armature|Walk_Loop	1	-0.5	—	—
+Caminhar_com_maco	Armature|Walk_Loop	2	-3.2	39.9 Folha.008	0.0 Talo.001
+Caminhar_com_maco	Armature|Walk_Loop	3	-5.3	—	—
+Caminhar_com_maco	Armature|Walk_Loop	4	-5.1	—	—
+Caminhar_com_maco	Armature|Walk_Loop	5	-1.8	—	—
+Caminhar_com_maco	Armature|Walk_Loop	6	-2.9	37.3 Folha.008	0.0 Talo.001
+Caminhar_com_maco	Armature|Walk_Loop	7	-0.8	—	—
+Caminhar_com_maco	Armature|Walk_Loop	8	-3.1	—	—
+Caminhar_com_maco	Armature|Walk_Loop	9	-5.0	—	—
+Caminhar_com_maco	Armature|Walk_Loop	10	-5.1	32.1 Folha.008	0.0 Folha.010
+Caminhar_com_maco	Armature|Walk_Loop	11	-2.1	—	—
+Caminhar_com_maco	Armature|Walk_Loop	12	-2.9	—	—
+Caminhar_com_muda	Armature|Walk_Loop	0	-3.0	—	—
+Caminhar_com_muda	Armature|Walk_Loop	1	-0.5	—	—
+Caminhar_com_muda	Armature|Walk_Loop	2	-3.2	32.9 Folha.040	0.0 Folha.044
+Caminhar_com_muda	Armature|Walk_Loop	3	-5.3	—	—
+Caminhar_com_muda	Armature|Walk_Loop	4	-5.1	—	—
+Caminhar_com_muda	Armature|Walk_Loop	5	-1.8	—	—
+Caminhar_com_muda	Armature|Walk_Loop	6	-2.9	39.5 Folha.047	0.0 Folha.046
+Caminhar_com_muda	Armature|Walk_Loop	7	-0.8	—	—
+Caminhar_com_muda	Armature|Walk_Loop	8	-3.1	—	—
+Caminhar_com_muda	Armature|Walk_Loop	9	-5.0	—	—
+Caminhar_com_muda	Armature|Walk_Loop	10	-5.1	28.0 Folha.040	0.0 Folha.042
+Caminhar_com_muda	Armature|Walk_Loop	11	-2.1	—	—
+Caminhar_com_muda	Armature|Walk_Loop	12	-2.9	—	—
+Caminhar_com_regador	Armature|Walk_Loop	0	-3.0	—	—
+Caminhar_com_regador	Armature|Walk_Loop	1	-0.5	—	—
+Caminhar_com_regador	Armature|Walk_Loop	2	-3.2	31.8 Borda	0.0 Pega
+Caminhar_com_regador	Armature|Walk_Loop	3	-5.3	—	—
+Caminhar_com_regador	Armature|Walk_Loop	4	-5.1	—	—
+Caminhar_com_regador	Armature|Walk_Loop	5	-1.8	—	—
+Caminhar_com_regador	Armature|Walk_Loop	6	-2.9	37.1 Crivo	0.0 Alca.006
+Caminhar_com_regador	Armature|Walk_Loop	7	-0.8	—	—
+Caminhar_com_regador	Armature|Walk_Loop	8	-3.1	—	—
+Caminhar_com_regador	Armature|Walk_Loop	9	-5.0	—	—
+Caminhar_com_regador	Armature|Walk_Loop	10	-5.1	27.0 Borda	0.0 Alca.004
+Caminhar_com_regador	Armature|Walk_Loop	11	-2.1	—	—
+Caminhar_com_regador	Armature|Walk_Loop	12	-2.9	—	—
+Capinar	Armature|TreeChopping_Loop	0	0.0	—	—
+Capinar	Armature|TreeChopping_Loop	1	1.1	—	—
+Capinar	Armature|TreeChopping_Loop	2	2.7	79.0 Cabo	0.0 Cabo
+Capinar	Armature|TreeChopping_Loop	3	2.7	—	—
+Capinar	Armature|TreeChopping_Loop	4	3.0	—	—
+Capinar	Armature|TreeChopping_Loop	5	3.1	—	—
+Capinar	Armature|TreeChopping_Loop	6	2.5	83.9 Cabo	0.0 Cabo
+Capinar	Armature|TreeChopping_Loop	7	1.7	—	—
+Capinar	Armature|TreeChopping_Loop	8	1.0	—	—
+Capinar	Armature|TreeChopping_Loop	9	0.6	—	—
+Capinar	Armature|TreeChopping_Loop	10	0.3	93.4 Cabo	0.0 Cabo
+Capinar	Armature|TreeChopping_Loop	11	0.2	—	—
+Capinar	Armature|TreeChopping_Loop	12	0.0	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	0	-2.2	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	1	-0.8	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	2	-4.5	0.0 Folha.039	0.0 Divisoria.002
+Carregar_caixa	Armature|Walk_Carry_Loop	3	-7.5	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	4	-7.1	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	5	-3.4	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	6	-2.3	0.0 Fundo.001	0.0 Ponta
+Carregar_caixa	Armature|Walk_Carry_Loop	7	-0.8	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	8	-4.4	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	9	-7.4	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	10	-7.3	0.0 Ponta.001	0.0 Divisoria.002
+Carregar_caixa	Armature|Walk_Carry_Loop	11	-4.0	—	—
+Carregar_caixa	Armature|Walk_Carry_Loop	12	-2.1	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	0	-2.2	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	1	-0.8	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	2	-4.5	0.0 Trama.012	0.0 Trama.029
+Carregar_cesto	Armature|Walk_Carry_Loop	3	-7.5	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	4	-7.1	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	5	-3.4	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	6	-2.3	0.0 Trama.023	0.0 Trama.029
+Carregar_cesto	Armature|Walk_Carry_Loop	7	-0.8	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	8	-4.4	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	9	-7.4	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	10	-7.3	0.0 Trama.012	0.0 Trama.029
+Carregar_cesto	Armature|Walk_Carry_Loop	11	-4.0	—	—
+Carregar_cesto	Armature|Walk_Carry_Loop	12	-2.1	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	0	-2.0	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	1	-1.7	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	2	-1.4	0.0 Alca.015	6.5 Alca.014
+Cesto_conversando	Armature|Idle_Talking_Loop	3	-1.4	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	4	-1.6	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	5	-1.7	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	6	-1.9	0.0 Alca.014	5.7 Alca.014
+Cesto_conversando	Armature|Idle_Talking_Loop	7	-1.6	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	8	-1.3	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	9	-1.4	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	10	-1.7	0.0 Alca.014	9.5 Alca.013
+Cesto_conversando	Armature|Idle_Talking_Loop	11	-1.9	—	—
+Cesto_conversando	Armature|Idle_Talking_Loop	12	-2.0	—	—
+Colher_maco	Armature|Farm_Harvest	0	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	1	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	2	0.0	32.1 Folha.008	0.0 Miolo.006
+Colher_maco	Armature|Farm_Harvest	3	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	4	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	5	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	6	0.0	50.1 Folha.010	0.0 Amarra.002
+Colher_maco	Armature|Farm_Harvest	7	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	8	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	9	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	10	0.0	35.0 Folha.008	0.0 Amarra.001
+Colher_maco	Armature|Farm_Harvest	11	0.0	—	—
+Colher_maco	Armature|Farm_Harvest	12	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	0	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	1	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	2	0.0	0.0 Alca.015	23.9 Trama.032
+Colher_no_cesto	Armature|Farm_Harvest	3	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	4	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	5	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	6	0.0	0.0 Alca.015	30.6 Trama.021
+Colher_no_cesto	Armature|Farm_Harvest	7	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	8	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	9	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	10	0.0	0.0 Alca.015	27.3 Trama.033
+Colher_no_cesto	Armature|Farm_Harvest	11	0.0	—	—
+Colher_no_cesto	Armature|Farm_Harvest	12	0.0	—	—
+Descansar_com_enxada	Armature|Idle_Loop	0	-2.2	—	—
+Descansar_com_enxada	Armature|Idle_Loop	1	-1.9	—	—
+Descansar_com_enxada	Armature|Idle_Loop	2	-1.5	38.9 Cabo	0.0 Cabo
+Descansar_com_enxada	Armature|Idle_Loop	3	-1.3	—	—
+Descansar_com_enxada	Armature|Idle_Loop	4	-1.6	—	—
+Descansar_com_enxada	Armature|Idle_Loop	5	-2.0	—	—
+Descansar_com_enxada	Armature|Idle_Loop	6	-2.2	41.3 Cabo	0.0 Cabo
+Descansar_com_enxada	Armature|Idle_Loop	7	-1.9	—	—
+Descansar_com_enxada	Armature|Idle_Loop	8	-1.5	—	—
+Descansar_com_enxada	Armature|Idle_Loop	9	-1.3	—	—
+Descansar_com_enxada	Armature|Idle_Loop	10	-1.5	38.1 Cabo	0.0 Cabo
+Descansar_com_enxada	Armature|Idle_Loop	11	-2.0	—	—
+Descansar_com_enxada	Armature|Idle_Loop	12	-2.2	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	0	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	1	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	2	0.0	0.0 Fundo.001	32.2 Lateral
+Descarregar_mudas	Armature|Farm_PlantSeed	3	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	4	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	5	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	6	0.0	0.0 Fundo.001	53.4 Lateral
+Descarregar_mudas	Armature|Farm_PlantSeed	7	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	8	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	9	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	10	0.0	0.0 Fundo.001	41.1 Lateral
+Descarregar_mudas	Armature|Farm_PlantSeed	11	0.0	—	—
+Descarregar_mudas	Armature|Farm_PlantSeed	12	0.0	—	—
+Entregar_cesto	Interact	0	-2.3	—	—
+Entregar_cesto	Interact	1	-1.9	—	—
+Entregar_cesto	Interact	2	-1.5	0.0 Alca.015	11.7 Trama.032
+Entregar_cesto	Interact	3	-1.7	—	—
+Entregar_cesto	Interact	4	-2.1	—	—
+Entregar_cesto	Interact	5	-2.5	—	—
+Entregar_cesto	Interact	6	-2.7	0.0 Alca.014	42.3 Trama.031
+Entregar_cesto	Interact	7	-2.4	—	—
+Entregar_cesto	Interact	8	-2.2	—	—
+Entregar_cesto	Interact	9	-2.1	—	—
+Entregar_cesto	Interact	10	-2.2	0.0 Alca.014	0.0 Trama.008
+Entregar_cesto	Interact	11	-2.3	—	—
+Entregar_cesto	Interact	12	-2.3	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	0	-3.0	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	1	-0.5	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	2	-3.2	0.0 Atadura	38.2 Atadura
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	3	-5.3	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	4	-5.1	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	5	-1.8	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	6	-2.9	0.0 Atadura	41.6 Atadura
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	7	-0.8	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	8	-3.1	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	9	-5.0	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	10	-5.1	0.0 Atadura	31.4 Atadura
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	11	-2.1	—	—
+Item_na_mao_Caminhar_Atadura	Armature|Walk_Loop	12	-2.9	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	0	-3.0	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	1	-0.5	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	2	-3.2	0.0 Bola	31.2 Bola
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	3	-5.3	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	4	-5.1	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	5	-1.8	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	6	-2.9	0.0 Bola	35.4 Bola
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	7	-0.8	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	8	-3.1	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	9	-5.0	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	10	-5.1	0.0 Bola	22.7 Bola
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	11	-2.1	—	—
+Item_na_mao_Caminhar_Bola	Armature|Walk_Loop	12	-2.9	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	0	-3.0	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	1	-0.5	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	2	-3.2	0.0 Giz	42.9 Giz
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	3	-5.3	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	4	-5.1	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	5	-1.8	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	6	-2.9	0.0 Giz	46.0 Giz
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	7	-0.8	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	8	-3.1	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	9	-5.0	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	10	-5.1	0.0 Giz	36.5 Giz
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	11	-2.1	—	—
+Item_na_mao_Caminhar_Giz	Armature|Walk_Loop	12	-2.9	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	0	-3.0	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	1	-0.5	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	2	-3.2	0.0 Lapis	43.3 Lapis
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	3	-5.3	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	4	-5.1	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	5	-1.8	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	6	-2.9	0.0 Lapis	44.3 Lapis
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	7	-0.8	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	8	-3.1	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	9	-5.0	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	10	-5.1	0.0 Lapis	36.2 Lapis
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	11	-2.1	—	—
+Item_na_mao_Caminhar_Lapis	Armature|Walk_Loop	12	-2.9	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	0	-3.0	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	1	-0.5	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	2	-3.2	0.0 Pao	33.4 Pao
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	3	-5.3	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	4	-5.1	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	5	-1.8	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	6	-2.9	0.0 Pao	37.9 Pao
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	7	-0.8	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	8	-3.1	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	9	-5.0	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	10	-5.1	0.0 Pao	25.0 Pao
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	11	-2.1	—	—
+Item_na_mao_Caminhar_Pao	Armature|Walk_Loop	12	-2.9	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	0	-3.0	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	1	-0.5	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	2	-3.2	0.0 Peixe	30.5 Peixe
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	3	-5.3	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	4	-5.1	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	5	-1.8	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	6	-2.9	0.0 Peixe	41.8 Peixe
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	7	-0.8	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	8	-3.1	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	9	-5.0	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	10	-5.1	0.0 Peixe	27.3 Peixe
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	11	-2.1	—	—
+Item_na_mao_Caminhar_Peixe	Armature|Walk_Loop	12	-2.9	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	0	-2.3	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	1	-2.4	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	2	-2.4	0.0 Atadura	54.3 Atadura
+Item_na_mao_Pegar_Atadura	PickUp_Table	3	-2.2	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	4	-2.2	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	5	-2.6	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	6	-3.0	0.0 Atadura	39.9 Atadura
+Item_na_mao_Pegar_Atadura	PickUp_Table	7	-3.1	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	8	-3.0	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	9	-2.7	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	10	-2.4	0.0 Atadura	24.5 Atadura
+Item_na_mao_Pegar_Atadura	PickUp_Table	11	-2.3	—	—
+Item_na_mao_Pegar_Atadura	PickUp_Table	12	-2.3	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	0	-2.3	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	1	-2.4	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	2	-2.4	0.0 Bola	47.9 Bola
+Item_na_mao_Pegar_Bola	PickUp_Table	3	-2.2	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	4	-2.2	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	5	-2.6	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	6	-3.0	0.0 Bola	32.1 Bola
+Item_na_mao_Pegar_Bola	PickUp_Table	7	-3.1	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	8	-3.0	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	9	-2.7	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	10	-2.4	0.0 Bola	17.1 Bola
+Item_na_mao_Pegar_Bola	PickUp_Table	11	-2.3	—	—
+Item_na_mao_Pegar_Bola	PickUp_Table	12	-2.3	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	0	-2.3	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	1	-2.4	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	2	-2.4	0.0 Giz	58.9 Giz
+Item_na_mao_Pegar_Giz	PickUp_Table	3	-2.2	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	4	-2.2	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	5	-2.6	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	6	-3.0	0.0 Giz	47.6 Giz
+Item_na_mao_Pegar_Giz	PickUp_Table	7	-3.1	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	8	-3.0	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	9	-2.7	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	10	-2.4	0.0 Giz	31.3 Giz
+Item_na_mao_Pegar_Giz	PickUp_Table	11	-2.3	—	—
+Item_na_mao_Pegar_Giz	PickUp_Table	12	-2.3	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	0	-2.3	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	1	-2.4	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	2	-2.4	0.1 Lapis	60.1 Lapis
+Item_na_mao_Pegar_Lapis	PickUp_Table	3	-2.2	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	4	-2.2	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	5	-2.6	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	6	-3.0	0.0 Lapis	45.4 Lapis
+Item_na_mao_Pegar_Lapis	PickUp_Table	7	-3.1	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	8	-3.0	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	9	-2.7	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	10	-2.4	0.0 Lapis	28.6 Lapis
+Item_na_mao_Pegar_Lapis	PickUp_Table	11	-2.3	—	—
+Item_na_mao_Pegar_Lapis	PickUp_Table	12	-2.3	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	0	-2.3	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	1	-2.4	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	2	-2.4	0.0 Pao	51.5 Pao
+Item_na_mao_Pegar_Pao	PickUp_Table	3	-2.2	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	4	-2.2	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	5	-2.6	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	6	-3.0	0.0 Pao	33.9 Pao
+Item_na_mao_Pegar_Pao	PickUp_Table	7	-3.1	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	8	-3.0	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	9	-2.7	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	10	-2.4	0.0 Pao	18.0 Pao
+Item_na_mao_Pegar_Pao	PickUp_Table	11	-2.3	—	—
+Item_na_mao_Pegar_Pao	PickUp_Table	12	-2.3	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	0	-2.3	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	1	-2.4	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	2	-2.4	0.0 Peixe	50.9 Peixe
+Item_na_mao_Pegar_Peixe	PickUp_Table	3	-2.2	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	4	-2.2	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	5	-2.6	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	6	-3.0	0.0 Peixe	41.0 Peixe
+Item_na_mao_Pegar_Peixe	PickUp_Table	7	-3.1	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	8	-3.0	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	9	-2.7	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	10	-2.4	0.0 Peixe	23.5 Peixe
+Item_na_mao_Pegar_Peixe	PickUp_Table	11	-2.3	—	—
+Item_na_mao_Pegar_Peixe	PickUp_Table	12	-2.3	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	0	-2.2	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	1	-1.9	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	2	-1.5	0.0 Atadura	33.9 Atadura
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	3	-1.3	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	4	-1.6	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	5	-2.0	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	6	-2.2	0.0 Atadura	36.0 Atadura
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	7	-1.9	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	8	-1.5	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	9	-1.3	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	10	-1.5	0.0 Atadura	33.1 Atadura
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	11	-2.0	—	—
+Item_na_mao_Segurar_Atadura	Armature|Idle_Loop	12	-2.2	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	0	-2.2	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	1	-1.9	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	2	-1.5	0.0 Bola	27.1 Bola
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	3	-1.3	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	4	-1.6	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	5	-2.0	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	6	-2.2	0.0 Bola	29.1 Bola
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	7	-1.9	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	8	-1.5	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	9	-1.3	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	10	-1.5	0.0 Bola	26.3 Bola
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	11	-2.0	—	—
+Item_na_mao_Segurar_Bola	Armature|Idle_Loop	12	-2.2	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	0	-2.2	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	1	-1.9	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	2	-1.5	0.0 Giz	38.2 Giz
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	3	-1.3	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	4	-1.6	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	5	-2.0	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	6	-2.2	0.0 Giz	40.4 Giz
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	7	-1.9	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	8	-1.5	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	9	-1.3	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	10	-1.5	0.0 Giz	37.5 Giz
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	11	-2.0	—	—
+Item_na_mao_Segurar_Giz	Armature|Idle_Loop	12	-2.2	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	0	-2.2	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	1	-1.9	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	2	-1.5	0.0 Lapis	38.0 Lapis
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	3	-1.3	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	4	-1.6	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	5	-2.0	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	6	-2.2	0.0 Lapis	40.2 Lapis
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	7	-1.9	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	8	-1.5	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	9	-1.3	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	10	-1.5	0.0 Lapis	37.3 Lapis
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	11	-2.0	—	—
+Item_na_mao_Segurar_Lapis	Armature|Idle_Loop	12	-2.2	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	0	-2.2	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	1	-1.9	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	2	-1.5	0.0 Pao	30.4 Pao
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	3	-1.3	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	4	-1.6	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	5	-2.0	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	6	-2.2	0.0 Pao	32.2 Pao
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	7	-1.9	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	8	-1.5	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	9	-1.3	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	10	-1.5	0.0 Pao	29.5 Pao
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	11	-2.0	—	—
+Item_na_mao_Segurar_Pao	Armature|Idle_Loop	12	-2.2	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	0	-2.2	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	1	-1.9	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	2	-1.5	0.0 Peixe	29.8 Peixe
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	3	-1.3	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	4	-1.6	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	5	-2.0	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	6	-2.2	0.0 Peixe	31.6 Peixe
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	7	-1.9	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	8	-1.5	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	9	-1.3	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	10	-1.5	0.0 Peixe	28.9 Peixe
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	11	-2.0	—	—
+Item_na_mao_Segurar_Peixe	Armature|Idle_Loop	12	-2.2	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	0	-2.0	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	1	-1.7	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	2	-1.4	0.0 Folha.008	4.3 Folha.012
+Maco_conversando	Armature|Idle_Talking_Loop	3	-1.4	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	4	-1.6	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	5	-1.7	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	6	-1.9	0.0 Amarra	4.4 Folha.012
+Maco_conversando	Armature|Idle_Talking_Loop	7	-1.6	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	8	-1.3	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	9	-1.4	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	10	-1.7	0.0 Amarra	6.8 Folha.012
+Maco_conversando	Armature|Idle_Talking_Loop	11	-1.9	—	—
+Maco_conversando	Armature|Idle_Talking_Loop	12	-2.0	—	—
+Mostrar_muda	Interact	0	-2.3	—	—
+Mostrar_muda	Interact	1	-1.9	—	—
+Mostrar_muda	Interact	2	-1.5	0.0 Folha.040	41.7 Folha.044
+Mostrar_muda	Interact	3	-1.7	—	—
+Mostrar_muda	Interact	4	-2.1	—	—
+Mostrar_muda	Interact	5	-2.5	—	—
+Mostrar_muda	Interact	6	-2.7	0.0 Miolo.020	70.5 Folha.043
+Mostrar_muda	Interact	7	-2.4	—	—
+Mostrar_muda	Interact	8	-2.2	—	—
+Mostrar_muda	Interact	9	-2.1	—	—
+Mostrar_muda	Interact	10	-2.2	0.0 Miolo.020	36.7 Folha.044
+Mostrar_muda	Interact	11	-2.3	—	—
+Mostrar_muda	Interact	12	-2.3	—	—
+Oferecer_maco	Interact	0	-2.3	—	—
+Oferecer_maco	Interact	1	-1.9	—	—
+Oferecer_maco	Interact	2	-1.5	0.0 Talo.001	43.3 Amarra
+Oferecer_maco	Interact	3	-1.7	—	—
+Oferecer_maco	Interact	4	-2.1	—	—
+Oferecer_maco	Interact	5	-2.5	—	—
+Oferecer_maco	Interact	6	-2.7	0.0 Talo.001	72.5 Talo.001
+Oferecer_maco	Interact	7	-2.4	—	—
+Oferecer_maco	Interact	8	-2.2	—	—
+Oferecer_maco	Interact	9	-2.1	—	—
+Oferecer_maco	Interact	10	-2.2	0.0 Amarra.002	33.8 Folha.014
+Oferecer_maco	Interact	11	-2.3	—	—
+Oferecer_maco	Interact	12	-2.3	—	—
+Pegar_caixa	PickUp_Table	0	-2.3	—	—
+Pegar_caixa	PickUp_Table	1	-2.4	—	—
+Pegar_caixa	PickUp_Table	2	-2.4	0.0 Fundo.001	44.6 Lateral
+Pegar_caixa	PickUp_Table	3	-2.2	—	—
+Pegar_caixa	PickUp_Table	4	-2.2	—	—
+Pegar_caixa	PickUp_Table	5	-2.6	—	—
+Pegar_caixa	PickUp_Table	6	-3.0	0.0 Terra.001	35.7 Lateral
+Pegar_caixa	PickUp_Table	7	-3.1	—	—
+Pegar_caixa	PickUp_Table	8	-3.0	—	—
+Pegar_caixa	PickUp_Table	9	-2.7	—	—
+Pegar_caixa	PickUp_Table	10	-2.4	0.0 Terra.001	22.3 Lateral
+Pegar_caixa	PickUp_Table	11	-2.3	—	—
+Pegar_caixa	PickUp_Table	12	-2.3	—	—
+Pegar_cesto	PickUp_Table	0	-2.3	—	—
+Pegar_cesto	PickUp_Table	1	-2.4	—	—
+Pegar_cesto	PickUp_Table	2	-2.4	0.0 Alca.014	47.6 Alca.017
+Pegar_cesto	PickUp_Table	3	-2.2	—	—
+Pegar_cesto	PickUp_Table	4	-2.2	—	—
+Pegar_cesto	PickUp_Table	5	-2.6	—	—
+Pegar_cesto	PickUp_Table	6	-3.0	0.0 Alca.015	26.1 Tala_vertical.007
+Pegar_cesto	PickUp_Table	7	-3.1	—	—
+Pegar_cesto	PickUp_Table	8	-3.0	—	—
+Pegar_cesto	PickUp_Table	9	-2.7	—	—
+Pegar_cesto	PickUp_Table	10	-2.4	0.0 Alca.015	8.4 Trama.031
+Pegar_cesto	PickUp_Table	11	-2.3	—	—
+Pegar_cesto	PickUp_Table	12	-2.3	—	—
+Pegar_maco	PickUp_Table	0	-2.3	—	—
+Pegar_maco	PickUp_Table	1	-2.4	—	—
+Pegar_maco	PickUp_Table	2	-2.4	0.0 Folha.015	57.9 Amarra
+Pegar_maco	PickUp_Table	3	-2.2	—	—
+Pegar_maco	PickUp_Table	4	-2.2	—	—
+Pegar_maco	PickUp_Table	5	-2.6	—	—
+Pegar_maco	PickUp_Table	6	-3.0	0.0 Amarra	46.6 Talo.001
+Pegar_maco	PickUp_Table	7	-3.1	—	—
+Pegar_maco	PickUp_Table	8	-3.0	—	—
+Pegar_maco	PickUp_Table	9	-2.7	—	—
+Pegar_maco	PickUp_Table	10	-2.4	0.0 Amarra	30.7 Talo.001
+Pegar_maco	PickUp_Table	11	-2.3	—	—
+Pegar_maco	PickUp_Table	12	-2.3	—	—
+Pegar_muda	PickUp_Table	0	-2.3	—	—
+Pegar_muda	PickUp_Table	1	-2.4	—	—
+Pegar_muda	PickUp_Table	2	-2.4	0.0 Miolo.020	50.5 Folha.042
+Pegar_muda	PickUp_Table	3	-2.2	—	—
+Pegar_muda	PickUp_Table	4	-2.2	—	—
+Pegar_muda	PickUp_Table	5	-2.6	—	—
+Pegar_muda	PickUp_Table	6	-3.0	0.0 Folha.041	40.2 Folha.043
+Pegar_muda	PickUp_Table	7	-3.1	—	—
+Pegar_muda	PickUp_Table	8	-3.0	—	—
+Pegar_muda	PickUp_Table	9	-2.7	—	—
+Pegar_muda	PickUp_Table	10	-2.4	0.0 Folha.041	27.6 Folha.043
+Pegar_muda	PickUp_Table	11	-2.3	—	—
+Pegar_muda	PickUp_Table	12	-2.3	—	—
+Pegar_regador	PickUp_Table	0	-2.3	—	—
+Pegar_regador	PickUp_Table	1	-2.4	—	—
+Pegar_regador	PickUp_Table	2	-2.4	0.0 Pega	52.2 Alca.007
+Pegar_regador	PickUp_Table	3	-2.2	—	—
+Pegar_regador	PickUp_Table	4	-2.2	—	—
+Pegar_regador	PickUp_Table	5	-2.6	—	—
+Pegar_regador	PickUp_Table	6	-3.0	0.0 Alca.005	33.6 Borda
+Pegar_regador	PickUp_Table	7	-3.1	—	—
+Pegar_regador	PickUp_Table	8	-3.0	—	—
+Pegar_regador	PickUp_Table	9	-2.7	—	—
+Pegar_regador	PickUp_Table	10	-2.4	0.0 Alca.005	14.8 Corpo
+Pegar_regador	PickUp_Table	11	-2.3	—	—
+Pegar_regador	PickUp_Table	12	-2.3	—	—
+Plantar_muda	Armature|Farm_PlantSeed	0	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	1	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	2	0.0	26.1 Folha.041	0.0 Folha.047
+Plantar_muda	Armature|Farm_PlantSeed	3	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	4	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	5	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	6	0.0	53.9 Folha.041	0.0 Miolo.023
+Plantar_muda	Armature|Farm_PlantSeed	7	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	8	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	9	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	10	0.0	35.7 Folha.042	0.0 Folha.042
+Plantar_muda	Armature|Farm_PlantSeed	11	0.0	—	—
+Plantar_muda	Armature|Farm_PlantSeed	12	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	0	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	1	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	2	0.0	29.5 Cabo	0.0 Cabo
+Preparar_cova	Armature|Farm_PlantSeed	3	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	4	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	5	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	6	0.0	50.1 Cabo	0.0 Cabo
+Preparar_cova	Armature|Farm_PlantSeed	7	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	8	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	9	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	10	0.0	40.7 Cabo	0.0 Cabo
+Preparar_cova	Armature|Farm_PlantSeed	11	0.0	—	—
+Preparar_cova	Armature|Farm_PlantSeed	12	0.0	—	—
+Regar_canteiro	Armature|Farm_Watering	0	-2.2	—	—
+Regar_canteiro	Armature|Farm_Watering	1	-1.6	—	—
+Regar_canteiro	Armature|Farm_Watering	2	-0.9	44.6 Alca.009	0.0 Pega
+Regar_canteiro	Armature|Farm_Watering	3	-0.9	—	—
+Regar_canteiro	Armature|Farm_Watering	4	-0.9	—	—
+Regar_canteiro	Armature|Farm_Watering	5	-0.9	—	—
+Regar_canteiro	Armature|Farm_Watering	6	-0.9	40.6 Corpo	0.0 Pega
+Regar_canteiro	Armature|Farm_Watering	7	-1.0	—	—
+Regar_canteiro	Armature|Farm_Watering	8	-1.1	—	—
+Regar_canteiro	Armature|Farm_Watering	9	-1.0	—	—
+Regar_canteiro	Armature|Farm_Watering	10	-1.3	23.7 Corpo	0.0 Alca.005
+Regar_canteiro	Armature|Farm_Watering	11	-2.0	—	—
+Regar_canteiro	Armature|Farm_Watering	12	-2.2	—	—
+Segurar_caixa	Armature|Idle_Loop	0	-2.2	—	—
+Segurar_caixa	Armature|Idle_Loop	1	-1.9	—	—
+Segurar_caixa	Armature|Idle_Loop	2	-1.5	40.5 Lateral.001	0.0 Lateral.001
+Segurar_caixa	Armature|Idle_Loop	3	-1.3	—	—
+Segurar_caixa	Armature|Idle_Loop	4	-1.6	—	—
+Segurar_caixa	Armature|Idle_Loop	5	-2.0	—	—
+Segurar_caixa	Armature|Idle_Loop	6	-2.2	42.7 Lateral.001	0.0 Lateral.001
+Segurar_caixa	Armature|Idle_Loop	7	-1.9	—	—
+Segurar_caixa	Armature|Idle_Loop	8	-1.5	—	—
+Segurar_caixa	Armature|Idle_Loop	9	-1.3	—	—
+Segurar_caixa	Armature|Idle_Loop	10	-1.5	39.7 Lateral.001	0.0 Lateral.001
+Segurar_caixa	Armature|Idle_Loop	11	-2.0	—	—
+Segurar_caixa	Armature|Idle_Loop	12	-2.2	—	—
+Segurar_cesto	Armature|Idle_Loop	0	-2.2	—	—
+Segurar_cesto	Armature|Idle_Loop	1	-1.9	—	—
+Segurar_cesto	Armature|Idle_Loop	2	-1.5	0.0 Alca.015	32.6 Tala_vertical.009
+Segurar_cesto	Armature|Idle_Loop	3	-1.3	—	—
+Segurar_cesto	Armature|Idle_Loop	4	-1.6	—	—
+Segurar_cesto	Armature|Idle_Loop	5	-2.0	—	—
+Segurar_cesto	Armature|Idle_Loop	6	-2.2	0.0 Alca.015	33.4 Tala_vertical.009
+Segurar_cesto	Armature|Idle_Loop	7	-1.9	—	—
+Segurar_cesto	Armature|Idle_Loop	8	-1.5	—	—
+Segurar_cesto	Armature|Idle_Loop	9	-1.3	—	—
+Segurar_cesto	Armature|Idle_Loop	10	-1.5	0.0 Alca.015	31.8 Tala_vertical.009
+Segurar_cesto	Armature|Idle_Loop	11	-2.0	—	—
+Segurar_cesto	Armature|Idle_Loop	12	-2.2	—	—
+Segurar_muda	Armature|Idle_Loop	0	-2.2	—	—
+Segurar_muda	Armature|Idle_Loop	1	-1.9	—	—
+Segurar_muda	Armature|Idle_Loop	2	-1.5	31.6 Folha.040	0.0 Folha.046
+Segurar_muda	Armature|Idle_Loop	3	-1.3	—	—
+Segurar_muda	Armature|Idle_Loop	4	-1.6	—	—
+Segurar_muda	Armature|Idle_Loop	5	-2.0	—	—
+Segurar_muda	Armature|Idle_Loop	6	-2.2	33.5 Folha.040	0.0 Folha.045
+Segurar_muda	Armature|Idle_Loop	7	-1.9	—	—
+Segurar_muda	Armature|Idle_Loop	8	-1.5	—	—
+Segurar_muda	Armature|Idle_Loop	9	-1.3	—	—
+Segurar_muda	Armature|Idle_Loop	10	-1.5	30.8 Folha.040	0.0 Folha.040
+Segurar_muda	Armature|Idle_Loop	11	-2.0	—	—
+Segurar_muda	Armature|Idle_Loop	12	-2.2	—	—
+Segurar_regador	Armature|Idle_Loop	0	-2.2	—	—
+Segurar_regador	Armature|Idle_Loop	1	-1.9	—	—
+Segurar_regador	Armature|Idle_Loop	2	-1.5	27.6 Borda	0.0 Alca.005
+Segurar_regador	Armature|Idle_Loop	3	-1.3	—	—
+Segurar_regador	Armature|Idle_Loop	4	-1.6	—	—
+Segurar_regador	Armature|Idle_Loop	5	-2.0	—	—
+Segurar_regador	Armature|Idle_Loop	6	-2.2	30.1 Borda	0.0 Alca.005
+Segurar_regador	Armature|Idle_Loop	7	-1.9	—	—
+Segurar_regador	Armature|Idle_Loop	8	-1.5	—	—
+Segurar_regador	Armature|Idle_Loop	9	-1.3	—	—
+Segurar_regador	Armature|Idle_Loop	10	-1.5	26.7 Borda	0.0 Alca.005
+Segurar_regador	Armature|Idle_Loop	11	-2.0	—	—
+Segurar_regador	Armature|Idle_Loop	12	-2.2	—	—

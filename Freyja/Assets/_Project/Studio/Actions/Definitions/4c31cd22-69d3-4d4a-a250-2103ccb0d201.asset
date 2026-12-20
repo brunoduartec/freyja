@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
   actionId: 4c31cd22-69d3-4d4a-a250-2103ccb0d201
   actionName: "01 \xB7 Separar produtos"
-  revision: fe086d7231c8cddf7d9838d9d4e08516152c4d8aef66da33811dee9e33be3289
+  revision: a58040661fa439d0076a540f9d4617043d6e1371ae6075eae58b98cbfb5b3c06
   catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
@@ -52,15 +52,15 @@ MonoBehaviour:
     destinationRole: 
     destinationLocation: 
     previewSeconds: 0
-  appliedStateHash: 290b3e5cf75acc97ceba35a3021ff6b0c8ccb53a1044215af994c0d98241431d
+  appliedStateHash: 841ee97ca62d9845a2b70894d4046d135f5c639e0733b9eb5e42452b5d576652
   propInstanceId: 4d770fd7-c421-4c0d-a280-c287b2275761
   propAnchorSemanticId: LeftHand
   propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand
   propPrefab: {fileID: 57300042521681044, guid: 1738d5490fefb4852af051dcffbcefe1, type: 3}
-  propLocalPosition: {x: 0, y: 0.00085, z: 0.00025}
-  propLocalPivot: {x: 0, y: 0.146133, z: 0}
-  propLocalScale: {x: 0.01, y: 0.01, z: 0.01}
-  propLocalRotation: {x: 0.10144576, y: -0.12408378, z: 0.98699003, w: 0.012753375}
+  propLocalPosition: {x: 0.000131712, y: 0.000908413, z: -0.000634963}
+  propLocalPivot: {x: 0, y: 0.057, z: 0}
+  propLocalScale: {x: 0.0068, y: 0.0068, z: 0.0068}
+  propLocalRotation: {x: -0.41239345, y: -0.37880275, z: -0.60266817, w: -0.5685343}
   events:
   - eventId: cce1faed-abce-4ea5-9953-0deca8b0f90f
     propInstanceId: 4d770fd7-c421-4c0d-a280-c287b2275761

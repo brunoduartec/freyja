@@ -3,7 +3,7 @@
   "kind": "freyja.tooluse",
   "id": "249c58dc-1201-4e55-8c80-2b1ec0920774",
   "name": "Item na mão · Pegar · Atadura",
-  "revision": "53b69ac2-cba2-471d-b82b-c521d360ed07",
+  "revision": "d3dfcfa7-b694-557c-bcf8-bfe4c0de0817",
   "animation": {
     "guid": "78f3864d163274d24afc2cfa04bd9fe3",
     "localFileId": "7400000",
@@ -17,20 +17,20 @@
   },
   "hand": "LeftHand",
   "localPosition": [
-    -0.004106,
-    0.088741,
-    -0.00187
+    -0.0012802,
+    0.1306017,
+    -0.0630038
   ],
   "localRotation": [
-    -0.9869050074269536,
-    0.14530400109348524,
-    -0.049838000375055876,
-    0.04920800037031481
+    -0.986905,
+    0.145304,
+    -0.049838,
+    0.049208
   ],
   "localScale": [
-    1,
-    1,
-    1
+    1.0,
+    1.0,
+    1.0
   ],
   "localPivot": [
     0,

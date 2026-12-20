@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
   actionId: a63fd0ee-2497-43b5-a6eb-7bbc4c67d100
   actionName: "02 \xB7 Pegar um volume (caixa)"
-  revision: fbd6cbe24023b7a8ae31c754764723f1fcbdb2c1aa2b572dde67aae79ca415fe
+  revision: 021d15287ee1594068dd4a23a0087e4e9517e161d2a334a9958fb76f4dbd4ddb
   catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
@@ -39,15 +39,15 @@ MonoBehaviour:
     destinationRole: 
     destinationLocation: 
     previewSeconds: 0
-  appliedStateHash: f5bc723c178a7af3eebd6f7dda5861c4e5130f3be7e3dca3b5400505dbf12aa0
+  appliedStateHash: d46683c5b660e3d185a3ab8ba52c8259998348455fad15b599e96a008504a76e
   propInstanceId: e6b25268-5f08-482e-9f02-f5d71c40a368
   propAnchorSemanticId: LeftHand
   propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand
   propPrefab: {fileID: 7685013955131670537, guid: 0a5887b56f3754b3d9b7b0cf18d6158b, type: 3}
-  propLocalPosition: {x: 0, y: 0.00085, z: 0.00025}
-  propLocalPivot: {x: -0.1815, y: 0.05225, z: 0}
-  propLocalScale: {x: 0.01, y: 0.01, z: 0.01}
-  propLocalRotation: {x: 0.10144576, y: -0.12408378, z: 0.98699003, w: 0.012753375}
+  propLocalPosition: {x: 0.000226991, y: 0.00008433, z: 0.000357557}
+  propLocalPivot: {x: 0, y: 0.04, z: 0.115}
+  propLocalScale: {x: 0.0086, y: 0.0086, z: 0.0086}
+  propLocalRotation: {x: 0.65629625, y: -0.59977514, z: -0.26487967, w: -0.37334147}
   events:
   - eventId: 181ba31b-06df-4908-9da9-7793fab98fa8
     propInstanceId: e6b25268-5f08-482e-9f02-f5d71c40a368

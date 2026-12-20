@@ -3,7 +3,7 @@
   "kind": "freyja.tooluse",
   "id": "b9d1ff12-783b-42fe-82f0-0a72c04deec9",
   "name": "Item na mão · Pegar · Lápis",
-  "revision": "68d5f38b-4488-45ba-85bd-5d0693b29bff",
+  "revision": "ff92ae9e-8f6b-59c1-aaa1-215029f5f528",
   "animation": {
     "guid": "78f3864d163274d24afc2cfa04bd9fe3",
     "localFileId": "7400000",
@@ -17,24 +17,24 @@
   },
   "hand": "LeftHand",
   "localPosition": [
-    -0.004106,
-    0.088741,
-    -0.00187
+    -0.0418924,
+    0.1026422,
+    -0.0146295
   ],
   "localRotation": [
-    -0.9869050074269536,
-    0.14530400109348524,
-    -0.049838000375055876,
-    0.04920800037031481
+    0.0699456,
+    -0.3385184,
+    -0.5790718,
+    -0.7383693
   ],
   "localScale": [
-    1,
-    1,
-    1
+    1.0,
+    1.0,
+    1.0
   ],
   "localPivot": [
     0,
-    0,
+    -0.045,
     0
   ],
   "category": "item"

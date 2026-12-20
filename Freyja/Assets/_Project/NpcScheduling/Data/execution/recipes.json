@@ -110,7 +110,7 @@
     },
     {
       "activityId": "studio_separar",
-      "source": { "actionId": "4c31cd22-69d3-4d4a-a250-2103ccb0d201", "revision": "fe086d7231c8cddf7d9838d9d4e08516152c4d8aef66da33811dee9e33be3289", "template": "at_slot", "hash": "b7ae192635c3c0c55dc46fe1a407dbce542aaee5a34fdfe38189cda35cde159d" },
+      "source": { "actionId": "4c31cd22-69d3-4d4a-a250-2103ccb0d201", "revision": "a58040661fa439d0076a540f9d4617043d6e1371ae6075eae58b98cbfb5b3c06", "template": "at_slot", "hash": "b7ae192635c3c0c55dc46fe1a407dbce542aaee5a34fdfe38189cda35cde159d" },
       "steps": [
         { "action": "find_target", "capability": "studio_separar", "target": "intent_target" },
         { "action": "reserve_slot" },
@@ -123,7 +123,7 @@
     },
     {
       "activityId": "studio_pegar_caixa",
-      "source": { "actionId": "a63fd0ee-2497-43b5-a6eb-7bbc4c67d100", "revision": "fbd6cbe24023b7a8ae31c754764723f1fcbdb2c1aa2b572dde67aae79ca415fe", "template": "at_slot", "hash": "0fbfbb6e8e36a1ce54f7bf9af9ced0d8ed461be440fd08573c5704f8b891ec0c" },
+      "source": { "actionId": "a63fd0ee-2497-43b5-a6eb-7bbc4c67d100", "revision": "021d15287ee1594068dd4a23a0087e4e9517e161d2a334a9958fb76f4dbd4ddb", "template": "at_slot", "hash": "0fbfbb6e8e36a1ce54f7bf9af9ced0d8ed461be440fd08573c5704f8b891ec0c" },
       "steps": [
         { "action": "find_target", "capability": "studio_pegar_caixa", "target": "intent_target" },
         { "action": "reserve_slot" },
@@ -136,7 +136,7 @@
     },
     {
       "activityId": "studio_depositar_caixa",
-      "source": { "actionId": "e6373a93-1146-4eb9-a536-083bacb11315", "revision": "64587aaa73e7aaca416f2432bfef547e4f7ac9408440c476eee5fec1b9139927", "template": "at_slot", "hash": "b0e0b9751b621598dcee8fe48bd2b3c71a3bb194a419dcb3c1a3d79179cba267" },
+      "source": { "actionId": "e6373a93-1146-4eb9-a536-083bacb11315", "revision": "dd4ceebcf9cd32b8c8e4a780f68a16bf857fec750bda9c430cbbe7bb2833dee8", "template": "at_slot", "hash": "b0e0b9751b621598dcee8fe48bd2b3c71a3bb194a419dcb3c1a3d79179cba267" },
       "steps": [
         { "action": "find_target", "capability": "studio_depositar_caixa", "target": "intent_target" },
         { "action": "reserve_slot" },
@@ -331,7 +331,7 @@
     },
     {
       "activityId": "studio_plantar",
-      "source": { "actionId": "21d6df7f-9820-48eb-869c-8bfbe630db6a", "revision": "cc860931e38193d32baab43acba0e94899d9a323eaa2d90dd653a054331eef00", "template": "at_slot", "hash": "b52b97967c2fb70ac6b18cb184d69c030a227e1120b73049587e728128ee5433" },
+      "source": { "actionId": "21d6df7f-9820-48eb-869c-8bfbe630db6a", "revision": "6a9b7021b76187d3043b25042abc4721cbb39fcc1dd1057c698862138fd88987", "template": "at_slot", "hash": "b52b97967c2fb70ac6b18cb184d69c030a227e1120b73049587e728128ee5433" },
       "steps": [
         { "action": "find_target", "capability": "studio_plantar", "target": "intent_target" },
         { "action": "reserve_slot" },
@@ -344,7 +344,7 @@
     },
     {
       "activityId": "studio_regar",
-      "source": { "actionId": "8a518138-a132-4dd5-aa0b-47bbcfa94acf", "revision": "8e254a81ba471e0dbe612d3c6fd5b4759edf82fe81d8cc4a1854472fdad8dbc2", "template": "at_slot", "hash": "a2bea80d34b9bf2742d8168801cc00a13ab53295e27fda7a1f5ad165ed58690b" },
+      "source": { "actionId": "8a518138-a132-4dd5-aa0b-47bbcfa94acf", "revision": "a634f4f698e8270e30f6b13fc66f30b4485c885d0aeb079a02a3496bbf713de0", "template": "at_slot", "hash": "a2bea80d34b9bf2742d8168801cc00a13ab53295e27fda7a1f5ad165ed58690b" },
       "steps": [
         { "action": "find_target", "capability": "studio_regar", "target": "intent_target" },
         { "action": "reserve_slot" },
@@ -357,7 +357,7 @@
     },
     {
       "activityId": "studio_colher",
-      "source": { "actionId": "be37e1c2-3786-4ef8-b500-39a9dd75bf4f", "revision": "30315472f5e777d9282afc17b30f1157df5d42bd0c4e89ac9e3b6888ac1cf244", "template": "at_slot", "hash": "f1e36fb019ffd23fed5bc157aa67008b5e729f8c6511cf7efeb4c1fbc9ca9db2" },
+      "source": { "actionId": "be37e1c2-3786-4ef8-b500-39a9dd75bf4f", "revision": "898d5f6d94db027e4bd6ab5029fc8d1a2c86b6141cd4d34e88f8a030de3cd70e", "template": "at_slot", "hash": "f1e36fb019ffd23fed5bc157aa67008b5e729f8c6511cf7efeb4c1fbc9ca9db2" },
       "steps": [
         { "action": "find_target", "capability": "studio_colher", "target": "intent_target" },
         { "action": "reserve_slot" },
@@ -370,7 +370,7 @@
     },
     {
       "activityId": "studio_recolher_ovos",
-      "source": { "actionId": "b1dd3162-6082-4bed-b9d3-e79198f66dd2", "revision": "82a1bdacb895657bd0cf64809209a04b679d0c67f1b913bdef865f58138272c9", "template": "at_slot", "hash": "5e94831eb3c6b94b9e694b4da8738559c029dc3ca6fad5e7ca6fed467eff622a" },
+      "source": { "actionId": "b1dd3162-6082-4bed-b9d3-e79198f66dd2", "revision": "e68e3b549e85f7dce80354631e473096e7067a87993b372be3a9b1fe35009502", "template": "at_slot", "hash": "5e94831eb3c6b94b9e694b4da8738559c029dc3ca6fad5e7ca6fed467eff622a" },
       "steps": [
         { "action": "find_target", "capability": "studio_recolher_ovos", "target": "intent_target" },
         { "action": "reserve_slot" },
