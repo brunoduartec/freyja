@@ -684,7 +684,8 @@ namespace Freyja.NpcScheduling.Unity
                 if(!hand) return "prop_hand_unavailable";
                 var root=new GameObject("FreyjaActionProp");
                 root.transform.SetParent(hand,false);
-                PlaceActionPropRoot(root.transform,prop.LocalPosition,prop.LocalRotation,prop.LocalScale,prop.LocalPivot);
+                float factor=action.HandFitFactor(HandFor(prop.AnchorSemanticId),hand,animations.transform);
+                PlaceActionPropRoot(root.transform,prop.LocalPosition*factor,prop.LocalRotation,prop.LocalScale*factor,prop.LocalPivot);
                 var instance=Instantiate(prop.Prefab,root.transform,false);
                 if(instance==null){DestroyEquippedProp(root);return "prop_instantiation_failed";}
                 // O modelo fica deslocado por -pivô dentro da raiz, com identidade e escala 1, como no Player de template.
@@ -708,7 +709,8 @@ namespace Freyja.NpcScheduling.Unity
                 var hand=animations.ResolveHumanBone(HandFor(ev.ToAnchorSemanticId));
                 if(!hand) return "prop_hand_unavailable";
                 root.transform.SetParent(hand,false);
-                PlaceActionPropRoot(root.transform,ev.ToLocalPosition,ev.ToLocalRotation,ev.ToLocalScale,ev.ToLocalPivot);
+                float factor=action.HandFitFactor(HandFor(ev.ToAnchorSemanticId),hand,animations.transform);
+                PlaceActionPropRoot(root.transform,ev.ToLocalPosition*factor,ev.ToLocalRotation,ev.ToLocalScale*factor,ev.ToLocalPivot);
                 return null;
             }
             return "prop_event_invalid";

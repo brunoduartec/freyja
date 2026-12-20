@@ -19,6 +19,7 @@ MonoBehaviour:
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
   rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  sourceHandScales: {x: 100, y: 100.000015}
   segmentId: f4a60fe9-9378-4027-a296-cf35c4e807c7
   clipGuid: 78f3864d163274d24afc2cfa04bd9fe3
   clipLocalFileId: 7400000
@@ -51,7 +52,7 @@ MonoBehaviour:
     destinationRole: 
     destinationLocation: 
     previewSeconds: 0
-  appliedStateHash: 16d56f589f9d9fff12e89d0a5b975edfc23de9f0b59616cb83cf8483bb355863
+  appliedStateHash: 290b3e5cf75acc97ceba35a3021ff6b0c8ccb53a1044215af994c0d98241431d
   propInstanceId: 4d770fd7-c421-4c0d-a280-c287b2275761
   propAnchorSemanticId: LeftHand
   propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand

@@ -25,6 +25,7 @@ namespace Freyja.StudioProof.Editor
             internal string path, before, destinationGuid, catalogPath, catalogHash, json;
             internal bool divergent, alreadyApplied;
             internal GameObject propPrefab;
+            internal Vector2 handScales;
             // v7 (spec 119): prefab de cada instância, na ordem de `props`.
             internal GameObject[] propPrefabs = Array.Empty<GameObject>();
             internal double[] eventTimes = Array.Empty<double>();
@@ -180,9 +181,18 @@ namespace Freyja.StudioProof.Editor
             var so = asset ? new SerializedObject(asset) : null;
             var stored = so?.FindProperty("appliedStateHash").stringValue;
             var actual = asset ? StateHash(asset) : null;
+            float HandScale(HumanBodyBones bone)
+            {
+                var hand = animator.GetBoneTransform(bone);
+                return hand ? Mathf.Abs(hand.lossyScale.x / animator.transform.lossyScale.x) : 0f;
+            }
+            var handScales = propPrefab || propPrefabs.Length > 0
+                ? new Vector2(HandScale(HumanBodyBones.LeftHand), HandScale(HumanBodyBones.RightHand))
+                : Vector2.zero;
             return new Prepared { document=doc, clips=clips, destination=asset, path=path, before=before, json=json,
                 destinationGuid=asset ? AssetDatabase.AssetPathToGUID(path) : null, catalogPath=catalogPath, catalogHash=Hash(catalogJson), divergent=asset && stored != actual,
-                alreadyApplied=asset && stored == actual && asset.Revision == (string)doc["revision"],
+                handScales=handScales,
+                alreadyApplied=asset && stored == actual && asset.Revision == (string)doc["revision"] && asset.SourceHandScales == handScales,
                 propPrefab=propPrefab, propPrefabs=propPrefabs, eventTimes=eventTimes };
         }
 
@@ -203,6 +213,7 @@ namespace Freyja.StudioProof.Editor
                 var seg=(JObject)d["segments"].First(t => (string)t["kind"] != "goto"); var firstClip=p.clips.First(c => c != null);
                 Set(s,"actionId",d["id"]); Set(s,"actionName",d["name"]); Set(s,"revision",d["revision"]); Set(s,"catalogGenerationId",d["catalogGenerationId"]);
                 Set(s,"rigGuid",rig["guid"]); Set(s,"rigLocalFileId",rig["localFileId"]); Set(s,"rigSignature",rig["signature"]);
+                s.FindProperty("sourceHandScales").vector2Value=fresh.handScales;
                 Set(s,"segmentId",seg["id"]); Set(s,"clipGuid",seg["clip"]["guid"]); Set(s,"clipLocalFileId",seg["clip"]["localFileId"]);
                 var version=(int)d["schemaVersion"]; s.FindProperty("schemaVersion").intValue=version;
                 var repeat=version>=4?(JObject)d["repeat"]:null;
@@ -260,6 +271,8 @@ namespace Freyja.StudioProof.Editor
             var s = new SerializedObject(asset);
             var fields = new[] { "actionId", "actionName", "revision", "catalogGenerationId", "rigGuid", "rigLocalFileId", "rigSignature", "segmentId", "clipGuid", "clipLocalFileId" };
             var values = fields.Select(key => s.FindProperty(key).stringValue ?? "").ToList();
+            if (asset.SourceHandScales != Vector2.zero)
+                values.Add("hands=" + VectorText((Vector3)asset.SourceHandScales));
             values.Add(s.FindProperty("durationSeconds").floatValue.ToString("R", CultureInfo.InvariantCulture));
             var clips=s.FindProperty("segments");
             if(clips.arraySize>0) values.Add("segments="+clips.arraySize.ToString(CultureInfo.InvariantCulture));

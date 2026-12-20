@@ -132,6 +132,7 @@ namespace Freyja.Studio.Actions
     {
         [SerializeField] private string actionId, actionName, revision, catalogGenerationId;
         [SerializeField] private string rigGuid, rigLocalFileId, rigSignature;
+        [SerializeField] private Vector2 sourceHandScales;
         [SerializeField] private string segmentId, clipGuid, clipLocalFileId;
         [SerializeField] private float durationSeconds;
         [SerializeField] private AnimationClip clip;
@@ -192,6 +193,16 @@ namespace Freyja.Studio.Actions
         public string ActionId => actionId;
         public string Revision => revision;
         public string RigSignature => rigSignature;
+        public Vector2 SourceHandScales => sourceHandScales;
+
+        // Os encaixes da ação são locais ao osso, inclusive quando a mão muda.
+        public float HandFitFactor(HumanBodyBones hand, Transform bone, Transform character)
+        {
+            float source = hand == HumanBodyBones.LeftHand ? sourceHandScales.x : sourceHandScales.y;
+            float target = Mathf.Abs(bone.lossyScale.x);
+            float root = Mathf.Abs(character.lossyScale.x);
+            return source > 0f && target > 1e-6f && root > 1e-6f ? source * root / target : 1f;
+        }
         public int SchemaVersion => schemaVersion;
         // Ação com fases e repetição (v4): o binding usa o ciclo em vez da sequência linear.
         public bool IsLifecycle => schemaVersion >= 4;
