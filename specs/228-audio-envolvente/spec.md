@@ -1,6 +1,6 @@
 # 228 · Áudio envolvente
 
-*Proposta de 21/12/2026, aguardando aprovação. Base: [levantamento](../../docs/audio/levantamento-audio-gratuito.md) e GDD §áudio.*
+*Aprovada em 21/12/2026 ("baixe e implemente tudo"); implementada no mesmo dia. Base: [levantamento](../../docs/audio/levantamento-audio-gratuito.md) e GDD §áudio.*
 
 ## Objetivo
 
@@ -51,12 +51,13 @@ O jogador deve sentir a ilha viva e desconfiar dela. O ambiente vem primeiro. A 
 
 Os ambientes e a tempestade usam gravações do Sonniss GDC 2026 e substituem os cinco arquivos de `Audio/Provisorio/`.
 
-## Implementação (resumo)
+## Implementação
 
-- `AudioMixer` com os grupos Música, Ambiente, Interface e Itens, e snapshots *Explorar*, *Menu* (passa-baixa no ambiente), *Diálogo* (música −8 dB) e *Tensão*.
-- Um `FreyjaAudio` único com eventos nomeados (`Ui.Confirm`, `Item.Pickup.Wood`, `Clue.Recorded` etc.). Os scripts atuais só chamam o evento, sem guardar `AudioClip`.
-- Volume por grupo no painel de Configurações que já existe.
-- Arquivos em `Assets/_Project/Audio/{Musica,Ambiente,Interface,Itens}`; crédito de cada um em `CREDITOS-AUDIO.md` e na tela de créditos.
+- `Scripts/Audio/FreyjaAudio.cs` é o motor: a cada quadro recebe pedidos de ambiente e música e faz o fade de quem não foi pedido. Tem passa-baixa no ambiente, abaixa a música na conversa, toca sons curtos com variação de pitch e guarda o volume de Música, Ambiente e Efeitos em `PlayerPrefs`, ajustável nas Configurações. Não usa `AudioMixer`, porque a Unity não cria esse asset por código.
+- `Scripts/Prototype/IslandAudioDirector.cs` entra sozinho na cena com `CaisSessionController`, lê o estado de menus, caderno, conversa, inventário, relógio, interiores e viradas do dia e escolhe o som. Os scripts existentes só expõem propriedades de leitura.
+- `Resources/Audio/FreyjaAudioLibrary.asset` é gerada pelo menu Freyja/Áudio/Atualizar biblioteca, que também ajusta a importação (streaming nos loops longos). O teste está em Freyja/Áudio/Teste rápido em Play Mode.
+- A abertura usa `Tempestade`, `Trovao` e `Mar_Dia` no lugar dos provisórios. O galo continua provisório, porque o pacote não tem galo.
+- Arquivos em `Audio/{Musica,Ambiente,Interface,Itens,Eventos}`; créditos em `CREDITOS-AUDIO.md`.
 
 ## Aceite
 

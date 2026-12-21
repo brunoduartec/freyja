@@ -1,0 +1,202 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 912e76a90f1ec4e0285b1a2a6960655c, type: 3}
+  m_Name: FreyjaAudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Audio.FreyjaAudioLibrary
+  entries:
+  - key: Abrir
+    clips:
+    - {fileID: 8300000, guid: 77a5bf3e83ea14069be2fb9aa23caf01, type: 3}
+  - key: Caderno_Intervention_SemMelodia
+    clips:
+    - {fileID: 8300000, guid: ed8455ea0ec1443c79042de158f204bc, type: 3}
+  - key: Cais_Agua
+    clips:
+    - {fileID: 8300000, guid: 481f09a8b3da84d93988b7fe6f698432, type: 3}
+  - key: Caixinha
+    clips:
+    - {fileID: 8300000, guid: 1b64f5c972777400ea0e9b75c584f865, type: 3}
+    - {fileID: 8300000, guid: f191d965d978d4545a66bc21b30ae8c0, type: 3}
+    - {fileID: 8300000, guid: 1e40f33017e934a60ba08a3cf1123145, type: 3}
+  - key: Caixinha_1
+    clips:
+    - {fileID: 8300000, guid: 1b64f5c972777400ea0e9b75c584f865, type: 3}
+  - key: Caixinha_2
+    clips:
+    - {fileID: 8300000, guid: f191d965d978d4545a66bc21b30ae8c0, type: 3}
+  - key: Caixinha_3
+    clips:
+    - {fileID: 8300000, guid: 1e40f33017e934a60ba08a3cf1123145, type: 3}
+  - key: Caixinha_Corda
+    clips:
+    - {fileID: 8300000, guid: 3609c1cbefd59468b9780e5062c3527f, type: 3}
+  - key: Campo_Vento
+    clips:
+    - {fileID: 8300000, guid: 5c5d3ac8b7c8146fc9bbc7145d8ca83b, type: 3}
+  - key: Confirmar
+    clips:
+    - {fileID: 8300000, guid: fdddddbf435694d9dbd96dd0dba4f3df, type: 3}
+  - key: Gaivota
+    clips:
+    - {fileID: 8300000, guid: 3ff7af81dbf1a423abb273fb1311358a, type: 3}
+    - {fileID: 8300000, guid: 6eb06894474a441f0bab224f52237c79, type: 3}
+    - {fileID: 8300000, guid: 6e93d34b9aa2f45efa2d86e95d87756e, type: 3}
+    - {fileID: 8300000, guid: 68b9fc4066e734510b79aa173a7e84ef, type: 3}
+    - {fileID: 8300000, guid: e8e8c972e44ac419ca399c2d91bbdd06, type: 3}
+  - key: Gaivota_1
+    clips:
+    - {fileID: 8300000, guid: 3ff7af81dbf1a423abb273fb1311358a, type: 3}
+  - key: Gaivota_2
+    clips:
+    - {fileID: 8300000, guid: 6eb06894474a441f0bab224f52237c79, type: 3}
+  - key: Gaivota_3
+    clips:
+    - {fileID: 8300000, guid: 6e93d34b9aa2f45efa2d86e95d87756e, type: 3}
+  - key: Gaivota_4
+    clips:
+    - {fileID: 8300000, guid: 68b9fc4066e734510b79aa173a7e84ef, type: 3}
+  - key: Gaivota_5
+    clips:
+    - {fileID: 8300000, guid: e8e8c972e44ac419ca399c2d91bbdd06, type: 3}
+  - key: Investigacao_InvestigationTheme
+    clips:
+    - {fileID: 8300000, guid: 1a82f45ed74d84704b524c8192d7a06c, type: 3}
+  - key: Item_Bolsa
+    clips:
+    - {fileID: 8300000, guid: 2e525d3b7ef2549f6944720f9521a86b, type: 3}
+  - key: Item_Couro
+    clips:
+    - {fileID: 8300000, guid: 97162ed7f71824d2cb0edeb6aca83985, type: 3}
+  - key: Item_Madeira
+    clips:
+    - {fileID: 8300000, guid: 53ba60fa5ee0e454999d194115a8ddba, type: 3}
+  - key: Item_Metal
+    clips:
+    - {fileID: 8300000, guid: 3d70346b13aca4a0694ccfb072f872cd, type: 3}
+  - key: Item_Moedas
+    clips:
+    - {fileID: 8300000, guid: af9ffc488fee845c0b3689352ebfd300, type: 3}
+  - key: Item_Pano
+    clips:
+    - {fileID: 8300000, guid: 683ab5fd7f7be4957a7c5be40b9b1d33, type: 3}
+    - {fileID: 8300000, guid: e2d07a312284b412687ddcef14bd08f1, type: 3}
+  - key: Item_Pano_1
+    clips:
+    - {fileID: 8300000, guid: 683ab5fd7f7be4957a7c5be40b9b1d33, type: 3}
+  - key: Item_Pano_2
+    clips:
+    - {fileID: 8300000, guid: e2d07a312284b412687ddcef14bd08f1, type: 3}
+  - key: Item_Trinco
+    clips:
+    - {fileID: 8300000, guid: faed13476608d43e0a555ebfca178a94, type: 3}
+  - key: Lapis_Escrever
+    clips:
+    - {fileID: 8300000, guid: 862df74bfb48d41929dc7f0eeac2b38f, type: 3}
+  - key: Livro_Abrir
+    clips:
+    - {fileID: 8300000, guid: 706be6c88d69f42d48eebacf06755a38, type: 3}
+  - key: Livro_Fechar
+    clips:
+    - {fileID: 8300000, guid: f2bad81a1eac1487891523d2e39fda83, type: 3}
+  - key: Livro_Folhear
+    clips:
+    - {fileID: 8300000, guid: ce8de36a40eb943ffa4d75c21e41f4eb, type: 3}
+  - key: Livro_Pagina
+    clips:
+    - {fileID: 8300000, guid: 0374c6fa73eaa4dc58527e1c2b8bc6d3, type: 3}
+    - {fileID: 8300000, guid: edac02974c4f9472bbc558a1a53f7e4b, type: 3}
+    - {fileID: 8300000, guid: 38af206d9a3704cd59dbeb27e03f2755, type: 3}
+  - key: Livro_Pagina_1
+    clips:
+    - {fileID: 8300000, guid: 0374c6fa73eaa4dc58527e1c2b8bc6d3, type: 3}
+  - key: Livro_Pagina_2
+    clips:
+    - {fileID: 8300000, guid: edac02974c4f9472bbc558a1a53f7e4b, type: 3}
+  - key: Livro_Pagina_3
+    clips:
+    - {fileID: 8300000, guid: 38af206d9a3704cd59dbeb27e03f2755, type: 3}
+  - key: Luto_Intervention
+    clips:
+    - {fileID: 8300000, guid: 80d5ebd2330264aa9893398a94962977, type: 3}
+  - key: Madeira_Ranger
+    clips:
+    - {fileID: 8300000, guid: 76068610112e545afaeb65587400227f, type: 3}
+  - key: Mapa_Desdobrar
+    clips:
+    - {fileID: 8300000, guid: 870a8d4f6c7cc4f0ebd8609492bbbcb3, type: 3}
+  - key: Mar_Dia
+    clips:
+    - {fileID: 8300000, guid: c68fb69c4bd7e480998b554b6e6d4606, type: 3}
+  - key: Mar_Noite
+    clips:
+    - {fileID: 8300000, guid: 5e9049800e8ca4fec870ea23db74a5bc, type: 3}
+  - key: Navegar
+    clips:
+    - {fileID: 8300000, guid: 1d0b4557d855143e595ab475c995e7dc, type: 3}
+    - {fileID: 8300000, guid: 221689ff80109440a90e083ee6143f57, type: 3}
+  - key: Navegar_1
+    clips:
+    - {fileID: 8300000, guid: 1d0b4557d855143e595ab475c995e7dc, type: 3}
+  - key: Navegar_2
+    clips:
+    - {fileID: 8300000, guid: 221689ff80109440a90e083ee6143f57, type: 3}
+  - key: Negar
+    clips:
+    - {fileID: 8300000, guid: c6d2acb3374cb465096c0dd99b44ac88, type: 3}
+  - key: Noite_Grilos
+    clips:
+    - {fileID: 8300000, guid: 2f7098095d5a945549d9ee6adede827c, type: 3}
+  - key: Noite_Mysterious
+    clips:
+    - {fileID: 8300000, guid: cf321dec3001a4f7a95204a7e362c87c, type: 3}
+  - key: Pagina_Folha
+    clips:
+    - {fileID: 8300000, guid: 324f784fcd0844d989ce843ec3d2085b, type: 3}
+  - key: Pagina_Virar
+    clips:
+    - {fileID: 8300000, guid: bf1ee0009ff1447819d55b70b7b3cea8, type: 3}
+  - key: Pista_Revelar
+    clips:
+    - {fileID: 8300000, guid: 08a89cda30aef4e1bb884ea54ed9a4fd, type: 3}
+  - key: Revelacao_Acorde
+    clips:
+    - {fileID: 8300000, guid: 6513455c287b04b97a11188d7865cf3e, type: 3}
+  - key: Revelacao_UnsolvedInvestigation
+    clips:
+    - {fileID: 8300000, guid: b46b134b246c140cca8937613cfde43a, type: 3}
+  - key: Sino_Longe
+    clips:
+    - {fileID: 8300000, guid: 5b79ec138377e4f54b636cb873ad94f5, type: 3}
+  - key: Sino_Perto
+    clips:
+    - {fileID: 8300000, guid: 8f1d05250b26742a395b71b5aa232bab, type: 3}
+  - key: Tempestade
+    clips:
+    - {fileID: 8300000, guid: 62853ec759a1f4983ac413d783aeb3c3, type: 3}
+  - key: Tensao_Braam
+    clips:
+    - {fileID: 8300000, guid: db01c2c86bcb2414bb4da0e0d240de46, type: 3}
+  - key: Tensao_Drone
+    clips:
+    - {fileID: 8300000, guid: 6b03b6bb32f9442cc9c921acc98e6f16, type: 3}
+  - key: Titulo_SpookyWaltz
+    clips:
+    - {fileID: 8300000, guid: c6eea057f6972485dad31ea303d9838d, type: 3}
+  - key: Trovao
+    clips:
+    - {fileID: 8300000, guid: b90a6237a8da1499ba85b915975e7cfa, type: 3}
+  - key: Trovao_Rumor
+    clips:
+    - {fileID: 8300000, guid: ad4d5cf3028854b92aed45e0518297ca, type: 3}
+  - key: Voltar
+    clips:
+    - {fileID: 8300000, guid: 12c0b6589033e4ad9832b3ebd064acbe, type: 3}

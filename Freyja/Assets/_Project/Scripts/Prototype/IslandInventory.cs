@@ -13,6 +13,9 @@ namespace Freyja.Prototype
 
         internal IEnumerable<KeyValuePair<string, (string Name, int Quantity)>> Items => items;
         internal int ItemTypeCount => items.Count;
+        // Lidos pelo diretor de áudio para escolher o som do material (spec 228).
+        internal string LastCollected { get; private set; }
+        internal int CollectedCount { get; private set; }
 
         public int GetQuantity(string itemId) =>
             itemId != null && items.TryGetValue(itemId, out var entry) ? entry.Quantity : 0;
@@ -43,6 +46,8 @@ namespace Freyja.Prototype
 
             items.TryGetValue(pickup.ItemId, out var entry);
             items[pickup.ItemId] = (entry.Name ?? pickup.DisplayName, entry.Quantity + 1);
+            LastCollected = pickup.ItemId + " " + pickup.DisplayName;
+            CollectedCount++;
             pickup.gameObject.SetActive(false);
             return true;
         }
