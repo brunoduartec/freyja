@@ -2,6 +2,7 @@
 ## Estado
 - [226 · Ilha viva](specs/226-ilha-viva/validacao.md) integrada à main em 51d18560. As três etapas passaram pelo Play Mode, com 70 lampiões e quatro ciclos de 24h. [Comparação](specs/226-ilha-viva/comparar.html).
 - [227 · Build jogável no Mac](specs/227-validar-ilha-viva/spec.md) proposta em 21/12, aguardando aprovação. UnityGLTF ainda acusa metadados ausentes.
+- Áudio (21/12): [levantamento de música e SFX gratuitos](docs/audio/levantamento-audio-gratuito.md) para um jogo de mistério. Nada baixado; aguarda escolha das faixas e do pacote Sonniss GDC 2026.
 - [M01 · Trinta e três](output/M01-Trinta-e-tres.mp4) · Após o galo, Artur conta os visitantes e Lara indica o aviso. Fechar E01 pela primeira vez dispara a [discussão no cais](output/M01-Discussao-no-cais.mp4) e a [conversa com Nuno](output/M01-Conversa-Nuno.png) se ainda falta NextBoat. Vídeos sem áudio. [Os nomes riscados](NOMES-RISCADOS.html) segue em proposta.
 - Play Mode em 21/12 confirmou relógio parado, E01 sem repetição, E05 ao mostrar o aviso, pergunta anterior a Nuno e [objetivo no caderno](output/M01-Pergunte-Nuno.png) ao pular ou sair sem perguntar. Nascimento só após Nuno e Luana em ambas as ordens. Conferir som após aviso do FMOD.
 - Minimapa no **G**, com posição do jogador e dos gatos Salim (laranja), Rute (preta), Tonho (branco) e Tina (escaminha). Captura em `output/Minimapa-Gatos.png`.
@@ -25,7 +26,6 @@
 - Lote 23 inclui peixe e lápis. As fontes GLB de TripoAi/ ficam locais. Os modelos editáveis estão em Source/Blender/NovosMoradores/.
 - Os 30 moradores, Lara e Breno têm saudação, pergunta e retrato (`IslandDialogue.Cast.cs`, `Resources/IslandUI`). Amostra de 7 conferida em Play Mode em 17/12. Ao esgotar as perguntas, o foco passa a “Encerrar”; Enter fecha a conversa sem repetir a fala. Play Mode em 21/12 com Nuno, Luana e Ivo confirmou o encerramento e o acesso a “Mostrar pista”.
 - 225: escola, venda, armazém, oficina, padaria e tarefas domésticas usam os interiores. Refeita a navegação nos pisos térreos e ajustados os turnos. A feira, a pesca e a horta seguem ao ar livre. studio_desenhar publicado pelo MCP. Nilo interage no ambiente do objeto e não através das paredes. Evidências em specs/225-vida-na-ilha.
-- Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
 - Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Commit e push na main em 17/12; falta o ajuste fino dos pontos de pega.
 - Playtest de 17/12: aviso de embarque no galpão do píer, relógio ligado por padrão (96 s por dia, F3 pausa), `Marcadores` somem ao jogar (`EditorOnlyMarkers`) e o E prefere quem está à frente (`ConversationCost`).
 ## Pendente
