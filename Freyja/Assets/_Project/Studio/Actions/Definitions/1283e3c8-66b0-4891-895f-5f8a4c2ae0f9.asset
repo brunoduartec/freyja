@@ -14,31 +14,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
   actionId: 1283e3c8-66b0-4891-895f-5f8a4c2ae0f9
   actionName: "08 \xB7 Amarrar barco (provis\xF3ria)"
-  revision: c22ba7255212ec32029d7eff23a5690c6415d3e6fe721da8ca71eb3d5493dadf
+  revision: 96919d6e35e7728255c1f2da5e841cf7873e0653b22bc7080a0c7b42ee49fdfc
   catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
   rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
-  segmentId: 70f30b9a-c35b-4435-9d37-6089402848a7
+  sourceHandScales: {x: 0, y: 0}
+  segmentId: d07deec3-c65a-4391-8203-d75071ad6743
   clipGuid: 5e220a3c389264677988ae10c5482184
   clipLocalFileId: 3659977189094709723
-  durationSeconds: 5.2000003
+  durationSeconds: 1
   clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   segments:
+  - segmentId: d07deec3-c65a-4391-8203-d75071ad6743
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 1
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: enter
+    speed: 1
+    clipIn: 0
+    clipOut: 1
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
   - segmentId: 70f30b9a-c35b-4435-9d37-6089402848a7
     clipGuid: 5e220a3c389264677988ae10c5482184
     clipLocalFileId: 3659977189094709723
-    durationSeconds: 5.2000003
+    durationSeconds: 2.9333334
     clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     phase: execute
     speed: 1
-    clipIn: 0
+    clipIn: 1
+    clipOut: 3.9333334
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: 3c3b26e1-f76b-4d59-8348-04857721a6e9
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 1.2666669
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: exit
+    speed: 1
+    clipIn: 3.9333334
     clipOut: 5.2000003
     kind: clip
     destinationRole: 
     destinationLocation: 
     previewSeconds: 0
-  appliedStateHash: b9a2f627eaee61596ad0fa0c7eec29570fadd3fd902efbc398a8ade077d13c42
+  appliedStateHash: 994c5d155c6cfa8b5f2d7ad3d052ea9b929a739a4f6d43d541c86104c1624c45
   propInstanceId: 
   propAnchorSemanticId: 
   propAnchorNodePath: 

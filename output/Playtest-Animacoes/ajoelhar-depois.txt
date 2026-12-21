@@ -1,0 +1,8 @@
+hosts=world_caio_marcal,world_ivo,world_marina_costa,world_nina_marcal,world_osvaldo_seixas,world_raul_marcal
+world_caio_marcal quadril na execução: 48–48 cm
+world_ivo quadril na execução: 51–52 cm
+world_marina_costa quadril na execução: 46–46 cm
+world_nina_marcal quadril na execução: 46–46 cm
+world_osvaldo_seixas quadril na execução: 39–39 cm
+world_raul_marcal quadril na execução: 48–49 cm
+mão-ponto: n=1400 med=3.3 p90=5.1 <6cm=100%

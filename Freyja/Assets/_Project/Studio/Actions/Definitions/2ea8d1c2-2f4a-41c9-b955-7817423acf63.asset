@@ -14,31 +14,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
   actionId: 2ea8d1c2-2f4a-41c9-b955-7817423acf63
   actionName: "10 \xB7 Trabalhar na bancada baixa"
-  revision: 79867563805da7bf81f467fb1cc29b443c4bd6b763fea69aa7f51471feb61345
+  revision: 8ceb7b00ecc4cf47d12d90e576c4c6b152a44da00e11cd95bef9cd3231e607b4
   catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
   rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
-  segmentId: e38b0af5-ed55-4677-9872-0486f0aeb661
+  sourceHandScales: {x: 0, y: 0}
+  segmentId: 8027a086-4875-454f-9c17-b1e1a0cf5403
   clipGuid: 5e220a3c389264677988ae10c5482184
   clipLocalFileId: 3659977189094709723
-  durationSeconds: 5.2000003
+  durationSeconds: 1
   clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   segments:
+  - segmentId: 8027a086-4875-454f-9c17-b1e1a0cf5403
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 1
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: enter
+    speed: 1
+    clipIn: 0
+    clipOut: 1
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
   - segmentId: e38b0af5-ed55-4677-9872-0486f0aeb661
     clipGuid: 5e220a3c389264677988ae10c5482184
     clipLocalFileId: 3659977189094709723
-    durationSeconds: 5.2000003
+    durationSeconds: 2.9333334
     clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     phase: execute
     speed: 1
-    clipIn: 0
+    clipIn: 1
+    clipOut: 3.9333334
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: 9f35ee95-1d5b-45f9-a5f6-d79de6f97121
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 1.2666669
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: exit
+    speed: 1
+    clipIn: 3.9333334
     clipOut: 5.2000003
     kind: clip
     destinationRole: 
     destinationLocation: 
     previewSeconds: 0
-  appliedStateHash: f83aee6330692108be7c06f7b35ef6ec7fd2cd74c1dc8927257e335582091011
+  appliedStateHash: 9a8e9cf9b05f2a29bbe066fa91081c3a70df1c2bf7c4a3d7d53f832296c0225d
   propInstanceId: 
   propAnchorSemanticId: 
   propAnchorNodePath: 

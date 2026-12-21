@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generationId": "5ff25ade84c9423eb80485164a934338",
+  "generationId": "98474d3eabad4d9196a3e205c4ca2415",
   "rigSignature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48",
   "capabilities": {
     "speed": {
@@ -82,5 +82,5 @@
       "note": "Spec 119 (T011): transfer fica recusado até o gate de equivalência preview x Unity ser registrado aqui."
     }
   },
-  "notes": "speed e trim habilitados após o gate relativo de 01/12/2026 (ver evidence). crossfade desligado e recusado pela API e pelo importador (backlog)."
+  "notes": "speed e trim habilitados após o gate relativo de 01/12/2026 (ver evidence). crossfade desligado e recusado pela API e pelo importador (backlog). 20/12/2026: generationId passou de 5ff25ade84c9423eb80485164a934338 para a geração atual do catálogo a pedido de Bruno, com o mesmo rigSignature; não houve novo gate de equivalência com o preview."
 }

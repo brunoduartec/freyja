@@ -9,17 +9,49 @@
   },
   "segments": [
     {
+      "id": "682e3300-7c6a-4a10-85a1-408bae6c29f7",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "3659977189094709723"
+      },
+      "durationSeconds": 1.0,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter",
+      "clipIn": 0.0,
+      "clipOut": 1.0,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
       "id": "d5bf771f-0077-4541-b7b2-aa061641f24f",
       "clip": {
         "guid": "5e220a3c389264677988ae10c5482184",
         "localFileId": "3659977189094709723"
       },
-      "durationSeconds": 5.200000286102295,
+      "durationSeconds": 2.9333333969116211,
       "playback": "once",
       "speed": 1,
       "phase": "execute",
-      "clipIn": 0,
-      "clipOut": 5.200000286102295,
+      "clipIn": 1.0,
+      "clipOut": 3.9333333969116211,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "c4bb1086-ffbd-4d9a-86a0-1e7809bb6879",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "3659977189094709723"
+      },
+      "durationSeconds": 1.2666668891906738,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit",
+      "clipIn": 3.9333333969116211,
+      "clipOut": 5.2000002861022949,
       "transitionIn": {
         "kind": "cut"
       }
@@ -36,5 +68,5 @@
     }
   },
   "id": "9873ca80-d681-472a-be73-0185a0519d8b",
-  "revision": "a6ea4ac31133be8304695950e3fe4e90d833a7e43c965ea5c89534d51f7a03e2"
+  "revision": "414e66e6b2f9f2aeb35b4cf677e31fd8718edb8cc03ac187157e97ada91a79e3"
 }

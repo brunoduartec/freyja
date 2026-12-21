@@ -14,31 +14,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
   actionId: 9873ca80-d681-472a-be73-0185a0519d8b
   actionName: "25 \xB7 Reparar mureta"
-  revision: a6ea4ac31133be8304695950e3fe4e90d833a7e43c965ea5c89534d51f7a03e2
+  revision: 414e66e6b2f9f2aeb35b4cf677e31fd8718edb8cc03ac187157e97ada91a79e3
   catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
   rigGuid: 1c7454b1464f64940a8585f7c956067e
   rigLocalFileId: 2265145618601765656
   rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
-  segmentId: d5bf771f-0077-4541-b7b2-aa061641f24f
+  sourceHandScales: {x: 0, y: 0}
+  segmentId: 682e3300-7c6a-4a10-85a1-408bae6c29f7
   clipGuid: 5e220a3c389264677988ae10c5482184
   clipLocalFileId: 3659977189094709723
-  durationSeconds: 5.2000003
+  durationSeconds: 1
   clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   segments:
+  - segmentId: 682e3300-7c6a-4a10-85a1-408bae6c29f7
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 1
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: enter
+    speed: 1
+    clipIn: 0
+    clipOut: 1
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
   - segmentId: d5bf771f-0077-4541-b7b2-aa061641f24f
     clipGuid: 5e220a3c389264677988ae10c5482184
     clipLocalFileId: 3659977189094709723
-    durationSeconds: 5.2000003
+    durationSeconds: 2.9333334
     clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     phase: execute
     speed: 1
-    clipIn: 0
+    clipIn: 1
+    clipOut: 3.9333334
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: c4bb1086-ffbd-4d9a-86a0-1e7809bb6879
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 1.2666669
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: exit
+    speed: 1
+    clipIn: 3.9333334
     clipOut: 5.2000003
     kind: clip
     destinationRole: 
     destinationLocation: 
     previewSeconds: 0
-  appliedStateHash: c40184ae27c7ab981af2356192584fbffd979076f9e891b8cd81e78fe53091ce
+  appliedStateHash: 09600441cbd3c20aa89bd26256c640bc24a2ad02b1c2ae687ccef1a8f016a187
   propInstanceId: 
   propAnchorSemanticId: 
   propAnchorNodePath: 

@@ -292,7 +292,7 @@
     },
     {
       "activityId": "studio_bancada",
-      "source": { "actionId": "2ea8d1c2-2f4a-41c9-b955-7817423acf63", "revision": "79867563805da7bf81f467fb1cc29b443c4bd6b763fea69aa7f51471feb61345", "template": "at_slot", "hash": "aa88e518850808417f9aabc9968d91ec2dae0b9c914b0bf557269113ea8c4667" },
+      "source": { "actionId": "2ea8d1c2-2f4a-41c9-b955-7817423acf63", "revision": "8ceb7b00ecc4cf47d12d90e576c4c6b152a44da00e11cd95bef9cd3231e607b4", "template": "at_slot", "hash": "aa88e518850808417f9aabc9968d91ec2dae0b9c914b0bf557269113ea8c4667" },
       "steps": [
         { "action": "find_target", "capability": "studio_bancada", "target": "intent_target" },
         { "action": "reserve_slot" },
@@ -383,7 +383,7 @@
     },
     {
       "activityId": "studio_amarrar",
-      "source": { "actionId": "1283e3c8-66b0-4891-895f-5f8a4c2ae0f9", "revision": "c22ba7255212ec32029d7eff23a5690c6415d3e6fe721da8ca71eb3d5493dadf", "template": "at_slot", "hash": "09eebc51dd88bbc474a7673832716c3c56cb5273bc4a26117eb54a588c060bbc" },
+      "source": { "actionId": "1283e3c8-66b0-4891-895f-5f8a4c2ae0f9", "revision": "96919d6e35e7728255c1f2da5e841cf7873e0653b22bc7080a0c7b42ee49fdfc", "template": "at_slot", "hash": "09eebc51dd88bbc474a7673832716c3c56cb5273bc4a26117eb54a588c060bbc" },
       "steps": [
         { "action": "find_target", "capability": "studio_amarrar", "target": "intent_target" },
         { "action": "reserve_slot" },
@@ -409,7 +409,7 @@
     },
     {
       "activityId": "studio_mureta",
-      "source": { "actionId": "9873ca80-d681-472a-be73-0185a0519d8b", "revision": "a6ea4ac31133be8304695950e3fe4e90d833a7e43c965ea5c89534d51f7a03e2", "template": "at_slot", "hash": "791895dfe7ea700d47ee9478c1a482b0b81fb1819c0f37c152a00311fb8746c2" },
+      "source": { "actionId": "9873ca80-d681-472a-be73-0185a0519d8b", "revision": "414e66e6b2f9f2aeb35b4cf677e31fd8718edb8cc03ac187157e97ada91a79e3", "template": "at_slot", "hash": "791895dfe7ea700d47ee9478c1a482b0b81fb1819c0f37c152a00311fb8746c2" },
       "steps": [
         { "action": "find_target", "capability": "studio_mureta", "target": "intent_target" },
         { "action": "reserve_slot" },
