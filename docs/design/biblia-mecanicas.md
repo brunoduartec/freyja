@@ -9,6 +9,12 @@
 - **Dia:** do amanhecer ao pôr do sol. O relógio de partida roda só durante o dia jogável (duração real a calibrar no playtest).
 - **Possuído escrito:** Artur (dia 1), Luana (dia 2), Ivo (dia 3). **Vítimas possíveis:** Artur → Raul, Lídia, Marina; Luana → Teresa, Clara, Joana; Ivo → Dalva, Mauro, Osvaldo.
 
+## Cinematics de orientação
+
+Durante a exploração, usar cinematics pontuais para despertar uma pergunta e sugerir uma ação possível, como seguir alguém, examinar um objeto ou voltar a um local conhecido. Reservar essas cenas para momentos em que a investigação ganha uma nova direção. As descobertas comuns continuam no fluxo da exploração.
+
+Ao retomar o controle de Nilo, o jogador pode seguir a sugestão ou investigar outra pista. O que a cena mostra é uma observação. Cabe ao jogador interpretar o acontecimento e formular uma hipótese. Ver [Como se joga](../../GDD.md#como-se-joga).
+
 ## 1. Relógio de partida
 
 **Estados:** `Parado` (menu, diálogo, leitura, caderno), `Correndo`, `Fim do dia`.

@@ -85,7 +85,6 @@ namespace Freyja.Prototype
 
         private void FocusNextTopic()
         {
-            focusedChoice = 0;
             int index = 0;
             foreach (var topic in speaker.Topics)
             {
@@ -97,6 +96,7 @@ namespace Freyja.Prototype
                 }
                 index++;
             }
+            focusedChoice = index + 1; // Encerrar, depois de Mostrar pista.
         }
 
         private Topic AvailableTopic(int index)
@@ -117,7 +117,7 @@ namespace Freyja.Prototype
         private void HandleChoiceInput(Keyboard keyboard)
         {
             int topics = CountTopics();
-            int count = topics + 1;
+            int count = topics + 2;
             if (keyboard.downArrowKey.wasPressedThisFrame) focusedChoice = (focusedChoice + 1) % count;
             if (keyboard.upArrowKey.wasPressedThisFrame) focusedChoice = (focusedChoice + count - 1) % count;
             if (keyboard.pageUpKey.wasPressedThisFrame) ScrollConversation(-120f);
@@ -133,7 +133,8 @@ namespace Freyja.Prototype
             }
 
             if (!keyboard.enterKey.wasPressedThisFrame && !keyboard.numpadEnterKey.wasPressedThisFrame) return;
-            if (focusedChoice >= topics) OpenEvidencePicker();
+            if (focusedChoice == topics + 1) ClosePanel();
+            else if (focusedChoice == topics) OpenEvidencePicker();
             else SelectTopic(AvailableTopic(focusedChoice));
         }
 
@@ -196,9 +197,10 @@ namespace Freyja.Prototype
             y += 5f;
             var evidence = new Rect(block.x + inset, y, rowWidth * 0.5f, actionHeight);
             var exit = new Rect(evidence.xMax, y, rowWidth * 0.5f, actionHeight);
-            if (focusedChoice >= topics || evidence.Contains(Event.current.mousePosition))
+            if (focusedChoice == topics || evidence.Contains(Event.current.mousePosition))
                 IslandUiArt.Fill(evidence, Tone(FocusInk));
-            if (exit.Contains(Event.current.mousePosition)) IslandUiArt.Fill(exit, Tone(FocusInk));
+            if (focusedChoice == topics + 1 || exit.Contains(Event.current.mousePosition))
+                IslandUiArt.Fill(exit, Tone(FocusInk));
             choiceExit.alignment = TextAnchor.MiddleLeft;
             if (GUI.Button(evidence, "Mostrar pista", choiceExit))
             {

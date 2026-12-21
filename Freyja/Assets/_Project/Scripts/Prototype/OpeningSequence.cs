@@ -10,7 +10,7 @@ namespace Freyja.Prototype
 {
     /// <summary>
     /// Abertura do jogo (spec 222): tempestade em mar aberto, clarão, chegada calma, desembarque no píer e, só com
-    /// os três em terra, o galo vermelho de <see cref="DayTransitionSequence"/>. Termina com o controle no cais.
+    /// os três em terra, o galo vermelho e a contagem de Artur no cais (M01).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class OpeningSequence : MonoBehaviour
@@ -97,6 +97,22 @@ namespace Freyja.Prototype
         private bool storm, holdsSession, handedOver, recapture;
         private float flash, shade, white, startedAt, stormTime, stormElapsed;
         private GUIStyle speaker, speech;
+        private IslandInterfacePanels panels;
+        private Animator harbourMaster, nunoActor;
+        private bool skipped, atPier, inConversation;
+        private float pierElapsed;
+        private static readonly Subtitle[] PierLines =
+        {
+            new Subtitle { Speaker = "Artur", Text = "Trinta… trinta e um… trinta e dois…", Start = .45f, Seconds = 3.1f },
+            new Subtitle { Speaker = "Artur", Text = "Trinta e três. Vocês têm que sair antes do pôr do sol.", Start = 3.7f, Seconds = 4.1f },
+            new Subtitle { Speaker = "Lara", Text = "Nilo, olha o aviso ali na porta.", Start = 8f, Seconds = 2.9f }
+        };
+        private static readonly Subtitle[] ArgumentLines =
+        {
+            new Subtitle { Speaker = "Artur", Text = "Nuno, tira esse aviso daí.", Start = .35f, Seconds = 2.4f },
+            new Subtitle { Speaker = "Nuno", Text = "Ué, Artur. Foi você que mandou pôr.", Start = 2.95f, Seconds = 3f },
+            new Subtitle { Speaker = "Artur", Text = "Isso foi antes de sermos trinta e três.", Start = 6.35f, Seconds = 3.15f }
+        };
 
         public bool IsPlaying { get; private set; }
 
@@ -113,6 +129,8 @@ namespace Freyja.Prototype
             }
 
             finished = onFinished;
+            panels = session.GetComponent<IslandInterfacePanels>();
+            skipped = false;
             recapture = session.IsCaptured;
             session.SetModalOpen(true);
             IsPlaying = holdsSession = true;
@@ -179,13 +197,15 @@ namespace Freyja.Prototype
 
         private void Update()
         {
-            if (!IsPlaying || Time.unscaledTime - startedAt < .5f || !SkipPressed()) return;
-            if (handedOver)
+            if (!IsPlaying || inConversation || skipped || Time.unscaledTime - startedAt < .5f || !SkipPressed()) return;
+            skipped = true;
+            if (atPier)
             {
-                dawn.SkipDawn();
+                StopAllCoroutines();
+                Complete();
                 return;
             }
-            HandOver();
+            if (!handedOver) HandOver();
             dawn.SkipDawn();
         }
 
@@ -198,19 +218,176 @@ namespace Freyja.Prototype
                    pad != null && (pad.buttonSouth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame);
         }
 
-        // Os três já estão em terra: desmonta a cena e passa a sessão ao galo, que entrega o controle às 8h.
+        // O galo avança o calendário antes da contagem no cais.
         private void HandOver()
         {
             Dismantle();
             ReleaseSession();
             handedOver = true;
-            if (dawn.PlayDawn(true, Complete)) return;
+            if (dawn.PlayDawn(true, AfterDawn, endInBlack: panels != null && panels.NoticeAnchor != null)) return;
             Debug.LogError("Abertura: o galo do amanhecer não pôde tocar.", this);
             Complete();
         }
 
+        private void AfterDawn()
+        {
+            if (!IsPlaying) return;
+            if (skipped || panels == null || panels.NoticeAnchor == null)
+            {
+                Complete();
+                return;
+            }
+
+            session.SetModalOpen(true);
+            holdsSession = atPier = true;
+            startedAt = Time.unscaledTime;
+            PlayLoop(calmLoop);
+            Vector3 notice = panels.NoticeAnchor.position;
+            // Só a parte visual participa do plano. A agenda e o agente de navegação ficam no morador.
+            Animator model = panels.HarbourMaster;
+            if (model != null)
+            {
+                harbourMaster = PierActor(model, notice + new Vector3(1.12f, -.78f, -.68f), 64f);
+            }
+            StartCoroutine(CountAtPier(notice));
+        }
+
+        private IEnumerator CountAtPier(Vector3 notice)
+        {
+            const float duration = 11.45f;
+            int previous = -1;
+            for (pierElapsed = 0; pierElapsed < duration; pierElapsed += Time.deltaTime)
+            {
+                float t = pierElapsed;
+                shade = Mathf.Clamp01(Mathf.Max(1f - t / .55f, (t - 10.9f) / .55f));
+                int shot = t < 3.65f ? 0 : t < 7.95f ? 1 : 2;
+                Vector3 eye, focus;
+                float fov;
+                if (shot == 0)
+                {
+                    // Por cima do ombro de Artur, os três visitantes no caminho.
+                    eye = new Vector3(-1.65f + .1f * t, 1.45f, -3.75f);
+                    focus = new Vector3(.82f, .22f, -.16f);
+                    fov = 34f;
+                }
+                else if (shot == 1 && harbourMaster != null)
+                {
+                    eye = new Vector3(3.5f, 1.25f, -1.41f);
+                    focus = new Vector3(1.11f, .55f, -.47f);
+                    fov = Mathf.Lerp(34f, 28f, (t - 3.65f) / 4.3f);
+                }
+                else
+                {
+                    // A câmera termina no mesmo aviso que o jogador examina com E.
+                    eye = new Vector3(.23f, 1f, -1.48f);
+                    focus = new Vector3(0f, -.045f, 0f);
+                    fov = Mathf.Lerp(44f, 35f, (t - 7.95f) / 3.5f);
+                }
+                session.CameraRig.ShowConversation(notice + eye, Quaternion.LookRotation(focus - eye), fov);
+                if (shot != previous) session.CameraRig.Tick(1f);
+                previous = shot;
+                yield return null;
+            }
+            Complete();
+        }
+
+        private static Animator PierActor(Animator source, Vector3 position, float yaw)
+        {
+            var actor = Instantiate(source, position, Quaternion.Euler(0f, yaw, 0f));
+            // Objetos carregados na rotina (por exemplo, o maço de verduras) ficam fora do plano.
+            foreach (var prop in actor.GetComponentsInChildren<MeshRenderer>()) prop.enabled = false;
+            actor.Rebind();
+            actor.Update(0f);
+            return actor;
+        }
+
+        internal bool PlayArgument(IslandInterfacePanels owner, IslandDialogue dialogue, Transform player, bool capture)
+        {
+            if (IsPlaying || !isActiveAndEnabled || session == null || !session.IsModalOpen ||
+                session.CameraRig == null || owner.NoticeAnchor == null || dialogue == null) return false;
+            Animator artur = dialogue.HarbourMaster, nuno = dialogue.NunoModel;
+            if (artur == null || nuno == null) return false;
+
+            panels = owner;
+            recapture = capture;
+            IsPlaying = holdsSession = atPier = true;
+            skipped = false;
+            startedAt = Time.unscaledTime;
+            Vector3 notice = owner.NoticeAnchor.position;
+            harbourMaster = PierActor(artur, notice + new Vector3(-2.74f, -.78f, -1.42f), 105f);
+            nunoActor = PierActor(nuno, notice + new Vector3(-.98f, -.78f, -2.24f), 315f);
+            Hide(player);
+            Hide(artur.transform);
+            Hide(nuno.transform);
+            PlayLoop(calmLoop);
+            StartCoroutine(Argument(notice, dialogue));
+            return true;
+        }
+
+        private IEnumerator Argument(Vector3 origin, IslandDialogue dialogue)
+        {
+            void Frame(Vector3 eye, Vector3 target, float fov, bool cut)
+            {
+                session.CameraRig.ShowConversation(origin + eye, Quaternion.LookRotation(target - eye), fov);
+                if (cut) session.CameraRig.Tick(1f);
+            }
+
+            int previous = -1;
+            for (pierElapsed = 0f; pierElapsed < 10.7f; pierElapsed += Time.deltaTime)
+            {
+                float t = pierElapsed;
+                shade = Mathf.Clamp01(1f - t / .3f);
+                int shot = t < 2.88f ? 0 : t < 6.2f ? 1 : t < 9.6f ? 2 : 3;
+                bool cut = shot != previous;
+                if (shot == 0)
+                    Frame(new Vector3(-3.7f, 1.15f, -5.25f), new Vector3(-1.8f, .42f, -1.95f), 36f - t, cut);
+                else if (shot == 1)
+                    Frame(new Vector3(-3.34f, 1.1f, -2.3f), new Vector3(-1f, .55f, -2.1f), 30f, cut);
+                else if (shot == 2)
+                    Frame(new Vector3(.34f, 1.07f, -3.3f), new Vector3(-2.6f, .59f, -1.53f), 28f - (t - 6.2f), cut);
+                else
+                {
+                    harbourMaster.gameObject.SetActive(false);
+                    nunoActor.transform.rotation = Quaternion.Euler(0f, Mathf.SmoothStep(315f, 264f, (t - 9.6f) / .9f), 0f);
+                    Frame(new Vector3(-3.34f, 1.02f, -2.75f), new Vector3(-1f, .54f, -1.6f), 31f, cut);
+                }
+                previous = shot;
+                yield return null;
+            }
+            inConversation = dialogue != null && dialogue.BeginPierConversation(this);
+            if (!inConversation) Complete();
+        }
+
+        internal void EndPierConversation()
+        {
+            if (inConversation) Complete();
+        }
+
+        private void ClearPier()
+        {
+            if (!atPier) return;
+            atPier = inConversation = false;
+            if (nunoActor != null)
+            {
+                nunoActor.gameObject.SetActive(false);
+                Destroy(nunoActor.gameObject);
+                nunoActor = null;
+            }
+            RestoreHidden();
+            if (harbourMaster != null)
+            {
+                harbourMaster.gameObject.SetActive(false);
+                Destroy(harbourMaster.gameObject);
+            }
+            if (ambience != null) ambience.Stop();
+            shade = 0f;
+            ReleaseSession();
+        }
+
         private void Complete()
         {
+            ClearPier();
+            if (panels != null) panels.ShowPierObjective();
             IsPlaying = false;
             Action callback = finished;
             finished = null;
@@ -485,10 +662,15 @@ namespace Freyja.Prototype
             if (thunder != null) thunder.Stop();
             foreach (BoatPassenger passenger in passengers) passenger.Stop();
             if (stage != null) stage.SetActive(false);
+            RestoreHidden();
+            shade = white = flash = 0f;
+        }
+
+        private void RestoreHidden()
+        {
             foreach (Renderer part in hidden)
                 if (part != null) part.forceRenderingOff = false;
             hidden.Clear();
-            shade = white = flash = 0f;
         }
 
         private void ReleaseSession()
@@ -504,17 +686,18 @@ namespace Freyja.Prototype
         private void OnDisable()
         {
             if (!IsPlaying) return;
+            ClearPier();
             Dismantle();
             ReleaseSession();
             IsPlaying = false;
             finished = null;
         }
 
-        private void DrawSubtitle()
+        private void DrawSubtitle(Subtitle[] subtitles, float elapsed)
         {
-            foreach (Subtitle entry in lines)
+            foreach (Subtitle entry in subtitles)
             {
-                float age = stormElapsed - entry.Start;
+                float age = elapsed - entry.Start;
                 if (age < 0f || age > entry.Seconds) continue;
                 float alpha = Mathf.Clamp01(age / .2f) * Mathf.Clamp01((entry.Seconds - age) / .25f);
                 float unit = Screen.height / 100f;
@@ -540,11 +723,16 @@ namespace Freyja.Prototype
 
         private void OnGUI()
         {
-            if (!IsPlaying || Event.current.type != EventType.Repaint) return;
+            if (!IsPlaying || inConversation || Event.current.type != EventType.Repaint) return;
             GUI.depth = -110;
             var screen = new Rect(0f, 0f, Screen.width, Screen.height);
             if (shade > 0f) IslandUiArt.Fill(screen, new Color(Night.r, Night.g, Night.b, Mathf.Clamp01(shade)));
-            if (storm) DrawSubtitle();
+            if (storm) DrawSubtitle(lines, stormElapsed);
+            if (atPier)
+            {
+                IslandUiArt.BottomShade(new Rect(0, Screen.height * .62f, Screen.width, Screen.height * .38f));
+                DrawSubtitle(nunoActor != null ? ArgumentLines : PierLines, pierElapsed);
+            }
             if (white > 0f) IslandUiArt.Fill(screen, new Color(1f, 1f, 1f, Mathf.Clamp01(white)));
 
             float age = Time.unscaledTime - startedAt;

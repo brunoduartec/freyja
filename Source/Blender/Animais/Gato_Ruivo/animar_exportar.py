@@ -14,6 +14,36 @@ mesh = bpy.data.objects["Gato_Ruivo"]
 scene = bpy.context.scene
 
 
+def align_head_forward():
+    """Corrige a cabeça que veio voltada para o lado na pose-base do Tripo."""
+    name = "tripo::Head_2"
+    pivot = rig.matrix_world @ rig.data.bones[name].head_local
+    yaw = radians(-86)
+
+    # A cabeça gira inteira. A passagem pelo pescoço absorve a rotação sem mover o peito.
+    mesh_to_world = mesh.matrix_world.copy()
+    world_to_mesh = mesh_to_world.inverted()
+    for vertex in mesh.data.vertices:
+        world = mesh_to_world @ vertex.co
+        if world.x > -0.17 or world.z < 0.53:
+            continue
+        weight = min(1.0, (world.z - 0.53) / 0.105)
+        head_width = min(1.0, (-0.17 - world.x) / 0.055)
+        weight = weight * weight * (3 - 2 * weight) * head_width * head_width * (3 - 2 * head_width)
+        rotation = Matrix.Rotation(yaw * weight, 3, "Z")
+        vertex.co = world_to_mesh @ (pivot + rotation @ (world - pivot))
+    mesh.data.update()
+
+    rig_to_world = rig.matrix_world.copy()
+    transform = (rig_to_world.inverted() @ Matrix.Translation(pivot)
+                 @ Matrix.Rotation(yaw, 4, "Z") @ Matrix.Translation(-pivot) @ rig_to_world)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for bone_name in (name, "tripo::Head_3"):
+        rig.data.edit_bones[bone_name].transform(transform, scale=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def repair_hind_leg():
     """Espelha a cadeia esquerda e redistribui o peso da pata de osso único."""
     existing = ("bone_21", "bone_22", "bone_23")
@@ -129,6 +159,7 @@ def make_idle():
     rig.animation_data.action = walk
 
 
+align_head_forward()
 repair_hind_leg()
 make_walk()
 make_idle()

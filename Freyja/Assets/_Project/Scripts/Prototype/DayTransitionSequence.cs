@@ -81,6 +81,7 @@ namespace Freyja.Prototype
         private bool recapture;
         private bool holdsSession;
         private bool dawnOnly;
+        private bool endInBlack;
 
         public bool IsPlaying { get; private set; }
 
@@ -112,11 +113,12 @@ namespace Freyja.Prototype
         }
 
         /// <summary>Só o galo, a partir do escuro e sem "Novo dia": encerra a abertura do Dia 1 (spec 222).</summary>
-        public bool PlayDawn(bool possessed, Action onFinished = null)
+        public bool PlayDawn(bool possessed, Action onFinished = null, bool endInBlack = false)
         {
             if (!CanPlay) return false;
             Begin(onFinished);
             dawnOnly = true;
+            this.endInBlack = endInBlack;
             shade = 1f;
             labelAlpha = 0f;
             StartCoroutine(RunDawn(possessed));
@@ -207,7 +209,8 @@ namespace Freyja.Prototype
             yield return Animate(fadeSeconds * .6f, t => shade = Mathf.Lerp(from, 1f, t));
             yield return AdvanceCalendar();
             ReleaseSession();
-            yield return Animate(fadeSeconds, t => shade = 1f - t);
+            // A abertura faz a própria entrada no cais, sem revelar a câmera de jogo entre planos.
+            if (!dawnOnly || !endInBlack) yield return Animate(fadeSeconds, t => shade = 1f - t);
 
             IsPlaying = false;
             Action callback = finished;

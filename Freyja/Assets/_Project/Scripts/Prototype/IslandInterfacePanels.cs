@@ -64,6 +64,19 @@ namespace Freyja.Prototype
         private bool presentationCamera;
         private GUIStyle title, heading, line, button, paperHeading, paperLine, largeLine, menuOption, outcomeHeading, outcomeLine;
         private Texture2D focusTexture, buttonTexture;
+        private float objectiveSeconds;
+        private bool firstNoticeReading;
+        private GUIStyle objectiveTitle, objectiveText;
+
+        internal Transform NoticeAnchor => boardingNotice;
+        internal Animator HarbourMaster => dialogue != null ? dialogue.HarbourMaster : null;
+
+        internal void ShowPierObjective()
+        {
+            if (dialogue == null || boardingNotice == null) return;
+            dialogue.FirstMissionStarted = true;
+            objectiveSeconds = dialogue.PierObjective != null ? 7f : 0f;
+        }
 
         public string InspectionAction => session != null && session.IsCaptured && !session.IsModalOpen &&
             boardingNotice != null && player != null &&
@@ -95,6 +108,8 @@ namespace Freyja.Prototype
             }
 
             if (titleView) DriftTitleView();
+            if (ShowingObjective)
+                objectiveSeconds -= Time.unscaledDeltaTime;
 
             var keyboard = Keyboard.current;
             if (keyboard != null && panel is Panel.Title or Panel.Pause)
@@ -126,10 +141,12 @@ namespace Freyja.Prototype
         {
             if (InspectionAction == null || !Open(Panel.Inspection)) return false;
             enlarged = false;
+            objectiveSeconds = 0f;
             Vector3 origin = boardingNotice.position;
             SetView(origin + new Vector3(-.48f, .71f, -.82f),
                 origin + new Vector3(.24f, -.13f, .10f), 48f);
-            dialogue?.RegisterObservedClue("E01", "Aviso de embarque", "Galpão do cais", BoardingNotice);
+            firstNoticeReading = dialogue != null &&
+                dialogue.RegisterObservedClue("E01", "Aviso de embarque", "Galpão do cais", BoardingNotice);
             return true;
         }
 
@@ -217,18 +234,32 @@ namespace Freyja.Prototype
 
         private void Close(bool takeControl = false)
         {
+            bool discussNotice = panel == Panel.Inspection && firstNoticeReading;
+            firstNoticeReading = false;
             RestoreView();
             panel = Panel.None;
             confirmDelivery = null;
             continueDay = null;
             evidence = null;
             included = null;
+            if (discussNotice)
+            {
+                // Mantém o relógio e o controle na mesma pausa da leitura, inclusive ao clicar em Voltar.
+                if (opening != null && opening.PlayArgument(this, dialogue, player, recapture)) return;
+                ShowPierObjective();
+            }
             session.SetModalOpen(false, takeControl || recapture);
         }
 
+        private bool ShowingObjective => objectiveSeconds > 0f && dialogue != null && dialogue.CanShowObjective;
+
         private void OnGUI()
         {
-            if (panel == Panel.None) return;
+            if (panel == Panel.None)
+            {
+                if (ShowingObjective) DrawFirstMission();
+                return;
+            }
             InitializeStyles();
             Matrix4x4 previous = GUI.matrix;
             float scale = Mathf.Min(Screen.width / 1000f, Screen.height / 620f);
@@ -245,6 +276,26 @@ namespace Freyja.Prototype
                 case Panel.DayEnd: DrawDayEnd(width, height); break;
             }
             GUI.matrix = previous;
+        }
+
+        private void DrawFirstMission()
+        {
+            float unit = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
+            var box = new Rect(22 * unit, 54 * unit, 399 * unit, 76 * unit);
+            Color previous = GUI.color;
+            GUI.color = new Color(1, 1, 1, Mathf.Clamp01(objectiveSeconds * 2f));
+            objectiveTitle ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = IslandUiArt.Blue } };
+            objectiveText ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = Ivory } };
+            objectiveTitle.fontSize = Mathf.RoundToInt(20 * unit);
+            objectiveText.fontSize = Mathf.RoundToInt(18 * unit);
+            IslandUiArt.Fill(box, new Color(Navy.r, Navy.g, Navy.b, Navy.a * GUI.color.a));
+            IslandUiArt.Fill(new Rect(box.x, box.y, 3 * unit, box.height), IslandUiArt.Blue * GUI.color);
+            box.x += 15 * unit;
+            box.y += 8 * unit;
+            GUI.Label(box, "Trinta e três", objectiveTitle);
+            box.y += 29 * unit;
+            GUI.Label(box, dialogue.PierObjective, objectiveText);
+            GUI.color = previous;
         }
 
         private static readonly string[] TitleLabels = { "Novo jogo", "Configurações", "Sair" };

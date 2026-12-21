@@ -2,6 +2,12 @@
 
 *Spec 160 · 2026-12-05 · Wireframes em texto. A UI final é feita em resolução nativa sobre a cena a 480×270 e testada na Fase 3.*
 
+## Orientação durante a exploração
+
+**Exploração livre → cinematic breve → escolha do jogador.** Em momentos pontuais, o enquadramento chama a atenção para um gesto, um objeto ou uma mudança no ambiente. Ao devolver o controle, a câmera isométrica mantém uma referência visível que ajude o jogador a se orientar.
+
+*Exemplo ilustrativo.* Um morador deixa cair um papel e segue em direção ao largo. Quando Nilo volta a se mover, o jogador ainda vê o papel e o caminho tomado pelo morador. Pode examinar o papel, seguir a pessoa ou continuar o que estava fazendo.
+
 ## 1. Caderno
 
 ```

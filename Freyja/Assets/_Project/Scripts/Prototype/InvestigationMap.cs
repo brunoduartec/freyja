@@ -134,7 +134,10 @@ namespace Freyja.Prototype
                 SelectNotebookView(NotebookView.Questions);
         }
 
-        private static Texture2D BuildMapDrawing(Terrain terrain)
+        private static Texture2D BuildMapDrawing(Terrain terrain) => BuildMapDrawing(terrain,
+            Rect.MinMaxRect(MapWest, MapSouth, MapEast, MapNorth));
+
+        private static Texture2D BuildMapDrawing(Terrain terrain, Rect worldBounds)
         {
             const int size = 288;
             var heights = new float[size * size];
@@ -151,8 +154,8 @@ namespace Freyja.Prototype
             for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
             {
-                float worldX = Mathf.Lerp(MapWest, MapEast, x / (size - 1f));
-                float worldZ = Mathf.Lerp(MapSouth, MapNorth, y / (size - 1f));
+                float worldX = Mathf.Lerp(worldBounds.xMin, worldBounds.xMax, x / (size - 1f));
+                float worldZ = Mathf.Lerp(worldBounds.yMin, worldBounds.yMax, y / (size - 1f));
                 bool inside = worldX >= origin.x && worldX <= origin.x + extent.x &&
                     worldZ >= origin.z && worldZ <= origin.z + extent.z;
                 heights[y * size + x] = inside ? terrain.SampleHeight(new Vector3(worldX, 0f, worldZ)) + origin.y : -4f;

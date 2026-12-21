@@ -61,6 +61,7 @@ namespace Freyja.Prototype
             int minute = clock != null ? Mathf.FloorToInt(clock.Hour * 60f) : -1;
             string time = minute >= 0 ? $"Dia {day} · {minute / 60:00}:{minute % 60:00}" : $"Dia {day}";
             notebook.Add(new NotebookEntry(id, kind, source, location, content, time));
+            if (id == "E01") NoticeRead = true;
             pendingNotebookNotice = true;
             return true;
         }
@@ -86,7 +87,7 @@ namespace Freyja.Prototype
             string reaction = ReactionTo(entry);
             bool registered = speaker.Anchor == nuno && entry.Id == "E01" &&
                 RegisterEntry("E05", EntryKind.Depoimento, speaker.Name,
-                    FindNearestLandmark(speaker.Anchor.position).Name, NoticeReaction);
+                    pierConversation != null ? "Galpão do cais" : FindNearestLandmark(speaker.Anchor.position).Name, NoticeReaction);
             BeginExchange();
             AddLine(LineKind.Question, "Pista mostrada · " + entry.Source);
             if (reaction != null) AddLine(LineKind.Speech, reaction, registered);
@@ -124,6 +125,7 @@ namespace Freyja.Prototype
             notebookView = view;
             notebookScroll = detailScroll = Vector2.zero;
             selectedEntry = null;
+            if (view == NotebookView.Questions && PierObjective != null) return;
             for (int i = notebook.Count - 1; i >= 0; i--)
             {
                 if (!IsEntryVisible(notebook[i])) continue;
@@ -140,9 +142,33 @@ namespace Freyja.Prototype
             _ => false
         };
 
-        private string LeadingQuestion => Knows(EntryId.IvoDeparture) ?
-            "Por que a vila decidiu que Ivo deveria partir?" :
-            "Por que Ivo precisa partir antes do nascimento?";
+        internal bool NoticeRead { get; private set; }
+        internal bool FirstMissionStarted { get; set; }
+        internal bool CanShowObjective => CanExplore && !catMinimapOpen && PierObjective != null;
+        internal string PierObjective
+        {
+            get
+            {
+                if (!FirstMissionStarted) return null;
+                foreach (var entry in notebook)
+                    if (entry.Id == nameof(EntryId.IvoDeparture) ||
+                        (NoticeRead && entry.Id == nameof(EntryId.NextBoat))) return null;
+                return NoticeRead ? "Pergunte a Nuno quando sai o próximo barco."
+                    : "Examine o aviso de embarque no galpão do cais.";
+            }
+        }
+
+        private string LeadingQuestion
+        {
+            get
+            {
+                if (Knows(EntryId.IvoDeparture)) return "Por que a vila decidiu que Ivo deveria partir?";
+                if (Knows(EntryId.NextBoat) && Knows(EntryId.Helena))
+                    return "Por que Ivo precisa partir antes do nascimento?";
+                if (NoticeRead || Knows(EntryId.NextBoat)) return "Por que Ivo vai embora no próximo barco?";
+                return "Por que Artur quer que a gente vá embora antes do pôr do sol?";
+            }
+        }
 
         private void DrawNotebookPanel(float width, float height)
         {
@@ -240,6 +266,12 @@ namespace Freyja.Prototype
                 GUILayout.Label("Pergunta em aberto", paperSmall);
                 GUILayout.Space(6);
                 GUILayout.Label(LeadingQuestion, paperHeading);
+                if (PierObjective is string objective)
+                {
+                    GUILayout.Space(12);
+                    GUILayout.Label("Trinta e três", paperSmall);
+                    GUILayout.Label(objective, paperBody);
+                }
                 if (pinnedEntry != null)
                 {
                     GUILayout.Space(14);

@@ -9,12 +9,17 @@ namespace Freyja.Prototype
     [RequireComponent(typeof(NavMeshAgent))]
     public sealed class CatWander : MonoBehaviour
     {
+        internal const string Salim = "Salim";
+        internal const string Rute = "Rute";
+        internal const string Tonho = "Tonho";
+        internal const string Tina = "Tina";
+
         private static readonly (string Name, Vector3 Position)[] StartingAreas =
         {
-            ("Gato Ruivo", new Vector3(400f, 7.2f, -6f)),
-            ("Gata Preta", new Vector3(407f, 4.2f, -19f)),
-            ("Gato Bigodinho", new Vector3(394f, 13.7f, 14f)),
-            ("Gata Escaminha", new Vector3(374f, 2f, -37f))
+            (Salim, new Vector3(400f, 7.2f, -6f)),
+            (Rute, new Vector3(407f, 4.2f, -19f)),
+            (Tonho, new Vector3(394f, 13.7f, 14f)),
+            (Tina, new Vector3(374f, 2f, -37f))
         };
 
         [SerializeField] private Animator animator;

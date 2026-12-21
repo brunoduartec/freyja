@@ -1,11 +1,13 @@
 # Notas — Freyja (21/12/2026)
 ## Estado
-- [226 · Ilha viva](specs/226-ilha-viva/validacao.md) em 21/12. Vento e mar, atmosfera e acabamento em Coastal Sun. [Comparar os cinco horários](specs/226-ilha-viva/comparar.html).
-  Play Mode confirmou 70 lampiões, pausa, abertura, virada e quatro ciclos de 24h. Preservados sol e exposição em 1.164 amostras. UnityGLTF ainda acusa metadados ausentes.
+- [226 · Ilha viva](specs/226-ilha-viva/validacao.md) integrada à main em 51d18560. As três etapas passaram pelo Play Mode, com 70 lampiões e quatro ciclos de 24h. [Comparação](specs/226-ilha-viva/comparar.html).
+- [227 · Build jogável no Mac](specs/227-validar-ilha-viva/spec.md) proposta em 21/12, aguardando aprovação. UnityGLTF ainda acusa metadados ausentes.
+- [M01 · Trinta e três](output/M01-Trinta-e-tres.mp4) · Após o galo, Artur conta os visitantes e Lara indica o aviso. Fechar E01 pela primeira vez dispara a [discussão no cais](output/M01-Discussao-no-cais.mp4) e a [conversa com Nuno](output/M01-Conversa-Nuno.png) se ainda falta NextBoat. Vídeos sem áudio. [Os nomes riscados](NOMES-RISCADOS.html) segue em proposta.
+- Play Mode em 21/12 confirmou relógio parado, E01 sem repetição, E05 ao mostrar o aviso, pergunta anterior a Nuno e [objetivo no caderno](output/M01-Pergunte-Nuno.png) ao pular ou sair sem perguntar. Nascimento só após Nuno e Luana em ambas as ordens. Conferir som após aviso do FMOD.
+- Minimapa no **G**, com posição do jogador e dos gatos Salim (laranja), Rute (preta), Tonho (branco) e Tina (escaminha). Captura em `output/Minimapa-Gatos.png`.
 - Dez pombos em voo sobre o cais. Modelo `fa175bc0`, rig de 32 ossos, textura 2K e ciclo `Fly` em `Source/Blender/Animais/Pombo/Pombo_Voo.blend`; Auto Rig no Tripo custou 20 créditos (saldo 80). Volta completa validada em Play Mode; menor distância entre aves 1,10 m, com captura em `output/Pombos-Ilha-PlayMode.png`. Referência em `Referencias/Fauna/Pombo_Asas_Abertas.png`.
-- Quatro gatos em `Ilha_Principal`, nas imediações do largo, padaria, igreja e cais. `IslandCat` carrega com a navegação da ilha e usa um FBX com quatro materiais e o ciclo `Walk` de `Source/Blender/Animais/Gato_Ruivo/Gato_Caminhada.blend`. Play Mode (58 s): os quatro alternaram 3–5 destinos e pausas, percorreram 17–19 m e ficaram na NavMesh. Capturas da câmera do jogo em `output/Gatos-Ilha-PlayMode.png` e `output/Gato-Branco-Ilha.png` (bigodinho perto da igreja).
-- Gato ruivo `4033e086`: Auto Rig no Tripo Studio (20 créditos, saldo 125). `TripoAi/Gato_Ruivo_Rig.glb` e fonte em `Source/Blender/Animais/Gato_Ruivo/`. Blender confirmou 25 ossos, pesos em todos os vértices e deformação de cabeça, cauda e pata dianteira. A textura 2K original foi extraída para `Texturas/Gato_Ruivo_BaseColor.jpg` na pasta da fonte para criar variações com o mesmo mapa UV.
-- Variantes do gato na pasta da fonte: `Gata_Preta_Rig.blend` (olhos verde-amarelados) e `Gato_Bigodinho_Rig.blend` (manchas marrons nas patas traseiras com pontas brancas), com texturas 2K e prévias em `output/`.
+- Quatro gatos em `Ilha_Principal`, nas imediações do largo, padaria, igreja e cais. `IslandCat` usa o FBX compartilhado de `Source/Blender/Animais/Gato_Ruivo/Gato_Caminhada.blend`; cabeça alinhada à direção da caminhada, conferida em `output/Gato-Cabeca-Frente.png`. Play Mode (58 s): os quatro alternaram 3–5 destinos e pausas, percorreram 17–19 m e ficaram na NavMesh. Capturas em `output/`: `Gatos-Ilha-PlayMode.png`, `Gato-Branco-Ilha.png` (igreja) e `Gata-Preta-Ilha.png` (padaria).
+- Gato ruivo `4033e086`: Auto Rig no Tripo Studio (20 créditos, saldo 125). `TripoAi/Gato_Ruivo_Rig.glb` e fonte em `Source/Blender/Animais/Gato_Ruivo/`. Blender confirmou 25 ossos e pesos em todos os vértices. Textura 2K em `Texturas/Gato_Ruivo_BaseColor.jpg`, com UV compartilhado entre as variantes. Variantes do gato na pasta da fonte: `Gata_Preta_Rig.blend` (olhos verde-amarelados) e `Gato_Bigodinho_Rig.blend` (manchas marrons nas patas traseiras com pontas brancas), com texturas 2K e prévias em `output/`.
 - Lagarto rosa `ea819123`: `TripoAi/Lagarto_Rosa_Walk.glb` com `Walk` e 24 ossos, fonte em `Source/Blender/Animais/Lagarto_Rosa/`. Volta pelos 11 pontos da navegação v3 validada em Play Mode acelerado com câmera real (`output/Lagarto-Rosa-PlayMode.png`).
 - Referência low poly em `TripoAi/Galinha-referencia.png`. Spec 221 integrou cinco galinhas marrons e cinco brancas, texturizadas e rigadas no Tripo. Caminhada validada por 60 s junto ao galinheiro dos Seixas.
 - Galo c740f5ce: fonte do rig em `Source/Blender/Galo_Rig.blend` (29.950 triângulos, textura 2K, 16 ossos). A versão animada e reduzida fica em `Source/Blender/Animais/Galo/`.
@@ -21,9 +23,8 @@
 - output/Freyja-Props-Tripo-21-23.zip reúne as pranchas e a ordem de recorte. Originais em Referencias/Inventario_Imagens_Freyja/Props-Tripo/.
 - Fila dos 12 props em docs/freyja-studio/props-para-acoes.md. Testar Caixa_Mudas com Walk_Carry_Loop antes de gerar.
 - Lote 23 inclui peixe e lápis. As fontes GLB de TripoAi/ ficam locais. Os modelos editáveis estão em Source/Blender/NovosMoradores/.
-- Todos os 30 moradores, Lara e Breno têm saudação e uma pergunta (`IslandDialogue.Cast.cs`, achados pelo nome do objeto em `Moradores`), com retrato em `Resources/IslandUI`. Amostra de 7 conferida em Play Mode em 17/12.
-- 225: escola, venda, armazém, oficina, padaria e tarefas domésticas usam os interiores. Refeita a navegação nos pisos térreos e ajustados os turnos. A feira, a pesca e a horta seguem ao ar livre.
-- 225: studio_desenhar publicado pelo MCP. Nilo interage no ambiente do objeto e não através das paredes. Evidências em specs/225-vida-na-ilha.
+- Os 30 moradores, Lara e Breno têm saudação, pergunta e retrato (`IslandDialogue.Cast.cs`, `Resources/IslandUI`). Amostra de 7 conferida em Play Mode em 17/12. Ao esgotar as perguntas, o foco passa a “Encerrar”; Enter fecha a conversa sem repetir a fala. Play Mode em 21/12 com Nuno, Luana e Ivo confirmou o encerramento e o acesso a “Mostrar pista”.
+- 225: escola, venda, armazém, oficina, padaria e tarefas domésticas usam os interiores. Refeita a navegação nos pisos térreos e ajustados os turnos. A feira, a pesca e a horta seguem ao ar livre. studio_desenhar publicado pelo MCP. Nilo interage no ambiente do objeto e não através das paredes. Evidências em specs/225-vida-na-ilha.
 - Spec 219 (categoria de pega "alça") na branch 219-categoria-alca: T001–T006 feitas (tela Template › Categoria: Alça; 9 templates `Alca_*`), avaliada e integrada à main em 17/12. Adiar ajuste fino dos templates.
 - Categoria "Item na mão" (17/12): peixe, lápis, giz, bola, pão e atadura (fonte `TripoAi/items-pegar`, recorte em `Source/Blender/ItensPegar`, props em `Art/Props/Tools/Pegar`); 18 templates. Editor agora mostra em faixa se edita a categoria ou um objeto e tem vistas Perspectiva/Frente/Cima/Direita/Esquerda. Commit e push na main em 17/12; falta o ajuste fino dos pontos de pega.
 - Playtest de 17/12: aviso de embarque no galpão do píer, relógio ligado por padrão (96 s por dia, F3 pausa), `Marcadores` somem ao jogar (`EditorOnlyMarkers`) e o E prefere quem está à frente (`ConversationCost`).
@@ -35,6 +36,5 @@
 - Avaliação da 218 e do círculo nas árvores (`TreeCover.cs`; árvore nova precisa de malha com Read/Write).
 - 199: luminárias e geração em cópia (T006, T009–T012).
 ## Cuidados
-- `BuildTerrain174.Build` apaga NPCs e rotinas colocados à mão.
-- Não apagar `Island023Tripo`, os materiais de `Island023` nem `Relevo037`.
+- `BuildTerrain174.Build` apaga NPCs e rotinas colocados à mão. Não apagar `Island023Tripo`, os materiais de `Island023` nem `Relevo037`.
 - 13 testes de Editor falham sem relação com o jogo: 10 antigos e 3 do conteúdo novo do Studio (17/12).

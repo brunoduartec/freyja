@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freyja · Os nomes riscados</title>
+<style>
+@font-face{font-family:Crimson;src:url("Freyja/Assets/_Project/Resources/IslandUI/CrimsonText-Regular.ttf")}
+*{box-sizing:border-box}
+body{margin:0;color:#fff1d4;background:#10292a;font:21px/1.27 Crimson,Georgia,serif}
+main{width:min(1160px,94vw);margin:auto}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0 14px}
+small,b,summary,footer{font:600 11px/1.5 system-ui;letter-spacing:1.8px;text-transform:uppercase;color:#ecc585}
+header span{font-size:26px;letter-spacing:1px}
+button{cursor:pointer;background:#183a3a;color:inherit;border:1px solid #e6cb8a88;padding:10px 17px;font:inherit;font-size:19px;border-radius:3px}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#f6dda5;color:#193434}
+header button{border:0;background:none;font-size:17px}
+article{display:grid;grid-template-columns:1fr;overflow:hidden;border-radius:5px;background:#0a2022;box-shadow:0 15px 40px #07161863}
+figure{margin:0;position:relative}
+#art{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;max-height:59vh;object-position:50% 48%}
+#art.detail{object-position:50% 86%}
+#place{position:absolute;top:18px;left:18px;padding:8px 15px;background:#0f2627e8;border-left:3px solid #e5bb6e}
+#speech{display:flex;align-items:center;gap:18px;padding:20px 28px 14px;min-height:99px}
+#portrait{width:76px;align-self:flex-end}
+p{margin:5px 0 11px}h1,h2{font-weight:400;margin:5px 0;line-height:1.06}
+nav{justify-content:flex-start;padding:0 28px 24px}
+nav button:first-child{border-color:#efc782}
+footer{padding:16px 0;color:#b2c9bd;letter-spacing:1px}
+a{color:#ecc585}
+#book{background:url("Freyja/Assets/_Project/Resources/IslandUI/FieldNotebook.png") center/100% 100%;color:#34261d;display:grid;grid-template-columns:1fr 1fr;padding:5%;gap:12%;min-height:450px}
+#book b{color:#86452e}
+#book button{color:#34261d;background:transparent;border:1px solid #86543377;display:block;margin:9px 0;width:100%;text-align:left}
+#book button:hover,#book button[aria-pressed=true]{background:#d5be8759;border-color:#863e2b}
+#book p{border-bottom:1px solid #92654245;padding-bottom:10px}
+[hidden]{display:none!important}
+details{padding:0 0 28px}
+summary{cursor:pointer;padding:12px 0}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:18px 0;border-top:1px solid #66827c}
+section p{font-size:19px;color:#d7e0cf}
+@media(max-width:740px){body{font-size:19px}header{gap:4px}header span{font-size:22px}header small{width:100%}#speech,nav{padding:12px 14px}#portrait{width:50px}#place{top:5px;left:5px;font-size:9px}nav button{width:100%}#book,section{display:block}#book{background:#f4e7cb;padding:20px}#art{max-height:none}#book div+div{margin-top:24px}}
+</style>
+<main>
+<header><span>Freyja &nbsp; / &nbsp; Os nomes riscados</span><small>Estudo interativo de gameplay</small><button onclick="restart()">↻ Recomeçar</button></header>
+<article>
+<figure><img id="art" alt=""><small id="place"></small></figure>
+<div id="book" hidden>
+<div><b>Dia 1 &nbsp; / &nbsp; Caderno de Nilo</b><h2>O que vi</h2><p id="observed"></p><h2>O que me disseram</h2><p id="reported"></p></div>
+<div><b>Minha hipótese</b><h2>O que eu espero ouvir?</h2><p>Se eu contar a Artur que Caio se machucou…</p>
+<button id="opt1" onclick="predict(1)">Ele vai perguntar onde o filho está.</button>
+<button id="opt2" onclick="predict(2)">Ele vai conferir a lista.</button>
+<button id="opt3" onclick="predict(3)">Vai querer saber se Caio ainda conta.</button>
+</div></div>
+<div id="speech" aria-live="polite"><img id="portrait" alt=""><div><b id="who"></b><p id="line"></p></div></div>
+<nav></nav>
+</article>
+<footer><span>Proposta visual · Imagens conceituais · Fora do Unity</span><a href="#direcao" onclick="el('direcao').open=true">Ler a proposta ↓</a></footer>
+<details id="direcao"><summary>Direção de gameplay &nbsp; / &nbsp; Três dias na ilha</summary>
+<section>
+<div><b>01 &nbsp; · &nbsp; Ver</b><h2>Os nomes riscados</h2><p>Após a abertura, ao se aproximar do galpão, Nilo ouve um rasgo. Por quatro segundos, o som do mar recua. Caio olha para trás, uma folha cai. Rosa chama o rapaz pelo nome. O controle volta com os dois caminhos visíveis.</p><p>A folha com o nome de Caio é uma mudança proposta. Rosa ainda é quem pode afirmar que viu Artur riscar outros nomes. Só depois de levar o relato dela a Caio é que ele se abre sobre o pai.</p></div>
+<div><b>02 &nbsp; · &nbsp; Ouvir</b><h2>A voz emprestada</h2><p>No primeiro dia, Ivo promete acabar o degrau. Na aula seguinte, Luana termina a frase de outra pessoa com a voz dele. O giz para por um instante. A turma continua copiando.</p><p>O jogador pode pedir que ela repita ou procurar Sara. Ela percebeu que Luana parou de corrigir os próprios erros. A legenda identifica a mudança de voz. Quem perdeu a promessa pode ouvir Ivo pessoalmente.</p></div>
+<div><b>03 &nbsp; · &nbsp; Voltar</b><h2>O último degrau</h2><p>No terceiro dia, o martelo se cala. A câmera repete o enquadramento da promessa. Falta a mesma pedra. Ivo fala da despedida no passado, embora ainda esteja ali.</p><p>Nilo escolhe entre lembrar a promessa e perguntar por Luana. Cada pergunta dá uma lembrança diferente para comparar com a fala de Ivo. A festa ainda depende da vontade dos moradores.</p></div>
+</section>
+<section>
+<div><b>Ritmo</b><p>Uma cena curta por descoberta decisiva, pulável, com o relógio parado. A câmera só se aproxima. Os demais eventos acontecem enquanto Nilo anda. A primeira visita ao lugar dispara a cena. O horário muda o contexto, sem fechar a investigação antes das 18h.</p></div>
+<div><b>Se o jogador se perder</b><p>Depois de duas conversas sem pista nova, Lara comenta uma única vez algo que presenciou. “Aquele papel ainda está no cais.” Se já foi lido, ela sugere rever o que foi anotado. O caderno só registra o que Nilo descobriu. Rever uma cena não conta como outra prova.</p></div>
+<div><b>Antes do pôr do sol</b><p>O caminho até a lagarta rosa na horta continua independente. A previsão é opcional e não dá pontos. Uma entrega errada permite nova busca com o tempo restante. Com a cura, Artur volta a chamar o filho pelo nome. Sem cura, a morte ocorre fora de cena.</p></div>
+</section>
+</details>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const images=['01-cais','02-folha','03-escada']
+const descriptions=['Artur escreve no cais. Uma folha cai enquanto Caio se afasta com a corda.','No registro do cais, o nome de Caio Marçal está riscado ao lado de 02.','Ivo com uma tira azul na manga diante do degrau incompleto.']
+let paper,son,rosa,nuno,choice
+function restart(){paper=son=rosa=nuno=false;choice=0;show('start')}
+function predict(i){choice=i;for(let j=1;j<=3;j++)el('opt'+j).setAttribute('aria-pressed',i===j)}
+function show(state){
+ const options=[]
+ function add(label,next){options.push([label,next])}
+ function scene(i,location,who,line,face){
+ el('book').hidden=state!=='book'
+ document.querySelector('figure').hidden=state==='book'
+ el('art').src='output/imagegen/nomes-riscados/'+images[i]+'.png'
+ el('art').className=i===1?'detail':''
+ el('art').alt=descriptions[i]
+ el('place').textContent=location
+ el('who').textContent=who
+ el('line').textContent=line
+ el('portrait').hidden=!face
+ if(face)el('portrait').src='Freyja/Assets/_Project/Resources/IslandUI/Retrato'+face+'.png'
+ }
+ const dock='Dia 1   /   Cais'
+ switch(state){
+ case 'start':
+ scene(0,dock,'Rosa  ·  ao longe','“Caio! Cuidado com essa corda!”  Ouço papel rasgando. O rapaz olha para trás. Artur continua escrevendo.')
+ break
+ case 'paper':
+ paper=true
+ scene(1,dock,'Nilo  ·  observação','“Caio Marçal. Dois.” Alguém passou o lápis por cima do nome. O número ficou intacto.')
+ break
+ case 'son':
+ son=true
+ scene(0,'Dia 1   /   Caminho do largo','Caio Marçal','“Pode segurar aqui? Queimei a mão na corda. Se vir meu pai, diz que eu já volto.”','Caio')
+ break
+ case 'rosa':
+ rosa=true
+ scene(0,dock,'Rosa Marçal  ·  depoimento','“Eu vi o Artur riscar mais dois. Um deles tinha acabado de me trazer peixe.”','Rosa')
+ break
+ case 'nuno':
+ nuno=true
+ scene(0,dock,'Nuno  ·  sobre a mão ferida','“O Caio? Tem um pano limpo lá na venda. Manda ele falar comigo.” Pouco antes, na descarga, Nuno usava os números das casas.','Nuno')
+ break
+ case 'book':
+ scene(0,dock,'Previsão opcional','Escolha uma reação ou faça a pergunta direto. Você pode mudar de ideia depois.')
+ el('observed').textContent='Caio levou a corda para o largo.'+(paper?' O nome dele está riscado na folha do cais. O número 02 ficou.':'')
+ el('reported').textContent='Caio disse que queimou a mão na corda.'+(rosa?' Rosa viu Artur riscar outros nomes.':'')+(nuno?' Nuno indicou um pano limpo para Caio.':'')
+ predict(choice)
+ add('“Artur, o Caio machucou a mão.”','answer')
+ add('Voltar ao cais','back')
+ break
+ case 'answer':
+ scene(0,dock,'Artur Marçal  ·  sem levantar os olhos','“O dois ainda está em terra?”','Artur')
+ if(choice)el('line').textContent+='   ·   Minha previsão era que ele '+['','perguntasse pelo filho.','conferisse a lista.','quisesse saber se Caio ainda conta.'][choice]
+ add('Esperar em silêncio','silence')
+ add('“É do seu filho que eu estou falando.”','reply')
+ break
+ case 'reply':
+ scene(0,dock,'Artur Marçal','“Eu sei quem é o dois.” Ele afia o lápis.','Artur')
+ break
+ case 'silence':
+ scene(0,dock,'Nilo  ·  observação','Artur olha para o caminho do largo. Depois, para a coluna de números. Faz um risco curto e vira a página.')
+ break
+ case 'back':
+ scene(0,dock,'Nilo','A folha continua no cais. O caminho para o largo está livre.')
+ break
+ case 'ivo':
+ scene(2,'Dia 1   /   Encosta','Ivo Batista  ·  ao passar pela escada','“Amanhã eu assento essa pedra. A Luana tropeça aqui desde pequena.”','Ivo')
+ add('Ouvir o que acontece no dia seguinte','luana')
+ break
+ case 'luana':
+ scene(2,'Dia 2   /   Lembrança da promessa','Luana  ·  na sala de aula, com a voz de Ivo','“Amanhã eu assento essa pedra.” Por um instante, a voz do pai sai da boca dela. Nilo se lembra da escada.','Luana')
+ add('Revisitar o degrau no Dia 3','end')
+ break
+ case 'end':
+ scene(2,'Dia 3   /   Encosta','Ivo Batista  ·  o martelo parou','“Foi aqui que me despedi dela.” A pedra continua solta.','Ivo')
+ add('Recomeçar pelo cais','reset')
+ add('Ler a proposta completa','read')
+ break
+ }
+ if(['start','paper','son','rosa','nuno','back'].includes(state)){
+ if(!paper)add('Examinar a folha','paper')
+ if(!son)add('Seguir Caio','son')
+ if(son)add('Abrir o caderno','book')
+ if((son||paper)&&!rosa)add('Ouvir Rosa','rosa')
+ if(son&&!nuno)add('Contar a Nuno sobre a mão','nuno')
+ }
+ if(['reply','silence'].includes(state))add('Ver o próximo mistério  →','ivo')
+ const nav=document.querySelector('nav')
+ nav.replaceChildren()
+ for(const [label,next] of options){
+ let b=document.createElement('button');b.textContent=label
+ b.onclick=()=>{if(next==='read'){el('direcao').open=true;el('direcao').scrollIntoView();return}
+ if(next==='reset')restart();else show(next)
+ window.scrollTo(0,0)}
+ nav.append(b)
+ }
+}
+restart()
+</script>
+</html>

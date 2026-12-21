@@ -56,6 +56,10 @@ namespace Freyja.Prototype
         }
 
         private Resident[] residents;
+        private OpeningSequence pierConversation;
+        internal Animator HarbourMaster => nuno != null && nuno.parent != null
+            ? nuno.parent.Find("Artur Marçal")?.GetComponentInChildren<Animator>() : null;
+        internal Animator NunoModel => nuno != null ? nuno.GetComponentInChildren<Animator>() : null;
         private ShopkeeperRoutine heldShopkeeper;
         private Resident nearby;
         private Resident speaker;
@@ -138,7 +142,7 @@ namespace Freyja.Prototype
                     return;
                 }
 
-                if (speaker != null && !InReach(speaker))
+                if (speaker != null && (pierConversation != null ? !pierConversation.IsPlaying : !InReach(speaker)))
                     ClosePanel();
                 else if (escape && choosingEvidence)
                     choosingEvidence = false;
@@ -169,7 +173,9 @@ namespace Freyja.Prototype
             }
 
             if (keyboard == null) return;
-            if (keyboard.mKey.wasPressedThisFrame)
+            if (keyboard.gKey.wasPressedThisFrame)
+                ToggleCatMinimap();
+            else if (keyboard.mKey.wasPressedThisFrame)
             {
                 if (OpenNotebook()) SelectNotebookView(NotebookView.Map);
             }
@@ -282,6 +288,17 @@ namespace Freyja.Prototype
             heldShopkeeper = null;
         }
 
+        // O plano do cais já enquadra Nuno. Reutiliza seus assuntos, respostas e reações a pistas.
+        internal bool BeginPierConversation(OpeningSequence scene)
+        {
+            if (!isActiveAndEnabled || HasLocalModal || Knows(EntryId.NextBoat)) return false;
+            speaker = System.Array.Find(residents, resident => resident.Anchor == nuno);
+            if (speaker == null) return false;
+            pierConversation = scene;
+            StartConversationLines();
+            return true;
+        }
+
         private void OpenConversation(Resident resident)
         {
             PauseRoutinesAt(resident.Anchor);
@@ -302,7 +319,10 @@ namespace Freyja.Prototype
             conversationLines.Clear();
             readingNotebook = readingInventory = choosingEvidence = false;
             nearbyPickup = null;
-            session.SetModalOpen(false);
+            var pier = pierConversation;
+            pierConversation = null;
+            if (pier != null) pier.EndPierConversation();
+            else session.SetModalOpen(false);
         }
 
         private bool Knows(EntryId id)
@@ -323,7 +343,7 @@ namespace Freyja.Prototype
             {
                 string source = observation ? "Manga de Ivo Batista" : speaker.Name;
                 registered = RegisterEntry(topic.Entry.ToString(), topic.Kind, source,
-                    FindNearestLandmark(speaker.Anchor.position).Name, topic.Answer);
+                    pierConversation != null ? "Galpão do cais" : FindNearestLandmark(speaker.Anchor.position).Name, topic.Answer);
             }
 
             BeginExchange();
@@ -343,6 +363,7 @@ namespace Freyja.Prototype
         private void OnDestroy()
         {
             Destroy(columnShade);
+            Destroy(catMinimapDrawing);
             foreach (Texture2D portrait in tonedPortraits) Destroy(portrait);
             Destroy(focusBackground);
             DestroyNotebookStyles();
@@ -369,7 +390,10 @@ namespace Freyja.Prototype
             else if (speaker != null)
                 DrawConversationColumn(width, height);
             else if (exploring)
+            {
                 DrawExplorationPrompts(width, height);
+                if (CanExplore) DrawCatMinimap();
+            }
 
             GUI.matrix = previousMatrix;
         }
