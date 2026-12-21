@@ -69,6 +69,8 @@ Shader "Hidden/Freyja/CaisVisualProof"
         return float3(xy, -eyeDepth);
     }
 
+    #include "IslandAtmosphere.cginc"
+
     float2 ViewToUV(float3 p)
     {
         float2 ndc = p.xy / (_ProofView.xy * lerp(-p.z, 1.0, _ProofView.z));
@@ -184,7 +186,10 @@ Shader "Hidden/Freyja/CaisVisualProof"
     fixed4 fragBloomCompose(v2f i) : SV_Target
     {
         fixed4 c = tex2D(_MainTex, i.uv);
-        c.rgb += tex2D(_ProofBloom, i.uv).rgb * _ProofBloomParams.z;
+        float3 halo = tex2D(_ProofBloom, i.uv).rgb * _ProofBloomParams.z;
+        // Compress only strong halos, without clipping the emissive source.
+        float peak = max(halo.r, max(halo.g, halo.b));
+        c.rgb += halo / (1 + _FreyjaWeather.z * .85 * peak);
         return c;
     }
 
@@ -410,7 +415,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
     {
         fixed4 c = tex2D(_MainTex, i.uv);
         float3 w = float3(0.2126, 0.7152, 0.0722);
-        float3 rgb = max(c.rgb, 0.0) * _ProofTone.x;
+        float3 rgb = max(IslandAir(c.rgb, i.uv), 0.0) * _ProofTone.x;
         float m = max(rgb.r, max(rgb.g, rgb.b));
         float knee = clamp(_ProofToneEx.y, 0.1, 0.95);
         if (m > knee) rgb *= (knee + (1.0 - knee) * (1.0 - exp(-(m - knee) / (1.0 - knee)))) / m;
@@ -551,6 +556,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
         ENDCG }
         Pass { CGPROGRAM
             #pragma vertex vert
+            #pragma target 3.5
             #pragma fragment fragTone
         ENDCG }
         Pass { CGPROGRAM

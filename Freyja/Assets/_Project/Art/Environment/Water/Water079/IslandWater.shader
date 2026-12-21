@@ -1,6 +1,6 @@
 // Água desenhada (spec 210): faixas de cor por profundidade, cristas em linha, espuma na areia e nos objetos,
 // brilho de sol/lua e reflexo dos lampiões. Vale para câmera ortográfica e em perspectiva.
-// O deslocamento dos vértices é o mesmo de MooredBoat.cs; mude os dois juntos.
+// O deslocamento dos vértices é o mesmo de SeaSwell.cs; mude os dois juntos.
 Shader "Freyja/Island Water 079"
 {
     Properties
@@ -28,13 +28,7 @@ Shader "Freyja/Island Water 079"
         Tags { "Queue"="Transparent" "RenderType"="Transparent" }
         Blend SrcAlpha OneMinusSrcAlpha
         ZWrite Off
-        Pass
-        {
-            Tags { "LightMode"="ForwardBase" }
-            CGPROGRAM
-            #pragma target 3.0
-            #pragma vertex vert
-            #pragma fragment frag
+        CGINCLUDE
             #include "UnityCG.cginc"
             #include "Lighting.cginc"
 
@@ -47,6 +41,7 @@ Shader "Freyja/Island Water 079"
             float _DepthRange, _ShallowAlpha, _WaveHeight, _CrestScale, _CrestWidth, _CrestStrength, _SwellContrast;
             float _FoamWidth, _CausticStrength, _GlintStrength, _LampStrength, _PreviewTime;
             float4 _FreyjaWind, _FreyjaWindGust;
+            float _FreyjaLivingCoast;
             float4 _FreyjaWaterSun; // xyz: direção do sol; w: noite 0..1
             float4 _FreyjaWaterLightPos[WATER_LIGHTS];
             float4 _FreyjaWaterLightColor[WATER_LIGHTS];
@@ -105,16 +100,32 @@ Shader "Freyja/Island Water 079"
                 return lerp((world - _WorldSpaceCameraPos) / max(eye, .001), forward, unity_OrthoParams.w);
             }
 
-            // Parede que sai da água no pixel vizinho.
-            float NeighborContact(float2 uv, float eye, float drop)
+            // Mesma rajada da grama. Os detalhes do contato somem à noite.
+            float CoastStrength(float2 p)
+            {
+                float phase = dot(p, _FreyjaWind.xy) * _FreyjaWindGust.x - _FreyjaWind.w;
+                float gust = 1 + .35 * sin(phase) * _FreyjaWindGust.y;
+                return _FreyjaLivingCoast * (1 - saturate(_FreyjaWaterSun.w)) * saturate(_FreyjaWind.z * gust);
+            }
+
+            // A onda principal atinge a crista em pi/2. Pulso de cerca de um segundo.
+            float ImpactAge(float2 p)
+            {
+                float wave = dot(p, float2(.43, .20)) - WaterTime() * 1.04;
+                return frac((1.95 - wave) / 6.2831853) * 6.2831853;
+            }
+
+            // Normal horizontal e peso da parede que sai da água no pixel vizinho.
+            float3 NeighborContact(float2 uv, float eye, float drop)
             {
                 float separation = SceneEye(SAMPLE_DEPTH_TEXTURE_LOD(_CameraDepthTexture, float4(uv, 0, 0))) - eye;
                 float3 viewNormal = DecodeViewNormalStereo(tex2Dlod(_CameraDepthNormalsTexture, float4(uv, 0, 0)));
                 float3 normal = normalize(mul((float3x3)UNITY_MATRIX_I_V, viewNormal));
                 float vertical = 1 - smoothstep(.45, .8, abs(normal.y));
                 float height = -separation * drop;
-                return smoothstep(-1.2, -.7, separation) * (1 - smoothstep(-.08, .03, separation)) * vertical
+                float weight = smoothstep(-1.2, -.7, separation) * (1 - smoothstep(-.08, .03, separation)) * vertical
                      * (1 - smoothstep(.1, .45, height));
+                return float3(normal.xz * weight, weight);
             }
 
             struct v2f
@@ -142,6 +153,15 @@ Shader "Freyja/Island Water 079"
                 o.eye = -mul(UNITY_MATRIX_V, float4(world,1)).z;
                 return o;
             }
+        ENDCG
+
+        Pass
+        {
+            Tags { "LightMode"="ForwardBase" }
+            CGPROGRAM
+            #pragma target 3.0
+            #pragma vertex vert
+            #pragma fragment frag
 
             fixed4 frag(v2f i) : SV_Target
             {
@@ -227,9 +247,31 @@ Shader "Freyja/Island Water 079"
                 float contactWidth = _FoamWidth * .5 * (1 + .9 * edgeNoise + .25 * sin(t * 1.3 + drift * 6));
                 float contact = (1 - smoothstep(contactWidth, contactWidth + pixel * 2, thickness)) * upright * (1 - openSea);
                 float2 d = _CameraDepthTexture_TexelSize.xy * (3.5 + 2.5 * edgeNoise);
-                float edge = max(max(NeighborContact(uv + float2(d.x, 0), i.eye, drop), NeighborContact(uv - float2(d.x, 0), i.eye, drop)),
-                                 max(NeighborContact(uv + float2(0, d.y), i.eye, drop), NeighborContact(uv - float2(0, d.y), i.eye, drop)));
-                float foam = saturate(max(shore, max(contact, edge)));
+                float3 east = NeighborContact(uv + float2(d.x, 0), i.eye, drop);
+                float3 west = NeighborContact(uv - float2(d.x, 0), i.eye, drop);
+                float3 north = NeighborContact(uv + float2(0, d.y), i.eye, drop);
+                float3 south = NeighborContact(uv - float2(0, d.y), i.eye, drop);
+                float edge = max(max(east.z, west.z), max(north.z, south.z));
+                float rim = max(contact, edge);
+                float reach = upright * (1 - smoothstep(.05, _FoamWidth * 1.8, thickness));
+                UNITY_BRANCH
+                if (_FreyjaLivingCoast > 0 && max(edge, reach) > 0)
+                {
+                    // Projeta a brisa na tangente da pedra, pilar ou casco. Duas fases
+                    // sobrepostas limitam a distorção do ruído nas curvas.
+                    float2 wall = reach > edge ? sceneNormal.xz : (east + west + north + south).xy;
+                    wall *= rsqrt(max(dot(wall, wall), 1e-6));
+                    float2 flow = _FreyjaWind.xy - wall * dot(_FreyjaWind.xy, wall);
+                    float phase = frac(_FreyjaWind.w * .26);
+                    float a = Noise((p - flow * phase) * 2.8);
+                    float b = Noise((p - flow * frac(phase + .5)) * 2.8);
+                    float streak = smoothstep(-.24, .23, lerp(a, b, abs(2 * phase - 1)));
+                    float age = ImpactAge(p);
+                    float burst = smoothstep(0, .2, age) * (1 - smoothstep(.35, 1, age));
+                    float current = max(rim * (.25 + .75 * streak), reach * (streak + burst));
+                    rim = lerp(rim, saturate(current), CoastStrength(p) * detail);
+                }
+                float foam = saturate(max(shore, rim));
                 color = lerp(color, _FoamColor.rgb, foam * .92);
 
                 // Luz do ambiente; à noite a água fecha num azul-petróleo.
@@ -273,6 +315,59 @@ Shader "Freyja/Island Water 079"
                 alpha = max(alpha, max(foam * .95, max(crest * _CrestStrength, glint * .8)));
                 alpha = max(alpha, saturate(dot(lamps, .5)));
                 return fixed4(color, saturate(alpha));
+            }
+            ENDCG
+        }
+
+        // A parte da onda encoberta pelo costão ou pilar permite desenhar
+        // as gotas acima da linha d'água sem mudar a altura do mar.
+        Pass
+        {
+            Name "CoastalSpray"
+            ZTest Greater
+            CGPROGRAM
+            #pragma target 3.0
+            #pragma vertex sprayVert
+            #pragma fragment sprayFrag
+
+            v2f sprayVert(appdata_base v)
+            {
+                v2f o = vert(v);
+                if (_FreyjaLivingCoast <= 0 || _FreyjaWind.z <= 0 || _FreyjaWaterSun.w >= 1)
+                    o.pos = float4(0, 0, 0, 1);
+                return o;
+            }
+
+            fixed4 sprayFrag(v2f i) : SV_Target
+            {
+                float2 uv = i.screen.xy / i.screen.w;
+                float gap = i.eye - SceneEye(SAMPLE_DEPTH_TEXTURE(_CameraDepthTexture, uv));
+                float3 surface = i.world - RayPerDepth(i.world, i.eye) * gap;
+                float height = surface.y - i.world.y;
+                float3 dx = ddx(surface), dy = ddy(surface);
+                float pixel = max(length(dx), length(dy));
+                float3 normal = normalize(cross(dx, dy) + float3(0, 1e-7, 0));
+                float wall = (1 - smoothstep(.45, .8, abs(normal.y))) * (1 - smoothstep(.06, .20, pixel));
+                clip(min(min(height, .6 - height), wall - .01));
+
+                float2 p = surface.xz;
+                float strength = CoastStrength(p);
+                float age = ImpactAge(p);
+                clip(1 - age);
+                // Cada gota percorre uma parábola curta com altura e atraso próprios.
+                float2 right = normalize(UNITY_MATRIX_V[0].xz + 1e-5);
+                float u = dot(p - _FreyjaWind.xy * age * .12, right) * 6;
+                float seed = frac(sin(floor(u) * 127.1) * 43758.5453);
+                float life = saturate((age - seed * .2) * 1.3);
+                float arc = 4 * life * (1 - life);
+                float rise = arc * (.18 + .34 * strength) * (.4 + .6 * seed);
+                float radius = lerp(.025, .055, seed);
+                float2 offset = float2((frac(u) - .5) / 6, height - rise);
+                float drop = 1 - smoothstep(radius * .35, radius + pixel, length(offset));
+                float spray = 1 - smoothstep(0, rise * .65 + pixel, height);
+                float opacity = max(drop, spray * .8) * wall * strength * smoothstep(0, .5, arc);
+                float3 light = UNITY_LIGHTMODEL_AMBIENT.rgb + .7 * saturate(_FreyjaWaterSun.y);
+                return fixed4(_FoamColor.rgb * saturate(light), opacity);
             }
             ENDCG
         }

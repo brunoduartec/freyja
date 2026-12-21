@@ -6,6 +6,11 @@ namespace Freyja.Environment
     [DisallowMultipleComponent]
     public sealed class CoastalDayNight : MonoBehaviour
     {
+        [Header("Ilha viva")]
+        [SerializeField] private bool livingCoast = true;
+        [SerializeField] private bool atmosphere = true;
+        [SerializeField] private bool finishing = true;
+        [Header("Ciclo")]
         [SerializeField] private Light sun;
         [SerializeField] private Material sky;
         [SerializeField, Range(0f, 24f)] private float hour = 9f;
@@ -107,6 +112,14 @@ namespace Freyja.Environment
             ApplyLighting();
         }
 
+        private IslandEnvironment island;
+
+        // Start runs after the scene's own wind controller, if present, has registered.
+        private void Start() => island = new IslandEnvironment(sun);
+        private void LateUpdate() => island?.Update(livingCoast, atmosphere, finishing);
+
+        private void OnDestroy() => island?.Dispose();
+
         private void Update()
         {
             float delta = Time.deltaTime;
@@ -124,6 +137,7 @@ namespace Freyja.Environment
 
         private void OnDisable()
         {
+            island?.Update(false, false, false);
             if (runtimeSky == null)
                 return;
 
@@ -176,13 +190,21 @@ namespace Freyja.Environment
             sun.shadowStrength = previousShadowStrength * daylight;
 
             Color ambient = Color.Lerp(from.Ambient, to.Ambient, blend);
-            RenderSettings.ambientSkyColor = ambient;
+            // Keep the equator unchanged: it drives exposure, character fill and night bloom.
+            Color upperSky = Color.Lerp(from.Middle, to.Middle, skyBlend);
+            Color horizon = Color.Lerp(from.Horizon, to.Horizon, skyBlend);
+            float tint = atmosphere && island != null ? daylight * 0.24f : 0f;
+            Color skyBounce = Color.Lerp(upperSky, horizon, 0.3f);
+            skyBounce *= ambient.grayscale / Mathf.Max(0.001f, skyBounce.grayscale);
+            skyBounce.a = 1f;
+            RenderSettings.ambientSkyColor = Color.Lerp(ambient, skyBounce, tint);
             RenderSettings.ambientEquatorColor = ambient * Mathf.Lerp(0.86f, 0.76f, daylight);
             RenderSettings.ambientGroundColor = ambient * Mathf.Lerp(0.68f, 0.56f, daylight);
 
             runtimeSky.SetColor(Zenith, Color.Lerp(from.Zenith, to.Zenith, skyBlend));
-            runtimeSky.SetColor(Middle, Color.Lerp(from.Middle, to.Middle, skyBlend));
-            runtimeSky.SetColor(Horizon, Color.Lerp(from.Horizon, to.Horizon, skyBlend));
+            runtimeSky.SetColor(Middle, upperSky);
+            runtimeSky.SetColor(Horizon, horizon);
+            island?.SetLight(visualHour, direction, daylight, horizon, sunlight, atmosphere, finishing);
             runtimeSky.SetColor(CloudLight, Color.Lerp(from.CloudLight, to.CloudLight, skyBlend));
             runtimeSky.SetColor(CloudShade, Color.Lerp(from.CloudShade, to.CloudShade, skyBlend));
             runtimeSky.SetColor(SolarTint, sunlight);

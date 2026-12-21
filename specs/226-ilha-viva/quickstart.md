@@ -1,0 +1,2 @@
+# Comparação no Editor
+Em Ilha_Principal, iniciar Play Mode. Comparar grupos desligados, vento e mar, atmosfera adicional e conjunto completo. Manter enquadramento e resolução idênticos no cais e no largo às 0, 6, 12, 18 e 21 h. Conferir tempo por quadro, céu, reflexos e leitura na sombra. Observar um ciclo contínuo por combinação, pausar e retomar. Testar abertura e virada pelo F3. Conferir o Console e as transições descritas em spec.md.

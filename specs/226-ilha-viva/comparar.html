@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width">
+<title>Freyja · Ilha viva</title>
+<style>
+*{box-sizing:border-box}body{background:#101d25;color:#f9edd3;font:16px system-ui;margin:4vw auto;width:min(94vw,1240px)}
+header,nav,section{display:flex;gap:1em;align-items:center;flex-wrap:wrap}header{justify-content:space-between}
+small{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:#80cebe}
+h1{font:normal clamp(30px,4vw,52px) Georgia;margin:.18em 0 .45em}
+button,select{font:inherit;padding:.52em .85em;border:1px solid #536770;border-radius:5px;color:inherit;background:#172a35;cursor:pointer}
+button[aria-pressed=true]{background:#ffcc8d;color:#152634;border-color:transparent}
+nav{gap:.4em}article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;margin:1.5em 0}
+figure{margin:0}figcaption{margin-bottom:.65em;color:#ffcc8d}img{display:block;width:100%;aspect-ratio:16/9;border-radius:6px}
+p{max-width:75ch;color:#acc5cb;line-height:1.5}a{color:#80cebe} @media(max-width:800px){article{grid-template-columns:1fr}}
+</style>
+<header><div><small>Freyja · Estudo 226</small><h1>Um dia na ilha</h1></div>
+<section><select id="view" aria-label="Local"><option value="cais">Cais</option><option value="largo">Largo</option></select><nav aria-label="Hora"></nav></section></header>
+<article><figure><figcaption>Antes da mudança</figcaption><a><img alt="Referência original"></a></figure>
+<figure><figcaption id="caption"></figcaption><a><img alt="Resultado da etapa selecionada"></a></figure></article>
+<section><label for="stage">Comparar com</label><select id="stage"><option value="0">Três grupos desligados</option><option value="1">1 · Vento e mar</option><option value="2">2 · Com atmosfera e luz</option><option value="3" selected>3 · Acabamento completo</option></select></section>
+<p>Capturas da câmera do jogo em Play Mode. Clique em uma imagem para vê-la em tamanho real. A hora e o enquadramento são os mesmos em cada par. Ondas, aves e moradores continuam em movimento entre as capturas.</p>
+<script>
+const view=document.querySelector('#view'),stage=document.querySelector('#stage'),nav=document.querySelector('nav');
+let hour=6;
+function show(){
+ document.querySelector('#caption').textContent=stage.selectedOptions[0].textContent;
+ document.querySelectorAll('img').forEach((im,i)=>{im.src=im.parentNode.href='evidencias/'+(i?stage.value:'base')+'-'+view.value+'-'+hour+'.jpg'});
+ for(const b of nav.children)b.setAttribute('aria-pressed',b.value==hour);
+}
+for(const h of [0,6,12,18,21]){const b=document.createElement('button');b.value=h;b.textContent=h+'h';b.onclick=()=>{hour=h;show()};nav.appendChild(b)}
+view.onchange=stage.onchange=show;show();
+</script></html>

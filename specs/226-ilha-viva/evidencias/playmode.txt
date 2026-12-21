@@ -1,0 +1,40 @@
+etapa 0 abertura=True tempestade=True chegada=True final=8.000 visual=8.000 modal=False
+virada=True meiaNoite=True amanhecer=True final=8.000 visual=8.000 modal=False
+pausa 8.00000 -> 8.00000
+ciclo=24.0055h saltosAcima1h=0 tempo=9.602s final=8.006 visual=8.006
+etapa 1 abertura=True tempestade=True chegada=True final=8.000 visual=8.000 modal=False
+virada=True meiaNoite=True amanhecer=True final=8.000 visual=8.000 modal=False
+pausa 8.00000 -> 8.00000
+ciclo=24.0006h saltosAcima1h=0 tempo=9.599s final=8.001 visual=8.001
+etapa 2 abertura=True tempestade=True chegada=True final=8.000 visual=8.000 modal=False
+virada=True meiaNoite=True amanhecer=True final=8.000 visual=8.000 modal=False
+pausa 8.00000 -> 8.00000
+ciclo=24.0017h saltosAcima1h=0 tempo=9.601s final=8.002 visual=8.002
+etapa 3 abertura=True tempestade=True chegada=True final=8.000 visual=8.000 modal=False
+virada=True meiaNoite=True amanhecer=True final=8.000 visual=8.000 modal=False
+pausa 8.00000 -> 8.00000
+ciclo=24.0007h saltosAcima1h=0 tempo=9.600s final=8.001 visual=8.001
+0 loja Construção — Venda_177 mist 0
+0 Artur (369.10, 2.05, -40.84) player (368.96, 2.06, -41.76) hora 6
+0 fala True
+1 loja Construção — Venda_177 mist 0
+1 Artur (369.10, 2.05, -40.84) player (368.34, 2.06, -41.34) hora 6
+1 fala True
+2 loja Construção — Venda_177 mist 0
+2 Artur (369.10, 2.05, -40.84) player (368.34, 2.06, -41.38) hora 6
+2 fala True
+3 loja Construção — Venda_177 mist 0
+3 Artur (369.10, 2.05, -40.84) player (368.34, 2.06, -41.38) hora 6
+3 fala True
+0 pista True (364.60, 2.28, -48.55)
+1 pista True (364.60, 2.28, -48.55)
+2 pista True (364.60, 2.28, -48.55)
+3 pista True (364.60, 2.28, -48.55)
+Calm wind (0.80, 0.60, 0.00, 17.04) root stable True
+Strong wind (0.80, 0.60, 1.00, 22.78) root stable True
+Breeze wind (0.80, 0.60, 0.55, 45.66) root stable True
+Repetição após ajuste final de bloom e flutuação
+etapa 3 abertura=True tempestade=True chegada=True final=8.000 visual=8.000 modal=False
+virada=True meiaNoite=True amanhecer=True final=8.000 visual=8.000 modal=False
+pausa 8.00000 -> 8.00000
+ciclo=24.0083h saltosAcima1h=0 tempo=9.603s final=8.008 visual=8.008

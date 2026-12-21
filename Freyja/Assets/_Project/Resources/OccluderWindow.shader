@@ -4,6 +4,7 @@ Shader "Hidden/Freyja/OccluderWindow"
 {
     Properties
     {
+        [HideInInspector] _PlantBend ("Plant bend", Vector) = (0,0,0,0)
         _Color ("Color", Color) = (1,1,1,1)
         _MainTex ("Albedo", 2D) = "white" {}
         _Cutoff ("Alpha Cutoff", Range(0,1)) = 0.5
@@ -35,6 +36,21 @@ Shader "Hidden/Freyja/OccluderWindow"
     #define UNITY_SETUP_BRDF_INPUT MetallicSetup
     #include "UnityCG.cginc"
 
+    #include "../Art/Environment/Vegetation/Grass029/WindCore.hlsl"
+    float4 _PlantBend;
+    float _FreyjaLivingCoast;
+
+    void BendPlant(inout float4 vertex)
+    {
+        if (_PlantBend.y <= 0 || _FreyjaLivingCoast <= 0) return;
+        float3 root = unity_ObjectToWorld._m03_m13_m23;
+        float3 delta = mul((float3x3)unity_ObjectToWorld, vertex.xyz);
+        float top = _PlantBend.x * length(unity_ObjectToWorld._m01_m11_m21);
+        float height = smoothstep(_PlantBend.z, 1, delta.y / max(top, .001));
+        float2 bend = FreyjaWindOffset(root.xz, dot(delta.xz, float2(.16,.23)), _PlantBend.y);
+        vertex.xyz += mul((float3x3)unity_WorldToObject, float3(bend.x, 0, bend.y)) * height * height;
+    }
+
     float4x4 _WindowViewProjection;
     float4 _WindowEye;
     float4 _WindowScreen;      // xy = células da trama na tela
@@ -46,6 +62,7 @@ Shader "Hidden/Freyja/OccluderWindow"
 
     void CutWindow(float3 world)
     {
+        if (max(_WindowOpen.x, _WindowOpen.y) <= .001) return;
         float4 clipPos = mul(_WindowViewProjection, float4(world, 1));
         float2 screen = clipPos.xy / clipPos.w;
         float cover = 0;
@@ -91,8 +108,9 @@ Shader "Hidden/Freyja/OccluderWindow"
             Varyings vert(VertexInput v)
             {
                 Varyings o;
-                o.lit = vertForwardBase(v);
                 UNITY_SETUP_INSTANCE_ID(v);
+                BendPlant(v.vertex);
+                o.lit = vertForwardBase(v);
                 o.window = WindowWorld(v.vertex);
                 return o;
             }
@@ -123,6 +141,8 @@ Shader "Hidden/Freyja/OccluderWindow"
             Varyings vert(VertexInput v)
             {
                 Varyings o;
+                UNITY_SETUP_INSTANCE_ID(v);
+                BendPlant(v.vertex);
                 o.lit = vertForwardAdd(v);
                 o.window = WindowWorld(v.vertex);
                 return o;
@@ -157,6 +177,7 @@ Shader "Hidden/Freyja/OccluderWindow"
             {
                 Varyings o;
                 UNITY_SETUP_INSTANCE_ID(v);
+                BendPlant(v.vertex);
                 TRANSFER_SHADOW_CASTER_NORMALOFFSET(o)
                 o.window = WindowWorld(v.vertex);
                 o.uv = TRANSFORM_TEX(v.texcoord, _MainTex);
@@ -197,6 +218,7 @@ Shader "Hidden/Freyja/OccluderWindow"
             Varyings vert(appdata_base v)
             {
                 Varyings o;
+                BendPlant(v.vertex);
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.nz.xyz = COMPUTE_VIEW_NORMAL;
                 o.nz.w = COMPUTE_DEPTH_01;

@@ -506,6 +506,7 @@ namespace Freyja.Prototype
             {
                 cut.CopyPropertiesFromMaterial(source);
                 cut.shader = shader;
+                cut.SetOverrideTag("RenderType", "OccluderWindow");
                 cut.renderQueue = source.renderQueue;
             }
         }
@@ -574,7 +575,7 @@ namespace Freyja.Prototype
                 for (int i = 0; i < originals.Length; i++)
                 {
                     if (originals[i] == null) continue;
-                    if (originals[i].shader.name != "Standard")
+                    if (originals[i].shader.name != "Standard" && !originals[i].HasProperty("_PlantBend"))
                     {
                         // Sem versão recortável: some junto com a janela em vez de flutuar dentro dela.
                         cuts = null;

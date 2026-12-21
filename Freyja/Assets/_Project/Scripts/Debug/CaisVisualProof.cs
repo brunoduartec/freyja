@@ -313,6 +313,11 @@ namespace Freyja.Debugging
         // O preset é o visual padrão do jogo: vale por cima dos valores antigos salvos na cena.
         private void Start() => ApplyRueValley();
 
+        private void OnPreRender()
+        {
+            if (material != null) material.SetMatrix("_ProofCameraToWorld", cam.cameraToWorldMatrix);
+        }
+
         private void OnDisable()
         {
             ApplyCameraState(false);

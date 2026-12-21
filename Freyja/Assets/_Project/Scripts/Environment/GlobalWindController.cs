@@ -106,6 +106,11 @@ namespace Freyja.Environment
             Publish();
         }
 
+        // Same gust and phase as WindAmplitudeScale in IslandWater.shader.
+        internal static float WaveScale => owner == null ? 1f : 1f +
+            Mathf.Clamp01(owner.current.strength) * (.12f + .04f * Mathf.Sin(owner.phase) *
+            Mathf.Clamp01(owner.current.gust));
+
         private void Publish()
         {
             float angle = heading * Mathf.Deg2Rad;
