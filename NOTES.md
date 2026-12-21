@@ -15,6 +15,7 @@
 - 16 prefabs em NovosMoradores, agendas em world_integration. André e Vítor usam o rig de Raul. Validados 78 trechos e retorno às casas. Guias do Studio em `output/pdf/`.
 - [Correções de contato](PLAYTEST-CONTATOS.md) de 20/12. Escala, apoio, assentos e 49 templates ajustados. [108 comparações](output/Contatos-Corrigidos/index.html).
 - Play Mode mediu 12 turnos de apoio e 29 de alcance. Avaliar dedos, caminhada em desníveis e custo da malha deformada nos três clipes corrigidos.
+- [Playtest de animações](PLAYTEST-ANIMACOES.md) (Claude, 20/12): pontos de Luana, Vítor e Rosa corrigidos; mão fica no ponto em ações com entrada. Ajoelhar (ações 08, 10, 25) em entrada, laço 1,0–3,93 s e saída; `trim` liberado para a geração 98474d3e com o mesmo rig, sem novo gate.
 - Inventário móvel em output/pdf/Freyja-Studio-Inventario-de-Props.pdf. Oito props preparados e 36 modelos para adaptar.
 - Freyja-Tripo-Interiores-114-Recortes.pdf reúne os 20 lotes. 114 FBXs com uma malha cada, INT-153 ausente.
 - Reaproveitar INT-077, 009 e 036. INT-091 parece carteira de bolso, não a escolar.
