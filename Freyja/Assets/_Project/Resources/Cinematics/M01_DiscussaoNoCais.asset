@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M01_DiscussaoNoCais
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M01_DiscussaoNoCais
+  duration: 10
+  fadeIn: 0.3
+  fadeOut: 0
+  shots:
+  - Note: "Plano geral: Artur e Nuno junto ao galp\xE3o"
+    Start: 0
+    Eye: {x: -3.7, y: 1.15, z: -5.25}
+    EyeEnd: {x: -3.7, y: 1.15, z: -5.25}
+    Focus: {x: -1.8, y: 0.42, z: -1.95}
+    FocusEnd: {x: -1.8, y: 0.42, z: -1.95}
+    Fov: 36
+    FovEnd: 33.8
+  - Note: Nuno responde
+    Start: 2.2
+    Eye: {x: -3.34, y: 1.1, z: -2.3}
+    EyeEnd: {x: -3.34, y: 1.1, z: -2.3}
+    Focus: {x: -1, y: 0.55, z: -2.1}
+    FocusEnd: {x: -1, y: 0.55, z: -2.1}
+    Fov: 30
+    FovEnd: 30
+  - Note: Artur por cima do ombro de Nuno
+    Start: 5.5
+    Eye: {x: 0.34, y: 1.07, z: -3.3}
+    EyeEnd: {x: 0.34, y: 1.07, z: -3.3}
+    Focus: {x: -2.6, y: 0.59, z: -1.53}
+    FocusEnd: {x: -2.6, y: 0.59, z: -1.53}
+    Fov: 28
+    FovEnd: 24.6
+  - Note: Nuno se vira para Nilo; abre a conversa
+    Start: 8.9
+    Eye: {x: -3.34, y: 1.02, z: -2.75}
+    EyeEnd: {x: -3.34, y: 1.02, z: -2.75}
+    Focus: {x: -1, y: 0.54, z: -1.6}
+    FocusEnd: {x: -1, y: 0.54, z: -1.6}
+    Fov: 31
+    FovEnd: 31
+  actors:
+  - Role: Artur
+    Position: {x: -2.74, y: -0.78, z: -1.42}
+    Yaw: 105
+  - Role: Nuno
+    Position: {x: -0.98, y: -0.78, z: -2.24}
+    Yaw: 315
+  beats:
+  - Role: Artur
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    Speed: 0
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nuno
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nuno
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    Speed: 0
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 0.35
+    Kind: 0
+    Clip: {fileID: -7321412271681594418, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    Speed: 0.45
+    Seconds: 0.95
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nuno
+    Start: 2.3
+    Kind: 0
+    Clip: {fileID: 3094330708855449807, guid: 5277e5180e302184fb73653674a14c85, type: 3}
+    Loop: 0
+    Speed: 0
+    Seconds: 2.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 5.6
+    Kind: 0
+    Clip: {fileID: 5000254507835852519, guid: e649771da2bc6457599a1672621ede83, type: 3}
+    Loop: 0
+    Speed: 0
+    Seconds: 1.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 7.1
+    Kind: 0
+    Clip: {fileID: 6476497563760123848, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    Speed: 0
+    Seconds: 1.8
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 8.9
+    Kind: 3
+    Clip: {fileID: 0}
+    Loop: 0
+    Speed: 0
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nuno
+    Start: 8.9
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    Speed: 0
+    Seconds: 0.9
+    Yaw: 264
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nuno
+    Start: 8.9
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    Speed: 0
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -3.34, y: 1.02, z: -2.75}
+  lines:
+  - Speaker: Artur
+    Text: "Nuno, tira esse aviso da\xED."
+    Start: 0.35
+    Seconds: 2
+  - Speaker: Nuno
+    Text: "U\xE9, Artur. Foi voc\xEA que mandou p\xF4r."
+    Start: 2.3
+    Seconds: 3
+  - Speaker: Artur
+    Text: "Isso foi antes de sermos trinta e tr\xEAs."
+    Start: 5.65
+    Seconds: 3.15

@@ -70,6 +70,8 @@ namespace Freyja.Prototype
 
         internal Transform NoticeAnchor => boardingNotice;
         internal Animator HarbourMaster => dialogue != null ? dialogue.HarbourMaster : null;
+        internal IslandDialogue Dialogue => dialogue;
+        internal Transform Player => player;
 
         internal void ShowPierObjective()
         {

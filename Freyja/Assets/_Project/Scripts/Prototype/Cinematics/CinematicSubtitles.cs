@@ -1,0 +1,41 @@
+using UnityEngine;
+
+namespace Freyja.Prototype.Cinematics
+{
+    /// <summary>Legenda das cinematics: nome em azul e fala em marfim, com sombra, no terço inferior.</summary>
+    public static class CinematicSubtitles
+    {
+        private static readonly Color Night = new Color(.003f, .005f, .008f, 1f);
+        private static GUIStyle speaker, speech;
+
+        public static void Draw(CinematicScript.Line[] lines, float elapsed)
+        {
+            foreach (CinematicScript.Line line in lines) Draw(line.Speaker, line.Text, elapsed - line.Start, line.Seconds);
+        }
+
+        /// <param name="age">Segundos desde o começo da fala.</param>
+        public static void Draw(string name, string text, float age, float seconds)
+        {
+            if (age < 0f || age > seconds) return;
+            float alpha = Mathf.Clamp01(age / .2f) * Mathf.Clamp01((seconds - age) / .25f);
+            float unit = Screen.height / 100f;
+            float scale = IslandInterfacePanels.SubtitleScale;
+            speaker ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerCenter };
+            speech ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.UpperCenter, wordWrap = true };
+            speaker.fontSize = Mathf.RoundToInt(unit * 3.6f * scale);
+            speech.fontSize = Mathf.RoundToInt(unit * 5.2f * scale);
+            float left = Screen.width * .14f, width = Screen.width * .72f, middle = Screen.height - unit * 15f * scale;
+            ShadowLabel(new Rect(left, middle - unit * 8f, width, unit * 8f), name, speaker, IslandUiArt.Blue, alpha);
+            ShadowLabel(new Rect(left, middle, width, unit * 15f * scale), text, speech, IslandUiArt.Ivory, alpha);
+        }
+
+        private static void ShadowLabel(Rect area, string text, GUIStyle style, Color color, float alpha)
+        {
+            float offset = Mathf.Max(1f, Screen.height * .003f);
+            style.normal.textColor = new Color(Night.r, Night.g, Night.b, alpha * .85f);
+            GUI.Label(new Rect(area.x + offset, area.y + offset, area.width, area.height), text, style);
+            style.normal.textColor = new Color(color.r, color.g, color.b, alpha);
+            GUI.Label(area, text, style);
+        }
+    }
+}

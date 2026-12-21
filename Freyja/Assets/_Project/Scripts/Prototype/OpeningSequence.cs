@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Freyja.Environment;
+using Freyja.Prototype.Cinematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -96,23 +97,11 @@ namespace Freyja.Prototype
         private GUIStyle hint;
         private bool storm, holdsSession, handedOver, recapture;
         private float flash, shade, white, startedAt, stormTime, stormElapsed;
-        private GUIStyle speaker, speech;
         private IslandInterfacePanels panels;
-        private Animator harbourMaster, nunoActor;
+        private const string CountScene = "Cinematics/M01_TrintaETres";
+        private const string ArgumentScene = "Cinematics/M01_DiscussaoNoCais";
         private bool skipped, atPier, inConversation;
-        private float pierElapsed;
-        private static readonly Subtitle[] PierLines =
-        {
-            new Subtitle { Speaker = "Artur", Text = "Trinta… trinta e um… trinta e dois…", Start = .45f, Seconds = 3.1f },
-            new Subtitle { Speaker = "Artur", Text = "Trinta e três. Vocês têm que sair antes do pôr do sol.", Start = 3.7f, Seconds = 4.1f },
-            new Subtitle { Speaker = "Lara", Text = "Nilo, olha o aviso ali na porta.", Start = 8f, Seconds = 2.9f }
-        };
-        private static readonly Subtitle[] ArgumentLines =
-        {
-            new Subtitle { Speaker = "Artur", Text = "Nuno, tira esse aviso daí.", Start = .35f, Seconds = 2.4f },
-            new Subtitle { Speaker = "Nuno", Text = "Ué, Artur. Foi você que mandou pôr.", Start = 2.95f, Seconds = 3f },
-            new Subtitle { Speaker = "Artur", Text = "Isso foi antes de sermos trinta e três.", Start = 6.35f, Seconds = 3.15f }
-        };
+        private CinematicTake take;
 
         public bool IsPlaying { get; private set; }
 
@@ -242,63 +231,54 @@ namespace Freyja.Prototype
             holdsSession = atPier = true;
             startedAt = Time.unscaledTime;
             PlayLoop(calmLoop);
-            Vector3 notice = panels.NoticeAnchor.position;
-            // Só a parte visual participa do plano. A agenda e o agente de navegação ficam no morador.
-            Animator model = panels.HarbourMaster;
-            if (model != null)
+            if (!StartTake(CountScene, panels.Dialogue))
             {
-                harbourMaster = PierActor(model, notice + new Vector3(1.12f, -.78f, -.68f), 64f);
+                Complete();
+                return;
             }
-            StartCoroutine(CountAtPier(notice));
+            StartCoroutine(RunTake(Complete));
         }
 
-        private IEnumerator CountAtPier(Vector3 notice)
+        // A âncora das cenas do cais é o aviso que o jogador examina com E. Cada papel do roteiro usa o modelo
+        // que o jogador conhece: Artur e Nuno, os amigos Lara e Breno e o próprio Nilo.
+        private bool StartTake(string path, IslandDialogue dialogue)
         {
-            const float duration = 11.45f;
-            int previous = -1;
-            for (pierElapsed = 0; pierElapsed < duration; pierElapsed += Time.deltaTime)
+            var script = Resources.Load<CinematicScript>(path);
+            if (script == null || panels == null || panels.NoticeAnchor == null)
             {
-                float t = pierElapsed;
-                shade = Mathf.Clamp01(Mathf.Max(1f - t / .55f, (t - 10.9f) / .55f));
-                int shot = t < 3.65f ? 0 : t < 7.95f ? 1 : 2;
-                Vector3 eye, focus;
-                float fov;
-                if (shot == 0)
+                Debug.LogError($"Abertura: cinemática {path} ausente.", this);
+                return false;
+            }
+            var cast = new Dictionary<string, Animator>();
+            foreach (CinematicScript.Actor actor in script.Actors)
+            {
+                Animator model = actor.Role switch
                 {
-                    // Por cima do ombro de Artur, os três visitantes no caminho.
-                    eye = new Vector3(-1.65f + .1f * t, 1.45f, -3.75f);
-                    focus = new Vector3(.82f, .22f, -.16f);
-                    fov = 34f;
-                }
-                else if (shot == 1 && harbourMaster != null)
-                {
-                    eye = new Vector3(3.5f, 1.25f, -1.41f);
-                    focus = new Vector3(1.11f, .55f, -.47f);
-                    fov = Mathf.Lerp(34f, 28f, (t - 3.65f) / 4.3f);
-                }
-                else
-                {
-                    // A câmera termina no mesmo aviso que o jogador examina com E.
-                    eye = new Vector3(.23f, 1f, -1.48f);
-                    focus = new Vector3(0f, -.045f, 0f);
-                    fov = Mathf.Lerp(44f, 35f, (t - 7.95f) / 3.5f);
-                }
-                session.CameraRig.ShowConversation(notice + eye, Quaternion.LookRotation(focus - eye), fov);
-                if (shot != previous) session.CameraRig.Tick(1f);
-                previous = shot;
+                    "Artur" => dialogue != null ? dialogue.HarbourMaster : null,
+                    "Nuno" => dialogue != null ? dialogue.NunoModel : null,
+                    "Nilo" => panels.Player != null ? panels.Player.GetComponentInChildren<Animator>() : null,
+                    _ => dialogue != null ? dialogue.ResidentModel(actor.Role) : null
+                };
+                if (model != null) cast[actor.Role] = model;
+            }
+            // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
+            take = new CinematicTake(script, panels.NoticeAnchor.position, cast,
+                panels.Player != null ? new[] { panels.Player } : null);
+            take.Advance(0f, session.CameraRig);
+            shade = take.Shade;
+            return true;
+        }
+
+        private IEnumerator RunTake(Action after)
+        {
+            yield return null;
+            while (take != null && !take.Finished)
+            {
+                take.Advance(Time.deltaTime, session.CameraRig);
+                shade = take.Shade;
                 yield return null;
             }
-            Complete();
-        }
-
-        private static Animator PierActor(Animator source, Vector3 position, float yaw)
-        {
-            var actor = Instantiate(source, position, Quaternion.Euler(0f, yaw, 0f));
-            // Objetos carregados na rotina (por exemplo, o maço de verduras) ficam fora do plano.
-            foreach (var prop in actor.GetComponentsInChildren<MeshRenderer>()) prop.enabled = false;
-            actor.Rebind();
-            actor.Update(0f);
-            return actor;
+            after();
         }
 
         internal bool PlayArgument(IslandInterfacePanels owner, IslandDialogue dialogue, Transform player, bool capture)
@@ -313,49 +293,18 @@ namespace Freyja.Prototype
             IsPlaying = holdsSession = atPier = true;
             skipped = false;
             startedAt = Time.unscaledTime;
-            Vector3 notice = owner.NoticeAnchor.position;
-            harbourMaster = PierActor(artur, notice + new Vector3(-2.74f, -.78f, -1.42f), 105f);
-            nunoActor = PierActor(nuno, notice + new Vector3(-.98f, -.78f, -2.24f), 315f);
-            Hide(player);
-            Hide(artur.transform);
-            Hide(nuno.transform);
+            if (!StartTake(ArgumentScene, dialogue))
+            {
+                IsPlaying = holdsSession = atPier = false;
+                return false;
+            }
             PlayLoop(calmLoop);
-            StartCoroutine(Argument(notice, dialogue));
+            StartCoroutine(RunTake(() =>
+            {
+                inConversation = dialogue != null && dialogue.BeginPierConversation(this);
+                if (!inConversation) Complete();
+            }));
             return true;
-        }
-
-        private IEnumerator Argument(Vector3 origin, IslandDialogue dialogue)
-        {
-            void Frame(Vector3 eye, Vector3 target, float fov, bool cut)
-            {
-                session.CameraRig.ShowConversation(origin + eye, Quaternion.LookRotation(target - eye), fov);
-                if (cut) session.CameraRig.Tick(1f);
-            }
-
-            int previous = -1;
-            for (pierElapsed = 0f; pierElapsed < 10.7f; pierElapsed += Time.deltaTime)
-            {
-                float t = pierElapsed;
-                shade = Mathf.Clamp01(1f - t / .3f);
-                int shot = t < 2.88f ? 0 : t < 6.2f ? 1 : t < 9.6f ? 2 : 3;
-                bool cut = shot != previous;
-                if (shot == 0)
-                    Frame(new Vector3(-3.7f, 1.15f, -5.25f), new Vector3(-1.8f, .42f, -1.95f), 36f - t, cut);
-                else if (shot == 1)
-                    Frame(new Vector3(-3.34f, 1.1f, -2.3f), new Vector3(-1f, .55f, -2.1f), 30f, cut);
-                else if (shot == 2)
-                    Frame(new Vector3(.34f, 1.07f, -3.3f), new Vector3(-2.6f, .59f, -1.53f), 28f - (t - 6.2f), cut);
-                else
-                {
-                    harbourMaster.gameObject.SetActive(false);
-                    nunoActor.transform.rotation = Quaternion.Euler(0f, Mathf.SmoothStep(315f, 264f, (t - 9.6f) / .9f), 0f);
-                    Frame(new Vector3(-3.34f, 1.02f, -2.75f), new Vector3(-1f, .54f, -1.6f), 31f, cut);
-                }
-                previous = shot;
-                yield return null;
-            }
-            inConversation = dialogue != null && dialogue.BeginPierConversation(this);
-            if (!inConversation) Complete();
         }
 
         internal void EndPierConversation()
@@ -367,18 +316,9 @@ namespace Freyja.Prototype
         {
             if (!atPier) return;
             atPier = inConversation = false;
-            if (nunoActor != null)
-            {
-                nunoActor.gameObject.SetActive(false);
-                Destroy(nunoActor.gameObject);
-                nunoActor = null;
-            }
+            take?.Dispose();
+            take = null;
             RestoreHidden();
-            if (harbourMaster != null)
-            {
-                harbourMaster.gameObject.SetActive(false);
-                Destroy(harbourMaster.gameObject);
-            }
             if (ambience != null) ambience.Stop();
             shade = 0f;
             ReleaseSession();
@@ -693,32 +633,10 @@ namespace Freyja.Prototype
             finished = null;
         }
 
-        private void DrawSubtitle(Subtitle[] subtitles, float elapsed)
+        private static void DrawSubtitle(Subtitle[] subtitles, float elapsed)
         {
             foreach (Subtitle entry in subtitles)
-            {
-                float age = elapsed - entry.Start;
-                if (age < 0f || age > entry.Seconds) continue;
-                float alpha = Mathf.Clamp01(age / .2f) * Mathf.Clamp01((entry.Seconds - age) / .25f);
-                float unit = Screen.height / 100f;
-                float scale = IslandInterfacePanels.SubtitleScale;
-                speaker ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerCenter };
-                speech ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.UpperCenter, wordWrap = true };
-                speaker.fontSize = Mathf.RoundToInt(unit * 3.6f * scale);
-                speech.fontSize = Mathf.RoundToInt(unit * 5.2f * scale);
-                float left = Screen.width * .14f, width = Screen.width * .72f, middle = Screen.height - unit * 15f * scale;
-                ShadowLabel(new Rect(left, middle - unit * 8f, width, unit * 8f), entry.Speaker, speaker, IslandUiArt.Blue, alpha);
-                ShadowLabel(new Rect(left, middle, width, unit * 15f * scale), entry.Text, speech, IslandUiArt.Ivory, alpha);
-            }
-        }
-
-        private static void ShadowLabel(Rect area, string text, GUIStyle style, Color color, float alpha)
-        {
-            float offset = Mathf.Max(1f, Screen.height * .003f);
-            style.normal.textColor = new Color(Night.r, Night.g, Night.b, alpha * .85f);
-            GUI.Label(new Rect(area.x + offset, area.y + offset, area.width, area.height), text, style);
-            style.normal.textColor = new Color(color.r, color.g, color.b, alpha);
-            GUI.Label(area, text, style);
+                CinematicSubtitles.Draw(entry.Speaker, entry.Text, elapsed - entry.Start, entry.Seconds);
         }
 
         private void OnGUI()
@@ -731,7 +649,7 @@ namespace Freyja.Prototype
             if (atPier)
             {
                 IslandUiArt.BottomShade(new Rect(0, Screen.height * .62f, Screen.width, Screen.height * .38f));
-                DrawSubtitle(nunoActor != null ? ArgumentLines : PierLines, pierElapsed);
+                if (take != null) CinematicSubtitles.Draw(take.Lines, take.Elapsed);
             }
             if (white > 0f) IslandUiArt.Fill(screen, new Color(1f, 1f, 1f, Mathf.Clamp01(white)));
 

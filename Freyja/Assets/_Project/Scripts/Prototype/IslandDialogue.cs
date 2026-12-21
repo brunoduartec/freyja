@@ -60,6 +60,14 @@ namespace Freyja.Prototype
         internal Animator HarbourMaster => nuno != null && nuno.parent != null
             ? nuno.parent.Find("Artur Marçal")?.GetComponentInChildren<Animator>() : null;
         internal Animator NunoModel => nuno != null ? nuno.GetComponentInChildren<Animator>() : null;
+
+        /// <summary>Modelo animado de um morador pelo nome ou retrato (por exemplo, "Lara").</summary>
+        internal Animator ResidentModel(string name)
+        {
+            if (residents == null) return null;
+            Resident resident = System.Array.Find(residents, r => r.Name == name || r.Portrait == name);
+            return resident != null && resident.Anchor != null ? resident.Anchor.GetComponentInChildren<Animator>() : null;
+        }
         private ShopkeeperRoutine heldShopkeeper;
         private Resident nearby;
         private Resident speaker;
