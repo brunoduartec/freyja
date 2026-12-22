@@ -1,6 +1,6 @@
 # 232 · Tarefas e validação (22/12)
 
-- [x] Relógio: 25 s por hora das 6h às 18h, 4 s à noite (`CoastalDayNight.daySecondsPerHour`, ajustável no Editor).
+- [x] Relógio: 25 s por hora das 6h às 18h, 4 s à noite (`CoastalDayNight.daySecondsPerHour`, ajustável no Editor; depois da entrega, o dia passou a 90 s por hora).
 - [x] Evento no mundo: `WorldEvent` (dados) e `WorldEventDirector`. O evento liga um sinal do dia, e uma exceção de rotina em `NpcScheduling/Data/overrides` leva o morador. Ponto `vida_lagarto` em `IslandWorkplaces`.
 - [x] Caio sai de onde a C04 o deixou (`Actor.Leaves`). O lagarto vai para a horta quando ninguém está olhando e volta ao passeio às 19h.
 - [x] Perguntas a Caio e a Rosa. Rastro E15 (`Source/Blender/Rastro232/build.py`, 158 faces), com pergunta a Caio para quem só achou o rastro.

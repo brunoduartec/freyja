@@ -170292,7 +170292,7 @@ MonoBehaviour:
   sky: {fileID: 2100000, guid: 53c83a2308a874ebf80041b7740f2869, type: 2}
   hour: 7.9
   cycleSeconds: 96
-  daySecondsPerHour: 25
+  daySecondsPerHour: 90
   advanceClock: 1
   sunriseAzimuth: 155
 --- !u!23 &1210699684 stripped

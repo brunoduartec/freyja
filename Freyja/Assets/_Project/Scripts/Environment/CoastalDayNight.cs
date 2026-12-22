@@ -17,7 +17,7 @@ namespace Freyja.Environment
         [Tooltip("Duração de 24 h no ritmo da noite.")]
         [SerializeField, Min(1f)] private float cycleSeconds = 96f;
         [Tooltip("Segundos por hora das 6h às 18h, quando se investiga (spec 232).")]
-        [SerializeField, Min(.1f)] private float daySecondsPerHour = 25f;
+        [SerializeField, Min(.1f)] private float daySecondsPerHour = 90f;
         [SerializeField] private bool advanceClock = true;
         [SerializeField, Range(0f, 360f)] private float sunriseAzimuth = 155f;
 #if UNITY_EDITOR
