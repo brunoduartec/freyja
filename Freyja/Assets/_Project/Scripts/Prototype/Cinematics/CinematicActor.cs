@@ -33,6 +33,19 @@ namespace Freyja.Prototype.Cinematics
         private Quaternion heldRotation;
         private float foldTime, foldSeconds, foldWeight;
 
+        private const float TearSeconds = .45f;
+        private const float WalkTurnSeconds = .35f;
+        private Transform leftArm, rightArm, open, sheet;
+        private Vector3 openOffset, sheetOffset;
+        private Quaternion openRotation, sheetRotation;
+        private float armLength, writeLeft, tearTime = -1f, rightWeight;
+        private Vector3 dropFrom, dropTo;
+        private Quaternion dropRotation, dropEnd;
+        private float dropTime, dropSeconds;
+        private Vector3 walkFrom, walkTo;
+        private float walkTime, walkSeconds;
+        private bool bowed;
+
         public Transform Head => head != null ? head : transform;
 
         public void Init(Animator source)
@@ -46,6 +59,11 @@ namespace Freyja.Prototype.Cinematics
                 neck = animator.GetBoneTransform(HumanBodyBones.Neck);
                 leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
                 rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                leftArm = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+                rightArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                if (rightArm != null && rightHand != null)
+                    armLength = Vector3.Distance(rightArm.position, rightHand.parent.position) +
+                        Vector3.Distance(rightHand.parent.position, rightHand.position);
             }
             if (animator.runtimeAnimatorController == null) return;
             graph = PlayableGraph.Create("Cinemática " + name);
@@ -93,6 +111,97 @@ namespace Freyja.Prototype.Cinematics
             lookRole = role;
             lookPoint = point;
             looking = role != null || point != Vector3.zero;
+            bowed = false;
+        }
+
+        public void Bow() => looking = bowed = true;
+
+        public void Walk(Vector3 destination, float seconds)
+        {
+            walkFrom = transform.position;
+            walkTo = destination;
+            walkSeconds = Mathf.Max(seconds, .01f);
+            walkTime = 0f;
+            Vector3 way = Vector3.ProjectOnPlane(destination - walkFrom, Vector3.up);
+            if (way.sqrMagnitude > 1e-4f) Turn(Quaternion.LookRotation(way).eulerAngles.y, WalkTurnSeconds);
+        }
+
+        /// <summary>Objeto numa mão só: aberto na esquerda, ou na direita à espera de ser arrancado.</summary>
+        public void HoldOneHanded(Transform item, Vector3 offset, Quaternion rotation, bool right)
+        {
+            if (right)
+            {
+                sheet = item;
+                sheetOffset = offset;
+                sheetRotation = rotation;
+                item.gameObject.SetActive(false);
+                return;
+            }
+            open = item;
+            openOffset = offset;
+            openRotation = rotation;
+        }
+
+        public void Write(float seconds) => writeLeft = seconds;
+
+        public void Tear()
+        {
+            writeLeft = 0f;
+            tearTime = 0f;
+            if (sheet != null) sheet.gameObject.SetActive(true);
+        }
+
+        public void Drop(Vector3 ground, float yaw, float seconds)
+        {
+            tearTime = -1f;
+            if (sheet == null) return;
+            dropFrom = sheet.position;
+            dropRotation = sheet.rotation;
+            dropTo = ground;
+            dropEnd = Quaternion.Euler(0f, yaw, 0f);
+            dropSeconds = Mathf.Max(seconds, .01f);
+            dropTime = 0f;
+        }
+
+        // Ponto diante do peito, em comprimentos de braço, para servir a corpos de alturas diferentes.
+        private Vector3 Chest(float side, float height, float front) => (leftArm.position + rightArm.position) * .5f +
+            transform.rotation * new Vector3(side, height, front) * armLength;
+
+        // Caderno na esquerda; a direita risca, arranca a folha e a larga.
+        private void UseBook()
+        {
+            if (leftArm == null || rightArm == null || leftHand == null || rightHand == null) return;
+            float dt = Time.deltaTime;
+            if (open != null)
+            {
+                Reach(leftHand, Chest(-.12f, -.42f, .62f));
+                open.SetPositionAndRotation(leftHand.position + transform.rotation * openOffset, transform.rotation * openRotation);
+            }
+            writeLeft -= dt;
+            bool busy = writeLeft > 0f || tearTime >= 0f;
+            rightWeight = Mathf.MoveTowards(rightWeight, busy ? 1f : 0f, dt / .3f);
+            if (rightWeight > 0f)
+            {
+                Vector3 page = Chest(.12f, -.30f, .66f);
+                Vector3 target = page + transform.right * (.05f * Mathf.Sin(Time.time * 11f));
+                if (tearTime >= 0f)
+                {
+                    tearTime += dt;
+                    float pull = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tearTime / TearSeconds));
+                    target = Vector3.Lerp(page, Chest(.62f, -.12f, .5f), pull * pull);
+                }
+                Reach(rightHand, Vector3.Lerp(rightHand.position, target, Mathf.SmoothStep(0f, 1f, rightWeight)));
+            }
+            if (sheet == null || !sheet.gameObject.activeSelf) return;
+            if (dropSeconds <= 0f)
+            {
+                sheet.SetPositionAndRotation(rightHand.position + transform.rotation * sheetOffset, transform.rotation * sheetRotation);
+                return;
+            }
+            dropTime += dt;
+            float fall = Mathf.Clamp01(dropTime / dropSeconds), swing = Mathf.Sin(fall * Mathf.PI * 3f) * (1f - fall);
+            sheet.SetPositionAndRotation(Vector3.Lerp(dropFrom, dropTo, fall) + transform.right * (.18f * swing),
+                Quaternion.Slerp(dropRotation, dropEnd, fall) * Quaternion.Euler(0f, 0f, 35f * swing));
         }
 
         /// <summary>Segura um objeto esticado entre as mãos (eixo X do objeto: da mão esquerda à direita).</summary>
@@ -152,6 +261,11 @@ namespace Freyja.Prototype.Cinematics
         private void Update()
         {
             float dt = Time.deltaTime;
+            if (walkTime < walkSeconds)
+            {
+                walkTime += dt;
+                transform.position = Vector3.Lerp(walkFrom, walkTo, walkTime / walkSeconds);
+            }
             if (turnTime < turnSeconds)
             {
                 turnTime += dt;
@@ -182,12 +296,13 @@ namespace Freyja.Prototype.Cinematics
         {
             TurnHead();
             Carry();
+            UseBook();
         }
 
         private void TurnHead()
         {
             if (head == null || lookWeight <= 0f) return;
-            Vector3 target = lookRole != null
+            Vector3 target = bowed ? head.position + transform.forward - transform.up * .7f : lookRole != null
                 ? (lookRole.GetComponent<CinematicActor>() is { } other ? other.Head.position : lookRole.position + Vector3.up * 1.5f)
                 : lookPoint;
             Vector3 direction = target - head.position;

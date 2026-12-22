@@ -18,6 +18,8 @@ namespace Freyja.Prototype.Cinematics
         private const float RevealSeconds = .5f;
         // Tempo para o jogador alcançar quem ficou da cena antes de a rotina o levar embora.
         private const float LingerSeconds = 12f;
+        // Respiro entre duas cenas: o jogador recupera o controle antes da próxima.
+        private const float RestSeconds = 5f;
         private static readonly Color Night = new Color(.003f, .005f, .008f, 1f);
 
         [SerializeField] private CaisSessionController session;
@@ -27,10 +29,12 @@ namespace Freyja.Prototype.Cinematics
         [SerializeField] private DayTransitionSequence dawn;
 
         private readonly List<CinematicScript> waiting = new List<CinematicScript>();
+        // Janelas de horário já abertas, na mesma ordem de waiting.
+        private readonly List<bool> windows = new List<bool>();
         private readonly HashSet<string> played = new HashSet<string>();
         private CinematicTake take;
         private bool skipped;
-        private float nextCheck, startedAt, shade;
+        private float nextCheck, restUntil, startedAt, shade;
 
         public bool IsPlaying => take != null;
         public bool HasPlayed(string id) => played.Contains(id);
@@ -39,7 +43,11 @@ namespace Freyja.Prototype.Cinematics
         private void Awake()
         {
             foreach (CinematicScript script in Resources.LoadAll<CinematicScript>("Cinematics"))
-                if (script.Start.IsSet) waiting.Add(script);
+            {
+                if (!script.Start.IsSet) continue;
+                waiting.Add(script);
+                windows.Add(false);
+            }
         }
 
         private void Update()
@@ -51,7 +59,9 @@ namespace Freyja.Prototype.Cinematics
             }
             if (waiting.Count == 0 || Time.unscaledTime < nextCheck) return;
             nextCheck = Time.unscaledTime + CheckSeconds;
-            if (!Free) return;
+            HappenUnseen();
+            if (opening != null && opening.IsPlaying) restUntil = Time.unscaledTime + RestSeconds;
+            if (!Free || Time.unscaledTime < restUntil) return;
             BuildingReveal building = session.CameraRig.OccupiedBuilding;
             string place = building != null ? building.DisplayName : null;
             for (int i = 0; i < waiting.Count; i++)
@@ -59,8 +69,27 @@ namespace Freyja.Prototype.Cinematics
                 CinematicScript script = waiting[i];
                 if (!script.Start.Met(panels.Player.position, place, clock.Hour, played)) continue;
                 waiting.RemoveAt(i);
+                windows.RemoveAt(i);
                 StartCoroutine(Play(script));
                 return;
+            }
+        }
+
+        // Acompanha o relógio mesmo no respiro ou com outra cena na frente: a janela pode abrir e fechar nesse meio-tempo.
+        private void HappenUnseen()
+        {
+            if (clock == null) return;
+            for (int i = waiting.Count - 1; i >= 0; i--)
+            {
+                CinematicScript script = waiting[i];
+                bool open = windows[i];
+                bool lapsed = script.Start.Lapsed(clock.Hour, played, ref open);
+                windows[i] = open;
+                if (!lapsed) continue;
+                waiting.RemoveAt(i);
+                windows.RemoveAt(i);
+                MarkPlayed(script.Id);
+                Leave(script);
             }
         }
 
@@ -76,7 +105,12 @@ namespace Freyja.Prototype.Cinematics
             startedAt = Time.unscaledTime;
             MarkPlayed(script.Id);
             // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
-            take = new CinematicTake(script, script.Anchor, cast, new[] { panels.Player });
+            var absent = new List<Transform> { panels.Player };
+            if (script.ClearRadius > 0f)
+                foreach (NpcActivityController passer in FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None))
+                    if ((passer.transform.position - script.Anchor).sqrMagnitude <= script.ClearRadius * script.ClearRadius)
+                        absent.Add(passer.transform);
+            take = new CinematicTake(script, script.Anchor, cast, absent);
             take.Advance(0f, session.CameraRig);
             shade = take.Shade;
             yield return null;
@@ -92,6 +126,7 @@ namespace Freyja.Prototype.Cinematics
                 if (role.Stays && take.Actor(role.Role) is { } actor) Settle(role.Role, cast[role.Role], actor.transform, lingering);
             if (skipped) panels.Dialogue.AddLead(script.Id, script.Objective);
             Release();
+            Leave(script);
 
             for (shade = 1f; shade > 0f; shade -= Time.deltaTime / RevealSeconds) yield return null;
             shade = 0f;
@@ -106,10 +141,22 @@ namespace Freyja.Prototype.Cinematics
                     routine.Resume(routine.CurrentIntent);
         }
 
+        // O rastro fica no mundo pelo resto da partida, no lugar em que a cena o deixou.
+        private static void Leave(CinematicScript script)
+        {
+            CinematicScript.Trace trace = script.Left;
+            if (trace.Prefab == null) return;
+            ReadableClue clue = Instantiate(trace.Prefab, CinematicTake.Ground(script.Anchor + trace.Position),
+                Quaternion.Euler(0f, trace.Yaw, 0f));
+            clue.name = trace.Prefab.name;
+            clue.Scene = script.Id;
+        }
+
         private void Release()
         {
             take?.Dispose();
             take = null;
+            restUntil = Time.unscaledTime + RestSeconds;
             if (session == null) return;
             if (session.CameraRig != null) session.CameraRig.EndConversation();
             session.SetModalOpen(false);

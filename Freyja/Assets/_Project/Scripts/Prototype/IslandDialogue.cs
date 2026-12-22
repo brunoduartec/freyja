@@ -18,7 +18,7 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
-        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina }
+        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames }
         private enum EntryKind { Depoimento, Observação }
 
         private sealed class Topic
@@ -29,15 +29,18 @@ namespace Freyja.Prototype
             public readonly EntryKind Kind;
             /// <summary>Id da cinematic que libera a pergunta; nulo, sempre disponível.</summary>
             public readonly string Scene;
+            /// <summary>Id do registro do caderno que libera a pergunta; nulo, sempre disponível.</summary>
+            public readonly string Clue;
 
             public Topic(string question, string answer, EntryId entry = EntryId.None,
-                EntryKind kind = EntryKind.Depoimento, string scene = null)
+                EntryKind kind = EntryKind.Depoimento, string scene = null, string clue = null)
             {
                 Question = question;
                 Answer = answer;
                 Entry = entry;
                 Kind = kind;
                 Scene = scene;
+                Clue = clue;
             }
         }
 
@@ -350,6 +353,7 @@ namespace Freyja.Prototype
 
         private bool IsAvailable(Topic topic)
         {
+            if (topic.Clue != null) return notebook.Exists(entry => entry.Id == topic.Clue);
             if (topic.Scene != null) return cinematics != null && cinematics.HasPlayed(topic.Scene);
             return topic.Entry != EntryId.IvoDeparture || (Knows(EntryId.NextBoat) && Knows(EntryId.Helena));
         }
@@ -371,6 +375,7 @@ namespace Freyja.Prototype
             AddLine(observation ? LineKind.Observation : LineKind.Speech, topic.Answer, registered);
             askedTopics.Add(topic);
             if (topic.Scene != null) CloseLead(topic.Scene);
+            if (topic.Clue != null) CloseLead(topic.Clue);
             FocusNextTopic();
         }
 

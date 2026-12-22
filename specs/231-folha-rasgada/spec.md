@@ -1,6 +1,6 @@
 # 231 · C04 “A folha rasgada”
 
-*22/12/2026 · Aguardando aprovação. Continua o [plano de cinematics](../../PLANO-CINEMATICS.md) sobre os gatilhos da [230](../230-gatilhos-c03/spec.md).*
+*22/12/2026 · Aprovada e implementada ([validação](tasks.md)). Continua o [plano de cinematics](../../PLANO-CINEMATICS.md) sobre os gatilhos da [230](../230-gatilhos-c03/spec.md).*
 
 Artur arranca uma folha do caderno do cais e trata o próprio filho como visitante. A folha fica no chão e abre a M02: os nomes riscados são de gente que continua na ilha. A cena mostra o desvio, e nenhum texto diz que Artur está possuído.
 

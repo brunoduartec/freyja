@@ -67,6 +67,8 @@ namespace Freyja.Prototype
         private Texture2D focusTexture, buttonTexture;
         private float objectiveSeconds;
         private bool firstNoticeReading;
+        private ReadableClue reading;
+        private GUIStyle clueLine, clueLineLarge;
         private GUIStyle objectiveTitle, objectiveText;
 
         internal Transform NoticeAnchor => boardingNotice;
@@ -87,10 +89,29 @@ namespace Freyja.Prototype
             objectiveSeconds = dialogue.PierObjective != null ? 7f : 0f;
         }
 
-        public string InspectionAction => session != null && session.IsCaptured && !session.IsModalOpen &&
-            boardingNotice != null && player != null &&
-            (player.position - boardingNotice.position).sqrMagnitude <= inspectionRange * inspectionRange
-            ? "Examinar aviso de embarque" : null;
+        public string InspectionAction
+        {
+            get
+            {
+                if (session == null || !session.IsCaptured || session.IsModalOpen || player == null) return null;
+                ReadableClue clue = ClueInReach;
+                return clue != null ? clue.Action : NoticeInReach ? "Examinar aviso de embarque" : null;
+            }
+        }
+
+        private bool NoticeInReach => boardingNotice != null &&
+            (player.position - boardingNotice.position).sqrMagnitude <= inspectionRange * inspectionRange;
+
+        // Aviso e papel solto podem estar ao alcance juntos: vale o mais próximo.
+        private ReadableClue ClueInReach
+        {
+            get
+            {
+                ReadableClue clue = ReadableClue.Nearest(player.position);
+                return clue != null && NoticeInReach && (player.position - boardingNotice.position).sqrMagnitude <
+                    (player.position - clue.transform.position).sqrMagnitude ? null : clue;
+            }
+        }
 
         private void Awake()
         {
@@ -148,9 +169,21 @@ namespace Freyja.Prototype
 
         public bool TryInspect()
         {
-            if (InspectionAction == null || !Open(Panel.Inspection)) return false;
+            if (InspectionAction == null) return false;
+            ReadableClue clue = ClueInReach;
+            if (!Open(Panel.Inspection)) return false;
             enlarged = false;
             objectiveSeconds = 0f;
+            reading = clue;
+            if (reading != null)
+            {
+                Vector3 paper = reading.transform.position;
+                // Vista de cima, com o texto de pé e a folha à esquerda do papel ampliado.
+                Vector3 side = -reading.transform.forward, right = reading.transform.right;
+                SetView(paper + side * .55f + Vector3.up * 1.05f + right * .22f, paper + right * .22f, 42f);
+                if (dialogue != null) dialogue.RegisterReading(reading);
+                return true;
+            }
             Vector3 origin = boardingNotice.position;
             SetView(origin + new Vector3(-.48f, .71f, -.82f),
                 origin + new Vector3(.24f, -.13f, .10f), 48f);
@@ -245,6 +278,7 @@ namespace Freyja.Prototype
         {
             bool discussNotice = panel == Panel.Inspection && firstNoticeReading;
             firstNoticeReading = false;
+            reading = null;
             RestoreView();
             panel = Panel.None;
             confirmDelivery = null;
@@ -441,15 +475,33 @@ namespace Freyja.Prototype
             var bounds = new Rect(width - 394, height * .12f, 346, height * .76f);
             IslandUiArt.Page(bounds, false);
             GUILayout.BeginArea(new Rect(bounds.x + 34, bounds.y + 36, bounds.width - 68, bounds.height - 72));
-            GUILayout.Label("Registro do cais", paperHeading);
+            GUILayout.Label(reading != null ? reading.Heading : "Registro do cais", paperHeading);
             GUILayout.Space(12);
             IslandUiArt.Fill(GUILayoutUtility.GetRect(120, 1, GUILayout.ExpandWidth(true)), IslandUiArt.Blue);
             GUILayout.Space(20);
-            GUILayout.Label(NoticeText, enlarged ? largeLine : paperLine);
+            if (reading != null) DrawClueLines();
+            else GUILayout.Label(NoticeText, enlarged ? largeLine : paperLine);
             GUILayout.FlexibleSpace();
             if (!enlarged && GUILayout.Button("Leitura ampliada", button)) enlarged = true;
             if (GUILayout.Button("Voltar", button)) Close();
             GUILayout.EndArea();
+        }
+
+        private void DrawClueLines()
+        {
+            clueLine ??= new GUIStyle(paperLine) { wordWrap = false, alignment = TextAnchor.MiddleLeft, padding = new RectOffset() };
+            clueLineLarge ??= new GUIStyle(largeLine) { wordWrap = false, alignment = TextAnchor.MiddleLeft, padding = new RectOffset() };
+            GUIStyle style = enlarged ? clueLineLarge : clueLine;
+            // Alturas fixas: a lista ampliada também cabe acima dos botões.
+            foreach (string entry in reading.Lines)
+            {
+                bool struck = entry.StartsWith("~");
+                var text = new GUIContent(struck ? entry.Substring(1) : entry);
+                Rect row = GUILayoutUtility.GetRect(10f, enlarged ? 32f : 25f, GUILayout.ExpandWidth(true));
+                GUI.Label(row, text, style);
+                if (struck)
+                    IslandUiArt.Fill(new Rect(row.x - 4f, row.center.y, style.CalcSize(text).x + 8f, enlarged ? 3f : 2f), Ink);
+            }
         }
 
         private void DrawDelivery(float width, float height)

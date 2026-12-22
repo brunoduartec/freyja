@@ -20,7 +20,17 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>Vira a cabeça para outro papel, para um ponto ou, sem alvo, de volta à frente.</summary>
             Look,
             /// <summary>Tira o ator do plano.</summary>
-            Exit
+            Exit,
+            /// <summary>Anda em linha reta até <see cref="Beat.Target"/> em <see cref="Beat.Seconds"/>, com o clipe em laço.</summary>
+            Walk,
+            /// <summary>Baixa a cabeça, até o próximo Look.</summary>
+            Bow,
+            /// <summary>A mão direita risca o que a esquerda segura.</summary>
+            Write,
+            /// <summary>A mão direita arranca o objeto dela de cima do que a esquerda segura.</summary>
+            Tear,
+            /// <summary>Solta o objeto da mão direita, que plana até <see cref="Beat.Target"/>.</summary>
+            Drop
         }
 
         [Serializable]
@@ -45,6 +55,16 @@ namespace Freyja.Prototype.Cinematics
             public bool Stays;
         }
 
+        public enum Hand
+        {
+            /// <summary>Esticado entre as duas mãos.</summary>
+            Both,
+            /// <summary>Aberto na mão esquerda, na altura do peito.</summary>
+            Left,
+            /// <summary>Na mão direita; só aparece quando ela o arranca (<see cref="Move.Tear"/>).</summary>
+            Right
+        }
+
         [Serializable]
         public struct Prop
         {
@@ -56,6 +76,28 @@ namespace Freyja.Prototype.Cinematics
             [Range(-360f, 360f)] public float Yaw;
             [Tooltip("Nas mãos: dobra o pano, abrindo e juntando os braços, até este segundo da cena.")]
             [Min(0f)] public float FoldUntil;
+            public Hand Hand;
+            [Tooltip("Inclinação do objeto numa das mãos.")]
+            [Range(-180f, 180f)] public float Pitch;
+        }
+
+        /// <summary>Efeito sonoro da biblioteca de áudio num instante da cena.</summary>
+        [Serializable]
+        public struct Sound
+        {
+            public string Key;
+            [Min(0f)] public float Start;
+            [Range(0f, 1f)] public float Volume;
+        }
+
+        /// <summary>O que a cena deixa no mundo. Aparece no fim dela ou quando o fato acontece sem câmera (spec 231).</summary>
+        [Serializable]
+        public struct Trace
+        {
+            public ReadableClue Prefab;
+            [Tooltip("Relativa à âncora.")]
+            public Vector3 Position;
+            [Range(-360f, 360f)] public float Yaw;
         }
 
         /// <summary>Quando a cena toca sozinha (spec 230). Só as condições preenchidas contam, e todas precisam valer.</summary>
@@ -73,6 +115,8 @@ namespace Freyja.Prototype.Cinematics
             [Range(0f, 24f)] public float FromHour, ToHour;
             [Tooltip("Id da cena que precisa ter tocado antes.")]
             public string After;
+            [Tooltip("Se a janela de horário acabar sem o jogador no lugar, o fato acontece sem câmera e deixa o rastro.")]
+            public bool HappensUnseen;
 
             private bool HasHours => !Mathf.Approximately(FromHour, ToHour);
 
@@ -81,15 +125,29 @@ namespace Freyja.Prototype.Cinematics
             /// <param name="building">Prédio onde o jogador está; nulo ao ar livre.</param>
             public bool Met(Vector3 player, string building, float hour, HashSet<string> played)
             {
-                if (!IsSet) return false;
-                if (!string.IsNullOrEmpty(After) && !played.Contains(After)) return false;
-                if (HasHours && !(FromHour < ToHour ? hour >= FromHour && hour < ToHour
-                        : hour >= FromHour || hour < ToHour)) return false;
+                if (!IsSet || !Due(hour, played)) return false;
                 if (!string.IsNullOrEmpty(Place) && Place != building) return false;
                 if (Radius <= 0f) return true;
                 Vector3 offset = player - Center;
                 if (string.IsNullOrEmpty(Place) && building != null || Mathf.Abs(offset.y) > HeightReach) return false;
                 return offset.x * offset.x + offset.z * offset.z <= Radius * Radius;
+            }
+
+            /// <summary>Valem a cena anterior e o horário, sem olhar o lugar.</summary>
+            public bool Due(float hour, HashSet<string> played) =>
+                (string.IsNullOrEmpty(After) || played.Contains(After)) &&
+                (!HasHours || (FromHour < ToHour ? hour >= FromHour && hour < ToHour : hour >= FromHour || hour < ToHour));
+
+            /// <summary>
+            /// A janela abriu e acabou de se fechar sem a cena. <paramref name="open"/> guarda se ela esteve aberta: quem só
+            /// cumpre a cena anterior depois do horário espera a janela do dia seguinte.
+            /// </summary>
+            public bool Lapsed(float hour, HashSet<string> played, ref bool open)
+            {
+                if (!HappensUnseen || !HasHours) return false;
+                bool due = Due(hour, played), lapsed = open && !due;
+                open = due;
+                return lapsed;
             }
         }
 
@@ -131,6 +189,10 @@ namespace Freyja.Prototype.Cinematics
         [SerializeField] private Vector3 anchor;
         [Tooltip("Vai para o caderno se o jogador pular a cena.")]
         [SerializeField, TextArea] private string objective;
+        [Tooltip("Some com quem tem rotina e está a esta distância da âncora, para ninguém atravessar o plano. 0 não esconde.")]
+        [SerializeField, Min(0f)] private float clearRadius;
+        [SerializeField] private Trace trace;
+        [SerializeField] private Sound[] sounds = Array.Empty<Sound>();
         [SerializeField] private Shot[] shots = Array.Empty<Shot>();
         [SerializeField] private Actor[] actors = Array.Empty<Actor>();
         [SerializeField] private Prop[] props = Array.Empty<Prop>();
@@ -142,6 +204,9 @@ namespace Freyja.Prototype.Cinematics
         public Trigger Start => trigger;
         public Vector3 Anchor => anchor;
         public string Objective => objective;
+        public float ClearRadius => clearRadius;
+        public Trace Left => trace;
+        public Sound[] Sounds => sounds;
         public Shot[] Shots => shots;
         public Actor[] Actors => actors;
         public Prop[] Props => props;
@@ -197,10 +262,18 @@ namespace Freyja.Prototype.Cinematics
             props = objects;
         }
 
+        public void ConfigureTrace(Trace left, Sound[] effects, float clear = 0f)
+        {
+            clearRadius = clear;
+            trace = left;
+            sounds = effects;
+        }
+
         private void OnValidate()
         {
             if (shots.Length > 0) shots[0].Start = 0f;
             Array.Sort(beats, (a, b) => a.Start.CompareTo(b.Start));
+            Array.Sort(sounds, (a, b) => a.Start.CompareTo(b.Start));
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Freyja.Audio;
 using UnityEngine;
 
 namespace Freyja.Prototype.Cinematics
@@ -17,7 +18,7 @@ namespace Freyja.Prototype.Cinematics
         private readonly List<Transform> hiddenRoots = new List<Transform>();
         private readonly List<Renderer> scan = new List<Renderer>();
         private readonly List<GameObject> props = new List<GameObject>();
-        private int nextBeat, shot = -1;
+        private int nextBeat, nextSound, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
             IEnumerable<Transform> alsoHide = null)
@@ -53,6 +54,9 @@ namespace Freyja.Prototype.Cinematics
             foreach (Transform root in hiddenRoots) HideParts(root);
             CinematicScript.Beat[] beats = script.Beats;
             while (nextBeat < beats.Length && beats[nextBeat].Start <= Elapsed) Run(beats[nextBeat++]);
+            CinematicScript.Sound[] sounds = script.Sounds;
+            for (; nextSound < sounds.Length && sounds[nextSound].Start <= Elapsed; nextSound++)
+                FreyjaAudio.Play(sounds[nextSound].Key, AudioBus.Effects, sounds[nextSound].Volume);
             if (rig == null || script.Shots.Length == 0) return;
             script.Frame(Elapsed, out Vector3 eye, out Vector3 focus, out float fov);
             Vector3 look = focus - eye;
@@ -69,11 +73,16 @@ namespace Freyja.Prototype.Cinematics
         {
             CinematicActor holder = string.IsNullOrEmpty(prop.Role) ? null : Actor(prop.Role);
             if (prop.Prefab == null || holder == null && !string.IsNullOrEmpty(prop.Role)) return;
-            Quaternion rotation = Quaternion.Euler(0f, prop.Yaw, 0f);
+            Quaternion rotation = Quaternion.Euler(prop.Pitch, prop.Yaw, 0f);
             GameObject item = UnityEngine.Object.Instantiate(prop.Prefab, anchor + prop.Position, rotation);
             item.name = "Cinemática · " + prop.Prefab.name;
             props.Add(item);
-            if (holder != null) holder.Hold(item.transform, prop.Position, rotation, prop.FoldUntil);
+            // O objeto de cena é só visual, mesmo quando o modelo é uma pista do mundo.
+            foreach (Collider body in item.GetComponentsInChildren<Collider>()) body.enabled = false;
+            if (item.TryGetComponent(out ReadableClue clue)) clue.enabled = false;
+            if (holder == null) return;
+            if (prop.Hand == CinematicScript.Hand.Both) holder.Hold(item.transform, prop.Position, rotation, prop.FoldUntil);
+            else holder.HoldOneHanded(item.transform, prop.Position, rotation, prop.Hand == CinematicScript.Hand.Right);
         }
 
         private void Run(CinematicScript.Beat beat)
@@ -96,11 +105,27 @@ namespace Freyja.Prototype.Cinematics
                 case CinematicScript.Move.Exit:
                     actor.gameObject.SetActive(false);
                     break;
+                case CinematicScript.Move.Walk:
+                    actor.Gesture(beat.Clip, true, beat.Seconds, beat.Speed);
+                    actor.Walk(Ground(anchor + beat.Target), beat.Seconds);
+                    break;
+                case CinematicScript.Move.Bow:
+                    actor.Bow();
+                    break;
+                case CinematicScript.Move.Write:
+                    actor.Write(beat.Seconds);
+                    break;
+                case CinematicScript.Move.Tear:
+                    actor.Tear();
+                    break;
+                case CinematicScript.Move.Drop:
+                    actor.Drop(Ground(anchor + beat.Target), beat.Yaw, beat.Seconds);
+                    break;
             }
         }
 
         // O roteiro dá a posição aproximada; o ator pisa no chão que houver logo acima ou abaixo dela.
-        private static Vector3 Ground(Vector3 position)
+        internal static Vector3 Ground(Vector3 position)
         {
             const float Reach = 1.2f;
             RaycastHit[] hits = Physics.RaycastAll(position + Vector3.up * Reach, Vector3.down, Reach * 2f, ~0,

@@ -1,9 +1,10 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Freyja.Prototype
 {
-    // Falas de ambiente do restante do elenco. Só a pergunta a Rosa sobre Celina registra pista no caderno.
+    // Falas de ambiente do restante do elenco. Só as perguntas extras (Celina, nomes riscados) registram pista no caderno.
     public sealed partial class IslandDialogue
     {
         private IEnumerable<Resident> AmbientCast()
@@ -13,9 +14,9 @@ namespace Freyja.Prototype
 
             // sceneName é o nome do objeto na cena; name é o que aparece na conversa.
             Resident Line(string sceneName, string portrait, string greeting, string question, string answer,
-                string name = null, Topic extra = null) =>
+                string name = null, params Topic[] extra) =>
                 new Resident(cast.Find(sceneName), name ?? sceneName, "Retrato" + portrait, greeting,
-                    extra == null ? new[] { new Topic(question, answer) } : new[] { new Topic(question, answer), extra });
+                    extra.Prepend(new Topic(question, answer)).ToArray());
 
             // Visitantes
             yield return Line("Amiga de coral", "Lara", "Nilo! Já viu a cara que fazem quando a gente diz que vai ficar?",
@@ -33,12 +34,18 @@ namespace Freyja.Prototype
             yield return Line("Rosa Marçal", "Rosa", "Comeu? Não minta, eu vejo pela cara.",
                 "Precisa de ajuda com as redes?",
                 "Sabe dar nó? Não? Então ajuda não atrapalhando.",
-                extra: new Topic("Quem é Celina?",
+                null, new Topic("Quem é Celina?",
                     "Minha irmã. Fazia rede melhor do que eu. Essa ficou com a última carreira por terminar, e eu não tive coragem de acabar.",
-                    EntryId.Celina, scene: "M01_RedeDeCelina"));
+                    EntryId.Celina, scene: "M01_RedeDeCelina"),
+                new Topic("Artur riscou nomes no caderno?",
+                    "Ele sempre confere o caderno antes do café. Hoje não conferiu. Só riscou nomes. Gente que está aqui.",
+                    EntryId.RosaCrossedNames, clue: "E11"));
             yield return Line("Caio Marçal", "Caio", "Precisa de alguma coisa no cais? Eu resolvo!",
                 "Sabe amarrar um barco?",
-                "De olhos fechados. Só não conte ao meu pai do barco que fugiu na terça.");
+                "De olhos fechados. Só não conte ao meu pai do barco que fugiu na terça.",
+                null, new Topic("Seu nome está riscado nesta folha.",
+                    "Foi meu pai. Me mandou voltar pro barco. Nem me chamou pelo nome.",
+                    EntryId.CaioSentAway, clue: "E11"));
             yield return Line("Lídia Pires", "Lidia", "Se veio fazer pedido, a fila começa atrás de quem chegou antes.",
                 "Não tem fila nenhuma.",
                 "Então você é o primeiro. Aproveite, isso não acontece desde março.");

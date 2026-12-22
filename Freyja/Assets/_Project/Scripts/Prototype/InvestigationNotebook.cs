@@ -66,7 +66,7 @@ namespace Freyja.Prototype
             return true;
         }
 
-        // Próximos passos deixados por cinematics puladas (spec 230), pelo id da cena.
+        // Próximos passos deixados por cinematics puladas (spec 230) ou por pistas lidas (231), pelo id da origem.
         private readonly List<(string Scene, string Text)> leads = new();
 
         internal void AddLead(string scene, string text)
@@ -74,6 +74,13 @@ namespace Freyja.Prototype
             if (string.IsNullOrWhiteSpace(text) || leads.Exists(lead => lead.Scene == scene)) return;
             leads.Add((scene, text));
             pendingNotebookNotice = true;
+        }
+
+        /// <summary>Lê um papel do mundo: registra o fato e troca o próximo passo da cena pelo da pista.</summary>
+        internal void RegisterReading(ReadableClue clue)
+        {
+            if (!string.IsNullOrEmpty(clue.Scene)) CloseLead(clue.Scene);
+            if (RegisterObservedClue(clue.Id, clue.Source, clue.Location, clue.Fact)) AddLead(clue.Id, clue.Lead);
         }
 
         private void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);

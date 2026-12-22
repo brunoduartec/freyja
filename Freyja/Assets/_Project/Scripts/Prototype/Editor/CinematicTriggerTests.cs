@@ -53,6 +53,36 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void WindowThatClosesWithoutThePlayerHappensUnseenOnce()
+        {
+            var trigger = new CinematicScript.Trigger { Radius = 3f, FromHour = 11f, ToHour = 15f, After = "Cais", HappensUnseen = true };
+            bool open = false;
+            Assert.That(trigger.Lapsed(10f, AfterPier, ref open), Is.False);
+            Assert.That(trigger.Lapsed(12f, AfterPier, ref open), Is.False);
+            Assert.That(trigger.Lapsed(15f, AfterPier, ref open), Is.True);
+            Assert.That(trigger.Lapsed(16f, AfterPier, ref open), Is.False);
+        }
+
+        [Test]
+        public void PreviousSceneAfterTheWindowWaitsForTheNextDay()
+        {
+            var trigger = new CinematicScript.Trigger { FromHour = 11f, ToHour = 15f, After = "Cais", HappensUnseen = true };
+            bool open = false;
+            Assert.That(trigger.Lapsed(12f, Nothing, ref open), Is.False);
+            Assert.That(trigger.Lapsed(16f, AfterPier, ref open), Is.False);
+            Assert.That(trigger.Lapsed(11f, AfterPier, ref open), Is.False);
+            Assert.That(trigger.Lapsed(15f, AfterPier, ref open), Is.True);
+        }
+
+        [Test]
+        public void ClosedWindowStaysSilentWhenTheSceneNeedsThePlayer()
+        {
+            var trigger = new CinematicScript.Trigger { FromHour = 11f, ToHour = 15f };
+            bool open = true;
+            Assert.That(trigger.Lapsed(16f, AfterPier, ref open), Is.False);
+        }
+
+        [Test]
         public void PlaceMatchesBuildingName()
         {
             var trigger = new CinematicScript.Trigger { Place = "Padaria" };
