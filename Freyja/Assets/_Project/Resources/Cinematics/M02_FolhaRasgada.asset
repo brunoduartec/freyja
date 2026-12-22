@@ -99,7 +99,7 @@ MonoBehaviour:
     Pitch: -30
   - Prefab: {fileID: 6724377483988155742, guid: 6ad0921c8ccfa42b993c165612efc0cc, type: 3}
     Role: Artur
-    Position: {x: 0, y: -0.12, z: 0.04}
+    Position: {x: 0, y: -0.22, z: 0.16}
     Yaw: 0
     FoldUntil: 0
     Hand: 2
@@ -121,7 +121,7 @@ MonoBehaviour:
     Clip: {fileID: 0}
     Loop: 0
     Speed: 1
-    Seconds: 2.7
+    Seconds: 2.9
     Yaw: 0
     TargetRole: 
     Target: {x: 0, y: 0, z: 0}

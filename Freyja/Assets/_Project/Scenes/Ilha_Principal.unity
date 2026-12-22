@@ -709,7 +709,7 @@ Transform:
   m_GameObject: {fileID: 4478336}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0.06, z: 0.24}
+  m_LocalPosition: {x: 0.545, y: 0.144, z: 0.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -61094,7 +61094,7 @@ GameObject:
   m_Component:
   - component: {fileID: 432045658}
   m_Layer: 0
-  m_Name: Borda esquerda
+  m_Name: Banco esquerda
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61108,8 +61108,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 432045657}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.6, y: 0.06, z: 0.24}
+  m_LocalRotation: {x: 0, y: 0.58778524, z: 0, w: 0.809017}
+  m_LocalPosition: {x: -0.33, y: -0.1, z: 0.045}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -97560,7 +97560,7 @@ Transform:
   m_GameObject: {fileID: 690896514}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 0.06, z: 0.24}
+  m_LocalPosition: {x: -0.545, y: 0.144, z: 0.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -98700,7 +98700,7 @@ Transform:
   m_GameObject: {fileID: 701246563}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.55, y: 0.06, z: 0.24}
+  m_LocalPosition: {x: -0.56, y: -0.003, z: 0.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -133521,7 +133521,7 @@ Transform:
   m_GameObject: {fileID: 948058146}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.55, y: 0.06, z: 0.24}
+  m_LocalPosition: {x: 0.56, y: -0.003, z: 0.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -139289,7 +139289,7 @@ GameObject:
   m_Component:
   - component: {fileID: 990565614}
   m_Layer: 0
-  m_Name: Borda direita
+  m_Name: Banco direita
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -139303,8 +139303,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 990565613}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6, y: 0.06, z: 0.24}
+  m_LocalRotation: {x: 0, y: -0.58778524, z: 0, w: 0.809017}
+  m_LocalPosition: {x: 0.33, y: -0.1, z: 0.045}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -219450,6 +219450,9 @@ MonoBehaviour:
   sitting: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   walking: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   feet: {x: 0.13, y: -0.24, z: 0.5}
+  thighHeight: 0.095
+  kneeInset: 0.02
+  gripHeight: 0.03
   braceLean: 24
   strideSpeed: 0.82
 --- !u!1 &1539072848
@@ -271899,6 +271902,9 @@ MonoBehaviour:
   sitting: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   walking: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   feet: {x: 0.13, y: -0.24, z: 0.5}
+  thighHeight: 0.095
+  kneeInset: 0.02
+  gripHeight: 0.03
   braceLean: 24
   strideSpeed: 0.8
 --- !u!1 &1827662943
@@ -304100,6 +304106,9 @@ MonoBehaviour:
   sitting: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   walking: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
   feet: {x: 0.13, y: -0.24, z: 0.5}
+  thighHeight: 0.095
+  kneeInset: 0.02
+  gripHeight: 0.03
   braceLean: 24
   strideSpeed: 0.75
 --- !u!1 &2048008877

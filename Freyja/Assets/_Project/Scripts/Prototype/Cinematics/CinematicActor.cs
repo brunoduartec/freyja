@@ -172,25 +172,38 @@ namespace Freyja.Prototype.Cinematics
         {
             if (leftArm == null || rightArm == null || leftHand == null || rightHand == null) return;
             float dt = Time.deltaTime;
+            Quaternion page = transform.rotation * openRotation;
+            Vector3 book = Chest(-.12f, -.42f, .62f) + transform.rotation * openOffset;
             if (open != null)
             {
-                Reach(leftHand, Chest(-.12f, -.42f, .62f));
-                open.SetPositionAndRotation(leftHand.position + transform.rotation * openOffset, transform.rotation * openRotation);
+                // Palma para cima, por baixo do caderno, com os dedos atravessados sob a lombada.
+                Vector3 fingers = page * new Vector3(.8f, 0f, .6f).normalized;
+                Reach(leftHand, book + page * new Vector3(-.07f, -.03f, 0f) - fingers * HandPose.Palm(animator, true));
+                HandPose.Turn(animator, true, fingers, page * Vector3.down);
+                open.SetPositionAndRotation(book, page);
             }
             writeLeft -= dt;
             bool busy = writeLeft > 0f || tearTime >= 0f;
             rightWeight = Mathf.MoveTowards(rightWeight, busy ? 1f : 0f, dt / .3f);
             if (rightWeight > 0f)
             {
-                Vector3 page = Chest(.12f, -.30f, .66f);
-                Vector3 target = page + transform.right * (.05f * Mathf.Sin(Time.time * 11f));
+                float weight = Mathf.SmoothStep(0f, 1f, rightWeight);
+                // Os dedos tocam a página da direita; o punho fica acima dela.
+                Vector3 fingers = page * new Vector3(-.4f, -.4f, .8f).normalized;
+                Vector3 wrist = book + page * new Vector3(.09f + .035f * Mathf.Sin(Time.time * 11f), .06f, .02f) -
+                    fingers * (HandPose.Palm(animator, false) * 1.7f);
+                Vector3 back = page * Vector3.up;
                 if (tearTime >= 0f)
                 {
                     tearTime += dt;
                     float pull = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tearTime / TearSeconds));
-                    target = Vector3.Lerp(page, Chest(.62f, -.12f, .5f), pull * pull);
+                    wrist = Vector3.Lerp(wrist, Chest(.62f, -.12f, .5f), pull * pull);
+                    fingers = Vector3.Slerp(fingers, transform.rotation * new Vector3(0f, -.35f, .94f), pull);
+                    back = Vector3.Slerp(back, transform.up, pull);
                 }
-                Reach(rightHand, Vector3.Lerp(rightHand.position, target, Mathf.SmoothStep(0f, 1f, rightWeight)));
+                Reach(rightHand, Vector3.Lerp(rightHand.position, wrist, weight));
+                HandPose.Turn(animator, false, fingers, back, weight);
+                HandPose.Curl(animator, false, 14f * weight, 20f * weight);
             }
             if (sheet == null || !sheet.gameObject.activeSelf) return;
             if (dropSeconds <= 0f)

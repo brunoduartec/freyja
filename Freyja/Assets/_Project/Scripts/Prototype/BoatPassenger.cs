@@ -14,11 +14,16 @@ namespace Freyja.Prototype
         [SerializeField] private Animator animator;
         [Tooltip("Onde fica o quadril. Para a frente: a proa.")]
         [SerializeField] private Transform seat;
+        [Tooltip("No topo da borda ou do banco. X para fora do corpo: para onde os dedos se dobram.")]
         [SerializeField] private Transform leftGrip;
         [SerializeField] private Transform rightGrip;
         [SerializeField] private AnimationClip sitting;
         [SerializeField] private AnimationClip walking;
         [SerializeField] private Vector3 feet = new Vector3(.13f, -.24f, .5f);
+        [Tooltip("Altura do punho sobre o eixo da coxa e recuo da mão em relação ao joelho, em metros.")]
+        [SerializeField, Range(0f, .2f)] private float thighHeight = .095f, kneeInset = .02f;
+        [Tooltip("Altura do punho sobre a borda do bote, em metros.")]
+        [SerializeField, Range(0f, .1f)] private float gripHeight = .03f;
         [SerializeField, Range(0f, 45f)] private float braceLean = 24f;
         [Tooltip("Metros por segundo do passo no clipe, medidos neste corpo. Evita pés deslizando.")]
         [SerializeField, Min(.1f)] private float strideSpeed = .8f;
@@ -117,12 +122,39 @@ namespace Freyja.Prototype
             sole.rotation = flat;
         }
 
+        // Joelho: palma sobre a coxa, dedos para a frente. Borda: palma no topo, dedos dobrados por fora do casco.
         private void PlaceArm(HumanBodyBones upper, HumanBodyBones lower, HumanBodyBones hand, HumanBodyBones knee,
             Transform grip, float side)
         {
-            Vector3 rest = Bone(knee).position + seat.up * .07f - seat.forward * .06f;
-            Vector3 target = Vector3.Lerp(rest, grip.position, Brace);
-            Reach(Bone(upper), Bone(lower), Bone(hand), target, seat.right * side - seat.forward * .5f - seat.up * .4f);
+            bool left = side < 0f;
+            Transform wrist = Bone(hand);
+            Transform index = Bone(left ? HumanBodyBones.LeftIndexProximal : HumanBodyBones.RightIndexProximal);
+            Vector3 up = seat.up, outward = seat.right * side;
+            float palm = HandPose.Palm(animator, left);
+
+            Vector3 kneeJoint = Bone(knee).position;
+            Vector3 thigh = (kneeJoint - Bone(left ? HumanBodyBones.LeftUpperLeg : HumanBodyBones.RightUpperLeg).position).normalized;
+            Vector3 thighTop = Vector3.ProjectOnPlane(up, thigh).normalized;
+            Vector3 restFingers = (thigh - outward * .12f - thighTop * .12f).normalized;
+            Vector3 rest = kneeJoint - thigh * (palm + kneeInset) + thighTop * thighHeight;
+
+            Vector3 gripFingers = (grip.right * side - grip.up * .45f + grip.forward * .15f).normalized;
+            Vector3 hold = grip.position - gripFingers * palm + grip.up * gripHeight;
+
+            Reach(Bone(upper), Bone(lower), wrist, Vector3.Lerp(rest, hold, Brace), outward - seat.forward * .5f - up * .4f);
+
+            Quaternion pose = Quaternion.Slerp(Quaternion.LookRotation(restFingers, thighTop),
+                Quaternion.LookRotation(gripFingers, grip.up), Brace);
+            HandPose.Turn(animator, left, pose * Vector3.forward, pose * Vector3.up);
+            HandPose.Curl(animator, left, Mathf.Lerp(6f, 30f, Brace), Mathf.Lerp(8f, 38f, Brace));
+            // O polegar acompanha a borda por cima; apontado para baixo, furava o casco.
+            Transform thumb = Bone(left ? HumanBodyBones.LeftThumbProximal : HumanBodyBones.RightThumbProximal);
+            Transform thumbTip = Bone(left ? HumanBodyBones.LeftThumbDistal : HumanBodyBones.RightThumbDistal);
+            if (thumb == null || thumbTip == null) return;
+            Vector3 along = (index.position - wrist.position).normalized;
+            Quaternion lift = Quaternion.FromToRotation(thumbTip.position - thumb.position,
+                along + Vector3.Cross(along, up) * (side * .45f));
+            thumb.rotation = Quaternion.Slerp(Quaternion.identity, lift, Brace) * thumb.rotation;
         }
 
         private static void Reach(Transform root, Transform middle, Transform tip, Vector3 target, Vector3 pole)
