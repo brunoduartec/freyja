@@ -445,6 +445,19 @@
         { "action": "play_animation", "animation": "studio:e117a1a2-7eb8-479d-bd17-135e14fa44c8", "until": "schedule_end" },
         { "action": "release_slot" }
       ]
+    },
+    {
+      "activityId": "studio_assentar_pedra",
+      "source": { "actionId": "854b43ce-d59e-4b97-8880-3ba270d77891", "revision": "bb7b76e0b15ca125934c1d540e20d7cfd693b69cb450af6f845bc6568d77ede4", "template": "at_slot", "hash": "057dbad5a596c4d329c788eb58b67567ab6d9b733a5ad113dca13e3994afb12b" },
+      "steps": [
+        { "action": "find_target", "capability": "studio_assentar_pedra", "target": "intent_target" },
+        { "action": "reserve_slot" },
+        { "action": "move_to", "point": "approach" },
+        { "action": "align_to", "point": "pose" },
+        { "action": "occupy_slot" },
+        { "action": "play_animation", "animation": "studio:854b43ce-d59e-4b97-8880-3ba270d77891", "until": "schedule_end" },
+        { "action": "release_slot" }
+      ]
     }
   ]
 }

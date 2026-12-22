@@ -230,6 +230,11 @@
       "id": "studio_desenhar",
       "targetKind": "object",
       "label": "Studio: e117a1a2-7eb8-479d-bd17-135e14fa44c8"
+    },
+    {
+      "id": "studio_assentar_pedra",
+      "targetKind": "object",
+      "label": "Studio: 854b43ce-d59e-4b97-8880-3ba270d77891"
     }
   ]
 }

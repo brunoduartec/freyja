@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e25be9c10e4880bc1339dbb0eb1fe4, type: 3}
+  m_Name: 854b43ce-d59e-4b97-8880-3ba270d77891
+  m_EditorClassIdentifier: Freyja.Studio.Actions::Freyja.Studio.Actions.StudioAction
+  actionId: 854b43ce-d59e-4b97-8880-3ba270d77891
+  actionName: "25 \xB7 Assentar pedra com colher"
+  revision: bb7b76e0b15ca125934c1d540e20d7cfd693b69cb450af6f845bc6568d77ede4
+  catalogGenerationId: 98474d3eabad4d9196a3e205c4ca2415
+  rigGuid: 1c7454b1464f64940a8585f7c956067e
+  rigLocalFileId: 2265145618601765656
+  rigSignature: 33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48
+  sourceHandScales: {x: 100, y: 100.000015}
+  segmentId: c349c5cb-2d14-43d7-9c83-ede63c41a32f
+  clipGuid: 5e220a3c389264677988ae10c5482184
+  clipLocalFileId: 3659977189094709723
+  durationSeconds: 1
+  clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+  segments:
+  - segmentId: c349c5cb-2d14-43d7-9c83-ede63c41a32f
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 1
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: enter
+    speed: 1
+    clipIn: 0
+    clipOut: 1
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: 588e8993-af53-4a05-9846-616bd56ce688
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 2.9333334
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: execute
+    speed: 1
+    clipIn: 1
+    clipOut: 3.9333334
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  - segmentId: d76ff4a4-ca04-4b01-a934-93dfa9445e5f
+    clipGuid: 5e220a3c389264677988ae10c5482184
+    clipLocalFileId: 3659977189094709723
+    durationSeconds: 1.2666669
+    clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    phase: exit
+    speed: 1
+    clipIn: 3.9333334
+    clipOut: 5.2000003
+    kind: clip
+    destinationRole: 
+    destinationLocation: 
+    previewSeconds: 0
+  appliedStateHash: 0604c0490a6c9115d34032d625650c611ca146d9ceae7cae930eafaf349a5118
+  propInstanceId: 17b2476e-0213-4971-9651-9981ed204dd3
+  propAnchorSemanticId: LeftHand
+  propAnchorNodePath: IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand
+  propPrefab: {fileID: 5218524765745570527, guid: d5d35451851df1a7a1fbe9311151fa56, type: 3}
+  propLocalPosition: {x: 0, y: 0.001, z: -0.00045}
+  propLocalPivot: {x: 0, y: 0, z: 0}
+  propLocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  propLocalRotation: {x: 0.5963678, y: 0.37992817, z: 0.37992817, w: 0.59636784}
+  events:
+  - eventId: 8e618498-0772-4ddd-bde2-cb939deb496e
+    propInstanceId: 17b2476e-0213-4971-9651-9981ed204dd3
+    eventType: attach
+    segmentId: c349c5cb-2d14-43d7-9c83-ede63c41a32f
+    globalTimeSeconds: 0
+    localTimeSeconds: 0
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  - eventId: 76fe6533-f8e9-4e95-ae93-eaf0f1ab4178
+    propInstanceId: 17b2476e-0213-4971-9651-9981ed204dd3
+    eventType: detach
+    segmentId: d76ff4a4-ca04-4b01-a934-93dfa9445e5f
+    globalTimeSeconds: 0
+    localTimeSeconds: 1.2666669
+    toAnchorSemanticId: 
+    toAnchorNodePath: 
+    toLocalPosition: {x: 0, y: 0, z: 0}
+    toLocalPivot: {x: 0, y: 0, z: 0}
+    toLocalScale: {x: 0, y: 0, z: 0}
+    toLocalRotation: {x: 0, y: 0, z: 0, w: 0}
+  schemaVersion: 5
+  repeatMode: until_stop
+  repeatCount: 0
+  stopMaxWaitSeconds: 5
+  props: []

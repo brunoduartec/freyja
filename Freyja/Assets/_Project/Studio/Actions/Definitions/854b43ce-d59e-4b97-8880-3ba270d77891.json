@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 5,
+  "name": "25 · Assentar pedra com colher",
+  "catalogGenerationId": "98474d3eabad4d9196a3e205c4ca2415",
+  "rig": {
+    "guid": "1c7454b1464f64940a8585f7c956067e",
+    "localFileId": "2265145618601765656",
+    "signature": "33bbd75698a97580ee67350c67ace831b961aa982280979ee2e41993d41e3b48"
+  },
+  "segments": [
+    {
+      "id": "c349c5cb-2d14-43d7-9c83-ede63c41a32f",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "3659977189094709723"
+      },
+      "durationSeconds": 1.0,
+      "playback": "once",
+      "speed": 1,
+      "phase": "enter",
+      "clipIn": 0.0,
+      "clipOut": 1.0,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "588e8993-af53-4a05-9846-616bd56ce688",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "3659977189094709723"
+      },
+      "durationSeconds": 2.933333396911621,
+      "playback": "once",
+      "speed": 1,
+      "phase": "execute",
+      "clipIn": 1.0,
+      "clipOut": 3.933333396911621,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    },
+    {
+      "id": "d76ff4a4-ca04-4b01-a934-93dfa9445e5f",
+      "clip": {
+        "guid": "5e220a3c389264677988ae10c5482184",
+        "localFileId": "3659977189094709723"
+      },
+      "durationSeconds": 1.2666668891906738,
+      "playback": "once",
+      "speed": 1,
+      "phase": "exit",
+      "clipIn": 3.933333396911621,
+      "clipOut": 5.200000286102295,
+      "transitionIn": {
+        "kind": "cut"
+      }
+    }
+  ],
+  "prop": {
+    "id": "17b2476e-0213-4971-9651-9981ed204dd3",
+    "asset": {
+      "guid": "d5d35451851df1a7a1fbe9311151fa56",
+      "localFileId": "5218524765745570527"
+    },
+    "anchor": {
+      "semanticId": "LeftHand",
+      "nodePath": "IvoBatista/IvoBatistaRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand"
+    },
+    "fit": {
+      "localPosition": [
+        0.0,
+        0.001,
+        -0.00045
+      ],
+      "localRotation": [
+        0.596367776,
+        0.379928172,
+        0.379928172,
+        0.596367836
+      ],
+      "localScale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "localPivot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "8e618498-0772-4ddd-bde2-cb939deb496e",
+      "propInstanceId": "17b2476e-0213-4971-9651-9981ed204dd3",
+      "type": "attach",
+      "segmentId": "c349c5cb-2d14-43d7-9c83-ede63c41a32f",
+      "clipTimeSeconds": 0
+    },
+    {
+      "id": "76fe6533-f8e9-4e95-ae93-eaf0f1ab4178",
+      "propInstanceId": "17b2476e-0213-4971-9651-9981ed204dd3",
+      "type": "detach",
+      "segmentId": "d76ff4a4-ca04-4b01-a934-93dfa9445e5f",
+      "clipTimeSeconds": 5.200000286102295
+    }
+  ],
+  "repeat": {
+    "mode": "until_stop",
+    "count": null,
+    "stop": {
+      "maxWaitSeconds": 5,
+      "onDeadline": "cut_to_exit"
+    }
+  },
+  "id": "854b43ce-d59e-4b97-8880-3ba270d77891",
+  "revision": "bb7b76e0b15ca125934c1d540e20d7cfd693b69cb450af6f845bc6568d77ede4"
+}

@@ -7,7 +7,8 @@
 - [x] Lara: sinal `m01_lara_guia` e exceção de rotina até o largo, a 2,4 m/s. Para a 10 m de Nilo, retoma a 6 m e desiste após 45 s.
 - [x] C04: `Trigger.EarlyAfter` dispensa a hora inicial quando a volta termina. A exceção de Caio passou a valer desde as 6h, para o caso de a cena tocar antes das 9h.
 - [x] Ivo na escadaria do largo (`vida_degrau`), com pedras soltas e caixa de reparos já existentes no projeto. Fala, objetivo e mapa atualizados.
-- [ ] Colher de pedreiro na mão de Ivo e degrau torto: não feitos. A colher ainda precisa ser modelada.
+- [x] Colher de pedreiro na mão esquerda de Ivo (`studio_assentar_pedra`, ação só dele; Osvaldo segue em `studio_mureta`). Fonte Sculta e conversor em `Source/Blender/ColherPedreiro/`.
+- [ ] Degrau torto: não feito.
 - [ ] Play Mode dos itens de aceite da [spec](spec.md).
 - [ ] Integrar à `main`, depois da validação.
 
@@ -23,5 +24,5 @@
 3. Lara: caminho até o largo, espera, conversa no meio do trajeto e abandono.
 4. Mapa: nomes sem sobreposição junto ao largo e entre a horta e a casa dos Batista.
 5. Conversa com Ivo: a resposta ficou mais longa e precisa caber na coluna.
-6. Ivo na escadaria: chega ao ponto, a mão alcança o degrau, as pedras assentam no chão e ele não tranca a subida. A prévia foi feita no Blender, com pose aproximada.
+6. Ivo na escadaria: chega ao ponto, a colher encaixa na mão esquerda, com os dedos fechados no cabo, as pedras assentam no chão e ele não tranca a subida. A prévia foi feita no Blender, com pose aproximada.
 7. Fora de ordem: Luana antes de Nuno; volta concluída antes das 9h e depois das 15h.

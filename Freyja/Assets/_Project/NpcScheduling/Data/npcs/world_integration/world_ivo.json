@@ -3,7 +3,7 @@
   "npcId": "world_ivo",
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_degrau_studio_mureta", "start": "06:00", "end": "17:00", "activityId": "studio_mureta", "targetId": "vida_degrau"},
+    {"id": "vida_degrau_studio_assentar_pedra", "start": "06:00", "end": "17:00", "activityId": "studio_assentar_pedra", "targetId": "vida_degrau"},
     {"id": "vida_familia_studio_conversar", "start": "17:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_familia"},
     {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
   ]

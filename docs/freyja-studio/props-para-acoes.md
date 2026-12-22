@@ -18,7 +18,7 @@ A ordem considera quantas rotinas podem reaproveitar a peça. Os números na úl
 | 06 | Caderno aberto | Conferir INT-057 e o caderno de INT-036. Usar páginas sem pistas para desenho e aula. | Artur, Bia e Duda · 05, 16, 20 |
 | 07 | Chave de oficina | Inspecionar INT-071 e INT-076. Criar uma peça avulsa se não houver uma chave inteira com cabo utilizável. | Raul e Marina · 10, 11 |
 | 08 | Martelo | Conferir cabeça e cabo no painel INT-071. Validar o gesto de reparo antes de detalhar a peça. | Nina e Raul · 10 |
-| 09 | Colher de pedreiro | Modelo avulso a criar se a busca na oficina não encontrar equivalente. Testar alcance da mureta. | Ivo · 25 |
+| 09 | Colher de pedreiro | Modelada em 22/12 (`ColherPedreiro`), na mão esquerda. Conferir a pega em jogo e atualizar o catálogo de props do Studio. | Ivo · 25 |
 | 10 | Concha de cozinha | Inspecionar INT-019. Adaptar o utensílio se tiver profundidade e cabo adequados para servir. | Clara e Elisa · 13 |
 | 11 | Vasilha | Preparar a tigela de `Loucas_Tripo`. Testar na mesa antes de criar outra versão para transporte. | Clara, Rosa e Caio · 13, 27 |
 | 12 | Ovo avulso | Extrair um ovo de INT-123. Repetir a unidade para representar diferentes quantidades no cesto. | Dalva · 01, 14 |

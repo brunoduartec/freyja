@@ -40516,7 +40516,7 @@ MonoBehaviour:
   slots:
   - slotId: reparar
     activityIds:
-    - studio_mureta
+    - studio_assentar_pedra
     approach: {fileID: 6626298873313226189}
     pose: {fileID: 7103942659575683019}
     enabled: 1
