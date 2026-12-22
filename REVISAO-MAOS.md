@@ -1,6 +1,6 @@
 # Revisão de mãos e ossos — 22/12/2026
 
-Branch `234-revisao-maos-animacoes`, ainda fora da `main`.
+Branch `234-revisao-maos-animacoes`, integrada à `main` em 22/12.
 
 ## Causa da mão torta na abertura
 
