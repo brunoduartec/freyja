@@ -8,7 +8,7 @@
 - [x] C04: `Trigger.EarlyAfter` dispensa a hora inicial quando a volta termina. A exceção de Caio passou a valer desde as 6h, para o caso de a cena tocar antes das 9h.
 - [x] Ivo na escadaria do largo (`vida_degrau`), com pedras soltas e caixa de reparos já existentes no projeto. Fala, objetivo e mapa atualizados.
 - [x] Colher de pedreiro na mão esquerda de Ivo (`studio_assentar_pedra`, ação só dele; Osvaldo segue em `studio_mureta`). Fonte Sculta e conversor em `Source/Blender/ColherPedreiro/`.
-- [ ] Degrau torto: não feito.
+- [x] Degrau torto: a ponta direita do primeiro degrau virou `Degrau solto`, inclinado 7° e girado 6°. Não tem colisor nem altera a NavMesh. Gerar a ilha de novo pelo menu Terreno 174 desfaz a mudança.
 - [ ] Play Mode dos itens de aceite da [spec](spec.md).
 - [ ] Integrar à `main`, depois da validação.
 
