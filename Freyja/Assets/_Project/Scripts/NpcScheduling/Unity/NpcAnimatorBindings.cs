@@ -54,6 +54,8 @@ namespace Freyja.NpcScheduling.Unity
         [SerializeField] private NpcAnimationProfile profile;
         // Kept as a migration fallback for serialized actors not yet assigned a profile.
         [SerializeField] private NpcAnimatorBinding[] bindings = Array.Empty<NpcAnimatorBinding>();
+        [Tooltip("Do eixo da coxa ao alto da roupa, sentado, em metros. As mãos apoiam nessa altura.")]
+        [SerializeField, Range(.05f, .25f)] private float thighTop = .11f;
         private readonly Dictionary<string,NpcAnimatorBinding> byId = new Dictionary<string,NpcAnimatorBinding>(StringComparer.Ordinal);
         private readonly HashSet<string> duplicateIds = new HashSet<string>(StringComparer.Ordinal);
         private NpcAnimationTicket activeTicket;
@@ -193,6 +195,7 @@ namespace Freyja.NpcScheduling.Unity
         }
 
         private HandReach leftReach, rightReach;
+        private SeatedHands seatedHands;
         private Transform spine;
         private float reachBlend;
 
@@ -214,33 +217,40 @@ namespace Freyja.NpcScheduling.Unity
         private void LateUpdate()
         {
             actionGrounding?.Apply();
-            if ((leftReach == null && rightReach == null) || !actionClip.IsValid() || actionSegmentIndex < 0) return;
-            var segment = SegmentAt(actionSegmentIndex);
-            float weight;
-            if (HasEnterPhase())
-            {
-                // Com entrada e saída próprias, o trecho de execução repete em laço: a mão chega depois
-                // da entrada, fica no ponto entre as repetições e só sai quando começa a saída.
-                reachBlend = Mathf.MoveTowards(reachBlend, segment.Phase == "execute" ? 1f : 0f, Time.deltaTime / .45f);
-                weight = Mathf.SmoothStep(0f, 1f, reachBlend);
-            }
-            else
-            {
-                if (segment.Phase != "execute") return;
-                float progress = ((float)actionClip.GetTime() - segment.ClipIn) / (segment.ClipOut - segment.ClipIn);
-                // Aproximar e retirar a mão sem prender o braço nas trocas de trecho.
-                weight = Mathf.SmoothStep(0f, 1f, Mathf.Min(progress, 1f - progress) * 4f);
-            }
-            if (weight <= 0f) return;
+            bool acting = actionClip.IsValid() && actionSegmentIndex >= 0;
+            float weight = acting && (leftReach != null || rightReach != null) ? ReachWeight() : 0f;
             var reach = leftReach ?? rightReach;
-            if (spine && reach.Target)
+            if (weight > 0f && spine && reach.Target)
             {
                 float excess = reach.Excess;
                 if (excess > 0f)
                     spine.rotation = Quaternion.AngleAxis(weight * Mathf.Min(29f, excess * 155f), transform.right) * spine.rotation;
             }
+            // Depois da coluna, que leva os braços junto. A mão livre descansa na coxa; a que trabalha segue para o contato.
+            if (HasHumanoidAvatar && (acting ? SeatedHands.IsSitting(actionClip.GetAnimationClip()) : SeatedHands.IsSitting(animator)))
+            {
+                seatedHands ??= new SeatedHands(animator, thighTop);
+                seatedHands.Apply(leftReach == null ? 1f : 1f - weight, rightReach == null ? 1f : 1f - weight);
+            }
+            if (weight <= 0f) return;
             leftReach?.Apply(weight);
             rightReach?.Apply(weight);
+        }
+
+        private float ReachWeight()
+        {
+            var segment = SegmentAt(actionSegmentIndex);
+            if (HasEnterPhase())
+            {
+                // Com entrada e saída próprias, o trecho de execução repete em laço: a mão chega depois
+                // da entrada, fica no ponto entre as repetições e só sai quando começa a saída.
+                reachBlend = Mathf.MoveTowards(reachBlend, segment.Phase == "execute" ? 1f : 0f, Time.deltaTime / .45f);
+                return Mathf.SmoothStep(0f, 1f, reachBlend);
+            }
+            if (segment.Phase != "execute") return 0f;
+            float progress = ((float)actionClip.GetTime() - segment.ClipIn) / (segment.ClipOut - segment.ClipIn);
+            // Aproximar e retirar a mão sem prender o braço nas trocas de trecho.
+            return Mathf.SmoothStep(0f, 1f, Mathf.Min(progress, 1f - progress) * 4f);
         }
 
         private void AdvanceAction(float deltaSeconds)

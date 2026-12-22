@@ -118,7 +118,7 @@ namespace Freyja.Prototype
             Transform sole = Bone(foot);
             Quaternion flat = sole.rotation;
             Vector3 target = seat.TransformPoint(new Vector3(feet.x * side, feet.y, feet.z));
-            Reach(Bone(upper), Bone(lower), sole, target, seat.up + seat.forward * .3f + seat.right * (side * .12f));
+            HandPose.Reach(Bone(upper), Bone(lower), sole, target, seat.up + seat.forward * .3f + seat.right * (side * .12f));
             sole.rotation = flat;
         }
 
@@ -141,7 +141,7 @@ namespace Freyja.Prototype
             Vector3 gripFingers = (grip.right * side - grip.up * .45f + grip.forward * .15f).normalized;
             Vector3 hold = grip.position - gripFingers * palm + grip.up * gripHeight;
 
-            Reach(Bone(upper), Bone(lower), wrist, Vector3.Lerp(rest, hold, Brace), outward - seat.forward * .5f - up * .4f);
+            HandPose.Reach(Bone(upper), Bone(lower), wrist, Vector3.Lerp(rest, hold, Brace), outward - seat.forward * .5f - up * .4f);
 
             Quaternion pose = Quaternion.Slerp(Quaternion.LookRotation(restFingers, thighTop),
                 Quaternion.LookRotation(gripFingers, grip.up), Brace);
@@ -155,21 +155,6 @@ namespace Freyja.Prototype
             Quaternion lift = Quaternion.FromToRotation(thumbTip.position - thumb.position,
                 along + Vector3.Cross(along, up) * (side * .45f));
             thumb.rotation = Quaternion.Slerp(Quaternion.identity, lift, Brace) * thumb.rotation;
-        }
-
-        private static void Reach(Transform root, Transform middle, Transform tip, Vector3 target, Vector3 pole)
-        {
-            float first = Vector3.Distance(root.position, middle.position);
-            float second = Vector3.Distance(middle.position, tip.position);
-            Vector3 offset = target - root.position;
-            float distance = Mathf.Clamp(offset.magnitude, Mathf.Abs(first - second) + .01f, first + second - .005f);
-            Vector3 direction = offset.normalized;
-            Vector3 end = root.position + direction * distance;
-            float along = (first * first + distance * distance - second * second) / (2f * distance);
-            float away = Mathf.Sqrt(Mathf.Max(0f, first * first - along * along));
-            Vector3 joint = root.position + direction * along + Vector3.ProjectOnPlane(pole, direction).normalized * away;
-            root.rotation = Quaternion.FromToRotation(middle.position - root.position, joint - root.position) * root.rotation;
-            middle.rotation = Quaternion.FromToRotation(tip.position - middle.position, end - middle.position) * middle.rotation;
         }
     }
 }

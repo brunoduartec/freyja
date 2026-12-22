@@ -13,6 +13,25 @@ namespace Freyja.Prototype
             animator.GetBoneTransform(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand).position,
             animator.GetBoneTransform(left ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal).position);
 
+        public static Vector3 Back(Animator animator, bool left) => Frame(animator, left,
+            animator.GetBoneTransform(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand)) * Vector3.up;
+
+        /// <summary>Leva o punho ao alvo sem mudar o comprimento do braço; <paramref name="pole"/> diz para onde vai o cotovelo.</summary>
+        public static void Reach(Transform root, Transform middle, Transform tip, Vector3 target, Vector3 pole)
+        {
+            float first = Vector3.Distance(root.position, middle.position);
+            float second = Vector3.Distance(middle.position, tip.position);
+            Vector3 offset = target - root.position;
+            float distance = Mathf.Clamp(offset.magnitude, Mathf.Abs(first - second) + .01f, first + second - .005f);
+            Vector3 direction = offset.normalized;
+            Vector3 end = root.position + direction * distance;
+            float along = (first * first + distance * distance - second * second) / (2f * distance);
+            float away = Mathf.Sqrt(Mathf.Max(0f, first * first - along * along));
+            Vector3 joint = root.position + direction * along + Vector3.ProjectOnPlane(pole, direction).normalized * away;
+            root.rotation = Quaternion.FromToRotation(middle.position - root.position, joint - root.position) * root.rotation;
+            middle.rotation = Quaternion.FromToRotation(tip.position - middle.position, end - middle.position) * middle.rotation;
+        }
+
         /// <param name="fingers">Para onde os dedos apontam.</param>
         /// <param name="back">Para onde fica o dorso da mão; a palma olha para o lado oposto.</param>
         public static void Turn(Animator animator, bool left, Vector3 fingers, Vector3 back, float weight = 1f)

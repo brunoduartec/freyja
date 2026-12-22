@@ -15954,6 +15954,7 @@ MonoBehaviour:
   animator: {fileID: 117734440}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.091
 --- !u!114 &117734446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19711,6 +19712,7 @@ MonoBehaviour:
   animator: {fileID: 146351112}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.127
 --- !u!114 &146351118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20536,6 +20538,7 @@ MonoBehaviour:
   animator: {fileID: 150177410}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.112
 --- !u!114 &150177416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27676,6 +27679,7 @@ MonoBehaviour:
   animator: {fileID: 199905130}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.136
 --- !u!114 &199905136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47603,6 +47607,7 @@ MonoBehaviour:
   animator: {fileID: 331684396}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.143
 --- !u!114 &331684402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79918,6 +79923,7 @@ MonoBehaviour:
   animator: {fileID: 578884919}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.082
 --- !u!114 &578884925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100456,6 +100462,7 @@ MonoBehaviour:
   animator: {fileID: 718731796}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.095
 --- !u!1001 &718979909
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -104588,6 +104595,7 @@ MonoBehaviour:
   animator: {fileID: 746099828}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.126
 --- !u!114 &746099834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108848,6 +108856,7 @@ MonoBehaviour:
   animator: {fileID: 368855778}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.088
 --- !u!114 &774740938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111624,6 +111633,7 @@ MonoBehaviour:
   animator: {fileID: 794656372}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.09
 --- !u!1001 &794770296
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -125029,6 +125039,7 @@ MonoBehaviour:
   animator: {fileID: 881239139}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.166
 --- !u!1 &881389778
 GameObject:
   m_ObjectHideFlags: 0
@@ -135614,6 +135625,7 @@ MonoBehaviour:
   animator: {fileID: 960987281}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.098
 --- !u!114 &960987287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136536,6 +136548,7 @@ MonoBehaviour:
   animator: {fileID: 970025414}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.094
 --- !u!114 &970025420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143803,6 +143816,7 @@ MonoBehaviour:
   animator: {fileID: 1016073795}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.131
 --- !u!114 &1016073801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152757,6 +152771,7 @@ MonoBehaviour:
   animator: {fileID: 1083168329}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.114
 --- !u!1 &1083287981
 GameObject:
   m_ObjectHideFlags: 0
@@ -165494,6 +165509,7 @@ MonoBehaviour:
   animator: {fileID: 1169726050}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.123
 --- !u!1 &1169766433
 GameObject:
   m_ObjectHideFlags: 0
@@ -169349,6 +169365,7 @@ MonoBehaviour:
   animator: {fileID: 1193487340}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.074
 --- !u!23 &1195017350 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7594421553136278471, guid: 0b423d93549144df7b6a05bb99c2d5d0, type: 3}
@@ -187157,6 +187174,7 @@ MonoBehaviour:
   animator: {fileID: 427284726}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.13
 --- !u!114 &1318473350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191806,6 +191824,7 @@ MonoBehaviour:
   animator: {fileID: 469223814}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.16
 --- !u!114 &1353667873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221028,6 +221047,7 @@ MonoBehaviour:
   animator: {fileID: 1546649998}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.096
 --- !u!1 &1546693156
 GameObject:
   m_ObjectHideFlags: 0
@@ -231320,6 +231340,7 @@ MonoBehaviour:
   animator: {fileID: 1612628120}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.082
 --- !u!114 &1612628123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237441,6 +237462,7 @@ MonoBehaviour:
   animator: {fileID: 1647464170}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.075
 --- !u!114 &1647464176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240777,6 +240799,7 @@ MonoBehaviour:
   animator: {fileID: 1666811006}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.104
 --- !u!114 &1666811012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244337,6 +244360,7 @@ MonoBehaviour:
   animator: {fileID: 1641880719}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.116
 --- !u!114 &1690033610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247500,6 +247524,7 @@ MonoBehaviour:
   animator: {fileID: 1707088201}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.117
 --- !u!1 &1707536119
 GameObject:
   m_ObjectHideFlags: 0
@@ -247933,6 +247958,7 @@ MonoBehaviour:
   animator: {fileID: 1708695487}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.109
 --- !u!114 &1708695493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262767,6 +262793,7 @@ MonoBehaviour:
   animator: {fileID: 1799703288}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.184
 --- !u!23 &1800200209 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 206700564931089945, guid: 34d02afce1b5f471c83c67bffe90dd6c, type: 3}
@@ -265253,6 +265280,7 @@ MonoBehaviour:
   animator: {fileID: 1818180718}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.169
 --- !u!114 &1818180724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275929,6 +275957,7 @@ MonoBehaviour:
   animator: {fileID: 1856693972}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.143
 --- !u!23 &1857033878
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -298533,6 +298562,7 @@ MonoBehaviour:
   animator: {fileID: 2014079210}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.115
 --- !u!114 &2014079216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317179,6 +317209,7 @@ MonoBehaviour:
   animator: {fileID: 889434964}
   profile: {fileID: 11400000, guid: cbf235cb6914648e9b4134dddbfc9bcd, type: 2}
   bindings: []
+  thighTop: 0.073
 --- !u!114 &2138917914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318784,6 +318815,7 @@ MonoBehaviour:
   turnSpeed: 540
   blendDuration: 0.12
   teleportTolerance: 0.5
+  thighTop: 0.109
 --- !u!114 &2853086456103773355
 MonoBehaviour:
   m_ObjectHideFlags: 0

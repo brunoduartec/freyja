@@ -9,7 +9,7 @@ Branch `234-revisao-maos-animacoes`, ainda fora da `main`.
 - **Tempestade (~5–15 s):** dedos esticados, pendurados na borda. O mais visível era Breno. A mão de Lara atravessava o casco.
 - **Chegada (~16–26 s):** mãos cruzadas para dentro, sem apoio nas coxas.
 
-A correção é um ponto comum, `HandPose`, que orienta a mão depois do alcance e passa metade do giro ao antebraço. O pior giro do antebraço caiu de −0,89 para −0,25 (o limite do rig é ±1).
+A correção é um ponto comum, `HandPose`, que orienta a mão depois do alcance e passa metade do giro ao antebraço. Na tempestade, o pior giro do antebraço caiu de −1,02 para 0,37 (o limite do rig é ±1). Na chegada ele fica entre −0,47 e −0,78, dentro do limite e natural de perto.
 
 | Antes e depois | Imagem |
 |---|---|
@@ -17,6 +17,21 @@ A correção é um ponto comum, `HandPose`, que orienta a mão depois do alcance
 | Tempestade, de perto | [Abertura-Tempestade.jpg](output/Revisao-Maos/Abertura-Tempestade.jpg) |
 | Chegada, de perto | [Abertura-Chegada.jpg](output/Revisao-Maos/Abertura-Chegada.jpg) |
 | Folha rasgada | [M02-Folha-Rasgada.jpg](output/Revisao-Maos/M02-Folha-Rasgada.jpg) |
+| Sentar e levantar | [Sentar.jpg](output/Revisao-Maos/Sentar.jpg) |
+
+## Sentar
+
+Os clipes de sentar são de um corpo mais fino, e as mãos afundavam na roupa. `SeatedHands` sobe as duas mãos até o alto da coxa, vira a palma para baixo e as afasta da barriga. Vale para moradores e para Nilo no banco. A mão que trabalha continua indo ao ponto de contato.
+
+A altura da coxa foi medida em cada corpo (7 a 18 cm) e gravada na cena, no campo `thighTop`. **Morador novo começa com 11 cm e precisa da própria medida.**
+
+| Medida, nos 33 corpos | Antes | Depois |
+|---|---|---|
+| Mão abaixo do alto da coxa, mediana | ~9 cm | 0,4 cm |
+| Pior caso | 17,6 cm | 2,3 cm (Artur, avental) |
+| Maior deslocamento do punho por quadro (30 fps) | 4,0 cm | 4,0 cm |
+
+Em Play Mode, vistos trabalhando e levantando: Bia, Duda, Tomás e Rosa. Helena, só trabalhando. Nilo, sentado e levantando do banco oeste do largo. **O gesto de se sentar foi visto só em prévia**, porque os moradores já começam o dia sentados.
 
 ## Sequências
 
@@ -35,9 +50,9 @@ Medidos nos 33 corpos da cena e vistos de perto em Nilo, no quadro de maior flex
 
 | Clipe | Punho | Resultado |
 |---|---|---|
-| `Sitting_Enter` | 48° | **Pendente.** Mão dentro da coxa: mediana 7 cm, até 14 |
-| `Sitting_Idle_Loop` | 31° | **Pendente.** Mediana 4,5 cm, até 13 |
-| `Sitting_Exit` | 70° | **Pendente.** Mediana 7 cm, até 15 |
+| `Sitting_Enter` | 48° | **Corrigido** por `SeatedHands` |
+| `Sitting_Idle_Loop` | 31° | **Corrigido** por `SeatedHands` |
+| `Sitting_Exit` | 70° | **Corrigido** por `SeatedHands` |
 | `Push_Loop` | 81° | **Pendente** no uso de Joana (amassar pão). O clipe em si é de empurrar |
 | `FishingPullOut01` | 61° | Sem defeito visível. Só em modelos do Studio |
 | `FishingPullOut02 - Loop` | 35° | Sem defeito visível. Só em modelos do Studio |
@@ -63,7 +78,7 @@ Um dia de rotina, das 8h às 18h30. "Contato" é a distância mediana entre a ba
 | 01 Separar produtos | Elisa, Lídia, Nuno, Rosa, Vítor | — | OK |
 | 05 Conferir e anotar | Artur, Lídia, Nuno, Rita | 3–7 cm | OK. Artur é o mais afastado, 7 cm |
 | 06 Atender no balcão | Bento, Dalva, Rita | — | OK |
-| 07 Remendar rede sentado | Rosa | 4–5 cm | OK trabalhando. Sentar e levantar, **pendente** |
+| 07 Remendar rede sentado | Rosa | 4–5 cm | OK. Sentar e levantar, **corrigido** |
 | 08 Amarrar barco | Artur, Caio | 3 cm (Caio) | OK |
 | 10 Bancada baixa | Marina, Nina, Raul | 3–4 cm | OK |
 | 12 Amassar pão (provisória) | Joana | sem ponto | **Pendente.** [Mãos na altura do rosto](output/Revisao-Maos/Pendente-Amassar-Pao.png), longe da massa |
@@ -72,11 +87,11 @@ Um dia de rotina, das 8h às 18h30. "Contato" é a distância mediana entre a ba
 | 15 Visita de enfermagem | Inês | — | OK |
 | 18 Conversar em pé | 11 moradores | — | OK |
 | 19 Dar aula | Sara | — | OK |
-| 20 Estudar à mesa | Bia, Duda, Tomás | 2–3 cm (direita) | **Pendente.** A esquerda, sem ponto de apoio, entra na coxa |
+| 20 Estudar à mesa | Bia, Duda, Tomás | 2–3 cm (direita) | **Corrigido.** A esquerda descansa na coxa |
 | 21 Organizar livros | Amélia, Luana, Sara, Teresa | 2–4 cm | OK |
 | 22 Regar | Joaquim, Mauro | — | OK |
 | 23 Colher verduras | Duda, Joaquim, Mauro | — | OK |
-| 24 Costurar | Helena | 2–3 cm | OK trabalhando. Sentar e levantar, **pendente** |
+| 24 Costurar | Helena | 2–3 cm | OK. Sentar e levantar, **corrigido** |
 | 25 Assentar pedra, reparar mureta | Ivo, Osvaldo | 3 cm (Osvaldo) | OK |
 | 26 Jogar bola | Tomás | — | OK |
 | Desenhar a enseada | Bia | 3 cm | OK |
@@ -84,7 +99,7 @@ Um dia de rotina, das 8h às 18h30. "Contato" é a distância mediana entre a ba
 
 Nas poses vistas de longe ou atrás de paredes, vale a conferência do clipe.
 
-**Só pelos clipes, porque não rodaram nesse dia:** Pescar lançar, Sentar no banco (**pendente**, usa os clipes de sentar), Buscar água, 02 Pegar volume, 04 Depositar caixa, 17 Afixar aviso, 22 Plantar muda, 27 Comer sentado (**pendente**, idem). Outras ~29 definições fora da biblioteca de ações também só passaram pelos clipes.
+**Só pelos clipes, porque não rodaram nesse dia:** Pescar lançar, Sentar no banco (**corrigido**, usa os clipes de sentar), Buscar água, 02 Pegar volume, 04 Depositar caixa, 17 Afixar aviso, 22 Plantar muda, 27 Comer sentado (**corrigido**, idem). Outras ~29 definições fora da biblioteca de ações também só passaram pelos clipes.
 
 ## Modelos de ferramenta do Studio (74)
 
@@ -98,15 +113,18 @@ Vistos e medidos em Ivo, no meio do clipe. Nenhuma cena, prefab ou asset os usa 
 
 ## Pendente de decisão
 
-Mudam gestos já aprovados, por isso não foram alterados.
+Muda um gesto já aprovado, por isso não foi alterado.
 
-1. **Sentar.** [Mãos dentro das coxas](output/Revisao-Maos/Pendente-Sentar.png) ao sentar, levantar e na mão livre dos alunos. Os clipes afetam quase todos os corpos. `HandPose` permite uma correção única.
-2. **Joana amassando pão.** Precisa de outro gesto e de um ponto de contato na massa.
+1. **Joana amassando pão.** Precisa de outro gesto e de um ponto de contato na massa.
 
 ## Validação
+
+Refeita depois da correção do sentar, com o mesmo resultado.
 
 - Compilação limpa e nenhum erro no Console no Play Mode final.
 - EditMode completo: 13 de 366 falham, o mesmo número já registrado em `NOTES.md`.
 - PlayMode `Freyja.NpcAnimation.PlayModeTests`: 3 de 72 falharam. Uma já era conhecida (`DestructionWithAttachedPropLeavesNoActionPropInScene`). As outras duas, de `StudioActionTimingTests`, são intermitentes e passaram ao rodar isoladas.
+
+Os moradores fora da tela não atualizam os ossos. No quadro em que voltam a aparecer, a mão ainda está na pose do clipe; no seguinte já está corrigida. Isso já valia para os pontos de contato.
 
 **Não verificado:** os rigs de animais (galo, gatos, galinhas, lagarto, pombos) e os outros 10 testes de PlayMode, sem ligação com animação dos moradores.

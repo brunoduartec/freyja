@@ -53,6 +53,8 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float turnSpeed = 540f;
         [SerializeField, Min(0.01f)] private float blendDuration = 0.12f;
         [SerializeField, Min(0.1f)] private float teleportTolerance = 0.5f;
+        [Tooltip("Do eixo da coxa ao alto da roupa, sentado, em metros. As mãos apoiam nessa altura.")]
+        [SerializeField, Range(.05f, .25f)] private float thighTop = .11f;
 
         private readonly List<PlayerInteractionCandidate> probeCandidates = new List<PlayerInteractionCandidate>();
         private readonly List<SmartObjectCandidate> probeTargets = new List<SmartObjectCandidate>();
@@ -73,6 +75,7 @@ namespace Freyja.Prototype
         private float probeTimer;
         private float phaseTimer;
         private Vector3 expectedPosition;
+        private SeatedHands seatedHands;
 
         public PlayerInteractionState State => state;
 
@@ -245,6 +248,13 @@ namespace Freyja.Prototype
                 transform.rotation,
                 Quaternion.LookRotation(direction, Vector3.up),
                 turnSpeed * Time.deltaTime);
+        }
+
+        private void LateUpdate()
+        {
+            if (!sitAnimationStarted || animator == null || !SeatedHands.IsSitting(animator)) return;
+            seatedHands ??= new SeatedHands(animator, thighTop);
+            seatedHands.Apply();
         }
 
         private void BeginEntering()
