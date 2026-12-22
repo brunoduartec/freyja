@@ -1,8 +1,8 @@
 {
     "schemaVersion": 1,
     "category": "prop",
-    "generationId": "fa7a9530a41b4fb38cc1f73eaad88498",
-    "generatedAtUtc": "2026-12-17T11:56:57.5233450Z",
+    "generationId": "99ebe59c59ba4805b6c3c840034c4886",
+    "generatedAtUtc": "2026-12-22T17:27:50.0498120Z",
     "items": [
         {
             "id": "f738d765c148640e9814d251b6470157:3830521989984799990",
@@ -122,6 +122,36 @@
                 0.5539325475692749,
                 0.4695603847503662,
                 0.5539325475692749
+            ]
+        },
+        {
+            "id": "d5d35451851df1a7a1fbe9311151fa56:5218524765745570527",
+            "name": "ColherPedreiro",
+            "sourcePath": "Assets/_Project/Art/Props/Tools/Pegar/ColherPedreiro.prefab",
+            "previewPath": "generations/sources/99ebe59c59ba4805b6c3c840034c4886/d5d35451851df1a7a1fbe9311151fa56_5218524765745570527.glb",
+            "previewHash": "072351d06e2640dce42170a74d243446f3ef8fa398abd44d77a7565bbebeb879",
+            "rigSignature": "",
+            "characterName": "",
+            "characterPath": "",
+            "package": "",
+            "group": "",
+            "displayName": "",
+            "state": "",
+            "sourceAsset": {
+                "guid": "d5d35451851df1a7a1fbe9311151fa56",
+                "localFileId": "5218524765745570527"
+            },
+            "character": {
+                "guid": "",
+                "localFileId": ""
+            },
+            "preparedScaleFactor": 1.0,
+            "durationSeconds": 0.0,
+            "heightMeters": 0.0,
+            "preparedDimensionsMeters": [
+                0.12399999797344208,
+                0.06699519604444504,
+                0.3630000054836273
             ]
         },
         {
