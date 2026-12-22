@@ -28,10 +28,10 @@ namespace Freyja.Prototype
             new("Cais", "Da saída do píer, o caminho sobe em direção ao largo.", -32f, -41f),
             new("Largo", "A praça fica no alto da subida do cais.", -2f, -3f, -82f, 4f),
             new("Venda", "A banca fica no lado oeste do largo.", -8f, 0f, -78f, -30f),
-            new("Degraus", "Os degraus de pedra ficam a leste do largo.", 11f, 3f, 8f, -30f, 94f),
+            new("Degraus", "A escadaria sobe do largo para a igreja.", 5.5f, 5f, 8f, -30f, 94f),
             new("Horta", "Mauro cuida dos canteiros ao lado da casa dos Neves.", -19f, 28f, 8f, -14f),
             new("Salão comunitário", "A escola e o salão ficam no lado leste do largo.", 13f, -5f, 8f, 1f, 134f),
-            new("Casa dos Batista", "Ivo, Helena e Luana moram no alto da trilha a oeste do largo.", -35f, 22f, -40f, 6f, 124f)
+            new("Casa dos Batista", "Ivo, Helena e Luana moram no alto da trilha a oeste do largo.", -35f, 22f, -40f, 3f, 124f)
         };
 
         // The routes are simplified from the scene roads and their navigation waypoints.
@@ -82,7 +82,7 @@ namespace Freyja.Prototype
         private static string MentionedPlace(EntryId entry) => entry switch
         {
             EntryId.NextBoat => "Largo",
-            EntryId.Helena => "Casa dos Batista",
+            EntryId.Helena => "Degraus",
             EntryId.IvoDeparture => "Horta",
             EntryId.RosaGarden => "Horta",
             _ => null

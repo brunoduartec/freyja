@@ -26,7 +26,7 @@ namespace Freyja.Prototype
             Step.Notice => "Examine o aviso de embarque no galpão do cais.",
             Step.Nuno => "Pergunte a Nuno quando sai o próximo barco.",
             Step.Luana => "Suba ao largo e procure Luana no salão comunitário.",
-            Step.Ivo => "Encontre Ivo nos degraus da casa dos Batista, a oeste do largo.",
+            Step.Ivo => "Encontre Ivo na escadaria entre o largo e a igreja.",
             Step.Mauro => "Leve o recado de Ivo a Mauro, na horta.",
             Step.Harbour => "Volte ao cais e procure Artur.",
             _ => null
@@ -36,7 +36,7 @@ namespace Freyja.Prototype
         public static string Place(Step step) => step switch
         {
             Step.Luana => "Salão comunitário",
-            Step.Ivo => "Casa dos Batista",
+            Step.Ivo => "Degraus",
             Step.Mauro => "Horta",
             Step.Done => null,
             _ => "Cais"

@@ -136,7 +136,7 @@ namespace Freyja.Prototype
                         EntryId.NextBoat)),
                 new Resident(luana, "Luana Batista", "RetratoLuana", "Se está procurando meu pai, deve estar nos degraus.",
                     new Topic("Como está Helena?",
-                        "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora. Fale com ele. Está nos degraus da nossa casa, subindo a trilha a oeste do largo.",
+                        "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora. Fale com ele. Está consertando a escadaria que sobe do largo para a igreja.",
                         EntryId.Helena)),
                 new Resident(ivo, "Ivo Batista", "RetratoIvo", "Cuidado com a beirada. Ainda falta firmar umas pedras.",
                     new Topic("O que você está fazendo?",

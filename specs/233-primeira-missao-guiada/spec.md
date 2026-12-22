@@ -10,8 +10,8 @@ A primeira missão leva Nilo do cais ao largo, aos degraus, à horta e de volta,
 | --- | --- | --- | --- | --- |
 | 1 | Examine o aviso de embarque no galpão do cais. ✅ | Lê o aviso | C02 ✅ | Examinar |
 | 2 | Pergunte a Nuno quando sai o próximo barco. ✅ | `NextBoat` | Nuno: “Fale com Luana, a filha dele. Fica no salão comunitário, no largo.” | Conversar, caderno |
-| 3 | Suba ao largo e procure Luana no salão comunitário. | `Helena` | Luana: “Está nos degraus da nossa casa, subindo a trilha a oeste do largo.” | Caminho principal; Rosa e a rede (C03 ✅) |
-| 4 | Encontre Ivo nos degraus da casa dos Batista, a oeste do largo. | `IvoDeparture` | Ivo: “Se passar pela horta, diga ao Mauro que o muro dele eu termino antes de ir.” | Casas altas; usar o que descobriu para abrir outra pergunta |
+| 3 | Suba ao largo e procure Luana no salão comunitário. | `Helena` | Luana: “Está consertando a escadaria que sobe do largo para a igreja.” | Caminho principal; Rosa e a rede (C03 ✅) |
+| 4 | Encontre Ivo na escadaria entre o largo e a igreja. | `IvoDeparture` | Ivo: “Se passar pela horta, diga ao Mauro que o muro dele eu termino antes de ir.” | Escadaria da igreja; usar o que descobriu para abrir outra pergunta |
 | 5 | Leve o recado de Ivo a Mauro, na horta. | Dá o recado | Mauro: “Antes de ir... Ele falou assim? Pergunte a Artur por que tanta pressa.” | Onde o lagarto vai aparecer, sem citá-lo |
 | 6 | Volte ao cais e procure Artur. | C04 acontece | A folha rasgada abre a M02 ✅ | Caminho de volta |
 
@@ -33,7 +33,7 @@ A primeira missão leva Nilo do cais ao largo, aos degraus, à horta e de volta,
 
 ## Correção durante a implementação
 
-A proposta punha Ivo nos degraus a leste do largo. Pela agenda, ele trabalha nos degraus da casa dos Batista, a oeste e a 17 m da horta. Os textos e o mapa seguem a agenda. “Salão comunitário” é o nome que o jogo já mostra na tela.
+A proposta punha Ivo nos degraus do largo, mas a agenda o deixava junto à casa dos Batista. A pedido do usuário (22/12), ele passou a consertar a escadaria que sobe do largo para a igreja, das 6h às 17h (antes, até 14h). Helena costura até as 17h, para os dois continuarem se encontrando em casa. Os textos e o mapa acompanham. “Salão comunitário” é o nome que o jogo já mostra na tela.
 
 ## Fora do escopo
 
