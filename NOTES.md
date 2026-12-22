@@ -1,6 +1,7 @@
 # Notas — Freyja (22/12/2026)
 ## Estado
-- [233 · A gruta sob a mina](.utmp/dungeon-da-mina/specs/233-dungeon-da-mina/spec.md) aguarda aprovação. [Prancha para o Tripo](output/Dungeon233/Entrada-Gruta-Tripo.png) · Mina na encosta, tábuas removíveis, pé de cabra e arco interno do lago. Reaproveitar escoras, lampião, pedras e plantas. Sem nova geração 3D.
+- [Gruta sob a ilha](specs/235-dungeon-da-mina/06-Mapa-de-Implantacao.png) · Proposta de ~40 × 53 m, dois níveis, três ligações e seis voltas. [Spec 235 e plano](specs/235-dungeon-da-mina/plan.md) em avaliação.
+- [Kit Sculta 235](output/Dungeon235/index.html) · Quatro pranchas, 34 modelos e 11 colisores em GLB. Malhas e montagens de galeria e lago verificadas no Sculta. Fontes em `Source/Blender/Dungeon235/Sculta`.
 - Ruína · [GLB com 12 peças](output/Dungeon233/Ruina-12-Modulos.glb), [fonte](Source/Blender/Ruina233/Ruina233.blend) e 12 FBXs em `Art/Environment/Ruina233/` com 34.400 triângulos. [Dia](output/Dungeon233/Ruina-PlayMode.png) e [noite](output/Dungeon233/Ruina-Noite.png) com [44 instâncias temporárias](output/Dungeon233/Posicoes-PlayMode.csv). Cena preservada, sem colisões novas.
 - Chafariz do largo · Modelo do Bruno em Ilha_Principal, colisão de 2,60 m preservada. Fonte em `Source/Blender/Chafariz/Chafariz.blend`, FBX e shader em `Art/Environment/Fountain/`. [Play Mode](output/Chafariz-Largo.mp4) · A 7 m, FountainFlow inicia o jato do peixe, quatro quedas enchem a bacia em ~11 s. [Dia](output/Chafariz-Largo-PlayMode.png) e [retorno à noite](output/Chafariz-Largo-Noite.png) sem reiniciar o fluxo.
 - [226 · Ilha viva](specs/226-ilha-viva/validacao.md) integrada à main em 51d18560. As três etapas passaram pelo Play Mode, com 70 lampiões e quatro ciclos de 24h. [Comparação](specs/226-ilha-viva/comparar.html).
@@ -32,8 +33,7 @@
 - 221 (Dia de Artur): falta ligar a virada ao fim das 18h e trocar os sons provisórios. Progressão e possessão aguardam o playtest web (161). Abertura 222 aguarda avaliação de ritmo, sons e falas.
 - 225: o fim do turno solicita a saída da ação Studio. Corrigida a tentativa de levantar após tarefas em pé.
 - Spec 220: Amélia, Joaquim, oficina da Nina e galinheiro dos Seixas em prefabs modulares na Ilha_Principal. Play Mode validou percursos e corte de interior. Acesso à oficina pela escadaria da igreja. Aguardando avaliação.
-- Avaliação da 218 e do círculo nas árvores (`TreeCover.cs`; árvore nova precisa de malha com Read/Write).
-- 199: luminárias e geração em cópia (T006, T009–T012).
+- Avaliação da 218 e do círculo nas árvores (`TreeCover.cs`; árvore nova precisa de malha com Read/Write). 199: luminárias e geração em cópia (T006, T009–T012).
 ## Cuidados
 - `BuildTerrain174.Build` apaga NPCs e rotinas colocados à mão. Não apagar `Island023Tripo`, os materiais de `Island023` nem `Relevo037`. A cena usa `EntradaMina/EncostaMina_Terreno.asset` (mina e escadas do mirante unidas em 22/12), não mais `Terrain174`.
 - 13 testes de Editor falham sem relação com o jogo: 10 antigos e 3 do conteúdo novo do Studio (17/12). No PlayMode, 3 de 82 falham desde antes da 233: metadados do UnityGLTF, props de moradores deixados pela ilha entre testes e Nuno, que trabalha parado desde 18/12. Degraus sem colisão: Nilo pisa ~17 cm abaixo do topo (`StairFootPlacement` desligado na ilha).

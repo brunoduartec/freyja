@@ -1,0 +1,4 @@
+units("m")
+flat()
+Piso = extrude2d([(-2.4,-0.96),(-1.25,-1.03),(-0.46,-0.89),(0.31,-1.06),(1.23,-0.94),(2.4,-0.98),(2.4,1.02),(-2.4,1.02)],-0.15,0) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+group("COL_Margem_Laje",["Piso"])
