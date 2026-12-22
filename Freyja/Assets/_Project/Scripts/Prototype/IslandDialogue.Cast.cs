@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Freyja.Prototype
 {
-    // Falas de ambiente do restante do elenco. Nenhuma registra pista no caderno.
+    // Falas de ambiente do restante do elenco. Só a pergunta a Rosa sobre Celina registra pista no caderno.
     public sealed partial class IslandDialogue
     {
         private IEnumerable<Resident> AmbientCast()
@@ -13,9 +13,9 @@ namespace Freyja.Prototype
 
             // sceneName é o nome do objeto na cena; name é o que aparece na conversa.
             Resident Line(string sceneName, string portrait, string greeting, string question, string answer,
-                string name = null) =>
+                string name = null, Topic extra = null) =>
                 new Resident(cast.Find(sceneName), name ?? sceneName, "Retrato" + portrait, greeting,
-                    new Topic(question, answer));
+                    extra == null ? new[] { new Topic(question, answer) } : new[] { new Topic(question, answer), extra });
 
             // Visitantes
             yield return Line("Amiga de coral", "Lara", "Nilo! Já viu a cara que fazem quando a gente diz que vai ficar?",
@@ -32,7 +32,10 @@ namespace Freyja.Prototype
                 "Hora de anotar no caderno. Vocês chegaram... e ainda não saíram.");
             yield return Line("Rosa Marçal", "Rosa", "Comeu? Não minta, eu vejo pela cara.",
                 "Precisa de ajuda com as redes?",
-                "Sabe dar nó? Não? Então ajuda não atrapalhando.");
+                "Sabe dar nó? Não? Então ajuda não atrapalhando.",
+                extra: new Topic("Quem é Celina?",
+                    "Minha irmã. Fazia rede melhor do que eu. Essa ficou com a última carreira por terminar, e eu não tive coragem de acabar.",
+                    EntryId.Celina, scene: "M01_RedeDeCelina"));
             yield return Line("Caio Marçal", "Caio", "Precisa de alguma coisa no cais? Eu resolvo!",
                 "Sabe amarrar um barco?",
                 "De olhos fechados. Só não conte ao meu pai do barco que fugiu na terça.");

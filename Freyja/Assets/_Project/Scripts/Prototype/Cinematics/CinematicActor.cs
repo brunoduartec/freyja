@@ -12,6 +12,7 @@ namespace Freyja.Prototype.Cinematics
     public sealed class CinematicActor : MonoBehaviour
     {
         private const float Blend = .25f;
+        private const float FoldCycle = 1.7f;
         private const float MaxYaw = 70f, MaxPitch = 30f;
 
         private Animator animator;
@@ -27,6 +28,10 @@ namespace Freyja.Prototype.Cinematics
         private Vector3 lookPoint;
         private bool looking;
         private float lookWeight;
+        private Transform leftHand, rightHand, held;
+        private Vector3 heldOffset;
+        private Quaternion heldRotation;
+        private float foldTime, foldSeconds, foldWeight;
 
         public Transform Head => head != null ? head : transform;
 
@@ -39,6 +44,8 @@ namespace Freyja.Prototype.Cinematics
             {
                 head = animator.GetBoneTransform(HumanBodyBones.Head);
                 neck = animator.GetBoneTransform(HumanBodyBones.Neck);
+                leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
             }
             if (animator.runtimeAnimatorController == null) return;
             graph = PlayableGraph.Create("Cinemática " + name);
@@ -88,6 +95,60 @@ namespace Freyja.Prototype.Cinematics
             looking = role != null || point != Vector3.zero;
         }
 
+        /// <summary>Segura um objeto esticado entre as mãos (eixo X do objeto: da mão esquerda à direita).</summary>
+        public void Hold(Transform item, Vector3 offset, Quaternion rotation, float foldFor = 0f)
+        {
+            foldTime = 0f;
+            foldSeconds = foldFor;
+            foldWeight = foldFor > 0f ? 1f : 0f;
+            held = item;
+            heldOffset = offset;
+            heldRotation = rotation;
+        }
+
+        // Abre os braços para esticar o pano e junta as mãos para dobrá-lo, por cima do clipe que estiver tocando.
+        private void Fold()
+        {
+            if (foldWeight <= 0f) return;
+            foldTime += Time.deltaTime;
+            if (foldTime >= foldSeconds) foldWeight = Mathf.MoveTowards(foldWeight, 0f, Time.deltaTime / .4f);
+            float open = foldWeight * (.5f - .5f * Mathf.Cos(foldTime * 2f * Mathf.PI / FoldCycle));
+            Vector3 lift = Vector3.up * (.14f * open), side = transform.right * (.26f * open);
+            Reach(leftHand, leftHand.position + lift - side);
+            Reach(rightHand, rightHand.position + lift + side);
+        }
+
+        // Ombro e cotovelo levam a mão até o alvo; o cotovelo continua no plano em que o clipe o deixou.
+        private static void Reach(Transform hand, Vector3 target)
+        {
+            Transform elbow = hand.parent, shoulder = elbow.parent;
+            Quaternion grip = hand.rotation;
+            float upper = Vector3.Distance(shoulder.position, elbow.position), lower = Vector3.Distance(elbow.position, hand.position);
+            float reach = Mathf.Clamp(Vector3.Distance(shoulder.position, target), Mathf.Abs(upper - lower) + .01f, upper + lower - .01f);
+            Vector3 toElbow = elbow.position - shoulder.position, toHand = hand.position - shoulder.position;
+            Vector3 axis = Vector3.Cross(toHand, toElbow);
+            if (axis.sqrMagnitude < 1e-6f) return;
+            float wanted = Mathf.Acos(Mathf.Clamp((upper * upper + lower * lower - reach * reach) / (2f * upper * lower), -1f, 1f)) * Mathf.Rad2Deg;
+            float bend = Vector3.Angle(-toElbow, hand.position - elbow.position);
+            elbow.rotation = Quaternion.AngleAxis(wanted - bend, axis) * elbow.rotation;
+            shoulder.rotation = Quaternion.FromToRotation(hand.position - shoulder.position, target - shoulder.position) * shoulder.rotation;
+            hand.rotation = grip;
+        }
+
+        private void Carry()
+        {
+            if (held == null || leftHand == null || rightHand == null) return;
+            Fold();
+            Vector3 across = Vector3.ProjectOnPlane(rightHand.position - leftHand.position, Vector3.up);
+            // Mãos quase juntas: a rede acompanha o corpo em vez de girar solta.
+            Vector3 right = Vector3.Slerp(transform.right, across.normalized, Mathf.Clamp01(across.magnitude / .25f - .4f));
+            Quaternion facing = Quaternion.LookRotation(Vector3.Cross(right, Vector3.up), Vector3.up);
+            held.SetPositionAndRotation((leftHand.position + rightHand.position) * .5f + facing * heldOffset,
+                facing * heldRotation);
+            // Mãos que se juntam recolhem o pano; o objeto tem cerca de meio metro de largura.
+            held.localScale = new Vector3(Mathf.Clamp(across.magnitude / .5f, .55f, 1.3f), 1f, 1f);
+        }
+
         private void Update()
         {
             float dt = Time.deltaTime;
@@ -118,6 +179,12 @@ namespace Freyja.Prototype.Cinematics
 
         // Depois da animação: a cabeça e o pescoço dividem o giro até o alvo, dentro de limites naturais.
         private void LateUpdate()
+        {
+            TurnHead();
+            Carry();
+        }
+
+        private void TurnHead()
         {
             if (head == null || lookWeight <= 0f) return;
             Vector3 target = lookRole != null

@@ -6,7 +6,7 @@ namespace Freyja.Prototype.Cinematics
     public static class CinematicSubtitles
     {
         private static readonly Color Night = new Color(.003f, .005f, .008f, 1f);
-        private static GUIStyle speaker, speech;
+        private static GUIStyle speaker, speech, hint;
 
         public static void Draw(CinematicScript.Line[] lines, float elapsed)
         {
@@ -27,6 +27,19 @@ namespace Freyja.Prototype.Cinematics
             float left = Screen.width * .14f, width = Screen.width * .72f, middle = Screen.height - unit * 15f * scale;
             ShadowLabel(new Rect(left, middle - unit * 8f, width, unit * 8f), name, speaker, IslandUiArt.Blue, alpha);
             ShadowLabel(new Rect(left, middle, width, unit * 15f * scale), text, speech, IslandUiArt.Ivory, alpha);
+        }
+
+        /// <param name="age">Segundos desde o começo da cena.</param>
+        public static void DrawSkipHint(float age)
+        {
+            float visible = Mathf.Clamp01((age - 1.5f) / .6f) * Mathf.Clamp01((6f - age) / .6f) * .75f;
+            if (visible <= 0f) return;
+            hint ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerRight };
+            hint.fontSize = Mathf.RoundToInt(Screen.height * .03f);
+            Color ivory = IslandUiArt.Ivory;
+            hint.normal.textColor = new Color(ivory.r, ivory.g, ivory.b, visible);
+            float margin = Screen.height * .04f;
+            GUI.Label(new Rect(0f, 0f, Screen.width - margin, Screen.height - margin), "Espaço para pular", hint);
         }
 
         private static void ShadowLabel(Rect area, string text, GUIStyle style, Color color, float alpha)

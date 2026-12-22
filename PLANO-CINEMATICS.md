@@ -40,7 +40,7 @@ Legenda: ✅ existe · 🎬 cinematic nova · 🌍 evento no mundo. **P1** é o 
 | C01 ✅ | Trinta e três | Depois do galo | Contagem e aviso | Examinar o aviso (M01) | P1 (ajustar) |
 | C02 ✅ | Discussão no cais | Primeira vez que o aviso fecha | Artur quer o aviso fora do quadro | Falar com Nuno | P1 (ajustar) |
 | E01 🌍 | A tira azul | Primeira passagem pela escadaria | Ivo para de carregar pedras, ajeita a tira azul e olha o mar. Luana o chama para almoçar e ele não vai | Falar com Ivo ou Luana (C1) | P1 |
-| C03 🎬 | A rede de Celina | Primeira entrada no largo depois de C02 | Rosa dobra uma rede, para ao ver os três e diz: “A Celina também chegou num dia de sol.” | Caso Celina (M04) | P1 |
+| C03 ✅ | A rede de Celina | Primeira entrada no largo depois de C02, das 7h às 17h | Rosa dobra uma rede, para ao ver os três e diz: “A Celina deixou essa por terminar. Era um dia de sol como hoje.” | Caso Celina (M04) | P1 |
 | C04 🎬 | A folha rasgada | 11h, com o jogador no cais (se ele estiver longe, o fato acontece sem câmera) | Artur rasga uma folha do caderno do cais e ordena a Caio: “Volta pro barco.” Caio sai cabisbaixo. A folha fica no chão | Abre a M02: comparar os riscos com quem está em terra (C3) | P1 |
 | E02 🌍 | Caio na horta | Depois de C04 | Caio caminha sozinho até a horta e se agacha num canteiro | Seguir Caio e achar a lagarta (C4) | P1 |
 | C05 🎬 | A lagarta rosa | Primeira vez que pega a lagarta | Close na folha, a lagarta se enrola na mão de Nilo. Fala de Caio ou Rosa: “Dizem que ela só sossega na mão certa” | Ensina a entrega | P1 |

@@ -66,6 +66,18 @@ namespace Freyja.Prototype
             return true;
         }
 
+        // Próximos passos deixados por cinematics puladas (spec 230), pelo id da cena.
+        private readonly List<(string Scene, string Text)> leads = new();
+
+        internal void AddLead(string scene, string text)
+        {
+            if (string.IsNullOrWhiteSpace(text) || leads.Exists(lead => lead.Scene == scene)) return;
+            leads.Add((scene, text));
+            pendingNotebookNotice = true;
+        }
+
+        private void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);
+
         private void OpenEvidencePicker()
         {
             choosingEvidence = true;
@@ -125,7 +137,7 @@ namespace Freyja.Prototype
             notebookView = view;
             notebookScroll = detailScroll = Vector2.zero;
             selectedEntry = null;
-            if (view == NotebookView.Questions && PierObjective != null) return;
+            if (view == NotebookView.Questions && (PierObjective != null || leads.Count > 0)) return;
             for (int i = notebook.Count - 1; i >= 0; i--)
             {
                 if (!IsEntryVisible(notebook[i])) continue;
@@ -271,6 +283,12 @@ namespace Freyja.Prototype
                     GUILayout.Space(12);
                     GUILayout.Label("Trinta e três", paperSmall);
                     GUILayout.Label(objective, paperBody);
+                }
+                foreach (var lead in leads)
+                {
+                    GUILayout.Space(12);
+                    GUILayout.Label("Próximo passo", paperSmall);
+                    GUILayout.Label(lead.Text, paperBody);
                 }
                 if (pinnedEntry != null)
                 {

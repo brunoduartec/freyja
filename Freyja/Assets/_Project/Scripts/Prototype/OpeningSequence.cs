@@ -45,6 +45,8 @@ namespace Freyja.Prototype
         [SerializeField] private CaisSessionController session;
         [SerializeField] private CoastalDayNight clock;
         [SerializeField] private DayTransitionSequence dawn;
+        [Tooltip("Registra as cenas do cais, que liberam as seguintes.")]
+        [SerializeField] private CinematicDirector director;
 
         [Header("Elenco e bote")]
         [SerializeField] private GameObject stage;
@@ -96,7 +98,6 @@ namespace Freyja.Prototype
         private Material sea;
         private Mesh seaMesh, maskMesh;
         private GameObject seaPatch, mask;
-        private GUIStyle hint;
         private bool storm, holdsSession, handedOver, recapture;
         private float flash, shade, white, startedAt, stormTime, stormElapsed;
         private IslandInterfacePanels panels;
@@ -202,7 +203,7 @@ namespace Freyja.Prototype
             dawn.SkipDawn();
         }
 
-        private static bool SkipPressed()
+        internal static bool SkipPressed()
         {
             Keyboard keyboard = Keyboard.current;
             Gamepad pad = Gamepad.current;
@@ -253,23 +254,12 @@ namespace Freyja.Prototype
                 Debug.LogError($"Abertura: cinemática {path} ausente.", this);
                 return false;
             }
-            var cast = new Dictionary<string, Animator>();
-            foreach (CinematicScript.Actor actor in script.Actors)
-            {
-                Animator model = actor.Role switch
-                {
-                    "Artur" => dialogue != null ? dialogue.HarbourMaster : null,
-                    "Nuno" => dialogue != null ? dialogue.NunoModel : null,
-                    "Nilo" => panels.Player != null ? panels.Player.GetComponentInChildren<Animator>() : null,
-                    _ => dialogue != null ? dialogue.ResidentModel(actor.Role) : null
-                };
-                if (model != null) cast[actor.Role] = model;
-            }
             // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
-            take = new CinematicTake(script, panels.NoticeAnchor.position, cast,
+            take = new CinematicTake(script, panels.NoticeAnchor.position, CinematicDirector.Cast(script, panels, dialogue),
                 panels.Player != null ? new[] { panels.Player } : null);
             take.Advance(0f, session.CameraRig);
             shade = take.Shade;
+            if (director != null) director.MarkPlayed(script.Id);
             return true;
         }
 
@@ -671,15 +661,7 @@ namespace Freyja.Prototype
             }
             if (white > 0f) IslandUiArt.Fill(screen, new Color(1f, 1f, 1f, Mathf.Clamp01(white)));
 
-            float age = Time.unscaledTime - startedAt;
-            float visible = Mathf.Clamp01((age - 1.5f) / .6f) * Mathf.Clamp01((6f - age) / .6f) * .75f;
-            if (visible <= 0f) return;
-            hint ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerRight };
-            hint.fontSize = Mathf.RoundToInt(Screen.height * .03f);
-            Color ivory = IslandUiArt.Ivory;
-            hint.normal.textColor = new Color(ivory.r, ivory.g, ivory.b, visible);
-            float margin = Screen.height * .04f;
-            GUI.Label(new Rect(0f, 0f, Screen.width - margin, Screen.height - margin), "Espaço para pular", hint);
+            CinematicSubtitles.DrawSkipHint(Time.unscaledTime - startedAt);
         }
     }
 }

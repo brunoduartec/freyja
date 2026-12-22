@@ -31931,6 +31931,7 @@ GameObject:
   - component: {fileID: 227909046}
   - component: {fileID: 227909047}
   - component: {fileID: 227909048}
+  - component: {fileID: 227909049}
   m_Layer: 0
   m_Name: Cais Session
   m_TagString: Untagged
@@ -32068,6 +32069,23 @@ MonoBehaviour:
   boardingNotice: {fileID: 1395264055}
   inspectionRange: 2
   opening: {fileID: 1269055121}
+--- !u!114 &227909049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 227909042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db10fe828650049f6a951d57dfb9c8bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicDirector
+  session: {fileID: 227909043}
+  panels: {fileID: 227909048}
+  clock: {fileID: 1210352135}
+  opening: {fileID: 1269055121}
+  dawn: {fileID: 733279047}
 --- !u!1001 &228017900
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -178385,6 +178403,7 @@ MonoBehaviour:
   session: {fileID: 227909043}
   clock: {fileID: 1210352135}
   dawn: {fileID: 733279047}
+  director: {fileID: 227909049}
   stage: {fileID: 440985379}
   boat: {fileID: 14705617}
   hull: {fileID: 1839230774}

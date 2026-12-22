@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
+using Freyja.Prototype.Cinematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,7 +18,7 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
-        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture }
+        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina }
         private enum EntryKind { Depoimento, Observação }
 
         private sealed class Topic
@@ -26,14 +27,17 @@ namespace Freyja.Prototype
             public readonly string Answer;
             public readonly EntryId Entry;
             public readonly EntryKind Kind;
+            /// <summary>Id da cinematic que libera a pergunta; nulo, sempre disponível.</summary>
+            public readonly string Scene;
 
             public Topic(string question, string answer, EntryId entry = EntryId.None,
-                EntryKind kind = EntryKind.Depoimento)
+                EntryKind kind = EntryKind.Depoimento, string scene = null)
             {
                 Question = question;
                 Answer = answer;
                 Entry = entry;
                 Kind = kind;
+                Scene = scene;
             }
         }
 
@@ -68,6 +72,7 @@ namespace Freyja.Prototype
             Resident resident = System.Array.Find(residents, r => r.Name == name || r.Portrait == name);
             return resident != null && resident.Anchor != null ? resident.Anchor.GetComponentInChildren<Animator>() : null;
         }
+        private CinematicDirector cinematics;
         private ShopkeeperRoutine heldShopkeeper;
         private Resident nearby;
         private Resident speaker;
@@ -108,8 +113,12 @@ namespace Freyja.Prototype
             session.IsCaptured && !session.IsModalOpen && player != null &&
             speaker == null && !readingNotebook && !readingInventory;
 
+        /// <summary>O jogador explora sem conversa, painel ou uso de objeto em andamento.</summary>
+        internal bool ReadyForCinematic => CanExplore && activeUse == null;
+
         private void Awake()
         {
+            cinematics = FindFirstObjectByType<CinematicDirector>();
             clock = FindFirstObjectByType<CoastalDayNight>();
             calendar = FindFirstObjectByType<NpcWorldRuntimeDriver>();
             residents = new[]
@@ -339,8 +348,11 @@ namespace Freyja.Prototype
             return notebook.Exists(entry => entry.Id == key);
         }
 
-        private bool IsAvailable(Topic topic) => topic.Entry != EntryId.IvoDeparture ||
-            (Knows(EntryId.NextBoat) && Knows(EntryId.Helena));
+        private bool IsAvailable(Topic topic)
+        {
+            if (topic.Scene != null) return cinematics != null && cinematics.HasPlayed(topic.Scene);
+            return topic.Entry != EntryId.IvoDeparture || (Knows(EntryId.NextBoat) && Knows(EntryId.Helena));
+        }
 
         private void SelectTopic(Topic topic)
         {
@@ -358,6 +370,7 @@ namespace Freyja.Prototype
             if (!observation) AddLine(LineKind.Question, topic.Question);
             AddLine(observation ? LineKind.Observation : LineKind.Speech, topic.Answer, registered);
             askedTopics.Add(topic);
+            if (topic.Scene != null) CloseLead(topic.Scene);
             FocusNextTopic();
         }
 

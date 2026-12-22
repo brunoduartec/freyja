@@ -16,6 +16,7 @@ namespace Freyja.Prototype.Cinematics
         private readonly List<Renderer> hidden = new List<Renderer>();
         private readonly List<Transform> hiddenRoots = new List<Transform>();
         private readonly List<Renderer> scan = new List<Renderer>();
+        private readonly List<GameObject> props = new List<GameObject>();
         private int nextBeat, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
@@ -35,6 +36,7 @@ namespace Freyja.Prototype.Cinematics
             }
             if (alsoHide != null)
                 foreach (Transform root in alsoHide) Hide(root);
+            foreach (CinematicScript.Prop prop in script.Props) Place(prop);
         }
 
         public CinematicScript Script => script;
@@ -62,6 +64,17 @@ namespace Freyja.Prototype.Cinematics
         }
 
         public CinematicActor Actor(string role) => actors.TryGetValue(role, out CinematicActor actor) ? actor : null;
+
+        private void Place(CinematicScript.Prop prop)
+        {
+            CinematicActor holder = string.IsNullOrEmpty(prop.Role) ? null : Actor(prop.Role);
+            if (prop.Prefab == null || holder == null && !string.IsNullOrEmpty(prop.Role)) return;
+            Quaternion rotation = Quaternion.Euler(0f, prop.Yaw, 0f);
+            GameObject item = UnityEngine.Object.Instantiate(prop.Prefab, anchor + prop.Position, rotation);
+            item.name = "Cinemática · " + prop.Prefab.name;
+            props.Add(item);
+            if (holder != null) holder.Hold(item.transform, prop.Position, rotation, prop.FoldUntil);
+        }
 
         private void Run(CinematicScript.Beat beat)
         {
@@ -151,6 +164,13 @@ namespace Freyja.Prototype.Cinematics
                 UnityEngine.Object.Destroy(actor.gameObject);
             }
             actors.Clear();
+            foreach (GameObject item in props)
+            {
+                if (item == null) continue;
+                item.SetActive(false);
+                UnityEngine.Object.Destroy(item);
+            }
+            props.Clear();
             foreach (Renderer part in hidden)
                 if (part != null) part.forceRenderingOff = false;
             hidden.Clear();
