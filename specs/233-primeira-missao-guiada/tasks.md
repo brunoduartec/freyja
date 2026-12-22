@@ -9,20 +9,30 @@
 - [x] Ivo na escadaria do largo (`vida_degrau`), com pedras soltas e caixa de reparos já existentes no projeto. Fala, objetivo e mapa atualizados.
 - [x] Colher de pedreiro na mão esquerda de Ivo (`studio_assentar_pedra`, ação só dele; Osvaldo segue em `studio_mureta`). Fonte Sculta e conversor em `Source/Blender/ColherPedreiro/`.
 - [x] Degrau torto: a ponta direita do primeiro degrau virou `Degrau solto`, inclinado 7° e girado 6°. Não tem colisor nem altera a NavMesh. Gerar a ilha de novo pelo menu Terreno 174 desfaz a mudança.
-- [ ] Play Mode dos itens de aceite da [spec](spec.md).
-- [ ] Integrar à `main`, depois da validação.
+- [x] Importar, compilar e testar na 6000.3.25f1, já com a ruína, a mina e o chafariz da `main` nesta branch.
+- [x] Terreno: as escadas (1.227 pontos de altura, 147 de pintura) foram levadas para `EncostaMina_Terreno.asset`, usado pela cena com a mina. Não houve sobreposição com o recorte da mina. Malha refeita.
+- [ ] Play Mode dos itens de aceite da [spec](spec.md): falta decidir como a C04 começa (abaixo).
+- [ ] Integrar à `main`, depois da avaliação.
+
+## Validado no Editor (22/12)
+
+- **Volta completa a pé, sem F3:** cerca de 2 min 30 s em linha reta, abaixo da meta de 4 a 7 min. Etapas, lembretes, caderno e mapa seguem a ordem. A C04 tocou às 10h. [Imagens](playmode-m01.jpg)
+- **Fora de ordem, com C01 a C03 puladas:** Ivo e Mauro antes do aviso, depois Nuno, Luana, Ivo e Mauro. Nada travou nem repetiu pergunta.
+- **Lara:** chega ao largo sem travar. Abandonada no cais, espera 45 s e segue a rotina.
+- **Ivo:** colher na mão esquerda, dedos no cabo e joelhos a pelo menos 26 cm do degrau solto. A subida ao lado dele fica livre. [Imagens](playmode-ivo.jpg)
+- **Subidas ao mirante:** pela escada da encosta e pela trilha leste, sem travar. [Escadas e mina](playmode-subidas.jpg) · [ruína](playmode-ruina.jpg)
+
+- **Testes:** EditMode com 352 de 365, as mesmas 13 falhas antigas. Os 35 da missão, dos eventos e dos gatilhos passaram. No PlayMode, 74 de 82, 4 ignorados e 4 falhas: duas antigas (props da ilha entre testes e Nuno parado) e duas de tempo por quadro, que passam isoladas.
+- **Não testado:** `Reiniciar` pelo menu, volta depois das 15h e missão totalmente ignorada até as 15h.
+
+## Pendências encontradas
+
+1. **C04 não toca para quem encontra Artur.** O objetivo manda procurar Artur, que até as 14h trabalha dentro do Armazém do cais. A cena só começa ao ar livre, a até 10 m do galpão. Ela toca ao sair pela porta sul, mas o caminho do largo entra pelo norte.
+2. **Pés nos degraus.** Nilo anda sobre o terreno, em média 17 cm abaixo do topo dos degraus, em todas as escadas medidas. O `StairFootPlacement` está desligado na ilha. É anterior a esta branch.
+3. **Ruína:** Nilo consegue subir nos muros quebrados, a 1,4 m do chão.
+4. **Malha:** moradores ainda desviam da escadaria largo–igreja e de três outras (`largo_norte 1`, `largo_norte 6`, `rota_fundos 1`), como antes.
 
 ## Conferido sem o Editor
 
 - Compilação dos scripts contra as bibliotecas da Unity 2021.3, com Input System e UI simulados: nenhum erro nos arquivos alterados. O projeto usa a 6000.3, então falta compilar nele.
 - Fora da Unity, com os JSON reais: 28 testes passaram, entre etapas, agendas de Lara e Caio e gatilhos. A janela da C04 foi conferida com os valores do asset.
-
-## Conferir no Mac
-
-1. Importar, compilar e rodar `FirstMissionTests`, `WorldEventTests` e `CinematicTriggerTests`.
-2. Fazer a volta a pé, sem F3, e anotar o tempo. A meta é de 4 a 7 min.
-3. Lara: caminho até o largo, espera, conversa no meio do trajeto e abandono.
-4. Mapa: nomes sem sobreposição junto ao largo e entre a horta e a casa dos Batista.
-5. Conversa com Ivo: a resposta ficou mais longa e precisa caber na coluna.
-6. Ivo na escadaria: chega ao ponto, a colher encaixa na mão esquerda, com os dedos fechados no cabo, as pedras assentam no chão e ele não tranca a subida. A prévia foi feita no Blender, com pose aproximada.
-7. Fora de ordem: Luana antes de Nuno; volta concluída antes das 9h e depois das 15h.
