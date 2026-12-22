@@ -37,6 +37,9 @@ public static class IslandWaypointSetup
             "Construção — Casa_Neves_187" or "Construção — Casa_Faria_185";
     }
 
+    [MenuItem("Freyja/Navegação/Refazer só a malha")]
+    private static void BakeFromMenu() => BakeNavMesh();
+
     // Refaz só a malha de navegação (NavegacaoV3). Não gera waypoints nem apaga grupos.
     public static NavMeshData BakeNavMesh()
     {
