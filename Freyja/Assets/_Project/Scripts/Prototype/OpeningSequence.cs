@@ -90,6 +90,8 @@ namespace Freyja.Prototype
         [SerializeField] private AudioClip calmLoop;
 
         private readonly List<Renderer> hidden = new List<Renderer>();
+        private readonly List<Transform> hiddenRoots = new List<Transform>();
+        private readonly List<Renderer> scan = new List<Renderer>();
         private Action finished;
         private Material sea;
         private Mesh seaMesh, maskMesh;
@@ -186,6 +188,8 @@ namespace Freyja.Prototype
 
         private void Update()
         {
+            // A rotina dos moradores ausentes segue: vara ou cesto equipado depois também some.
+            foreach (Transform root in hiddenRoots) HideParts(root);
             if (!IsPlaying || inConversation || skipped || Time.unscaledTime - startedAt < .5f || !SkipPressed()) return;
             skipped = true;
             if (atPier)
@@ -585,8 +589,16 @@ namespace Freyja.Prototype
 
         private void Hide(Transform root)
         {
+            if (root == null || hiddenRoots.Contains(root)) return;
+            hiddenRoots.Add(root);
+            HideParts(root);
+        }
+
+        private void HideParts(Transform root)
+        {
             if (root == null) return;
-            foreach (Renderer part in root.GetComponentsInChildren<Renderer>(true))
+            root.GetComponentsInChildren(true, scan);
+            foreach (Renderer part in scan)
             {
                 if (part.forceRenderingOff) continue;
                 part.forceRenderingOff = true;
@@ -611,6 +623,7 @@ namespace Freyja.Prototype
             foreach (Renderer part in hidden)
                 if (part != null) part.forceRenderingOff = false;
             hidden.Clear();
+            hiddenRoots.Clear();
         }
 
         private void ReleaseSession()

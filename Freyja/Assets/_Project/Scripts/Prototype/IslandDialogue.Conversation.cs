@@ -180,12 +180,13 @@ namespace Freyja.Prototype
             {
                 Topic topic = AvailableTopic(i);
                 var row = new Rect(block.x + inset, y, rowWidth, ChoiceHeight(topic, textWidth));
-                if (i == focusedChoice || row.Contains(Event.current.mousePosition))
+                bool asked = askedTopics.Contains(topic);
+                if (!asked && (i == focusedChoice || row.Contains(Event.current.mousePosition)))
                     IslandUiArt.Fill(row, Tone(FocusInk));
                 GUI.Label(new Rect(row.x, row.y, numberWidth, row.height), (i + 1).ToString(), choiceNumber);
                 GUI.Label(new Rect(row.x + numberWidth, row.y, textWidth, row.height), topic.Question,
-                    askedTopics.Contains(topic) ? choiceAsked : choiceText);
-                if (GUI.Button(row, GUIContent.none, GUIStyle.none))
+                    asked ? choiceAsked : choiceText);
+                if (!asked && GUI.Button(row, GUIContent.none, GUIStyle.none))
                 {
                     SelectTopic(topic);
                     return -1f;

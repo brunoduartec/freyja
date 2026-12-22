@@ -14,6 +14,8 @@ namespace Freyja.Prototype.Cinematics
         private readonly Vector3 anchor;
         private readonly Dictionary<string, CinematicActor> actors = new Dictionary<string, CinematicActor>();
         private readonly List<Renderer> hidden = new List<Renderer>();
+        private readonly List<Transform> hiddenRoots = new List<Transform>();
+        private readonly List<Renderer> scan = new List<Renderer>();
         private int nextBeat, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
@@ -45,6 +47,8 @@ namespace Freyja.Prototype.Cinematics
         public void Advance(float deltaTime, CaisCameraRig rig)
         {
             Elapsed = Mathf.Min(Elapsed + deltaTime, script.Duration);
+            // A rotina dos originais segue durante a cena: vara ou balde equipado agora também some.
+            foreach (Transform root in hiddenRoots) HideParts(root);
             CinematicScript.Beat[] beats = script.Beats;
             while (nextBeat < beats.Length && beats[nextBeat].Start <= Elapsed) Run(beats[nextBeat++]);
             if (rig == null || script.Shots.Length == 0) return;
@@ -121,8 +125,16 @@ namespace Freyja.Prototype.Cinematics
 
         private void Hide(Transform root)
         {
+            if (root == null || hiddenRoots.Contains(root)) return;
+            hiddenRoots.Add(root);
+            HideParts(root);
+        }
+
+        private void HideParts(Transform root)
+        {
             if (root == null) return;
-            foreach (Renderer part in root.GetComponentsInChildren<Renderer>(true))
+            root.GetComponentsInChildren(true, scan);
+            foreach (Renderer part in scan)
             {
                 if (part.forceRenderingOff) continue;
                 part.forceRenderingOff = true;
@@ -142,6 +154,7 @@ namespace Freyja.Prototype.Cinematics
             foreach (Renderer part in hidden)
                 if (part != null) part.forceRenderingOff = false;
             hidden.Clear();
+            hiddenRoots.Clear();
         }
     }
 }

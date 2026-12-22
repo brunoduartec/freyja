@@ -344,7 +344,7 @@ namespace Freyja.Prototype
 
         private void SelectTopic(Topic topic)
         {
-            if (speaker == null || !IsAvailable(topic)) return;
+            if (speaker == null || !IsAvailable(topic) || askedTopics.Contains(topic)) return;
             bool observation = topic.Kind == EntryKind.Observação;
             bool registered = false;
             if (topic.Entry != EntryId.None)

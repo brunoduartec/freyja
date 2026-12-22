@@ -13890,11 +13890,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b0b4ed94d40e9462ebdf907ed2541ee9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.67
+      value: 7.63
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b0b4ed94d40e9462ebdf907ed2541ee9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.75
+      value: -10.05
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b0b4ed94d40e9462ebdf907ed2541ee9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -56456,7 +56456,7 @@ Transform:
   m_GameObject: {fileID: 398932461}
   serializedVersion: 2
   m_LocalRotation: {x: -0.007574429, y: 0.9838704, z: -0.042956706, w: -0.17348291}
-  m_LocalPosition: {x: 438.83682, y: 8.427979, z: -0.106903076}
+  m_LocalPosition: {x: 438.83682, y: 8.3879795, z: -1.406903}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -135350,7 +135350,7 @@ Transform:
   m_GameObject: {fileID: 974094206}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0060602347, y: 0.98420787, z: -0.034369297, w: -0.17354245}
-  m_LocalPosition: {x: 435.5512, y: 7.5069284, z: -4.475434}
+  m_LocalPosition: {x: 435.5512, y: 7.4669285, z: -5.7754335}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -170267,6 +170267,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfe417f7bd5af4925a4e1b63f4f29481, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Environment.CoastalDayNight
+  livingCoast: 1
+  atmosphere: 1
+  finishing: 1
   sun: {fileID: 1210352133}
   sky: {fileID: 2100000, guid: 53c83a2308a874ebf80041b7740f2869, type: 2}
   hour: 7.9
