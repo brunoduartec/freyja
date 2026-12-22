@@ -1,0 +1,7 @@
+units("m")
+flat()
+Mourao_001 = box(0.17,0.18,1.15) | bevel(all,0.02,segs=1) | rot(0,-4,0) | move(-1.12,0,0.5) | mat("Madeira_Cerne",color=(0.38,0.29,0.22),roughness=0.91,metallic=0,alpha=1)
+Mourao_002 = box(0.17,0.18,1.15) | bevel(all,0.02,segs=1) | rot(0,4,0) | move(1.12,0,0.5) | mat("Madeira_Cerne",color=(0.38,0.29,0.22),roughness=0.91,metallic=0,alpha=1)
+Tabua_003 = box(2.62,0.07,0.2) | bevel(all,0.014,segs=1) | rot(0,3,0) | move(0,-0.1,0.82) | mat("Madeira_Cinza",color=(0.46,0.4,0.33),roughness=0.94,metallic=0,alpha=1)
+Tabua_004 = box(2.5,0.07,0.19) | bevel(all,0.014,segs=1) | rot(0,-5,0) | move(0,-0.1,0.44) | mat("Madeira_Clara",color=(0.52,0.44,0.35),roughness=0.95,metallic=0,alpha=1)
+Tabua_005 = box(1.55,0.06,0.16) | bevel(all,0.012,segs=1) | rot(0,27,0) | move(-0.25,-0.17,0.62) | mat("Madeira_Fim",color=(0.32,0.26,0.22),roughness=0.95,metallic=0,alpha=1)

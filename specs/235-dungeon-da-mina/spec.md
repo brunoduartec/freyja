@@ -7,7 +7,7 @@
 Na oficina em ruínas, o jogador encontra uma planta dobrada. A mina ocupa dois níveis sob o centro da ilha. A planta registra parte das antigas galerias e um ramal hoje inundado. O restante precisa ser reconhecido pelos marcos.
 
 1. **Encosta.** O pátio fica livre. A mina fica no caminho de baixo, escavada na rocha. As tábuas são removidas com o pé de cabra encontrado entre as ferramentas da ruína. O caderno guarda uma cópia ampliável da planta.
-2. **Exploração.** Os vagonetes, a placa e as Três Escoras marcam circuitos que voltam por direções diferentes. Três passagens ligam os dois níveis. A ponte baixa, a galeria alta e a passagem atrás da cachoeira contornam o lago. O ramal da bomba leva à Câmara dos Veios e volta pelo lado oposto. O túnel ao norte sobe para a ilhota.
+2. **Exploração.** Os vagonetes, a placa e as Três Escoras marcam circuitos que voltam por direções diferentes. Três passagens ligam os dois níveis. A ponte baixa, a galeria alta e a passagem atrás da cachoeira contornam o lago. O ramal da bomba leva à Câmara dos Veios e volta pelo lado oposto. O túnel ao norte sobe para a ilhota, que só se alcança por ele.
 3. **Descoberta.** O lago tem trechos rasos com pedras e cristais submersos. Na parte funda, a água reflete os veios e as luzes das galerias. Da varanda atrás da cachoeira, o jogador vê a travessia inteira por outro ângulo.
 
 ## Modelos e referências de construção
@@ -20,7 +20,7 @@ Na oficina em ruínas, o jogador encontra uma planta dobrada. A mina ocupa dois 
 - O jogador pode voltar ao ponto de partida por outro caminho e confundir duas bifurcações parecidas. O mapa não mostra a posição atual. O caderno acrescenta lago, terceira ligação e Câmara dos Veios conforme a descoberta, em qualquer ordem.
 - Os cristais subterrâneos intensificam a energia da possessão. A maldição tem origem em Maura. O brilho irregular é uma observação, os relatos dos mineiros são testemunhos e a ligação com a possessão começa como hipótese. Uma evidência posterior sustenta a conclusão.
 - Os dias de Artur, Luana e Ivo, a cura com o lagarto rosa e as condições da campanha permanecem. Nesta entrega os cristais iluminam e dão pistas. O jogador explora a pé, sem combate, natação ou coleta de cristais.
-- Entrar pelo alçapão sem o pé de cabra permite retornar à ilhota. A barricada da encosta permanece fechada até o uso da ferramenta.
+- A ilhota não tem caminho por fora. Entrar por ela sem o pé de cabra permite retornar à ilhota. A barricada da encosta permanece fechada até o uso da ferramenta.
 
 ## Aceite
 
