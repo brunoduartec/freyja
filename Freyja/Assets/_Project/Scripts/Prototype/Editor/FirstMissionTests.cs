@@ -47,6 +47,7 @@ namespace Freyja.Prototype.Tests
             Assert.That(start.Due(9.5f, played), Is.False, "sem a discussão no cais");
             played.Add("M01_DiscussaoNoCais");
             Assert.That(start.Due(9.5f, played), Is.True);
+            Assert.That(start.Met(Vector3.zero, "Armazém do cais", 9.5f, played), Is.True, "Artur trabalha lá dentro");
             Assert.That(start.Due(5f, played), Is.False, "madrugada");
             Assert.That(start.Due(15.5f, played), Is.False, "depois da janela");
             played.Remove(FirstMission.WalkDone);

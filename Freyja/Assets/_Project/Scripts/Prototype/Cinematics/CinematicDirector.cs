@@ -121,6 +121,7 @@ namespace Freyja.Prototype.Cinematics
                         absent.Add(passer.transform);
             take = new CinematicTake(script, script.Anchor, cast, absent);
             take.Advance(0f, session.CameraRig);
+            session.CameraRig.CloseInteriorAwayFrom(script.Anchor);
             shade = take.Shade;
             yield return null;
             while (!skipped && !take.Finished)

@@ -114,6 +114,8 @@ namespace Freyja.Prototype.Cinematics
             [Min(0f)] public float Radius;
             [Tooltip("Nome do prédio (BuildingReveal). Vazio ignora.")]
             public string Place;
+            [Tooltip("Prédio que também vale, além do lugar ao ar livre. Vazio ignora.")]
+            public string AlsoInside;
             [Tooltip("Janela de horário. Iguais ignoram; pode atravessar a meia-noite.")]
             [Range(0f, 24f)] public float FromHour, ToHour;
             [Tooltip("Id da cena que precisa ter tocado antes.")]
@@ -132,7 +134,7 @@ namespace Freyja.Prototype.Cinematics
             {
                 if (!IsSet || !Due(hour, played)) return false;
                 if (!string.IsNullOrEmpty(Place) && Place != building) return false;
-                if (Radius <= 0f) return true;
+                if (Radius <= 0f || building != null && building == AlsoInside) return true;
                 Vector3 offset = player - Center;
                 if (string.IsNullOrEmpty(Place) && building != null || Mathf.Abs(offset.y) > HeightReach) return false;
                 return offset.x * offset.x + offset.z * offset.z <= Radius * Radius;

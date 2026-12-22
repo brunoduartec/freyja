@@ -434,6 +434,14 @@ namespace Freyja.Prototype
             conversation = true;
         }
 
+        /// <summary>Fecha o prédio aberto para o jogador quando a cena acontece fora dele. EndConversation reabre se for o caso.</summary>
+        internal void CloseInteriorAwayFrom(Vector3 place)
+        {
+            if (occupiedBuilding == null || occupiedBuilding.ContainsPoint(place)) return;
+            EnterOrLeave(null);
+            BuildingReveal.UpdateFor(null, false, 0f, true, out interiorFraming);
+        }
+
         internal void EndConversation()
         {
             elevatedConversation = false;

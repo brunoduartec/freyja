@@ -11,12 +11,14 @@
 - [x] Degrau torto: a ponta direita do primeiro degrau virou `Degrau solto`, inclinado 7° e girado 6°. Não tem colisor nem altera a NavMesh. Gerar a ilha de novo pelo menu Terreno 174 desfaz a mudança.
 - [x] Importar, compilar e testar na 6000.3.25f1, já com a ruína, a mina e o chafariz da `main` nesta branch.
 - [x] Terreno: as escadas (1.227 pontos de altura, 147 de pintura) foram levadas para `EncostaMina_Terreno.asset`, usado pela cena com a mina. Não houve sobreposição com o recorte da mina. Malha refeita.
-- [ ] Play Mode dos itens de aceite da [spec](spec.md): falta decidir como a C04 começa (abaixo).
+- [x] C04 começa também ao entrar no Armazém do cais (`AlsoInside` no gatilho). O prédio volta a aparecer inteiro durante a cena.
+- [ ] Play Mode dos itens de aceite da [spec](spec.md): faltam os casos em "Não testado" e a duração da volta.
 - [ ] Integrar à `main`, depois da avaliação.
 
 ## Validado no Editor (22/12)
 
 - **Volta completa a pé, sem F3:** cerca de 2 min 30 s em linha reta, abaixo da meta de 4 a 7 min. Etapas, lembretes, caderno e mapa seguem a ordem. A C04 tocou às 10h. [Imagens](playmode-m01.jpg)
+- **Final pela porta norte:** com a volta feita, a C04 tocou às 9h ao entrar no Armazém. Nilo e Artur terminam no píer, com a folha no chão. [Imagens](playmode-c04.jpg)
 - **Fora de ordem, com C01 a C03 puladas:** Ivo e Mauro antes do aviso, depois Nuno, Luana, Ivo e Mauro. Nada travou nem repetiu pergunta.
 - **Lara:** chega ao largo sem travar. Abandonada no cais, espera 45 s e segue a rotina.
 - **Ivo:** colher na mão esquerda, dedos no cabo e joelhos a pelo menos 26 cm do degrau solto. A subida ao lado dele fica livre. [Imagens](playmode-ivo.jpg)
@@ -27,10 +29,9 @@
 
 ## Pendências encontradas
 
-1. **C04 não toca para quem encontra Artur.** O objetivo manda procurar Artur, que até as 14h trabalha dentro do Armazém do cais. A cena só começa ao ar livre, a até 10 m do galpão. Ela toca ao sair pela porta sul, mas o caminho do largo entra pelo norte.
-2. **Pés nos degraus.** Nilo anda sobre o terreno, em média 17 cm abaixo do topo dos degraus, em todas as escadas medidas. O `StairFootPlacement` está desligado na ilha. É anterior a esta branch.
-3. **Ruína:** Nilo consegue subir nos muros quebrados, a 1,4 m do chão.
-4. **Malha:** moradores ainda desviam da escadaria largo–igreja e de três outras (`largo_norte 1`, `largo_norte 6`, `rota_fundos 1`), como antes.
+1. **Pés nos degraus.** Nilo anda sobre o terreno, em média 17 cm abaixo do topo dos degraus, em todas as escadas medidas. O `StairFootPlacement` está desligado na ilha. É anterior a esta branch.
+2. **Ruína:** Nilo consegue subir nos muros quebrados, a 1,4 m do chão.
+3. **Malha:** moradores ainda desviam da escadaria largo–igreja e de três outras (`largo_norte 1`, `largo_norte 6`, `rota_fundos 1`), como antes.
 
 ## Conferido sem o Editor
 

@@ -53,6 +53,18 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void OutdoorZoneMayAlsoAcceptOneBuilding()
+        {
+            var trigger = new CinematicScript.Trigger { Center = Square, Radius = 3f, AlsoInside = "Armazém", After = "Cais" };
+            Vector3 far = Square + Vector3.right * 20f;
+            Assert.That(trigger.Met(far, "Armazém", 9f, AfterPier), Is.True);
+            Assert.That(trigger.Met(far, "Armazém", 9f, Nothing), Is.False, "sem a cena anterior");
+            Assert.That(trigger.Met(Square, null, 9f, AfterPier), Is.True);
+            Assert.That(trigger.Met(Square, "Padaria", 9f, AfterPier), Is.False);
+            Assert.That(trigger.Met(far, null, 9f, AfterPier), Is.False);
+        }
+
+        [Test]
         public void WindowThatClosesWithoutThePlayerHappensUnseenOnce()
         {
             var trigger = new CinematicScript.Trigger { Radius = 3f, FromHour = 11f, ToHour = 15f, After = "Cais", HappensUnseen = true };

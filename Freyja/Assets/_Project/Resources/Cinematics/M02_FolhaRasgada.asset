@@ -20,6 +20,7 @@ MonoBehaviour:
     Center: {x: 365, y: 1.6, z: -49}
     Radius: 10
     Place: 
+    AlsoInside: "Armaz\xE9m do cais"
     FromHour: 11
     ToHour: 15
     After: M01_DiscussaoNoCais
