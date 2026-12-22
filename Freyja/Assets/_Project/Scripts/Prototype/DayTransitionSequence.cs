@@ -84,6 +84,9 @@ namespace Freyja.Prototype
         private bool endInBlack;
 
         public bool IsPlaying { get; private set; }
+        // Lidos pelo diretor de áudio: luto quando há vítima, tensão quando há possessão (spec 228).
+        internal bool HasVictim { get; private set; }
+        internal bool Possessed { get; private set; }
 
         public string RandomVictim() =>
             victims.Length == 0 ? null : victims[UnityEngine.Random.Range(0, victims.Length)].Name;
@@ -106,6 +109,8 @@ namespace Freyja.Prototype
                 }
             }
 
+            HasVictim = victimName != null;
+            Possessed = possessed;
             Begin(onFinished);
             dawnOnly = false;
             StartCoroutine(Run(victim, victimName != null, possessed));
@@ -116,6 +121,8 @@ namespace Freyja.Prototype
         public bool PlayDawn(bool possessed, Action onFinished = null, bool endInBlack = false)
         {
             if (!CanPlay) return false;
+            HasVictim = false;
+            Possessed = possessed;
             Begin(onFinished);
             dawnOnly = true;
             this.endInBlack = endInBlack;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Freyja.Audio;
 using Freyja.Environment;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,7 +12,7 @@ namespace Freyja.Prototype
     [DefaultExecutionOrder(-150)]
     public sealed class IslandInterfacePanels : MonoBehaviour
     {
-        private enum Panel { None, Title, Pause, Settings, Inspection, Delivery, DayEnd }
+        internal enum Panel { None, Title, Pause, Settings, Inspection, Delivery, DayEnd }
 
         private const string BoardingNotice = "A passagem de Ivo está prevista no próximo barco do continente.";
         private const string NoticeText = "Passageiro: Ivo Batista\nEmbarque: próximo barco do continente";
@@ -69,6 +70,12 @@ namespace Freyja.Prototype
         private GUIStyle objectiveTitle, objectiveText;
 
         internal Transform NoticeAnchor => boardingNotice;
+        // Estado lido pelo diretor de áudio (spec 228).
+        internal Panel CurrentPanel => panel;
+        internal Panel ReturnPanel => returnTo;
+        internal int MenuSelection => selected;
+        internal string DayResult => dayResult;
+        internal bool ObjectiveVisible => ShowingObjective;
         internal Animator HarbourMaster => dialogue != null ? dialogue.HarbourMaster : null;
         internal IslandDialogue Dialogue => dialogue;
         internal Transform Player => player;
@@ -395,11 +402,15 @@ namespace Freyja.Prototype
 
         private void DrawSettings(float width, float height)
         {
-            Begin(new Rect((width - 430) * .5f, (height - 284) * .5f, 430, 284), Navy);
+            Begin(new Rect((width - 430) * .5f, (height - 452) * .5f, 430, 452), Navy);
             GUILayout.Label("Configurações", heading);
             GUILayout.Label($"Volume geral  {Mathf.RoundToInt(volume * 100)}%", line);
             volume = GUILayout.HorizontalSlider(volume, 0f, 1f);
             AudioListener.volume = volume;
+            GUILayout.Space(10);
+            FreyjaAudio.MusicVolume = VolumeSlider("Música", FreyjaAudio.MusicVolume);
+            FreyjaAudio.AmbientVolume = VolumeSlider("Ambiente", FreyjaAudio.AmbientVolume);
+            FreyjaAudio.EffectsVolume = VolumeSlider("Efeitos e interface", FreyjaAudio.EffectsVolume);
             GUILayout.Space(14);
             GUILayout.Label($"Tamanho da legenda  {Mathf.RoundToInt(SubtitleScale * 100)}%", line);
             SubtitleScale = GUILayout.HorizontalSlider(SubtitleScale, 1f, 1.4f);
@@ -408,8 +419,17 @@ namespace Freyja.Prototype
             GUILayout.EndArea();
         }
 
+        private float VolumeSlider(string label, float value)
+        {
+            GUILayout.Label($"{label}  {Mathf.RoundToInt(value * 100)}%", line);
+            value = GUILayout.HorizontalSlider(value, 0f, 1f);
+            GUILayout.Space(8);
+            return value;
+        }
+
         private void CloseSettings()
         {
+            FreyjaAudio.SavePreferences();
             PlayerPrefs.SetFloat(VolumePreference, volume);
             PlayerPrefs.SetFloat(SubtitlePreference, SubtitleScale);
             PlayerPrefs.Save();

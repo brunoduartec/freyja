@@ -2,8 +2,8 @@
 ## Estado
 - [226 · Ilha viva](specs/226-ilha-viva/validacao.md) integrada à main em 51d18560. As três etapas passaram pelo Play Mode, com 70 lampiões e quatro ciclos de 24h. [Comparação](specs/226-ilha-viva/comparar.html).
 - [227 · Build jogável no Mac](specs/227-validar-ilha-viva/spec.md) proposta em 21/12, aguardando aprovação. UnityGLTF ainda acusa metadados ausentes.
-- Áudio (21/12): [levantamento de música e SFX gratuitos](docs/audio/levantamento-audio-gratuito.md) para um jogo de mistério. Nada baixado; aguarda escolha das faixas e do pacote Sonniss GDC 2026.
 - [Plano de cinematics](PLANO-CINEMATICS.md) aprovado em 21/12. Spec 229: cenas em `Resources/Cinematics/*.asset` (`CinematicScript`, executor `CinematicTake`/`CinematicActor` com gestos UAL, olhar e giro). C01/C02 migradas: Artur aponta para Lara, Nilo e Breno (cópias); validado em Play Mode. Abertura e cenas re-escondem a cada quadro o que a rotina equipa nos ausentes (varas soltas); galo na cumeeira; tópico já perguntado não repete. Próximo: gatilhos por zona/hora e C03.
+- [228 · Áudio envolvente](specs/228-audio-envolvente/spec.md) integrada à main em 22/12 com a 229: ambiente por hora e interior, música por estado, sons de menu, caderno e itens. Mar e cais baixados (~0,3) e música ambiente sempre a 0,14 (b06a58ea). `IslandAudioDirector` + `FreyjaAudio`; teste em Freyja/Áudio/Teste rápido. Créditos em [CREDITOS-AUDIO.md](CREDITOS-AUDIO.md).
 - [M01 · Trinta e três](output/M01-Trinta-e-tres.mp4) · Após o galo, Artur conta os visitantes e Lara indica o aviso. Fechar E01 pela primeira vez dispara a [discussão no cais](output/M01-Discussao-no-cais.mp4) e a [conversa com Nuno](output/M01-Conversa-Nuno.png) se ainda falta NextBoat. Vídeos sem áudio. [Os nomes riscados](NOMES-RISCADOS.html) segue em proposta.
 - Play Mode em 21/12 confirmou relógio parado, E01 sem repetição, E05 ao mostrar o aviso, pergunta anterior a Nuno e [objetivo no caderno](output/M01-Pergunte-Nuno.png) ao pular ou sair sem perguntar. Nascimento só após Nuno e Luana em ambas as ordens. Conferir som após aviso do FMOD.
 - Minimapa no **G**, com posição do jogador e dos gatos Salim (laranja), Rute (preta), Tonho (branco) e Tina (escaminha). Captura em `output/Minimapa-Gatos.png`.
@@ -19,8 +19,7 @@
 - Play Mode mediu 12 turnos de apoio e 29 de alcance. Avaliar dedos, caminhada em desníveis e custo da malha deformada nos três clipes corrigidos.
 - [Playtest de animações](PLAYTEST-ANIMACOES.md) (Claude, 20/12): pontos de Luana, Vítor e Rosa corrigidos; mão fica no ponto em ações com entrada. Ajoelhar (ações 08, 10, 25) em entrada, laço 1,0–3,93 s e saída; `trim` liberado para a geração 98474d3e com o mesmo rig, sem novo gate.
 - Inventário móvel em output/pdf/Freyja-Studio-Inventario-de-Props.pdf. Oito props preparados e 36 modelos para adaptar.
-- Freyja-Tripo-Interiores-114-Recortes.pdf reúne os 20 lotes. 114 FBXs com uma malha cada, INT-153 ausente.
-- Reaproveitar INT-077, 009 e 036. INT-091 parece carteira de bolso, não a escolar.
+- Freyja-Tripo-Interiores-114-Recortes.pdf reúne os 20 lotes. 114 FBXs com uma malha cada, INT-153 ausente. Reaproveitar INT-077, 009 e 036. INT-091 parece carteira de bolso, não a escolar.
 - output/Freyja-Props-Tripo-21-23.zip reúne as pranchas e a ordem de recorte. Originais em Referencias/Inventario_Imagens_Freyja/Props-Tripo/.
 - Fila dos 12 props em docs/freyja-studio/props-para-acoes.md. Testar Caixa_Mudas com Walk_Carry_Loop antes de gerar.
 - Lote 23 inclui peixe e lápis. As fontes GLB de TripoAi/ ficam locais. Os modelos editáveis estão em Source/Blender/NovosMoradores/.
@@ -38,3 +37,4 @@
 ## Cuidados
 - `BuildTerrain174.Build` apaga NPCs e rotinas colocados à mão. Não apagar `Island023Tripo`, os materiais de `Island023` nem `Relevo037`.
 - 13 testes de Editor falham sem relação com o jogo: 10 antigos e 3 do conteúdo novo do Studio (17/12).
+- 21/12: worktrees antigos de `.utmp/` removidos; patches e não versionados em `.utmp/_arquivo-2026-12-21/`, commits soltos em `preservado/071–073`. Evidências anteriores a 14/12 (Artifacts, specs) apagadas (3.274 imagens).

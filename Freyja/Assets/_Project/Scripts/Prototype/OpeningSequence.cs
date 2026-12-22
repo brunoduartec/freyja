@@ -445,7 +445,7 @@ namespace Freyja.Prototype
                 StartCoroutine(Flash());
             }
             while (storm && Time.time - start < length - .05f) yield return null;
-            if (storm && thunder != null && thunderClap != null) thunder.PlayOneShot(thunderClap);
+            if (storm && thunder != null && thunderClap != null) thunder.PlayOneShot(ThunderClip);
         }
 
         private IEnumerator Flash()
@@ -459,7 +459,7 @@ namespace Freyja.Prototype
                 if (!rumbled && time > .45f)
                 {
                     rumbled = true;
-                    if (thunder != null && thunderClap != null) thunder.PlayOneShot(thunderClap, .7f);
+                    if (thunder != null && thunderClap != null) thunder.PlayOneShot(ThunderClip, .7f);
                 }
                 yield return null;
             }
@@ -566,9 +566,14 @@ namespace Freyja.Prototype
             return mesh;
         }
 
+        // Gravações da spec 228 substituem os provisórios quando a biblioteca de áudio existe.
+        private AudioClip ThunderClip => Freyja.Audio.FreyjaAudio.Clip("Trovao") ?? thunderClap;
+
         private void PlayLoop(AudioClip clip)
         {
             if (ambience == null) return;
+            if (clip != null && clip == stormLoop) clip = Freyja.Audio.FreyjaAudio.Clip("Tempestade") ?? clip;
+            else if (clip != null && clip == calmLoop) clip = Freyja.Audio.FreyjaAudio.Clip("Mar_Dia") ?? clip;
             ambience.Stop();
             ambience.clip = clip;
             ambience.loop = true;
