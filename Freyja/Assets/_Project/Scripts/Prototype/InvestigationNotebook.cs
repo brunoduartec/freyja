@@ -145,6 +145,7 @@ namespace Freyja.Prototype
             notebookView = view;
             notebookScroll = detailScroll = Vector2.zero;
             selectedEntry = null;
+            if (view == NotebookView.Map) SelectDestination();
             if (view == NotebookView.Questions && (PierObjective != null || leads.Count > 0)) return;
             for (int i = notebook.Count - 1; i >= 0; i--)
             {
@@ -165,18 +166,10 @@ namespace Freyja.Prototype
         internal bool NoticeRead { get; private set; }
         internal bool FirstMissionStarted { get; set; }
         internal bool CanShowObjective => CanExplore && !catMinimapOpen && PierObjective != null;
-        internal string PierObjective
-        {
-            get
-            {
-                if (!FirstMissionStarted) return null;
-                foreach (var entry in notebook)
-                    if (entry.Id == nameof(EntryId.IvoDeparture) ||
-                        (NoticeRead && entry.Id == nameof(EntryId.NextBoat))) return null;
-                return NoticeRead ? "Pergunte a Nuno quando sai o próximo barco."
-                    : "Examine o aviso de embarque no galpão do cais.";
-            }
-        }
+        internal FirstMission.Step MissionStep => FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
+            Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
+            cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"));
+        internal string PierObjective => FirstMissionStarted ? FirstMission.Objective(MissionStep) : null;
 
         private string LeadingQuestion
         {

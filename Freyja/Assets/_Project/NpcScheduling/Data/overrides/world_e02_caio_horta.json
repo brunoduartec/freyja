@@ -11,7 +11,7 @@
   "entries": [
     {
       "id": "e02_dar_comida_ao_lagarto",
-      "start": "09:00",
+      "start": "06:00",
       "end": "19:00",
       "activityId": "studio_amarrar",
       "targetId": "vida_lagarto"

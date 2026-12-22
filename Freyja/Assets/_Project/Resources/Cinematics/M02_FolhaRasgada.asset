@@ -23,6 +23,7 @@ MonoBehaviour:
     FromHour: 11
     ToHour: 15
     After: M01_DiscussaoNoCais
+    EarlyAfter: M01_VoltaPelaIlha
     HappensUnseen: 1
   anchor: {x: 366, y: 1.52, z: -50}
   objective: Artur deixou cair uma folha no cais.

@@ -1,6 +1,6 @@
 # 233 · M01 “Trinta e três”: a volta pela ilha
 
-*22/12/2026 · Proposta, aguardando aprovação. Continua o [plano de cinematics](../../PLANO-CINEMATICS.md) e a M01 do [plano de missões](../../Lore/plano_missoes.md).*
+*22/12/2026 · Aprovada em 22/12 e implementada, aguardando Play Mode ([tarefas](tasks.md)). Continua o [plano de cinematics](../../PLANO-CINEMATICS.md) e a M01 do [plano de missões](../../Lore/plano_missoes.md).*
 
 A primeira missão leva Nilo do cais ao largo, aos degraus, à horta e de volta, seguindo uma pergunta: por que Ivo vai embora? No fim, o jogador conhece o caminho principal, quem mora ali e como investigar. Hoje o objetivo some depois da conversa com Nuno, ainda no cais.
 
@@ -9,9 +9,9 @@ A primeira missão leva Nilo do cais ao largo, aos degraus, à horta e de volta,
 | # | Objetivo na tela | Conclui quando | Quem indica o próximo | Ensina |
 | --- | --- | --- | --- | --- |
 | 1 | Examine o aviso de embarque no galpão do cais. ✅ | Lê o aviso | C02 ✅ | Examinar |
-| 2 | Pergunte a Nuno quando sai o próximo barco. ✅ | `NextBoat` | Nuno: “Fale com Luana, a filha dele. Fica na sala comunitária, no largo.” | Conversar, caderno |
-| 3 | Suba ao largo e procure Luana na sala comunitária. | `Helena` | Luana: “Meu pai deve estar nos degraus.” ✅ | Caminho principal; Rosa e a rede (C03 ✅) |
-| 4 | Encontre Ivo nos degraus, a leste do largo. | `IvoDeparture` | Ivo: “Se passar pela horta, diga ao Mauro que o muro dele eu termino antes de ir.” | Usar o que descobriu para abrir outra pergunta |
+| 2 | Pergunte a Nuno quando sai o próximo barco. ✅ | `NextBoat` | Nuno: “Fale com Luana, a filha dele. Fica no salão comunitário, no largo.” | Conversar, caderno |
+| 3 | Suba ao largo e procure Luana no salão comunitário. | `Helena` | Luana: “Está nos degraus da nossa casa, subindo a trilha a oeste do largo.” | Caminho principal; Rosa e a rede (C03 ✅) |
+| 4 | Encontre Ivo nos degraus da casa dos Batista, a oeste do largo. | `IvoDeparture` | Ivo: “Se passar pela horta, diga ao Mauro que o muro dele eu termino antes de ir.” | Casas altas; usar o que descobriu para abrir outra pergunta |
 | 5 | Leve o recado de Ivo a Mauro, na horta. | Dá o recado | Mauro: “Antes de ir... Ele falou assim? Pergunte a Artur por que tanta pressa.” | Onde o lagarto vai aparecer, sem citá-lo |
 | 6 | Volte ao cais e procure Artur. | C04 acontece | A folha rasgada abre a M02 ✅ | Caminho de volta |
 
@@ -22,14 +22,18 @@ A primeira missão leva Nilo do cais ao largo, aos degraus, à horta e de volta,
 1. **Etapas pelo que o jogador sabe.** O objetivo é sempre a primeira etapa ainda não cumprida. Quem encontra Ivo ou Mauro antes não perde nada nem repete conversa. Nenhum lugar fica bloqueado.
 2. **Lara vai na frente** do cais ao largo depois da conversa com Nuno, para se Nilo ficar longe e segue a rotina dela ao chegar. Só nesse trecho.
 3. **Lembrete.** O objetivo aparece por 7 s quando muda, ao chegar a um lugar novo e após 40 s de exploração sem avanço. Fica sempre no caderno.
-4. **Mapa.** O destino atual ganha um círculo a tinta. Os lugares ganham nome quando são visitados ou citados numa conversa. Entra a sala comunitária, que falta hoje.
-5. **Relógio correndo.** A volta tem cerca de 260 m, 1 h do jogo só andando. Como ela acaba antes das 11h, **concluir a etapa 5 libera a C04 na hora**. Para quem ignora a missão, vale a janela atual, das 11h às 15h.
+4. **Mapa.** O destino atual ganha um círculo a tinta. Os lugares ganham nome quando são visitados ou citados numa conversa. Entram o salão comunitário e a casa dos Batista, que faltavam.
+5. **Relógio correndo.** A volta tem cerca de 300 m, pouco mais de 1 h do jogo só andando. Como ela acaba antes das 11h, **concluir a etapa 5 libera a C04 na hora**. Para quem ignora a missão, vale a janela atual, das 11h às 15h.
 
-## Decisões a aprovar
+## Decisões aprovadas
 
 - **Recado sobre o muro da horta**, como motivo para ir até Mauro. É conteúdo novo, coerente com o ofício de Ivo no GDD.
 - **C04 antes das 11h** para quem termina a volta. Sem isso, o jogador espera no cais.
 - **Lara como guia** no primeiro trecho. É a parte mais cara; sem ela, as falas, o lembrete e o mapa ainda guiam.
+
+## Correção durante a implementação
+
+A proposta punha Ivo nos degraus a leste do largo. Pela agenda, ele trabalha nos degraus da casa dos Batista, a oeste e a 17 m da horta. Os textos e o mapa seguem a agenda. “Salão comunitário” é o nome que o jogo já mostra na tela.
 
 ## Fora do escopo
 

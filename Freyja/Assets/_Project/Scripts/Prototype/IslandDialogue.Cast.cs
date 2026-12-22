@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Freyja.Prototype
 {
-    // Falas de ambiente do restante do elenco. Só as perguntas extras (Celina, nomes riscados, horta) registram pista no caderno.
+    // Falas de ambiente do restante do elenco. Só as perguntas extras (Celina, nomes riscados, horta, recado de Ivo) registram pista no caderno.
     public sealed partial class IslandDialogue
     {
         private IEnumerable<Resident> AmbientCast()
@@ -85,7 +85,10 @@ namespace Freyja.Prototype
                 "Ninguém está, até provar. Leve o pote de volta, o vidro não nasce em pé.");
             yield return Line("Mauro Neves", "Mauro", "Se for sobre os legumes, ainda dá para todo mundo.",
                 "Quer ajuda na horta?",
-                "Obrigado, eu me viro. Bom... se pegar aquele cesto. E aquele. E o outro.");
+                "Obrigado, eu me viro. Bom... se pegar aquele cesto. E aquele. E o outro.",
+                null, new Topic("Ivo disse que termina o seu muro antes de ir.",
+                    "Antes de ir... Ele falou assim? Pergunte a Artur por que tanta pressa.",
+                    EntryId.MauroMessage, clue: nameof(EntryId.IvoDeparture)));
             yield return Line("Duda Neves", "Duda", "Deixa eu adivinhar: avisaram para você ir embora.",
                 "Como você sabe?",
                 "É o bom-dia daqui. O boa-tarde é igual, só que mais nervoso.");

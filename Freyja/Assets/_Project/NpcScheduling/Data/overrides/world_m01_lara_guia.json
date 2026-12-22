@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "world_m01_lara_guia",
+  "npcId": "world_amiga_coral",
+  "priority": 90,
+  "conditions": {
+    "flags": {
+      "m01_lara_guia": true
+    }
+  },
+  "entries": [
+    {
+      "id": "m01_levar_nilo_ao_largo",
+      "start": "06:00",
+      "end": "19:00",
+      "activityId": "studio_conversar",
+      "targetId": "vida_vizinha"
+    }
+  ]
+}

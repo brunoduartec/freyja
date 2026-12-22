@@ -56,6 +56,7 @@ namespace Freyja.Prototype.Cinematics
         {
             Events = gameObject.AddComponent<WorldEventDirector>();
             Events.Init(this, panels, clock);
+            gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
         }
 
         private void Update()

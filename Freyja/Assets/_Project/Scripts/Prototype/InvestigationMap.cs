@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -8,9 +9,13 @@ namespace Freyja.Prototype
         {
             public readonly string Name, Description;
             public readonly Vector2 Position;
+            /// <summary>Nome no mapa: deslocamento em relação ao ponto e largura.</summary>
+            public readonly Rect Label;
 
-            public Landmark(string name, string description, float x, float z)
+            public Landmark(string name, string description, float x, float z,
+                float labelX = 8f, float labelY = 1f, float labelWidth = 78f)
             {
+                Label = new Rect(labelX, labelY, labelWidth, 25f);
                 Name = name;
                 Description = description;
                 Position = new Vector2(x, z);
@@ -21,10 +26,12 @@ namespace Freyja.Prototype
         {
             new("Píer", "O ponto de desembarque fica na ponta do cais.", -37f, -55f),
             new("Cais", "Da saída do píer, o caminho sobe em direção ao largo.", -32f, -41f),
-            new("Largo", "A praça fica no alto da subida do cais.", -2f, -3f),
-            new("Venda", "A banca fica no lado oeste do largo.", -8f, 0f),
-            new("Degraus", "Os degraus de pedra ficam a leste do largo.", 11f, 3f),
-            new("Horta", "Mauro cuida dos canteiros ao lado da casa dos Neves.", -19f, 28f)
+            new("Largo", "A praça fica no alto da subida do cais.", -2f, -3f, -82f, 4f),
+            new("Venda", "A banca fica no lado oeste do largo.", -8f, 0f, -78f, -30f),
+            new("Degraus", "Os degraus de pedra ficam a leste do largo.", 11f, 3f, 8f, -30f, 94f),
+            new("Horta", "Mauro cuida dos canteiros ao lado da casa dos Neves.", -19f, 28f, 8f, -14f),
+            new("Salão comunitário", "A escola e o salão ficam no lado leste do largo.", 13f, -5f, 8f, 1f, 134f),
+            new("Casa dos Batista", "Ivo, Helena e Luana moram no alto da trilha a oeste do largo.", -35f, 22f, -40f, 6f, 124f)
         };
 
         // The routes are simplified from the scene roads and their navigation waypoints.
@@ -52,6 +59,46 @@ namespace Freyja.Prototype
         private int selectedLandmark;
         private Texture2D mapDrawing;
 
+        private const float VisitDistance = 7f;
+        // Lugares que o jogador já sabe nomear, por ter ido ou por alguém ter citado (spec 233).
+        private readonly HashSet<string> namedPlaces = new() { "Píer", "Cais" };
+        private readonly HashSet<string> visitedPlaces = new() { "Píer", "Cais" };
+
+        internal void NamePlace(string place)
+        {
+            if (place != null) namedPlaces.Add(place);
+        }
+
+        /// <summary>Anota o lugar onde o jogador está. Verdadeiro na primeira visita.</summary>
+        internal bool VisitPlace(Vector3 position)
+        {
+            Landmark place = FindNearestLandmark(position);
+            var spot = new Vector2(position.x - IslandEast, position.z);
+            if ((place.Position - spot).sqrMagnitude > VisitDistance * VisitDistance || !visitedPlaces.Add(place.Name)) return false;
+            namedPlaces.Add(place.Name);
+            return true;
+        }
+
+        private static string MentionedPlace(EntryId entry) => entry switch
+        {
+            EntryId.NextBoat => "Largo",
+            EntryId.Helena => "Casa dos Batista",
+            EntryId.IvoDeparture => "Horta",
+            EntryId.RosaGarden => "Horta",
+            _ => null
+        };
+
+        private int Destination => PierObjective == null ? -1 :
+            System.Array.FindIndex(Landmarks, landmark => landmark.Name == FirstMission.Place(MissionStep));
+
+        private void SelectDestination()
+        {
+            int destination = Destination;
+            if (destination < 0) return;
+            NamePlace(Landmarks[destination].Name);
+            selectedLandmark = destination;
+        }
+
         private static Landmark FindNearestLandmark(Vector3 origin)
         {
             var position = new Vector2(origin.x - IslandEast, origin.z);
@@ -70,6 +117,7 @@ namespace Freyja.Prototype
         private void DrawMap(Rect bounds)
         {
             var map = new Rect(bounds.x + 26f, bounds.y + 73f, 337f, 367f);
+            int destination = Destination;
             if (Event.current.type == EventType.Repaint)
             {
                 if (mapDrawing == null && Terrain.activeTerrain != null)
@@ -105,6 +153,8 @@ namespace Freyja.Prototype
                     Fill(new Rect(point.x - radius, point.y - radius, 2f * radius, 2f * radius), BlueInk);
                 }
 
+                if (destination >= 0) DrawInkRing(Project(map, Landmarks[destination].Position), 11f);
+
                 Vector3 position = player.position;
                 Vector2 playerPoint = Project(map, new Vector2(position.x - IslandEast, position.z));
                 Fill(new Rect(playerPoint.x - 5f, playerPoint.y - 5f, 10f, 10f), PaperLight);
@@ -116,9 +166,10 @@ namespace Freyja.Prototype
             for (int i = 0; i < Landmarks.Length; i++)
             {
                 Vector2 point = Project(map, Landmarks[i].Position);
-                float x = point.x + (i == 3 ? -78f : 8f);
-                float y = point.y + (i is 3 or 4 ? -30f : 1f);
-                if (GUI.Button(new Rect(x, y, i == 4 ? 94f : 78f, 25f), Landmarks[i].Name,
+                if (!namedPlaces.Contains(Landmarks[i].Name)) continue;
+                Rect label = Landmarks[i].Label;
+                label.position += point;
+                if (GUI.Button(label, Landmarks[i].Name,
                     selectedLandmark == i ? paperSelected : paperButton))
                     selectedLandmark = i;
             }
@@ -132,6 +183,11 @@ namespace Freyja.Prototype
 
             Fill(new Rect(detail.x + 4f, map.yMax - 86f, 8f, 8f), PlayerInk);
             GUI.Label(new Rect(detail.x + 21f, map.yMax - 91f, 155f, 22f), "Sua posição", paperSmall);
+            if (destination >= 0)
+            {
+                if (Event.current.type == EventType.Repaint) DrawInkRing(new Vector2(detail.x + 8f, map.yMax - 104f), 6f);
+                GUI.Label(new Rect(detail.x + 21f, map.yMax - 113f, 155f, 22f), "Destino", paperSmall);
+            }
             if (GUI.Button(new Rect(detail.x, map.yMax - 34f, 184f, 34f),
                 "‹  Voltar ao caderno", paperButton))
                 SelectNotebookView(NotebookView.Questions);
@@ -212,6 +268,19 @@ namespace Freyja.Prototype
             Fill(new Rect(position.x - 3.3f, position.y + 1f, 6.6f, 3.5f), PaperLight);
             DrawInkLine(left, roof, 1.8f, ink);
             DrawInkLine(roof, right, 1.8f, ink);
+        }
+
+        private static void DrawInkRing(Vector2 center, float radius)
+        {
+            const int sides = 16;
+            Vector2 previous = center + Vector2.right * radius;
+            for (int i = 1; i <= sides; i++)
+            {
+                float angle = i * 2f * Mathf.PI / sides;
+                Vector2 next = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                DrawInkLine(previous, next, 2f, PlayerInk);
+                previous = next;
+            }
         }
 
         private static void DrawInkLine(Vector2 start, Vector2 end, float width, Color color)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Freyja.Environment;
 using UnityEngine;
 
 namespace Freyja.Prototype.Cinematics
@@ -117,6 +118,8 @@ namespace Freyja.Prototype.Cinematics
             [Range(0f, 24f)] public float FromHour, ToHour;
             [Tooltip("Id da cena que precisa ter tocado antes.")]
             public string After;
+            [Tooltip("Id da cena ou do marco que dispensa a hora inicial da janela, no mesmo dia. Vazio ignora.")]
+            public string EarlyAfter;
             [Tooltip("Se a janela de horário acabar sem o jogador no lugar, o fato acontece sem câmera e deixa o rastro.")]
             public bool HappensUnseen;
 
@@ -138,7 +141,12 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>Valem a cena anterior e o horário, sem olhar o lugar.</summary>
             public bool Due(float hour, HashSet<string> played) =>
                 (string.IsNullOrEmpty(After) || played.Contains(After)) &&
-                (!HasHours || (FromHour < ToHour ? hour >= FromHour && hour < ToHour : hour >= FromHour || hour < ToHour));
+                (!HasHours || Early(hour, played) ||
+                    (FromHour < ToHour ? hour >= FromHour && hour < ToHour : hour >= FromHour || hour < ToHour));
+
+            private bool Early(float hour, HashSet<string> played) =>
+                !string.IsNullOrEmpty(EarlyAfter) && FromHour < ToHour && hour >= CoastalDayNight.DayStart && hour < ToHour &&
+                played.Contains(EarlyAfter);
 
             /// <summary>
             /// A janela abriu e acabou de se fechar sem a cena. <paramref name="open"/> guarda se ela esteve aberta: quem só

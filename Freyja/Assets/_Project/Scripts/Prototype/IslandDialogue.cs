@@ -18,7 +18,7 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
-        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden }
+        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden, MauroMessage }
         private enum EntryKind { Depoimento, Observação }
 
         private sealed class Topic
@@ -132,11 +132,11 @@ namespace Freyja.Prototype
             {
                 new Resident(nuno, "Nuno Pires", "RetratoNuno", "Se é sobre o barco, fale baixo, por favor.",
                     new Topic("Quando sai o próximo barco?",
-                        "O barco do continente volta antes do nascimento. Artur e eu combinamos de pôr Ivo a bordo nessa viagem.",
+                        "O barco do continente volta antes do nascimento. Artur e eu combinamos de pôr Ivo a bordo nessa viagem. Fale com Luana, a filha dele. Fica no salão comunitário, no largo.",
                         EntryId.NextBoat)),
                 new Resident(luana, "Luana Batista", "RetratoLuana", "Se está procurando meu pai, deve estar nos degraus.",
                     new Topic("Como está Helena?",
-                        "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora.",
+                        "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora. Fale com ele. Está nos degraus da nossa casa, subindo a trilha a oeste do largo.",
                         EntryId.Helena)),
                 new Resident(ivo, "Ivo Batista", "RetratoIvo", "Cuidado com a beirada. Ainda falta firmar umas pedras.",
                     new Topic("O que você está fazendo?",
@@ -144,7 +144,7 @@ namespace Freyja.Prototype
                     new Topic("Observar a manga",
                         "Uma tira de pano azul está presa à manga de Ivo.", EntryId.BlueRibbon, EntryKind.Observação),
                     new Topic("Por que você precisa partir antes do nascimento?",
-                        "O bebê passa a contar quando nasce. A vila já me escolheu para partir antes. Queria estar aqui com Helena e Luana quando ele chegasse.",
+                        "O bebê passa a contar quando nasce. A vila já me escolheu para partir antes. Queria estar aqui com Helena e Luana quando ele chegasse. Se passar pela horta, diga ao Mauro que o muro dele eu termino antes de ir.",
                         EntryId.IvoDeparture))
             };
             var everyone = new List<Resident>(residents);
@@ -248,6 +248,8 @@ namespace Freyja.Prototype
             OpenConversation(nearby);
             return true;
         }
+
+        internal void Announce(string message) => ShowExplorationNotice(message);
 
         private void ShowExplorationNotice(string message)
         {
@@ -379,6 +381,7 @@ namespace Freyja.Prototype
             if (!observation) AddLine(LineKind.Question, topic.Question);
             AddLine(observation ? LineKind.Observation : LineKind.Speech, topic.Answer, registered);
             askedTopics.Add(topic);
+            NamePlace(MentionedPlace(topic.Entry));
             if (topic.Scene != null) CloseLead(topic.Scene);
             if (topic.Clue != null) CloseLead(topic.Clue);
             // Perguntado na horta, Caio responde também ao rastro (spec 232).

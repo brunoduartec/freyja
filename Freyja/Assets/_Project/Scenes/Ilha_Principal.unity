@@ -211307,6 +211307,7 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 1f9f4f4585fce4308896ecc06962f1f0, type: 3}
   overrides:
   - {fileID: 4900000, guid: d5010ce9b1cfd4bcba4056f644d9f41b, type: 3}
+  - {fileID: 4900000, guid: e823a5f801cc4a979194a33676e06600, type: 3}
   activityRecipes: {fileID: 4900000, guid: 38ac62a08a8e14ba28de896743f1a547, type: 3}
 --- !u!114 &1507063682
 MonoBehaviour:

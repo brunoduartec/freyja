@@ -86,8 +86,11 @@ namespace Freyja.Prototype
         {
             if (dialogue == null || boardingNotice == null) return;
             dialogue.FirstMissionStarted = true;
-            objectiveSeconds = dialogue.PierObjective != null ? 7f : 0f;
+            RemindObjective();
         }
+
+        /// <summary>Mostra o objetivo atual assim que o jogador estiver explorando.</summary>
+        internal void RemindObjective() => objectiveSeconds = dialogue.PierObjective != null ? 7f : 0f;
 
         public string InspectionAction
         {
@@ -324,20 +327,22 @@ namespace Freyja.Prototype
         private void DrawFirstMission()
         {
             float unit = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
-            var box = new Rect(22 * unit, 54 * unit, 399 * unit, 76 * unit);
             Color previous = GUI.color;
             GUI.color = new Color(1, 1, 1, Mathf.Clamp01(objectiveSeconds * 2f));
             objectiveTitle ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = IslandUiArt.Blue } };
-            objectiveText ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = Ivory } };
+            objectiveText ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = Ivory }, wordWrap = true };
             objectiveTitle.fontSize = Mathf.RoundToInt(20 * unit);
             objectiveText.fontSize = Mathf.RoundToInt(18 * unit);
+            var objective = new GUIContent(dialogue.PierObjective);
+            float textWidth = 372 * unit, textHeight = objectiveText.CalcHeight(objective, textWidth);
+            var box = new Rect(22 * unit, 54 * unit, 399 * unit, Mathf.Max(76 * unit, textHeight + 49 * unit));
             IslandUiArt.Fill(box, new Color(Navy.r, Navy.g, Navy.b, Navy.a * GUI.color.a));
             IslandUiArt.Fill(new Rect(box.x, box.y, 3 * unit, box.height), IslandUiArt.Blue * GUI.color);
             box.x += 15 * unit;
             box.y += 8 * unit;
             GUI.Label(box, "Trinta e três", objectiveTitle);
             box.y += 29 * unit;
-            GUI.Label(box, dialogue.PierObjective, objectiveText);
+            GUI.Label(new Rect(box.x, box.y, textWidth, textHeight), objective, objectiveText);
             GUI.color = previous;
         }
 
