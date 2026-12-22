@@ -16,6 +16,7 @@ namespace Freyja.Prototype
         private const float RevealSeconds = 46f;
         private const float MourningSeconds = 50f;
         private const float TensionSeconds = 30f;
+        private const float BaseMusicVolume = 0.14f;
 
         private CaisSessionController session;
         private IslandInterfacePanels panels;
@@ -102,9 +103,9 @@ namespace Freyja.Prototype
             if (openingPlaying) return; // A abertura tem a própria tempestade.
             float level = (indoors ? 0.55f : 1f) * (muffled ? 0.7f : 1f) * (transitionPlaying ? 0.6f : 1f);
             float night = 1f - day;
-            FreyjaAudio.SetBed("Mar_Dia", 0.55f * day * level);
+            FreyjaAudio.SetBed("Mar_Dia", 0.3f * day * level);
             FreyjaAudio.SetBed("Campo_Vento", 0.32f * day * level);
-            FreyjaAudio.SetBed("Mar_Noite", 0.5f * night * level);
+            FreyjaAudio.SetBed("Mar_Noite", 0.28f * night * level);
             FreyjaAudio.SetBed("Noite_Grilos", 0.42f * night * level);
 
             // Água batendo no cais, mais forte perto do galpão do aviso.
@@ -114,7 +115,7 @@ namespace Freyja.Prototype
             if (pier != null && listener != null)
             {
                 float distance = Vector3.Distance(listener.position, pier.position);
-                FreyjaAudio.SetBed("Cais_Agua", 0.5f * Mathf.Clamp01(1f - distance / 45f) * level);
+                FreyjaAudio.SetBed("Cais_Agua", 0.3f * Mathf.Clamp01(1f - distance / 45f) * level);
             }
         }
 
@@ -130,8 +131,13 @@ namespace Freyja.Prototype
             else if (confronting) FreyjaAudio.SetMusic("Investigacao_InvestigationTheme", 0.45f, 2.5f);
             else if (thinking) FreyjaAudio.SetMusic("Caderno_Intervention_SemMelodia", 0.42f, 2.5f);
             else if (now < tensionUntil) FreyjaAudio.SetMusic("Tensao_Drone", 0.5f, 3f);
-            else if (!transitionPlaying && panel == Panel.None && day < 0.5f)
-                FreyjaAudio.SetMusic("Noite_Mysterious", 0.3f * (1f - day * 2f), 6f);
+            else if (!transitionPlaying)
+            {
+                // Música ambiente sempre presente e bem baixa: de dia o piano do caderno (que só cresce ao
+                // abrir o caderno), à noite Mysterious. Um cruza com o outro no amanhecer e no anoitecer.
+                FreyjaAudio.SetMusic("Caderno_Intervention_SemMelodia", BaseMusicVolume * day, 6f);
+                FreyjaAudio.SetMusic("Noite_Mysterious", BaseMusicVolume * (1f - day), 6f);
+            }
         }
 
         private void UpdateGulls(float day)

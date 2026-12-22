@@ -78,14 +78,15 @@ namespace Freyja.EditorTools.Audio
                     panels.GetType().GetMethod("Close", Private)!.Invoke(panels, new object[] { true });
                     break;
                 case 1:
-                    Expect("exploração de dia sem música", !Layers().Any(IsMusic));
+                    Expect("exploração de dia: música ambiente baixa", Volume("Caderno_Intervention_SemMelodia") is > 0f and < 0.2f);
+                    Expect("exploração de dia: mar abaixo de 0,35", Volume("Mar_Dia") is > 0f and < 0.35f);
                     Expect("exploração: vento", Layers().Contains("Campo_Vento"));
                     // Em batch o cursor não é capturado e OpenNotebook recusa; abre o caderno direto.
                     if (!dialogue.OpenNotebook())
                         dialogue.GetType().GetField("readingNotebook", Private)!.SetValue(dialogue, true);
                     break;
                 case 2:
-                    Expect("caderno: música de pensar", Layers().Contains("Caderno_Intervention_SemMelodia"));
+                    Expect("caderno: música de pensar sobe", Volume("Caderno_Intervention_SemMelodia") > 0.3f);
                     Expect("caderno: ambiente abafado", FreyjaAudio.AmbientCutoff < 1000f);
                     dialogue.RegisterObservedClue("T228", "Teste", "Cais", "Teste de áudio");
                     break;
@@ -106,8 +107,11 @@ namespace Freyja.EditorTools.Audio
             }
         }
 
-        private static bool IsMusic(string layer) => layer is "Titulo_SpookyWaltz" or "Caderno_Intervention_SemMelodia"
-            or "Noite_Mysterious" or "Investigacao_InvestigationTheme" or "Tensao_Drone";
+        private static float Volume(string layer)
+        {
+            Transform child = GameObject.Find("FreyjaAudio")?.transform.Find(layer);
+            return child != null ? child.GetComponent<AudioSource>().volume : 0f;
+        }
 
         private static HashSet<string> Layers()
         {

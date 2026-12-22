@@ -8,7 +8,7 @@ O jogador deve sentir a ilha viva e desconfiar dela. O ambiente vem primeiro. A 
 
 ## Princípios
 
-1. **Silêncio é recurso.** Na exploração de dia não toca música, só ambiente. Quando a música entra, o jogador percebe.
+1. **Música ambiente sempre baixinha.** De dia toca o piano de *Intervention* sem melodia, e à noite *Mysterious*, sempre a 14% do volume. A música só cresce em momentos de pensar, confrontar ou revelar. *(Ajuste de 21/12, a pedido do usuário: o mar estava alto demais e faltava música de fundo. O mar baixou para 0,30 de dia e 0,28 à noite, e o cais para 0,30.)*
 2. **A tensão começa no ambiente.** Antes do drone, o mundo falha: as gaivotas param, o mar recua e o sino toca fora de hora.
 3. **Toda descoberta tem som próprio.** Anotar uma pista é o som mais reconhecível do jogo.
 4. **Menus abafam o mundo sem desligá-lo.** Com o caderno ou a pausa abertos, o ambiente continua com filtro passa-baixa e volume menor.
