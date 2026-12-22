@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "world_e02_caio_horta",
+  "npcId": "world_caio_marcal",
+  "priority": 90,
+  "conditions": {
+    "flags": {
+      "e02_caio_horta": true
+    }
+  },
+  "entries": [
+    {
+      "id": "e02_dar_comida_ao_lagarto",
+      "start": "09:00",
+      "end": "19:00",
+      "activityId": "studio_amarrar",
+      "targetId": "vida_lagarto"
+    }
+  ]
+}

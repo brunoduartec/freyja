@@ -170292,6 +170292,7 @@ MonoBehaviour:
   sky: {fileID: 2100000, guid: 53c83a2308a874ebf80041b7740f2869, type: 2}
   hour: 7.9
   cycleSeconds: 96
+  daySecondsPerHour: 25
   advanceClock: 1
   sunriseAzimuth: 155
 --- !u!23 &1210699684 stripped
@@ -211304,7 +211305,8 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 13d58fd8e928b4144b93e6244fcd4093, type: 3}
   - {fileID: 4900000, guid: 857502417b35142ad947c1ba771a9bc5, type: 3}
   - {fileID: 4900000, guid: 1f9f4f4585fce4308896ecc06962f1f0, type: 3}
-  overrides: []
+  overrides:
+  - {fileID: 4900000, guid: d5010ce9b1cfd4bcba4056f644d9f41b, type: 3}
   activityRecipes: {fileID: 4900000, guid: 38ac62a08a8e14ba28de896743f1a547, type: 3}
 --- !u!114 &1507063682
 MonoBehaviour:

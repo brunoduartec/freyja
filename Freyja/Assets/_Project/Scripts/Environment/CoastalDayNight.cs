@@ -14,7 +14,10 @@ namespace Freyja.Environment
         [SerializeField] private Light sun;
         [SerializeField] private Material sky;
         [SerializeField, Range(0f, 24f)] private float hour = 9f;
+        [Tooltip("Duração de 24 h no ritmo da noite.")]
         [SerializeField, Min(1f)] private float cycleSeconds = 96f;
+        [Tooltip("Segundos por hora das 6h às 18h, quando se investiga (spec 232).")]
+        [SerializeField, Min(.1f)] private float daySecondsPerHour = 25f;
         [SerializeField] private bool advanceClock = true;
         [SerializeField, Range(0f, 360f)] private float sunriseAzimuth = 155f;
 #if UNITY_EDITOR
@@ -25,6 +28,8 @@ namespace Freyja.Environment
             editorCalendarRate = value == 5f || value == 10f ? value : 1f;
         }
 #endif
+
+        public const float DayStart = 6f, DayEnd = 18f;
 
         public float Hour => Mathf.Repeat(hour, 24f);
         public bool IsPaused { get; set; }
@@ -128,11 +133,28 @@ namespace Freyja.Environment
             calendarDelta *= editorCalendarRate;
 #endif
             if (advanceClock && !IsPaused)
-                hour = Mathf.Repeat(hour + calendarDelta * 24f / Mathf.Max(1f, cycleSeconds), 24f);
+                hour = Advance(hour, calendarDelta, daySecondsPerHour, Mathf.Max(1f, cycleSeconds) / 24f);
 
             // Em voltas do céu: cada camada gira um número inteiro de vezes, então o reinício não salta.
             cloudTravel = Mathf.Repeat(cloudTravel + delta * CloudTurnsPerSecond, 1f);
             ApplyLighting();
+        }
+
+        /// <summary>Avança o relógio trocando de ritmo exatamente às 6h e às 18h, mesmo num quadro longo.</summary>
+        public static float Advance(float from, float seconds, float daySeconds, float nightSeconds)
+        {
+            float now = Mathf.Repeat(from, 24f);
+            for (int guard = 0; seconds > 0f && guard < 64; guard++)
+            {
+                bool day = now >= DayStart && now < DayEnd;
+                float rate = Mathf.Max(.01f, day ? daySeconds : nightSeconds);
+                float limit = day ? DayEnd : now < DayStart ? DayStart : 24f;
+                float needed = (limit - now) * rate;
+                if (seconds < needed) return now + seconds / rate;
+                seconds -= needed;
+                now = limit >= 24f ? 0f : limit;
+            }
+            return now;
         }
 
         private void OnDisable()

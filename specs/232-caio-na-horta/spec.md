@@ -1,6 +1,6 @@
 # 232 · E02 “Caio na horta”
 
-*22/12/2026 · Aguardando aprovação. Continua o [plano de cinematics](../../PLANO-CINEMATICS.md) depois da C04 ([231](../231-folha-rasgada/spec.md)).*
+*22/12/2026 · Aprovada em 22/12. Continua o [plano de cinematics](../../PLANO-CINEMATICS.md) depois da C04 ([231](../231-folha-rasgada/spec.md)).*
 
 Depois que o pai o manda para o barco, Caio atravessa a ilha sozinho e se ajoelha num canteiro para dar comida ao lagarto rosa. Quem o segue descobre o animal que cura Artur. É o primeiro evento no mundo: o jogador não perde o controle.
 

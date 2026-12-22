@@ -18,7 +18,7 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
-        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames }
+        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden }
         private enum EntryKind { Depoimento, Observação }
 
         private sealed class Topic
@@ -31,9 +31,12 @@ namespace Freyja.Prototype
             public readonly string Scene;
             /// <summary>Id do registro do caderno que libera a pergunta; nulo, sempre disponível.</summary>
             public readonly string Clue;
+            /// <summary>Outra condição para a pergunta aparecer; nulo, sempre disponível.</summary>
+            public readonly System.Func<bool> When;
 
             public Topic(string question, string answer, EntryId entry = EntryId.None,
-                EntryKind kind = EntryKind.Depoimento, string scene = null, string clue = null)
+                EntryKind kind = EntryKind.Depoimento, string scene = null, string clue = null,
+                System.Func<bool> when = null)
             {
                 Question = question;
                 Answer = answer;
@@ -41,6 +44,7 @@ namespace Freyja.Prototype
                 Kind = kind;
                 Scene = scene;
                 Clue = clue;
+                When = when;
             }
         }
 
@@ -353,6 +357,7 @@ namespace Freyja.Prototype
 
         private bool IsAvailable(Topic topic)
         {
+            if (topic.When != null && !topic.When()) return false;
             if (topic.Clue != null) return notebook.Exists(entry => entry.Id == topic.Clue);
             if (topic.Scene != null) return cinematics != null && cinematics.HasPlayed(topic.Scene);
             return topic.Entry != EntryId.IvoDeparture || (Knows(EntryId.NextBoat) && Knows(EntryId.Helena));
@@ -376,6 +381,8 @@ namespace Freyja.Prototype
             askedTopics.Add(topic);
             if (topic.Scene != null) CloseLead(topic.Scene);
             if (topic.Clue != null) CloseLead(topic.Clue);
+            // Perguntado na horta, Caio responde também ao rastro (spec 232).
+            if (topic.Entry == EntryId.CaioLizard) CloseLead("E15");
             FocusNextTopic();
         }
 

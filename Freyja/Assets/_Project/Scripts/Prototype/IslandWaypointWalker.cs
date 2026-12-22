@@ -86,6 +86,17 @@ namespace Freyja.Prototype
         public Vector3 Direction => movementDirection;
         public float NoProgressSeconds => noProgressSeconds;
         public float ElapsedSeconds => elapsedSeconds;
+        /// <summary>Tempo da rota atual sem nenhum desvio.</summary>
+        public float RouteSeconds
+        {
+            get
+            {
+                Vector3[] corners = PathCorners;
+                float length = 0f;
+                for (int i = 1; i < corners.Length; i++) length += Vector3.Distance(corners[i - 1], corners[i]);
+                return agent != null && agent.speed > 0f ? length / agent.speed : 0f;
+            }
+        }
         public string LastReason => lastReason;
 
         private void Awake() => EnsureNavigationComponentsInitialized();

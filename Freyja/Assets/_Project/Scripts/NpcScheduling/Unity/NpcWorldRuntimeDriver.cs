@@ -27,6 +27,9 @@ namespace Freyja.NpcScheduling.Unity
         private WorldClockProjection projection;
         private WorldContextSnapshot worldContext;
         private GameTimeSnapshot currentTime;
+        // Sinais do dia (spec 232): ligam exceções de rotina e apagam na virada.
+        private readonly Dictionary<string, bool> dayFlags = new Dictionary<string, bool>(StringComparer.Ordinal);
+        private int dayFlagsDay;
         private bool hostsValidated;
         private bool deferHostValidation;
         private int lastStatusDay = -1;
@@ -72,10 +75,23 @@ namespace Freyja.NpcScheduling.Unity
                     ports.HomePosition = points.Find("Home_" + host.NpcId);
         }
 
+        /// <summary>Liga um sinal até o fim do dia. As exceções de rotina que dependem dele passam a valer no próximo quadro.</summary>
+        public void RaiseForToday(string flag)
+        {
+            if (String.IsNullOrWhiteSpace(flag)) return;
+            dayFlags[flag] = true;
+            dayFlagsDay = currentTime?.AbsoluteDay ?? 1;
+            RefreshContext();
+        }
+
+        private void RefreshContext() =>
+            worldContext = new WorldContextSnapshot(String.IsNullOrWhiteSpace(weather) ? "clear" : weather, dayFlags);
+
         private void OnEnable()
         {
             projection = new WorldClockProjection();
-            worldContext = new WorldContextSnapshot(String.IsNullOrWhiteSpace(weather) ? "clear" : weather, null);
+            dayFlags.Clear();
+            RefreshContext();
             currentTime = null;
             lastStatusDay = -1;
             lastStatusMinute = -1;
@@ -112,6 +128,11 @@ namespace Freyja.NpcScheduling.Unity
             }
 
             currentTime = time;
+            if (dayFlags.Count > 0 && time.AbsoluteDay != dayFlagsDay)
+            {
+                dayFlags.Clear();
+                RefreshContext();
+            }
             UpdateStatus(time);
 #if UNITY_EDITOR
             PublishLiveStateIfDue(time);

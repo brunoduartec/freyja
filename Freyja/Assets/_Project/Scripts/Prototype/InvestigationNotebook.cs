@@ -80,7 +80,8 @@ namespace Freyja.Prototype
         internal void RegisterReading(ReadableClue clue)
         {
             if (!string.IsNullOrEmpty(clue.Scene)) CloseLead(clue.Scene);
-            if (RegisterObservedClue(clue.Id, clue.Source, clue.Location, clue.Fact)) AddLead(clue.Id, clue.Lead);
+            bool answered = clue.Id == "E15" && Knows(EntryId.CaioLizard);
+            if (RegisterObservedClue(clue.Id, clue.Source, clue.Location, clue.Fact) && !answered) AddLead(clue.Id, clue.Lead);
         }
 
         private void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);

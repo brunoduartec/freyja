@@ -510,7 +510,7 @@ namespace Freyja.Prototype
             IslandUiArt.Fill(bounds, IslandUiArt.Blue);
             bounds = new Rect(bounds.x+1, bounds.y+1, bounds.width-2, bounds.height-2);
             Begin(bounds, Navy);
-            GUILayout.Label($"Entregar a lagarta a {recipient}?", heading);
+            GUILayout.Label($"Entregar o lagarto a {recipient}?", heading);
             if (evidence.Length != 0)
             {
                 GUILayout.Label("Pistas que sustentam sua decisão", line);

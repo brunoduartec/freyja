@@ -36,6 +36,8 @@ namespace Freyja.Prototype.Cinematics
         private bool skipped;
         private float nextCheck, restUntil, startedAt, shade;
 
+        /// <summary>Eventos que acontecem com o jogador no controle (spec 232).</summary>
+        internal WorldEventDirector Events { get; private set; }
         public bool IsPlaying => take != null;
         public bool HasPlayed(string id) => played.Contains(id);
         public void MarkPlayed(string id) => played.Add(id);
@@ -48,6 +50,12 @@ namespace Freyja.Prototype.Cinematics
                 waiting.Add(script);
                 windows.Add(false);
             }
+        }
+
+        private void Start()
+        {
+            Events = gameObject.AddComponent<WorldEventDirector>();
+            Events.Init(this, panels, clock);
         }
 
         private void Update()
@@ -123,7 +131,7 @@ namespace Freyja.Prototype.Cinematics
 
             var lingering = new List<NpcActivityController>();
             foreach (CinematicScript.Actor role in script.Actors)
-                if (role.Stays && take.Actor(role.Role) is { } actor) Settle(role.Role, cast[role.Role], actor.transform, lingering);
+                if (role.Stays && take.Actor(role.Role) is { } actor) Settle(role.Role, cast[role.Role], actor.transform, role.Leaves ? null : lingering);
             if (skipped) panels.Dialogue.AddLead(script.Id, script.Objective);
             Release();
             Leave(script);
@@ -171,10 +179,12 @@ namespace Freyja.Prototype.Cinematics
             }
             var routine = original.GetComponentInParent<NpcActivityController>();
             if (routine == null || !routine.isActiveAndEnabled) return;
-            if (routine.CancelExternal("cinematic") != null) lingering.Add(routine);
+            bool cancelled = routine.CancelExternal("cinematic") != null;
+            if (cancelled) lingering?.Add(routine);
             if (!routine.TryGetComponent(out NavMeshAgent agent) || !agent.enabled || !agent.Warp(spot.position))
                 routine.transform.position = spot.position;
             routine.transform.rotation = spot.rotation;
+            if (cancelled && lingering == null && routine.CurrentIntent != null) routine.Resume(routine.CurrentIntent);
         }
 
         /// <summary>Modelos que o jogador conhece, um por papel do roteiro.</summary>

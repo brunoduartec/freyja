@@ -23,7 +23,8 @@ namespace Freyja.Prototype
             new("Cais", "Da saída do píer, o caminho sobe em direção ao largo.", -32f, -41f),
             new("Largo", "A praça fica no alto da subida do cais.", -2f, -3f),
             new("Venda", "A banca fica no lado oeste do largo.", -8f, 0f),
-            new("Degraus", "Os degraus de pedra ficam a leste do largo.", 11f, 3f)
+            new("Degraus", "Os degraus de pedra ficam a leste do largo.", 11f, 3f),
+            new("Horta", "Mauro cuida dos canteiros ao lado da casa dos Neves.", -19f, 28f)
         };
 
         // The routes are simplified from the scene roads and their navigation waypoints.
@@ -44,6 +45,8 @@ namespace Freyja.Prototype
             new(-2, 25)
         };
 
+        // A ilha fica 400 m a leste da origem da cena; o mapa conta a partir do centro dela.
+        private const float IslandEast = 400f;
         private const float MapWest = -73f, MapEast = 72f, MapSouth = -69f, MapNorth = 70f;
         private static readonly Color32 PlayerInk = new Color32(135, 55, 38, 255);
         private int selectedLandmark;
@@ -51,7 +54,7 @@ namespace Freyja.Prototype
 
         private static Landmark FindNearestLandmark(Vector3 origin)
         {
-            var position = new Vector2(origin.x, origin.z);
+            var position = new Vector2(origin.x - IslandEast, origin.z);
             Landmark closest = Landmarks[0];
             float distance = float.PositiveInfinity;
             foreach (Landmark landmark in Landmarks)
@@ -103,7 +106,7 @@ namespace Freyja.Prototype
                 }
 
                 Vector3 position = player.position;
-                Vector2 playerPoint = Project(map, new Vector2(position.x, position.z));
+                Vector2 playerPoint = Project(map, new Vector2(position.x - IslandEast, position.z));
                 Fill(new Rect(playerPoint.x - 5f, playerPoint.y - 5f, 10f, 10f), PaperLight);
                 Fill(new Rect(playerPoint.x - 3.5f, playerPoint.y - 3.5f, 7f, 7f), PlayerInk);
             }

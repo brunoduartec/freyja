@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Freyja.Prototype
 {
-    // Falas de ambiente do restante do elenco. Só as perguntas extras (Celina, nomes riscados) registram pista no caderno.
+    // Falas de ambiente do restante do elenco. Só as perguntas extras (Celina, nomes riscados, horta) registram pista no caderno.
     public sealed partial class IslandDialogue
     {
         private IEnumerable<Resident> AmbientCast()
@@ -39,13 +39,24 @@ namespace Freyja.Prototype
                     EntryId.Celina, scene: "M01_RedeDeCelina"),
                 new Topic("Artur riscou nomes no caderno?",
                     "Ele sempre confere o caderno antes do café. Hoje não conferiu. Só riscou nomes. Gente que está aqui.",
-                    EntryId.RosaCrossedNames, clue: "E11"));
+                    EntryId.RosaCrossedNames, clue: "E11"),
+                new Topic("Onde está Caio?", "Quando o pai fica assim, ele some pra horta do Mauro.",
+                    EntryId.RosaGarden, when: () => cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada")));
             yield return Line("Caio Marçal", "Caio", "Precisa de alguma coisa no cais? Eu resolvo!",
                 "Sabe amarrar um barco?",
                 "De olhos fechados. Só não conte ao meu pai do barco que fugiu na terça.",
                 null, new Topic("Seu nome está riscado nesta folha.",
                     "Foi meu pai. Me mandou voltar pro barco. Nem me chamou pelo nome.",
-                    EntryId.CaioSentAway, clue: "E11"));
+                    EntryId.CaioSentAway, clue: "E11"),
+                new Topic("O que você está fazendo aqui?",
+                    "Dando comida pro lagarto. O rosa. Meu pai diz que é bobagem. Antes ele vinha comigo.",
+                    EntryId.CaioLizard, when: () => cinematics != null && cinematics.Events != null &&
+                        cinematics.Events.IsThere("Caio Marçal")),
+                // Para quem só achou o rastro, com Caio já longe da horta.
+                new Topic("Que bicho deixou pegadas na horta?",
+                    "O lagarto. O rosa. Eu levo comida pra ele. Meu pai diz que é bobagem. Antes ele vinha comigo.",
+                    EntryId.CaioLizard, clue: "E15", when: () => !Knows(EntryId.CaioLizard) && (cinematics == null ||
+                        cinematics.Events == null || !cinematics.Events.IsThere("Caio Marçal"))));
             yield return Line("Lídia Pires", "Lidia", "Se veio fazer pedido, a fila começa atrás de quem chegou antes.",
                 "Não tem fila nenhuma.",
                 "Então você é o primeiro. Aproveite, isso não acontece desde março.");

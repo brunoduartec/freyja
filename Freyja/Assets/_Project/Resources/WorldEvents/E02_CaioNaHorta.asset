@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abce6b18c026b4cc2bf37ebce6662cf7, type: 3}
+  m_Name: E02_CaioNaHorta
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.WorldEvent
+  after: M02_FolhaRasgada
+  flag: e02_caio_horta
+  resident: "Caio Mar\xE7al"
+  place: {x: 379.55, y: 18.52, z: 28}
+  reach: 2
+  untilHour: 19
+  trace: {fileID: 3070171394531815786, guid: 90ea6bd5461eb48fda069da6c5f634fc, type: 3}
+  tracePosition: {x: 378.1, y: 18.6, z: 27.5}
+  traceYaw: -15
+  lizardRadius: 0.6
+  lizardPosition: {x: 379, y: 18.52, z: 28.6}

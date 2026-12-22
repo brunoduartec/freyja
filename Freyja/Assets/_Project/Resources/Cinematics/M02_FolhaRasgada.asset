@@ -76,14 +76,17 @@ MonoBehaviour:
     Position: {x: 0, y: 0, z: 0}
     Yaw: 190
     Stays: 1
+    Leaves: 0
   - Role: "Caio Mar\xE7al"
     Position: {x: 1.5, y: 0, z: 3.2}
     Yaw: 185
-    Stays: 0
+    Stays: 1
+    Leaves: 1
   - Role: Nilo
     Position: {x: -2.3, y: 0, z: -0.3}
     Yaw: 85
     Stays: 1
+    Leaves: 0
   props:
   - Prefab: {fileID: 919132149155446097, guid: 79f165db53c8e47b6ac5d4111b96ee0f, type: 3}
     Role: Artur

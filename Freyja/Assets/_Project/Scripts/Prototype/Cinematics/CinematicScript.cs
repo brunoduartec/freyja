@@ -53,6 +53,8 @@ namespace Freyja.Prototype.Cinematics
             [Range(-360f, 360f)] public float Yaw;
             [Tooltip("No fim, o personagem verdadeiro fica onde a cena o deixou.")]
             public bool Stays;
+            [Tooltip("Com Stays: volta à rotina na mesma hora, em vez de esperar o jogador.")]
+            public bool Leaves;
         }
 
         public enum Hand

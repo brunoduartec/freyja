@@ -58,6 +58,7 @@ namespace Freyja.NpcScheduling.Unity
             public string NpcId, ExecutionId;
             public Transform Target;
             public long MoveTicket;
+            public float MoveLimit;
             public bool AllowsNearbyArrival;
             public NpcAnimationTicket AnimationTicket;
             public string StudioActionToken;
@@ -303,7 +304,7 @@ namespace Freyja.NpcScheduling.Unity
                 WaypointMoveStatus status=walker.GetMoveStatus(active.MoveTicket);
                 // Use the same unscaled runtime clock as the walker's progress watchdog and mine passage.
                 if(status==WaypointMoveStatus.Running)
-                    return walker.ElapsedSeconds>moveTimeoutSeconds?
+                    return walker.ElapsedSeconds>active.MoveLimit?
                         FailMovementAndForget(active,"operation_timeout"):ActivityOperationResult.Running;
                 if(status!=WaypointMoveStatus.Succeeded){SetFailed(active,status==WaypointMoveStatus.Unknown?"movement_operation_stale":"path_unreachable");return FailAndForget(active,active.Reason);}
                 Vector3 arrival=active.Target.position;
@@ -388,6 +389,8 @@ namespace Freyja.NpcScheduling.Unity
             operation.AllowsNearbyArrival=!smartObjectPoints.ContainsKey(resolved);
             if(!walker.TryBeginMove(target,out long ticket,operation.AllowsNearbyArrival)){SetFailed(operation,"path_unavailable");return;}
             operation.Target=target;operation.MoveTicket=ticket;
+            // Uma rota longa, do cais à horta, precisa de folga para os desvios (spec 232).
+            operation.MoveLimit=Mathf.Max(moveTimeoutSeconds,walker.RouteSeconds*1.6f);
         }
 
         private void Align(Operation operation,string pointId)
