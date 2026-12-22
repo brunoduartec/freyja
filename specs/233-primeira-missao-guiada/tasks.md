@@ -13,7 +13,7 @@
 - [x] Terreno: as escadas (1.227 pontos de altura, 147 de pintura) foram levadas para `EncostaMina_Terreno.asset`, usado pela cena com a mina. Não houve sobreposição com o recorte da mina. Malha refeita.
 - [x] C04 começa também ao entrar no Armazém do cais (`AlsoInside` no gatilho). O prédio volta a aparecer inteiro durante a cena.
 - [ ] Play Mode dos itens de aceite da [spec](spec.md): faltam os casos em "Não testado" e a duração da volta.
-- [ ] Integrar à `main`, depois da avaliação.
+- [x] Integrar à `main` (22/12).
 
 ## Validado no Editor (22/12)
 
