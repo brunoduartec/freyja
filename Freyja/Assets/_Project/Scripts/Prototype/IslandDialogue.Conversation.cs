@@ -210,7 +210,12 @@ namespace Freyja.Prototype
                 return -1f;
             }
             choiceExit.alignment = TextAnchor.MiddleRight;
-            if (GUI.Button(exit, "Encerrar · " + IslandInput.Name(IslandInput.Button.Back), choiceExit))
+            float keyHeight = choiceExit.lineHeight * .95f, keyWidth = KeyGlyph.Width(IslandInput.Button.Back, keyHeight);
+            choiceExit.padding.right = Mathf.RoundToInt(keyWidth + 14f);
+            bool leave = GUI.Button(exit, "Encerrar", choiceExit);
+            choiceExit.padding.right = 8;
+            KeyGlyph.Draw(new Vector2(exit.xMax - 8f - keyWidth, exit.center.y - keyHeight * .5f), keyHeight, IslandInput.Button.Back);
+            if (leave)
             {
                 ClosePanel();
                 return -1f;

@@ -1,6 +1,6 @@
 # 241 · Plano
 
-*Etapa 1. As etapas 2 a 4 são planejadas depois da avaliação da anterior.*
+*Etapas 1 e 2. As etapas 3 e 4 são planejadas depois da avaliação da anterior.*
 
 ## Base
 
@@ -34,3 +34,11 @@ Pular sai do A, que hoje também conversa. O B deixa de soltar o personagem dura
 
 - Tela cheia e resolução não têm efeito dentro do Editor. Só a build confirma.
 - Escrever uma hipótese pede teclado. O campo avisa isso a quem está com o controle.
+
+## Etapa 2 · HUD
+
+- `KeyGlyph` desenha a tecla ou o botão nas telas de `OnGUI` e no HUD, com a mesma forma. Tecla é retangular, botão de ação é redondo e botão de ombro é alongado. No PlayStation, cruz, círculo e triângulo são desenhados.
+- `HudPlate` é a placa escura do HUD: abre no tamanho do texto e aparece ou some em 0,12 s. Ação, aviso, lugar e atalhos usam a mesma placa.
+- `SunDial` é o relógio: o sol percorre o arco das 6h às 18h, o trecho andado fica dourado e o fim do arco leva a marca “18h”. A partir das 17h30 o sol fica laranja e aparece “Anoitecendo”. À noite o arco fica apagado.
+- Cada atalho some no primeiro uso ou depois de 4 minutos de exploração. Se algo novo entrar no caderno ou no inventário e o atalho nunca tiver sido usado, ele volta por 12 s.
+- G abre o mapa com os gatos e, com eles à vista, fecha. No mapa, “Mostrar gatos” faz o mesmo pelo controle ou pelo mouse. O minimapa e a etiqueta saem do código.
