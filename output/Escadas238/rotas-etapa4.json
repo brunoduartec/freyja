@@ -70,21 +70,21 @@
       "para": "Largo",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 45.3
+      "m": 29.32
     },
     {
       "de": "Igreja",
       "para": "Praia",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 95.03
+      "m": 78.97
     },
     {
       "de": "Igreja",
       "para": "Cais",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 100.65
+      "m": 90.52
     },
     {
       "de": "Horta",
@@ -133,7 +133,7 @@
       "para": "Largo",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 62.24
+      "m": 62.11
     },
     {
       "de": "Mirante",
@@ -147,7 +147,7 @@
       "para": "Cais",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 138.51
+      "m": 138.37
     },
     {
       "de": "Marçal (Raul)",
@@ -343,14 +343,14 @@
       "para": "Largo",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 75.65
+      "m": 74.0
     },
     {
       "de": "Batista",
       "para": "Praia",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 127.47
+      "m": 126.3
     },
     {
       "de": "Batista",
@@ -364,14 +364,14 @@
       "para": "Largo",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 53.13
+      "m": 51.49
     },
     {
       "de": "Neves",
       "para": "Praia",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 104.96
+      "m": 103.79
     },
     {
       "de": "Neves",
@@ -385,14 +385,14 @@
       "para": "Largo",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 61.01
+      "m": 59.37
     },
     {
       "de": "Costa",
       "para": "Praia",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 112.84
+      "m": 111.67
     },
     {
       "de": "Costa",

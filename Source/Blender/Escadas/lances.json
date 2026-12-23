@@ -1,6 +1,6 @@
 {
  "unidade": "mundo Unity, metros. Referencial das peças: origem no pé do lance, +Z para o alto do lance (yaw), +X à direita de quem sobe.",
- "rebaixo": {"escada": 0.2, "patamar": 0.08, "margem_patamar": 0.4, "sobra_topo": 0.35, "folga_topo": 0.12, "soleira": {"frente": 0.95, "lado": 0.4, "fim": 0.85, "folga": 0.02, "subida": 0.6}},
+ "rebaixo": {"escada": 0.2, "patamar": 0.08, "margem_patamar": 0.4, "sobra_topo": 0.35, "folga_topo": 0.12, "soleira": {"frente": 0.95, "lado": 0.1, "fim": 0.85, "folga": 0.02, "subida": 0.6}},
  "degrau_solto": {"peca": "Degrau_Solto", "lance": "largo_igreja_1", "largura": 0.66, "encaixe": [406.27, 6.896, 5.258], "solto": [406.25, 6.95, 5.18], "giro_graus": [7, 6], "nota": "origem no centro da peça; yaw do lance = 0. Copiar os eixos do giro do 'Degrau solto' atual da cena."},
  "lances": [
   {"nome": "rota_fundos 6", "id": "rota_fundos_6", "tipo": "vila", "pe": [411.0, 19.3, 36.5], "topo": [412.323, 22.74, 41.71], "yaw": 14.247, "largura": 2.2, "mureta": 0.3, "espelhos": 20, "musgo": 0.6, "irregular": 0.62, "semente": 18, "livre": {"esq": [0.4, 0], "dir": [0, 0.5]}, "abertura_esq": [3.8, 5.0]},

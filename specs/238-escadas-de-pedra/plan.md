@@ -35,3 +35,5 @@ O Editor tem um dono por vez. O orquestrador confere cada entrega nas imagens an
 - **Atalhos fora das escadas:** Igreja → Horta (64 → 80 m), Mirante (48 → 64 m) e Oficina → Mirante (61 → 74 m) subiam o barranco e entravam no lance do mirante pelo lado. Agora vão pelas escadas. Ficou assim de propósito.
 - **Muretas abertas ou encurtadas** em `rota_fundos 1`, `largo_igreja 1` e `largo_norte 1`, onde fechavam passagem entre terraços.
 - **Parapeito dos muros (36 cm)** continua transponível por Nilo, que sobe até 40 cm, como nos muros antigos.
+- **Topo sem patamar** (`igreja_ruina 0`, `largo_norte 2`, `trilha_leste 0`, `acesso_horta 0`): o chão em volta da última pedra desce até ela (`rebaixo.soleira` em `lances.json`). A faixa lateral é de 0,1 m; com 0,4 m a encosta ao lado de `largo_norte 2` ficava íngreme e Igreja → Largo ia de 30 para 45 m. Hoje são 29 m (36 m antes da 238).
+- **Chão da cinemática:** sob a pedra, `CinematicTake.Ground` usa a rampa (`stairRamps`) em vez do terreno rebaixado.
