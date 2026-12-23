@@ -159,6 +159,7 @@ namespace Freyja.Prototype
                 Vector2 playerPoint = Project(map, new Vector2(position.x - IslandEast, position.z));
                 Fill(new Rect(playerPoint.x - 5f, playerPoint.y - 5f, 10f, 10f), PaperLight);
                 Fill(new Rect(playerPoint.x - 3.5f, playerPoint.y - 3.5f, 7f, 7f), PlayerInk);
+                DrawCats(map);
             }
 
             GUI.Label(new Rect(map.x + 10f, map.y + 10f, 39f, 26f), "N", paperSmall);
@@ -188,13 +189,18 @@ namespace Freyja.Prototype
             GUILayout.Label(Landmarks[selectedLandmark].Description, paperBody);
             GUILayout.EndArea();
 
-            Fill(new Rect(detail.x + 4f, map.yMax - 86f, 8f, 8f), PlayerInk);
-            GUI.Label(new Rect(detail.x + 21f, map.yMax - 91f, 155f, 22f), "Sua posição", paperSmall);
+            Fill(new Rect(detail.x + 4f, map.yMax - 88f, 8f, 8f), PlayerInk);
+            GUI.Label(new Rect(detail.x + 21f, map.yMax - 96f, 155f, 22f), "Sua posição", paperSmall);
             if (destination >= 0)
             {
-                if (Event.current.type == EventType.Repaint) DrawInkRing(new Vector2(detail.x + 8f, map.yMax - 104f), 6f);
-                GUI.Label(new Rect(detail.x + 21f, map.yMax - 113f, 155f, 22f), "Destino", paperSmall);
+                if (Event.current.type == EventType.Repaint) DrawInkRing(new Vector2(detail.x + 8f, map.yMax - 106f), 6f);
+                GUI.Label(new Rect(detail.x + 21f, map.yMax - 118f, 155f, 22f), "Destino", paperSmall);
             }
+            DrawCatLegend(new Vector2(detail.xMax - 146f, map.yMax - 118f));
+            var cats = new Rect(detail.x, map.yMax - 66f, 200f, 30f);
+            PaperOption(cats, catsShown ? "Esconder gatos" : "Mostrar gatos", false, () => ShowCats(!catsShown));
+            if (!IslandInput.GamepadActive)
+                KeyGlyph.Draw(new Vector2(cats.xMax - 32f, cats.y + 4f), 22f, IslandInput.Button.Cats);
             PaperOption(new Rect(detail.x, map.yMax - 34f, 200f, 34f), "‹  Voltar ao caderno", false,
                 () => SelectNotebookView(NotebookView.Questions));
         }
@@ -218,11 +224,9 @@ namespace Freyja.Prototype
             DrawInkLine(tip, tip + new Vector2(4f, 5f), 1.5f, BlueInk);
         }
 
-        private static Texture2D BuildMapDrawing(Terrain terrain) => BuildMapDrawing(terrain,
-            Rect.MinMaxRect(MapWest, MapSouth, MapEast, MapNorth));
-
-        private static Texture2D BuildMapDrawing(Terrain terrain, Rect worldBounds)
+        private static Texture2D BuildMapDrawing(Terrain terrain)
         {
+            Rect worldBounds = Rect.MinMaxRect(IslandEast + MapWest, MapSouth, IslandEast + MapEast, MapNorth);
             const int size = 288;
             var heights = new float[size * size];
             var pixels = new Color32[heights.Length];

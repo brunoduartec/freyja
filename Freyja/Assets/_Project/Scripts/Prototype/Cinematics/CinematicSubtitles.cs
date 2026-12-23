@@ -44,14 +44,19 @@ namespace Freyja.Prototype.Cinematics
         /// <param name="age">Segundos desde o começo da cena.</param>
         public static void DrawSkipHint(float age)
         {
-            float visible = Mathf.Clamp01((age - 1.5f) / .6f) * Mathf.Clamp01((6f - age) / .6f) * .75f;
+            float visible = Mathf.Clamp01((age - 1.5f) / .6f) * Mathf.Clamp01((6f - age) / .6f) * .95f;
             if (visible <= 0f) return;
             hint ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerRight };
             hint.fontSize = Mathf.RoundToInt(Screen.height * .03f);
             Color ivory = IslandUiArt.Ivory;
             hint.normal.textColor = IslandUiArt.Tone(new Color(ivory.r, ivory.g, ivory.b, visible));
             float margin = Screen.height * .04f;
-            GUI.Label(new Rect(0f, 0f, Screen.width - margin, Screen.height - margin), (IslandInput.GamepadActive ? IslandInput.Name(IslandInput.Button.Confirm) : "Espaço") + " para pular", hint);
+            const string text = "pular";
+            Vector2 size = hint.CalcSize(new GUIContent(text));
+            float key = size.y * .95f, gap = key * .3f;
+            float left = Screen.width - margin - size.x - gap - KeyGlyph.Width(IslandInput.Button.Skip, key);
+            KeyGlyph.Draw(new Vector2(left, Screen.height - margin - (size.y + key) * .5f), key, IslandInput.Button.Skip, visible);
+            GUI.Label(new Rect(0f, 0f, Screen.width - margin, Screen.height - margin), text, hint);
         }
 
         private static void ShadowLabel(Rect area, string text, GUIStyle style, Color color, float alpha)

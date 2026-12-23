@@ -11,6 +11,6 @@ namespace Freyja.Prototype
         internal int AudioChoice => focusedChoice;
         internal bool AudioEvidence => choosingEvidence;
         internal bool AudioInventory => readingInventory;
-        internal bool AudioCatMap => catMinimapOpen;
+        internal int InventoryCount => inventory != null ? inventory.CollectedCount : 0;
     }
 }

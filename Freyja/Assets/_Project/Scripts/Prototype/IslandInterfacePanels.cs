@@ -342,8 +342,9 @@ namespace Freyja.Prototype
             objectiveTitle.fontSize = Mathf.RoundToInt(20 * unit);
             objectiveText.fontSize = Mathf.RoundToInt(18 * unit);
             var objective = new GUIContent(dialogue.PierObjective);
-            float textWidth = 372 * unit, textHeight = objectiveText.CalcHeight(objective, textWidth);
-            var box = new Rect(22 * unit, 54 * unit, 399 * unit, Mathf.Max(76 * unit, textHeight + 49 * unit));
+            float textWidth = 317 * unit, textHeight = objectiveText.CalcHeight(objective, textWidth);
+            // Largura que deixa livre o nome do lugar, no alto e no meio da tela.
+            var box = new Rect(22 * unit, 20 * unit, 344 * unit, Mathf.Max(76 * unit, textHeight + 49 * unit));
             IslandUiArt.Fill(box, new Color(Navy.r, Navy.g, Navy.b, Navy.a * GUI.color.a));
             IslandUiArt.Fill(new Rect(box.x, box.y, 3 * unit, box.height), IslandUiArt.Blue * GUI.color);
             box.x += 15 * unit;
