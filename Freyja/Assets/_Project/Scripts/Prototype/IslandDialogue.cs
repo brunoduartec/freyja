@@ -436,7 +436,7 @@ namespace Freyja.Prototype
             if (!observation) AddLine(LineKind.Question, topic.Question);
             AddLine(observation ? LineKind.Observation : LineKind.Speech, topic.Answer, registered);
             askedTopics.Add(topic);
-            NamePlace(MentionedPlace(topic.Entry));
+            foreach (string place in MentionedPlaces(topic.Entry)) NamePlace(place);
             if (topic.Scene != null) CloseLead(topic.Scene);
             if (topic.Clue != null) CloseLead(topic.Clue);
             // Perguntado na horta, Caio responde também ao rastro (spec 232).

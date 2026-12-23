@@ -40,31 +40,34 @@ namespace Freyja.Prototype
             if (notebookView != NotebookView.Map) SelectNotebookView(NotebookView.Map);
         }
 
-        private void DrawCats(Rect map)
+        /// <summary>Verdadeiro se algum gato à vista no mapa está encoberto pelo relevo.</summary>
+        private bool DrawCats(Rect map)
         {
-            if (!catsShown) return;
+            bool anyCovered = false;
+            if (!catsShown) return false;
             for (int i = 0; i < CatPins.Length; i++)
             {
                 CatWander cat = catsOnMap[i];
                 if (cat == null || !cat.isActiveAndEnabled) continue;
-                Vector3 position = cat.transform.position;
-                Vector2 point = Project(map, new Vector2(position.x - IslandEast, position.z));
-                point.x = Mathf.Clamp(point.x, map.x + 11f, map.xMax - 11f);
-                point.y = Mathf.Clamp(point.y, map.y + 11f, map.yMax - 11f);
+                Vector2 point = OnMap(map, cat.transform.position, out bool covered);
+                if (covered) DrawDashes(point, 13f);
                 DrawCatPin(point, CatPins[i].Ink, CatPins[i].Symbol);
+                anyCovered |= covered;
             }
+            return anyCovered;
         }
 
-        private void DrawCatLegend(Vector2 corner)
+        /// <summary>Duas linhas de gatos acima de <paramref name="foot"/>. Devolve a altura onde começam.</summary>
+        private float DrawCatLegend(Vector2 foot)
         {
-            if (!catsShown) return;
+            float top = foot.y - 46f;
             for (int i = 0; i < CatPins.Length; i++)
             {
-                var row = new Vector2(corner.x + i % 2 * 72f, corner.y + i / 2 * 22f);
-                if (Event.current.type == EventType.Repaint)
-                    DrawCatPin(row + new Vector2(8f, 11f), CatPins[i].Ink, CatPins[i].Symbol);
-                GUI.Label(new Rect(row.x + 21f, row.y, 52f, 22f), CatPins[i].Name, paperSmall);
+                var row = new Vector2(foot.x + i % 2 * 88f, top + i / 2 * 22f);
+                DrawCatPin(row + new Vector2(9f, 11f), CatPins[i].Ink, CatPins[i].Symbol);
+                GUI.Label(new Rect(row.x + 23f, row.y, 62f, 22f), CatPins[i].Name, paperSmall);
             }
+            return top;
         }
 
         private void DrawCatPin(Vector2 center, Color32 ink, string symbol)

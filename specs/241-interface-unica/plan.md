@@ -1,6 +1,6 @@
 # 241 · Plano
 
-*Etapas 1 e 2. As etapas 3 e 4 são planejadas depois da avaliação da anterior.*
+*Etapas 1 a 3. A etapa 4 é planejada depois da avaliação da anterior.*
 
 ## Base
 
@@ -42,3 +42,12 @@ Pular sai do A, que hoje também conversa. O B deixa de soltar o personagem dura
 - `SunDial` é o relógio: o sol percorre o arco das 6h às 18h, o trecho andado fica dourado e o fim do arco leva a marca “18h”. A partir das 17h30 o sol fica laranja e aparece “Anoitecendo”. À noite o arco fica apagado.
 - Cada atalho some no primeiro uso ou depois de 4 minutos de exploração. Se algo novo entrar no caderno ou no inventário e o atalho nunca tiver sido usado, ele volta por 12 s.
 - G abre o mapa com os gatos e, com eles à vista, fecha. No mapa, “Mostrar gatos” faz o mesmo pelo controle ou pelo mouse. O minimapa e a etiqueta saem do código.
+
+## Etapa 3 · Mapa ilustrado
+
+- `IslandMapView` guarda a vista do mapa: mesma inclinação e direção da câmera do jogo. O desenho e as marcações usam essa conta, por isso não se desencontram.
+- O menu `Freyja/Mapa/Exportar camadas do desenho` lê a cena sem alterá-la e grava relevo, objetos e distâncias em `Temp/MapaDaIlha`. `python3 Source/Mapa/tinta.py` transforma as camadas em traço e grava `Mapa_Ilha.png` e `Mapa_Ilhota.png`. Para refazer o mapa, basta repetir os dois passos.
+- O mapa ocupa a página dupla: desenho à esquerda, lugar escolhido, legenda e opções à direita. Cada nome tem uma linha até o ponto.
+- Lugar sem nome aparece como ponto vazado. A ilhota de Joaquim só entra no papel depois que Nilo chega lá.
+- Quem está atrás de um morro ou debaixo da terra ganha um círculo tracejado. Na gruta, a marca fica no chão acima de Nilo.
+- O mapa abre no destino da missão ou, sem destino, no lugar mais perto de Nilo.
