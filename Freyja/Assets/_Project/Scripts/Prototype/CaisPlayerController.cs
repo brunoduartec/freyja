@@ -9,6 +9,9 @@ namespace Freyja.Prototype
         private const float Gravity = -18f;
         private const float GroundAdhesionVelocity = -2f;
         private const float StairContactBias = 0.5f;
+        // Peso ao arrancar e parar, em m/s²: passo pleno em 0,1 s, parada em 0,08 s.
+        private const float Acceleration = 30f;
+        private const float Braking = 40f;
 
         [SerializeField] private Transform cameraTransform;
         [SerializeField] private float moveSpeed = 3f;
@@ -23,6 +26,7 @@ namespace Freyja.Prototype
         private Vector2 heldInput;
         private Vector3 heldForward;
 
+        private Vector3 pace;
         private Vector3 planarVelocity;
         private Vector3 stairGroundNormal;
         private float verticalVelocity;
@@ -107,7 +111,7 @@ namespace Freyja.Prototype
             transform.SetPositionAndRotation(feetPosition, rotation);
             heldInput = Vector2.zero;
             moveInput = Vector2.zero;
-            planarVelocity = Vector3.zero;
+            pace = planarVelocity = Vector3.zero;
             stairGroundNormal = Vector3.zero;
             verticalVelocity = 0f;
             GroundSpeed = 0f;
@@ -147,9 +151,10 @@ namespace Freyja.Prototype
                 }
             }
 
+            pace = ControlEnabled ? Approach(pace, desiredPlanarVelocity, deltaTime) : Vector3.zero;
             planarVelocity = stairPlacement != null
-                ? stairPlacement.FilterGroundVelocity(desiredPlanarVelocity, !IsJumping && !startJump)
-                : desiredPlanarVelocity;
+                ? stairPlacement.FilterGroundVelocity(pace, !IsJumping && !startJump)
+                : pace;
             HasMoveIntent = planarVelocity.sqrMagnitude > 0.0001f;
             if (HasMoveIntent)
             {
@@ -206,6 +211,18 @@ namespace Freyja.Prototype
             }
         }
 
+        // A direção responde na hora e só o ritmo é gradual: do que já se andava, sobra o que aponta para o novo rumo.
+        private static Vector3 Approach(Vector3 current, Vector3 desired, float deltaTime)
+        {
+            float target = desired.magnitude;
+            if (target < 0.0001f) return Vector3.MoveTowards(current, Vector3.zero, Braking * deltaTime);
+
+            Vector3 heading = desired / target;
+            float carried = Mathf.Max(0f, Vector3.Dot(current, heading));
+            return heading * Mathf.MoveTowards(carried, target,
+                (carried > target ? Braking : Acceleration) * deltaTime);
+        }
+
         private void OnControllerColliderHit(ControllerColliderHit hit)
         {
             if (hit.collider is MeshCollider ramp && System.Array.IndexOf(stairRamps, ramp) >= 0
@@ -247,7 +264,7 @@ namespace Freyja.Prototype
             GroundSpeed = 0f;
             heldInput = Vector2.zero;
             moveInput = Vector2.zero;
-            planarVelocity = Vector3.zero;
+            pace = planarVelocity = Vector3.zero;
             stairGroundNormal = Vector3.zero;
             verticalVelocity = 0f;
             IsJumping = false;

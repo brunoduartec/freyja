@@ -51,7 +51,7 @@ namespace Freyja.Prototype.Cinematics
             Color ivory = IslandUiArt.Ivory;
             hint.normal.textColor = IslandUiArt.Tone(new Color(ivory.r, ivory.g, ivory.b, visible));
             float margin = Screen.height * .04f;
-            GUI.Label(new Rect(0f, 0f, Screen.width - margin, Screen.height - margin), "Espaço para pular", hint);
+            GUI.Label(new Rect(0f, 0f, Screen.width - margin, Screen.height - margin), (IslandInput.GamepadActive ? IslandInput.Name(IslandInput.Button.Confirm) : "Espaço") + " para pular", hint);
         }
 
         private static void ShadowLabel(Rect area, string text, GUIStyle style, Color color, float alpha)

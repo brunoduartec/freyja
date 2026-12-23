@@ -95,7 +95,8 @@ namespace Freyja.Prototype
                 Vector2 point = ProjectCatMap(map, landmark.World);
                 GUI.Label(new Rect(point.x + 6f, point.y - 10f, 75f, 20f), landmark.Label, paperSmall);
             }
-            GUI.Label(new Rect(map.x + 7f, map.y + 4f, 34f, 21f), "N ↑", paperSmall);
+            GUI.Label(new Rect(map.x + 7f, map.y + 4f, 34f, 21f), "N", paperSmall);
+            DrawNorthArrow(new Vector2(map.x + 27f, map.y + 22f));
 
             Vector2 playerPin = ProjectCatMap(map, WorldXZ(player.position));
             DrawCatMapPin(playerPin, CatMapPlayerInk, "+", 20f);
