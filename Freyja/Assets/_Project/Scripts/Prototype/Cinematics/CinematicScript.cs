@@ -37,7 +37,17 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>O ator, um animal pequeno, sobe pela mão direita de <see cref="Beat.TargetRole"/> até o ombro.</summary>
             Climb,
             /// <summary>Sacode as plantas junto ao ator.</summary>
-            Rustle
+            Rustle,
+            /// <summary>O animal acende aos poucos durante <see cref="Beat.Seconds"/> e se apaga no fim.</summary>
+            Glow,
+            /// <summary>Rema com as duas mãos por <see cref="Beat.Seconds"/>.</summary>
+            Row,
+            /// <summary>Abraça <see cref="Beat.TargetRole"/> por <see cref="Beat.Seconds"/>.</summary>
+            Hug,
+            /// <summary>A mão esquerda ajeita a manga direita.</summary>
+            Sleeve,
+            /// <summary>O animal salta do ombro ao de <see cref="Beat.TargetRole"/> ou ao chão, em <see cref="Beat.Target"/>.</summary>
+            Leap
         }
 
         [Serializable]
@@ -64,6 +74,8 @@ namespace Freyja.Prototype.Cinematics
             public bool Leaves;
             [Tooltip("Se o morador não estiver por perto, a cena toca sem ele e sem as falas dele.")]
             public bool Optional;
+            [Tooltip("Vai a bordo do objeto de cena com este número (1 é o primeiro) e anda com ele. A posição passa a ser relativa ao objeto. 0: em terra.")]
+            [Min(0)] public int Aboard;
         }
 
         public enum Hand
@@ -90,6 +102,32 @@ namespace Freyja.Prototype.Cinematics
             public Hand Hand;
             [Tooltip("Inclinação do objeto numa das mãos.")]
             [Range(-180f, 180f)] public float Pitch;
+            [Tooltip("Soma o giro ao do próprio prefab, para modelos importados deitados.")]
+            public bool KeepRotation;
+        }
+
+        /// <summary>Leva um objeto de cena de um ponto a outro, como um barco (spec 237).</summary>
+        [Serializable]
+        public struct Glide
+        {
+            [Tooltip("Número do objeto de cena; 1 é o primeiro.")]
+            [Min(1)] public int Prop;
+            [Min(0f)] public float Start, Seconds;
+            [Tooltip("Relativos à âncora.")]
+            public Vector3 From, To;
+            [Range(-360f, 360f)] public float YawFrom, YawTo;
+        }
+
+        /// <summary>O que a cena escreve no caderno, vista ou pulada (spec 237).</summary>
+        [Serializable]
+        public struct Record
+        {
+            public string Id, Source, Location;
+            [TextArea] public string Text;
+            [Tooltip("Depoimento, em vez de fato observado.")]
+            public bool Testimony;
+            [Tooltip("Próximo passo. Vazio não deixa nenhum.")]
+            [TextArea] public string Lead;
         }
 
         /// <summary>Efeito sonoro da biblioteca de áudio num instante da cena.</summary>
@@ -132,10 +170,15 @@ namespace Freyja.Prototype.Cinematics
             public string EarlyAfter;
             [Tooltip("Se a janela de horário acabar sem o jogador no lugar, o fato acontece sem câmera e deixa o rastro.")]
             public bool HappensUnseen;
+            [Tooltip("Outros marcos que precisam valer, como hoje_2 ou cura_1 (spec 237).")]
+            public string[] Also;
+            [Tooltip("Marco que impede a cena. Vazio ignora.")]
+            public string Unless;
 
             private bool HasHours => !Mathf.Approximately(FromHour, ToHour);
 
-            public bool IsSet => Radius > 0f || HasHours || !string.IsNullOrEmpty(Place) || !string.IsNullOrEmpty(After);
+            public bool IsSet => Radius > 0f || HasHours || !string.IsNullOrEmpty(Place) || !string.IsNullOrEmpty(After) ||
+                Also != null && Also.Length > 0;
 
             /// <param name="building">Prédio onde o jogador está; nulo ao ar livre.</param>
             public bool Met(Vector3 player, string building, float hour, HashSet<string> played)
@@ -151,6 +194,8 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>Valem a cena anterior e o horário, sem olhar o lugar.</summary>
             public bool Due(float hour, HashSet<string> played) =>
                 (string.IsNullOrEmpty(After) || played.Contains(After)) &&
+                (string.IsNullOrEmpty(Unless) || !played.Contains(Unless)) &&
+                (Also == null || Array.TrueForAll(Also, played.Contains)) &&
                 (!HasHours || Early(hour, played) ||
                     (FromHour < ToHour ? hour >= FromHour && hour < ToHour : hour >= FromHour || hour < ToHour));
 
@@ -200,6 +245,8 @@ namespace Freyja.Prototype.Cinematics
             [TextArea] public string Text;
             [Min(0f)] public float Start;
             [Min(.5f)] public float Seconds;
+            [Tooltip("Cartela no centro da tela, em vez de legenda. {alvo} vira o nome de quem a cena recebe.")]
+            public bool Card;
         }
 
         [SerializeField] private string id;
@@ -220,6 +267,12 @@ namespace Freyja.Prototype.Cinematics
         [SerializeField] private Prop[] props = Array.Empty<Prop>();
         [SerializeField] private Beat[] beats = Array.Empty<Beat>();
         [SerializeField] private Line[] lines = Array.Empty<Line>();
+        [SerializeField] private Glide[] glides = Array.Empty<Glide>();
+        [SerializeField] private Record record;
+        [Tooltip("Acontece no mundo, sem câmera e sem tirar o controle do jogador.")]
+        [SerializeField] private bool live;
+        [Tooltip("Hora mostrada durante a cena. Negativa mantém a do relógio.")]
+        [SerializeField, Range(-1f, 24f)] private float showHour = -1f;
 
         public string Id => id;
         public float Duration => duration;
@@ -234,6 +287,10 @@ namespace Freyja.Prototype.Cinematics
         public Prop[] Props => props;
         public Beat[] Beats => beats;
         public Line[] Lines => lines;
+        public Glide[] Glides => glides;
+        public Record Notes => record;
+        public bool Live => live;
+        public float ShowHour => showHour;
 
         public int ShotAt(float time)
         {
@@ -289,6 +346,14 @@ namespace Freyja.Prototype.Cinematics
             clearRadius = clear;
             trace = left;
             sounds = effects;
+        }
+
+        public void ConfigureWorld(Glide[] paths, Record notes, bool withoutCamera, float hourShown)
+        {
+            glides = paths;
+            record = notes;
+            live = withoutCamera;
+            showHour = hourShown;
         }
 
         private void OnValidate()

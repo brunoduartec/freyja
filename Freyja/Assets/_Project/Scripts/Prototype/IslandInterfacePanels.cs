@@ -231,6 +231,13 @@ namespace Freyja.Prototype
             return true;
         }
 
+        /// <summary>Recomeça a partida do primeiro amanhecer.</summary>
+        internal void Restart()
+        {
+            restartIntoOpening = true;
+            SceneManager.LoadScene(gameObject.scene.buildIndex);
+        }
+
         private bool Open(Panel next)
         {
             if (session == null || !session.IsInitialized || session.IsModalOpen || panel != Panel.None)

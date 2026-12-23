@@ -1,0 +1,211 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_Escapou
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_Escapou
+  duration: 8
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 0, y: 0, z: 0}
+  objective: 
+  clearRadius: 4
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: Nilo oferece o lagarto
+    Start: 0
+    Eye: {x: 0.6, y: 1.5, z: -2.7}
+    EyeEnd: {x: 0.6, y: 1.48, z: -2.4}
+    Focus: {x: 0.6, y: 1.2, z: 0}
+    FocusEnd: {x: 0.55, y: 1.25, z: 0}
+    Fov: 40
+    FovEnd: 38
+  - Note: O lagarto estranha o ombro
+    Start: 2.5
+    Eye: {x: 0.95, y: 1.55, z: -1.7}
+    EyeEnd: {x: 0.85, y: 1.55, z: -1.5}
+    Focus: {x: 0, y: 1.38, z: -0.1}
+    FocusEnd: {x: 0, y: 1.4, z: -0.1}
+    Fov: 36
+    FovEnd: 34
+  - Note: Ele salta e foge
+    Start: 5
+    Eye: {x: -0.6, y: 0.75, z: -2.3}
+    EyeEnd: {x: -0.4, y: 0.8, z: -1.9}
+    Focus: {x: 0.55, y: 0.4, z: 0.1}
+    FocusEnd: {x: 1.1, y: 0.15, z: 2.2}
+    Fov: 44
+    FovEnd: 38
+  actors:
+  - Role: Alvo
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 92
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Nilo
+    Position: {x: 1.25, y: 0, z: 0}
+    Yaw: 268
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Lagarto
+    Position: {x: 1.25, y: 0, z: 0.2}
+    Yaw: 270
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props: []
+  beats:
+  - Role: Lagarto
+    Start: 0
+    Kind: 10
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nilo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Alvo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Alvo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nilo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 1.7
+    Kind: 16
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 2
+    Seconds: 0.75
+    Yaw: 0
+    TargetRole: Alvo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Alvo
+    Start: 2.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Lagarto
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Alvo
+    Start: 2.9
+    Kind: 0
+    Clip: {fileID: 5000254507835852519, guid: e649771da2bc6457599a1672621ede83, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.9
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 4.9
+    Kind: 16
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 2
+    Seconds: 0.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.5, y: 0, z: -0.55}
+  - Role: Nilo
+    Start: 5.1
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Lagarto
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 5.55
+    Kind: 4
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 3.4
+    Seconds: 2.5
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 1.25, y: 0, z: 2.9}
+  lines:
+  - Speaker: Alvo
+    Text: "Eu? N\xE3o preciso disso."
+    Start: 2.9
+    Seconds: 2
+    Card: 0
+  glides: []
+  record:
+    Id: 
+    Source: 
+    Location: 
+    Text: 
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: -1

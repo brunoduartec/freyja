@@ -18,7 +18,7 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
-        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden, MauroMessage, LizardInHand, CaioNotMine }
+        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo }
         private enum EntryKind { Depoimento, Observação }
 
         private sealed class Topic
@@ -33,6 +33,8 @@ namespace Freyja.Prototype
             public readonly string Clue;
             /// <summary>Outra condição para a pergunta aparecer; nulo, sempre disponível.</summary>
             public readonly System.Func<bool> When;
+            /// <summary>Encerra a conversa e faz isto, em vez de responder.</summary>
+            public System.Action Do;
 
             public Topic(string question, string answer, EntryId entry = EntryId.None,
                 EntryKind kind = EntryKind.Depoimento, string scene = null, string clue = null,
@@ -83,6 +85,21 @@ namespace Freyja.Prototype
         // Entre Caio e o lagarto, vale quem está mais à frente do jogador.
         private bool lizardFirst;
         private LizardKeeper Lizard => cinematics != null ? cinematics.Lizard : null;
+        // Quem leva o lagarto pode entregá-lo a qualquer um, e é aí que se erra (spec 237).
+        private Resident WithDelivery(Resident resident)
+        {
+            var topics = new List<Topic>(resident.Topics)
+            {
+                new Topic("Entregar o lagarto", string.Empty, when: () => CarryingLizard)
+                {
+                    Do = () => cinematics.Campaign.Offer(resident.Name)
+                }
+            };
+            return new Resident(resident.Anchor, resident.Name, resident.Portrait, resident.Greeting, topics.ToArray());
+        }
+
+        private bool Today(int day) => cinematics != null && cinematics.HasPlayed(Campaign.Today(day));
+        private bool Cured(int day) => cinematics != null && cinematics.HasPlayed(Campaign.Cure(day));
         private bool CarryingLizard => Lizard != null && Lizard.Held;
 
         /// <summary>O lagarto pode ser pego e está mais perto do jogador do que este ponto.</summary>
@@ -158,7 +175,7 @@ namespace Freyja.Prototype
             };
             var everyone = new List<Resident>(residents);
             everyone.AddRange(AmbientCast());
-            residents = everyone.ToArray();
+            residents = everyone.ConvertAll(WithDelivery).ToArray();
         }
 
         private void Update()
@@ -266,6 +283,12 @@ namespace Freyja.Prototype
         private float LizardCost(Vector3 point) =>
             PlayerInteractionSelector.ConversationCost(player.position, player.forward, talkDistance, point);
 
+        /// <summary>Solta banco ou tarefa antes de uma cena que não pode esperar.</summary>
+        internal void StopUse()
+        {
+            if (activeUse != null) EndUse();
+        }
+
         internal void Announce(string message) => ShowExplorationNotice(message);
 
         private void ShowExplorationNotice(string message)
@@ -276,6 +299,7 @@ namespace Freyja.Prototype
 
         private bool InReach(Resident resident) =>
             resident.Anchor != null && resident.Anchor.gameObject.activeInHierarchy &&
+            (cinematics == null || !cinematics.Busy(resident.Name)) &&
             (resident.Anchor.position - player.position).sqrMagnitude <= talkDistance * talkDistance &&
             ClearInteractionPath(resident.Anchor.position);
 
@@ -385,6 +409,12 @@ namespace Freyja.Prototype
         private void SelectTopic(Topic topic)
         {
             if (speaker == null || !IsAvailable(topic) || askedTopics.Contains(topic)) return;
+            if (topic.Do != null)
+            {
+                ClosePanel();
+                topic.Do();
+                return;
+            }
             bool observation = topic.Kind == EntryKind.Observação;
             bool registered = false;
             if (topic.Entry != EntryId.None)

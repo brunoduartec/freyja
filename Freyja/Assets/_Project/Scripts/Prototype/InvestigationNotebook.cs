@@ -100,13 +100,42 @@ namespace Freyja.Prototype
             AddLead(LizardLead, "Descubra quem precisa do lagarto.");
         }
 
-        internal void LoseLizard()
+        private const string CampaignLead = "campanha";
+
+        internal void OpenCampaignLead(string text)
+        {
+            CloseCampaignLeads();
+            if (text != null) AddLead(CampaignLead, text);
+        }
+
+        /// <summary>O possuído do dia foi curado: a busca acabou.</summary>
+        internal void CloseCampaignLeads()
+        {
+            foreach (string lead in new[] { CampaignLead, LizardLead, GardenLead, "E15" }) CloseLead(lead);
+        }
+
+        /// <summary>Peças do caderno que o jogador pode apontar ao entregar o lagarto.</summary>
+        internal IReadOnlyList<string> NotebookPieces() => notebook.ConvertAll(entry => entry.Source + ": " + entry.Content);
+
+        internal void RegisterDeath(string victim, int day) => RegisterEntry("morte_" + day, EntryKind.Observação, victim,
+            "Vila", victim + " morreu ao pôr do sol.");
+
+        /// <summary>O que uma cena deixa escrito, vista ou pulada (spec 237).</summary>
+        internal void RegisterScene(Cinematics.CinematicScript.Record note)
+        {
+            RegisterEntry(note.Id, note.Testimony ? EntryKind.Depoimento : EntryKind.Observação, note.Source, note.Location, note.Text);
+            AddLead(note.Id, note.Lead);
+        }
+
+        /// <param name="elsewhere">Depois do primeiro dia ele não volta à horta de Mauro.</param>
+        internal void LoseLizard(bool elsewhere = false)
         {
             CloseLead(LizardLead);
-            AddLead(GardenLead, "O lagarto voltou à horta de Mauro. Busque-o durante o dia.");
+            AddLead(GardenLead, elsewhere ? "O lagarto fugiu para onde estava. Busque-o durante o dia."
+                : "O lagarto voltou à horta de Mauro. Busque-o durante o dia.");
             // Este aviso diz mais do que o do caderno.
             pendingNotebookNotice = false;
-            Announce("O lagarto desceu do ombro e voltou à horta.");
+            Announce(elsewhere ? "O lagarto fugiu para onde estava." : "O lagarto fugiu de volta à horta.");
         }
 
         private void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);

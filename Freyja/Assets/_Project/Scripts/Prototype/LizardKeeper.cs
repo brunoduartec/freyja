@@ -22,7 +22,10 @@ namespace Freyja.Prototype
         private IslandInterfacePanels panels;
         private CoastalDayNight clock;
         private LizardPatrol lizard;
-        private bool staying;
+        private bool staying, spent;
+        // Depois do primeiro dia o lagarto aparece em outro lugar, sem Caio.
+        private Vector3? home;
+        private const float HomeRadius = .6f;
         private float nextCheck;
 
         /// <summary>Está no ombro do jogador.</summary>
@@ -45,15 +48,51 @@ namespace Freyja.Prototype
             found && !held && hour >= CoastalDayNight.DayStart && hour < untilHour;
 
         private WorldEvent Garden => scenes.Events != null ? scenes.Events.LizardGarden : null;
+        private Vector3? Place => home ?? (Garden != null ? Garden.LizardPosition : (Vector3?)null);
+        private float Until => home.HasValue || Garden == null ? CoastalDayNight.DayEnd : Garden.UntilHour;
+
+        /// <summary>Curou alguém: some até o dia seguinte.</summary>
+        internal void Spend()
+        {
+            Release();
+            spent = true;
+            lizard.gameObject.SetActive(false);
+        }
+
+        /// <summary>Foge de quem não precisava dele e volta para o lugar do dia.</summary>
+        internal void Escape()
+        {
+            Release();
+            panels.Dialogue.LoseLizard(home.HasValue);
+        }
+
+        /// <summary>Novo dia, novo lugar.</summary>
+        internal void Renew(Vector3 place)
+        {
+            Release();
+            spent = false;
+            home = place;
+            lizard.gameObject.SetActive(true);
+            lizard.Appear(place);
+            staying = false;
+        }
+
+        private void Release()
+        {
+            if (!Held) return;
+            Held = false;
+            staying = false;
+            lizard.Dismount(Place ?? lizard.transform.position);
+        }
 
         internal Vector3 Position => lizard.transform.position;
 
         internal bool InReach(Vector3 player)
         {
             if (lizard == null || clock == null) return false;
-            WorldEvent garden = Garden;
-            return garden != null && CanBeTaken(true, Held, clock.Hour) &&
-                (Position - garden.LizardPosition).sqrMagnitude <= GardenRadius * GardenRadius &&
+            Vector3? garden = Place;
+            return garden.HasValue && !spent && CanBeTaken(true, Held, clock.Hour) &&
+                (Position - garden.Value).sqrMagnitude <= GardenRadius * GardenRadius &&
                 (Position - player).sqrMagnitude <= Reach * Reach;
         }
 
@@ -61,7 +100,8 @@ namespace Freyja.Prototype
         internal bool Take()
         {
             if (Held || !InReach(panels.Player.position)) return false;
-            if (scenes.HasPlayed(Scene))
+            // A cena da primeira vez é na horta de Mauro; em outro lugar ele só sobe.
+            if (home.HasValue || scenes.HasPlayed(Scene))
             {
                 Climb(false);
                 return true;
@@ -83,18 +123,12 @@ namespace Freyja.Prototype
             if (lizard == null || clock == null || panels == null || panels.Player == null ||
                 Time.unscaledTime < nextCheck || scenes.IsPlaying) return;
             nextCheck = Time.unscaledTime + CheckSeconds;
-            WorldEvent garden = Garden;
-            if (garden == null) return;
-            if (Held && (clock.Hour >= CoastalDayNight.DayEnd || clock.Hour < CoastalDayNight.DayStart))
-            {
-                Held = false;
-                lizard.Dismount(garden.LizardPosition);
-                panels.Dialogue.LoseLizard();
-            }
-            bool stay = StaysInGarden(true, Held, clock.Hour, garden.UntilHour);
+            if (!Place.HasValue || spent) return;
+            if (Held && (clock.Hour >= CoastalDayNight.DayEnd || clock.Hour < CoastalDayNight.DayStart)) Escape();
+            bool stay = StaysInGarden(true, Held, clock.Hour, Until);
             if (stay == staying) return;
             staying = stay;
-            if (stay) lizard.StayNear(garden.LizardPosition, garden.LizardRadius, panels.Player);
+            if (stay) lizard.StayNear(Place.Value, home.HasValue ? HomeRadius : Garden.LizardRadius, panels.Player);
             else if (!Held) lizard.Roam();
         }
     }

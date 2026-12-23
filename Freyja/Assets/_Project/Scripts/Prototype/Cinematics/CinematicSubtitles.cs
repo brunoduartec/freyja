@@ -6,11 +6,22 @@ namespace Freyja.Prototype.Cinematics
     public static class CinematicSubtitles
     {
         private static readonly Color Night = new Color(.003f, .005f, .008f, 1f);
-        private static GUIStyle speaker, speech, hint;
+        private static GUIStyle speaker, speech, hint, card;
 
         public static void Draw(CinematicScript.Line[] lines, float elapsed)
         {
-            foreach (CinematicScript.Line line in lines) Draw(line.Speaker, line.Text, elapsed - line.Start, line.Seconds);
+            foreach (CinematicScript.Line line in lines)
+                if (line.Card) DrawCard(line.Text, elapsed - line.Start, line.Seconds);
+                else Draw(line.Speaker, line.Text, elapsed - line.Start, line.Seconds);
+        }
+
+        private static void DrawCard(string text, float age, float seconds)
+        {
+            if (age < 0f || age > seconds) return;
+            card ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            card.fontSize = Mathf.RoundToInt(Screen.height * .085f);
+            ShadowLabel(new Rect(Screen.width * .08f, Screen.height * .34f, Screen.width * .84f, Screen.height * .3f), text, card,
+                IslandUiArt.Ivory, Mathf.Clamp01(age / .5f) * Mathf.Clamp01((seconds - age) / .4f));
         }
 
         /// <param name="age">Segundos desde o começo da fala.</param>

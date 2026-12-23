@@ -56,6 +56,15 @@ namespace Freyja.Prototype
             enabled = true;
         }
 
+        /// <summary>Surge num lugar, já no chão.</summary>
+        internal void Appear(Vector3 place)
+        {
+            if (NavMesh.SamplePosition(place, out NavMeshHit hit, 3f, new NavMeshQueryFilter
+                { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask })) place = hit.position;
+            agent.Warp(place);
+            previousPosition = transform.position;
+        }
+
         /// <summary>Troca a volta pela ilha por um passeio curto em torno de <paramref name="place"/> (spec 232).</summary>
         public void StayNear(Vector3 place, float radius, Transform player)
         {

@@ -1,0 +1,175 @@
+using System;
+using System.Collections.Generic;
+using Freyja.Environment;
+using Freyja.NpcScheduling.Unity;
+using Freyja.Prototype.Cinematics;
+using UnityEngine;
+
+namespace Freyja.Prototype
+{
+    /// <summary>
+    /// Conduz os três dias e o epílogo (spec 237): entrega do lagarto, pôr do sol, morte e virada. Criado pelo
+    /// <see cref="CinematicDirector"/>, vive na cena: reiniciar zera tudo.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class CampaignDirector : MonoBehaviour
+    {
+        private const float CheckSeconds = .25f;
+        private const string WrongDelivery = "M02_Escapou";
+        private const string Secret = "M08_Segredo";
+        private static readonly string[] Cures = { "M02_Cura", "M05_CuraDeLuana", "M07_CasacoDoBebe" };
+        private static readonly string[] Mornings = { null, null, "M05_TrintaEUm", "M07_MalaNoCais", "M09_AlemDaCabecaDePedra" };
+        // Onde o lagarto está em cada dia; no primeiro, quem o mostra é Caio (spec 232).
+        private static readonly Vector3[] Gardens = { default, new Vector3(411.6f, 10.3f, 12.6f), new Vector3(420.2f, 5.55f, -11.8f) };
+        private static readonly string[] Leads =
+        {
+            null, "O lagarto foi visto perto da cisterna. Alguém precisa dele hoje.",
+            "O lagarto foi visto na parte úmida da horta das casas altas. Alguém precisa dele hoje."
+        };
+
+        private readonly HashSet<string> dead = new HashSet<string>();
+        private readonly System.Random random = new System.Random();
+        private CinematicDirector scenes;
+        private IslandInterfacePanels panels;
+        private CoastalDayNight clock;
+        private DayTransitionSequence dawn;
+        private Func<bool> pending;
+        private bool sunSeen;
+        private float nextCheck;
+
+        /// <summary>1 a 3; 4 é o amanhecer do epílogo.</summary>
+        public int Day { get; private set; } = 1;
+        public bool CuredToday => scenes.HasPlayed(Campaign.Cure(Day));
+        public bool IsDead(string resident) => dead.Contains(resident);
+
+        internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time, DayTransitionSequence transition)
+        {
+            scenes = director;
+            panels = owner;
+            clock = time;
+            dawn = transition;
+            scenes.MarkPlayed(Campaign.Today(Day));
+        }
+
+        private bool SunUp => clock.Hour >= CoastalDayNight.DayStart && clock.Hour < CoastalDayNight.DayEnd;
+
+        /// <summary>Pergunta se o jogador quer entregar o lagarto e resolve a escolha.</summary>
+        internal void Offer(string resident)
+        {
+            Animator model = panels.Dialogue.ResidentModel(resident);
+            if (model == null) return;
+            panels.RequestDelivery(resident, panels.Dialogue.NotebookPieces(), _ => Deliver(resident),
+                model.transform);
+        }
+
+        internal bool Deliver(string resident)
+        {
+            if (!scenes.Lizard.Held || !SunUp) return false;
+            if (Campaign.Cures(Day, resident, CuredToday))
+            {
+                int day = Day;
+                return scenes.Perform(Cures[day - 1], () =>
+                {
+                    scenes.MarkPlayed(Campaign.Cure(day));
+                    scenes.Lizard.Spend();
+                    panels.Dialogue.CloseCampaignLeads();
+                });
+            }
+            Animator model = panels.Dialogue.ResidentModel(resident);
+            var stage = SceneStage.Find(WrongDelivery, model != null ? model.transform.position : panels.Player.position, resident);
+            // Sem espaço para a câmera, ele foge do mesmo jeito.
+            if (stage == null || !scenes.Perform(WrongDelivery, scenes.Lizard.Escape, stage)) scenes.Lizard.Escape();
+            return true;
+        }
+
+        private void Update()
+        {
+            if (clock == null || panels == null || panels.Dialogue == null || Time.unscaledTime < nextCheck) return;
+            nextCheck = Time.unscaledTime + CheckSeconds;
+            if (pending != null)
+            {
+                if (pending()) pending = null;
+                return;
+            }
+            if (Day > Campaign.LastDay || scenes.IsPlaying) return;
+            if (SunUp)
+            {
+                // Só anoitece para quem jogou de dia: a abertura e o título mostram outras horas.
+                if (scenes.Free) sunSeen = true;
+                return;
+            }
+            if (!sunSeen) return;
+            panels.Dialogue.StopUse();
+            if (!scenes.Free) return;
+            sunSeen = false;
+            Sunset();
+        }
+
+        // Tenta já e repete até a cena caber: conversa ou painel aberto só adia.
+        private void Next(Func<bool> step)
+        {
+            if (!step()) pending = step;
+        }
+
+        private void Sunset()
+        {
+            if (scenes.Lizard.Held) scenes.Lizard.Escape();
+            Action after = Day < Campaign.LastDay ? Turn : Feast;
+            string victim = CuredToday ? null : Campaign.DrawVictim(Day, dead, random);
+            if (victim != null)
+            {
+                SceneStage door = SceneStage.AtHome(victim);
+                Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(victim), door, after));
+            }
+            else if (Day == 1) Next(() => scenes.Perform("M02_PorDoSolCura", null, null, after));
+            else after();
+        }
+
+        private void Bury(string victim)
+        {
+            dead.Add(victim);
+            scenes.MarkPlayed("morte_" + Day);
+            Animator model = panels.Dialogue.ResidentModel(victim);
+            if (model == null) return;
+            var routine = model.GetComponentInParent<NpcActivityController>();
+            GameObject body = routine != null ? routine.gameObject : model.gameObject;
+            if (routine != null) routine.CancelExternal("campaign");
+            body.SetActive(false);
+            panels.Dialogue.RegisterDeath(victim, Day);
+        }
+
+        private void Turn() => Next(() => dawn.Play(null, Day + 1 <= Campaign.LastDay, BeginDay, true));
+
+        private void BeginDay()
+        {
+            scenes.Unmark(Campaign.Today(Day));
+            Day++;
+            scenes.MarkPlayed(Campaign.Today(Day));
+            if (Day <= Campaign.LastDay)
+            {
+                scenes.Lizard.Renew(Gardens[Day - 1]);
+                panels.Dialogue.OpenCampaignLead(Leads[Day - 1]);
+            }
+            string morning = Mornings[Day];
+            Action after = Day > Campaign.LastDay ? End : (Action)null;
+            if (Resources.Load<CinematicScript>("Cinematics/" + morning) == null)
+            {
+                after?.Invoke();
+                return;
+            }
+            Next(() => scenes.Perform(morning, null, null, after));
+        }
+
+        // A festa só junta a vila se Nilo souber por que a mesa importa (M08).
+        private void Feast()
+        {
+            if (scenes.HasPlayed(Secret))
+                Next(() => scenes.Perform("M08_Mesa", null, null, Turn));
+            else
+                Next(() => panels.PresentDayEnd("Fim do terceiro dia", "A mesa ficou vazia. A maldição continua.", panels.Restart));
+        }
+
+        private void End() => Next(() => panels.PresentDayEnd("O livro do que se reparte",
+            "Quarto amanhecer. Trinta em terra seria só um número.", () => { }));
+    }
+}

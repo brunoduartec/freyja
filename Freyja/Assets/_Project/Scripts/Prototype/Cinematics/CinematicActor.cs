@@ -324,7 +324,7 @@ namespace Freyja.Prototype.Cinematics
                 walkTime += dt;
                 transform.position = Vector3.Lerp(walkFrom, walkTo, walkTime / walkSeconds);
             }
-            if (turnTime < turnSeconds)
+            if (turnTime < turnSeconds && !aboard)
             {
                 turnTime += dt;
                 float yaw = Mathf.Lerp(yawFrom, yawTo, Mathf.SmoothStep(0f, 1f, turnTime / turnSeconds));
@@ -360,6 +360,95 @@ namespace Freyja.Prototype.Cinematics
             UseBook();
             OfferHand();
             CarryRider();
+            UseArms();
+            AdvanceLeap();
+        }
+
+        private float rowLeft, rowTime, hugLeft, hugWeight, sleeveLeft, sleeveWeight, glowTime, glowSeconds;
+        private CinematicActor hugged;
+        private bool aboard;
+        private Light glow;
+        private Material[] lit;
+
+        /// <summary>A bordo, o giro é relativo ao barco: só o barco vira o corpo.</summary>
+        public void Board() => aboard = true;
+
+        public void Row(float seconds) => rowLeft = seconds;
+
+        public void Hug(CinematicActor other, float seconds)
+        {
+            hugged = other;
+            hugLeft = other != null ? seconds : 0f;
+        }
+
+        public void Sleeve(float seconds) => sleeveLeft = seconds;
+
+        /// <summary>Luz rosa que cresce, pulsa e se apaga.</summary>
+        public void Glow(float seconds)
+        {
+            glowSeconds = Mathf.Max(seconds, .01f);
+            glowTime = 0f;
+            if (glow != null) return;
+            glow = new GameObject("Brilho").AddComponent<Light>();
+            glow.transform.SetParent(transform, false);
+            glow.transform.localPosition = Vector3.up * .25f;
+            glow.color = new Color(1f, .45f, .72f);
+            glow.range = 1.7f;
+            var parts = new System.Collections.Generic.List<Material>();
+            foreach (Renderer part in GetComponentsInChildren<Renderer>())
+                foreach (Material material in part.materials)
+                {
+                    material.EnableKeyword("_EMISSION");
+                    parts.Add(material);
+                }
+            lit = parts.ToArray();
+        }
+
+        private void UseArms()
+        {
+            float dt = Time.deltaTime;
+            if (glow != null)
+            {
+                glowTime += dt;
+                float t = Mathf.Clamp01(glowTime / glowSeconds);
+                float power = Mathf.Sin(t * Mathf.PI) * (.85f + .15f * Mathf.Sin(glowTime * 9f));
+                glow.intensity = 1.5f * power;
+                foreach (Material material in lit)
+                    if (material.HasProperty("_EmissionColor")) material.SetColor("_EmissionColor", glow.color * (1.6f * power));
+            }
+            if (leftHand == null || rightHand == null || leftArm == null || rightArm == null) return;
+            if (rowLeft > 0f)
+            {
+                rowLeft -= dt;
+                rowTime += dt;
+                // Puxa ao peito, solta por baixo e volta à frente: um ciclo a cada 2,4 s.
+                float phase = rowTime * 2f * Mathf.PI / 2.4f;
+                Vector3 grip = new Vector3(0f, -.42f + .1f * Mathf.Sin(phase), .62f + .24f * Mathf.Cos(phase));
+                Reach(leftHand, Chest(-.3f, grip.y, grip.z));
+                Reach(rightHand, Chest(.3f, grip.y, grip.z));
+                HandPose.Curl(animator, true, 45f, 60f);
+                HandPose.Curl(animator, false, 45f, 60f);
+            }
+            hugLeft -= dt;
+            hugWeight = Mathf.MoveTowards(hugWeight, hugLeft > 0f && hugged != null ? 1f : 0f, dt / .7f);
+            if (hugWeight > 0f && hugged != null)
+            {
+                float weight = Mathf.SmoothStep(0f, 1f, hugWeight);
+                Vector3 back = (hugged.leftArm.position + hugged.rightArm.position) * .5f + transform.forward * .1f;
+                Vector3 left = back - transform.right * .1f + Vector3.down * .16f, right = back + transform.right * .1f + Vector3.down * .04f;
+                HandPose.Reach(leftArm, leftHand.parent, leftHand, Vector3.Lerp(leftHand.position, left, weight), -transform.right);
+                HandPose.Reach(rightArm, rightHand.parent, rightHand, Vector3.Lerp(rightHand.position, right, weight), transform.right);
+                HandPose.Turn(animator, true, transform.right * .8f + Vector3.up * .3f, transform.forward, weight);
+                HandPose.Turn(animator, false, -transform.right * .8f + Vector3.up * .3f, transform.forward, weight);
+            }
+            sleeveLeft -= dt;
+            sleeveWeight = Mathf.MoveTowards(sleeveWeight, sleeveLeft > 0f ? 1f : 0f, dt / .5f);
+            if (sleeveWeight <= 0f) return;
+            float ease = Mathf.SmoothStep(0f, 1f, sleeveWeight);
+            // O antebraço direito cruza a barriga e a mão esquerda vai e vem sobre a manga.
+            Reach(rightHand, Vector3.Lerp(rightHand.position, Chest(-.05f, -.62f, .5f), ease));
+            Vector3 cuff = Vector3.Lerp(rightHand.position, rightHand.parent.position, .45f + .2f * Mathf.Sin(Time.time * 4f));
+            Reach(leftHand, Vector3.Lerp(leftHand.position, cuff + Vector3.up * .05f + transform.forward * .05f, ease));
         }
 
         public void Offer(Vector3 point, float seconds)
@@ -429,6 +518,46 @@ namespace Freyja.Prototype.Cinematics
             rider.localScale = Vector3.one * size;
         }
 
+        private CinematicActor leapHost;
+        private Vector3 leapFrom, leapTo;
+        private Quaternion leapFacing;
+        private float leapTime, leapSeconds, leapSize;
+
+        /// <summary>O próprio animal salta, em arco, para outro ombro ou para o chão.</summary>
+        public void Leap(CinematicActor host, Vector3 ground, float seconds)
+        {
+            leapHost = host;
+            leapFrom = transform.position;
+            leapFacing = transform.rotation;
+            leapSize = transform.lossyScale.x;
+            leapTo = ground;
+            leapSeconds = Mathf.Max(seconds, .01f);
+            leapTime = 0f;
+            transform.SetParent(null, true);
+        }
+
+        private void AdvanceLeap()
+        {
+            if (leapSeconds <= 0f) return;
+            leapTime += Time.deltaTime;
+            float progress = Mathf.Clamp01(leapTime / leapSeconds);
+            Vector3 goal = leapTo;
+            Vector3 way = Vector3.ProjectOnPlane(leapTo - leapFrom, Vector3.up);
+            Quaternion rest = way.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(way) : leapFacing;
+            if (leapHost != null) ShoulderPerch.Pose(leapHost.animator, out goal, out rest);
+            float arc = Mathf.Sin(progress * Mathf.PI) * (leapHost != null ? .22f : .05f);
+            Vector3 position = Vector3.Lerp(leapFrom, goal, progress);
+            // Para o chão, a queda acelera; para outro ombro, o arco basta.
+            if (leapHost == null) position.y = Mathf.Lerp(leapFrom.y, goal.y, progress * progress);
+            float size = Mathf.Lerp(leapSize, leapHost != null ? ShoulderPerch.Scale : 1f, progress);
+            transform.SetPositionAndRotation(position + Vector3.up * arc, Quaternion.Slerp(leapFacing, rest, progress * 1.6f));
+            transform.localScale = Vector3.one * size;
+            if (progress < 1f) return;
+            leapSeconds = 0f;
+            yawFrom = yawTo = transform.eulerAngles.y;
+            if (leapHost != null) ShoulderPerch.Attach(leapHost.animator, transform);
+        }
+
         private Vector3 Along(float t)
         {
             t = Mathf.Clamp(t, 0f, riderPath.Length - 1.001f);
@@ -487,6 +616,8 @@ namespace Freyja.Prototype.Cinematics
         private void OnDestroy()
         {
             if (graph.IsValid()) graph.Destroy();
+            if (lit != null)
+                foreach (Material material in lit) Destroy(material);
         }
     }
 }
