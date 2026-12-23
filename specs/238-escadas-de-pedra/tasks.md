@@ -9,5 +9,5 @@
 - [x] T07 Etapa 3 na cena: nove lances e o acesso à Horta, degrau solto de Ivo. 54 rotas completas, sola entre -10,0 e +10,1 cm, 2ª execução sem mudança. Seis pares Igreja/Mirante ficaram 20% a 33% mais longos. Evidência: `output/Escadas238/` (`Etapa3/`, `percurso-etapa3.tsv`, `rotas-etapa3.json`).
 - [x] T08 Etapa 4 na cena: muros, com a silhueta de quem fica atrás. 10 trechos, 34 `Wall_2m` desligados, 54 rotas completas (`Etapa4/`, `percurso-muros.cs`).
   Decidido em 23/12: parapeito de 36 cm como antes; caminhos Igreja → Horta/Mirante/Oficina mais longos (o atalho subia o barranco); calçamento inclinado ao pé da Horta sul fora do escopo.
-- [ ] T09 Validação independente do aceite, de dia e à noite, com E01, C11, C14 e a volta da M01.
-- [ ] T10 Notas, evidências e integração à `main`.
+- [x] T09 Validação independente em Play Mode: 88 travessias de dia e à noite, E01, C11, C14 e progressão da M01 até a C04. Rebaixo de 0,5 mm em dois colisores, seguido de oito travessias com extremos de −9,9891 a +9,9798 cm. A volta da M01 foi isolada por reposicionamento e chamadas de tópicos. Os três lances antes evitados têm caminhos diretos na malha, sem observação direta das rotinas dos moradores. [Evidências](../../output/Escadas238/Aceite/).
+- [x] T10 Notas e evidências registradas. Integração local à `main`.

@@ -1,0 +1,9 @@
+lance	sentido	ritmo	fim	travou	sola_min_cm	sola_max_cm	fora_10cm_pct	salto_max_cm	saltos	no_ar_pct	onde_pior
+rota_fundos 1	sobe	anda	ok	-	-9.9891	7.1873	0	0.0	0	0	s=0.82 (384.33, 14.40, 25.82)
+rota_fundos 1	sobe	corre	ok	-	-9.1841	6.5060	0	0.0	0	0	s=5.01 (384.44, 16.98, 30.01)
+rota_fundos 1	desce	anda	ok	-	-9.7510	9.9560	0	0.7	0	0	s=5.46 (384.66, 17.25, 30.46)
+rota_fundos 1	desce	corre	ok	-	-9.5948	9.9556	0	0.6	0	0	s=5.48 (384.66, 17.27, 30.48)
+largo_norte 6	sobe	anda	ok	-	-9.5198	9.9798	0	1.3	0	0	s=3.56 (376.13, 14.87, 22.53)
+largo_norte 6	sobe	corre	ok	-	-9.8848	9.9786	0	1.0	0	0	s=3.50 (376.16, 14.85, 22.48)
+largo_norte 6	desce	anda	ok	-	-9.8963	7.1024	0	1.1	0	0	s=2.12 (376.88, 14.29, 21.30)
+largo_norte 6	desce	corre	ok	-	-9.9224	6.9616	0	0.8	0	3	s=2.13 (376.87, 14.29, 21.30)
