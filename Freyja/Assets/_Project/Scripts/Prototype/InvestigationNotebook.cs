@@ -7,7 +7,7 @@ namespace Freyja.Prototype
 {
     public sealed partial class IslandDialogue
     {
-        private enum NotebookView { Questions, Facts, Testimony, Hypotheses, Map }
+        private enum NotebookView { Questions, Facts, Testimony, Hypotheses, Faces, Map }
 
         private const float NotebookOpeningSeconds = 0.45f;
         private double notebookOpenedAt;
@@ -33,7 +33,7 @@ namespace Freyja.Prototype
         }
 
         private readonly List<NotebookEntry> notebook = new();
-        private static readonly string[] ViewLabels = { "Perguntas", "Fatos", "Depoimentos", "Hipóteses", "Mapa" };
+        private static readonly string[] ViewLabels = { "Perguntas", "Fatos", "Depoimentos", "Hipóteses", "Rostos", "Mapa" };
         private static readonly Color PaperLight = new Color32(246, 232, 201, 255);
         private static readonly Color PaperInk = new Color32(39, 48, 52, 255);
         private static readonly Color BlueInk = new Color32(43, 76, 93, 255);
@@ -57,15 +57,22 @@ namespace Freyja.Prototype
         public bool RegisterObservedClue(string id, string source, string location, string content) =>
             RegisterEntry(id, EntryKind.Observação, source, location, content);
 
+        private string NotebookTime
+        {
+            get
+            {
+                int day = calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1;
+                int minute = clock != null ? Mathf.FloorToInt(clock.Hour * 60f) : -1;
+                return minute >= 0 ? $"Dia {day} · {minute / 60:00}:{minute % 60:00}" : $"Dia {day}";
+            }
+        }
+
         private bool RegisterEntry(string id, EntryKind kind, string source, string location, string content)
         {
             if (string.IsNullOrWhiteSpace(id) || notebook.Exists(entry => entry.Id == id))
                 return false;
 
-            int day = calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1;
-            int minute = clock != null ? Mathf.FloorToInt(clock.Hour * 60f) : -1;
-            string time = minute >= 0 ? $"Dia {day} · {minute / 60:00}:{minute % 60:00}" : $"Dia {day}";
-            notebook.Add(new NotebookEntry(id, kind, source, location, content, time));
+            notebook.Add(new NotebookEntry(id, kind, source, location, content, NotebookTime));
             if (id == "E01") NoticeRead = true;
             pendingNotebookNotice = true;
             return true;
@@ -100,8 +107,11 @@ namespace Freyja.Prototype
             RegisterEntry(EntryId.LizardInHand.ToString(), EntryKind.Observação, "Lagarto rosa", "Horta",
                 "O lagarto rosa subiu na minha mão.");
             if (withCaio)
+            {
                 RegisterEntry(EntryId.CaioNotMine.ToString(), EntryKind.Depoimento, "Caio Marçal", "Horta",
                     "Ele não é meu. Dizem que ele só sossega na mão certa.");
+                MeetPerson("Caio Marçal", "Horta", "Horta");
+            }
             AddLead(LizardLead, "Descubra quem precisa do lagarto.");
         }
 
@@ -132,6 +142,7 @@ namespace Freyja.Prototype
         internal void RegisterScene(Cinematics.CinematicScript.Record note)
         {
             RegisterEntry(note.Id, note.Testimony ? EntryKind.Depoimento : EntryKind.Observação, note.Source, note.Location, note.Text);
+            if (note.Testimony && FindResident(note.Source) != null) MeetPerson(note.Source, note.Location, note.Location);
             AddLead(note.Id, note.Lead);
         }
 
@@ -175,8 +186,7 @@ namespace Freyja.Prototype
             choosingEvidence = false;
             string reaction = ReactionTo(entry);
             bool registered = speaker.Anchor == nuno && entry.Id == "E01" &&
-                RegisterEntry("E05", EntryKind.Depoimento, speaker.Name,
-                    pierConversation != null ? "Galpão do cais" : FindNearestLandmark(speaker.Anchor.position).Name, NoticeReaction);
+                RegisterEntry("E05", EntryKind.Depoimento, speaker.Name, TalkPlace, NoticeReaction);
             BeginExchange();
             AddLine(LineKind.Question, "Pista mostrada · " + entry.Source);
             if (reaction != null) AddLine(LineKind.Speech, reaction, registered);
@@ -215,8 +225,13 @@ namespace Freyja.Prototype
             selectedEntry = null;
             typing = false;
             if (view == NotebookView.Map) SelectDestination();
-            // Depois de “Fechar” vêm as abas; no mapa, os lugares com nome.
-            screenFocus.Focus(view == NotebookView.Map ? 1 + NamedPlacesBefore(selectedLandmark) : 1 + (int)view);
+            // Depois de “Fechar” vêm as abas e, na página de rostos, os rostos; no mapa, os lugares com nome.
+            screenFocus.Focus(view switch
+            {
+                NotebookView.Map => 1 + NamedPlacesBefore(selectedLandmark),
+                NotebookView.Faces when selectedFace != null => 1 + ViewLabels.Length + faces.IndexOf(selectedFace),
+                _ => 1 + (int)view
+            });
             if (view == NotebookView.Questions && (PierObjective != null || leads.Count > 0)) return;
             for (int i = notebook.Count - 1; i >= 0; i--)
             {
@@ -288,8 +303,16 @@ namespace Freyja.Prototype
             var ruleInk = new Color32(43, 76, 93, 95);
             Fill(new Rect(bounds.x + 30f, bounds.y + 100f, 330f, 1f), ruleInk);
             Fill(new Rect(bounds.center.x + 25f, bounds.y + 100f, 330f, 1f), ruleInk);
-            DrawNotebookList(new Rect(bounds.x + 30f, bounds.y + 118f, 331f, 320f));
-            DrawNotebookDetail(new Rect(bounds.center.x + 25f, bounds.y + 118f, 331f, 320f));
+            var left = new Rect(bounds.x + 30f, bounds.y + 118f, 331f, 320f);
+            var right = new Rect(bounds.center.x + 25f, bounds.y + 118f, 331f, 320f);
+            if (notebookView == NotebookView.Faces)
+            {
+                DrawFaceList(left);
+                DrawFaceDetail(right);
+                return;
+            }
+            DrawNotebookList(left);
+            DrawNotebookDetail(right);
         }
 
         private void DrawNotebookList(Rect bounds)
@@ -459,9 +482,12 @@ namespace Freyja.Prototype
             if (focused) IslandUiArt.Frame(row, chosen ? IslandUiArt.Blue : BlueInk);
         }
 
+        private static string KindLabel(NotebookEntry entry) =>
+            entry.Kind == EntryKind.Observação ? "Fato observado" : "Depoimento";
+
         private void DrawEntry(NotebookEntry entry)
         {
-            GUILayout.Label(entry.Kind == EntryKind.Observação ? "Fato observado" : "Depoimento", paperSmall);
+            GUILayout.Label(KindLabel(entry), paperSmall);
             GUILayout.Label(entry.Source, paperHeading);
             GUILayout.Label(entry.Metadata, paperSmall);
             GUILayout.Space(6);

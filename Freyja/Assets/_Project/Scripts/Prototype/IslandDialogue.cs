@@ -428,8 +428,7 @@ namespace Freyja.Prototype
             if (topic.Entry != EntryId.None)
             {
                 string source = observation ? "Manga de Ivo Batista" : speaker.Name;
-                registered = RegisterEntry(topic.Entry.ToString(), topic.Kind, source,
-                    pierConversation != null ? "Galpão do cais" : FindNearestLandmark(speaker.Anchor.position).Name, topic.Answer);
+                registered = RegisterEntry(topic.Entry.ToString(), topic.Kind, source, TalkPlace, topic.Answer);
             }
 
             BeginExchange();
