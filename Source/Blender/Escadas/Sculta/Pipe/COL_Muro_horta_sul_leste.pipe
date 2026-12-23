@@ -1,0 +1,4 @@
+units("m")
+flat()
+caixa = extrude2d([(14.925,-4.305),(14.925,0.305),(14.315,0.305),(14.315,-4.305)],-3.87,0.365) | mat("Colisao",color=(0.6,0.5,0.7),roughness=1,metallic=0)
+group("COL_Muro_horta_sul_leste",["caixa"])
