@@ -1,6 +1,6 @@
 # 239 · Paredes das casas
 
-*23/12/2026 · Etapa 1 implementada e integrada à main. Etapas 2 a 5 e as dezesseis pinturas aprovadas em 23/12. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
+*23/12/2026 · Etapas 1 a 3 integradas à main: pontas recuadas, Nogueira, Moura, Faria, Batista, Neves e Costa. Etapas 4 e 5 e as dezesseis pinturas aprovadas em 23/12. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
 
 As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede entre elas é uma cor só ([como estão](casas.jpg)). O jogador deve reconhecer cada casa pela parede: onde a chuva escorre, onde o reboco caiu, o que os moradores fazem ali. A referência é o reboco do [farol](../../output/Farol/Capturas/Farol-Dia.png).
 
@@ -8,7 +8,7 @@ As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede 
 
 **1 · Faixas claras.** As linhas verticais claras não são frestas. São pontas das divisórias internas, que chegam até a face de fora da parede. São 65 em 12 construções, e 26 ficam em faces voltadas para a câmera. Cada ponta recua 10 cm e termina no meio da parede, que tem 20 cm. Foram ajustados também os quatro lances internos da Faria e da Moura, a prateleira da despensa da Faria, os potes sobre ela e o estoque.
 
-**2 · Piloto: Nogueira.** Fica no largo, à vista de todo mundo, e mostra a fachada e uma lateral grande. O desenho foi aprovado em 23/12 na [prévia](../../output/Paredes239/Piloto/Antes-e-depois.png), feita fora do Unity. Falta aplicar no jogo e validar em Play Mode.
+**2 · Piloto: Nogueira.** Fica no largo, à vista de todo mundo, e mostra a fachada e uma lateral grande. O desenho foi aprovado em 23/12 na [prévia](../../output/Paredes239/Piloto/Antes-e-depois.png). Aplicado no jogo e validado em Play Mode: [antes e depois](../../output/Paredes239/Etapa2/index.html).
 
 **3 · Moura e Faria (Teresa); depois Batista, Neves e Costa.**
 

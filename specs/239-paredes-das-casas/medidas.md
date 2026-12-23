@@ -54,7 +54,7 @@ Os outros quatro prédios não têm pontas para recuar:
 
 ## Cuidados
 
-- A linha escura na lateral da Nogueira, a 0,90 m da quina e entre 3,6 e 5,2 m de altura, é uma fresta na junta de dois painéis do andar de cima. Já existia antes da etapa 1. A parede externa em peça única deve fechá-la; conferir no Editor.
+- A linha escura na lateral da Nogueira, a 0,90 m da quina e entre 3,6 e 5,2 m de altura, é uma fresta na junta de dois painéis do andar de cima. Já existia antes da etapa 1. Fechada na etapa 2, com o reboco em peça única por andar.
 - Prévias das onze casas e dos cinco prédios, feitas fora do Editor, na [galeria](../../output/Paredes239/Piloto/index.html): `Tools/Paredes239/pintar.py` gera a pintura e o contorno das falhas (`<Casa>.png` e `.json`), `simular.py` aplica sobre capturas do jogo (Igreja, Salão e Armazém usam as de 18/12, com muros e escadas antigos em volta) e `previa.py` monta no Blender (parede externa de 62 a 883 triângulos por construção). Todas aprovadas em 23/12.
 - Escolhas das prévias, aprovadas junto: treliça da Neves perto da quina da frente, porque ao lado da porta da horta o telhado da Costa a esconde; barra azul do Artur sobe 74 cm na parede, e hoje só pinta o embasamento; respingo do Raul em azul-petróleo, para não parecer sangue; Batista sem reboco caído; na Venda, o toldo e a banca cobrem quase toda a parte viva.
 1. **Material `Standard`.** `OccluderWindow` só recorta materiais `Standard` ou com `_PlantBend`. Com outro shader, a parede inteira some quando Nilo passa atrás dela. O shader do mirante não serve aqui.
