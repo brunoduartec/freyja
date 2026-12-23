@@ -1,0 +1,551 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M09_AlemDaCabecaDePedra
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M09_AlemDaCabecaDePedra
+  duration: 27.5
+  fadeIn: 1.2
+  fadeOut: 1.6
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 364.2, y: 1.52, z: -60.3}
+  objective: 
+  clearRadius: 14
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: "Quarto amanhecer: Artur n\xE3o conta"
+    Start: 0
+    Eye: {x: 1.4, y: 1.6, z: -2.9}
+    EyeEnd: {x: 1.2, y: 1.58, z: -2.6}
+    Focus: {x: -0.35, y: 1.15, z: 0.3}
+    FocusEnd: {x: -0.35, y: 1.18, z: 0.3}
+    Fov: 42
+    FovEnd: 39
+  - Note: "V\xEDtor passa pela cabe\xE7a de pedra"
+    Start: 5
+    Eye: {x: 1.8, y: -0.55, z: -36.5}
+    EyeEnd: {x: 1.2, y: -0.65, z: -39.5}
+    Focus: {x: -5.2, y: 0.6, z: -32}
+    FocusEnd: {x: -5.6, y: 0.7, z: -35}
+    Fov: 46
+    FovEnd: 44
+  - Note: "Depois dela, s\xF3 mar"
+    Start: 10.4
+    Eye: {x: -3.6, y: 0.7, z: -36}
+    EyeEnd: {x: -3.7, y: 0.9, z: -37.5}
+    Focus: {x: -5, y: -0.6, z: -46}
+    FocusEnd: {x: -5.4, y: -0.4, z: -52}
+    Fov: 42
+    FovEnd: 40
+  - Note: "V\xEDtor volta; Ivo embarca por escolha"
+    Start: 15
+    Eye: {x: -0.6, y: 1.75, z: 1.5}
+    EyeEnd: {x: -0.5, y: 1.72, z: 1.3}
+    Focus: {x: 2, y: 0.4, z: -3}
+    FocusEnd: {x: 2.3, y: 0.3, z: -3.4}
+    Fov: 44
+    FovEnd: 42
+  - Note: Os dois barcos se cruzam
+    Start: 20.6
+    Eye: {x: 6.5, y: 1.3, z: -27}
+    EyeEnd: {x: 7.5, y: 4.2, z: -34}
+    Focus: {x: 1.2, y: -0.2, z: -8}
+    FocusEnd: {x: 1.2, y: 1.2, z: -4}
+    Fov: 46
+    FovEnd: 50
+  actors:
+  - Role: Artur
+    Position: {x: -0.9, y: 0, z: 0.2}
+    Yaw: 120
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Nuno
+    Position: {x: 0.05, y: 0, z: 0.55}
+    Yaw: 200
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Nilo
+    Position: {x: -1, y: 0, z: 1.9}
+    Yaw: 160
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Helena Batista
+    Position: {x: -0.3, y: 0, z: 8}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Luana Batista
+    Position: {x: -0.8, y: 0, z: 8.6}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: "V\xEDtor Gomes"
+    Position: {x: 0, y: 0.35, z: 0.1}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 1
+  - Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0.35, z: 0.1}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 4
+  - Role: Ivo Batista
+    Position: {x: 0, y: 0.35, z: -1.25}
+    Yaw: 0
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 4
+  props:
+  - Prefab: {fileID: 7163309486575750004, guid: c3c9b49ad02914683bb71a6496210c7f, type: 3}
+    Role: 
+    Position: {x: 4, y: -1.52, z: -20}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: c936be371007a47d9b4995ae65e76812, type: 3}
+    Role: "V\xEDtor Gomes"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 4
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 919132149155446097, guid: c936be371007a47d9b4995ae65e76812, type: 3}
+    Role: "V\xEDtor Gomes"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 4
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 7163309486575750004, guid: c3c9b49ad02914683bb71a6496210c7f, type: 3}
+    Role: 
+    Position: {x: 3.2, y: -1.52, z: -3}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: c936be371007a47d9b4995ae65e76812, type: 3}
+    Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 4
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 919132149155446097, guid: c936be371007a47d9b4995ae65e76812, type: 3}
+    Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 4
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 919132149155446097, guid: 98d8eca0132544df29319ab6010c2179, type: 3}
+    Role: 
+    Position: {x: -9, y: -1.8199999, z: -34}
+    Yaw: -60
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: 434c83a975e314047b483fd916c6c3cb, type: 3}
+    Role: Nuno
+    Position: {x: 0, y: -0.02, z: 0.04}
+    Yaw: 180
+    FoldUntil: 0
+    Hand: 5
+    Pitch: 0
+    KeepRotation: 0
+  beats:
+  - Role: "V\xEDtor Gomes"
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0.05
+    LoopTo: 1.6
+    Speed: 1
+    Seconds: 40
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "V\xEDtor Gomes"
+    Start: 0
+    Kind: 13
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 40
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Andr\xE9 Gomes"
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0.05
+    LoopTo: 1.6
+    Speed: 1
+    Seconds: 40
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Andr\xE9 Gomes"
+    Start: 0
+    Kind: 13
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 40
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8
+    Seconds: 40
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nuno
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0.9, z: -0.3}
+  - Role: Artur
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -2, y: 0.3, z: -20}
+  - Role: Nuno
+    Start: 1
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 2.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nuno
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 4.9
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 4
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.9, y: 0, z: 5.5}
+  - Role: Nuno
+    Start: 4.9
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 4
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.2, y: 0, z: 6.5}
+  - Role: Nilo
+    Start: 5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -5, y: 0, z: -40}
+  - Role: "V\xEDtor Gomes"
+    Start: 5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -9, y: 2, z: -34}
+  - Role: Helena Batista
+    Start: 7
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 7
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.1, y: 0, z: -0.35}
+  - Role: Luana Batista
+    Start: 7
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 7.4
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.5, y: 0, z: -0.9}
+  - Role: "V\xEDtor Gomes"
+    Start: 10.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 1, z: 0}
+  - Role: Helena Batista
+    Start: 14.2
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.4
+    Yaw: 130
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Luana Batista
+    Start: 14.4
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.4
+    Yaw: 125
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 14.8
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Helena Batista
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Helena Batista
+    Start: 15
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Ivo Batista
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Luana Batista
+    Start: 15
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Ivo Batista
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 15
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Ivo Batista
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Helena Batista
+    Start: 20.6
+    Kind: 9
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 5
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.35, y: 1.75, z: -0.8}
+  lines:
+  - Speaker: Nuno
+    Text: "N\xE3o vai contar?"
+    Start: 0.9
+    Seconds: 1.7
+    Card: 0
+  - Speaker: Artur
+    Text: "Hoje n\xE3o."
+    Start: 3
+    Seconds: 1.6
+    Card: 0
+  - Speaker: Ivo
+    Text: Volto pra janta.
+    Start: 15.8
+    Seconds: 1.9
+    Card: 0
+  - Speaker: Helena
+    Text: Eu sei.
+    Start: 18
+    Seconds: 1.9
+    Card: 0
+  glides:
+  - Prop: 1
+    Start: 0
+    Seconds: 5
+    From: {x: -1, y: -1.52, z: -16}
+    To: {x: -2.5, y: -1.52, z: -24}
+    YawFrom: 190
+    YawTo: 190
+  - Prop: 1
+    Start: 5
+    Seconds: 5.4
+    From: {x: -3, y: -1.52, z: -26.5}
+    To: {x: -4.4, y: -1.52, z: -37.5}
+    YawFrom: 187
+    YawTo: 187
+  - Prop: 1
+    Start: 10.4
+    Seconds: 4.6
+    From: {x: -4.6, y: -1.52, z: -41}
+    To: {x: -5.4, y: -1.52, z: -50}
+    YawFrom: 185
+    YawTo: 185
+  - Prop: 1
+    Start: 15
+    Seconds: 14
+    From: {x: -7, y: -1.52, z: -33}
+    To: {x: -1.5, y: -1.52, z: -11}
+    YawFrom: 14
+    YawTo: 14
+  - Prop: 4
+    Start: 0
+    Seconds: 18.6
+    From: {x: 3.4, y: -1.52, z: -3.4}
+    To: {x: 3.4, y: -1.52, z: -3.4}
+    YawFrom: 176
+    YawTo: 176
+  - Prop: 4
+    Start: 18.6
+    Seconds: 10
+    From: {x: 3.4, y: -1.52, z: -3.4}
+    To: {x: 4.8, y: -1.52, z: -19}
+    YawFrom: 174
+    YawTo: 174
+  record:
+    Id: 
+    Source: 
+    Location: 
+    Text: 
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: 6.8
