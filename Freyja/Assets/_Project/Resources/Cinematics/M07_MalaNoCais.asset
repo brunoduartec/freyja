@@ -1,0 +1,345 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M07_MalaNoCais
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M07_MalaNoCais
+  duration: 16.8
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 364.2, y: 1.52, z: -60.3}
+  objective: 
+  clearRadius: 9
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: Ivo espera o barco com a mala
+    Start: 0
+    Eye: {x: -1.7, y: 1.75, z: 2.9}
+    EyeEnd: {x: -1.5, y: 1.7, z: 2.6}
+    Focus: {x: 0.7, y: 0.9, z: -2}
+    FocusEnd: {x: 0.9, y: 0.9, z: -3}
+    Fov: 44
+    FovEnd: 41
+  - Note: Artur chega e dispensa o barco
+    Start: 4.6
+    Eye: {x: 1.5, y: 1.5, z: -2.9}
+    EyeEnd: {x: 1.35, y: 1.48, z: -2.6}
+    Focus: {x: -0.3, y: 1, z: 0.2}
+    FocusEnd: {x: -0.3, y: 1.02, z: 0.2}
+    Fov: 42
+    FovEnd: 39
+  - Note: "O barco d\xE1 a volta"
+    Start: 8.8
+    Eye: {x: -1.3, y: 2, z: 2.5}
+    EyeEnd: {x: -1.3, y: 1.95, z: 2.3}
+    Focus: {x: 1.4, y: 0.6, z: -4}
+    FocusEnd: {x: 1.2, y: 0.6, z: -4.2}
+    Fov: 40
+    FovEnd: 38
+  - Note: "Ivo n\xE3o lembra da mala"
+    Start: 12.4
+    Eye: {x: 1.2, y: 1.5, z: -1.7}
+    EyeEnd: {x: 1, y: 1.48, z: -1.45}
+    Focus: {x: 0.05, y: 1.15, z: 0.1}
+    FocusEnd: {x: 0.05, y: 1.18, z: 0.1}
+    Fov: 40
+    FovEnd: 35
+  actors:
+  - Role: Ivo Batista
+    Position: {x: 0.1, y: 0, z: 0}
+    Yaw: 165
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Artur
+    Position: {x: -0.9, y: 0, z: 6.2}
+    Yaw: 180
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0.35, z: 0.1}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 2
+  - Role: Nilo
+    Position: {x: -1, y: 0, z: 2.4}
+    Yaw: 165
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 919132149155446097, guid: 18209a01ef5d34a9b8a3372a7a7876fd, type: 3}
+    Role: Ivo Batista
+    Position: {x: 0, y: -0.47, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 3
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 7163309486575750004, guid: c3c9b49ad02914683bb71a6496210c7f, type: 3}
+    Role: 
+    Position: {x: 6, y: -1.52, z: -26}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: c936be371007a47d9b4995ae65e76812, type: 3}
+    Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 4
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 919132149155446097, guid: c936be371007a47d9b4995ae65e76812, type: 3}
+    Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 4
+    Pitch: 0
+    KeepRotation: 0
+  beats:
+  - Role: "Andr\xE9 Gomes"
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0.05
+    LoopTo: 1.6
+    Speed: 1
+    Seconds: 30
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Andr\xE9 Gomes"
+    Start: 0
+    Kind: 13
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 30
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 6, y: 0, z: -20}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 6, y: 0, z: -20}
+  - Role: Artur
+    Start: 1.2
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1.05
+    Seconds: 4.2
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.85, y: 0, z: 0.15}
+  - Role: Artur
+    Start: 5.4
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.4
+    Yaw: 160
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 5.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 6, y: 0, z: -18}
+  - Role: Ivo Batista
+    Start: 5.6
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 6
+    Kind: 9
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.5
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.95, y: 1.55, z: -0.65}
+  - Role: Artur
+    Start: 7.5
+    Kind: 9
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.5
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -1.5, y: 1.5, z: -0.45}
+  - Role: Nilo
+    Start: 8.9
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 9
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 4, y: 0, z: -20}
+  - Role: Ivo Batista
+    Start: 12.4
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 12.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Ivo Batista
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Artur
+    Text: "Hoje n\xE3o! Volta de tarde!"
+    Start: 6.3
+    Seconds: 2.2
+    Card: 0
+  - Speaker: Ivo
+    Text: "Eu n\xE3o lembro de ter feito essa mala."
+    Start: 13
+    Seconds: 2.8
+    Card: 0
+  glides:
+  - Prop: 2
+    Start: 0
+    Seconds: 8.4
+    From: {x: 9, y: -1.52, z: -27}
+    To: {x: 6, y: -1.52, z: -17}
+    YawFrom: -15
+    YawTo: -20
+  - Prop: 2
+    Start: 8.4
+    Seconds: 3
+    From: {x: 6, y: -1.52, z: -17}
+    To: {x: 6.6, y: -1.52, z: -18}
+    YawFrom: -20
+    YawTo: -150
+  - Prop: 2
+    Start: 11.4
+    Seconds: 8
+    From: {x: 6.6, y: -1.52, z: -18}
+    To: {x: 1, y: -1.52, z: -30}
+    YawFrom: -150
+    YawTo: -155
+  record:
+    Id: C13
+    Source: Ivo Batista
+    Location: Cais
+    Text: "Ivo amanheceu no cais, de mala na m\xE3o, e n\xE3o lembra de t\xEA-la
+      feito. Artur mandou o barco voltar \xE0 tarde."
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: 6.7

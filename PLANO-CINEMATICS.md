@@ -59,7 +59,7 @@ Legenda: ✅ existe · 🎬 cinematic nova · 🌍 evento no mundo. **P1** é o 
 | C11 ✅ | A voz de Ivo | M05 | A voz de Ivo chama da janela da escola, e um corte mostra Ivo trabalhando longe, na escadaria |
 | E04 ✅ | A calha seca | M06 | A água para no canal e alguns canteiros escurecem |
 | C12 ✅ | Dalva se oferece | M06, no largo | Dalva oferece a própria manga para a tira, e a vila se cala |
-| C13 | A mala no cais | Amanhecer do dia 3 | Ivo espera o barco e Artur o dispensa com um gesto |
+| C13 ✅ | A mala no cais | Amanhecer do dia 3 | Ivo espera o barco e Artur o dispensa com um gesto |
 | C14 | O casaco do bebê | Cura de Ivo (M07) | Helena alcança Ivo com o casaco e eles se abraçam |
 | C15 | Lado a lado | M07, à tarde | Nuno põe o aviso e o registro lado a lado na mesa. O aviso volta ao quadro como “embarque adiado” |
 | C16 | O segredo | M08 | Joaquim conta a Nilo em particular |
