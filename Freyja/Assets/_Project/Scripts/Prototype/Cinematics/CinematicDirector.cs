@@ -84,7 +84,12 @@ namespace Freyja.Prototype.Cinematics
         {
             if (IsPlaying)
             {
-                if (Time.unscaledTime - startedAt >= .5f && OpeningSequence.SkipPressed()) skipped = true;
+                if (Time.unscaledTime - startedAt >= .5f && OpeningSequence.SkipPressed())
+                {
+                    // O mesmo botão conversa e examina: pular não pode abrir o que está perto.
+                    skipped = true;
+                    IslandInput.Use();
+                }
                 return;
             }
             AdvanceLive();

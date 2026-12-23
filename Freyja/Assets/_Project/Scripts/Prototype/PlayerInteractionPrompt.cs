@@ -2,7 +2,6 @@ using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 
 namespace Freyja.Prototype
@@ -10,7 +9,6 @@ namespace Freyja.Prototype
     public sealed class PlayerInteractionPrompt : MonoBehaviour
     {
         private const string KeyboardKeyLabel = "E";
-        private const string GamepadKeyLabel = "Botão sul";
 
         [SerializeField] private PlayerInteractionController interaction;
         [SerializeField] private CaisSessionController session;
@@ -36,8 +34,8 @@ namespace Freyja.Prototype
         private int displayedMinute = -1;
 
         private InputAction interact;
-        private bool gamepadActive;
         private string lastText;
+        private string hintButton;
 
         private void Awake()
         {
@@ -58,7 +56,6 @@ namespace Freyja.Prototype
                 new Vector2(250, 37), 22);
             notebookHint = CreateLabel("Atalhos", Vector2.right, new Vector2(-22, 20),
                 new Vector2(242, 30), 16);
-            notebookHint.text = "[Tab] Caderno   [I] Inventário";
             placeLabel = CreateLabel("Lugar", new Vector2(.5f, 1), new Vector2(0, -20),
                 new Vector2(300, 40), 24);
             if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
@@ -119,17 +116,17 @@ namespace Freyja.Prototype
         {
             if (interaction == null || promptText == null || interact == null) return;
 
-            UpdateDevice();
             bool exploring = session == null || (session.HasFocus && session.IsCaptured && !session.IsModalOpen);
             PlayerInteractionPromptInfo physical = interaction.CurrentPrompt;
-            string storyAction = exploring && !gamepadActive && actionLabel != null &&
+            string storyAction = exploring && actionLabel != null &&
                 interaction.State == PlayerInteractionState.Idle && dialogue != null && dialogue.isActiveAndEnabled
                 ? dialogue.ExplorationActionLabel : null;
 
-            string inspectionAction = exploring && !gamepadActive && interaction.State == PlayerInteractionState.Idle
+            string inspectionAction = exploring && interaction.State == PlayerInteractionState.Idle
                 ? panels?.InspectionAction : null;
 
-            if (exploring && interact.WasPressedThisFrame())
+            // O botão que fechou uma tela neste quadro não age também no mundo.
+            if (exploring && !IslandInput.Used && interact.WasPressedThisFrame())
             {
                 if (inspectionAction != null)
                     panels.TryInspect();
@@ -156,7 +153,8 @@ namespace Freyja.Prototype
             string notice = exploring && dialogue != null ? dialogue.ExplorationNotice : null;
             if (notice != null && noticeLabel.text != notice) noticeLabel.text = notice;
             SetVisible(noticeLabel, notice != null);
-            SetVisible(notebookHint, exploring && !gamepadActive && action == null && notice == null);
+            RefreshHint();
+            SetVisible(notebookHint, exploring && action == null && notice == null);
         }
 
         private void RefreshAction(string action)
@@ -166,7 +164,7 @@ namespace Freyja.Prototype
             else label.enabled = action != null;
 
             string text = action == null ? string.Empty :
-                "[" + (gamepadActive ? GamepadKeyLabel : KeyboardKeyLabel) + "] " + action;
+                "[" + (IslandInput.GamepadActive ? IslandInput.Name(IslandInput.Button.Confirm) : KeyboardKeyLabel) + "] " + action;
             if (text == lastText) return;
             lastText = text;
             label.text = text;
@@ -210,28 +208,12 @@ namespace Freyja.Prototype
             if (panel.activeSelf != visible) panel.SetActive(visible);
         }
 
-        private void UpdateDevice()
+        private void RefreshHint()
         {
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.anyKey.wasPressedThisFrame)
-            {
-                gamepadActive = false;
-                return;
-            }
-
-            Gamepad gamepad = Gamepad.current;
-            if (gamepad != null && AnyButtonPressedThisFrame(gamepad))
-                gamepadActive = true;
-        }
-
-        private static bool AnyButtonPressedThisFrame(Gamepad gamepad)
-        {
-            foreach (InputControl control in gamepad.allControls)
-            {
-                if (control is ButtonControl button && button.wasPressedThisFrame)
-                    return true;
-            }
-            return false;
+            string notebook = IslandInput.Name(IslandInput.Button.Notebook);
+            if (hintButton == notebook) return;
+            hintButton = notebook;
+            notebookHint.text = $"[{notebook}] Caderno   [{IslandInput.Name(IslandInput.Button.Inventory)}] Inventário";
         }
 
         private void OnDisable()

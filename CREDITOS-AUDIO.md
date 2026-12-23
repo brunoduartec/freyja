@@ -42,3 +42,7 @@ Licença: <https://sonniss.com/gdc-bundle-license/>. Proibido uso para treino de
 | `Musica/Tensao_Drone.wav` | Emotion and Magic | Alexander Kopeikin |
 | `Itens/Item_Bolsa.wav` | Fantasy Game 2 | Epic Stock Media |
 | `Itens/Item_Trinco.wav` | HD Lock and Mechanism | Epic Stock Media |
+
+## Feitos no projeto
+
+- `Passos/Passo_*.wav` (Madeira, Pedra, Areia, Terra e Grama, cinco variações cada): sintetizados por `Source/Audio/passos.py`, sem gravação de terceiros. Provisórios: para trocar por gravações, usar os mesmos nomes.

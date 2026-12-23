@@ -161,17 +161,24 @@ namespace Freyja.Prototype
                 Fill(new Rect(playerPoint.x - 3.5f, playerPoint.y - 3.5f, 7f, 7f), PlayerInk);
             }
 
-            GUI.Label(new Rect(map.x + 10f, map.y + 10f, 39f, 26f), "N ↑", paperSmall);
+            GUI.Label(new Rect(map.x + 10f, map.y + 10f, 39f, 26f), "N", paperSmall);
+            DrawNorthArrow(new Vector2(map.x + 31f, map.y + 29f));
 
+            int option = 1;
             for (int i = 0; i < Landmarks.Length; i++)
             {
                 Vector2 point = Project(map, Landmarks[i].Position);
                 if (!namedPlaces.Contains(Landmarks[i].Name)) continue;
                 Rect label = Landmarks[i].Label;
                 label.position += point;
-                if (GUI.Button(label, Landmarks[i].Name,
-                    selectedLandmark == i ? paperSelected : paperButton))
-                    selectedLandmark = i;
+                // Do tamanho do nome, dentro do mapa e com fundo próprio sobre casas e caminhos.
+                label.width = paperTabSelected.CalcSize(new GUIContent(Landmarks[i].Name)).x + 8f;
+                label.x = Mathf.Min(label.x, map.xMax - label.width - 4f);
+                Fill(label, MapLabelFill);
+                // Passar pelo nome já mostra o lugar.
+                int place = i;
+                PaperOption(label, Landmarks[i].Name, selectedLandmark == i, () => selectedLandmark = place, true);
+                if (screenFocus.Focused == option++) selectedLandmark = i;
             }
 
             var detail = new Rect(bounds.center.x + 31f, map.y + 4f, 292f, 218f);
@@ -188,9 +195,27 @@ namespace Freyja.Prototype
                 if (Event.current.type == EventType.Repaint) DrawInkRing(new Vector2(detail.x + 8f, map.yMax - 104f), 6f);
                 GUI.Label(new Rect(detail.x + 21f, map.yMax - 113f, 155f, 22f), "Destino", paperSmall);
             }
-            if (GUI.Button(new Rect(detail.x, map.yMax - 34f, 184f, 34f),
-                "‹  Voltar ao caderno", paperButton))
-                SelectNotebookView(NotebookView.Questions);
+            PaperOption(new Rect(detail.x, map.yMax - 34f, 200f, 34f), "‹  Voltar ao caderno", false,
+                () => SelectNotebookView(NotebookView.Questions));
+        }
+
+        private static readonly Color MapLabelFill = new Color32(226, 226, 209, 235);
+
+        private int NamedPlacesBefore(int landmark)
+        {
+            int count = 0;
+            for (int i = 0; i < landmark; i++)
+                if (namedPlaces.Contains(Landmarks[i].Name)) count++;
+            return count;
+        }
+
+        private static void DrawNorthArrow(Vector2 foot)
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            Vector2 tip = foot + Vector2.down * 14f;
+            DrawInkLine(foot, tip, 1.5f, BlueInk);
+            DrawInkLine(tip, tip + new Vector2(-4f, 5f), 1.5f, BlueInk);
+            DrawInkLine(tip, tip + new Vector2(4f, 5f), 1.5f, BlueInk);
         }
 
         private static Texture2D BuildMapDrawing(Terrain terrain) => BuildMapDrawing(terrain,

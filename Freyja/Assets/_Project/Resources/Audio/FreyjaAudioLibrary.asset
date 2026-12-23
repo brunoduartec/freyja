@@ -164,6 +164,116 @@ MonoBehaviour:
   - key: Pagina_Virar
     clips:
     - {fileID: 8300000, guid: bf1ee0009ff1447819d55b70b7b3cea8, type: 3}
+  - key: Passo_Areia
+    clips:
+    - {fileID: 8300000, guid: 34f4cd95a2ca042e6a8142af74e317d7, type: 3}
+    - {fileID: 8300000, guid: b09beb950f5554b12826884de11bd0a1, type: 3}
+    - {fileID: 8300000, guid: 4f812899ceb714c1cbde2b9c598bf562, type: 3}
+    - {fileID: 8300000, guid: 92e2c3bf5e120423da5e39233eb3bf98, type: 3}
+    - {fileID: 8300000, guid: 15ec3e2bb302d4b928016668b9d728b0, type: 3}
+  - key: Passo_Areia_1
+    clips:
+    - {fileID: 8300000, guid: 34f4cd95a2ca042e6a8142af74e317d7, type: 3}
+  - key: Passo_Areia_2
+    clips:
+    - {fileID: 8300000, guid: b09beb950f5554b12826884de11bd0a1, type: 3}
+  - key: Passo_Areia_3
+    clips:
+    - {fileID: 8300000, guid: 4f812899ceb714c1cbde2b9c598bf562, type: 3}
+  - key: Passo_Areia_4
+    clips:
+    - {fileID: 8300000, guid: 92e2c3bf5e120423da5e39233eb3bf98, type: 3}
+  - key: Passo_Areia_5
+    clips:
+    - {fileID: 8300000, guid: 15ec3e2bb302d4b928016668b9d728b0, type: 3}
+  - key: Passo_Grama
+    clips:
+    - {fileID: 8300000, guid: 92f87ca2766d34fc19b903092fe1f2b6, type: 3}
+    - {fileID: 8300000, guid: b2328a1af9f60447c94f0939334f005f, type: 3}
+    - {fileID: 8300000, guid: 4918e0d1a10464562a665ecfc4ebe2ff, type: 3}
+    - {fileID: 8300000, guid: 9f18f5835258541c28b357a0a4a88ce1, type: 3}
+    - {fileID: 8300000, guid: 81d1a1c2e3d9a4b22aa5d3b921eea4d7, type: 3}
+  - key: Passo_Grama_1
+    clips:
+    - {fileID: 8300000, guid: 92f87ca2766d34fc19b903092fe1f2b6, type: 3}
+  - key: Passo_Grama_2
+    clips:
+    - {fileID: 8300000, guid: b2328a1af9f60447c94f0939334f005f, type: 3}
+  - key: Passo_Grama_3
+    clips:
+    - {fileID: 8300000, guid: 4918e0d1a10464562a665ecfc4ebe2ff, type: 3}
+  - key: Passo_Grama_4
+    clips:
+    - {fileID: 8300000, guid: 9f18f5835258541c28b357a0a4a88ce1, type: 3}
+  - key: Passo_Grama_5
+    clips:
+    - {fileID: 8300000, guid: 81d1a1c2e3d9a4b22aa5d3b921eea4d7, type: 3}
+  - key: Passo_Madeira
+    clips:
+    - {fileID: 8300000, guid: a6d5f86b6ea1342839955f86e8bcf88a, type: 3}
+    - {fileID: 8300000, guid: e305f50895cc247ea9cd02788cb8fd69, type: 3}
+    - {fileID: 8300000, guid: 5c6926b6376ea4f2dbde26edea6e33b4, type: 3}
+    - {fileID: 8300000, guid: f4e23e46cd01f4f13aa0fca85bec60e7, type: 3}
+    - {fileID: 8300000, guid: bb012d951a91d4bdf803f832a558abe3, type: 3}
+  - key: Passo_Madeira_1
+    clips:
+    - {fileID: 8300000, guid: a6d5f86b6ea1342839955f86e8bcf88a, type: 3}
+  - key: Passo_Madeira_2
+    clips:
+    - {fileID: 8300000, guid: e305f50895cc247ea9cd02788cb8fd69, type: 3}
+  - key: Passo_Madeira_3
+    clips:
+    - {fileID: 8300000, guid: 5c6926b6376ea4f2dbde26edea6e33b4, type: 3}
+  - key: Passo_Madeira_4
+    clips:
+    - {fileID: 8300000, guid: f4e23e46cd01f4f13aa0fca85bec60e7, type: 3}
+  - key: Passo_Madeira_5
+    clips:
+    - {fileID: 8300000, guid: bb012d951a91d4bdf803f832a558abe3, type: 3}
+  - key: Passo_Pedra
+    clips:
+    - {fileID: 8300000, guid: 26aa10d3064cd401daa747c093d2011b, type: 3}
+    - {fileID: 8300000, guid: 026ebcfe41fb445b1b56cd5366bec257, type: 3}
+    - {fileID: 8300000, guid: ef4ce2c89128f4a4e8f802afe1bb8c22, type: 3}
+    - {fileID: 8300000, guid: 1ae379da9dd214f32b5b8b0efc444169, type: 3}
+    - {fileID: 8300000, guid: d0d4c9016ef6044e28af3e8456194e1c, type: 3}
+  - key: Passo_Pedra_1
+    clips:
+    - {fileID: 8300000, guid: 26aa10d3064cd401daa747c093d2011b, type: 3}
+  - key: Passo_Pedra_2
+    clips:
+    - {fileID: 8300000, guid: 026ebcfe41fb445b1b56cd5366bec257, type: 3}
+  - key: Passo_Pedra_3
+    clips:
+    - {fileID: 8300000, guid: ef4ce2c89128f4a4e8f802afe1bb8c22, type: 3}
+  - key: Passo_Pedra_4
+    clips:
+    - {fileID: 8300000, guid: 1ae379da9dd214f32b5b8b0efc444169, type: 3}
+  - key: Passo_Pedra_5
+    clips:
+    - {fileID: 8300000, guid: d0d4c9016ef6044e28af3e8456194e1c, type: 3}
+  - key: Passo_Terra
+    clips:
+    - {fileID: 8300000, guid: 830e3e47e79cd4afcb87eb35aedaa861, type: 3}
+    - {fileID: 8300000, guid: 1e89064489d4f4da4a8acbb8b23d89f3, type: 3}
+    - {fileID: 8300000, guid: e7632c2a73f3d47bdb68eba31bc3dc35, type: 3}
+    - {fileID: 8300000, guid: 9825566b0d3454e1e9b6d72e2d5bd582, type: 3}
+    - {fileID: 8300000, guid: d728d38dbe53143bab0e848bac2443f7, type: 3}
+  - key: Passo_Terra_1
+    clips:
+    - {fileID: 8300000, guid: 830e3e47e79cd4afcb87eb35aedaa861, type: 3}
+  - key: Passo_Terra_2
+    clips:
+    - {fileID: 8300000, guid: 1e89064489d4f4da4a8acbb8b23d89f3, type: 3}
+  - key: Passo_Terra_3
+    clips:
+    - {fileID: 8300000, guid: e7632c2a73f3d47bdb68eba31bc3dc35, type: 3}
+  - key: Passo_Terra_4
+    clips:
+    - {fileID: 8300000, guid: 9825566b0d3454e1e9b6d72e2d5bd582, type: 3}
+  - key: Passo_Terra_5
+    clips:
+    - {fileID: 8300000, guid: d728d38dbe53143bab0e848bac2443f7, type: 3}
   - key: Pista_Revelar
     clips:
     - {fileID: 8300000, guid: 08a89cda30aef4e1bb884ea54ed9a4fd, type: 3}

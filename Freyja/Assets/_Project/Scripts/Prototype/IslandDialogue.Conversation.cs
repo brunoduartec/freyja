@@ -62,6 +62,7 @@ namespace Freyja.Prototype
         {
             conversationLines.Clear();
             conversationScroll = Vector2.zero;
+            IslandInput.IgnoreHeldDirection();
             BeginExchange();
             AddLine(LineKind.Speech, speaker.Greeting);
             FocusNextTopic();
@@ -109,16 +110,18 @@ namespace Freyja.Prototype
             return count;
         }
 
-        private void HandleChoiceInput(Keyboard keyboard)
+        private void HandleChoiceInput()
         {
             int topics = CountTopics();
             int count = topics + 2;
-            if (keyboard.downArrowKey.wasPressedThisFrame) focusedChoice = (focusedChoice + 1) % count;
-            if (keyboard.upArrowKey.wasPressedThisFrame) focusedChoice = (focusedChoice + count - 1) % count;
-            if (keyboard.pageUpKey.wasPressedThisFrame) ScrollConversation(-120f);
-            if (keyboard.pageDownKey.wasPressedThisFrame) ScrollConversation(120f);
+            Vector2Int step = IslandInput.Step;
+            if (step.y != 0) focusedChoice = (focusedChoice - step.y + count) % count;
+            // Mostrar pista e Encerrar ficam lado a lado.
+            else if (step.x != 0 && focusedChoice >= topics) focusedChoice = step.x > 0 ? topics + 1 : topics;
+            if (IslandInput.Scroll != 0f) ScrollConversation(IslandInput.Scroll * 420f * Time.unscaledDeltaTime);
 
-            for (int i = 0; i < topics && i < 9; i++)
+            Keyboard keyboard = Keyboard.current;
+            for (int i = 0; keyboard != null && i < topics && i < 9; i++)
             {
                 KeyControl digit = keyboard[Key.Digit1 + i];
                 KeyControl numpad = keyboard[Key.Numpad1 + i];
@@ -127,11 +130,14 @@ namespace Freyja.Prototype
                 return;
             }
 
-            if (!keyboard.enterKey.wasPressedThisFrame && !keyboard.numpadEnterKey.wasPressedThisFrame) return;
+            if (!IslandInput.Confirm) return;
+            IslandInput.Use();
             if (focusedChoice == topics + 1) ClosePanel();
             else if (focusedChoice == topics) OpenEvidencePicker();
             else SelectTopic(AvailableTopic(focusedChoice));
         }
+
+        private static bool Hovered(Rect row) => !IslandInput.GamepadActive && row.Contains(Event.current.mousePosition);
 
         private void ScrollConversation(float amount)
         {
@@ -176,7 +182,7 @@ namespace Freyja.Prototype
                 Topic topic = AvailableTopic(i);
                 var row = new Rect(block.x + inset, y, rowWidth, ChoiceHeight(topic, textWidth));
                 bool asked = askedTopics.Contains(topic);
-                if (!asked && (i == focusedChoice || row.Contains(Event.current.mousePosition)))
+                if (!asked && (i == focusedChoice || Hovered(row)))
                     IslandUiArt.Fill(row, FocusInk);
                 GUI.Label(new Rect(row.x, row.y, numberWidth, row.height), (i + 1).ToString(), choiceNumber);
                 GUI.Label(new Rect(row.x + numberWidth, row.y, textWidth, row.height), topic.Question,
@@ -193,9 +199,9 @@ namespace Freyja.Prototype
             y += 5f;
             var evidence = new Rect(block.x + inset, y, rowWidth * 0.5f, actionHeight);
             var exit = new Rect(evidence.xMax, y, rowWidth * 0.5f, actionHeight);
-            if (focusedChoice == topics || evidence.Contains(Event.current.mousePosition))
+            if (focusedChoice == topics || Hovered(evidence))
                 IslandUiArt.Fill(evidence, FocusInk);
-            if (focusedChoice == topics + 1 || exit.Contains(Event.current.mousePosition))
+            if (focusedChoice == topics + 1 || Hovered(exit))
                 IslandUiArt.Fill(exit, FocusInk);
             choiceExit.alignment = TextAnchor.MiddleLeft;
             if (GUI.Button(evidence, "Mostrar pista", choiceExit))
@@ -204,7 +210,7 @@ namespace Freyja.Prototype
                 return -1f;
             }
             choiceExit.alignment = TextAnchor.MiddleRight;
-            if (GUI.Button(exit, "Encerrar · Esc", choiceExit))
+            if (GUI.Button(exit, "Encerrar · " + IslandInput.Name(IslandInput.Button.Back), choiceExit))
             {
                 ClosePanel();
                 return -1f;
@@ -337,12 +343,12 @@ namespace Freyja.Prototype
             GUIStyle Label(Color color, TextAnchor alignment = TextAnchor.UpperLeft, bool wrap = true)
             {
                 var style = new GUIStyle { font = IslandUiArt.Serif, alignment = alignment, wordWrap = wrap };
-                style.normal.textColor = IslandUiArt.Tone(color);
+                IslandUiArt.SetInk(style, color);
                 return style;
             }
 
             lineText = Label(IslandUiArt.Ink);
-            lineName = Label(new Color32(52, 94, 115, 255), TextAnchor.UpperLeft, false);
+            lineName = Label(new Color32(35, 71, 91, 255), TextAnchor.UpperLeft, false);
             lineName.fontStyle = FontStyle.Bold;
             lineStamp = Label(StampInk, TextAnchor.UpperLeft, false);
             lineQuestion = Label(IslandUiArt.Ivory, TextAnchor.MiddleLeft);
