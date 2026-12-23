@@ -66,6 +66,8 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 
 **Cinematics durante a investigação.** Além da abertura e do fim do dia, a campanha deve usar cenas curtas quando surgir uma nova linha de investigação ou quando uma mudança na rotina der motivo para voltar a um lugar. A cena destaca algo que Nilo pode perceber e devolve o controle antes de explicar o que aquilo significa. Entre esses momentos, o jogador explora a ilha livremente.
 
+**Companheiros.** Lara e Breno andam com Nilo durante o dia e dão as dicas do jogo. Lara comenta pessoas, falas e documentos. Breno comenta lugares, caminhos e objetos. Eles apontam onde olhar ou com quem falar, sem revelar quem está possuído nem concluir pelo jogador. O segredo de Joaquim fica só com Nilo. Funcionamento na [spec 244](specs/244-companheiros-do-nilo/spec.md).
+
 **Proposta para o protótipo.** Controlar o protagonista a pé em terceira pessoa. Conversar, examinar objetos e registrar descobertas num caderno. Voltar a pessoas e lugares quando uma pista der motivo para fazer outra pergunta. A abertura usa etapas narrativas para apresentar a rotina e os diálogos. O ciclo diário introduz um prazo até o anoitecer.
 
 | Etapa | O que o jogador faz | O que pode descobrir |

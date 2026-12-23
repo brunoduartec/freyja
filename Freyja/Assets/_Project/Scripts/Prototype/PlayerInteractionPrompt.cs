@@ -103,6 +103,7 @@ namespace Freyja.Prototype
             string storyAction = exploring &&
                 interaction.State == PlayerInteractionState.Idle && dialogue != null && dialogue.isActiveAndEnabled
                 ? dialogue.ExplorationActionLabel : null;
+            if (physical.Visible && storyAction != null && dialogue.OffersCompanion) storyAction = null;
 
             string inspectionAction = exploring && interaction.State == PlayerInteractionState.Idle
                 ? panels?.InspectionAction : null;

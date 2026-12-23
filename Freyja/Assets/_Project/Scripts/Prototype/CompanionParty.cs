@@ -1,0 +1,523 @@
+using System;
+using System.Collections.Generic;
+using Freyja.Environment;
+using Freyja.NpcScheduling.Unity;
+using Freyja.Prototype.Cinematics;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Freyja.Prototype
+{
+    /// <summary>
+    /// Lara e Breno andam com Nilo durante o dia (spec 244). A rotina dos dois fica suspensa e eles seguem o caminho que
+    /// Nilo andou. Esperam do lado de fora onde os três não cabem. Criado pelo <see cref="CinematicDirector"/>.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class CompanionParty : MonoBehaviour
+    {
+        private const float StepSeconds = .1f;
+        private const float TopSpeed = 6.8f, StrollSpeed = 3f;
+        // Folga antes de voltar a andar: meio passo de Nilo não põe ninguém em marcha.
+        private const float Slack = .9f;
+        // Um deslocamento destes num quadro só é passagem da mina ou fim de cena, sempre com a tela escura.
+        private const float Leap = 3f, StillNear = 6f;
+        // Prazo para quem ainda solta uma tarefa da rotina chegar junto com o corte.
+        private const float RegroupSeconds = .6f;
+        private const float LostDistance = 15f, StuckSeconds = 3f, RejoinRest = .5f;
+        private const float StandingPace = .3f;
+        /// <summary>Área livre, em m², para três pessoas entrarem sem travar a passagem.</summary>
+        internal const float RoomForThree = 11f;
+
+        private sealed class Companion
+        {
+            public string Name;
+            // Lado a lado em lugar aberto; em fila na escada e no caminho estreito.
+            public float Abreast, File, Side;
+            public NpcActivityController Routine;
+            public IslandWaypointWalker Walker;
+            public NpcAnimationDriver Motion;
+            public Collider Body;
+            public bool Lent, Moving, HasPost, Turning, Away;
+            public Vector3 Post, Refuge, Room;
+            public Transform RoomFor;
+            public float RefugeUntil, Stuck, NextRejoin;
+            public Transform Root => Routine != null ? Routine.transform : null;
+            public bool Following => Walker != null && Walker.Following;
+        }
+
+        private readonly Companion[] companions =
+        {
+            new Companion { Name = "Lara", Abreast = 1.6f, File = 1.5f, Side = -.65f },
+            new Companion { Name = "Breno", Abreast = 1.9f, File = 2.7f, Side = .65f }
+        };
+
+        private readonly CompanionTrail trail = new CompanionTrail();
+        private readonly Dictionary<BuildingReveal, float> rooms = new Dictionary<BuildingReveal, float>();
+        private CinematicDirector scenes;
+        private IslandInterfacePanels panels;
+        private CoastalDayNight clock;
+        private CaisSessionController session;
+        private CaisPlayerController player;
+        private NavMeshPath path;
+        private BuildingReveal place;
+        private Vector3 lastNilo;
+        private bool started, cut, hasLast;
+        private float nextStep, nextIgnore, regroupUntil;
+
+        /// <summary>Nilo está num lugar em que os três não cabem.</summary>
+        internal bool Waiting { get; private set; }
+
+        internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time, CaisSessionController current)
+        {
+            scenes = director;
+            panels = owner;
+            clock = time;
+            session = current;
+            path = new NavMeshPath();
+        }
+
+        /// <summary>Quem acompanha Nilo agora.</summary>
+        internal bool Has(Transform resident) => resident != null &&
+            Array.Exists(companions, friend => friend.Following && friend.Root == resident);
+
+        /// <summary>Some com os dois nas cenas: quem tem papel aparece pela cópia.</summary>
+        internal IEnumerable<Transform> Bodies()
+        {
+            foreach (Companion friend in companions)
+                if (friend.Following) yield return friend.Root;
+        }
+
+        /// <summary>Devolve alguém à própria rotina por um tempo.</summary>
+        internal void Lend(string name)
+        {
+            Companion friend = Array.Find(companions, other => other.Name == name);
+            if (friend == null || friend.Lent) return;
+            friend.Lent = true;
+            Leave(friend);
+        }
+
+        internal void Recall(string name)
+        {
+            Companion friend = Array.Find(companions, other => other.Name == name);
+            if (friend != null) friend.Lent = false;
+        }
+
+        private void Update()
+        {
+            if (panels == null || panels.Dialogue == null || panels.Player == null || clock == null) return;
+            if (scenes.Staged)
+            {
+                foreach (Companion friend in companions) Stop(friend);
+                cut = started;
+                return;
+            }
+            if (!started)
+            {
+                if (!scenes.Free) return;
+                started = cut = true;
+            }
+            if (clock.Hour < CoastalDayNight.DayStart || clock.Hour >= CoastalDayNight.DayEnd)
+            {
+                Disband();
+                return;
+            }
+            if (player == null && !panels.Player.TryGetComponent(out player)) return;
+
+            Vector3 nilo = player.transform.position;
+            bool moved = cut || hasLast && (nilo - lastNilo).sqrMagnitude > Leap * Leap;
+            lastNilo = nilo;
+            hasLast = true;
+            cut = false;
+            BuildingReveal here = BuildingReveal.At(nilo);
+            if (here != place) Enter(here, nilo);
+            if (!Waiting) trail.Record(nilo);
+            if (moved)
+            {
+                regroupUntil = Time.time + RegroupSeconds;
+                nextStep = 0f;
+                foreach (Companion friend in companions) friend.Away = true;
+            }
+            foreach (Companion friend in companions)
+            {
+                if (!friend.Following || friend.Lent) continue;
+                if (friend.Away) Regroup(friend, nilo);
+                Face(friend, nilo);
+            }
+
+            if (Time.time < nextStep) return;
+            nextStep = Time.time + StepSeconds;
+            bool ignore = Time.time >= nextIgnore;
+            if (ignore) nextIgnore = Time.time + 1f;
+            foreach (Companion friend in companions)
+            {
+                if (friend.Lent || !Join(friend)) continue;
+                if (friend.Away) Regroup(friend, nilo);
+                // O corpo deles não barra Nilo. O motor esquece isto quando um dos dois é desligado, ao sentar ou na mina.
+                if (ignore) Pass(friend, true);
+                Step(friend, nilo);
+            }
+        }
+
+        private void Step(Companion friend, Vector3 nilo)
+        {
+            Transform partner = panels.Dialogue.Partner;
+            if (partner == null) friend.RoomFor = null;
+            if (scenes.Busy(friend.Name) || partner != null && partner == friend.Root)
+            {
+                Stop(friend);
+                return;
+            }
+            if (partner != null)
+            {
+                MakeRoom(friend, nilo, partner);
+                return;
+            }
+            Vector3 here = friend.Root.position;
+            if (Waiting)
+            {
+                if (friend.HasPost) WalkTo(friend, friend.Post, StrollSpeed);
+                else Stop(friend);
+                return;
+            }
+
+            float pace = player.PlanarVelocity.magnitude;
+            float gap = CompanionTrail.Flat(here - nilo).magnitude;
+            if (MakeWay(friend, nilo, here, gap, pace)) return;
+
+            bool level = Mathf.Abs(here.y - nilo.y) < 1.2f;
+            if (gap > friend.Abreast + Slack || !level) friend.Moving = true;
+            if (!friend.Moving || !Slot(friend, nilo, out Vector3 goal))
+            {
+                Stop(friend);
+                return;
+            }
+            float left = CompanionTrail.Flat(goal - here).magnitude;
+            if (pace < StandingPace && (left < .3f || level && gap <= friend.Abreast + .3f))
+            {
+                Stop(friend);
+                return;
+            }
+            friend.Walker.Steer(goal, Mathf.Clamp(pace + 2f * (left - .3f), 1.5f, TopSpeed), pace < StandingPace);
+
+            bool still = left > 1f && friend.Walker.Velocity.sqrMagnitude < .09f;
+            friend.Stuck = still ? friend.Stuck + StepSeconds : 0f;
+            if ((gap > LostDistance || friend.Stuck > StuckSeconds) && Time.time >= friend.NextRejoin && !Seen(here))
+            {
+                friend.NextRejoin = Time.time + RejoinRest;
+                Rejoin(friend, nilo);
+            }
+        }
+
+        // Entrar
+
+        private bool Join(Companion friend)
+        {
+            if (friend.Routine == null)
+            {
+                Animator model = panels.Dialogue.ResidentModel(friend.Name);
+                friend.Routine = model != null ? model.GetComponentInParent<NpcActivityController>() : null;
+                if (friend.Routine == null) return false;
+                friend.Walker = friend.Routine.GetComponent<IslandWaypointWalker>();
+                friend.Motion = friend.Routine.GetComponent<NpcAnimationDriver>();
+                friend.Body = friend.Routine.GetComponent<Collider>();
+            }
+            if (friend.Walker == null || !friend.Routine.isActiveAndEnabled || !friend.Routine.IsReady ||
+                !friend.Routine.HasWorldSnapshot) return false;
+            if (friend.Walker.Following) return true;
+            friend.Routine.Suspend("companion");
+            // Quem estava numa tarefa termina de soltar o que segura antes de andar.
+            if (friend.Motion != null && friend.Motion.IsPerformingAction ||
+                friend.Routine.CurrentActivitySnapshot?.HasResidualOwnership == true) return false;
+            friend.Walker.BeginFollowing(60 + Array.IndexOf(companions, friend));
+            friend.Moving = false;
+            friend.Stuck = 0f;
+            Pass(friend, true);
+            return friend.Walker.Following;
+        }
+
+        private void Leave(Companion friend)
+        {
+            if (friend.Routine == null) return;
+            Pass(friend, false);
+            if (friend.Walker != null) friend.Walker.EndFollowing();
+            friend.Routine.EndSuspension();
+        }
+
+        private void Disband()
+        {
+            foreach (Companion friend in companions)
+                if (friend.Routine != null && friend.Routine.Suspended) Leave(friend);
+            trail.Clear();
+            place = null;
+            Waiting = hasLast = false;
+        }
+
+        private void Pass(Companion friend, bool free)
+        {
+            if (player == null || player.Body == null || friend.Body == null || !friend.Body.enabled || !player.Body.enabled ||
+                !friend.Body.gameObject.activeInHierarchy) return;
+            Physics.IgnoreCollision(player.Body, friend.Body, free);
+        }
+
+        private void Stop(Companion friend)
+        {
+            friend.Moving = false;
+            friend.Stuck = 0f;
+            if (friend.Following) friend.Walker.Halt();
+        }
+
+        // Quem está parado se vira para Nilo quando ele sai da vista.
+        private static void Face(Companion friend, Vector3 nilo)
+        {
+            Vector3 toward = CompanionTrail.Flat(nilo - friend.Root.position);
+            if (friend.Walker.Velocity.sqrMagnitude > .01f || toward.sqrMagnitude < .25f)
+            {
+                friend.Turning = false;
+                return;
+            }
+            float off = Vector3.Angle(friend.Root.forward, toward);
+            friend.Turning = off > (friend.Turning ? 12f : 65f);
+            if (friend.Turning)
+                friend.Root.rotation = Quaternion.RotateTowards(friend.Root.rotation, Quaternion.LookRotation(toward), 200f * Time.deltaTime);
+        }
+
+        private void WalkTo(Companion friend, Vector3 goal, float speed)
+        {
+            if (CompanionTrail.Flat(goal - friend.Root.position).magnitude < .25f) Stop(friend);
+            else friend.Walker.Steer(goal, speed, true);
+        }
+
+        // Seguir
+
+        private bool Slot(Companion friend, Vector3 nilo, out Vector3 goal)
+        {
+            bool abreast = trail.Behind(nilo, friend.Abreast, out goal, out Vector3 heading) &&
+                Mathf.Abs(goal.y - nilo.y) < friend.Abreast * .2f && Ground(goal, .5f, out Vector3 center) &&
+                Beside(center, heading, friend.Side, out goal);
+            if (abreast) return true;
+            // Quando Nilo está onde não se chega, valem os passos anteriores do caminho.
+            for (float back = friend.File; back < friend.File + 8f; back += .8f)
+            {
+                bool more = trail.Behind(nilo, back, out Vector3 point, out _);
+                if (Ground(point, .6f, out goal)) return true;
+                if (!more) break;
+            }
+            return false;
+        }
+
+        // Só abre para o lado se sobra passagem além do ombro.
+        private static bool Beside(Vector3 center, Vector3 heading, float side, out Vector3 goal)
+        {
+            Vector3 right = Vector3.Cross(Vector3.up, heading) * side;
+            goal = center;
+            return !NavMesh.Raycast(center, center + right * 1.7f, out _, NavMesh.AllAreas) &&
+                !NavMesh.Raycast(center, center - right * 1.7f, out _, NavMesh.AllAreas) &&
+                Ground(center + right, .4f, out goal);
+        }
+
+        // Nilo vem na direção de alguém parado, ou parou em cima dele.
+        private bool MakeWay(Companion friend, Vector3 nilo, Vector3 here, float gap, float pace)
+        {
+            if (Time.time < friend.RefugeUntil)
+            {
+                WalkTo(friend, friend.Refuge, 3.4f);
+                return true;
+            }
+            Vector3 offset = CompanionTrail.Flat(here - nilo);
+            Vector3 way = CompanionTrail.Flat(player.PlanarVelocity).normalized;
+            bool blocking = pace > .4f && gap < 1f + pace * .35f && Vector3.Dot(way, offset.normalized) > .65f;
+            bool crowding = pace < StandingPace && gap < .6f;
+            if (!blocking && !crowding || Mathf.Abs(here.y - nilo.y) > 1f || !Ground(here, .5f, out Vector3 from)) return false;
+            Vector3 right = Vector3.Cross(Vector3.up, blocking ? way : player.transform.forward);
+            float side = Vector3.Dot(offset, right) >= 0f ? 1f : -1f;
+            for (int attempt = 0; attempt < 2; attempt++, side = -side)
+            {
+                Vector3 aside = from + right * (side * 1.1f);
+                if (NavMesh.Raycast(from, aside, out _, NavMesh.AllAreas) || !Ground(aside, .3f, out friend.Refuge)) continue;
+                friend.RefugeUntil = Time.time + .6f;
+                friend.Moving = false;
+                WalkTo(friend, friend.Refuge, 3.4f);
+                return true;
+            }
+            return false;
+        }
+
+        // Conversar
+
+        private void MakeRoom(Companion friend, Vector3 nilo, Transform partner)
+        {
+            if (friend.RoomFor != partner)
+            {
+                friend.RoomFor = partner;
+                friend.Room = friend.Root.position;
+                if (Covers(friend.Room, nilo, partner.position)) FindRoom(friend, nilo, partner.position);
+            }
+            WalkTo(friend, friend.Room, StrollSpeed);
+        }
+
+        // Na tela, o corpo taparia um dos dois que conversam.
+        private bool Covers(Vector3 point, Vector3 nilo, Vector3 partner)
+        {
+            Transform view = session.CameraRig.ViewCamera.transform;
+            foreach (Vector3 speaker in new[] { nilo, partner })
+            {
+                Vector3 offset = point - speaker;
+                if (CompanionTrail.Flat(offset).magnitude < 1.1f) return true;
+                if (Mathf.Abs(Vector3.Dot(offset, view.right)) < .8f && Mathf.Abs(Vector3.Dot(offset, view.up)) < 1.7f) return true;
+            }
+            return false;
+        }
+
+        private void FindRoom(Companion friend, Vector3 nilo, Vector3 partner)
+        {
+            Vector3 here = friend.Root.position;
+            if (!Ground(nilo, 1f, out Vector3 center)) return;
+            float best = float.PositiveInfinity;
+            for (float radius = 1.6f; radius <= 4f; radius += .6f)
+                for (int turn = 0; turn < 16; turn++)
+                {
+                    Vector3 sample = center + Quaternion.Euler(0f, turn * 22.5f, 0f) * Vector3.forward * radius;
+                    if (!Ground(sample, .3f, out Vector3 spot) || Covers(spot, nilo, partner) ||
+                        NavMesh.Raycast(center, spot, out _, NavMesh.AllAreas) || Taken(friend, spot)) continue;
+                    float cost = CompanionTrail.Flat(spot - here).magnitude;
+                    if (cost >= best) continue;
+                    best = cost;
+                    friend.Room = spot;
+                }
+        }
+
+        private bool Taken(Companion friend, Vector3 spot) => Array.Exists(companions, other => other != friend && other.Following &&
+            CompanionTrail.Flat((other.RoomFor != null ? other.Room : other.Root.position) - spot).magnitude < .9f);
+
+        // Esperar
+
+        private void Enter(BuildingReveal next, Vector3 nilo)
+        {
+            place = next;
+            Waiting = false;
+            foreach (Companion friend in companions) friend.HasPost = false;
+            if (next == null) return;
+            bool outside = trail.Latest(point => !next.ContainsPoint(point), out Vector3 door);
+            Waiting = !outside || !Welcomes(next, door, nilo);
+            if (!Waiting || !outside) return;
+            foreach (Companion friend in companions)
+            {
+                trail.Behind(door, friend.File, out Vector3 point, out Vector3 heading);
+                Vector3 right = Vector3.Cross(Vector3.up, heading.sqrMagnitude > 0f ? heading
+                    : CompanionTrail.Flat(nilo - door).normalized) * (friend.Side * 1.7f);
+                friend.HasPost = Ground(point + right, .4f, out friend.Post) || Ground(point, .8f, out friend.Post);
+            }
+        }
+
+        private bool Welcomes(BuildingReveal building, Vector3 door, Vector3 nilo)
+        {
+            if (!Ground(nilo, 1f, out Vector3 inside) || !Ground(door, 1f, out Vector3 outside)) return false;
+            if (!rooms.TryGetValue(building, out float area)) rooms[building] = area = FreeArea(building);
+            return area >= RoomForThree && Connected(outside, inside, out _);
+        }
+
+        /// <summary>Área do piso de entrada em que alguém consegue andar, em m².</summary>
+        internal static float FreeArea(BuildingReveal building)
+        {
+            const float cell = .5f;
+            Bounds room = building.EntryBounds;
+            int free = 0;
+            for (float x = room.min.x + cell * .5f; x < room.max.x; x += cell)
+                for (float z = room.min.z + cell * .5f; z < room.max.z; z += cell)
+                {
+                    Vector3 point = building.transform.TransformPoint(new Vector3(x, room.min.y + .3f, z));
+                    if (NavMesh.SamplePosition(point, out NavMeshHit hit, .6f, NavMesh.AllAreas) &&
+                        CompanionTrail.Flat(hit.position - point).sqrMagnitude < .0025f) free++;
+                }
+            return free * cell * cell;
+        }
+
+        // Reaparecer
+
+        // No corte ou com a tela escura, quem ficou para trás já aparece ao lado.
+        private void Regroup(Companion friend, Vector3 nilo)
+        {
+            friend.Away = false;
+            Vector3 offset = friend.Root.position - nilo;
+            if (Waiting || Time.time > regroupUntil ||
+                CompanionTrail.Flat(offset).magnitude <= StillNear && Mathf.Abs(offset.y) < 2f) return;
+            PlaceNear(friend, nilo);
+        }
+
+        private void PlaceNear(Companion friend, Vector3 nilo)
+        {
+            if (!Ground(nilo, 1.5f, out Vector3 center)) return;
+            Vector3 back = -player.transform.forward;
+            for (float radius = friend.Abreast; radius <= 4f; radius += .6f)
+                for (int turn = 0; turn < 12; turn++)
+                {
+                    // Primeiro atrás dele, do lado de cada um; depois abre o leque.
+                    float angle = 28f * -Mathf.Sign(friend.Side) + 30f * ((turn + 1) / 2) * (turn % 2 == 0 ? 1f : -1f);
+                    Vector3 sample = center + Quaternion.Euler(0f, angle, 0f) * back * radius;
+                    if (!Ground(sample, .3f, out Vector3 spot) || Taken(friend, spot) ||
+                        NavMesh.Raycast(center, spot, out _, NavMesh.AllAreas)) continue;
+                    if (friend.Walker.PlaceAt(spot, player.transform.rotation)) Stop(friend);
+                    return;
+                }
+        }
+
+        private void Rejoin(Companion friend, Vector3 nilo)
+        {
+            if (!Ground(nilo, 1.5f, out Vector3 center)) return;
+            for (float back = 6f; back <= 26f; back += 1f)
+            {
+                if (!trail.Behind(nilo, back, out Vector3 point, out _)) break;
+                if (TryRejoin(friend, point, center)) return;
+            }
+            for (float radius = 9f; radius <= 21f; radius += 3f)
+                for (int turn = 0; turn < 12; turn++)
+                    if (TryRejoin(friend, center + Quaternion.Euler(0f, turn * 30f, 0f) * Vector3.forward * radius, center)) return;
+        }
+
+        private bool TryRejoin(Companion friend, Vector3 point, Vector3 nilo)
+        {
+            if (!Ground(point, 1.5f, out Vector3 spot) || Seen(spot) || Taken(friend, spot) ||
+                !Connected(spot, nilo, out float length) || length > 32f) return false;
+            Vector3 toward = CompanionTrail.Flat(nilo - spot);
+            if (!friend.Walker.PlaceAt(spot, Quaternion.LookRotation(toward))) return false;
+            friend.Stuck = 0f;
+            return true;
+        }
+
+        private bool Seen(Vector3 feet)
+        {
+            Camera view = session.CameraRig != null ? session.CameraRig.ViewCamera : null;
+            if (view == null) return true;
+            const float margin = .05f;
+            foreach (float height in new[] { 0f, 1.7f })
+            {
+                Vector3 point = view.WorldToViewportPoint(feet + Vector3.up * height);
+                if (point.z > 0f && point.x > -margin && point.x < 1f + margin && point.y > -margin && point.y < 1f + margin)
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool Ground(Vector3 point, float reach, out Vector3 ground)
+        {
+            bool found = NavMesh.SamplePosition(point, out NavMeshHit hit, reach, NavMesh.AllAreas);
+            ground = found ? hit.position : point;
+            return found;
+        }
+
+        private bool Connected(Vector3 from, Vector3 to, out float length)
+        {
+            length = 0f;
+            if (!NavMesh.CalculatePath(from, to, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) return false;
+            Vector3[] corners = path.corners;
+            for (int i = 1; i < corners.Length; i++) length += Vector3.Distance(corners[i - 1], corners[i]);
+            return true;
+        }
+
+        private void OnDisable()
+        {
+            foreach (Companion friend in companions)
+                if (friend.Routine != null && friend.Routine.Suspended) Leave(friend);
+        }
+    }
+}
