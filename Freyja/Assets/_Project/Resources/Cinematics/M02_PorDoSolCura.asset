@@ -1,0 +1,222 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_PorDoSolCura
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_PorDoSolCura
+  duration: 11.5
+  fadeIn: 0.8
+  fadeOut: 0.8
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 364.2, y: 1.52, z: -58.5}
+  objective: 
+  clearRadius: 9
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: Pai e filho consertam a rede
+    Start: 0
+    Eye: {x: -2.6, y: 1.7, z: -3.6}
+    EyeEnd: {x: -2, y: 1.6, z: -3.2}
+    Focus: {x: 0, y: 0.9, z: 0.2}
+    FocusEnd: {x: 0, y: 0.95, z: 0.2}
+    Fov: 42
+    FovEnd: 40
+  - Note: Caio puxa, Artur segura a ponta
+    Start: 4
+    Eye: {x: -0.5, y: 1.35, z: -2.1}
+    EyeEnd: {x: -0.35, y: 1.3, z: -1.95}
+    Focus: {x: -0.1, y: 1, z: 0.2}
+    FocusEnd: {x: -0.1, y: 1, z: 0.2}
+    Fov: 40
+    FovEnd: 38
+  - Note: "O sol se p\xF5e atr\xE1s dos dois"
+    Start: 8
+    Eye: {x: 1.3, y: 1.9, z: -3.9}
+    EyeEnd: {x: 1.7, y: 2.5, z: -5.4}
+    Focus: {x: 0, y: 1.2, z: 0}
+    FocusEnd: {x: 0, y: 1.6, z: 0}
+    Fov: 42
+    FovEnd: 46
+  actors:
+  - Role: Artur
+    Position: {x: -0.75, y: 0, z: 0.12}
+    Yaw: 150
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: "Caio Mar\xE7al"
+    Position: {x: 0.55, y: 0, z: 0.12}
+    Yaw: 205
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 919132149155446097, guid: d7b202f3dc020448b951ef64b9bcf03f, type: 3}
+    Role: "Caio Mar\xE7al"
+    Position: {x: 0, y: 0.1, z: 0.2}
+    Yaw: 0
+    FoldUntil: 30
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 919132149155446097, guid: acd72b16183fd4552b1f0899d28f5962, type: 3}
+    Role: 
+    Position: {x: -0.1, y: 0, z: -0.7}
+    Yaw: 10
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 4337320481286328168, guid: 56309e67cadc044eda0433beccf38116, type: 3}
+    Role: 
+    Position: {x: -0.75, y: 0, z: 0.45}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 4337320481286328168, guid: 56309e67cadc044eda0433beccf38116, type: 3}
+    Role: 
+    Position: {x: 0.55, y: 0, z: 0.45}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  beats:
+  - Role: Artur
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0.05
+    LoopTo: 1.6
+    Speed: 0.8
+    Seconds: 30
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Caio Mar\xE7al"
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0.05
+    LoopTo: 1.6
+    Speed: 1
+    Seconds: 30
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: "Caio Mar\xE7al"
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Caio Mar\xE7al"
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.2, y: 0.7, z: -0.6}
+  - Role: "Caio Mar\xE7al"
+    Start: 4.2
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 6.6
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: "Caio Mar\xE7al"
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 8.4
+    Kind: 9
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 3.2
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.12, y: 0.95, z: -0.05}
+  lines:
+  - Speaker: Caio
+    Text: "N\xE3o \xE9 assim, pai. Segura aqui."
+    Start: 1.2
+    Seconds: 2.2
+    Card: 0
+  - Speaker: Artur
+    Text: Assim?
+    Start: 4.4
+    Seconds: 1.6
+    Card: 0
+  - Speaker: Caio
+    Text: Assim.
+    Start: 6.2
+    Seconds: 1.5
+    Card: 0
+  glides: []
+  record:
+    Id: 
+    Source: 
+    Location: 
+    Text: 
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: 18.1

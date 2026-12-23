@@ -47,7 +47,7 @@ Legenda: ✅ existe · 🎬 cinematic nova · 🌍 evento no mundo. **P1** é o 
 | C06a ✅ | A cura | Entrega a Artur | O lagarto brilha e vai embora. Artur se senta num barril, olha para Caio e diz: “Desculpa, filho.” | Estado de ato: Caio conduz a rede | P1 |
 | C06b ✅ | Escapou | Entrega errada | O lagarto foge da mão e a câmera o segue até sumir na direção da horta | Nova busca, sem tempo extra | P1 |
 | E03 🌍 | O sino das quatro | 16h, com Artur sem cura | O sino toca e Artur deixa a rotina e caminha para perto da casa de uma das vítimas, sem chegar a ela | Urgência antes do pôr do sol | P1 |
-| C07 🎬 | Pôr do sol | 18h | Variante da cura: Artur e Caio na rede. Variante da morte: porta fechada, cadeira vazia e o aviso “[nome] morreu”, fora de cena | Virada do dia (`DayTransitionSequence`) | P1 |
+| C07 ✅ | Pôr do sol | 18h | Variante da cura: Artur e Caio na rede. Variante da morte: porta fechada, cadeira vazia e o aviso “[nome] morreu”, fora de cena | Virada do dia (`DayTransitionSequence`) | P1 |
 | C08 🎬 | O mesmo píer | M04, na enseada com Breno | Um morador rema para longe e a câmera revela que ele chega ao mesmo píer. Breno: “Ele não virou o barco.” | Primeira prova da maldição | P2 |
 | C09 🎬 | Joaquim | Primeira travessia do túnel até a L4 | Joaquim acende o lampião sem se virar: “O galo não conta ninguém.” | Separar o galo do limiar (C5, C6) | P2 |
 

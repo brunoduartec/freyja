@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_PorDoSolMorte
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_PorDoSolMorte
+  duration: 9.2
+  fadeIn: 0.8
+  fadeOut: 3.6
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 0, y: 0, z: 0}
+  objective: 
+  clearRadius: 5
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Sino_Longe
+    Start: 1
+    Volume: 0.5
+  shots:
+  - Note: A porta fechada e a cadeira vazia
+    Start: 0
+    Eye: {x: -0.9, y: 1.5, z: -4.6}
+    EyeEnd: {x: -0.55, y: 1.35, z: -3.9}
+    Focus: {x: 0.4, y: 1, z: 0}
+    FocusEnd: {x: 0.6, y: 0.85, z: -0.3}
+    Fov: 42
+    FovEnd: 38
+  - Note: A cadeira
+    Start: 4.2
+    Eye: {x: 0.75, y: 0.95, z: -2.75}
+    EyeEnd: {x: 0.85, y: 0.9, z: -2.55}
+    Focus: {x: 1.6, y: 0.5, z: -0.9}
+    FocusEnd: {x: 1.6, y: 0.5, z: -0.9}
+    Fov: 36
+    FovEnd: 34
+  actors: []
+  props:
+  - Prefab: {fileID: 1426769948029441575, guid: dd0ddd05675174c8383ece6acdb69909, type: 3}
+    Role: 
+    Position: {x: 1.6, y: 0, z: -0.9}
+    Yaw: 200
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: ae812c1af4a88405ebb7ee7079c51bef, type: 3}
+    Role: 
+    Position: {x: 0.48, y: 0.04, z: 0.02}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  beats: []
+  lines:
+  - Speaker: 
+    Text: '{alvo} morreu'
+    Start: 5.6
+    Seconds: 3.2
+    Card: 1
+  glides: []
+  record:
+    Id: 
+    Source: 
+    Location: 
+    Text: 
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: 18.4
