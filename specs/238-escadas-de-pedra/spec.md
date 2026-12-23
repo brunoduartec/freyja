@@ -22,7 +22,7 @@ A [escada nova do mirante](../../output/Mirante/Mirante-Escada.png) termina nos 
 1. **Uma família, dois tipos.** Na vila e na subida ao mirante: degraus de 2,2 m com mureta dos dois lados. Nas trilhas leste e oeste, de 80 cm: degraus rústicos com pedra de borda baixa, sem mureta, para não estreitar a passagem.
 2. **Desgaste conforme o lugar.** Perto do largo, pedra limpa e pouco musgo. Subindo a encosta, mais musgo e pedras mais irregulares. Nenhum lance é cópia de outro.
 3. **Patamares.** Onde o caminho vira ou dois lances se encontram, um patamar de pedra fecha a curva. Nenhuma mureta atravessa a passagem.
-4. **O pé pisa no degrau.** Cada lance ganha uma rampa de colisão a meia altura dos degraus, como no mirante. Hoje Nilo anda em média 17 cm abaixo do topo deles.
+4. **O pé pisa no degrau.** Cada lance ganha uma rampa de colisão a meia altura dos degraus, como no mirante. Hoje os degraus ficam em média 25 cm acima do chão em que se anda, e até 50 cm. Ninguém posiciona os pés: todos andam na rampa lisa.
 5. **O traçado não muda.** Mesmos pontos, larguras e destinos. O terreno só é ajustado sob a pedra.
 
 ## Decisões aprovadas (23/12)
@@ -48,7 +48,7 @@ Encostas, mata e calçamento. Rebocos e interiores. `StairFootPlacement`, que co
 
 ```sh
 git fetch origin
-git switch --no-track -c 238-escadas-de-pedra origin/claude/gifted-tesla-q3rfz9
+git switch --no-track -c 238-escadas-de-pedra origin/main
 echo '{"feature_directory":"specs/238-escadas-de-pedra"}' > .specify/feature.json
 ```
 

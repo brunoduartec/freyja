@@ -46,8 +46,8 @@ Paredes internas, telhados, portas e janelas. Objetos encostados nas paredes, co
 
 ```sh
 git fetch origin
-git switch --no-track -c 239-paredes-das-casas origin/claude/gifted-tesla-q3rfz9
+git switch --no-track -c 239-paredes-das-casas origin/main
 echo '{"feature_directory":"specs/239-paredes-das-casas"}' > .specify/feature.json
 ```
 
-Se a 238 já tiver começado, termine e integre a 238 à `main` antes, e traga a `main` para esta branch. Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 239 e implemente só a etapa 1. Confira cada valor no prefab antes de mudar, valide em Play Mode, mostre as capturas e pare para eu avaliar.” Avaliada a etapa 1, peça o plano e as tarefas das etapas 2 a 4 e siga uma por vez.
+Se a 238 já tiver começado, termine e integre a 238 à `main` antes de criar esta branch. Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 239 e implemente só a etapa 1. Confira cada valor no prefab antes de mudar, valide em Play Mode, mostre as capturas e pare para eu avaliar.” Avaliada a etapa 1, peça o plano e as tarefas das etapas 2 a 4 e siga uma por vez.
