@@ -79,6 +79,8 @@ namespace Freyja.NpcAnimation.Tests
         private int executionSequence;
 
         // O runner de Play Mode começa numa cena de inicialização: carrega a Ilha_Principal antes de cada teste.
+        [UnityTearDown] public IEnumerator UnloadIsland() => IslandTestScene.Unload();
+
         [UnitySetUp] public IEnumerator LoadIsland()
         {
             var op = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(IslandPath,
@@ -160,13 +162,8 @@ namespace Freyja.NpcAnimation.Tests
         [UnityTest] public IEnumerator CancelInLoopPhaseReleasesPropAndReservation() => EndInPhase(Phase.Loop, Ending.Cancel);
         [UnityTest] public IEnumerator CancelInExitPhaseReleasesPoseAndReservation() => EndInPhase(Phase.Exit, Ending.Cancel);
         [UnityTest] public IEnumerator DeactivatingTargetInEnterPhaseReleasesReservation() => EndInPhase(Phase.Enter, Ending.Deactivate);
-        // DEFEITO CONFIRMADO (spec 132, FR-008), fora do escopo desta entrega: desativar o objeto com o NPC já ocupando o slot
-        // deixa a execução em Failed/animation_operation_in_progress com NpcAnimatorBindings.activeTicket preso e a limpeza nunca
-        // conclui (occupied=True, 1 recurso). Reativar estes testes quando o follow-up corrigir a restauração de pose.
-        private const string DeactivationWhileOccupiedDefect =
-            "Defeito confirmado: desativação com slot ocupado deixa activeTicket preso e a limpeza não conclui; follow-up registrado na spec 132 (T010).";
-        [UnityTest, Ignore(DeactivationWhileOccupiedDefect)] public IEnumerator DeactivatingTargetInLoopPhaseReleasesPropAndReservation() => EndInPhase(Phase.Loop, Ending.Deactivate);
-        [UnityTest, Ignore(DeactivationWhileOccupiedDefect)] public IEnumerator DeactivatingTargetInExitPhaseReleasesReservation() => EndInPhase(Phase.Exit, Ending.Deactivate);
+        [UnityTest] public IEnumerator DeactivatingTargetInLoopPhaseReleasesPropAndReservation() => EndInPhase(Phase.Loop, Ending.Deactivate);
+        [UnityTest] public IEnumerator DeactivatingTargetInExitPhaseReleasesReservation() => EndInPhase(Phase.Exit, Ending.Deactivate);
         [UnityTest] public IEnumerator SwitchingRoutineInEnterPhaseStartsNextRoutine() => EndInPhase(Phase.Enter, Ending.Switch);
         [UnityTest] public IEnumerator SwitchingRoutineInLoopPhaseStartsNextRoutine() => EndInPhase(Phase.Loop, Ending.Switch);
         [UnityTest] public IEnumerator SwitchingRoutineInExitPhaseStartsNextRoutine() => EndInPhase(Phase.Exit, Ending.Switch);

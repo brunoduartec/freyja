@@ -117,6 +117,10 @@ namespace Freyja.Prototype.Cinematics
             MarkPlayed(script.Id);
             liveScript = script;
             live = new CinematicTake(script, script.Anchor, Cast(script, panels, panels.Dialogue));
+            var others = new List<Transform> { panels.Player };
+            foreach (NpcActivityController resident in FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None))
+                others.Add(resident.transform);
+            live.Mingle(others);
             live.Advance(0f, null);
         }
 
@@ -196,18 +200,14 @@ namespace Freyja.Prototype.Cinematics
             // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
             var absent = new List<Transform> { panels.Player };
             if (stage?.OpenDoor != null) absent.Add(stage.OpenDoor);
-            NpcActivityController[] passers = script.ClearRadius > 0f
-                ? FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None) : Array.Empty<NpcActivityController>();
             take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;
-            Clear(script, passers, anchor);
             take.Advance(0f, session.CameraRig);
             session.CameraRig.CloseInteriorAwayFrom(anchor);
             shade = take.Shade;
             yield return null;
             while (!skipped && !take.Finished)
             {
-                Clear(script, passers, anchor);
                 take.Advance(Time.deltaTime, session.CameraRig);
                 shade = take.Shade;
                 yield return null;
@@ -242,14 +242,6 @@ namespace Freyja.Prototype.Cinematics
             foreach (NpcActivityController routine in lingering)
                 if (routine != null && routine.isActiveAndEnabled && routine.CurrentIntent != null)
                     routine.Resume(routine.CurrentIntent);
-        }
-
-        // A rotina segue durante a cena: quem chega perto depois do começo também some.
-        private void Clear(CinematicScript script, NpcActivityController[] passers, Vector3 anchor)
-        {
-            foreach (NpcActivityController passer in passers)
-                if (passer != null && (passer.transform.position - anchor).sqrMagnitude <= script.ClearRadius * script.ClearRadius)
-                    take.Hide(passer.transform);
         }
 
         // O rastro fica no mundo pelo resto da partida, no lugar em que a cena o deixou.

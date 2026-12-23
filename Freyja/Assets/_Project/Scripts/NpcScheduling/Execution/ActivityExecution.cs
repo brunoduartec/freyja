@@ -271,7 +271,8 @@ namespace Freyja.NpcScheduling.Execution
             if(operation==null)
             {
                 string cleanupAnimation=String.IsNullOrWhiteSpace(recipe.CleanupAnimation)?"stand_up":recipe.CleanupAnimation;
-                try{operation=ports.Begin("play_animation",intent.NpcId,ExecutionId,effectiveTarget,null,cleanupAnimation,now);}
+                try{operation=ports is IPoseRestorePorts restore?restore.BeginPoseRestore(intent.NpcId,ExecutionId,effectiveTarget,cleanupAnimation,now):
+                    ports.Begin("play_animation",intent.NpcId,ExecutionId,effectiveTarget,null,cleanupAnimation,now);}
                 catch{operation=null;}
                 if(operation==null){reason="pose_restore_failed";return OperationStatus.Failed;}
             }

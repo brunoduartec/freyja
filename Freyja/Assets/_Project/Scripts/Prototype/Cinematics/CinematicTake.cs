@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Freyja.Audio;
+using Freyja.NpcScheduling.Unity;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Freyja.Prototype.Cinematics
 {
@@ -23,6 +25,9 @@ namespace Freyja.Prototype.Cinematics
         private readonly List<Renderer> scan = new List<Renderer>();
         private readonly List<GameObject> props = new List<GameObject>();
         private readonly List<string> absent = new List<string>();
+        private readonly NpcActivityController[] passers;
+        private readonly List<Collider> intangible = new List<Collider>();
+        private const float BodyRadius = .25f, BodyHeight = 1.6f;
         private int nextBeat, nextSound, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
@@ -45,6 +50,8 @@ namespace Freyja.Prototype.Cinematics
             }
             if (alsoHide != null)
                 foreach (Transform root in alsoHide) Hide(root);
+            passers = script.ClearRadius > 0f
+                ? UnityEngine.Object.FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None) : Array.Empty<NpcActivityController>();
             objects = Array.ConvertAll(script.Props, Place);
             foreach (CinematicScript.Actor role in script.Actors)
             {
@@ -103,6 +110,10 @@ namespace Freyja.Prototype.Cinematics
         {
             Elapsed = Mathf.Min(Elapsed + deltaTime, script.Duration);
             MoveObjects();
+            // Quem chega perto depois do começo também some.
+            foreach (NpcActivityController passer in passers)
+                if (passer != null && (passer.transform.position - anchor).sqrMagnitude <= script.ClearRadius * script.ClearRadius)
+                    Hide(passer.transform);
             // A rotina dos originais segue durante a cena: vara ou balde equipado agora também some.
             foreach (Transform root in hiddenRoots) HideParts(root);
             CinematicScript.Beat[] beats = script.Beats;
@@ -261,6 +272,36 @@ namespace Freyja.Prototype.Cinematics
             return actor;
         }
 
+        /// <summary>Cena ao vivo: os atores ocupam lugar no mundo, contornam quem está no caminho e a rotina os contorna.</summary>
+        internal void Mingle(IEnumerable<Transform> others)
+        {
+            var crowd = new List<Transform>();
+            foreach (Transform other in others)
+                if (other != null && !hiddenRoots.Exists(root => root.IsChildOf(other))) crowd.Add(other);
+            // O original invisível não pode barrar a passagem.
+            foreach (Transform root in hiddenRoots)
+                if (root.GetComponentInParent<CapsuleCollider>() is { enabled: true } body)
+                {
+                    body.enabled = false;
+                    intangible.Add(body);
+                }
+            foreach (CinematicActor actor in actors.Values)
+            {
+                float size = Mathf.Max(.01f, actor.transform.lossyScale.x);
+                var body = actor.gameObject.AddComponent<CapsuleCollider>();
+                body.radius = BodyRadius / size;
+                body.height = BodyHeight / size;
+                body.center = Vector3.up * (BodyHeight * .5f / size);
+                var obstacle = actor.gameObject.AddComponent<NavMeshObstacle>();
+                obstacle.shape = NavMeshObstacleShape.Capsule;
+                obstacle.radius = body.radius;
+                obstacle.height = body.height;
+                obstacle.center = body.center;
+                obstacle.carving = false;
+                actor.Mingle(crowd);
+            }
+        }
+
         /// <summary>Some com alguém até o fim da cena.</summary>
         public void Hide(Transform root)
         {
@@ -290,6 +331,9 @@ namespace Freyja.Prototype.Cinematics
                 UnityEngine.Object.Destroy(actor.gameObject);
             }
             actors.Clear();
+            foreach (Collider body in intangible)
+                if (body != null) body.enabled = true;
+            intangible.Clear();
             foreach (GameObject item in props)
             {
                 if (item == null) continue;

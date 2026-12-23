@@ -33,6 +33,8 @@ namespace Freyja.NpcAnimation.Tests
         private bool controllerWasEnabled, worldDriverWasEnabled;
 
         // O runner de Play Mode começa numa cena de inicialização: carrega a Ilha_Principal antes de cada teste.
+        [UnityTearDown] public IEnumerator UnloadIsland() => IslandTestScene.Unload();
+
         [UnitySetUp] public IEnumerator LoadIsland()
         {
             var op = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(IslandPath,

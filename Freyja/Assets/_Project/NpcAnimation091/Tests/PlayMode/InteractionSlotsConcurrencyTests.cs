@@ -18,9 +18,6 @@ namespace Freyja.NpcAnimation.Tests
     {
         private const string Capability = "sit";
         private const int MaxReserveAttempts = 3;
-        // Mesmo motivo do teste de desativação com slot ocupado em InteractionTargetPlayModeTests (defeito de restauração de pose).
-        private const string DeactivationWhileOccupiedDefect =
-            "Defeito confirmado: desativação com slot ocupado deixa activeTicket preso e a limpeza não conclui; follow-up registrado na spec 132 (T010).";
 
         private enum Phase { Enter, Loop, Exit }
         private static readonly BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
@@ -177,11 +174,9 @@ namespace Freyja.NpcAnimation.Tests
             Assert.That(Slot("sit_left").State, Is.EqualTo(InteractionSlotState.Available), "slot disponível após reativar");
         }
 
-        // Desativação com o slot ocupado (Loop/Exit): mesmo defeito de InteractionTargetPlayModeTests, fora desta entrega.
-        // No nível de reserva o banco libera a reserva; o que fica preso é a restauração de pose/ticket do animador, que
-        // só o teste de ator (Ivo) acompanha. Reativar quando o follow-up corrigir a restauração de pose.
-        [UnityTest, Ignore(DeactivationWhileOccupiedDefect)] public IEnumerator DeactivatingBenchInLoopReleasesOccupiedSlot() => DeactivateWhileOccupied();
-        [UnityTest, Ignore(DeactivationWhileOccupiedDefect)] public IEnumerator DeactivatingBenchInExitReleasesOccupiedSlot() => DeactivateWhileOccupied();
+        // Desativação com o slot ocupado (Loop/Exit): aqui só a reserva; a pose do ator está em InteractionTargetPlayModeTests.
+        [UnityTest] public IEnumerator DeactivatingBenchInLoopReleasesOccupiedSlot() => DeactivateWhileOccupied();
+        [UnityTest] public IEnumerator DeactivatingBenchInExitReleasesOccupiedSlot() => DeactivateWhileOccupied();
 
         private IEnumerator DeactivateWhileOccupied()
         {

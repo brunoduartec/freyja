@@ -11,7 +11,7 @@ using UnityEngine.AI;
 namespace Freyja.NpcScheduling.Unity
 {
     [DisallowMultipleComponent]
-    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts, ITargetDiagnosticPorts
+    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts, ITargetDiagnosticPorts, IPoseRestorePorts
     {
         [SerializeField] private StudioAction[] studioActions = Array.Empty<StudioAction>();
         internal Transform HomePosition { get; set; }
@@ -67,6 +67,8 @@ namespace Freyja.NpcScheduling.Unity
             public bool KeepsProp;
             // spec 114: ação até o término não tem prazo de tempo limite; termina pela saída ou por cancelamento.
             public bool UntilStop;
+            // Levantar de um objeto que sumiu: a reserva já não vale, mas a animação precisa terminar.
+            public bool RestoresPose;
             public OperationStatus Status;
             public string Reason;
         }
@@ -261,7 +263,6 @@ namespace Freyja.NpcScheduling.Unity
         {
             if(!TryGetClaim(token,requestedNpcId,executionId,out Claim claim))return false;
             // Handle já invalidado (objeto desativado/slot reiniciado pelo registro): a reserva já foi liberada, então a limpeza é idempotente.
-            // Handle já invalidado (objeto desativado/slot reiniciado pelo registro): a reserva já foi liberada, então a limpeza é idempotente.
             if(!claim.Owner.Release(claim.Handle)&&claim.Handle.IsValid)return false;
             claims.Remove(token);
             return true;
@@ -289,6 +290,14 @@ namespace Freyja.NpcScheduling.Unity
             return value;
         }
 
+        public ActivityOperation BeginPoseRestore(string requestedNpcId,string executionId,string targetId,
+            string animation,double nowSeconds)
+        {
+            ActivityOperation value=Begin("play_animation",requestedNpcId,executionId,targetId,null,animation,nowSeconds);
+            if(value!=null&&operations.TryGetValue(value.Id,out Operation operation))operation.RestoresPose=true;
+            return value;
+        }
+
         public ActivityOperationResult Poll(ActivityOperation operation,string requestedNpcId,string executionId,double nowSeconds)
         {
             if(!TryGetOperation(operation,requestedNpcId,executionId,out Operation active))return ActivityOperationResult.Failed("operation_owner_mismatch");
@@ -297,7 +306,7 @@ namespace Freyja.NpcScheduling.Unity
             if(active.Value.Action=="move_to"&&(active.Target==null||!active.Target.gameObject.activeInHierarchy))
                 return FailMovementAndForget(active,"destination_unavailable");
             if(active.Status==OperationStatus.Succeeded)return SucceedAndForget(active);
-            if(HasOwnedClaim(executionId)&&!IsOwnedClaimValid(executionId))
+            if(!active.RestoresPose&&HasOwnedClaim(executionId)&&!IsOwnedClaimValid(executionId))
                 return active.Value.Action=="move_to"?FailMovementAndForget(active,"reservation_invalid"):FailOperation(active,"reservation_invalid");
             if(active.Value.Action=="move_to")
             {
@@ -649,6 +658,10 @@ namespace Freyja.NpcScheduling.Unity
                 SetFailed(operation,reason);
                 return ActivityOperationResult.Failed(reason);
             }
+            // Sem isto o bilhete fica ativo e nenhuma outra animação, nem a de levantar, começa.
+            if(operation.AnimationTicket!=null)
+                animations.TryCancel(operation.AnimationTicket,operation.Value,operation.NpcId,operation.ExecutionId,
+                    operation.Value.StartedAt,HasOccupiedClaim(operation.ExecutionId));
             return FailAndForgetAfterSet(operation,reason);
         }
         private ActivityOperationResult FailAndForgetAfterSet(Operation operation,string reason)

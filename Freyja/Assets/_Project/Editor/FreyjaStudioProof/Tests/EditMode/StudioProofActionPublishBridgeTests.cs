@@ -5,6 +5,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TestTools;
 using Freyja.Studio.Actions;
 
 namespace Freyja.StudioProof.Tests
@@ -30,8 +31,19 @@ namespace Freyja.StudioProof.Tests
             public string template; public string capability; public Suggestions suggestions;
         }
 
+        // O UnityGLTF 2.25.1 vem com uma pasta sem .meta e reclama a cada Refresh. Só essa mensagem é tolerada.
+        private readonly System.Collections.Generic.List<string> errors = new System.Collections.Generic.List<string>();
+        private void Record(string message, string trace, LogType type)
+        {
+            if (type != LogType.Log && type != LogType.Warning &&
+                !(message.Contains("org.khronos.unitygltf") && message.Contains("has no meta file"))) errors.Add(message);
+        }
+
         [SetUp] public void Setup()
         {
+            errors.Clear();
+            Application.logMessageReceived += Record;
+            LogAssert.ignoreFailingMessages = true;
             dir = Path.Combine(Application.temporaryCachePath, "publish-bridge-tests-" + Guid.NewGuid().ToString("N"));
             bridge = Path.Combine(dir, "bridge");
             Directory.CreateDirectory(bridge);
@@ -53,6 +65,9 @@ namespace Freyja.StudioProof.Tests
         {
             if (action) UnityEngine.Object.DestroyImmediate(action);
             if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            Application.logMessageReceived -= Record;
+            LogAssert.ignoreFailingMessages = false;
+            Assert.That(errors, Is.Empty);
         }
 
         [Test] public void PrimeiraPublicacaoSemConfirmacaoApenasPlaneja()
@@ -164,6 +179,7 @@ namespace Freyja.StudioProof.Tests
 
         private void Run(bool playing = false, bool compiling = false)
         {
+            LogAssert.ignoreFailingMessages = true;
             var bridgeType = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Freyja.StudioProof.Editor.StudioProofActionPublishBridge")).First(t => t != null);
             var handle = bridgeType.GetMethod("Handle", Any);
             Func<bool> isPlaying = () => playing;

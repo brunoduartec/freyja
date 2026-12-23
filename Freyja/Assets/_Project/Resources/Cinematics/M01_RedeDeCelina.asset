@@ -20,11 +20,22 @@ MonoBehaviour:
     Center: {x: 398, y: 7, z: -4}
     Radius: 8.5
     Place: 
+    AlsoInside: 
     FromHour: 7
     ToHour: 17
     After: M01_DiscussaoNoCais
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
   anchor: {x: 396, y: 7, z: -8.5}
   objective: Rosa falou de uma Celina. Pergunte a ela.
+  clearRadius: 7
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
   shots:
   - Note: Rosa dobra a rede junto ao banco do chafariz
     Start: 0
@@ -55,35 +66,55 @@ MonoBehaviour:
     Position: {x: -1.6, y: 0, z: 0.1}
     Yaw: 112
     Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
   - Role: Nilo
     Position: {x: -0.2, y: -0.1, z: -3.2}
     Yaw: 337
     Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
   - Role: Lara
     Position: {x: 0.75, y: -0.15, z: -3.5}
     Yaw: 327
     Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
   - Role: Breno
     Position: {x: -1.15, y: -0.2, z: -3.9}
     Yaw: 353
     Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
   props:
   - Prefab: {fileID: 919132149155446097, guid: d7b202f3dc020448b951ef64b9bcf03f, type: 3}
     Role: "Rosa Mar\xE7al"
     Position: {x: 0, y: 0, z: 0}
     Yaw: 0
     FoldUntil: 3.6
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 0
   - Prefab: {fileID: 919132149155446097, guid: acd72b16183fd4552b1f0899d28f5962, type: 3}
     Role: 
     Position: {x: -0.4, y: 0.47, z: 0.25}
     Yaw: 4
     FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 0
   beats:
   - Role: "Rosa Mar\xE7al"
     Start: 0
     Kind: 0
     Clip: {fileID: 7400000, guid: 594d029f9dcf844f196258ad05f9aea8, type: 2}
     Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0.6
     Seconds: 11
     Yaw: 0
@@ -94,6 +125,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -104,6 +137,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -114,6 +149,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -124,6 +161,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -134,6 +173,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -144,6 +185,8 @@ MonoBehaviour:
     Kind: 1
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0.9
     Yaw: 157
@@ -154,6 +197,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -164,6 +209,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -174,3 +221,14 @@ MonoBehaviour:
     Text: A Celina deixou essa por terminar. Era um dia de sol como hoje.
     Start: 5.5
     Seconds: 4.1
+    Card: 0
+  glides: []
+  record:
+    Id: 
+    Source: 
+    Location: 
+    Text: 
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: -1

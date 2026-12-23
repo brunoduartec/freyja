@@ -27,6 +27,16 @@ namespace Freyja.NpcWorldAgendas.Tests
             LogAssert.ignoreFailingMessages = true; // CoastalGrass.LateUpdate já existe na cena
         }
 
+        // Aberta, a ilha pesa nos quadros e deixa props para os testes seguintes.
+        [UnityTearDown] public IEnumerator UnloadIsland()
+        {
+            Scene island = SceneManager.GetActiveScene();
+            LogAssert.ignoreFailingMessages = true;
+            SceneManager.SetActiveScene(SceneManager.CreateScene("Depois da ilha"));
+            yield return SceneManager.UnloadSceneAsync(island);
+            LogAssert.ignoreFailingMessages = false;
+        }
+
         // Limpa o estado global que a ilha deixa (registro de SmartObjects e filtro de logs) para os testes seguintes.
         [TearDown] public void ResetShared()
         {
@@ -70,6 +80,7 @@ namespace Freyja.NpcWorldAgendas.Tests
             yield return new WaitForSeconds(0.5f);
             Vector3 paused = nuno.transform.position;
             yield return new WaitForSeconds(2f);
+            Assert.That(StateOf(controller), Is.Not.EqualTo("Executing").And.Not.EqualTo("Moving"), "a rotina seguiu durante a conversa");
             float drift = Vector3.Distance(paused, nuno.transform.position);
             Assert.That(drift, Is.LessThan(0.05f), "Nuno continuou andando durante a conversa: " + drift);
 
@@ -77,15 +88,10 @@ namespace Freyja.NpcWorldAgendas.Tests
             bool resumed = (bool)Find("Freyja.NpcScheduling.Unity.NpcActivityController").GetMethod("Resume", Any)
                 .Invoke(controller, new object[] { controller.GetType().GetProperty("CurrentIntent", Any).GetValue(controller) });
             Assert.That(resumed, Is.True, "retomada aceita");
-            Vector3 afterResume = nuno.transform.position;
+            // Desde 18/12 o Nuno trabalha parado na carga: retomar é voltar à atividade, andando ou não.
             deadline = Time.realtimeSinceStartup + 30f;
-            float moved = 0f;
-            while (Time.realtimeSinceStartup < deadline && moved < 0.3f)
-            {
-                yield return null;
-                moved = Vector3.Distance(afterResume, nuno.transform.position);
-            }
-            Assert.That(moved, Is.GreaterThanOrEqualTo(0.3f), "Nuno não voltou a andar após retomar; estado " + StateOf(controller));
+            while (Time.realtimeSinceStartup < deadline && StateOf(controller) != "Executing") yield return null;
+            Assert.That(StateOf(controller), Is.EqualTo("Executing"), "Nuno não voltou à atividade após retomar");
         }
     }
 }
