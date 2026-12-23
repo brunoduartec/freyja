@@ -43,6 +43,8 @@ Lido em 23/12 da `main` em `9f40ec48`, sem o Editor. As peças vêm dos `montage
 
 ## Cuidados
 
+- A linha escura na lateral da Nogueira, a 0,90 m da quina e entre 3,6 e 5,2 m de altura, é uma fresta na junta de dois painéis do andar de cima. Já existia antes da etapa 1. A parede externa em peça única deve fechá-la; conferir no Editor.
+- Piloto preparado fora do Editor: `Tools/Paredes239/pintar.py` gera a [pintura](../../output/Paredes239/Piloto/Nogueira.png) e o contorno das falhas, e `previa.py` monta a casa no Blender (parede externa com 664 triângulos).
 1. **Material `Standard`.** `OccluderWindow` só recorta materiais `Standard` ou com `_PlantBend`. Com outro shader, a parede inteira some quando Nilo passa atrás dela. O shader do mirante não serve aqui.
 2. **Mesmos renderers e colisores.** `BuildingReveal` guarda a lista de renderers de cada face. Trocar só malha e material das peças que já existem.
 3. **Falhas em relevo entram na lista.** Cada peça nova vai para `Structure`, na `Section` da mesma face e do mesmo andar. Sem isso, fica flutuando quando a parede baixa.
