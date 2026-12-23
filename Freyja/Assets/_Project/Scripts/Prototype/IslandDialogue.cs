@@ -120,7 +120,7 @@ namespace Freyja.Prototype
         private float explorationNoticeUntil;
         private bool pendingNotebookNotice;
         private GUIStyle promptStyle;
-        private GUIStyle inventoryTitle, inventoryName, inventoryQuantity, inventoryBack;
+        private GUIStyle inventoryTitle, inventoryName, inventoryQuantity, inventoryBack, inventoryBackWord;
         private Texture2D inventoryPouch, floatIcon, spoolIcon;
         private Texture2D focusBackground;
 
@@ -209,8 +209,10 @@ namespace Freyja.Prototype
             }
 
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.gKey.wasPressedThisFrame)
-                ToggleCatMinimap();
+            if (IslandInput.Cats)
+            {
+                if (OpenNotebook()) ToggleCatsOnMap();
+            }
             else if (IslandInput.Map)
             {
                 if (OpenNotebook()) SelectNotebookView(NotebookView.Map);
@@ -452,7 +454,6 @@ namespace Freyja.Prototype
         private void OnDestroy()
         {
             Destroy(columnShade);
-            Destroy(catMinimapDrawing);
             foreach (Texture2D portrait in portraits.Values) Destroy(portrait);
             Destroy(focusBackground);
             DestroyNotebookStyles();
@@ -481,10 +482,7 @@ namespace Freyja.Prototype
             else if (speaker != null)
                 DrawConversationColumn(width, height);
             else if (exploring)
-            {
                 DrawExplorationPrompts(width, height);
-                if (CanExplore) DrawCatMinimap();
-            }
 
             GUI.matrix = previousMatrix;
         }
@@ -494,12 +492,12 @@ namespace Freyja.Prototype
             if (UsesExplorationHud) return;
 
             float left = (width - 380f) * 0.5f;
-            if (inventory != null)
-                GUI.Label(new Rect(width - 168f, height - 44f, 150f, 28f), "[I] Inventário", promptStyle);
-
             string action = ExplorationActionLabel;
             if (action != null)
-                GUI.Label(new Rect(left, height - 75f, 380f, 38f), "[E]  " + action, promptStyle);
+            {
+                GUI.Label(new Rect(left, height - 75f, 380f, 38f), action, promptStyle);
+                KeyGlyph.Draw(new Vector2(left + 8f, height - 69f), 26f, IslandInput.Button.Act);
+            }
 
             string notice = ExplorationNotice;
             if (notice != null)
@@ -558,7 +556,12 @@ namespace Freyja.Prototype
 
             var back = new Rect(right - 146f, panel.y + panel.height * .763f, 146f, 35f);
             bool focused = screenFocus.Add(back, ClosePanel);
-            GUI.Label(back, "Voltar · " + IslandInput.Name(IslandInput.Button.Back), inventoryBack);
+            GUI.Label(back, GUIContent.none, inventoryBack);
+            var word = new GUIContent("Voltar");
+            float wordWidth = Mathf.Ceil(inventoryBackWord.CalcSize(word).x), keyWidth = KeyGlyph.Width(IslandInput.Button.Back, 23f);
+            float start = back.center.x - (keyWidth + 8f + wordWidth) * .5f;
+            KeyGlyph.Draw(new Vector2(start, back.y + 6f), 23f, IslandInput.Button.Back);
+            GUI.Label(new Rect(start + keyWidth + 8f, back.y, wordWidth, back.height), word, inventoryBackWord);
             if (focused) IslandUiArt.Frame(back, IslandUiArt.Blue);
         }
 
@@ -579,6 +582,8 @@ namespace Freyja.Prototype
             inventoryBack = new GUIStyle(inventoryName) { fontSize = 21, alignment = TextAnchor.MiddleCenter };
             inventoryBack.normal.background = focusBackground;
             IslandUiArt.SetInk(inventoryBack, IslandUiArt.Ivory);
+            inventoryBackWord = new GUIStyle(inventoryBack) { wordWrap = false, padding = new RectOffset() };
+            inventoryBackWord.normal.background = null;
         }
 
         private void InitializeStyles()

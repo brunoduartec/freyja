@@ -202,7 +202,9 @@ namespace Freyja.Prototype
             }
             GUILayout.EndScrollView();
             GUILayout.Space(8);
-            PaperOption("‹  Voltar à conversa  ·  " + IslandInput.Name(IslandInput.Button.Back), false, CloseEvidencePicker);
+            Rect back = GUILayoutUtility.GetRect(10f, 34f, GUILayout.ExpandWidth(true));
+            PaperOption(back, "‹  Voltar à conversa", false, CloseEvidencePicker);
+            KeyGlyph.Draw(new Vector2(back.xMax - 10f - KeyGlyph.Width(IslandInput.Button.Back, 22f), back.y + 6f), 22f, IslandInput.Button.Back);
             GUILayout.EndArea();
         }
 
@@ -234,7 +236,7 @@ namespace Freyja.Prototype
 
         internal bool NoticeRead { get; private set; }
         internal bool FirstMissionStarted { get; set; }
-        internal bool CanShowObjective => CanExplore && !catMinimapOpen && PierObjective != null;
+        internal bool CanShowObjective => CanExplore && PierObjective != null;
         internal FirstMission.Step MissionStep => FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
             Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
             cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"));
@@ -415,6 +417,7 @@ namespace Freyja.Prototype
                 SelectNotebookView((NotebookView)(((int)notebookView + page + ViewLabels.Length) % ViewLabels.Length));
             else if (back && map) SelectNotebookView(NotebookView.Questions);
             else if (back || IslandInput.Notebook) ClosePanel();
+            else if (IslandInput.Cats) ToggleCatsOnMap();
             else if (IslandInput.Map) SelectNotebookView(map ? NotebookView.Questions : NotebookView.Map);
             else if (!screenFocus.Tick()) detailScroll.y += IslandInput.Scroll * 320f * Time.unscaledDeltaTime;
         }

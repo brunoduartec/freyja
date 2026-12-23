@@ -28,7 +28,7 @@ namespace Freyja.Prototype
 
         private Panel lastPanel;
         private int lastSelection, lastChoice, lastView, lastClues, lastCollected;
-        private bool lastNotebook, lastMap, lastConversation, lastEvidence, lastInventory, lastCatMap;
+        private bool lastNotebook, lastMap, lastConversation, lastEvidence, lastInventory;
         private bool lastIndoors, lastObjective, lastTransition, primed;
         private float lastHour = -1f;
         private float nextGull, revealUntil, mourningUntil, tensionUntil;
@@ -71,7 +71,6 @@ namespace Freyja.Prototype
             bool titleMenu = panel == Panel.Title || (panel == Panel.Settings && panels.ReturnPanel == Panel.Title);
             bool notebook = dialogue != null && dialogue.AudioNotebook;
             bool map = dialogue != null && dialogue.AudioMap;
-            bool catMap = dialogue != null && dialogue.AudioCatMap;
             bool conversation = dialogue != null && dialogue.AudioConversation;
             bool evidence = dialogue != null && dialogue.AudioEvidence;
             bool inventoryOpen = dialogue != null && dialogue.AudioInventory;
@@ -80,16 +79,16 @@ namespace Freyja.Prototype
             bool indoors = session.CameraRig != null && session.CameraRig.OccupiedBuilding != null;
             float hour = clock != null ? clock.VisualHour : 9f;
 
-            if (primed) PlayTransitions(panel, notebook, map, catMap, conversation, evidence, inventoryOpen,
+            if (primed) PlayTransitions(panel, notebook, map, conversation, evidence, inventoryOpen,
                 indoors, transitionPlaying, hour, openingPlaying);
-            Remember(panel, notebook, map, catMap, conversation, evidence, inventoryOpen, indoors, transitionPlaying, hour);
+            Remember(panel, notebook, map, conversation, evidence, inventoryOpen, indoors, transitionPlaying, hour);
             primed = true;
 
             float day = Daylight(hour);
             bool muffled = panel is Panel.Pause or Panel.Inspection or Panel.Delivery ||
-                (panel is Panel.Settings or Panel.Leave && !titleMenu) || notebook || inventoryOpen || catMap || evidence;
+                (panel is Panel.Settings or Panel.Leave && !titleMenu) || notebook || inventoryOpen || evidence;
             UpdateBeds(day, indoors, muffled, openingPlaying, transitionPlaying);
-            UpdateMusic(day, titleMenu, notebook || catMap, evidence || panel == Panel.Delivery, conversation,
+            UpdateMusic(day, titleMenu, notebook, evidence || panel == Panel.Delivery, conversation,
                 openingPlaying, transitionPlaying, panel);
             if (!openingPlaying && !muffled && !titleMenu && !indoors) UpdateGulls(day);
         }
@@ -152,7 +151,7 @@ namespace Freyja.Prototype
                     Random.Range(-0.9f, 0.9f), Random.Range(0.6f, 1.4f));
         }
 
-        private void PlayTransitions(Panel panel, bool notebook, bool map, bool catMap, bool conversation,
+        private void PlayTransitions(Panel panel, bool notebook, bool map, bool conversation,
             bool evidence, bool inventoryOpen, bool indoors, bool transitionPlaying, float hour, bool openingPlaying)
         {
             // Menus de título e pausa.
@@ -163,7 +162,7 @@ namespace Freyja.Prototype
             // Caderno, abas e mapa.
             if (notebook && !lastNotebook && !map) FreyjaAudio.Play("Livro_Abrir", AudioBus.Interface, 0.8f);
             else if (!notebook && lastNotebook) FreyjaAudio.Play("Livro_Fechar", AudioBus.Interface, 0.8f);
-            if (map != lastMap || catMap != lastCatMap)
+            if (map != lastMap)
                 FreyjaAudio.Play("Mapa_Desdobrar", AudioBus.Interface, 0.7f);
             else if (notebook && lastNotebook && dialogue.AudioNotebookView != lastView)
                 FreyjaAudio.Play("Livro_Pagina", AudioBus.Interface, 0.7f, 0.08f);
@@ -266,14 +265,13 @@ namespace Freyja.Prototype
             return false;
         }
 
-        private void Remember(Panel panel, bool notebook, bool map, bool catMap, bool conversation, bool evidence,
+        private void Remember(Panel panel, bool notebook, bool map, bool conversation, bool evidence,
             bool inventoryOpen, bool indoors, bool transitionPlaying, float hour)
         {
             lastPanel = panel;
             lastSelection = FocusRing.Moves;
             lastNotebook = notebook;
             lastMap = map;
-            lastCatMap = catMap;
             lastConversation = conversation;
             lastEvidence = evidence;
             lastInventory = inventoryOpen;

@@ -1,8 +1,12 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.InputSystem.DualShock;
 using UnityEngine.InputSystem.Switch;
+
+// Os testes de Editor conferem as peças internas da interface.
+[assembly: InternalsVisibleTo("Assembly-CSharp-Editor")]
 
 namespace Freyja.Prototype
 {
@@ -12,7 +16,7 @@ namespace Freyja.Prototype
     /// </summary>
     internal static class IslandInput
     {
-        internal enum Button { Confirm, Back, Notebook, Map, Inventory }
+        internal enum Button { Confirm, Back, Notebook, Map, Inventory, Act, Skip, Cats }
 
         private const float RepeatDelay = 0.4f;
         private const float RepeatInterval = 0.12f;
@@ -53,6 +57,8 @@ namespace Freyja.Prototype
         internal static bool Notebook => Pressed(Keyboard.current?.tabKey) || Pressed(Gamepad.current?.buttonNorth);
         internal static bool Inventory => Pressed(Keyboard.current?.iKey) || Pressed(Gamepad.current?.rightShoulder);
         internal static bool Map => Pressed(Keyboard.current?.mKey) || Pressed(Gamepad.current?.leftShoulder);
+        /// <summary>Só no teclado. No controle, os gatos aparecem por uma opção da página do mapa.</summary>
+        internal static bool Cats => Pressed(Keyboard.current?.gKey);
 
         /// <summary>Página anterior ou seguinte nos botões de ombro.</summary>
         internal static int Page => Pressed(Gamepad.current?.rightShoulder) ? 1 : Pressed(Gamepad.current?.leftShoulder) ? -1 : 0;
@@ -87,8 +93,9 @@ namespace Freyja.Prototype
                 return button switch
                 {
                     Button.Confirm => "Enter", Button.Back => "Esc", Button.Notebook => "Tab",
-                    Button.Map => "M", _ => "I"
+                    Button.Map => "M", Button.Act => "E", Button.Skip => "Espaço", Button.Cats => "G", _ => "I"
                 };
+            if (button is Button.Act or Button.Skip) button = Button.Confirm;
             return Gamepad.current switch
             {
                 DualShockGamepad => button switch

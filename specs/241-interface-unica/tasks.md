@@ -18,4 +18,22 @@
 
 **Não verificado.** Controle físico, nomes dos botões em PlayStation e Switch, tela cheia e troca de resolução na build.
 
-**Limites.** Escrever hipótese pede teclado. O minimapa de gatos (G) ainda não abre pelo controle; fica para a etapa 2.
+**Limites.** Escrever hipótese pede teclado.
+
+## Etapa 2 · HUD
+
+- [X] T012 `KeyGlyph`: tecla e botão desenhados, com testes de Editor
+- [X] T013 `HudPlate`: ação, aviso, lugar e atalhos na mesma placa
+- [X] T014 `SunDial`: arco de sol com 18h, “Anoitecendo” e noite
+- [X] T015 Atalhos dos primeiros minutos
+- [X] T016 Gatos no mapa do caderno; minimapa e etiqueta removidos
+- [X] T017 Ícones em pular cena, voltar e encerrar
+- [X] T018 Play Mode com teclado e com controle
+- [X] T019 Capturas em 1280×720, 1920×1080 e 2560×1080, contraste medido
+- [X] T020 Testes de Editor e Play Mode
+
+**Evidência, 23/12.** A missão 1 foi do título à C04 só com controle simulado (56 s) e só com teclado simulado (113 s). Nas três resoluções nada saiu cortado. Menor contraste medido no HUD: 6,6, em “Anoitecendo”. Os atalhos sumiram no fim do prazo, o do caderno voltou com uma pista nova e sumiu depois do Tab. Testes: 406 de 406 no Editor, 10 deles novos. Em Play Mode, 81 de 82; `DeactivatingTargetInExitPhaseReleasesReservation`, de NPC, falhou na rodada completa e passou sozinho.
+
+**Também corrigido.** O mapa do caderno procurava a ilha na posição antiga, 400 m a oeste, e desenhava só mar. O relevo voltou a aparecer. O desenho em ângulo continua na etapa 3.
+
+**Não verificado.** Controle físico e símbolos do PlayStation na tela, que só têm teste de Editor.

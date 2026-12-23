@@ -8,8 +8,6 @@ namespace Freyja.Prototype
 {
     public sealed class PlayerInteractionPrompt : MonoBehaviour
     {
-        private const string KeyboardKeyLabel = "E";
-
         [SerializeField] private PlayerInteractionController interaction;
         [SerializeField] private CaisSessionController session;
         [SerializeField] private Text promptText;
@@ -20,26 +18,45 @@ namespace Freyja.Prototype
         [SerializeField] private NpcWorldRuntimeDriver calendar;
         [SerializeField] private CaisCameraRig cameraRig;
 
-        private static readonly Color Ink = new Color32(244, 233, 210, 255);
-        private static readonly Color Plate = new Color32(18, 34, 43, 235);
-        private const int SunsetWarningMinute = 17 * 60 + 30;
-        private const int SunsetMinute = 18 * 60;
+        private const float ShortcutSeconds = 240f;
+        private const float ShortcutReminder = 12f;
 
-        private Text actionLabel;
-        private Text clockLabel;
-        private Text noticeLabel;
-        private Text notebookHint;
-        private Text placeLabel;
-        private int displayedDay;
-        private int displayedMinute = -1;
-
+        private HudPlate actionPlate, noticePlate, placePlate;
+        private Shortcut notebookShortcut, inventoryShortcut;
+        private SunDial dial;
         private InputAction interact;
-        private string lastText;
-        private string hintButton;
+
+        /// <summary>Atalho lembrado nos primeiros minutos, até o jogador usar.</summary>
+        private sealed class Shortcut
+        {
+            private readonly HudPlate plate;
+            private readonly string text;
+            private float seconds = ShortcutSeconds;
+            private bool used;
+            private int items;
+
+            internal Shortcut(HudPlate plate, string text)
+            {
+                this.plate = plate;
+                this.text = text;
+            }
+
+            /// <param name="count">Itens guardados ali: um novo relembra o atalho que nunca foi usado.</param>
+            internal void Refresh(bool exploring, bool open, int count)
+            {
+                used |= open;
+                if (count > items) seconds = Mathf.Max(seconds, ShortcutReminder);
+                items = count;
+                if (exploring) seconds -= Time.unscaledDeltaTime;
+                plate.Refresh(used || seconds <= 0f ? null : text, exploring);
+            }
+
+            internal void Hide() => plate.Hide();
+        }
 
         private void Awake()
         {
-            if (dialogue == null || promptText == null) return;
+            if (promptText == null) return;
 
             RectTransform root = promptText.rectTransform;
             root.anchorMin = Vector2.zero;
@@ -47,52 +64,18 @@ namespace Freyja.Prototype
             root.offsetMin = Vector2.zero;
             root.offsetMax = Vector2.zero;
             promptText.enabled = false;
+            // Sem isto a letra cai entre dois pixels e sai borrada.
+            if (promptText.canvas != null) promptText.canvas.rootCanvas.pixelPerfect = true;
 
-            actionLabel = CreateLabel("Ação contextual", new Vector2(.5f, 0), new Vector2(0, 30),
-                new Vector2(345, 40), 25);
-            noticeLabel = CreateLabel("Aviso", new Vector2(.5f, 0), new Vector2(0, 80),
-                new Vector2(320, 34), 19);
-            clockLabel = CreateLabel("Relógio", Vector2.one, new Vector2(-22, -20),
-                new Vector2(250, 37), 22);
-            notebookHint = CreateLabel("Atalhos", Vector2.right, new Vector2(-22, 20),
-                new Vector2(242, 30), 16);
-            placeLabel = CreateLabel("Lugar", new Vector2(.5f, 1), new Vector2(0, -20),
-                new Vector2(300, 40), 24);
+            actionPlate = new HudPlate(root, "Ação contextual", new Vector2(.5f, 0f), new Vector2(0f, 30f), 42f, 25, IslandInput.Button.Act);
+            noticePlate = new HudPlate(root, "Aviso", new Vector2(.5f, 0f), new Vector2(0f, 82f), 34f, 19);
+            placePlate = new HudPlate(root, "Lugar", new Vector2(.5f, 1f), new Vector2(0f, -20f), 40f, 24);
+            notebookShortcut = new Shortcut(new HudPlate(root, "Atalho do caderno", Vector2.right, new Vector2(-22f, 62f), 34f, 18,
+                IslandInput.Button.Notebook), "Caderno");
+            inventoryShortcut = new Shortcut(new HudPlate(root, "Atalho do inventário", Vector2.right, new Vector2(-22f, 22f), 34f, 18,
+                IslandInput.Button.Inventory), "Inventário");
+            dial = new SunDial(root);
             if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
-        }
-
-        private Text CreateLabel(string name, Vector2 anchor, Vector2 offset, Vector2 size, int fontSize)
-        {
-            var panel = new GameObject(name, typeof(RectTransform), typeof(Image));
-            RectTransform bounds = (RectTransform)panel.transform;
-            bounds.SetParent(promptText.rectTransform, false);
-            bounds.anchorMin = bounds.anchorMax = anchor;
-            bounds.pivot = anchor;
-            bounds.anchoredPosition = offset;
-            bounds.sizeDelta = size;
-            Image background = panel.GetComponent<Image>();
-            background.color = Plate;
-            background.raycastTarget = false;
-
-            var label = new GameObject("Texto", typeof(RectTransform), typeof(Text));
-            RectTransform labelBounds = (RectTransform)label.transform;
-            labelBounds.SetParent(bounds, false);
-            labelBounds.anchorMin = Vector2.zero;
-            labelBounds.anchorMax = Vector2.one;
-            labelBounds.offsetMin = new Vector2(10, 0);
-            labelBounds.offsetMax = new Vector2(-10, 0);
-            Text result = label.GetComponent<Text>();
-            result.font = IslandUiArt.Serif != null ? IslandUiArt.Serif : promptText.font;
-            result.fontSize = fontSize;
-            result.resizeTextForBestFit = true;
-            result.resizeTextMinSize = 14;
-            result.resizeTextMaxSize = fontSize;
-            result.alignment = TextAnchor.MiddleCenter;
-            result.color = Ink;
-            result.raycastTarget = false;
-            result.supportRichText = false;
-            panel.SetActive(false);
-            return result;
         }
 
         private void OnEnable()
@@ -108,17 +91,16 @@ namespace Freyja.Prototype
                 interact.AddBinding("<Gamepad>/buttonSouth");
             }
             interact.Enable();
-            lastText = null;
-            if (actionLabel != null && dialogue != null) dialogue.UsesExplorationHud = true;
+            if (dialogue != null) dialogue.UsesExplorationHud = true;
         }
 
         private void LateUpdate()
         {
-            if (interaction == null || promptText == null || interact == null) return;
+            if (interaction == null || actionPlate == null || interact == null) return;
 
             bool exploring = session == null || (session.HasFocus && session.IsCaptured && !session.IsModalOpen);
             PlayerInteractionPromptInfo physical = interaction.CurrentPrompt;
-            string storyAction = exploring && actionLabel != null &&
+            string storyAction = exploring &&
                 interaction.State == PlayerInteractionState.Idle && dialogue != null && dialogue.isActiveAndEnabled
                 ? dialogue.ExplorationActionLabel : null;
 
@@ -145,91 +127,32 @@ namespace Freyja.Prototype
             // A conversa pode abrir o modal no mesmo frame que consome a entrada.
             exploring &= session == null || (session.IsCaptured && !session.IsModalOpen);
             string action = exploring ? inspectionAction ?? storyAction ?? (physical.Visible ? physical.Label : null) : null;
-            RefreshAction(action);
+            actionPlate.Refresh(action, exploring);
+            noticePlate.Refresh(dialogue != null ? dialogue.ExplorationNotice : null, exploring);
 
-            if (clockLabel == null) return;
-            RefreshClock(exploring);
-            RefreshPlace(exploring);
-            string notice = exploring && dialogue != null ? dialogue.ExplorationNotice : null;
-            if (notice != null && noticeLabel.text != notice) noticeLabel.text = notice;
-            SetVisible(noticeLabel, notice != null);
-            RefreshHint();
-            SetVisible(notebookHint, exploring && action == null && notice == null);
-        }
+            // Enquanto o jogador está dentro de uma construção, o nome do lugar fica no alto da tela.
+            BuildingReveal building = cameraRig != null ? cameraRig.OccupiedBuilding : null;
+            placePlate.Refresh(building != null ? building.DisplayName : null, exploring);
 
-        private void RefreshAction(string action)
-        {
-            Text label = actionLabel != null ? actionLabel : promptText;
-            if (actionLabel != null) SetVisible(label, action != null);
-            else label.enabled = action != null;
+            bool timed = clock != null && clock.isActiveAndEnabled;
+            dial.Refresh(exploring && timed, calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1, timed ? clock.Hour : 0f);
 
-            string text = action == null ? string.Empty :
-                "[" + (IslandInput.GamepadActive ? IslandInput.Name(IslandInput.Button.Confirm) : KeyboardKeyLabel) + "] " + action;
-            if (text == lastText) return;
-            lastText = text;
-            label.text = text;
-        }
-
-        private void RefreshClock(bool exploring)
-        {
-            bool visible = exploring && clock != null && clock.isActiveAndEnabled;
-            SetVisible(clockLabel, visible);
-            if (!visible) return;
-
-            int minute = Mathf.FloorToInt(clock.Hour * 60f);
-            int day = calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1;
-            if (minute == displayedMinute && day == displayedDay) return;
-
-            displayedMinute = minute;
-            displayedDay = day;
-            string warning = minute >= SunsetWarningMinute && minute < SunsetMinute ? " · Anoitecendo" : "";
-            ((RectTransform)clockLabel.transform.parent).SetSizeWithCurrentAnchors(
-                RectTransform.Axis.Horizontal, warning.Length == 0 ? 150 : 250);
-            clockLabel.text = $"Dia {day} · {minute / 60:00}:{minute % 60:00}{warning}";
-        }
-
-        // Enquanto o jogador está dentro de uma construção, o nome do lugar fica no alto da tela.
-        private void RefreshPlace(bool exploring)
-        {
-            BuildingReveal building = exploring && cameraRig != null ? cameraRig.OccupiedBuilding : null;
-            string place = building != null ? building.DisplayName : null;
-            if (place != null && placeLabel.text != place)
-            {
-                placeLabel.text = place;
-                ((RectTransform)placeLabel.transform.parent).SetSizeWithCurrentAnchors(
-                    RectTransform.Axis.Horizontal, Mathf.Clamp(place.Length * 13 + 50, 160, 420));
-            }
-            SetVisible(placeLabel, place != null);
-        }
-
-        private static void SetVisible(Text label, bool visible)
-        {
-            GameObject panel = label.transform.parent.gameObject;
-            if (panel.activeSelf != visible) panel.SetActive(visible);
-        }
-
-        private void RefreshHint()
-        {
-            string notebook = IslandInput.Name(IslandInput.Button.Notebook);
-            if (hintButton == notebook) return;
-            hintButton = notebook;
-            notebookHint.text = $"[{notebook}] Caderno   [{IslandInput.Name(IslandInput.Button.Inventory)}] Inventário";
+            if (dialogue == null) return;
+            notebookShortcut.Refresh(exploring, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
+            inventoryShortcut.Refresh(exploring, dialogue.AudioInventory, dialogue.InventoryCount);
         }
 
         private void OnDisable()
         {
-            if (actionLabel != null)
+            if (dialogue != null) dialogue.UsesExplorationHud = false;
+            if (actionPlate != null)
             {
-                if (dialogue != null) dialogue.UsesExplorationHud = false;
-                SetVisible(actionLabel, false);
-                SetVisible(noticeLabel, false);
-                SetVisible(clockLabel, false);
-                SetVisible(notebookHint, false);
-                if (placeLabel != null) SetVisible(placeLabel, false);
-            }
-            else if (promptText != null)
-            {
-                promptText.enabled = false;
+                actionPlate.Hide();
+                noticePlate.Hide();
+                placePlate.Hide();
+                notebookShortcut.Hide();
+                inventoryShortcut.Hide();
+                dial.Refresh(false, 0, 0f);
             }
 
             interact?.Dispose();
