@@ -1,6 +1,6 @@
 # 239 · Paredes das casas
 
-*23/12/2026 · Etapa 1 implementada e integrada à main. Etapas 2 a 4 aprovadas em 23/12; etapa 5, dos prédios públicos, incluída no mesmo dia. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
+*23/12/2026 · Etapa 1 implementada e integrada à main. Etapas 2 a 5 e as dezesseis pinturas aprovadas em 23/12. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
 
 As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede entre elas é uma cor só ([como estão](casas.jpg)). O jogador deve reconhecer cada casa pela parede: onde a chuva escorre, onde o reboco caiu, o que os moradores fazem ali. A referência é o reboco do [farol](../../output/Farol/Capturas/Farol-Dia.png).
 
@@ -16,7 +16,7 @@ As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede 
 
 **5 · Prédios públicos: Igreja, Salão, Venda, Padaria e Armazém.** Mesma técnica e mesmas regras. Hoje os cinco têm o mesmo creme; cada um ganha um tom próximo.
 
-As pinturas das dezesseis construções estão na [galeria](../../output/Paredes239/Piloto/index.html), feitas fora do Unity. Só a da Nogueira foi aprovada. As outras esperam avaliação antes de ir para o jogo.
+As pinturas das dezesseis construções estão na [galeria](../../output/Paredes239/Piloto/index.html), feitas fora do Unity. Todas foram aprovadas em 23/12. Falta aplicar no jogo e validar em Play Mode, uma etapa por vez.
 
 ## Como devem ser
 
@@ -54,4 +54,4 @@ git switch --no-track -c 239-paredes-das-casas origin/main
 echo '{"feature_directory":"specs/239-paredes-das-casas"}' > .specify/feature.json
 ```
 
-Se a branch já existir da etapa 1, use `git switch 239-paredes-das-casas` e `git merge origin/main`. Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 239, prepare o plano e as tarefas das etapas 2 a 5 e implemente só a etapa 2, o piloto na Nogueira, com a pintura já aprovada em `output/Paredes239/Piloto/` (`Nogueira.png` e `Nogueira.json`). Confira se a fresta da lateral fechou. Valide em Play Mode, mostre as capturas de antes e depois e pare para eu avaliar.” Depois siga uma etapa por vez.
+Se a branch já existir da etapa 1, use `git switch 239-paredes-das-casas` e `git merge origin/main`. Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 239, prepare o plano e as tarefas das etapas 2 a 5 e implemente só a etapa 2, o piloto na Nogueira, com a pintura já aprovada em `output/Paredes239/Piloto/` (`Nogueira.png` e `Nogueira.json`; as das outras construções estão na mesma pasta). Confira se a fresta da lateral fechou. Valide em Play Mode, mostre as capturas de antes e depois e pare para eu avaliar.” Depois siga uma etapa por vez.
