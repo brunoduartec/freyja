@@ -50,12 +50,14 @@ namespace Freyja.Prototype
                     EntryId.CaioSentAway, clue: "E11"),
                 new Topic("O que você está fazendo aqui?",
                     "Dando comida pro lagarto. O rosa. Meu pai diz que é bobagem. Antes ele vinha comigo.",
-                    EntryId.CaioLizard, when: () => cinematics != null && cinematics.Events != null &&
+                    EntryId.CaioLizard, when: () => !CarryingLizard && cinematics != null && cinematics.Events != null &&
                         cinematics.Events.IsThere("Caio Marçal")),
+                new Topic("Você não vai levar comida pra ele?", "Agora ele está com você. Cuida dele.",
+                    when: () => CarryingLizard),
                 // Para quem só achou o rastro, com Caio já longe da horta.
                 new Topic("Que bicho deixou pegadas na horta?",
                     "O lagarto. O rosa. Eu levo comida pra ele. Meu pai diz que é bobagem. Antes ele vinha comigo.",
-                    EntryId.CaioLizard, clue: "E15", when: () => !Knows(EntryId.CaioLizard) && (cinematics == null ||
+                    EntryId.CaioLizard, clue: "E15", when: () => !CarryingLizard && !Knows(EntryId.CaioLizard) && (cinematics == null ||
                         cinematics.Events == null || !cinematics.Events.IsThere("Caio Marçal"))));
             yield return Line("Lídia Pires", "Lidia", "Se veio fazer pedido, a fila começa atrás de quem chegou antes.",
                 "Não tem fila nenhuma.",

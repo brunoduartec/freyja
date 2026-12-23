@@ -80,8 +80,33 @@ namespace Freyja.Prototype
         internal void RegisterReading(ReadableClue clue)
         {
             if (!string.IsNullOrEmpty(clue.Scene)) CloseLead(clue.Scene);
-            bool answered = clue.Id == "E15" && Knows(EntryId.CaioLizard);
+            bool answered = clue.Id == "E15" && (Knows(EntryId.CaioLizard) || Knows(EntryId.LizardInHand));
             if (RegisterObservedClue(clue.Id, clue.Source, clue.Location, clue.Fact) && !answered) AddLead(clue.Id, clue.Lead);
+        }
+
+        private const string LizardLead = "lagarto", GardenLead = "lagarto-horta";
+
+        /// <summary>O lagarto subiu na mão de Nilo (spec 236).</summary>
+        /// <param name="withCaio">Caio estava ao lado e falou.</param>
+        internal void RegisterLizard(bool withCaio)
+        {
+            CloseLead("E15");
+            CloseLead(GardenLead);
+            RegisterEntry(EntryId.LizardInHand.ToString(), EntryKind.Observação, "Lagarto rosa", "Horta",
+                "O lagarto rosa subiu na minha mão.");
+            if (withCaio)
+                RegisterEntry(EntryId.CaioNotMine.ToString(), EntryKind.Depoimento, "Caio Marçal", "Horta",
+                    "Ele não é meu. Dizem que ele só sossega na mão certa.");
+            AddLead(LizardLead, "Descubra quem precisa do lagarto.");
+        }
+
+        internal void LoseLizard()
+        {
+            CloseLead(LizardLead);
+            AddLead(GardenLead, "O lagarto voltou à horta de Mauro. Busque-o durante o dia.");
+            // Este aviso diz mais do que o do caderno.
+            pendingNotebookNotice = false;
+            Announce("O lagarto desceu do ombro e voltou à horta.");
         }
 
         private void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);

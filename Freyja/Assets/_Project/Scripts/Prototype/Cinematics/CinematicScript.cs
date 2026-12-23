@@ -31,7 +31,13 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>A mão direita arranca o objeto dela de cima do que a esquerda segura.</summary>
             Tear,
             /// <summary>Solta o objeto da mão direita, que plana até <see cref="Beat.Target"/>.</summary>
-            Drop
+            Drop,
+            /// <summary>Estende a mão direita, palma para cima, até <see cref="Beat.Target"/> por <see cref="Beat.Seconds"/>.</summary>
+            Offer,
+            /// <summary>O ator, um animal pequeno, sobe pela mão direita de <see cref="Beat.TargetRole"/> até o ombro.</summary>
+            Climb,
+            /// <summary>Sacode as plantas junto ao ator.</summary>
+            Rustle
         }
 
         [Serializable]
@@ -56,6 +62,8 @@ namespace Freyja.Prototype.Cinematics
             public bool Stays;
             [Tooltip("Com Stays: volta à rotina na mesma hora, em vez de esperar o jogador.")]
             public bool Leaves;
+            [Tooltip("Se o morador não estiver por perto, a cena toca sem ele e sem as falas dele.")]
+            public bool Optional;
         }
 
         public enum Hand
@@ -172,6 +180,8 @@ namespace Freyja.Prototype.Cinematics
             public AnimationClip Clip;
             [Tooltip("Clip: repete até completar os segundos.")]
             public bool Loop;
+            [Tooltip("Clip: começa em LoopFrom, em segundos do clipe. Em laço, repete dali até LoopTo; iguais usam o clipe inteiro.")]
+            [Min(0f)] public float LoopFrom, LoopTo;
             [Tooltip("Clip: velocidade (0 = 1). Abaixo de 1 alonga o gesto.")]
             [Min(0f)] public float Speed;
             [Tooltip("Clip: duração (0 = um ciclo). Turn: tempo do giro.")]

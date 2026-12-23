@@ -30,7 +30,31 @@ namespace Freyja.Prototype
         private Vector3[] refugeStops;
         private bool arrived;
 
+        private Transform home;
+
         private Vector3[] Stops => refugeStops ?? stops;
+
+        internal Animator Model => animator;
+
+        /// <summary>Sobe no ombro de alguém: para de andar e acompanha o corpo (spec 236).</summary>
+        internal void Ride(Animator host)
+        {
+            enabled = false;
+            agent.enabled = false;
+            home = transform.parent;
+            ShoulderPerch.Attach(host, transform);
+        }
+
+        /// <summary>Volta ao chão, no lugar dado.</summary>
+        internal void Dismount(Vector3 place)
+        {
+            transform.SetParent(home, true);
+            transform.localScale = Vector3.one;
+            transform.SetPositionAndRotation(place, Quaternion.Euler(0f, transform.eulerAngles.y, 0f));
+            agent.enabled = true;
+            agent.Warp(place);
+            enabled = true;
+        }
 
         /// <summary>Troca a volta pela ilha por um passeio curto em torno de <paramref name="place"/> (spec 232).</summary>
         public void StayNear(Vector3 place, float radius, Transform player)

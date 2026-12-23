@@ -11,6 +11,8 @@ namespace Freyja.Prototype.Cinematics
     /// </summary>
     public sealed class CinematicTake : IDisposable
     {
+        private const float RustleRadius = .7f;
+
         private readonly CinematicScript script;
         private readonly Vector3 anchor;
         private readonly Dictionary<string, CinematicActor> actors = new Dictionary<string, CinematicActor>();
@@ -18,6 +20,7 @@ namespace Freyja.Prototype.Cinematics
         private readonly List<Transform> hiddenRoots = new List<Transform>();
         private readonly List<Renderer> scan = new List<Renderer>();
         private readonly List<GameObject> props = new List<GameObject>();
+        private readonly List<string> absent = new List<string>();
         private int nextBeat, nextSound, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
@@ -29,7 +32,8 @@ namespace Freyja.Prototype.Cinematics
             {
                 if (cast == null || !cast.TryGetValue(role.Role, out Animator source) || source == null)
                 {
-                    Debug.LogWarning($"Cinemática {script.Id}: papel {role.Role} sem ator na cena.");
+                    absent.Add(role.Role);
+                    if (!role.Optional) Debug.LogWarning($"Cinemática {script.Id}: papel {role.Role} sem ator na cena.");
                     continue;
                 }
                 actors[role.Role] = Clone(source, Ground(anchor + role.Position), role.Yaw, role.Role);
@@ -38,13 +42,16 @@ namespace Freyja.Prototype.Cinematics
             if (alsoHide != null)
                 foreach (Transform root in alsoHide) Hide(root);
             foreach (CinematicScript.Prop prop in script.Props) Place(prop);
+            // A legenda usa o primeiro nome; o papel, o nome inteiro.
+            Lines = absent.Count == 0 ? script.Lines : Array.FindAll(script.Lines,
+                line => !absent.Exists(role => role == line.Speaker || role.StartsWith(line.Speaker + " ")));
         }
 
         public CinematicScript Script => script;
         public float Elapsed { get; private set; }
         public bool Finished => Elapsed >= script.Duration;
         public float Shade => script.Shade(Elapsed);
-        public CinematicScript.Line[] Lines => script.Lines;
+        public CinematicScript.Line[] Lines { get; }
 
         /// <summary>Avança o tempo, dispara as batidas vencidas e posiciona a câmera.</summary>
         public void Advance(float deltaTime, CaisCameraRig rig)
@@ -92,7 +99,7 @@ namespace Freyja.Prototype.Cinematics
             switch (beat.Kind)
             {
                 case CinematicScript.Move.Clip:
-                    actor.Gesture(beat.Clip, beat.Loop, beat.Seconds, beat.Speed);
+                    actor.Gesture(beat.Clip, beat.Loop, beat.Seconds, beat.Speed, beat.LoopFrom, beat.LoopTo);
                     break;
                 case CinematicScript.Move.Turn:
                     actor.Turn(beat.Yaw, beat.Seconds);
@@ -120,6 +127,16 @@ namespace Freyja.Prototype.Cinematics
                     break;
                 case CinematicScript.Move.Drop:
                     actor.Drop(Ground(anchor + beat.Target), beat.Yaw, beat.Seconds);
+                    break;
+                case CinematicScript.Move.Offer:
+                    actor.Offer(anchor + beat.Target, beat.Seconds);
+                    break;
+                case CinematicScript.Move.Climb:
+                    actor.Gesture(beat.Clip, true, beat.Seconds, beat.Speed);
+                    Actor(beat.TargetRole)?.Lift(actor.transform, beat.Seconds);
+                    break;
+                case CinematicScript.Move.Rustle:
+                    RustlingPlant.Stir(actor.transform.position, RustleRadius, beat.Seconds);
                     break;
             }
         }
@@ -156,12 +173,22 @@ namespace Freyja.Prototype.Cinematics
             copy.applyRootMotion = false;
             copy.Rebind();
             copy.Update(0f);
-            var actor = copy.gameObject.AddComponent<CinematicActor>();
+            GameObject root = copy.gameObject;
+            if (!copy.isHuman)
+            {
+                // O modelo do animal fica deslocado dentro do objeto que anda; o ator é esse objeto.
+                root = new GameObject(copy.name);
+                root.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+                copy.transform.SetParent(root.transform, false);
+                copy.transform.SetLocalPositionAndRotation(source.transform.localPosition, source.transform.localRotation);
+            }
+            var actor = root.AddComponent<CinematicActor>();
             actor.Init(copy);
             return actor;
         }
 
-        private void Hide(Transform root)
+        /// <summary>Some com alguém até o fim da cena.</summary>
+        public void Hide(Transform root)
         {
             if (root == null || hiddenRoots.Contains(root)) return;
             hiddenRoots.Add(root);

@@ -18,7 +18,7 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
-        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden, MauroMessage }
+        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden, MauroMessage, LizardInHand, CaioNotMine }
         private enum EntryKind { Depoimento, Observação }
 
         private sealed class Topic
@@ -80,6 +80,14 @@ namespace Freyja.Prototype
             return resident != null && resident.Anchor != null ? resident.Anchor.GetComponentInChildren<Animator>() : null;
         }
         private CinematicDirector cinematics;
+        // Entre Caio e o lagarto, vale quem está mais à frente do jogador.
+        private bool lizardFirst;
+        private LizardKeeper Lizard => cinematics != null ? cinematics.Lizard : null;
+        private bool CarryingLizard => Lizard != null && Lizard.Held;
+
+        /// <summary>O lagarto pode ser pego e está mais perto do jogador do que este ponto.</summary>
+        internal bool LizardNearer(Vector3 point) => Lizard != null && Lizard.InReach(player.position) &&
+            (Lizard.Position - player.position).sqrMagnitude < (point - player.position).sqrMagnitude;
         private ShopkeeperRoutine heldShopkeeper;
         private Resident nearby;
         private Resident speaker;
@@ -107,6 +115,7 @@ namespace Freyja.Prototype
             {
                 if (!CanExplore) return null;
                 if (activeUse != null) return "Interromper";
+                if (lizardFirst) return "Pegar o lagarto";
                 if (nearbyPickup != null) return "Pegar " + nearbyPickup.DisplayName;
                 if (nearbyUse != null) return nearbyUse.Label;
                 return nearby != null ? "Conversar com " + nearby.Name : null;
@@ -188,8 +197,12 @@ namespace Freyja.Prototype
             nearbyPickup = session.IsCaptured && inventory != null
                 ? inventory.FindNearby(player.position, residentDistance)
                 : null;
+            lizardFirst = false;
             if (!CanExplore) return;
             nearbyUse = FindNearbyUse();
+            // Com um uso ao alcance a conversa já não apareceria: o lagarto passa na frente dos dois.
+            lizardFirst = Lizard != null && Lizard.InReach(player.position) && (nearby == null || nearbyUse != null ||
+                LizardCost(Lizard.Position) <= LizardCost(nearby.Anchor.position));
             if (pendingNotebookNotice)
             {
                 pendingNotebookNotice = false;
@@ -233,6 +246,7 @@ namespace Freyja.Prototype
                 EndUse();
                 return true;
             }
+            if (lizardFirst) return Lizard.Take();
             if (nearbyPickup != null)
             {
                 var pickup = nearbyPickup;
@@ -248,6 +262,9 @@ namespace Freyja.Prototype
             OpenConversation(nearby);
             return true;
         }
+
+        private float LizardCost(Vector3 point) =>
+            PlayerInteractionSelector.ConversationCost(player.position, player.forward, talkDistance, point);
 
         internal void Announce(string message) => ShowExplorationNotice(message);
 

@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
 using UnityEngine;
 using UnityEngine.AI;
+using Object = UnityEngine.Object;
 
 namespace Freyja.Prototype.Cinematics
 {
@@ -20,6 +22,8 @@ namespace Freyja.Prototype.Cinematics
         private const float LingerSeconds = 12f;
         // Respiro entre duas cenas: o jogador recupera o controle antes da próxima.
         private const float RestSeconds = 5f;
+        // Ator opcional mais longe que isto do seu lugar na cena não entra nela.
+        private const float PresenceRadius = 3f;
         private static readonly Color Night = new Color(.003f, .005f, .008f, 1f);
 
         [SerializeField] private CaisSessionController session;
@@ -38,6 +42,8 @@ namespace Freyja.Prototype.Cinematics
 
         /// <summary>Eventos que acontecem com o jogador no controle (spec 232).</summary>
         internal WorldEventDirector Events { get; private set; }
+        /// <summary>Posse do lagarto rosa (spec 236).</summary>
+        internal LizardKeeper Lizard { get; private set; }
         public bool IsPlaying => take != null;
         public bool HasPlayed(string id) => played.Contains(id);
         public void MarkPlayed(string id) => played.Add(id);
@@ -56,6 +62,8 @@ namespace Freyja.Prototype.Cinematics
         {
             Events = gameObject.AddComponent<WorldEventDirector>();
             Events.Init(this, panels, clock);
+            Lizard = gameObject.AddComponent<LizardKeeper>();
+            Lizard.Init(this, panels, clock);
             gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
         }
 
@@ -106,26 +114,40 @@ namespace Freyja.Prototype.Cinematics
             panels != null && panels.Player != null && panels.Dialogue != null && panels.Dialogue.ReadyForCinematic &&
             clock != null && (opening == null || !opening.IsPlaying) && (dawn == null || !dawn.IsPlaying);
 
-        private IEnumerator Play(CinematicScript script)
+        /// <summary>Toca uma cena por ação do jogador (spec 236).</summary>
+        /// <param name="settled">Aplica o resultado, vista ou pulada, antes de o jogador reaparecer.</param>
+        internal bool Perform(string id, Action settled)
+        {
+            var script = Resources.Load<CinematicScript>("Cinematics/" + id);
+            if (script == null || IsPlaying || !Free) return false;
+            StartCoroutine(Play(script, settled));
+            return true;
+        }
+
+        private IEnumerator Play(CinematicScript script, Action settled = null)
         {
             Dictionary<string, Animator> cast = Cast(script, panels, panels.Dialogue);
+            foreach (CinematicScript.Actor role in script.Actors)
+                if (role.Optional && cast.TryGetValue(role.Role, out Animator model) &&
+                    (model.transform.position - script.Anchor - role.Position).sqrMagnitude > PresenceRadius * PresenceRadius)
+                    cast.Remove(role.Role);
             session.SetModalOpen(true);
             skipped = false;
             startedAt = Time.unscaledTime;
             MarkPlayed(script.Id);
             // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
             var absent = new List<Transform> { panels.Player };
-            if (script.ClearRadius > 0f)
-                foreach (NpcActivityController passer in FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None))
-                    if ((passer.transform.position - script.Anchor).sqrMagnitude <= script.ClearRadius * script.ClearRadius)
-                        absent.Add(passer.transform);
+            NpcActivityController[] passers = script.ClearRadius > 0f
+                ? FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None) : Array.Empty<NpcActivityController>();
             take = new CinematicTake(script, script.Anchor, cast, absent);
+            Clear(script, passers);
             take.Advance(0f, session.CameraRig);
             session.CameraRig.CloseInteriorAwayFrom(script.Anchor);
             shade = take.Shade;
             yield return null;
             while (!skipped && !take.Finished)
             {
+                Clear(script, passers);
                 take.Advance(Time.deltaTime, session.CameraRig);
                 shade = take.Shade;
                 yield return null;
@@ -134,6 +156,7 @@ namespace Freyja.Prototype.Cinematics
             var lingering = new List<NpcActivityController>();
             foreach (CinematicScript.Actor role in script.Actors)
                 if (role.Stays && take.Actor(role.Role) is { } actor) Settle(role.Role, cast[role.Role], actor.transform, role.Leaves ? null : lingering);
+            settled?.Invoke();
             if (skipped) panels.Dialogue.AddLead(script.Id, script.Objective);
             Release();
             Leave(script);
@@ -149,6 +172,14 @@ namespace Freyja.Prototype.Cinematics
             foreach (NpcActivityController routine in lingering)
                 if (routine != null && routine.isActiveAndEnabled && routine.CurrentIntent != null)
                     routine.Resume(routine.CurrentIntent);
+        }
+
+        // A rotina segue durante a cena: quem chega perto depois do começo também some.
+        private void Clear(CinematicScript script, NpcActivityController[] passers)
+        {
+            foreach (NpcActivityController passer in passers)
+                if (passer != null && (passer.transform.position - script.Anchor).sqrMagnitude <= script.ClearRadius * script.ClearRadius)
+                    take.Hide(passer.transform);
         }
 
         // O rastro fica no mundo pelo resto da partida, no lugar em que a cena o deixou.
@@ -200,6 +231,7 @@ namespace Freyja.Prototype.Cinematics
                 {
                     "Artur" => dialogue != null ? dialogue.HarbourMaster : null,
                     "Nuno" => dialogue != null ? dialogue.NunoModel : null,
+                    "Lagarto" => Object.FindFirstObjectByType<LizardPatrol>() is { } lizard ? lizard.Model : null,
                     "Nilo" => panels.Player != null ? panels.Player.GetComponentInChildren<Animator>() : null,
                     _ => dialogue != null ? dialogue.ResidentModel(actor.Role) : null
                 };

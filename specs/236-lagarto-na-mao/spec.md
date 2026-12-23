@@ -1,17 +1,17 @@
 # 236 · C05 “O lagarto rosa”
 
-*22/12/2026 · Proposta, aguardando aprovação. Continua o [plano de cinematics](../../PLANO-CINEMATICS.md) depois da E02 ([232](../232-caio-na-horta/spec.md)), que ainda aguarda avaliação.*
+*22/12/2026 · Aprovada em 22/12. Continua o [plano de cinematics](../../PLANO-CINEMATICS.md) depois da E02 ([232](../232-caio-na-horta/spec.md)), que ainda aguarda avaliação.*
 
 Na horta, ao lado de Caio, Nilo estende a mão e o lagarto sobe nela. A partir daí o jogador carrega o animal e precisa descobrir quem precisa dele. A entrega em si fica para a C06.
 
-## A cena (cerca de 9 s, pode ser pulada)
+## A cena (12 s, pode ser pulada; a proposta previa 9 s)
 
 | Plano | O que se vê | Fala |
 | --- | --- | --- |
 | 1 · close | Uma folha do canteiro treme e o lagarto sai de trás dela | — |
 | 2 · médio | Nilo se ajoelha e estende a mão. Caio, ajoelhado ao lado, para e olha | — |
 | 3 · close | O lagarto cheira os dedos, sobe pela mão e vai até o ombro | Caio: “Comigo ele nunca subiu.” |
-| 4 · médio | Caio olha para o lagarto; Nilo, para Caio | Caio: “Ele não é meu. Dizem que ele só sossega na mão certa.” |
+| 4 · médio | Os dois já de pé. Caio olha para o lagarto; Nilo, para Caio | Caio: “Ele não é meu. Dizem que ele só sossega na mão certa.” |
 
 ## O que entra
 

@@ -1,0 +1,285 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_LagartoRosa
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_LagartoRosa
+  duration: 12.2
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+  anchor: {x: 379.1, y: 18.52, z: 28.3}
+  objective: 
+  clearRadius: 6
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Item_Pano
+    Start: 0.15
+    Volume: 0.5
+  - Key: Item_Pano
+    Start: 1.1
+    Volume: 0.35
+  shots:
+  - Note: "A folha treme e o lagarto sai de tr\xE1s dela"
+    Start: 0
+    Eye: {x: 0.35, y: 0.5, z: -1.35}
+    EyeEnd: {x: 0.3, y: 0.45, z: -1.2}
+    Focus: {x: 0.15, y: 0.22, z: 0.7}
+    FocusEnd: {x: 0.12, y: 0.16, z: 0.45}
+    Fov: 36
+    FovEnd: 34
+  - Note: "Nilo se ajoelha e estende a m\xE3o; Caio olha"
+    Start: 2.5
+    Eye: {x: 0.05, y: 1.15, z: -3.1}
+    EyeEnd: {x: 0, y: 0.95, z: -2.75}
+    Focus: {x: 0, y: 0.6, z: 0.1}
+    FocusEnd: {x: -0.02, y: 0.42, z: 0.1}
+    Fov: 38
+    FovEnd: 35
+  - Note: "O lagarto sobe pela m\xE3o at\xE9 o ombro"
+    Start: 5
+    Eye: {x: 0.25, y: 0.6, z: -1.7}
+    EyeEnd: {x: -0.25, y: 1.25, z: -1.95}
+    Focus: {x: -0.32, y: 0.3, z: -0.05}
+    FocusEnd: {x: -0.72, y: 1, z: 0}
+    Fov: 36
+    FovEnd: 36
+  - Note: Caio olha para o lagarto; Nilo, para Caio
+    Start: 8.6
+    Eye: {x: -1.8, y: 1.5, z: -1.6}
+    EyeEnd: {x: -1.7, y: 1.47, z: -1.5}
+    Focus: {x: 0.05, y: 1.05, z: 0.2}
+    FocusEnd: {x: 0.05, y: 1.05, z: 0.2}
+    Fov: 40
+    FovEnd: 38
+  actors:
+  - Role: Nilo
+    Position: {x: -0.8, y: 0, z: 0}
+    Yaw: 88
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+  - Role: "Caio Mar\xE7al"
+    Position: {x: 0.88, y: 0, z: 0.42}
+    Yaw: 250
+    Stays: 0
+    Leaves: 0
+    Optional: 1
+  - Role: Lagarto
+    Position: {x: 0.15, y: 0, z: 0.85}
+    Yaw: 185
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+  props: []
+  beats:
+  - Role: "Caio Mar\xE7al"
+    Start: 0
+    Kind: 0
+    Clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 1
+    LoopTo: 3.93
+    Speed: 0.8
+    Seconds: 3.8
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Caio Mar\xE7al"
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Lagarto
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Lagarto
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 0.1
+    Kind: 11
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.8
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 1
+    Kind: 4
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1.7
+    Seconds: 1.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.15, y: 0, z: 0.36}
+  - Role: Nilo
+    Start: 2.4
+    Kind: 0
+    Clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 3
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 3.3
+    Kind: 9
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 4.1
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.48, y: 0.2, z: -0.24}
+  - Role: Nilo
+    Start: 3.4
+    Kind: 0
+    Clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 1
+    LoopTo: 3.93
+    Speed: 0.1
+    Seconds: 20
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 3.5
+    Kind: 4
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1.8
+    Seconds: 1.4
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.08, y: 0, z: -0.12}
+  - Role: "Caio Mar\xE7al"
+    Start: 3.6
+    Kind: 0
+    Clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 1
+    LoopTo: 3.93
+    Speed: 0.1
+    Seconds: 20
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 5.4
+    Kind: 10
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1.9
+    Seconds: 3
+    Yaw: 0
+    TargetRole: Nilo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 6.55
+    Kind: 0
+    Clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 3.93
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 7
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Caio Mar\xE7al"
+    Start: 7.6
+    Kind: 0
+    Clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 3.93
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 8.5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: "Caio Mar\xE7al"
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Caio
+    Text: Comigo ele nunca subiu.
+    Start: 6
+    Seconds: 2.3
+  - Speaker: Caio
+    Text: "Ele n\xE3o \xE9 meu. Dizem que ele s\xF3 sossega na m\xE3o certa."
+    Start: 8.8
+    Seconds: 3.2
