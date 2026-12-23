@@ -39,32 +39,32 @@ Legenda: ✅ existe · 🎬 cinematic nova · 🌍 evento no mundo. **P1** é o 
 | --- | --- | --- | --- | --- | --- |
 | C01 ✅ | Trinta e três | Depois do galo | Contagem e aviso | Examinar o aviso (M01) | P1 (ajustar) |
 | C02 ✅ | Discussão no cais | Primeira vez que o aviso fecha | Artur quer o aviso fora do quadro | Falar com Nuno | P1 (ajustar) |
-| E01 🌍 | A tira azul | Primeira passagem pela escadaria | Ivo para de carregar pedras, ajeita a tira azul e olha o mar. Luana o chama para almoçar e ele não vai | Falar com Ivo ou Luana (C1) | P1 |
+| E01 ✅ | A tira azul | Primeira passagem pela escadaria | Ivo para de carregar pedras, ajeita a tira azul e olha o mar. Luana o chama para almoçar e ele não vai | Falar com Ivo ou Luana (C1) | P1 |
 | C03 ✅ | A rede de Celina | Primeira entrada no largo depois de C02, das 7h às 17h | Rosa dobra uma rede, para ao ver os três e diz: “A Celina deixou essa por terminar. Era um dia de sol como hoje.” | Caso Celina (M04) | P1 |
 | C04 ✅ | A folha rasgada | Das 11h às 15h (ou antes, ao terminar a volta da [M01](specs/233-primeira-missao-guiada/spec.md)), depois de C02, com o jogador no cais (se ele estiver longe, a folha aparece às 15h, sem câmera) | Artur rasga uma folha do caderno do cais e ordena a Caio: “Volta pro barco.” Caio: “Pai, eu moro aqui.” Ele sai cabisbaixo. A folha fica no chão | Abre a M02: comparar os riscos com quem está em terra (C3) | P1 |
 | E02 ✅ | Caio na horta | Depois de C04, vista ou não, até as 19h | Caio caminha do cais ao canteiro de Mauro e se ajoelha para dar comida ao lagarto; ficam pegadas e uma fruta mordida | Seguir Caio e achar o lagarto (C4) | P1 |
-| C05 🎬 | O lagarto rosa | Primeira vez que pega o lagarto | Close na folha, o lagarto sobe na mão de Nilo. Fala de Caio ou Rosa: “Dizem que ele só sossega na mão certa” | Ensina a entrega | P1 |
-| C06a 🎬 | A cura | Entrega a Artur | O lagarto brilha e se desfaz (rever: era o lagarto de Maura). Artur se senta num barril, olha para Caio e diz: “Desculpa, filho.” | Estado de ato: Caio conduz a rede | P1 |
-| C06b 🎬 | Escapou | Entrega errada | O lagarto foge da mão e a câmera o segue até sumir na direção da horta | Nova busca, sem tempo extra | P1 |
-| E03 🌍 | O sino das quatro | 16h, com Artur sem cura | O sino toca e Artur deixa a rotina e caminha para perto da casa de uma das vítimas, sem chegar a ela | Urgência antes do pôr do sol | P1 |
-| C07 🎬 | Pôr do sol | 18h | Variante da cura: Artur e Caio na rede. Variante da morte: porta fechada, cadeira vazia e o aviso “[nome] morreu”, fora de cena | Virada do dia (`DayTransitionSequence`) | P1 |
-| C08 🎬 | O mesmo píer | M04, na enseada com Breno | Um morador rema para longe e a câmera revela que ele chega ao mesmo píer. Breno: “Ele não virou o barco.” | Primeira prova da maldição | P2 |
-| C09 🎬 | Joaquim | Primeira travessia do túnel até a L4 | Joaquim acende o lampião sem se virar: “O galo não conta ninguém.” | Separar o galo do limiar (C5, C6) | P2 |
+| C05 ✅ | O lagarto rosa | Primeira vez que pega o lagarto | Close na folha, o lagarto sobe na mão de Nilo. Caio: “Ele não é meu. Dizem que ele só sossega na mão certa.” | Ensina a entrega | P1 |
+| C06a ✅ | A cura | Entrega a Artur | O lagarto brilha e vai embora. Artur se senta num barril, olha para Caio e diz: “Desculpa, filho.” | Estado de ato: Caio conduz a rede | P1 |
+| C06b ✅ | Escapou | Entrega errada | O lagarto foge da mão e a câmera o segue até sumir na direção da horta | Nova busca, sem tempo extra | P1 |
+| E03 ✅ | O sino das quatro | 16h, com Artur sem cura | O sino toca e Artur deixa a rotina e caminha para perto da casa de uma das vítimas, sem chegar a ela | Urgência antes do pôr do sol | P1 |
+| C07 ✅ | Pôr do sol | 18h | Variante da cura: Artur e Caio na rede. Variante da morte: porta fechada, cadeira vazia e o aviso “[nome] morreu”, fora de cena | Virada do dia (`DayTransitionSequence`) | P1 |
+| C08 ✅ | O mesmo píer | M04, na enseada com Breno | Um morador rema para longe e a câmera revela que ele chega ao mesmo píer. Breno: “Ele não virou o barco.” | Primeira prova da maldição | P2 |
+| C09 ✅ | Joaquim | Primeira travessia do túnel até a L4 | Joaquim acende o lampião sem se virar: “O galo não conta ninguém.” | Separar o galo do limiar (C5, C6) | P2 |
 
 ### Dias 2 e 3, e epílogo (P2, em linhas gerais)
 
 | Id | Nome | Momento | Ideia |
 | --- | --- | --- | --- |
-| C10 | Trinta e um | Amanhecer do dia 2 | Nuno e Artur contam no cais. Bento cobra de Nilo a noite em terra |
-| C11 | A voz de Ivo | M05 | A voz de Ivo chama da janela da escola, e um corte mostra Ivo trabalhando longe, na escadaria |
-| E04 | A calha seca | M06 | A água para no canal e alguns canteiros escurecem |
-| C12 | Dalva se oferece | M06, no largo | Dalva oferece a própria manga para a tira, e a vila se cala |
-| C13 | A mala no cais | Amanhecer do dia 3 | Ivo espera o barco e Artur o dispensa com um gesto |
-| C14 | O casaco do bebê | Cura de Ivo (M07) | Helena alcança Ivo com o casaco e eles se abraçam |
-| C15 | Lado a lado | M07, à tarde | Nuno põe o aviso e o registro lado a lado na mesa. O aviso volta ao quadro como “embarque adiado” |
-| C16 | O segredo | M08 | Joaquim conta a Nilo em particular |
-| C17 | A mesa | Festa | Montagem de 2 s por morador, cada um trazendo sua contribuição |
-| C18 | Além da cabeça de pedra | Epílogo | Vítor cruza a enseada e volta. Ivo atravessa por escolha. Ao amanhecer, 30 pessoas em terra |
+| C10 ✅ | Trinta e um | Amanhecer do dia 2 | Nuno e Artur contam no cais. Bento cobra de Nilo a noite em terra |
+| C11 ✅ | A voz de Ivo | M05 | A voz de Ivo chama da janela da escola, e um corte mostra Ivo trabalhando longe, na escadaria |
+| E04 ✅ | A calha seca | M06 | A água para no canal e alguns canteiros escurecem |
+| C12 ✅ | Dalva se oferece | M06, no largo | Dalva oferece a própria manga para a tira, e a vila se cala |
+| C13 ✅ | A mala no cais | Amanhecer do dia 3 | Ivo espera o barco e Artur o dispensa com um gesto |
+| C14 ✅ | O casaco do bebê | Cura de Ivo (M07) | Helena alcança Ivo com o casaco e eles se abraçam |
+| C15 ✅ | Lado a lado | M07, à tarde | Nuno põe o aviso e o registro lado a lado na mesa. O aviso volta ao quadro como “embarque adiado” |
+| C16 ✅ | O segredo | M08 | Joaquim conta a Nilo em particular |
+| C17 ✅ | A mesa | Festa | Montagem de 2 s por morador, cada um trazendo sua contribuição |
+| C18 ✅ | Além da cabeça de pedra | Epílogo | Vítor cruza a enseada e volta. Ivo atravessa por escolha. Ao amanhecer, 30 pessoas em terra |
 
 ## 4. Animações necessárias
 

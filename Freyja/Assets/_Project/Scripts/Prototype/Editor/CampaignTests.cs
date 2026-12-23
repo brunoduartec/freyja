@@ -1,0 +1,69 @@
+using System.Collections.Generic;
+using Freyja.Prototype.Cinematics;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Freyja.Prototype.Tests
+{
+    public sealed class CampaignTests
+    {
+        [TestCase(1, "Artur Marçal", false, true)]
+        [TestCase(1, "Rosa Marçal", false, false)]
+        [TestCase(1, "Luana Batista", false, false)]
+        [TestCase(2, "Luana Batista", false, true)]
+        [TestCase(3, "Ivo Batista", false, true)]
+        [TestCase(1, "Artur Marçal", true, false)]
+        [TestCase(4, "Ivo Batista", false, false)]
+        public void OnlyThePossessedOfTheDayIsCured(int day, string resident, bool cured, bool expected) =>
+            Assert.That(Campaign.Cures(day, resident, cured), Is.EqualTo(expected));
+
+        [Test]
+        public void VictimsAreAliveAndRunOut()
+        {
+            var random = new System.Random(7);
+            for (int day = 1; day <= Campaign.LastDay; day++)
+            {
+                var dead = new HashSet<string>();
+                for (int i = 0; i < 3; i++)
+                {
+                    string victim = Campaign.DrawVictim(day, dead, random);
+                    Assert.That(victim, Is.Not.Null.And.Not.EqualTo(Campaign.Possessed(day)).And.Not.EqualTo("Joaquim Neves"));
+                    Assert.That(dead.Add(victim), Is.True);
+                }
+                Assert.That(Campaign.DrawVictim(day, dead, random), Is.Null);
+            }
+            Assert.That(Campaign.DrawVictim(4, new HashSet<string>(), random), Is.Null);
+        }
+
+        [Test]
+        public void SceneWaitsForItsDayAndMarks()
+        {
+            var trigger = new CinematicScript.Trigger { Also = new[] { "hoje_2" }, Unless = "cura_2", FromHour = 9f, ToHour = 17f };
+            Assert.That(trigger.IsSet, Is.True);
+            bool Met(float hour, params string[] marks) => trigger.Met(Vector3.zero, null, hour, new HashSet<string>(marks));
+            Assert.That(Met(10f), Is.False);
+            Assert.That(Met(10f, "hoje_2"), Is.True);
+            Assert.That(Met(8f, "hoje_2"), Is.False);
+            Assert.That(Met(10f, "hoje_2", "cura_2"), Is.False);
+        }
+
+        [Test]
+        public void EveryScriptIsWhole()
+        {
+            foreach (CinematicScript script in Resources.LoadAll<CinematicScript>("Cinematics"))
+            {
+                Assert.That(script.Id, Is.EqualTo(script.name));
+                Assert.That(script.Live || script.Shots.Length > 0, Is.True, script.Id);
+                foreach (CinematicScript.Prop prop in script.Props) Assert.That(prop.Prefab, Is.Not.Null, script.Id);
+                foreach (CinematicScript.Line line in script.Lines)
+                    Assert.That(line.Start + line.Seconds, Is.LessThanOrEqualTo(script.Duration + .01f), script.Id + ": " + line.Text);
+                foreach (CinematicScript.Beat beat in script.Beats)
+                {
+                    Assert.That(System.Array.Exists(script.Actors, actor => actor.Role == beat.Role), Is.True, script.Id + ": " + beat.Role);
+                    if (beat.Kind is CinematicScript.Move.Clip or CinematicScript.Move.Walk or CinematicScript.Move.Leap)
+                        Assert.That(beat.Clip, Is.Not.Null, script.Id + ": " + beat.Role + " " + beat.Start);
+                }
+            }
+        }
+    }
+}

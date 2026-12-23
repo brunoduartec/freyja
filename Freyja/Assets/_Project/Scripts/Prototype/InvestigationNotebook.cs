@@ -80,8 +80,65 @@ namespace Freyja.Prototype
         internal void RegisterReading(ReadableClue clue)
         {
             if (!string.IsNullOrEmpty(clue.Scene)) CloseLead(clue.Scene);
-            bool answered = clue.Id == "E15" && Knows(EntryId.CaioLizard);
+            bool answered = clue.Id == "E15" && (Knows(EntryId.CaioLizard) || Knows(EntryId.LizardInHand));
             if (RegisterObservedClue(clue.Id, clue.Source, clue.Location, clue.Fact) && !answered) AddLead(clue.Id, clue.Lead);
+        }
+
+        private const string LizardLead = "lagarto", GardenLead = "lagarto-horta";
+
+        /// <summary>O lagarto subiu na mão de Nilo (spec 236).</summary>
+        /// <param name="withCaio">Caio estava ao lado e falou.</param>
+        internal void RegisterLizard(bool withCaio)
+        {
+            CloseLead("E15");
+            CloseLead(GardenLead);
+            RegisterEntry(EntryId.LizardInHand.ToString(), EntryKind.Observação, "Lagarto rosa", "Horta",
+                "O lagarto rosa subiu na minha mão.");
+            if (withCaio)
+                RegisterEntry(EntryId.CaioNotMine.ToString(), EntryKind.Depoimento, "Caio Marçal", "Horta",
+                    "Ele não é meu. Dizem que ele só sossega na mão certa.");
+            AddLead(LizardLead, "Descubra quem precisa do lagarto.");
+        }
+
+        private const string CampaignLead = "campanha";
+
+        internal void OpenCampaignLead(string text)
+        {
+            CloseCampaignLeads();
+            if (text != null) AddLead(CampaignLead, text);
+        }
+
+        /// <summary>O possuído do dia foi curado: a busca acabou.</summary>
+        internal void CloseCampaignLeads()
+        {
+            foreach (string lead in new[] { CampaignLead, LizardLead, GardenLead, "E15" }) CloseLead(lead);
+        }
+
+        /// <summary>A vila se sentou à mesa: o pedido de Joaquim (C16) foi cumprido.</summary>
+        internal void CloseFeastLead() => CloseLead("C16");
+
+        /// <summary>Peças do caderno que o jogador pode apontar ao entregar o lagarto.</summary>
+        internal IReadOnlyList<string> NotebookPieces() => notebook.ConvertAll(entry => entry.Source + ": " + entry.Content);
+
+        internal void RegisterDeath(string victim, int day) => RegisterEntry("morte_" + day, EntryKind.Observação, victim,
+            "Vila", victim + " morreu ao pôr do sol.");
+
+        /// <summary>O que uma cena deixa escrito, vista ou pulada (spec 237).</summary>
+        internal void RegisterScene(Cinematics.CinematicScript.Record note)
+        {
+            RegisterEntry(note.Id, note.Testimony ? EntryKind.Depoimento : EntryKind.Observação, note.Source, note.Location, note.Text);
+            AddLead(note.Id, note.Lead);
+        }
+
+        /// <param name="elsewhere">Depois do primeiro dia ele não volta à horta de Mauro.</param>
+        internal void LoseLizard(bool elsewhere = false)
+        {
+            CloseLead(LizardLead);
+            AddLead(GardenLead, elsewhere ? "O lagarto fugiu para onde estava. Busque-o durante o dia."
+                : "O lagarto voltou à horta de Mauro. Busque-o durante o dia.");
+            // Este aviso diz mais do que o do caderno.
+            pendingNotebookNotice = false;
+            Announce(elsewhere ? "O lagarto fugiu para onde estava." : "O lagarto fugiu de volta à horta.");
         }
 
         private void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);

@@ -1,0 +1,365 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_Cura
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_Cura
+  duration: 15.8
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 366, y: 1.52, z: -50}
+  objective: 
+  clearRadius: 9
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: Artur conta em voz baixa; Nilo chega com o lagarto
+    Start: 0
+    Eye: {x: 0.35, y: 1.55, z: -3.1}
+    EyeEnd: {x: 0.3, y: 1.5, z: -2.7}
+    Focus: {x: -0.05, y: 1.15, z: 0}
+    FocusEnd: {x: -0.05, y: 1.2, z: 0}
+    Fov: 38
+    FovEnd: 36
+  - Note: O lagarto passa para Artur e brilha
+    Start: 3.2
+    Eye: {x: 0.35, y: 1.5, z: -1.9}
+    EyeEnd: {x: 0.25, y: 1.5, z: -1.65}
+    Focus: {x: -0.6, y: 1.4, z: -0.1}
+    FocusEnd: {x: -0.6, y: 1.42, z: -0.1}
+    Fov: 36
+    FovEnd: 32
+  - Note: O lagarto vai embora; Artur procura onde sentar
+    Start: 7
+    Eye: {x: 1.5, y: 0.55, z: -3}
+    EyeEnd: {x: 1.5, y: 0.6, z: -3.1}
+    Focus: {x: -0.35, y: 0.7, z: 0}
+    FocusEnd: {x: -0.55, y: 0.8, z: 0.2}
+    Fov: 40
+    FovEnd: 40
+  - Note: Artur no barril, Caio diante dele
+    Start: 10
+    Eye: {x: 0.35, y: 1.35, z: -2}
+    EyeEnd: {x: 0.2, y: 1.3, z: -1.75}
+    Focus: {x: -0.85, y: 0.9, z: 0.75}
+    FocusEnd: {x: -0.9, y: 0.95, z: 0.75}
+    Fov: 40
+    FovEnd: 37
+  actors:
+  - Role: Artur
+    Position: {x: -0.6, y: 0, z: 0}
+    Yaw: 92
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Nilo
+    Position: {x: 0.75, y: 0, z: 0}
+    Yaw: 268
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: "Caio Mar\xE7al"
+    Position: {x: 3.4, y: 0, z: 3.2}
+    Yaw: 215
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Lagarto
+    Position: {x: 0.75, y: 0, z: 0.2}
+    Yaw: 270
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 4337320481286328168, guid: 56309e67cadc044eda0433beccf38116, type: 3}
+    Role: 
+    Position: {x: -1.35, y: 0, z: 0.8}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  beats:
+  - Role: Lagarto
+    Start: 0
+    Kind: 10
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nilo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 3, y: 1.2, z: -2}
+  - Role: Lagarto
+    Start: 2.7
+    Kind: 16
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 2
+    Seconds: 0.75
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 3.3
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Lagarto
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 3.4
+    Kind: 12
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 3.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 6.6
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 7
+    Kind: 16
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 2
+    Seconds: 0.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.1, y: 0, z: -0.9}
+  - Role: Nilo
+    Start: 7.2
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Lagarto
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 7.3
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.75
+    Seconds: 1.7
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -1.2, y: 0, z: 0.5}
+  - Role: "Caio Mar\xE7al"
+    Start: 7.4
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1.1
+    Seconds: 2.4
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.25, y: 0, z: 0.95}
+  - Role: Lagarto
+    Start: 7.65
+    Kind: 4
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 2
+    Seconds: 4
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 2.2, y: 0, z: -1.9}
+  - Role: "Caio Mar\xE7al"
+    Start: 8.5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 9
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.6
+    Yaw: 125
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 9.3
+    Kind: 0
+    Clip: {fileID: 7860179187555574969, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.2
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 9.6
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Artur
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Caio Mar\xE7al"
+    Start: 9.8
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.4
+    Yaw: 255
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 10.4
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.7
+    Seconds: 20
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 11
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: "Caio Mar\xE7al"
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Artur
+    Text: "Trinta e tr\xEAs. Trinta e dois. Trinta..."
+    Start: 0.5
+    Seconds: 2.3
+    Card: 0
+  - Speaker: Artur
+    Text: Desculpa, filho.
+    Start: 11.3
+    Seconds: 1.8
+    Card: 0
+  - Speaker: Caio
+    Text: Vem, pai. Me ajuda com a rede.
+    Start: 13.3
+    Seconds: 2.2
+    Card: 0
+  glides: []
+  record:
+    Id: C06
+    Source: "Artur Mar\xE7al"
+    Location: Cais
+    Text: O lagarto brilhou no ombro de Artur e foi embora. Artur pediu desculpas
+      a Caio.
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: -1

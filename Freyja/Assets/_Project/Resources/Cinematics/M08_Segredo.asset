@@ -1,0 +1,267 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M08_Segredo
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M08_Segredo
+  duration: 18.2
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 405.8, y: 3.3, z: 92.5}
+    Radius: 7
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: M04_Joaquim
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also:
+    - hoje_3
+    Unless: 
+  anchor: {x: 406, y: 3.26, z: 93.9}
+  objective: 
+  clearRadius: 5
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: "Joaquim e Nilo, sentados, a s\xF3s"
+    Start: 0
+    Eye: {x: 1.9, y: 1.5, z: -3.4}
+    EyeEnd: {x: 1.5, y: 1.4, z: -2.9}
+    Focus: {x: 0, y: 0.85, z: 0.2}
+    FocusEnd: {x: 0, y: 0.88, z: 0.2}
+    Fov: 40
+    FovEnd: 37
+  - Note: O que segura a ilha
+    Start: 4.4
+    Eye: {x: 0.65, y: 1.25, z: -1.25}
+    EyeEnd: {x: 0.55, y: 1.22, z: -1.1}
+    Focus: {x: -0.6, y: 1, z: 0.15}
+    FocusEnd: {x: -0.6, y: 1.02, z: 0.15}
+    Fov: 40
+    FovEnd: 35
+  - Note: Nilo entende
+    Start: 10.6
+    Eye: {x: -0.7, y: 1.2, z: -1.3}
+    EyeEnd: {x: -0.6, y: 1.2, z: -1.15}
+    Focus: {x: 0.6, y: 0.95, z: 0.15}
+    FocusEnd: {x: 0.6, y: 0.97, z: 0.15}
+    Fov: 40
+    FovEnd: 36
+  - Note: O pedido de segredo
+    Start: 14.2
+    Eye: {x: 0.5, y: 1.25, z: -1.35}
+    EyeEnd: {x: 0.4, y: 1.22, z: -1.15}
+    Focus: {x: -0.55, y: 1, z: 0.15}
+    FocusEnd: {x: -0.55, y: 1.02, z: 0.15}
+    Fov: 38
+    FovEnd: 34
+  actors:
+  - Role: Joaquim Neves
+    Position: {x: -0.62, y: 0, z: 0.1}
+    Yaw: 155
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Nilo
+    Position: {x: 0.62, y: 0, z: 0.1}
+    Yaw: 205
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 4337320481286328168, guid: 56309e67cadc044eda0433beccf38116, type: 3}
+    Role: 
+    Position: {x: -0.62, y: 0, z: 0.42}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 4337320481286328168, guid: 56309e67cadc044eda0433beccf38116, type: 3}
+    Role: 
+    Position: {x: 0.62, y: 0, z: 0.42}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: 27755ab02b8db45bba97562755584842, type: 3}
+    Role: 
+    Position: {x: 0, y: 0, z: 0.5}
+    Yaw: 8
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 4665046744812588726, guid: b00a9aae4dcad4cf3892cbe13972e4c0, type: 3}
+    Role: 
+    Position: {x: 0, y: 0.22, z: 0.5}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  beats:
+  - Role: Joaquim Neves
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.7
+    Seconds: 40
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.9
+    Seconds: 40
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Joaquim Neves
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -1, y: 0.9, z: -6}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Joaquim Neves
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Joaquim Neves
+    Start: 4.4
+    Kind: 0
+    Clip: {fileID: 4525242936183261023, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.7
+    Seconds: 5.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Joaquim Neves
+    Start: 4.8
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nilo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Joaquim Neves
+    Start: 10
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.7
+    Seconds: 30
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 11
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 12.6
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Joaquim Neves
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Joaquim
+    Text: "Trinta \xE9 n\xFAmero de lista. Nunca foi conta de gente."
+    Start: 0.8
+    Seconds: 3
+    Card: 0
+  - Speaker: Joaquim
+    Text: "O que segura a ilha \xE9 a mesa."
+    Start: 4.7
+    Seconds: 2.8
+    Card: 0
+  - Speaker: Joaquim
+    Text: Todos nela, cada um com o que quis trazer.
+    Start: 7.7
+    Seconds: 2.8
+    Card: 0
+  - Speaker: Joaquim
+    Text: Se souberem para que serve, vira pagamento.
+    Start: 11
+    Seconds: 3
+    Card: 0
+  - Speaker: Joaquim
+    Text: "Ent\xE3o s\xF3 chama para comer. O resto fica entre n\xF3s."
+    Start: 14.6
+    Seconds: 2.8
+    Card: 0
+  glides: []
+  record:
+    Id: C16
+    Source: Joaquim Neves
+    Location: Ilhota
+    Text: "O que quebra a maldi\xE7\xE3o \xE9 a vila inteira \xE0 mesma mesa, cada
+      um com o que quis trazer. Quem trouxer n\xE3o pode saber para que serve."
+    Testimony: 1
+    Lead: "Chamar a vila para comer junta no largo, ao p\xF4r do sol, sem dizer por
+      qu\xEA."
+  live: 0
+  showHour: -1

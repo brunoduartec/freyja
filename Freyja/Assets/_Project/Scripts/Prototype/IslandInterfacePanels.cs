@@ -111,6 +111,7 @@ namespace Freyja.Prototype
             get
             {
                 ReadableClue clue = ReadableClue.Nearest(player.position);
+                if (clue != null && dialogue != null && dialogue.LizardNearer(clue.transform.position)) return null;
                 return clue != null && NoticeInReach && (player.position - boardingNotice.position).sqrMagnitude <
                     (player.position - clue.transform.position).sqrMagnitude ? null : clue;
             }
@@ -228,6 +229,13 @@ namespace Freyja.Prototype
             }
             continueDay = advance;
             return true;
+        }
+
+        /// <summary>Recomeça a partida do primeiro amanhecer.</summary>
+        internal void Restart()
+        {
+            restartIntoOpening = true;
+            SceneManager.LoadScene(gameObject.scene.buildIndex);
         }
 
         private bool Open(Panel next)

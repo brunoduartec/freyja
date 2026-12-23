@@ -11,6 +11,6 @@
 - **Corrigidos:** GDD, bíblia de mecânicas, plano de cinematics, plano de missões e painel de entrega do jogo.
 - **Divergência mantida:** a novela (`Lore/snowflake`), o protótipo web (`Tools/MysteryWeb`), os demais textos de `docs/` e as specs antigas ainda dizem “lagarta”.
 
-## Em aberto
+## 2. A cura não desfaz o lagarto
 
-- O plano prevê que o animal “se desfaz” ao curar Artur. Sendo o lagarto de Maura, isso precisa ser revisto na C06.
+**Decisão na spec 237 (22/12/2026), sob a aprovação geral das cenas; pode ser revista.** O plano previa que o animal “se desfaz” ao curar Artur. Sendo o lagarto de Maura, ele brilha no ombro do curado, vai embora e reaparece no dia seguinte.

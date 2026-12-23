@@ -1,0 +1,278 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: E01_TiraAzul
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: E01_TiraAzul
+  duration: 22
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 405.5, y: 7, z: 3.5}
+    Radius: 9
+    Place: 
+    AlsoInside: 
+    FromHour: 11
+    ToHour: 16
+    After: M01_DiscussaoNoCais
+    EarlyAfter: 
+    HappensUnseen: 1
+    Also: []
+    Unless: 
+  anchor: {x: 406.6, y: 7, z: 4.7}
+  objective: 
+  clearRadius: 0
+  trace:
+    Prefab: {fileID: 5077426752714612837, guid: 8833099aa8abc4596baf02fd9f92f5fe, type: 3}
+    Position: {x: -1.95, y: 0, z: -1.05}
+    Yaw: 0
+  sounds: []
+  shots: []
+  actors:
+  - Role: Ivo Batista
+    Position: {x: 2.6, y: 0, z: -1.6}
+    Yaw: 300
+    Stays: 1
+    Leaves: 1
+    Optional: 0
+    Aboard: 0
+  - Role: Luana Batista
+    Position: {x: -7.5, y: 0, z: -5.5}
+    Yaw: 55
+    Stays: 1
+    Leaves: 1
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 919132149155446097, guid: 27755ab02b8db45bba97562755584842, type: 3}
+    Role: Ivo Batista
+    Position: {x: 0, y: -0.12, z: 0.06}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 5
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 919132149155446097, guid: 911764095ea684f3cb5df83627100f5a, type: 3}
+    Role: Luana Batista
+    Position: {x: 0, y: -0.12, z: 0.04}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 5
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 919132149155446097, guid: 27755ab02b8db45bba97562755584842, type: 3}
+    Role: 
+    Position: {x: -1.15, y: 0, z: 0.75}
+    Yaw: 25
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: 27755ab02b8db45bba97562755584842, type: 3}
+    Role: 
+    Position: {x: -1.2, y: 0.22, z: 0.8}
+    Yaw: 5
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  beats:
+  - Role: Ivo Batista
+    Start: 0
+    Kind: 4
+    Clip: {fileID: 4786625530542965921, guid: e649771da2bc6457599a1672621ede83, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.9
+    Seconds: 2.9
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.75, y: 0, z: 0.2}
+  - Role: Ivo Batista
+    Start: 2.9
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.3
+    Yaw: 315
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 3.1
+    Kind: 0
+    Clip: {fileID: 2857599376137209812, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.7
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 3.4
+    Kind: 17
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.6
+    Yaw: 20
+    TargetRole: 
+    Target: {x: -1.15, y: 0.22, z: 0.75}
+  - Role: Luana Batista
+    Start: 4.5
+    Kind: 4
+    Clip: {fileID: 4786625530542965921, guid: e649771da2bc6457599a1672621ede83, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.95
+    Seconds: 5.2
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -2.1, y: 0, z: -1.7}
+  - Role: Ivo Batista
+    Start: 5
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.8
+    Yaw: 190
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -4, y: 1, z: -40}
+  - Role: Ivo Batista
+    Start: 6
+    Kind: 15
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 4.5
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Luana Batista
+    Start: 8
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Ivo Batista
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Luana Batista
+    Start: 15
+    Kind: 0
+    Clip: {fileID: 2857599376137209812, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.7
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Luana Batista
+    Start: 15.3
+    Kind: 17
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -1.95, y: 0, z: -1.05}
+  - Role: Ivo Batista
+    Start: 17
+    Kind: 15
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 3
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Luana Batista
+    Start: 17.2
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.95
+    Seconds: 4.5
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -7.5, y: 0, z: -5.5}
+  - Role: Ivo Batista
+    Start: 19.5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Luana Batista
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Luana
+    Text: "Ivo, a comida est\xE1 esfriando."
+    Start: 9.8
+    Seconds: 2.4
+    Card: 0
+  - Speaker: Luana
+    Text: "Voc\xEA nem me ouviu."
+    Start: 12.6
+    Seconds: 2
+    Card: 0
+  glides: []
+  record:
+    Id: E01
+    Source: Ivo e Luana Batista
+    Location: Escadaria
+    Text: "Ivo parou a obra, ajeitou a tira azul do bra\xE7o e ficou olhando o mar.
+      Luana chamou para almo\xE7ar. Ele n\xE3o foi."
+    Testimony: 0
+    Lead: Pergunte a Ivo ou a Luana sobre a tira azul.
+  live: 1
+  showHour: -1

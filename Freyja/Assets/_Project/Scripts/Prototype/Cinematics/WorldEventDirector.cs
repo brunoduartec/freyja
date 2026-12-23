@@ -38,6 +38,17 @@ namespace Freyja.Prototype.Cinematics
         internal bool IsThere(string resident) =>
             running.Exists(happening => happening.Resident == resident && Arrived(happening));
 
+        /// <summary>O evento que prende o lagarto a um lugar, depois que o morador chegou lá; nulo antes disso.</summary>
+        internal WorldEvent LizardGarden
+        {
+            get
+            {
+                foreach (WorldEvent happening in traced)
+                    if (happening.LizardRadius > 0f) return happening;
+                return null;
+            }
+        }
+
         private bool Arrived(WorldEvent happening)
         {
             Animator model = panels.Dialogue != null ? panels.Dialogue.ResidentModel(happening.Resident) : null;

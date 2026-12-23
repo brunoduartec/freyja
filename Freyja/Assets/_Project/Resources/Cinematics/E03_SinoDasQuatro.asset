@@ -1,0 +1,247 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: E03_SinoDasQuatro
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: E03_SinoDasQuatro
+  duration: 37.480167
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 16
+    ToHour: 17.8
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 1
+    Also:
+    - hoje_1
+    Unless: cura_1
+  anchor: {x: 361.1, y: 2.9, z: -32.3}
+  objective: 
+  clearRadius: 0
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Sino_Perto
+    Start: 0
+    Volume: 0.8
+  - Key: Sino_Perto
+    Start: 2.4
+    Volume: 0.8
+  - Key: Sino_Perto
+    Start: 4.8
+    Volume: 0.8
+  - Key: Sino_Perto
+    Start: 7.2
+    Volume: 0.8
+  shots: []
+  actors:
+  - Role: Artur
+    Position: {x: 8, y: -0.9, z: -8.2}
+    Yaw: 180
+    Stays: 1
+    Leaves: 1
+    Optional: 0
+    Aboard: 0
+  props: []
+  beats:
+  - Role: Artur
+    Start: 0.2
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 20, y: 14, z: 30}
+  - Role: Artur
+    Start: 4.5
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 4.12425
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 10.059998, y: -0.855, z: -3.7000008}
+  - Role: Artur
+    Start: 5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 1.2, z: 0}
+  - Role: Artur
+    Start: 8.62425
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 1.1274958
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 10.149994, y: -0.855, z: -2.3500023}
+  - Role: Artur
+    Start: 9.751746
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 1.2005838
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 9.25, y: -0.5399995, z: -1.2700005}
+  - Role: Artur
+    Start: 10.95233
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 2.9443896
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 5.7400208, y: -0.1349988, z: -1.2700005}
+  - Role: Artur
+    Start: 13.896719
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 3.9433656
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 1.2000122, y: -0.24280119, z: -2.5999985}
+  - Role: Artur
+    Start: 17.840084
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.8
+    Yaw: 335
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 22.840084
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Artur
+    Start: 23.840084
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 3.9433656
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 5.7400208, y: -0.1349988, z: -1.2700005}
+  - Role: Artur
+    Start: 27.78345
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 2.9443896
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 9.25, y: -0.5399995, z: -1.2700005}
+  - Role: Artur
+    Start: 30.727839
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 1.2005838
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 10.149994, y: -0.855, z: -2.3500023}
+  - Role: Artur
+    Start: 31.928423
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 1.1274958
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 10.059998, y: -0.855, z: -3.7000008}
+  - Role: Artur
+    Start: 33.05592
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.8888889
+    Seconds: 4.12425
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 8, y: -0.855, z: -8.200001}
+  lines:
+  - Speaker: Artur
+    Text: "Trinta e tr\xEAs. Ainda trinta e tr\xEAs."
+    Start: 19.040085
+    Seconds: 2.6
+    Card: 0
+  glides: []
+  record:
+    Id: E03
+    Source: O sino das quatro
+    Location: Casas baixas
+    Text: "O sino tocou \xE0s quatro. Artur largou o caderno e andou at\xE9 a casa
+      de Raul, sem bater \xE0 porta."
+    Testimony: 0
+    Lead: "Falta pouco para o p\xF4r do sol, e Artur ronda uma porta."
+  live: 1
+  showHour: -1

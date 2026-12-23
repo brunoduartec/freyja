@@ -1,0 +1,222 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M04_MesmoPier
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M04_MesmoPier
+  duration: 17.6
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 364.2, y: 1.5, z: -58}
+    Radius: 6
+    Place: 
+    AlsoInside: 
+    FromHour: 9
+    ToHour: 17
+    After: M05_TrintaEUm
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 364.2, y: 1.52, z: -60.5}
+  objective: 
+  clearRadius: 9
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: "Andr\xE9 rema para longe do p\xEDer"
+    Start: 0
+    Eye: {x: -1.2, y: 2, z: 3.4}
+    EyeEnd: {x: -1.1, y: 1.95, z: 3.1}
+    Focus: {x: 1.2, y: 0.5, z: -4}
+    FocusEnd: {x: 1.5, y: 0.4, z: -6}
+    Fov: 44
+    FovEnd: 42
+  - Note: Ele rema, sem se virar
+    Start: 4.4
+    Eye: {x: 7, y: 0.2, z: -6.5}
+    EyeEnd: {x: 7.2, y: 0.1, z: -10}
+    Focus: {x: 3.4, y: -0.4, z: -9}
+    FocusEnd: {x: 3.5, y: -0.4, z: -12.4}
+    Fov: 40
+    FovEnd: 38
+  - Note: "\xC0 frente da proa, o mesmo p\xEDer"
+    Start: 8.2
+    Eye: {x: 4.6, y: 0.75, z: -23}
+    EyeEnd: {x: 4, y: 0.6, z: -15.5}
+    Focus: {x: 1.2, y: 0.6, z: 0}
+    FocusEnd: {x: 0.8, y: 0.9, z: 0}
+    Fov: 36
+    FovEnd: 40
+  - Note: Breno, ao lado de Nilo
+    Start: 13.6
+    Eye: {x: 1.4, y: 1.35, z: -2.4}
+    EyeEnd: {x: 1.2, y: 1.4, z: -2}
+    Focus: {x: -0.25, y: 1.3, z: 0.2}
+    FocusEnd: {x: -0.2, y: 1.35, z: 0.2}
+    Fov: 40
+    FovEnd: 36
+  actors:
+  - Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0.35, z: 0.1}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 1
+  - Role: Nilo
+    Position: {x: -0.65, y: 0, z: 0.1}
+    Yaw: 165
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Breno
+    Position: {x: 0.35, y: 0, z: 0.25}
+    Yaw: 180
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 7163309486575750004, guid: c3c9b49ad02914683bb71a6496210c7f, type: 3}
+    Role: 
+    Position: {x: 1.9, y: 0, z: -4}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: c936be371007a47d9b4995ae65e76812, type: 3}
+    Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 4
+    Pitch: 0
+    KeepRotation: 0
+  - Prefab: {fileID: 919132149155446097, guid: c936be371007a47d9b4995ae65e76812, type: 3}
+    Role: "Andr\xE9 Gomes"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 4
+    Pitch: 0
+    KeepRotation: 0
+  beats:
+  - Role: "Andr\xE9 Gomes"
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0.05
+    LoopTo: 1.6
+    Speed: 1
+    Seconds: 30
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Andr\xE9 Gomes"
+    Start: 0
+    Kind: 13
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 30
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: "Andr\xE9 Gomes"
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Breno
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: "Andr\xE9 Gomes"
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Breno
+    Start: 14.6
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nilo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 15.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Breno
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Breno
+    Text: "Ele n\xE3o virou o barco."
+    Start: 14.4
+    Seconds: 2.4
+    Card: 0
+  glides:
+  - Prop: 1
+    Start: 0
+    Seconds: 8.2
+    From: {x: 3.3, y: -1.52, z: -4}
+    To: {x: 3.6, y: -1.52, z: -13}
+    YawFrom: 176
+    YawTo: 176
+  - Prop: 1
+    Start: 8.2
+    Seconds: 9
+    From: {x: 2.4, y: -1.52, z: -17}
+    To: {x: 1.9, y: -1.52, z: -6.2}
+    YawFrom: 2
+    YawTo: 2
+  record:
+    Id: C08
+    Source: Vi com Breno
+    Location: Enseada
+    Text: "Andr\xE9 remou em linha reta para longe da ilha e chegou ao mesmo p\xEDer.
+      Breno garante que ele n\xE3o virou o barco."
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: -1

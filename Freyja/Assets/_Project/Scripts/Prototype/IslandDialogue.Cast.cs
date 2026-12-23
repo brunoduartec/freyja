@@ -41,7 +41,9 @@ namespace Freyja.Prototype
                     "Ele sempre confere o caderno antes do café. Hoje não conferiu. Só riscou nomes. Gente que está aqui.",
                     EntryId.RosaCrossedNames, clue: "E11"),
                 new Topic("Onde está Caio?", "Quando o pai fica assim, ele some pra horta do Mauro.",
-                    EntryId.RosaGarden, when: () => cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada")));
+                    EntryId.RosaGarden, when: () => Today(1) && !Cured(1) && cinematics.HasPlayed("M02_FolhaRasgada")),
+                new Topic("Como está Artur?", "Ele pediu desculpas ao Caio. Agora quem puxa a rede é o menino, e o pai segura a ponta.",
+                    EntryId.RosaAfterCure, when: () => Cured(1)));
             yield return Line("Caio Marçal", "Caio", "Precisa de alguma coisa no cais? Eu resolvo!",
                 "Sabe amarrar um barco?",
                 "De olhos fechados. Só não conte ao meu pai do barco que fugiu na terça.",
@@ -50,12 +52,14 @@ namespace Freyja.Prototype
                     EntryId.CaioSentAway, clue: "E11"),
                 new Topic("O que você está fazendo aqui?",
                     "Dando comida pro lagarto. O rosa. Meu pai diz que é bobagem. Antes ele vinha comigo.",
-                    EntryId.CaioLizard, when: () => cinematics != null && cinematics.Events != null &&
+                    EntryId.CaioLizard, when: () => !CarryingLizard && cinematics != null && cinematics.Events != null &&
                         cinematics.Events.IsThere("Caio Marçal")),
+                new Topic("Você não vai levar comida pra ele?", "Agora ele está com você. Cuida dele.",
+                    when: () => CarryingLizard),
                 // Para quem só achou o rastro, com Caio já longe da horta.
                 new Topic("Que bicho deixou pegadas na horta?",
                     "O lagarto. O rosa. Eu levo comida pra ele. Meu pai diz que é bobagem. Antes ele vinha comigo.",
-                    EntryId.CaioLizard, clue: "E15", when: () => !Knows(EntryId.CaioLizard) && (cinematics == null ||
+                    EntryId.CaioLizard, clue: "E15", when: () => !CarryingLizard && !Knows(EntryId.CaioLizard) && (cinematics == null ||
                         cinematics.Events == null || !cinematics.Events.IsThere("Caio Marçal"))));
             yield return Line("Lídia Pires", "Lidia", "Se veio fazer pedido, a fila começa atrás de quem chegou antes.",
                 "Não tem fila nenhuma.",
@@ -97,13 +101,19 @@ namespace Freyja.Prototype
                 "Quem indicou você? \"Ninguém\" não é uma fonte.");
             yield return Line("Sara Faria", "Sara", "Comece do começo, por favor. Ajuda a entender.",
                 "Só vim dizer oi.",
-                "Ótimo. Início, meio e fim. Poucos alunos conseguem.");
+                "Ótimo. Início, meio e fim. Poucos alunos conseguem.",
+                null, new Topic("Luana está diferente?",
+                    "Ela errou uma conta no quadro e não apagou. Luana sempre apaga. E terminou a minha frase com a voz do pai.",
+                    EntryId.SaraOnLuana, when: () => Today(2) && !Cured(2)));
             yield return Line("Tomás Faria", "Tomas", "Você é o goleiro!",
                 "Desde quando?",
                 "Desde agora. E já tomou dois gols.");
             yield return Line("Helena Batista", "Helena", "Entre na luz um pouco. Essa sua manga está pedindo ponto.",
                 "Você conserta roupa de visitante?",
-                "Conserto. Visitante rasgado embarca do mesmo jeito, mas fica feio para a vila.");
+                "Conserto. Visitante rasgado embarca do mesmo jeito, mas fica feio para a vila.",
+                null, new Topic("Ivo falou com você hoje?",
+                    "Falou como quem já foi. Deixou um degrau pela metade e não disse o nome do bebê. Ontem ele dizia.",
+                    EntryId.HelenaOnIvo, when: () => Today(3) && !Cured(3)));
             yield return Line("Dalva Seixas", "Dalva", "Ah, o da jaqueta azul! Já me falaram de você. Fui eu mesma que falei.",
                 "Os ovos são frescos?",
                 "Perguntei à galinha e ela confirmou.");

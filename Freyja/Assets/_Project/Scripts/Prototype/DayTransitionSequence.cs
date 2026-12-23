@@ -94,7 +94,8 @@ namespace Freyja.Prototype
         /// <param name="victimName">Nome cadastrado em <c>victims</c>, ou nulo quando ninguém morreu.</param>
         /// <param name="possessed">O amanhecer traz uma possessão: galo com contorno vermelho e som arrepiante.</param>
         /// <returns>Falso se outra tela estiver aberta ou se a vítima não estiver cadastrada.</returns>
-        public bool Play(string victimName = null, bool possessed = false, Action onFinished = null)
+        public bool Play(string victimName = null, bool possessed = false, Action onFinished = null,
+            bool endInBlack = false)
         {
             if (!CanPlay) return false;
 
@@ -113,6 +114,7 @@ namespace Freyja.Prototype
             Possessed = possessed;
             Begin(onFinished);
             dawnOnly = false;
+            this.endInBlack = endInBlack;
             StartCoroutine(Run(victim, victimName != null, possessed));
             return true;
         }
@@ -217,7 +219,7 @@ namespace Freyja.Prototype
             yield return AdvanceCalendar();
             ReleaseSession();
             // A abertura faz a própria entrada no cais, sem revelar a câmera de jogo entre planos.
-            if (!dawnOnly || !endInBlack) yield return Animate(fadeSeconds, t => shade = 1f - t);
+            if (!endInBlack) yield return Animate(fadeSeconds, t => shade = 1f - t);
 
             IsPlaying = false;
             Action callback = finished;
