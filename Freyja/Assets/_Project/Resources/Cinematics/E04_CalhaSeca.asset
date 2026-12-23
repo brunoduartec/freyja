@@ -1,0 +1,252 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: E04_CalhaSeca
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: E04_CalhaSeca
+  duration: 18
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 421, y: 5.6, z: -10}
+    Radius: 9
+    Place: 
+    AlsoInside: 
+    FromHour: 14.5
+    ToHour: 17.5
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 1
+    Also:
+    - hoje_2
+    Unless: 
+  anchor: {x: 420.1, y: 5.75, z: -8.6}
+  objective: 
+  clearRadius: 0
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots: []
+  actors:
+  - Role: Osvaldo Seixas
+    Position: {x: 1.7, y: 0, z: -3}
+    Yaw: 340
+    Stays: 1
+    Leaves: 1
+    Optional: 0
+    Aboard: 0
+  - Role: Duda Neves
+    Position: {x: 1, y: 0, z: -1}
+    Yaw: 275
+    Stays: 1
+    Leaves: 1
+    Optional: 0
+    Aboard: 0
+  props: []
+  beats:
+  - Role: Duda Neves
+    Start: 0
+    Kind: 0
+    Clip: {fileID: -2760357578015435623, guid: e649771da2bc6457599a1672621ede83, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 3
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Duda Neves
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0.4, z: -1}
+  - Role: Duda Neves
+    Start: 2.6
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0.9, z: 1}
+  - Role: Duda Neves
+    Start: 3.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Osvaldo Seixas
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Osvaldo Seixas
+    Start: 3.6
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Duda Neves
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Osvaldo Seixas
+    Start: 4.2
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0.95
+    Seconds: 3.2
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.8, y: 0, z: 0.5}
+  - Role: Duda Neves
+    Start: 5.5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Osvaldo Seixas
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Osvaldo Seixas
+    Start: 7.2
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0.9, z: 1.2}
+  - Role: Osvaldo Seixas
+    Start: 7.4
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.4
+    Yaw: 270
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Osvaldo Seixas
+    Start: 7.9
+    Kind: 0
+    Clip: {fileID: -2328835098782832033, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 2.2
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Duda Neves
+    Start: 8
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0.3, z: -1}
+  - Role: Osvaldo Seixas
+    Start: 10.6
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Duda Neves
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Duda Neves
+    Start: 14.5
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Osvaldo Seixas
+    Start: 15.4
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Duda
+    Text: Seu Osvaldo! Parou de correr.
+    Start: 3.2
+    Seconds: 2.4
+    Card: 0
+  - Speaker: Osvaldo
+    Text: "A calha est\xE1 boa. Fecharam l\xE1 em cima."
+    Start: 10.6
+    Seconds: 2.4
+    Card: 0
+  - Speaker: Osvaldo
+    Text: "E n\xE3o fui eu."
+    Start: 13.4
+    Seconds: 2.2
+    Card: 0
+  glides: []
+  record:
+    Id: E04
+    Source: Calha das casas altas
+    Location: Horta das casas altas
+    Text: "A \xE1gua parou na calha e as mudas escureceram. Osvaldo diz que fecharam
+      l\xE1 em cima, e que n\xE3o foi ele."
+    Testimony: 0
+    Lead: "Descubra quem mandou fechar a \xE1gua das casas altas."
+  live: 1
+  showHour: -1
