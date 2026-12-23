@@ -126,6 +126,10 @@ namespace Freyja.Prototype
         public Transform[] SceneWindows = System.Array.Empty<Transform>();
         public Section[] Sections = System.Array.Empty<Section>();
         public Floor[] Floors = System.Array.Empty<Floor>();
+        [Tooltip("Interior que a câmera do jogo não mostra com a casa fechada. Menu Freyja/Casas/Refazer interiores ocultos.")]
+        public Renderer[] Concealed = System.Array.Empty<Renderer>();
+        [Tooltip("Interior que só se percebe de perto, pelas janelas e portas. Mesmo menu.")]
+        public Renderer[] Distant = System.Array.Empty<Renderer>();
         private readonly List<RendererState> renderers = new List<RendererState>();
         private readonly List<WallState> details = new List<WallState>();
         private readonly List<WallState> walls = new List<WallState>();
