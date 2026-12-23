@@ -111,6 +111,8 @@ namespace Freyja.Prototype
         private ConversationFraming framing;
         private bool readingNotebook;
         private bool readingInventory;
+        // Caderno, mapa, inventário e escolha de pista; a conversa tem foco próprio.
+        private readonly FocusRing screenFocus = new();
         private Vector2 inventoryScroll;
         private InventoryPickup nearbyPickup;
         private const float ExplorationNoticeDuration = 2.5f;
@@ -182,29 +184,9 @@ namespace Freyja.Prototype
         {
             UpdateIslandUses();
             if (session == null || player == null || !session.IsInitialized) return;
-            var keyboard = Keyboard.current;
             if (HasLocalModal)
             {
-                bool escape = keyboard?.escapeKey.wasPressedThisFrame == true;
-                if (readingNotebook && NotebookOpening < 1f)
-                {
-                    if (escape) ClosePanel();
-                    return;
-                }
-
-                if (speaker != null && (pierConversation != null ? !pierConversation.IsPlaying : !InReach(speaker)))
-                    ClosePanel();
-                else if (escape && choosingEvidence)
-                    choosingEvidence = false;
-                else if (readingNotebook && keyboard?.mKey.wasPressedThisFrame == true)
-                    SelectNotebookView(notebookView == NotebookView.Map ? NotebookView.Questions : NotebookView.Map);
-                else if (escape && readingNotebook && notebookView == NotebookView.Map)
-                    SelectNotebookView(NotebookView.Questions);
-                else if (escape || (readingNotebook && keyboard?.tabKey.wasPressedThisFrame == true) ||
-                    (readingInventory && keyboard?.iKey.wasPressedThisFrame == true))
-                    ClosePanel();
-                else if (speaker != null && !choosingEvidence && keyboard != null)
-                    HandleChoiceInput(keyboard);
+                UpdatePanel(IslandInput.Back);
                 return;
             }
 
@@ -226,23 +208,46 @@ namespace Freyja.Prototype
                 ShowExplorationNotice("Registrado no caderno");
             }
 
-            if (keyboard == null) return;
-            if (keyboard.gKey.wasPressedThisFrame)
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.gKey.wasPressedThisFrame)
                 ToggleCatMinimap();
-            else if (keyboard.mKey.wasPressedThisFrame)
+            else if (IslandInput.Map)
             {
                 if (OpenNotebook()) SelectNotebookView(NotebookView.Map);
             }
-            else if (keyboard.tabKey.wasPressedThisFrame)
+            else if (IslandInput.Notebook)
                 OpenNotebook();
-            else if (inventory != null && keyboard.iKey.wasPressedThisFrame)
+            else if (inventory != null && IslandInput.Inventory)
             {
                 readingInventory = true;
                 inventoryScroll = Vector2.zero;
+                screenFocus.Reset();
                 session.SetModalOpen(true);
             }
-            else if (!UsesExplorationHud && keyboard.eKey.wasPressedThisFrame)
+            else if (!UsesExplorationHud && keyboard != null && keyboard.eKey.wasPressedThisFrame)
                 TryExplorationAction();
+        }
+
+        private void UpdatePanel(bool back)
+        {
+            if (speaker != null && (pierConversation != null ? !pierConversation.IsPlaying : !InReach(speaker)))
+                ClosePanel();
+            else if (choosingEvidence)
+            {
+                if (back) CloseEvidencePicker();
+                else screenFocus.Tick();
+            }
+            else if (readingNotebook)
+                UpdateNotebook(back);
+            else if (back || (readingInventory && IslandInput.Inventory))
+                ClosePanel();
+            else if (readingInventory)
+            {
+                if (!screenFocus.Tick())
+                    inventoryScroll.y += (IslandInput.Scroll * 300f * Time.unscaledDeltaTime) - IslandInput.Step.y * 81f;
+            }
+            else
+                HandleChoiceInput();
         }
 
         public bool OpenNotebook()
@@ -250,6 +255,7 @@ namespace Freyja.Prototype
             if (!CanExplore) return false;
             readingNotebook = true;
             notebookOpenedAt = Time.unscaledTimeAsDouble;
+            screenFocus.Reset();
             SelectNotebookView(NotebookView.Questions);
             session.SetModalOpen(true);
             return true;
@@ -384,7 +390,7 @@ namespace Freyja.Prototype
             if (speaker != null) pendingNotebookNotice = false;
             speaker = nearby = null;
             conversationLines.Clear();
-            readingNotebook = readingInventory = choosingEvidence = false;
+            readingNotebook = readingInventory = choosingEvidence = typing = false;
             nearbyPickup = null;
             var pier = pierConversation;
             pierConversation = null;
@@ -457,7 +463,9 @@ namespace Freyja.Prototype
             bool exploring = session != null && session.IsCaptured;
             if (!exploring && speaker == null && !readingNotebook && !readingInventory) return;
 
+            IslandUiArt.UseSkin();
             InitializeStyles();
+            screenFocus.Begin();
             Matrix4x4 previousMatrix = GUI.matrix;
             float scale = Mathf.Min(Screen.width / 900f, Screen.height / 560f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
@@ -548,9 +556,10 @@ namespace Freyja.Prototype
                 GUI.EndScrollView();
             }
 
-            if (GUI.Button(new Rect(right - 146f, panel.y + panel.height * .763f, 146f, 35f),
-                "Voltar · I / Esc", inventoryBack))
-                ClosePanel();
+            var back = new Rect(right - 146f, panel.y + panel.height * .763f, 146f, 35f);
+            bool focused = screenFocus.Add(back, ClosePanel);
+            GUI.Label(back, "Voltar · " + IslandInput.Name(IslandInput.Button.Back), inventoryBack);
+            if (focused) IslandUiArt.Frame(back, IslandUiArt.Blue);
         }
 
         private void InitializeInventoryStyles()
@@ -562,19 +571,14 @@ namespace Freyja.Prototype
             spoolIcon = IslandUiArt.Image("InventorySpool");
             inventoryName = new GUIStyle(GUI.skin.label)
             {
-                font = IslandUiArt.Serif, fontSize = 24, alignment = TextAnchor.MiddleLeft, wordWrap = true
+                fontSize = 24, alignment = TextAnchor.MiddleLeft, wordWrap = true
             };
-            inventoryName.normal.textColor = IslandUiArt.Tone(IslandUiArt.Ink);
+            IslandUiArt.SetInk(inventoryName, IslandUiArt.Ink);
             inventoryTitle = new GUIStyle(inventoryName) { fontSize = 43, fontStyle = FontStyle.Bold };
             inventoryQuantity = new GUIStyle(inventoryName) { alignment = TextAnchor.MiddleRight, fontSize = 27 };
-            inventoryBack = new GUIStyle(GUI.skin.button)
-            {
-                font = IslandUiArt.Serif, fontSize = 21, alignment = TextAnchor.MiddleCenter
-            };
+            inventoryBack = new GUIStyle(inventoryName) { fontSize = 21, alignment = TextAnchor.MiddleCenter };
             inventoryBack.normal.background = focusBackground;
-            inventoryBack.hover.background = inventoryBack.active.background = focusBackground;
-            inventoryBack.normal.textColor = IslandUiArt.Tone(IslandUiArt.Ivory);
-            inventoryBack.hover.textColor = inventoryBack.active.textColor = Color.white;
+            IslandUiArt.SetInk(inventoryBack, IslandUiArt.Ivory);
         }
 
         private void InitializeStyles()

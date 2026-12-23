@@ -61,6 +61,7 @@ namespace Freyja.Prototype
             opening = FindFirstObjectByType<OpeningSequence>();
             transition = FindFirstObjectByType<DayTransitionSequence>();
             nextGull = Time.unscaledTime + 4f;
+            if (panels != null && panels.Player != null) PlayerFootsteps.Attach(panels.Player);
         }
 
         private void Update()
@@ -86,7 +87,7 @@ namespace Freyja.Prototype
 
             float day = Daylight(hour);
             bool muffled = panel is Panel.Pause or Panel.Inspection or Panel.Delivery ||
-                (panel == Panel.Settings && !titleMenu) || notebook || inventoryOpen || catMap || evidence;
+                (panel is Panel.Settings or Panel.Leave && !titleMenu) || notebook || inventoryOpen || catMap || evidence;
             UpdateBeds(day, indoors, muffled, openingPlaying, transitionPlaying);
             UpdateMusic(day, titleMenu, notebook || catMap, evidence || panel == Panel.Delivery, conversation,
                 openingPlaying, transitionPlaying, panel);
@@ -156,7 +157,7 @@ namespace Freyja.Prototype
         {
             // Menus de título e pausa.
             if (panel != lastPanel) PanelChanged(lastPanel, panel);
-            else if (panel is Panel.Title or Panel.Pause && panels.MenuSelection != lastSelection)
+            else if (FocusRing.Moves != lastSelection)
                 FreyjaAudio.Play("Navegar", AudioBus.Interface, 0.45f);
 
             // Caderno, abas e mapa.
@@ -222,8 +223,8 @@ namespace Freyja.Prototype
             if (to == Panel.Title)
                 FreyjaAudio.Play("Caixinha_Corda", AudioBus.Interface, 0.5f, 0f, 0f, 0.4f);
             else if (to == Panel.Pause && from == Panel.None) FreyjaAudio.Play("Abrir", AudioBus.Interface, 0.55f);
-            else if (to == Panel.Settings) FreyjaAudio.Play("Confirmar", AudioBus.Interface, 0.5f);
-            else if (from == Panel.Settings) FreyjaAudio.Play("Voltar", AudioBus.Interface, 0.5f);
+            else if (to is Panel.Settings or Panel.Leave) FreyjaAudio.Play("Confirmar", AudioBus.Interface, 0.5f);
+            else if (from is Panel.Settings or Panel.Leave) FreyjaAudio.Play("Voltar", AudioBus.Interface, 0.5f);
             else if (to == Panel.Inspection) FreyjaAudio.Play("Pagina_Folha", AudioBus.Interface, 0.8f);
             else if (to == Panel.Delivery) FreyjaAudio.Play("Livro_Folhear", AudioBus.Interface, 0.6f);
             else if (to == Panel.DayEnd)
@@ -269,7 +270,7 @@ namespace Freyja.Prototype
             bool inventoryOpen, bool indoors, bool transitionPlaying, float hour)
         {
             lastPanel = panel;
-            lastSelection = panels != null ? panels.MenuSelection : 0;
+            lastSelection = FocusRing.Moves;
             lastNotebook = notebook;
             lastMap = map;
             lastCatMap = catMap;

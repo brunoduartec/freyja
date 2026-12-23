@@ -193,6 +193,7 @@ namespace Freyja.Prototype
             foreach (Transform root in hiddenRoots) HideParts(root);
             if (!IsPlaying || inConversation || skipped || Time.unscaledTime - startedAt < .5f || !SkipPressed()) return;
             skipped = true;
+            IslandInput.Use();
             if (atPier)
             {
                 StopAllCoroutines();

@@ -16,7 +16,7 @@ namespace Freyja.EditorTools.Audio
     {
         private const string AudioRoot = "Assets/_Project/Audio";
         private const string LibraryPath = "Assets/_Project/Resources/Audio/FreyjaAudioLibrary.asset";
-        private static readonly string[] Folders = { "Musica", "Ambiente", "Interface", "Itens", "Eventos" };
+        private static readonly string[] Folders = { "Musica", "Ambiente", "Interface", "Itens", "Eventos", "Passos" };
         private static readonly Regex Variant = new(@"_\d+$");
 
         [MenuItem("Freyja/Áudio/Atualizar biblioteca")]

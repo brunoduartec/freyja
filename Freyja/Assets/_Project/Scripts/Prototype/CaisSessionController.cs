@@ -29,7 +29,6 @@ namespace Freyja.Prototype
         [SerializeField] private Text controlsText;
         [SerializeField] private GameObject controlsPanel;
         [SerializeField] private Freyja.Environment.CoastalDayNight worldClock;
-        [SerializeField] private string controlsTitle = "CAMINHAR PELO CAIS";
         [SerializeField] private float fallHeight = -0.5f;
         [SerializeField] private Bounds recoveryBounds = new Bounds(new Vector3(0, 4, -3), new Vector3(28, 20, 30));
 
@@ -40,6 +39,7 @@ namespace Freyja.Prototype
         private Vector2 middleDisplacement;
         private float lastMiddleClick = float.NegativeInfinity;
         private int modalClosedFrame = -1;
+        private bool instructionsForGamepad;
         private Vector3 safePosition;
         private Quaternion safeRotation;
         public CaisCameraRig CameraRig => cameraRig;
@@ -114,7 +114,8 @@ namespace Freyja.Prototype
                 ReleaseControl();
                 return;
             }
-            if (captured && ((Time.frameCount != modalClosedFrame && release.WasPressedThisFrame()) ||
+            // No controle, B só volta de telas; soltar o personagem deixaria o jogador sem ter como retomar.
+            if (captured && ((Time.frameCount != modalClosedFrame && !IslandInput.GamepadActive && release.WasPressedThisFrame()) ||
                 Cursor.lockState != CursorLockMode.Locked))
             {
                 ReleaseControl();
@@ -122,7 +123,10 @@ namespace Freyja.Prototype
             }
             if (!captured)
             {
-                if (resume.WasPressedThisFrame()) CaptureControl();
+                if (IslandInput.GamepadActive != instructionsForGamepad) ShowInstructions();
+                if (!resume.WasPressedThisFrame() && !(IslandInput.GamepadActive && IslandInput.Confirm)) return;
+                IslandInput.Use();
+                CaptureControl();
                 return;
             }
             if (suppressFirstSample)
@@ -323,13 +327,14 @@ namespace Freyja.Prototype
         private void ShowInstructions()
         {
             if (controlsText == null) return;
-            string traversal = (sprint != null ? "   |   Shift esquerdo  correr" : "")
-                + (jump != null ? "   |   Espaço  pular" : "");
-            string instructions = "\nWASD  caminhar   |   Mouse  olhar   |   Esc  liberar cursor" + traversal;
+            instructionsForGamepad = IslandInput.GamepadActive;
             bool showInstructions = !modalOpen && !captured;
             if (controlsPanel != null) controlsPanel.SetActive(showInstructions);
-            controlsText.text = !showInstructions ? string.Empty
-                : controlsTitle + "\nClique para controlar" + instructions;
+            if (IslandUiArt.Serif != null) controlsText.font = IslandUiArt.Serif;
+            string confirm = IslandInput.Name(IslandInput.Button.Confirm);
+            controlsText.text = !showInstructions ? string.Empty : instructionsForGamepad
+                ? $"Aperte {confirm} para continuar\nAnalógico  caminhar   |   Gatilho direito  correr"
+                : "Clique para continuar\nWASD  caminhar   |   Shift  correr   |   Espaço  pular   |   Esc  pausa";
         }
 
         private void OnDisable()

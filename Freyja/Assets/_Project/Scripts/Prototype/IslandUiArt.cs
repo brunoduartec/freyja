@@ -13,6 +13,7 @@ namespace Freyja.Prototype
         private static Texture2D notebookCover;
         private static Texture2D bottom;
         private static Texture2D side;
+        private static GUISkin skin;
 
         // Em espaço linear o IMGUI entrega a cor já codificada e a tela a codifica de novo: tudo clareia.
         // Toda cor e imagem da interface passa por aqui antes de ser desenhada.
@@ -52,6 +53,53 @@ namespace Freyja.Prototype
         }
 
         internal static Font Serif => serif != null ? serif : serif = Resources.Load<Font>("IslandUI/CrimsonText-Regular");
+
+        /// <summary>Letra e barra de rolagem do jogo no lugar das da Unity. Chamar no começo de cada OnGUI.</summary>
+        internal static void UseSkin()
+        {
+            if (skin == null)
+            {
+                skin = Object.Instantiate(GUI.skin);
+                skin.name = "Freyja";
+                skin.hideFlags = HideFlags.HideAndDontSave;
+                skin.font = Serif;
+                foreach (GUIStyle style in skin) style.font = null;
+                skin.settings.cursorColor = Tone(Ink);
+                skin.settings.selectionColor = Tone(new Color(Blue.r, Blue.g, Blue.b, .55f));
+                skin.horizontalScrollbar = new GUIStyle();
+                skin.verticalScrollbar = new GUIStyle { name = "verticalscrollbar", fixedWidth = 5f, margin = new RectOffset(8, 0, 0, 0) };
+                skin.verticalScrollbar.normal.background = Swatch(new Color(Blue.r, Blue.g, Blue.b, .28f));
+                skin.verticalScrollbarThumb = new GUIStyle { name = "verticalscrollbarthumb", fixedWidth = 5f };
+                skin.verticalScrollbarThumb.normal.background = Swatch(Blue);
+                skin.verticalScrollbarUpButton = new GUIStyle { name = "verticalscrollbarupbutton" };
+                skin.verticalScrollbarDownButton = new GUIStyle { name = "verticalscrollbardownbutton" };
+            }
+            GUI.skin = skin;
+        }
+
+        /// <summary>Mesma cor em todos os estados: sem isso, o texto fica branco sob o ponteiro.</summary>
+        internal static void SetInk(GUIStyle style, Color color)
+        {
+            color = Tone(color);
+            style.normal.textColor = style.hover.textColor = style.active.textColor = style.focused.textColor = color;
+        }
+
+        internal static Texture2D Swatch(Color color)
+        {
+            var texture = new Texture2D(1, 1, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
+            texture.SetPixel(0, 0, Tone(color));
+            texture.Apply(false, true);
+            return texture;
+        }
+
+        /// <summary>Contorno por dentro da área, para marcar o foco sem mexer no fundo.</summary>
+        internal static void Frame(Rect area, Color color, float thickness = 2f)
+        {
+            Fill(new Rect(area.x, area.y, area.width, thickness), color);
+            Fill(new Rect(area.x, area.yMax - thickness, area.width, thickness), color);
+            Fill(new Rect(area.x, area.y + thickness, thickness, area.height - 2f * thickness), color);
+            Fill(new Rect(area.xMax - thickness, area.y + thickness, thickness, area.height - 2f * thickness), color);
+        }
 
         internal static void Page(Rect area, bool spread)
         {
