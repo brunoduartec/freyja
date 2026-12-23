@@ -41,6 +41,10 @@ namespace Freyja.Prototype
             jogador.transform.SetPositionAndRotation(destino.position, Quaternion.Euler(0, destino.eulerAngles.y, 0));
             if (corpo) corpo.enabled = true;
             Physics.SyncTransforms();
+            // A câmera chega junto, em vez de atravessar a ilha enquanto a tela clareia.
+            yield return null;
+            var rig = FindAnyObjectByType<CaisCameraRig>();
+            if (rig) rig.ResetView(rig.Yaw);
             yield return new WaitForSecondsRealtime(0.25f);
             for (float t = 0; t < escurecer; t += Time.unscaledDeltaTime) { opacidade = 1 - t / escurecer; yield return null; }
             opacidade = 0;

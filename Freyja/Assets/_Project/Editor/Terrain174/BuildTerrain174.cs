@@ -495,7 +495,7 @@ public static partial class BuildTerrain174
             {
                 if (e.type == "mirante") { Prim(lotsRoot, PrimitiveType.Cylinder, "Mirante", new Vector3(e.c.x, e.y + 0.1f, e.c.y), new Vector3(e.w, 0.1f, e.w), stone, false); Prim(lotsRoot, PrimitiveType.Cylinder, "Binóculo", new Vector3(e.c.x, e.y + 0.6f, e.c.y + e.w / 2 - 0.6f), new Vector3(0.25f, 0.6f, 0.25f), colors["hist"], true); }
                 if (e.type == "cisterna") { Prim(lotsRoot, PrimitiveType.Cylinder, "Cisterna", new Vector3(e.c.x, e.y + 0.6f, e.c.y), new Vector3(e.w, 0.6f, e.w), stone, true); Prim(lotsRoot, PrimitiveType.Cylinder, "Cisterna — água", new Vector3(e.c.x, e.y + 1.21f, e.c.y), new Vector3(e.w - 0.5f, 0.01f, e.w - 0.5f), water, false); }
-                if (e.type == "mudas") Cube(lotsRoot, "Mudas", new Vector3(e.c.x, e.y + 0.15f, e.c.y), new Vector3(e.w, 0.3f, e.d), Mat("Canteiro", new Color(.30f, .45f, .20f)), false);
+                // O canteiro de mudas da ilhota vem de BuildGruta235 (spec 235).
             }
             if (chafariz.HasValue && largo != null)
             {
@@ -641,29 +641,13 @@ public static partial class BuildTerrain174
         Marker(marks, "Binóculo do mirante", new Vector2(10, 50), gold, 0.4f);
         }
 
-        // Rodada 4: travessia na maré baixa, boca do túnel da mina e barcos (volumes provisórios, só visuais)
+        // Rodada 4: boca do túnel da mina e barcos (volumes provisórios, só visuais)
         if (GerarConstrucoes)
         {
             var extrasRoot = new GameObject("Elementos provisórios").transform; extrasRoot.SetParent(root, false);
-            var wetSand = Mat("Areia molhada", new Color(.78f, .68f, .48f)); var dark = Mat("Mina", new Color(.15f, .1f, .08f), "Unlit/Color");
+            var dark = Mat("Mina", new Color(.15f, .1f, .08f), "Unlit/Color");
             var stoneM = Mat("Pedra", new Color(.66f, .62f, .55f)); var hullM = Mat("Casco", new Color(.92f, .90f, .84f)); var rimM = Mat("Borda do barco", new Color(.45f, .28f, .16f));
-            var aSecret = secretsRep.FirstOrDefault(j => ((string)j["segredo"]).StartsWith("A"));
-            var start = aSecret != null ? new Vector2((float)aSecret["final"][0], (float)aSecret["final"][1]) : new Vector2(44, 44);
-            var cross = new[] { start, new Vector2(41, 58), new Vector2(30, 74), new Vector2(17, 90) };
-            var tv = new GameObject("Travessia na maré baixa").transform; tv.SetParent(extrasRoot, false);
-            for (int i = 0; i < cross.Length - 1; i++)
-            {
-                float len = Vector2.Distance(cross[i], cross[i + 1]); int nSeg = Mathf.CeilToInt(len / 2f);
-                var dir = (cross[i + 1] - cross[i]).normalized; float yaw = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
-                for (int k = 0; k < nSeg; k++)
-                {
-                    var q = Vector2.Lerp(cross[i], cross[i + 1], (k + 0.5f) / nSeg);
-                    if (Height(q.x, q.y) > 0.2f) continue; // em terra a faixa não aparece
-                    var seg = Cube(tv, "Banco de areia", new Vector3(q.x, -0.06f, q.y), new Vector3(2.4f, 0.12f, len / nSeg + 0.1f), wetSand, false);
-                    seg.transform.localRotation = Quaternion.Euler(0, yaw, 0);
-                    if (k % 2 == 0) Piece(tv, "Rock_" + (char)('A' + (k % 3)), new Vector3(q.x + (k % 4 == 0 ? 1.4f : -1.4f), -0.25f, q.y), Vector3.one * 0.55f, k * 37, false);
-                }
-            }
+            // Spec 235: não há mais travessia por fora; a ilhota só se alcança pela gruta (BuildGruta235.PlaceInScene).
             var ruin = lots.FirstOrDefault(l => l.name.StartsWith("Ruína"));
             if (ruin != null)
             {

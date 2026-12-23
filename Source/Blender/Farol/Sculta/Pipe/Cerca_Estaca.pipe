@@ -1,0 +1,4 @@
+units("m")
+flat()
+Estaca_001 = box(0.11,0.11,1.35) | bevel(all,0.015,segs=1) | rot(0,0,8) | move(0,0,0.32) | mat("Viga",color=(0.38,0.25,0.17),roughness=0.95)
+Estaca_002 = cyl(0.075,0.05,segs=8,axis=z) | move(0,0,0.8) | mat("Ferro",color=(0.21,0.19,0.2),roughness=0.95)

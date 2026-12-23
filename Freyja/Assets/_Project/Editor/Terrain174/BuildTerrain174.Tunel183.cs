@@ -2,22 +2,17 @@ using Freyja.Prototype;
 using UnityEditor;
 using UnityEngine;
 
-// Spec 183: túnel da mina sob a ilha, da boca da ruína (spec 179) até a ilhota. O túnel é um volume
-// enterrado a −24 m (abaixo do fundo do estreito, −16 m); o terreno não muda. Nas pontas, passagens com
-// escurecimento (PassagemMina) levam da boca da ruína ao pé da descida e do alto da subida ao alçapão.
+// Acessos da mina (specs 183 e 235): boca, chegadas e passagens com escurecimento (PassagemMina). A gruta
+// enterrada a −24 m e a saída de pedra na ilhota vêm de BuildGruta235; o terreno não muda.
 public static partial class BuildTerrain174
 {
-    const string TunnelPrefab = "Assets/_Project/Prefabs/Tunel_183.prefab";
-    const string HatchModel = "Assets/_Project/Art/Environment/Tunel183/alcapao_ilhota.fbx";
-    const float TunnelDepth = -24f;
     static readonly Vector2 IsletExit = new Vector2(-1f, 92f); // perto do lote do Joaquim, fora dele
 
     static void PlaceTunnel183()
     {
         var root = GameObject.Find(RootName)?.transform;
         var ruin = root ? root.Find("Lotes/Ruína (entrada da mina)/Construção — Ruina_179") : null;
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TunnelPrefab);
-        if (!root || !ruin || !prefab) return;
+        if (!root || !ruin) return;
         var old = root.Find("Mina — túnel 183");
         if (old) Object.DestroyImmediate(old.gameObject);
         var mine = new GameObject("Mina — túnel 183").transform;
@@ -30,28 +25,17 @@ public static partial class BuildTerrain174
         var backInRuin = Marker(mine, "Chegada — de volta à ruína", ruin.TransformPoint(new Vector3(6.3f, .1f, 3.9f)),
             ruin.rotation * Quaternion.Euler(0, 180, 0));
 
-        // Saída na ilhota: alçapão no chão e chegada ao lado, olhando para longe da boca.
+        // Saída na ilhota: BuildGruta235 põe a boca de pedra e ajusta estes pontos.
         var exit = Ground(root, IsletExit);
         var d = exit - door; d.y = 0; d.Normalize();
         var hatchRot = Quaternion.LookRotation(d);
-        var hatch = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(HatchModel), mine);
-        hatch.name = "Alçapão da mina (ilhota)";
-        hatch.transform.SetPositionAndRotation(exit, hatchRot);
         var hatchZone = Marker(mine, "Passagem — alçapão (ilhota)", exit + Vector3.up, hatchRot);
         hatchZone.gameObject.AddComponent<PassagemMina>().tamanho = new Vector3(1.4f, 2f, .8f);
         var onIslet = Marker(mine, "Chegada — na ilhota", Ground(root, ToLocal(root, exit - d * 1.9f)) + Vector3.up * .1f,
             Quaternion.LookRotation(-d));
 
-        // Túnel: eixo local +X da boca da ruína para a ilhota, linha central em z 2,7, piso a −24 m.
-        var rot = Quaternion.LookRotation(d) * Quaternion.Euler(0, -90, 0);
-        var start = new Vector3(door.x, root.TransformPoint(new Vector3(0, TunnelDepth, 0)).y, door.z);
-        var tunnel = (GameObject)PrefabUtility.InstantiatePrefab(prefab, mine);
-        tunnel.transform.SetPositionAndRotation(start - rot * new Vector3(0, 0, 2.7f), rot);
-
-        Link(mouth, tunnel.transform.Find("Chegada — vindo da ruína"));
-        Link(tunnel.transform.Find("Passagem — volta à ruína"), backInRuin);
-        Link(tunnel.transform.Find("Passagem — sobe à ilhota"), onIslet);
-        Link(hatchZone, tunnel.transform.Find("Chegada — vindo da ilhota"));
+        // Spec 235: a gruta ocupa todo o trajeto e liga as quatro passagens.
+        Debug.Log(BuildGruta235.PlaceInScene());
     }
 
     static Transform Marker(Transform parent, string name, Vector3 position, Quaternion rotation)

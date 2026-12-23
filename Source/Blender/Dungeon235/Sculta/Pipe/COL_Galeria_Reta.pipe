@@ -1,0 +1,6 @@
+units("m")
+flat()
+Piso = extrude2d([(-1.15,-2.4),(1.15,-2.4),(1.15,2.4),(-1.15,2.4)],-0.18,0) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+Parede_1 = extrude2d([(1.15,-2.4),(1.15,2.4),(1.44,2.4),(1.44,-2.4)],0,2.65) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+Parede_2 = extrude2d([(-1.15,2.4),(-1.15,-2.4),(-1.44,-2.4),(-1.44,2.4)],0,2.65) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+group("COL_Galeria_Reta",["Piso", "Parede_1", "Parede_2"])

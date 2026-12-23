@@ -1,0 +1,8 @@
+units("m")
+flat()
+Poste_001 = box(0.14,0.14,1.75) | bevel(all,0.018,segs=1) | rot(0,-2,0) | move(-0.62,0,0.82) | mat("Madeira_Cerne",color=(0.38,0.29,0.22),roughness=0.91,metallic=0,alpha=1)
+Poste_002 = box(0.14,0.14,1.75) | bevel(all,0.018,segs=1) | rot(0,2,0) | move(0.62,0,0.82) | mat("Madeira_Cerne",color=(0.38,0.29,0.22),roughness=0.91,metallic=0,alpha=1)
+Tabua_003 = box(1.62,0.07,0.36) | bevel(all,0.016,segs=1) | rot(0,2,0) | move(0,-0.09,1.42) | mat("Madeira_Clara",color=(0.52,0.44,0.35),roughness=0.95,metallic=0,alpha=1)
+Tabua_004 = box(1.5,0.07,0.32) | bevel(all,0.016,segs=1) | rot(0,-3,0) | move(0.03,-0.09,1.05) | mat("Madeira_Cinza",color=(0.46,0.4,0.33),roughness=0.94,metallic=0,alpha=1)
+Letras_005 = text3d("MINA",height=.27,depth=.03) | align(x,center,0) | align(y,center,0) | rot(90,0,0) | move(0,-.135,1.42) | rot(0,2,0) | mat("Tinta_Placa",color=(0.8,0.74,0.6),roughness=0.95,metallic=0,alpha=1)
+Seta_006 = extrude2d([(-.52,-.03),(.24,-.03),(.24,-.10),(.52,0),(.24,.10),(.24,.03),(-.52,.03)],-.012,.012) | rot(90,0,0) | move(.03,-.137,1.05) | rot(0,-3,0) | mat("Tinta_Placa",color=(0.8,0.74,0.6),roughness=0.95,metallic=0,alpha=1)

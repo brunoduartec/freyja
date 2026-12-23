@@ -1,0 +1,4 @@
+units("m")
+flat()
+Leito_Inclinado = sheet([[(-1.1,0,0),(1.1,0,0)],[(-1.1,16.5,5.5),(1.1,16.5,5.5)]],t=0.038) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+group("COL_Juncao_Norte_Rampa",["Leito_Inclinado"])
