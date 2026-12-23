@@ -1,6 +1,6 @@
 # 239 · Paredes das casas
 
-*23/12/2026 · Etapa 1 aprovada e implementada, em avaliação. Etapas 2 a 4 em proposta. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
+*23/12/2026 · Etapa 1 implementada e integrada à main. Etapas 2 a 4 em proposta. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
 
 As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede entre elas é uma cor só ([como estão](casas.jpg)). O jogador deve reconhecer cada casa pela parede: onde a chuva escorre, onde o reboco caiu, o que os moradores fazem ali. A referência é o reboco do [farol](../../output/Farol/Capturas/Farol-Dia.png).
 
