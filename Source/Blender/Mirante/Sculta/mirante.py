@@ -361,4 +361,5 @@ def colisao():
     c.salvar()
 
 
-plataforma(); escada(); guarda(); luneta(); rochas(); plantas(); colisao()
+if __name__ == "__main__":      # escadas.py e muros.py (spec 238) importam as funções daqui
+    plataforma(); escada(); guarda(); luneta(); rochas(); plantas(); colisao()
