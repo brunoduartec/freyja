@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
@@ -11,8 +12,19 @@ namespace Freyja.WorldBuilder.Tests
         WorldDefinition w;
         Scene scene,previous;
         string folder;
+        // O UnityGLTF 2.25.1 vem com uma pasta sem .meta e reclama a cada Refresh. Só essa mensagem é tolerada.
+        private readonly System.Collections.Generic.List<string> errors = new System.Collections.Generic.List<string>();
+        private void Record(string message, string trace, LogType type)
+        {
+            if (type != LogType.Log && type != LogType.Warning &&
+                !(message.Contains("org.khronos.unitygltf") && message.Contains("has no meta file"))) errors.Add(message);
+        }
+
         [SetUp] public void Setup()
         {
+            errors.Clear();
+            Application.logMessageReceived += Record;
+            LogAssert.ignoreFailingMessages = true;
             previous=SceneManager.GetActiveScene();
             scene=previous;
             folder="Assets/_Project/WorldBuilder/Demo/TestTemp";
@@ -45,9 +57,13 @@ namespace Freyja.WorldBuilder.Tests
                 WorldGenerator.Folder+"/Generated"
             }
             ))AssetDatabase.DeleteAsset(AssetDatabase.GUIDToAssetPath(guid));
+            Application.logMessageReceived -= Record;
+            LogAssert.ignoreFailingMessages = false;
+            Assert.That(errors, Is.Empty);
         }
         [Test] public void RebuildPreservesManualAndIdentity()
         {
+            LogAssert.ignoreFailingMessages = true;
             var root=WorldGenerator.Apply(w);
             var lot=root.GetComponentInChildren<WorldInstanceId>();
             var manual=new GameObject("Manual");
@@ -60,6 +76,7 @@ namespace Freyja.WorldBuilder.Tests
         }
         [Test] public void ReplacingHouseKeepsLot()
         {
+            LogAssert.ignoreFailingMessages = true;
             var root=WorldGenerator.Apply(w);
             var lot=System.Linq.Enumerable.First(root.GetComponentsInChildren<WorldInstanceId>(),x=>x.kind=="lot");
             var position=lot.transform.position;
@@ -72,6 +89,7 @@ namespace Freyja.WorldBuilder.Tests
         }
         [Test] public void ConflictsBlockMutation()
         {
+            LogAssert.ignoreFailingMessages = true;
             w.lots.Add(new LotDefinition
             {
                 id="two",prefab=w.lots[0].prefab
@@ -82,6 +100,7 @@ namespace Freyja.WorldBuilder.Tests
         }
         [Test] public void RemovingLotKeepsManualChild()
         {
+            LogAssert.ignoreFailingMessages = true;
             var root=WorldGenerator.Apply(w);
             var lot=System.Linq.Enumerable.First(root.GetComponentsInChildren<WorldInstanceId>(),x=>x.kind=="lot");
             var manual=new GameObject("Manual child");
@@ -93,6 +112,7 @@ namespace Freyja.WorldBuilder.Tests
         }
         [Test] public void UndoRebuildRestoresPosition()
         {
+            LogAssert.ignoreFailingMessages = true;
             var root=WorldGenerator.Apply(w);
             var lot=System.Linq.Enumerable.First(root.GetComponentsInChildren<WorldInstanceId>(),x=>x.kind=="lot");
             var before=lot.transform.position;
@@ -104,6 +124,7 @@ namespace Freyja.WorldBuilder.Tests
         }
         [Test] public void NormalizerBottomCenter()
         {
+            LogAssert.ignoreFailingMessages = true;
             var d=AssetDatabase.LoadAssetAtPath<AssetDescriptor>(folder+"/House.asset");
             Assert.AreEqual(Vector3.one,d.normalizedPrefab.transform.localScale);
             Assert.AreEqual(0,d.finalBounds.min.y,.001f);

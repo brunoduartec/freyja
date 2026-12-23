@@ -115,8 +115,8 @@ namespace Freyja.NpcAnimation.Tests
         private static int ActionProps(GameObject root) =>
             root ? root.GetComponentsInChildren<Transform>(false).Count(t => t.name == "FreyjaActionProp") : 0;
 
-        private static int ActionPropsInScene() =>
-            Resources.FindObjectsOfTypeAll<Transform>().Count(t => t.name == "FreyjaActionProp" && t.gameObject.scene.IsValid());
+        private static IEnumerable<Transform> SceneActionProps() =>
+            Resources.FindObjectsOfTypeAll<Transform>().Where(t => t.name == "FreyjaActionProp" && t.gameObject.scene.IsValid());
 
         // Roda a rotina até o término ou o tempo limite; devolve o estado final e se o prop apareceu.
         private static IEnumerator RunUntilFinished(object execution, int minute, Action<bool> done, Func<bool> sawPropNow)
@@ -207,10 +207,15 @@ namespace Freyja.NpcAnimation.Tests
                 yield return null;
             }
             Assert.That(ActionProps(npc.Go), Is.GreaterThan(0), "prop anexado antes da destruição");
+            // Só os props deste ator: os moradores da ilha, se outro teste a deixou carregada, têm os deles.
+            var others = SceneActionProps().Where(prop => !prop.IsChildOf(npc.Go.transform)).ToArray();
+            var own = SceneActionProps().Except(others).ToArray();
+            Assert.That(own, Is.Not.Empty);
             UnityEngine.Object.DestroyImmediate(npc.Go);
             npcs.Remove(npc.Go);
+            Assert.That(SceneActionProps().Except(others), Is.Empty, "a destruição não deixa prop da ação na cena");
             yield return null;
-            Assert.That(ActionPropsInScene(), Is.Zero, "a destruição não deixa prop da ação na cena");
+            Assert.That(own.Any(prop => prop), Is.False, "os props do ator somem com ele");
         }
 
         // Legado na mesma cena: o NPC com a ação publicada e o NPC com a animação legada 'water_collect' coexistem.

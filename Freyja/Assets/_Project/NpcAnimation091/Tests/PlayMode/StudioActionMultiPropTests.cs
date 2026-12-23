@@ -433,6 +433,8 @@ namespace Freyja.NpcAnimation.Tests
         private Component controller, worldDriver;
         private bool controllerWasEnabled, worldDriverWasEnabled;
 
+        [UnityTearDown] public IEnumerator UnloadIsland() => IslandTestScene.Unload();
+
         [UnitySetUp] public IEnumerator LoadIsland()
         {
             var op = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(IslandPath, new LoadSceneParameters(LoadSceneMode.Single));

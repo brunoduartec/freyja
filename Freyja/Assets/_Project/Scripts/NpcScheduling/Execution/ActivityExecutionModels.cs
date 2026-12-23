@@ -140,6 +140,10 @@ namespace Freyja.NpcScheduling.Execution
     /// <summary>Optional cleanup for execution-owned props that outlive a Smart Object reservation.</summary>
     public interface IActivityExecutionCleanup { void CleanupExecution(string npcId, string executionId); }
 
+    /// <summary>Optional: plays the animation that leaves an occupied pose, even after the object and its reservation are gone.</summary>
+    public interface IPoseRestorePorts
+    { ActivityOperation BeginPoseRestore(string npcId, string executionId, string targetId, string animation, double nowSeconds); }
+
     /// <summary>
     /// Optional (spec 114): play_animation with until "schedule_end" on a Studio action that ends by stop request.
     /// The schedule end becomes a stop request (a finish through the action's exit), never a cancellation.

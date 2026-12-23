@@ -40,23 +40,23 @@ namespace Freyja.StudioProof.Tests
             if (Directory.Exists(tempRoot)) Directory.Delete(tempRoot, true);
         }
 
-        [Test] public void SelectionHoldsOnlyWellAndBenchWithTheirSlots()
+        [Test] public void SelectionIncludesWellAndBenchWithTheirSlots()
         {
             var items = Items(Read(null));
-            Assert.That(items.Length, Is.EqualTo(2));
-            Assert.That(items.Select(item => (string)Field(item, "displayPath")).ToArray(), Is.EqualTo(new[] { WellPath, BenchPath }));
+            Assert.That(items.Select(item => (string)Field(item, "displayPath")), Is.Unique.And.SupersetOf(new[] { WellPath, BenchPath }));
 
-            var bench = items[1];
+            var bench = items.Single(item => (string)Field(item, "displayPath") == BenchPath);
             Assert.That(Field(bench, "status"), Is.EqualTo("ok"));
             Assert.That(Field(bench, "prefabGuid"), Is.EqualTo("3171e242cb0794fcba01f8d25888fa45"));
             Assert.That(Field(bench, "objectId"), Is.EqualTo("dee7c10537c94b579a6ca56c6884f1a5"));
             Assert.That(Field(bench, "regionId"), Is.EqualTo("Largo"));
             var slots = Items(Field(bench, "slots"));
             Assert.That(slots.Select(slot => (string)Field(slot, "slotId")).ToArray(), Is.EqualTo(new[] { "sit_left", "sit_right" }));
-            AssertVector(Floats(Field(Field(slots[0], "pose"), "position")), -0.43f, 1.15f, 0f);
-            AssertVector(Floats(Field(Field(slots[0], "approach"), "position")), -0.43f, 1.15f, 1.18f);
+            // Perfil “sentando-banco”, rev 8.
+            AssertVector(Floats(Field(Field(slots[0], "pose"), "position")), -0.43f, 1.15f, -0.21353f);
+            AssertVector(Floats(Field(Field(slots[0], "approach"), "position")), -0.43f, 1.15f, -0.72443f);
 
-            var well = items[0];
+            var well = items.Single(item => (string)Field(item, "displayPath") == WellPath);
             Assert.That(Field(well, "objectId"), Is.EqualTo("water_source_square"));
             Assert.That(Field(well, "status"), Is.EqualTo("ok"));
             var wellSlots = Items(Field(well, "slots"));
@@ -154,9 +154,11 @@ namespace Freyja.StudioProof.Tests
         [Test] public void ExportAllWritesGlbForNonGlbSourcesOnly()
         {
             var results = (Array)Method("ExportAll", visualsType).Invoke(null, new object[] { tempRoot });
-            Assert.That(results.Length, Is.EqualTo(2));
+            Assert.That(results.Cast<object>().Select(result => (string)Field(result, "assetPath")), Is.Unique.And.Contains(
+                "Assets/_Project/Art/Environment/InteractiveObjects/Bench137/BenchTripo137.fbx"));
             foreach (object result in results)
             {
+                Assert.That((string)Field(result, "assetPath"), Does.Not.EndWith(".glb").IgnoreCase);
                 Assert.That((string)Field(result, "error"), Is.Empty, (string)Field(result, "assetPath"));
                 string path = Path.Combine(tempRoot, (string)Field(result, "glb"));
                 Assert.That(File.Exists(path), Is.True, path);

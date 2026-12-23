@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
 
@@ -228,6 +230,7 @@ namespace Freyja.Prototype.Cinematics
             walkTo = destination;
             walkSeconds = Mathf.Max(seconds, .01f);
             walkTime = 0f;
+            aside = 0f;
             stride = NaturalSpeed();
             Vector3 way = Vector3.ProjectOnPlane(destination - walkFrom, Vector3.up);
             if (way.sqrMagnitude > 1e-4f) Turn(Quaternion.LookRotation(way).eulerAngles.y, WalkTurnSeconds);
@@ -552,6 +555,85 @@ namespace Freyja.Prototype.Cinematics
 
         private Quaternion bodyRest = Quaternion.identity;
 
+        private const float Clearance = .65f;
+        private const float AsideSpeed = .8f;
+        private IReadOnlyList<Transform> crowd;
+        private float aside;
+        private bool facingStep;
+
+        /// <summary>Quem o ator contorna ao andar: só nas cenas que tocam com o jogo correndo.</summary>
+        internal void Mingle(IReadOnlyList<Transform> others)
+        {
+            crowd = others;
+            // Alguém já ocupa o lugar de entrada: o ator começa ao lado.
+            if (!Occupied(transform.position)) return;
+            for (int i = 0; i < 16; i++)
+            {
+                Vector3 spot = transform.position + Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward * (Clearance * (i < 8 ? 1.2f : 2f));
+                if (Occupied(spot) || !NavMesh.SamplePosition(spot, out NavMeshHit ground, .3f, NavMesh.AllAreas)) continue;
+                transform.position = CinematicTake.Ground(ground.position);
+                return;
+            }
+        }
+
+        private bool Occupied(Vector3 spot)
+        {
+            foreach (Transform other in crowd)
+                if (other != null && other.gameObject.activeInHierarchy && (other.position - spot).sqrMagnitude < Clearance * Clearance) return true;
+            return false;
+        }
+
+        // Sai para o lado mais curto que esteja livre e volta à linha do roteiro depois de passar.
+        private Vector3 Dodge(Vector3 step, float dt)
+        {
+            Vector3 way = Vector3.ProjectOnPlane(walkTo - walkFrom, Vector3.up);
+            if (way.sqrMagnitude < 1e-4f) return step;
+            way.Normalize();
+            Vector3 side = Vector3.Cross(Vector3.up, way);
+            float best = Free(step, way, side, 0f) ? 0f : float.MaxValue;
+            if (best > 0f)
+                foreach (Transform other in crowd)
+                {
+                    if (!InTheWay(other, step, way)) continue;
+                    float across = Vector3.Dot(other.position - step, side);
+                    for (int sign = -1; sign <= 1; sign += 2)
+                    {
+                        float shift = across + sign * Clearance;
+                        // Não troca de lado no meio do desvio por uma diferença pequena.
+                        if (Mathf.Abs(shift - aside) < Mathf.Abs(best - aside) && Free(step, way, side, shift)) best = shift;
+                    }
+                }
+            if (best < float.MaxValue) aside = Mathf.MoveTowards(aside, best, AsideSpeed * dt);
+            return step + side * aside;
+        }
+
+        private static bool InTheWay(Transform other, Vector3 step, Vector3 way)
+        {
+            if (other == null || !other.gameObject.activeInHierarchy) return false;
+            Vector3 gap = other.position - step;
+            float along = Vector3.Dot(gap, way);
+            return Mathf.Abs(gap.y) < 1.5f && along > -.6f && along < 1.6f;
+        }
+
+        private bool Free(Vector3 step, Vector3 way, Vector3 side, float shift)
+        {
+            foreach (Transform other in crowd)
+                if (InTheWay(other, step, way) && Mathf.Abs(Vector3.Dot(other.position - step, side) - shift) < Clearance - .01f) return false;
+            return shift == 0f || !NavMesh.SamplePosition(step, out _, .3f, NavMesh.AllAreas) ||
+                NavMesh.SamplePosition(step + side * shift, out _, .3f, NavMesh.AllAreas);
+        }
+
+        // No desvio o corpo olha para onde anda; de volta à linha, para o destino.
+        private void FaceStep(Vector3 moved, float dt)
+        {
+            if (Mathf.Abs(aside) > .02f) facingStep = true;
+            moved.y = 0f;
+            if (!facingStep || moved.sqrMagnitude < 1e-7f) return;
+            Quaternion facing = Quaternion.LookRotation(moved);
+            transform.rotation = Quaternion.Slerp(transform.rotation, facing, 1f - Mathf.Exp(-9f * dt));
+            if (Mathf.Abs(aside) <= .02f && Quaternion.Angle(transform.rotation, facing) < 1f) facingStep = false;
+        }
+
         private void Update()
         {
             float dt = Time.deltaTime;
@@ -560,10 +642,12 @@ namespace Freyja.Prototype.Cinematics
                 walkTime += dt;
                 Vector3 before = transform.position;
                 Vector3 step = Vector3.Lerp(walkFrom, walkTo, Pace(walkTime / walkSeconds));
+                if (crowd != null) step = Dodge(step, dt);
                 // O chão entre os dois pontos tem degraus e rampas: a altura vem dele, não da reta.
                 float floor = CinematicTake.Ground(new Vector3(step.x, before.y, step.z)).y;
                 step.y = Mathf.Lerp(before.y, floor, 1f - Mathf.Exp(-14f * dt));
                 transform.position = step;
+                if (crowd != null && turnTime >= turnSeconds) FaceStep(step - before, dt);
                 if (!animator.isHuman) Tilt(dt);
                 if (stride > 0f && gesture.IsValid() && dt > 0f)
                 {

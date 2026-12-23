@@ -16,6 +16,26 @@ MonoBehaviour:
   duration: 11.45
   fadeIn: 0.55
   fadeOut: 0.55
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 0, y: 0, z: 0}
+  objective: 
+  clearRadius: 9
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
   shots:
   - Note: "Por cima do ombro de Artur: ele aponta um a um os tr\xEAs visitantes"
     Start: 0
@@ -45,21 +65,40 @@ MonoBehaviour:
   - Role: Artur
     Position: {x: 1.12, y: -0.78, z: -0.68}
     Yaw: 49.075127
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
   - Role: Nilo
     Position: {x: 6.094327, y: -1.3, z: 3.5003278}
     Yaw: -126.92488
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
   - Role: Lara
     Position: {x: 5.935403, y: -1.3, z: 4.752224}
     Yaw: -118.92488
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
   - Role: Breno
     Position: {x: 7.169984, y: -1.3, z: 3.1755784}
     Yaw: -140.92488
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props: []
   beats:
   - Role: Lara
     Start: 0
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -70,6 +109,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -80,6 +121,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -90,6 +133,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -100,6 +145,8 @@ MonoBehaviour:
     Kind: 0
     Clip: {fileID: -7321412271681594418, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0.45
     Seconds: 0.85
     Yaw: 0
@@ -110,6 +157,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -120,6 +169,8 @@ MonoBehaviour:
     Kind: 0
     Clip: {fileID: -7321412271681594418, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0.45
     Seconds: 0.85
     Yaw: 0
@@ -130,6 +181,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -140,6 +193,8 @@ MonoBehaviour:
     Kind: 0
     Clip: {fileID: -7321412271681594418, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0.45
     Seconds: 0.85
     Yaw: 0
@@ -150,6 +205,8 @@ MonoBehaviour:
     Kind: 2
     Clip: {fileID: 0}
     Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 0
     Yaw: 0
@@ -160,6 +217,8 @@ MonoBehaviour:
     Kind: 0
     Clip: {fileID: 6476497563760123848, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 3.6
     Yaw: 0
@@ -170,6 +229,8 @@ MonoBehaviour:
     Kind: 0
     Clip: {fileID: -7062361950610221846, guid: e649771da2bc6457599a1672621ede83, type: 3}
     Loop: 1
+    LoopFrom: 0
+    LoopTo: 0
     Speed: 0
     Seconds: 4
     Yaw: 0
@@ -180,11 +241,24 @@ MonoBehaviour:
     Text: "Trinta\u2026 trinta e um\u2026 trinta e dois\u2026"
     Start: 0.45
     Seconds: 3.1
+    Card: 0
   - Speaker: Artur
     Text: "Trinta e tr\xEAs. Voc\xEAs t\xEAm que sair antes do p\xF4r do sol."
     Start: 3.7
     Seconds: 4.1
+    Card: 0
   - Speaker: Lara
     Text: Nilo, olha o aviso ali na porta.
     Start: 8
     Seconds: 2.9
+    Card: 0
+  glides: []
+  record:
+    Id: 
+    Source: 
+    Location: 
+    Text: 
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: -1
