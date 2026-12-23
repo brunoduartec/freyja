@@ -40,7 +40,7 @@ public static class BuildMirante
             tube.localPosition = new Vector3(0f, .40f, 0f);
             tube.localRotation = Quaternion.Euler(-13f, 0f, 0f);
 
-            foreach (string name in new[] { "Piso", "Guarda" })
+            foreach (string name in new[] { "Piso", "Rampa", "Guarda" })
             {
                 var g = new GameObject("Colisão — " + name.ToLowerInvariant());
                 g.transform.SetParent(root.transform, false);
@@ -113,6 +113,7 @@ public static class BuildMirante
 
         Move(island.Find("Waypoints da ilha/Destinos principais/Mirante"), new Vector3(Center.x, Center.y + .06f, Center.z));
         Move(island.Find("Marcadores/Binóculo do mirante"), view.transform.TransformPoint(SpyglassSpot + Vector3.up * 2.2f));
+        BuildEscadas.RegisterRamps(island);
         GrassAround(terrain);
         EditorSceneManager.MarkSceneDirty(scene);
     }

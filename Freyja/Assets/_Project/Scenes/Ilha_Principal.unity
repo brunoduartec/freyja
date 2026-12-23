@@ -128019,6 +128019,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1452008070089987935, guid: 03641b0c543f24e6983ec9b8b4cec212, type: 3}
   m_PrefabInstance: {fileID: 843289969}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &843289971 stripped
+MeshCollider:
+  m_CorrespondingSourceObject: {fileID: 6403075050367554213, guid: 03641b0c543f24e6983ec9b8b4cec212, type: 3}
+  m_PrefabInstance: {fileID: 843289969}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &843345295
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -337237,7 +337242,7 @@ PrefabInstance:
       objectReference: {fileID: 366683659}
     - target: {fileID: 1567742980027145233, guid: ec07383c1b5754a6586cfc27e356da2f, type: 3}
       propertyPath: stairRamps.Array.size
-      value: 11
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1567742980027145233, guid: ec07383c1b5754a6586cfc27e356da2f, type: 3}
       propertyPath: m_EditorClassIdentifier
@@ -337287,6 +337292,10 @@ PrefabInstance:
       propertyPath: 'stairRamps.Array.data[10]'
       value: 
       objectReference: {fileID: 1400576165}
+    - target: {fileID: 1567742980027145233, guid: ec07383c1b5754a6586cfc27e356da2f, type: 3}
+      propertyPath: 'stairRamps.Array.data[11]'
+      value: 
+      objectReference: {fileID: 843289971}
     - target: {fileID: 3309713057787208031, guid: ec07383c1b5754a6586cfc27e356da2f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 36.5

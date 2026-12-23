@@ -341,11 +341,19 @@ def plantas():
 # ---------------------------------------------------------------- colisão
 def colisao():
     y0 = -APOTEMA; base = -18*RISE
+    # A cápsula de Nilo anda acima do plano inclinado (skin 3 cm + raio 30 cm): a rampa passa pela meia altura dos degraus
+    # e recua isso, para a sola ficar no degrau. No alto ela entra 27 cm no piso, sem ressalto. Mesma conta da spec 238.
+    inc, m = RISE/RUN, LARGURA/2
+    baixa = RISE/2+.03+.3*((1+inc**2)**.5-1)
+    alto, ponta = y0+baixa/inc, y0+(base-.45+baixa)/inc        # segue 45 cm abaixo do último degrau, até dentro do chão
     c = Peca("COL_Mirante_Piso")
-    c.add("piso", prisma(octogono(APOTEMA), -1.6, 0), "Colisao")
-    # rampa pela meia altura dos degraus, até dentro do terreno
-    ponta = y0-17.5*RUN-.45*RUN/RISE       # segue 45 cm abaixo do último degrau, para encostar no terreno sem ressalto
-    c.add("rampa", perfil([(y0+.3,-RISE/2), (y0+.3,-1.6), (ponta,base-1.2), (ponta,base-.45), (y0,-RISE/2)], -LARGURA/2, LARGURA/2), "Colisao")
+    v = octogono(APOTEMA)
+    k = next(k for k in range(8) if v[k][1] < y0+.01 and v[(k+1) % 8][1] < y0+.01)     # lado da escada
+    s = 1 if v[k][0] < 0 else -1
+    c.add("piso", prisma(v[:k+1]+[(-s*m, y0), (-s*m, alto), (s*m, alto), (s*m, y0)]+v[k+1:], -1.6, 0), "Colisao")
+    c.salvar()
+    c = Peca("COL_Mirante_Rampa")          # separada do piso: entra na lista de rampas do jogador
+    c.add("rampa", perfil([(alto,0), (alto,-1.6), (ponta,base-1.2), (ponta,base-.45)], -m, m), "Colisao")
     c.salvar()
     c = Peca("COL_Mirante_Guarda")
     v = octogono(APOTEMA-.19)

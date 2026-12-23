@@ -1,0 +1,4 @@
+units("m")
+flat()
+rampa = extrude2d([(-3.0291,0),(-3.0291,-1.6),(-8.6223,-4.36),(-8.6223,-3.61)],-1,1) | rot(90,0,90) | mat("Colisao",color=(0.6,0.5,0.7),roughness=1,metallic=0)
+group("COL_Mirante_Rampa",["rampa"])

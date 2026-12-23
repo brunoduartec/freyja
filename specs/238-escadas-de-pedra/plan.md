@@ -37,3 +37,4 @@ O Editor tem um dono por vez. O orquestrador confere cada entrega nas imagens an
 - **Parapeito dos muros (36 cm)** continua transponível por Nilo, que sobe até 40 cm, como nos muros antigos.
 - **Topo sem patamar** (`igreja_ruina 0`, `largo_norte 2`, `trilha_leste 0`, `acesso_horta 0`): o chão em volta da última pedra desce até ela (`rebaixo.soleira` em `lances.json`). A faixa lateral é de 0,1 m; com 0,4 m a encosta ao lado de `largo_norte 2` ficava íngreme e Igreja → Largo ia de 30 para 45 m. Hoje são 29 m (36 m antes da 238).
 - **Chão da cinemática:** sob a pedra, `CinematicTake.Ground` usa a rampa (`stairRamps`) em vez do terreno rebaixado.
+- **Escada do mirante** (anterior à 238) recebeu a mesma rampa em 23/12: `COL_Mirante_Rampa`, separada do piso e registrada por `RegisterRamps`. Medidas nas quatro últimas linhas de `percurso-final.tsv`.

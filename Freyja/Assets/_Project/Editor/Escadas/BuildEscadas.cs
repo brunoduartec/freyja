@@ -88,7 +88,7 @@ public static class BuildEscadas
             if (old) Retire(old, stair);
         }
 
-        RegisterRamps(stairs);
+        RegisterRamps(island);
         Physics.SyncTransforms();
         int lowered = Lower(island, TerrainTargets(json, lances));
         string grass = Grass(island);
@@ -98,10 +98,11 @@ public static class BuildEscadas
     }
 
     // Na lista de rampas do jogador, a descida correndo segue a inclinação em vez de sair do chão.
-    static void RegisterRamps(Transform stairs)
+    public static void RegisterRamps(Transform island)
     {
-        var ramps = stairs.Cast<Transform>().Where(t => t.name.StartsWith("Escada de pedra ", StringComparison.Ordinal))
-            .Select(t => t.Find("Colisão — rampa").GetComponent<MeshCollider>()).ToArray();
+        var ramps = island.Find("Escadarias").Cast<Transform>().Where(t => t.name.StartsWith("Escada de pedra ", StringComparison.Ordinal))
+            .Append(island.Find("Mirante")).Select(t => t ? t.Find("Colisão — rampa") : null).Where(t => t)
+            .Select(t => t.GetComponent<MeshCollider>()).ToArray();
         foreach (var player in UnityEngine.Object.FindObjectsByType<CaisPlayerController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             var serialized = new SerializedObject(player);
