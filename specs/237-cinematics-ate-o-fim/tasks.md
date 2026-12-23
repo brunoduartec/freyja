@@ -13,3 +13,4 @@
 - [x] C12 “Dalva se oferece” ([quadros](c12.jpg)): dia 2, no largo, 12h–17h30, depois da voz de Ivo.
 - [x] E04 “A calha seca” ([quadros](e04.jpg)): calha e canteiro novos nas casas altas, com água desde o dia 1. No dia 2, às 14h30, ela seca e as mudas escurecem, com ou sem o jogador por perto.
 - [x] C13 “A mala no cais” ([quadros](c13.jpg)): emendada na virada para o dia 3. O barqueiro, sem modelo próprio, é André visto de longe.
+- [x] C14 “O casaco do bebê” ([quadros](c14.jpg)): cura de Ivo; Helena mostra o casaquinho e os dois se abraçam, com o casaco às costas dele.
