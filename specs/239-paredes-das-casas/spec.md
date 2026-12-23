@@ -8,7 +8,7 @@ As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede 
 
 **1 · Faixas claras.** As linhas verticais claras não são frestas. São pontas das divisórias internas, que chegam até a face de fora da parede. São 65 em 12 construções, e 26 ficam em faces voltadas para a câmera. Cada ponta recua 10 cm e termina no meio da parede, que tem 20 cm. Foram ajustados também os quatro lances internos da Faria e da Moura, a prateleira da despensa da Faria, os potes sobre ela e o estoque.
 
-**2 · Piloto: Nogueira.** Fica no largo, à vista de todo mundo, e mostra a fachada e uma lateral grande. Se a pintura não convencer aqui, o desenho muda antes de ser repetido.
+**2 · Piloto: Nogueira.** Fica no largo, à vista de todo mundo, e mostra a fachada e uma lateral grande. O desenho foi aprovado em 23/12 na [prévia](../../output/Paredes239/Piloto/Antes-e-depois.png), feita fora do Unity. Falta aplicar no jogo e validar em Play Mode.
 
 **3 · Moura e Faria (Teresa); depois Batista, Neves e Costa.**
 
@@ -50,4 +50,4 @@ git switch --no-track -c 239-paredes-das-casas origin/main
 echo '{"feature_directory":"specs/239-paredes-das-casas"}' > .specify/feature.json
 ```
 
-Se a branch já existir da etapa 1, use `git switch 239-paredes-das-casas` e `git merge origin/main`. Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 239, prepare o plano e as tarefas das etapas 2 a 4 e implemente só a etapa 2, o piloto na Nogueira. Valide em Play Mode, mostre as capturas de antes e depois e pare para eu avaliar.” Depois siga uma etapa por vez.
+Se a branch já existir da etapa 1, use `git switch 239-paredes-das-casas` e `git merge origin/main`. Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 239, prepare o plano e as tarefas das etapas 2 a 4 e implemente só a etapa 2, o piloto na Nogueira, com a pintura já aprovada em `output/Paredes239/Piloto/` (`Nogueira.png` e `Nogueira.json`). Confira se a fresta da lateral fechou. Valide em Play Mode, mostre as capturas de antes e depois e pare para eu avaliar.” Depois siga uma etapa por vez.
