@@ -14,7 +14,8 @@ namespace Freyja.Prototype
         {
             public LineKind Kind;
             public string Text;
-            public bool Registered;
+            /// <summary>O que a fala deixou no caderno; nulo, nada.</summary>
+            public string Stamp;
             public float AddedAt;
         }
 
@@ -64,17 +65,20 @@ namespace Freyja.Prototype
             conversationScroll = Vector2.zero;
             IslandInput.IgnoreHeldDirection();
             BeginExchange();
-            AddLine(LineKind.Speech, speaker.Greeting);
+            AddLine(LineKind.Speech, speaker.Greeting, MeetSpeaker() ? "Rosto anotado no caderno" : null);
             FocusNextTopic();
         }
 
         private void BeginExchange() => currentExchange = conversationLines.Count;
 
-        private void AddLine(LineKind kind, string text, bool registered = false)
+        private void AddLine(LineKind kind, string text, bool registered) => AddLine(kind, text, !registered ? null :
+            kind == LineKind.Observation ? "Registrado no caderno" : "Registrado no caderno · depoimento");
+
+        private void AddLine(LineKind kind, string text, string stamp = null)
         {
             conversationLines.Add(new ConversationLine
             {
-                Kind = kind, Text = text, Registered = registered, AddedAt = Time.unscaledTime
+                Kind = kind, Text = text, Stamp = stamp, AddedAt = Time.unscaledTime
             });
             followLatestLine = true;
         }
@@ -276,7 +280,7 @@ namespace Freyja.Prototype
 
             float height = PaddingY * 2f + lineName.lineHeight + 2f
                 + lineText.CalcHeight(new GUIContent(line.Text), inner);
-            if (line.Registered) height += lineStamp.lineHeight + 9f;
+            if (line.Stamp != null) height += lineStamp.lineHeight + 9f;
             return portrait ? Mathf.Max(height, PortraitHeight) : height;
         }
 
@@ -310,22 +314,15 @@ namespace Freyja.Prototype
             GUI.Label(new Rect(x, y + PaddingY - 1f, inner, nameHeight), observation ? "Observação" : speaker.Name, lineName);
             float textHeight = lineText.CalcHeight(new GUIContent(line.Text), inner);
             GUI.Label(new Rect(x, y + PaddingY + nameHeight - 1f, inner, textHeight), line.Text, lineText);
-            if (line.Registered)
+            if (line.Stamp != null)
             {
                 float stampY = y + PaddingY + nameHeight + textHeight + 3f;
                 IslandUiArt.Fill(new Rect(x, stampY, inner, 1f), new Color(0.25f, 0.38f, 0.46f, 0.5f) * tint);
-                GUI.Label(new Rect(x, stampY + 3f, inner, lineStamp.lineHeight + 3f), "Registrado no caderno"
-                    + (observation ? string.Empty : " · depoimento"), lineStamp);
+                GUI.Label(new Rect(x, stampY + 3f, inner, lineStamp.lineHeight + 3f), line.Stamp, lineStamp);
             }
 
             Texture2D face = portrait ? PortraitOf(speaker) : null;
-            if (face != null)
-            {
-                var frame = new Rect(0f, y, PortraitWidth, PortraitHeight);
-                DrawCard(frame, IslandUiArt.Ivory * tint);
-                GUI.DrawTexture(new Rect(frame.x + 2.5f, frame.y + 2.5f, frame.width - 5f, frame.height - 5f),
-                    face, ScaleMode.ScaleAndCrop);
-            }
+            if (face != null) DrawPortrait(new Rect(0f, y, PortraitWidth, PortraitHeight), face, tint);
             GUI.color = previous;
         }
 

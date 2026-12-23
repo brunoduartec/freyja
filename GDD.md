@@ -74,7 +74,7 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 | Padrão | Examina o caderno do cais e confronta as datas com os depoimentos. Consulta a foto na sala comunitária e visita a ruína da encosta. | Houve partidas que a vila lembra de outro jeito. Uma ampliação ficou pelo caminho. |
 | Regra | Relaciona a marca de Ivo, os registros e mudanças de comportamento. | Por que a vila controla as chegadas e o que pode interromper a possessão. |
 
-O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
+O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. A página “Rostos” reúne quem já conversou com Nilo: retrato, nome, uma anotação dele, o lugar da última conversa e o que a pessoa contou. A anotação só usa o que ele viu e ouviu ao conhecê-la. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
 
 ## Mapa e elenco
 
