@@ -5,6 +5,8 @@ Rode pintar.py antes. Usa os FBX e o montagem.json do jogo; luz neutra, sem o fi
 """
 import json
 import math
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -13,19 +15,26 @@ from mathutils import Matrix, Vector
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
-from pintar import ARTE, CASAS, SAIDA  # noqa: E402
+from pintar import ANDAR, ARTE, CAIMENTO, CASAS, PADRAO, SAIDA  # noqa: E402
 
 nome, vista = sys.argv[1], (sys.argv[2:] or ["exploracao"])[0]
-PASTAS = {"b2": ARTE / "B2Modular158", "m": ARTE / "CasaMarcal173"}
-GRUPOS = ("Paredes", "Pedra", "Janelas", "Telhado", "Entrada", "Térreo", "Piso superior")
-CORES = {"Calcário": (.60, .55, .43), "Madeira azul": (.10, .065, .045), "Madeira castanha": (.33, .19, .10), "Madeira escura": (.10, .06, .04),
-         "Largo | argila laranja": (.45, .15, .07), "Largo | argila tostada": (.33, .10, .045), "Vidro": (.35, .45, .50), "Ferro": (.05, .045, .04), "Reboco": (.58, .22, .11)}
+casa = {**PADRAO, **CASAS[nome]}
+# Cada casa dá as próprias letras às pastas de peças; a dos Pires usa só a B2, sem letra.
+montador = RAIZ / "Tools" / casa["pasta"] / "Assemble.cs"
+PASTAS = {k: ARTE / v for k, v in re.findall(r'\{ "(\w+)", "(\w+)" \}', montador.read_text())} if montador.exists() else {}
+PASTAS[""] = ARTE / "B2Modular158"
+GRUPOS = ("Paredes", "Pedra", "Janelas", "Telhado", "Entrada", "Entrada superior", "Porta da horta", "Porta da varanda", "Porta do quintal", "Térreo", "Piso superior")
+PORTAS = {"madeira_escura": (.10, .065, .045), "madeira_oliva": (.13, .17, .06), "madeira_castanha": (.20, .11, .06), "madeira_azul_petroleo": (.03, .14, .19),
+          "madeira_vermelho_oxido": (.25, .048, .025), "oliva_clara": (.13, .17, .06)}
+TELHAS = {"laranja": ((.45, .15, .07), (.33, .10, .045)), "tostada": ((.36, .11, .055), (.26, .075, .04)), "musgo": ((.24, .22, .09), (.33, .10, .045))}
+CORES = {"Calcário": (.60, .55, .43), "Madeira azul": PORTAS[casa["porta"]], "Madeira castanha": (.33, .19, .10), "Madeira escura": (.10, .06, .04),
+         "Largo | argila laranja": TELHAS[casa["telha"]][0], "Largo | argila tostada": TELHAS[casa["telha"]][1], "Vidro": (.35, .45, .50), "Ferro": (.05, .045, .04), "Reboco": (.58, .22, .11)}
 RELEVO = .012
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 cena = bpy.context.scene
 dados = json.loads((SAIDA / f"{nome}.json").read_text())
-m = json.loads((ARTE / CASAS[nome]["pasta"] / "montagem.json").read_text())
+m = json.loads((ARTE / casa["pasta"] / "montagem.json").read_text())
 
 
 def material(n):
@@ -44,7 +53,7 @@ def material(n):
 pecas = {}
 def peca(asset):
     if asset not in pecas:
-        pasta, arq = asset.split("/")
+        pasta, arq = asset.rsplit("/", 1) if "/" in asset else ("", asset)
         antes = set(bpy.data.objects)
         bpy.ops.import_scene.fbx(filepath=str(PASTAS[pasta] / f"{arq}.fbx"))
         novos = [o for o in bpy.data.objects if o not in antes]
@@ -58,11 +67,14 @@ def peca(asset):
     return pecas[asset]
 
 
-fora = 0
+fora, vazio = 0, .02
+W, D = m["width"], m["depth"]
+ESTRUTURA = ("parede", "piso", "agua", "cunhal", "embasamento", "cumeeira", "caixilho", "peitoril", "empena", "divisoria", "chamine", "batente", "guarnicao", "soleira", "porta", "lanterna")
 for i in m["instances"]:
-    if i["group"] not in GRUPOS or i["asset"].split("/")[0] not in PASTAS: continue
-    arq = PASTAS[i["asset"].split("/")[0]] / (i["asset"].split("/")[1] + ".fbx")
-    if not arq.exists(): fora += 1; continue
+    pasta, arq = i["asset"].rsplit("/", 1) if "/" in i["asset"] else ("", i["asset"])
+    externo = i["x"] < -vazio or i["y"] < -vazio or i["x"] > W + vazio or i["y"] > D + vazio
+    if not (externo or (i["group"] in GRUPOS if "group" in i else arq.startswith(ESTRUTURA))): continue        # móveis ficam de fora
+    if pasta not in PASTAS or not (PASTAS[pasta] / f"{arq}.fbx").exists(): fora += 1; continue
     t = Matrix.Translation((i["x"], i["y"], i["z"])) @ Matrix.Rotation(math.radians(i["yaw"]), 4, "Z") @ Matrix.Diagonal((i.get("sx", 1), i.get("sy", 1), i.get("sz", 1), 1))
     for malha in peca(i["asset"]):
         o = bpy.data.objects.new(i["asset"], malha); o.matrix_world = t; cena.collection.objects.link(o)
@@ -73,14 +85,13 @@ mat = bpy.data.materials.new("Pintura"); mat.use_nodes = True
 tex = mat.node_tree.nodes.new("ShaderNodeTexImage"); tex.image = img; tex.interpolation = "Closest"
 b = mat.node_tree.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 1
 mat.node_tree.links.new(tex.outputs["Color"], b.inputs["Base Color"])
-W, D = m["width"], m["depth"]
 EIXOS = {"fachada": (Vector((0, 0, 0)), Vector((1, 0, 0)), Vector((0, -1, 0))), "direita": (Vector((W, 0, 0)), Vector((0, 1, 0)), Vector((1, 0, 0))),
          "fundo": (Vector((W, D, 0)), Vector((-1, 0, 0)), Vector((0, 1, 0))), "esquerda": (Vector((0, D, 0)), Vector((0, -1, 0)), Vector((-1, 0, 0)))}
 LADO = {0: ("fachada", lambda i: i["x"]), 90: ("direita", lambda i: i["y"]), 180: ("fundo", lambda i: W - i["x"]), 270: ("esquerda", lambda i: D - i["y"])}
 triangulos = 0
 for face, (origem, eixo, normal) in EIXOS.items():
     f = dados["faces"][face]; P = dados["px_por_metro"]; w, h = f["w"], f["h"]; L = f["metros"]
-    empena = any(i["asset"].split("/")[-1].startswith("empena") and LADO[round(i["yaw"]) % 360][0] == face for i in m["instances"])
+    empena = any("empena" in i["asset"] and face == ("esquerda" if i["x"] < W / 2 else "direita") for i in m["instances"])
     vaos = []
     for i in m["instances"]:
         a, giro = i["asset"].split("/")[-1], round(i["yaw"]) % 360
@@ -99,7 +110,7 @@ for face, (origem, eixo, normal) in EIXOS.items():
         uvs.extend(((f["x"] + u * P) / 1024, 1 - (f["y"] + h - z * P) / 256) for u, z in pts)
     abertos = {}
     def fechar(k, z1): u0, u1, prof = k; quad(u0, u1, abertos.pop(k), z1, prof)
-    topo = 5.2 if L else 0
+    topo = ANDAR * casa["andares"]
     cortes_z = sorted({0.0, topo, *(j / P for j in range(int(topo * P) + 1)), *(v for a in vaos for v in a[2:] if v < topo)})
     for z0, z1 in zip(cortes_z, cortes_z[1:]):
         lin = min(h - 1, max(0, int(h - (z0 + z1) / 2 * P))); marcas = {0.0, L}
@@ -114,7 +125,7 @@ for face, (origem, eixo, normal) in EIXOS.items():
         for k in [k for k in abertos if k not in faixas]: fechar(k, z0)
         for k in faixas: abertos.setdefault(k, z0)
     for k in list(abertos): fechar(k, topo)
-    if empena: quad(0, 0, 0, 0, RELEVO, [(0, topo), (L, topo), (L / 2, topo + L / 2 * .49)])
+    if empena: quad(0, 0, 0, 0, RELEVO, [(0, topo), (L, topo), (L / 2, topo + L / 2 * CAIMENTO)])
     malha = bpy.data.meshes.new("Parede " + face); malha.from_pydata(verts, [], quads); uv = malha.uv_layers.new()
     for l in malha.loops: uv.data[l.index].uv = uvs[l.vertex_index]
     malha.materials.append(mat); o = bpy.data.objects.new(malha.name, malha); cena.collection.objects.link(o)
@@ -124,13 +135,13 @@ for face, (origem, eixo, normal) in EIXOS.items():
 chao = bpy.data.meshes.new("chao"); chao.from_pydata([(-30, -30, -.36), (30, -30, -.36), (30, 30, -.36), (-30, 30, -.36)], [], [(0, 1, 2, 3)])
 CORES["chao"] = (.30, .25, .14); chao.materials.append(material("chao")); cena.collection.objects.link(bpy.data.objects.new("chao", chao))
 cam = bpy.data.cameras.new("cam"); oc = bpy.data.objects.new("cam", cam); cena.collection.objects.link(oc); cena.camera = oc
-cam.type = "ORTHO"; dire = Vector((-1, -1, 0)).normalized() * math.cos(math.radians(35.264)) + Vector((0, 0, math.sin(math.radians(35.264))))
-alvo, escala, tam = (Vector((2.7, 3.6, 3.0)), 11.4, (1140, 1200)) if vista == "exploracao" else (Vector((0, 1.0, 2.0)), 5.2, (1280, 900))
+cam.type = "ORTHO"; lado = -1 if casa["giro"] == 0 else 1; dire = Vector((lado, -1, 0)).normalized() * math.cos(math.radians(35.264)) + Vector((0, 0, math.sin(math.radians(35.264))))
+alvo, escala, tam = (Vector((W / 2, D / 2, 3.0 if casa["andares"] == 2 else 1.6)), 11.4, (760, 800)) if vista == "exploracao" else (Vector((0 if lado < 0 else W, 1.0, 2.0)), 5.2, (1280, 900))
 oc.location = alvo + dire * 40; oc.rotation_euler = (-dire).to_track_quat("-Z", "Y").to_euler(); cam.ortho_scale = escala; cam.clip_end = 200
-for giro, forca, cor in (((52, 0, -72), 3.4, (1, .93, .82)),):
+for giro, forca, cor in (((52, 0, -72 if casa["giro"] == 0 else 18), 3.4, (1, .93, .82)),):
     s = bpy.data.lights.new("sol", "SUN"); s.energy = forca; s.color = cor; s.angle = .01; o = bpy.data.objects.new("sol", s); o.rotation_euler = [math.radians(a) for a in giro]; cena.collection.objects.link(o)
 mundo = bpy.data.worlds.new("ceu"); mundo.use_nodes = True; mundo.node_tree.nodes["Background"].inputs[0].default_value = (.55, .65, .80, 1); mundo.node_tree.nodes["Background"].inputs[1].default_value = .75; cena.world = mundo
-cena.render.engine = "CYCLES"; cena.cycles.samples = 24; cena.cycles.use_denoising = False; cena.cycles.max_bounces = 2; cena.view_settings.view_transform = "Standard"
+cena.render.engine = "CYCLES"; cena.cycles.samples = 14; cena.render.threads_mode = "FIXED"; cena.render.threads = int(os.environ.get("NUCLEOS", "4")); cena.cycles.use_denoising = False; cena.cycles.max_bounces = 2; cena.view_settings.view_transform = "Standard"
 cena.render.resolution_x, cena.render.resolution_y = tam; cena.render.image_settings.file_format = "JPEG"; cena.render.filepath = str(SAIDA / f"{nome}-Blender-{vista}.jpg")
 bpy.ops.render.render(write_still=True)
 print("triângulos da parede externa:", triangulos, "| peças sem FBX:", fora)
