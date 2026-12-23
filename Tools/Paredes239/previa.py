@@ -11,11 +11,13 @@ import sys
 from pathlib import Path
 
 import bpy
+import bmesh  # só existe depois do bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
-from pintar import ANDAR, ARTE, CAIMENTO, CASAS, PADRAO, SAIDA  # noqa: E402
+from pintar import ARTE, CAIMENTO, CASAS, PADRAO, SAIDA, ler_faces  # noqa: E402
 
 nome, vista = sys.argv[1], (sys.argv[2:] or ["exploracao"])[0]
 casa = {**PADRAO, **CASAS[nome]}
@@ -23,12 +25,14 @@ casa = {**PADRAO, **CASAS[nome]}
 montador = RAIZ / "Tools" / casa["pasta"] / "Assemble.cs"
 PASTAS = {k: ARTE / v for k, v in re.findall(r'\{ "(\w+)", "(\w+)" \}', montador.read_text())} if montador.exists() else {}
 PASTAS[""] = ARTE / "B2Modular158"
-GRUPOS = ("Paredes", "Pedra", "Janelas", "Telhado", "Entrada", "Entrada superior", "Porta da horta", "Porta da varanda", "Porta do quintal", "Térreo", "Piso superior")
+GRUPOS = ("Paredes", "Pedra", "Janelas", "Telhado", "Entrada", "Entrada superior", "Porta da horta", "Porta da varanda", "Porta do quintal", "Térreo", "Piso superior", "Torre", "Portas", "Fachada", "Banca")
 PORTAS = {"madeira_escura": (.10, .065, .045), "madeira_oliva": (.13, .17, .06), "madeira_castanha": (.20, .11, .06), "madeira_azul_petroleo": (.03, .14, .19),
-          "madeira_vermelho_oxido": (.25, .048, .025), "oliva_clara": (.13, .17, .06)}
+          "madeira_vermelho_oxido": (.25, .048, .025), "oliva_clara": (.13, .17, .06), "azul": (.035, .15, .21), "castanha": (.15, .09, .05)}
 TELHAS = {"laranja": ((.45, .15, .07), (.33, .10, .045)), "tostada": ((.36, .11, .055), (.26, .075, .04)), "musgo": ((.24, .22, .09), (.33, .10, .045))}
 CORES = {"Calcário": (.60, .55, .43), "Madeira azul": PORTAS[casa["porta"]], "Madeira castanha": (.33, .19, .10), "Madeira escura": (.10, .06, .04),
-         "Largo | argila laranja": TELHAS[casa["telha"]][0], "Largo | argila tostada": TELHAS[casa["telha"]][1], "Vidro": (.35, .45, .50), "Ferro": (.05, .045, .04), "Reboco": (.58, .22, .11)}
+         "Largo | argila laranja": TELHAS[casa["telha"]][0], "Largo | argila tostada": TELHAS[casa["telha"]][1], "Vidro": (.35, .45, .50), "Ferro": (.05, .045, .04), "Reboco": (.58, .22, .11), "Toldo | linho": (.80, .74, .56),
+         "Toldo | lona": (.30, .40, .18), "Igreja": (.58, .52, .40)}
+if casa["volumes"]: CORES["Reboco"] = (.67, .53, .34)          # creme atual, que aparece na espessura dos vãos
 RELEVO = .012
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -62,6 +66,11 @@ def peca(asset):
             if o.type == "MESH":
                 malha = o.data.copy(); malha.transform(o.matrix_world)
                 for k, mt in enumerate(malha.materials): malha.materials[k] = material(mt.name)
+                if "toldo" in asset:                             # a lona tem frente e verso no mesmo lugar, o que vira grão no Cycles
+                    bm = bmesh.new(); bm.from_mesh(malha); vistos, sobra = set(), []
+                    for face in bm.faces:
+                        meio = tuple(round(c, 3) for c in face.calc_center_median()); (sobra.append(face) if meio in vistos else vistos.add(meio))
+                    bmesh.ops.delete(bm, geom=sobra, context="FACES"); bm.to_mesh(malha); bm.free()
                 pecas[asset].append(malha)
         for o in novos: bpy.data.objects.remove(o)
     return pecas[asset]
@@ -85,18 +94,16 @@ mat = bpy.data.materials.new("Pintura"); mat.use_nodes = True
 tex = mat.node_tree.nodes.new("ShaderNodeTexImage"); tex.image = img; tex.interpolation = "Closest"
 b = mat.node_tree.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 1
 mat.node_tree.links.new(tex.outputs["Color"], b.inputs["Base Color"])
-EIXOS = {"fachada": (Vector((0, 0, 0)), Vector((1, 0, 0)), Vector((0, -1, 0))), "direita": (Vector((W, 0, 0)), Vector((0, 1, 0)), Vector((1, 0, 0))),
-         "fundo": (Vector((W, D, 0)), Vector((-1, 0, 0)), Vector((0, 1, 0))), "esquerda": (Vector((0, D, 0)), Vector((0, -1, 0)), Vector((-1, 0, 0)))}
-LADO = {0: ("fachada", lambda i: i["x"]), 90: ("direita", lambda i: i["y"]), 180: ("fundo", lambda i: W - i["x"]), 270: ("esquerda", lambda i: D - i["y"])}
 triangulos = 0
-for face, (origem, eixo, normal) in EIXOS.items():
+for face, plano in ler_faces(casa, np.random.default_rng(0)).items():
+    origem, eixo, normal = Vector((*plano.origem, 0)), Vector((*plano.eixo, 0)), Vector((plano.eixo[1], -plano.eixo[0], 0))
     f = dados["faces"][face]; P = dados["px_por_metro"]; w, h = f["w"], f["h"]; L = f["metros"]
-    empena = any("empena" in i["asset"] and face == ("esquerda" if i["x"] < W / 2 else "direita") for i in m["instances"])
-    vaos = []
+    vaos = [(u - .45, u + .45, z, z + 1.0) for u, z in plano.sineiras] + [(u - meia, u + meia, 0, alto) for u, meia, alto in plano.vaos]
     for i in m["instances"]:
         a, giro = i["asset"].split("/")[-1], round(i["yaw"]) % 360
-        if a in ("caixilho", "batente") and LADO.get(giro, ("",))[0] == face:
-            u = LADO[giro][1](i); meia, alt = (.45, 1.0) if a == "caixilho" else (.55, 2.15)
+        u, fora_do_plano = plano.medir(i["x"], i["y"])
+        if a in ("caixilho", "batente") and giro == plano.giro and abs(fora_do_plano) < .4 and 0 < u < L:
+            meia, alt = (.45, 1.0) if a == "caixilho" else (.55, 2.15)
             vaos.append((u - meia, u + meia, i["z"], i["z"] + alt))
     falha = [[False] * w for _ in range(h)]
     for grupo in dados["relevo"][face]:
@@ -107,13 +114,13 @@ for face, (origem, eixo, normal) in EIXOS.items():
         pts = [(u0, z0), (u1, z0), (u1, z1), (u0, z1)] if corte is None else corte
         for u, z in pts: verts.append(origem + eixo * u + Vector((0, 0, z)) + normal * prof)
         quads.append(tuple(range(base, base + len(pts))))
-        uvs.extend(((f["x"] + u * P) / 1024, 1 - (f["y"] + h - z * P) / 256) for u, z in pts)
+        uvs.extend(((f["x"] + u * P) / dados["tamanho"][0], 1 - (f["y"] + h - (z - plano.base) * P) / dados["tamanho"][1]) for u, z in pts)
     abertos = {}
     def fechar(k, z1): u0, u1, prof = k; quad(u0, u1, abertos.pop(k), z1, prof)
-    topo = ANDAR * casa["andares"]
-    cortes_z = sorted({0.0, topo, *(j / P for j in range(int(topo * P) + 1)), *(v for a in vaos for v in a[2:] if v < topo)})
+    topo, chao = plano.alto, plano.base
+    cortes_z = sorted({float(chao), topo, *(chao + j / P for j in range(int((topo - chao) * P) + 1)), *(v for a in vaos for v in a[2:] if v < topo)})
     for z0, z1 in zip(cortes_z, cortes_z[1:]):
-        lin = min(h - 1, max(0, int(h - (z0 + z1) / 2 * P))); marcas = {0.0, L}
+        lin = min(h - 1, max(0, int(h - ((z0 + z1) / 2 - chao) * P))); marcas = {0.0, L}
         marcas |= {c / P for c in range(1, w) if falha[lin][c] != falha[lin][c - 1]}
         livres = [a for a in vaos if a[2] <= (z0 + z1) / 2 < a[3]]
         marcas |= {v for a in livres for v in a[:2]}
@@ -125,7 +132,7 @@ for face, (origem, eixo, normal) in EIXOS.items():
         for k in [k for k in abertos if k not in faixas]: fechar(k, z0)
         for k in faixas: abertos.setdefault(k, z0)
     for k in list(abertos): fechar(k, topo)
-    if empena: quad(0, 0, 0, 0, RELEVO, [(0, topo), (L, topo), (L / 2, topo + L / 2 * CAIMENTO)])
+    if plano.empena: quad(0, 0, 0, 0, RELEVO, [(0, topo), (L, topo), (L / 2, topo + L / 2 * CAIMENTO)])
     malha = bpy.data.meshes.new("Parede " + face); malha.from_pydata(verts, [], quads); uv = malha.uv_layers.new()
     for l in malha.loops: uv.data[l.index].uv = uvs[l.vertex_index]
     malha.materials.append(mat); o = bpy.data.objects.new(malha.name, malha); cena.collection.objects.link(o)
@@ -137,6 +144,8 @@ CORES["chao"] = (.30, .25, .14); chao.materials.append(material("chao")); cena.c
 cam = bpy.data.cameras.new("cam"); oc = bpy.data.objects.new("cam", cam); cena.collection.objects.link(oc); cena.camera = oc
 cam.type = "ORTHO"; lado = -1 if casa["giro"] == 0 else 1; dire = Vector((lado, -1, 0)).normalized() * math.cos(math.radians(35.264)) + Vector((0, 0, math.sin(math.radians(35.264))))
 alvo, escala, tam = (Vector((W / 2, D / 2, 3.0 if casa["andares"] == 2 else 1.6)), 11.4, (760, 800)) if vista == "exploracao" else (Vector((0 if lado < 0 else W, 1.0, 2.0)), 5.2, (1280, 900))
+if casa["volumes"] and vista == "exploracao":
+    alvo, escala = {"Igreja": (Vector((5.6, 4.6, 3.4)), 21.5), "Salao": (Vector((W / 2, D / 2, 1.5)), 14.6), "Armazem": (Vector((W / 2, D / 2, 1.7)), 13.4)}.get(nome, (Vector((W / 2, D / 2, 1.6)), 11.0))
 oc.location = alvo + dire * 40; oc.rotation_euler = (-dire).to_track_quat("-Z", "Y").to_euler(); cam.ortho_scale = escala; cam.clip_end = 200
 for giro, forca, cor in (((52, 0, -72 if casa["giro"] == 0 else 18), 3.4, (1, .93, .82)),):
     s = bpy.data.lights.new("sol", "SUN"); s.energy = forca; s.color = cor; s.angle = .01; o = bpy.data.objects.new("sol", s); o.rotation_euler = [math.radians(a) for a in giro]; cena.collection.objects.link(o)

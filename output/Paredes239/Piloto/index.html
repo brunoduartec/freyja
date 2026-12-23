@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Paredes das casas</title>
-<meta name="claude:search" content="Prévia da pintura nova das paredes de onze casas de um jogo. Cada casa tem uma captura do jogo com controle deslizante para comparar a parede de hoje com a pintura proposta, a lista das marcas e uma montagem em 3D. Página azul e branca, com uma faixa de amostras de parede no alto. Também chamada de galeria antes e depois ou estudo de texturas.">
+<meta name="claude:search" content="Prévia da pintura nova das paredes de dezesseis construções de um jogo: igreja, salão, venda, padaria, armazém e onze casas. Cada uma tem uma captura do jogo com controle deslizante para comparar a parede de hoje com a pintura proposta, a lista das marcas e uma montagem em 3D. Página azul e branca, com uma faixa de amostras de parede no alto. Também chamada de galeria antes e depois ou estudo de texturas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -17,12 +17,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px)}
 p,ul{margin:0;max-width:66ch}img{display:block;width:100%;height:auto}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 header{background:var(--sea);color:#fff}header p{margin-top:16px;font-size:17px;color:#dcebf3}
-nav{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));background:var(--sea)}
-nav a{display:grid;align-content:end;height:clamp(150px,24vw,300px);color:#fff;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;background-repeat:no-repeat;image-rendering:pixelated}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--sea)}
+nav a{display:grid;align-content:end;height:200px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;background-repeat:no-repeat;image-rendering:pixelated}
 nav span{background:#0b2233e6;padding:9px 8px;min-height:52px;display:grid;align-items:center}
 nav a:focus-visible,input:focus-visible,.link:focus-visible{outline:3px solid var(--tile);outline-offset:-3px}
 section{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,44px);padding:clamp(30px,4vw,48px) 0;border-top:1px solid var(--rule);align-items:start}
-section:first-of-type{border-top:0;padding-top:0}
+p+section{border-top:0;padding-top:0}
 .cmp{position:relative;overflow:hidden;background:#222;touch-action:pan-y}
 .cmp img{image-rendering:pixelated}
 .cmp .n{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
@@ -35,19 +35,25 @@ ul{padding-left:1.15em;margin-top:14px}li+li{margin-top:7px}
 .why{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}.why strong{color:var(--tile)}
 figure{margin:20px 0 0;max-width:330px}figcaption{padding-top:7px;font-size:14px;color:var(--dim)}
 .link{color:inherit}
-@media(max-width:820px){section{grid-template-columns:minmax(0,1fr)}nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav a{height:150px}nav a:nth-child(n+9){grid-column:auto}}
-@media(max-width:820px) and (min-width:560px){nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.grupo{font-size:clamp(28px,3.4vw,40px)}.grupo+p{margin:12px 0 clamp(26px,3vw,40px)}.grupo:not(:first-child){padding-top:clamp(30px,4vw,48px);border-top:1px solid var(--rule)}section h2{font-size:clamp(24px,2.6vw,32px)}
+@media(max-width:820px){section{grid-template-columns:minmax(0,1fr)}nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav a{height:160px}}
 </style>
 </head>
 <body>
 <header class="band"><div class="in">
-<h1>Onze casas, onze paredes</h1>
-<p>A pintura foi simulada sobre as capturas do jogo de 23/12. Nada foi aplicado no Unity ainda. Arraste o controle de cada casa para comparar.</p>
+<h1>Dezesseis paredes da vila</h1>
+<p>A pintura foi simulada sobre capturas do jogo. Nada foi aplicado no Unity ainda. Arraste o controle de cada construção para comparar.</p>
 </div></header>
-<nav aria-label="Casas" id="nav"></nav>
+<nav aria-label="Construções" id="nav"></nav>
 <main class="band"><div class="in" id="casas"></div></main>
 <script>
 {
+const P=[
+["Igreja","Igreja",1,["Frente caiada até onde a escada alcança. Acima disso, a torre guarda a chuva que escorre dos vãos do sino.","Musgo só onde o sol não bate: na sacristia e no canto dela.","Reboco caído nas quinas da torre e da nave."],""],
+["Salao","Salão",1,["Marca clara de cartazes antigos dos dois lados da porta.","Reboco caído e um remendo na lateral."],"Os restos de papel não têm letra nem desenho, para não parecerem pista."],
+["Venda","Venda",0,["Cor viva embaixo do toldo e desbotada em volta.","Duas falhas na lateral, longe da janela."],"O toldo e a banca cobrem quase toda a parte viva. Na câmera do jogo, o que mais aparece é a lateral desbotada."],
+["Padaria","Padaria",0,["Fuligem subindo em cima da janela da lateral.","Farinha no pé da porta e na altura dos sacos."],"A Padaria não tem chaminé no jogo, só o forno por dentro. Por isso a fumaça sai pela janela."],
+["Armazem","Armazém",0,["Quinas e portão raspados na altura do carrinho.","Sal que sobe do chão e deixa uma linha branca na parede.","Reboco caído em cima, à direita do portão."],""]];
 const C=[
 ["Nogueira","Nogueira",0,["Terracota gasta dos dois lados da porta.","Pé da fachada mais claro, de tanto varrer.","Reboco caído em duas quinas da lateral."],"",1],
 ["Moura","Moura",1,["Fachada caiada com capricho, quase sem marca.","Lateral esquecida: chuva sob as janelas, pé úmido e reboco caído."],""],
@@ -60,10 +66,12 @@ const C=[
 ["Marcal_Raul","Marçal (Raul)",0,["A cal sai em placas e mostra a cor antiga, um verde claro.","Respingo de tinta de casco perto da porta."],"O respingo é azul-petróleo. Vermelho perto da porta pareceria sangue. A varanda esconde quase todo ele."],
 ["Pires","Pires",0,["Marca de caixas encostadas à direita da porta.","Reboco caído no canto da lateral."],""],
 ["Seixas","Seixas",1,["Chuva escorrida por igual sob o beiral.","Terra ciscada no pé da pedra."],"Não há marca de cano nem de calha, para não interferir na pista da M06."]];
-// Faixa do alto: pedaço da lateral visível de cada pintura (posição em fração da imagem de 1024 px).
-const X={Nogueira:.70,Moura:.29,Faria:.73,Batista:.33,Neves:.80,Costa:.68,Gomes:.63,Marcal_Artur:.74,Marcal_Raul:.60,Pires:.112,Seixas:.28};
-document.getElementById('nav').innerHTML=C.map(([f,n])=>`<a href="#${f.toLowerCase().replace('_','-')}" style="background-image:url(${f}.png);background-size:auto 150%;background-position:${X[f]*100}% calc(100% - 46px)"><span>${n}</span></a>`).join('');
-document.getElementById('casas').innerHTML=C.map(([f,n,g,m,w,ok])=>{const id=f.toLowerCase().replace('_','-');return `<section id="${id}"><div><div class="cmp" style="--x:14%"><img src="Simulacao/${f}-hoje.png" alt="${n}: parede de hoje"><img class="n" src="Simulacao/${f}-pintura.png" alt="${n}: com a pintura nova"><b class="a">Hoje</b><b class="d">Pintura</b></div><input type="range" id="r-${id}" min="0" max="100" value="14" aria-label="Comparar ${n}: hoje e pintura"></div><div><h2>${n}</h2>${ok?'<span class="ok">Aprovada em 23/12</span>':''}<ul>${m.map(t=>`<li>${t}</li>`).join('')}</ul>${w?`<p class="why"><strong>Confira:</strong> ${w}</p>`:''}<figure><a class="link" href="${f}-Blender-exploracao.jpg"><img src="${f}-Blender-exploracao.jpg" alt="${n} montada no Blender" loading="lazy"></a><figcaption>Montada no Blender, com luz neutra</figcaption></figure></div></section>`}).join('');
+// Faixa do alto: canto do pedaço mostrado de cada pintura, em pixels da imagem.
+const X={Igreja:[150,72],Salao:[606,8],Venda:[276,46],Padaria:[236,28],Armazem:[626,106],Nogueira:[671,156],Moura:[278,156],Faria:[700,156],Batista:[316,156],Neves:[767,156],Costa:[652,156],Gomes:[604,156],Marcal_Artur:[710,156],Marcal_Raul:[575,156],Pires:[107,156],Seixas:[269,156]};
+const id=f=>f.toLowerCase().replace('_','-'),K=1.6;
+document.getElementById('nav').innerHTML=[...P,...C].map(([f,n])=>`<a href="#${id(f)}" style="background-image:url(${f}.png);background-size:${1024*K}px auto;background-position:${-X[f][0]*K}px ${-X[f][1]*K}px"><span>${n}</span></a>`).join('');
+const secao=([f,n,g,m,w,ok])=>`<section id="${id(f)}"><div><div class="cmp" style="--x:14%"><img src="Simulacao/${f}-hoje.png" alt="${n}: parede de hoje"><img class="n" src="Simulacao/${f}-pintura.png" alt="${n}: com a pintura nova"><b class="a">Hoje</b><b class="d">Pintura</b></div><input type="range" id="r-${id(f)}" min="0" max="100" value="14" aria-label="Comparar ${n}: hoje e pintura"></div><div><h2>${n}</h2>${ok?'<span class="ok">Aprovada em 23/12</span>':''}<ul>${m.map(t=>`<li>${t}</li>`).join('')}</ul>${w?`<p class="why"><strong>Confira:</strong> ${w}</p>`:''}<figure><a class="link" href="${f}-Blender-exploracao.jpg"><img src="${f}-Blender-exploracao.jpg" alt="${n}, montagem no Blender" loading="lazy"></a><figcaption>Montagem no Blender, com luz neutra</figcaption></figure></div></section>`;
+document.getElementById('casas').innerHTML='<h2 class="grupo">Prédios públicos</h2><p>Hoje os cinco têm o mesmo creme. A pintura separa cada um por um tom próximo: a Igreja fica mais clara, a Padaria mais quente e o Armazém mais cinza. As capturas da Igreja, do Salão e do Armazém são de 18/12, com os muros e escadas antigos em volta.</p>'+P.map(secao).join('')+'<h2 class="grupo">Casas</h2><p>Sem mudança desde a última prévia. Só a Nogueira está aprovada.</p>'+C.map(secao).join('');
 for(const c of document.querySelectorAll('.cmp')){
   const r=c.nextElementSibling,set=v=>{v=Math.max(0,Math.min(100,v));r.value=v;c.style.setProperty('--x',v+'%')};
   r.addEventListener('input',()=>set(+r.value));
