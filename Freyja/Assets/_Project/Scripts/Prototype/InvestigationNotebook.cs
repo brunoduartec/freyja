@@ -114,6 +114,9 @@ namespace Freyja.Prototype
             foreach (string lead in new[] { CampaignLead, LizardLead, GardenLead, "E15" }) CloseLead(lead);
         }
 
+        /// <summary>A vila se sentou à mesa: o pedido de Joaquim (C16) foi cumprido.</summary>
+        internal void CloseFeastLead() => CloseLead("C16");
+
         /// <summary>Peças do caderno que o jogador pode apontar ao entregar o lagarto.</summary>
         internal IReadOnlyList<string> NotebookPieces() => notebook.ConvertAll(entry => entry.Source + ": " + entry.Content);
 

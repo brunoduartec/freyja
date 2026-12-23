@@ -155,6 +155,7 @@ namespace Freyja.Prototype
                 scenes.Lizard.Renew(Gardens[Day - 1]);
                 panels.Dialogue.OpenCampaignLead(Leads[Day - 1]);
             }
+            else panels.Dialogue.CloseCampaignLeads();
             string morning = Mornings[Day];
             Action after = Day > Campaign.LastDay ? End : (Action)null;
             if (Resources.Load<CinematicScript>("Cinematics/" + morning) == null)
@@ -169,7 +170,7 @@ namespace Freyja.Prototype
         private void Feast()
         {
             if (scenes.HasPlayed(Secret))
-                Next(() => scenes.Perform("M08_Mesa", null, null, Turn));
+                Next(() => scenes.Perform("M08_Mesa", panels.Dialogue.CloseFeastLead, null, Turn));
             else
                 Next(() => panels.PresentDayEnd("Fim do terceiro dia", "A mesa ficou vazia. A maldição continua.", panels.Restart));
         }
