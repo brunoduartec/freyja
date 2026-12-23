@@ -56,7 +56,7 @@ Legenda: ✅ existe · 🎬 cinematic nova · 🌍 evento no mundo. **P1** é o 
 | Id | Nome | Momento | Ideia |
 | --- | --- | --- | --- |
 | C10 ✅ | Trinta e um | Amanhecer do dia 2 | Nuno e Artur contam no cais. Bento cobra de Nilo a noite em terra |
-| C11 | A voz de Ivo | M05 | A voz de Ivo chama da janela da escola, e um corte mostra Ivo trabalhando longe, na escadaria |
+| C11 ✅ | A voz de Ivo | M05 | A voz de Ivo chama da janela da escola, e um corte mostra Ivo trabalhando longe, na escadaria |
 | E04 | A calha seca | M06 | A água para no canal e alguns canteiros escurecem |
 | C12 | Dalva se oferece | M06, no largo | Dalva oferece a própria manga para a tira, e a vila se cala |
 | C13 | A mala no cais | Amanhecer do dia 3 | Ivo espera o barco e Artur o dispensa com um gesto |

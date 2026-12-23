@@ -1,0 +1,238 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M05_VozDeIvo
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M05_VozDeIvo
+  duration: 13.8
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 405.5, y: 7, z: -3}
+    Radius: 8
+    Place: 
+    AlsoInside: 
+    FromHour: 8
+    ToHour: 17.5
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also:
+    - hoje_2
+    Unless: cura_2
+  anchor: {x: 406.6, y: 7, z: -3}
+  objective: 
+  clearRadius: 9.5
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Pedra_Bater
+    Start: 7.6
+    Volume: 0.6
+  shots:
+  - Note: Uma voz sai da janela da escola
+    Start: 0
+    Eye: {x: -3.3, y: 1.75, z: -3}
+    EyeEnd: {x: -2.9, y: 1.7, z: -2.6}
+    Focus: {x: 1.2, y: 1.25, z: 0.2}
+    FocusEnd: {x: 1.3, y: 1.3, z: 0.3}
+    Fov: 44
+    FovEnd: 41
+  - Note: "A janela, sem ningu\xE9m"
+    Start: 3.8
+    Eye: {x: 0.7, y: 1.55, z: 0.1}
+    EyeEnd: {x: 1.7, y: 1.55, z: 0.45}
+    Focus: {x: 3.3, y: 1.6, z: 0.72}
+    FocusEnd: {x: 3.3, y: 1.6, z: 0.72}
+    Fov: 42
+    FovEnd: 38
+  - Note: "Ivo est\xE1 longe dali, na escadaria"
+    Start: 7.2
+    Eye: {x: 1.25, y: 1.75, z: -3.6}
+    EyeEnd: {x: 1.15, y: 1.75, z: -3.3}
+    Focus: {x: -0.1, y: 1.15, z: 3}
+    FocusEnd: {x: -0.1, y: 1.15, z: 3}
+    Fov: 36
+    FovEnd: 32
+  - Note: Nilo volta a olhar a janela
+    Start: 11
+    Eye: {x: 1.9, y: 1.5, z: -1.6}
+    EyeEnd: {x: 1.8, y: 1.5, z: -1.45}
+    Focus: {x: 0, y: 1.32, z: 0}
+    FocusEnd: {x: 0, y: 1.34, z: 0}
+    Fov: 36
+    FovEnd: 33
+  actors:
+  - Role: Nilo
+    Position: {x: -0.3, y: 0, z: -2.6}
+    Yaw: 5
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Ivo Batista
+    Position: {x: -0.1, y: 0, z: 7.7}
+    Yaw: 330
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 919132149155446097, guid: 27755ab02b8db45bba97562755584842, type: 3}
+    Role: 
+    Position: {x: -0.65, y: 0, z: 8.35}
+    Yaw: 25
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: 27755ab02b8db45bba97562755584842, type: 3}
+    Role: 
+    Position: {x: -1.1, y: 0, z: 7.5}
+    Yaw: 70
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  beats:
+  - Role: Nilo
+    Start: 0
+    Kind: 4
+    Clip: {fileID: -7003542030617561338, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.9
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: -0.1}
+  - Role: Ivo Batista
+    Start: 0
+    Kind: 0
+    Clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0.6
+    LoopTo: 3
+    Speed: 1
+    Seconds: 30
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.65, y: 0.1, z: 8.4}
+  - Role: Nilo
+    Start: 1.5
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 3.3, y: 1.6, z: 0.72}
+  - Role: Nilo
+    Start: 2
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.6
+    Yaw: 75
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 7.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.1, y: 1, z: 7.7}
+  - Role: Nilo
+    Start: 7.4
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.7
+    Yaw: 5
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 11.8
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 3.3, y: 1.5, z: 0.72}
+  - Role: Nilo
+    Start: 11.9
+    Kind: 1
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0.6
+    Yaw: 45
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Voz de Ivo
+    Text: "Nilo! Me d\xE1 uma m\xE3o aqui dentro!"
+    Start: 1.1
+    Seconds: 2.4
+    Card: 0
+  - Speaker: Voz de Ivo
+    Text: "Entra, menino. T\xE1 aberto."
+    Start: 4.4
+    Seconds: 2.3
+    Card: 0
+  glides: []
+  record:
+    Id: C11
+    Source: Janela da sala
+    Location: "Sala comunit\xE1ria"
+    Text: A voz de Ivo me chamou de dentro da sala. Ivo estava na escadaria, assentando
+      pedra.
+    Testimony: 0
+    Lead: Descubra quem estava na sala quando a voz chamou.
+  live: 0
+  showHour: -1

@@ -8,3 +8,4 @@
 - [x] C08 “O mesmo píer” ([quadros](c08.jpg)): na ponta do píer, do dia 2 em diante, 9h–17h. Barco com André remando de verdade e a proa voltando ao mesmo píer.
 - [x] C09 “Joaquim” ([quadros](c09.jpg)): ao chegar à ilhota, em qualquer dia; o lampião acende de fato.
 - [x] C10 “Trinta e um” ([quadros](c10.jpg)): emendada na virada para o dia 2. A conta dita por Nuno desce para trinta se houve morte.
+- [x] C11 “A voz de Ivo” ([quadros](c11.jpg)): dia 2, diante da sala, enquanto Luana não foi curada. A janela aparece vazia e Ivo, longe, na escadaria.
