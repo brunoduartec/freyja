@@ -414,12 +414,12 @@ namespace Freyja.Prototype
                 wordWrap = true, padding = new RectOffset(10, 10, 6, 6)
             };
             paperButton.normal.background = paperButtonFill;
-            paperButton.normal.textColor = PaperInk;
+            paperButton.normal.textColor = IslandUiArt.Tone(PaperInk);
             paperButton.hover.background = paperButton.active.background = paperButton.focused.background = paperSelectedFill;
-            paperButton.hover.textColor = paperButton.active.textColor = paperButton.focused.textColor = PaperLight;
+            paperButton.hover.textColor = paperButton.active.textColor = paperButton.focused.textColor = IslandUiArt.Tone(PaperLight);
             paperSelected = new GUIStyle(paperButton);
             paperSelected.normal.background = paperSelectedFill;
-            paperSelected.normal.textColor = PaperLight;
+            paperSelected.normal.textColor = IslandUiArt.Tone(PaperLight);
             paperTab = new GUIStyle(paperButton)
             {
                 alignment = TextAnchor.MiddleCenter, fontSize = 14, padding = new RectOffset(5, 5, 3, 3)
@@ -427,19 +427,19 @@ namespace Freyja.Prototype
             paperTab.normal.background = null;
             paperTabSelected = new GUIStyle(paperTab) { fontStyle = FontStyle.Bold };
             paperTabSelected.normal.background = paperSelectedFill;
-            paperTabSelected.normal.textColor = PaperLight;
+            paperTabSelected.normal.textColor = IslandUiArt.Tone(PaperLight);
             hypothesisField = new GUIStyle(paperBody)
             {
                 padding = new RectOffset(10, 10, 8, 8)
             };
             hypothesisField.normal.background = hypothesisField.focused.background = paperButtonFill;
-            hypothesisField.focused.textColor = PaperInk;
+            hypothesisField.focused.textColor = IslandUiArt.Tone(PaperInk);
         }
 
         private static GUIStyle PaperLabel(int size, FontStyle weight)
         {
             var style = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = weight, wordWrap = true };
-            style.normal.textColor = PaperInk;
+            style.normal.textColor = IslandUiArt.Tone(PaperInk);
             return style;
         }
 
@@ -450,12 +450,6 @@ namespace Freyja.Prototype
             Destroy(mapDrawing);
         }
 
-        private static void Fill(Rect bounds, Color color)
-        {
-            Color previous = GUI.color;
-            GUI.color = color;
-            GUI.DrawTexture(bounds, Texture2D.whiteTexture);
-            GUI.color = previous;
-        }
+        private static void Fill(Rect bounds, Color color) => IslandUiArt.Fill(bounds, color);
     }
 }

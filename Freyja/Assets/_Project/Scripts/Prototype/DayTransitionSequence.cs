@@ -405,10 +405,10 @@ namespace Freyja.Prototype
             card.fontSize = Mathf.RoundToInt(Screen.height * .115f);
             float offset = Mathf.Max(1f, Screen.height * .004f);
             var area = new Rect(0f, Screen.height * cardTop, Screen.width, Screen.height * .2f);
-            card.normal.textColor = new Color(Night.r, Night.g, Night.b, labelAlpha * .7f);
+            card.normal.textColor = IslandUiArt.Tone(new Color(Night.r, Night.g, Night.b, labelAlpha * .7f));
             GUI.Label(new Rect(area.x + offset, area.y + offset, area.width, area.height), label, card);
             Color ivory = IslandUiArt.Ivory;
-            card.normal.textColor = new Color(ivory.r, ivory.g, ivory.b, labelAlpha);
+            card.normal.textColor = IslandUiArt.Tone(new Color(ivory.r, ivory.g, ivory.b, labelAlpha));
             GUI.Label(area, label, card);
         }
     }

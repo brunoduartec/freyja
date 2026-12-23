@@ -1,5 +1,5 @@
 #if UNITY_EDITOR
-using System.Collections.Generic;
+using System.Linq;
 using Freyja.Environment;
 using UnityEditor;
 using UnityEngine;
@@ -8,7 +8,7 @@ namespace Freyja.EditorTools
 {
     /// <summary>
     /// Spec 209: amplia o alcance dos lampiões noturnos da ilha v3 e acrescenta postes nos vãos.
-    /// Idempotente: recria o grupo "Luzes externas 209" e mantém só as 63 luminárias originais no VillageNightLights.
+    /// Os postes são cópias do lampião da vila e, ao refazer, reaproveitam a própria entrada no VillageNightLights.
     /// </summary>
     public static class ExteriorNightLights209
     {
@@ -16,16 +16,17 @@ namespace Freyja.EditorTools
         private const int OriginalFixtureCount = 63;
         private const float LampRange = 12f;
         private const float LampIntensity = 2.1f;
-        private const string MaterialPath = "Assets/_Project/Art/Luz209/ExteriorNightLight209.mat";
+        private const string LanternName = "Lampião (v3 — cais_largo)";
+        private const string GlassName = "Vidro do lampião";
 
-        // Posições (x,z) nos vãos entre lampiões existentes; y vem do raycast para baixo.
+        // Posições (x,z) nos vãos entre lampiões existentes, na beira dos caminhos; y vem do terreno.
         private static readonly (string name, float x, float z, Color color)[] NewPosts =
         {
-            ("Poste 209 — cais meio", 382f, -37f, Amber),
-            ("Poste 209 — cais escada", 391f, -43f, Amber),
+            ("Poste 209 — cais meio", 383.5f, -41.5f, Amber),
+            ("Poste 209 — cais escada", 394.6f, -45.2f, Amber),
             ("Poste 209 — largo sul", 392f, -16f, Amber),
             ("Poste 209 — largo centro", 389f, -4f, Magenta),
-            ("Poste 209 — subida", 387f, 22f, Amber),
+            ("Poste 209 — subida", 389.2f, 17.8f, Amber),
             ("Poste 209 — praia oeste", 406f, -28f, Amber),
             ("Poste 209 — praia leste", 432f, -28f, Cyan),
         };
@@ -37,18 +38,11 @@ namespace Freyja.EditorTools
         [MenuItem("Freyja/Luz 209/Aplicar luzes externas")]
         public static void Apply()
         {
-            VillageNightLights vnl = null;
-            foreach (var candidate in Object.FindObjectsByType<VillageNightLights>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                if (candidate.transform.root.name.StartsWith("Ilha v3")) vnl = candidate;
+            var vnl = FindIslandLights();
             if (vnl == null) { Debug.LogError("209: VillageNightLights da ilha v3 não encontrado."); return; }
 
             var so = new SerializedObject(vnl);
             var fixtures = so.FindProperty("fixtures");
-
-            // Reverte execuções anteriores.
-            var old = vnl.transform.Find(GroupName);
-            if (old != null) Object.DestroyImmediate(old.gameObject);
-            if (fixtures.arraySize > OriginalFixtureCount) fixtures.arraySize = OriginalFixtureCount;
 
             // 1) Mais alcance nos lampiões existentes (luzes de poste: range 5.6, nightIntensity 2–2.7).
             int widened = 0;
@@ -62,66 +56,7 @@ namespace Freyja.EditorTools
                 widened++;
             }
 
-            // 2) Novos postes.
-            var material = GetOrCreateMaterial();
-            var group = new GameObject(GroupName).transform;
-            group.SetParent(vnl.transform, false);
-            group.position = Vector3.zero;
-            int placed = 0;
-            foreach (var p in NewPosts)
-            {
-                if (!Physics.Raycast(new Vector3(p.x, 120f, p.z), Vector3.down, out var hit, 300f, ~0, QueryTriggerInteraction.Ignore))
-                {
-                    Debug.LogWarning($"209: sem chão em ({p.x},{p.z}); {p.name} ignorado.");
-                    continue;
-                }
-
-                var post = new GameObject(p.name).transform;
-                post.SetParent(group, false);
-                post.position = hit.point;
-
-                var pole = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-                pole.name = "Haste";
-                Object.DestroyImmediate(pole.GetComponent<Collider>());
-                pole.transform.SetParent(post, false);
-                pole.transform.localScale = new Vector3(0.14f, 1.4f, 0.14f);
-                pole.transform.localPosition = new Vector3(0f, 1.4f, 0f);
-                pole.GetComponent<Renderer>().sharedMaterial = GetOrCreatePoleMaterial();
-
-                var lantern = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                lantern.name = "Vidro";
-                Object.DestroyImmediate(lantern.GetComponent<Collider>());
-                lantern.transform.SetParent(post, false);
-                lantern.transform.localScale = Vector3.one * 0.36f;
-                lantern.transform.localPosition = new Vector3(0f, 3.0f, 0f);
-                var renderer = lantern.GetComponent<Renderer>();
-                renderer.sharedMaterial = material;
-                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-
-                var lightGo = new GameObject("Luz local");
-                lightGo.transform.SetParent(post, false);
-                lightGo.transform.localPosition = new Vector3(0f, 3.1f, 0f);
-                var light = lightGo.AddComponent<Light>();
-                light.type = LightType.Point;
-                light.color = p.color;
-                light.range = LampRange;
-                light.intensity = 0f;
-                float nightIntensity = p.color == Amber ? LampIntensity : 1.1f;
-                light.range = p.color == Amber ? LampRange : 9f;
-                light.shadows = LightShadows.None;
-                light.enabled = false;
-
-                int index = fixtures.arraySize++;
-                var fx = fixtures.GetArrayElementAtIndex(index);
-                fx.FindPropertyRelative("source").objectReferenceValue = light;
-                var panes = fx.FindPropertyRelative("panes");
-                panes.arraySize = 1;
-                panes.GetArrayElementAtIndex(0).objectReferenceValue = renderer;
-                fx.FindPropertyRelative("nightIntensity").floatValue = nightIntensity;
-                fx.FindPropertyRelative("nightEmission").colorValue = p.color * 2.2f;
-                fx.FindPropertyRelative("delayHours").floatValue = 0f;
-                placed++;
-            }
+            int placed = PlacePosts(vnl, fixtures);
 
             so.ApplyModifiedProperties();
             EditorUtility.SetDirty(vnl);
@@ -129,31 +64,75 @@ namespace Freyja.EditorTools
             Debug.Log($"209: {widened} lampiões ampliados (range {LampRange}), {placed} postes novos.");
         }
 
-        private static Material GetOrCreatePoleMaterial()
+        [MenuItem("Freyja/Luz 209/Refazer só os postes")]
+        public static void RedoPosts()
         {
-            const string path = "Assets/_Project/Art/Luz209/PostePoste209.mat";
-            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (m != null) return m;
-            if (!AssetDatabase.IsValidFolder("Assets/_Project/Art/Luz209")) AssetDatabase.CreateFolder("Assets/_Project/Art", "Luz209");
-            m = new Material(Shader.Find("Standard")) { name = "PostePoste209" };
-            m.color = new Color(0.16f, 0.12f, 0.1f);
-            m.SetFloat("_Glossiness", 0.1f);
-            AssetDatabase.CreateAsset(m, path);
-            return m;
+            var vnl = FindIslandLights();
+            if (vnl == null) { Debug.LogError("209: VillageNightLights da ilha v3 não encontrado."); return; }
+            var so = new SerializedObject(vnl);
+            int placed = PlacePosts(vnl, so.FindProperty("fixtures"));
+            so.ApplyModifiedProperties();
+            EditorUtility.SetDirty(vnl);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(vnl.gameObject.scene);
+            Debug.Log($"209: {placed} postes refeitos.");
         }
 
-        private static Material GetOrCreateMaterial()
+        private static VillageNightLights FindIslandLights() =>
+            Object.FindObjectsByType<VillageNightLights>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .FirstOrDefault(v => v.transform.parent != null && v.transform.parent.name.StartsWith("Ilha v3"));
+
+        private static int PlacePosts(VillageNightLights vnl, SerializedProperty fixtures)
         {
-            var material = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
-            if (material != null) return material;
-            if (!AssetDatabase.IsValidFolder("Assets/_Project/Art/Luz209")) AssetDatabase.CreateFolder("Assets/_Project/Art", "Luz209");
-            material = new Material(Shader.Find("Standard")) { name = "ExteriorNightLight209" };
-            material.color = new Color(0.25f, 0.18f, 0.1f);
-            material.EnableKeyword("_EMISSION");
-            material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
-            material.SetColor("_EmissionColor", Color.black);
-            AssetDatabase.CreateAsset(material, MaterialPath);
-            return material;
+            Transform lantern = vnl.transform.Find(LanternName);
+            Terrain terrain = Terrain.activeTerrain;
+            if (lantern == null || terrain == null) { Debug.LogError("209: falta o lampião-modelo ou o terreno."); return 0; }
+
+            Transform group = vnl.transform.Find(GroupName);
+            if (group == null)
+            {
+                group = new GameObject(GroupName).transform;
+                group.SetParent(vnl.transform, false);
+                group.position = Vector3.zero;
+            }
+
+            Color glow = fixtures.GetArrayElementAtIndex(IndexOf(fixtures, lantern.GetComponentInChildren<Light>(true)))
+                .FindPropertyRelative("nightEmission").colorValue;
+            foreach (var p in NewPosts)
+            {
+                Transform old = group.Find(p.name);
+                int index = old != null ? IndexOf(fixtures, old.GetComponentInChildren<Light>(true)) : -1;
+                if (index < 0) index = fixtures.arraySize++;
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+
+                Transform post = Object.Instantiate(lantern.gameObject, group).transform;
+                post.name = p.name;
+                float ground = terrain.SampleHeight(new Vector3(p.x, 0f, p.z)) + terrain.transform.position.y;
+                post.SetPositionAndRotation(new Vector3(p.x, ground - 0.02f, p.z), Quaternion.identity);
+
+                bool amber = p.color == Amber;
+                var light = post.GetComponentInChildren<Light>(true);
+                light.color = p.color;
+                light.range = amber ? LampRange : 9f;
+                light.intensity = 0f;
+                light.enabled = false;
+
+                var fixture = fixtures.GetArrayElementAtIndex(index);
+                fixture.FindPropertyRelative("source").objectReferenceValue = light;
+                var panes = fixture.FindPropertyRelative("panes");
+                panes.arraySize = 1;
+                panes.GetArrayElementAtIndex(0).objectReferenceValue = post.Find(GlassName).GetComponent<Renderer>();
+                fixture.FindPropertyRelative("nightIntensity").floatValue = amber ? LampIntensity : 1.1f;
+                fixture.FindPropertyRelative("nightEmission").colorValue = amber ? glow : p.color * glow.maxColorComponent;
+                fixture.FindPropertyRelative("delayHours").floatValue = 0f;
+            }
+            return NewPosts.Length;
+        }
+
+        private static int IndexOf(SerializedProperty fixtures, Light light)
+        {
+            for (int i = 0; light != null && i < fixtures.arraySize; i++)
+                if (fixtures.GetArrayElementAtIndex(i).FindPropertyRelative("source").objectReferenceValue == light) return i;
+            return -1;
         }
     }
 }

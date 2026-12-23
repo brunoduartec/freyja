@@ -24,8 +24,7 @@ public static partial class BuildTerrain174
     static GameObject SceneRoot(string name) => SceneManager.GetActiveScene().GetRootGameObjects().FirstOrDefault(g => g.name == name);
 
     // ---------- mar ----------
-    // Mesmo material da ilha atual. O plano atual cobre x de −300 a 300; este começa em x = 300 (ondas em
-    // coordenadas de mundo, sem emenda) e cobre a v3 com sobra. As cristas da costa (_Coast) só existem na ilha atual.
+    // Mesmo material da ilha antiga, com ondas em coordenadas de mundo. As cristas da costa (_Coast) só existiam nela.
     static void SeaV3()
     {
         // Mesma malha densa do mar atual (SeaGrid, 10 × 10 m, 241 × 241 vértices): com o Plane do Unity (10 × 10 quads)
@@ -34,12 +33,12 @@ public static partial class BuildTerrain174
         go.AddComponent<MeshFilter>().sharedMesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/Art/Environment/Water/Mar049/SeaGrid.asset");
         go.AddComponent<MeshRenderer>();
         go.transform.SetParent(root, false);
-        // Rodada 3: 800 × 1050 m (x 300–1100), para a borda do plano não aparecer nas vistas de longe.
-        go.transform.position = new Vector3(700, 0, 25); go.transform.localScale = new Vector3(80, 60, 105);
+        // 800 × 1050 m centrados na ilha (x 0–800): a câmera vê 150 m, e a borda não aparece de nenhum lado.
+        go.transform.position = new Vector3(400, 0, 25); go.transform.localScale = new Vector3(80, 60, 105);
         var r = go.GetComponent<MeshRenderer>(); r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(SeaMat);
         go.layer = 0; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true;
         SeabedSkirt();
-        ambienteRep["mar"] = "plano 800 × 1050 m (x 300–1100), material IslandWaterMain, fundo em rampa em volta do terreno";
+        ambienteRep["mar"] = "plano 800 × 1050 m (x 0–800), material IslandWaterMain, fundo em rampa em volta do terreno";
     }
 
     // O mar da ilha atual tinge pela profundidade (_CameraDepthTexture): fundo raso fica claro, fundo distante fica escuro.

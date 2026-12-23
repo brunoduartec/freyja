@@ -447,7 +447,7 @@ namespace Freyja.Prototype
         {
             Destroy(columnShade);
             Destroy(catMinimapDrawing);
-            foreach (Texture2D portrait in tonedPortraits) Destroy(portrait);
+            foreach (Texture2D portrait in portraits.Values) Destroy(portrait);
             Destroy(focusBackground);
             DestroyNotebookStyles();
         }
@@ -557,14 +557,14 @@ namespace Freyja.Prototype
         {
             if (inventoryTitle != null) return;
 
-            inventoryPouch = Resources.Load<Texture2D>("IslandUI/InventoryPouch");
-            floatIcon = Resources.Load<Texture2D>("IslandUI/InventoryFloat");
-            spoolIcon = Resources.Load<Texture2D>("IslandUI/InventorySpool");
+            inventoryPouch = IslandUiArt.Image("InventoryPouch");
+            floatIcon = IslandUiArt.Image("InventoryFloat");
+            spoolIcon = IslandUiArt.Image("InventorySpool");
             inventoryName = new GUIStyle(GUI.skin.label)
             {
                 font = IslandUiArt.Serif, fontSize = 24, alignment = TextAnchor.MiddleLeft, wordWrap = true
             };
-            inventoryName.normal.textColor = IslandUiArt.Ink;
+            inventoryName.normal.textColor = IslandUiArt.Tone(IslandUiArt.Ink);
             inventoryTitle = new GUIStyle(inventoryName) { fontSize = 43, fontStyle = FontStyle.Bold };
             inventoryQuantity = new GUIStyle(inventoryName) { alignment = TextAnchor.MiddleRight, fontSize = 27 };
             inventoryBack = new GUIStyle(GUI.skin.button)
@@ -573,7 +573,7 @@ namespace Freyja.Prototype
             };
             inventoryBack.normal.background = focusBackground;
             inventoryBack.hover.background = inventoryBack.active.background = focusBackground;
-            inventoryBack.normal.textColor = IslandUiArt.Ivory;
+            inventoryBack.normal.textColor = IslandUiArt.Tone(IslandUiArt.Ivory);
             inventoryBack.hover.textColor = inventoryBack.active.textColor = Color.white;
         }
 
@@ -581,7 +581,7 @@ namespace Freyja.Prototype
         {
             if (promptStyle != null) return;
             promptStyle = new GUIStyle(GUI.skin.box) { fontSize = 17, alignment = TextAnchor.MiddleCenter };
-            promptStyle.normal.textColor = new Color(0.92f, 0.93f, 0.87f);
+            promptStyle.normal.textColor = IslandUiArt.Tone(new Color(0.92f, 0.93f, 0.87f));
 
             focusBackground = CreateSwatch(new Color(0.17f, 0.32f, 0.40f, 0.94f));
             InitializeConversationStyles();
@@ -590,7 +590,7 @@ namespace Freyja.Prototype
         private static Texture2D CreateSwatch(Color color)
         {
             var texture = new Texture2D(1, 1, TextureFormat.RGBA32, false);
-            texture.SetPixel(0, 0, color);
+            texture.SetPixel(0, 0, IslandUiArt.Tone(color));
             texture.Apply(false, true);
             return texture;
         }

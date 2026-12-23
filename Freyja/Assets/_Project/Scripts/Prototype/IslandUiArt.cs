@@ -14,12 +14,49 @@ namespace Freyja.Prototype
         private static Texture2D bottom;
         private static Texture2D side;
 
+        // Em espaço linear o IMGUI entrega a cor já codificada e a tela a codifica de novo: tudo clareia.
+        // Toda cor e imagem da interface passa por aqui antes de ser desenhada.
+        internal static Color Tone(Color color) => Linear ? color.linear : color;
+
+        private static bool Linear => QualitySettings.activeColorSpace == ColorSpace.Linear;
+
+        internal static void Tone(Color32[] pixels)
+        {
+            if (!Linear) return;
+            var table = new byte[256];
+            for (int i = 0; i < table.Length; i++)
+                table[i] = (byte)Mathf.RoundToInt(Mathf.GammaToLinearSpace(i / 255f) * 255f);
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                Color32 pixel = pixels[i];
+                pixels[i] = new Color32(table[pixel.r], table[pixel.g], table[pixel.b], pixel.a);
+            }
+        }
+
+        /// <summary>Imagem de Resources/IslandUI pronta para o IMGUI. Precisa de Read/Write ligado no import.</summary>
+        internal static Texture2D Image(string resource)
+        {
+            var source = Resources.Load<Texture2D>("IslandUI/" + resource);
+            if (source == null) return null;
+
+            Color32[] pixels = source.GetPixels32();
+            Tone(pixels);
+            var toned = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false)
+            {
+                name = source.name, wrapMode = TextureWrapMode.Clamp
+            };
+            toned.SetPixels32(pixels);
+            toned.Apply(false, true);
+            Resources.UnloadAsset(source);
+            return toned;
+        }
+
         internal static Font Serif => serif != null ? serif : serif = Resources.Load<Font>("IslandUI/CrimsonText-Regular");
 
         internal static void Page(Rect area, bool spread)
         {
             if (notebook == null)
-                notebook = Resources.Load<Texture2D>("IslandUI/FieldNotebook");
+                notebook = Image("FieldNotebook");
             Fill(new Rect(area.x + 4, area.y + 6, area.width, area.height), new Color(0, 0, 0, .43f));
             if (notebook == null)
                 Fill(area, Paper);
@@ -32,9 +69,9 @@ namespace Freyja.Prototype
         internal static void OpeningBook(Rect resting, float viewportHeight, float progress)
         {
             if (notebook == null)
-                notebook = Resources.Load<Texture2D>("IslandUI/FieldNotebook");
+                notebook = Image("FieldNotebook");
             if (notebookCover == null)
-                notebookCover = Resources.Load<Texture2D>("IslandUI/FieldNotebookCover");
+                notebookCover = Image("FieldNotebookCover");
 
             float rise = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, .44f, progress));
             float turn = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.24f, 1f, progress));
@@ -85,7 +122,7 @@ namespace Freyja.Prototype
         internal static void Fill(Rect rect, Color tint)
         {
             Color color = GUI.color;
-            GUI.color = tint;
+            GUI.color = Tone(tint);
             GUI.DrawTexture(rect, Texture2D.whiteTexture);
             GUI.color = color;
         }
@@ -113,7 +150,7 @@ namespace Freyja.Prototype
             for (int i = 0; i < size; i++)
             {
                 float alpha = 0.93f * (1f - Mathf.SmoothStep(0, 1, i / (size - 1f)));
-                image.SetPixel(horizontal ? i : 0, horizontal ? 0 : i, new Color(.026f, .038f, .05f, alpha));
+                image.SetPixel(horizontal ? i : 0, horizontal ? 0 : i, Tone(new Color(.026f, .038f, .05f, alpha)));
             }
             image.Apply(false, true);
             return image;

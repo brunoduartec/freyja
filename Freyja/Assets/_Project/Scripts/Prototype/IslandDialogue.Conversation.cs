@@ -38,17 +38,12 @@ namespace Freyja.Prototype
         private readonly List<ConversationLine> conversationLines = new();
         private readonly HashSet<Topic> askedTopics = new();
         private readonly Dictionary<string, Texture2D> portraits = new();
-        private readonly List<Texture2D> tonedPortraits = new();
         private int currentExchange;
         private int focusedChoice;
         private Vector2 conversationScroll;
         private bool followLatestLine;
         private GUIStyle lineName, lineText, lineQuestion, lineStamp, choiceText, choiceAsked, choiceNumber, choiceExit;
         private Texture2D columnShade;
-        private bool linearProject;
-
-        // No espaço linear a IMGUI sai codificada duas vezes e clareia; compensa só nesta coluna.
-        private Color Tone(Color color) => linearProject ? color.linear : color;
 
         private static float ColumnRight(float width) => Mathf.Min(ColumnMaxRight, width * ColumnMaxShare);
 
@@ -174,7 +169,7 @@ namespace Freyja.Prototype
             for (int i = 0; i < topics; i++) blockHeight += ChoiceHeight(AvailableTopic(i), textWidth);
 
             var block = new Rect(area.x, area.yMax - blockHeight, area.width, blockHeight);
-            DrawCard(block, Tone(ChoiceInk));
+            DrawCard(block, ChoiceInk);
             float y = block.y + inset;
             for (int i = 0; i < topics; i++)
             {
@@ -182,7 +177,7 @@ namespace Freyja.Prototype
                 var row = new Rect(block.x + inset, y, rowWidth, ChoiceHeight(topic, textWidth));
                 bool asked = askedTopics.Contains(topic);
                 if (!asked && (i == focusedChoice || row.Contains(Event.current.mousePosition)))
-                    IslandUiArt.Fill(row, Tone(FocusInk));
+                    IslandUiArt.Fill(row, FocusInk);
                 GUI.Label(new Rect(row.x, row.y, numberWidth, row.height), (i + 1).ToString(), choiceNumber);
                 GUI.Label(new Rect(row.x + numberWidth, row.y, textWidth, row.height), topic.Question,
                     asked ? choiceAsked : choiceText);
@@ -194,14 +189,14 @@ namespace Freyja.Prototype
                 y += row.height;
             }
 
-            IslandUiArt.Fill(new Rect(block.x + inset, y + 2f, rowWidth, 1f), Tone(new Color(0.98f, 0.93f, 0.85f, 0.2f)));
+            IslandUiArt.Fill(new Rect(block.x + inset, y + 2f, rowWidth, 1f), new Color(0.98f, 0.93f, 0.85f, 0.2f));
             y += 5f;
             var evidence = new Rect(block.x + inset, y, rowWidth * 0.5f, actionHeight);
             var exit = new Rect(evidence.xMax, y, rowWidth * 0.5f, actionHeight);
             if (focusedChoice == topics || evidence.Contains(Event.current.mousePosition))
-                IslandUiArt.Fill(evidence, Tone(FocusInk));
+                IslandUiArt.Fill(evidence, FocusInk);
             if (focusedChoice == topics + 1 || exit.Contains(Event.current.mousePosition))
-                IslandUiArt.Fill(exit, Tone(FocusInk));
+                IslandUiArt.Fill(exit, FocusInk);
             choiceExit.alignment = TextAnchor.MiddleLeft;
             if (GUI.Button(evidence, "Mostrar pista", choiceExit))
             {
@@ -259,7 +254,7 @@ namespace Freyja.Prototype
             if (overflow <= 1f) return;
             float thumb = Mathf.Max(24f, area.height * area.height / contentHeight);
             float offset = (area.height - thumb) * (conversationScroll.y / overflow);
-            IslandUiArt.Fill(new Rect(area.x - 9f, area.y + offset, 2f, thumb), Tone(new Color(0.98f, 0.93f, 0.85f, 0.6f)));
+            IslandUiArt.Fill(new Rect(area.x - 9f, area.y + offset, 2f, thumb), new Color(0.98f, 0.93f, 0.85f, 0.6f));
         }
 
         private float LineHeight(ConversationLine line, float width, bool portrait)
@@ -279,14 +274,14 @@ namespace Freyja.Prototype
             Color previous = GUI.color;
             float shown = Mathf.Clamp01((Time.unscaledTime - line.AddedAt) / 0.2f);
             float light = past ? 0.7f : 1f;
-            Color tint = Tone(new Color(light, light, light, shown));
-            GUI.color = tint;
+            var tint = new Color(light, light, light, shown);
+            GUI.color = IslandUiArt.Tone(tint);
             float height = LineHeight(line, width, portrait);
 
             if (line.Kind == LineKind.Question)
             {
                 var bubble = new Rect(PortraitGutter + 22f, y, width - PortraitGutter - 22f, height);
-                DrawCard(bubble, Tone(QuestionInk) * tint);
+                DrawCard(bubble, QuestionInk * tint);
                 GUI.Label(new Rect(bubble.x + PaddingX, y, bubble.width - PaddingX * 2f, height), line.Text, lineQuestion);
                 GUI.color = previous;
                 return;
@@ -294,9 +289,9 @@ namespace Freyja.Prototype
 
             bool observation = line.Kind == LineKind.Observation;
             var card = new Rect(PortraitGutter, y, width - PortraitGutter, height);
-            DrawCard(card, Tone(observation ? ObservationPaper : SpeechPaper) * tint);
+            DrawCard(card, (observation ? ObservationPaper : SpeechPaper) * tint);
             if (observation)
-                IslandUiArt.Fill(new Rect(card.x, card.y, 3.5f, card.height), Tone(IslandUiArt.Blue) * tint);
+                IslandUiArt.Fill(new Rect(card.x, card.y, 3.5f, card.height), IslandUiArt.Blue * tint);
 
             float x = card.x + PaddingX;
             float inner = card.width - PaddingX * 2f;
@@ -307,7 +302,7 @@ namespace Freyja.Prototype
             if (line.Registered)
             {
                 float stampY = y + PaddingY + nameHeight + textHeight + 3f;
-                IslandUiArt.Fill(new Rect(x, stampY, inner, 1f), Tone(new Color(0.25f, 0.38f, 0.46f, 0.5f)) * tint);
+                IslandUiArt.Fill(new Rect(x, stampY, inner, 1f), new Color(0.25f, 0.38f, 0.46f, 0.5f) * tint);
                 GUI.Label(new Rect(x, stampY + 3f, inner, lineStamp.lineHeight + 3f), "Registrado no caderno"
                     + (observation ? string.Empty : " · depoimento"), lineStamp);
             }
@@ -316,7 +311,7 @@ namespace Freyja.Prototype
             if (face != null)
             {
                 var frame = new Rect(0f, y, PortraitWidth, PortraitHeight);
-                DrawCard(frame, Tone(IslandUiArt.Ivory) * tint);
+                DrawCard(frame, IslandUiArt.Ivory * tint);
                 GUI.DrawTexture(new Rect(frame.x + 2.5f, frame.y + 2.5f, frame.width - 5f, frame.height - 5f),
                     face, ScaleMode.ScaleAndCrop);
             }
@@ -333,34 +328,16 @@ namespace Freyja.Prototype
         private Texture2D PortraitOf(Resident resident)
         {
             if (!portraits.TryGetValue(resident.Portrait, out Texture2D portrait))
-                portraits[resident.Portrait] = portrait = LoadPortrait(resident.Portrait);
+                portraits[resident.Portrait] = portrait = IslandUiArt.Image(resident.Portrait);
             return portrait;
-        }
-
-        private Texture2D LoadPortrait(string resource)
-        {
-            var source = Resources.Load<Texture2D>("IslandUI/" + resource);
-            if (source == null || !linearProject) return source;
-
-            Color[] pixels = source.GetPixels();
-            for (int i = 0; i < pixels.Length; i++) pixels[i] = Tone(pixels[i]);
-            var toned = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false)
-            {
-                wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave
-            };
-            toned.SetPixels(pixels);
-            toned.Apply(false, true);
-            tonedPortraits.Add(toned);
-            return toned;
         }
 
         private void InitializeConversationStyles()
         {
-            linearProject = QualitySettings.activeColorSpace == ColorSpace.Linear;
             GUIStyle Label(Color color, TextAnchor alignment = TextAnchor.UpperLeft, bool wrap = true)
             {
                 var style = new GUIStyle { font = IslandUiArt.Serif, alignment = alignment, wordWrap = wrap };
-                style.normal.textColor = Tone(color);
+                style.normal.textColor = IslandUiArt.Tone(color);
                 return style;
             }
 
@@ -378,7 +355,7 @@ namespace Freyja.Prototype
             const int size = 64;
             columnShade = new Texture2D(size, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
             for (int x = 0; x < size; x++)
-                columnShade.SetPixel(x, 0, Tone(new Color(0.055f, 0.086f, 0.11f,
+                columnShade.SetPixel(x, 0, IslandUiArt.Tone(new Color(0.055f, 0.086f, 0.11f,
                     0.6f * (1f - Mathf.SmoothStep(0f, 1f, x / (size - 1f))))));
             columnShade.Apply(false, true);
         }

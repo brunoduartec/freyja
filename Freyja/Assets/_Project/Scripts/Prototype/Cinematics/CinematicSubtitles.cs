@@ -49,7 +49,7 @@ namespace Freyja.Prototype.Cinematics
             hint ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.LowerRight };
             hint.fontSize = Mathf.RoundToInt(Screen.height * .03f);
             Color ivory = IslandUiArt.Ivory;
-            hint.normal.textColor = new Color(ivory.r, ivory.g, ivory.b, visible);
+            hint.normal.textColor = IslandUiArt.Tone(new Color(ivory.r, ivory.g, ivory.b, visible));
             float margin = Screen.height * .04f;
             GUI.Label(new Rect(0f, 0f, Screen.width - margin, Screen.height - margin), "Espaço para pular", hint);
         }
@@ -57,9 +57,9 @@ namespace Freyja.Prototype.Cinematics
         private static void ShadowLabel(Rect area, string text, GUIStyle style, Color color, float alpha)
         {
             float offset = Mathf.Max(1f, Screen.height * .003f);
-            style.normal.textColor = new Color(Night.r, Night.g, Night.b, alpha * .85f);
+            style.normal.textColor = IslandUiArt.Tone(new Color(Night.r, Night.g, Night.b, alpha * .85f));
             GUI.Label(new Rect(area.x + offset, area.y + offset, area.width, area.height), text, style);
-            style.normal.textColor = new Color(color.r, color.g, color.b, alpha);
+            style.normal.textColor = IslandUiArt.Tone(new Color(color.r, color.g, color.b, alpha));
             GUI.Label(area, text, style);
         }
     }

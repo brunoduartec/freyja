@@ -49,6 +49,15 @@ float Shaft(float3 eye, float3 ray, float distance, float3 source, float width)
     return visible * span * (1 - smoothstep(0,r,separation)) * smoothstep(.01,.15,denom);
 }
 
+// The sea is transparent and writes no depth. Walk back from what is behind it to its
+// surface, so the open sea gets the same mist as the water over the seabed.
+float2 MistPoint(float3 p, float3 view, float d)
+{
+    float3 ray = mul((float3x3)_ProofCameraToWorld, lerp(view / max(d,.001), float3(0,0,-1), _ProofView.z));
+    float back = p.y < 0 && ray.y < -.0001 ? p.y / ray.y : 0;
+    return float2(max(0, p.y), d - back);
+}
+
 float3 IslandAir(float3 color, float2 uv)
 {
     if (_FreyjaWeather.x + _FreyjaWeather.y + _FreyjaWeather.w <= 0) return color;
@@ -63,15 +72,16 @@ float3 IslandAir(float3 color, float2 uv)
     float3 view = ViewPos(uv,d);
     float3 p = mul(_ProofCameraToWorld,float4(view,1)).xyz;
     float3 normal = normalize(cross(ddx(p),ddy(p)) + float3(0,1e-8,0));
-    if (d >= _ProjectionParams.z * .999) return color;
-    if (_FreyjaWeather.w > 0) color *= RockDetail(p,normal);
-    if (_FreyjaWeather.x > 0)
+    bool open = d >= _ProjectionParams.z * .999;
+    if (_FreyjaWeather.x > 0 && (!open || p.y < 0))
     {
-        // The sea is transparent. Limit mist density at its surface, not at the seabed.
-        float low = 1 - smoothstep(.1,3.8,max(0,p.y));
-        float range = smoothstep(lerp(4,16,_ProofView.z),lerp(28,31,_ProofView.z),d);
+        float2 mist = MistPoint(p,view,d); // height, distance
+        float low = 1 - smoothstep(.1,3.8,mist.x);
+        float range = smoothstep(lerp(4,16,_ProofView.z),lerp(28,31,_ProofView.z),mist.y);
         color = lerp(color,_FreyjaMist,low * range * _FreyjaWeather.x);
     }
+    if (open) return color;
+    if (_FreyjaWeather.w > 0) color *= RockDetail(p,normal);
     if (_FreyjaWeather.y > 0 && _FreyjaCrown.w > 0)
     {
         float3 ray = lerp(normalize(view),float3(0,0,-1),_ProofView.z);

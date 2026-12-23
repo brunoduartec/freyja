@@ -337,8 +337,8 @@ namespace Freyja.Prototype
             float unit = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
             Color previous = GUI.color;
             GUI.color = new Color(1, 1, 1, Mathf.Clamp01(objectiveSeconds * 2f));
-            objectiveTitle ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = IslandUiArt.Blue } };
-            objectiveText ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = Ivory }, wordWrap = true };
+            objectiveTitle ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = IslandUiArt.Tone(IslandUiArt.Blue) } };
+            objectiveText ??= new GUIStyle { font = IslandUiArt.Serif, normal = { textColor = IslandUiArt.Tone(Ivory) }, wordWrap = true };
             objectiveTitle.fontSize = Mathf.RoundToInt(20 * unit);
             objectiveText.fontSize = Mathf.RoundToInt(18 * unit);
             var objective = new GUIContent(dialogue.PierObjective);
@@ -439,7 +439,7 @@ namespace Freyja.Prototype
             Color previous = GUI.color;
             Color ink = style.normal.textColor;
             GUI.color = new Color(1f, 1f, 1f, alpha * .55f);
-            style.normal.textColor = new Color(.026f, .038f, .05f, 1f);
+            style.normal.textColor = IslandUiArt.Tone(new Color(.026f, .038f, .05f, 1f));
             GUI.Label(new Rect(area.x + 1.5f, area.y + 2f, area.width, area.height), text, style);
             GUI.color = new Color(1f, 1f, 1f, alpha);
             style.normal.textColor = ink;
@@ -587,10 +587,7 @@ namespace Freyja.Prototype
 
         private static void Begin(Rect bounds, Color background)
         {
-            Color previous = GUI.color;
-            GUI.color = background;
-            GUI.DrawTexture(bounds, Texture2D.whiteTexture);
-            GUI.color = previous;
+            IslandUiArt.Fill(bounds, background);
             GUILayout.BeginArea(new Rect(bounds.x+24, bounds.y+18, bounds.width-48, bounds.height-36));
         }
 
@@ -615,14 +612,14 @@ namespace Freyja.Prototype
             buttonTexture = Swatch(new Color32(25, 51, 67, 255));
             button = new GUIStyle(GUI.skin.button) { fontSize = 18, fixedHeight = 38 };
             button.normal.background = buttonTexture;
-            button.normal.textColor = button.hover.textColor = button.focused.textColor = Ivory;
+            button.normal.textColor = button.hover.textColor = button.focused.textColor = IslandUiArt.Tone(Ivory);
             button.hover.background = button.focused.background = button.active.background = focusTexture;
         }
 
         private static Texture2D Swatch(Color color)
         {
             var texture = new Texture2D(1, 1);
-            texture.SetPixel(0, 0, color);
+            texture.SetPixel(0, 0, IslandUiArt.Tone(color));
             texture.Apply();
             return texture;
         }
@@ -630,7 +627,7 @@ namespace Freyja.Prototype
         private static GUIStyle MakeLabel(int size, Color color, FontStyle weight)
         {
             var style = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = weight, wordWrap = true };
-            style.normal.textColor = color;
+            style.normal.textColor = IslandUiArt.Tone(color);
             return style;
         }
 

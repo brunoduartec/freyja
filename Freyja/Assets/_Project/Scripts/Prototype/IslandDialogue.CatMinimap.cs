@@ -128,7 +128,7 @@ namespace Freyja.Prototype
             Fill(box, PaperLight);
             Fill(new Rect(box.x + 2f, box.y + 2f, diameter - 4f, diameter - 4f), BlueInk);
             Fill(new Rect(box.x + 3f, box.y + 3f, diameter - 6f, diameter - 6f), ink);
-            catPinLabel.normal.textColor = ink.r > 210 ? BlueInk : PaperLight;
+            catPinLabel.normal.textColor = IslandUiArt.Tone(ink.r > 210 ? BlueInk : PaperLight);
             GUI.Label(box, symbol, catPinLabel);
         }
 

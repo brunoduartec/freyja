@@ -249,6 +249,7 @@ namespace Freyja.Prototype
                 wrapMode = TextureWrapMode.Clamp,
                 hideFlags = HideFlags.HideAndDontSave
             };
+            IslandUiArt.Tone(pixels);
             drawing.SetPixels32(pixels);
             drawing.Apply(false, true);
             return drawing;
