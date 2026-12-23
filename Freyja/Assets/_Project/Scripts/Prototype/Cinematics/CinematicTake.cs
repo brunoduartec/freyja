@@ -127,7 +127,9 @@ namespace Freyja.Prototype.Cinematics
             foreach (Collider body in item.GetComponentsInChildren<Collider>()) body.enabled = false;
             if (item.TryGetComponent(out ReadableClue clue)) clue.enabled = false;
             if (holder == null) return item.transform;
-            if (prop.Hand == CinematicScript.Hand.Both) holder.Hold(item.transform, prop.Position, rotation, prop.FoldUntil);
+            if (prop.Hand == CinematicScript.Hand.Oar) holder.HoldOar(item.transform);
+            else if (prop.Hand == CinematicScript.Hand.Side) holder.Hold(item.transform, prop.Position, rotation, 0f, true);
+            else if (prop.Hand == CinematicScript.Hand.Both) holder.Hold(item.transform, prop.Position, rotation, prop.FoldUntil);
             else holder.HoldOneHanded(item.transform, prop.Position, rotation, prop.Hand == CinematicScript.Hand.Right);
             return item.transform;
         }
@@ -190,6 +192,9 @@ namespace Freyja.Prototype.Cinematics
                     break;
                 case CinematicScript.Move.Hug:
                     actor.Hug(Actor(beat.TargetRole), beat.Seconds);
+                    break;
+                case CinematicScript.Move.Put:
+                    actor.Put(At(beat.Target), turn * Quaternion.Euler(0f, beat.Yaw, 0f), beat.Seconds);
                     break;
                 case CinematicScript.Move.Sleeve:
                     actor.Sleeve(beat.Seconds);

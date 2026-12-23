@@ -44,10 +44,12 @@ namespace Freyja.Prototype.Cinematics
             Row,
             /// <summary>Abraça <see cref="Beat.TargetRole"/> por <see cref="Beat.Seconds"/>.</summary>
             Hug,
-            /// <summary>A mão esquerda ajeita a manga direita.</summary>
+            /// <summary>A mão direita ajeita a manga esquerda, onde vai a tira.</summary>
             Sleeve,
             /// <summary>O animal salta do ombro ao de <see cref="Beat.TargetRole"/> ou ao chão, em <see cref="Beat.Target"/>.</summary>
-            Leap
+            Leap,
+            /// <summary>Pousa em <see cref="Beat.Target"/> o que tem entre as mãos ou pendurado na direita.</summary>
+            Put
         }
 
         [Serializable]
@@ -85,7 +87,11 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>Aberto na mão esquerda, na altura do peito.</summary>
             Left,
             /// <summary>Na mão direita; só aparece quando ela o arranca (<see cref="Move.Tear"/>).</summary>
-            Right
+            Right,
+            /// <summary>Pendurado na mão direita, com o braço solto.</summary>
+            Side,
+            /// <summary>Um par: o primeiro é o remo esquerdo, o segundo o direito. Mexem com <see cref="Move.Row"/>.</summary>
+            Oar
         }
 
         [Serializable]

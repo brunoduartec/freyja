@@ -39,7 +39,7 @@ Legenda: ✅ existe · 🎬 cinematic nova · 🌍 evento no mundo. **P1** é o 
 | --- | --- | --- | --- | --- | --- |
 | C01 ✅ | Trinta e três | Depois do galo | Contagem e aviso | Examinar o aviso (M01) | P1 (ajustar) |
 | C02 ✅ | Discussão no cais | Primeira vez que o aviso fecha | Artur quer o aviso fora do quadro | Falar com Nuno | P1 (ajustar) |
-| E01 🌍 | A tira azul | Primeira passagem pela escadaria | Ivo para de carregar pedras, ajeita a tira azul e olha o mar. Luana o chama para almoçar e ele não vai | Falar com Ivo ou Luana (C1) | P1 |
+| E01 ✅ | A tira azul | Primeira passagem pela escadaria | Ivo para de carregar pedras, ajeita a tira azul e olha o mar. Luana o chama para almoçar e ele não vai | Falar com Ivo ou Luana (C1) | P1 |
 | C03 ✅ | A rede de Celina | Primeira entrada no largo depois de C02, das 7h às 17h | Rosa dobra uma rede, para ao ver os três e diz: “A Celina deixou essa por terminar. Era um dia de sol como hoje.” | Caso Celina (M04) | P1 |
 | C04 ✅ | A folha rasgada | Das 11h às 15h (ou antes, ao terminar a volta da [M01](specs/233-primeira-missao-guiada/spec.md)), depois de C02, com o jogador no cais (se ele estiver longe, a folha aparece às 15h, sem câmera) | Artur rasga uma folha do caderno do cais e ordena a Caio: “Volta pro barco.” Caio: “Pai, eu moro aqui.” Ele sai cabisbaixo. A folha fica no chão | Abre a M02: comparar os riscos com quem está em terra (C3) | P1 |
 | E02 ✅ | Caio na horta | Depois de C04, vista ou não, até as 19h | Caio caminha do cais ao canteiro de Mauro e se ajoelha para dar comida ao lagarto; ficam pegadas e uma fruta mordida | Seguir Caio e achar o lagarto (C4) | P1 |

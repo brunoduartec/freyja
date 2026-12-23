@@ -46,6 +46,8 @@ namespace Freyja.Prototype.Cinematics
         internal LizardKeeper Lizard { get; private set; }
         /// <summary>Dias, entregas e mortes (spec 237).</summary>
         internal CampaignDirector Campaign { get; private set; }
+        // Além disto, a legenda da cena ao vivo não alcança o jogador.
+        private const float EarshotRadius = 14f;
         // Cena sem câmera, com o jogador no controle.
         private CinematicTake live;
         private CinematicScript liveScript;
@@ -322,7 +324,9 @@ namespace Freyja.Prototype.Cinematics
         private void OnGUI()
         {
             if (Event.current.type != EventType.Repaint) return;
-            if (live != null && !session.IsModalOpen) CinematicSubtitles.Draw(live.Lines, live.Elapsed);
+            if (live != null && !session.IsModalOpen && panels.Player != null &&
+                (panels.Player.position - liveScript.Anchor).sqrMagnitude <= EarshotRadius * EarshotRadius)
+                CinematicSubtitles.Draw(live.Lines, live.Elapsed, .1f);
             if (!IsPlaying && shade <= 0f) return;
             GUI.depth = -110;
             if (shade > 0f)

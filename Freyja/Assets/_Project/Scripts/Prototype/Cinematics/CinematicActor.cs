@@ -263,8 +263,10 @@ namespace Freyja.Prototype.Cinematics
         }
 
         /// <summary>Segura um objeto esticado entre as mãos (eixo X do objeto: da mão esquerda à direita).</summary>
-        public void Hold(Transform item, Vector3 offset, Quaternion rotation, float foldFor = 0f)
+        /// <param name="hanging">Pende só da mão direita.</param>
+        public void Hold(Transform item, Vector3 offset, Quaternion rotation, float foldFor = 0f, bool hanging = false)
         {
+            heldHanging = hanging;
             foldTime = 0f;
             foldSeconds = foldFor;
             foldWeight = foldFor > 0f ? 1f : 0f;
@@ -302,9 +304,55 @@ namespace Freyja.Prototype.Cinematics
             hand.rotation = grip;
         }
 
+        private bool heldHanging;
+        private Vector3 putFrom, putTo;
+        private Quaternion putTurn, putEnd;
+        private float putTime, putSeconds;
+        private readonly System.Collections.Generic.List<Transform> oars = new System.Collections.Generic.List<Transform>();
+
+        /// <summary>Pousa o objeto das mãos num ponto do mundo e o deixa lá.</summary>
+        public void Put(Vector3 point, Quaternion rotation, float seconds)
+        {
+            if (held == null) return;
+            putFrom = held.position;
+            putTurn = held.rotation;
+            putTo = point;
+            putEnd = rotation;
+            putSeconds = Mathf.Max(seconds, .01f);
+            putTime = 0f;
+        }
+
+        public void HoldOar(Transform oar) => oars.Add(oar);
+
+        // O punho do remo acompanha a mão; a forqueta, na borda do barco, é o eixo.
+        private void MoveOars()
+        {
+            for (int i = 0; i < oars.Count && i < 2; i++)
+            {
+                if (oars[i] == null) continue;
+                Vector3 pivot = transform.TransformPoint(new Vector3(i == 0 ? -.62f : .62f, .5f, .38f));
+                Vector3 hand = (i == 0 ? leftHand : rightHand).position;
+                oars[i].SetPositionAndRotation(pivot, Quaternion.LookRotation(pivot - hand, Vector3.up));
+            }
+        }
+
         private void Carry()
         {
             if (held == null || leftHand == null || rightHand == null) return;
+            if (putSeconds > 0f)
+            {
+                putTime += Time.deltaTime;
+                float down = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(putTime / putSeconds));
+                held.SetPositionAndRotation(Vector3.Lerp(putFrom, putTo, down), Quaternion.Slerp(putTurn, putEnd, down));
+                return;
+            }
+            if (heldHanging)
+            {
+                Vector3 grip = Vector3.Lerp(rightHand.position, animator.GetBoneTransform(HumanBodyBones.RightMiddleProximal).position, .8f);
+                held.SetPositionAndRotation(grip + transform.rotation * heldOffset, transform.rotation * heldRotation);
+                HandPose.Curl(animator, false, 50f, 65f);
+                return;
+            }
             Fold();
             Vector3 across = Vector3.ProjectOnPlane(rightHand.position - leftHand.position, Vector3.up);
             // Mãos quase juntas: a rede acompanha o corpo em vez de girar solta.
@@ -313,7 +361,7 @@ namespace Freyja.Prototype.Cinematics
             held.SetPositionAndRotation((leftHand.position + rightHand.position) * .5f + facing * heldOffset,
                 facing * heldRotation);
             // Mãos que se juntam recolhem o pano; o objeto tem cerca de meio metro de largura.
-            held.localScale = new Vector3(Mathf.Clamp(across.magnitude / .5f, .55f, 1.3f), 1f, 1f);
+            if (foldSeconds > 0f) held.localScale = new Vector3(Mathf.Clamp(across.magnitude / .5f, .55f, 1.3f), 1f, 1f);
         }
 
         private void Update()
@@ -362,6 +410,7 @@ namespace Freyja.Prototype.Cinematics
             CarryRider();
             UseArms();
             AdvanceLeap();
+            MoveOars();
         }
 
         private float rowLeft, rowTime, hugLeft, hugWeight, sleeveLeft, sleeveWeight, glowTime, glowSeconds;
@@ -445,10 +494,13 @@ namespace Freyja.Prototype.Cinematics
             sleeveWeight = Mathf.MoveTowards(sleeveWeight, sleeveLeft > 0f ? 1f : 0f, dt / .5f);
             if (sleeveWeight <= 0f) return;
             float ease = Mathf.SmoothStep(0f, 1f, sleeveWeight);
-            // O antebraço direito cruza a barriga e a mão esquerda vai e vem sobre a manga.
-            Reach(rightHand, Vector3.Lerp(rightHand.position, Chest(-.05f, -.62f, .5f), ease));
-            Vector3 cuff = Vector3.Lerp(rightHand.position, rightHand.parent.position, .45f + .2f * Mathf.Sin(Time.time * 4f));
-            Reach(leftHand, Vector3.Lerp(leftHand.position, cuff + Vector3.up * .05f + transform.forward * .05f, ease));
+            // A mão direita cruza o peito e vai e vem sobre a manga esquerda, onde se amarra a tira.
+            Vector3 cuff = Vector3.Lerp(leftArm.position, leftHand.parent.position, .62f + .08f * Mathf.Sin(Time.time * 3.5f));
+            Vector3 wrist = cuff + transform.forward * .1f + transform.right * .07f;
+            HandPose.Reach(rightArm, rightHand.parent, rightHand, Vector3.Lerp(rightHand.position, wrist, ease),
+                transform.right * .7f - transform.up);
+            HandPose.Turn(animator, false, -transform.right + transform.up * .15f, transform.forward, ease);
+            HandPose.Curl(animator, false, 30f * ease, 35f * ease);
         }
 
         public void Offer(Vector3 point, float seconds)
