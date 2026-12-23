@@ -128,9 +128,12 @@ namespace Freyja.EditorTools
             {
                 if (!stair.gameObject.activeInHierarchy) continue;
                 Renderer[] rs = stair.GetComponentsInChildren<Renderer>();
-                if (rs.Length < 2) continue;
-                Vector3 low = rs.OrderBy(r => r.bounds.center.y).First().bounds.center;
-                Vector3 high = rs.OrderByDescending(r => r.bounds.center.y).First().bounds.center;
+                // As escadas de pedra (238) têm malhas inteiras e marcam as pontas com os filhos Pé e Topo.
+                Transform foot = stair.Find("Pé"), head = stair.Find("Topo");
+                bool marked = foot != null && head != null;
+                if (!marked && rs.Length < 2) continue;
+                Vector3 low = marked ? foot.position : rs.OrderBy(r => r.bounds.center.y).First().bounds.center;
+                Vector3 high = marked ? head.position : rs.OrderByDescending(r => r.bounds.center.y).First().bounds.center;
                 Vector3 run = high - low;
                 run.y = 0f;
                 if (run.sqrMagnitude < 0.01f) continue;

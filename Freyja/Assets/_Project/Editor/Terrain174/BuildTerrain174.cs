@@ -512,11 +512,15 @@ public static partial class BuildTerrain174
         // Escadarias: trechos com rampa acima de 20° ganham degraus visuais (sem colisor; o piso é o terreno).
         var stairs = new GameObject("Escadarias").transform; stairs.SetParent(root, false);
         var stepM = Mat("Degrau", new Color(.62f, .58f, .50f));
+        // Onde a pedra da 238 entrou, degraus, meio-fio e Wall_2m não voltam: rodar os menus Freyja/Escadas.
+        HashSet<string> Stone238(string file, string list, string key) => new HashSet<string>(JObject.Parse(System.IO.File.ReadAllText(
+            System.IO.Path.Combine(Application.dataPath, "../../Source/Blender/Escadas", file)))[list].Select(t => (string)t[key]));
+        var stoneStairs = Stone238("lances.json", "lances", "nome"); var stoneWalls = Stone238("muros.json", "muros", "cena");
         foreach (var r in roads)
             for (int i = 0; i < r.pts.Count - 1; i++)
             {
                 var a = r.pts[i]; var b = r.pts[i + 1]; float run = Vector2.Distance(a, b), rise = r.ys[i + 1] - r.ys[i];
-                if (Mathf.Atan2(Mathf.Abs(rise), run) * Mathf.Rad2Deg < 20) continue;
+                if (Mathf.Atan2(Mathf.Abs(rise), run) * Mathf.Rad2Deg < 20 || stoneStairs.Contains($"{r.name} {i}")) continue;
                 var seg = new GameObject($"Escadaria {r.name} {i}").transform; seg.SetParent(stairs, false);
                 var dir = (b - a).normalized; float yaw = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
                 int steps = Mathf.Max(2, Mathf.CeilToInt(Mathf.Abs(rise) / 0.18f));
@@ -561,7 +565,7 @@ public static partial class BuildTerrain174
 
         // Muros de arrimo (Wall_2m do kit 020) no lado baixo dos lotes com desnível.
         var walls = new GameObject("Muros de arrimo").transform; walls.SetParent(root, false);
-        foreach (var l in Plateaus().Where(l => l.walled))
+        foreach (var l in Plateaus().Where(l => l.walled && !stoneWalls.Contains($"Muro {l.name}")))
         {
             var sides = new[] { (n: Vector2.up, len: l.w), (n: Vector2.down, len: l.w), (n: Vector2.right, len: l.d), (n: Vector2.left, len: l.d) };
             foreach (var (nrm, len) in sides)

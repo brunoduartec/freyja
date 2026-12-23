@@ -245,6 +245,19 @@ def patamar(l, pat, muro, col_muro, col):
                 alto = .28 if k < 3 else max(z-fundo, .28)
                 e = f"extrude2d({f([tuple(map(float, v)) for v in q])},{f(float(z-alto+.012))},{f(float(z))}) | bevel({'all' if k else 'top_rim'},.018,segs=1)"
                 p.add(f"borda_{i}_{j}_{k}", e, l.cor(a[0]+t0, a[1])); z -= alto; k += 1
+    # beirada alta sobre o caminho: até dois degraus baixos, sob a saia inclinada da colisão
+    desce = 0
+    aneis = [poly]+[alarga(poly, .18*k) for k in (1, 2)]
+    for i, (a, b, d, n) in enumerate(lados):
+        fora = a+np.outer(np.linspace(0, float(np.linalg.norm(b-a)), 6), d)+n*.36
+        queda = Y-float(np.median(chao(fora)))
+        if queda < .3 or abs(Y) > .02: continue          # só no patamar do pé
+        j = (i+1) % len(poly)
+        for k in range(1, 3 if queda >= .48 else 2):
+            q = [tuple(map(float, v)) for v in (aneis[k-1][i], aneis[k][i], aneis[k][j], aneis[k-1][j])]
+            z = Y-.16*k
+            p.add(f"pe_{i}_{k}", prisma(q, min(float(chao(fora).min())-.1, z-.2), z, .018), l.cor(a[0]+k, a[1]))
+            desce = max(desce, k)
     miolo = encolhe(poly, .27)
     for i, q in enumerate(lajes(miolo, rnd)):
         if len(q) >= 3: p.add(f"laje_{i:02}", prisma(q, Y-.14, Y+rnd.uniform(-.008, .003), .014), l.cor(q[0][0], q[0][1]))
@@ -254,9 +267,12 @@ def patamar(l, pat, muro, col_muro, col):
     p.salvar()
 
     # colisão: laje plana com saia inclinada, para subir a partir do chão sem ressalto
-    fora = alarga(poly, .30)
+    topo = poly
+    if abs(Y-l.sobe) < .02:      # no alto a rampa recuada avança sobre o patamar: a laje começa onde as duas se encontram
+        incl = l.sobe/l.L; topo = recorta(poly, (0., -1.), -(l.L+(.03+.3*((1+incl**2)**.5-1))/incl))
+    fora = alarga(topo, .36 if desce > 1 else .30)
     g = lambda pts: [tuple(map(float, v)) for v in pts]
-    col.add("patamar_"+pat["id"], f"loft({f([(float(Y-.8), g(fora)), (float(Y-.25), g(fora)), (float(Y), g(poly))])})", "Colisao")
+    col.add("patamar_"+pat["id"], f"loft({f([(float(Y-.8), g(fora)), (float(Y-(.32 if desce > 1 else .25)), g(fora)), (float(Y), g(topo))])})", "Colisao")
 
     # arrimo nas beiradas em que o barranco passa do piso e não há lance nem caminho
     ligados = [Lance(x) for x in DADOS["lances"] if x["id"] in pat["lances"]]
@@ -290,7 +306,9 @@ def gera(d):
     # rampa: reta do chão do pé ao chão do topo; segue 45 cm abaixo no pé e fica plana sob o que vem no alto
     incl = l.sobe/l.L; tras = .45/incl; m = l.meia+(.02 if l.vila else .16)
     fim = [(l.L+.45, l.sobe-.004)]+([(l.L+.8, l.sobe-.25)] if l.livre_topo else [])     # sem patamar, volta ao chão
-    q = [(-tras, -.45), (0, 0), (l.L, l.sobe)]+fim+[(fim[-1][0], l.sobe-.9), (-tras, -1.4)]
+    # a cápsula anda acima da rampa (skin 4 cm + raio 30 cm em plano inclinado): a rampa recua isso, sem criar ressalto
+    rec = .03+.3*((1+incl**2)**.5-1)
+    q = [(-tras, -.45-rec), (0, -rec), (l.L, l.sobe-rec), (l.L+rec/incl, l.sobe)]+fim+[(fim[-1][0], l.sobe-.9), (-tras, -1.4)]
     col.add("rampa", perfil(q, -m, m), "Colisao")
 
     if l.vila:
