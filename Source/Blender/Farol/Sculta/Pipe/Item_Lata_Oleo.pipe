@@ -1,0 +1,6 @@
+units("m")
+flat()
+Corpo_001 = cyl(0.085,0.19,segs=12,axis=z) | move(0,0,0.095) | mat("Lata",color=(0.42,0.42,0.44),roughness=0.95)
+Aro_001 = torus(0.086,0.007,segs=12,rings=4) | move(0,0,0.185) | mat("Ferro",color=(0.21,0.19,0.2),roughness=0.95)
+Aro_002 = torus(0.086,0.007,segs=12,rings=4) | move(0,0,0.02) | mat("Ferro",color=(0.21,0.19,0.2),roughness=0.95)
+Tampa_001 = cyl(0.06,0.018,segs=12,axis=z) | move(0,0,0.197) | mat("Ferro",color=(0.21,0.19,0.2),roughness=0.95)
