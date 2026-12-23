@@ -13,9 +13,11 @@
 
 ## Etapa 2 · Fumaça
 
-- `ChimneySmoke` por chaminé, filho dela e na lista do telhado, para sumir com o corte. Malha única de tufos animada no shader, com `_FreyjaWind`, um material e instancing.
-- Quem cozinha: `NpcActivityController.CurrentActivitySnapshot` no ponto `vida_conservas`, `vida_cozinha` ou `vida_massa`. As outras sete seguem `CoastalDayNight.VisualHour`.
-- Chaminé da padaria com o `chamine.fbx` existente, pelo menu `Freyja/Casas`.
+- **Fora das casas.** Um só `ChimneySmoke` na cena cuida das dez chaminés e copia a visibilidade de cada uma. Filha da casa, a fumaça aumentaria o tamanho que o corte e a janela circular calculam, e vizinhos sumiriam sem motivo.
+- **Tufos no shader.** Uma malha, um material, `_FreyjaWind` e as cores das nuvens. Cada tufo sabe quando nasceu: parar só afeta os que ainda vão nascer, e recomeçar espera os antigos sumirem.
+- **Nilo livre.** Tufos entre a câmera e Nilo encolhem num raio de 3 m, que inclui quem conversa com ele.
+- Quem cozinha: `NpcActivityController.CurrentActivitySnapshot` executando no ponto `vida_conservas`, `vida_cozinha` ou `vida_massa`. As outras sete seguem `CoastalDayNight.VisualHour`.
+- `Freyja/Casas/Refazer fumaça das chaminés` põe a chaminé da padaria sobre o forno, com a peça das outras casas, e liga cada chaminé ao cozinheiro ou às refeições.
 
 ## Etapa 3 · Fogo
 

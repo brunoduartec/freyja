@@ -16091,6 +16091,7 @@ MonoBehaviour:
     - {fileID: 859921274}
     - {fileID: 1824057781}
     - {fileID: 303602302}
+    - {fileID: 1129230314}
     LowWalls:
     - {fileID: 1943925774}
     - {fileID: 986398095}
@@ -35707,7 +35708,6 @@ MonoBehaviour:
   controlsText: {fileID: 882280820}
   controlsPanel: {fileID: 1320349104}
   worldClock: {fileID: 1210352135}
-  controlsTitle: "FREYJA \u2014 ILHA"
   fallHeight: -0.5
   recoveryBounds:
     m_Center: {x: 400, y: 15, z: 22}
@@ -40887,6 +40887,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9070324157979815108, guid: 9e44e857fbf374e18898940487fd8eae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 568863488}
+    - targetCorrespondingSourceObject: {fileID: 6662005794632690887, guid: 9e44e857fbf374e18898940487fd8eae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1446911200}
     - targetCorrespondingSourceObject: {fileID: 1239077476706735894, guid: 9e44e857fbf374e18898940487fd8eae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1025574131}
@@ -74635,6 +74638,84 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 489774376}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &490047441
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 490047442}
+  - component: {fileID: 490047443}
+  m_Layer: 0
+  m_Name: "Fuma\xE7a das chamin\xE9s"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &490047442
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490047441}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2084500753}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &490047443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490047441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1609f796bc59f4421a080bbc5bcc0cc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.ChimneySmoke
+  Chimneys:
+  - Stack: {fileID: 1379845776}
+    Cook: {fileID: 0}
+    Workplace: 
+  - Stack: {fileID: 1063479383}
+    Cook: {fileID: 0}
+    Workplace: 
+  - Stack: {fileID: 1400168431}
+    Cook: {fileID: 746099832}
+    Workplace: vida_cozinha
+  - Stack: {fileID: 1189789664}
+    Cook: {fileID: 0}
+    Workplace: 
+  - Stack: {fileID: 124610242}
+    Cook: {fileID: 0}
+    Workplace: 
+  - Stack: {fileID: 2065804495}
+    Cook: {fileID: 771549091}
+    Workplace: vida_conservas
+  - Stack: {fileID: 1206848487}
+    Cook: {fileID: 0}
+    Workplace: 
+  - Stack: {fileID: 2078665523}
+    Cook: {fileID: 0}
+    Workplace: 
+  - Stack: {fileID: 507777162}
+    Cook: {fileID: 0}
+    Workplace: 
+  - Stack: {fileID: 1129230314}
+    Cook: {fileID: 199905134}
+    Workplace: vida_massa
+  material: {fileID: 2100000, guid: 9bd3d5241b2be432fbf259aa04a55f63, type: 2}
+  cookingVolume: 1
+  mealVolume: 0.72
 --- !u!1 &490420609
 GameObject:
   m_ObjectHideFlags: 0
@@ -134850,6 +134931,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 881389778}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &881576846 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6662005794632690887, guid: 9e44e857fbf374e18898940487fd8eae, type: 3}
+  m_PrefabInstance: {fileID: 264982102}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &881862947
 GameObject:
   m_ObjectHideFlags: 0
@@ -172214,6 +172300,96 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 2754192355916154012, guid: d4b8ff1e35c054ec48ad17fa3d302e74, type: 3}
   m_PrefabInstance: {fileID: 1686350513}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1129230313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1129230316}
+  - component: {fileID: 1129230315}
+  - component: {fileID: 1129230314}
+  m_Layer: 8
+  m_Name: chamine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!23 &1129230314
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129230313}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 0e2568f5fda774811a745afbfb62c6ea, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1129230315
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129230313}
+  m_Mesh: {fileID: -4520271692797128529, guid: cb3f5a14f47c34dc5a3b744682130fe4, type: 3}
+--- !u!4 &1129230316
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129230313}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0.00000011920926}
+  m_LocalPosition: {x: 4.299988, y: 2.8844981, z: 4.2497506}
+  m_LocalScale: {x: 1, y: 1.55, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1446911200}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1129812164
 GameObject:
   m_ObjectHideFlags: 0
@@ -220106,6 +220282,38 @@ Transform:
   m_Children:
   - {fileID: 600283600}
   m_Father: {fileID: 334333670}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1446911199
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1446911200}
+  m_Layer: 0
+  m_Name: chamine_forno
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1446911200
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446911199}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1129230316}
+  m_Father: {fileID: 881576846}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1447292081
 PrefabInstance:
@@ -330529,6 +330737,7 @@ Transform:
   - {fileID: 537568031}
   - {fileID: 614208709}
   - {fileID: 843289970}
+  - {fileID: 490047442}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2086087603

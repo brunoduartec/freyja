@@ -8,9 +8,9 @@
 - [x] T05 Editor: 391 de 391. Play Mode: 82 de 83, nenhuma falha; o outro é uma amostragem da spec 118, pulada de propósito.
 
 ## Etapa 2 · Fumaça (depois da avaliação da etapa 1)
-- [ ] T06 Shader e malha dos tufos, com o vento da ilha.
-- [ ] T07 Três chaminés pela atividade do morador e sete pela hora; chaminé da padaria.
-- [ ] T08 Um dia em Play Mode, morador fora da rotina, custo e leitura de rostos e pistas.
+- [x] T06 Shader e malha dos tufos, com o vento da ilha. [Vídeo](../../output/Efeitos242/Etapa2/fumaca.mp4) e [quadro](../../output/Efeitos242/Etapa2/Fumaca.jpg).
+- [x] T07 Três chaminés pela atividade do morador e sete pela hora; chaminé da padaria. O armazém não solta fumaça.
+- [x] T08 Play Mode em lote: um dia inteiro nos horários da spec. Elisa e Joana tiradas do posto: a fumaça para em 3 s e some em 10 s. Some e volta com o telhado nas dez casas. [Atrás da fumaça](../../output/Efeitos242/Etapa2/Nilo-atras-da-fumaca.jpg), sete casas: Nilo e quem conversa com ele mudam até 5% dos pixels, na mesma ordem do ruído da imagem; sem o raio livre, Nilo sozinho mudaria 88 a 96%. Sem teste: Batista e Nogueira (ponto dentro de outra casa) e Neves (atrás do muro). Custo na câmera do jogo: +0,01 e +0,06 ms (300 pares alternados). No título, com dez chaminés, abaixo do ruído de ±0,3 ms. Testes: Editor 417/417; Play Mode 82 de 83, um pulado de propósito.
 
 ## Etapa 3 · Fogo (depois da avaliação da etapa 2)
 - [ ] T09 Forno, fogões e velas.
