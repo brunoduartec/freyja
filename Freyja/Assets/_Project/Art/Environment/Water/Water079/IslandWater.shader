@@ -46,6 +46,9 @@ Shader "Freyja/Island Water 079"
             float4 _FreyjaWaterLightPos[WATER_LIGHTS];
             float4 _FreyjaWaterLightColor[WATER_LIGHTS];
             float _FreyjaWaterLightCount;
+            // Relevo do terreno, publicado por IslandEnvironment.
+            sampler2D _FreyjaHeights;
+            float4 _FreyjaTerrain, _FreyjaRelief;
 
             // Sentido em que as cristas avançam (o mesmo da onda principal do deslocamento).
             static const float2 Travel = float2(.9067, .4217);
@@ -98,6 +101,23 @@ Shader "Freyja/Island Water 079"
             {
                 float3 forward = -UNITY_MATRIX_V[2].xyz;
                 return lerp((world - _WorldSpaceCameraPos) / max(eye, .001), forward, unity_OrthoParams.w);
+            }
+
+            // Metros de água logo abaixo da superfície.
+            float ColumnAt(float2 p)
+            {
+                float2 uv = (p - _FreyjaTerrain.xy) * _FreyjaTerrain.zw;
+                if (any(uv < 0) || any(uv > 1)) return 16;
+                return max(0, -_FreyjaRelief.x - _FreyjaRelief.y * UnpackHeightmap(tex2Dlod(_FreyjaHeights, float4(uv, 0, 0))));
+            }
+
+            // Média em volta do ponto, para o raso ter largura também ao pé do costão. A escala devolve a faixa
+            // clara que uma câmera baixa enxerga. Sem o relevo em cena, vale o fundo visto.
+            float WaterColumn(float2 p, float seen)
+            {
+                if (_FreyjaTerrain.z <= 0) return seen;
+                const float2 r = float2(2, 0);
+                return (ColumnAt(p) + ColumnAt(p + r.xy) + ColumnAt(p - r.xy) + ColumnAt(p + r.yx) + ColumnAt(p - r.yx)) * .2 * .35;
             }
 
             // Mesma rajada da grama. Os detalhes do contato somem à noite.
@@ -196,7 +216,14 @@ Shader "Freyja/Island Water 079"
                     + _LightColor0.rgb * saturate(dot(normalize(i.normal), _WorldSpaceLightPos0.xyz));
 
                 // Cor em faixas; a borda de cada faixa é recortada pelo ruído.
-                float depth = saturate(below / _DepthRange + drift * .16 + h * .05);
+                // Em perspectiva, o fundo visto salta no contorno submerso da ilha e corta a cor em linha dura;
+                // a coluna d'água sob a superfície é contínua. A câmera do jogo é ortográfica e usa o fundo visto.
+                float column = below;
+                UNITY_BRANCH
+                if (unity_OrthoParams.w < .5) column = WaterColumn(p, below);
+                float veil = drift * .16 + h * .05;
+                float depth = saturate(column / _DepthRange + veil);
+                float cover = saturate(max(column, below) / _DepthRange + veil); // sem fundo à vista, a água é opaca
                 float toMid = smoothstep(.16, .24, depth) * .6 + smoothstep(.02, .30, depth) * .4;
                 float toDeep = smoothstep(.56, .64, depth) * .5 + smoothstep(.35, .95, depth) * .5;
                 float3 color = lerp(lerp(_Shallow.rgb, _Mid.rgb, toMid), _Deep.rgb, toDeep);
@@ -311,7 +338,7 @@ Shader "Freyja/Island Water 079"
                 lamps *= strokes * .75 + .07;
                 color += lamps * _LampStrength * (1 - foam * .5);
 
-                float alpha = lerp(_ShallowAlpha, 1, smoothstep(.02, .30, depth) * .75 + smoothstep(.2, .55, depth) * .25);
+                float alpha = lerp(_ShallowAlpha, 1, smoothstep(.02, .30, cover) * .75 + smoothstep(.2, .55, cover) * .25);
                 alpha *= smoothstep(0, .05, below);
                 alpha = max(alpha, max(foam * .95, max(crest * _CrestStrength, glint * .8)));
                 alpha = max(alpha, saturate(dot(lamps, .5)));

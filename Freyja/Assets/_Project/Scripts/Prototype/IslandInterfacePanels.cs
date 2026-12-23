@@ -63,7 +63,7 @@ namespace Freyja.Prototype
         private CoastalDayNight lighting;
         private ConversationFraming deliveryFraming;
         private bool presentationCamera;
-        private GUIStyle title, heading, line, button, paperHeading, paperLine, largeLine, menuOption, outcomeHeading, outcomeLine;
+        private GUIStyle title, heading, line, evidenceLine, button, paperHeading, paperLine, largeLine, menuOption, outcomeHeading, outcomeLine;
         private Texture2D focusTexture, buttonTexture;
         private float objectiveSeconds;
         private bool firstNoticeReading;
@@ -519,7 +519,9 @@ namespace Freyja.Prototype
 
         private void DrawDelivery(float width, float height)
         {
-            var bounds = new Rect((width - 540) * .5f, height - 250, 540, 218);
+            // Até cinco pistas à vista; as demais ficam na rolagem.
+            float tall = 232 + Mathf.Clamp(evidence.Length - 2, 0, 3) * 30;
+            var bounds = new Rect((width - 540) * .5f, height - 32 - tall, 540, tall);
             IslandUiArt.Fill(bounds, IslandUiArt.Blue);
             bounds = new Rect(bounds.x+1, bounds.y+1, bounds.width-2, bounds.height-2);
             Begin(bounds, Navy);
@@ -528,11 +530,10 @@ namespace Freyja.Prototype
             {
                 GUILayout.Label("Pistas que sustentam sua decisão", line);
                 evidenceScroll = GUILayout.BeginScrollView(evidenceScroll);
-                for (int i = 0; i < evidence.Length; i++)
-                    included[i] = GUILayout.Toggle(included[i], evidence[i]);
+                for (int i = 0; i < evidence.Length; i++) included[i] = EvidenceOption(evidence[i], included[i]);
                 GUILayout.EndScrollView();
             }
-            GUILayout.FlexibleSpace();
+            else GUILayout.FlexibleSpace(); // com pistas, a sobra é da lista
             GUILayout.BeginHorizontal();
             bool deliver = GUILayout.Button("Entregar", button);
             bool back = GUILayout.Button("Voltar", button);
@@ -540,6 +541,18 @@ namespace Freyja.Prototype
             GUILayout.EndArea();
             if (back) Close();
             if (deliver) ConfirmDelivery();
+        }
+
+        private bool EvidenceOption(string text, bool chosen)
+        {
+            var content = new GUIContent(text);
+            Rect row = GUILayoutUtility.GetRect(content, evidenceLine, GUILayout.ExpandWidth(true));
+            chosen = GUI.Toggle(row, chosen, content, evidenceLine);
+            var box = new Rect(row.x, row.y + 6, 16, 16);
+            IslandUiArt.Fill(box, Ivory);
+            IslandUiArt.Fill(new Rect(box.x + 2, box.y + 2, 12, 12), new Color(Navy.r, Navy.g, Navy.b));
+            if (chosen) IslandUiArt.Fill(new Rect(box.x + 4, box.y + 4, 8, 8), Ivory);
+            return chosen;
         }
 
         private void ConfirmDelivery()
@@ -604,6 +617,8 @@ namespace Freyja.Prototype
                 font = IslandUiArt.Serif, alignment = TextAnchor.MiddleLeft, wordWrap = false
             };
             line = MakeLabel(19, Ivory, FontStyle.Normal);
+            evidenceLine = new GUIStyle(line) { padding = new RectOffset(28, 0, 2, 4), margin = new RectOffset(4, 4, 0, 0) };
+            evidenceLine.onNormal.textColor = line.normal.textColor;
             paperHeading = MakeLabel(32, Ink, FontStyle.Bold);
             paperLine = MakeLabel(21, Ink, FontStyle.Normal);
             largeLine = MakeLabel(28, Ink, FontStyle.Normal);
