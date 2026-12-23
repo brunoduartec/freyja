@@ -1,0 +1,5 @@
+units("m")
+flat()
+Piso = extrude2d([(-2.4,-0.97),(-1.49,-1.06),(-0.56,-0.91),(0.67,-1.13),(1.28,-1.01),(2.4,-0.98),(2.4,1.13),(-2.4,1.13)],-0.15,0) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+Parede = box(4.8,0.3,2.42) | move(0,1.28,1.21) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+group("COL_Varanda_Cascata",["Piso", "Parede"])

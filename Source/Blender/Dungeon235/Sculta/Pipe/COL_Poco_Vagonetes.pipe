@@ -1,0 +1,8 @@
+units("m")
+flat()
+Escada_Rampa = sheet([[(-0.99,0,0),(0.99,0,0)],[(-0.99,8.64,5.5),(0.99,8.64,5.5)]],t=0.036) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+Escada_Guarda_1 = box(0.075,10.14205,0.83) | rot(32.47977,0,0) | move(-1.035,4.32,3.16) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+Escada_Guarda_3 = box(0.075,10.14205,0.83) | rot(32.47977,0,0) | move(1.035,4.32,3.16) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+Patamar_Superior = box(2.28,1.28,0.18) | move(0,9.28,5.41) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+Patamar_Inferior = box(2.28,1.1,0.18) | move(0,-0.55,-0.09) | mat("Colisao",color=(0.63,0.51,0.68),roughness=0.95,metallic=0,alpha=1)
+group("COL_Poco_Vagonetes",["Escada_Rampa", "Escada_Guarda_1", "Escada_Guarda_3", "Patamar_Superior", "Patamar_Inferior"])

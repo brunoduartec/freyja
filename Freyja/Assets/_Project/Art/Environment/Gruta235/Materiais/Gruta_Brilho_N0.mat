@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Gruta_Brilho_N0
+  m_Shader: {fileID: 4800000, guid: 59d7c37aa38844867ad942dfdbbf8191, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Tex:
+        m_Texture: {fileID: 2800000, guid: 4ef47f05e1ecb4dbc94cb2249dace761, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Brilho: 3.8
+    - _Escala: 1.1
+    - _Forca: 0.16
+    - _Media: 0.06773446
+    - _Molhado: 1.6
+    - _Nivel: 0
+    - _Proprio: 0
+    - _SegueDia: 0
+    - _SemRecorte: 0
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
