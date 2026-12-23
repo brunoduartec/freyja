@@ -16,3 +16,4 @@
 - [x] C14 “O casaco do bebê” ([quadros](c14.jpg)): cura de Ivo; Helena mostra o casaquinho e os dois se abraçam, com o casaco às costas dele.
 - [x] C15 “Lado a lado” ([quadros](c15.jpg)): dia 3, no cais, depois da cura de Ivo; o aviso volta ao atril com a faixa azul.
 - [x] C16 “O segredo” ([quadros](c16.jpg)): dia 3, na ilhota. É o que libera a festa.
+- [x] C17 “A mesa” ([quadros](c17.jpg)): ao pôr do sol do dia 3, com o segredo. Dezoito pessoas, em grupos por casa, e no fim todas sentadas.

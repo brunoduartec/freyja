@@ -63,7 +63,7 @@ Legenda: ✅ existe · 🎬 cinematic nova · 🌍 evento no mundo. **P1** é o 
 | C14 ✅ | O casaco do bebê | Cura de Ivo (M07) | Helena alcança Ivo com o casaco e eles se abraçam |
 | C15 ✅ | Lado a lado | M07, à tarde | Nuno põe o aviso e o registro lado a lado na mesa. O aviso volta ao quadro como “embarque adiado” |
 | C16 ✅ | O segredo | M08 | Joaquim conta a Nilo em particular |
-| C17 | A mesa | Festa | Montagem de 2 s por morador, cada um trazendo sua contribuição |
+| C17 ✅ | A mesa | Festa | Montagem de 2 s por morador, cada um trazendo sua contribuição |
 | C18 | Além da cabeça de pedra | Epílogo | Vítor cruza a enseada e volta. Ivo atravessa por escolha. Ao amanhecer, 30 pessoas em terra |
 
 ## 4. Animações necessárias
