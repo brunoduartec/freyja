@@ -31,6 +31,30 @@ public static partial class BuildTerrain174
         return go;
     }
 
+    const string NetArt = "Assets/_Project/Art/Props/Rede230/";
+
+    // Modelos de Source/Blender/Rede230/build.py. (x, z) é o meio do varal; o monte fica 1,6 m à frente.
+    static void BeachNet(Transform parent, float x, float z, System.Func<float, float, float> ground)
+    {
+        Transform Model(string asset, string name, float px, float pz)
+        {
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(NetArt + asset + ".fbx"), parent);
+            go.name = name; go.transform.localPosition = new Vector3(px, ground(px, pz), pz);
+            return go.transform;
+        }
+        void Solid(Transform model, string name, Vector3 center, Vector3 size)
+        {
+            var child = new GameObject(name) { layer = 8 }.transform; child.SetParent(model, false);
+            var box = child.gameObject.AddComponent<BoxCollider>(); box.center = center; box.size = size;
+        }
+        var rack = Model("Rede_Varal", "Rede — varal", x, z);
+        rack.localRotation = Quaternion.Euler(0, 180, 0); // barriga da rede para o lado da câmera
+        foreach (float side in new[] { -2.02f, 2.02f }) Solid(rack, "Colisão — estaca", new Vector3(side, 0.75f, 0), new Vector3(0.18f, 1.6f, 0.18f));
+        Solid(rack, "Colisão — pano", new Vector3(0, 0.75f, 0), new Vector3(3.8f, 1.2f, 0.18f));
+        // Mais alto que o degrau do agente (0,4 m), para a malha contornar o monte.
+        Solid(Model("Rede_MontePraia", "Rede — monte", x - 0.4f, z - 1.6f), "Colisão — monte", new Vector3(0, 0.25f, 0), new Vector3(1.25f, 0.5f, 0.75f));
+    }
+
     static void BeachProps()
     {
         var parent = new GameObject(BeachPropsName).transform; parent.SetParent(root, false);
@@ -57,11 +81,8 @@ public static partial class BuildTerrain174
         Prim(parent, "Caixa B", PrimitiveType.Cube, new Vector3(cx + 0.15f, ch + 0.6f, cz + 0.05f), new Vector3(0, -8, 0), new Vector3(0.6f, 0.4f, 0.45f), blue);
         Prim(parent, "Caixa C", PrimitiveType.Cube, new Vector3(cx + 0.75f, ch + 0.2f, cz - 0.2f), new Vector3(0, 30, 0), new Vector3(0.6f, 0.4f, 0.45f), wood, true);
 
-        // Rede secando: monte baixo e três estacas.
-        var net = PropMat("Rede", new Color(0.75f, 0.42f, 0.30f)); var post = PropMat("Estaca", new Color(0.45f, 0.36f, 0.28f));
-        float nx = 9f, nz = -38.5f, nh = G(nx, nz);
-        Prim(parent, "Rede", PrimitiveType.Sphere, new Vector3(nx, nh + 0.05f, nz), Vector3.zero, new Vector3(1.6f, 0.25f, 1.1f), net);
-        for (int i = 0; i < 3; i++) Prim(parent, "Estaca", PrimitiveType.Cylinder, new Vector3(nx - 2 + i * 2f, G(nx - 2 + i * 2f, nz + 1.6f) + 0.7f, nz + 1.6f), Vector3.zero, new Vector3(0.09f, 0.7f, 0.09f), post);
+        // Spec 238: rede secando num varal de 4 m, com o monte no chão.
+        BeachNet(parent, 9f, -36.9f, G);
 
         // Troncos trazidos pelo mar.
         var drift = PropMat("Tronco", new Color(0.62f, 0.55f, 0.47f));

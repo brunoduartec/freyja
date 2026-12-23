@@ -240,7 +240,8 @@ Shader "Freyja/Island Water 079"
                 }
 
                 // Espuma de contato em pilares, pedras e barcos.
-                // A inclinação vem da profundidade: o terreno não aparece em _CameraDepthNormalsTexture.
+                // A inclinação vem da profundidade, que vale para qualquer fundo (o terreno só está em
+                // _CameraDepthNormalsTexture com Draw Instanced desligado, como na ilha v3 desde a spec 238).
                 float3 sceneNormal = normalize(cross(ddx(bottom), ddy(bottom)) + float3(0, 1e-7, 0));
                 float upright = 1 - smoothstep(.5, .8, abs(sceneNormal.y));
                 shore *= (1 - openSea) * (1 - upright); // em parede a faixa viraria listra

@@ -453,7 +453,7 @@ public static partial class BuildTerrain174
           var back = td.GetAlphamaps(256, 256, 1, 1); paintDiag = $"pintura: nan={nan} somas={string.Join("/", sums.Select(v => v.ToString("0")))} lido(256,256)={string.Join("/", Enumerable.Range(0, 5).Select(i => back[0, 0, i].ToString("0.00")))}"; }
         var tgo = Terrain.CreateTerrainGameObject(td); tgo.name = "Terreno v3 (heightmap)";
         tgo.transform.SetParent(root, false); tgo.transform.localPosition = new Vector3(MinX, BaseY, MinZ); tgo.layer = 8;
-        var terrain = tgo.GetComponent<Terrain>(); terrain.heightmapPixelError = 2; terrain.drawInstanced = true;
+        var terrain = tgo.GetComponent<Terrain>(); terrain.heightmapPixelError = 2; terrain.drawInstanced = false;
         if (GerarAmbiente) terrain.materialTemplate = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Terrain-Standard.mat");
 
         // Mar
@@ -484,8 +484,6 @@ public static partial class BuildTerrain174
             Cube(g, "Frente", new Vector3(0, 1.05f, d / 2 + 0.03f), new Vector3(1.1f, 2.1f, 0.06f), doorM, false);
             PlaceModular176(g, l); // spec 177: construção modular no lugar do bloco provisório (o bloco fica desativado)
         }
-        var igreja = lots.FirstOrDefault(l => l.name == "Igreja");
-        if (GerarConstrucoes && igreja != null) Cube(lotsRoot, "Igreja — torre do sino", new Vector3(igreja.c.x - 2, igreja.y + 5, igreja.c.y + 9), new Vector3(3.5f, 10, 3.5f), colors["com"], true);
 
         // Mirante, cisterna, mudas e chafariz (volumes provisórios)
         if (GerarConstrucoes)

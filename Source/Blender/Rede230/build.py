@@ -1,4 +1,5 @@
 """Rede de Celina (spec 230): uma dobra segurada entre as mãos e o monte já dobrado.
+Da spec 238: o varal de secar e o monte grande da praia de pescadores.
 Uso: blender -b --factory-startup --python Source/Blender/Rede230/build.py"""
 import bpy, json, math, os, random
 from mathutils import Vector
@@ -65,12 +66,12 @@ class Mesh:
                 q = (k + 1) % sides
                 self.face([a[k], c[k], c[q], a[q]], [(0, 0)] * 4, mat)
         for ring, order in ((rings[0], 1), (rings[-1], -1)): self.face(ring[::order], [(0, 0)] * sides, mat)
-    def build(self, name):
+    def build(self, name, mats=MATS):
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.v, [], self.f)
         layer = mesh.uv_layers.new(name="UVMap")
         for i, uv in enumerate(self.uv): layer.data[i].uv = uv
-        for m in MATS: mesh.materials.append(m)
+        for m in mats: mesh.materials.append(m)
         for polygon, m in zip(mesh.polygons, self.m): polygon.material_index = m
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.collection.objects.link(obj)
@@ -126,8 +127,95 @@ def pile():
         g.tube([(x - .03, y, z + .018), (x + .03, y, z + .018)], .024, 3, 6)
     return g.build("Rede_Monte")
 
+# Spec 238: madeira das estacas do varal, em veios verticais de 32 px (sorteio próprio, não mexe na C03).
+def wood_texture(name):
+    size, rng = 32, random.Random(238)
+    image = bpy.data.images.new(name, size, size, alpha=True)
+    tones = [rng.choice(([.45, .31, .19], [.52, .37, .23], [.40, .27, .17])) for x in range(size)]
+    pixels = []
+    for y in range(size):
+        for x in range(size):
+            dark = .8 if (x % 9 == 0 or rng.random() < .04) else 1
+            pixels += [c * dark for c in tones[x]] + [1]
+    image.pixels = pixels
+    image.filepath_raw = os.path.join(ART, name + ".png")
+    image.file_format = "PNG"
+    image.save()
+    return image
+
+WOOD = material("Rede_Madeira", wood_texture("Rede_Madeira"))
+
+# Varal de 4 m ao longo de X, origem no chão, no meio. Malha de 40 cm para os fios lerem de longe.
+def rack():
+    g, half, top, cols, rows = Mesh(), 2.0, 1.42, 20, 6
+    for side in (-1, 1):
+        x = side * half
+        base, head = Vector((x, 0, -.15)), Vector((x + side * .05, 0, 1.55))
+        sides = 7
+        rings = []
+        for p, r in ((base, .085), (base.lerp(head, .5), .075), (head, .062)):
+            rings.append([(p.x + r * math.cos(2 * math.pi * k / sides), p.y + r * math.sin(2 * math.pi * k / sides), p.z) for k in range(sides)])
+        for a, c in zip(rings, rings[1:]):
+            for k in range(sides):
+                q = (k + 1) % sides
+                g.face([a[k], a[q], c[q], c[k]], [(k / sides, a[k][2]), ((k + 1) / sides, a[q][2]), ((k + 1) / sides, c[q][2]), (k / sides, c[k][2])], 4)
+        g.face(rings[-1], [(q[0] * 4, q[1] * 4) for q in rings[-1]], 4)
+        g.tube([(head.x, 0, top - .03), (head.x, 0, top + .035)], .082, 2, 7)  # volta da corda na estaca
+        g.tube([(head.x, 0, top), (x + side * .42, -.12, .02)], .016, 2)  # estai até a areia
+    rope = lambda u: (u * (half + .04), 0, top - .14 * (1 - u * u))
+    g.tube([rope(i / 8 - 1) for i in range(17)], .022, 2)
+    def point(c, r):
+        u, z = c / cols * 2 - 1, r / rows
+        high = rope(u * .93)[2]
+        low = .42 - .26 * (1 - u * u) + .05 * math.sin(c * 1.3)
+        belly = -.34 * math.sin(math.pi * min(z * .85, 1)) * (1 - .6 * u * u)
+        return (u * .93 * half * (1 - .05 * z), belly + .06 * math.sin(c * 1.6) * z, high + (low - high) * z)
+    for r in range(rows):
+        for c in range(cols):
+            ids = [(c, r), (c, r + 1), (c + 1, r + 1), (c + 1, r)]
+            g.face([point(a, b) for a, b in ids], [(a / cols * 3.72 / .40, -b / rows * 1.15 / .40) for a, b in ids], 0, both=True)
+    g.tube([point(c, rows) for c in range(cols + 1)], .018, 2)
+    for c in (0, cols):
+        g.tube([point(c, r) for r in range(rows + 1)], .016, 2)
+    for c in (2, 5, 8, 11, 14, 17):  # boias de cortiça na tralha de baixo
+        x, y, z = point(c, rows)
+        g.tube([(x - .065, y, z), (x + .065, y, z)], .055, 3, 7)
+    return g.build("Rede_Varal", MATS + [WOOD])
+
+# Monte de 1,4 m na areia, origem embaixo, no centro.
+def beach_pile():
+    g, z, rng = Mesh(), -.02, random.Random(2380)
+    for layer, (w, d, h) in enumerate(((.70, .43, .09), (.55, .36, .09), (.42, .27, .085), (.27, .19, .08))):
+        n = 18
+        ox, oy = rng.uniform(-.07, .07), rng.uniform(-.04, .04)
+        wob = [rng.uniform(.86, 1.08) for k in range(n)]
+        def ring(grow, top):
+            out = []
+            for k in range(n):
+                a = 2 * math.pi * k / n
+                out.append((ox + math.cos(a) * (w + grow) * wob[k], oy + math.sin(a) * (d + grow) * wob[k], top + .018 * math.sin(k * 2.3 + layer)))
+            return out
+        rings = [ring(.02, z), ring(-.01, z + h * .6), ring(-.09, z + h)]
+        for a, b in zip(rings, rings[1:]):
+            for k in range(n):
+                q = (k + 1) % n
+                g.face([a[k], a[q], b[q], b[k]], [(k * .35, 0), (k * .35 + .35, 0), (k * .35 + .35, .25), (k * .35, .25)], 1)
+        g.face(rings[-1], [(p[0] / .40, p[1] / .40) for p in rings[-1]], 1)
+        z += h * .85
+    for start, turn, lift in ((0, 1, .0), (2.2, -1, .03), (4.1, 1, .06)):  # cordas soltas sobre o monte
+        path = []
+        for i in range(15):
+            t = i / 14
+            a = start + turn * t * 2.6
+            r = .95 - .75 * math.sin(math.pi * t)
+            path.append((.70 * r * math.cos(a), .43 * r * math.sin(a), .045 + lift + .27 * (1 - r)))
+        g.tube(path, .020, 2)
+    for x, y, h in ((-.50, -.20, .12), (-.22, -.33, .12), (.16, -.30, .15), (.48, -.16, .12), (.05, .02, .33)):
+        g.tube([(x - .06, y, h), (x + .06, y + .02, h)], .052, 3, 7)
+    return g.build("Rede_MontePraia")
+
 report = {}
-for obj in (held(), pile()):
+for obj in (held(), pile(), rack(), beach_pile()):
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
@@ -136,6 +224,8 @@ for obj in (held(), pile()):
         mesh_smooth_type="FACE", path_mode="STRIP", bake_anim=False)
     report[obj.name] = {"faces": len(obj.data.polygons), "dim": [round(v, 3) for v in obj.dimensions]}
 bpy.data.objects["Rede_Monte"].location.y = .8
+bpy.data.objects["Rede_Varal"].location.y = 2.6
+bpy.data.objects["Rede_MontePraia"].location.y = 1.6
 for image in bpy.data.images: image.pack()
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(os.path.dirname(os.path.abspath(__file__)), "Rede230.blend"))
 print("REDE", json.dumps(report))
