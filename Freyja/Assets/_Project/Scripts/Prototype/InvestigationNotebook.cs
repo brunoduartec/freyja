@@ -529,7 +529,6 @@ namespace Freyja.Prototype
         private void DestroyNotebookStyles()
         {
             Destroy(paperFieldFill);
-            Destroy(mapDrawing);
         }
 
         private static void Fill(Rect bounds, Color color) => IslandUiArt.Fill(bounds, color);
