@@ -28,3 +28,10 @@
 | Validação | aceite independente | sim, por último |
 
 O Editor tem um dono por vez. O orquestrador confere cada entrega nas imagens antes de passar adiante.
+
+## Decidido na montagem
+
+- **`acesso_horta 0`:** lance novo de 13 degraus. A mureta do piloto fechou o barranco por onde a Horta se ligava ao Largo, à Praia e ao Cais; ele sai de um vão nessa mureta e devolve as três rotas.
+- **Atalhos fora das escadas:** Igreja → Horta (64 → 80 m), Mirante (48 → 64 m) e Oficina → Mirante (61 → 74 m) subiam o barranco e entravam no lance do mirante pelo lado. Agora vão pelas escadas. Ficou assim de propósito.
+- **Muretas abertas ou encurtadas** em `rota_fundos 1`, `largo_igreja 1` e `largo_norte 1`, onde fechavam passagem entre terraços.
+- **Parapeito dos muros (36 cm)** continua transponível por Nilo, que sobe até 40 cm, como nos muros antigos.

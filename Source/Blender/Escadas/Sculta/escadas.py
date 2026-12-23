@@ -183,7 +183,7 @@ def soleira(l, p):                      # ponta de cima sem patamar: a última p
     for j, (a, b) in enumerate(zip(x, x[1:])):
         z = l.sobe-.006+rnd.uniform(-.005, .004)
         g = lambda: rnd.uniform(-.03, .03)*l.d["irregular"]
-        fundo = min(float(l.chao(np.linspace(a, b, 3)[:, None], np.linspace(l.L, l.L+.57, 3)[None, :]).min())-.1, z-.3)
+        fundo = min(float(l.chao(np.linspace(a, b, 3)[:, None], np.linspace(l.L, l.L+.57, 3)[None, :]).min())-.2, z-.5)     # funda: nas pontas o terreno cai logo ao lado
         p.add(f"soleira_{j}", prisma([(a+.007, l.L), (b-.007, l.L), (b-.007, l.L+.55+g()), (a+.007, l.L+.55+g())], fundo, z, .016), l.cor(a, l.L))
 
 

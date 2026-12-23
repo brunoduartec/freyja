@@ -7,6 +7,7 @@
 - [x] T05 Gerador dos muros da Horta, da Oficina e do Salão, com pilar em cada quina. `Source/Blender/Escadas/{muros.json,Sculta/muros.py,exportar_muros.py}`; GLB e [prévias](../../output/Escadas238/Previa/) conferidas no Blender sobre o terreno (faces −2,2/+0,8 cm, base ≥ 32 cm abaixo, proporção ≤ 3,3:1). FBX ainda só no scratchpad.
 - [x] T06 Etapa 2 na cena: piloto, terreno, grama, navegação e Play Mode. Feito em 23/12; o acesso à Horta (`acesso_horta 0`) devolveu as rotas Horta → Largo, Praia e Cais. Piloto com sola a ±9,1 cm.
 - [x] T07 Etapa 3 na cena: nove lances e o acesso à Horta, degrau solto de Ivo. 54 rotas completas, sola entre -10,0 e +10,1 cm, 2ª execução sem mudança. Seis pares Igreja/Mirante ficaram 20% a 33% mais longos. Evidência: `output/Escadas238/` (`Etapa3/`, `percurso-etapa3.tsv`, `rotas-etapa3.json`).
-- [ ] T08 Etapa 4 na cena: muros, com a silhueta de quem fica atrás. Feito em 23/12: 10 trechos, 34 `Wall_2m` desligados, 54 rotas completas, quinas e silhueta conferidas, 2ª execução sem mudança (`Etapa4/`, `percurso-muros.cs`). Pendente: o parapeito de 36 cm do lado do platô ainda é transposto (passo 40 cm), como nos muros antigos.
+- [x] T08 Etapa 4 na cena: muros, com a silhueta de quem fica atrás. 10 trechos, 34 `Wall_2m` desligados, 54 rotas completas (`Etapa4/`, `percurso-muros.cs`).
+  Decidido em 23/12: parapeito de 36 cm como antes; caminhos Igreja → Horta/Mirante/Oficina mais longos (o atalho subia o barranco); calçamento inclinado ao pé da Horta sul fora do escopo.
 - [ ] T09 Validação independente do aceite, de dia e à noite, com E01, C11, C14 e a volta da M01.
 - [ ] T10 Notas, evidências e integração à `main`.
