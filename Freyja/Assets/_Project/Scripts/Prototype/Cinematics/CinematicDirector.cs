@@ -198,7 +198,7 @@ namespace Freyja.Prototype.Cinematics
             if (stage?.OpenDoor != null) absent.Add(stage.OpenDoor);
             NpcActivityController[] passers = script.ClearRadius > 0f
                 ? FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None) : Array.Empty<NpcActivityController>();
-            take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target);
+            take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;
             Clear(script, passers, anchor);
             take.Advance(0f, session.CameraRig);

@@ -19,6 +19,12 @@ namespace Freyja.Prototype
         };
 
         /// <summary>Marco do dia em curso; some quando o dia acaba.</summary>
+        /// <summary>De vinte e oito a trinta e três, como a vila conta em voz alta.</summary>
+        public static string InWords(int people) =>
+            people >= 30 ? "trinta" + (people == 30 ? "" : " e " + Units[people - 30]) : "vinte e " + Units[people - 20];
+
+        private static readonly string[] Units = { "", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove" };
+
         public static string Today(int day) => "hoje_" + day;
 
         /// <summary>Marco da cura do possuído daquele dia; fica até o fim da partida.</summary>

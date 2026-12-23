@@ -26,7 +26,7 @@ namespace Freyja.Prototype.Cinematics
         private int nextBeat, nextSound, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
-            IEnumerable<Transform> alsoHide = null, float yaw = 0f, string target = null)
+            IEnumerable<Transform> alsoHide = null, float yaw = 0f, string target = null, string ashore = null)
         {
             turn = Quaternion.Euler(0f, yaw, 0f);
             this.script = script ? script : throw new ArgumentNullException(nameof(script));
@@ -58,6 +58,12 @@ namespace Freyja.Prototype.Cinematics
             // A legenda usa o primeiro nome; o papel, o nome inteiro.
             Lines = absent.Count == 0 ? script.Lines : Array.FindAll(script.Lines,
                 line => string.IsNullOrEmpty(line.Speaker) || !absent.Exists(role => role == line.Speaker || role.StartsWith(line.Speaker + " ")));
+            if (!string.IsNullOrEmpty(ashore))
+                Lines = Array.ConvertAll(Lines, line =>
+                {
+                    line.Text = line.Text.Replace("{terra}", ashore);
+                    return line;
+                });
             if (!string.IsNullOrEmpty(target))
                 Lines = Array.ConvertAll(Lines, line =>
                 {
@@ -125,7 +131,7 @@ namespace Freyja.Prototype.Cinematics
             props.Add(item);
             // O objeto de cena é só visual, mesmo quando o modelo é uma pista do mundo.
             foreach (Collider body in item.GetComponentsInChildren<Collider>()) body.enabled = false;
-            if (item.TryGetComponent(out ReadableClue clue)) clue.enabled = false;
+            foreach (MonoBehaviour behaviour in item.GetComponentsInChildren<MonoBehaviour>()) behaviour.enabled = false;
             if (holder == null) return item.transform;
             if (prop.Hand == CinematicScript.Hand.Oar) holder.HoldOar(item.transform);
             else if (prop.Hand == CinematicScript.Hand.Side) holder.Hold(item.transform, prop.Position, rotation, 0f, true);

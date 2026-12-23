@@ -42,6 +42,9 @@ namespace Freyja.Prototype
         public bool CuredToday => scenes.HasPlayed(Campaign.Cure(Day));
         public bool IsDead(string resident) => dead.Contains(resident);
 
+        /// <summary>Quantos amanhecem em terra com Nilo, enquanto Lara e Breno dormem a bordo.</summary>
+        internal string Ashore => Prototype.Campaign.InWords(31 - dead.Count);
+
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time, DayTransitionSequence transition)
         {
             scenes = director;
