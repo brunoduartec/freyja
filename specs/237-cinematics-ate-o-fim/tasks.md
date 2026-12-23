@@ -18,3 +18,4 @@
 - [x] C16 “O segredo” ([quadros](c16.jpg)): dia 3, na ilhota. É o que libera a festa.
 - [x] C17 “A mesa” ([quadros](c17.jpg)): ao pôr do sol do dia 3, com o segredo. Dezoito pessoas, em grupos por casa, e no fim todas sentadas.
 - [x] C18 “Além da cabeça de pedra” ([quadros](c18.jpg)): quarto amanhecer. Artur não conta, Vítor passa pela rocha e volta, e Ivo parte por escolha.
+- [x] Revisão de encaixes em todas as cenas, com medida quadro a quadro dos ossos: palmas nas laterais do que se carrega e acompanhando até pousar; tronco que se inclina à mesa; passada na velocidade do corpo; pés no desnível e troca de pés ao virar; Bento fora da corda do cais. Lagarto: passada real de 13 cm (era 18), inclinação na ladeira, salto de frente e subida apoiada no braço. Três dias rodados de ponta a ponta, com cura e com mortes, sem erro no Console; 73 testes de Editor.

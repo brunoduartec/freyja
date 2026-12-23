@@ -189,7 +189,7 @@ MonoBehaviour:
     LoopFrom: 0
     LoopTo: 0
     Speed: 3.4
-    Seconds: 2.5
+    Seconds: 4
     Yaw: 0
     TargetRole: 
     Target: {x: 1.25, y: 0, z: 2.9}

@@ -54,6 +54,8 @@ namespace Freyja.Prototype.Cinematics
                 rider.SetLocalPositionAndRotation(role.Position, Quaternion.Euler(0f, role.Yaw, 0f));
                 Actor(role.Role).Board();
             }
+            foreach (CinematicScript.Beat beat in script.Beats)
+                if (beat.Kind == CinematicScript.Move.Walk) Actor(beat.Role)?.NaturalSpeed(beat.Clip);
             MoveObjects();
             // A legenda usa o primeiro nome; o papel, o nome inteiro.
             Lines = absent.Count == 0 ? script.Lines : Array.FindAll(script.Lines,

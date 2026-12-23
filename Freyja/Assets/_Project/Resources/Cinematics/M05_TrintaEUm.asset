@@ -84,8 +84,8 @@ MonoBehaviour:
     Optional: 0
     Aboard: 0
   - Role: Bento Nogueira
-    Position: {x: 4.2, y: 0, z: 2}
-    Yaw: 240
+    Position: {x: 1.5, y: 0, z: 3.2}
+    Yaw: 180
     Stays: 1
     Leaves: 0
     Optional: 0
@@ -199,7 +199,7 @@ MonoBehaviour:
     Seconds: 2.6
     Yaw: 0
     TargetRole: 
-    Target: {x: 2.15, y: 0, z: 0.45}
+    Target: {x: 1.45, y: 0, z: 0.75}
   - Role: Bento Nogueira
     Start: 7
     Kind: 2
@@ -233,7 +233,7 @@ MonoBehaviour:
     LoopTo: 0
     Speed: 1
     Seconds: 0.5
-    Yaw: 55
+    Yaw: 20
     TargetRole: 
     Target: {x: 0, y: 0, z: 0}
   - Role: Bento Nogueira
@@ -245,7 +245,7 @@ MonoBehaviour:
     LoopTo: 0
     Speed: 1
     Seconds: 0.4
-    Yaw: 235
+    Yaw: 205
     TargetRole: 
     Target: {x: 0, y: 0, z: 0}
   - Role: Bento Nogueira

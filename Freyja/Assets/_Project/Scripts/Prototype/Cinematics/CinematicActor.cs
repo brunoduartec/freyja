@@ -63,6 +63,9 @@ namespace Freyja.Prototype.Cinematics
             animator = source;
             yawFrom = yawTo = transform.eulerAngles.y;
             if (animator == null) return;
+            bodyRest = animator.transform.localRotation;
+            // Fora do quadro a Unity para de mover os ossos, e pés, mãos e passada saem deles.
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             if (animator.isHuman)
             {
                 head = animator.GetBoneTransform(HumanBodyBones.Head);
@@ -78,6 +81,7 @@ namespace Freyja.Prototype.Cinematics
             if (animator.isHuman)
             {
                 // A cópia chega de pé, na pose de espera.
+                hipHeight = animator.GetBoneTransform(HumanBodyBones.Hips).position.y - transform.position.y;
                 ankleHeight = Height(HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot);
                 toeHeight = Height(HumanBodyBones.LeftToes, HumanBodyBones.RightToes);
             }
@@ -124,6 +128,11 @@ namespace Freyja.Prototype.Cinematics
                 if (!fading.IsValid()) gestureWeight = 1f;
             }
             Weigh();
+            if (!animator.isHuman)
+            {
+                stride = NaturalSpeed();
+                lastPlace = transform.position;
+            }
             // Sem laço, o gesto congela no último quadro enquanto a mistura volta para a animação de base.
             if (!loop) gesture.SetDuration(clip.length);
         }
@@ -149,6 +158,58 @@ namespace Freyja.Prototype.Cinematics
             yawTo = yawFrom + Mathf.DeltaAngle(yawFrom, yaw);
             turnSeconds = Mathf.Max(seconds, .01f);
             turnTime = 0f;
+            stepping = animator != null && animator.isHuman && !aboard && walkTime >= walkSeconds && Mathf.Abs(yawTo - yawFrom) > 12f &&
+                animator.GetBoneTransform(HumanBodyBones.Hips).position.y - transform.position.y > hipHeight * .85f;
+            if (!stepping) return;
+            Transform left = animator.GetBoneTransform(HumanBodyBones.LeftFoot), right = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+            stepLeft = new Pose(left.position, left.rotation);
+            stepRight = new Pose(right.position, right.rotation);
+        }
+
+        private bool stepping;
+        private float hipHeight, floorLeft, floorRight;
+        private Pose stepLeft, stepRight;
+
+        // Pernas depois do clipe: quem vira parado troca um pé e depois o outro, e cada pé pisa no chão que tem embaixo.
+        private void PlaceFeet()
+        {
+            if (!animator.isHuman || aboard) return;
+            Transform left = animator.GetBoneTransform(HumanBodyBones.LeftFoot), right = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+            float wantLeft = FloorUnder(left), wantRight = FloorUnder(right), dt = Time.deltaTime;
+            floorLeft = Mathf.MoveTowards(floorLeft, wantLeft, dt * 1.2f);
+            floorRight = Mathf.MoveTowards(floorRight, wantRight, dt * 1.2f);
+            float progress = turnTime / turnSeconds;
+            if (stepping && (progress >= 1f || walkTime < walkSeconds)) stepping = false;
+            if (!stepping && Mathf.Abs(floorLeft) < .004f && Mathf.Abs(floorRight) < .004f) return;
+            Pose a = Foot(left, stepLeft, floorLeft, Mathf.Clamp01(progress * 2f)), b = Foot(right, stepRight, floorRight, Mathf.Clamp01(progress * 2f - 1f));
+            // A bacia desce até o pé mais baixo alcançar.
+            animator.GetBoneTransform(HumanBodyBones.Hips).position += Vector3.up * Mathf.Min(0f, Mathf.Min(floorLeft, floorRight));
+            Plant(left, a);
+            Plant(right, b);
+        }
+
+        private Pose Foot(Transform foot, Pose from, float floor, float swing)
+        {
+            var pose = new Pose(foot.position + Vector3.up * floor, foot.rotation);
+            if (!stepping) return pose;
+            float ease = Mathf.SmoothStep(0f, 1f, swing);
+            return new Pose(Vector3.Lerp(from.position, pose.position, ease) + Vector3.up * (.05f * Mathf.Sin(swing * Mathf.PI)),
+                Quaternion.Slerp(from.rotation, pose.rotation, ease));
+        }
+
+        private void Plant(Transform foot, Pose pose)
+        {
+            Transform knee = foot.parent, hip = knee.parent;
+            Vector3 bend = Vector3.ProjectOnPlane(knee.position - (hip.position + foot.position) * .5f, foot.position - hip.position);
+            HandPose.Reach(hip, knee, foot, pose.position, bend.sqrMagnitude > 1e-5f ? bend : transform.forward);
+            foot.rotation = pose.rotation;
+        }
+
+        // Diferença entre o chão sob o pé e o do corpo; um poste ou uma mesa não contam como chão.
+        private float FloorUnder(Transform foot)
+        {
+            float gap = CinematicTake.Ground(new Vector3(foot.position.x, transform.position.y, foot.position.z)).y - transform.position.y;
+            return Mathf.Abs(gap) > .24f ? 0f : gap;
         }
 
         public void Look(Transform role, Vector3 point)
@@ -167,6 +228,7 @@ namespace Freyja.Prototype.Cinematics
             walkTo = destination;
             walkSeconds = Mathf.Max(seconds, .01f);
             walkTime = 0f;
+            stride = NaturalSpeed();
             Vector3 way = Vector3.ProjectOnPlane(destination - walkFrom, Vector3.up);
             if (way.sqrMagnitude > 1e-4f) Turn(Quaternion.LookRotation(way).eulerAngles.y, WalkTurnSeconds);
         }
@@ -313,6 +375,46 @@ namespace Freyja.Prototype.Cinematics
             Hold(item, offset, rotation);
             showing = true;
             showWeight = 1f;
+            var box = new Bounds();
+            bool any = false;
+            foreach (Renderer part in item.GetComponentsInChildren<Renderer>())
+            {
+                if (any) box.Encapsulate(part.bounds);
+                else box = part.bounds;
+                any = true;
+            }
+            // O objeto nasce de frente para o norte, como no plano das mãos: a largura dele separa as palmas.
+            flat = box.extents.y < .04f;
+            // Nem todo modelo tem o eixo no meio: o centro dele é que fica entre as palmas.
+            Vector3 middle = box.center - item.position;
+            if (any) heldOffset = new Vector3(-middle.x, heldOffset.y, .07f - middle.z);
+            gripHalf = any ? Mathf.Clamp(flat ? box.extents.x * .75f : box.extents.x + .025f, .07f, .27f) : .13f;
+        }
+
+        private bool flat;
+        private float gripHalf = .13f;
+
+        // Palmas nas laterais do objeto, ou por baixo quando ele é fino, com o cotovelo para baixo e para fora.
+        private void Grip(bool left, Vector3 middle, Quaternion facing, float weight)
+        {
+            Transform hand = left ? leftHand : rightHand, arm = left ? leftArm : rightArm;
+            Vector3 side = facing * (left ? Vector3.left : Vector3.right), ahead = facing * Vector3.forward;
+            Vector3 wrist = middle + side * gripHalf + (flat ? Vector3.up * Mathf.Lerp(heldOffset.y - .035f, heldOffset.y + .04f, putSeconds > 0f ? putTime / putSeconds : 0f) : Vector3.zero);
+            HandPose.Reach(arm, hand.parent, hand, Vector3.Lerp(hand.position, wrist, weight), side * .6f - transform.up);
+            Vector3 along = (hand.position - hand.parent.position).normalized;
+            HandPose.Turn(animator, left, (ahead + along * .8f - side * .15f).normalized, flat ? side * .35f - transform.up : side - transform.up * .35f, weight);
+            HandPose.Curl(animator, left, 14f * weight, 18f * weight);
+        }
+
+        // Quem pousa algo inclina o tronco na direção da mesa.
+        private void Lean()
+        {
+            if (!showing || putSeconds <= 0f) return;
+            putTime += Time.deltaTime;
+            float after = Mathf.Clamp01((putTime - putSeconds) / .5f), down = Mathf.Clamp01(putTime / putSeconds);
+            float bend = 34f * Mathf.SmoothStep(0f, 1f, down) * (1f - Mathf.SmoothStep(0f, 1f, after));
+            Transform spine = animator.GetBoneTransform(HumanBodyBones.Spine);
+            if (spine != null && bend > 0f) spine.rotation = Quaternion.AngleAxis(bend, transform.right) * spine.rotation;
         }
 
         private bool heldHanging;
@@ -352,7 +454,7 @@ namespace Freyja.Prototype.Cinematics
             if (held == null || leftHand == null || rightHand == null) return;
             if (putSeconds > 0f)
             {
-                putTime += Time.deltaTime;
+                if (!showing) putTime += Time.deltaTime;
                 float down = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(putTime / putSeconds));
                 held.SetPositionAndRotation(Vector3.Lerp(putFrom, putTo, down), Quaternion.Slerp(putTurn, putEnd, down));
                 return;
@@ -382,13 +484,92 @@ namespace Freyja.Prototype.Cinematics
             if (foldSeconds > 0f) held.localScale = new Vector3(Mathf.Clamp(across.magnitude / .5f, .55f, 1.3f), 1f, 1f);
         }
 
+        private float stride;
+        private Vector3 lastPlace;
+        private static readonly System.Collections.Generic.Dictionary<(AnimationClip, int), float> strides =
+            new System.Collections.Generic.Dictionary<(AnimationClip, int), float>();
+
+        // Sai e chega devagar: um quinto do trajeto para ganhar velocidade, outro para perdê-la.
+        private static float Pace(float t)
+        {
+            const float Ramp = .15f;
+            t = Mathf.Clamp01(t);
+            float top = 1f / (1f - Ramp);
+            if (t < Ramp) return .5f * top * t * t / Ramp;
+            if (t > 1f - Ramp) return 1f - .5f * top * (1f - t) * (1f - t) / Ramp;
+            return top * (t - .5f * Ramp);
+        }
+
+        // Metros por segundo que o clipe anda neste corpo: a velocidade com que o pé apoiado recua.
+        private float NaturalSpeed() => gesture.IsValid() ? NaturalSpeed(gesture.GetAnimationClip()) : 0f;
+
+        /// <summary>Mede cada clipe uma vez por porte. A cena chama antes de começar, porque a medida mexe na pose.</summary>
+        internal float NaturalSpeed(AnimationClip clip)
+        {
+            if (clip == null || animator == null) return 0f;
+            if (!animator.isHuman)
+            {
+                var animal = GetComponentInChildren<LizardPatrol>(true);
+                return animal != null ? LizardPatrol.StrideLength / clip.length : 0f;
+            }
+            var key = (clip, Mathf.RoundToInt(animator.humanScale * 100f));
+            if (strides.TryGetValue(key, out float known)) return known;
+            const int Steps = 40;
+            PlayableGraph probe = PlayableGraph.Create("Passada");
+            probe.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            var sample = AnimationClipPlayable.Create(probe, clip);
+            AnimationPlayableOutput.Create(probe, "Passada", animator).SetSourcePlayable(sample);
+            probe.Play();
+            Transform left = animator.GetBoneTransform(HumanBodyBones.LeftFoot), right = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+            float way = 0f;
+            Vector3 lastLeft = Vector3.zero, lastRight = Vector3.zero;
+            for (int i = 0; i <= Steps; i++)
+            {
+                sample.SetTime(clip.length * i / Steps);
+                probe.Evaluate();
+                Vector3 a = transform.InverseTransformPoint(left.position), b = transform.InverseTransformPoint(right.position);
+                if (i > 0) way += Mathf.Max(lastLeft.z - a.z, lastRight.z - b.z);
+                lastLeft = a;
+                lastRight = b;
+            }
+            probe.Destroy();
+            float speed = way / clip.length;
+            if (speed <= .1f) return 0f;
+            return strides[key] = speed;
+        }
+
+        // O corpo do animal acompanha a inclinação do chão entre a frente e a anca.
+        private void Tilt(float dt)
+        {
+            Vector3 ahead = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized * .16f;
+            float rise = CinematicTake.Ground(transform.position + ahead).y - CinematicTake.Ground(transform.position - ahead).y;
+            // Mais que isso é poste ou degrau ao lado, não ladeira.
+            if (Mathf.Abs(rise) > .2f) rise = 0f;
+            float pitch = Mathf.Clamp(-Mathf.Atan2(rise, .32f) * Mathf.Rad2Deg, -40f, 40f);
+            Transform body = animator.transform;
+            body.localRotation = Quaternion.Slerp(body.localRotation, Quaternion.Euler(pitch, 0f, 0f) * bodyRest, 1f - Mathf.Exp(-10f * dt));
+        }
+
+        private Quaternion bodyRest = Quaternion.identity;
+
         private void Update()
         {
             float dt = Time.deltaTime;
             if (walkTime < walkSeconds)
             {
                 walkTime += dt;
-                transform.position = Vector3.Lerp(walkFrom, walkTo, walkTime / walkSeconds);
+                Vector3 before = transform.position;
+                Vector3 step = Vector3.Lerp(walkFrom, walkTo, Pace(walkTime / walkSeconds));
+                // O chão entre os dois pontos tem degraus e rampas: a altura vem dele, não da reta.
+                float floor = CinematicTake.Ground(new Vector3(step.x, before.y, step.z)).y;
+                step.y = Mathf.Lerp(before.y, floor, 1f - Mathf.Exp(-14f * dt));
+                transform.position = step;
+                if (!animator.isHuman) Tilt(dt);
+                if (stride > 0f && gesture.IsValid() && dt > 0f)
+                {
+                    float speed = Vector3.ProjectOnPlane(step - before, Vector3.up).magnitude / dt;
+                    gesture.SetSpeed(Mathf.Clamp(speed / (stride * transform.lossyScale.x), .35f, animator.isHuman ? 1.9f : 6f));
+                }
             }
             if (turnTime < turnSeconds && !aboard)
             {
@@ -397,9 +578,21 @@ namespace Freyja.Prototype.Cinematics
                 transform.rotation = Quaternion.Euler(0f, yaw, 0f);
             }
 
+            // Subindo pelo braço, as patas andam o que o corpo anda; no salto, quase param.
+            if (!animator.isHuman && walkTime >= walkSeconds && gesture.IsValid() && gestureLeft > 0f && dt > 0f)
+                gesture.SetSpeed(leapSeconds > 0f ? .5f : transform.parent != null || stride <= 0f ? 0f
+                    : Mathf.Clamp(Vector3.Distance(transform.position, lastPlace) / dt / (stride * transform.lossyScale.x), 0f, 6f));
+            lastPlace = transform.position;
+
             if (gesture.IsValid())
             {
                 gestureLeft -= dt;
+                // Sem controlador por baixo, o animal para no quadro em que está em vez de voltar à pose de montagem.
+                if (!animator.isHuman && gestureLeft <= 0f)
+                {
+                    gestureLeft = dt;
+                    gesture.SetSpeed(0f);
+                }
                 if (gestureLoop && gesture.GetTime() >= loopTo)
                     gesture.SetTime(loopFrom + (gesture.GetTime() - loopFrom) % (loopTo - loopFrom));
                 float target = gestureLeft > 0f ? 1f : 0f;
@@ -421,6 +614,8 @@ namespace Freyja.Prototype.Cinematics
         private void LateUpdate()
         {
             Settle();
+            PlaceFeet();
+            Lean();
             TurnHead();
             UseBook();
             OfferHand();
@@ -502,8 +697,15 @@ namespace Freyja.Prototype.Cinematics
             if (showWeight > 0f && hugWeight < 1f)
             {
                 float raise = Mathf.SmoothStep(0f, 1f, showWeight);
-                Reach(leftHand, Vector3.Lerp(leftHand.position, Chest(-.24f, -.42f, .74f), raise));
-                Reach(rightHand, Vector3.Lerp(rightHand.position, Chest(.24f, -.42f, .74f), raise));
+                Vector3 middle = Chest(0f, -.42f, .74f);
+                Quaternion facing = transform.rotation;
+                if (putSeconds > 0f && held != null)
+                {
+                    float down = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(putTime / putSeconds));
+                    middle = Vector3.Lerp(putFrom, putTo, down) - facing * heldOffset;
+                }
+                Grip(true, middle, facing, raise);
+                Grip(false, middle, facing, raise);
             }
             hugLeft -= dt;
             hugWeight = Mathf.MoveTowards(hugWeight, hugLeft > 0f && hugged != null ? 1f : 0f, dt / .7f);
@@ -514,8 +716,10 @@ namespace Freyja.Prototype.Cinematics
                 Vector3 left = back - transform.right * .1f + Vector3.down * .16f, right = back + transform.right * .1f + Vector3.down * .04f;
                 HandPose.Reach(leftArm, leftHand.parent, leftHand, Vector3.Lerp(leftHand.position, left, weight), -transform.right);
                 HandPose.Reach(rightArm, rightHand.parent, rightHand, Vector3.Lerp(rightHand.position, right, weight), transform.right);
-                HandPose.Turn(animator, true, transform.right * .8f + Vector3.up * .3f, transform.forward, weight);
-                HandPose.Turn(animator, false, -transform.right * .8f + Vector3.up * .3f, transform.forward, weight);
+                // O punho segue o antebraço que contorna o corpo; só os dedos fecham nas costas.
+                Vector3 leftWay = (leftHand.position - leftHand.parent.position).normalized, rightWay = (rightHand.position - rightHand.parent.position).normalized;
+                HandPose.Turn(animator, true, transform.right * .6f + Vector3.up * .2f + leftWay, transform.forward - transform.right, weight);
+                HandPose.Turn(animator, false, -transform.right * .6f + Vector3.up * .2f + rightWay, transform.forward + transform.right, weight);
             }
             sleeveLeft -= dt;
             sleeveWeight = Mathf.MoveTowards(sleeveWeight, sleeveLeft > 0f ? 1f : 0f, dt / .5f);
@@ -524,7 +728,8 @@ namespace Freyja.Prototype.Cinematics
             // A mão direita cruza o peito e vai e vem sobre a manga esquerda, onde se amarra a tira.
             Vector3 cuff = Vector3.Lerp(leftArm.position, leftHand.parent.position, .62f + .08f * Mathf.Sin(Time.time * 3.5f));
             Vector3 wrist = cuff + transform.forward * .1f + transform.right * .07f;
-            HandPose.Reach(rightArm, rightHand.parent, rightHand, Vector3.Lerp(rightHand.position, wrist, ease),
+            HandPose.Reach(rightArm, rightHand.parent, rightHand,
+                Vector3.Lerp(rightHand.position, wrist, ease) + transform.forward * (.24f * Mathf.Sin(ease * Mathf.PI)),
                 transform.right * .7f - transform.up);
             HandPose.Turn(animator, false, -transform.right + transform.up * .15f, transform.forward, ease);
             HandPose.Curl(animator, false, 30f * ease, 35f * ease);
@@ -549,7 +754,8 @@ namespace Freyja.Prototype.Cinematics
             Vector3 wrist = offerPoint - fingers * HandPose.Palm(animator, false);
             HandPose.Reach(rightArm, rightHand.parent, rightHand, Vector3.Lerp(rightHand.position, wrist, weight),
                 transform.right - transform.up * .4f - transform.forward * .5f);
-            HandPose.Turn(animator, false, fingers, Vector3.down, weight);
+            Vector3 forearm = (rightHand.position - rightHand.parent.position).normalized;
+            HandPose.Turn(animator, false, (fingers + forearm * .6f).normalized, Vector3.down, weight);
         }
 
         /// <summary>Um animal pequeno sobe da posição dele até a mão, segue pelo braço e para no ombro.</summary>
@@ -575,6 +781,14 @@ namespace Freyja.Prototype.Cinematics
                 rider = null;
                 return;
             }
+            // O braço faz de ponte até ele chegar ao ombro.
+            float bridge = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.15f, .4f, progress)) * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.8f, 1f, progress)));
+            if (bridge > 0f)
+            {
+                HandPose.Reach(rightArm, rightHand.parent, rightHand, Vector3.Lerp(rightHand.position, Chest(.38f, -.3f, .66f), bridge),
+                    transform.right * .6f - transform.up);
+                HandPose.Turn(animator, false, transform.forward + (rightHand.position - rightHand.parent.position).normalized, Vector3.down, bridge);
+            }
             ShoulderPerch.Pose(animator, out Vector3 perch, out Quaternion rest);
             Vector3 palm = Vector3.Lerp(rightHand.position, animator.GetBoneTransform(HumanBodyBones.RightMiddleProximal).position, .6f);
             // Um ponto atrás do começo e outro à frente do fim, para o corpo inteiro caber no caminho.
@@ -582,7 +796,7 @@ namespace Freyja.Prototype.Cinematics
             riderPath[1] = riderFrom;
             riderPath[2] = palm + Vector3.up * .03f;
             // Pelo lado de fora do braço, para não cruzar o rosto.
-            riderPath[3] = rightHand.parent.position + Vector3.up * .05f + transform.right * .1f;
+            riderPath[3] = rightHand.parent.position + Vector3.up * .06f + transform.right * .05f;
             riderPath[4] = perch;
             riderPath[5] = perch + rest * Vector3.forward * BodyHalf;
             float size = Mathf.Lerp(1f, ShoulderPerch.Scale, Mathf.SmoothStep(0f, 1f, progress * 1.3f));
@@ -622,14 +836,21 @@ namespace Freyja.Prototype.Cinematics
             float progress = Mathf.Clamp01(leapTime / leapSeconds);
             Vector3 goal = leapTo;
             Vector3 way = Vector3.ProjectOnPlane(leapTo - leapFrom, Vector3.up);
-            Quaternion rest = way.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(way) : leapFacing;
-            if (leapHost != null) ShoulderPerch.Pose(leapHost.animator, out goal, out rest);
+            Quaternion rest = way.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(way) : leapFacing, flight = rest;
+            if (leapHost != null)
+            {
+                ShoulderPerch.Pose(leapHost.animator, out goal, out rest);
+                // Voa de frente para onde vai e só se ajeita ao pousar.
+                way = Vector3.ProjectOnPlane(goal - leapFrom, Vector3.up);
+                flight = way.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(way) : rest;
+            }
             float arc = Mathf.Sin(progress * Mathf.PI) * (leapHost != null ? .22f : .05f);
             Vector3 position = Vector3.Lerp(leapFrom, goal, progress);
             // Para o chão, a queda acelera; para outro ombro, o arco basta.
             if (leapHost == null) position.y = Mathf.Lerp(leapFrom.y, goal.y, progress * progress);
             float size = Mathf.Lerp(leapSize, leapHost != null ? ShoulderPerch.Scale : 1f, progress);
-            transform.SetPositionAndRotation(position + Vector3.up * arc, Quaternion.Slerp(leapFacing, rest, progress * 1.6f));
+            transform.SetPositionAndRotation(position + Vector3.up * arc, Quaternion.Slerp(Quaternion.Slerp(leapFacing, flight, progress * 4f), rest, Mathf.InverseLerp(.7f, 1f, progress)) *
+                Quaternion.Euler(-28f * Mathf.Cos(progress * Mathf.PI) * Mathf.Sin(progress * Mathf.PI) * 2f, 0f, 0f));
             transform.localScale = Vector3.one * size;
             if (progress < 1f) return;
             leapSeconds = 0f;

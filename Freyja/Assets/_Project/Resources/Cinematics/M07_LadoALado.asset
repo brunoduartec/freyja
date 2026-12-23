@@ -79,7 +79,7 @@ MonoBehaviour:
     FovEnd: 36
   actors:
   - Role: Nuno
-    Position: {x: 0.1, y: 0, z: 1.12}
+    Position: {x: -0.02, y: 0, z: 0.98}
     Yaw: 180
     Stays: 1
     Leaves: 0
@@ -100,8 +100,8 @@ MonoBehaviour:
     Optional: 0
     Aboard: 0
   - Role: Bento Nogueira
-    Position: {x: 1.95, y: 0, z: -0.35}
-    Yaw: 295
+    Position: {x: 1.6, y: 0, z: -0.4}
+    Yaw: 300
     Stays: 1
     Leaves: 0
     Optional: 0

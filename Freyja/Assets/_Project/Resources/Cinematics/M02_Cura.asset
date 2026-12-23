@@ -241,14 +241,14 @@ MonoBehaviour:
     TargetRole: 
     Target: {x: -0.25, y: 0, z: 0.95}
   - Role: Lagarto
-    Start: 7.7
+    Start: 7.65
     Kind: 4
     Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
     Loop: 0
     LoopFrom: 0
     LoopTo: 0
     Speed: 2
-    Seconds: 2.4
+    Seconds: 4
     Yaw: 0
     TargetRole: 
     Target: {x: 2.2, y: 0, z: -1.9}
