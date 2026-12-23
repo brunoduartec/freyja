@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Auditoria de texturas</title>
-<meta name="claude:search" content="Auditoria visual do cenário de Freyja: onde a textura está chapada e por quê. Lista onze pontos em ordem de prioridade, com captura do jogo, causa no projeto e correção sugerida, mais um gráfico de variação por textura. Página azul e branca, com fotos grandes. Também chamada de revisão de arte ou art pass.">
+<meta name="claude:search" content="Auditoria visual do cenário de Freyja, refeita sobre a main de 23/12: o que já foi resolvido (mirante, ilhota) e dez pontos onde a textura segue chapada, com captura do jogo, causa e correção. Traz a pintura real do terreno medida e um gráfico de variação por textura. Página azul e branca, com fotos grandes. Também chamada de revisão de arte ou art pass.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -41,69 +41,92 @@ code{font-size:.9em;overflow-wrap:anywhere}
 .plan{background:var(--sea);color:#fff}.plan p{color:#dcebf3}.plan code{color:#fff}
 ul{margin:14px 0 0;padding-left:1.2em;max-width:72ch}li+li{margin-top:8px}
 @media(max-width:760px){.hero .in,.item,.steps,.good{grid-template-columns:minmax(0,1fr)}.hero p{margin-bottom:8px}.bar{grid-template-columns:minmax(0,1fr);gap:2px}}
+.done{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}.done figure{margin:0}.done figcaption{padding-top:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--dim)}
+@media(max-width:760px){.done{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header class="band hero"><div class="in">
-<div><h1>Sobras do gerador, chão e reboco deixam a vila chapada</h1>
-<p>São onze pontos, em ordem de prioridade. Os quatro primeiros são blocos provisórios de cor lisa que ainda estão em cena. O maior ganho vem depois: o terreno fica fora do contorno e da oclusão, e quase todas as paredes usam uma cor sem desenho.</p></div>
-<figure><img src="img/mirante.jpg" alt="Mirante do jogo: um disco bege liso com um cilindro cinza, cercado de grama" width="1200" height="574"><figcaption>Mirante em 22/12, Dia 1, 10:54. Um disco e um cilindro sem textura num dos destinos da subida.</figcaption></figure>
+<div><h1>Perto do farol, da gruta e do mirante, a vila parece lisa</h1>
+<p>Análise refeita sobre a <code>main</code> de 23/12, já com gruta, farol e mirante. Dois blocos provisórios saíram. Restam dez pontos, e a troca mais barata é desligar uma opção do terreno que você já testou.</p></div>
+<figure><img src="img/escadas-novas-velhas.jpg" alt="Escada nova do mirante, de pedra com musgo, encostada na escada antiga de degraus lisos e muretas brancas" width="900" height="636"><figcaption>Dia 1, 10:39. A escada nova, de pedra, termina nos degraus lisos da antiga.</figcaption></figure>
 </div></header>
 
-<section class="band soft"><div class="in">
-<h2>O reboco varia menos que a grama, e os dois quase não variam</h2>
-<p class="lead">Desvio-padrão da luminância dentro de cada textura, de 0 a 255. Em laranja, as que chegam à tela como cor lisa.</p>
-<div class="bars" id="bars"></div>
-<p class="key">O número mede só o arquivo. Relevo, contorno e luz também contam: a telha funciona porque a peça tem volume, e o piso de madeira ganha as juntas entre tábuas.</p>
+<section class="band"><div class="in">
+<h2>Já resolvido na main nova</h2>
+<p class="lead">Eram os pontos 1 e 3 da versão anterior desta página.</p>
+<div class="done">
+<figure><img src="img/mirante-depois.jpg" alt="Mirante novo com piso de pedra, guarda-corpo de madeira e luneta" width="1000" height="566"><figcaption>Mirante: o disco e o cilindro deram lugar a piso de pedra, guarda-corpo, luneta, rochas e flores.</figcaption></figure>
+<figure><img src="img/ilhota-nova.jpg" alt="Ilhota com boca de pedra e três canteiros plantados" width="900" height="495"><figcaption>Ilhota: a laje verde virou três leiras plantadas, ao lado da boca de pedra da gruta. As cenas C09 e C16 foram capturadas antes da troca.</figcaption></figure>
+</div></div></section>
+
+<main class="band soft"><div class="in" id="list"></div></main>
+
+<section class="band"><div class="in">
+<h2>Um quarto do chão é a mesma terra, esticada na encosta</h2>
+<p class="lead">Pintura lida do terreno atual (<code>EncostaMina_Terreno.asset</code>), só na parte acima da água.</p>
+<div class="scroll"><table><thead><tr><th>Camada que domina</th><th>Área</th><th>Inclinação média</th><th>Acima de 30°</th></tr></thead><tbody>
+<tr><td>Grama</td><td>49%</td><td>17°</td><td>18%</td></tr>
+<tr><td>Mata (usa a mesma textura da grama)</td><td>6%</td><td>20°</td><td>7%</td></tr>
+<tr><td>Terra</td><td>26%</td><td>47°</td><td>81%</td></tr>
+<tr><td>Calçamento</td><td>12%</td><td>10°</td><td>9%</td></tr>
+<tr><td>Areia</td><td>7%</td><td>9°</td><td>0%</td></tr></tbody></table></div>
+<p class="key">Em 57% da área de terra, a textura chega à tela esticada mais de 1,5 vez. O gramado está bem coberto: a mediana é de 29 tufos por m², e 96 dos 97 trechos vazios que encontrei coincidem com construções. O chão verde sem tufos de algumas capturas não é falta de grama na ilha.</p>
 </div></section>
 
-<main class="band"><div class="in" id="list"></div></main>
-
 <section class="band soft"><div class="in">
-<h2>Três lugares que já têm personalidade</h2>
-<p class="lead">Servem de régua para o resto: desgaste visível, mais de um tom por material e borda desenhada.</p>
+<h2>O reboco das casas quase não varia</h2>
+<p class="lead">Desvio-padrão da luminância dentro de cada textura, de 0 a 255. Em laranja, as que chegam à tela como cor lisa.</p>
+<div class="bars" id="bars"></div>
+<p class="key">O número mede só o arquivo. Relevo, contorno e luz também contam: o reboco do farol varia pouco e funciona, porque tem falhas modeladas, base de pedra e cornija.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Lugares que servem de referência</h2>
+<p class="lead">Desgaste visível, mais de um tom por material e borda desenhada.</p>
 <div class="good">
-<figure><img src="img/bom-cais.jpg" alt="Galpão e deck do cais" width="640" height="457"><figcaption>Cais: tábuas em tons alternados, corda, telha com volume.</figcaption></figure>
+<figure><img src="img/bom-farol.jpg" alt="Base do farol com pedra, reboco caído e porta verde" width="640" height="391"><figcaption>Farol: reboco com falhas, base de pedra e porta com cor própria. É o modelo para as casas.</figcaption></figure>
+<figure><img src="img/bom-gruta.jpg" alt="Lago da gruta com ponte e cristais" width="640" height="391"><figcaption>Gruta: rocha com desenho e luz que muda de um lugar para outro.</figcaption></figure>
 <figure><img src="img/bom-chafariz.jpg" alt="Chafariz do largo com peixe e faixa azul" width="640" height="472"><figcaption>Chafariz: pedra irregular e faixa pintada de ondas.</figcaption></figure>
-<figure><img src="img/bom-ruina.jpg" alt="Ruína de tijolo com plantas" width="640" height="471"><figcaption>Ruína nova: tijolo gasto, lajota quebrada, mato nas frestas.</figcaption></figure>
 </div></div></section>
 
 <section class="band plan"><div class="in">
 <h2>Ordem que eu seguiria</h2>
 <div class="steps">
-<section><h3>Limpar</h3><p>Pontos 1 a 4. Desligar a torre repetida e trocar mirante, laje e rede por peças que já existem no projeto. Cabe em ajuste direto.</p></section>
-<section><h3>Assentar</h3><p>Ponto 5. Começar pelo teste de um clique no terreno. Se funcionar, contorno e sombra de contato passam a valer no chão da ilha inteira, sem pintar nada.</p></section>
-<section><h3>Pintar</h3><p>Pontos 6 a 11. Envolve casas, chão, muros e interiores, então pede uma spec. Um piloto com a casa Nogueira e a Igreja mostra o resultado antes de repetir.</p></section>
+<section><h3>Limpar</h3><p>Pontos 1 a 3. Desligar <code>Draw Instanced</code>, apagar a torre repetida e trocar a rede. Cabe em ajuste direto.</p></section>
+<section><h3>Aproximar do novo</h3><p>Pontos 4, 5 e 10. Levar a pedra do mirante para escadas, muros e cabeça de pedra, e dar rocha às encostas. Os geradores e as texturas novas já existem.</p></section>
+<section><h3>Pintar</h3><p>Pontos 6 a 9. Casas, prédios e interiores pedem uma spec. Um piloto com a casa Nogueira e a Igreja, usando o farol como referência, mostra o resultado antes de repetir.</p></section>
 </div></div></section>
 
 <section class="band"><div class="in">
 <h2>O que falta confirmar no Editor</h2>
 <ul>
-<li>A análise usou capturas de até 23/12, texturas, materiais e código do gerador. O Unity não estava disponível, e a cena não foi aberta.</li>
+<li>A cena não foi aberta, porque o Unity não estava disponível. A análise usou capturas, texturas, materiais, código e o arquivo do terreno na <code>main</code> em <code>3745b652</code>. Mudanças ainda não enviadas do Mac não aparecem aqui.</li>
+<li>A torre salmão foi vista pela última vez em 22/12, e a rede da praia em 21/12. O código dos commits novos não cita nenhuma das duas.</li>
 <li>As fotos de casas e prédios públicos são de até 18/12. As texturas das paredes não mudaram depois disso no repositório.</li>
-<li>Algumas capturas não mostram os tufos de grama, mas os vídeos da M01 mostram. A grama só é enviada para a câmera de gameplay, então a falta pode vir do método de captura.</li>
 <li>Defeito visto de passagem: há frestas claras verticais entre módulos de parede (Batista, Costa e Nogueira, esta ainda em 22/12), e uma peça de madeira atravessa a parede da casa Faria.</li>
 </ul></div></section>
 
 <script>{
-const T=[["Reboco creme (prédios públicos e interiores)",1.1],["Reboco caiado, ocre, rosa, terracota, esverdeado",1.3],["Calcário dos cunhais e embasamentos",1.5],["Chão verde, grama e mata",2.5],["Madeira castanha dos pisos",2.8],["Reboco manchado (casa do Raul)",8.5],["Calçamento",12.1],["Terra das encostas",13],["Pedra aparente (Gomes e Seixas)",16.5],["Lajota do galpão",19.3]];
-document.getElementById('bars').innerHTML=T.map(([n,v])=>`<div class="bar${v<3?' low':''}"><span>${n}</span><div><i style="width:${v/19.3*100}%"></i><b>${String(v.toFixed(1)).replace('.',',')}</b></div></div>`).join('');
+const T=[["Reboco creme (prédios públicos e interiores)",1.1],["Reboco caiado, ocre, rosa, terracota, esverdeado",1.3],["Calcário dos cunhais e embasamentos",1.5],["Chão verde, grama e mata",2.5],["Madeira castanha dos pisos",2.8],["Reboco do farol (novo)",3.4],["Pedra do farol (nova)",6.5],["Reboco manchado (casa do Raul)",8.5],["Pedra do mirante (nova)",11.2],["Calçamento",12.1],["Terra das encostas",13],["Pedra aparente (Gomes e Seixas)",16.5]];
+document.getElementById('bars').innerHTML=T.map(([n,v])=>`<div class="bar${v<3?' low':''}"><span>${n}</span><div><i style="width:${v/16.5*100}%"></i><b>${String(v.toFixed(1)).replace('.',',')}</b></div></div>`).join('');
 const D='Ajuste direto',S='Pede spec';
 const G=[
-["Blocos provisórios que ainda aparecem",[
-["1. Mirante",["mirante-perto"],"Dia 1, 10:54, em 22/12","Disco e “binóculo” são cilindros criados em <code>BuildTerrain174.cs:496</code>, com cor lisa.","Piso circular de pedra com borda gasta, parapeito e uma luneta de verdade. A pedra irregular de <code>PedraDoLargo.png</code> já está pronta e não aparece no largo atual.",D],
+["Rápido de resolver",[
+["1. Terreno sem contorno nem sombra de contato",["terreno-com","terreno-sem"],"Em cima, como está. Embaixo, seu teste com <code>Draw Instanced</code> desligado","Com a opção ligada, o terreno fica fora da textura de profundidade e normais que o acabamento usa. O contorno de peças enterradas vaza na grama, e o chão não recebe tinta nem oclusão. No seu teste, quase todas as linhas somem e a base do mirante assenta no chão.","Desligar <code>Draw Instanced</code> na cena e em <code>BuildTerrain174.cs:456</code>, para não voltar se o terreno for refeito. Suas notas estimam ~150 draw calls a mais, então vale medir no build do Mac.",D],
 ["2. Torre do sino repetida",["torre"],"Atrás da Igreja, em 22/12","Cubo salmão de 3,5 × 10 × 3,5 m, criado em <code>BuildTerrain174.cs:488</code>. A Igreja modular já tem a própria torre de pedra.","Desligar o cubo.",D],
-["3. Laje verde no ilhéu",["laje"],"C09, em 23/12. Também aparece ao fundo na C16","Bloco “Mudas”, verde liso, criado em <code>BuildTerrain174.cs:498</code>. Está no fundo de duas conversas com Joaquim.","Trocar por canteiros da horta, que já têm textura de terra, folha e madeira em <code>Props/Gameplay/Horta</code>.",D],
-["4. Rede na praia",["rede"],"Praia, em 21/12","Uma esfera achatada laranja e três cilindros fazem o papel de rede secando.","Usar o <code>Rede_Monte</code>, feito para a C03, e estacas com corda.",D]]],
-["Onde está o maior ganho",[
-["5. Terreno sem contorno nem sombra de contato",["fantasma"],"Trilha leste, em 22/12. Os traços soltos são árvores escondidas pelo morro","O terreno não entra na textura de profundidade e normais que o acabamento usa (anotado em <code>IslandWater.shader:243</code>). Por isso o chão não recebe tinta nem oclusão, as casas parecem pousadas nele, e o contorno do que está atrás do morro vaza por cima.","Desligar <code>Draw Instanced</code> no terreno e olhar de novo. É minha principal suspeita, ainda sem teste. Se não resolver, desenhar o terreno nessa textura por um passe próprio.",D],
-["6. Paredes das casas",["casas"],"Batista, Nogueira, Neves e Faria","Os rebocos coloridos são uma cor com ruído de ±3 níveis (<code>Tools/PaletaCasas195/texturas.py</code>). De longe e de perto, viram um plano. O manchado da casa do Raul tem o defeito oposto: a mancha se repete em fileiras.","Umidade subindo do chão, escorrido sob a janela, reboco caído mostrando pedra e duas variações por cor. Manter o shader Standard, porque o recorte de personagem encoberto depende dele. O mapa de detalhe já é aceito.",S],
-["7. Igreja, Salão, Venda, Padaria e Armazém",["publicos"],"Igreja, Salão e Padaria, em capturas de até 18/12, e a C11, em 23/12","Todos usam <code>reboco_creme_uniforme</code>, a textura mais lisa do projeto. A parede cega ao lado da escadaria ocupa boa parte do quadro na C11, C12 e C14.","Dar um sinal próprio a cada um: cal descascada na Igreja, letreiro pintado na Venda, fuligem na Padaria, barra colorida no Salão, marcas de carga no Armazém.",S],
-["8. Casas do Joaquim, da Amélia e oficina",["ilheu"],"C16, em 23/12","As construções da spec 220 são painéis lisos, sem os cunhais de pedra das outras. A parede fica atrás de Joaquim na conversa que explica a ilha.","Cunhais, embasamento de pedra e desgaste de maresia. Começar pela do Joaquim, que aparece de perto.",S]]],
-["Falta de variedade",[
-["9. Chão, escadas e muros",["horta","escada"],"Horta, em 23/12, e escadaria da Igreja, em 22/12","No gerador da ilha, grama e mata recebem a mesma camada. O mesmo calçamento cobre largo, ruas e subidas, e estica nas ladeiras. Os degraus são cubos sem textura (<code>Degrau.mat</code>), e as quinas dos muros terminam em ponta no ar. A terra é ruído aleatório e vira estria nas encostas.","Chão de mata com folhas secas, pedra irregular no largo, terra batida nas trilhas e rocha nas encostas íngremes. Degraus com borda gasta e musgo. Fechar as quinas dos muros.",S],
-["10. Interiores",["interiores"],"Escola, Venda, Seixas, Batista, Padaria e Armazém, em 20/12","Casas e prédios modulares repetem parede creme e piso castanho. Sem os móveis, não dá para saber onde se está.","Um material de parede ou piso por lugar: ladrilho na Padaria, barra pintada na Escola, tábua gasta no Armazém. Depois, quadros, panos e marcas de uso.",S],
-["11. Cabeça de pedra",["cabeca"],"C18, em 23/12","A rocha recebe cores de uma paleta de 16 pixels, sem desenho de pedra. É o objeto central de um plano do encerramento.","Textura de rocha com musgo, linha da maré e rachaduras, no nível da boca da mina.",D]]]];
+["3. Rede na praia",["rede"],"Praia, em 21/12","Uma esfera achatada laranja e três cilindros fazem o papel de rede secando.","Usar o <code>Rede_Monte</code>, feito para a C03, e estacas com corda.",D]]],
+["O que destoa das peças novas",[
+["4. Escadas e muros antigos",["escada"],"Escadaria da Igreja, em 22/12","Os degraus são cubos sem textura (<code>Degrau.mat</code>), e os muros são blocos claros com quinas que terminam em ponta no ar. Antes combinavam com o mirante provisório. Agora encostam numa escada de pedra com musgo.","Refazer as escadarias com o desenho da escada do mirante (<code>mirante.py</code>) ou, no mínimo, aplicar <code>Mirante_Pedra.png</code> aos degraus e muros. Fechar as quinas.",S],
+["5. Encostas, mata e calçamento",["encosta-terra","horta"],"Encosta da ilhota, em 22/12, e horta, em 22/12","A terra é ruído aleatório projetado de cima e vira estria nas encostas. A mata usa a textura da grama, embora <code>Mata.png</code> já exista. O mesmo calçamento cobre largo, ruas e subidas.","Rocha nas encostas íngremes, na linguagem do costão do farol. Folhas secas na mata, terra batida nas trilhas e pedra irregular no largo, onde <code>PedraDoLargo.png</code> já está pronta.",S]]],
+["Paredes e interiores",[
+["6. Paredes das casas",["casas"],"Batista, Nogueira, Neves e Faria","Os rebocos coloridos são uma cor com ruído de ±3 níveis (<code>Tools/PaletaCasas195/texturas.py</code>). De longe e de perto, viram um plano. O manchado da casa do Raul tem o defeito oposto: a mancha se repete em fileiras.","Seguir o farol: falhas de reboco, umidade subindo do chão e escorrido sob a janela, com duas variações por cor. Manter o shader Standard, porque o recorte de personagem encoberto depende dele.",S],
+["7. Igreja, Salão, Venda, Padaria e Armazém",["publicos"],"Igreja, Salão e Padaria, em capturas de até 18/12, e a C11, em 22/12","Todos usam <code>reboco_creme_uniforme</code>, a textura mais lisa do gráfico. A parede cega ao lado da escadaria ocupa boa parte do quadro na C11, C12 e C14.","Dar um sinal próprio a cada um: cal descascada na Igreja, letreiro pintado na Venda, fuligem na Padaria, barra colorida no Salão, marcas de carga no Armazém.",S],
+["8. Oficina e casas da Amélia e do Joaquim",["ilheu"],"C16, em 22/12","As construções da spec 220 são painéis lisos, sem os cunhais de pedra das outras. A do Joaquim tem barra e molduras azuis, que já lhe dão identidade, mas a barra tem falhas e a parede segue vazia atrás dele na conversa que explica a ilha.","Embasamento de pedra e desgaste de maresia, sem perder o azul. Completar a barra.",S],
+["9. Interiores",["interiores"],"Escola, Venda, Seixas, Batista, Padaria e Armazém, em 20/12","Casas e prédios modulares repetem parede creme e piso castanho. Sem os móveis, não dá para saber onde se está. A sala do farol mostra que piso e luz próprios bastam para mudar isso.","Um material de parede ou piso por lugar: ladrilho na Padaria, barra pintada na Escola, tábua gasta no Armazém. Depois, quadros, panos e marcas de uso.",S]]],
+["Um plano do encerramento",[
+["10. Cabeça de pedra",["cabeca"],"C18, em 22/12","A rocha recebe cores de uma paleta de 16 pixels, sem desenho de pedra. O mirante e o farol já trazem rochas com textura, e ela é o centro do plano.","Usar a pedra do farol ou do mirante, com musgo e linha da maré.",D]]]];
 document.getElementById('list').innerHTML=G.map(([g,a])=>`<h2 class="group">${g}</h2>`+a.map(([t,im,cap,why,fix,tag])=>`<article class="item"><figure>${im.map(n=>`<img src="img/${n}.jpg" alt="${t.replace(/^\d+\. /,'')}, captura do jogo" loading="lazy">`).join('')}<figcaption>${cap}</figcaption></figure><div><h3>${t}</h3><p>${why}</p><p><b>Correção:</b> ${fix}</p><span class="tag${tag===D?' ok':''}">${tag}</span></div></article>`).join('')).join('');
 }</script>
 </body></html>
