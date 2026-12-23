@@ -230,6 +230,7 @@ namespace Freyja.Prototype.Cinematics
                 QueryTriggerInteraction.Ignore);
             float best = float.MaxValue;
             Vector3 result = position;
+            bool onTerrain = false;
             foreach (RaycastHit hit in hits)
             {
                 if (hit.collider.GetComponentInParent<Animator>() != null) continue;
@@ -237,8 +238,21 @@ namespace Freyja.Prototype.Cinematics
                 if (distance >= best) continue;
                 best = distance;
                 result = hit.point;
+                onTerrain = hit.collider is TerrainCollider;
             }
+            // Sob a pedra das escadas o terreno é rebaixado: ali o chão é a rampa, mesmo com o terreno mais perto.
+            if (onTerrain)
+                foreach (RaycastHit hit in hits)
+                    if (hit.point.y > result.y && IsStairRamp(hit.collider)) result = hit.point;
             return result;
+        }
+
+        private static CaisPlayerController walker;
+
+        private static bool IsStairRamp(Collider surface)
+        {
+            if (walker == null) walker = UnityEngine.Object.FindFirstObjectByType<CaisPlayerController>(FindObjectsInactive.Include);
+            return walker != null && walker.IsStairRamp(surface);
         }
 
         private static CinematicActor Clone(Animator source, Vector3 position, float yaw, string role, bool alone)

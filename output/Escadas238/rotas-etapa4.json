@@ -70,21 +70,21 @@
       "para": "Largo",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 29.65
+      "m": 45.3
     },
     {
       "de": "Igreja",
       "para": "Praia",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 79.3
+      "m": 95.03
     },
     {
       "de": "Igreja",
       "para": "Cais",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 90.51
+      "m": 100.65
     },
     {
       "de": "Horta",
@@ -133,7 +133,7 @@
       "para": "Largo",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 62.25
+      "m": 62.24
     },
     {
       "de": "Mirante",
@@ -147,7 +147,7 @@
       "para": "Cais",
       "grupo": "Destinos principais",
       "status": "PathComplete",
-      "m": 138.52
+      "m": 138.51
     },
     {
       "de": "Marçal (Raul)",
@@ -343,14 +343,14 @@
       "para": "Largo",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 74.34
+      "m": 75.65
     },
     {
       "de": "Batista",
       "para": "Praia",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 126.3
+      "m": 127.47
     },
     {
       "de": "Batista",
@@ -364,14 +364,14 @@
       "para": "Largo",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 51.83
+      "m": 53.13
     },
     {
       "de": "Neves",
       "para": "Praia",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 103.79
+      "m": 104.96
     },
     {
       "de": "Neves",
@@ -385,14 +385,14 @@
       "para": "Largo",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 59.71
+      "m": 61.01
     },
     {
       "de": "Costa",
       "para": "Praia",
       "grupo": "Acessos",
       "status": "PathComplete",
-      "m": 111.67
+      "m": 112.84
     },
     {
       "de": "Costa",
@@ -470,7 +470,7 @@
       "lance": "igreja_ruina 0",
       "reta_m": 8.0,
       "status": "PathComplete",
-      "caminho_m": 8.63,
+      "caminho_m": 8.59,
       "max_do_eixo_m": 0.0
     },
     {

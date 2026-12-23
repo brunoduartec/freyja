@@ -53,6 +53,8 @@ namespace Freyja.Prototype
         public float VerticalVelocity => verticalVelocity;
         public CharacterController Body => body;
 
+        internal bool IsStairRamp(Collider surface) => surface is MeshCollider ramp && System.Array.IndexOf(stairRamps, ramp) >= 0;
+
         internal bool IsNearStairRamp()
         {
             if (body == null)

@@ -46,6 +46,11 @@ class Terreno:
             self.h[m] = np.minimum(self.h[m], rampa[m]-DADOS["rebaixo"]["escada"])
             m = (np.abs(x) <= l["largura"]/2+l["mureta"]) & (s > L) & (s <= L+DADOS["rebaixo"]["sobra_topo"])
             self.h[m] = np.minimum(self.h[m], l["topo"][1]-DADOS["rebaixo"]["folga_topo"])
+            if l.get("soleira"):        # topo sem patamar: o chão em volta da última pedra não passa dela
+                k = DADOS["rebaixo"]["soleira"]
+                fora = np.maximum(np.maximum(s-L-k["frente"], np.abs(x)-l["largura"]/2-l["mureta"]-k["lado"]), 0)
+                m = (s > L) & (fora <= k["fim"])
+                self.h[m] = np.minimum(self.h[m], l["topo"][1]-k["folga"]+k["subida"]*fora[m])
         for p in DADOS["patamares"]:
             m = dentro(X, Z, p.get("rebaixo") or alarga(p["contorno"], DADOS["rebaixo"]["margem_patamar"]))
             self.h[m] = np.minimum(self.h[m], p["y"]-DADOS["rebaixo"]["patamar"])

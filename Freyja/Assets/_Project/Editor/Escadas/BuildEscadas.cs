@@ -195,6 +195,18 @@ public static class BuildEscadas
                 if (Mathf.Abs(Vector2.Dot(p - a, right)) > half || s < 0f || s > length + over) return float.MaxValue;
                 return s <= length ? Mathf.Lerp(foot.y, top.y, s / length) - under : top.y - topGap;
             }));
+            // Topo sem patamar: o chão em volta da última pedra não passa dela, e volta à altura de antes logo adiante.
+            if (l["soleira"] != null)
+            {
+                JToken sill = cut["soleira"];
+                float front = (float)sill["frente"], side = (float)sill["lado"], end = (float)sill["fim"], gap = (float)sill["folga"], rise = (float)sill["subida"];
+                targets.Add((Bounds2(new[] { b }, half + front + side + end), p =>
+                {
+                    float s = Vector2.Dot(p - a, up);
+                    float outside = Mathf.Max(0f, s - length - front, Mathf.Abs(Vector2.Dot(p - a, right)) - half - side);
+                    return s <= length || outside > end ? float.MaxValue : top.y - gap + rise * outside;
+                }));
+            }
             foreach (JToken p in json["patamares"].Where(p => (string)p["lances"][0] == (string)l["id"]))
             {
                 Vector2[] Points(JToken list) => list.Select(q => new Vector2((float)q[0], (float)q[1])).ToArray();
