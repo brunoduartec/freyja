@@ -1,6 +1,6 @@
 # 238 · Escadas de pedra
 
-*23/12/2026 · Etapa 1 aprovada em 23/12. Etapas 2 a 4 aguardam aprovação. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), pontos 1 a 4. Medidas, caminhos e cuidados: [medidas.md](medidas.md).*
+*23/12/2026 · Aprovada em 23/12, nas quatro etapas. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), pontos 1 a 4. Medidas, caminhos e cuidados: [medidas.md](medidas.md).*
 
 A [escada nova do mirante](../../output/Mirante/Mirante-Escada.png) termina nos degraus lisos da antiga. Subir do largo à igreja, à ruína ou à encosta deve parecer andar pela mesma ilha: pedra gasta, junta com musgo, muretas que terminam em algum lugar. Antes disso, saem os três provisórios que ainda chamam atenção.
 
@@ -25,11 +25,11 @@ A [escada nova do mirante](../../output/Mirante/Mirante-Escada.png) termina nos 
 4. **O pé pisa no degrau.** Cada lance ganha uma rampa de colisão a meia altura dos degraus, como no mirante. Hoje Nilo anda em média 17 cm abaixo do topo deles.
 5. **O traçado não muda.** Mesmos pontos, larguras e destinos. O terreno só é ajustado sob a pedra.
 
-## Decisões a aprovar
+## Decisões aprovadas (23/12)
 
-- **Trilhas sem mureta**, com borda baixa.
-- **Muros nesta spec**, como última etapa. Podem sair sem afetar as escadas.
-- **Encostas de terra ficam para a próxima spec.** Pedem outra técnica e atrasariam as escadas.
+- **Trilhas sem mureta**, só com borda baixa, para manter a passagem de 80 cm.
+- **Muros nesta spec**, como última etapa.
+- **Encostas de terra na próxima spec**, porque pedem outra técnica.
 
 ## Fora do escopo
 
@@ -52,4 +52,4 @@ git switch --no-track -c 238-escadas-de-pedra origin/claude/gifted-tesla-q3rfz9
 echo '{"feature_directory":"specs/238-escadas-de-pedra"}' > .specify/feature.json
 ```
 
-Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 238 e implemente só a etapa 1. Confira cada valor na cena antes de mudar, valide em Play Mode, mostre as capturas e pare para eu avaliar.” Nas etapas 2 a 4, aprove a spec e peça antes o plano e as tarefas.
+Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 238 e implemente só a etapa 1. Confira cada valor na cena antes de mudar, valide em Play Mode, mostre as capturas e pare para eu avaliar.” Avaliada a etapa 1, peça o plano e as tarefas das etapas 2 a 4 e siga uma etapa por vez, com a mesma parada.
