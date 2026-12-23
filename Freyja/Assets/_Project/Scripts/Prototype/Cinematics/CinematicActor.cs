@@ -305,12 +305,14 @@ namespace Freyja.Prototype.Cinematics
         }
 
         private bool showing;
+        private float showWeight;
 
         /// <summary>Leva o objeto entre as mãos, erguido à frente do peito, seja qual for o clipe.</summary>
         public void Show(Transform item, Vector3 offset, Quaternion rotation)
         {
             Hold(item, offset, rotation);
             showing = true;
+            showWeight = 1f;
         }
 
         private bool heldHanging;
@@ -495,10 +497,13 @@ namespace Freyja.Prototype.Cinematics
                 HandPose.Curl(animator, true, 45f, 60f);
                 HandPose.Curl(animator, false, 45f, 60f);
             }
-            if (showing && hugWeight < 1f)
+            // As mãos acompanham o que pousam e só então baixam.
+            showWeight = Mathf.MoveTowards(showWeight, showing && (putSeconds <= 0f || putTime < putSeconds) ? 1f : 0f, dt / .4f);
+            if (showWeight > 0f && hugWeight < 1f)
             {
-                Reach(leftHand, Chest(-.24f, -.42f, .74f));
-                Reach(rightHand, Chest(.24f, -.42f, .74f));
+                float raise = Mathf.SmoothStep(0f, 1f, showWeight);
+                Reach(leftHand, Vector3.Lerp(leftHand.position, Chest(-.24f, -.42f, .74f), raise));
+                Reach(rightHand, Vector3.Lerp(rightHand.position, Chest(.24f, -.42f, .74f), raise));
             }
             hugLeft -= dt;
             hugWeight = Mathf.MoveTowards(hugWeight, hugLeft > 0f && hugged != null ? 1f : 0f, dt / .7f);
