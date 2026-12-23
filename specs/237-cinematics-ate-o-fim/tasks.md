@@ -6,3 +6,4 @@
 - [x] E01 “A tira azul” ([quadros](e01.jpg)): dispara sozinha na escadaria entre 11h e 16h, com o controle na mão do jogador, e deixa a marmita fria. Objetos novos em `Art/Props/Cena237`.
 - [x] E03 “O sino das quatro” ([quadros](e03.jpg)): às 16h, se Artur não foi curado, ele deixa o cais, contorna a casa de Raul e para antes da varanda.
 - [x] C08 “O mesmo píer” ([quadros](c08.jpg)): na ponta do píer, do dia 2 em diante, 9h–17h. Barco com André remando de verdade e a proa voltando ao mesmo píer.
+- [x] C09 “Joaquim” ([quadros](c09.jpg)): ao chegar à ilhota, em qualquer dia; o lampião acende de fato.

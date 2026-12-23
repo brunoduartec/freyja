@@ -1,0 +1,174 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M04_Joaquim
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M04_Joaquim
+  duration: 11
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 405.8, y: 3.3, z: 92.5}
+    Radius: 7
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 406, y: 3.26, z: 94.2}
+  objective: 
+  clearRadius: 5
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Objeto_Pegar
+    Start: 3.2
+    Volume: 0.5
+  shots:
+  - Note: "Nilo chega; Joaquim est\xE1 de costas"
+    Start: 0
+    Eye: {x: 1.7, y: 1.7, z: -3.6}
+    EyeEnd: {x: 1.4, y: 1.6, z: -3.1}
+    Focus: {x: -0.7, y: 0.9, z: 0.5}
+    FocusEnd: {x: -0.8, y: 0.85, z: 0.6}
+    Fov: 42
+    FovEnd: 39
+  - Note: "O lampi\xE3o acende"
+    Start: 3
+    Eye: {x: -2.75, y: 0.8, z: 0.4}
+    EyeEnd: {x: -2.6, y: 0.78, z: 0.38}
+    Focus: {x: -1.3, y: 0.42, z: 0.1}
+    FocusEnd: {x: -1.3, y: 0.42, z: 0.1}
+    Fov: 42
+    FovEnd: 40
+  - Note: A fala, sem se virar
+    Start: 6.2
+    Eye: {x: -3.5, y: 0.95, z: 0.3}
+    EyeEnd: {x: -3.3, y: 0.95, z: 0.25}
+    Focus: {x: -1, y: 0.8, z: -0.45}
+    FocusEnd: {x: -1, y: 0.8, z: -0.45}
+    Fov: 42
+    FovEnd: 39
+  actors:
+  - Role: Joaquim Neves
+    Position: {x: -1.25, y: 0, z: -0.5}
+    Yaw: 355
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Nilo
+    Position: {x: 0.9, y: 0, z: -1.9}
+    Yaw: 320
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 664077353041870845, guid: 78e43c31511c248618994922b37fd16f, type: 3}
+    Role: 
+    Position: {x: -1.35, y: 0.22, z: 0.3}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 4665046744812588726, guid: b00a9aae4dcad4cf3892cbe13972e4c0, type: 3}
+    Role: 
+    Position: {x: 0, y: -60, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  - Prefab: {fileID: 919132149155446097, guid: 27755ab02b8db45bba97562755584842, type: 3}
+    Role: 
+    Position: {x: -1.35, y: 0, z: 0.3}
+    Yaw: 12
+    FoldUntil: 0
+    Hand: 0
+    Pitch: 0
+    KeepRotation: 1
+  beats:
+  - Role: Joaquim Neves
+    Start: 0
+    Kind: 0
+    Clip: {fileID: 3659977189094709723, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 1.2
+    LoopTo: 2.4
+    Speed: 0.5
+    Seconds: 20
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Joaquim Neves
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -1.35, y: 0.35, z: 0.3}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Joaquim Neves
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Joaquim
+    Text: "O galo n\xE3o conta ningu\xE9m."
+    Start: 6.9
+    Seconds: 3
+    Card: 0
+  glides:
+  - Prop: 2
+    Start: 3.3
+    Seconds: 0
+    From: {x: 0, y: -60, z: 0}
+    To: {x: -1.35, y: 0.22, z: 0.3}
+    YawFrom: 0
+    YawTo: 0
+  - Prop: 1
+    Start: 3.3
+    Seconds: 0
+    From: {x: -1.35, y: 0.22, z: 0.3}
+    To: {x: 0, y: -60, z: 0}
+    YawFrom: 0
+    YawTo: 0
+  record:
+    Id: C09
+    Source: Joaquim Neves
+    Location: Ilhota
+    Text: "\u201CO galo n\xE3o conta ningu\xE9m.\u201D Joaquim disse isso sem se
+      virar, acendendo o lampi\xE3o."
+    Testimony: 1
+    Lead: "Se n\xE3o \xE9 o galo, o que faz algu\xE9m amanhecer diferente?"
+  live: 0
+  showHour: -1
