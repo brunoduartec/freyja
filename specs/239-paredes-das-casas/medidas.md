@@ -6,7 +6,7 @@ Lido em 23/12 da `main` em `9f40ec48`, sem o Editor. As peças vêm dos `montage
 
 “Lateral” é a face que a câmera vê além da fachada, à esquerda ou à direita de quem olha a fachada. As pontas estão em metros: na fachada, a partir do canto esquerdo; na lateral, a partir da fachada.
 
-| Casa | Giro | Lateral visível | Pontas visíveis | Total | Sinal proposto |
+| Casa | Giro | Lateral visível | Pontas visíveis | Total | Sinal da casa |
 | --- | --- | --- | --- | --- | --- |
 | Nogueira (piloto) | 0° | esquerda, 7,2 m | lateral, em cima: 3,65 e 6,25 | 6 | Terracota gasta em volta da porta, de tanto entrar com cesta de pão. Pé da fachada mais claro, de varrer. |
 | Moura | 90° | direita, 5,4 m | fachada, em cima: 2,65 · lateral, em cima: 3,55; embaixo: 3,65 | 6 | Fachada caiada com capricho. Lateral esquecida, com chuva sob as janelas. |

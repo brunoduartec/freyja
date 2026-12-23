@@ -1,6 +1,6 @@
 # 239 · Paredes das casas
 
-*23/12/2026 · Etapa 1 implementada e integrada à main. Etapas 2 a 4 em proposta. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
+*23/12/2026 · Etapa 1 implementada e integrada à main. Etapas 2 a 4 aprovadas em 23/12. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
 
 As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede entre elas é uma cor só ([como estão](casas.jpg)). O jogador deve reconhecer cada casa pela parede: onde a chuva escorre, onde o reboco caiu, o que os moradores fazem ali. A referência é o reboco do [farol](../../output/Farol/Capturas/Farol-Dia.png).
 
@@ -23,9 +23,9 @@ As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede 
 5. **Um sinal de quem mora ali.** Um por casa, discreto, na tabela de `medidas.md`.
 6. **A parede não disputa atenção.** Porta, janela e morador continuam aparecendo primeiro. Nada pode parecer pista, número ou nome.
 
-## Decisões a aprovar
+## Decisões aprovadas (23/12)
 
-- **Os sinais de cada casa**, na tabela. São propostas a partir dos ofícios do GDD.
+- **Os sinais de cada casa**, como estão na tabela de `medidas.md`.
 - **A casa dos Pires entra**, porque usa as mesmas peças. Amélia e Joaquim ficam fora: são outro tipo de construção, com problema próprio.
 - **Prédios públicos ficam para depois** (Igreja, Salão, Venda, Padaria, Armazém e Oficina). Podem usar a mesma ferramenta. A Venda só entra na etapa 1.
 
@@ -50,4 +50,4 @@ git switch --no-track -c 239-paredes-das-casas origin/main
 echo '{"feature_directory":"specs/239-paredes-das-casas"}' > .specify/feature.json
 ```
 
-Se a 238 já tiver começado, termine e integre a 238 à `main` antes de criar esta branch. Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 239 e implemente só a etapa 1. Confira cada valor no prefab antes de mudar, valide em Play Mode, mostre as capturas e pare para eu avaliar.” Avaliada a etapa 1, peça o plano e as tarefas das etapas 2 a 4 e siga uma por vez.
+Se a branch já existir da etapa 1, use `git switch 239-paredes-das-casas` e `git merge origin/main`. Com a `Ilha_Principal` aberta no Editor, peça ao agente: “Leia `spec.md` e `medidas.md` da 239, prepare o plano e as tarefas das etapas 2 a 4 e implemente só a etapa 2, o piloto na Nogueira. Valide em Play Mode, mostre as capturas de antes e depois e pare para eu avaliar.” Depois siga uma etapa por vez.
