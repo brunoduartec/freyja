@@ -1973,7 +1973,7 @@
    "z": 0,
    "yaw": 90,
    "pitch": 0.0,
-   "sx": 1.056,
+   "sx": 1.0,
    "sy": 1.0,
    "sz": 1.0,
    "collision": "mesh"
@@ -1986,7 +1986,7 @@
    "z": 0,
    "yaw": 0,
    "pitch": 0.0,
-   "sx": 0.5,
+   "sx": 0.444,
    "sy": 1.0,
    "sz": 1.0,
    "collision": "mesh"
@@ -2007,12 +2007,12 @@
   {
    "group": "Piso superior",
    "asset": "b2/divisoria",
-   "x": 0,
+   "x": 0.1,
    "y": 3.6,
    "z": 2.6,
    "yaw": 0,
    "pitch": 0.0,
-   "sx": 1.0,
+   "sx": 0.944,
    "sy": 1.0,
    "sz": 1.0,
    "collision": "mesh"
@@ -2098,12 +2098,12 @@
   {
    "group": "Piso superior",
    "asset": "b2/divisoria",
-   "x": 0,
+   "x": 0.1,
    "y": 6.1,
    "z": 2.6,
    "yaw": 0,
    "pitch": 0.0,
-   "sx": 0.5,
+   "sx": 0.444,
    "sy": 1.0,
    "sz": 1.0,
    "collision": "mesh"

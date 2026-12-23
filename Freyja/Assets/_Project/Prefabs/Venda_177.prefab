@@ -1240,8 +1240,8 @@ Transform:
   m_GameObject: {fileID: 1707070003049966134}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 3.6}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.1, y: 0, z: 3.6}
+  m_LocalScale: {x: 0.944, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 25917537905117273}
@@ -1615,7 +1615,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.4, y: 0, z: 3.6}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.944, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7835313508927455418}
@@ -3309,13 +3309,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d918db154f6945ff8b2a8acd6974d516, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.BuildingReveal
   Interior:
     m_Center: {x: 3.6, y: 1.25, z: 2.7}
     m_Extent: {x: 3.6, y: 1.35, z: 2.7}
   AdjustOnEntry: 1
   LocalViewYaw: 45
+  PlaceName: 
+  Neighbors: []
+  SceneWindows: []
   Sections:
   - Faces: 0
     Structure:
@@ -3416,6 +3419,7 @@ MonoBehaviour:
     Structure:
     - {fileID: 5946294880127659771}
     LowWalls: []
+  Floors: []
 --- !u!1 &4504191577033473094
 GameObject:
   m_ObjectHideFlags: 0

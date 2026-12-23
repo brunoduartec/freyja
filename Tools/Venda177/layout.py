@@ -8,6 +8,7 @@ Giro (yaw) em graus, anti-horário visto de cima: 0 mantém +Y para dentro; -90 
 90 leva +Y para -X; 180 leva +Y para -Y.
 """
 import json
+from runpy import run_path
 
 W, D, SLOPE, WALL = 7.2, 5.4, 0.49, 2.6
 RIDGE = WALL + D / 2 * SLOPE
@@ -109,6 +110,9 @@ add("Banca", "c/caixa_laranjas", 5.4, -.65, .74, sx=.6)
 add("Banca", "c/caixa_tomates", 5.95, -.65, .74, sx=.6)
 add("Banca", "c/toldo_listrado_465", 4.6, 0, 2.5)
 add("Banca", "b2/lanterna", 1.8, 0, 2.2)
+
+recuar_divisorias = run_path("Tools/Paredes239/recuar_divisorias.py")["recuar_divisorias"]
+recuar_divisorias(items, W, D)
 
 path = "Freyja/Assets/_Project/Art/Environment/Venda177/montagem.json"
 with open(path, "w", encoding="utf-8") as handle:

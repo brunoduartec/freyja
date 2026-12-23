@@ -9,6 +9,7 @@ Giro (yaw) em graus, anti-horário visto de cima: 0 deixa a frente do móvel par
 90 para -X; 180 para -Y. Peças de parede (quadros) têm a face no sentido oposto: yaw 180 na fachada, 90 na parede esquerda.
 """
 import json
+from runpy import run_path
 
 W, D, SLOPE, WALL = 5.4, 5.4, 0.49, 2.6
 EAVE = 2 * WALL
@@ -182,6 +183,9 @@ add("Depósito", "b2/lanterna", W - IN - .21, 1.65, UP + .85)
 
 # Armário: régua de ganchos na parede do fundo.
 add("Armário", "m/cabideiro_080", .45, D - IN - .08, UP + 1.5)
+
+recuar_divisorias = run_path("Tools/Paredes239/recuar_divisorias.py")["recuar_divisorias"]
+recuar_divisorias(items, W, D)
 
 path = "Freyja/Assets/_Project/Art/Environment/CasaCosta190/montagem.json"
 with open(path, "w", encoding="utf-8") as handle:

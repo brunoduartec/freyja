@@ -9,6 +9,7 @@ Giro (yaw) em graus, anti-horário visto de cima: 0 deixa a frente do móvel par
 90 para -X; 180 para -Y.
 """
 import json
+from runpy import run_path
 
 W, D, SLOPE, WALL = 5.4, 7.2, 0.49, 2.6
 EAVE = 2 * WALL
@@ -196,6 +197,9 @@ add("Quarto de Luana", "b2/cadeira", 2.62, 4.0, UP, -90, "box")  # na ponta da m
 
 # Armário: régua de ganchos na parede do fundo.
 add("Armário", "m/cabideiro_080", .45, 7.0, UP + 1.5)
+
+recuar_divisorias = run_path("Tools/Paredes239/recuar_divisorias.py")["recuar_divisorias"]
+recuar_divisorias(items, W, D)
 
 path = "Freyja/Assets/_Project/Art/Environment/CasaBatista189/montagem.json"
 with open(path, "w", encoding="utf-8") as handle:

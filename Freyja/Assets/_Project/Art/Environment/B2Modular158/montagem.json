@@ -502,11 +502,12 @@
     {
       "asset": "divisoria_vao",
       "name": "divisoria_vao",
-      "x": 0,
+      "x": 0.1,
       "y": 1.59,
       "z": 0,
       "yaw": 0,
-      "collision": "mesh"
+      "collision": "mesh",
+      "sx": 0.944
     },
     {
       "asset": "divisoria",
@@ -524,7 +525,8 @@
       "y": 1.59,
       "z": 0,
       "yaw": 0,
-      "collision": "mesh"
+      "collision": "mesh",
+      "sx": 0.944
     },
     {
       "asset": "divisoria",

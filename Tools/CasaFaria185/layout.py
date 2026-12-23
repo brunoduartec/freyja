@@ -8,6 +8,7 @@ Giro (yaw) em graus, anti-horário visto de cima: 0 deixa a frente do móvel par
 90 para -X; 180 para -Y.
 """
 import json
+from runpy import run_path
 
 W, D, SLOPE, WALL = 5.4, 7.2, 0.49, 2.6
 EAVE = 2 * WALL
@@ -102,8 +103,8 @@ add("Telhado", "m/empena_720", W + .009, D / 2, EAVE, 90)
 add("Telhado", "b2/chamine", .6, 3.85, RIDGE - .25 * SLOPE + .02)
 
 # Escada interna ao fundo: dois lances de 7 espelhos, de x 1,06 a 4,3, subindo para +x.
-add("Escada", "m/lance_interno", 1.06, 6.75, 0, -90)
-add("Escada", "m/lance_interno", 2.68, 6.75, 1.3, -90)
+add("Escada", "m/lance_interno", 1.06, 6.70, 0, -90, sx=.889)
+add("Escada", "m/lance_interno", 2.68, 6.70, 1.3, -90, sx=.889)
 
 
 def wall(group, x0, y0, length, yaw=0, z0=0.0, height=None):
@@ -167,9 +168,9 @@ add("Quarto de Teresa", "b2/cadeira", 4.05, 3.3, yaw=180, collision="box")
 add("Quarto de Teresa", "c/xale", 4.05, 3.47, .88)
 
 # Despensa: estoque seco e potes numa prateleira.
-add("Despensa", "c/estoque_despensa", 4.92, 3.88, collision="box", sx=.85, sy=.7)
-add("Despensa", "p/prateleira_leve_090", 5.32, 4.6, 1.45, 90, sx=.9)
-add("Despensa", "c/potes_conserva", 5.22, 4.6, 1.47, -90)
+add("Despensa", "c/estoque_despensa", 4.808, 3.88, collision="box", sx=.85, sy=.7)
+add("Despensa", "p/prateleira_leve_090", 5.079, 4.6, 1.45, 90, sx=.9)
+add("Despensa", "c/potes_conserva", 4.979, 4.6, 1.47, -90)
 
 # Quarto de Clara: cama, guarda-roupa e escrivaninha sob a janela.
 add("Quarto de Clara", "b2/cama_individual", .56, 1.42, UP, collision="box")
@@ -195,6 +196,9 @@ add("Sótão de livros", "b2/lanterna", 3.2, 3.9, UP + .8)
 
 # Armário: régua de ganchos na parede do fundo.
 add("Armário", "m/cabideiro_080", .45, 7.0, UP + 1.5)
+
+recuar_divisorias = run_path("Tools/Paredes239/recuar_divisorias.py")["recuar_divisorias"]
+recuar_divisorias(items, W, D)
 
 path = "Freyja/Assets/_Project/Art/Environment/CasaFaria185/montagem.json"
 with open(path, "w", encoding="utf-8") as handle:

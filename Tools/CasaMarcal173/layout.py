@@ -6,6 +6,7 @@ Asset "origem/nome": b2 = B2Modular158, cais = CaisModular171,
 a = ArmazemModular172, c = peças novas desta entrega.
 """
 import json
+from runpy import run_path
 
 W, D, SLOPE, WALL = 5.4, 7.2, 0.49, 2.6
 EAVE = 2 * WALL
@@ -160,6 +161,9 @@ add("Mobília superior", "b2/cama_individual", .68, 3.78, WALL, collision="box")
 add("Mobília superior", "b2/caixa", 3.75, 4.0, WALL, collision="box", sx=1.2, sz=1.3)
 add("Mobília superior", "cais/pier_corda_enrolada_reaproveitada", 4.22, 5.75, WALL + 1.3, -90, pitch=90)
 add("Mobília superior", "b2/papeis", 2.3, 6.098, WALL + 1.4, pitch=90, sx=2.2)
+
+recuar_divisorias = run_path("Tools/Paredes239/recuar_divisorias.py")["recuar_divisorias"]
+recuar_divisorias(items, W, D)
 
 path = "Freyja/Assets/_Project/Art/Environment/CasaMarcal173/montagem.json"
 with open(path, "w", encoding="utf-8") as handle:

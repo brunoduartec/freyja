@@ -51,6 +51,7 @@ try
         piece.transform.SetLocalPositionAndRotation(
             new Vector3(spec.x, spec.z, spec.y),
             Quaternion.Euler(0f, -spec.yaw, 0f));
+        piece.transform.localScale = new Vector3(spec.sx, 1f, 1f);
 
         var model = (GameObject)PrefabUtility.InstantiatePrefab(part.Model, piece.transform);
         // Blender FBX arrives with both horizontal axes reversed in Unity.
@@ -141,5 +142,6 @@ class HousePart
     public float y { get; set; }
     public float z { get; set; }
     public float yaw { get; set; }
+    public float sx { get; set; } = 1f;
     public string collision { get; set; }
 }

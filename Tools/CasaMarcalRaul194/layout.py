@@ -11,6 +11,7 @@ Giro (yaw) em graus, anti-horário visto de cima: 0 deixa a frente do móvel do 
 90 para -X; 180 para -Y.
 """
 import json
+from runpy import run_path
 
 W, D, SLOPE, WALL = 5.4, 5.4, 0.49, 2.6
 EAVE = 2 * WALL
@@ -199,6 +200,9 @@ add("Armário", "m/cabideiro_080", .45, D - IN - .08, UP + 1.5)
 for item in items:
     if item["asset"] == "b2/caixilho" and item["y"] == 0 and item["z"] > UP:
         item["collision"] = "none"
+
+recuar_divisorias = run_path("Tools/Paredes239/recuar_divisorias.py")["recuar_divisorias"]
+recuar_divisorias(items, W, D)
 
 path = "Freyja/Assets/_Project/Art/Environment/CasaMarcalRaul194/montagem.json"
 with open(path, "w", encoding="utf-8") as handle:

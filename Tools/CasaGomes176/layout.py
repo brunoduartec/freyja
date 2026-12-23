@@ -8,6 +8,7 @@ Giro (yaw) em graus, anti-horário visto de cima: 0 mantém +Y para dentro; -90 
 90 leva +Y para -X; 180 leva +Y para -Y.
 """
 import json
+from runpy import run_path
 
 W, D, SLOPE, WALL = 5.4, 5.4, 0.49, 2.6
 EAVE = 2 * WALL
@@ -166,6 +167,9 @@ add("Mobília superior", "c/estojo_facas", 3.2, 4.95, UP + .33)
 # Varanda — banco e rede secando sobre a guarda.
 add("Varanda", "m/banco_madeira", 1.1, -.8, UP, collision="box", sx=.9)
 add("Varanda", "cais/pier_rede_de_pesca_180", 2.4, -1.1, UP + .42, sx=.9)
+
+recuar_divisorias = run_path("Tools/Paredes239/recuar_divisorias.py")["recuar_divisorias"]
+recuar_divisorias(items, W, D)
 
 path = "Freyja/Assets/_Project/Art/Environment/CasaGomes176/montagem.json"
 with open(path, "w", encoding="utf-8") as handle:

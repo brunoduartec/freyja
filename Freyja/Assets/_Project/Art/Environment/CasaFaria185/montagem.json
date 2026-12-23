@@ -1761,11 +1761,11 @@
    "group": "Escada",
    "asset": "m/lance_interno",
    "x": 1.06,
-   "y": 6.75,
+   "y": 6.7,
    "z": 0,
    "yaw": -90,
    "pitch": 0.0,
-   "sx": 1.0,
+   "sx": 0.889,
    "sy": 1.0,
    "sz": 1.0,
    "collision": "none"
@@ -1774,11 +1774,11 @@
    "group": "Escada",
    "asset": "m/lance_interno",
    "x": 2.68,
-   "y": 6.75,
+   "y": 6.7,
    "z": 1.3,
    "yaw": -90,
    "pitch": 0.0,
-   "sx": 1.0,
+   "sx": 0.889,
    "sy": 1.0,
    "sz": 1.0,
    "collision": "none"
@@ -1787,11 +1787,11 @@
    "group": "Térreo",
    "asset": "b2/divisoria",
    "x": 2.7,
-   "y": 0,
+   "y": 0.1,
    "z": 0.0,
    "yaw": 90,
    "pitch": 0.0,
-   "sx": 0.528,
+   "sx": 0.472,
    "sy": 1.0,
    "sz": 0.954,
    "collision": "mesh"
@@ -1830,7 +1830,7 @@
    "z": 0.0,
    "yaw": 0,
    "pitch": 0.0,
-   "sx": 1.5,
+   "sx": 1.444,
    "sy": 1.0,
    "sz": 0.954,
    "collision": "mesh"
@@ -1890,7 +1890,7 @@
   {
    "group": "Térreo",
    "asset": "b2/divisoria",
-   "x": 5.35,
+   "x": 5.25,
    "y": 5.4,
    "z": 0.0,
    "yaw": 0,
@@ -1921,7 +1921,7 @@
    "z": 0.0,
    "yaw": 90,
    "pitch": 0.0,
-   "sx": 1.0,
+   "sx": 0.944,
    "sy": 1.0,
    "sz": 0.954,
    "collision": "mesh"
@@ -1929,12 +1929,12 @@
   {
    "group": "Piso superior",
    "asset": "b2/divisoria",
-   "x": 0,
+   "x": 0.1,
    "y": 3.6,
    "z": 2.6,
    "yaw": 0,
    "pitch": 0.0,
-   "sx": 2.528,
+   "sx": 2.472,
    "sy": 1.0,
    "sz": 1.0,
    "collision": "mesh"
@@ -1942,7 +1942,7 @@
   {
    "group": "Piso superior",
    "asset": "b2/divisoria",
-   "x": 5.35,
+   "x": 5.25,
    "y": 3.6,
    "z": 2.6,
    "yaw": 0,
@@ -2007,7 +2007,7 @@
   {
    "group": "Piso superior",
    "asset": "b2/divisoria",
-   "x": 0,
+   "x": 0.1,
    "y": 6.2,
    "z": 2.6,
    "yaw": 0,
@@ -2051,7 +2051,7 @@
    "z": 2.6,
    "yaw": 90,
    "pitch": 0.0,
-   "sx": 0.5,
+   "sx": 0.444,
    "sy": 1.0,
    "sz": 1.0,
    "collision": "mesh"
@@ -2371,7 +2371,7 @@
   {
    "group": "Despensa",
    "asset": "c/estoque_despensa",
-   "x": 4.92,
+   "x": 4.808,
    "y": 3.88,
    "z": 0.0,
    "yaw": 0.0,
@@ -2384,7 +2384,7 @@
   {
    "group": "Despensa",
    "asset": "p/prateleira_leve_090",
-   "x": 5.32,
+   "x": 5.079,
    "y": 4.6,
    "z": 1.45,
    "yaw": 90,
@@ -2397,7 +2397,7 @@
   {
    "group": "Despensa",
    "asset": "c/potes_conserva",
-   "x": 5.22,
+   "x": 4.979,
    "y": 4.6,
    "z": 1.47,
    "yaw": -90,
