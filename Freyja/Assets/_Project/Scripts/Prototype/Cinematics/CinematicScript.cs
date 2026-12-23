@@ -91,7 +91,9 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>Pendurado na mão direita, com o braço solto.</summary>
             Side,
             /// <summary>Um par: o primeiro é o remo esquerdo, o segundo o direito. Mexem com <see cref="Move.Row"/>.</summary>
-            Oar
+            Oar,
+            /// <summary>Mostrado entre as duas mãos, à frente do peito.</summary>
+            Show
         }
 
         [Serializable]

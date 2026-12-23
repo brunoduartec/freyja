@@ -135,6 +135,7 @@ namespace Freyja.Prototype.Cinematics
             if (holder == null) return item.transform;
             if (prop.Hand == CinematicScript.Hand.Oar) holder.HoldOar(item.transform);
             else if (prop.Hand == CinematicScript.Hand.Side) holder.Hold(item.transform, prop.Position, rotation, 0f, true);
+            else if (prop.Hand == CinematicScript.Hand.Show) holder.Show(item.transform, prop.Position, rotation);
             else if (prop.Hand == CinematicScript.Hand.Both) holder.Hold(item.transform, prop.Position, rotation, prop.FoldUntil);
             else holder.HoldOneHanded(item.transform, prop.Position, rotation, prop.Hand == CinematicScript.Hand.Right);
             return item.transform;

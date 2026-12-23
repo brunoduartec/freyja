@@ -304,6 +304,15 @@ namespace Freyja.Prototype.Cinematics
             hand.rotation = grip;
         }
 
+        private bool showing;
+
+        /// <summary>Leva o objeto entre as mãos, erguido à frente do peito, seja qual for o clipe.</summary>
+        public void Show(Transform item, Vector3 offset, Quaternion rotation)
+        {
+            Hold(item, offset, rotation);
+            showing = true;
+        }
+
         private bool heldHanging;
         private Vector3 putFrom, putTo;
         private Quaternion putTurn, putEnd;
@@ -360,6 +369,13 @@ namespace Freyja.Prototype.Cinematics
             Quaternion facing = Quaternion.LookRotation(Vector3.Cross(right, Vector3.up), Vector3.up);
             held.SetPositionAndRotation((leftHand.position + rightHand.position) * .5f + facing * heldOffset,
                 facing * heldRotation);
+            // Quem abraça segurando algo o deixa pender às costas do outro.
+            if (showing && hugWeight > 0f && hugged != null)
+            {
+                float ease = Mathf.SmoothStep(0f, 1f, hugWeight);
+                Vector3 back = (hugged.leftArm.position + hugged.rightArm.position) * .5f + transform.rotation * new Vector3(0f, .0f, .16f);
+                held.SetPositionAndRotation(Vector3.Lerp(held.position, back, ease), Quaternion.Slerp(held.rotation, transform.rotation * Quaternion.Euler(0f, 180f, 0f), ease));
+            }
             // Mãos que se juntam recolhem o pano; o objeto tem cerca de meio metro de largura.
             if (foldSeconds > 0f) held.localScale = new Vector3(Mathf.Clamp(across.magnitude / .5f, .55f, 1.3f), 1f, 1f);
         }
@@ -404,11 +420,12 @@ namespace Freyja.Prototype.Cinematics
         {
             Settle();
             TurnHead();
-            Carry();
             UseBook();
             OfferHand();
             CarryRider();
             UseArms();
+            // Depois dos braços, para o objeto não ficar um quadro atrás das mãos.
+            Carry();
             AdvanceLeap();
             MoveOars();
         }
@@ -478,12 +495,17 @@ namespace Freyja.Prototype.Cinematics
                 HandPose.Curl(animator, true, 45f, 60f);
                 HandPose.Curl(animator, false, 45f, 60f);
             }
+            if (showing && hugWeight < 1f)
+            {
+                Reach(leftHand, Chest(-.24f, -.42f, .74f));
+                Reach(rightHand, Chest(.24f, -.42f, .74f));
+            }
             hugLeft -= dt;
             hugWeight = Mathf.MoveTowards(hugWeight, hugLeft > 0f && hugged != null ? 1f : 0f, dt / .7f);
             if (hugWeight > 0f && hugged != null)
             {
                 float weight = Mathf.SmoothStep(0f, 1f, hugWeight);
-                Vector3 back = (hugged.leftArm.position + hugged.rightArm.position) * .5f + transform.forward * .1f;
+                Vector3 back = (hugged.leftArm.position + hugged.rightArm.position) * .5f + transform.forward * .15f;
                 Vector3 left = back - transform.right * .1f + Vector3.down * .16f, right = back + transform.right * .1f + Vector3.down * .04f;
                 HandPose.Reach(leftArm, leftHand.parent, leftHand, Vector3.Lerp(leftHand.position, left, weight), -transform.right);
                 HandPose.Reach(rightArm, rightHand.parent, rightHand, Vector3.Lerp(rightHand.position, right, weight), transform.right);

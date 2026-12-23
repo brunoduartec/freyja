@@ -52,6 +52,8 @@ namespace Freyja.Prototype
             clock = time;
             dawn = transition;
             scenes.MarkPlayed(Campaign.Today(Day));
+            var gutter = Resources.Load<WaterRun>("Calha_Canteiro");
+            if (gutter != null) Instantiate(gutter).Init(scenes);
         }
 
         private bool SunUp => clock.Hour >= CoastalDayNight.DayStart && clock.Hour < CoastalDayNight.DayEnd;

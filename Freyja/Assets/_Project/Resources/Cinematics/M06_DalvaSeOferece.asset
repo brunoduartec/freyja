@@ -1,0 +1,312 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M06_DalvaSeOferece
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M06_DalvaSeOferece
+  duration: 16.4
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 399, y: 7, z: -3}
+    Radius: 9
+    Place: 
+    AlsoInside: 
+    FromHour: 12
+    ToHour: 17.5
+    After: M05_VozDeIvo
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also:
+    - hoje_2
+    Unless: 
+  anchor: {x: 402, y: 7, z: -2.4}
+  objective: 
+  clearRadius: 9
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: O largo ouve Dalva
+    Start: 0
+    Eye: {x: 2.4, y: 2, z: -4.4}
+    EyeEnd: {x: 1.9, y: 1.85, z: -3.8}
+    Focus: {x: 0, y: 1, z: 0.4}
+    FocusEnd: {x: 0, y: 1.05, z: 0.4}
+    Fov: 46
+    FovEnd: 43
+  - Note: "Dalva oferece a pr\xF3pria manga"
+    Start: 3.6
+    Eye: {x: 0.3, y: 1.45, z: -1.5}
+    EyeEnd: {x: 0.2, y: 1.43, z: -1.25}
+    Focus: {x: -0.62, y: 1.15, z: 0.05}
+    FocusEnd: {x: -0.62, y: 1.18, z: 0.05}
+    Fov: 40
+    FovEnd: 36
+  - Note: "Ningu\xE9m responde"
+    Start: 8.4
+    Eye: {x: -1.5, y: 1.6, z: 0.75}
+    EyeEnd: {x: -1.25, y: 1.58, z: 0.75}
+    Focus: {x: 1.4, y: 1.15, z: 1.75}
+    FocusEnd: {x: 1.7, y: 1.15, z: 1.6}
+    Fov: 44
+    FovEnd: 42
+  - Note: Ivo e Dalva
+    Start: 11.6
+    Eye: {x: 0.15, y: 1.5, z: -2.4}
+    EyeEnd: {x: 0.12, y: 1.48, z: -2.1}
+    Focus: {x: 0, y: 1.2, z: 0.1}
+    FocusEnd: {x: 0, y: 1.22, z: 0.1}
+    Fov: 42
+    FovEnd: 39
+  actors:
+  - Role: Dalva Seixas
+    Position: {x: -0.65, y: 0, z: 0}
+    Yaw: 88
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Ivo Batista
+    Position: {x: 0.7, y: 0, z: 0.1}
+    Yaw: 270
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Bento Nogueira
+    Position: {x: 1.5, y: 0, z: 1.9}
+    Yaw: 215
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: "Cec\xEDlia Moura"
+    Position: {x: 0.35, y: 0, z: 2.3}
+    Yaw: 190
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: "Rosa Mar\xE7al"
+    Position: {x: 2.6, y: 0, z: 1}
+    Yaw: 250
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Nilo
+    Position: {x: -1.9, y: 0, z: 1.7}
+    Yaw: 130
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props: []
+  beats:
+  - Role: Ivo Batista
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Dalva Seixas
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Bento Nogueira
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Dalva Seixas
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Cec\xEDlia Moura"
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Dalva Seixas
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Rosa Mar\xE7al"
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Dalva Seixas
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Dalva Seixas
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Dalva Seixas
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Ivo Batista
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Dalva Seixas
+    Start: 3.8
+    Kind: 9
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 4.4
+    Yaw: 0
+    TargetRole: 
+    Target: {x: -0.08, y: 1.12, z: -0.12}
+  - Role: Bento Nogueira
+    Start: 8.6
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Rosa Mar\xE7al"
+    Start: 9.2
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 9.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Ivo Batista
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Cec\xEDlia Moura"
+    Start: 9.9
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 11.8
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 13
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Dalva Seixas
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Ivo Batista
+    Start: 13.2
+    Kind: 0
+    Clip: {fileID: 5000254507835852519, guid: e649771da2bc6457599a1672621ede83, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Dalva
+    Text: "Voc\xEA tem crian\xE7a chegando, Ivo. Eu tenho galinha."
+    Start: 0.7
+    Seconds: 2.7
+    Card: 0
+  - Speaker: Dalva
+    Text: Amarrem a tira em mim.
+    Start: 4.4
+    Seconds: 2.8
+    Card: 0
+  - Speaker: Ivo
+    Text: "N\xE3o, Dalva."
+    Start: 13.4
+    Seconds: 2
+    Card: 0
+  glides: []
+  record:
+    Id: C12
+    Source: Dalva Seixas
+    Location: Largo
+    Text: "Dalva se ofereceu para partir no lugar de Ivo. Ningu\xE9m no largo respondeu,
+      e Ivo recusou."
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: -1

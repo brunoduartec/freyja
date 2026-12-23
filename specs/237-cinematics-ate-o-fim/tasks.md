@@ -10,3 +10,4 @@
 - [x] C10 “Trinta e um” ([quadros](c10.jpg)): emendada na virada para o dia 2. A conta dita por Nuno desce para trinta se houve morte.
 - [x] C11 “A voz de Ivo” ([quadros](c11.jpg)): dia 2, diante da sala, enquanto Luana não foi curada. A janela aparece vazia e Ivo, longe, na escadaria.
 - [x] Cura de Luana ([quadros](luana.jpg)), cena extra: ela fala com a voz do pai, o lagarto brilha e Ivo a leva para casa.
+- [x] C12 “Dalva se oferece” ([quadros](c12.jpg)): dia 2, no largo, 12h–17h30, depois da voz de Ivo.
