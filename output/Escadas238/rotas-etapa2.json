@@ -1,0 +1,519 @@
+{
+  "pontos": 22,
+  "rotas_completas": 51,
+  "rotas": [
+    {
+      "de": "Largo",
+      "para": "Praia",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 53.21
+    },
+    {
+      "de": "Largo",
+      "para": "Cais",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 76.64
+    },
+    {
+      "de": "Praia",
+      "para": "Largo",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 54.84
+    },
+    {
+      "de": "Praia",
+      "para": "Cais",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 87.07
+    },
+    {
+      "de": "Saída do cais",
+      "para": "Largo",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 52.67
+    },
+    {
+      "de": "Saída do cais",
+      "para": "Praia",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 58.74
+    },
+    {
+      "de": "Saída do cais",
+      "para": "Cais",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 24.94
+    },
+    {
+      "de": "Cais",
+      "para": "Largo",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 74.53
+    },
+    {
+      "de": "Cais",
+      "para": "Praia",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 83.39
+    },
+    {
+      "de": "Igreja",
+      "para": "Largo",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 36.34
+    },
+    {
+      "de": "Igreja",
+      "para": "Praia",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 81.15
+    },
+    {
+      "de": "Igreja",
+      "para": "Cais",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 90.38
+    },
+    {
+      "de": "Horta",
+      "para": "Largo",
+      "grupo": "Destinos principais",
+      "status": "PathPartial",
+      "m": 6.98
+    },
+    {
+      "de": "Horta",
+      "para": "Praia",
+      "grupo": "Destinos principais",
+      "status": "PathPartial",
+      "m": 28.03
+    },
+    {
+      "de": "Horta",
+      "para": "Cais",
+      "grupo": "Destinos principais",
+      "status": "PathPartial",
+      "m": 15.44
+    },
+    {
+      "de": "Ruína",
+      "para": "Largo",
+      "grupo": "Destinos principais",
+      "status": "endpoint-not-sampled",
+      "m": 0.0
+    },
+    {
+      "de": "Ruína",
+      "para": "Praia",
+      "grupo": "Destinos principais",
+      "status": "endpoint-not-sampled",
+      "m": 0.0
+    },
+    {
+      "de": "Ruína",
+      "para": "Cais",
+      "grupo": "Destinos principais",
+      "status": "endpoint-not-sampled",
+      "m": 0.0
+    },
+    {
+      "de": "Mirante",
+      "para": "Largo",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 68.11
+    },
+    {
+      "de": "Mirante",
+      "para": "Praia",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 91.2
+    },
+    {
+      "de": "Mirante",
+      "para": "Cais",
+      "grupo": "Destinos principais",
+      "status": "PathComplete",
+      "m": 137.11
+    },
+    {
+      "de": "Marçal (Raul)",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 51.38
+    },
+    {
+      "de": "Marçal (Raul)",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 68.27
+    },
+    {
+      "de": "Marçal (Raul)",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 30.52
+    },
+    {
+      "de": "Marçal (Artur)",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 44.35
+    },
+    {
+      "de": "Marçal (Artur)",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 52.29
+    },
+    {
+      "de": "Marçal (Artur)",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 34.16
+    },
+    {
+      "de": "Gomes",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 45.43
+    },
+    {
+      "de": "Gomes",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 44.05
+    },
+    {
+      "de": "Gomes",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 39.49
+    },
+    {
+      "de": "Pires",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 40.77
+    },
+    {
+      "de": "Pires",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 59.46
+    },
+    {
+      "de": "Pires",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 36.48
+    },
+    {
+      "de": "Moura (Cecília)",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 20.04
+    },
+    {
+      "de": "Moura (Cecília)",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 56.0
+    },
+    {
+      "de": "Moura (Cecília)",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 58.35
+    },
+    {
+      "de": "Faria (Teresa)",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 28.69
+    },
+    {
+      "de": "Faria (Teresa)",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 71.13
+    },
+    {
+      "de": "Faria (Teresa)",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 65.03
+    },
+    {
+      "de": "Nogueira",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 19.48
+    },
+    {
+      "de": "Nogueira",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 39.11
+    },
+    {
+      "de": "Nogueira",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 65.09
+    },
+    {
+      "de": "Faria (Amélia)",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 20.68
+    },
+    {
+      "de": "Faria (Amélia)",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 42.59
+    },
+    {
+      "de": "Faria (Amélia)",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 94.75
+    },
+    {
+      "de": "Seixas",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 31.31
+    },
+    {
+      "de": "Seixas",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 27.83
+    },
+    {
+      "de": "Seixas",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 90.97
+    },
+    {
+      "de": "Batista",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 101.02
+    },
+    {
+      "de": "Batista",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 126.78
+    },
+    {
+      "de": "Batista",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 163.21
+    },
+    {
+      "de": "Neves",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 78.5
+    },
+    {
+      "de": "Neves",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 104.27
+    },
+    {
+      "de": "Neves",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 140.7
+    },
+    {
+      "de": "Costa",
+      "para": "Largo",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 86.38
+    },
+    {
+      "de": "Costa",
+      "para": "Praia",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 112.15
+    },
+    {
+      "de": "Costa",
+      "para": "Cais",
+      "grupo": "Acessos",
+      "status": "PathComplete",
+      "m": 148.58
+    },
+    {
+      "de": "Ilhota",
+      "para": "Largo",
+      "grupo": "Áreas isoladas",
+      "status": "PathPartial",
+      "m": 5.6
+    },
+    {
+      "de": "Ilhota",
+      "para": "Praia",
+      "grupo": "Áreas isoladas",
+      "status": "PathPartial",
+      "m": 5.89
+    },
+    {
+      "de": "Ilhota",
+      "para": "Cais",
+      "grupo": "Áreas isoladas",
+      "status": "PathPartial",
+      "m": 6.05
+    },
+    {
+      "de": "Joaquim",
+      "para": "Largo",
+      "grupo": "Áreas isoladas",
+      "status": "PathPartial",
+      "m": 4.93
+    },
+    {
+      "de": "Joaquim",
+      "para": "Praia",
+      "grupo": "Áreas isoladas",
+      "status": "PathPartial",
+      "m": 5.17
+    },
+    {
+      "de": "Joaquim",
+      "para": "Cais",
+      "grupo": "Áreas isoladas",
+      "status": "PathPartial",
+      "m": 5.49
+    }
+  ],
+  "lances": [
+    {
+      "lance": "rota_fundos 6",
+      "reta_m": 6.18,
+      "status": "PathComplete",
+      "caminho_m": 7.15,
+      "max_do_eixo_m": 0.0
+    },
+    {
+      "lance": "rota_fundos 1",
+      "reta_m": 7.0,
+      "status": "PathComplete",
+      "caminho_m": 47.05,
+      "max_do_eixo_m": 22.21
+    },
+    {
+      "lance": "rota_fundos 3",
+      "reta_m": 3.64,
+      "status": "PathComplete",
+      "caminho_m": 4.21,
+      "max_do_eixo_m": 0.0
+    },
+    {
+      "lance": "igreja_ruina 0",
+      "reta_m": 8.0,
+      "status": "PathComplete",
+      "caminho_m": 8.62,
+      "max_do_eixo_m": 0.0
+    },
+    {
+      "lance": "largo_norte 1",
+      "reta_m": 1.89,
+      "status": "PathComplete",
+      "caminho_m": 33.61,
+      "max_do_eixo_m": 10.63
+    },
+    {
+      "lance": "largo_norte 2",
+      "reta_m": 5.02,
+      "status": "PathComplete",
+      "caminho_m": 5.18,
+      "max_do_eixo_m": 0.14
+    },
+    {
+      "lance": "largo_norte 6",
+      "reta_m": 4.72,
+      "status": "PathPartial",
+      "caminho_m": 3.22,
+      "max_do_eixo_m": 0.7
+    },
+    {
+      "lance": "trilha_oeste 3",
+      "reta_m": 10.34,
+      "status": "PathComplete",
+      "caminho_m": 11.05,
+      "max_do_eixo_m": 0.0
+    },
+    {
+      "lance": "trilha_leste 0",
+      "reta_m": 16.87,
+      "status": "PathComplete",
+      "caminho_m": 19.34,
+      "max_do_eixo_m": 0.0
+    },
+    {
+      "lance": "largo_igreja 1",
+      "reta_m": 11.0,
+      "status": "PathComplete",
+      "caminho_m": 34.56,
+      "max_do_eixo_m": 13.72
+    }
+  ]
+}

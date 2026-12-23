@@ -98,6 +98,12 @@ for d in DADOS["lances"]:
     nivel = 0
     for p in pats:
         ct = [loc(q) for q in p["contorno"]]; y = p["y"]-y0
+        lat = p.get("lateral")
+        if lat and lat["lance"] == i: continue          # saída lateral: fica no nível de um degrau do meio
+        if lat:                                         # sem a faixa de transição, que tem degraus de propósito
+            pa, pb = np.array(ct[lat["aresta"]]), np.array(ct[(lat["aresta"]+1) % len(ct)])
+            nn = np.array([(pb-pa)[1], -(pb-pa)[0]])/np.linalg.norm(pb-pa)
+            ct = [tuple(np.array(q)-nn*(lat["faixa"]+.05)) if k in (lat["aresta"], (lat["aresta"]+1) % len(ct)) else q for k, q in enumerate(ct)]
         assert abs(y) < .012 or abs(y-sobe) < .012, (i, p["id"], "cota do patamar")
         meu = junta([malhas["Patamar_"+p["id"]]] if "Patamar_"+p["id"] in malhas else extra)
         lo, hi = np.min(ct, 0), np.max(ct, 0)

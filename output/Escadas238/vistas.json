@@ -21,5 +21,6 @@
  {"nome": "20_silhueta_muro", "x": 404.3, "z": 9, "tamanho": 5, "hora": 10.5},
  {"nome": "21_silhueta_morro", "x": 398, "z": 35, "tamanho": 5, "hora": 10.5},
  {"nome": "22_largo", "x": 398, "z": -2, "tamanho": 8, "hora": 10.5},
- {"nome": "23_silhueta_terreno", "x": 428, "z": 38, "tamanho": 5, "hora": 10.5}
+ {"nome": "23_silhueta_terreno", "x": 428, "z": 38, "tamanho": 5, "hora": 10.5},
+ {"nome": "24_acesso_horta", "x": 409.0, "z": 42.48, "tamanho": 5, "hora": 10.5}
 ]

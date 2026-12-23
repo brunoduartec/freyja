@@ -47,7 +47,7 @@ class Terreno:
             m = (np.abs(x) <= l["largura"]/2+l["mureta"]) & (s > L) & (s <= L+DADOS["rebaixo"]["sobra_topo"])
             self.h[m] = np.minimum(self.h[m], l["topo"][1]-DADOS["rebaixo"]["folga_topo"])
         for p in DADOS["patamares"]:
-            m = dentro(X, Z, alarga(p["contorno"], DADOS["rebaixo"]["margem_patamar"]))
+            m = dentro(X, Z, p.get("rebaixo") or alarga(p["contorno"], DADOS["rebaixo"]["margem_patamar"]))
             self.h[m] = np.minimum(self.h[m], p["y"]-DADOS["rebaixo"]["patamar"])
 
     def altura(self, x, z):             # mesma triangulação da amostragem do Unity

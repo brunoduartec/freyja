@@ -147,7 +147,9 @@ def degraus_trilha(l, p):
     for k in range(1, l.N+1):
         s0 = (k-1)*l.run; s1 = s0+l.run+.10
         topo = (k-.5)*l.h+rnd.uniform(-.011, .006)
-        cortes = [-.43, .43] if rnd.random() < .45 else [-.43, rnd.uniform(-.16, .16), .43]
+        b = m+.03
+        cortes = [-b, b] if rnd.random() < .45 else [-b, rnd.uniform(-.16, .16), b]
+        if m > .5: cortes = [-b, -b/3+rnd.uniform(-.09, .09), b/3+rnd.uniform(-.09, .09), b]
         for j, (x0, x1) in enumerate(zip(cortes, cortes[1:])):
             x0, x1 = x0+.008, x1-.008
             g = lambda a=.022: rnd.uniform(-a, a)*irr
@@ -155,11 +157,11 @@ def degraus_trilha(l, p):
             p.add(f"degrau_{k:02}_{j}", prisma(pts, topo-ESP, topo, .018), l.cor((x0+x1)/2, s0))
         for lado in (-1, 1):                        # borda baixa: até 10 cm acima do degrau
             w = rnd.uniform(.14, .22); a, b = s0+rnd.uniform(-.02, .02), s0+l.run+rnd.uniform(.0, .05)
-            pts = [(.40+rnd.uniform(0, .02), a), (.40+w*rnd.uniform(.75, 1), a+rnd.uniform(0, .06)), (.40+w, (a+b)/2+rnd.uniform(-.05, .05)),
-                   (.40+w*rnd.uniform(.7, 1), b), (.40+rnd.uniform(0, .02), b)]
+            pts = [(m+rnd.uniform(0, .02), a), (m+w*rnd.uniform(.75, 1), a+rnd.uniform(0, .06)), (m+w, (a+b)/2+rnd.uniform(-.05, .05)),
+                   (m+w*rnd.uniform(.7, 1), b), (m+rnd.uniform(0, .02), b)]
             pts = [(lado*x, s) for x, s in pts][::lado]
             z = topo+rnd.uniform(.035, .075)
-            fundo = min(float(l.chao(np.array([lado*x for x in (.4, .5, .62)])[:, None], np.linspace(a, b, 3)[None, :]).min())-.10, z-.28)
+            fundo = min(float(l.chao(np.array([lado*(m+x) for x in (0, .1, .22)])[:, None], np.linspace(a, b, 3)[None, :]).min())-.10, z-.28)
             cor = l.cor(lado*.5, s0)
             if z-fundo > .55:                       # beira de barranco: segunda fiada
                 p.add(f"borda_{k:02}_{'ed'[lado > 0]}_b", prisma(pts, fundo, z-.32, .02), l.cor(lado, s0+1))
@@ -221,7 +223,18 @@ def lajes(borda, rnd, junta=.03):
 def patamar(l, pat, muro, col_muro, col):
     nome = "Patamar_"+pat["id"]; p = Peca(nome); rnd = l.rnd; Y = pat["y"]-l.y0
     poly = [l.local(q) for q in pat["contorno"]]
+    lat, faixas = pat.get("lateral"), []
     chao = lambda pts: T.altura(*(l.a+np.outer(pts[:, 0], l.r)+np.outer(pts[:, 1], l.u)).T)-l.y0
+    if lat:                             # degraus baixos entre a rampa vizinha (inclinada) e a laje (plana)
+        inteiro = list(arestas(poly)); a, _, d, n = inteiro[lat["aresta"]]
+        for t0, t1, dz in lat["degraus"]:
+            q = [a+d*t0, a+d*t1, a+d*t1-n*lat["faixa"], a+d*t0-n*lat["faixa"]]
+            q = [tuple(map(float, v)) for v in q]
+            for a2, _, _, n2 in inteiro: q = recorta(q, n2, float(n2@a2))
+            faixas.append((q, Y+dz))
+        poly = recorta(poly, n, float(n@a)-lat["faixa"]-.007)
+        for i, (q, z) in enumerate(faixas):
+            p.add(f"faixa_{i}", prisma(q, min(float(chao(np.array(q)).min())-.1, z-.3), z, .018), l.cor(i, q[0][1]))
     lados = list(arestas(poly))
     for i, (a, b, d, n) in enumerate(lados):
         C = float(np.linalg.norm(b-a)); faixa = poly
@@ -251,7 +264,7 @@ def patamar(l, pat, muro, col_muro, col):
     for i, (a, b, d, n) in enumerate(lados):
         fora = a+np.outer(np.linspace(0, float(np.linalg.norm(b-a)), 6), d)+n*.36
         queda = Y-float(np.median(chao(fora)))
-        if queda < .3 or abs(Y) > .02: continue          # só no patamar do pé
+        if lat or queda < .3 or abs(Y) > .02: continue          # só no patamar do pé
         j = (i+1) % len(poly)
         for k in range(1, 3 if queda >= .48 else 2):
             q = [tuple(map(float, v)) for v in (aneis[k-1][i], aneis[k][i], aneis[k][j], aneis[k-1][j])]
@@ -274,6 +287,9 @@ def patamar(l, pat, muro, col_muro, col):
     g = lambda pts: [tuple(map(float, v)) for v in pts]
     col.add("patamar_"+pat["id"], f"loft({f([(float(Y-.8), g(fora)), (float(Y-(.32 if desce > 1 else .25)), g(fora)), (float(Y), g(topo))])})", "Colisao")
 
+    for i, (q, z) in enumerate(faixas): col.add(f"faixa_{i}", prisma(q, Y-.8, z), "Colisao")
+    if lat: return
+
     # arrimo nas beiradas em que o barranco passa do piso e não há lance nem caminho
     ligados = [Lance(x) for x in DADOS["lances"] if x["id"] in pat["lances"]]
     for i, (a, b, d, n) in enumerate(lados):
@@ -293,6 +309,30 @@ def perto_de_caminho(q, raio=1.0):
     return False
 
 
+def abre(l, p, col, s0, s1, a, b):     # mureta esquerda com saída lateral entre a e b, com arranque dos dois lados
+    fora = Peca("x")                    # gasta o sorteio da mureta inteira: o resto do lance fica como estava
+    mureta(l, fora, fora, "x", (-l.meia, s1), (-l.meia, s0), lambda t: l.nariz(s1-t))
+    rnd, l.rnd = l.rnd, Random(l.d["semente"]+100)
+    mureta(l, p, col, "mureta_e", (-l.meia, a), (-l.meia, s0), lambda t: l.nariz(a-t))
+    arranque(l, p, col, -1, b+.19, s1)
+    l.rnd = rnd
+
+
+def abre_dir(l, p, col, s0, s1, a, b):     # o mesmo do lado direito, com a mureta seguindo acima da saída
+    rnd, l.rnd = l.rnd, Random(l.d["semente"]+100)
+    mureta(l, p, col, "mureta_d", (l.meia, s0), (l.meia, a), lambda t: l.nariz(s0+t))
+    mureta(l, p, col, "mureta_d_alta", (l.meia, b), (l.meia, s1), lambda t: l.nariz(b+t))
+    arranque(l, p, col, 1, a-.19, a)
+    l.rnd = rnd
+
+
+def arranque(l, p, col, lado, s, ate):      # pilar que termina a mureta na beira da saída
+    nome = "mureta_%s_arranque_%s" % (("d", "fim") if lado > 0 else ("e", "alto"))
+    x = lado*(l.meia+.18); z0, z1 = float(l.chao(x, s))-.25, l.nariz(ate)+.33
+    p.add(nome, bloco((.36, .38, z1-z0), (x, s, z0), None, .022), "Pedra_Musgo")
+    col.add(nome, bloco((.30, .38, z1-z0+.55), (lado*(l.meia+.15), s, z0), None), "Colisao")
+
+
 # ---------------------------------------------------------------- um lance completo
 def gera(d):
     l = Lance(d)
@@ -307,7 +347,7 @@ def gera(d):
     incl = l.sobe/l.L; tras = .45/incl; m = l.meia+(.02 if l.vila else .16)
     fim = [(l.L+.45, l.sobe-.004)]+([(l.L+.8, l.sobe-.25)] if l.livre_topo else [])     # sem patamar, volta ao chão
     # a cápsula anda acima da rampa (skin 4 cm + raio 30 cm em plano inclinado): a rampa recua isso, sem criar ressalto
-    rec = .03+.3*((1+incl**2)**.5-1)
+    rec = .03+.3*((1+incl**2)**.5-1)+d.get("recuo", 0)    # "recuo" centra a sola nos degraus mais irregulares
     q = [(-tras, -.45-rec), (0, -rec), (l.L, l.sobe-rec), (l.L+rec/incl, l.sobe)]+fim+[(fim[-1][0], l.sobe-.9), (-tras, -1.4)]
     col.add("rampa", perfil(q, -m, m), "Colisao")
 
@@ -315,8 +355,10 @@ def gera(d):
         livre = d["livre"]
         for lado, (a0, a1) in (("e", livre["esq"]), ("d", livre["dir"])):
             s0, s1 = a0, l.L-a1
-            if lado == "d": mureta(l, mur, colm, "mureta_d", (l.meia, s0), (l.meia, s1), lambda t: l.nariz(s0+t))
-            else: mureta(l, mur, colm, "mureta_e", (-l.meia, s1), (-l.meia, s0), lambda t: l.nariz(s1-t))
+            if lado == "d" and "abertura_dir" in d: abre_dir(l, mur, colm, s0, s1, *d["abertura_dir"])
+            elif lado == "d": mureta(l, mur, colm, "mureta_d", (l.meia, s0), (l.meia, s1), lambda t: l.nariz(s0+t))
+            elif "abertura_esq" not in d: mureta(l, mur, colm, "mureta_e", (-l.meia, s1), (-l.meia, s0), lambda t: l.nariz(s1-t))
+            else: abre(l, mur, colm, s0, s1, *d["abertura_esq"])
     for pat in l.pats: patamar(l, pat, mur, colm, col)
     for p in (esc, mur, col, colm): salvar(p)
 

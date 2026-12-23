@@ -167,7 +167,7 @@ public static class BuildEscadas
 
         Physics.SyncTransforms();
         // Os dois dentes de terra à frente da horta_norte.
-        var teeth = new[] { Rect.MinMaxRect(382.39f, 36.95f, 382.9f, 37.39f), Rect.MinMaxRect(396.84f, 36.95f, 397.62f, 37.39f) };
+        var teeth = new[] { Rect.MinMaxRect(382.39f, 36.95f, 382.9f, 37.45f), Rect.MinMaxRect(396.84f, 36.95f, 397.7f, 37.45f) };   // até a amostra logo atrás da face do muro
         int lowered = Lower(island, teeth.Select(r => (r, (Func<Vector2, float>)(p => r.Contains(p) ? 21f : float.MaxValue))).ToList());
         string grass = Grass(island);
         AssetDatabase.SaveAssets();
@@ -197,7 +197,9 @@ public static class BuildEscadas
             }));
             foreach (JToken p in json["patamares"].Where(p => (string)p["lances"][0] == (string)l["id"]))
             {
-                Vector2[] outline = Grow(p["contorno"].Select(q => new Vector2((float)q[0], (float)q[1])).ToArray(), margin);
+                Vector2[] Points(JToken list) => list.Select(q => new Vector2((float)q[0], (float)q[1])).ToArray();
+                // "rebaixo" troca a margem onde ela cortaria a passagem ao lado do patamar.
+                Vector2[] outline = p["rebaixo"] is JToken own ? Points(own) : Grow(Points(p["contorno"]), margin);
                 float y = (float)p["y"] - landing;
                 targets.Add((Bounds2(outline, 0f), q => Inside(q, outline) ? y : float.MaxValue));
             }
