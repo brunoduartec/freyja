@@ -9,3 +9,4 @@
 - [x] C09 “Joaquim” ([quadros](c09.jpg)): ao chegar à ilhota, em qualquer dia; o lampião acende de fato.
 - [x] C10 “Trinta e um” ([quadros](c10.jpg)): emendada na virada para o dia 2. A conta dita por Nuno desce para trinta se houve morte.
 - [x] C11 “A voz de Ivo” ([quadros](c11.jpg)): dia 2, diante da sala, enquanto Luana não foi curada. A janela aparece vazia e Ivo, longe, na escadaria.
+- [x] Cura de Luana ([quadros](luana.jpg)), cena extra: ela fala com a voz do pai, o lagarto brilha e Ivo a leva para casa.
