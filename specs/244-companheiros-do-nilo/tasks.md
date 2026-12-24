@@ -36,8 +36,8 @@
 - [x] T011 Botão: `H`, direcional para cima, símbolo e atalho “Dica” nos primeiros minutos.
 - [x] T012 `CompanionVoice`: legenda, dois toques, distância e última dica lembrada.
 - [x] T013 Falas espontâneas: 40 s sem avanço no lugar do lembrete, pista esquecida e intervalo de 60 s.
-- [ ] T014 Compilação, Console e testes de Editor e Play Mode.
-- [ ] T015 Play Mode com a câmera real: M01 e M02 até a cura, uma entrega errada, dez minutos parado no mesmo passo, mina, teclado e controle.
+- [x] T014 Compilação, Console e testes de Editor e Play Mode.
+- [ ] T015 Play Mode com a câmera real: M01 e M02 até a cura, uma entrega errada, dez minutos parado no mesmo passo, mina, teclado e controle. Falta só jogar as conversas em sequência, sem atalho de teste.
 
 ### Evidência (24/12, Play Mode na Ilha_Principal, com a tecla de verdade)
 
@@ -49,6 +49,7 @@
 - Com a legenda no maior tamanho e duas linhas, a fala não cobre o aviso do caderno nem a ação do `E`.
 - Custo: 0,06 ms por checagem, quatro vezes por segundo.
 - Testes novos: 14, com todas as combinações da M02 no dia 1 e as agendas de quem é citado.
+- Play Mode: 82 de 82 na branch. Depois de juntar com a etapa 4 da 241: Editor 436 de 436 e as dicas da M02 repetidas no jogo.
 
 ### Limites
 

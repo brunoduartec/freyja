@@ -1,6 +1,6 @@
 # 241 · Plano
 
-*Etapas 1 a 3. A etapa 4 é planejada depois da avaliação da anterior.*
+*Etapas 1 a 4.*
 
 ## Base
 
@@ -51,3 +51,13 @@ Pular sai do A, que hoje também conversa. O B deixa de soltar o personagem dura
 - Lugar sem nome aparece como ponto vazado. A ilhota de Joaquim só entra no papel depois que Nilo chega lá.
 - Quem está atrás de um morro ou debaixo da terra ganha um círculo tracejado. Na gruta, a marca fica no chão acima de Nilo.
 - O mapa abre no destino da missão ou, sem destino, no lugar mais perto de Nilo.
+
+## Etapa 4 · Caderno
+
+- Cada registro ganha um título curto, em `NotebookTitles`, com teste que cobra título de toda fala e de toda cena. O título diz o assunto e não conclui nada. Quem disse continua escrito logo abaixo.
+- `NotebookArt` desenha o fio azul, os dois papéis e a moldura. Papel com linhas é fato e papel com aspas é depoimento.
+- Na lista: papel, título, pessoa, lugar e dia. A hora fica na página do registro, que mostra também o retrato de quem falou.
+- A pergunta em aberto traz os registros que a levantaram. O confronto usa o livro aberto, com um registro inteiro em cada página.
+- A hipótese fica à direita, em papel pautado que cresce com o texto. À esquerda ficam os registros para reler enquanto se escreve.
+- O mesmo desenho vale para “Mostrar pista” e “Rostos”.
+- A cena da tira azul usava o id do aviso (`E01`) e por isso nunca entrava no caderno. Ganha id próprio, com teste contra repetição.
