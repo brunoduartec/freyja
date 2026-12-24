@@ -120,6 +120,17 @@ namespace Freyja.Prototype.Tests
             }
         }
 
+        // O aviso do cais fica a um passo do atril: perto dele se lê, no atril se defende Ivo.
+        [TestCase(366f, -49f, true)]
+        [TestCase(366f, -50.4f, true)]
+        [TestCase(364.7f, -49.2f, false)]
+        public void TheNearestThingKeepsTheButton(float x, float z, bool task) =>
+            Assert.That(MissionSpot.Wins(new Vector3(x, 1.5f, z), new Vector3(366f, 1.52f, -49.6f), new Vector3(364.6f, 2.28f, -48.55f)), Is.EqualTo(task));
+
+        [Test]
+        public void WhatSharesAPieceWithAClueKeepsTheButton() =>
+            Assert.That(MissionSpot.Wins(Vector3.zero, new Vector3(1.2f, 0f, 0f), new Vector3(1f, .8f, 0f)), Is.True);
+
         [Test]
         public void EveryModelAndIconUsedByAMissionExists()
         {

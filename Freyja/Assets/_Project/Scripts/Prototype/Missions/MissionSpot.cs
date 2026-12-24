@@ -24,6 +24,14 @@ namespace Freyja.Prototype.Missions
             Act = act;
         }
 
+        // Folga para o que fica sobre a mesma peça, como o aviso e o atril.
+        private const float SamePiece = .4f;
+
+        /// <summary>A tarefa está tão perto de quem joga quanto a pista: o botão é dela.</summary>
+        internal static bool Wins(Vector3 player, Vector3 task, Vector3 clue) => Flat(task - player) <= Flat(clue - player) + SamePiece;
+
+        private static float Flat(Vector3 way) => new Vector2(way.x, way.z).magnitude;
+
         internal Vector3 Place => place();
         internal string Label => label();
     }
