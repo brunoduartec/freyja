@@ -1,5 +1,6 @@
 // Spec 195 (Etapa 1): paleta por família nas 10 casas modulares da ilha v3.
 // Reaplicável: tudo é calculado a partir das peças originais (FBX) e da tabela abaixo; rodar de novo dá o mesmo resultado.
+// ATENÇÃO (spec 239): rodar isto desfaz a pintura das paredes. Depois, rode o menu Freyja/Paredes/Pintar casas.
 // Uso: script_eval file=../Tools/PaletaCasas195/Aplicar.cs (fora do Play Mode). Antes: python3 Tools/PaletaCasas195/texturas.py
 using System;
 using System.Collections.Generic;

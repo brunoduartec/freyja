@@ -46,6 +46,8 @@ namespace Freyja.Prototype.Cinematics
         internal LizardKeeper Lizard { get; private set; }
         /// <summary>Dias, entregas e mortes (spec 237).</summary>
         internal CampaignDirector Campaign { get; private set; }
+        /// <summary>Lara e Breno andam com Nilo (spec 244).</summary>
+        internal CompanionParty Party { get; private set; }
         // Além disto, a legenda da cena ao vivo não alcança o jogador.
         private const float EarshotRadius = 14f;
         // Cena sem câmera, com o jogador no controle.
@@ -77,6 +79,8 @@ namespace Freyja.Prototype.Cinematics
             Lizard.Init(this, panels, clock);
             Campaign = gameObject.AddComponent<CampaignDirector>();
             Campaign.Init(this, panels, clock, dawn);
+            Party = gameObject.AddComponent<CompanionParty>();
+            Party.Init(this, panels, clock, session);
             gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
         }
 
@@ -177,6 +181,9 @@ namespace Freyja.Prototype.Cinematics
             panels != null && panels.Player != null && panels.Dialogue != null && panels.Dialogue.ReadyForCinematic &&
             clock != null && (opening == null || !opening.IsPlaying) && (dawn == null || !dawn.IsPlaying);
 
+        /// <summary>Uma cena, a abertura ou a virada do dia ocupa a tela.</summary>
+        internal bool Staged => IsPlaying || opening != null && opening.IsPlaying || dawn != null && dawn.IsPlaying;
+
         /// <summary>Toca uma cena por ação do jogador (spec 236).</summary>
         /// <param name="settled">Aplica o resultado, vista ou pulada, antes de o jogador reaparecer.</param>
         /// <param name="stage">Lugar e papel "Alvo" das cenas sem âncora própria.</param>
@@ -205,6 +212,7 @@ namespace Freyja.Prototype.Cinematics
             // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
             var absent = new List<Transform> { panels.Player };
             if (stage?.OpenDoor != null) absent.Add(stage.OpenDoor);
+            absent.AddRange(Party.Bodies());
             take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;
             take.Advance(0f, session.CameraRig);

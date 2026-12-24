@@ -7,7 +7,7 @@ namespace Freyja.Prototype
 {
     public sealed partial class IslandDialogue
     {
-        private enum NotebookView { Questions, Facts, Testimony, Hypotheses, Map }
+        private enum NotebookView { Questions, Facts, Testimony, Hypotheses, Faces, Map }
 
         private const float NotebookOpeningSeconds = 0.45f;
         private double notebookOpenedAt;
@@ -16,24 +16,30 @@ namespace Freyja.Prototype
 
         private sealed class NotebookEntry
         {
-            public readonly string Id, Source, Location, Content, Time;
+            public readonly string Id, Title, Source, Location, Content, Time;
+            /// <summary>Linha de baixo na lista: pessoa, lugar e dia. A hora fica na página do registro.</summary>
+            public readonly string Summary;
+            public readonly string Metadata, Origin;
             public readonly EntryKind Kind;
 
             public NotebookEntry(string id, EntryKind kind, string source, string location, string content, string time)
             {
                 Id = id;
+                Title = NotebookTitles.Of(id, source);
                 Kind = kind;
                 Source = source;
                 Location = location;
                 Content = content;
                 Time = time;
+                bool spoken = kind == EntryKind.Depoimento;
+                Summary = (spoken ? source + " · " : "") + location + " · " + time.Split(" · ")[0];
+                Metadata = location + " · " + time;
+                Origin = spoken ? "Depoimento de " + source : Title == source ? "Fato observado" : "Fato observado · " + source;
             }
-
-            public string Metadata => Location + " · " + Time;
         }
 
         private readonly List<NotebookEntry> notebook = new();
-        private static readonly string[] ViewLabels = { "Perguntas", "Fatos", "Depoimentos", "Hipóteses", "Mapa" };
+        private static readonly string[] ViewLabels = { "Perguntas", "Fatos", "Depoimentos", "Hipóteses", "Rostos", "Mapa" };
         private static readonly Color PaperLight = new Color32(246, 232, 201, 255);
         private static readonly Color PaperInk = new Color32(39, 48, 52, 255);
         private static readonly Color BlueInk = new Color32(43, 76, 93, 255);
@@ -46,26 +52,36 @@ namespace Freyja.Prototype
         private const string HypothesisField = "hipótese";
         private static readonly Color FocusWash = new Color32(190, 204, 206, 255);
         private static readonly Color PaperFill = new Color32(224, 208, 175, 255);
+        private static readonly Color RuledInk = new Color32(62, 108, 142, 70);
         private string hypothesis = string.Empty;
         private bool typing;
         private int typingSince;
         private GUIStyle hypothesisField;
         private Vector2 notebookScroll, detailScroll, evidenceScroll;
         private GUIStyle paperTitle, paperBody, paperHeading, paperSmall, paperButton, paperSelected, paperTab, paperTabSelected;
-        private Texture2D paperFieldFill;
+        private readonly Rect[] tabs = new Rect[ViewLabels.Length];
+        private float caretHeight;
+        private bool caretPlaced;
 
         public bool RegisterObservedClue(string id, string source, string location, string content) =>
             RegisterEntry(id, EntryKind.Observação, source, location, content);
+
+        private string NotebookTime
+        {
+            get
+            {
+                int day = calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1;
+                int minute = clock != null ? Mathf.FloorToInt(clock.Hour * 60f) : -1;
+                return minute >= 0 ? $"Dia {day} · {minute / 60:00}:{minute % 60:00}" : $"Dia {day}";
+            }
+        }
 
         private bool RegisterEntry(string id, EntryKind kind, string source, string location, string content)
         {
             if (string.IsNullOrWhiteSpace(id) || notebook.Exists(entry => entry.Id == id))
                 return false;
 
-            int day = calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1;
-            int minute = clock != null ? Mathf.FloorToInt(clock.Hour * 60f) : -1;
-            string time = minute >= 0 ? $"Dia {day} · {minute / 60:00}:{minute % 60:00}" : $"Dia {day}";
-            notebook.Add(new NotebookEntry(id, kind, source, location, content, time));
+            notebook.Add(new NotebookEntry(id, kind, source, location, content, NotebookTime));
             if (id == "E01") NoticeRead = true;
             pendingNotebookNotice = true;
             return true;
@@ -100,8 +116,11 @@ namespace Freyja.Prototype
             RegisterEntry(EntryId.LizardInHand.ToString(), EntryKind.Observação, "Lagarto rosa", "Horta",
                 "O lagarto rosa subiu na minha mão.");
             if (withCaio)
+            {
                 RegisterEntry(EntryId.CaioNotMine.ToString(), EntryKind.Depoimento, "Caio Marçal", "Horta",
                     "Ele não é meu. Dizem que ele só sossega na mão certa.");
+                MeetPerson("Caio Marçal", "Horta", "Horta");
+            }
             AddLead(LizardLead, "Descubra quem precisa do lagarto.");
         }
 
@@ -132,6 +151,7 @@ namespace Freyja.Prototype
         internal void RegisterScene(Cinematics.CinematicScript.Record note)
         {
             RegisterEntry(note.Id, note.Testimony ? EntryKind.Depoimento : EntryKind.Observação, note.Source, note.Location, note.Text);
+            if (note.Testimony && FindResident(note.Source) != null) MeetPerson(note.Source, note.Location, note.Location);
             AddLead(note.Id, note.Lead);
         }
 
@@ -175,10 +195,9 @@ namespace Freyja.Prototype
             choosingEvidence = false;
             string reaction = ReactionTo(entry);
             bool registered = speaker.Anchor == nuno && entry.Id == "E01" &&
-                RegisterEntry("E05", EntryKind.Depoimento, speaker.Name,
-                    pierConversation != null ? "Galpão do cais" : FindNearestLandmark(speaker.Anchor.position).Name, NoticeReaction);
+                RegisterEntry("E05", EntryKind.Depoimento, speaker.Name, TalkPlace, NoticeReaction);
             BeginExchange();
-            AddLine(LineKind.Question, "Pista mostrada · " + entry.Source);
+            AddLine(LineKind.Question, "Pista mostrada · " + entry.Title);
             if (reaction != null) AddLine(LineKind.Speech, reaction, registered);
         }
 
@@ -189,17 +208,15 @@ namespace Freyja.Prototype
             IslandUiArt.Page(bounds, false);
             GUILayout.BeginArea(new Rect(bounds.x + 38f, bounds.y + 18f, bounds.width - 72f, bounds.height - 44f));
             GUILayout.Label("Mostrar pista", paperTitle);
-            GUILayout.Label(speaker.Name, paperSmall);
+            Rect line = GUILayoutUtility.GetRect(10f, 8f, GUILayout.ExpandWidth(true));
+            NotebookArt.Thread(line.x, line.y, 230f);
+            GUILayout.Label("A " + speaker.Name, paperMeta);
+            GUILayout.Space(6f);
             evidenceScroll = GUILayout.BeginScrollView(evidenceScroll);
             if (notebook.Count == 0)
                 GUILayout.Label("Nenhum fato ou depoimento registrado.", paperBody);
             foreach (NotebookEntry entry in notebook)
-            {
-                PaperOption(entry.Kind + " · " + entry.Source, false, () => ShowEvidence(entry));
-                GUILayout.Label(entry.Content, paperBody);
-                GUILayout.Label(entry.Metadata, paperSmall);
-                GUILayout.Space(6);
-            }
+                DrawRecord(entry, () => ShowEvidence(entry), framed: true, open: true, width: bounds.width - 86f);
             GUILayout.EndScrollView();
             GUILayout.Space(8);
             Rect back = GUILayoutUtility.GetRect(10f, 34f, GUILayout.ExpandWidth(true));
@@ -215,8 +232,15 @@ namespace Freyja.Prototype
             selectedEntry = null;
             typing = false;
             if (view == NotebookView.Map) SelectDestination();
-            // Depois de “Fechar” vêm as abas; no mapa, os lugares com nome.
-            screenFocus.Focus(view == NotebookView.Map ? 1 + NamedPlacesBefore(selectedLandmark) : 1 + (int)view);
+            // Depois de “Fechar” vêm as abas e, na página de rostos, os rostos; no mapa, os lugares com nome.
+            screenFocus.Focus(view switch
+            {
+                NotebookView.Map => 1 + NamedPlacesBefore(selectedLandmark),
+                NotebookView.Faces when selectedFace != null => 1 + ViewLabels.Length + faces.IndexOf(selectedFace),
+                _ => 1 + (int)view
+            });
+            // Com um registro fixado, a lista fica à vista para escolher o outro.
+            if (pinnedEntry != null) return;
             if (view == NotebookView.Questions && (PierObjective != null || leads.Count > 0)) return;
             for (int i = notebook.Count - 1; i >= 0; i--)
             {
@@ -242,15 +266,18 @@ namespace Freyja.Prototype
             cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"));
         internal string PierObjective => FirstMissionStarted ? FirstMission.Objective(MissionStep) : null;
 
-        private string LeadingQuestion
+        /// <summary>A pergunta do momento e os registros que a levantaram.</summary>
+        private (string Text, string[] RaisedBy) LeadingQuestion
         {
             get
             {
-                if (Knows(EntryId.IvoDeparture)) return "Por que a vila decidiu que Ivo deveria partir?";
+                if (Knows(EntryId.IvoDeparture))
+                    return ("Por que a vila decidiu que Ivo deveria partir?", new[] { nameof(EntryId.IvoDeparture), nameof(EntryId.NextBoat) });
                 if (Knows(EntryId.NextBoat) && Knows(EntryId.Helena))
-                    return "Por que Ivo precisa partir antes do nascimento?";
-                if (NoticeRead || Knows(EntryId.NextBoat)) return "Por que Ivo vai embora no próximo barco?";
-                return "Por que Artur quer que a gente vá embora antes do pôr do sol?";
+                    return ("Por que Ivo precisa partir antes do nascimento?", new[] { nameof(EntryId.NextBoat), nameof(EntryId.Helena) });
+                if (NoticeRead || Knows(EntryId.NextBoat))
+                    return ("Por que Ivo vai embora no próximo barco?", new[] { "E01", nameof(EntryId.NextBoat) });
+                return ("Por que Artur quer que a gente vá embora antes do pôr do sol?", System.Array.Empty<string>());
             }
         }
 
@@ -268,7 +295,9 @@ namespace Freyja.Prototype
             InitializeNotebookStyles();
             IslandUiArt.Page(bounds, true);
             var title = new Rect(bounds.x + 30f, bounds.y + 12f, 600f, 50f);
-            GUI.Label(title, notebookView == NotebookView.Map ? "Mapa da ilha" : "Caderno", paperTitle);
+            string name = notebookView == NotebookView.Map ? "Mapa da ilha" : "Caderno";
+            GUI.Label(title, name, paperTitle);
+            NotebookArt.Thread(title.x, title.y + 45f, paperTitle.CalcSize(new GUIContent(name)).x + 24f);
             PaperOption(new Rect(bounds.xMax - 121f, bounds.y + 22f, 89f, 30f), "Fechar", false, ClosePanel, header: true);
 
             if (notebookView == NotebookView.Map)
@@ -280,115 +309,105 @@ namespace Freyja.Prototype
             for (int i = 0; i < ViewLabels.Length; i++)
             {
                 var tab = (NotebookView)i;
-                float x = i < 3 ? bounds.x + 30f + 111f * i : bounds.center.x + 25f + 111f * (i - 3);
                 bool open = tab == notebookView;
-                PaperOption(new Rect(x, bounds.y + 65f, 106f, 28f), ViewLabels[i], open, () => SelectNotebookView(tab), true, true);
+                PaperOption(new Rect(bounds.x + tabs[i].x, bounds.y + 67f, tabs[i].width, 28f), ViewLabels[i], open,
+                    () => SelectNotebookView(tab), true, true);
             }
 
             var ruleInk = new Color32(43, 76, 93, 95);
             Fill(new Rect(bounds.x + 30f, bounds.y + 100f, 330f, 1f), ruleInk);
             Fill(new Rect(bounds.center.x + 25f, bounds.y + 100f, 330f, 1f), ruleInk);
-            DrawNotebookList(new Rect(bounds.x + 30f, bounds.y + 118f, 331f, 320f));
-            DrawNotebookDetail(new Rect(bounds.center.x + 25f, bounds.y + 118f, 331f, 320f));
+            var left = new Rect(bounds.x + 30f, bounds.y + 118f, 331f, 320f);
+            var right = new Rect(bounds.center.x + 25f, bounds.y + 118f, 331f, 320f);
+            if (notebookView == NotebookView.Faces)
+            {
+                DrawFaceList(left);
+                DrawFaceDetail(right);
+                return;
+            }
+            if (notebookView == NotebookView.Hypotheses)
+            {
+                DrawRecordsToConsult(left);
+                DrawHypothesis(right);
+                return;
+            }
+            if (Confronting)
+            {
+                DrawConfrontation(left, right);
+                return;
+            }
+            DrawNotebookList(left);
+            DrawNotebookDetail(right);
         }
 
         private void DrawNotebookList(Rect bounds)
         {
             GUILayout.BeginArea(bounds);
             notebookScroll = GUILayout.BeginScrollView(notebookScroll);
-
             if (notebookView == NotebookView.Questions)
             {
-                PaperOption("Pergunta em aberto", selectedEntry == null, () => SelectEntry(null));
-                GUILayout.Space(14);
+                DrawHeading("Pergunta em aberto");
+                DrawQuestionRow();
+                GUILayout.Space(12f);
             }
-            if (notebookView == NotebookView.Hypotheses)
+            DrawHeading(notebookView == NotebookView.Questions ? "Registros recentes" : ViewLabels[(int)notebookView]);
+            bool any = false;
+            for (int i = notebook.Count - 1; i >= 0; i--)
             {
-                GUILayout.Label("Hipóteses", paperHeading);
-                GUILayout.Label("Anote uma leitura das pistas.", paperSmall);
-                DrawHypothesisField();
+                NotebookEntry entry = notebook[i];
+                if (!IsEntryVisible(entry)) continue;
+                any = true;
+                DrawRecord(entry, () => SelectRecord(entry), entry == ShownEntry);
             }
-            else
-            {
-                string section = notebookView == NotebookView.Questions ? "Registros recentes" : ViewLabels[(int)notebookView];
-                GUILayout.Label(section, paperHeading);
-                GUILayout.Space(7);
-                bool hasEntries = false;
-                for (int i = notebook.Count - 1; i >= 0; i--)
-                {
-                    NotebookEntry entry = notebook[i];
-                    if (!IsEntryVisible(entry)) continue;
-                    hasEntries = true;
-                    PaperOption(entry.Source, entry == selectedEntry, () => SelectEntry(entry));
-                    GUILayout.Label(entry.Metadata, paperSmall);
-                    GUILayout.Space(7);
-                }
-                if (!hasEntries)
-                    GUILayout.Label("Nenhum registro nesta página.", paperBody);
-            }
-
+            if (!any) GUILayout.Label("Nenhum registro nesta página.", paperBody);
             GUILayout.EndScrollView();
             GUILayout.EndArea();
+        }
+
+        private void DrawQuestionRow()
+        {
+            var question = new GUIContent(LeadingQuestion.Text);
+            const float inner = RecordWidth - RecordText - 10f;
+            Rect row = GUILayoutUtility.GetRect(RecordWidth, recordTitle.CalcHeight(question, inner) + 14f, GUILayout.ExpandWidth(false));
+            bool focused = screenFocus.Add(row, () => SelectEntry(null));
+            if (ShownEntry == null) NotebookArt.Card(row, FocusWash);
+            if (focused) NotebookArt.Card(row, BlueInk, 2f);
+            NotebookArt.Arrow(row.x + 13f, row.center.y - 8f, 16f);
+            GUI.Label(new Rect(row.x + RecordText, row.y + 7f, inner, row.height - 14f), question, recordTitle);
         }
 
         private void DrawNotebookDetail(Rect bounds)
         {
             GUILayout.BeginArea(bounds);
             detailScroll = GUILayout.BeginScrollView(detailScroll);
-            if (selectedEntry == null && notebookView == NotebookView.Questions)
-            {
-                GUILayout.Label("Pergunta em aberto", paperSmall);
-                GUILayout.Space(6);
-                GUILayout.Label(LeadingQuestion, paperHeading);
-                if (PierObjective is string objective)
-                {
-                    GUILayout.Space(12);
-                    GUILayout.Label("Trinta e três", paperSmall);
-                    GUILayout.Label(objective, paperBody);
-                }
-                foreach (var lead in leads)
-                {
-                    GUILayout.Space(12);
-                    GUILayout.Label("Próximo passo", paperSmall);
-                    GUILayout.Label(lead.Text, paperBody);
-                }
-                if (pinnedEntry != null)
-                {
-                    GUILayout.Space(14);
-                    DrawEntry(pinnedEntry);
-                    GUILayout.Label("Escolha outro fato ou depoimento para comparar.", paperSmall);
-                }
-            }
-            else if (pinnedEntry != null && selectedEntry != null && selectedEntry != pinnedEntry)
-            {
-                GUILayout.Label("Confronto", paperHeading);
-                GUILayout.BeginHorizontal();
-                GUILayout.BeginVertical(GUILayout.Width(143f));
-                DrawEntry(pinnedEntry);
-                GUILayout.EndVertical();
-                GUILayout.Space(12f);
-                GUILayout.BeginVertical(GUILayout.Width(143f));
-                DrawEntry(selectedEntry);
-                GUILayout.EndVertical();
-                GUILayout.EndHorizontal();
-            }
-            else if (pinnedEntry != null || selectedEntry != null)
-            {
-                DrawEntry(selectedEntry ?? pinnedEntry);
-                if (pinnedEntry != null)
-                    GUILayout.Label("Escolha outro fato ou depoimento para comparar.", paperSmall);
-            }
-            else if (notebookView != NotebookView.Hypotheses)
-                GUILayout.Label("Nenhum registro nesta página.", paperBody);
-
+            NotebookEntry entry = ShownEntry;
+            if (entry != null) DrawRecordPage(entry);
+            else if (notebookView == NotebookView.Questions) DrawOpenQuestion();
             GUILayout.EndScrollView();
             if (pinnedEntry != null)
             {
-                PaperOption("Encerrar confronto", false, () => pinnedEntry = null);
+                GUILayout.Space(6f);
+                GUILayout.Label(entry != null ? "Escolha na lista outro registro para comparar." :
+                    $"Escolha na lista um registro para comparar com “{pinnedEntry.Title}”.", paperMeta);
+                PaperAction("Encerrar confronto", EndConfrontation);
             }
-            else if (selectedEntry != null)
-                PaperOption("Confrontar", false, () => pinnedEntry = selectedEntry);
+            else if (entry != null) PaperAction("Confrontar", BeginConfrontation);
             GUILayout.EndArea();
+        }
+
+        /// <summary>
+        /// O registro da página direita. Em Perguntas, sem escolha, a pergunta e o objetivo ficam à vista
+        /// mesmo com um registro fixado.
+        /// </summary>
+        private NotebookEntry ShownEntry => selectedEntry ?? (notebookView == NotebookView.Questions ? null : pinnedEntry);
+
+        private void SelectRecord(NotebookEntry entry)
+        {
+            SelectEntry(entry);
+            // A lista sai da frente: o foco passa à primeira ação do confronto.
+            if (!Confronting) return;
+            notebookScroll = Vector2.zero;
+            screenFocus.Focus(1 + ViewLabels.Length);
         }
 
         private void SelectEntry(NotebookEntry entry)
@@ -422,10 +441,52 @@ namespace Freyja.Prototype
             else if (!screenFocus.Tick()) detailScroll.y += IslandInput.Scroll * 320f * Time.unscaledDeltaTime;
         }
 
+        private void DrawHypothesis(Rect bounds)
+        {
+            GUILayout.BeginArea(bounds);
+            DrawHeading("Hipóteses");
+            GUILayout.Label("Anote uma leitura das pistas.", paperMeta);
+            GUILayout.Space(8f);
+            detailScroll = GUILayout.BeginScrollView(detailScroll);
+            DrawHypothesisField();
+            GUILayout.EndScrollView();
+            GUILayout.Space(6f);
+            GUILayout.Label(typing ? "Esc termina de escrever." : IslandInput.GamepadActive
+                ? "Escrever pede um teclado." : "Enter para escrever.", paperMeta);
+            GUILayout.EndArea();
+        }
+
+        /// <summary>Os registros ao lado da hipótese, para reler enquanto se escreve. Escolher um abre e fecha o texto.</summary>
+        private void DrawRecordsToConsult(Rect bounds)
+        {
+            GUILayout.BeginArea(bounds);
+            DrawHeading("Registros");
+            GUILayout.Label("Escolha um para reler.", paperMeta);
+            GUILayout.Space(8f);
+            notebookScroll = GUILayout.BeginScrollView(notebookScroll);
+            for (int i = notebook.Count - 1; i >= 0; i--)
+            {
+                NotebookEntry entry = notebook[i];
+                bool open = entry == selectedEntry;
+                DrawRecord(entry, () => selectedEntry = open ? null : entry, open, open: open);
+            }
+            if (notebook.Count == 0) GUILayout.Label("Nenhum fato ou depoimento registrado.", paperBody);
+            GUILayout.EndScrollView();
+            GUILayout.EndArea();
+        }
+
         private void DrawHypothesisField()
         {
-            Rect area = GUILayoutUtility.GetRect(10f, 175f, GUILayout.ExpandWidth(true));
+            // Papel pautado que cresce com o texto; o ponto conta a linha nova que ainda está vazia.
+            RectOffset margin = hypothesisField.padding;
+            float line = hypothesisField.lineHeight;
+            float tall = Mathf.Max(8f * line + margin.vertical, hypothesisField.CalcHeight(new GUIContent(hypothesis + "."), RecordWidth));
+            Rect area = GUILayoutUtility.GetRect(RecordWidth, tall, GUILayout.ExpandWidth(false));
             bool focused = screenFocus.Add(area, StartTyping, clickable: false);
+            for (float y = area.y + margin.top + line; y < area.yMax - 2f; y += line)
+                Fill(new Rect(area.x + margin.left, y - 2f, area.width - margin.horizontal, 1f), RuledInk);
+            NotebookArt.Card(area, focused || typing ? BlueInk : CardInk, focused || typing ? 2f : 1f);
+
             // Um quadro depois, para o Enter que abriu o campo não virar linha nova.
             if (typing && Time.frameCount > typingSince && GUI.GetNameOfFocusedControl() != HypothesisField)
                 GUI.FocusControl(HypothesisField);
@@ -434,16 +495,37 @@ namespace Freyja.Prototype
             bool clicked = Event.current.type == EventType.MouseDown && area.Contains(Event.current.mousePosition);
             GUI.SetNextControlName(HypothesisField);
             hypothesis = GUI.TextArea(area, hypothesis, 800, hypothesisField);
-            if (clicked) StartTyping();
-            if (focused || typing) IslandUiArt.Frame(area, typing ? BlueInk : IslandUiArt.Blue);
-            GUILayout.Label(typing ? "Esc termina de escrever." : IslandInput.GamepadActive
-                ? "Escrever pede um teclado." : "Enter para escrever.", paperSmall);
+            if (clicked)
+            {
+                StartTyping();
+                caretPlaced = true;
+            }
+            if (typing && Event.current.type == EventType.Repaint) FollowCaret(area, line);
+        }
+
+        // A página acompanha a linha em que se escreve.
+        private void FollowCaret(Rect area, float line)
+        {
+            if (GUI.GetNameOfFocusedControl() != HypothesisField ||
+                GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl) is not TextEditor editor) return;
+            // Pelo teclado, a Unity entra com o texto todo selecionado, e a primeira letra apagaria a hipótese.
+            if (!caretPlaced)
+            {
+                caretPlaced = true;
+                editor.MoveTextEnd();
+            }
+            float caret = editor.graphicalCursorPos.y;
+            if (Mathf.Approximately(caret, caretHeight)) return;
+            caretHeight = caret;
+            GUI.ScrollTo(new Rect(area.x, area.y + caret - 4f, 1f, line + 12f));
         }
 
         private void StartTyping()
         {
             typing = true;
             typingSince = Time.frameCount;
+            caretHeight = -1f;
+            caretPlaced = false;
         }
 
         // Aberta, a opção fica em azul cheio; com o foco, ganha contorno de tinta.
@@ -459,20 +541,12 @@ namespace Freyja.Prototype
             if (focused) IslandUiArt.Frame(row, chosen ? IslandUiArt.Blue : BlueInk);
         }
 
-        private void DrawEntry(NotebookEntry entry)
-        {
-            GUILayout.Label(entry.Kind == EntryKind.Observação ? "Fato observado" : "Depoimento", paperSmall);
-            GUILayout.Label(entry.Source, paperHeading);
-            GUILayout.Label(entry.Metadata, paperSmall);
-            GUILayout.Space(6);
-            GUILayout.Label(entry.Content, paperBody);
-        }
-
         private void InitializeNotebookStyles()
         {
             if (paperTitle != null) return;
             paperTitle = PaperLabel(35, FontStyle.Bold);
             paperHeading = PaperLabel(23, FontStyle.Bold);
+            paperHeading.margin.top = 0;
             paperBody = PaperLabel(19, FontStyle.Normal);
             paperSmall = PaperLabel(16, FontStyle.Normal);
             paperButton = new GUIStyle(PaperLabel(19, FontStyle.Normal))
@@ -487,23 +561,40 @@ namespace Freyja.Prototype
             };
             paperTabSelected = new GUIStyle(paperTab) { fontStyle = FontStyle.Bold };
             IslandUiArt.SetInk(paperTabSelected, PaperLight);
-            paperFieldFill = CreateSwatch(PaperFill);
-            hypothesisField = new GUIStyle(paperBody) { padding = new RectOffset(10, 10, 8, 8) };
-            hypothesisField.normal.background = hypothesisField.focused.background = hypothesisField.hover.background = paperFieldFill;
-            hypothesisField.focused.textColor = hypothesisField.hover.textColor = IslandUiArt.Tone(PaperInk);
+            hypothesisField = new GUIStyle(paperBody) { padding = new RectOffset(12, 12, 8, 8), margin = new RectOffset() };
+            hypothesisField.normal.background = hypothesisField.focused.background = hypothesisField.hover.background = null;
+            InitializeRecordStyles();
+            PlaceTabs();
+        }
+
+        // Três abas em cada página, com a largura do próprio nome e o mesmo respiro entre elas.
+        private void PlaceTabs()
+        {
+            const int perPage = 3;
+            const float page = 330f;
+            for (int first = 0; first < tabs.Length; first += perPage)
+            {
+                float free = page;
+                for (int i = first; i < first + perPage; i++)
+                {
+                    tabs[i].width = Mathf.Ceil(paperTabSelected.CalcSize(new GUIContent(ViewLabels[i])).x) + 18f;
+                    free -= tabs[i].width;
+                }
+                float x = first == 0 ? 30f : 410f;
+                for (int i = first; i < first + perPage; i++)
+                {
+                    tabs[i].x = x;
+                    x += tabs[i].width + free / (perPage - 1);
+                }
+            }
         }
 
         private static GUIStyle PaperLabel(int size, FontStyle weight)
         {
             var style = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = weight, wordWrap = true };
+            style.margin = new RectOffset(0, 0, style.margin.top, style.margin.bottom);
             IslandUiArt.SetInk(style, PaperInk);
             return style;
-        }
-
-        private void DestroyNotebookStyles()
-        {
-            Destroy(paperFieldFill);
-            Destroy(mapDrawing);
         }
 
         private static void Fill(Rect bounds, Color color) => IslandUiArt.Fill(bounds, color);

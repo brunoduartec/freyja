@@ -255,9 +255,11 @@ namespace Freyja.Prototype
                 Debug.LogError($"Abertura: cinemática {path} ausente.", this);
                 return false;
             }
-            // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
-            take = new CinematicTake(script, panels.NoticeAnchor.position, CinematicDirector.Cast(script, panels, dialogue),
-                panels.Player != null ? new[] { panels.Player } : null);
+            // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca, e quem anda com ele também.
+            var absent = new List<Transform>();
+            if (panels.Player != null) absent.Add(panels.Player);
+            if (director != null && director.Party != null) absent.AddRange(director.Party.Bodies());
+            take = new CinematicTake(script, panels.NoticeAnchor.position, CinematicDirector.Cast(script, panels, dialogue), absent);
             take.Advance(0f, session.CameraRig);
             shade = take.Shade;
             if (director != null) director.MarkPlayed(script.Id);

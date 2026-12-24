@@ -90,6 +90,7 @@ namespace Freyja.Prototype
                 lara = null;
                 return;
             }
+            scenes.Party.Lend("Lara");
             if (clock.Hour < RoutineLeavesAt)
             {
                 var routines = FindFirstObjectByType<NpcWorldRuntimeDriver>();
@@ -139,6 +140,8 @@ namespace Freyja.Prototype
             if (laraAgent != null) laraAgent.speed = laraSpeed;
             laraAgent = null;
             lara = null;
+            // Daqui em diante ela volta a andar com Nilo (spec 244).
+            if (scenes != null && scenes.Party != null) scenes.Party.Recall("Lara");
         }
 
         private static float Flat(Vector3 offset) => new Vector2(offset.x, offset.z).magnitude;

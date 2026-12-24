@@ -66,6 +66,8 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 
 **Cinematics durante a investigação.** Além da abertura e do fim do dia, a campanha deve usar cenas curtas quando surgir uma nova linha de investigação ou quando uma mudança na rotina der motivo para voltar a um lugar. A cena destaca algo que Nilo pode perceber e devolve o controle antes de explicar o que aquilo significa. Entre esses momentos, o jogador explora a ilha livremente.
 
+**Companheiros.** Lara e Breno andam com Nilo durante o dia e dão as dicas do jogo. Lara comenta pessoas, falas e documentos. Breno comenta lugares, caminhos e objetos. Eles apontam onde olhar ou com quem falar, sem revelar quem está possuído nem concluir pelo jogador. O segredo de Joaquim fica só com Nilo. Funcionamento na [spec 244](specs/244-companheiros-do-nilo/spec.md).
+
 **Proposta para o protótipo.** Controlar o protagonista a pé em terceira pessoa. Conversar, examinar objetos e registrar descobertas num caderno. Voltar a pessoas e lugares quando uma pista der motivo para fazer outra pergunta. A abertura usa etapas narrativas para apresentar a rotina e os diálogos. O ciclo diário introduz um prazo até o anoitecer.
 
 | Etapa | O que o jogador faz | O que pode descobrir |
@@ -74,7 +76,7 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 | Padrão | Examina o caderno do cais e confronta as datas com os depoimentos. Consulta a foto na sala comunitária e visita a ruína da encosta. | Houve partidas que a vila lembra de outro jeito. Uma ampliação ficou pelo caminho. |
 | Regra | Relaciona a marca de Ivo, os registros e mudanças de comportamento. | Por que a vila controla as chegadas e o que pode interromper a possessão. |
 
-O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
+O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. A página “Rostos” reúne quem já conversou com Nilo: retrato, nome, uma anotação dele, o lugar da última conversa e o que a pessoa contou. A anotação só usa o que ele viu e ouviu ao conhecê-la. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
 
 ## Mapa e elenco
 

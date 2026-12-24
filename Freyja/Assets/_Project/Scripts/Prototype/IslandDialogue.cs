@@ -148,6 +148,16 @@ namespace Freyja.Prototype
             session.IsCaptured && !session.IsModalOpen && player != null &&
             speaker == null && !readingNotebook && !readingInventory;
 
+        /// <summary>Com quem Nilo conversa agora, ou nulo.</summary>
+        internal Transform Partner => speaker?.Anchor;
+
+        /// <summary>A única conversa ao alcance é com quem já anda com Nilo: qualquer outra ação vem antes (spec 244).</summary>
+        internal bool OffersCompanion => activeUse == null && !lizardFirst && nearbyPickup == null && nearbyUse == null &&
+            IsCompanion(nearby);
+
+        private bool IsCompanion(Resident resident) => resident != null && cinematics != null && cinematics.Party != null &&
+            cinematics.Party.Has(resident.Anchor);
+
         /// <summary>O jogador explora sem conversa, painel ou uso de objeto em andamento.</summary>
         internal bool ReadyForCinematic => CanExplore && activeUse == null;
 
@@ -191,7 +201,8 @@ namespace Freyja.Prototype
             }
 
             nearby = session.IsCaptured ? FindNearby() : null;
-            float residentDistance = nearby == null ? float.PositiveInfinity :
+            bool alone = nearby == null || IsCompanion(nearby);
+            float residentDistance = alone ? float.PositiveInfinity :
                 (nearby.Anchor.position - player.position).sqrMagnitude;
             nearbyPickup = session.IsCaptured && inventory != null
                 ? inventory.FindNearby(player.position, residentDistance)
@@ -200,7 +211,7 @@ namespace Freyja.Prototype
             if (!CanExplore) return;
             nearbyUse = FindNearbyUse();
             // Com um uso ao alcance a conversa já não apareceria: o lagarto passa na frente dos dois.
-            lizardFirst = Lizard != null && Lizard.InReach(player.position) && (nearby == null || nearbyUse != null ||
+            lizardFirst = Lizard != null && Lizard.InReach(player.position) && (alone || nearbyUse != null ||
                 LizardCost(Lizard.Position) <= LizardCost(nearby.Anchor.position));
             if (pendingNotebookNotice)
             {
@@ -324,19 +335,42 @@ namespace Freyja.Prototype
 
         private Resident FindNearby()
         {
-            Resident result = null;
-            float lowest = float.PositiveInfinity;
+            Resident result = null, companion = null;
+            float lowest = float.PositiveInfinity, closest = float.PositiveInfinity;
             foreach (var resident in residents)
             {
                 if (!InReach(resident)) continue;
+                if (IsCompanion(resident))
+                {
+                    // Quem anda junto está sempre perto: só conversa com Nilo parado e virado para ele.
+                    float turn = FacesCompanion(resident.Anchor.position);
+                    if (turn >= closest) continue;
+                    companion = resident;
+                    closest = turn;
+                    continue;
+                }
                 float cost = PlayerInteractionSelector.ConversationCost(player.position, player.forward,
                     talkDistance, resident.Anchor.position);
                 if (cost >= lowest) continue;
                 result = resident;
                 lowest = cost;
             }
-            return result;
+            return result ?? companion;
         }
+
+        private const float CompanionAngle = 40f;
+
+        // Ângulo até a frente de Nilo, ou infinito se ele anda ou está de lado.
+        private float FacesCompanion(Vector3 point)
+        {
+            Vector3 offset = Vector3.ProjectOnPlane(point - player.position, Vector3.up);
+            float angle = Vector3.Angle(player.forward, offset);
+            if (body == null) player.TryGetComponent(out body);
+            return body != null && body.HasMoveIntent || angle > CompanionAngle
+                ? float.PositiveInfinity : angle;
+        }
+
+        private CaisPlayerController body;
 
         // Quem conversa para de andar, para não sair do alcance e encerrar a conversa (spec 215).
         private void PauseRoutinesAt(Transform anchor)
@@ -428,15 +462,14 @@ namespace Freyja.Prototype
             if (topic.Entry != EntryId.None)
             {
                 string source = observation ? "Manga de Ivo Batista" : speaker.Name;
-                registered = RegisterEntry(topic.Entry.ToString(), topic.Kind, source,
-                    pierConversation != null ? "Galpão do cais" : FindNearestLandmark(speaker.Anchor.position).Name, topic.Answer);
+                registered = RegisterEntry(topic.Entry.ToString(), topic.Kind, source, TalkPlace, topic.Answer);
             }
 
             BeginExchange();
             if (!observation) AddLine(LineKind.Question, topic.Question);
             AddLine(observation ? LineKind.Observation : LineKind.Speech, topic.Answer, registered);
             askedTopics.Add(topic);
-            NamePlace(MentionedPlace(topic.Entry));
+            foreach (string place in MentionedPlaces(topic.Entry)) NamePlace(place);
             if (topic.Scene != null) CloseLead(topic.Scene);
             if (topic.Clue != null) CloseLead(topic.Clue);
             // Perguntado na horta, Caio responde também ao rastro (spec 232).
@@ -456,7 +489,6 @@ namespace Freyja.Prototype
             Destroy(columnShade);
             foreach (Texture2D portrait in portraits.Values) Destroy(portrait);
             Destroy(focusBackground);
-            DestroyNotebookStyles();
         }
 
         private void OnGUI()
