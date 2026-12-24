@@ -16,7 +16,7 @@ namespace Freyja.Prototype
     /// </summary>
     internal static class IslandInput
     {
-        internal enum Button { Confirm, Back, Notebook, Map, Inventory, Act, Skip, Cats }
+        internal enum Button { Confirm, Back, Notebook, Map, Inventory, Act, Skip, Cats, Hint }
 
         private const float RepeatDelay = 0.4f;
         private const float RepeatInterval = 0.12f;
@@ -59,6 +59,8 @@ namespace Freyja.Prototype
         internal static bool Map => Pressed(Keyboard.current?.mKey) || Pressed(Gamepad.current?.leftShoulder);
         /// <summary>Só no teclado. No controle, os gatos aparecem por uma opção da página do mapa.</summary>
         internal static bool Cats => Pressed(Keyboard.current?.gKey);
+        /// <summary>Pede uma dica a Lara e Breno (spec 244).</summary>
+        internal static bool Hint => Pressed(Keyboard.current?.hKey) || Pressed(Gamepad.current?.dpad.up);
 
         /// <summary>Página anterior ou seguinte nos botões de ombro.</summary>
         internal static int Page => Pressed(Gamepad.current?.rightShoulder) ? 1 : Pressed(Gamepad.current?.leftShoulder) ? -1 : 0;
@@ -93,9 +95,10 @@ namespace Freyja.Prototype
                 return button switch
                 {
                     Button.Confirm => "Enter", Button.Back => "Esc", Button.Notebook => "Tab",
-                    Button.Map => "M", Button.Act => "E", Button.Skip => "Espaço", Button.Cats => "G", _ => "I"
+                    Button.Map => "M", Button.Act => "E", Button.Skip => "Espaço", Button.Cats => "G", Button.Hint => "H", _ => "I"
                 };
             if (button is Button.Act or Button.Skip) button = Button.Confirm;
+            if (button == Button.Hint) return "Cima";
             return Gamepad.current switch
             {
                 DualShockGamepad => button switch

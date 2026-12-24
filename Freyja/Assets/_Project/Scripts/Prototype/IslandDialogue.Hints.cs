@@ -1,0 +1,52 @@
+using UnityEngine;
+
+namespace Freyja.Prototype
+{
+    // O que Lara e Breno podem ler do caderno para dar uma dica (spec 244). Nada aqui escreve nele.
+    public sealed partial class IslandDialogue
+    {
+        // O segredo de Joaquim é só de Nilo (M08), e o aviso do sino das quatro já aponta o possuído do dia.
+        private static readonly string[] unshared = { "C16", "E03" };
+
+        /// <summary>O jogador anda pela ilha ou usa um banco, sem painel nem conversa.</summary>
+        internal bool Exploring => CanExplore;
+
+        /// <summary>Lara ou Breno pode responder agora, e o atalho vale ser lembrado.</summary>
+        internal bool OffersHints => cinematics != null && cinematics.Voice != null && cinematics.Voice.Available;
+        internal bool HintAsked => cinematics != null && cinematics.Voice != null && cinematics.Voice.Asked;
+
+        internal bool HasEntry(string id) => notebook.Exists(entry => entry.Id == id);
+
+        /// <summary>Cresce ou muda sempre que Nilo descobre algo ou chega a um lugar novo.</summary>
+        internal Vector3Int Progress => new Vector3Int(notebook.Count, visitedPlaces.Count, leads.Count);
+
+        internal CompanionHints.Known Hints(float hour) => new CompanionHints.Known
+        {
+            Mission = MissionStep,
+            Hour = hour,
+            FirstDay = Today(1),
+            PageDropped = cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"),
+            PageRead = HasEntry("E11"),
+            RosaOnNames = Knows(EntryId.RosaCrossedNames),
+            CaioOnNames = Knows(EntryId.CaioSentAway),
+            RosaOnGarden = Knows(EntryId.RosaGarden),
+            Trail = HasEntry("E15"),
+            CaioOnLizard = Knows(EntryId.CaioLizard),
+            Carrying = CarryingLizard,
+            Escaped = leads.Exists(lead => lead.Scene == GardenLead),
+            Cured = Cured(1),
+            RosaAfterCure = Knows(EntryId.RosaAfterCure),
+            Lead = LatestSharedLead
+        };
+
+        private string LatestSharedLead
+        {
+            get
+            {
+                for (int i = leads.Count - 1; i >= 0; i--)
+                    if (System.Array.IndexOf(unshared, leads[i].Scene) < 0) return leads[i].Text;
+                return null;
+            }
+        }
+    }
+}
