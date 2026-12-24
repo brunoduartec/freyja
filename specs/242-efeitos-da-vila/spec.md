@@ -1,6 +1,6 @@
 # 242 · Efeitos da vila
 
-*23/12/2026 · Aprovada em 23/12. Origem: análise de efeitos especiais pedida em 23/12.*
+*23/12/2026 · Aprovada em 23/12, concluída em 24/12. Origem: análise de efeitos especiais pedida em 23/12.*
 
 A vila tem moradores trabalhando, mas de longe parece vazia: nenhuma chaminé solta fumaça e o forno da padaria não tem fogo. O jogador deve olhar para os telhados e perceber quem está em casa. Antes de ganhar efeitos, o jogo precisa ficar mais leve.
 

@@ -17,6 +17,14 @@ namespace Freyja.Prototype.Tests
         public void HousesSmokeOnlyAtBreakfastAndDinner(float hour, bool expected) =>
             Assert.That(ChimneySmoke.IsMealTime(hour), Is.EqualTo(expected));
 
+        [TestCase(true, 3f, 1f)]
+        [TestCase(true, 12f, 1f)]
+        [TestCase(false, 12f, 0.5f)]
+        [TestCase(false, 19f, 0f)]
+        [TestCase(false, 5f, 0f)]
+        public void OvenRestsLowByDayAndKeepsOnlyEmbersAtNight(bool baking, float hour, float expected) =>
+            Assert.That(HearthFire.OvenLevel(baking, hour), Is.EqualTo(expected));
+
         [Test]
         public void StoppingLetsTheLastPuffsFinish()
         {

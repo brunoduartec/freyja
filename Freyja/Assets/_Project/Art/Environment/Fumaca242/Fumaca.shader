@@ -1,4 +1,4 @@
-// Fumaça das chaminés (spec 242). Tufos opacos que nascem na boca, sobem com o vento e encolhem até sumir.
+// Fumaça das chaminés e vapor das panelas (spec 242). Tufos opacos que nascem na boca, sobem com o vento e encolhem até sumir.
 // Cada tufo sabe quando nasceu: ligar e desligar só muda os que ainda vão nascer.
 Shader "Freyja/Fumaca"
 {
@@ -10,6 +10,7 @@ Shader "Freyja/Fumaca"
         _Rise ("Altura (m)", Float) = 3.4
         _Drift ("Arrasto do vento (m)", Float) = 2.6
         _Size ("Raio do tufo (m)", Float) = 0.58
+        _Least ("Menor tufo (m)", Float) = 0.045
     }
     CGINCLUDE
     #include "UnityCG.cginc"
@@ -19,7 +20,7 @@ Shader "Freyja/Fumaca"
 
     static const float FadeIn = 1.2, FadeOut = 1.6;
     fixed4 _Light, _Shade;
-    float _Life, _Rise, _Drift, _Size;
+    float _Life, _Rise, _Drift, _Size, _Least;
     float4 _FreyjaWind, _FreyjaWindGust;
     float4 _FumacaNilo; // centro do corpo e raio que fica livre à frente dele
 
@@ -69,11 +70,11 @@ Shader "Freyja/Fumaca"
         float gust = 1 + .3 * sin(_FreyjaWind.w - age * 2.4) * _FreyjaWindGust.y;
         center.xz += _FreyjaWind.xy * _FreyjaWind.z * _Drift * gust * age * age;
         float sway = 6.2832 * (chance.y + age * .7);
-        float2 aside = float2(sin(sway), cos(sway)) * .55 * age * flow.z;
+        float2 aside = float2(sin(sway), cos(sway)) * .95 * _Size * age * flow.z;
         center.xz += aside;
 
         radius *= ClearOfPlayer(center, radius);
-        radius *= step(.045, radius); // tufo menor que isso vira um pixel solto
+        radius *= step(_Least, radius); // tufo menor que isso vira um pixel solto
         float3 offset = v.vertex * lerp(float3(1.1, .78, 1.1), float3(.95, 1, .95), chance.z) * radius;
         // A luz vê a coluna inteira além do tufo, e a borda do tom ondula: massa de nuvem, não bolas.
         normal = v.vertex + float3(aside.x + offset.x, 0, aside.y + offset.z) / _Size * .8;

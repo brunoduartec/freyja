@@ -70,7 +70,8 @@ namespace Freyja.Prototype
             view = Camera.main;
             if (material == null || clock == null || view == null) { enabled = false; return; }
             shared = new Material(material) { hideFlags = HideFlags.DontSave };
-            puffs = BuildPuffs();
+            // Os tufos se afastam até três metros da boca em qualquer rumo do vento.
+            puffs = BuildPuffs(new Bounds(Vector3.up * 1.8f, new Vector3(6f, 4.6f, 6f)));
             properties = new MaterialPropertyBlock();
             float life = shared.GetFloat(LifeId);
             for (int i = 0; i < Chimneys.Length; i++)
@@ -158,6 +159,13 @@ namespace Freyja.Prototype
             }
         }
 
+        /// <summary>O fogo desta chaminé está aceso. A última fumaça ainda pode estar no ar com ele apagado.</summary>
+        internal bool IsBurning(Renderer stack)
+        {
+            foreach (Plume plume in plumes) if (plume.Source.Stack == stack) return plume.Flow.Running;
+            return false;
+        }
+
         public static bool IsMealTime(float hour) => hour >= 6f && hour < 7.5f || hour >= 19f && hour < 21f;
 
         private static bool IsCooking(NpcActivityController cook, string workplace)
@@ -168,11 +176,11 @@ namespace Freyja.Prototype
         }
 
         // O corte das casas deixa só a sombra; a janela circular e as cenas usam forceRenderingOff.
-        private static bool IsShown(Renderer stack) => stack != null && stack.enabled && stack.gameObject.activeInHierarchy &&
+        internal static bool IsShown(Renderer stack) => stack != null && stack.enabled && stack.gameObject.activeInHierarchy &&
             !stack.forceRenderingOff && stack.shadowCastingMode != ShadowCastingMode.ShadowsOnly;
 
         // Uma esfera de 80 faces por tufo. O índice do tufo vai na UV e o shader faz o resto.
-        private static Mesh BuildPuffs()
+        internal static Mesh BuildPuffs(Bounds reach)
         {
             float t = (1f + Mathf.Sqrt(5f)) / 2f;
             var corners = new List<Vector3>
@@ -217,8 +225,7 @@ namespace Freyja.Prototype
             mesh.SetVertices(vertices);
             mesh.SetUVs(0, uv);
             mesh.SetTriangles(triangles, 0);
-            // Os tufos se afastam até três metros da boca em qualquer rumo do vento.
-            mesh.bounds = new Bounds(Vector3.up * 1.8f, new Vector3(6f, 4.6f, 6f));
+            mesh.bounds = reach;
             return mesh;
         }
     }
@@ -243,14 +250,14 @@ namespace Freyja.Prototype
             From = Until = -Never;
         }
 
+        public bool Running => Until >= Never;
         public bool Alive(float now) => now < Until + life;
 
         /// <param name="settled">A hora saltou ou a ilha acabou de abrir: vale o estado final, sem transição.</param>
         /// <returns>Verdadeiro se o intervalo mudou.</returns>
         public bool Update(bool wanted, float now, bool settled)
         {
-            bool running = Until >= Never;
-            if (wanted == running) return false;
+            if (wanted == Running) return false;
             if (!wanted)
             {
                 Until = settled ? now - life : now + FadeOut;

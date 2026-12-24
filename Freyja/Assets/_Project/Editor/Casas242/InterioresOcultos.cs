@@ -31,7 +31,7 @@ public static class InterioresOcultos
             if (house.Floors.Length == 0) continue;
             Renderer[] parts = Parts(house);
             float[] share = Exposure(parts), game = VisibleArea(parts, new[] { GameView }, 4);
-            bool[] inside = parts.Select((part, i) => share[i] < ShellShare && !IsDoor(part) && IsSolid(part)).ToArray();
+            bool[] inside = parts.Select((part, i) => share[i] < ShellShare && !IsDoor(part) && !IsOuterWall(part) && IsSolid(part)).ToArray();
             Renderer[] concealed = parts.Where((part, i) => inside[i] && game[i] == 0f && !IsPanel(part)).ToArray();
             Renderer[] distant = parts.Where((part, i) => inside[i] && game[i] > 0f != IsPanel(part)).ToArray();
             total += parts.Length;
@@ -52,13 +52,18 @@ public static class InterioresOcultos
             part is MeshRenderer && part.GetComponent<MeshFilter>()?.sharedMesh != null).ToArray();
 
     // A folha abre em cenas; o que está atrás dela conta como visível, e ela nunca some.
-    internal static bool IsDoor(Renderer part)
+    internal static bool IsDoor(Renderer part) => HasName(part, name =>
+        name.StartsWith("porta") || name.StartsWith("folha_porta") || name.EndsWith("_porta") && !name.StartsWith("parede"));
+
+    // Nas casas pintadas (spec 239), um painel por face leva o reboco inteiro. Os outros só têm o lado de dentro,
+    // mas sem eles a janela mostraria o gramado atrás da casa.
+    private static bool IsOuterWall(Renderer part) => HasName(part, name =>
+        name.StartsWith("parede") || name.StartsWith("empena") || name.StartsWith("painel_vao"));
+
+    private static bool HasName(Renderer part, System.Predicate<string> matches)
     {
         for (Transform t = part.transform; t != null && t.GetComponent<BuildingReveal>() == null; t = t.parent)
-        {
-            string name = t.name.ToLowerInvariant();
-            if (name.StartsWith("porta") || name.StartsWith("folha_porta") || name.EndsWith("_porta") && !name.StartsWith("parede")) return true;
-        }
+            if (matches(t.name.ToLowerInvariant())) return true;
         return false;
     }
 
