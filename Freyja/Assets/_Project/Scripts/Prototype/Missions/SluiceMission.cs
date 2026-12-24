@@ -19,7 +19,7 @@ namespace Freyja.Prototype.Missions
 
         private static readonly float[] Lanes = { 424.4f, 427f, 429.6f };
         private static readonly Vector3 Mouth = new Vector3(422.6f, High, MainZ), Clay = new Vector3(421.3f, High, -12.9f),
-            Bench = new Vector3(376f, 2.83f, -41.0f), Steps = new Vector3(405.3f, 7f, 2.4f);
+            Bench = new Vector3(376f, 2.83f, -41.0f), Steps = new Vector3(408.3f, 7f, 3.4f);
 
         private readonly bool[] open = new bool[Gates];
         private readonly float[] raised = new float[Gates], reach = new float[Gates], flow = new float[Gates], moist = new float[Gates];

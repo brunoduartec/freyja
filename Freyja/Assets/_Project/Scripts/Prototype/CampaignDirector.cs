@@ -163,7 +163,9 @@ namespace Freyja.Prototype
                 after?.Invoke();
                 return;
             }
-            Next(() => scenes.Perform(morning, null, null, after));
+            // No último amanhecer, a travessia é de Nilo; a cena de Vítor e Ivo vem depois dela.
+            if (Day > Campaign.LastDay) scenes.Missions.Get<Missions.CrossingMission>().Open(() => Next(() => scenes.Perform(morning, null, null, after)));
+            else Next(() => scenes.Perform(morning, null, null, after));
         }
 
         // A festa só junta a vila se Nilo souber por que a mesa importa (M08).

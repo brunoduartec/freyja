@@ -1,0 +1,207 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Freyja.Prototype.Missions
+{
+    /// <summary>
+    /// M01 · Trinta e três: três pedras soltas do degrau de Ivo, cada uma no vão do seu formato, e a cunha que está
+    /// com Mauro para travar a última.
+    /// </summary>
+    internal sealed class StepMission : CampaignMission
+    {
+        internal const string Wedge = "Cunha";
+        private const string Lead = "M01_Degrau", Ribbon = "M01_Tira", Task = "Posso ajudar com o degrau?";
+        private const float Reach = 1.35f, Astray = 16f;
+        private static readonly Vector3 Step = new Vector3(405.5f, 6.97f, 2.15f);
+
+        internal enum Shape { Triangular, Quadrada, Redonda }
+
+        private sealed class Stone
+        {
+            internal Shape Shape;
+            internal Vector3 Rest;
+            internal Transform Body;
+            internal bool Set;
+        }
+
+        // O modelo espelha em X: o vão triangular fica à direita.
+        private static readonly (Shape Shape, float X)[] Gaps = { (Shape.Redonda, -.72f), (Shape.Quadrada, 0f), (Shape.Triangular, .72f) };
+        private readonly Stone[] stones =
+        {
+            new Stone { Shape = Shape.Triangular, Rest = new Vector3(408.8f, 7f, .4f) },
+            new Stone { Shape = Shape.Quadrada, Rest = new Vector3(403.9f, 7f, -.8f) },
+            new Stone { Shape = Shape.Redonda, Rest = new Vector3(400.9f, 7f, 1.2f) }
+        };
+
+        private Stone held;
+        private bool asked, firm, busy;
+        private float nextCheck;
+
+        internal bool Firm => firm;
+        internal bool Holding => held != null;
+        private int Placed => stones.Count(stone => stone.Set);
+        internal static bool Fits(Shape stone, int gap) => Gaps[gap].Shape == stone;
+        private static Vector3 Gap(int index) => Step + new Vector3(Gaps[index].X, .26f, 0f);
+
+        protected override void Prepare()
+        {
+            Put("Degrau", Step).AddComponent<BoxCollider>();
+            foreach (Stone each in stones)
+            {
+                Stone stone = each;
+                stone.Rest = Ground(stone.Rest);
+                stone.Body = Put("Pedra_" + stone.Shape, stone.Rest, 25f).transform;
+                Spot(() => stone.Body.position, 1.7f, () => held == null && !busy && !stone.Set ? $"Pegar a pedra {stone.Shape.ToString().ToLowerInvariant()}" : null, () => Lift(stone), reaching: true);
+            }
+            for (int i = 0; i < Gaps.Length; i++)
+            {
+                int gap = i;
+                Spot(Gap(i) + Vector3.up * .2f, Reach, () => busy || held == null || stones.Any(stone => stone.Set && stone.Shape == Gaps[gap].Shape) ? null
+                    : $"Encaixar no vão {Gaps[gap].Shape.ToString().ToLowerInvariant().Replace("quadrada", "quadrado").Replace("redonda", "redondo")}", () => StartCoroutine(Try(gap)), reaching: true);
+            }
+            Spot(Step + Vector3.up * .3f, 1.7f, () => !firm && !busy && Placed == Gaps.Length ? Dialogue.Has(Wedge) ? "Travar com a cunha" : "Examinar o degrau" : null, Lock, reaching: true);
+
+            Talk("Ivo Batista", Task,
+                "Pode. São três pedras, e cada uma só aceita o vão dela. A cunha que trava a última está com Mauro, na horta. Sem ela, o degrau volta a dançar.", null,
+                () => !firm && !Dialogue.Has(Wedge), () =>
+                {
+                    asked = true;
+                    Follow();
+                });
+            Talk("Ivo Batista", Task,
+                "Você trouxe a cunha. Então Mauro lembrou de mim. São três pedras, e cada uma só aceita o vão dela. A cunha entra por último.", null,
+                () => !firm && Dialogue.Has(Wedge), () =>
+                {
+                    asked = true;
+                    Follow();
+                });
+            Talk("Mauro Neves", "Ivo deixou alguma coisa com você?",
+                "A cunha dele. Calcei o portão com ela, e agora o portão acha que é dono. Leve. Um degrau não se segura com promessa.", null,
+                () => !firm && !Dialogue.Has(Wedge), () =>
+                {
+                    Dialogue.Give(Wedge, "Cunha de Ivo", "Madeira dura, gasta de um lado só.");
+                    Follow();
+                });
+            Talk("Ivo Batista", "E essa tira na sua manga?",
+                "Prenderam enquanto eu assentava pedra. Quem usa a tira já foi escolhido. A vila inteira viu antes de mim. Rita estava na reunião, se quer saber como foi.", Ribbon,
+                () => firm, Follow);
+        }
+
+        private void Lift(Stone stone)
+        {
+            held = stone;
+            MissionBoard.Sound("Pedra_Solta", .6f);
+            stone.Body.SetParent(Player, true);
+            stone.Body.localPosition = new Vector3(0f, .92f, .40f);
+            stone.Body.localRotation = Quaternion.identity;
+        }
+
+        private IEnumerator Try(int gap)
+        {
+            busy = true;
+            Stone stone = held;
+            bool fits = Fits(stone.Shape, gap);
+            Vector3 from = stone.Body.position, over = Gap(gap) + Vector3.up * .28f;
+            stone.Body.SetParent(null, true);
+            Quaternion turned = stone.Body.rotation;
+            for (float t = 0f; t < 1f; t += Time.deltaTime / .35f)
+            {
+                stone.Body.SetPositionAndRotation(Vector3.Lerp(from, over, Mathf.SmoothStep(0f, 1f, t)), Quaternion.Slerp(turned, Quaternion.identity, t));
+                yield return null;
+            }
+            if (fits)
+            {
+                // Só a face de cima fica à vista, rente à laje.
+                Vector3 home = Gap(gap) + Vector3.up * (.045f - stone.Body.GetComponentInChildren<Renderer>().bounds.size.y);
+                for (float t = 0f; t < 1f; t += Time.deltaTime / .14f)
+                {
+                    stone.Body.position = Vector3.Lerp(over, home, t * t);
+                    yield return null;
+                }
+                stone.Body.position = home;
+                stone.Set = true;
+                held = null;
+                MissionBoard.Sound("Pedra_Encaixe");
+                MissionBurst.Dust(home, 10);
+                if (Placed == Gaps.Length) Dialogue.Tell(Dialogue.Has(Wedge) ? "As três estão no lugar. Falta a cunha." : "As três estão no lugar, mas a última balança. Falta a cunha de Ivo.");
+                else Dialogue.Tell(Placed == 1 ? "Entrou certinho. Faltam duas." : "Entrou certinho. Falta uma.");
+            }
+            else
+            {
+                MissionBoard.Sound("Pedra_Solta");
+                for (float t = 0f; t < 1f; t += Time.deltaTime / .45f)
+                {
+                    stone.Body.rotation = Quaternion.Euler(0f, 0f, 16f * Mathf.Sin(t * 22f) * (1f - t));
+                    yield return null;
+                }
+                stone.Body.SetParent(Player, true);
+                stone.Body.localPosition = new Vector3(0f, .92f, .40f);
+                stone.Body.localRotation = Quaternion.identity;
+                Dialogue.Tell(stone.Shape switch
+                {
+                    Shape.Redonda => "Dança no vão. Falta canto na pedra, ou sobra no buraco.",
+                    Shape.Quadrada => "Entala de quina. Este vão não tem quatro lados.",
+                    _ => "Sobra espaço de um lado. Este vão não tem três pontas."
+                });
+            }
+            busy = false;
+            Follow();
+        }
+
+        private void Lock()
+        {
+            if (!Dialogue.Has(Wedge))
+            {
+                MissionBoard.Sound("Pedra_Solta", .6f);
+                Dialogue.Tell("A última pedra balança. A cunha de Ivo está com Mauro, na horta.");
+                asked = true;
+                Follow();
+                return;
+            }
+            Dialogue.Take(Wedge);
+            firm = true;
+            Put(Wedge, Step + new Vector3(.36f, .22f, -.30f), 180f);
+            MissionBoard.Sound("Tabua_Estalo");
+            MissionBoard.Sound("Pedra_Encaixe");
+            MissionBurst.Dust(Step + Vector3.up * .3f, 16);
+            Board.Win("Degrau firme", "A escadaria aguenta quem sobe e quem fica", Step + Vector3.up * .5f);
+            Follow();
+        }
+
+        private void Update()
+        {
+            // Pedra esquecida na mão volta para onde estava.
+            if (held != null && !busy && !Near(Step, Astray))
+            {
+                held.Body.SetParent(null, true);
+                held.Body.SetPositionAndRotation(held.Rest, Quaternion.Euler(0f, 25f, 0f));
+                held = null;
+                Dialogue.Tell("A pedra pesa demais para ir longe. Ficou perto do degrau.");
+            }
+            if (Time.time < nextCheck) return;
+            nextCheck = Time.time + .5f;
+            Follow();
+        }
+
+        private void Follow()
+        {
+            bool known = asked || Dialogue.Has(Wedge) || Placed > 0 || Dialogue.HasEntry("IvoDeparture");
+            Dialogue.SetLead(Lead, Campaign.Day > Prototype.Campaign.LastDay || !known ? null
+                : !firm ? !Dialogue.Has(Wedge) ? "Buscar com Mauro, na horta, a cunha que firma o degrau de Ivo."
+                    : Placed < Gaps.Length ? "Assentar as três pedras do degrau, ao pé da escadaria." : "Travar o degrau com a cunha."
+                : !Dialogue.HasEntry(Ribbon) && Campaign.Day == 1 ? "Perguntar a Ivo sobre a tira azul na manga." : null);
+        }
+
+        internal override CompanionHints.Hint HintFor(string lead) => lead != Lead || firm ? null
+            : Dialogue.Has(Wedge) || Placed > 0 ? CompanionHints.Make("M01-pedras", CompanionHints.Says("Breno", "Pedra redonda em buraco de três pontas não vai. Eu testei com o pé."))
+            : CompanionHints.Make("M01-cunha", CompanionHints.Says("Lara", "O Mauro fica na horta, lá em cima. Se a cunha é do Ivo, ele devolve."));
+
+        internal override IEnumerable<(string Name, Action Go)> Rehearsals
+        {
+            get { yield return ("M01: cunha", () => Dialogue.Give(Wedge, "Cunha de Ivo", "Madeira dura, gasta de um lado só.")); }
+        }
+    }
+}

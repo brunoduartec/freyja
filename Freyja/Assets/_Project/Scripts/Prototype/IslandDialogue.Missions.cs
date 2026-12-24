@@ -56,9 +56,18 @@ namespace Freyja.Prototype
         internal bool Note(string id, bool testimony, string source, string place, string text) =>
             RegisterEntry(id, testimony ? EntryKind.Depoimento : EntryKind.Observação, source, place, text);
 
+        /// <summary>No epílogo, só este próximo passo continua valendo.</summary>
+        internal string OnlyLead { get; set; }
+
+        internal void CloseMissionLeads()
+        {
+            foreach (string id in leads.ConvertAll(lead => lead.Scene)) CloseLead(id);
+        }
+
         /// <summary>Troca o próximo passo de uma missão; nulo, encerra.</summary>
         internal void SetLead(string id, string text)
         {
+            if (OnlyLead != null && id != OnlyLead) text = null;
             if (text != null && leads.Exists(lead => lead.Scene == id && lead.Text == text)) return;
             CloseLead(id);
             AddLead(id, text);

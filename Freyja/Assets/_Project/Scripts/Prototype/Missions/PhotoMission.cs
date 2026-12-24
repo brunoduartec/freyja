@@ -83,7 +83,7 @@ namespace Freyja.Prototype.Missions
 
         private void PrepareTalk()
         {
-            Func<bool> asking = () => Dialogue.HasEntry("E05") || Dialogue.HasEntry("TiraAzul") || Dialogue.HasEntry("BlueRibbon") || Dialogue.HasEntry("IvoDeparture") || Dialogue.HasEntry("NextBoat");
+            Func<bool> asking = () => Dialogue.HasEntry("E05") || Dialogue.HasEntry("TiraAzul") || Dialogue.HasEntry("BlueRibbon") || Dialogue.HasEntry("M01_Tira") || Dialogue.HasEntry("IvoDeparture") || Dialogue.HasEntry("NextBoat");
             Talk("Nuno Pires", "O que quer dizer o seu visto no aviso?",
                 "Que Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Isso eu não escrevi porque ninguém me perguntou.", Seen, asking);
             Talk("Rita Nogueira", "Você estava na reunião que escolheu Ivo?",

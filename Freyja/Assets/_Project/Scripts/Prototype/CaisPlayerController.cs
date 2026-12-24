@@ -82,6 +82,11 @@ namespace Freyja.Prototype
                 ReportMissingCamera();
         }
 
+        /// <summary>Para onde o jogador aponta no mundo, mesmo sem o corpo obedecer.</summary>
+        internal Vector3 Wish => cameraTransform == null ? Vector3.zero : Vector3.ClampMagnitude(
+            Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized * moveInput.y +
+            Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized * moveInput.x, 1f);
+
         internal void KeepMovementHeading()
         {
             if (!ControlEnabled || cameraTransform == null || moveInput == Vector2.zero || heldInput != Vector2.zero) return;

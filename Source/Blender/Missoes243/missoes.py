@@ -420,6 +420,12 @@ def Quadro(s):
         s.box((.28 + .05 * (i % 3), .006, .018), (-.04 + .02 * (i % 2), .008 + .0075 * (i - 2.5), 1.23 - i * .07), "ink", turn=(-6, 0, 0))
 
 
+def Remo(s):
+    s.rod((0, 0, -.70), (0, 0, .45), .028, ["wood_light", "wood"], 6)
+    s.box((.17, .035, .46), (0, 0, .62), ["wood_light", "wood_light", "wood", "wood_light", "wood", "wood"], top=.8)
+    s.box((.10, .05, .05), (0, 0, -.72), "wood_dark")
+
+
 def Lista(s):
     s.prism([(-.12, -.17), (.12, -.17), (.12, .17), (-.12, .17)], 0, .012, ["paper", "paper_shade", "paper_shade"])
     for i in range(6):
@@ -583,7 +589,7 @@ THINGS.update({"Chave_Sala": key("brass", "wood", "round"), "Chave_Cisterna": ke
 ITEMS = {"Fruta": (0, 0, 0), "Etiqueta": (40, 0, -20), "Manivela": (0, 0, 55), "Barro": (0, 0, 0), "Terra_Clara": (0, 0, 0), "Cunha": (0, 0, -40),
          "Pedra_Redonda": (0, 0, 0), "Pedra_Triangular": (0, 0, 0), "Pedra_Quadrada": (0, 0, 20), "Papel_Dobrado": (40, 0, -12), "Foto": (40, 0, -12),
          "Chave_Sala": (40, 0, 35), "Chave_Cisterna": (40, 0, 35), "Gravador": (10, 0, -20), "Acendedor": (0, 42, 0), "Lista": (40, 0, -12),
-         "Pe_De_Cabra": (0, -35, 0), "Registro_Roda": (0, 0, 20), "Chama": (0, 0, 0), "Vagonete": (0, 0, -30), "Tampa": (0, 0, -30), "Ordem": (40, 0, -12)}
+         "Pe_De_Cabra": (0, -35, 0), "Registro_Roda": (0, 0, 20), "Chama": (0, 0, 0), "Vagonete": (0, 0, -30), "Tampa": (0, 0, -30), "Ordem": (40, 0, -12), "Remo": (0, 42, 0)}
 
 
 def export(thing):
