@@ -16,6 +16,15 @@ MonoBehaviour:
   - key: Abrir
     clips:
     - {fileID: 8300000, guid: 77a5bf3e83ea14069be2fb9aa23caf01, type: 3}
+  - key: Agua_Correr
+    clips:
+    - {fileID: 8300000, guid: a9c9959caa74d4e94995762973ba5601, type: 3}
+  - key: Alavanca
+    clips:
+    - {fileID: 8300000, guid: 786d2c7b50fcb4f74a5230e944b12f7d, type: 3}
+  - key: Barco_Bater
+    clips:
+    - {fileID: 8300000, guid: a4a7d7af4a81b4cbaabd89e30aeabb5d, type: 3}
   - key: Caderno_Intervention_SemMelodia
     clips:
     - {fileID: 8300000, guid: ed8455ea0ec1443c79042de158f204bc, type: 3}
@@ -48,6 +57,12 @@ MonoBehaviour:
   - key: Confirmar
     clips:
     - {fileID: 8300000, guid: fdddddbf435694d9dbd96dd0dba4f3df, type: 3}
+  - key: Etapa
+    clips:
+    - {fileID: 8300000, guid: bea1a745b15fb4336a0554b1bb4d2df6, type: 3}
+  - key: Foto_Revelar
+    clips:
+    - {fileID: 8300000, guid: 0002b4d27bf5b43f7a76897e1991b8cb, type: 3}
   - key: Gaivota
     clips:
     - {fileID: 8300000, guid: 3ff7af81dbf1a423abb273fb1311358a, type: 3}
@@ -101,6 +116,12 @@ MonoBehaviour:
   - key: Item_Trinco
     clips:
     - {fileID: 8300000, guid: faed13476608d43e0a555ebfca178a94, type: 3}
+  - key: Lagarto_Fuga
+    clips:
+    - {fileID: 8300000, guid: 8460bbea5d15d4472b1dd71a695865de, type: 3}
+  - key: Lampiao_Acender
+    clips:
+    - {fileID: 8300000, guid: 0efb74f061f8f4c9cb4bced8166d0097, type: 3}
   - key: Lapis_Escrever
     clips:
     - {fileID: 8300000, guid: 862df74bfb48d41929dc7f0eeac2b38f, type: 3}
@@ -133,6 +154,9 @@ MonoBehaviour:
   - key: Madeira_Ranger
     clips:
     - {fileID: 8300000, guid: 76068610112e545afaeb65587400227f, type: 3}
+  - key: Manivela
+    clips:
+    - {fileID: 8300000, guid: 144f61396d038439ab34631d2ba86316, type: 3}
   - key: Mapa_Desdobrar
     clips:
     - {fileID: 8300000, guid: 870a8d4f6c7cc4f0ebd8609492bbbcb3, type: 3}
@@ -277,9 +301,18 @@ MonoBehaviour:
   - key: Passo_Terra_5
     clips:
     - {fileID: 8300000, guid: d728d38dbe53143bab0e848bac2443f7, type: 3}
+  - key: Pedra_Encaixe
+    clips:
+    - {fileID: 8300000, guid: 9b196de2de8a74718ae6fa9e7b6b1647, type: 3}
+  - key: Pedra_Solta
+    clips:
+    - {fileID: 8300000, guid: 333382c9e52164f77b5a0c3d65428e3b, type: 3}
   - key: Pista_Revelar
     clips:
     - {fileID: 8300000, guid: 08a89cda30aef4e1bb884ea54ed9a4fd, type: 3}
+  - key: Remada
+    clips:
+    - {fileID: 8300000, guid: 2c97da382046d47eaac66c327b27b872, type: 3}
   - key: Revelacao_Acorde
     clips:
     - {fileID: 8300000, guid: 6513455c287b04b97a11188d7865cf3e, type: 3}
@@ -292,6 +325,20 @@ MonoBehaviour:
   - key: Sino_Perto
     clips:
     - {fileID: 8300000, guid: 8f1d05250b26742a395b71b5aa232bab, type: 3}
+  - key: Tabua_Estalo
+    clips:
+    - {fileID: 8300000, guid: e1454c25da77c4524b33936dc17f4a83, type: 3}
+    - {fileID: 8300000, guid: d22a654ab273e40baa98b71c8bdbf353, type: 3}
+    - {fileID: 8300000, guid: eb05d4ed972aa4ed89c143f856adf59d, type: 3}
+  - key: Tabua_Estalo_1
+    clips:
+    - {fileID: 8300000, guid: e1454c25da77c4524b33936dc17f4a83, type: 3}
+  - key: Tabua_Estalo_2
+    clips:
+    - {fileID: 8300000, guid: d22a654ab273e40baa98b71c8bdbf353, type: 3}
+  - key: Tabua_Estalo_3
+    clips:
+    - {fileID: 8300000, guid: eb05d4ed972aa4ed89c143f856adf59d, type: 3}
   - key: Tempestade
     clips:
     - {fileID: 8300000, guid: 62853ec759a1f4983ac413d783aeb3c3, type: 3}
@@ -310,6 +357,29 @@ MonoBehaviour:
   - key: Trovao_Rumor
     clips:
     - {fileID: 8300000, guid: ad4d5cf3028854b92aed45e0518297ca, type: 3}
+  - key: Vagonete_Bater
+    clips:
+    - {fileID: 8300000, guid: eae9416fe79fa4b6698ade8abe99a504, type: 3}
+  - key: Vagonete_Rolar
+    clips:
+    - {fileID: 8300000, guid: 4c45341da042e4676bf62be53829ac1e, type: 3}
+  - key: Vitoria
+    clips:
+    - {fileID: 8300000, guid: 0198a7e531acb4755b16baef89d0efba, type: 3}
   - key: Voltar
     clips:
     - {fileID: 8300000, guid: 12c0b6589033e4ad9832b3ebd064acbe, type: 3}
+  - key: Voz_Longe
+    clips:
+    - {fileID: 8300000, guid: 724325c8295724124b51343b0543701f, type: 3}
+    - {fileID: 8300000, guid: 9ea657ec97e6f4f568f9a53df6e849fd, type: 3}
+    - {fileID: 8300000, guid: 96a60ba2aa8da47f0aaaf80bd6f46577, type: 3}
+  - key: Voz_Longe_1
+    clips:
+    - {fileID: 8300000, guid: 724325c8295724124b51343b0543701f, type: 3}
+  - key: Voz_Longe_2
+    clips:
+    - {fileID: 8300000, guid: 9ea657ec97e6f4f568f9a53df6e849fd, type: 3}
+  - key: Voz_Longe_3
+    clips:
+    - {fileID: 8300000, guid: 96a60ba2aa8da47f0aaaf80bd6f46577, type: 3}

@@ -203,6 +203,21 @@ namespace Freyja.Prototype
             if (lago) lago.camadas = mascara & ~LayerMask.GetMask("UI", "TransparentFX", "Water");
         }
 
+        // Objetos postos pelas missões (spec 243): não usam o shader da rocha, mas entram no contorno.
+        readonly HashSet<Renderer> pecas = new HashSet<Renderer>();
+
+        /// <summary>Põe um objeto num nível da mina: camada, visibilidade e contorno.</summary>
+        internal void Acrescentar(GameObject peca, bool noLago)
+        {
+            peca.transform.SetParent((noLago ? nivelDoLago : nivelDasEscoras).transform, true);
+            foreach (Transform t in peca.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = camadaDaMina;
+            foreach (Renderer r in peca.GetComponentsInChildren<Renderer>(true)) pecas.Add(r);
+            RefazerContorno();
+        }
+
+        /// <summary>Algo apareceu ou sumiu na mina.</summary>
+        internal void RefazerContorno() => contornoDe = 0;
+
         // Refaz a textura de normais só com o que está à vista: os níveis ligados, a água e o jogador.
         void Contorno()
         {
@@ -223,6 +238,7 @@ namespace Freyja.Prototype
                 for (int i = 0; i < ms.Length; i++)
                     if (agua) normais.DrawRenderer(r, matNormais, i, passe);
                     else if (ms[i] && ms[i].shader == matNormais.shader) normais.DrawRenderer(r, ms[i], i, passe);
+                    else if (pecas.Contains(r)) normais.DrawRenderer(r, matNormais, i, passe);
             }
             foreach (Renderer r in corpo)
                 if (r is SkinnedMeshRenderer) for (int i = 0; i < r.sharedMaterials.Length; i++) normais.DrawRenderer(r, matNormais, i, passe);

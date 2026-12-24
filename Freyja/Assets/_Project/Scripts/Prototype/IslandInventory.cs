@@ -48,6 +48,14 @@ namespace Freyja.Prototype
             CollectedCount++;
         }
 
+        /// <summary>Entrega ou gasta uma unidade.</summary>
+        internal void Remove(string itemId)
+        {
+            if (!items.TryGetValue(itemId, out var entry)) return;
+            if (entry.Quantity > 1) items[itemId] = (entry.Name, entry.Quantity - 1);
+            else items.Remove(itemId);
+        }
+
         internal bool TryCollect(InventoryPickup pickup)
         {
             if (pickup == null || !pickup.isActiveAndEnabled || !pickup.IsConfigured ||

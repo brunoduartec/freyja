@@ -159,6 +159,10 @@ namespace Freyja.Diagnostics
             if (cinematics != null && cinematics.Crabs != null && !cinematics.Crabs.Called &&
                 GUILayout.Button("Tomás na praia: caranguejos (243)"))
                 cinematics.MarkPlayed(cinematics.Crabs.Settings.After);
+            if (cinematics != null && cinematics.Missions != null && cinematics.Missions.isActiveAndEnabled)
+                foreach (var mission in cinematics.Missions.Missions)
+                    foreach ((string name, System.Action go) in mission.Rehearsals)
+                        if (GUILayout.Button(name)) go();
             GUILayout.Label("Câmera experimental");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Original")) rig.SetExperimental(false);

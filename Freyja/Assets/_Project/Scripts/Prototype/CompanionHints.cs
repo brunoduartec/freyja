@@ -56,6 +56,8 @@ namespace Freyja.Prototype
             public bool Carrying, Escaped, Cured, RosaAfterCure;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
             public string Lead;
+            /// <summary>Dica própria da missão que deixou esse passo, ou nulo.</summary>
+            public Hint Own;
         }
 
         // Etapas da M02 no primeiro dia.
@@ -65,6 +67,7 @@ namespace Freyja.Prototype
         {
             if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour);
             if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known));
+            if (known.Own != null) return known.Own;
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno."));
             Line rest = Says(Breno, "Por hoje, acho que é isso. Dá para andar até o sol cair.");
@@ -172,7 +175,7 @@ namespace Freyja.Prototype
         /// <summary>O aviso de embarque, que não é um <see cref="ReadableClue"/>.</summary>
         internal const string Notice = "aviso";
 
-        private static Hint Make(string key, Line direction, params Line[] remarks) => new Hint(key, direction, false, remarks);
-        private static Line Says(string speaker, string text) => new Line(speaker, text);
+        internal static Hint Make(string key, Line direction, params Line[] remarks) => new Hint(key, direction, false, remarks);
+        internal static Line Says(string speaker, string text) => new Line(speaker, text);
     }
 }

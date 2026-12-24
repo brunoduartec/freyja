@@ -1,5 +1,6 @@
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -25,6 +26,7 @@ namespace Freyja.Prototype
         private Shortcut notebookShortcut, inventoryShortcut, hintShortcut;
         private SunDial dial;
         private CrabCounter crabs;
+        private MissionHud missions;
         private InputAction interact;
 
         /// <summary>Atalho lembrado nos primeiros minutos, até o jogador usar.</summary>
@@ -79,6 +81,7 @@ namespace Freyja.Prototype
                 IslandInput.Button.Hint), "Dica");
             dial = new SunDial(root);
             crabs = new CrabCounter(root);
+            missions = new MissionHud(root);
             if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
         }
 
@@ -143,6 +146,7 @@ namespace Freyja.Prototype
             dial.Refresh(exploring && timed, calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1, timed ? clock.Hour : 0f);
 
             crabs.Refresh(dialogue != null ? dialogue.CrabMission : null, exploring, building != null);
+            missions.Refresh(dialogue != null ? dialogue.Missions : null, exploring, building != null);
 
             if (dialogue == null) return;
             notebookShortcut.Refresh(exploring, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
@@ -163,6 +167,7 @@ namespace Freyja.Prototype
                 hintShortcut.Hide();
                 dial.Refresh(false, 0, 0f);
                 crabs.Hide();
+                missions.Hide();
             }
 
             interact?.Dispose();

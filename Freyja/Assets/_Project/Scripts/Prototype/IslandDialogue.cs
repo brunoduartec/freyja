@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
 using Freyja.Prototype.Cinematics;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -37,6 +38,9 @@ namespace Freyja.Prototype
             public System.Action Do;
             /// <summary>Acontece junto com a resposta, sem encerrar a conversa.</summary>
             public System.Action Then;
+            /// <summary>Id do registro de um assunto de missão, no lugar de <see cref="Entry"/>.</summary>
+            public string Record;
+            public bool FromMission;
 
             public Topic(string question, string answer, EntryId entry = EntryId.None,
                 EntryKind kind = EntryKind.Depoimento, string scene = null, string clue = null,
@@ -131,7 +135,7 @@ namespace Freyja.Prototype
         private Texture2D inventoryPouch, floatIcon, spoolIcon, hatIcon;
         private Texture2D focusBackground;
 
-        public bool HasLocalModal => speaker != null || readingNotebook || readingInventory;
+        public bool HasLocalModal => speaker != null || readingNotebook || readingInventory || openScreen != null;
 
         public bool UsesExplorationHud { get; set; }
 
@@ -143,6 +147,7 @@ namespace Freyja.Prototype
                 if (activeUse != null) return "Interromper";
                 if (CrabInReach) return "Pegar o caranguejo";
                 if (lizardFirst) return "Pegar o lagarto";
+                if (nearbySpot?.Label is string task) return task;
                 if (nearbyPickup != null) return "Pegar " + nearbyPickup.DisplayName;
                 if (nearbyUse != null) return nearbyUse.Label;
                 return nearby != null ? "Conversar com " + nearby.Name : null;
@@ -154,13 +159,13 @@ namespace Freyja.Prototype
 
         private bool CanExplore => isActiveAndEnabled && session != null && session.IsInitialized &&
             session.IsCaptured && !session.IsModalOpen && player != null &&
-            speaker == null && !readingNotebook && !readingInventory;
+            !HasLocalModal;
 
         /// <summary>Com quem Nilo conversa agora, ou nulo.</summary>
         internal Transform Partner => speaker?.Anchor;
 
         /// <summary>A única conversa ao alcance é com quem já anda com Nilo: qualquer outra ação vem antes (spec 244).</summary>
-        internal bool OffersCompanion => activeUse == null && !lizardFirst && nearbyPickup == null && nearbyUse == null &&
+        internal bool OffersCompanion => activeUse == null && !lizardFirst && nearbySpot == null && nearbyPickup == null && nearbyUse == null &&
             IsCompanion(nearby);
 
         private bool IsCompanion(Resident resident) => resident != null && cinematics != null && cinematics.Party != null &&
@@ -216,11 +221,13 @@ namespace Freyja.Prototype
                 ? inventory.FindNearby(player.position, residentDistance)
                 : null;
             lizardFirst = false;
+            nearbySpot = null;
             if (!CanExplore) return;
             nearbyUse = FindNearbyUse();
             // Com um uso ao alcance a conversa já não apareceria: o lagarto passa na frente dos dois.
             lizardFirst = Lizard != null && Lizard.InReach(player.position) && (alone || nearbyUse != null ||
                 LizardCost(Lizard.Position) <= LizardCost(nearby.Anchor.position));
+            nearbySpot = FindMissionSpot(alone);
             if (pendingNotebookNotice)
             {
                 pendingNotebookNotice = false;
@@ -253,6 +260,8 @@ namespace Freyja.Prototype
         {
             if (speaker != null && (pierConversation != null ? !pierConversation.IsPlaying : !InReach(speaker)))
                 ClosePanel();
+            else if (openScreen != null)
+                UpdateScreen(back);
             else if (readingPlan)
             {
                 if (back) ClosePlan();
@@ -297,6 +306,13 @@ namespace Freyja.Prototype
             }
             if (CrabInReach) return Crabs.TryCatch();
             if (lizardFirst) return Lizard.Take();
+            if (nearbySpot?.Label != null)
+            {
+                MissionSpot spot = nearbySpot;
+                nearbySpot = null;
+                spot.Act();
+                return true;
+            }
             if (nearbyPickup != null)
             {
                 var pickup = nearbyPickup;
@@ -439,6 +455,8 @@ namespace Freyja.Prototype
             // A coluna já mostrou o selo do caderno na própria fala.
             if (speaker != null) pendingNotebookNotice = false;
             speaker = nearby = null;
+            nearbySpot = null;
+            openScreen = null;
             conversationLines.Clear();
             readingNotebook = readingInventory = readingPlan = choosingEvidence = typing = false;
             nearbyPickup = null;
@@ -453,7 +471,7 @@ namespace Freyja.Prototype
         private bool Knows(EntryId id)
         {
             string key = id.ToString();
-            return notebook.Exists(entry => entry.Id == key);
+            return HasEntry(key);
         }
 
         private bool IsAvailable(Topic topic)
@@ -475,10 +493,11 @@ namespace Freyja.Prototype
             }
             bool observation = topic.Kind == EntryKind.Observação;
             bool registered = false;
-            if (topic.Entry != EntryId.None)
+            string record = topic.Record ?? (topic.Entry != EntryId.None ? topic.Entry.ToString() : null);
+            if (record != null)
             {
-                string source = observation ? "Manga de Ivo Batista" : speaker.Name;
-                registered = RegisterEntry(topic.Entry.ToString(), topic.Kind, source, TalkPlace, topic.Answer);
+                string source = !observation || topic.FromMission ? speaker.Name : "Manga de Ivo Batista";
+                registered = RegisterEntry(record, topic.Kind, source, TalkPlace, topic.Answer);
             }
 
             BeginExchange();
@@ -497,7 +516,7 @@ namespace Freyja.Prototype
         private void OnDisable()
         {
             EndUse();
-            if ((speaker != null || readingNotebook || readingInventory) && session != null)
+            if (HasLocalModal && session != null)
                 ClosePanel();
         }
 
@@ -505,6 +524,7 @@ namespace Freyja.Prototype
         {
             Destroy(columnShade);
             Destroy(planDrawing);
+            DestroyMissionArt();
             foreach (Texture2D portrait in portraits.Values) Destroy(portrait);
             Destroy(focusBackground);
         }
@@ -512,7 +532,7 @@ namespace Freyja.Prototype
         private void OnGUI()
         {
             bool exploring = session != null && session.IsCaptured;
-            if (!exploring && speaker == null && !readingNotebook && !readingInventory) return;
+            if (!exploring && !HasLocalModal) return;
 
             IslandUiArt.UseSkin();
             InitializeStyles();
@@ -523,7 +543,9 @@ namespace Freyja.Prototype
             float width = Screen.width / scale;
             float height = Screen.height / scale;
 
-            if (readingPlan)
+            if (openScreen != null)
+                openScreen.Draw(width, height);
+            else if (readingPlan)
                 DrawPlan(width, height);
             else if (choosingEvidence)
                 DrawEvidencePicker(width, height);
@@ -595,14 +617,16 @@ namespace Freyja.Prototype
                         "fishing-float" => floatIcon,
                         "line-spool" => spoolIcon,
                         CrabHunt.HatId => hatIcon,
-                        _ => null
+                        _ => IconOf(item.Key)
                     };
                     if (icon != null)
                         GUI.DrawTexture(new Rect(2f, y + 8f, 67f, 64f), icon, ScaleMode.ScaleToFit);
                     float nameX = icon != null ? 80f : 4f;
-                    bool readable = item.Key == CrabHunt.HatId;
+                    itemUses.TryGetValue(item.Key, out System.Action examine);
+                    if (item.Key == CrabHunt.HatId) examine = ExamineHat;
+                    bool readable = examine != null;
                     GUI.Label(new Rect(nameX, y, listWidth - nameX - 60f, readable ? rowHeight - 27f : rowHeight), item.Value.Name, inventoryName);
-                    if (readable) DrawExamine(new Rect(nameX, y + rowHeight - 34f, 104f, 26f), ExamineHat);
+                    if (readable) DrawExamine(new Rect(nameX, y + rowHeight - 34f, 104f, 26f), examine);
                     GUI.Label(new Rect(listWidth - 56f, y, 51f, rowHeight), $"×{item.Value.Quantity}", inventoryQuantity);
                     IslandUiArt.Fill(new Rect(0f, y + rowHeight - 1f, listWidth, 1f), rule);
                 }

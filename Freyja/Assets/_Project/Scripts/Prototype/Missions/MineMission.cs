@@ -1,0 +1,486 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Freyja.Prototype.Missions
+{
+    /// <summary>
+    /// M04 · O menino das estações: o dia de Celina no registro, as tábuas da mina, o vagonete da galeria norte e
+    /// Joaquim na ilhota. Tábuas e vagonete ficam como foram deixados.
+    /// </summary>
+    internal sealed class MineMission : CampaignMission
+    {
+        internal const string Crowbar = "Pe_De_Cabra", PaleEarth = "Terra_Clara";
+        private const string SamePier = "M04_MesmoPier", Lead = "M04", Date = "M04_Data", Register = "M04_Registro", Maura = "M04_Maura", Lizard = "M04_Lagarto", Earth = "M04_Terra";
+        private const int PlankCount = 3;
+        private const float RollSpeed = 3.4f, Clearance = 1f;
+
+        private static readonly Vector3 Bench = new Vector3(402.3f, 24.36f, 41.3f), Boards = new Vector3(405.93f, 19.3f, 37.9f),
+            Book = new Vector3(369.35f, 2.85f, -41.42f), NoteAt = new Vector3(397.95f, -23.94f, 23.55f), Islet = new Vector3(399.7f, 3.29f, 93.9f);
+
+        // Trilhos da junção norte, no piso das escoras. O vagonete para em H; os dois desvios escolhem o fim.
+        private const float Floor = -24f;
+        private static readonly Vector3 Home = On(412.75f, 40.35f), First = On(413.2f, 38.2f), Second = On(413.55f, 36.7f);
+        private static readonly Vector3[][] Routes =
+        {
+            new[] { Home, First, On(411.8f, 37.2f), On(410.7f, 36.6f) },
+            new[] { Home, First, Second, On(414.9f, 36.3f), On(416.7f, 35.8f) },
+            new[] { Home, First, Second, On(414.1f, 35.7f), On(415.3f, 35.25f) }
+        };
+        private static Vector3 On(float x, float z) => new Vector3(x, Floor, z);
+
+        private Transform barricade, mouth;
+        private GameObject crowbar, wagon, blocker;
+        private GrutaDaMina mine;
+        private readonly Transform[] levers = new Transform[2];
+        private readonly bool[] turned = new bool[2];
+        private readonly List<(Transform Arrow, int Route)> arrows = new List<(Transform, int)>();
+        private int planks = PlankCount;
+        private bool upright, rolling, sided, warned, heardMaura, earthTaken;
+        private float nextLook;
+
+        internal bool MineOpen => planks == 0;
+        internal bool NorthOpen => sided;
+
+        protected override void Prepare()
+        {
+            barricade = Board.Locate("Mina_Barricada");
+            mouth = Board.Locate("Passagem — boca da mina (ruína)");
+            mine = FindFirstObjectByType<GrutaDaMina>();
+            if (barricade == null || mouth == null || mine == null)
+            {
+                enabled = false;
+                return;
+            }
+            barricade.gameObject.SetActive(true);
+            mouth.gameObject.SetActive(false);
+
+            crowbar = Item(Crowbar, "Pé de cabra", "Pegar o pé de cabra", Bench, 24f, "Pé de cabra: solta tábuas e endireita o que tombou.",
+                "Metal", after: Follow, range: 2f, scale: 1.25f);
+            Spot(Boards, 2.3f, BoardsLabel, PullPlank, reaching: true);
+            Spot(Book, 1.9f, () => "Ler o registro antigo", ReadRegister);
+            Spot(NoteAt, 1.8f, () => "Ler a nota do mineiro", ReadNote, reaching: true);
+            LayTracks();
+            PrepareTalk();
+        }
+
+        // O registro e Rosa
+
+        private void PrepareTalk()
+        {
+            Talk("Rosa Marçal", "Quando foi que Celina parou a rede?",
+                "Num dia de sol. Antes de clarear, um barco encostou e uma mulher pediu socorro. O galo cantou, e foi isso que levou a Celina. A data está no registro do cais. Eu nunca quis abrir.",
+                Date, () => Dialogue.HasEntry("Celina"), () => { Dialogue.Reveal("Galpão do cais"); Follow(); });
+            Talk("Joaquim Neves", "O registro conta trinta e um naquela manhã.",
+                "Então você leu. Não foi o galo. Foi gente demais em terra quando o dia virou. Maura veio e ajudou como pôde. Ajudou, menino. Não acredite em quem diz outra coisa.",
+                Maura, () => Dialogue.HasEntry(Register), Hear);
+            Talk("Joaquim Neves", "Quem era Maura?",
+                "Cuidava da água e da gente. Tinha um lagarto rosa que dormia no ombro dela. Depois que ela se foi, ele só sobe em quem escolhe.",
+                Lizard, () => Dialogue.HasEntry(Maura));
+            Talk("Joaquim Neves", "Para que tanta terra em vaso?",
+                "Cada uma é de um canto da ilha. Esta clara só existe onde passa a água da cisterna. Leva um punhado. Quando vir dela no chão, vai saber de onde a água veio.",
+                Earth, then: TakeEarth);
+        }
+
+        private void Hear()
+        {
+            heardMaura = true;
+            Follow();
+        }
+
+        private void ReadRegister()
+        {
+            if (!Dialogue.HasEntry(Date))
+            {
+                Dialogue.Tell(Dialogue.HasEntry("Celina") ? "Anos de chegadas. Rosa deve lembrar o dia." : "Anos de chegadas e partidas. Sem um dia, não sei o que procurar.");
+                return;
+            }
+            Dialogue.OpenScreen(new PaperScreen("Registro do cais", "A mulher pisou no cais antes de o sol nascer. A criança, no convés, não entrou na conta.",
+                "Barco sem nome, antes do sol. Uma mulher pediu socorro no cais.", "A criança ficou no convés. Não contar.", "Em terra, de manhã: 31.",
+                "~Rede da Celina, entrega sexta.", "De tarde, a mulher voltou a bordo.", "Em terra, de tarde: 30.", "Daqui em diante, carga se entrega sem desembarque."));
+            if (Dialogue.Note(Register, false, "Registro do cais", "Galpão do cais",
+                    "No dia em que Celina se foi, havia 31 pessoas em terra de manhã e 30 à tarde. A mulher do barco pisou no cais antes do sol. A criança ficou a bordo e não contou."))
+                Dialogue.Suppose("Talvez não seja o canto do galo. No dia de Celina, amanheceu com mais de trinta em terra.");
+            Follow();
+        }
+
+        /// <summary>O próximo passo, conforme o que já foi feito, em qualquer ordem.</summary>
+        private void Follow()
+        {
+            bool dated = Dialogue.HasEntry(Date), read = Dialogue.HasEntry(Register), earth = earthTaken;
+            string next = earth && heardMaura ? Campaign.Day >= 2 && !Scenes.HasPlayed(SamePier) ? "De manhã, do píer, ver até onde André rema." : null
+                : earth ? read ? "Contar a Joaquim o que diz o registro da manhã de Celina." : dated ? "No galpão do cais, procurar no registro o dia de Celina."
+                    : "Perguntar a Rosa quando Celina parou a rede."
+                : sided ? "Seguir a galeria norte da mina até a ilhota e falar com Joaquim."
+                : MineOpen ? "Na mina, seguir os vagonetes, a placa e as Três Escoras. A galeria do norte vai para a ilhota."
+                : Dialogue.Has(Crowbar) ? "Soltar as tábuas da mina com o pé de cabra. A boca fica na encosta, abaixo da oficina em ruínas."
+                : read ? "Joaquim, na ilhota, lembra desse tempo. O caminho é pela mina. Procurar uma alavanca na oficina em ruínas."
+                : dated ? "No galpão do cais, procurar no registro o dia de Celina." : null;
+            Dialogue.SetLead(Lead, next);
+        }
+
+        internal override CompanionHints.Hint HintFor(string lead)
+        {
+            if (lead != Lead) return null;
+            if (sided) return CompanionHints.Make("M04-ilhota", CompanionHints.Says("Breno", "Agora o caminho do norte está livre. A gente espera aqui fora."));
+            if (MineOpen) return CompanionHints.Make("M04-mina", CompanionHints.Says("Lara", "A mina abriu. Vai pelos vagonetes e pela placa. A gente guarda a saída."),
+                CompanionHints.Says("Breno", "Vagonete anda sozinho quando o trilho deixa. Olha para onde as setas apontam."));
+            if (Dialogue.Has(Crowbar)) return CompanionHints.Make("M04-tabuas", CompanionHints.Says("Breno", "Com esse ferro, as tábuas da mina saem fácil. É logo abaixo da ruína."));
+            if (Dialogue.HasEntry(Register)) return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas ainda tem ferramenta. Lá em cima, na encosta."));
+            return CompanionHints.Make("M04-registro", CompanionHints.Says("Lara", "O livro do registro fica no galpão do cais. Se a Rosa lembra do dia, é só achar a página."));
+        }
+
+        // As tábuas
+
+        private string BoardsLabel() => MineOpen ? null : !Dialogue.Has(Crowbar) ? "Examinar as tábuas" :
+            planks == PlankCount ? "Soltar as tábuas" : planks == 1 ? "Soltar a última tábua" : "Soltar mais uma tábua";
+
+        private void PullPlank()
+        {
+            if (!Dialogue.Has(Crowbar))
+            {
+                MissionBoard.Sound("Madeira_Ranger");
+                Dialogue.Tell("Pregadas por fora. Preciso de uma alavanca.");
+                if (Dialogue.HasLead(Lead) || Dialogue.HasEntry(Date)) Follow();
+                else Dialogue.SetLead(Lead, "As tábuas da mina pedem uma alavanca. Procurar na oficina em ruínas, logo acima.");
+                return;
+            }
+            planks--;
+            MissionBoard.Sound("Tabua_Estalo");
+            Vector3 out_ = Player.position - barricade.position;
+            out_.y = 0f;
+            out_ = out_.sqrMagnitude > .01f ? out_.normalized : Vector3.forward;
+            Vector3 from = barricade.position + Vector3.up * (.5f + .35f * planks) + out_ * .25f;
+            MissionBurst.Dust(from, 12);
+            StartCoroutine(Fly(Put("Tabua", from, barricade.eulerAngles.y + UnityEngine.Random.Range(-14f, 14f)).transform, out_));
+            if (planks > 0)
+            {
+                StartCoroutine(Shake(barricade));
+                return;
+            }
+            for (int i = 0; i < 3; i++)
+                StartCoroutine(Fly(Put("Tabua", barricade.position + Vector3.up * (.4f + .45f * i), barricade.eulerAngles.y + 18f * (i - 1)).transform,
+                    Quaternion.Euler(0f, 40f * (i - 1), 0f) * out_));
+            barricade.gameObject.SetActive(false);
+            mouth.gameObject.SetActive(true);
+            Dialogue.Reveal("Entrada da mina");
+            Board.Win("Mina aberta", "Lara e Breno esperam do lado de fora", barricade.position);
+            Follow();
+        }
+
+        // A tábua salta, dá uma volta e some depois de cair.
+        private static IEnumerator Fly(Transform plank, Vector3 way)
+        {
+            Vector3 speed = way * UnityEngine.Random.Range(1.8f, 2.8f) + Vector3.up * 3.2f;
+            Vector3 spin = UnityEngine.Random.onUnitSphere * 320f;
+            float floor = plank.position.y - .9f;
+            for (float t = 0f; t < 1.6f; t += Time.deltaTime)
+            {
+                if (plank.position.y > floor || speed.y > 0f)
+                {
+                    speed += Vector3.down * 12f * Time.deltaTime;
+                    plank.position += speed * Time.deltaTime;
+                    plank.Rotate(spin * Time.deltaTime, Space.World);
+                }
+                if (t > 1.2f) plank.localScale *= 1f - Time.deltaTime * 6f;
+                yield return null;
+            }
+            Destroy(plank.gameObject);
+        }
+
+        private static IEnumerator Shake(Transform thing)
+        {
+            Vector3 rest = thing.localPosition;
+            for (float t = 0f; t < .35f; t += Time.deltaTime)
+            {
+                thing.localPosition = rest + thing.localRotation * Vector3.right * (Mathf.Sin(t * 70f) * .05f * (1f - t / .35f));
+                yield return null;
+            }
+            thing.localPosition = rest;
+        }
+
+        // O vagonete
+
+        private void ReadNote() => Dialogue.OpenScreen(new PaperScreen("Nota do mineiro", null,
+            "O vagonete tombou outra vez na boca da galeria norte.", "Endireitar com o ferro e soltar. Ele desce sozinho e vai para onde os dois desvios mandarem.",
+            "Contra um batente, ele bate e volta.", "O recuo é o trilho curto, rente à parede, ao lado da escada. Lá ele para, e a gente passa."));
+
+        private void LayTracks()
+        {
+            Track(Home + new Vector3(-.4f, 0f, .4f), Home, First);
+            Track(First, Second);
+            foreach (Vector3[] way in Routes) Track(way[^3] == First || way[^3] == Second ? way[^3] : First, way[^2], way[^1]);
+            for (int route = 0; route < 2; route++)
+            {
+                Vector3 end = Routes[route][^1], way = (end - Routes[route][^2]).normalized;
+                GameObject stop = Put("Batente", end + way * .8f, Turn(way));
+                stop.AddComponent<BoxCollider>();
+                mine.Acrescentar(stop, false);
+            }
+            for (int route = 0; route < 3; route++)
+                foreach ((Vector3 at, Vector3 way) in Along(Routes[route], 1f, .7f))
+                {
+                    GameObject arrow = Put("Seta", at + Vector3.up * .14f, Turn(way), null, .62f);
+                    Glow(arrow);
+                    mine.Acrescentar(arrow, false);
+                    arrows.Add((arrow.transform, route));
+                }
+            Lever(0, On(414.5f, 38.7f), First, "Virar o primeiro desvio");
+            Lever(1, On(412.15f, 35.55f), Second, "Virar o segundo desvio");
+
+            wagon = Put("Vagonete", Home);
+            mine.Acrescentar(wagon, false);
+            blocker = new GameObject("Passagem fechada", typeof(BoxCollider));
+            blocker.transform.SetPositionAndRotation(Home + Vector3.up, Quaternion.Euler(0f, 45f, 0f));
+            blocker.GetComponent<BoxCollider>().size = new Vector3(1f, 2f, 3.9f);
+            mine.Acrescentar(blocker, false);
+            Tip();
+            Spot(() => wagon.transform.position + Vector3.up * .4f, 2.4f, WagonLabel, PushWagon, reaching: true);
+            Point();
+        }
+
+        // 0 bate na parede do poente, 1 bate no corredor do nascente, 2 entra no recuo ao lado da escada.
+        private int Route => !turned[0] ? 0 : !turned[1] ? 1 : 2;
+
+        private void Track(params Vector3[] line)
+        {
+            foreach ((Vector3 at, Vector3 way) in Along(line, .5f, .25f)) mine.Acrescentar(Put("Trilho", at, Turn(way)), false);
+        }
+
+        private static float Turn(Vector3 way) => Mathf.Atan2(way.x, way.z) * Mathf.Rad2Deg;
+
+        private static IEnumerable<(Vector3, Vector3)> Along(Vector3[] line, float step, float start)
+        {
+            float next = start, gone = 0f;
+            for (int i = 1; i < line.Length; i++)
+            {
+                Vector3 way = line[i] - line[i - 1];
+                float length = way.magnitude;
+                for (; next <= gone + length; next += step) yield return (line[i - 1] + way * ((next - gone) / length), way);
+                gone += length;
+            }
+        }
+
+        private void Lever(int index, Vector3 place, Vector3 points, string label)
+        {
+            GameObject stand = Put("Alavanca_Base", place, Turn(points - place));
+            stand.AddComponent<BoxCollider>();
+            mine.Acrescentar(stand, false);
+            GameObject bar = Put("Alavanca_Haste", place + Vector3.up * .34f, Turn(points - place));
+            mine.Acrescentar(bar, false);
+            levers[index] = bar.transform;
+            Quaternion rest = bar.transform.rotation;
+            bar.transform.rotation = rest * Quaternion.Euler(0f, 0f, 34f);
+            Spot(place + Vector3.up * .8f, 1.7f, () => sided ? null : label, () =>
+            {
+                if (rolling)
+                {
+                    Dialogue.Tell("O vagonete está em cima do trilho. Espera ele parar.");
+                    return;
+                }
+                turned[index] = !turned[index];
+                MissionBoard.Sound("Alavanca");
+                StartCoroutine(Swing(bar.transform, rest * Quaternion.Euler(0f, 0f, turned[index] ? -34f : 34f)));
+                Point();
+            }, reaching: true);
+        }
+
+        private static IEnumerator Swing(Transform bar, Quaternion to)
+        {
+            Quaternion from = bar.rotation;
+            for (float t = 0f; t < 1f; t += Time.deltaTime * 5f)
+            {
+                bar.rotation = Quaternion.SlerpUnclamped(from, to, 1f + 1.7f * Mathf.Pow(t - 1f, 3f) + .7f * Mathf.Pow(t - 1f, 2f));
+                yield return null;
+            }
+            bar.rotation = to;
+        }
+
+        // Só a rota escolhida fica com setas.
+        private void Point()
+        {
+            foreach ((Transform arrow, int route) in arrows) arrow.gameObject.SetActive(!sided && route == Route);
+            mine.RefazerContorno();
+        }
+
+        private string WagonLabel() => sided || rolling ? null : !upright ? Dialogue.Has(Crowbar) ? "Endireitar o vagonete" : "Examinar o vagonete" : "Soltar o vagonete";
+
+        private void Tip()
+        {
+            wagon.transform.SetPositionAndRotation(Home + new Vector3(.38f, .5f, -.38f), Quaternion.Euler(0f, -45f, 0f) * Quaternion.Euler(94f, 0f, 0f));
+        }
+
+        private void PushWagon()
+        {
+            if (!upright)
+            {
+                if (!Dialogue.Has(Crowbar))
+                {
+                    Dialogue.Tell("Pesado demais para erguer com a mão. Falta uma alavanca.");
+                    return;
+                }
+                upright = true;
+                StartCoroutine(Stand());
+                return;
+            }
+            rolling = true;
+            StartCoroutine(Roll());
+        }
+
+        private IEnumerator Stand()
+        {
+            MissionBoard.Sound("Madeira_Ranger");
+            Quaternion from = wagon.transform.rotation, to = Facing(First - Home);
+            Vector3 low = wagon.transform.position;
+            for (float t = 0f; t < 1f; t += Time.deltaTime * 1.6f)
+            {
+                float k = t * t * (3f - 2f * t);
+                wagon.transform.SetPositionAndRotation(Vector3.Lerp(low, Home, k) + Vector3.up * (.35f * Mathf.Sin(k * Mathf.PI)), Quaternion.Slerp(from, to, k));
+                yield return null;
+            }
+            wagon.transform.SetPositionAndRotation(Home, to);
+            MissionBoard.Sound("Vagonete_Bater", .5f);
+            MissionBurst.Dust(Home, 16);
+            Dialogue.Tell("De pé. Agora os desvios dizem para onde ele vai.");
+        }
+
+        // O comprimento do modelo está em X.
+        private static Quaternion Facing(Vector3 way) => Quaternion.Euler(0f, Turn(way) + 90f, 0f);
+
+        private IEnumerator Roll()
+        {
+            Vector3[] line = Routes[Route];
+            bool open = Route == 2;
+            float length = 0f;
+            for (int i = 1; i < line.Length; i++) length += (line[i] - line[i - 1]).magnitude;
+            MissionBoard.Sound("Vagonete_Rolar");
+            blocker.SetActive(false);
+            // Um instante para quem soltou sair da frente.
+            for (float t = 0f; t < .5f; t += Time.deltaTime) yield return null;
+            float gone = 0f, speed = 0f;
+            while (gone < length)
+            {
+                if (Board.Paused || InTheWay(line, gone, 1))
+                {
+                    speed = 0f;
+                    yield return null;
+                    continue;
+                }
+                speed = Mathf.MoveTowards(speed, open && length - gone < 1.2f ? 1f : RollSpeed, Time.deltaTime * 4f);
+                gone = Mathf.Min(length, gone + speed * Time.deltaTime);
+                Ride(line, gone);
+                yield return null;
+            }
+            MissionBoard.Sound("Vagonete_Bater", open ? .7f : 1f);
+            MissionBurst.Dust(wagon.transform.position + Vector3.up * .3f, 20);
+            if (open)
+            {
+                sided = true;
+                rolling = false;
+                var body = wagon.AddComponent<BoxCollider>();
+                body.size = new Vector3(body.size.x * .9f, body.size.y, body.size.z * .85f);
+                Point();
+                Board.Win("Galeria aberta", "O vagonete coube no recuo", line[^1]);
+                Follow();
+                yield break;
+            }
+            yield return new WaitForSeconds(.35f);
+            Dialogue.Tell("Bateu e voltou. Outro desvio, outro caminho.");
+            while (gone > 0f)
+            {
+                if (!Board.Paused && !InTheWay(line, gone, -1))
+                {
+                    gone = Mathf.Max(0f, gone - 2.6f * Time.deltaTime);
+                    Ride(line, gone);
+                }
+                yield return null;
+            }
+            // Dos dois lados dá para soltá-lo de novo, e a boca fica livre enquanto ele vai e volta: ninguém fica preso.
+            blocker.SetActive(true);
+            rolling = false;
+        }
+
+        private void Ride(Vector3[] line, float gone)
+        {
+            for (int i = 1; i < line.Length; i++)
+            {
+                Vector3 way = line[i] - line[i - 1];
+                float length = way.magnitude;
+                if (gone > length && i < line.Length - 1)
+                {
+                    gone -= length;
+                    continue;
+                }
+                wagon.transform.position = line[i - 1] + way * Mathf.Clamp01(gone / length);
+                wagon.transform.rotation = Quaternion.Slerp(wagon.transform.rotation, Facing(way), 1f - Mathf.Exp(-9f * Time.deltaTime));
+                return;
+            }
+        }
+
+        // O vagonete espera quem está no trilho, para não empurrar nem prender ninguém.
+        private bool InTheWay(Vector3[] line, float gone, int way)
+        {
+            Vector3 ahead = Point(line, gone + way * .7f);
+            bool close = Flat(Player.position, ahead) < Clearance && Mathf.Abs(Player.position.y - Floor) < 2f;
+            if (close && !warned) Dialogue.Tell("O vagonete quer passar. Sai do trilho.");
+            warned = close;
+            return close;
+        }
+
+        private static Vector3 Point(Vector3[] line, float gone)
+        {
+            for (int i = 1; i < line.Length; i++)
+            {
+                Vector3 way = line[i] - line[i - 1];
+                float length = way.magnitude;
+                if (gone <= length || i == line.Length - 1) return line[i - 1] + way * (gone / length);
+                gone -= length;
+            }
+            return line[0];
+        }
+
+        private void Update()
+        {
+            if (earthTaken && heardMaura && Time.time >= nextLook)
+            {
+                nextLook = Time.time + 2f;
+                Follow();
+            }
+            if (sided || !mine.Dentro) return;
+            float beat = .5f + .5f * Mathf.Sin(Time.time * 4f);
+            foreach ((Transform arrow, int route) in arrows)
+                if (route == Route) arrow.position = new Vector3(arrow.position.x, Floor + .14f + .05f * beat, arrow.position.z);
+        }
+
+        // A ilhota
+
+        private void TakeEarth()
+        {
+            if (earthTaken) return;
+            earthTaken = true;
+            Dialogue.Give(PaleEarth, "Terra clara", "Guardada: terra clara da cisterna.");
+            Board.Win("Terra clara", "Só existe onde passa a água da cisterna", Player.position);
+            Follow();
+        }
+
+        internal override IEnumerable<(string Name, Action Go)> Rehearsals
+        {
+            get
+            {
+                yield return ("M04: pé de cabra e mina aberta", () =>
+                {
+                    if (!Dialogue.Has(Crowbar)) Dialogue.Give(Crowbar, "Pé de cabra");
+                    crowbar.SetActive(false);
+                    while (!MineOpen) PullPlank();
+                });
+                yield return ("M04: galeria norte livre", () =>
+                {
+                    if (sided) return;
+                    upright = turned[0] = turned[1] = true;
+                    StartCoroutine(Roll());
+                });
+            }
+        }
+    }
+}
