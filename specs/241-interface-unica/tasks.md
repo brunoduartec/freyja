@@ -55,3 +55,20 @@
 **Também mudou.** Os canteiros da horta não existem na cena, por isso os terraços saem vazios no desenho. Um lugar conta como visitado a 8 m, contra 7 m antes. O mapa abre no lugar mais perto quando não há destino.
 
 **Não verificado.** Controle físico e a leitura do mapa em TV ou tela pequena.
+
+## Etapa 4 · Caderno
+
+- [X] T030 Títulos dos registros e id próprio para a cena da tira azul, com testes
+- [X] T031 Fio azul, papéis e moldura em `NotebookArt`
+- [X] T032 Listas, página do registro, pergunta em aberto e confronto
+- [X] T033 Hipótese em papel pautado, com os registros ao lado
+- [X] T034 “Mostrar pista” e “Rostos” no mesmo desenho
+- [X] T035 Todas as páginas só com controle e só com teclado; missão 1 do título à C04
+- [X] T036 Capturas em 1280×720, 1920×1080 e 2560×1080, contraste medido
+- [X] T037 Testes de Editor (422/422) e Play Mode (82/82)
+
+**Evidência, 23/12.** Só com direção e confirmar, todas as opções das seis abas e do confronto são alcançadas, com controle e com teclado simulados. Missão 1 do título à C04, com o código final, só com controle simulado (56 s) e só com teclado simulado (120 s; a volta anterior levou 72 s, e a causa da diferença no roteiro de teste não foi investigada). Correr com Shift: cerca de 5 m/s, contra 3 m/s andando. Hipótese de 794 letras: o cursor entra no fim, o texto antigo fica e a página acompanha a escrita. Capturas em 1280×720, 1920×1080 e 2560×1080 sem nada cortado. Menor contraste medido: 4,9, em lugar e dia sobre a linha escolhida, antes de essa tinta ser escurecida.
+
+**Também mudou.** Entrar no campo de hipótese pelo teclado selecionava tudo, e a primeira letra apagava o texto. A aba “Depoimentos” era cortada quando aberta. Fixar um registro não troca mais de página sozinho ao mudar de aba.
+
+**Não verificado.** Controle físico e leitura em TV ou tela pequena.
