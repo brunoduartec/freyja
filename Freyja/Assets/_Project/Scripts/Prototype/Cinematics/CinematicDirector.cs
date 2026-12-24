@@ -241,6 +241,7 @@ namespace Freyja.Prototype.Cinematics
                 yield return null;
             }
 
+            if (skipped) take.Finish();
             var lingering = new List<NpcActivityController>();
             foreach (CinematicScript.Actor role in script.Actors)
                 if (role.Stays && take.Actor(role.Role) is { } actor) Settle(role.Role, cast[role.Role], actor.transform, role.Leaves ? null : lingering);
@@ -298,7 +299,7 @@ namespace Freyja.Prototype.Cinematics
         {
             if (role == "Nilo")
             {
-                if (panels.Player.TryGetComponent(out CaisPlayerController player)) player.ResetTo(spot.position, spot.rotation);
+                if (panels.Player.TryGetComponent(out CaisPlayerController player)) player.ResetTo(Footing(spot.position), spot.rotation);
                 return;
             }
             var routine = original.GetComponentInParent<NpcActivityController>();
@@ -309,6 +310,30 @@ namespace Freyja.Prototype.Cinematics
                 routine.transform.position = spot.position;
             routine.transform.rotation = spot.rotation;
             if (cancelled && lingering == null && routine.CurrentIntent != null) routine.Resume(routine.CurrentIntent);
+        }
+
+        // A marca da cena pode estar na beira do píer: quem joga volta ao chão firme mais perto dela.
+        private static Vector3 Footing(Vector3 spot)
+        {
+            if (Stands(spot)) return spot;
+            for (float reach = .2f; reach < 1.1f; reach += .2f)
+                for (int side = 0; side < 8; side++)
+                {
+                    Vector3 place = spot + Quaternion.Euler(0f, side * 45f, 0f) * Vector3.forward * reach;
+                    if (Stands(place) && !Physics.CheckCapsule(place + Vector3.up * .5f, place + Vector3.up * 1.4f, .3f, ~0, QueryTriggerInteraction.Ignore))
+                        return place;
+                }
+            return spot;
+        }
+
+        private static bool Stands(Vector3 place)
+        {
+            for (int side = 0; side < 8; side++)
+            {
+                Vector3 edge = place + Quaternion.Euler(0f, side * 45f, 0f) * Vector3.forward * .35f + Vector3.up * .5f;
+                if (!Physics.Raycast(edge, Vector3.down, 1f, ~0, QueryTriggerInteraction.Ignore)) return false;
+            }
+            return true;
         }
 
         /// <summary>Modelos que o jogador conhece, um por papel do roteiro.</summary>

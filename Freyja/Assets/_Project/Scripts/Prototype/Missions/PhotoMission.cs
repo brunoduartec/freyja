@@ -20,7 +20,7 @@ namespace Freyja.Prototype.Missions
 
         internal static readonly Vector3 Well = new Vector3(410f, 10.28f, 10.53f), PaleSide = new Vector3(-.42f, 0f, -.91f);
         internal static readonly Vector3[] Views = { new Vector3(400.6f, 17.3f, 32.6f), new Vector3(398.1f, 7f, -4.2f), new Vector3(409.2f, 10.3f, 8.9f) };
-        private static readonly Vector3 Archive = new Vector3(415.0f, 7.99f, -7.3f);
+        private static readonly Vector3 Archive = new Vector3(413.34f, 7.99f, -9.58f);
 
         // Rumo de cada marca, visto do ponto certo: telhado, muro, encosta.
         private static readonly float[][] Bearings = { new[] { 215f, 330f, 95f }, new[] { 270f, 30f, 150f }, new[] { 300f, 60f, 180f } };
@@ -72,7 +72,7 @@ namespace Freyja.Prototype.Missions
         protected override void Prepare()
         {
             photosOnDesk = Item(Photos, "Três fotografias antigas", "Pegar as fotografias", Archive, 20f, "Três fotos da obra da cisterna. No verso, um nome.", "Pagina_Folha",
-                () => !Dialogue.Has(Photos), Receive, 1.8f);
+                () => !Dialogue.Has(Photos) && Dialogue.HasEntry(Count), Receive, 1.8f);
             Dialogue.Examinable(Photos, () => Dialogue.OpenScreen(new PhotoScreen(this)));
             Dialogue.Examinable(Receipt, ReadReceipt);
             Spot(() => Player.position, .5f, () => fits == 7 ? "Erguer a foto" : null, Raise, reaching: true);
@@ -111,12 +111,12 @@ namespace Freyja.Prototype.Missions
         {
             string next = Dialogue.Has(Photos) ? Solved == 3 ? pulls > 0 ? "Olhar a pedra clara na borda da cisterna." : null
                     : Solved == 0 ? "Achar na ilha o lugar de cada fotografia. Olhar as marcas na bolsa." : $"Achar o lugar das fotografias que faltam: {3 - Solved}."
-                : Dialogue.HasEntry(Count) ? "Amélia guarda fotografias antigas. Elas ficam na mesa do arquivo do salão." : null;
+                : Dialogue.HasEntry(Count) ? "Amélia guarda fotografias antigas. Elas ficam na mesa ao lado dela, no salão." : null;
             Dialogue.SetLead(Lead, next);
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : !Dialogue.Has(Photos) ? CompanionHints.Make("M03-amelia", CompanionHints.Says("Lara", "A Amélia fica no salão, no largo. Se ela não estiver, a mesa do arquivo é dela."))
+            : !Dialogue.Has(Photos) ? CompanionHints.Make("M03-amelia", CompanionHints.Says("Lara", "A Amélia fica no salão, no largo. Se ela não estiver, a mesa do caderno é dela."))
             : !matched[1] ? CompanionHints.Make("M03-fila", CompanionHints.Says("Lara", "Fila de balde pede água. Onde tem água no meio da vila?"))
             : !matched[2] ? CompanionHints.Make("M03-borda", CompanionHints.Says("Breno", "Borda redonda de pedra… isso é um poço. Tem um lá em cima, passando a oficina."))
             : !matched[0] ? CompanionHints.Make("M03-escada", CompanionHints.Says("Lara", "Aquela ponta é a torre da igreja. A escada fica atrás dela, junto da horta."))

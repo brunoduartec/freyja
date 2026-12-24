@@ -131,6 +131,18 @@ namespace Freyja.Prototype.Cinematics
             shot = current;
         }
 
+        /// <summary>Cena pulada: cada ator já está onde terminaria, e não no meio do caminho.</summary>
+        internal void Finish()
+        {
+            foreach (CinematicScript.Beat beat in script.Beats)
+            {
+                CinematicActor actor = Actor(beat.Role);
+                if (actor == null) continue;
+                if (beat.Kind == CinematicScript.Move.Walk) actor.Arrive(Ground(At(beat.Target)));
+                else if (beat.Kind == CinematicScript.Move.Turn) actor.transform.rotation = Quaternion.Euler(0f, turn.eulerAngles.y + beat.Yaw, 0f);
+            }
+        }
+
         public CinematicActor Actor(string role) => actors.TryGetValue(role, out CinematicActor actor) ? actor : null;
 
         private Transform Place(CinematicScript.Prop prop)

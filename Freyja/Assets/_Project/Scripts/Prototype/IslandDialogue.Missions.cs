@@ -16,6 +16,9 @@ namespace Freyja.Prototype
         internal MissionBoard Missions => cinematics != null ? cinematics.Missions : null;
         internal bool ScreenOpen => openScreen != null;
 
+        /// <summary>A missão pede algo aqui, tão perto quanto esta pista: o botão é dela.</summary>
+        internal bool TaskNearer(Vector3 clue) => nearbySpot?.Label != null && MissionSpot.Wins(player.position, nearbySpot.Place, clue);
+
         // Uma pessoa mais à frente do que o objeto fica com o botão.
         private MissionSpot FindMissionSpot(bool alone)
         {

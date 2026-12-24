@@ -224,6 +224,15 @@ namespace Freyja.Prototype.Cinematics
 
         public void Bow() => looking = bowed = true;
 
+        /// <summary>Chega de uma vez, virado para onde andaria.</summary>
+        internal void Arrive(Vector3 destination)
+        {
+            Vector3 way = Vector3.ProjectOnPlane(destination - transform.position, Vector3.up);
+            walkSeconds = 0f;
+            transform.position = destination;
+            if (way.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(way);
+        }
+
         public void Walk(Vector3 destination, float seconds)
         {
             walkFrom = transform.position;

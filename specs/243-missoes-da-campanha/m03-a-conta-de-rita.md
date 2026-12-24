@@ -7,7 +7,7 @@
 ## O que o jogador faz
 
 1. Examina o aviso no cais e a tira na manga de Ivo. Mostra o visto a Nuno para confirmar quando entregou o aviso. Confronta a conta de Rita com a versão de Luana sobre a reunião.
-2. Na sala comunitária, recebe de Amélia **três fotografias** da construção da cisterna: pessoas carregando pedras, homens erguendo a borda e crianças na fila da água. Sem Amélia por perto, elas estão na mesa do arquivo.
+2. Na sala comunitária, recebe de Amélia **três fotografias** da construção da cisterna: pessoas carregando pedras, homens erguendo a borda e crianças na fila da água. Sem Amélia por perto, elas estão na mesa ao lado do lugar dela, no salão.
 3. **Desafio.** Com a foto na mão, procura o ponto da ilha de onde ela foi tirada. Três marcas ajudam: um telhado, um muro e o contorno da encosta. No ponto certo, a imagem antiga aparece sobre a paisagem e mostra o que mudou. No ponto errado, a foto indica quais marcas já coincidem.
 4. A última foto leva à boca da cisterna. Uma pedra mais clara foi assentada depois das outras. Atrás dela está o **papel de dois furos**, com o nome dos Seixas.
 

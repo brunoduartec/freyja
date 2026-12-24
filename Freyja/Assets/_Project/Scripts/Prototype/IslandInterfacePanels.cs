@@ -97,7 +97,9 @@ namespace Freyja.Prototype
             {
                 if (session == null || !session.IsCaptured || session.IsModalOpen || player == null) return null;
                 ReadableClue clue = ClueInReach;
-                return clue != null ? clue.Action : NoticeInReach ? "Examinar aviso de embarque" : null;
+                if (clue == null && !NoticeInReach) return null;
+                if (dialogue != null && dialogue.TaskNearer(clue != null ? clue.transform.position : boardingNotice.position)) return null;
+                return clue != null ? clue.Action : "Examinar aviso de embarque";
             }
         }
 
