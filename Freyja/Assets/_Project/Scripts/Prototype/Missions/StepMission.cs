@@ -54,7 +54,7 @@ namespace Freyja.Prototype.Missions
                 Stone stone = each;
                 stone.Rest = Ground(stone.Rest);
                 stone.Body = Put("Pedra_" + stone.Shape, stone.Rest, 25f).transform;
-                Spot(() => stone.Body.position, 1.7f, () => held == null && !busy && !stone.Set ? $"Pegar a pedra {stone.Shape.ToString().ToLowerInvariant()}" : null, () => Lift(stone), reaching: true);
+                Spot(() => stone.Body.position, 1.7f, () => held == null && !busy && !stone.Set && !Board.Get<VoiceMission>().Listening ? $"Pegar a pedra {stone.Shape.ToString().ToLowerInvariant()}" : null, () => Lift(stone), reaching: true);
             }
             for (int i = 0; i < Gaps.Length; i++)
             {

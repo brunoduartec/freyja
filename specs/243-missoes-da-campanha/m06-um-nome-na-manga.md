@@ -1,6 +1,6 @@
 # M06 · Um nome na manga
 
-**Do dia 2 em diante · Proposta.** Liga a acusação aos Seixas ao que a água realmente mostra. A [C12](../237-cinematics-ate-o-fim/tasks.md) hoje mostra Dalva se oferecendo depois da C11.
+**Do dia 2 em diante · Jogável em 24/12, aguardando avaliação.** Liga a acusação aos Seixas ao que a água realmente mostra. A [C12](../237-cinematics-ate-o-fim/tasks.md) hoje mostra Dalva se oferecendo depois da C11.
 
 **Dungeon:** andar das bombas · **Item:** manivela · **Desafio:** esvaziar o ramal inundado
 

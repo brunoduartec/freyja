@@ -166,8 +166,11 @@ namespace Freyja.Prototype
             NotebookArt.Thread(sheet.x + 44f, sheet.y + 76f, sheet.width - 88f);
         }
 
-        internal float ScreenTextHeight(string text, float width, bool small = false) =>
-            (small ? paperSmall : paperBody).CalcHeight(new GUIContent(text), width);
+        internal float ScreenTextHeight(string text, float width, bool small = false)
+        {
+            InitializeNotebookStyles();
+            return (small ? paperSmall : paperBody).CalcHeight(new GUIContent(text), width);
+        }
 
         /// <summary>Escreve e devolve a altura usada.</summary>
         internal float ScreenText(Rect area, string text, bool small = false, bool struck = false)

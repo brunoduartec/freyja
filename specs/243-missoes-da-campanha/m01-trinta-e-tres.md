@@ -1,6 +1,6 @@
 # M01 · Trinta e três
 
-**Prólogo · Volta guiada entregue. O degrau é proposta.** [Spec 233](../233-primeira-missao-guiada/spec.md) · [Validação](../233-primeira-missao-guiada/tasks.md)
+**Prólogo · Volta guiada entregue. Degrau jogável em 24/12, aguardando avaliação.** [Spec 233](../233-primeira-missao-guiada/spec.md) · [Validação](../233-primeira-missao-guiada/tasks.md)
 
 **Item:** cunha de Ivo · **Desafio:** assentar o degrau
 

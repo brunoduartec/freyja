@@ -1,6 +1,6 @@
 # M04 · O menino das estações
 
-**Do dia 1 em diante · Proposta.** O caso de Celina põe a crença da vila em confronto com datas, contagens e relatos. Joaquim mora na ilhota, que só se alcança por baixo da terra. Esta missão conclui a etapa 3 da [235](../235-dungeon-da-mina/tasks.md).
+**Do dia 1 em diante · Jogável em 24/12, aguardando avaliação.** O caso de Celina põe a crença da vila em confronto com datas, contagens e relatos. Joaquim mora na ilhota, que só se alcança por baixo da terra. Esta missão conclui a etapa 3 da [235](../235-dungeon-da-mina/tasks.md).
 
 **Dungeon:** galerias da mina · **Item:** pé de cabra · **Desafio:** atravessar pelos marcos e soltar o vagonete
 

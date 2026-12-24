@@ -1,6 +1,6 @@
 # M05 · A voz de Ivo
 
-**Dia 2 · Proposta.** A voz ouvida da escola sugere Ivo. O jogador descobre de onde ela sai e reconhece o desvio de Luana antes de decidir a quem entregar o lagarto. A [C11 e a cura de Luana](../237-cinematics-ate-o-fim/tasks.md) estão montadas.
+**Dia 2 · Jogável em 24/12, aguardando avaliação.** A voz ouvida da escola sugere Ivo. O jogador descobre de onde ela sai e reconhece o desvio de Luana antes de decidir a quem entregar o lagarto. A [C11 e a cura de Luana](../237-cinematics-ate-o-fim/tasks.md) estão montadas.
 
 **Item:** etiqueta riscada · **Desafios:** localizar a voz e cercar o lagarto
 

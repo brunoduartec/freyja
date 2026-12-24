@@ -1,6 +1,6 @@
 # M03 · A conta de Rita
 
-**Dia 1 · Proposta.** Nilo investiga como o nome de Ivo virou uma ordem de partida e encontra o primeiro papel da água. O [evento da tira azul](../237-cinematics-ate-o-fim/tasks.md) já acontece na escadaria.
+**Dia 1 · Jogável em 24/12, aguardando avaliação.** Nilo investiga como o nome de Ivo virou uma ordem de partida e encontra o primeiro papel da água. O [evento da tira azul](../237-cinematics-ate-o-fim/tasks.md) já acontece na escadaria.
 
 **Itens:** três fotografias antigas e o papel de dois furos · **Desafio:** achar o lugar de cada foto
 

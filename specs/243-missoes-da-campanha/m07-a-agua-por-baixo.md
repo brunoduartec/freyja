@@ -1,6 +1,6 @@
 # M07 · A água por baixo
 
-**Dia 3 · Proposta.** O barco chega cedo e Artur o dispensa enquanto Ivo está possuído. Hoje o lagarto aparece na horta alta, a cura libera C14 e a volta ao cais pode disparar C15. [Base das cenas](../237-cinematics-ate-o-fim/tasks.md)
+**Dia 3 · Jogável em 24/12, aguardando avaliação.** O barco chega cedo e Artur o dispensa enquanto Ivo está possuído. Hoje o lagarto aparece na horta alta, a cura libera C14 e a volta ao cais pode disparar C15. [Base das cenas](../237-cinematics-ate-o-fim/tasks.md)
 
 **Itens:** manivela e terra clara · **Desafio:** as comportas da calha, contra o pôr do sol
 

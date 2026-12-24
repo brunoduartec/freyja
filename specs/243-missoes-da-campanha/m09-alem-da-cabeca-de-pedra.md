@@ -1,6 +1,6 @@
 # M09 · Além da cabeça de pedra
 
-**Quarto amanhecer · Epílogo, proposta.** A [C18](../237-cinematics-ate-o-fim/tasks.md) já mostra Vítor atravessando e voltando e Ivo partindo por escolha. A ficha põe o jogador nessa travessia, conquistada na [M08](m08-o-avesso-do-aviso.md).
+**Quarto amanhecer · Epílogo. Jogável em 24/12, aguardando avaliação.** A [C18](../237-cinematics-ate-o-fim/tasks.md) já mostra Vítor atravessando e voltando e Ivo partindo por escolha. A ficha põe o jogador nessa travessia, conquistada na [M08](m08-o-avesso-do-aviso.md).
 
 **Desafio:** conduzir o barco além da cabeça de pedra
 

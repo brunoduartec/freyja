@@ -1,6 +1,6 @@
 # M02 · O caderno aberto
 
-**Dia 1 · Busca e entrega jogáveis. A isca e a aproximação são proposta.** [Folha](../231-folha-rasgada/tasks.md) · [Caio](../232-caio-na-horta/tasks.md) · [Busca](../236-lagarto-na-mao/tasks.md) · [Entrega](../237-cinematics-ate-o-fim/tasks.md)
+**Dia 1 · Busca, isca, aproximação e entrega jogáveis em 24/12, aguardando avaliação.** [Folha](../231-folha-rasgada/tasks.md) · [Caio](../232-caio-na-horta/tasks.md) · [Busca](../236-lagarto-na-mao/tasks.md) · [Entrega](../237-cinematics-ate-o-fim/tasks.md)
 
 **Item:** fruta madura · **Desafio:** chegar perto do lagarto sem assustá-lo
 

@@ -444,7 +444,7 @@ namespace Freyja.Prototype.Missions
     {
         private readonly Action matched;
         private bool turned = true, done;
-        private int row = -1, column = 1;
+        private int row = 1, column = 1;
 
         internal HolesScreen(Action matched) => this.matched = matched;
         internal bool Fits => !turned && row == 0 && column == 0;
@@ -472,8 +472,8 @@ namespace Freyja.Prototype.Missions
             Punch(receipt.x + 180f, edge, Fits);
 
             float x = sheet.xMax - 208f, top = order.y;
-            foreach ((string label, Action act) in new (string, Action)[] { ("Virar a folha", () => turned = !turned), ("Subir", () => row = Mathf.Max(-1, row - 1)),
-                         ("Descer", () => row = Mathf.Min(1, row + 1)), ("Para a esquerda", () => column = Mathf.Max(-1, column - 1)), ("Para a direita", () => column = Mathf.Min(1, column + 1)) })
+            foreach ((string label, Action act) in new (string, Action)[] { ("Virar a folha", () => turned = !turned), ("Subir", () => row = Mathf.Max(0, row - 1)),
+                         ("Descer", () => row = Mathf.Min(2, row + 1)), ("Para a esquerda", () => column = Mathf.Max(-1, column - 1)), ("Para a direita", () => column = Mathf.Min(1, column + 1)) })
             {
                 Action move = act;
                 Owner.ScreenOption(new Rect(x, top, 164f, 34f), label, () => Move(move));

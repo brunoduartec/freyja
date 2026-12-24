@@ -1,6 +1,6 @@
 # M08 · O avesso do aviso
 
-**Dia 3 · Proposta.** Hoje o segredo de Joaquim basta para disparar a [festa C17](../237-cinematics-ate-o-fim/tasks.md). A missão usa o segredo para abrir a preparação, com contribuições voluntárias. [Regra da festa no GDD](../../GDD.md#origem-da-maldição-e-condição-de-encerramento)
+**Dia 3 · Jogável em 24/12, aguardando avaliação.** Hoje o segredo de Joaquim basta para disparar a [festa C17](../237-cinematics-ate-o-fim/tasks.md). A missão usa o segredo para abrir a preparação, com contribuições voluntárias. [Regra da festa no GDD](../../GDD.md#origem-da-maldição-e-condição-de-encerramento)
 
 **Itens:** chave da sala, chave da cisterna e gravação de Rosa · **Desafio:** acender o caminho antes de escurecer
 

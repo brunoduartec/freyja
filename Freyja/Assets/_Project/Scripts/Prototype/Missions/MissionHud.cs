@@ -27,6 +27,7 @@ namespace Freyja.Prototype.Missions
             HudPlate.Rounded(bounds, HudPlate.Fill, 5f);
             icon = HudPlate.Area("Ícone", bounds, new Vector2(0f, .5f), new Vector2(Pad, 2f), Vector2.one * IconSize).gameObject.AddComponent<RawImage>();
             icon.raycastTarget = false;
+            icon.enabled = false;
             text = HudPlate.Label("Texto", bounds, 24, HudPlate.Ink);
             rail = Bar("Trilho", new Color(HudPlate.Ink.r, HudPlate.Ink.g, HudPlate.Ink.b, .2f));
             bar = Bar("Barra", Gold);

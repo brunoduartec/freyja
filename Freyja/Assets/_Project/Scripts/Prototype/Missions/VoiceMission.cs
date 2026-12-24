@@ -32,6 +32,7 @@ namespace Freyja.Prototype.Missions
 
         private bool Today => Campaign.Day == 2 && Clock.Hour >= 8f && Clock.Hour < 17.5f;
         internal bool Solved => solved;
+        internal bool Listening => listening >= 0;
         // Sem a escuta, a cena ainda acontece mais tarde.
         internal override bool Holds(string scene) => scene == Scene && !solved && !Dialogue.Has(Label) && Clock.Hour < 15f;
 
