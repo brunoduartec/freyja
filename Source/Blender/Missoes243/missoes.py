@@ -493,6 +493,43 @@ def Balde(s):
     s.loop(.165, .016, "iron", 10, at=(0, 0, .2))
 
 
+def Leito(s):
+    # Fundo do ramal da mina, na planta da gruta (origem em x 390,3 e z 0). O canal antigo corre no meio.
+    import random
+    r = random.Random(6)
+    way = [(386.0, -3.9), (390.3, 0.0), (396.5, 2.4), (400.0, 4.6)]
+    pts = [(-(x - 390.3), -z) for x, z in way]
+    for k, ((x0, y0), (x1, y1)) in enumerate(zip(pts, pts[1:])):
+        long = math.hypot(x1 - x0, y1 - y0)
+        turn = math.degrees(math.atan2(y1 - y0, x1 - x0)) - 90
+        a = math.radians(turn)
+        def at(u, v, z):
+            return (x0 + (x1 - x0) * u / long + math.cos(a) * v, y0 + (y1 - y0) * u / long + math.sin(a) * v, z)
+        s.box((3.1, long + .7, .1), at(long / 2, 0, -.09), "rock_dark", turn=(0, 0, turn))
+        u = .3
+        while u < long - .1:
+            for v in (-1.12, -.70, .70, 1.12):
+                s.box((.40 * r.uniform(.85, 1), .62 * r.uniform(.8, 1), .08), at(u + r.uniform(-.08, .08), v, -.035 + r.uniform(-.015, .015)),
+                      r.choice(["rock_dark", "stone_dark", "rock_dark", "rock", "moss"]), turn=(0, 0, turn + r.uniform(-6, 6)))
+            if k < 2:
+                for v in (-.36, .36):
+                    s.box((.16, .60, .14), at(u, v, .0), r.choice(["stone", "stone_dark", "stone"]), turn=(0, 0, turn + r.uniform(-2, 2)))
+            u += .66
+
+
+def Soleira(s):
+    # Degrau de pedra que separa dois trechos.
+    for k, x in enumerate((-1.15, -.58, 0, .58, 1.15)):
+        s.box((.56, .36, .34 + .03 * (k % 2)), (x, .03 * (k % 2), .17), ["stone", "stone_dark", "stone_dark", "stone_dark", "stone_dark", "stone_dark"] if k % 2 else "stone_dark")
+
+
+def Ordem(s):
+    s.prism([(-.16, -.13), (.16, -.12), (.15, .13), (-.15, .12)], 0, .012, ["paper_shade", "paper", "paper"])
+    for x in (-.05, .05):
+        s.tube([(.013, .0121), (.013, .0145)], 6, "ink", at=(x, .095, 0))
+    s.tube([(.035, .0121), (.028, .026)], 8, "red", at=(.08, -.07, 0))
+
+
 def Anel(s):
     # Lugar de parar, no chão.
     s.loop(.62, .035, ["gold", "flame", "brass"], 20, at=(0, 0, .03))
@@ -523,7 +560,7 @@ THINGS.update({"Chave_Sala": key("brass", "wood", "round"), "Chave_Cisterna": ke
 ITEMS = {"Fruta": (0, 0, 0), "Etiqueta": (40, 0, -20), "Manivela": (0, 0, 55), "Barro": (0, 0, 0), "Terra_Clara": (0, 0, 0), "Cunha": (0, 0, -40),
          "Pedra_Redonda": (0, 0, 0), "Pedra_Triangular": (0, 0, 0), "Pedra_Quadrada": (0, 0, 20), "Papel_Dobrado": (40, 0, -12), "Foto": (40, 0, -12),
          "Chave_Sala": (40, 0, 35), "Chave_Cisterna": (40, 0, 35), "Gravador": (10, 0, -20), "Acendedor": (0, 42, 0), "Lista": (40, 0, -12),
-         "Pe_De_Cabra": (0, -35, 0), "Registro_Roda": (0, 0, 20), "Chama": (0, 0, 0), "Vagonete": (0, 0, -30), "Tampa": (0, 0, -30)}
+         "Pe_De_Cabra": (0, -35, 0), "Registro_Roda": (0, 0, 20), "Chama": (0, 0, 0), "Vagonete": (0, 0, -30), "Tampa": (0, 0, -30), "Ordem": (40, 0, -12)}
 
 
 def export(thing):
