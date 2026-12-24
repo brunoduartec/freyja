@@ -17,9 +17,10 @@
 - [x] Integrada à `main` em 23/12, a pedido do usuário. [Antes e depois](../../output/Paredes239/Etapa3/index.html).
 
 ## Etapa 4 · Gomes, Marçal (Artur), Marçal (Raul), Pires e Seixas
-- [ ] T10 Aplicar nas cinco. Na Seixas, nenhuma marca de cano ou calha.
-- [ ] T11 Mesmas verificações e entrega.
+- [x] T10 Aplicada nas cinco: 123 painéis, 36 rebocos, de 580 a 1.142 triângulos e uma textura por casa. Rodar de novo não muda nada, e as seis casas anteriores ficaram idênticas. Na Seixas não há marca de cano nem de calha, só chuva sob o beiral. A Pires tem um andar e nunca passou pela paleta: o menu separa a face de fora da empena sozinho.
+- [x] T11 Play Mode às 11h, 17h, 18h e 21h sem repetição, emenda ou linha entre andares. Às 18h o sol do jogo já se pôs; por isso o entardecer foi conferido às 17h, também nas cinco casas da etapa 3 e no largo. Recorte nos dois andares e atrás das casas, às 11h e às 21h, com 0 peças diferentes na volta. Draw calls às 11h: Gomes 8.030 → 7.775, Artur 9.748 → 9.438, Raul 8.897 → 8.683, Pires 10.097 → 9.834, Seixas 8.192 → 8.042, largo 9.001 → 8.984. Console sem erro novo. Editor 417/417 e Play Mode 82/83, com o pulado de sempre. Aprovada em 23/12. [Antes e depois](../../output/Paredes239/Etapa4/index.html).
 
 ## Etapa 5 · Igreja, Salão, Venda, Padaria e Armazém
-- [ ] T12 Separar a face externa e ler os volumes do JSON.
-- [ ] T13 Aplicar nos cinco, com as mesmas verificações, e entrega.
+- [x] T12 O menu separa sozinho a face externa e lê os volumes do JSON: nave, torre e sacristia da Igreja, cada um com a sua altura. Falhas que sobem da parede para a empena ficam numa grade só, cortada na linha do telhado.
+- [x] T13 Aplicada nos cinco: 153 painéis, 28 rebocos, de 574 a 1.730 triângulos e uma textura por prédio. Rodar de novo não muda nada, e as onze casas ficaram idênticas. Play Mode às 11h, 17h, 18h e 21h sem repetição, emenda ou linha. Recorte dentro, atrás e ao lado, às 11h e às 21h, com 0 peças diferentes na volta. Draw calls às 11h: Igreja 15.753 → 15.382 (vista com a torre), Salão 8.873 → 8.746, Venda 8.707 → 8.673, Padaria 5.853 → 5.798, Armazém 9.722 → 9.638, largo 8.973 → 8.947; nenhuma das 68 medidas subiu. Console sem erro novo. Editor 417/417 e Play Mode 83/83. Aprovada em 24/12. [Antes e depois](../../output/Paredes239/Etapa5/index.html).
+- [x] Etapas 4 e 5 integradas à `main` em 24/12, a pedido do usuário. Spec concluída.

@@ -13,11 +13,12 @@
 ## Por etapa
 
 - **3 e 4 (casas).** Acrescentar a casa à tabela do menu. Gomes e Seixas têm o térreo de pedra já na pintura. Pires tem um andar.
-- **5 (prédios).** Separar antes a face de fora da de dentro, como o `Split()` da 195, e ler `origem`, `eixo`, `base` e `alto` do JSON. Torre e sacristia da Igreja entram como volumes próprios.
+- **5 (prédios).** O menu separa a face de fora da de dentro, como o `Split()` da 195, e lê `origem`, `eixo`, `base` e `alto` do JSON. Torre e sacristia da Igreja entram como volumes próprios. As paredes de um prédio somem todas juntas, então um painel por face leva também o lado de dentro e os outros ficam sem material. Com só o reboco junto, os draw calls subiam.
 - **Depois da 242 na `main`:** rodar `Freyja/Casas/Refazer interiores ocultos` a cada etapa e salvar a cena.
 
 ## Riscos
 
 - **Luz à noite.** A Unity usa até quatro luzes por pixel em cada objeto. Os dois andares guardam a caixa da face inteira, para escolherem as mesmas luzes. Sem isso, a parede muda de cor na divisa dos andares. Conferir em cada casa com lampião e janela acesa.
-- **Por dentro, em cenas em perspectiva,** um painel por face pode receber outra luz. Na Nogueira, a diferença ficou em até 1,2% dos pixels, sempre fraca. Na parede da esquerda da Batista, à noite, há um degrau leve entre dois painéis. Na câmera do jogo não aparece, porque as paredes somem.
+- **Por dentro, em cenas em perspectiva,** um painel por face pode receber outra luz. Na Nogueira, a diferença ficou em até 1,2% dos pixels, sempre fraca. Na parede da esquerda da Batista e na do Raul, à noite, há um degrau de luz entre painéis. No jogo não aparece: com Nilo dentro, as paredes somem, também na câmera em perspectiva da entrega (conferido na casa do Raul).
+- **Ao regravar uma malha,** `CopySerialized` não reenvia os vértices à placa de vídeo, e a parede aparece errada até o Editor reabrir. O menu força o reenvio.
 - `Tools/PaletaCasas195/Aplicar.cs` desfaz a pintura. Se for preciso rodá-lo, rodar `Freyja/Paredes` depois.

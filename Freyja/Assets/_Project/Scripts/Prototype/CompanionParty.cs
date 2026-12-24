@@ -80,6 +80,15 @@ namespace Freyja.Prototype
         internal bool Has(Transform resident) => resident != null &&
             Array.Exists(companions, friend => friend.Following && friend.Root == resident);
 
+        /// <summary>Anda com Nilo, ou na frente dele até o largo, e está perto o bastante para falar.</summary>
+        internal bool CanTalk(string name, Vector3 nilo, float distance)
+        {
+            Companion friend = Array.Find(companions, other => other.Name == name);
+            return friend != null && friend.Root != null && friend.Root.gameObject.activeInHierarchy &&
+                (friend.Following || friend.Lent) && !scenes.Busy(friend.Name) &&
+                (friend.Root.position - nilo).sqrMagnitude <= distance * distance;
+        }
+
         /// <summary>Some com os dois nas cenas: quem tem papel aparece pela cópia.</summary>
         internal IEnumerable<Transform> Bodies()
         {
