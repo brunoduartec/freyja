@@ -283,10 +283,10 @@ namespace Freyja.Prototype.Missions
             float alpha = age < 1.6f ? Mathf.SmoothStep(0f, 1f, age / 1.6f) : .62f + .38f * Mathf.Cos((age - 1.6f) * 1.3f);
             PhotoScreen.Print(new Rect(frame.x * scale, frame.y * scale, frame.width * scale, frame.height * scale), photo, alpha);
             if (age < 1.2f) return;
-            float tall = Owner.ScreenTextHeight(change, 560f) + 36f;
+            float tall = Owner.ScreenTextHeight(change, 540f) + 36f;
             var note = new Rect(width * .5f - 300f, height - tall - 66f, 600f, tall);
             IslandUiArt.Page(note, false);
-            Owner.ScreenText(new Rect(note.x + 20f, note.y + 18f, 560f, 0f), change);
+            Owner.ScreenText(new Rect(note.x + 36f, note.y + 18f, 540f, 0f), change);
             Owner.ScreenBack(width, note.yMax + 14f, "Guardar a foto");
         }
 
