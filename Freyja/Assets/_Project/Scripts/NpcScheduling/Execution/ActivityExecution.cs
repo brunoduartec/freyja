@@ -19,7 +19,7 @@ namespace Freyja.NpcScheduling.Execution
         private int candidateIndex, waypointIndex, stepIndex;
         private double lastOperationalSeconds, stepStartedSeconds, startedSeconds;
         private int lastGameMinute;
-        private bool initialized, occupied, waitStarted, scheduleEndedNormally, operationCancelPending, stopRequested;
+        private bool initialized, occupied, waitStarted, scheduleEndedNormally, operationCancelPending, stopRequested, operationLasts;
         private readonly IActivityStopPorts stopPorts;
         private string reason, effectiveTarget;
         // spec 132 (FR-005): detalhe do find_target sem candidato (instância × região, capability); vai no passo do evento, não no ReasonCode.
@@ -86,7 +86,7 @@ namespace Freyja.NpcScheduling.Execution
                 if(outcome==OperationStatus.Cancelled){Cancel(reason??"operation_cancelled",operationalSeconds,gameTime);break;}
                 Emit(ExecutionEventKind.StepCompleted,step.Action,null);
                 bool repeatWander=recipe.ActivityId=="wander"&&step.Action=="wait"&&step.Until=="duration"&&!HasExpired(intent,gameTime);
-                stepIndex=repeatWander?1:stepIndex+1; operation=null; stepStartedSeconds=0;waitStarted=false;
+                stepIndex=repeatWander?1:stepIndex+1; operation=null; operationLasts=false; stepStartedSeconds=0;waitStarted=false;
                 if(stepIndex<recipe.Steps.Count)Emit(ExecutionEventKind.StepStarted,recipe.Steps[stepIndex].Action,null);
             }
             return Snapshot;
@@ -171,6 +171,7 @@ namespace Freyja.NpcScheduling.Execution
                     {reason="studio_action_needs_schedule_end";return OperationStatus.Failed;}
                     operation=ports.Begin(step.Action,intent.NpcId,ExecutionId,target,point,step.Animation,now);
                     if(operation==null){reason="operation_not_started";return OperationStatus.Failed;}
+                    operationLasts=stopPorts!=null&&ports is IActivityLastingPorts lasting&&lasting.LastsUntilStop(operation);
                     State=step.Action=="move_to"?ActivityState.Moving:ActivityState.Executing;
                     if(IsScheduleStopStep(stepIndex)&&HasExpired(intent,gameTime)&&!stopRequested&&stopPorts!=null)
                         stopRequested=stopPorts.RequestStop(operation,intent.NpcId,ExecutionId,now);
@@ -255,7 +256,7 @@ namespace Freyja.NpcScheduling.Execution
             return all;
         }
         private bool IsScheduleStopStep(int index)
-        {return index<recipe.Steps.Count&&recipe.Steps[index].Action=="play_animation"&&recipe.Steps[index].Until=="schedule_end";}
+        {return index<recipe.Steps.Count&&recipe.Steps[index].Action=="play_animation"&&(recipe.Steps[index].Until=="schedule_end"||index==stepIndex&&operationLasts);}
         private string CurrentToken(){return resources.Count==0?null:resources[resources.Count-1];}
         private OperationStatus PollPoseRestore(double now)
         {

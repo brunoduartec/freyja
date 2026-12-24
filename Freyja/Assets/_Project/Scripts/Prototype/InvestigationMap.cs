@@ -35,6 +35,7 @@ namespace Freyja.Prototype
             new("Venda", "A banca fica no lado oeste do largo.", new(391.4f, 6.8f, 1.3f), -26f, 16f),
             new("Degraus", "A escadaria sobe do largo para a igreja.", new(405.5f, 8f, 7f), 10f, -34f),
             new("Horta", "A horta fica ao lado da casa dos Neves. Mauro também cuida da roça, a leste do largo.", new(380.8f, 18.5f, 28.7f), -62f, -8f),
+            new("Roça", "O campo grande fica a leste do largo, depois da casa dos Seixas.", new(448f, 7.1f, .5f), 22f, 26f),
             new("Salão comunitário", "A escola e o salão ficam no lado leste do largo.", new(413.2f, 6.8f, -5f), 70f, 10f, "Salão\ncomunitário"),
             new("Casa dos Batista", "Ivo, Helena e Luana moram no alto da trilha a oeste do largo.", new(369.2f, 15.4f, 23f), -80f, 26f, "Casa dos\nBatista"),
             new("Igreja", "Fica no alto dos degraus, acima do largo.", new(395.2f, 13.8f, 21f), 8f, -58f),

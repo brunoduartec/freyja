@@ -155,4 +155,11 @@ namespace Freyja.NpcScheduling.Execution
         /// <summary>Asks the running operation to finish at its next safe point. Repeated calls are no-ops and return true.</summary>
         bool RequestStop(ActivityOperation operation, string npcId, string executionId, double nowSeconds);
     }
+
+    /// <summary>
+    /// Optional (spec 245): a workplace can keep a play-once action going, so the craft lasts for the whole shift.
+    /// The schedule end then asks it to stop, as with until "schedule_end".
+    /// </summary>
+    public interface IActivityLastingPorts
+    { bool LastsUntilStop(ActivityOperation operation); }
 }

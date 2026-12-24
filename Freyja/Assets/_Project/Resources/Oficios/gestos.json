@@ -29,7 +29,7 @@
 {"post": "vida_reparo", "activity": "", "npc": "", "craft": "aplaina", "x": 0, "y": 0.88, "z": 0.56, "seat": 0, "seatZ": 0},
 {"post": "vida_lampiao_largo", "activity": "", "npc": "", "craft": "conserta_lampiao", "x": 0, "y": 0.48, "z": 0.44, "seat": 0, "seatZ": 0},
 {"post": "vida_lampiao_igreja", "activity": "", "npc": "", "craft": "conserta_lampiao", "x": 0, "y": 0.48, "z": 0.44, "seat": 0, "seatZ": 0},
-{"post": "vida_cisterna", "activity": "", "npc": "", "craft": "conserta_registro", "x": 0.12, "y": 0.47, "z": 0.4, "seat": 0, "seatZ": 0},
+{"post": "vida_cisterna", "activity": "", "npc": "", "craft": "conserta_registro", "x": 0.12, "y": 0.47, "z": 0.36, "seat": 0, "seatZ": 0},
 {"post": "vida_cozinha", "activity": "", "npc": "", "craft": "mexe_panela", "x": 0.08, "y": 0.79, "z": 0.58, "seat": 0, "seatZ": 0},
 {"post": "vida_conservas", "activity": "", "npc": "", "craft": "fecha_pote", "x": -0.02, "y": 0.92, "z": 0.47, "seat": 0, "seatZ": 0},
 {"post": "vida_roca_leiras", "activity": "", "npc": "", "craft": "capina", "x": -0.22, "y": 0.03, "z": 1.0, "seat": 0, "seatZ": 0},

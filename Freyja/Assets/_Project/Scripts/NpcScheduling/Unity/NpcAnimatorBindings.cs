@@ -93,10 +93,11 @@ namespace Freyja.NpcScheduling.Unity
             BeginCore(action, executionId, -1, out reason);
 
         // spec 128: `studio:<id>#k` toca só o trecho k. Ação com deslocamento não toca sem trecho.
-        public bool TryBeginActionPiece(StudioAction action, int piece, string executionId, out string reason) =>
-            BeginCore(action, executionId, piece, out reason);
+        // spec 245: `lasts` repete a execução até o pedido de término, mesmo em ação publicada para tocar uma vez.
+        public bool TryBeginActionPiece(StudioAction action, int piece, string executionId, out string reason, bool lasts = false) =>
+            BeginCore(action, executionId, piece, out reason, lasts);
 
-        private bool BeginCore(StudioAction action, string executionId, int piece, out string reason)
+        private bool BeginCore(StudioAction action, string executionId, int piece, out string reason, bool lasts = false)
         {
             reason = null;
             if (!isActiveAndEnabled || !animator || !animator.isActiveAndEnabled) { reason="animator_unavailable"; return false; }
@@ -125,7 +126,7 @@ namespace Freyja.NpcScheduling.Unity
             var events = action.Events;
             if (action.IsLifecycle)
             {
-                try { lifecycle = BuildLifecycle(action, indices, piece, out events); }
+                try { lifecycle = BuildLifecycle(action, indices, piece, lasts, out events); }
                 catch (ArgumentException) { reason="action_invalid"; return false; }
             }
             try
@@ -202,7 +203,7 @@ namespace Freyja.NpcScheduling.Unity
         private Transform spine;
         private float reachBlend;
         // spec 245: transição entre clipes, pés de quem trabalha em pé e chegada das mãos à coxa.
-        private const float SeatedHandsSeconds = .45f;
+        private const float SeatedHandsSeconds = .45f, LastingStopSeconds = 5f;
         private PoseBlend poseBlend;
         private NaturalStance stance;
         private float seatedBlend;
@@ -409,7 +410,7 @@ namespace Freyja.NpcScheduling.Unity
 
         // Ciclo do trecho (spec 128). Trecho sem execução roda uma vez como execução (o tempo é o mesmo da sequência).
         // Repetição só no último trecho; os trechos anteriores tocam uma vez. Eventos fora do trecho ficam para o seu trecho.
-        private static StudioActionLifecycle BuildLifecycle(StudioAction action, int[] indices, int piece, out IReadOnlyList<StudioActionEvent> usedEvents)
+        private static StudioActionLifecycle BuildLifecycle(StudioAction action, int[] indices, int piece, bool lasts, out IReadOnlyList<StudioActionEvent> usedEvents)
         {
             var count=indices.Length;
             var durations=new double[count]; var phases=new int[count];
@@ -438,10 +439,10 @@ namespace Freyja.NpcScheduling.Unity
             }
             usedEvents=used;
             var last=!pieced||action.IsLifecycle&&action.IsLastPiece(piece);
-            var mode=!last||(pieced&&!hasExecute)?"once":action.RepeatMode;
+            var mode=!last||(pieced&&!hasExecute)?"once":lasts?"until_stop":action.RepeatMode;
             var untilStop=mode=="until_stop";
             var natural=mode=="count"?action.RepeatCount:mode=="once"?1:-1;
-            return new StudioActionLifecycle(durations,phases,events.ToArray(),untilStop,natural,action.StopMaxWaitSeconds);
+            return new StudioActionLifecycle(durations,phases,events.ToArray(),untilStop,natural,lasts?LastingStopSeconds:action.StopMaxWaitSeconds);
         }
 
         // Entrega, em ordem, os eventos com tempo global até upTo; cada evento ocorre uma única vez por execução.

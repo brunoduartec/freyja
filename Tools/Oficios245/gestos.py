@@ -901,7 +901,7 @@ POSTOS = [
     posto('vida_reparo', 'aplaina', 0, .88, .56),
     posto('vida_lampiao_largo', 'conserta_lampiao', 0, .48, .44),
     posto('vida_lampiao_igreja', 'conserta_lampiao', 0, .48, .44),
-    posto('vida_cisterna', 'conserta_registro', .12, .47, .40),
+    posto('vida_cisterna', 'conserta_registro', .12, .47, .36),
     posto('vida_cozinha', 'mexe_panela', .08, .79, .58),
     posto('vida_conservas', 'fecha_pote', -.02, .92, .47),
     posto('vida_roca_leiras', 'capina', -.22, .03, 1.0),

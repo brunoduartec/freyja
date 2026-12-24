@@ -57,7 +57,7 @@ posto('vida_feira', 'studio_atender', (396.0, 7.04, -2.4), 180, chao=True)
 peca('Mesa', 0, 0, .50, contorna=True)
 posto('vida_troca', 'studio_atender', (405.2, 7.04, -6.4), 240, chao=True)
 peca('Mesa', 0, 0, .48, contorna=True)
-posto('vida_parede', 'studio_bola', (406.5, 7.04, -1.6), 90, chao=True, frente=2.48, altura=.3)
+posto('vida_parede', 'studio_bola', (407.13, 7.04, -3.5), 90, chao=True, frente=2.48, altura=.3)
 
 # ---------- salão ----------
 posto('vida_lousa', 'studio_dar_aula', (415.76, 7.175, -1.15), 90)
@@ -74,9 +74,9 @@ peca('Escada', -.45, 0, .70, 0, 11, firme=False)
 posto('vida_lampiao_igreja', 'studio_bancada', (388.71, 13.7, 16.87), 53, chao=True)
 peca('Caixote', 0, 0, .47, contorna=True)
 peca('Escada', -.45, 0, .70, 0, 11, firme=False)
-posto('vida_cisterna', 'studio_mureta', de='vida_cisterna', chao=True)
-peca('Registro', .12, 0, .40, firme=False)
-peca('Cisterna', .10, -.02, .98, contorna=True)
+posto('vida_cisterna', 'studio_mureta', (0, 0, .04), de='vida_cisterna', chao=True)
+# O registro fica no pé do poço de telhado vermelho que já está na cena.
+peca('Registro', .12, 0, .36, firme=False)
 posto('vida_cozinha', 'studio_porcoes', de='vida_cozinha', frente=.38, altura=.75, tampo=True, limpa=.42)
 posto('vida_conservas', 'studio_porcoes', de='vida_conservas', frente=.27, altura=.88, tampo=True, limpa=.45)
 posto('vida_degrau', 'studio_assentar_pedra', de='vida_degrau')
@@ -88,7 +88,8 @@ peca('Banco', 0, 0, -.02, escala=1.07)
 posto('vida_remedios', 'studio_enfermagem', (367.86, 18.425, 32.30), 180, frente=.28, altura=.70, tampo=True, limpa=.42)
 posto('vida_visita_helena', 'studio_enfermagem', (366.85, 15.68, 23.55), 54)
 peca('Caixote', 0, 0, .48, escala=1.35, firme=False)
-posto('vida_visita_clara', 'studio_enfermagem', (372.9, 9.92, 5.9), 180)
+# A sala ao norte da mesa grande não tem passagem: a visita é no cômodo ao lado da cozinha.
+posto('vida_visita_clara', 'studio_enfermagem', (374.75, 9.92, 2.9), 90)
 peca('Caixote', 0, 0, .48, escala=1.35, firme=False)
 
 # ---------- galinheiro, roça e ilhota ----------

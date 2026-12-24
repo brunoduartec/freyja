@@ -11,7 +11,7 @@ using UnityEngine.AI;
 namespace Freyja.NpcScheduling.Unity
 {
     [DisallowMultipleComponent]
-    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts, ITargetDiagnosticPorts, IPoseRestorePorts
+    public sealed class NpcUnityActivityPorts : MonoBehaviour, IActivityPorts, ITargetlessActivityPointProvider, IActivityExecutionCleanup, IActivityStopPorts, IActivityLastingPorts, ITargetDiagnosticPorts, IPoseRestorePorts
     {
         [SerializeField] private StudioAction[] studioActions = Array.Empty<StudioAction>();
         internal Transform HomePosition { get; set; }
@@ -451,7 +451,10 @@ namespace Freyja.NpcScheduling.Unity
                 operation.UntilStop=selected.IsLifecycle&&selected.RepeatMode=="until_stop"&&(!selected.HasGoto||piece>=0&&selected.IsLastPiece(piece));
                 operation.PropKey=propKey;
                 operation.KeepsProp=selected.HasGoto&&piece>=0&&!selected.IsLastPiece(piece);
-                if(!animations.TryBeginActionPiece(selected,piece,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
+                // Quem está no posto trabalha o turno todo, mesmo que a ação publicada toque uma vez só.
+                bool lasts=crafted&&selected.IsLifecycle&&selected.RepeatMode=="once"&&!selected.HasGoto;
+                operation.UntilStop|=lasts;
+                if(!animations.TryBeginActionPiece(selected,piece,token,out string failure,lasts)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
                 if(crafted)animations.BindCraft(craftPost,craft,actor);
                 if(!handsBusy && !selected.HasProp && owned)animations.BindWorkplace(claim.Pose);
                 operation.StudioActionToken=token;
@@ -567,6 +570,9 @@ namespace Freyja.NpcScheduling.Unity
 
         // Avatar humanoide válido no NPC (spec 115 FR-006). Rig diferente do de autoria não entra aqui: só avisa.
         private bool HasHumanoidAvatar()=>animations!=null&&animations.HasHumanoidAvatar;
+
+        public bool LastsUntilStop(ActivityOperation operation)=>
+            operation!=null&&operations.TryGetValue(operation.Id,out Operation active)&&active.UntilStop;
 
         public bool RequestStop(ActivityOperation operation,string requestedNpcId,string executionId,double nowSeconds)
         {

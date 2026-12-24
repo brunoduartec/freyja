@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Freyja.NpcScheduling.Execution;
 using Freyja.NpcScheduling.Unity;
 using Freyja.SmartObjects;
 using NUnit.Framework;
@@ -134,6 +135,46 @@ namespace Freyja.NpcScheduling.Tests
             string Target(WorldContextSnapshot world) => resolver.Resolve("world_mauro_neves", new GameTimeSnapshot(1, 10 * 60, 0), world).Intent.TargetId;
             Assert.That(Target(new WorldContextSnapshot("clear", null)), Is.EqualTo("vida_roca_leiras"));
             Assert.That(Target(signal), Is.EqualTo("vida_horta"));
+        }
+
+        /// <summary>Gesto publicado para tocar uma vez dura o turno, e o fim do turno pede a saída em vez de cancelar.</summary>
+        [Test]
+        public void CraftLastsForTheWholeShift()
+        {
+            var intent = new ActivityIntent("npc", "studio_plantar", "", 1, 8 * 60, 10 * 60, 1, default, "teste", "turno", null);
+            var recipe = new ActivityRecipe { ActivityId = "studio_plantar", Steps = new List<ActivityStep> { new ActivityStep { Action = "play_animation", Animation = "studio:gesto" } } };
+            foreach (bool lasts in new[] { true, false })
+            {
+                var bench = new Bench { Lasts = lasts };
+                var execution = new ActivityExecution("turno", intent, recipe, false, bench, null);
+                execution.Tick(0, new GameTimeSnapshot(1, 9 * 60, 0));
+                Assert.That(bench.Stops, Is.Zero, "ainda no turno");
+                execution.Tick(60, new GameTimeSnapshot(1, 10 * 60, 0));
+                Assert.That(bench.Stops, Is.EqualTo(lasts ? 1 : 0));
+                execution.Tick(61, new GameTimeSnapshot(1, 10 * 60, 0));
+                Assert.That(execution.State, Is.EqualTo(lasts ? ActivityState.Completed : ActivityState.Cancelled));
+            }
+        }
+
+        // Um posto que só termina o gesto quando alguém pede.
+        private sealed class Bench : IActivityPorts, IActivityStopPorts, IActivityLastingPorts
+        {
+            public bool Lasts;
+            public int Stops;
+            public IList<ActivityCandidate> FindTargets(string targetId, string capability, string npcId) => new List<ActivityCandidate>();
+            public IList<string> FindWaypoints(string regionId, string npcId) => new List<string>();
+            public bool TryReserve(ActivityCandidate candidate, string npcId, string executionId, out string token) { token = null; return false; }
+            public bool IsReservationValid(string token, string npcId, string executionId) => true;
+            public bool Occupy(string token, string npcId, string executionId) => true;
+            public bool Release(string token, string npcId, string executionId) => true;
+            public ActivityOperation Begin(string action, string npcId, string executionId, string targetId, string point, string animation, double now) =>
+                new ActivityOperation("gesto", action, targetId, point, animation, now);
+            public ActivityOperationResult Poll(ActivityOperation operation, string npcId, string executionId, double now) =>
+                Stops > 0 ? ActivityOperationResult.Succeeded() : ActivityOperationResult.Running;
+            public bool Cancel(ActivityOperation operation, string npcId, string executionId, double now) => true;
+            public bool RequiresScheduleEnd(string animation) => false;
+            public bool RequestStop(ActivityOperation operation, string npcId, string executionId, double now) { Stops++; return true; }
+            public bool LastsUntilStop(ActivityOperation operation) => Lasts;
         }
 
         private static bool IsNear(Vector3 a, Vector3 b) => Mathf.Abs(a.y - b.y) < 3f && new Vector2(a.x - b.x, a.z - b.z).magnitude <= 6f;

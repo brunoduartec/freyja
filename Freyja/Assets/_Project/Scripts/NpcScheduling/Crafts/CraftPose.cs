@@ -16,7 +16,7 @@ namespace Freyja.NpcScheduling.Unity
         private const float SeatedHips = .115f, KneeDrop = .03f, KneeThickness = .17f;
 
         private readonly Animator animator;
-        private readonly Transform hips, neck, head;
+        private readonly Transform hips, neck, head, leftToes, rightToes;
         private readonly Transform[] spine, moved;
         private readonly Quaternion[] before;
         private readonly Limb leftArm, rightArm;
@@ -35,6 +35,8 @@ namespace Freyja.NpcScheduling.Unity
             hips = Bone(HumanBodyBones.Hips);
             neck = Bone(HumanBodyBones.Neck);
             head = Bone(HumanBodyBones.Head);
+            leftToes = Bone(HumanBodyBones.LeftToes);
+            rightToes = Bone(HumanBodyBones.RightToes);
             spine = System.Array.FindAll(new[] { Bone(HumanBodyBones.Spine), Bone(HumanBodyBones.Chest), Bone(HumanBodyBones.UpperChest) }, b => b);
             leftArm = new Limb(this, true);
             rightArm = new Limb(this, false);
@@ -126,14 +128,23 @@ namespace Freyja.NpcScheduling.Unity
         // Os dois joelhos no chão, com os pés apoiados nos dedos.
         private void Kneel(ref Vector3 leftAnkle, ref Vector3 rightAnkle, ref Quaternion leftSole, ref Quaternion rightSole)
         {
+            Quaternion onToes = Quaternion.AngleAxis(52f, actor.right);
+            float leftLift = ToeLift(leftLeg, leftToes, onToes), rightLift = ToeLift(rightLeg, rightToes, onToes);
             float thigh = leftLeg.Thigh, shin = leftLeg.Shin, above = hips.position.y - leftLeg.Hip.y;
             MoveHips(actor.position + Vector3.up * (thigh * .97f + shin * KneeThickness + above) - hips.position);
-            Vector3 behind = Vector3.up * (shin * .36f) - actor.forward * (shin * .86f);
-            leftAnkle = actor.position + actor.right * Vector3.Dot(leftAnkle - actor.position, actor.right) + behind;
-            rightAnkle = actor.position + actor.right * Vector3.Dot(rightAnkle - actor.position, actor.right) + behind;
-            Quaternion onToes = Quaternion.AngleAxis(52f, actor.right);
+            Vector3 behind = -actor.forward * (shin * .86f);
+            float low = shin * .36f;
+            leftAnkle = actor.position + actor.right * Vector3.Dot(leftAnkle - actor.position, actor.right) + behind + Vector3.up * Mathf.Max(low, leftLift);
+            rightAnkle = actor.position + actor.right * Vector3.Dot(rightAnkle - actor.position, actor.right) + behind + Vector3.up * Mathf.Max(low, rightLift);
             leftSole = onToes * leftSole;
             rightSole = onToes * rightSole;
+        }
+
+        // Altura do tornozelo com que a ponta do pé virado fica tão perto do chão quanto estava de pé.
+        private float ToeLift(LegReach leg, Transform toes, Quaternion turn)
+        {
+            if (!toes) return 0f;
+            return toes.position.y - actor.position.y - (turn * (toes.position - leg.Ankle)).y;
         }
 
         private void MoveHips(Vector3 way) => hips.position += way - actor.right * Vector3.Dot(way, actor.right);
