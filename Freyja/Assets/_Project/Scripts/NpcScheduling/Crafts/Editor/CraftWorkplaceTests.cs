@@ -156,6 +156,26 @@ namespace Freyja.NpcScheduling.Tests
             }
         }
 
+        /// <summary>Quem sai com uma caixa, um cesto ou a maleta precisa ter o destino dela no turno seguinte.</summary>
+        [Test]
+        public void EveryLoadGoesToTheNextPost()
+        {
+            var trips = new HashSet<string>();
+            foreach (Agenda agenda in ReadAgendas())
+                for (int i = 1; i < agenda.entries.Length; i++)
+                    trips.Add(agenda.entries[i - 1].targetId + ">" + agenda.entries[i].targetId);
+            var document = JsonUtility.FromJson<CraftLibrary.Document>(Resources.Load<TextAsset>("Oficios/gestos").text);
+            var loads = new HashSet<string>();
+            foreach (CraftMotion motion in document.motions.Where(motion => !string.IsNullOrEmpty(motion.carries)))
+            {
+                loads.Add(motion.carries);
+                Assert.That(CraftLibrary.TryGet(motion.carries, out _), Is.True, motion.carries);
+                Assert.That(document.posts.Any(post => post.craft == motion.id && trips.Contains(post.post + ">" + motion.carriesTo)), Is.True,
+                    motion.id + " leva " + motion.carries + " a " + motion.carriesTo);
+            }
+            Assert.That(loads, Is.EquivalentTo(document.motions.Select(motion => motion.id).Where(id => id.StartsWith("leva_", StringComparison.Ordinal))));
+        }
+
         // Um posto que só termina o gesto quando alguém pede.
         private sealed class Bench : IActivityPorts, IActivityStopPorts, IActivityLastingPorts
         {

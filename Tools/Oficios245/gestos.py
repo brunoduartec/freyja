@@ -194,7 +194,7 @@ def _confere_caixa(id, leva='', para=''):
     return g
 
 
-gesto(lambda: _confere_caixa('embarca_caixa', 'leva_caixa', 'vida_venda'))
+gesto(lambda: _confere_caixa('embarca_caixa', 'leva_caixa', 'vida_entrega'))
 gesto(lambda: _confere_caixa('entrega_caixa'))
 
 
@@ -268,6 +268,7 @@ def amassa():
         g.solta(6.24 + i * .22, 'farinha', 4, (x - .01, .17, .05))
     g.tronco(5.6, z=.03, inclina=8, torce=8).tronco(6.4, z=.05, y=-.01, inclina=13, torce=2).tronco(7.3, z=.04, inclina=13)
     g.olha(0, 0, .05, .02).olha(4.7, 0, .05, .02).olha(5.5, .15, .1, -.3).olha(6.3, .02, .05, .02)
+    g.leva, g.para = 'leva_cesto', 'vida_pao'
     return g
 
 

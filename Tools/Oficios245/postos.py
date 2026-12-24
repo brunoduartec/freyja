@@ -57,7 +57,7 @@ posto('vida_feira', 'studio_atender', (396.0, 7.04, -2.4), 180, chao=True)
 peca('Mesa', 0, 0, .50, contorna=True)
 posto('vida_troca', 'studio_atender', (405.2, 7.04, -6.4), 240, chao=True)
 peca('Mesa', 0, 0, .48, contorna=True)
-posto('vida_parede', 'studio_bola', (407.13, 7.04, -3.5), 90, chao=True, frente=2.48, altura=.3)
+posto('vida_parede', 'studio_bola', (407.13, 7.04, -1.6), 90, chao=True, frente=2.48, altura=.3)
 
 # ---------- salão ----------
 posto('vida_lousa', 'studio_dar_aula', (415.76, 7.175, -1.15), 90)
