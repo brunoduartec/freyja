@@ -260,7 +260,7 @@ namespace Freyja.Prototype
 
         internal bool NoticeRead { get; private set; }
         internal bool FirstMissionStarted { get; set; }
-        internal bool CanShowObjective => CanExplore && PierObjective != null;
+        internal bool CanShowObjective => CanExplore && PierObjective != null && (Crabs == null || !Crabs.Running);
         internal FirstMission.Step MissionStep => FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
             Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
             cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"));
@@ -391,7 +391,11 @@ namespace Freyja.Prototype
                     $"Escolha na lista um registro para comparar com “{pinnedEntry.Title}”.", paperMeta);
                 PaperAction("Encerrar confronto", EndConfrontation);
             }
-            else if (entry != null) PaperAction("Confrontar", BeginConfrontation);
+            else if (entry != null)
+            {
+                if (entry.Id == MinePlan) PaperAction("Ver a planta", OpenPlan);
+                PaperAction("Confrontar", BeginConfrontation);
+            }
             GUILayout.EndArea();
         }
 

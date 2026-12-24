@@ -104,10 +104,11 @@ namespace Freyja.Prototype
                 "Ótimo. Início, meio e fim. Poucos alunos conseguem.",
                 null, new Topic("Luana está diferente?",
                     "Ela errou uma conta no quadro e não apagou. Luana sempre apaga. E terminou a minha frase com a voz do pai.",
-                    EntryId.SaraOnLuana, when: () => Today(2) && !Cured(2)));
-            yield return Line("Tomás Faria", "Tomas", "Você é o goleiro!",
+                    EntryId.SaraOnLuana, when: () => Today(2) && !Cured(2)),
+                WhereIsTheBoy());
+            yield return CrabBoy(Line("Tomás Faria", "Tomas", "Você é o goleiro!",
                 "Desde quando?",
-                "Desde agora. E já tomou dois gols.");
+                "Desde agora. E já tomou dois gols."));
             yield return Line("Helena Batista", "Helena", "Entre na luz um pouco. Essa sua manga está pedindo ponto.",
                 "Você conserta roupa de visitante?",
                 "Conserto. Visitante rasgado embarca do mesmo jeito, mas fica feio para a vila.",

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "world_caranguejos_tomas",
+  "npcId": "world_tomas_faria",
+  "priority": 90,
+  "conditions": {
+    "flags": {
+      "caranguejos_tomas": true
+    }
+  },
+  "entries": [
+    {
+      "id": "caranguejos_correr_na_praia",
+      "start": "06:00",
+      "end": "19:00",
+      "activityId": "studio_amarrar",
+      "targetId": "vida_caranguejo"
+    }
+  ]
+}

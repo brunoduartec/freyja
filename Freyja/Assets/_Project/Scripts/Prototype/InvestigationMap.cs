@@ -24,6 +24,7 @@ namespace Freyja.Prototype
             }
         }
 
+        private const string Mine = "Entrada da mina";
         private const string Islet = "Ilhota";
 
         // Posições na cena Ilha_Principal.
@@ -41,7 +42,8 @@ namespace Freyja.Prototype
             new("Padaria", "Fica a sudeste do largo, ao lado da casa dos Nogueira.", new(411.1f, 3.9f, -17.3f), 44f, 42f),
             new("Mirante", "A plataforma da luneta fica no alto da ilha, ao lado do farol.", new(410f, 25.9f, 50f), -12f, -28f),
             new("Farol", "Fica na ponta norte da ilha.", new(426.3f, 23f, 50.4f), 40f, -24f),
-            new("Entrada da mina", "A mina se abre na encosta, abaixo da ruína dos mineiros.", new(405.9f, 19.3f, 37.7f), -40f, -20f, "Entrada\nda mina"),
+            new("Praia", "A faixa de areia fica a leste do cais. Caranguejos se enterram na parte seca.", new(417f, 1.7f, -36f), 10f, 34f),
+            new(Mine, "A mina se abre na encosta, abaixo da ruína dos mineiros.", new(405.9f, 19.3f, 37.7f), -40f, -20f, "Entrada\nda mina"),
             new(Islet, "Joaquim mora aqui. O caminho passa por dentro da mina.", new(406f, 3f, 95f), -2f, -36f)
         };
 
@@ -76,6 +78,7 @@ namespace Freyja.Prototype
             EntryId.Helena => new[] { "Degraus", "Igreja" },
             EntryId.IvoDeparture => new[] { "Horta" },
             EntryId.RosaGarden => new[] { "Horta" },
+            EntryId.CrabPlea => new[] { "Praia" },
             _ => System.Array.Empty<string>()
         };
 

@@ -255,7 +255,7 @@ namespace Freyja.Prototype.Cinematics
             return walker != null && walker.IsStairRamp(surface);
         }
 
-        private static CinematicActor Clone(Animator source, Vector3 position, float yaw, string role, bool alone)
+        internal static CinematicActor Clone(Animator source, Vector3 position, float yaw, string role, bool alone)
         {
             Animator copy = UnityEngine.Object.Instantiate(source, position, Quaternion.Euler(0f, yaw, 0f));
             copy.name = "Cinemática · " + role;

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 using UnityEngine.AI;
 using Object = UnityEngine.Object;
@@ -46,6 +47,10 @@ namespace Freyja.Prototype.Cinematics
         internal LizardKeeper Lizard { get; private set; }
         /// <summary>Dias, entregas e mortes (spec 237).</summary>
         internal CampaignDirector Campaign { get; private set; }
+        /// <summary>Missão dos caranguejos (spec 243).</summary>
+        internal CrabHunt Crabs { get; private set; }
+        /// <summary>As outras missões da campanha (spec 243).</summary>
+        internal MissionBoard Missions { get; private set; }
         /// <summary>Lara e Breno andam com Nilo (spec 244).</summary>
         internal CompanionParty Party { get; private set; }
         /// <summary>Dicas de Lara e Breno (spec 244).</summary>
@@ -86,6 +91,10 @@ namespace Freyja.Prototype.Cinematics
             Voice = gameObject.AddComponent<CompanionVoice>();
             Voice.Init(this, panels, clock);
             gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
+            Crabs = gameObject.AddComponent<CrabHunt>();
+            Crabs.Init(this, panels, clock, session);
+            Missions = gameObject.AddComponent<MissionBoard>();
+            Missions.Init(this, panels, clock, session);
         }
 
         private void Update()
@@ -112,7 +121,7 @@ namespace Freyja.Prototype.Cinematics
             {
                 CinematicScript script = waiting[i];
                 if (!script.Start.Met(panels.Player.position, place, clock.Hour, played)) continue;
-                if (script.Live && live != null) continue;
+                if (script.Live && live != null || Missions != null && Missions.Holds(script.Id)) continue;
                 waiting.RemoveAt(i);
                 windows.RemoveAt(i);
                 if (script.Live)
@@ -183,7 +192,9 @@ namespace Freyja.Prototype.Cinematics
 
         internal bool Free => session != null && session.IsInitialized && !session.IsModalOpen && session.CameraRig != null &&
             panels != null && panels.Player != null && panels.Dialogue != null && panels.Dialogue.ReadyForCinematic &&
-            clock != null && (opening == null || !opening.IsPlaying) && (dawn == null || !dawn.IsPlaying);
+            clock != null && (opening == null || !opening.IsPlaying) && (dawn == null || !dawn.IsPlaying) &&
+            // Cenas e pôr do sol esperam o desafio em andamento.
+            (Crabs == null || !Crabs.Running) && (Missions == null || !Missions.Running);
 
         /// <summary>Uma cena, a abertura ou a virada do dia ocupa a tela.</summary>
         internal bool Staged => IsPlaying || opening != null && opening.IsPlaying || dawn != null && dawn.IsPlaying;

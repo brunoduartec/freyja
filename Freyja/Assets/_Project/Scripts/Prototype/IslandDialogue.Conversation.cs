@@ -65,7 +65,7 @@ namespace Freyja.Prototype
             conversationScroll = Vector2.zero;
             IslandInput.IgnoreHeldDirection();
             BeginExchange();
-            AddLine(LineKind.Speech, speaker.Greeting, MeetSpeaker() ? "Rosto anotado no caderno" : null);
+            AddLine(LineKind.Speech, speaker.Mood?.Invoke() ?? speaker.Greeting, MeetSpeaker() ? "Rosto anotado no caderno" : null);
             FocusNextTopic();
         }
 
