@@ -131,13 +131,12 @@ namespace Freyja.NpcAnimation.Tests
             Assert.That(AllAvailable(west), Is.True, "o banco oeste da mesma região permanece livre");
             Assert.That(closestToApproach, Is.LessThanOrEqualTo(0.5f), "chegou ao approach (tolerância de chegada 0,3 m mais um quadro)");
 
-            // Alinhamento ao ponto de uso (root do NPC sobre a pose, com tolerância de um quadro).
-            Assert.That(Vector3.Distance(ivo.transform.position, reserved.Pose.position), Is.LessThan(0.05f), "alinhado ao ponto de uso");
-            Assert.That(Quaternion.Angle(ivo.transform.rotation, reserved.Pose.rotation), Is.LessThan(2f), "orientação do ponto de uso");
-
             // Ação publicada em execução com o banco leste ocupado e o oeste livre.
             yield return RunUntil(r, () => ActionProps(ivo) > 0 && ActionState() == "running", 60f);
             Assert.That(ActionState(), Is.EqualTo("running"), "ação publicada executa");
+            // Alinhamento ao ponto de uso (root do NPC sobre a pose). O último trecho é andado (spec 245), então vale quando a ação começa.
+            Assert.That(Vector3.Distance(ivo.transform.position, reserved.Pose.position), Is.LessThan(0.05f), "alinhado ao ponto de uso");
+            Assert.That(Quaternion.Angle(ivo.transform.rotation, reserved.Pose.rotation), Is.LessThan(2f), "orientação do ponto de uso");
             Assert.That(CountState(east, InteractionSlotState.Occupied), Is.EqualTo(1), "um slot do banco leste ocupado durante a ação");
             Assert.That(AllAvailable(west), Is.True, "o banco oeste segue livre durante a ação");
 
