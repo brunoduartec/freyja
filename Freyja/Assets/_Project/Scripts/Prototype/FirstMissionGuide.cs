@@ -7,14 +7,13 @@ using UnityEngine.AI;
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// Guia da M01 (spec 233): repete o objetivo, anota os lugares visitados e leva Lara na frente até o largo.
+    /// Guia da M01 (spec 233): mostra o objetivo quando ele muda, anota os lugares visitados e leva Lara na frente até o largo.
     /// Criado pelo <see cref="CinematicDirector"/>, vive na cena: reiniciar zera tudo.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class FirstMissionGuide : MonoBehaviour
     {
         private const float CheckSeconds = .25f;
-        private const float RemindSeconds = 40f;
         // Lara espera a partir de uma distância e só retoma mais perto, para não parar e andar a cada passo.
         private const float WaitDistance = 10f, RejoinDistance = 6f;
         // Quem não vem não a prende para sempre.
@@ -31,7 +30,7 @@ namespace Freyja.Prototype
         private IslandInterfacePanels panels;
         private CoastalDayNight clock;
         private FirstMission.Step step;
-        private float nextCheck, lastCheck, sinceReminder, waited;
+        private float nextCheck, lastCheck, waited;
         private bool guided, holding;
         private NpcActivityController lara;
         private NavMeshAgent laraAgent;
@@ -60,23 +59,16 @@ namespace Freyja.Prototype
             {
                 step = current;
                 dialogue.NamePlace(FirstMission.Place(step));
-                Remind();
+                panels.RemindObjective();
             }
 
             if (dialogue.ReadyForCinematic)
             {
-                // O tempo de conversa, leitura, cena e menu não conta como estar perdido.
-                sinceReminder += elapsed;
-                if (dialogue.VisitPlace(panels.Player.position) || sinceReminder >= RemindSeconds) Remind();
+                // Quem demora ouve uma dica de Lara ou Breno (CompanionVoice).
+                if (dialogue.VisitPlace(panels.Player.position)) panels.RemindObjective();
                 if (!guided && step == FirstMission.Step.Luana) StartGuiding();
                 if (lara != null) Guide(elapsed);
             }
-        }
-
-        private void Remind()
-        {
-            sinceReminder = 0f;
-            panels.RemindObjective();
         }
 
         private void StartGuiding()
@@ -101,7 +93,7 @@ namespace Freyja.Prototype
                 laraSpeed = laraAgent.speed;
                 laraAgent.speed = GuideSpeed;
             }
-            panels.Dialogue.Announce("Lara: “Vem, o largo é lá em cima.”");
+            scenes.Voice.Say("Lara", "Vem, o largo é lá em cima.");
         }
 
         private bool Arrived => Flat(lara.transform.position - Square) <= ArrivalDistance;

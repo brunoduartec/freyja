@@ -22,7 +22,7 @@ namespace Freyja.Prototype
         private const float ShortcutReminder = 12f;
 
         private HudPlate actionPlate, noticePlate, placePlate;
-        private Shortcut notebookShortcut, inventoryShortcut;
+        private Shortcut notebookShortcut, inventoryShortcut, hintShortcut;
         private SunDial dial;
         private InputAction interact;
 
@@ -74,6 +74,8 @@ namespace Freyja.Prototype
                 IslandInput.Button.Notebook), "Caderno");
             inventoryShortcut = new Shortcut(new HudPlate(root, "Atalho do inventário", Vector2.right, new Vector2(-22f, 22f), 34f, 18,
                 IslandInput.Button.Inventory), "Inventário");
+            hintShortcut = new Shortcut(new HudPlate(root, "Atalho da dica", Vector2.right, new Vector2(-22f, 102f), 34f, 18,
+                IslandInput.Button.Hint), "Dica");
             dial = new SunDial(root);
             if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
         }
@@ -141,6 +143,7 @@ namespace Freyja.Prototype
             if (dialogue == null) return;
             notebookShortcut.Refresh(exploring, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
             inventoryShortcut.Refresh(exploring, dialogue.AudioInventory, dialogue.InventoryCount);
+            hintShortcut.Refresh(exploring && dialogue.OffersHints, dialogue.HintAsked, 0);
         }
 
         private void OnDisable()
@@ -153,6 +156,7 @@ namespace Freyja.Prototype
                 placePlate.Hide();
                 notebookShortcut.Hide();
                 inventoryShortcut.Hide();
+                hintShortcut.Hide();
                 dial.Refresh(false, 0, 0f);
             }
 
