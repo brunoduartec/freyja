@@ -18,7 +18,10 @@ namespace Freyja.NpcScheduling.Unity
         }
 
         internal Vector3 Ankle => Foot.position;
-        internal float Length => Vector3.Distance(thigh.position, knee.position) + Vector3.Distance(knee.position, Foot.position);
+        internal Vector3 Hip => thigh.position;
+        internal float Thigh => Vector3.Distance(thigh.position, knee.position);
+        internal float Shin => Vector3.Distance(knee.position, Foot.position);
+        internal float Length => Thigh + Shin;
         internal float Extension => Vector3.Distance(thigh.position, Foot.position) / Length;
 
         internal void Collect(List<Transform> bones)

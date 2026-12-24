@@ -446,13 +446,14 @@ namespace Freyja.NpcScheduling.Unity
                 CraftPost craftPost=null;CraftMotion craft=null;
                 // O gesto do ofício traz as próprias peças: as da ação não entram (spec 245).
                 bool crafted=owned&&CraftLibrary.TryFind(claim.Handle.ObjectId,claim.ActivityId,npcId,out craftPost,out craft);
-                animations.ActionEventSink=crafted?_=>null:ev=>ApplyActionEvent(propKey,executionId,selected,ev);
+                bool handsBusy=crafted&&craft.UsesHands;
+                animations.ActionEventSink=handsBusy?_=>null:ev=>ApplyActionEvent(propKey,executionId,selected,ev);
                 operation.UntilStop=selected.IsLifecycle&&selected.RepeatMode=="until_stop"&&(!selected.HasGoto||piece>=0&&selected.IsLastPiece(piece));
                 operation.PropKey=propKey;
                 operation.KeepsProp=selected.HasGoto&&piece>=0&&!selected.IsLastPiece(piece);
                 if(!animations.TryBeginActionPiece(selected,piece,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
                 if(crafted)animations.BindCraft(craftPost,craft,actor);
-                else if(!selected.HasProp && owned)animations.BindWorkplace(claim.Pose);
+                if(!handsBusy && !selected.HasProp && owned)animations.BindWorkplace(claim.Pose);
                 operation.StudioActionToken=token;
                 return;
             }

@@ -12,6 +12,8 @@ namespace Freyja.NpcScheduling.Unity
         private const float ReachableArm = .975f, MaxAutoLean = 32f;
         // Da palma: o centro fica a esta fração da distância entre o punho e o dedo médio.
         private const float PalmCenter = .8f, PalmDepth = .28f;
+        // Do osso do quadril ao assento, e quanto o joelho pode ficar abaixo do quadril, em pernas e em metros.
+        private const float SeatedHips = .115f, KneeDrop = .03f, KneeThickness = .17f;
 
         private readonly Animator animator;
         private readonly Transform hips, neck, head;
@@ -23,6 +25,9 @@ namespace Freyja.NpcScheduling.Unity
         private Transform actor;
         private Vector3 origin, hipsBefore;
         private bool applied;
+
+        /// <summary>Frente e altura do assento a partir da pose do posto.</summary>
+        internal Vector2 Seat { private get; set; }
 
         internal CraftPose(Animator animator)
         {
@@ -61,8 +66,12 @@ namespace Freyja.NpcScheduling.Unity
 
             Quaternion headBefore = head ? head.rotation : Quaternion.identity;
             Quaternion neckBefore = neck ? neck.rotation : Quaternion.identity;
-            Vector3 leftAnkle = leftLeg.Ankle, rightAnkle = rightLeg.Ankle;
-            Quaternion leftSole = leftLeg.Foot.rotation, rightSole = rightLeg.Foot.rotation;
+            Vector3 leftStart = leftLeg.Ankle, rightStart = rightLeg.Ankle, leftAnkle = leftStart, rightAnkle = rightStart;
+            Quaternion leftSoleStart = leftLeg.Foot.rotation, rightSoleStart = rightLeg.Foot.rotation;
+            Quaternion leftSole = leftSoleStart, rightSole = rightSoleStart;
+
+            if (motion.sits) Sit(ref leftAnkle, ref rightAnkle);
+            else if (motion.kneels) Kneel(ref leftAnkle, ref rightAnkle, ref leftSole, ref rightSole);
 
             bool lefty = motion.LeftHand != null, righty = motion.RightHand != null;
             motion.LeftHand?.Sample(time, hand);
@@ -98,6 +107,44 @@ namespace Freyja.NpcScheduling.Unity
             hips.localPosition = Vector3.Lerp(hipsBefore, hips.localPosition, weight);
             for (int i = 0; i < moved.Length; i++)
                 moved[i].localRotation = Quaternion.Slerp(before[i], moved[i].localRotation, weight);
+            if (motion.keepsClip) return;
+            // O pé não desliza nem afunda enquanto o quadril ainda está descendo.
+            leftLeg.Reach(Vector3.Lerp(leftStart, leftAnkle, weight), actor.forward, Quaternion.Slerp(leftSoleStart, leftSole, weight));
+            rightLeg.Reach(Vector3.Lerp(rightStart, rightAnkle, weight), actor.forward, Quaternion.Slerp(rightSoleStart, rightSole, weight));
+        }
+
+        // O quadril pousa no assento e o pé vai para a frente do joelho. Criança em banco alto fica com o pé no ar.
+        private void Sit(ref Vector3 leftAnkle, ref Vector3 rightAnkle)
+        {
+            Vector3 seat = actor.position + actor.rotation * new Vector3(0f, Seat.y + rightLeg.Length * SeatedHips, Seat.x);
+            Vector3 way = seat - hips.position;
+            MoveHips(way);
+            leftAnkle = Rest(leftLeg, leftAnkle);
+            rightAnkle = Rest(rightLeg, rightAnkle);
+        }
+
+        // Os dois joelhos no chão, com os pés apoiados nos dedos.
+        private void Kneel(ref Vector3 leftAnkle, ref Vector3 rightAnkle, ref Quaternion leftSole, ref Quaternion rightSole)
+        {
+            float thigh = leftLeg.Thigh, shin = leftLeg.Shin, above = hips.position.y - leftLeg.Hip.y;
+            MoveHips(actor.position + Vector3.up * (thigh * .97f + shin * KneeThickness + above) - hips.position);
+            Vector3 behind = Vector3.up * (shin * .36f) - actor.forward * (shin * .86f);
+            leftAnkle = actor.position + actor.right * Vector3.Dot(leftAnkle - actor.position, actor.right) + behind;
+            rightAnkle = actor.position + actor.right * Vector3.Dot(rightAnkle - actor.position, actor.right) + behind;
+            Quaternion onToes = Quaternion.AngleAxis(52f, actor.right);
+            leftSole = onToes * leftSole;
+            rightSole = onToes * rightSole;
+        }
+
+        private void MoveHips(Vector3 way) => hips.position += way - actor.right * Vector3.Dot(way, actor.right);
+
+        private Vector3 Rest(LegReach leg, Vector3 ankle)
+        {
+            float forward = Vector3.Dot(leg.Hip - ankle, actor.forward) + leg.Thigh * .98f;
+            float hanging = leg.Hip.y - KneeDrop - leg.Shin;
+            ankle += actor.forward * forward;
+            ankle.y = Mathf.Max(ankle.y, hanging);
+            return ankle;
         }
 
         /// <summary>Devolve os ossos à pose anterior ao gesto, no mesmo quadro ou no seguinte.</summary>

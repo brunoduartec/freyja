@@ -220,7 +220,7 @@ namespace Freyja.NpcScheduling.Unity
         {
             craft ??= new CraftPerformer(animator);
             craftActor = actor;
-            craft.Begin(motion, post.Work, actor);
+            craft.Begin(motion, post, actor);
             carry?.End();
             pendingLoad = null;
             if (motion.keepsClip) return;
@@ -280,7 +280,8 @@ namespace Freyja.NpcScheduling.Unity
             if (!acting && pendingLoad != null) StartCarrying();
             if (actionGrounding != null) actionGrounding.Apply();
             else if (acting && !hidden) (stance ??= new NaturalStance(animator)).Apply();
-            if (hidden) craft.Apply(Time.deltaTime, true);
+            // Sem clipe à vista, o corpo começa junto com a entrada da ação e volta a ficar de pé na saída.
+            if (hidden) craft.Apply(Time.deltaTime, SegmentAt(actionSegmentIndex).Phase != "exit");
             else if (!acting) carry?.Apply(Time.deltaTime);
             poseBlend?.Apply();
             // Sentado ou ajoelhado, o clipe muda primeiro e a mão continua no trabalho.

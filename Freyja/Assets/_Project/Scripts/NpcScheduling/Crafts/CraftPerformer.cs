@@ -8,7 +8,7 @@ namespace Freyja.NpcScheduling.Unity
     internal sealed class CraftPerformer
     {
         // Quem ajoelha ou senta termina o movimento antes de levar as mãos ao trabalho.
-        private const float HandsSeconds = .5f;
+        private const float HandsSeconds = .5f, SittingSeconds = 1f;
         private const float GrowSeconds = .22f;
         // Cada volta sai um pouco mais lenta ou mais rápida, para dois moradores não andarem no mesmo compasso.
         private const float Uneven = .07f;
@@ -36,15 +36,16 @@ namespace Freyja.NpcScheduling.Unity
             if (motion != null) pose.Rewind();
         }
 
-        internal void Begin(CraftMotion chosen, Vector3 workPoint, Transform body)
+        internal void Begin(CraftMotion chosen, CraftPost post, Transform body)
         {
             End();
             motion = chosen;
-            work = workPoint;
+            work = post.Work;
+            pose.Seat = new Vector2(post.seatZ, post.seat);
             actor = body;
             time = age = 0f;
             rate = 1f;
-            weight = chosen.keepsClip ? 0f : 1f;
+            weight = chosen.keepsClip || chosen.sits || chosen.kneels ? 0f : 1f;
             CraftPiece[] parts = chosen.pieces ?? Array.Empty<CraftPiece>();
             pieces = new GameObject[parts.Length];
             for (int i = 0; i < parts.Length; i++)
@@ -63,12 +64,12 @@ namespace Freyja.NpcScheduling.Unity
             motion = null;
         }
 
-        /// <param name="working">Falso enquanto o clipe ainda senta, ajoelha ou levanta.</param>
+        /// <param name="working">Falso enquanto a ação ainda senta, ajoelha ou levanta.</param>
         internal void Apply(float deltaSeconds, bool working)
         {
             if (motion == null || !actor) return;
             age += deltaSeconds;
-            if (motion.keepsClip) weight = Mathf.MoveTowards(weight, working ? 1f : 0f, deltaSeconds / HandsSeconds);
+            weight = Mathf.MoveTowards(weight, working ? 1f : 0f, deltaSeconds / (motion.sits || motion.kneels ? SittingSeconds : HandsSeconds));
             float previous = time;
             if (weight > 0f) Advance(deltaSeconds);
             pose.Apply(motion, actor, work, time, Mathf.SmoothStep(0f, 1f, weight));
@@ -86,7 +87,7 @@ namespace Freyja.NpcScheduling.Unity
 
         private void PlacePieces()
         {
-            float grown = Mathf.SmoothStep(0f, 1f, age / GrowSeconds) * (motion.keepsClip ? Mathf.Clamp01(weight * 3f) : 1f);
+            float grown = Mathf.SmoothStep(0f, 1f, age / GrowSeconds) * Mathf.Clamp01(weight * 3f);
             for (int i = 0; i < pieces.Length; i++)
             {
                 GameObject piece = pieces[i];

@@ -6,21 +6,28 @@ namespace Freyja.NpcScheduling.Unity
     /// <summary>As ferramentas e peças de trabalho, todas num só modelo: Resources/Oficios/Pecas.fbx.</summary>
     internal static class CraftKit
     {
-        private const string Path = "Oficios/Pecas";
+        private const string Path = "Oficios/Pecas", Paint = "Oficios/Tinta";
         private static GameObject kit;
+        private static Material paint;
 
         internal static GameObject Create(string name, Transform parent)
         {
             if (!kit) kit = Resources.Load<GameObject>(Path);
+            if (!paint) paint = Resources.Load<Material>(Paint);
             Transform model = kit ? kit.transform.Find(name) : null;
             if (!model)
             {
                 Debug.LogError("Peça de ofício ausente em Resources/" + Path + ".fbx: " + name);
                 return null;
             }
-            GameObject piece = UnityEngine.Object.Instantiate(model.gameObject, parent);
-            piece.name = name;
+            // O modelo guarda o giro e a escala do import. Quem se move é o suporte, com eixos limpos.
+            var piece = new GameObject(name);
+            piece.transform.SetParent(parent, false);
+            GameObject shape = UnityEngine.Object.Instantiate(model.gameObject, piece.transform);
+            shape.transform.localPosition = Vector3.zero;
             foreach (Transform part in piece.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = parent.gameObject.layer;
+            if (paint)
+                foreach (Renderer part in shape.GetComponentsInChildren<Renderer>(true)) part.sharedMaterial = paint;
             return piece;
         }
 

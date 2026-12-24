@@ -14,6 +14,8 @@ namespace Freyja.NpcScheduling.Unity
         public float seconds;
         [Tooltip("Mantém o clipe da ação (sentar, ajoelhar). Sem isso o corpo parte da pose de espera.")]
         public bool keepsClip;
+        [Tooltip("Senta no assento do posto, ou ajoelha com os dois joelhos no chão, sem clipe.")]
+        public bool sits, kneels;
         // Mãos: x y z da palma, para onde vão os dedos (3), para onde fica o dorso (3), quanto a mão fecha (0 a 1).
         public string[] left, right;
         // Tronco: deslocamento do quadril (3), inclinar, torcer e pender, em graus.
@@ -25,6 +27,9 @@ namespace Freyja.NpcScheduling.Unity
         public CraftCue[] cues;
         // Peça levada no caminho quando o turno acaba e o próximo posto é este.
         public string carries, carriesTo;
+
+        /// <summary>Sem mãos no gesto, a ação mantém o objeto dela (a vara de Vítor).</summary>
+        internal bool UsesHands => LeftHand != null || RightHand != null;
 
         internal CraftTrack LeftHand, RightHand, Body, Look, Foot;
 
@@ -72,6 +77,8 @@ namespace Freyja.NpcScheduling.Unity
     {
         public string post, activity, npc, craft;
         public float x, y, z;
+        // Altura do assento e quanto ele fica à frente da pose. Só para gestos sentados.
+        public float seat, seatZ;
 
         internal Vector3 Work => new Vector3(x, y, z);
     }
