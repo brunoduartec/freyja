@@ -75,6 +75,7 @@ namespace Freyja.NpcScheduling.Unity
         // v4 (spec 114): ciclo de fases e repetição; null para ações v1–v3, que seguem o caminho linear.
         private StudioActionLifecycle actionLifecycle;
         private double lifecycleElapsed;
+        private float segmentTime;
         // spec 128: segmentos tocados (índices no asset, na ordem do ciclo) e eventos do trecho em execução.
         private int[] actionIndices = Array.Empty<int>();
         private IReadOnlyList<StudioActionEvent> actionEvents = Array.Empty<StudioActionEvent>();
@@ -131,10 +132,12 @@ namespace Freyja.NpcScheduling.Unity
             {
                 actionRootMotion=animator.applyRootMotion;
                 actionCleanupPending=true;
+                poseBlend ??= new PoseBlend(animator);
+                poseBlend.Capture();
                 actionExecutionId=executionId;
                 activeStudioAction=action;
                 actionIndices=indices; actionEvents=events;
-                actionLifecycle=lifecycle; lifecycleElapsed=0; reachBlend=0f;
+                actionLifecycle=lifecycle; lifecycleElapsed=0; reachBlend=0f; segmentTime=0f;
                 actionDuration=totalDuration; actionElapsed=0; actionSegmentIndex=-1;
                 actionGraph=PlayableGraph.Create("Freyja action " + executionId);
                 actionGraph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
@@ -198,6 +201,53 @@ namespace Freyja.NpcScheduling.Unity
         private SeatedHands seatedHands;
         private Transform spine;
         private float reachBlend;
+        // spec 245: transição entre clipes, pés de quem trabalha em pé e chegada das mãos à coxa.
+        private const float SeatedHandsSeconds = .45f;
+        private PoseBlend poseBlend;
+        private NaturalStance stance;
+        private float seatedBlend;
+        private readonly DisplayedPose displayed = new DisplayedPose();
+        private CraftPerformer craft;
+        private CraftCarry carry;
+        private CraftMotion pendingLoad;
+        private Transform craftActor;
+
+        /// <summary>
+        /// Toca o gesto do ofício no lugar do clipe. O clipe continua contando o tempo da ação; quando o gesto parte da
+        /// pose de espera, ele só deixa de aparecer.
+        /// </summary>
+        internal void BindCraft(CraftPost post, CraftMotion motion, Transform actor)
+        {
+            craft ??= new CraftPerformer(animator);
+            craftActor = actor;
+            craft.Begin(motion, post.Work, actor);
+            carry?.End();
+            pendingLoad = null;
+            if (motion.keepsClip) return;
+            actionOutput.SetWeight(0f);
+            actionGrounding?.Dispose();
+            actionGrounding = null;
+        }
+
+        // Com o clipe escondido não há emenda. Com ele à vista, a transição parte da pose do clipe, sem o gesto.
+        private void SoftenSeam()
+        {
+            if (craft is { HidesClip: true }) return;
+            craft?.Rewind();
+            poseBlend.Capture();
+        }
+
+        // Quem sai com uma entrega leva a peça só quando o próximo posto é o destino dela.
+        private void StartCarrying()
+        {
+            CraftMotion from = pendingLoad;
+            pendingLoad = null;
+            var controller = GetComponentInParent<NpcActivityController>();
+            if (!controller || !craftActor || controller.CurrentIntent?.TargetId != from.carriesTo) return;
+            if (!CraftLibrary.TryGet(from.carries, out CraftMotion load)) return;
+            carry ??= new CraftCarry(animator);
+            carry.Begin(load, craftActor);
+        }
 
         private bool HasEnterPhase()
         {
@@ -216,8 +266,25 @@ namespace Freyja.NpcScheduling.Unity
 
         private void LateUpdate()
         {
-            actionGrounding?.Apply();
+            poseBlend?.Advance(Time.deltaTime);
+            // Fora da câmera o Animator pode não escrever os ossos. Corrigir de novo somaria o ajuste sobre ele mesmo.
+            if (displayed.IsStale(animator)) return;
             bool acting = actionClip.IsValid() && actionSegmentIndex >= 0;
+            CorrectPose(acting);
+            displayed.Remember(acting || poseBlend is { Active: true } || carry is { IsActive: true });
+        }
+
+        private void CorrectPose(bool acting)
+        {
+            bool crafting = acting && craft is { IsActive: true }, hidden = crafting && craft.HidesClip;
+            if (!acting && pendingLoad != null) StartCarrying();
+            if (actionGrounding != null) actionGrounding.Apply();
+            else if (acting && !hidden) (stance ??= new NaturalStance(animator)).Apply();
+            if (hidden) craft.Apply(Time.deltaTime, true);
+            else if (!acting) carry?.Apply(Time.deltaTime);
+            poseBlend?.Apply();
+            // Sentado ou ajoelhado, o clipe muda primeiro e a mão continua no trabalho.
+            if (crafting && !hidden) craft.Apply(Time.deltaTime, !HasEnterPhase() || SegmentAt(actionSegmentIndex).Phase == "execute");
             float weight = acting && (leftReach != null || rightReach != null) ? ReachWeight() : 0f;
             var reach = leftReach ?? rightReach;
             if (weight > 0f && spine && reach.Target)
@@ -227,10 +294,20 @@ namespace Freyja.NpcScheduling.Unity
                     spine.rotation = Quaternion.AngleAxis(weight * Mathf.Min(29f, excess * 155f), transform.right) * spine.rotation;
             }
             // Depois da coluna, que leva os braços junto. A mão livre descansa na coxa; a que trabalha segue para o contato.
-            if (HasHumanoidAvatar && (acting ? SeatedHands.IsSitting(actionClip.GetAnimationClip()) : SeatedHands.IsSitting(animator)))
+            bool sitting = HasHumanoidAvatar && !hidden &&
+                (acting ? SeatedHands.IsSitting(actionClip.GetAnimationClip()) : SeatedHands.IsSitting(animator));
+            seatedBlend = sitting ? Mathf.MoveTowards(seatedBlend, 1f, Time.deltaTime / SeatedHandsSeconds) : 0f;
+            if (sitting)
             {
                 seatedHands ??= new SeatedHands(animator, thighTop);
-                seatedHands.Apply(leftReach == null ? 1f : 1f - weight, rightReach == null ? 1f : 1f - weight);
+                float rest = Mathf.SmoothStep(0f, 1f, seatedBlend);
+                float left = leftReach == null ? 1f : 1f - weight, right = rightReach == null ? 1f : 1f - weight;
+                if (crafting)
+                {
+                    left *= craft.FreeHand(true);
+                    right *= craft.FreeHand(false);
+                }
+                seatedHands.Apply(left * rest, right * rest);
             }
             if (weight <= 0f) return;
             leftReach?.Apply(weight);
@@ -278,7 +355,7 @@ namespace Freyja.NpcScheduling.Unity
                 {
                     try
                     {
-                        if(i!=actionSegmentIndex)SetActionSegment(i,actionElapsed-segmentStart);
+                        if(i!=actionSegmentIndex){SoftenSeam();SetActionSegment(i,actionElapsed-segmentStart);}
                         else actionClip.SetTime(activeStudioAction.GetSegment(i).ClipTimeAt(actionElapsed-segmentStart));
                     }
                     catch(Exception e) { EndAction("failed","action_segment_failed: "+e.Message); }
@@ -298,6 +375,9 @@ namespace Freyja.NpcScheduling.Unity
             if(cursor.Finished){EndAction("completed",null);return;}
             try
             {
+                // Um só trecho em laço também recomeça: o tempo volta e a pose saltaria.
+                if(cursor.SegmentIndex!=actionSegmentIndex||cursor.LocalTime<segmentTime)SoftenSeam();
+                segmentTime=cursor.LocalTime;
                 if(cursor.SegmentIndex!=actionSegmentIndex)SetActionSegment(cursor.SegmentIndex,cursor.LocalTime);
                 else actionClip.SetTime(SegmentAt(cursor.SegmentIndex).ClipTimeAt(cursor.LocalTime));
             }
@@ -395,8 +475,9 @@ namespace Freyja.NpcScheduling.Unity
             actionOutput.SetSourcePlayable(next);
             actionClip=next;
             actionSegmentIndex=index;
+            stance?.Reset();
             actionGrounding?.Dispose();
-            actionGrounding=StudioPoseGrounding.ForClip(animator,segment.Clip);
+            actionGrounding=craft is { HidesClip: true }?null:StudioPoseGrounding.ForClip(animator,segment.Clip);
             if(previous.IsValid())actionGraph.DestroyPlayable(previous);
         }
 
@@ -405,8 +486,12 @@ namespace Freyja.NpcScheduling.Unity
             actionLifecycle=null;
             try
             {
+                if (animator && isActiveAndEnabled) poseBlend?.Capture();
                 actionGrounding?.Dispose();
                 actionGrounding=null;
+                string load = craft?.Motion?.carries;
+                pendingLoad = string.IsNullOrEmpty(load) ? null : craft.Motion;
+                craft?.End();
                 leftReach = rightReach = null;
                 spine = null;
                 if (actionGraph.IsValid()) actionGraph.Destroy();
@@ -441,6 +526,7 @@ namespace Freyja.NpcScheduling.Unity
         }
         private void OnDisable()
         {
+            carry?.End();
             if (ActionState == "running") EndAction("cancelled",null);
             else if (actionCleanupPending) EndAction("failed",ActionFailure);
             byId.Clear();duplicateIds.Clear();

@@ -1,6 +1,6 @@
 # 245 · Ofícios da vila
 
-*24/12/2026 · Proposta, aguardando aprovação. Pedido do Bruno: rever as rotinas de todos, acabar com os bandos e fazer cada um focar na própria função, com animações bem tocadas e posicionadas, e peças e efeitos onde faltar. Diagnóstico e tabela dos 30 moradores: [revisão das rotinas](../../REVISAO-ROTINAS.md).*
+*24/12/2026 · Aprovada em 24/12, com as duas escolhas recomendadas. Pedido do Bruno: rever as rotinas de todos, acabar com os bandos e fazer cada um focar na própria função, com animações bem tocadas e posicionadas, e peças e efeitos onde faltar. Diagnóstico e tabela dos 30 moradores: [revisão das rotinas](../../REVISAO-ROTINAS.md).*
 
 Hoje, à tarde, a maioria da vila se junta no galpão, no salão e no largo, e seis moradores passam horas conversando com o mesmo gesto. Com esta spec, quem olha para um morador entende o ofício dele sem ler nada. A vila fica ocupada por inteiro, e só dois moradores passam o dia andando.
 
@@ -43,7 +43,7 @@ Noite e madrugada, Lara e Breno (244), fumaça das chaminés e fogo do forno (24
 
 Agendas, código, gestos e peças podem ser feitos na nuvem. Importar no Unity, ajustar os encaixes e validar em Play Mode dependem do Mac do Bruno. Nenhuma etapa conta como pronta sem isso.
 
-## Para decidir na aprovação
+## Decidido em 24/12
 
-1. **Artur e Caio deixam de amarrar cordas** para focar no caderno e nas entregas. Recomendado: a corda não tem peça nem gesto que convença.
-2. **Teresa vai para uma mesa à porta do salão**, e **Rosa, para o varal da praia**. Recomendado: tira duas pessoas dos lugares mais cheios sem mudar o ofício delas.
+1. **Artur e Caio deixam de amarrar cordas** para focar no caderno e nas entregas. A corda não tem peça nem gesto que convença.
+2. **Teresa vai para uma mesa à porta do salão**, e **Rosa, para o varal da praia**. Isso tira duas pessoas dos lugares mais cheios sem mudar o ofício delas.

@@ -27,7 +27,7 @@ namespace Freyja.Prototype
 
         private bool CanStepAside()
         {
-            return (!TryGetComponent<NpcUnityActivityPorts>(out var ports) || !ports.HoldsSmartObject) &&
+            return !stepping && (!TryGetComponent<NpcUnityActivityPorts>(out var ports) || !ports.HoldsSmartObject) &&
                 (!TryGetComponent<NpcAnimationDriver>(out var animation) || !animation.IsPerformingAction);
         }
 

@@ -65,7 +65,7 @@ namespace Freyja.Prototype
         private string lastReason = "none";
 
         public bool IsWalking => moveStatus == WaypointMoveStatus.Running;
-        internal bool IsLocomoting => IsWalking || Following || passage?.Yielder == this;
+        internal bool IsLocomoting => IsWalking || Following || stepping || passage?.Yielder == this;
         public IslandWaypointNetwork Network => network;
         public long ActiveOperationId => activeMoveId;
         public WaypointMoveStatus MoveStatus => moveStatus;
@@ -80,7 +80,7 @@ namespace Freyja.Prototype
         public Vector3[] PathCorners => agent != null && agent.enabled && agent.isOnNavMesh && agent.hasPath
             ? agent.path.corners
             : path != null ? path.corners : System.Array.Empty<Vector3>();
-        public Vector3 Velocity => agent != null && agent.enabled && agent.isOnNavMesh
+        public Vector3 Velocity => stepping ? stepVelocity : agent != null && agent.enabled && agent.isOnNavMesh
             ? agent.velocity
             : Vector3.zero;
         public Vector3 Direction => movementDirection;
@@ -119,6 +119,7 @@ namespace Freyja.Prototype
         public bool TryBeginMove(Transform waypoint, out long operationId, bool allowNearbyArrival = false)
         {
             EnsureNavigationComponentsInitialized();
+            StopStep();
             EndFollowing();
             EndPassage(this);
             if (moveStatus == WaypointMoveStatus.Running)
@@ -217,11 +218,16 @@ namespace Freyja.Prototype
                 }
             }
 
+            return TryLeavePost(start.position) || StartAgent(start.position);
+        }
+
+        private bool StartAgent(Vector3 start)
+        {
             stationaryObstacle.enabled = false;
             agent.enabled = true;
             // A Smart Object pose can sit inside the carved footprint of a seat. Reposition the
             // disabled agent to the nearest valid NavMesh point before assigning the exit path.
-            if (!agent.Warp(start.position))
+            if (!agent.Warp(start))
             {
                 lastReason = "agent_warp_failed";
                 return false;
@@ -382,6 +388,7 @@ namespace Freyja.Prototype
 
         private void StopAgent()
         {
+            StopStep();
             RestoreMineVisibility();
             if (agent != null && agent.enabled)
             {
@@ -446,6 +453,8 @@ namespace Freyja.Prototype
 
         private void Update()
         {
+            if (UpdateStep())
+                return;
             if (UpdatePassage())
                 return;
             if (moveStatus != WaypointMoveStatus.Running)

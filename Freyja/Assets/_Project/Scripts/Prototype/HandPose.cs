@@ -13,6 +13,9 @@ namespace Freyja.Prototype
             animator.GetBoneTransform(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand).position,
             animator.GetBoneTransform(left ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal).position);
 
+        public static Vector3 Fingers(Animator animator, bool left) => Frame(animator, left,
+            animator.GetBoneTransform(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand)) * Vector3.forward;
+
         public static Vector3 Back(Animator animator, bool left) => Frame(animator, left,
             animator.GetBoneTransform(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand)) * Vector3.up;
 

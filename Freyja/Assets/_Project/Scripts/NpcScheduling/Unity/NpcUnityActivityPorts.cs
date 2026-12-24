@@ -331,6 +331,15 @@ namespace Freyja.NpcScheduling.Unity
             if(nowSeconds-active.Value.StartedAt>moveTimeoutSeconds&&!active.UntilStop)
                 return FailOperation(active,"operation_timeout");
 
+            if(active.Value.Action=="align_to")
+            {
+                if(walker.IsStepping)return ActivityOperationResult.Running;
+                if(!active.Target)return FailOperation(active,"pose_point_unavailable");
+                actor.SetPositionAndRotation(active.Target.position,active.Target.rotation);
+                active.Status=OperationStatus.Succeeded;
+                return SucceedAndForget(active);
+            }
+
             if(active.Value.Action=="play_animation")
             {
                 if(active.StudioActionToken!=null)
@@ -386,6 +395,7 @@ namespace Freyja.NpcScheduling.Unity
                     nowSeconds,preservePose))return false;
                 active.Status=OperationStatus.Cancelled; operations.Remove(active.Value.Id); RememberTerminal(active); return true;
             }
+            if(active.Value.Action=="align_to")walker.StopStep();
             active.Status=OperationStatus.Cancelled; operations.Remove(active.Value.Id); RememberTerminal(active);
             return true;
         }
@@ -411,8 +421,11 @@ namespace Freyja.NpcScheduling.Unity
                 // A completed movement has already stopped the walker; a stale ticket cannot move it.
                 if(walker.IsWalking){SetFailed(operation,"movement_owner_mismatch");return;}
             }
+            operation.Target=pose;
+            // O último trecho é andado (spec 245). Sem distância a vencer, encaixa na hora.
+            if(walker.TryStepTo(pose.position,pose.rotation))return;
             actor.SetPositionAndRotation(pose.position,pose.rotation);
-            operation.Target=pose;operation.Status=OperationStatus.Succeeded;
+            operation.Status=OperationStatus.Succeeded;
         }
 
         private void BeginAnimation(Operation operation,string animationId,double nowSeconds)
@@ -429,13 +442,17 @@ namespace Freyja.NpcScheduling.Unity
                 string executionId=operation.ExecutionId;
                 // spec 128: o prop e a reserva pertencem à execução e à ação, não à operação: atravessam os trechos.
                 string propKey=executionId+"/studio/"+selected.ActionId;
-                animations.ActionEventSink=ev=>ApplyActionEvent(propKey,executionId,selected,ev);
+                bool owned=TryGetOwnedClaim(executionId,out var claim)&&claim.IsOccupied&&claim.Pose;
+                CraftPost craftPost=null;CraftMotion craft=null;
+                // O gesto do ofício traz as próprias peças: as da ação não entram (spec 245).
+                bool crafted=owned&&CraftLibrary.TryFind(claim.Handle.ObjectId,claim.ActivityId,npcId,out craftPost,out craft);
+                animations.ActionEventSink=crafted?_=>null:ev=>ApplyActionEvent(propKey,executionId,selected,ev);
                 operation.UntilStop=selected.IsLifecycle&&selected.RepeatMode=="until_stop"&&(!selected.HasGoto||piece>=0&&selected.IsLastPiece(piece));
                 operation.PropKey=propKey;
                 operation.KeepsProp=selected.HasGoto&&piece>=0&&!selected.IsLastPiece(piece);
                 if(!animations.TryBeginActionPiece(selected,piece,token,out string failure)) { SetFailed(operation,failure??"studio_action_not_started"); return; }
-                if(!selected.HasProp && TryGetOwnedClaim(executionId,out var claim) && claim.IsOccupied && claim.Pose)
-                    animations.BindWorkplace(claim.Pose);
+                if(crafted)animations.BindCraft(craftPost,craft,actor);
+                else if(!selected.HasProp && owned)animations.BindWorkplace(claim.Pose);
                 operation.StudioActionToken=token;
                 return;
             }
@@ -658,6 +675,7 @@ namespace Freyja.NpcScheduling.Unity
                 SetFailed(operation,reason);
                 return ActivityOperationResult.Failed(reason);
             }
+            if(operation.Value.Action=="align_to")walker.StopStep();
             // Sem isto o bilhete fica ativo e nenhuma outra animação, nem a de levantar, começa.
             if(operation.AnimationTicket!=null)
                 animations.TryCancel(operation.AnimationTicket,operation.Value,operation.NpcId,operation.ExecutionId,
