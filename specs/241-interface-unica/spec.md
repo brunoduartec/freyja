@@ -1,6 +1,6 @@
 # 241 · Interface numa linguagem só
 
-*23/12/2026 · Aprovada em 23/12. Etapas 1 e 2 integradas à main em 23/12. Origem: [análise do jogo](../../output/Analise-Jogo/index.html), entrega 2. Alvo visual: [ilustrações da interface](../../docs/design/ilustracoes-interface/).*
+*23/12/2026 · Aprovada em 23/12. Etapas 1 a 3 integradas à main em 23/12 e etapa 4 em 24/12. Origem: [análise do jogo](../../output/Analise-Jogo/index.html), entrega 2. Alvo visual: [ilustrações da interface](../../docs/design/ilustracoes-interface/).*
 
 O caderno mistura a letra do jogo com a letra padrão da Unity. As Configurações usam os controles cinza da Unity. O mapa mostra riscos no lugar da ilha. Com o controle ativo, conversar e examinar somem da tela. O jogador deve sentir que tudo saiu do caderno do Nilo e conseguir jogar inteiro com teclado e mouse ou só com o controle.
 

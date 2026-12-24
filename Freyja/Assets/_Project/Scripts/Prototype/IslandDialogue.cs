@@ -489,7 +489,6 @@ namespace Freyja.Prototype
             Destroy(columnShade);
             foreach (Texture2D portrait in portraits.Values) Destroy(portrait);
             Destroy(focusBackground);
-            DestroyNotebookStyles();
         }
 
         private void OnGUI()

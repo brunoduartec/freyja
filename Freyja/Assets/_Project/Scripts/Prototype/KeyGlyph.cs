@@ -10,7 +10,7 @@ namespace Freyja.Prototype
     internal static class KeyGlyph
     {
         internal enum Shape { Key, Round, Shoulder }
-        internal enum Mark { Text, Cross, Circle, Triangle }
+        internal enum Mark { Text, Cross, Circle, Triangle, Up }
 
         internal static readonly Color Edge = new Color32(132, 112, 82, 255);
         internal static readonly Color Face = new Color32(249, 238, 218, 255);
@@ -20,15 +20,15 @@ namespace Freyja.Prototype
         internal const float LetterSize = .66f;
 
         private const int MaskSize = 64;
-        private static readonly Texture2D[] marks = new Texture2D[4];
+        private static readonly Texture2D[] marks = new Texture2D[5];
         private static GUIStyle letter;
 
-        internal static Shape ShapeOf(Button button, bool gamepad) => !gamepad ? Shape.Key :
+        internal static Shape ShapeOf(Button button, bool gamepad) => !gamepad || button == Button.Hint ? Shape.Key :
             button is Button.Map or Button.Inventory ? Shape.Shoulder : Shape.Round;
 
         internal static Mark MarkOf(string name) => name switch
         {
-            "Cruz" => Mark.Cross, "Círculo" => Mark.Circle, "Triângulo" => Mark.Triangle, _ => Mark.Text
+            "Cruz" => Mark.Cross, "Círculo" => Mark.Circle, "Triângulo" => Mark.Triangle, "Cima" => Mark.Up, _ => Mark.Text
         };
 
         /// <param name="letters">Largura do nome escrito na altura pedida.</param>
@@ -81,6 +81,8 @@ namespace Freyja.Prototype
                     Mark.Cross => Mathf.Min(Segment(point, new Vector2(-.7f, -.7f), new Vector2(.7f, .7f)),
                         Segment(point, new Vector2(-.7f, .7f), new Vector2(.7f, -.7f))) - .13f,
                     Mark.Circle => Mathf.Abs(point.magnitude - .72f) - .13f,
+                    // Cheio, para não se confundir com o triângulo do controle.
+                    Mark.Up => Mathf.Max(-.62f - point.y, (Mathf.Abs(point.x) * 1.4f + point.y - .74f) / 1.72f),
                     _ => Mathf.Min(Segment(point, new Vector2(-.78f, -.6f), new Vector2(.78f, -.6f)), Mathf.Min(
                         Segment(point, new Vector2(-.78f, -.6f), new Vector2(0f, .74f)),
                         Segment(point, new Vector2(.78f, -.6f), new Vector2(0f, .74f)))) - .12f

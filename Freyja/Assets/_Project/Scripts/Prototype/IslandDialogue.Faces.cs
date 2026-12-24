@@ -39,8 +39,7 @@ namespace Freyja.Prototype
             }
 
             GUILayout.BeginArea(bounds);
-            GUILayout.Label("Rostos", paperHeading);
-            GUILayout.Space(7);
+            DrawHeading("Rostos");
             notebookScroll = GUILayout.BeginScrollView(notebookScroll);
             if (faces.All.Count == 0)
                 GUILayout.Label("Nenhum rosto anotado. Quem conversar com Nilo aparece aqui.", paperBody);
@@ -74,9 +73,9 @@ namespace Freyja.Prototype
             GUILayout.BeginVertical();
             GUILayout.Label(face.Name, paperHeading);
             GUILayout.Space(4f);
-            GUILayout.Label("Última conversa", paperSmall);
-            GUILayout.Label(face.Place, paperSmall);
-            GUILayout.Label(face.Time, paperSmall);
+            GUILayout.Label("Última conversa", paperMeta);
+            GUILayout.Label(face.Place, paperMeta);
+            GUILayout.Label(face.Time, paperMeta);
             GUILayout.EndVertical();
             GUILayout.EndHorizontal();
             GUILayout.Space(8f);
@@ -87,15 +86,14 @@ namespace Freyja.Prototype
             {
                 // A fonte pode ser a pessoa ou algo dela, como “Manga de Ivo Batista”.
                 if (!entry.Source.Contains(face.Name)) continue;
-                GUILayout.Space(8f);
-                GUILayout.Label(KindLabel(entry) + " · " + entry.Time, paperSmall);
-                GUILayout.Label(entry.Content, paperBody);
+                GUILayout.Space(10f);
+                DrawRecord(entry, null, framed: true, open: true);
             }
             GUILayout.EndScrollView();
             GUILayout.Space(6f);
 
             int landmark = System.Array.FindIndex(Landmarks, place => place.Name == face.Landmark);
-            if (landmark >= 0) PaperOption("Ver no mapa", false, () => ShowOnMap(landmark));
+            if (landmark >= 0) PaperAction("Ver no mapa", () => ShowOnMap(landmark));
             GUILayout.EndArea();
         }
 
