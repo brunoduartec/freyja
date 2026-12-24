@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_nuno_pires",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:07", "activityId": "idle"},
-    {"id": "vida_doca_studio_separar", "start": "06:07", "end": "18:23", "activityId": "studio_separar", "targetId": "vida_doca"},
+    {"id": "casa_0", "start": "00:00", "end": "05:57", "activityId": "idle"},
+    {"id": "vida_doca_studio_separar", "start": "05:57", "end": "18:23", "activityId": "studio_separar", "targetId": "vida_doca"},
     {"id": "casa_19", "start": "18:23", "end": "24:00", "activityId": "idle"}
   ]
 }

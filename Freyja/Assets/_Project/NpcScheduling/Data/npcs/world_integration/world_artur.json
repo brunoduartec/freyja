@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_artur",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:03", "activityId": "idle"},
-    {"id": "vida_registro_studio_anotar", "start": "06:03", "end": "18:41", "activityId": "studio_anotar", "targetId": "vida_registro"},
+    {"id": "casa_0", "start": "00:00", "end": "05:53", "activityId": "idle"},
+    {"id": "vida_registro_studio_anotar", "start": "05:53", "end": "18:41", "activityId": "studio_anotar", "targetId": "vida_registro"},
     {"id": "casa_19", "start": "18:41", "end": "24:00", "activityId": "idle"}
   ]
 }

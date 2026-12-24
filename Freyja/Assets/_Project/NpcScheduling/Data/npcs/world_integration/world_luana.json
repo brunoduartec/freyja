@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_luana",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:31", "activityId": "idle"},
-    {"id": "vida_estante_studio_organizar", "start": "06:31", "end": "18:51", "activityId": "studio_organizar", "targetId": "vida_estante"},
+    {"id": "casa_0", "start": "00:00", "end": "05:47", "activityId": "idle"},
+    {"id": "vida_estante_studio_organizar", "start": "05:47", "end": "18:51", "activityId": "studio_organizar", "targetId": "vida_estante"},
     {"id": "casa_19", "start": "18:51", "end": "24:00", "activityId": "idle"}
   ]
 }

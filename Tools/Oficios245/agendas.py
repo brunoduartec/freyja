@@ -15,14 +15,15 @@ import postos
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../Freyja/Assets/_Project/NpcScheduling/Data/npcs/world_integration')
 D, V = ('studio_pegar_caixa', 'vida_embarque'), ('studio_depositar_caixa', 'vida_entrega')
 # morador: (hora de chegada, atividade, posto)... e a hora de ir para casa
+# Lara e Breno dizem onde achar Artur, Nuno, Luana, Ivo e Rosa (244): os cinco já estão no posto às 6h.
 DIA = {
-    'artur': [('06:03', 'studio_anotar', 'vida_registro'), '18:41'],
-    'nuno_pires': [('06:07', 'studio_separar', 'vida_doca'), '18:23'],
+    'artur': [('05:53', 'studio_anotar', 'vida_registro'), '18:41'],
+    'nuno_pires': [('05:57', 'studio_separar', 'vida_doca'), '18:23'],
     'lidia_pires': [('06:13', 'studio_anotar', 'vida_pesagem'), '18:29'],
     'raul_marcal': [('06:19', 'studio_bancada', 'vida_motor'), '18:53'],
     'andre_gomes': [('06:00', 'studio_pescar', 'vida_barcos'), ('09:13', 'studio_porcoes', 'vida_peixe'), '18:11'],
     'vitor_gomes': [('06:00', 'studio_pescar', 'vida_barcos'), '18:47'],
-    'rosa_marcal': [('06:29', 'studio_remendar', 'vida_varal'), '18:17'],
+    'rosa_marcal': [('05:51', 'studio_remendar', 'vida_varal'), '18:17'],
     'caio_marcal': [('06:00', *D), ('07:11', *V), ('08:21', *D), ('09:37', *V), ('10:51', *D), ('12:07', *V), ('13:21', *D), ('14:37', *V), ('15:51', *D), ('17:07', *V), '18:19'],
     'rita_nogueira': [('06:41', 'studio_anotar', 'vida_pedidos'), '18:57'],
     'joana_nogueira': [('06:00', 'studio_amassar', 'vida_massa'), ('16:03', 'studio_atender', 'vida_pao'), ('16:47', 'studio_amassar', 'vida_massa'), '18:37'],
@@ -31,7 +32,7 @@ DIA = {
     'bia_pires': [('07:23', 'studio_estudar', 'vida_bia'), ('11:03', 'studio_desenhar', 'vida_enseada'), '18:07'],
     'duda_neves': [('07:29', 'studio_estudar', 'vida_aluna'), ('10:21', 'studio_colher', 'vida_roca_cenouras'), '18:13'],
     'sara_faria': [('06:53', 'studio_dar_aula', 'vida_lousa'), ('11:19', 'studio_organizar', 'vida_preparo_aula'), '18:43'],
-    'luana': [('06:31', 'studio_organizar', 'vida_estante'), '18:51'],
+    'luana': [('05:47', 'studio_organizar', 'vida_estante'), '18:51'],
     'amelia_faria': [('06:47', 'studio_organizar', 'vida_arquivo'), '18:33'],
     'teresa': [('06:37', 'studio_atender', 'vida_troca'), '18:27'],
     'cecilia_moura': [('06:43', 'studio_afixar_aviso', 'vida_mural'), '18:49'],
@@ -41,7 +42,7 @@ DIA = {
     'clara_faria': [('06:21', 'studio_porcoes', 'vida_cozinha'), '18:39'],
     'elisa_neves': [('06:09', 'studio_porcoes', 'vida_conservas'), '18:31'],
     'mauro_neves': [('06:01', 'studio_colher', 'vida_roca_leiras'), ('12:53', 'studio_regar', 'vida_roca_mudas'), '18:01'],
-    'ivo': [('06:39', 'studio_assentar_pedra', 'vida_degrau'), ('17:00', 'studio_conversar', 'vida_familia'), '19:00'],
+    'ivo': [('05:41', 'studio_assentar_pedra', 'vida_degrau'), ('17:00', 'studio_conversar', 'vida_familia'), '19:00'],
     'helena': [('06:49', 'studio_costurar', 'vida_costura'), ('17:00', 'studio_conversar', 'vida_familia'), '19:00'],
     'ines_costa': [('06:51', 'studio_enfermagem', 'vida_remedios'), ('09:19', 'studio_enfermagem', 'vida_visita_helena'), ('12:41', 'studio_enfermagem', 'vida_visita_clara'), ('16:11', 'studio_enfermagem', 'vida_remedios'), '18:27'],
     'joaquim_neves': [('06:00', 'studio_plantar', 'vida_mudas'), ('13:11', 'studio_regar', 'vida_mudas'), '19:00'],

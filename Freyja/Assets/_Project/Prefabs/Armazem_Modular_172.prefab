@@ -6831,6 +6831,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 7675927451741526852, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
     - target: {fileID: 919132149155446097, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
       propertyPath: m_Name
       value: parede_lisa_090
@@ -7125,6 +7133,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 4a1dbe9a024b64a919624c09999a20f8, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 4a1dbe9a024b64a919624c09999a20f8, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5548492534169827751, guid: 4a1dbe9a024b64a919624c09999a20f8, type: 3}
     - target: {fileID: 919132149155446097, guid: 4a1dbe9a024b64a919624c09999a20f8, type: 3}
       propertyPath: m_Name
       value: empena_900
@@ -7521,6 +7537,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1093134951813458039, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
     - target: {fileID: 919132149155446097, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
       propertyPath: m_Name
       value: parede_lisa
@@ -9267,6 +9291,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33505f53d09b74c4cb6846172d2ba65c, type: 2}
+    - target: {fileID: -5754084199372789682, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 080177ecbf393479eae011459242d425, type: 2}
     - target: {fileID: 919132149155446097, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
       propertyPath: m_Name
       value: parede_janela
@@ -9627,6 +9663,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 4a1dbe9a024b64a919624c09999a20f8, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 4a1dbe9a024b64a919624c09999a20f8, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5548492534169827751, guid: 4a1dbe9a024b64a919624c09999a20f8, type: 3}
     - target: {fileID: 919132149155446097, guid: 4a1dbe9a024b64a919624c09999a20f8, type: 3}
       propertyPath: m_Name
       value: empena_900
@@ -9825,6 +9869,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1093134951813458039, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
     - target: {fileID: 919132149155446097, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
       propertyPath: m_Name
       value: parede_lisa
@@ -9921,6 +9973,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8685045157992313015, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
     - target: {fileID: 919132149155446097, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
       propertyPath: m_Name
       value: parede_janela
@@ -10875,6 +10935,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0e2568f5fda774811a745afbfb62c6ea, type: 2}
+    - target: {fileID: -7511558181221131132, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0a7987f5f898449f9952f061741be1f0, type: 2}
+    - target: {fileID: -7511558181221131132, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33505f53d09b74c4cb6846172d2ba65c, type: 2}
+    - target: {fileID: -5754084199372789682, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 7438009629932494580904b52c00d063, type: 2}
     - target: {fileID: 919132149155446097, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
       propertyPath: m_Name
       value: painel_vao_carga_360
@@ -11037,6 +11117,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1093134951813458039, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
     - target: {fileID: 919132149155446097, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
       propertyPath: m_Name
       value: parede_lisa
@@ -11991,6 +12079,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1093134951813458039, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
     - target: {fileID: 919132149155446097, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
       propertyPath: m_Name
       value: parede_lisa
@@ -12351,6 +12447,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1093134951813458039, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
     - target: {fileID: 919132149155446097, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
       propertyPath: m_Name
       value: parede_lisa
@@ -12447,6 +12551,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1093134951813458039, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
     - target: {fileID: 919132149155446097, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
       propertyPath: m_Name
       value: parede_lisa
@@ -12741,6 +12853,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8685045157992313015, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
     - target: {fileID: 919132149155446097, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
       propertyPath: m_Name
       value: parede_janela
@@ -14091,6 +14211,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 7675927451741526852, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
     - target: {fileID: 919132149155446097, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
       propertyPath: m_Name
       value: parede_lisa_090
@@ -14319,6 +14447,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 7675927451741526852, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
     - target: {fileID: 919132149155446097, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
       propertyPath: m_Name
       value: parede_lisa_090
@@ -14547,6 +14683,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1093134951813458039, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
     - target: {fileID: 919132149155446097, guid: 68706ed300d0d4bf78611c17d120b624, type: 3}
       propertyPath: m_Name
       value: parede_lisa
@@ -14643,6 +14787,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 7675927451741526852, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
     - target: {fileID: 919132149155446097, guid: d9af07a95efd749fb8317a5e71421678, type: 3}
       propertyPath: m_Name
       value: parede_lisa_090
@@ -15333,6 +15485,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0e2568f5fda774811a745afbfb62c6ea, type: 2}
+    - target: {fileID: -7511558181221131132, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0a7987f5f898449f9952f061741be1f0, type: 2}
+    - target: {fileID: -7511558181221131132, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33505f53d09b74c4cb6846172d2ba65c, type: 2}
+    - target: {fileID: -5754084199372789682, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 03af2d8086c4144bd8d9b87970a3b151, type: 2}
     - target: {fileID: 919132149155446097, guid: e0826e1d0948c404c9c8f19c9d00caad, type: 3}
       propertyPath: m_Name
       value: painel_vao_carga_360
@@ -15495,6 +15667,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8685045157992313015, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
     - target: {fileID: 919132149155446097, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
       propertyPath: m_Name
       value: parede_janela
@@ -16317,6 +16497,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33505f53d09b74c4cb6846172d2ba65c, type: 2}
+    - target: {fileID: -5754084199372789682, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 661c0ad2be2874a75b0ef29fd07faec8, type: 2}
     - target: {fileID: 919132149155446097, guid: f5d098a3ce68a4c879232af2918e9f12, type: 3}
       propertyPath: m_Name
       value: parede_janela

@@ -1,0 +1,181 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Freyja.NpcScheduling;
+using NUnit.Framework;
+using UnityEngine;
+using Hint = Freyja.Prototype.CompanionHints.Hint;
+using Known = Freyja.Prototype.CompanionHints.Known;
+using Line = Freyja.Prototype.CompanionHints.Line;
+using Step = Freyja.Prototype.FirstMission.Step;
+
+namespace Freyja.Prototype.Tests
+{
+    public sealed class CompanionHintsTests
+    {
+        private const string Data = "Assets/_Project/NpcScheduling/Data/";
+
+        private static Known Searching() => new Known { Mission = Step.Done, Hour = 12f, FirstDay = true, PageDropped = true };
+
+        // Toda combinação do que Nilo pode saber no primeiro dia, na M02.
+        private static IEnumerable<Known> EverySearch()
+        {
+            for (int bits = 0; bits < 1 << 10; bits++)
+            {
+                bool Bit(int index) => (bits & 1 << index) != 0;
+                Known known = Searching();
+                known.PageRead = Bit(0);
+                known.RosaOnNames = Bit(1);
+                known.CaioOnNames = Bit(2);
+                known.RosaOnGarden = Bit(3);
+                known.Trail = Bit(4);
+                known.CaioOnLizard = Bit(5);
+                known.Carrying = Bit(6);
+                known.Escaped = Bit(7);
+                known.Cured = Bit(8);
+                known.RosaAfterCure = Bit(9);
+                yield return known;
+            }
+        }
+
+        private static IEnumerable<Known> Everything()
+        {
+            for (Step step = Step.Notice; step < Step.Done; step++)
+                foreach (float hour in new[] { 8f, 17.5f })
+                    yield return new Known { Mission = step, Hour = hour, FirstDay = true };
+            foreach (Known known in EverySearch()) yield return known;
+            yield return new Known { Mission = Step.Done, Hour = 12f, Lead = "O lagarto foi visto perto da cisterna." };
+            yield return new Known { Mission = Step.Done, Hour = 12f };
+        }
+
+        private static IEnumerable<Line> Lines(Hint hint) => hint.Remarks.Append(hint.Direction);
+
+        [Test]
+        public void EverySituationHasSomethingToSay()
+        {
+            foreach (Known known in Everything())
+            {
+                Hint hint = CompanionHints.For(known);
+                Assert.That(hint.Remarks, Is.Not.Empty, hint.Key);
+                foreach (Line line in Lines(hint))
+                {
+                    Assert.That(line.Speaker, Is.EqualTo(CompanionHints.Lara).Or.EqualTo(CompanionHints.Breno), hint.Key);
+                    Assert.That(line.Text, Is.Not.Empty.And.Length.LessThanOrEqualTo(64), hint.Key);
+                }
+                if (hint.Quiet || hint.Key.StartsWith("caderno")) continue;
+                Assert.That(hint.Remarks.Length, Is.EqualTo(2), hint.Key + ": as falas espontâneas se alternam");
+                Assert.That(Lines(hint).Select(line => line.Text), Is.Unique, hint.Key);
+            }
+        }
+
+        [Test]
+        public void MissionHintsFollowTheObjective()
+        {
+            string Direction(Step step, float hour = 10f) =>
+                CompanionHints.For(new Known { Mission = step, Hour = hour, FirstDay = true, PageDropped = true, PageRead = true }).Direction.Text;
+            // Mesmo com a folha já lida, a volta pela ilha vem primeiro, como no caderno.
+            Assert.That(Direction(Step.Notice), Does.Contain("galpão"));
+            Assert.That(Direction(Step.Nuno), Does.Contain("Nuno"));
+            Assert.That(Direction(Step.Luana), Does.Contain("salão"));
+            Assert.That(Direction(Step.Ivo), Does.Contain("escadaria"));
+            Assert.That(Direction(Step.Ivo, 17f), Does.Contain("em casa"));
+            Assert.That(Direction(Step.Mauro), Does.Contain("horta"));
+            Assert.That(Direction(Step.Harbour), Does.Contain("cais"));
+        }
+
+        [Test]
+        public void SearchHintsFollowWhatNiloFound()
+        {
+            Known known = Searching();
+            string Direction() => CompanionHints.For(known).Direction.Text;
+            Assert.That(Direction(), Does.Contain("chão"));
+            known.PageRead = true;
+            Assert.That(Direction(), Does.Contain("Rosa").And.Contain("Caio"));
+            known.RosaOnNames = true;
+            Assert.That(Direction(), Does.Contain("Rosa"));
+            known.RosaOnGarden = true;
+            Assert.That(Direction(), Does.Contain("horta"));
+            known.CaioOnLizard = true;
+            Assert.That(Direction(), Does.Contain("pega"));
+            known.Carrying = true;
+            Assert.That(Direction(), Does.Contain("folha"));
+            known.Carrying = false;
+            known.Escaped = true;
+            Assert.That(Direction(), Does.Contain("voltou"));
+            known.Escaped = false;
+            known.Cured = true;
+            Assert.That(Direction(), Does.Contain("Rosa"));
+            known.RosaAfterCure = true;
+            Assert.That(CompanionHints.For(known).Quiet, Is.True);
+        }
+
+        [Test]
+        public void StartingByTheGardenStillLeadsToTheEvidence()
+        {
+            Known known = Searching();
+            known.Trail = true;
+            Assert.That(CompanionHints.For(known).Direction.Text, Does.Contain("Caio"));
+            known.Carrying = true;
+            Assert.That(CompanionHints.For(known).Direction.Text, Does.Contain("folha no chão"));
+            known.PageRead = true;
+            Assert.That(CompanionHints.For(known).Direction.Text, Does.Contain("ouve a Rosa"));
+            known.CaioOnNames = true;
+            Assert.That(CompanionHints.For(known).Direction.Text, Does.Contain("você escolhe"));
+        }
+
+        [Test]
+        public void NobodyNamesThePossessedWhileThereIsAChoice()
+        {
+            foreach (Known known in EverySearch())
+            {
+                if (known.Cured) continue;
+                Hint hint = CompanionHints.For(known);
+                foreach (Line line in Lines(hint)) Assert.That(line.Text, Does.Not.Contain("Artur"), hint.Key);
+            }
+        }
+
+        [Test]
+        public void OtherDaysReadTheNotebook()
+        {
+            Known known = Searching();
+            known.FirstDay = false;
+            known.Lead = "Descubra quem precisa do lagarto.";
+            Assert.That(CompanionHints.For(known).Direction.Text, Is.EqualTo(known.Lead));
+            string before = CompanionHints.For(known).Key;
+            known.Lead = "O lagarto fugiu para onde estava.";
+            Assert.That(CompanionHints.For(known).Key, Is.Not.EqualTo(before), "outro passo é outra dica");
+        }
+
+        // As direções citam lugares fixos: quem é citado precisa estar lá o dia inteiro.
+        // Mauro só é citado enquanto o recado de Ivo não chega, e aí o sinal o segura na horta (spec 245).
+        [TestCase("world_nuno_pires", 6, 18, "vida_doca", "vida_doca")]
+        [TestCase("world_luana", 6, 18, "vida_estante", "vida_estante")]
+        [TestCase("world_ivo", 6, (int)CompanionHints.IvoLeavesAt, "vida_degrau", "vida_degrau")]
+        [TestCase("world_ivo", (int)CompanionHints.IvoLeavesAt, 18, "vida_familia", "vida_familia")]
+        [TestCase("world_mauro_neves", 6, 18, "vida_horta", "vida_horta")]
+        [TestCase("world_artur", 6, 18, "vida_registro", "vida_registro")]
+        [TestCase("world_rosa_marcal", 6, 18, "vida_varal", "vida_varal")]
+        public void PeopleAreWhereTheHintsSay(string resident, int from, int to, string place, string otherPlace)
+        {
+            ScheduleTextDocument Read(string path) => new ScheduleTextDocument(path, File.ReadAllText(Data + path));
+            var resolver = new ScheduleResolver(ScheduleDataLoader.Load(new ScheduleDataDocuments(
+                File.ReadAllText(Data + "activities.json"), new List<ScheduleTextDocument>(),
+                new List<ScheduleTextDocument> { Read("npcs/world_integration/" + resident + ".json") },
+                Resources.LoadAll<TextAsset>("Agendas").Where(asset => asset.text.Contains("\"" + resident + "\""))
+                    .Select(asset => new ScheduleTextDocument(asset.name, asset.text)).ToList())).Data);
+            var clear = new WorldContextSnapshot("clear", new Dictionary<string, bool> { ["m01_mauro_horta"] = true });
+            for (int minute = from * 60; minute < to * 60; minute += 30)
+                Assert.That(resolver.Resolve(resident, new GameTimeSnapshot(1, minute, 0), clear).Intent.TargetId,
+                    Is.EqualTo(place).Or.EqualTo(otherPlace), resident + " às " + TimeSpan.FromMinutes(minute));
+        }
+
+        [Test]
+        public void ForgottenCluesHaveAComment()
+        {
+            foreach (string clue in new[] { CompanionHints.Notice, "E01b", "E11", "E15" })
+                Assert.That(CompanionHints.Passed(clue), Is.Not.Null, clue);
+            Assert.That(CompanionHints.Passed("E99"), Is.Null);
+        }
+    }
+}
