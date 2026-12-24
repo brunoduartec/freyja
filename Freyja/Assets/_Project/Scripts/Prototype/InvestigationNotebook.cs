@@ -236,7 +236,7 @@ namespace Freyja.Prototype
 
         internal bool NoticeRead { get; private set; }
         internal bool FirstMissionStarted { get; set; }
-        internal bool CanShowObjective => CanExplore && PierObjective != null;
+        internal bool CanShowObjective => CanExplore && PierObjective != null && (Crabs == null || !Crabs.Running);
         internal FirstMission.Step MissionStep => FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
             Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
             cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"));
@@ -387,7 +387,10 @@ namespace Freyja.Prototype
                 PaperOption("Encerrar confronto", false, () => pinnedEntry = null);
             }
             else if (selectedEntry != null)
+            {
+                if (selectedEntry.Id == MinePlan) PaperOption("Ver a planta", false, OpenPlan);
                 PaperOption("Confrontar", false, () => pinnedEntry = selectedEntry);
+            }
             GUILayout.EndArea();
         }
 
@@ -504,6 +507,7 @@ namespace Freyja.Prototype
         {
             Destroy(paperFieldFill);
             Destroy(mapDrawing);
+            Destroy(planDrawing);
         }
 
         private static void Fill(Rect bounds, Color color) => IslandUiArt.Fill(bounds, color);

@@ -46,6 +46,8 @@ namespace Freyja.Prototype.Cinematics
         internal LizardKeeper Lizard { get; private set; }
         /// <summary>Dias, entregas e mortes (spec 237).</summary>
         internal CampaignDirector Campaign { get; private set; }
+        /// <summary>Missão dos caranguejos (spec 243).</summary>
+        internal CrabHunt Crabs { get; private set; }
         // Além disto, a legenda da cena ao vivo não alcança o jogador.
         private const float EarshotRadius = 14f;
         // Cena sem câmera, com o jogador no controle.
@@ -78,6 +80,8 @@ namespace Freyja.Prototype.Cinematics
             Campaign = gameObject.AddComponent<CampaignDirector>();
             Campaign.Init(this, panels, clock, dawn);
             gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
+            Crabs = gameObject.AddComponent<CrabHunt>();
+            Crabs.Init(this, panels, clock, session);
         }
 
         private void Update()
@@ -175,7 +179,9 @@ namespace Freyja.Prototype.Cinematics
 
         internal bool Free => session != null && session.IsInitialized && !session.IsModalOpen && session.CameraRig != null &&
             panels != null && panels.Player != null && panels.Dialogue != null && panels.Dialogue.ReadyForCinematic &&
-            clock != null && (opening == null || !opening.IsPlaying) && (dawn == null || !dawn.IsPlaying);
+            clock != null && (opening == null || !opening.IsPlaying) && (dawn == null || !dawn.IsPlaying) &&
+            // Cenas e pôr do sol esperam o cronômetro dos caranguejos.
+            (Crabs == null || !Crabs.Running);
 
         /// <summary>Toca uma cena por ação do jogador (spec 236).</summary>
         /// <param name="settled">Aplica o resultado, vista ou pulada, antes de o jogador reaparecer.</param>

@@ -46,3 +46,4 @@ Licença: <https://sonniss.com/gdc-bundle-license/>. Proibido uso para treino de
 ## Feitos no projeto
 
 - `Passos/Passo_*.wav` (Madeira, Pedra, Areia, Terra e Grama, cinco variações cada): sintetizados por `Source/Audio/passos.py`, sem gravação de terceiros. Provisórios: para trocar por gravações, usar os mesmos nomes.
+- `Musica/Caranguejos_Corrida.wav` (missão dos caranguejos, spec 243): composta e sintetizada por `Source/Audio/caranguejos.py`, sem gravação de terceiros. Provisória: para trocar, usar o mesmo nome.

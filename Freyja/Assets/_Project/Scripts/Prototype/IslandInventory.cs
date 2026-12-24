@@ -39,15 +39,21 @@ namespace Freyja.Prototype
             return nearest;
         }
 
+        /// <summary>Guarda um item recebido de alguém.</summary>
+        internal void Receive(string itemId, string displayName)
+        {
+            items.TryGetValue(itemId, out var entry);
+            items[itemId] = (entry.Name ?? displayName, entry.Quantity + 1);
+            LastCollected = itemId + " " + displayName;
+            CollectedCount++;
+        }
+
         internal bool TryCollect(InventoryPickup pickup)
         {
             if (pickup == null || !pickup.isActiveAndEnabled || !pickup.IsConfigured ||
                 !collected.Add(pickup.PickupId)) return false;
 
-            items.TryGetValue(pickup.ItemId, out var entry);
-            items[pickup.ItemId] = (entry.Name ?? pickup.DisplayName, entry.Quantity + 1);
-            LastCollected = pickup.ItemId + " " + pickup.DisplayName;
-            CollectedCount++;
+            Receive(pickup.ItemId, pickup.DisplayName);
             pickup.gameObject.SetActive(false);
             return true;
         }

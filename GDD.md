@@ -76,6 +76,14 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 
 O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
 
+### Missão dos caranguejos
+
+Os caranguejos fazem parte da fauna permanente da costa. Andam alguns passos, se enterram na areia por um tempo e emergem para repetir o percurso.
+
+Um gatilho narrativo, ainda a definir, muda a rotina de um menino. Ele passa a andar de chapéu pela praia atrás de caranguejos. Quando Nilo aceita ajudá-lo, aparecem o cronômetro e o contador de capturas, e toca uma música rápida. O menino pede cinco caranguejos dentro de um tempo a validar em jogo. Ao receber os cinco, entrega o chapéu com a planta da mina. [Ficha da missão](specs/243-missoes-da-campanha/caranguejos.md)
+
+A [proposta da gruta](specs/235-dungeon-da-mina/spec.md) ainda descreve a planta na oficina em ruínas. Ao retomar a implementação, alinhar a obtenção do mapa à missão.
+
 ## Mapa e elenco
 
 A ilha mede cerca de 260 × 180 m no plano inicial e chega a 24 m acima do mar. O píer de madeira fica na enseada sul. O caminho principal sobe cerca de 60–80 m até o largo, onde ficam a venda e a sala comunitária. O galpão do cais guarda redes, ferramentas e o caderno de chegadas. Uma rota pelos fundos liga as hortas, a ruína e as casas altas. O mirante fica na crista norte.

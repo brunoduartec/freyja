@@ -22,6 +22,9 @@ namespace Freyja.Prototype
             }
         }
 
+        // Só aparece no mapa depois que a planta ou uma visita a revela.
+        private const string Mine = "Mina";
+
         private static readonly Landmark[] Landmarks =
         {
             new("Píer", "O ponto de desembarque fica na ponta do cais.", -37f, -55f),
@@ -31,7 +34,9 @@ namespace Freyja.Prototype
             new("Degraus", "A escadaria sobe do largo para a igreja.", 5.5f, 5f, 8f, -30f, 94f),
             new("Horta", "Mauro cuida dos canteiros ao lado da casa dos Neves.", -19f, 28f, 8f, -14f),
             new("Salão comunitário", "A escola e o salão ficam no lado leste do largo.", 13f, -5f, 8f, 1f, 134f),
-            new("Casa dos Batista", "Ivo, Helena e Luana moram no alto da trilha a oeste do largo.", -35f, 22f, -40f, 3f, 124f)
+            new("Casa dos Batista", "Ivo, Helena e Luana moram no alto da trilha a oeste do largo.", -35f, 22f, -40f, 3f, 124f),
+            new("Praia", "A faixa de areia fica a leste do cais. Caranguejos se enterram na parte seca.", 17f, -36f),
+            new(Mine, "A entrada fica na encosta, logo abaixo da ruína.", 6f, 38f)
         };
 
         // The routes are simplified from the scene roads and their navigation waypoints.
@@ -85,6 +90,7 @@ namespace Freyja.Prototype
             EntryId.Helena => "Degraus",
             EntryId.IvoDeparture => "Horta",
             EntryId.RosaGarden => "Horta",
+            EntryId.CrabPlea => "Praia",
             _ => null
         };
 
@@ -147,6 +153,7 @@ namespace Freyja.Prototype
 
                 for (int i = 0; i < Landmarks.Length; i++)
                 {
+                    if (Landmarks[i].Name == Mine && !namedPlaces.Contains(Mine)) continue;
                     Vector2 point = Project(map, Landmarks[i].Position);
                     float radius = i == selectedLandmark ? 5f : 3f;
                     Fill(new Rect(point.x - radius - 1f, point.y - radius - 1f, 2f * radius + 2f, 2f * radius + 2f), PaperLight);

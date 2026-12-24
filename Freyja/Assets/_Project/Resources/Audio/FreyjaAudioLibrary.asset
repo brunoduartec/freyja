@@ -42,6 +42,9 @@ MonoBehaviour:
   - key: Campo_Vento
     clips:
     - {fileID: 8300000, guid: 5c5d3ac8b7c8146fc9bbc7145d8ca83b, type: 3}
+  - key: Caranguejos_Corrida
+    clips:
+    - {fileID: 8300000, guid: e9606e16a42df4a7d9e81d3dbfc43464, type: 3}
   - key: Confirmar
     clips:
     - {fileID: 8300000, guid: fdddddbf435694d9dbd96dd0dba4f3df, type: 3}

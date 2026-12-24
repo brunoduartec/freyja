@@ -2,6 +2,8 @@
 
 O [GDD](../GDD.md) guarda as decisões gerais. Cada pasta de feature contém `spec.md` para comportamento e aceitação, `plan.md` para implementação e `tasks.md` para execução. A tabela abaixo mostra o progresso de cada entrega. O progresso de uma entrega fica nas caixas de seleção do seu `tasks.md`.
 
+As fichas da [campanha e da missão dos caranguejos](243-missoes-da-campanha/spec.md) estão reunidas na proposta 243.
+
 | Entrega | Progresso (tasks.md) |
 | --- | --- |
 | [001 · chegada-e-marca](001-chegada-e-marca/spec.md) | 7/8 tarefas |

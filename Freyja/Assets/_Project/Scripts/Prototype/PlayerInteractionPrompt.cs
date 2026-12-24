@@ -24,6 +24,7 @@ namespace Freyja.Prototype
         private HudPlate actionPlate, noticePlate, placePlate;
         private Shortcut notebookShortcut, inventoryShortcut;
         private SunDial dial;
+        private CrabCounter crabs;
         private InputAction interact;
 
         /// <summary>Atalho lembrado nos primeiros minutos, até o jogador usar.</summary>
@@ -75,6 +76,7 @@ namespace Freyja.Prototype
             inventoryShortcut = new Shortcut(new HudPlate(root, "Atalho do inventário", Vector2.right, new Vector2(-22f, 22f), 34f, 18,
                 IslandInput.Button.Inventory), "Inventário");
             dial = new SunDial(root);
+            crabs = new CrabCounter(root);
             if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
         }
 
@@ -137,6 +139,8 @@ namespace Freyja.Prototype
             bool timed = clock != null && clock.isActiveAndEnabled;
             dial.Refresh(exploring && timed, calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1, timed ? clock.Hour : 0f);
 
+            crabs.Refresh(dialogue != null ? dialogue.CrabMission : null, exploring, building != null);
+
             if (dialogue == null) return;
             notebookShortcut.Refresh(exploring, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
             inventoryShortcut.Refresh(exploring, dialogue.AudioInventory, dialogue.InventoryCount);
@@ -153,6 +157,7 @@ namespace Freyja.Prototype
                 notebookShortcut.Hide();
                 inventoryShortcut.Hide();
                 dial.Refresh(false, 0, 0f);
+                crabs.Hide();
             }
 
             interact?.Dispose();

@@ -35576,7 +35576,6 @@ MonoBehaviour:
   controlsText: {fileID: 882280820}
   controlsPanel: {fileID: 1320349104}
   worldClock: {fileID: 1210352135}
-  controlsTitle: "FREYJA \u2014 ILHA"
   fallHeight: -0.5
   recoveryBounds:
     m_Center: {x: 400, y: 15, z: 22}
@@ -227482,6 +227481,7 @@ MonoBehaviour:
   overrides:
   - {fileID: 4900000, guid: d5010ce9b1cfd4bcba4056f644d9f41b, type: 3}
   - {fileID: 4900000, guid: e823a5f801cc4a979194a33676e06600, type: 3}
+  - {fileID: 4900000, guid: 0aeabe96249c640989aa33e8a48bd30c, type: 3}
   activityRecipes: {fileID: 4900000, guid: 38ac62a08a8e14ba28de896743f1a547, type: 3}
 --- !u!114 &1507063682
 MonoBehaviour:

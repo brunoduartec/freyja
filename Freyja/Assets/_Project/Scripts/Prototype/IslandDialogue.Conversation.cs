@@ -64,7 +64,7 @@ namespace Freyja.Prototype
             conversationScroll = Vector2.zero;
             IslandInput.IgnoreHeldDirection();
             BeginExchange();
-            AddLine(LineKind.Speech, speaker.Greeting);
+            AddLine(LineKind.Speech, speaker.Mood?.Invoke() ?? speaker.Greeting);
             FocusNextTopic();
         }
 

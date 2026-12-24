@@ -1,0 +1,39 @@
+# Caranguejo costeiro de Freyja. Metros, frente em -Y, pés junto a Z=0.
+# Exporte usando scene=true para levar a carapaça, os olhos e os membros.
+units("m")
+flat()
+
+def crab_anel(anel, escala, y0=0) = [(x * escala, y * escala + y0) for (x,y) in anel]
+def crab_segmento(x,y,z,dx,dy,dz,r0,r1) = cone(r0, r1, sqrt(dx*dx + dy*dy + dz*dz), segs=6) | align_z0(0) | rot(0,atan2(sqrt(dx*dx + dy*dy),dz)*180/pi,0) | rot(0,0,atan2(dy,dx)*180/pi) | move(x,y,z)
+
+crab_costas = [(-.026,-.058),(.025,-.058),(.059,-.050),(.079,-.032),(.102,-.015),(.096,.003),(.102,.017),(.086,.037),(.060,.062),(.018,.071),(-.030,.069),(-.064,.056),(-.088,.037),(-.104,.014),(-.097,-.002),(-.104,-.015),(-.081,-.032),(-.055,-.051)]
+
+Caranguejo_Abdomen = loft([(.021,crab_anel(crab_costas,.50)),(.035,crab_anel(crab_costas,.75)),(.062,crab_anel(crab_costas,.87))]) | mat("Areia",color=(.45,.255,.138),roughness=.97) | group("Caranguejo/Corpo")
+Caranguejo_Borda = loft([(.049,crab_anel(crab_costas,.87)),(.060,crab_anel(crab_costas,1.00)),(.068,crab_anel(crab_costas,.99))]) | mat("Ferrugem",color=(.48,.116,.055),roughness=.91) | group("Caranguejo/Corpo")
+Caranguejo_Carapaca = loft([(.063,crab_anel(crab_costas,1.01)),(.082,crab_anel(crab_costas,.95,.002)),(.104,crab_anel(crab_costas,.68,.008)),(.111,crab_anel(crab_costas,.43,.011))]) | mat("Terracota",color=(.72,.239,.089),roughness=.87) | group("Caranguejo/Corpo")
+
+# Quatro patas de cada lado, da frente para trás. As pontas afiladas tocam o chão.
+def crab_pata(x,y,z,dx,dy,dz,ex,ey,ez,fx,fy,fz,r) = crab_segmento(x,y,z,dx*1.05,dy*1.05,dz*1.05,r,r*.83) | add(crab_segmento(x+dx*.96,y+dy*.96,z+dz*.96,ex*1.05,ey*1.05,ez*1.05,r*.93,r*.61)) | add(crab_segmento(x+dx+ex*.94,y+dy+ey*.94,z+dz+ez*.94,fx,fy,fz,r*.64,.0018))
+
+Caranguejo_Pata_D1 = crab_pata(.073,-.030,.045,.065,-.021,.022,.031,-.018,-.029,.015,-.012,-.037,.012) | mat("Vinho",color=(.37,.064,.055),roughness=.93) | group("Caranguejo/Patas")
+Caranguejo_Pata_D2 = crab_pata(.081,-.010,.047,.080,-.001,.029,.039,-.003,-.033,.018,-.007,-.042,.012) | mat("Argila",color=(.46,.10,.061),roughness=.93) | group("Caranguejo/Patas")
+Caranguejo_Pata_D3 = crab_pata(.081,.015,.049,.074,.022,.025,.038,.007,-.031,.021,.006,-.042,.011) | mat("Vinho",color=(.37,.064,.055),roughness=.93) | group("Caranguejo/Patas")
+Caranguejo_Pata_D4 = crab_pata(.068,.034,.049,.066,.045,.019,.027,.025,-.027,.016,.011,-.041,.010) | mat("Argila",color=(.46,.10,.061),roughness=.93) | group("Caranguejo/Patas")
+Caranguejo_Pata_E1 = Caranguejo_Pata_D1 | scale(-1,1,1) | group("Caranguejo/Patas")
+Caranguejo_Pata_E2 = Caranguejo_Pata_D2 | scale(-1,1,1) | group("Caranguejo/Patas")
+Caranguejo_Pata_E3 = Caranguejo_Pata_D3 | scale(-1,1,1) | group("Caranguejo/Patas")
+Caranguejo_Pata_E4 = Caranguejo_Pata_D4 | scale(-1,1,1) | group("Caranguejo/Patas")
+
+# Pinças abertas, com a esquerda mais larga. As pontas formam a abertura da silhueta.
+crab_pinca = [(-.014,.024),(-.027,.015),(-.035,-.004),(-.035,-.024),(-.029,-.043),(-.017,-.056),(-.014,-.055),(-.020,-.037),(-.018,-.026),(-.010,-.022),(-.011,-.017),(-.002,-.012),(.009,-.016),(.018,-.029),(.023,-.052),(.027,-.051),(.036,-.032),(.039,-.012),(.034,.009),(.015,.024)]
+_crab_mao = loft([(-.019,crab_anel(crab_pinca,.77)),(-.010,crab_anel(crab_pinca,1)),(.006,crab_anel(crab_pinca,1)),(.021,crab_anel(crab_pinca,.76))]) | mat("Cobre",color=(.85,.32,.123),roughness=.90) | vcolor(low=(1,.92,.78),high=(.87,.70,.64),axis=y)
+
+Caranguejo_Braco_D = crab_segmento(.067,-.038,.049,.054,-.022,.012,.017,.015) | add(crab_segmento(.117,-.057,.060,-.011,-.035,-.011,.016,.013)) | mat("Vinho",color=(.37,.064,.055),roughness=.93) | group("Caranguejo/Pincas")
+Caranguejo_Braco_E = crab_segmento(-.070,-.038,.050,-.061,-.027,.015,.018,.017) | add(crab_segmento(-.127,-.062,.064,.011,-.033,-.011,.017,.016)) | mat("Vinho",color=(.37,.064,.055),roughness=.93) | group("Caranguejo/Pincas")
+Caranguejo_Pinca_D = _crab_mao | scale(.91,1,.91) | rot(0,0,-27) | move(.106,-.107,.046) | group("Caranguejo/Pincas")
+Caranguejo_Pinca_E = _crab_mao | scale(-1.17,1.08,1.14) | rot(0,0,32) | move(-.110,-.112,.048) | group("Caranguejo/Pincas")
+
+Caranguejo_Haste_D = crab_segmento(.034,-.051,.060,.008,-.016,.026,.007,.0052) | mat("Ferrugem",color=(.48,.116,.055),roughness=.91) | group("Caranguejo/Olhos")
+Caranguejo_Haste_E = Caranguejo_Haste_D | scale(-1,1,1) | group("Caranguejo/Olhos")
+Caranguejo_Olho_D = icosphere(.011,subdiv=0) | scale(.86,.92,1.13) | move(.042,-.067,.088) | mat("Olho",color=(.028,.018,.020),roughness=.36) | group("Caranguejo/Olhos")
+Caranguejo_Olho_E = Caranguejo_Olho_D | scale(-1,1,1) | group("Caranguejo/Olhos")
