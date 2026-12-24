@@ -51,6 +51,7 @@ namespace Freyja.Prototype.Missions
             Open<GutterMission>();
             Open<SluiceMission>();
             Open<PierMission>();
+            Open<PhotoMission>();
         }
 
         // A cena tem milhares de objetos: os nomes são lidos uma vez só, na primeira busca.

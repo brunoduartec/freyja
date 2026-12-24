@@ -487,6 +487,12 @@ def Elo(s):
         s.box((.2, .05, .03), (0, 0, z), "iron_light")
 
 
+def Balde(s):
+    s.tube([(.13, 0), (.17, .26)], 10, ["wood", "wood_light"])
+    s.tube([(.15, 0), (.15, .02)], 10, "blue", at=(0, 0, .22))
+    s.loop(.165, .016, "iron", 10, at=(0, 0, .2))
+
+
 def Anel(s):
     # Lugar de parar, no chão.
     s.loop(.62, .035, ["gold", "flame", "brass"], 20, at=(0, 0, .03))
