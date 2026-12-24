@@ -40,14 +40,21 @@ namespace Freyja.Prototype.Missions
             }
         }
 
-        private static Material Ink(Color color, bool glow)
+        /// <summary>Dourado que brilha: linhas e marcas no chão.</summary>
+        internal static Material Bright => Ink(Gold, true);
+
+        /// <summary>Água rasa, para calhas e poças.</summary>
+        internal static Material Wet => Ink(new Color(.30f, .62f, .74f), true, .35f);
+        internal static Material Foam => Ink(new Color(.78f, .93f, .96f), true, .5f);
+
+        private static Material Ink(Color color, bool glow, float light = 1.2f)
         {
             if (inks.TryGetValue(color, out Material ink) && ink != null) return ink;
             ink = new Material(Resources.Load<Material>("Missions/Missoes243")) { hideFlags = HideFlags.DontSave, mainTexture = null, color = color };
             if (glow)
             {
                 ink.EnableKeyword("_EMISSION");
-                ink.SetColor("_EmissionColor", color * 1.2f);
+                ink.SetColor("_EmissionColor", color * light);
             }
             return inks[color] = ink;
         }

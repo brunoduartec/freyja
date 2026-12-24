@@ -1,3 +1,4 @@
+using System;
 using Freyja.Environment;
 using Freyja.Prototype.Cinematics;
 using UnityEngine;
@@ -71,6 +72,7 @@ namespace Freyja.Prototype
         {
             Release();
             spent = false;
+            Shy = null;
             home = place;
             lizard.gameObject.SetActive(true);
             lizard.Appear(place);
@@ -86,13 +88,19 @@ namespace Freyja.Prototype
         }
 
         internal Vector3 Position => lizard.transform.position;
+        internal LizardPatrol Animal => lizard;
+
+        /// <summary>Uma missão diz quando ele ainda foge de quem chega perto (spec 243).</summary>
+        internal Func<bool> Shy;
 
         internal bool InReach(Vector3 player)
         {
             if (lizard == null || clock == null) return false;
             Vector3? garden = Place;
-            return garden.HasValue && !spent && CanBeTaken(true, Held, clock.Hour) &&
-                (Position - garden.Value).sqrMagnitude <= GardenRadius * GardenRadius &&
+            if (!garden.HasValue || spent || !CanBeTaken(true, Held, clock.Hour)) return false;
+            // Conduzido por uma missão, é ela quem diz se ele se deixa pegar, onde estiver.
+            if (Shy != null) return !Shy() && (Position - player).sqrMagnitude <= Reach * Reach;
+            return (Position - garden.Value).sqrMagnitude <= GardenRadius * GardenRadius &&
                 (Position - player).sqrMagnitude <= Reach * Reach;
         }
 
@@ -114,6 +122,7 @@ namespace Freyja.Prototype
         {
             Held = true;
             staying = false;
+            Shy = null;
             lizard.Ride(panels.Player.GetComponentInChildren<Animator>());
             panels.Dialogue.RegisterLizard(accompanied);
         }

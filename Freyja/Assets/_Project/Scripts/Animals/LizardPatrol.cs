@@ -41,10 +41,62 @@ namespace Freyja.Prototype
         /// <summary>Sobe no ombro de alguém: para de andar e acompanha o corpo (spec 236).</summary>
         internal void Ride(Animator host)
         {
+            goal = null;
             enabled = false;
             agent.enabled = false;
             home = transform.parent;
             ShoulderPerch.Attach(host, transform);
+        }
+
+        // Conduzido por uma missão (spec 243): corre em linha reta, fora da malha de navegação.
+        private Vector3? goal;
+        private float dash;
+        private Quaternion gaze;
+
+        internal bool Led => goal.HasValue;
+        internal bool Arrived => goal is Vector3 place && Flat(place - transform.position).sqrMagnitude < .0025f;
+
+        /// <summary>Corre até <paramref name="place"/> e fica lá até outra ordem.</summary>
+        internal void Lead(Vector3 place, float speed)
+        {
+            if (agent.enabled) agent.enabled = false;
+            goal = place;
+            dash = speed;
+            Vector3 way = Flat(place - transform.position);
+            gaze = way.sqrMagnitude > .01f ? Quaternion.LookRotation(way) : transform.rotation;
+        }
+
+        /// <summary>Surge conduzido em <paramref name="place"/>, sem atravessar o caminho.</summary>
+        internal void LeadFrom(Vector3 place)
+        {
+            Lead(place, 0f);
+            transform.position = previousPosition = place;
+        }
+
+        internal void Gaze(Vector3 way)
+        {
+            way = Flat(way);
+            if (way.sqrMagnitude > .001f) gaze = Quaternion.LookRotation(way);
+        }
+
+        /// <summary>Volta a andar sozinho.</summary>
+        internal void Release()
+        {
+            if (!goal.HasValue) return;
+            goal = null;
+            agent.enabled = true;
+            if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 3f, new NavMeshQueryFilter
+                { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask })) agent.Warp(hit.position);
+            Restart();
+        }
+
+        private static Vector3 Flat(Vector3 way) => new Vector3(way.x, 0f, way.z);
+
+        private void FollowLead(Vector3 place)
+        {
+            Vector3 next = Vector3.MoveTowards(transform.position, new Vector3(place.x, transform.position.y, place.z), dash * Time.deltaTime);
+            next.y = Mathf.MoveTowards(next.y, Floor(next, out float height) ? height : place.y, Mathf.Max(1f, dash) * Time.deltaTime);
+            transform.SetPositionAndRotation(next, Quaternion.RotateTowards(transform.rotation, gaze, 540f * Time.deltaTime));
         }
 
         /// <summary>Volta ao chão, no lugar dado.</summary>
@@ -61,6 +113,8 @@ namespace Freyja.Prototype
         /// <summary>Surge num lugar, já no chão.</summary>
         internal void Appear(Vector3 place)
         {
+            goal = null;
+            agent.enabled = true;
             if (NavMesh.SamplePosition(place, out NavMeshHit hit, 3f, new NavMeshQueryFilter
                 { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask })) place = hit.position;
             agent.Warp(place);
@@ -156,9 +210,24 @@ namespace Freyja.Prototype
 
         private void Update()
         {
-            if (!agent.isOnNavMesh)
-                return;
+            if (goal is Vector3 led) FollowLead(led);
+            else if (agent.isOnNavMesh) Wander();
+            else return;
 
+            Vector3 displacement = transform.position - previousPosition;
+            previousPosition = transform.position;
+            displacement.y = 0f;
+            // Girar no lugar também gasta passos: as patas ficam a uns 12 cm do centro.
+            float turned = Mathf.Abs(Mathf.DeltaAngle(previousYaw, transform.eulerAngles.y)) * Mathf.Deg2Rad * .12f;
+            previousYaw = transform.eulerAngles.y;
+            cycleDistance = Mathf.Repeat(cycleDistance + Mathf.Max(displacement.magnitude, turned), StrideLength);
+            clip.SetTime(walk.length * cycleDistance / StrideLength);
+            graph.Evaluate();
+            FollowGround();
+        }
+
+        private void Wander()
+        {
             if (refugeStops != null) ReachRefuge();
             if (travelling && !agent.pathPending)
             {
@@ -181,17 +250,6 @@ namespace Freyja.Prototype
                 if (!travelling)
                     retryAt = Time.time + 1f;
             }
-
-            Vector3 displacement = transform.position - previousPosition;
-            previousPosition = transform.position;
-            displacement.y = 0f;
-            // Girar no lugar também gasta passos: as patas ficam a uns 12 cm do centro.
-            float turned = Mathf.Abs(Mathf.DeltaAngle(previousYaw, transform.eulerAngles.y)) * Mathf.Deg2Rad * .12f;
-            previousYaw = transform.eulerAngles.y;
-            cycleDistance = Mathf.Repeat(cycleDistance + Mathf.Max(displacement.magnitude, turned), StrideLength);
-            clip.SetTime(walk.length * cycleDistance / StrideLength);
-            graph.Evaluate();
-            FollowGround();
         }
 
         private const float HalfBody = .16f;

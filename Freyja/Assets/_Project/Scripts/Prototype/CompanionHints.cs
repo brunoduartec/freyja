@@ -66,7 +66,12 @@ namespace Freyja.Prototype
         internal static Hint For(in Known known)
         {
             if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour);
-            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known));
+            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure))
+            {
+                Search stage = SearchStage(known);
+                // A isca do lagarto (spec 243) sabe melhor do que falta para pegá-lo.
+                return stage == Search.Lizard && known.Own != null && known.Own.Key.StartsWith("M02") ? known.Own : OnSearch(stage);
+            }
             if (known.Own != null) return known.Own;
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno."));

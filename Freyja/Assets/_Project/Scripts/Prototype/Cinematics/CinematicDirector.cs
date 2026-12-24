@@ -121,7 +121,7 @@ namespace Freyja.Prototype.Cinematics
             {
                 CinematicScript script = waiting[i];
                 if (!script.Start.Met(panels.Player.position, place, clock.Hour, played)) continue;
-                if (script.Live && live != null) continue;
+                if (script.Live && live != null || Missions != null && Missions.Holds(script.Id)) continue;
                 waiting.RemoveAt(i);
                 windows.RemoveAt(i);
                 if (script.Live)

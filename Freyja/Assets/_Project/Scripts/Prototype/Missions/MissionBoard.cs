@@ -45,7 +45,12 @@ namespace Freyja.Prototype.Missions
                 enabled = false;
                 return;
             }
+            Open<LureMission>();
             Open<MineMission>();
+            Open<VoiceMission>();
+            Open<GutterMission>();
+            Open<SluiceMission>();
+            Open<PierMission>();
         }
 
         // A cena tem milhares de objetos: os nomes são lidos uma vez só, na primeira busca.
@@ -96,6 +101,8 @@ namespace Freyja.Prototype.Missions
             }
             return best;
         }
+
+        internal bool Holds(string scene) => missions.Exists(mission => mission.Holds(scene));
 
         internal MissionMeter? Meter
         {

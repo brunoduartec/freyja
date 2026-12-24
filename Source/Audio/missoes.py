@@ -134,6 +134,10 @@ t = time(.8)
 scurry = sum(np.roll(band(noise(len(t)), 1200, 6500) * np.exp(-t * 90), int((.04 + .055 * k) * RATE)) * (1 - k / 14) for k in range(12))
 save("Lagarto_Fuga", scurry + .3 * place(.8, (0, .4 * np.sin(2 * np.pi * (1900 - 900 * time(.12) / .12) * time(.12)))), .6)
 
+t = time(.34)
+chirp = np.sin(2 * np.pi * np.cumsum(np.where(t < .12, 1500 + 5200 * t, 2300 - 1500 * (t - .16))) / RATE)
+save("Lagarto_Alerta", chirp * (np.exp(-((t - .06) / .035) ** 2) + .8 * np.exp(-((t - .20) / .05) ** 2)), .45)
+
 t = time(.9)
 save("Remada", band(noise(len(t)), 300, 2600) * np.exp(-((t - .22) / .16) ** 2) + .5 * band(noise(len(t)), 900, 4200) * np.exp(-((t - .55) / .14) ** 2), .5)
 save("Barco_Bater", place(.9, (0, 1.2 * thud(74, .5, .7)), (.07, .6 * thud(128, .3, .6)), (.05, .3 * band(noise(int(.7 * RATE)), 300, 2400) * np.exp(-time(.7) * 7))), .85)

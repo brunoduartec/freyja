@@ -12,6 +12,8 @@ namespace Freyja.Prototype.Missions
         internal readonly float Range;
         /// <summary>Atravessa muros baixos e portas: para objetos presos à parede ou atrás de uma borda.</summary>
         internal bool Reaching;
+        /// <summary>Some depois de usado: passa na frente de quem está ao lado, sem prender a conversa.</summary>
+        internal bool Once;
 
         /// <param name="label">O que o botão faz agora; nulo, o lugar não oferece nada.</param>
         internal MissionSpot(Func<Vector3> place, float range, Func<string> label, Action act)

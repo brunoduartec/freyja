@@ -116,6 +116,9 @@ MonoBehaviour:
   - key: Item_Trinco
     clips:
     - {fileID: 8300000, guid: faed13476608d43e0a555ebfca178a94, type: 3}
+  - key: Lagarto_Alerta
+    clips:
+    - {fileID: 8300000, guid: 3382c2d2492164335aa95d50c6883abe, type: 3}
   - key: Lagarto_Fuga
     clips:
     - {fileID: 8300000, guid: 8460bbea5d15d4472b1dd71a695865de, type: 3}

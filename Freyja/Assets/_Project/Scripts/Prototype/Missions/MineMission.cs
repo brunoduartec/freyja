@@ -59,7 +59,7 @@ namespace Freyja.Prototype.Missions
             crowbar = Item(Crowbar, "Pé de cabra", "Pegar o pé de cabra", Bench, 24f, "Pé de cabra: solta tábuas e endireita o que tombou.",
                 "Metal", after: Follow, range: 2f, scale: 1.25f);
             Spot(Boards, 2.3f, BoardsLabel, PullPlank, reaching: true);
-            Spot(Book, 1.9f, () => "Ler o registro antigo", ReadRegister);
+            Spot(Book, 1.9f, () => Board.Get<LureMission>().ToCompare ? null : "Ler o registro antigo", ReadRegister);
             Spot(NoteAt, 1.8f, () => "Ler a nota do mineiro", ReadNote, reaching: true);
             LayTracks();
             PrepareTalk();
@@ -91,7 +91,8 @@ namespace Freyja.Prototype.Missions
 
         private void ReadRegister()
         {
-            if (!Dialogue.HasEntry(Date))
+            // No terceiro dia, basta procurar as manhãs em que a conta passou de trinta.
+            if (!Dialogue.HasEntry(Date) && !Board.Get<PierMission>().Arguing)
             {
                 Dialogue.Tell(Dialogue.HasEntry("Celina") ? "Anos de chegadas. Rosa deve lembrar o dia." : "Anos de chegadas e partidas. Sem um dia, não sei o que procurar.");
                 return;

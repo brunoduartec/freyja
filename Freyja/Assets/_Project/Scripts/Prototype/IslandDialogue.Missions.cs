@@ -21,7 +21,7 @@ namespace Freyja.Prototype
         {
             if (Missions == null || !Missions.isActiveAndEnabled) return null;
             MissionSpot spot = Missions.Nearest(player.position, player.forward, ClearInteractionPath, out float cost);
-            return spot == null || !alone && LizardCost(nearby.Anchor.position) < cost ? null : spot;
+            return spot == null || !alone && !spot.Once && LizardCost(nearby.Anchor.position) < cost ? null : spot;
         }
 
         /// <summary>Acrescenta um assunto a um morador, antes dos que ele já tem.</summary>

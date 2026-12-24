@@ -26,6 +26,9 @@ namespace Freyja.Prototype.Missions
         /// <summary>Atalhos do painel F3: nome e o que cada um prepara.</summary>
         internal virtual IEnumerable<(string Name, Action Go)> Rehearsals { get { yield break; } }
 
+        /// <summary>A missão ainda segura esta cena: ela só toca depois do desafio.</summary>
+        internal virtual bool Holds(string scene) => false;
+
         internal void Join(MissionBoard board)
         {
             Board = board;
@@ -64,6 +67,20 @@ namespace Freyja.Prototype.Missions
             return made;
         }
 
+        /// <summary>Calha de pedra de um ponto a outro; cada pedaço acompanha a queda do chão.</summary>
+        internal static void Channel(Vector3 start, Vector3 end)
+        {
+            Vector3 way = end - start;
+            int pieces = Mathf.Max(1, Mathf.RoundToInt(way.magnitude));
+            for (int k = 0; k < pieces; k++)
+            {
+                Vector3 from = Ground(start + way * ((float)k / pieces)), to = Ground(start + way * ((k + 1f) / pieces));
+                Transform piece = Put("Canal", (from + to) * .5f + Vector3.up * .03f).transform;
+                piece.rotation = Quaternion.LookRotation(to - from);
+                piece.localScale = Vector3.Scale(piece.localScale, new Vector3(1f, 1f, (to - from).magnitude * 1.03f));
+            }
+        }
+
         /// <summary>Um objeto do mundo que vai para a bolsa.</summary>
         /// <param name="sound">Som de pegar, pelo material.</param>
         internal GameObject Item(string id, string name, string action, Vector3 place, float turn, string notice, string sound = "Bolsa",
@@ -78,7 +95,7 @@ namespace Freyja.Prototype.Missions
                 MissionBurst.Sparks(thing.transform.position, 8);
                 Dialogue.Give(id, name, notice);
                 after?.Invoke();
-            }, reaching: true);
+            }, reaching: true).Once = true;
             return thing;
         }
 

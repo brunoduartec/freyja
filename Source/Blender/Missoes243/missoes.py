@@ -447,6 +447,59 @@ def Pe_De_Cabra(s):
     s.box((.12, .08, .025), (-.46, 0, .035), IRON, turn=(0, -12, 0))
 
 
+def Canteiro(s):
+    # Terra fofa com cinco pés de couve: o lagarto cabe embaixo das folhas.
+    s.tube([(.86, 0), (.78, .10), (.5, .16), (0, .18)], 12, ["wood_dark", "wood"], squash=.52, rows=True)
+    rng = random.Random(7)
+    for x, y in ((-.52, .05), (-.24, -.17), (.02, .15), (.30, -.10), (.56, .08)):
+        for k in range(7):
+            a = math.tau * k / 7 + rng.uniform(-.2, .2)
+            size, lean = rng.uniform(.9, 1.15), rng.uniform(28, 52)
+            leaf = [(0, 0), (.09 * size, .11 * size), (.07 * size, .27 * size), (0, .33 * size), (-.07 * size, .27 * size), (-.09 * size, .11 * size)]
+            verts = s.prism(leaf, 0, .012, [("leaf", "green")[k % 2], "green", "moss"], turn=(lean, 0, 0))
+            s.place(verts, (x, y, .13), (0, 0, math.degrees(a)))
+
+
+def Bueiro(s):
+    # Boca de pedra de onde a água sai, virada para -Y.
+    s.box((1.1, .7, .7), (0, .1, .35), STONE)
+    s.box((1.25, .8, .16), (0, .08, .76), ["stone_light", "stone", "stone", "stone", "stone", "stone_dark"])
+    s.box((.62, .06, .5), (0, -.255, .27), "ink")
+    for x in (-.40, .40):
+        s.box((.2, .12, .62), (x, -.28, .31), STONE)
+
+
+def Ferramentas(s):
+    # Balde de massa seca, pá de pedreiro e marreta, largados no chão.
+    s.tube([(.17, 0), (.21, .30)], 10, "iron", at=(-.28, .1, 0))
+    s.tube([(.18, 0), (.18, .02)], 10, "stone_light", at=(-.28, .1, .29))
+    s.box((.16, .24, .025), (.12, -.12, .03), "iron_light", turn=(0, 0, 25))
+    s.box((.05, .22, .05), (.23, .1, .05), "wood", turn=(0, 0, -30))
+    s.box((.16, .1, .1), (.42, -.05, .06), "iron", turn=(0, 0, 12))
+    s.box((.045, .42, .045), (.38, .2, .05), "wood", turn=(0, 0, 12))
+
+
+def Elo(s):
+    # Elo de corrente, em pé ao longo de X.
+    for x in (-.085, .085):
+        s.box((.03, .05, .11), (x, 0, 0), "iron")
+    for z in (-.04, .04):
+        s.box((.2, .05, .03), (0, 0, z), "iron_light")
+
+
+def Anel(s):
+    # Lugar de parar, no chão.
+    s.loop(.62, .035, ["gold", "flame", "brass"], 20, at=(0, 0, .03))
+    s.loop(.44, .018, "flame", 20, at=(0, 0, .02))
+
+
+def Onda(s):
+    # Arco que anda para -Y: um pedaço de som.
+    for k in range(9):
+        a = math.radians(-52 + 13 * k)
+        s.box((.24, .09, .05), (math.sin(a) * 1.0, -math.cos(a) * 1.0 + 1.0, .04), ["flame", "gold", "gold", "gold", "gold", "brass"], turn=(0, 0, math.degrees(a)))
+
+
 def Tabua(s):
     s.box((1.5, .05, .2), (0, 0, .1), WOOD)
 
@@ -464,7 +517,7 @@ THINGS.update({"Chave_Sala": key("brass", "wood", "round"), "Chave_Cisterna": ke
 ITEMS = {"Fruta": (0, 0, 0), "Etiqueta": (40, 0, -20), "Manivela": (0, 0, 55), "Barro": (0, 0, 0), "Terra_Clara": (0, 0, 0), "Cunha": (0, 0, -40),
          "Pedra_Redonda": (0, 0, 0), "Pedra_Triangular": (0, 0, 0), "Pedra_Quadrada": (0, 0, 20), "Papel_Dobrado": (40, 0, -12), "Foto": (40, 0, -12),
          "Chave_Sala": (40, 0, 35), "Chave_Cisterna": (40, 0, 35), "Gravador": (10, 0, -20), "Acendedor": (0, 42, 0), "Lista": (40, 0, -12),
-         "Pe_De_Cabra": (0, -35, 0), "Registro_Roda": (0, 0, 20), "Chama": (0, 0, 0), "Vagonete": (0, 0, -30)}
+         "Pe_De_Cabra": (0, -35, 0), "Registro_Roda": (0, 0, 20), "Chama": (0, 0, 0), "Vagonete": (0, 0, -30), "Tampa": (0, 0, -30)}
 
 
 def export(thing):
