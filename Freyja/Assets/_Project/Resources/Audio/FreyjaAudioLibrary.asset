@@ -366,6 +366,9 @@ MonoBehaviour:
   - key: Vagonete_Rolar
     clips:
     - {fileID: 8300000, guid: 4c45341da042e4676bf62be53829ac1e, type: 3}
+  - key: Vento_Rajada
+    clips:
+    - {fileID: 8300000, guid: 633b4121581bb4e87800336c643c1e3b, type: 3}
   - key: Vitoria
     clips:
     - {fileID: 8300000, guid: 0198a7e531acb4755b16baef89d0efba, type: 3}

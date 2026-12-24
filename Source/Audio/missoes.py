@@ -128,6 +128,9 @@ save("Agua_Correr", (flow + bubbles) * np.minimum(t / .35, 1) * np.clip((3.4 - t
 t = time(.9)
 puff = band(noise(len(t)), 150, 1700) * np.exp(-((t - .13) / .1) ** 2) * 1.5 + band(noise(len(t)), 90, 420) * np.exp(-t * 4) * .5
 save("Lampiao_Acender", puff + place(.9, (0, .5 * band(noise(int(.08 * RATE)), 2500, 9000)), (.16, .35 * bell(83, .7))), .7)
+t = time(2.6)
+gust = band(noise(len(t)), 220, 900) * (1 + .4 * np.sin(2 * np.pi * 1.7 * t)) + .5 * band(noise(len(t)), 900, 2600) * np.sin(np.pi * np.clip(t / 2.2, 0, 1)) ** 2
+save("Vento_Rajada", gust * np.sin(np.pi * np.clip(t / 2.6, 0, 1)) ** 1.5, .6)
 save("Foto_Revelar", echo(place(1.7, *[(i * .05, (.5 - .03 * i) * bell(m, 1.2, .4)) for i, m in enumerate((74, 78, 81, 85, 86, 90))]), .2, .35, 3), .55)
 
 t = time(.8)

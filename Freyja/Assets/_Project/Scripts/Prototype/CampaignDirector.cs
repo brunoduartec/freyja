@@ -169,10 +169,12 @@ namespace Freyja.Prototype
         // A festa só junta a vila se Nilo souber por que a mesa importa (M08).
         private void Feast()
         {
-            if (scenes.HasPlayed(Secret))
+            string missing = !scenes.HasPlayed(Secret) ? "" : scenes.Missions.Get<Missions.FeastMission>().Missing;
+            if (missing == null)
                 Next(() => scenes.Perform("M08_Mesa", panels.Dialogue.CloseFeastLead, null, Turn));
             else
-                Next(() => panels.PresentDayEnd("Fim do terceiro dia", "A mesa ficou vazia. A maldição continua.", panels.Restart));
+                Next(() => panels.PresentDayEnd("Fim do terceiro dia", missing.Length == 0 ? "A mesa ficou vazia. A maldição continua."
+                    : $"Faltou gente à mesa: {missing}. A maldição continua.", panels.Restart));
         }
 
         private void End() => Next(() => panels.PresentDayEnd("O livro do que se reparte",

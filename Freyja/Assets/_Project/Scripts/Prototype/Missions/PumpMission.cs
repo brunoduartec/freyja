@@ -18,7 +18,7 @@ namespace Freyja.Prototype.Missions
         private const float Floor = -29.5f, Bed = Floor - .3f, Deep = .27f, Half = 1.35f;
 
         /// <summary>Quantas medidas cabem em cada trecho e onde a água parava antigamente.</summary>
-        internal static readonly int[] Holds_ = { 2, 2, 3 }, Start = { 2, 1, 0 }, OldMarks = { 0, 0, 3 };
+        internal static readonly int[] Room = { 2, 2, 3 }, Start = { 2, 1, 0 }, OldMarks = { 0, 0, 3 };
         private static readonly string[] Names = { "da entrada", "do meio", "do fundo" };
         private static readonly Vector3[] Route = { On(386f, -3.9f), On(390.3f, 0f), On(396.5f, 2.4f), On(400f, 4.6f) };
         private static readonly Vector3[] Valves = { On(385.4f, 5.3f), On(384.95f, 4.15f), On(384.5f, 3f) };
@@ -44,7 +44,7 @@ namespace Freyja.Prototype.Missions
         /// <summary>A bomba puxa de um trecho e joga no seguinte, até um secar ou o outro encher.</summary>
         internal static int Pour(int[] level, int from)
         {
-            int to = (from + 1) % Parts, moved = Mathf.Min(level[from], Holds_[to] - level[to]);
+            int to = (from + 1) % Parts, moved = Mathf.Min(level[from], Room[to] - level[to]);
             level[from] -= moved;
             level[to] += moved;
             return moved;
@@ -151,7 +151,7 @@ namespace Freyja.Prototype.Missions
             return sheet;
         }
 
-        private float Share(int part) => (float)level[part] / Holds_[part];
+        private float Share(int part) => (float)level[part] / Room[part];
 
         // Água, boias e passagem conforme as medidas.
         private void Settle()
@@ -186,7 +186,7 @@ namespace Freyja.Prototype.Missions
                 Destroy(mark.GetComponent<Collider>());
                 mark.name = "Marca antiga";
                 mark.GetComponent<Renderer>().sharedMaterial = MissionBurst.Bright;
-                mark.transform.SetPositionAndRotation(Gauge(i) + Vector3.up * Mark((float)OldMarks[i] / Holds_[i]), Quaternion.Euler(0f, 135f, 0f));
+                mark.transform.SetPositionAndRotation(Gauge(i) + Vector3.up * Mark((float)OldMarks[i] / Room[i]), Quaternion.Euler(0f, 135f, 0f));
                 mark.transform.localScale = new Vector3(.34f, .035f, .12f);
                 Hang(mark);
                 Spot(Valves[i] + Vector3.up * .6f, 1.4f, () => busy || open == index ? null : Dialogue.Has(SluiceMission.Crank) ? "Abrir o registro " + Names[index] : "Examinar o registro",

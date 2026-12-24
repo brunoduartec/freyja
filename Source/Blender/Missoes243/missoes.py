@@ -397,6 +397,29 @@ def Gravador(s):
         s.box((.045, .035, .02), (-.10 + i * .065, -.085, .128), "red" if i == 0 else "paper_shade")
 
 
+def Lampiao(s):
+    # Poste baixo com lanterna; a chama entra a 1,72 m do chão.
+    s.box((.34, .34, .14), (0, 0, .07), STONE)
+    s.rod((0, 0, .1), (0, 0, 1.62), .055, ["wood", "wood_dark"], 6)
+    s.box((.30, .30, .05), (0, 0, 1.65), "iron")
+    for x in (-.115, .115):
+        for y in (-.115, .115):
+            s.box((.03, .03, .36), (x, y, 1.85), "iron")
+    s.box((.32, .32, .05), (0, 0, 2.05), "iron", top=.7)
+    s.tube([(.09, 2.07), (0, 2.18)], 4, "iron")
+
+
+def Quadro(s):
+    # Cavalete com a lista do largo.
+    for x in (-.30, .30):
+        s.rod((x, -.06, 0), (x * .8, .10, 1.42), .03, ["wood", "wood_dark"], 5)
+    s.rod((0, .42, 0), (0, .10, 1.35), .028, ["wood_dark", "wood"], 5)
+    s.box((.78, .05, .62), (0, .05, 1.05), ["wood_light", "wood", "wood", "wood", "wood", "wood"], turn=(-6, 0, 0))
+    s.box((.50, .012, .50), (0, .018, 1.05), "paper", turn=(-6, 0, 0))
+    for i in range(6):
+        s.box((.28 + .05 * (i % 3), .006, .018), (-.04 + .02 * (i % 2), .008 + .0075 * (i - 2.5), 1.23 - i * .07), "ink", turn=(-6, 0, 0))
+
+
 def Lista(s):
     s.prism([(-.12, -.17), (.12, -.17), (.12, .17), (-.12, .17)], 0, .012, ["paper", "paper_shade", "paper_shade"])
     for i in range(6):

@@ -51,6 +51,7 @@ namespace Freyja.Prototype.Missions
             Open<GutterMission>();
             Open<SluiceMission>();
             Open<PierMission>();
+            Open<FeastMission>();
             Open<PumpMission>();
             Open<PhotoMission>();
         }
