@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "world_m01_mauro_horta",
+  "npcId": "world_mauro_neves",
+  "priority": 90,
+  "conditions": {
+    "flags": {
+      "m01_mauro_horta": true
+    }
+  },
+  "entries": [
+    {
+      "id": "m01_esperar_o_recado",
+      "start": "06:00",
+      "end": "19:00",
+      "activityId": "studio_regar",
+      "targetId": "vida_horta"
+    }
+  ]
+}

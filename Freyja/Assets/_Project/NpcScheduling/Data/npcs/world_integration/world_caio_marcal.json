@@ -3,8 +3,16 @@
   "npcId": "world_caio_marcal",
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_2"},
-    {"id": "vida_corda_studio_amarrar", "start": "06:00", "end": "09:00", "activityId": "studio_amarrar", "targetId": "vida_corda"},
-    {"id": "vida_recados_studio_conversar", "start": "09:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_recados"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_2"}
+    {"id": "vida_embarque_studio_pegar_caixa", "start": "06:00", "end": "07:11", "activityId": "studio_pegar_caixa", "targetId": "vida_embarque"},
+    {"id": "vida_entrega_studio_depositar_caixa", "start": "07:11", "end": "08:21", "activityId": "studio_depositar_caixa", "targetId": "vida_entrega"},
+    {"id": "vida_embarque_studio_pegar_caixa_2", "start": "08:21", "end": "09:37", "activityId": "studio_pegar_caixa", "targetId": "vida_embarque"},
+    {"id": "vida_entrega_studio_depositar_caixa_2", "start": "09:37", "end": "10:51", "activityId": "studio_depositar_caixa", "targetId": "vida_entrega"},
+    {"id": "vida_embarque_studio_pegar_caixa_3", "start": "10:51", "end": "12:07", "activityId": "studio_pegar_caixa", "targetId": "vida_embarque"},
+    {"id": "vida_entrega_studio_depositar_caixa_3", "start": "12:07", "end": "13:21", "activityId": "studio_depositar_caixa", "targetId": "vida_entrega"},
+    {"id": "vida_embarque_studio_pegar_caixa_4", "start": "13:21", "end": "14:37", "activityId": "studio_pegar_caixa", "targetId": "vida_embarque"},
+    {"id": "vida_entrega_studio_depositar_caixa_4", "start": "14:37", "end": "15:51", "activityId": "studio_depositar_caixa", "targetId": "vida_entrega"},
+    {"id": "vida_embarque_studio_pegar_caixa_5", "start": "15:51", "end": "17:07", "activityId": "studio_pegar_caixa", "targetId": "vida_embarque"},
+    {"id": "vida_entrega_studio_depositar_caixa_5", "start": "17:07", "end": "18:19", "activityId": "studio_depositar_caixa", "targetId": "vida_entrega"},
+    {"id": "casa_19", "start": "18:19", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_2"}
   ]
 }

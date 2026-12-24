@@ -20,6 +20,7 @@ CORES = {
     'amarelo': 0xE6BC52, 'massa': 0xEBCE9B, 'massa2': 0xDDB984, 'azul': 0x3F6E92, 'claro': 0x93BACB, 'peixe': 0x9DB2BD,
     'barro': 0xB7653F, 'terra': 0x5E412C, 'pedra': 0xA99F90, 'couro': 0x8B5A37, 'branco': 0xF7F4EA, 'latao': 0xC89B42,
     'preto': 0x2D2B30, 'geleia': 0x9C2F35, 'argamassa': 0xBDB3A2, 'juta': 0xC7A874, 'chama': 0xFFD583, 'rosa': 0xD98C86,
+    'terra2': 0x74523A, 'claro2': 0xA9C46C, 'palha': 0xD9BC6A,
 }
 NOMES, LADO, QUADRO = list(CORES), 6, 32
 
@@ -95,9 +96,9 @@ class Peca:
         faces += [list(range(n)), list(range((len(perfil) - 1) * n, len(perfil) * n))]
         return self.malha(verts, faces, cor, giro, lugar)
 
-    def bola(self, lugar, raio, cor, achata=(1, 1, 1), n=8, giro=(0, 0, 0), torto=0.0):
+    def bola(self, lugar, raio, cor, achata=(1, 1, 1), n=8, giro=(0, 0, 0), torto=0.0, aneis=5):
         rng = random.Random(self.nome + str(lugar))
-        verts, faces, aneis = [(0, raio * achata[1], 0)], [], 5
+        verts, faces = [(0, raio * achata[1], 0)], []
         for k in range(1, aneis):
             t = math.pi * k / aneis
             for i in range(n):
@@ -327,6 +328,156 @@ def bancada():
     return r
 
 
+def leira(nome, semente):
+    """Um trecho de 1,9 m de canteiro no chão: terra amontoada, 70 cm de base e 14 de altura."""
+    p = Peca(nome)
+    rng = random.Random(semente)
+    xs = [-.95 + i * .19 for i in range(11)]
+    perfil = ((-.37, -.10), (-.33, .015), (-.21, .115), (0, .14), (.21, .115), (.33, .015), (.37, -.10))
+    verts = [(x, y + (rng.uniform(-.014, .014) if 0 < i < 10 and 0 < k < 6 else 0), z + (rng.uniform(-.02, .02) if 0 < i < 10 else 0)) for i, x in enumerate(xs) for k, (z, y) in enumerate(perfil)]
+    faces = [[i * 7 + k, i * 7 + k + 1, i * 7 + k + 8, i * 7 + k + 7] for i in range(10) for k in range(6)] + [list(range(7)), list(range(70, 77))]
+    for i in range(10):
+        for k in range(6):
+            p.c.append('terra2' if rng.random() < .22 else 'terra')
+    p.v, p.f = [list(v) for v in verts], faces
+    p.c += ['terra', 'terra']
+    for _ in range(5):
+        p.bola((rng.uniform(-.85, .85), rng.uniform(.01, .10), rng.choice((-1, 1)) * rng.uniform(.24, .34)), rng.uniform(.018, .034), rng.choice(('terra2', 'terra', 'pedra')), (1, .7, 1), 5, aneis=3)
+    return p, rng
+
+
+def folha_arco(p, base, giro, sai, sobe, cai, larg, cor):
+    """Folha comprida que sai do caule, sobe e pende: três trechos, dupla face."""
+    a = math.radians(giro)
+    d, l = np.array([math.sin(a), 0, math.cos(a)]), np.array([math.cos(a), 0, -math.sin(a)])
+    v = []
+    for t, y, w in ((0, 0, .35), (.38, sobe, 1), (.75, sobe * .72, .8), (1, -cai, .06)):
+        c = np.array(base) + d * sai * t + np.array([0, y, 0])
+        v += [tuple(c - l * larg * w / 2), tuple(c + l * larg * w / 2)]
+    f = [[k * 2, k * 2 + 1, k * 2 + 3, k * 2 + 2] for k in range(3)]
+    p.malha(v + [(x, y - .003, z) for x, y, z in v], f + [[8 + i for i in q[::-1]] for q in f], cor)
+
+
+def folha(p, base, giro, abre, comp, larg, cor, dobra=.18):
+    """Folha curta em losango, dobrada na nervura e vista dos dois lados. abre: 0 em pé, 90 deitada."""
+    a, e = math.radians(giro), math.radians(abre)
+    d, l = np.array([math.sin(a) * math.sin(e), math.cos(e), math.cos(a) * math.sin(e)]), np.array([math.cos(a), 0, -math.sin(a)])
+    n, b = np.cross(d, l), np.array(base)
+    v = [b, b + d * comp * .55 - l * larg / 2 + n * larg * dobra, b + d * comp, b + d * comp * .55 + l * larg / 2 + n * larg * dobra]
+    v = [tuple(q) for q in v]
+    p.malha(v + [tuple(np.array(q) - n * .002) for q in v], [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]], cor)
+
+
+def lavoura():
+    """A roça do leste: canteiros no chão por cultura, cerca, espantalho e o que fica à mão."""
+    r = []
+    p, rng = leira('Leira', 1); r.append(p)
+    p, rng = leira('Leira_Cenoura', 2); r.append(p)
+    for z in (-.12, .12):
+        for i in range(11):
+            x = -.86 + i * .172
+            if abs(x) < .12:
+                continue
+            x += rng.uniform(-.02, .02)
+            p.tubo([(.118, .024), (.156, .020)], 'laranja', 'y', 5, (x, 0, z))
+            for k in range(5):
+                folha(p, (x, .150, z), 72 * k + rng.uniform(0, 50), rng.uniform(14, 40), rng.uniform(.17, .23), .062, ('verde', 'folha', 'verde')[k % 3])
+    p, rng = leira('Leira_Mudas', 3); r.append(p)
+    for z in (-.12, .12):
+        for i in range(8):
+            x = -.84 + i * .24
+            if abs(x) < .14:
+                continue
+            x += rng.uniform(-.02, .02)
+            p.tubo([(.10, .006), (.19, .003)], 'verde', 'y', 5, (x, 0, z))
+            for k, g in enumerate((48, 40, 52)):
+                folha(p, (x, .165, z), 120 * k + rng.uniform(0, 60), g + 8, .115, .058, ('verde', 'folha', 'verde')[k])
+    p, rng = leira('Leira_Couve', 4); r.append(p)
+    for i in range(4):
+        x, z, e = -.71 + i * .475, rng.uniform(-.04, .04), rng.uniform(.88, 1.08)
+        p.bola((x, .23 * e, z), .095 * e, 'claro2', (1, .92, 1), 7, torto=.08, aneis=4)
+        for k in range(8):
+            fora = k % 2
+            folha(p, (x, .115, z), 45 * k + rng.uniform(-9, 9), (42 + 26 * fora) + rng.uniform(-5, 5), (.27 + .05 * fora) * e, .235 * e, ('verde', 'folha')[fora], .14)
+    p, rng = leira('Leira_Abobora', 5); r.append(p)
+    for x, z, t in ((-.52, .05, .19), (.34, -.08, .23)):
+        # gomos: o raio sobe e desce em volta
+        nv, vs, fs = 16, [], []
+        for alto, raio in ((.0, .45), (.28, .92), (.68, 1.0), (1.05, .78), (1.18, .28)):
+            for k in range(nv):
+                q, g = 2 * math.pi * k / nv, raio * (1 if k % 2 else .86) * t
+                vs.append((g * math.sin(q), alto * t, g * math.cos(q)))
+        for j in range(4):
+            fs += [[j * nv + k, j * nv + (k + 1) % nv, (j + 1) * nv + (k + 1) % nv, (j + 1) * nv + k] for k in range(nv)]
+        p.malha(vs, fs + [list(range(4 * nv, 5 * nv))], 'laranja', (rng.uniform(-6, 6), rng.uniform(0, 40), rng.uniform(-6, 6)), (x, .10, z))
+        p.tubo([(.10 + t * 1.1, .028), (.10 + t * 1.5, .017)], 'folha', 'y', 5, (x, 0, z), oval=.8)
+    for i in range(15):
+        x, z = -.88 + i * .126, rng.uniform(-.30, .30)
+        if any(abs(x - q) < .20 and abs(z) < .16 for q in (-.52, .34)):
+            z = math.copysign(rng.uniform(.27, .36), z)
+        y = .20 + rng.uniform(0, .09)
+        p.tubo([(.03, .008), (y, .006)], 'verde', 'y', 3, (x, 0, z))
+        c, g = rng.uniform(.13, .17), rng.uniform(0, 90)
+        borda = [(c * math.sin(1.047 * k), rng.uniform(-.02, .03), c * math.cos(1.047 * k)) for k in range(6)]
+        p.malha([(0, .0, 0)] + borda + [(0, -.004, 0)] + [(u, w - .004, q) for u, w, q in borda], [[0, 1 + k, 1 + (k + 1) % 6] for k in range(6)] + [[7, 8 + (k + 1) % 6, 8 + k] for k in range(6)], rng.choice(('folha', 'verde', 'folha')), (rng.uniform(-14, 14), g, rng.uniform(-14, 14)), (x, y, z))
+    p, rng = leira('Leira_Tomate', 6); r.append(p)
+    for i in range(3):
+        x = -.63 + i * .63
+        p.tubo([(.0, .020), (1.42, .014)], 'madeira2', 'y', 5, (x, 0, 0))
+        for k in range(30):
+            folha(p, (x, .20 + k * .037, 0), 137.5 * k + rng.uniform(-20, 20), rng.uniform(58, 112), rng.uniform(.22, .30) * (1 - .010 * k), rng.uniform(.13, .17), ('folha', 'verde', 'folha')[k % 3])
+        for k in range(7):
+            a, y = math.radians(52 * k * 2 + rng.uniform(0, 30)), .34 + k * .13
+            p.bola((x + .175 * math.sin(a), y, .175 * math.cos(a)), .050, ('vermelho', 'vermelho', 'laranja')[k % 3], (1, .9, 1), 6, aneis=3)
+    p.tubo([(-.92, .006), (.92, .006)], 'juta', 'x', 4, (0, .95, 0))
+    p, rng = leira('Leira_Milho', 7); r.append(p)
+    for i in range(5):
+        x, z, alt = -.76 + i * .38, rng.uniform(-.06, .06), rng.uniform(1.65, 1.95)
+        p.tubo([(.05, .024), (alt * .6, .018), (alt, .007)], 'verde', 'y', 5, (x, 0, z))
+        for k in range(7):
+            y = .28 + k * (alt - .55) / 6
+            folha_arco(p, (x, y, z), 180 * (k % 2) + 60 * i + rng.uniform(-28, 28), rng.uniform(.38, .52), rng.uniform(.14, .24), rng.uniform(.04, .16), .085, ('folha', 'verde')[(k + i) % 2])
+        a = math.radians(60 * i + 90)
+        if i % 5 != 3:
+            p.bola((x + .055 * math.sin(a), alt * .56, z + .055 * math.cos(a)), .125, 'claro2', (.36, 1, .36), 5, (-14, 60 * i + 90, 0), aneis=3).bola((x + .087 * math.sin(a), alt * .56 + .100, z + .087 * math.cos(a)), .055, 'amarelo', (.6, 1, .6), 5, aneis=3)
+        for k in range(4):
+            folha(p, (x, alt - .02, z), 90 * k + rng.uniform(0, 40), rng.uniform(18, 34), .22, .034, 'palha')
+    p = Peca('Cerca'); r.append(p)
+    for x in (-1, 1):
+        p.caixa((x, .46, 0), (.10, 1.16, .10), 'madeira2', (0, 0, .8 * x), .84, .10)
+    for y, g, d in ((.42, .6, .055), (.80, -.7, -.055)):
+        p.caixa((0, y, d), (2.12, .095, .035), 'madeira', (0, 0, g), bisel=.10)
+    p = Peca('Espantalho'); r.append(p)
+    p.caixa((0, .86, 0), (.07, 1.9, .07), 'escura', (0, 0, 1.5), bisel=.10).caixa((0, 1.30, 0), (1.34, .055, .055), 'escura', (0, 0, -3), bisel=.10)
+    p.caixa((0, 1.08, 0), (.44, .56, .22), 'azul', (0, 0, 0), .86, .16).caixa((.12, .98, .114), (.13, .13, .012), 'vermelho', (0, 0, 12))
+    for x in (-1, 1):
+        p.caixa((x * .37, 1.29, 0), (.38, .17, .17), 'azul', (0, 0, -3 - 6 * x), bisel=.16)
+        for k in range(5):
+            p.caixa((x * .64, 1.28 + .02 * (k - 2), .02 * ((k * 2) % 5 - 2)), (.18, .012, .012), 'palha', (0, 18 * (k - 2), 14 * (k - 2)))
+        p.caixa((x * .10, .66, 0), (.17, .46, .17), 'juta', (0, 0, 4 * x), .9, .14)
+    p.bola((0, 1.53, 0), .145, 'juta', (1, 1.08, .95), 9, torto=.05).tubo([(1.385, .10), (1.41, .10)], 'vermelho', 'y', 8)
+    for x in (-.05, .05):
+        p.caixa((x, 1.56, .134), (.026, .026, .012), 'preto')
+    p.caixa((0, 1.485, .134), (.09, .012, .012), 'preto', (0, 0, 5))
+    p.tubo([(1.60, .29), (1.625, .30), (1.64, .17), (1.76, .125), (1.79, .06)], 'palha', 'y', 11, giro=(3, 0, 0)).tubo([(1.645, .172), (1.68, .162)], 'vermelho', 'y', 11, giro=(3, 0, 0))
+    p = Peca('Carrinho'); r.append(p)
+    p.caixa((0, .42, 0), (.56, .28, .78), 'madeira', (0, 0, 0), 1.18, .06).caixa((0, .56, 0), (.52, .10, .76), 'escura', bisel=.05)
+    for x in (-.24, .24):
+        p.caixa((x, .34, -.42), (.045, .045, 1.15), 'madeira2', (6, 0, 0), bisel=.12).caixa((x, .15, -.34), (.05, .34, .05), 'madeira2', bisel=.12)
+    p.tubo([(-.035, .19), (.035, .19)], 'ferro', 'x', 12, (0, .19, .52)).tubo([(-.045, .05), (.045, .05)], 'madeira2', 'x', 8, (0, .19, .52)).caixa((0, .19, .52), (.50, .03, .03), 'ferro')
+    rng = random.Random(9)
+    for i, (x, z) in enumerate(((-.15, -.20), (.10, -.24), (-.06, .04), (.17, .02), (-.18, .24), (.07, .26))):
+        if i % 2:
+            p.bola((x, .66, z), .115, 'laranja', (1, .8, 1), 8, torto=.05).tubo([(.74, .018), (.79, .012)], 'folha', 'y', 5, (x, 0, z))
+        else:
+            p.bola((x, .67, z), .10, 'claro2', (1, .9, 1), 8, torto=.06)
+            for k in range(4):
+                p.bola((x + .06 * math.sin(k * 1.57), .655, z + .06 * math.cos(k * 1.57)), .10, 'verde', (.8, .10, .95), 6, (-50, 90 * k, 0))
+    p = Peca('Barril_Agua'); r.append(p)
+    p.tubo([(0, .24), (.10, .275), (.42, .30), (.74, .275), (.84, .245)], 'madeira', 'y', 12).tubo([(.12, .288), (.17, .296)], 'ferro', 'y', 12).tubo([(.66, .296), (.71, .288)], 'ferro', 'y', 12).tubo([(.80, .222), (.843, .222)], 'azul', 'y', 12)
+    return r
+
+
 def mobilia():
     r = []
     p = Peca('Estrado'); r.append(p)
@@ -359,6 +510,35 @@ def mobilia():
     p = Peca('Registro'); r.append(p)
     p.tubo([(0, .045), (.03, .045), (.031, .028), (.47, .028)], 'ferro', 'y', 8).tubo([(-.055, .038), (.055, .038)], 'ferro', 'z', 8, (0, .47, 0)).tubo([(.055, .026), (.19, .026), (.191, .036), (.21, .036)], 'ferro', 'z', 8, (0, .47, 0))
     p.tubo([(.50, .010), (.56, .010)], 'latao', 'y', 6).tubo([(.555, .062), (.568, .062)], 'vermelho', 'y', 10).tubo([(-.02, .036), (.0, .036)], 'latao', 'z', 6, (0, .47, -.055))
+    # estante aberta: as prateleiras ficam nas alturas da mobília da ilha, e o vão do meio é de quem arruma
+    p = Peca('Estante'); r.append(p)
+    for x in (-.54, .54):
+        p.caixa((x, .84, 0), (.045, 1.68, .32), 'madeira2', bisel=.06)
+    p.caixa((0, .84, .150), (1.06, 1.60, .018), 'escura', bisel=.05)
+    for y in (.07, .42, .82, 1.235, 1.66):
+        p.caixa((0, y - .015, 0), (1.06, .03, .31), 'madeira', bisel=.08)
+    rng = random.Random(7)
+    for y in (.07, .42, .82):
+        x = -.49
+        while x < .40:
+            larg, alt = rng.uniform(.028, .05), rng.uniform(.20, .27)
+            if rng.random() < .1:
+                x += rng.uniform(.06, .14)
+                continue
+            p.caixa((x + larg / 2, y + alt / 2, .02), (larg, alt, .17), rng.choice(('vermelho', 'azul', 'verde', 'couro', 'claro', 'amarelo')), bisel=.06)
+            x += larg + .003
+    p = Peca('Tabua_Massa'); r.append(p)
+    p.caixa((0, -.016, 0), (.62, .032, .50), 'madeira', bisel=.06)
+    for x in (-.24, .24):
+        p.caixa((x, -.045, 0), (.05, .03, .48), 'escura', bisel=.06)
+    p = Peca('Degrau'); r.append(p)
+    for x, larg, giro in ((-.36, .38, 1), (.02, .36, -1), (.38, .33, 1.5)):
+        p.caixa((x, .088, 0), (larg, .176, .36), 'pedra', (0, giro, 0), afina=.97, bisel=.10)
+    r += lavoura()
+    p = Peca('Cisterna'); r.append(p)
+    for x, z, a, c in ((0, -.36, 1.30, .14), (0, .36, 1.30, .14), (-.58, 0, .14, .60), (.58, 0, .14, .60)):
+        p.caixa((x, .39, z), (a, .78, c), 'pedra', afina=.96, bisel=.05)
+    p.caixa((0, .60, 0), (1.04, .02, .60), 'azul', bisel=.02)
     p = Peca('Canteiro'); r.append(p)
     for z in (-.21, .21):
         p.caixa((0, .12, z), (.92, .22, .035), 'madeira2', bisel=.06)

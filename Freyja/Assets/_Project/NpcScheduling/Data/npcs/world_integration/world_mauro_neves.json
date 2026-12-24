@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_mauro_neves",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_horta_studio_colher", "start": "06:00", "end": "13:00", "activityId": "studio_colher", "targetId": "vida_horta"},
-    {"id": "vida_horta_studio_regar", "start": "13:00", "end": "19:00", "activityId": "studio_regar", "targetId": "vida_horta"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
+    {"id": "casa_0", "start": "00:00", "end": "06:01", "activityId": "idle"},
+    {"id": "vida_roca_leiras_studio_colher", "start": "06:01", "end": "12:53", "activityId": "studio_colher", "targetId": "vida_roca_leiras"},
+    {"id": "vida_roca_mudas_studio_regar", "start": "12:53", "end": "18:01", "activityId": "studio_regar", "targetId": "vida_roca_mudas"},
+    {"id": "casa_19", "start": "18:01", "end": "24:00", "activityId": "idle"}
   ]
 }

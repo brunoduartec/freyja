@@ -98,13 +98,14 @@ public static partial class BuildTerrain174
             modular = l["construcao"]?["modular"] // spec 176: casa modular alternativa no mesmo lote
         }).ToList();
         joaquim = lots.FirstOrDefault(l => l.name.StartsWith("Joaquim"));
-        extras.Clear(); chafariz = null;
+        extras.Clear(); chafariz = null; farm = null;
         foreach (var o in layout["outros"])
         {
             var n = (string)o["nome"];
             var oc = new Vector2((float)o["x"], (float)o["z"]);
             if (n == "Mirante" || n == "Cisterna") { float r = (float)o["raio"]; extras.Add(new Lot { name = n, type = n.ToLower(), c = oc, w = 2 * r, d = 2 * r, fixedY = o["altura"] != null ? (float?)(float)o["altura"] : null }); }
             if (n == "Mudas") extras.Add(new Lot { name = n, type = "mudas", c = oc, w = (float)o["largura"], d = (float)o["profundidade"] });
+            if (n == "Roça") farm = new Lot { name = n, type = "roca", c = oc, w = (float)o["largura"], d = (float)o["profundidade"], y = (float)o["altura"] };
             if (n == "Chafariz") { chafariz = oc; chafarizR = (float)o["raio"]; }
             if (n == "Largo") largo = new Lot { name = n, c = new Vector2((float)o["x"], (float)o["z"]), w = (float)o["largura"], d = (float)o["profundidade"], type = "praca" };
             if (n == "Ilhota") { IsleX = (float)o["x"]; IsleZ = (float)o["z"]; }
@@ -226,6 +227,7 @@ public static partial class BuildTerrain174
             var (dist, y) = RoadSample(r, p);
             h = Mathf.Lerp(h, y, (1 - S(r.width * 0.5f, r.width * 0.5f + 1.8f, dist)) * keep);
         }
+        h = Farm(x, z, h);
         if (!miranteRamp) return h;
         // Rampa contínua no acesso ao mirante, preservando os lotes próximos.
         var start = new Vector2(12.5f, 40f); var end = new Vector2(11f, 47f);
@@ -433,6 +435,7 @@ public static partial class BuildTerrain174
                     if (r.trail) soil = Mathf.Max(soil, k); else pave = Mathf.Max(pave, k);
                 }
                 if (largo != null) pave = Mathf.Max(pave, 1 - S(0, 0.4f, RectDist(p, largo.c, largo.w, largo.d)));
+                if (farm != null) soil = Mathf.Max(soil, 1 - S(0.2f, 0.7f, RectDist(p, farm.c, farm.w, farm.d)));
                 foreach (var l in terraces.Concat(extras.Where(e => e.type == "mudas"))) soil = Mathf.Max(soil, 1 - S(0, 0.6f, RectDist(p, l.c, l.w, l.d)));
                 // Areia só na praia e na linha d'água plana.
                 float sand = Mathf.Max(Inside(beach, p) ? 1 : 0, 1 - S(0.8f, 2.0f, h)) * (1 - S(18, 28, slope));

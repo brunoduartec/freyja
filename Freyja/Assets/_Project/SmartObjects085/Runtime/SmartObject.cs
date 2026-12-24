@@ -16,6 +16,15 @@ namespace Freyja.SmartObjects
         public IReadOnlyList<InteractionSlot> Slots => slots;
         public bool IsAvailable => isActiveAndEnabled && gameObject.activeInHierarchy;
 
+        /// <summary>Define um objeto montado em jogo (spec 245). Chame com o GameObject desligado: ele se registra ao ligar.</summary>
+        public void Configure(string id, string region, params InteractionSlot[] newSlots)
+        {
+            if (isActiveAndEnabled) throw new InvalidOperationException("Configure o SmartObject '" + id + "' antes de ligar.");
+            objectId = id;
+            regionId = region;
+            slots = new List<InteractionSlot>(newSlots);
+        }
+
         private void OnEnable()
         {
             ResetSlotStates();

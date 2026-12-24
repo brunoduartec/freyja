@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_marina_costa",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L2_posto_2"},
-    {"id": "vida_luz_studio_bancada", "start": "06:00", "end": "12:00", "activityId": "studio_bancada", "targetId": "vida_luz"},
-    {"id": "vida_poste_studio_bancada", "start": "12:00", "end": "19:00", "activityId": "studio_bancada", "targetId": "vida_poste"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L2_posto_2"}
+    {"id": "casa_0", "start": "00:00", "end": "06:33", "activityId": "stroll_to_point", "targetId": "front_L2_posto_2"},
+    {"id": "vida_lampiao_largo_studio_bancada", "start": "06:33", "end": "12:31", "activityId": "studio_bancada", "targetId": "vida_lampiao_largo"},
+    {"id": "vida_lampiao_igreja_studio_bancada", "start": "12:31", "end": "18:21", "activityId": "studio_bancada", "targetId": "vida_lampiao_igreja"},
+    {"id": "casa_19", "start": "18:21", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L2_posto_2"}
   ]
 }

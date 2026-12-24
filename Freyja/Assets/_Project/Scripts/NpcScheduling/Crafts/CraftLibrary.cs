@@ -40,6 +40,15 @@ namespace Freyja.NpcScheduling.Unity
             return place != null && motions.TryGetValue(place.craft, out motion);
         }
 
+        /// <summary>Onde fica a superfície de trabalho de um posto, a partir da pose.</summary>
+        internal static bool TryFindWork(string post, out Vector3 work)
+        {
+            if (posts == null) Load();
+            CraftPost place = Array.Find(posts, candidate => candidate.post == post);
+            work = place?.Work ?? Vector3.zero;
+            return place != null;
+        }
+
         internal static bool TryGet(string id, out CraftMotion motion)
         {
             if (posts == null) Load();

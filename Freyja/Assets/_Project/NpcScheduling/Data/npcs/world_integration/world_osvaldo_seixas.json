@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_osvaldo_seixas",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_3"},
-    {"id": "vida_cisterna_studio_mureta", "start": "06:00", "end": "19:00", "activityId": "studio_mureta", "targetId": "vida_cisterna"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_3"}
+    {"id": "casa_0", "start": "00:00", "end": "06:27", "activityId": "stroll_to_point", "targetId": "front_A4_posto_3"},
+    {"id": "vida_cisterna_studio_mureta", "start": "06:27", "end": "18:03", "activityId": "studio_mureta", "targetId": "vida_cisterna"},
+    {"id": "casa_19", "start": "18:03", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_3"}
   ]
 }

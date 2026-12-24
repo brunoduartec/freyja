@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_lidia_pires",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"},
-    {"id": "vida_lista_studio_anotar", "start": "06:00", "end": "13:00", "activityId": "studio_anotar", "targetId": "vida_lista"},
-    {"id": "vida_inspecao_studio_separar", "start": "13:00", "end": "19:00", "activityId": "studio_separar", "targetId": "vida_inspecao"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"}
+    {"id": "casa_0", "start": "00:00", "end": "06:13", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"},
+    {"id": "vida_pesagem_studio_anotar", "start": "06:13", "end": "18:29", "activityId": "studio_anotar", "targetId": "vida_pesagem"},
+    {"id": "casa_19", "start": "18:29", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_2"}
   ]
 }

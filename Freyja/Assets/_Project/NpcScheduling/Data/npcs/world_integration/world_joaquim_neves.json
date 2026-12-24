@@ -3,8 +3,8 @@
   "npcId": "world_joaquim_neves",
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_mudas_studio_regar", "start": "06:00", "end": "13:00", "activityId": "studio_regar", "targetId": "vida_mudas"},
-    {"id": "vida_mudas_studio_colher", "start": "13:00", "end": "19:00", "activityId": "studio_colher", "targetId": "vida_mudas"},
+    {"id": "vida_mudas_studio_plantar", "start": "06:00", "end": "13:11", "activityId": "studio_plantar", "targetId": "vida_mudas"},
+    {"id": "vida_mudas_studio_regar", "start": "13:11", "end": "19:00", "activityId": "studio_regar", "targetId": "vida_mudas"},
     {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
   ]
 }

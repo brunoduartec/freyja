@@ -3,8 +3,7 @@
   "npcId": "world_vitor_gomes",
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L3_posto_1"},
-    {"id": "vida_barcos_studio_pescar", "start": "06:00", "end": "11:00", "activityId": "studio_pescar", "targetId": "vida_barcos"},
-    {"id": "vida_desembarque_studio_separar", "start": "11:00", "end": "19:00", "activityId": "studio_separar", "targetId": "vida_desembarque"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L3_posto_1"}
+    {"id": "vida_barcos_studio_pescar", "start": "06:00", "end": "18:47", "activityId": "studio_pescar", "targetId": "vida_barcos"},
+    {"id": "casa_19", "start": "18:47", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L3_posto_1"}
   ]
 }

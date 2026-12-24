@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_cecilia_moura",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L4_posto_1"},
-    {"id": "vida_mural_studio_afixar_aviso", "start": "06:00", "end": "11:00", "activityId": "studio_afixar_aviso", "targetId": "vida_mural"},
-    {"id": "vida_vizinha_studio_conversar", "start": "11:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_vizinha"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L4_posto_1"}
+    {"id": "casa_0", "start": "00:00", "end": "06:43", "activityId": "stroll_to_point", "targetId": "front_L4_posto_1"},
+    {"id": "vida_mural_studio_afixar_aviso", "start": "06:43", "end": "18:49", "activityId": "studio_afixar_aviso", "targetId": "vida_mural"},
+    {"id": "casa_19", "start": "18:49", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L4_posto_1"}
   ]
 }

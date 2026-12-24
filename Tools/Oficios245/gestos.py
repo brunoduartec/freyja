@@ -253,20 +253,20 @@ def amassa():
         t = .5 + i * 1.05
         g.maos(t, (.065, .165, -.075), (-.2, .30, 1), (.05, 1, -.3), .3).maos(t + .42, (.070, .118, .075), (-.2, .48, 1), (.05, 1, -.45), .15)
         g.maos(t + .78, (.070, .185, -.04), (-.2, .25, 1), (.05, 1, -.2), .3)
-        g.tronco(t, z=.07, y=-.03, inclina=26).tronco(t + .42, z=.12, y=-.05, inclina=36)
+        g.tronco(t, z=.04, y=-.01, inclina=14).tronco(t + .42, z=.08, y=-.02, inclina=22)
         longa += [(t + .02, (0, 0, -.015), (0, 0, 0)), (t + .42, (0, 0, .035), (0, 0, 0))]
         g.solta(t + .40, 'farinha', 2, (0, .05, .08))
     longa += [(3.75, (0, 0, .0), (0, 0, 0)), (4.3, (0, .02, 0), (-24, 0, 0))]
     g.peca('Massa_Bola', 'work', bola, E, 4.28, .86).peca('Massa_Longa', 'work', longa, E, .86, 4.28)
     g.maos(3.75, (.085, .085, .105), (-.35, -.25, .9), (.3, .9, .3), .7).maos(4.3, (.080, .235, .03), (-.35, .1, .95), (.3, .95, -.1), .7).maos(4.72, (.065, .150, -.02), (-.2, .2, 1), (.05, 1, -.2), .3)
-    g.tronco(3.75, z=.12, y=-.05, inclina=36).tronco(4.3, z=.08, y=-.02, inclina=22).tronco(4.72, z=.08, y=-.03, inclina=30)
+    g.tronco(3.75, z=.08, y=-.02, inclina=22).tronco(4.3, z=.05, y=-.01, inclina=14).tronco(4.72, z=.05, y=-.02, inclina=18)
     g.solta(4.68, 'farinha', 5, (0, .08, .06))
     g.mao('left', 5.4, (-.115, .105, -.02), (-.35, -.35, .9), (-.5, .85, 0), .3).mao('left', 7.2, (-.115, .105, -.02), (-.35, -.35, .9), (-.5, .85, 0), .3)
-    g.mao('right', 5.4, (.17, .06, -.40), (-.35, -.80, .25), (.85, -.2, .5), .35).mao('right', 5.75, (.16, .02, -.41), (-.35, -.85, .2), (.85, -.2, .5), .85)
+    g.mao('right', 5.4, (.17, -.09, -.27), (-.35, -.80, .25), (.85, -.2, .5), .35).mao('right', 5.75, (.16, -.13, -.28), (-.35, -.85, .2), (.85, -.2, .5), .85)
     for i, x in enumerate((.10, .03, -.03, .05)):
-        g.mao('right', 6.2 + i * .22, (x, .30 + .02 * (i % 2), .02), (-.35, -.35, .85), (.1, .9, .35), .75 - .15 * i)
-        g.solta(6.24 + i * .22, 'farinha', 4, (x - .01, .24, .05))
-    g.tronco(5.6, z=.05, inclina=12, torce=8).tronco(6.4, z=.08, y=-.01, inclina=20, torce=2).tronco(7.3, z=.07, inclina=20)
+        g.mao('right', 6.2 + i * .22, (x, .21 + .02 * (i % 2), .02), (-.35, -.35, .85), (.1, .9, .35), .75 - .15 * i)
+        g.solta(6.24 + i * .22, 'farinha', 4, (x - .01, .17, .05))
+    g.tronco(5.6, z=.03, inclina=8, torce=8).tronco(6.4, z=.05, y=-.01, inclina=13, torce=2).tronco(7.3, z=.04, inclina=13)
     g.olha(0, 0, .05, .02).olha(4.7, 0, .05, .02).olha(5.5, .15, .1, -.3).olha(6.3, .02, .05, .02)
     return g
 
@@ -406,7 +406,7 @@ def colhe():
     # a cenoura pende da mão pela rama
     g.peca('Cenoura', 'work', [(1.9, tuple(pe + [.02, .035 - .055, .01]), (0, 0, 0)), (2.5, tuple(pe + [.03, .175, -.045]), (0, 20, 0)), (3.6, tuple(pe + [.02, .165, -.035]), (0, 40, 0)), (4.5, (cesto[0] - .01, cesto[1] + .225, cesto[2] - .005), (0, 60, 10)), (4.8, (cesto[0] - .01, cesto[1] + .165, cesto[2] - .005), (0, 60, 10))], 1.15, 1.9, 4.95)
     g.solta(1.5, 'terra', 5, tuple(pe)).solta(2.05, 'terra', 14, tuple(pe)).solta(3.4, 'terra', 5, tuple(pe + [.03, .10, -.04]))
-    g.tronco(0, z=-.04, inclina=27).tronco(1.2, z=-.02, inclina=38).tronco(1.9, z=-.02, inclina=38).tronco(2.5, z=-.03, inclina=18).tronco(3.5, z=-.03, inclina=14).tronco(4.5, z=-.05, y=-.03, x=.05, inclina=34, torce=28).tronco(4.8, z=-.05, y=-.03, x=.05, inclina=34, torce=28).tronco(5.8, z=-.05, inclina=24)
+    g.tronco(0, z=-.02, inclina=36, y=-.05).tronco(1.2, z=0, inclina=47, y=-.05).tronco(1.9, z=0, inclina=47, y=-.05).tronco(2.5, z=-.01, inclina=27, y=-.05).tronco(3.5, z=-.01, inclina=23, y=-.05).tronco(4.5, z=-.03, y=-.08, x=.05, inclina=43, torce=28).tronco(4.8, z=-.03, y=-.08, x=.05, inclina=43, torce=28).tronco(5.8, z=-.03, inclina=33, y=-.05)
     g.olha(0, .03, .05, .05).olha(2, .03, .05, .05).olha(2.6, .06, .2, 0).olha(3.6, .05, .2, 0).olha(4.6, *cesto).olha(5.8, -.1, .05, .1)
     return g
 
@@ -828,7 +828,7 @@ def separa_remedios():
         R = euler(0, 0, r)
         g.m['right'].append((t, [*(p + R @ np.array([.032, .040, -.004])), *un(R @ np.array([-.45, -.1, .9])), *un(R @ np.array([.9, .15, .3])), .55]))
     g.mao('left', 0, (-.30, .19, -.02), (.0, -.4, .9), (.55, .8, .2), .35)
-    g.tronco(0, inclina=11).tronco(1.8, inclina=3).tronco(3.3, inclina=3).tronco(4.5, inclina=11, torce=-10).tronco(5.6, inclina=4).tronco(6.8, inclina=11)
+    g.tronco(0, inclina=20, z=.05).tronco(1.8, inclina=8, z=.03).tronco(3.3, inclina=8, z=.03).tronco(4.5, inclina=16, torce=-10, z=.03).tronco(5.6, inclina=9, z=.03).tronco(6.8, inclina=23, z=.05)
     g.olha(0, *casa).olha(1, *casa).olha(1.9, *(ve + [0, .04, 0])).olha(3.3, *(ve + [0, .04, 0])).olha(4.4, *mala).olha(5.8, *ve).olha(6.8, *casa)
     g.leva, g.para = 'leva_maleta', 'vida_visita_helena'
     return g
@@ -858,7 +858,7 @@ def planta():
             g.mao(lado_, t, (k * .085, .060, -.005), (-.35, -.35, .85), (.40, .88, .2), .15).mao(lado_, t + .2, (k * .068, .036, .0), (-.35, -.35, .85), (.40, .88, .2), .15)
         g.solta(t + .2, 'terra', 3, (.04 if i % 2 else -.04, .03, 0))
     g.mao('right', 8.1, (.10, .16, -.02), (-.4, .2, .9), (.6, .75, 0), .25).mao('left', 8.1, (-.15, .06, .0), (-.25, -.2, .95), (.1, .97, .15), .2).mao('right', 9.0, (.27, .07, -.18), (-.2, -.3, .9), (.3, .9, .1), .6)
-    g.tronco(0, z=-.03, inclina=31).tronco(3.0, z=-.03, inclina=31, torce=-10).tronco(5.2, z=-.05, inclina=32).tronco(7.6, z=-.05, inclina=32).tronco(8.3, z=-.03, inclina=18).tronco(9.2, z=-.05, inclina=26)
+    g.tronco(0, z=-.01, inclina=41, y=-.06).tronco(3.0, z=-.01, inclina=41, torce=-10, y=-.06).tronco(5.2, z=-.03, inclina=42, y=-.06).tronco(7.6, z=-.03, inclina=42, y=-.06).tronco(8.3, z=-.01, inclina=28, y=-.06).tronco(9.2, z=-.03, inclina=36, y=-.06)
     g.olha(0, 0, .02, 0).olha(2.8, 0, .02, 0).olha(3.4, *espera).olha(5.1, *cova).olha(7.6, *cova).olha(8.4, 0, .1, .05)
     return g
 
@@ -875,14 +875,14 @@ POSTOS = [
     posto('vida_peixe', 'limpa_peixe', .0, .88, .50),
     posto('vida_motor', 'conserta_motor', 0, 1.27, .60),
     posto('vida_varal', 'remenda_rede', 0, .88, .16, seat=.45, seatZ=-.30),
-    posto('vida_doca', 'move_carga', 0, 0, 0, npc='world_nuno_pires'),
-    posto('vida_doca', 'embarca_caixa', 0, .28, 0, npc='world_caio_marcal'),
-    posto('vida_venda', 'entrega_caixa', 0, .28, 0, npc='world_caio_marcal'),
+    posto('vida_doca', 'move_carga', 0, 0, 0),
+    posto('vida_embarque', 'embarca_caixa', 0, .28, 0),
+    posto('vida_entrega', 'entrega_caixa', 0, .28, 0),
     posto('vida_barcos', 'boia', .15, -1.47, 2.9),
     # largo, padaria e salão
     posto('vida_pedidos', 'anota_pedido', .03, .97, .50),
-    posto('vida_massa', 'amassa', 0, .80, .64),
-    posto('vida_venda', 'entrega_pao', 0, .96, .50, npc='world_joana_nogueira'),
+    posto('vida_massa', 'amassa', 0, .95, .50),
+    posto('vida_pao', 'entrega_pao', 0, .97, .50),
     posto('vida_ovos', 'recolhe_ovos', 0, 0, 0),
     posto('vida_feira', 'arruma_banca', 0, .7825, .50),
     posto('vida_parede', 'chuta_bola', 0, 0, 0),
@@ -890,10 +890,10 @@ POSTOS = [
     posto('vida_aluna', 'estuda', .03, .745, .37, seat=.44),
     posto('vida_bia', 'estuda', .03, .745, .37, seat=.44),
     posto('vida_aluno', 'estuda', .03, .745, .37, seat=.44),
-    posto('vida_canteiro', 'colhe', 0, .235, .40),
+    posto('vida_roca_cenouras', 'colhe', 0, .15, .42),
     posto('vida_lousa', 'da_aula', .05, 1.48, .44),
     posto('vida_preparo_aula', 'corrige', .02, .81, .48),
-    posto('vida_estante', 'guarda_livros', 0, 1.25, .58),
+    posto('vida_estante', 'guarda_livros', 0, 1.235, .58),
     posto('vida_arquivo', 'cuida_fotos', .04, .80, .52),
     posto('vida_troca', 'carimba_livro', 0, .7825, .48),
     posto('vida_mural', 'afixa_aviso', .0, 1.30, .50),
@@ -904,13 +904,13 @@ POSTOS = [
     posto('vida_cisterna', 'conserta_registro', .12, .47, .40),
     posto('vida_cozinha', 'mexe_panela', .08, .79, .58),
     posto('vida_conservas', 'fecha_pote', -.02, .92, .47),
-    posto('vida_horta', 'capina', -.22, 0, 1.0, activity='studio_colher'),
+    posto('vida_roca_leiras', 'capina', -.22, .03, 1.0),
     posto('vida_degrau', 'assenta_pedra', .02, .18, .42),
     posto('vida_costura', 'costura', 0, .84, .25, seat=.48),
-    posto('vida_remedios', 'separa_remedios', 0, .90, .48),
+    posto('vida_remedios', 'separa_remedios', 0, .80, .48),
     posto('vida_visita_helena', 'atende_paciente', 0, .65, .46),
     posto('vida_visita_clara', 'atende_paciente', 0, .65, .46),
-    posto('vida_mudas', 'planta', 0, .235, .42, activity='studio_plantar'),
+    posto('vida_mudas', 'planta', 0, .15, .43, activity='studio_plantar'),
 ]
 
 

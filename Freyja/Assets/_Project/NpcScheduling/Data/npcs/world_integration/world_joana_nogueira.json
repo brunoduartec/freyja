@@ -3,8 +3,9 @@
   "npcId": "world_joana_nogueira",
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_1"},
-    {"id": "vida_massa_studio_amassar", "start": "06:00", "end": "09:00", "activityId": "studio_amassar", "targetId": "vida_massa"},
-    {"id": "vida_venda_studio_conversar", "start": "09:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_venda"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_1"}
+    {"id": "vida_massa_studio_amassar", "start": "06:00", "end": "16:03", "activityId": "studio_amassar", "targetId": "vida_massa"},
+    {"id": "vida_pao_studio_atender", "start": "16:03", "end": "16:47", "activityId": "studio_atender", "targetId": "vida_pao"},
+    {"id": "vida_massa_studio_amassar_2", "start": "16:47", "end": "18:37", "activityId": "studio_amassar", "targetId": "vida_massa"},
+    {"id": "casa_19", "start": "18:37", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_1"}
   ]
 }

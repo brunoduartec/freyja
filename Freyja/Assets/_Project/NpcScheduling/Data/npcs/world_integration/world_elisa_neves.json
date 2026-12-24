@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_elisa_neves",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_conservas_studio_porcoes", "start": "06:00", "end": "14:00", "activityId": "studio_porcoes", "targetId": "vida_conservas"},
-    {"id": "vida_caixas_studio_separar", "start": "14:00", "end": "19:00", "activityId": "studio_separar", "targetId": "vida_caixas"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
+    {"id": "casa_0", "start": "00:00", "end": "06:09", "activityId": "idle"},
+    {"id": "vida_conservas_studio_porcoes", "start": "06:09", "end": "18:31", "activityId": "studio_porcoes", "targetId": "vida_conservas"},
+    {"id": "casa_19", "start": "18:31", "end": "24:00", "activityId": "idle"}
   ]
 }

@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_rosa_marcal",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"},
-    {"id": "vida_rede_studio_remendar", "start": "06:00", "end": "14:00", "activityId": "studio_remendar", "targetId": "vida_rede"},
-    {"id": "vida_triagem_studio_separar", "start": "14:00", "end": "19:00", "activityId": "studio_separar", "targetId": "vida_triagem"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"}
+    {"id": "casa_0", "start": "00:00", "end": "06:29", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"},
+    {"id": "vida_varal_studio_remendar", "start": "06:29", "end": "18:17", "activityId": "studio_remendar", "targetId": "vida_varal"},
+    {"id": "casa_19", "start": "18:17", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B1_posto_1"}
   ]
 }

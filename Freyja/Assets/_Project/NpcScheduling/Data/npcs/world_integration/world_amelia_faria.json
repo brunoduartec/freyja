@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_amelia_faria",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_arquivo_studio_organizar", "start": "06:00", "end": "12:00", "activityId": "studio_organizar", "targetId": "vida_arquivo"},
-    {"id": "vida_livros_studio_organizar", "start": "12:00", "end": "19:00", "activityId": "studio_organizar", "targetId": "vida_livros"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
+    {"id": "casa_0", "start": "00:00", "end": "06:47", "activityId": "idle"},
+    {"id": "vida_arquivo_studio_organizar", "start": "06:47", "end": "18:33", "activityId": "studio_organizar", "targetId": "vida_arquivo"},
+    {"id": "casa_19", "start": "18:33", "end": "24:00", "activityId": "idle"}
   ]
 }

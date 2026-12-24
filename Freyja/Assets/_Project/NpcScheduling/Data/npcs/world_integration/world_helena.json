@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_helena",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_costura_studio_costurar", "start": "06:00", "end": "17:00", "activityId": "studio_costurar", "targetId": "vida_costura"},
+    {"id": "casa_0", "start": "00:00", "end": "06:49", "activityId": "idle"},
+    {"id": "vida_costura_studio_costurar", "start": "06:49", "end": "17:00", "activityId": "studio_costurar", "targetId": "vida_costura"},
     {"id": "vida_familia_studio_conversar", "start": "17:00", "end": "19:00", "activityId": "studio_conversar", "targetId": "vida_familia"},
     {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
   ]

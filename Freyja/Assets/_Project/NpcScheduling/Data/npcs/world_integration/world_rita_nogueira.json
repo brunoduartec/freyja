@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_rita_nogueira",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_3"},
-    {"id": "vida_pedidos_studio_anotar", "start": "06:00", "end": "13:00", "activityId": "studio_anotar", "targetId": "vida_pedidos"},
-    {"id": "vida_venda_studio_atender", "start": "13:00", "end": "19:00", "activityId": "studio_atender", "targetId": "vida_venda"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_3"}
+    {"id": "casa_0", "start": "00:00", "end": "06:41", "activityId": "stroll_to_point", "targetId": "front_L1_posto_3"},
+    {"id": "vida_pedidos_studio_anotar", "start": "06:41", "end": "18:57", "activityId": "studio_anotar", "targetId": "vida_pedidos"},
+    {"id": "casa_19", "start": "18:57", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L1_posto_3"}
   ]
 }

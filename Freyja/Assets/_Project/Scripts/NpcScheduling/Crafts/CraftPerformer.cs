@@ -20,6 +20,7 @@ namespace Freyja.NpcScheduling.Unity
         private Transform actor;
         private GameObject[] pieces = Array.Empty<GameObject>();
         private float time, rate, weight, age;
+        private string cleared;
 
         internal CraftPerformer(Animator animator) => pose = new CraftPose(animator);
 
@@ -40,7 +41,9 @@ namespace Freyja.NpcScheduling.Unity
         {
             End();
             motion = chosen;
-            work = post.Work;
+            work = post.Work + Vector3.up * WorkplaceCatalog.RiseOf(post.post);
+            cleared = post.post;
+            WorkplaceCatalog.Clear(cleared, true);
             pose.Seat = new Vector2(post.seatZ, post.seat);
             actor = body;
             time = age = 0f;
@@ -62,6 +65,8 @@ namespace Freyja.NpcScheduling.Unity
                 if (piece) UnityEngine.Object.Destroy(piece);
             pieces = Array.Empty<GameObject>();
             motion = null;
+            WorkplaceCatalog.Clear(cleared, false);
+            cleared = null;
         }
 
         /// <param name="working">Falso enquanto a ação ainda senta, ajoelha ou levanta.</param>

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_tomas_faria",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_aluno_studio_estudar", "start": "06:00", "end": "11:00", "activityId": "studio_estudar", "targetId": "vida_aluno"},
-    {"id": "vida_bola_studio_bola", "start": "11:00", "end": "19:00", "activityId": "studio_bola", "targetId": "vida_bola"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
+    {"id": "casa_0", "start": "00:00", "end": "07:17", "activityId": "idle"},
+    {"id": "vida_aluno_studio_estudar", "start": "07:17", "end": "10:41", "activityId": "studio_estudar", "targetId": "vida_aluno"},
+    {"id": "vida_parede_studio_bola", "start": "10:41", "end": "18:09", "activityId": "studio_bola", "targetId": "vida_parede"},
+    {"id": "casa_19", "start": "18:09", "end": "24:00", "activityId": "idle"}
   ]
 }

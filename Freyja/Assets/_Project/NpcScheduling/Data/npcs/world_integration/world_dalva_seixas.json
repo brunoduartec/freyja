@@ -2,10 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_dalva_seixas",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_1"},
-    {"id": "vida_ovos_studio_recolher_ovos", "start": "06:00", "end": "08:15", "activityId": "studio_recolher_ovos", "targetId": "vida_ovos"},
-    {"id": "vida_consulta_studio_conversar", "start": "08:15", "end": "11:45", "activityId": "studio_conversar", "targetId": "vida_consulta"},
-    {"id": "vida_banca_studio_atender", "start": "11:45", "end": "20:30", "activityId": "studio_atender", "targetId": "vida_banca"},
-    {"id": "casa_19", "start": "20:30", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_1"}
+    {"id": "casa_0", "start": "00:00", "end": "06:11", "activityId": "stroll_to_point", "targetId": "front_A4_posto_1"},
+    {"id": "vida_ovos_studio_recolher_ovos", "start": "06:11", "end": "11:43", "activityId": "studio_recolher_ovos", "targetId": "vida_ovos"},
+    {"id": "vida_feira_studio_atender", "start": "11:43", "end": "19:31", "activityId": "studio_atender", "targetId": "vida_feira"},
+    {"id": "casa_19", "start": "19:31", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_A4_posto_1"}
   ]
 }

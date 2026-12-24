@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_sara_faria",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_quadro_studio_dar_aula", "start": "06:00", "end": "13:00", "activityId": "studio_dar_aula", "targetId": "vida_quadro"},
-    {"id": "vida_preparo_aula_studio_organizar", "start": "13:00", "end": "19:00", "activityId": "studio_organizar", "targetId": "vida_preparo_aula"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
+    {"id": "casa_0", "start": "00:00", "end": "06:53", "activityId": "idle"},
+    {"id": "vida_lousa_studio_dar_aula", "start": "06:53", "end": "11:19", "activityId": "studio_dar_aula", "targetId": "vida_lousa"},
+    {"id": "vida_preparo_aula_studio_organizar", "start": "11:19", "end": "18:43", "activityId": "studio_organizar", "targetId": "vida_preparo_aula"},
+    {"id": "casa_19", "start": "18:43", "end": "24:00", "activityId": "idle"}
   ]
 }

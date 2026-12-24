@@ -3,8 +3,8 @@
   "npcId": "world_andre_gomes",
   "entries": [
     {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_L3_posto_2"},
-    {"id": "vida_barcos_studio_pescar", "start": "06:00", "end": "10:00", "activityId": "studio_pescar", "targetId": "vida_barcos"},
-    {"id": "vida_peixe_studio_porcoes", "start": "10:00", "end": "19:00", "activityId": "studio_porcoes", "targetId": "vida_peixe"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L3_posto_2"}
+    {"id": "vida_barcos_studio_pescar", "start": "06:00", "end": "09:13", "activityId": "studio_pescar", "targetId": "vida_barcos"},
+    {"id": "vida_peixe_studio_porcoes", "start": "09:13", "end": "18:11", "activityId": "studio_porcoes", "targetId": "vida_peixe"},
+    {"id": "casa_19", "start": "18:11", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_L3_posto_2"}
   ]
 }

@@ -44,7 +44,7 @@ namespace Freyja.Prototype.Tests
             var signal = new WorldContextSnapshot("clear", new Dictionary<string, bool> { ["e02_caio_horta"] = true });
             string Target(int hour, WorldContextSnapshot world) =>
                 resolver.Resolve("world_caio_marcal", new GameTimeSnapshot(1, hour * 60, 0), world).Intent.TargetId;
-            Assert.That(Target(12, new WorldContextSnapshot("clear", null)), Is.EqualTo("vida_recados"));
+            Assert.That(Target(12, new WorldContextSnapshot("clear", null)), Is.EqualTo("vida_embarque"));
             Assert.That(Target(12, signal), Is.EqualTo("vida_lagarto"));
             Assert.That(Target(18, signal), Is.EqualTo("vida_lagarto"));
             Assert.That(Target(19, signal), Is.EqualTo("front_B1_posto_2"));

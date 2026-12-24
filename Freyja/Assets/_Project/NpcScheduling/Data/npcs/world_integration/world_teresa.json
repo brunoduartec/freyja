@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "npcId": "world_teresa",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "idle"},
-    {"id": "vida_livros_studio_organizar", "start": "06:00", "end": "11:00", "activityId": "studio_organizar", "targetId": "vida_livros"},
-    {"id": "vida_estante_studio_organizar", "start": "11:00", "end": "19:00", "activityId": "studio_organizar", "targetId": "vida_estante"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "idle"}
+    {"id": "casa_0", "start": "00:00", "end": "06:37", "activityId": "idle"},
+    {"id": "vida_troca_studio_atender", "start": "06:37", "end": "18:27", "activityId": "studio_atender", "targetId": "vida_troca"},
+    {"id": "casa_19", "start": "18:27", "end": "24:00", "activityId": "idle"}
   ]
 }

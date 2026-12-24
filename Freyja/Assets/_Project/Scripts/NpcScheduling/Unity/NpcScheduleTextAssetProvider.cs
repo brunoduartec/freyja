@@ -25,7 +25,7 @@ namespace Freyja.NpcScheduling.Unity
             try
             {
                 var documents=new ScheduleDataDocuments(activityCatalog.text,Documents(templates,"template"),
-                    Documents(npcSchedules,"npc"),Documents(overrides,"override"));
+                    Documents(npcSchedules,"npc"),Documents(AllOverrides(),"override"));
                 ScheduleDataLoadResult result=ScheduleDataLoader.Load(documents);
                 scheduleData=result.Data;
                 recipes=ActivityRecipeLoader.Load(activityRecipes.text,scheduleData.Activities,"TextAsset:"+activityRecipes.name);
@@ -36,6 +36,20 @@ namespace Freyja.NpcScheduling.Unity
                 scheduleData=null; recipes=null; error="npc_data_invalid: "+exception.Message; return false;
             }
         }
+
+        // Exceções em Resources/Agendas entram sozinhas, sem ligação na cena (spec 245). Só as de quem tem agenda aqui.
+        private TextAsset[] AllOverrides()
+        {
+            var residents=new HashSet<string>(StringComparer.Ordinal);
+            foreach(TextAsset schedule in npcSchedules)if(schedule!=null)residents.Add(ResidentOf(schedule));
+            var all=new List<TextAsset>(overrides??Array.Empty<TextAsset>());
+            foreach(TextAsset asset in Resources.LoadAll<TextAsset>("Agendas"))
+                if(!all.Contains(asset)&&residents.Contains(ResidentOf(asset)))all.Add(asset);
+            return all.ToArray();
+        }
+
+        [Serializable] private sealed class Header { public string npcId; }
+        private static string ResidentOf(TextAsset asset)=>JsonUtility.FromJson<Header>(asset.text)?.npcId??String.Empty;
 
         private static IList<ScheduleTextDocument> Documents(TextAsset[] assets,string kind)
         {

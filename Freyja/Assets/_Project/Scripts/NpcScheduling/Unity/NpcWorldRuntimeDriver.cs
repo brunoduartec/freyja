@@ -63,24 +63,34 @@ namespace Freyja.NpcScheduling.Unity
         }
 #endif
 
+        private Transform workplacePoints;
+
         private void Awake()
         {
             if (gameObject.scene.name != "Ilha_Principal") return;
             var workplaces = Resources.Load<GameObject>("IslandWorkplaces");
             if (!workplaces) return;
-            var points = Instantiate(workplaces, Vector3.zero, Quaternion.identity, transform).transform;
+            var points = workplacePoints = Instantiate(workplaces, Vector3.zero, Quaternion.identity, transform).transform;
             // Quem compartilha a mesma porta recebe espaço próprio para voltar para casa.
             foreach (var host in hosts)
                 if (host && host.TryGetComponent<NpcUnityActivityPorts>(out var ports))
                     ports.HomePosition = points.Find("Home_" + host.NpcId);
         }
 
+        // Depois dos Awake da cena, para medir os móveis pelos colisores, e antes da primeira agenda.
+        private void Start()
+        {
+            if (workplacePoints) WorkplaceCatalog.Build(workplacePoints);
+        }
+
         /// <summary>Liga um sinal até o fim do dia. As exceções de rotina que dependem dele passam a valer no próximo quadro.</summary>
         public void RaiseForToday(string flag)
         {
             if (String.IsNullOrWhiteSpace(flag)) return;
+            int today = currentTime?.AbsoluteDay ?? 1;
+            if (dayFlagsDay == today && dayFlags.TryGetValue(flag, out bool raised) && raised) return;
             dayFlags[flag] = true;
-            dayFlagsDay = currentTime?.AbsoluteDay ?? 1;
+            dayFlagsDay = today;
             RefreshContext();
         }
 

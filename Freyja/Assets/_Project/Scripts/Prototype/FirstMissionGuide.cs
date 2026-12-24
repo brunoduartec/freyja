@@ -21,6 +21,8 @@ namespace Freyja.Prototype
         private const float PatienceSeconds = 45f;
         private const float GuideSpeed = 2.4f;
         private const string GuideFlag = "m01_lara_guia";
+        // Enquanto o recado não chega, Mauro espera na horta de casa em vez de ir para a roça (spec 245).
+        private const string GardenFlag = "m01_mauro_horta";
         // A partir desta hora a própria rotina já a leva ao largo.
         private const float RoutineLeavesAt = 9f, RoutineEndsAt = 19f;
         // Ponto vida_vizinha, no largo, para onde a rotina e o sinal a levam.
@@ -30,6 +32,7 @@ namespace Freyja.Prototype
         private CinematicDirector scenes;
         private IslandInterfacePanels panels;
         private CoastalDayNight clock;
+        private NpcWorldRuntimeDriver residents;
         private FirstMission.Step step;
         private float nextCheck, lastCheck, sinceReminder, waited;
         private bool guided, holding;
@@ -61,6 +64,12 @@ namespace Freyja.Prototype
                 step = current;
                 dialogue.NamePlace(FirstMission.Place(step));
                 Remind();
+            }
+            // O sinal cai à meia-noite. Se o recado demorar, sobe de novo no dia seguinte.
+            if (step <= FirstMission.Step.Mauro)
+            {
+                if (residents == null) residents = FindFirstObjectByType<NpcWorldRuntimeDriver>();
+                if (residents != null) residents.RaiseForToday(GardenFlag);
             }
 
             if (dialogue.ReadyForCinematic)

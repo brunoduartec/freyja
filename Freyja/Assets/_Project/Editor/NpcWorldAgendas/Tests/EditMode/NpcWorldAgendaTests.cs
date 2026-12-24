@@ -133,7 +133,8 @@ namespace Freyja.NpcWorldAgendas.Tests
             foreach (string file in NewNpcFiles)
             {
                 List<Entry> entries = ParseEntries(ReadAsset(WorldDir + "/world_" + file + ".json"));
-                Assert.Greater(entries.Count, 3, file);
+                // Casa, ofício e casa: quem fica o dia todo no mesmo posto tem três entradas (spec 245).
+                Assert.GreaterOrEqual(entries.Count, 3, file);
                 Assert.AreEqual(0, entries[0].StartMinute, file + ": dia não começa às 00:00");
                 Assert.AreEqual(24 * 60, entries[entries.Count - 1].EndMinute, file + ": dia não termina às 24:00");
                 for (int i = 0; i < entries.Count; i++)
@@ -184,6 +185,7 @@ namespace Freyja.NpcWorldAgendas.Tests
         {
             var root = UnityEngine.Resources.Load<UnityEngine.GameObject>("IslandWorkplaces");
             Assert.IsNotNull(root);
+            Dictionary<string, string[]> workplaces = ReadWorkplaces();
             var entries = new List<Entry>();
             var files = Directory.GetFiles(Path.Combine(ProjectRoot, WorldDir), "world_*.json");
             Assert.AreEqual(31, files.Length, "29 moradores com agenda e dois visitantes");
@@ -200,6 +202,13 @@ namespace Freyja.NpcWorldAgendas.Tests
                 int capacity = 1;
                 if (group.Key.ActivityId.StartsWith("studio_"))
                 {
+                    // Os postos do catálogo de ofícios têm uma vaga só (spec 245).
+                    if (workplaces.TryGetValue(group.Key.TargetId, out string[] accepted))
+                    {
+                        CollectionAssert.Contains(accepted, group.Key.ActivityId, group.Key.TargetId);
+                        AssertCapacity(group, 1);
+                        continue;
+                    }
                     var point = root.transform.Find(group.Key.TargetId);
                     Assert.IsNotNull(point, group.Key.TargetId);
                     var smart = point.GetComponent("SmartObject");
@@ -215,11 +224,23 @@ namespace Freyja.NpcWorldAgendas.Tests
                                 ids.GetArrayElementAtIndex(j).stringValue == group.Key.ActivityId)) capacity++;
                     }
                 }
-                foreach (var entry in group)
-                    Assert.LessOrEqual(group.Count(e => e.StartMinute <= entry.StartMinute &&
-                        entry.StartMinute < e.EndMinute), capacity, entry.Id);
+                AssertCapacity(group, capacity);
             }
         }
+
+        private static void AssertCapacity(IEnumerable<Entry> group, int capacity)
+        {
+            foreach (Entry entry in group)
+                Assert.LessOrEqual(group.Count(e => e.StartMinute <= entry.StartMinute &&
+                    entry.StartMinute < e.EndMinute), capacity, entry.Id);
+        }
+
+        [Serializable] private sealed class WorkplaceDocument { public WorkplaceEntry[] posts; }
+        [Serializable] private sealed class WorkplaceEntry { public string id; public string[] activities; }
+
+        private static Dictionary<string, string[]> ReadWorkplaces() =>
+            UnityEngine.JsonUtility.FromJson<WorkplaceDocument>(ReadAsset("Assets/_Project/Resources/Oficios/postos.json"))
+                .posts.ToDictionary(post => post.id, post => post.activities, StringComparer.Ordinal);
 
         [Test]
         public void NewAgendasLoadThroughRealLoaderWithExistingThree()

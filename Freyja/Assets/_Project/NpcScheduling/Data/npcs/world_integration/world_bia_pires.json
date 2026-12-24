@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "npcId": "world_bia_pires",
   "entries": [
-    {"id": "casa_0", "start": "00:00", "end": "06:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"},
-    {"id": "vida_bia_studio_estudar", "start": "06:00", "end": "11:00", "activityId": "studio_estudar", "targetId": "vida_bia"},
-    {"id": "vida_desenho_studio_desenhar", "start": "11:00", "end": "19:00", "activityId": "studio_desenhar", "targetId": "vida_desenho"},
-    {"id": "casa_19", "start": "19:00", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"}
+    {"id": "casa_0", "start": "00:00", "end": "07:23", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"},
+    {"id": "vida_bia_studio_estudar", "start": "07:23", "end": "11:03", "activityId": "studio_estudar", "targetId": "vida_bia"},
+    {"id": "vida_enseada_studio_desenhar", "start": "11:03", "end": "18:07", "activityId": "studio_desenhar", "targetId": "vida_enseada"},
+    {"id": "casa_19", "start": "18:07", "end": "24:00", "activityId": "stroll_to_point", "targetId": "front_B2_posto_4"}
   ]
 }

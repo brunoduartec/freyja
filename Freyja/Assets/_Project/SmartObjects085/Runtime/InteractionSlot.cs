@@ -30,6 +30,23 @@ namespace Freyja.SmartObjects
         [NonSerialized] private string token;
         [NonSerialized] private string reservedActivityId;
 
+        public InteractionSlot() { }
+
+        /// <summary>Vaga montada em jogo (spec 245), com pose e chegada próprias.</summary>
+        public InteractionSlot(string slotId, Transform approach, Transform pose, IEnumerable<string> activityIds)
+        {
+            this.slotId = slotId;
+            this.approach = approach;
+            this.pose = pose;
+            this.activityIds = new List<string>(activityIds);
+        }
+
+        /// <summary>Aceita mais uma atividade nesta vaga (spec 245).</summary>
+        public void Allow(string activityId)
+        {
+            if (!SupportsActivity(activityId)) activityIds.Add(activityId);
+        }
+
         public string SlotId => slotId;
         public IReadOnlyList<string> ActivityIds => activityIds;
         public Transform Approach => approach;
