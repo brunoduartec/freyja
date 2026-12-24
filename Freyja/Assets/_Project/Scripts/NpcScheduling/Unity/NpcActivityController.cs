@@ -42,6 +42,23 @@ namespace Freyja.NpcScheduling.Unity
         private string lastReportedError;
 
         public bool IsReady => coordinator != null;
+        /// <summary>Rotina suspensa: o relógio e os sinais do dia seguem chegando, mas nenhuma atividade começa (spec 244).</summary>
+        public bool Suspended { get; private set; }
+
+        public void Suspend(string reason)
+        {
+            if (Suspended) return;
+            Suspended = true;
+            CancelExternal(reason);
+        }
+
+        public void EndSuspension()
+        {
+            if (!Suspended) return;
+            Suspended = false;
+            if (currentIntent != null) Resume(currentIntent);
+        }
+
         public string InitializationError => initializationError;
         public string NpcId => npcId;
         public ActivityIntent CurrentIntent => currentIntent;
@@ -126,6 +143,7 @@ namespace Freyja.NpcScheduling.Unity
             lastTime=time; lastContext=context; lastOperationalSeconds=operationalSeconds; hasSnapshot=true;
             ActivitySnapshot beforeTick=coordinator.Snapshot;
             if(IsTerminalResidual(beforeTick))RetryResidualCleanup(time,operationalSeconds);
+            if(Suspended)return true;
             try
             {
                 coordinator.Tick(currentIntent,time,operationalSeconds);

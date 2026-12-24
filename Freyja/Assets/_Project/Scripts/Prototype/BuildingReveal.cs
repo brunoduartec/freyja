@@ -193,6 +193,26 @@ namespace Freyja.Prototype
             return HasFloors ? FindFloor(feet, margin) != null : ContainsFeet(Interior, feet, margin);
         }
 
+        /// <summary>Interior do piso de entrada, no espaço da construção.</summary>
+        internal Bounds EntryBounds
+        {
+            get
+            {
+                Floor entry = null;
+                foreach (Floor floor in Floors)
+                    if (floor != null && (entry == null || floor.Elevation < entry.Elevation)) entry = floor;
+                return entry != null ? entry.Interior : Interior;
+            }
+        }
+
+        /// <summary>Construção que contém este ponto, ou null do lado de fora.</summary>
+        internal static BuildingReveal At(Vector3 point)
+        {
+            foreach (BuildingReveal building in ActiveBuildings)
+                if (building.ContainsPoint(point)) return building;
+            return null;
+        }
+
         internal static bool SameInterior(Vector3 from, Vector3 to)
         {
             foreach (var building in ActiveBuildings)

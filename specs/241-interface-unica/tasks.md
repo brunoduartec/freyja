@@ -37,3 +37,38 @@
 **Também corrigido.** O mapa do caderno procurava a ilha na posição antiga, 400 m a oeste, e desenhava só mar. O relevo voltou a aparecer. O desenho em ângulo continua na etapa 3.
 
 **Não verificado.** Controle físico e símbolos do PlayStation na tela, que só têm teste de Editor.
+
+## Etapa 3 · Mapa ilustrado
+
+- [X] T021 `IslandMapView`: a mesma conta para o desenho e para as marcações, com teste de Editor
+- [X] T022 Camadas do desenho exportadas da cena por menu do Editor
+- [X] T023 `Source/Mapa/tinta.py`: traço, telhas, encostas, areia, árvores e mar
+- [X] T024 Mapa do caderno em página dupla, com os cinco lugares novos e a ilhota depois da visita
+- [X] T025 Nilo, destino e gatos na vista nova; marca para quem está encoberto
+- [X] T026 Posições medidas contra a cena
+- [X] T027 Missão 1 só com controle e só com teclado
+- [X] T028 Capturas em 1280×720, 1920×1080 e 2560×1080, contraste medido
+- [X] T029 Testes de Editor e Play Mode
+
+**Evidência, 23/12.** Nos 14 lugares do mapa, o ponto marcado e o desenho diferem menos de 0,1 m. Missão 1 do título à C04 só com controle simulado (76 s) e só com teclado simulado (82 s). As setas alcançam as 16 opções do mapa cheio. Nada cortado nas três resoluções. Menor contraste: 4,6, na letra do gato Rute. Testes: 409 de 409 no Editor, 3 deles novos. Em Play Mode, 80 de 82; `UnreachableDestinationFailsWithCleanup` e `CancelDuringEntryLeavesNoProps`, de NPC, falharam na rodada completa e passaram sozinhos. O primeiro parou num aviso do Editor sobre o pacote `unitygltf`.
+
+**Também mudou.** Os canteiros da horta não existem na cena, por isso os terraços saem vazios no desenho. Um lugar conta como visitado a 8 m, contra 7 m antes. O mapa abre no lugar mais perto quando não há destino.
+
+**Não verificado.** Controle físico e a leitura do mapa em TV ou tela pequena.
+
+## Etapa 4 · Caderno
+
+- [X] T030 Títulos dos registros e id próprio para a cena da tira azul, com testes
+- [X] T031 Fio azul, papéis e moldura em `NotebookArt`
+- [X] T032 Listas, página do registro, pergunta em aberto e confronto
+- [X] T033 Hipótese em papel pautado, com os registros ao lado
+- [X] T034 “Mostrar pista” e “Rostos” no mesmo desenho
+- [X] T035 Todas as páginas só com controle e só com teclado; missão 1 do título à C04
+- [X] T036 Capturas em 1280×720, 1920×1080 e 2560×1080, contraste medido
+- [X] T037 Testes de Editor (422/422) e Play Mode (82/82)
+
+**Evidência, 23/12.** Só com direção e confirmar, todas as opções das seis abas e do confronto são alcançadas, com controle e com teclado simulados. Missão 1 do título à C04, com o código final, só com controle simulado (56 s) e só com teclado simulado (120 s; a volta anterior levou 72 s, e a causa da diferença no roteiro de teste não foi investigada). Correr com Shift: cerca de 5 m/s, contra 3 m/s andando. Hipótese de 794 letras: o cursor entra no fim, o texto antigo fica e a página acompanha a escrita. Capturas em 1280×720, 1920×1080 e 2560×1080 sem nada cortado. Menor contraste medido: 4,9, em lugar e dia sobre a linha escolhida, antes de essa tinta ser escurecida.
+
+**Também mudou.** Entrar no campo de hipótese pelo teclado selecionava tudo, e a primeira letra apagava o texto. A aba “Depoimentos” era cortada quando aberta. Fixar um registro não troca mais de página sozinho ao mudar de aba.
+
+**Não verificado.** Controle físico e leitura em TV ou tela pequena.

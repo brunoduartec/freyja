@@ -7,7 +7,13 @@ namespace Freyja.Prototype
     {
         [SerializeField] private NavMeshData navigation;
 
+        // A trilha do farol nasceu separada da malha do mirante por menos de um metro de chão plano (spec 244).
+        // A emenda fica numa área própria: só atravessa quem sabe usá-la, e a rota dos moradores não muda.
+        internal const int SeamArea = 2;
+        private static readonly Vector3 TrailFrom = new Vector3(414.6f, 24.05f, 46.1f), TrailTo = new Vector3(415.4f, 24.05f, 46.5f);
+
         private NavMeshDataInstance instance;
+        private NavMeshLinkInstance lighthouseTrail;
         private GameObject islandCats;
 
         public bool IsReady => instance.valid;
@@ -16,8 +22,13 @@ namespace Freyja.Prototype
         {
             if (navigation != null)
                 instance = NavMesh.AddNavMeshData(navigation);
-            if (instance.valid)
-                islandCats = CatWander.SpawnOnIsland(gameObject.scene);
+            if (!instance.valid) return;
+            lighthouseTrail = NavMesh.AddLink(new NavMeshLinkData
+            {
+                startPosition = TrailFrom, endPosition = TrailTo, width = .4f, bidirectional = true, costModifier = -1f,
+                area = SeamArea
+            });
+            islandCats = CatWander.SpawnOnIsland(gameObject.scene);
         }
 
         private void OnDisable()
@@ -28,6 +39,8 @@ namespace Freyja.Prototype
                 Destroy(islandCats);
                 islandCats = null;
             }
+            if (NavMesh.IsLinkValid(lighthouseTrail))
+                NavMesh.RemoveLink(lighthouseTrail);
             if (instance.valid)
                 instance.Remove();
         }

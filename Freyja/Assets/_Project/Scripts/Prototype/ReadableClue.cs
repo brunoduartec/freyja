@@ -8,6 +8,7 @@ namespace Freyja.Prototype
     public sealed class ReadableClue : MonoBehaviour
     {
         private static readonly List<ReadableClue> active = new List<ReadableClue>();
+        internal static IReadOnlyList<ReadableClue> Active => active;
 
         [Tooltip("Registro no caderno.")]
         [SerializeField] private string id;

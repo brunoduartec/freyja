@@ -15,6 +15,10 @@ namespace Freyja.Prototype
         private bool ready;
         private bool errorReported;
         private bool animationOperationActive;
+        // Quem segue Nilo (spec 244) anda bem mais rápido que a rotina. A passada é a dele: andar a 1,6 m/s e correr a 6.
+        private const float WalkBlend = 1.35f, RunBlend = 2.5f, WalkPace = 1.6f, RunPace = 6f;
+        private const float RunAbove = 3.7f, WalkBelow = 3.3f;
+        private bool running, paced;
 
         public float EffectiveSpeed { get; private set; }
         public string InitializationError { get; private set; }
@@ -37,6 +41,12 @@ namespace Freyja.Prototype
         private void Update()
         {
             if (!ready || animationOperationActive || walker == null || animator == null || !animator.isActiveAndEnabled) return;
+            if (walker.Following)
+            {
+                MatchPace();
+                return;
+            }
+            ReleasePace();
             EffectiveSpeed = NpcAnimationProfile.ResolveLocomotionSpeed(
                 walker.IsLocomoting,
                 walker.IsPathPending,
@@ -45,8 +55,28 @@ namespace Freyja.Prototype
             animator.SetFloat(speedParameterHash, EffectiveSpeed, profile.DampingSeconds, Time.deltaTime);
         }
 
+        // O clipe acelera junto com o corpo, para o pé não deslizar.
+        private void MatchPace()
+        {
+            paced = true;
+            float speed = walker.Velocity.magnitude;
+            EffectiveSpeed = speed > profile.StopThreshold ? speed : 0f;
+            running = speed > (running ? WalkBelow : RunAbove);
+            animator.speed = EffectiveSpeed <= 0f ? 1f : Mathf.Clamp(speed / (running ? RunPace : WalkPace), .6f, 2f);
+            animator.SetFloat(speedParameterHash, EffectiveSpeed <= 0f ? 0f : running ? RunBlend : WalkBlend,
+                profile.DampingSeconds, Time.deltaTime);
+        }
+
+        private void ReleasePace()
+        {
+            if (!paced) return;
+            paced = running = false;
+            if (animator != null) animator.speed = 1f;
+        }
+
         public void SetAnimationOperationActive(bool active)
         {
+            ReleasePace();
             animationOperationActive = active;
             if (ready && animator != null && animator.isActiveAndEnabled && active)
             {

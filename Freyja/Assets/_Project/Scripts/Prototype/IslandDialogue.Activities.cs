@@ -70,7 +70,7 @@ namespace Freyja.Prototype
         private IslandUse FindNearbyUse()
         {
             IslandUse best = null;
-            float score = nearby == null ? float.PositiveInfinity : PlayerInteractionSelector.ConversationCost(
+            float score = nearby == null || IsCompanion(nearby) ? float.PositiveInfinity : PlayerInteractionSelector.ConversationCost(
                 player.position, player.forward, talkDistance, nearby.Anchor.position);
             foreach (var use in islandUses)
             {

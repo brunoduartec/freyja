@@ -48,6 +48,10 @@ namespace Freyja.Prototype.Cinematics
         internal CampaignDirector Campaign { get; private set; }
         /// <summary>Missão dos caranguejos (spec 243).</summary>
         internal CrabHunt Crabs { get; private set; }
+        /// <summary>Lara e Breno andam com Nilo (spec 244).</summary>
+        internal CompanionParty Party { get; private set; }
+        /// <summary>Dicas de Lara e Breno (spec 244).</summary>
+        internal CompanionVoice Voice { get; private set; }
         // Além disto, a legenda da cena ao vivo não alcança o jogador.
         private const float EarshotRadius = 14f;
         // Cena sem câmera, com o jogador no controle.
@@ -79,6 +83,10 @@ namespace Freyja.Prototype.Cinematics
             Lizard.Init(this, panels, clock);
             Campaign = gameObject.AddComponent<CampaignDirector>();
             Campaign.Init(this, panels, clock, dawn);
+            Party = gameObject.AddComponent<CompanionParty>();
+            Party.Init(this, panels, clock, session);
+            Voice = gameObject.AddComponent<CompanionVoice>();
+            Voice.Init(this, panels, clock);
             gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
             Crabs = gameObject.AddComponent<CrabHunt>();
             Crabs.Init(this, panels, clock, session);
@@ -183,6 +191,9 @@ namespace Freyja.Prototype.Cinematics
             // Cenas e pôr do sol esperam o cronômetro dos caranguejos.
             (Crabs == null || !Crabs.Running);
 
+        /// <summary>Uma cena, a abertura ou a virada do dia ocupa a tela.</summary>
+        internal bool Staged => IsPlaying || opening != null && opening.IsPlaying || dawn != null && dawn.IsPlaying;
+
         /// <summary>Toca uma cena por ação do jogador (spec 236).</summary>
         /// <param name="settled">Aplica o resultado, vista ou pulada, antes de o jogador reaparecer.</param>
         /// <param name="stage">Lugar e papel "Alvo" das cenas sem âncora própria.</param>
@@ -211,6 +222,7 @@ namespace Freyja.Prototype.Cinematics
             // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
             var absent = new List<Transform> { panels.Player };
             if (stage?.OpenDoor != null) absent.Add(stage.OpenDoor);
+            absent.AddRange(Party.Bodies());
             take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;
             take.Advance(0f, session.CameraRig);
@@ -324,11 +336,14 @@ namespace Freyja.Prototype.Cinematics
             shade = 0f;
         }
 
+        /// <summary>Uma cena ao vivo está perto o bastante para o jogador ler as falas dela.</summary>
+        internal bool LiveInEarshot => live != null && !session.IsModalOpen && panels.Player != null &&
+            (panels.Player.position - liveScript.Anchor).sqrMagnitude <= EarshotRadius * EarshotRadius;
+
         private void OnGUI()
         {
             if (Event.current.type != EventType.Repaint) return;
-            if (live != null && !session.IsModalOpen && panels.Player != null &&
-                (panels.Player.position - liveScript.Anchor).sqrMagnitude <= EarshotRadius * EarshotRadius)
+            if (LiveInEarshot)
                 CinematicSubtitles.Draw(live.Lines, live.Elapsed, .1f);
             if (!IsPlaying && shade <= 0f) return;
             GUI.depth = -110;

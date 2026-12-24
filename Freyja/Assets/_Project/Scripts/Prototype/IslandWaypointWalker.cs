@@ -65,7 +65,7 @@ namespace Freyja.Prototype
         private string lastReason = "none";
 
         public bool IsWalking => moveStatus == WaypointMoveStatus.Running;
-        internal bool IsLocomoting => IsWalking || passage?.Yielder == this;
+        internal bool IsLocomoting => IsWalking || Following || passage?.Yielder == this;
         public IslandWaypointNetwork Network => network;
         public long ActiveOperationId => activeMoveId;
         public WaypointMoveStatus MoveStatus => moveStatus;
@@ -119,6 +119,7 @@ namespace Freyja.Prototype
         public bool TryBeginMove(Transform waypoint, out long operationId, bool allowNearbyArrival = false)
         {
             EnsureNavigationComponentsInitialized();
+            EndFollowing();
             EndPassage(this);
             if (moveStatus == WaypointMoveStatus.Running)
                 FinishMove(WaypointMoveStatus.Cancelled, "replaced_by_new_operation");
@@ -425,6 +426,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            EndFollowing();
             EndPassage(this);
             activeWalkers.Remove(this);
             if (moveStatus == WaypointMoveStatus.Running)
