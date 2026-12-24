@@ -145,6 +145,15 @@ namespace Freyja.Prototype
 
         private void Turn() => Next(() => dawn.Play(null, Day + 1 <= Campaign.LastDay, BeginDay, true));
 
+        /// <summary>Atalho do F3: amanhece no epílogo, com a festa já feita.</summary>
+        internal void RehearseEpilogue()
+        {
+            if (Day > Campaign.LastDay) return;
+            scenes.Unmark(Campaign.Today(Day));
+            Day = Campaign.LastDay;
+            Turn();
+        }
+
         private void BeginDay()
         {
             scenes.Unmark(Campaign.Today(Day));

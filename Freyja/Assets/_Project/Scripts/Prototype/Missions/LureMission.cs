@@ -13,7 +13,7 @@ namespace Freyja.Prototype.Missions
     {
         internal const string Fruit = "Fruta";
         private const string Lead = "M02", Page = "E11", Compared = "M02_Registro";
-        private const float Startle = 2.3f, Give_ = 3.4f, Hear = 7f;
+        private const float Startle = 2.3f, Distance = 3.4f, Hear = 7f;
 
         private static readonly Vector3 Middle = new Vector3(379.4f, 18.52f, 28f), Book = new Vector3(369.35f, 2.85f, -41.42f),
             Stall = new Vector3(393f, 8f, -2f);
@@ -46,7 +46,7 @@ namespace Freyja.Prototype.Missions
                     Mood.Watching => "Parado!",
                     Mood.Coming => "Ele sentiu o cheiro",
                     Mood.Fleeing => "Fugiu para outro canteiro",
-                    _ => Near(fruit.transform.position, Give_) ? "Afaste-se da fruta" : "Espere ele sair"
+                    _ => Near(fruit.transform.position, Distance) ? "Afaste-se da fruta" : "Espere ele sair"
                 };
                 return new MissionMeter("Item_" + Fruit, text, share: Tempted ? 1f - alarm : -1f);
             }
@@ -141,7 +141,7 @@ namespace Freyja.Prototype.Missions
                 case Mood.Hidden:
                     Rustle();
                     if (Near(Animal.transform.position, Startle)) Flee(fruit == null);
-                    else if (fruit != null && Time.time >= until && !Near(fruit.transform.position, Give_))
+                    else if (fruit != null && Time.time >= until && !Near(fruit.transform.position, Distance))
                     {
                         mood = Mood.Coming;
                         Vector3 side = Animal.transform.position - fruit.transform.position;

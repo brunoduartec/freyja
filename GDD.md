@@ -78,13 +78,19 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 
 O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. A página “Rostos” reúne quem já conversou com Nilo: retrato, nome, uma anotação dele, o lugar da última conversa e o que a pessoa contou. A anotação só usa o que ele viu e ouviu ao conhecê-la. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
 
+### Missões com desafio
+
+Decisão do Bruno em 24/12: toda missão da campanha pede uma ação, um item, uma dungeon ou um desafio. Falhar permite tentar de novo na hora e não tira item. O único prazo definitivo é o pôr do sol das curas e da festa. Vencer dá acesso, ferramenta ou pista, e o jogo nunca diz quem está possuído. Fichas e estado na [spec 243](specs/243-missoes-da-campanha/spec.md).
+
+Fatos aprovados junto: o recibo dos Seixas está atrás da pedra clara da cisterna, a segunda boca liga a cisterna ao andar das bombas da gruta, a mina fica fechada até o pé de cabra e o barco amanhece consertado no quarto dia.
+
 ### Missão dos caranguejos
 
 Os caranguejos fazem parte da fauna permanente da costa. Andam alguns passos, se enterram na areia por um tempo e emergem para repetir o percurso.
 
 Um gatilho narrativo, ainda a definir, muda a rotina de um menino. Ele passa a andar de chapéu pela praia atrás de caranguejos. Quando Nilo aceita ajudá-lo, aparecem o cronômetro e o contador de capturas, e toca uma música rápida. O menino pede cinco caranguejos dentro de um tempo a validar em jogo. Ao receber os cinco, entrega o chapéu com a planta da mina. [Ficha da missão](specs/243-missoes-da-campanha/caranguejos.md)
 
-A [proposta da gruta](specs/235-dungeon-da-mina/spec.md) ainda descreve a planta na oficina em ruínas. Ao retomar a implementação, alinhar a obtenção do mapa à missão.
+A planta da [gruta](specs/235-dungeon-da-mina/spec.md) vem no chapéu. Tomás conta que o achou na oficina em ruínas.
 
 ## Mapa e elenco
 

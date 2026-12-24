@@ -40,16 +40,16 @@ namespace Freyja.Prototype.Missions
         private bool Today => Campaign.Day == 3;
         private bool Wanted => Today && !Keeper.Held && !Campaign.CuredToday && Clock.Hour >= CoastalDayNight.DayStart && Clock.Hour < CoastalDayNight.DayEnd;
         internal static int OpenGates(bool[] gates) => Array.FindAll(gates, gate => gate).Length;
-        private int Running_ => OpenGates(open);
+        private int OpenCount => OpenGates(open);
         /// <summary>O canteiro molhado, ou −1.</summary>
-        internal int Wet => Running_ == 1 && reach[Array.IndexOf(open, true)] >= 1f ? Array.IndexOf(open, true) : -1;
+        internal int Wet => OpenCount == 1 && reach[Array.IndexOf(open, true)] >= 1f ? Array.IndexOf(open, true) : -1;
 
         /// <summary>A corrente prende cada comporta à vizinha: girar uma mexe nas duas ou nas três.</summary>
         internal static bool Moves(int crank, int gate) => Mathf.Abs(crank - gate) <= 1;
 
         internal override MissionMeter? Meter => !active || !Near(new Vector3(Lanes[1], High, GateZ), 7.5f) ? (MissionMeter?)null
-            : new MissionMeter("Item_" + Crank, Wet >= 0 ? "A água chegou ao canteiro" : Running_ == 0 ? "Ramais abertos: nenhum" : Running_ == 1 ? "A água está chegando" : $"Água dividida em {Running_}",
-                share: Running_ == 0 ? 0f : 1f / Running_);
+            : new MissionMeter("Item_" + Crank, Wet >= 0 ? "A água chegou ao canteiro" : OpenCount == 0 ? "Ramais abertos: nenhum" : OpenCount == 1 ? "A água está chegando" : $"Água dividida em {OpenCount}",
+                share: OpenCount == 0 ? 0f : 1f / OpenCount);
 
         protected override void Prepare()
         {
@@ -185,10 +185,10 @@ namespace Freyja.Prototype.Missions
                     if (open[i]) MissionBurst.Splash(foot, 9);
                     else MissionBurst.Dust(foot, 6);
                 }
-            MissionBoard.Sound(Running_ > 0 ? "Agua_Correr" : "Pedra_Encaixe", .6f);
-            Dialogue.Tell(Running_ == 0 ? "Tudo fechado. A água para na boca da calha."
-                : Running_ == 1 ? "Toda a água em um ramal. Agora vai."
-                : $"A água se divide em {(Running_ == 2 ? "duas" : "três")} e some na terra antes do canteiro.");
+            MissionBoard.Sound(OpenCount > 0 ? "Agua_Correr" : "Pedra_Encaixe", .6f);
+            Dialogue.Tell(OpenCount == 0 ? "Tudo fechado. A água para na boca da calha."
+                : OpenCount == 1 ? "Toda a água em um ramal. Agora vai."
+                : $"A água se divide em {(OpenCount == 2 ? "duas" : "três")} e some na terra antes do canteiro.");
             Follow();
         }
 
@@ -242,7 +242,7 @@ namespace Freyja.Prototype.Missions
 
         private void Flow()
         {
-            int running = Running_;
+            int running = OpenCount;
             float last = running == 0 ? .12f : (Lanes[Array.LastIndexOf(open, true)] - Mouth.x) / (Lanes[2] - Mouth.x);
             mainFlow = Mathf.MoveTowards(mainFlow, last, Time.deltaTime * .8f);
             float quiver = 1f + .06f * Mathf.Sin(Time.time * 11f);

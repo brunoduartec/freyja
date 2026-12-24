@@ -352,5 +352,10 @@ namespace Freyja.Prototype.Missions
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
             : CompanionHints.Make("M09", CompanionHints.Says("Breno", "Eu remo com os olhos. Você, com os braços."),
                 CompanionHints.Says("Lara", "Se cansar, o Vítor vai sozinho. A gente vê do cais."));
+
+        internal override IEnumerable<(string Name, Action Go)> Rehearsals
+        {
+            get { yield return ("M09: quarto amanhecer", Campaign.RehearseEpilogue); }
+        }
     }
 }

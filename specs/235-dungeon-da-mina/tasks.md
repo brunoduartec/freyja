@@ -25,6 +25,6 @@ Escopo entregue: etapas 1 e 2 do [plano](plan.md), mais os pedidos do Bruno dura
 
 ## Pendente
 
-- [ ] Etapa 3: pé de cabra e barricada persistente, planta no caderno, nota do mineiro e pistas. Hoje a entrada da encosta fica aberta.
+- [x] Etapa 3: pé de cabra e barricada persistente, planta no caderno, nota do mineiro e pistas. Entregue em 24/12 pela [M04 e pela M06 da 243](../243-missoes-da-campanha/tasks.md).
 - [ ] Etapa 4: rota de cura com e sem visita, dia e noite completos, medição em build Mac.
 - [ ] Texto da placa. Hoje traz só “MINA” e uma seta.
