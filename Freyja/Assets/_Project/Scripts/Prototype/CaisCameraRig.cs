@@ -14,6 +14,8 @@ namespace Freyja.Prototype
         private const float StairFollowSpeed = 9f;
 
         [SerializeField] private Transform target;
+        [Tooltip("Com a casa fechada, não desenha o interior nem acende a luz de quem está longe (spec 242).")]
+        [SerializeField] private bool lightClosedHouses = true;
         [SerializeField] private Camera viewCamera;
         [SerializeField] private LayerMask obstacleMask;
         [SerializeField, Min(0f)] private float distance = DefaultDistance;
@@ -103,6 +105,7 @@ namespace Freyja.Prototype
         private Transform elevatedResident;
         private OccluderWindow window;
         private OccludedSilhouette silhouette;
+        private ClosedHouses houses;
         internal bool UsesElevatedView => UsesExperimentalView && target != null;
 
         /// <param name="screenCenter">Posição horizontal da dupla na tela, de 0 a 1.</param>
@@ -365,6 +368,9 @@ namespace Freyja.Prototype
         {
             Tick(Time.deltaTime);
             UpdateWindow(Time.deltaTime);
+            houses ??= new ClosedHouses(ViewCamera);
+            houses.Target = target;
+            houses.Enabled = lightClosedHouses;
         }
 
         private void OnDisable()
@@ -373,6 +379,8 @@ namespace Freyja.Prototype
             window = null;
             silhouette?.Dispose();
             silhouette = null;
+            houses?.Dispose();
+            houses = null;
         }
 
         // Janela nas construções (spec 216) e silhueta atrás de relevo e muros (spec 218).
