@@ -53,7 +53,7 @@ public static partial class BuildTerrain174
         if (farm == null) throw new InvalidOperationException("layout.json sem a Roça.");
         var plan = JsonUtility.FromJson<FarmDocument>(File.ReadAllText(FarmPlan));
 
-        bool widened = WidenIsland(terrain);
+        bool widened = WidenIsland(terrain, island);
         int hidden = ClearField(island, lotsRoot, terrain);
         PlantField(island, lotsRoot, terrain, plan);
         int grass = KeepGrassAway(island);
@@ -62,7 +62,7 @@ public static partial class BuildTerrain174
         return $"Roça 245: terreno {(widened ? "alargado" : "já estava pronto")}, {plan.items.Length} peças, {hidden} plantas soltas desligadas, {grass} áreas sem capim, malha refeita. Salve a cena.";
     }
 
-    static bool WidenIsland(Terrain terrain)
+    static bool WidenIsland(Terrain terrain, Transform island)
     {
         TerrainData data = terrain.terrainData;
         if (data.heightmapResolution != Res || data.alphamapResolution != AlphaRes || data.alphamapLayers < 5) throw new InvalidOperationException("Terrain174 incompatível.");
@@ -78,6 +78,7 @@ public static partial class BuildTerrain174
             for (int x = 0; x < width; x++)
                 after[z, x] = Mathf.Clamp01((Farm(Across(x0 + x, Res), Along(z0 + z, Res), before[z, x] * SizeY + BaseY) - BaseY) / SizeY);
         data.SetHeights(x0, z0, after);
+        Reseat(island, before, after, x0, z0);
 
         // Mesma regra de pintura do gerador, só onde o chão mudou: 0 grama, 1 areia, 3 terra.
         float[,,] paint = data.GetAlphamaps(x0, z0, AlphaRes - x0, depth);
@@ -111,6 +112,25 @@ public static partial class BuildTerrain174
         return true;
     }
 
+    // As plantas em volta do campo acompanham o chão que subiu ou desceu.
+    static void Reseat(Transform island, float[,] before, float[,] after, int x0, int z0)
+    {
+        foreach (string group in new[] { "Matas", "Arbustos", "Flores" })
+        {
+            Transform plants = island.Find(group);
+            if (!plants) continue;
+            foreach (Transform plant in plants)
+            {
+                int x = Mathf.RoundToInt((plant.position.x - Origin.x - MinX) / (MaxX - MinX) * (Res - 1)) - x0, z = Mathf.RoundToInt((plant.position.z - Origin.z - MinZ) / (MaxZ - MinZ) * (Res - 1)) - z0;
+                if (x < 0 || z < 0 || x >= after.GetLength(1) || z >= after.GetLength(0)) continue;
+                float moved = (after[z, x] - before[z, x]) * SizeY;
+                if (Mathf.Abs(moved) < .03f) continue;
+                Undo.RecordObject(plant, "Roça 245");
+                plant.position += Vector3.up * moved;
+            }
+        }
+    }
+
     static float Across(int cell, int cells) => Mathf.Lerp(MinX, MaxX, cell / (cells - 1f));
     static float Along(int cell, int cells) => Mathf.Lerp(MinZ, MaxZ, cell / (cells - 1f));
 
@@ -118,7 +138,7 @@ public static partial class BuildTerrain174
     static int ClearField(Transform island, Transform lotsRoot, Terrain terrain)
     {
         int count = 0;
-        foreach (var item in island.GetComponentsInChildren<Renderer>())
+        foreach (var item in island.GetComponentsInChildren<MeshRenderer>())
         {
             if (item.transform.IsChildOf(lotsRoot) || item.transform.IsChildOf(terrain.transform)) continue;
             Transform top = item.transform;
@@ -185,16 +205,17 @@ public static partial class BuildTerrain174
 
     static int KeepGrassAway(Transform island)
     {
-        Transform old = Renew(island, FarmName + " — sem capim");
+        Transform areas = Renew(island, FarmName + " — sem capim");
         Road trail = roads.First(road => road.name == FarmTrail);
         int count = 0;
         foreach (var grass in UnityEngine.Object.FindObjectsByType<CoastalGrass>(FindObjectsSortMode.None))
         {
-            Bare(old, grass, farm.c, 0f, new Vector3(farm.w + .6f, 6f, farm.d + .6f));
+            // O capim guarda a altura antiga: sai também da faixa em volta, onde o chão mudou.
+            Bare(areas, grass, farm.c, 0f, new Vector3(farm.w + 4.4f, 8f, farm.d + 4.4f));
             for (int i = 1; i < trail.pts.Count; i++)
             {
                 Vector2 a = trail.pts[i - 1], b = trail.pts[i];
-                Bare(old, grass, (a + b) / 2f, Mathf.Atan2(b.x - a.x, b.y - a.y) * Mathf.Rad2Deg, new Vector3(trail.width, 6f, Vector2.Distance(a, b)));
+                Bare(areas, grass, (a + b) / 2f, Mathf.Atan2(b.x - a.x, b.y - a.y) * Mathf.Rad2Deg, new Vector3(trail.width, 6f, Vector2.Distance(a, b)));
             }
             count += trail.pts.Count;
         }

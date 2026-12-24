@@ -1,6 +1,8 @@
 # Revisão das rotinas e dos gestos — 24/12/2026
 
-Origem da [spec 245](specs/245-oficios-da-vila/spec.md). Nada mudou no jogo ainda.
+Origem da [spec 245](specs/245-oficios-da-vila/spec.md). As quatro etapas foram feitas em 24/12 e aguardam o Unity: [prancha dos ofícios](output/Oficios245/Oficios-Prancha.jpg) e [tarefas](specs/245-oficios-da-vila/tasks.md). O texto abaixo é o diagnóstico de antes.
+
+**O que ficou diferente da tabela:** Lídia pesa a carga na beira do cais, e não no galpão, que já tem Artur, Raul e André. André pesca com Vítor até 9h13. Duda e Mauro trabalham na roça nova do leste. Na M01, Mauro espera na horta de casa até receber o recado. Marina conserta o lampião num caixote, com a escada ao lado. Inês visita Helena e Clara.
 
 **Como foi feito.** Leitura das 31 agendas e do código que toca as ações, posições medidas em Play Mode em 20/12, 62 capturas do mesmo dia e medição dos clipes no Blender, com os cortes que o código faz. **Limite:** sem Unity nesta sessão. As capturas são anteriores aos consertos de mãos de 22/12, e as medidas usam o boneco original dos clipes, não cada morador.
 
@@ -60,7 +62,7 @@ Contei 29 moradores, sem Lara, Breno e Bento.
 | **Bia** | aula; desenho às 11h | desenha a baía dentro da sala | aula; depois desenha sentada, de frente para os barcos |
 | **Duda** | aula; colheita às 10h30 | colhe na calçada, longe das mudas | aula; depois colhe no canteiro · terra |
 | **Sara** | aula; preparo às 13h | braço salta ao gesticular | aula com giz; corrige cadernos à tarde · pó de giz |
-| **Luana** | estante; material | gesto genérico | livros e materiais do salão |
+| **Luana** | estante; material | gesto genérico | livros do salão, numa estante só |
 | **Amélia** | arquivo; livros às 12h | gesto genérico | fotos e arquivo, na mesa |
 | **Teresa** | livros; estante às 11h | se amontoa com Luana e Amélia | troca de livros numa mesa à porta do salão |
 | **Cecília** | mural; conversa às 11h | passa a tarde conversando | mural e escalas, no salão |

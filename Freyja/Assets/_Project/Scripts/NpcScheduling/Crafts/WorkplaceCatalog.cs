@@ -32,12 +32,16 @@ namespace Freyja.NpcScheduling.Unity
 
         private static readonly Dictionary<string, List<Renderer>> clutter = new Dictionary<string, List<Renderer>>(StringComparer.Ordinal);
         private static readonly Dictionary<string, float> rises = new Dictionary<string, float>(StringComparer.Ordinal);
+        // Mesas e caixas de rua. As cinematics tiram do quadro as que estão no caminho.
+        private static readonly List<Transform> outdoors = new List<Transform>();
+        internal static IReadOnlyList<Transform> Outdoors => outdoors;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Forget()
         {
             clutter.Clear();
             rises.Clear();
+            outdoors.Clear();
         }
 
         internal static Document Read()
@@ -199,6 +203,7 @@ namespace Freyja.NpcScheduling.Unity
             box.center = local.center;
             box.size = local.size;
             if (!piece.carve) return;
+            outdoors.Add(item.transform);
             var obstacle = item.AddComponent<NavMeshObstacle>();
             obstacle.center = local.center;
             obstacle.size = local.size;

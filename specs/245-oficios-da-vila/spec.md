@@ -19,6 +19,8 @@ Hoje, à tarde, a maioria da vila se junta no galpão, no salão e no largo, e s
 
 **4 · Oficina, casas, encosta e ilhota.** Nina, Marina, Osvaldo, Clara, Elisa, Mauro, Ivo, Helena, Inês e Joaquim.
 
+**5 · Roça do leste** (pedido de 24/12: “uma plantação bem maior”). Nenhum lugar plano da ilha comporta um campo. A ilha cresce uns 12 m a leste, no platô atrás dos Seixas, com 18 × 14 m de cenoura, couve, abóbora, tomate, milho e mudas no chão, cerca e trilha. Duda colhe e Mauro capina e rega ali.
+
 ## Como cada ofício é feito
 
 - O gesto é um ciclo curto com começo, trabalho e pausa: Joana empurra, dobra, polvilha farinha e recomeça. A mão acompanha o trabalho, em vez de ficar presa a um ponto.

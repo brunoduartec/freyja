@@ -52,6 +52,9 @@ namespace Freyja.Prototype.Cinematics
                 foreach (Transform root in alsoHide) Hide(root);
             passers = script.ClearRadius > 0f
                 ? UnityEngine.Object.FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None) : Array.Empty<NpcActivityController>();
+            // A mobília dos ofícios de rua sai do quadro com os moradores (spec 245).
+            foreach (Transform piece in WorkplaceCatalog.Outdoors)
+                if (piece != null && (piece.position - anchor).sqrMagnitude <= script.ClearRadius * script.ClearRadius) Hide(piece);
             objects = Array.ConvertAll(script.Props, Place);
             foreach (CinematicScript.Actor role in script.Actors)
             {
