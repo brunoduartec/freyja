@@ -54,6 +54,18 @@ namespace Freyja.Prototype
             clock = time;
         }
 
+        internal void Capture(SavedGame game)
+        {
+            game.HintAsked = Asked;
+            game.Commented.AddRange(commented);
+        }
+
+        internal void Restore(SavedGame game)
+        {
+            Asked = game.HintAsked;
+            commented.UnionWith(game.Commented);
+        }
+
         private bool Exploring => panels.Dialogue.Exploring && !scenes.Staged && !scenes.LiveInEarshot;
 
         private void Update()

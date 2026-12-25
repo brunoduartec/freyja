@@ -20,6 +20,10 @@ namespace Freyja.Prototype
         static PassagemMina ativa;
         CaisPlayerController jogador;
 
+        /// <summary>A tela está escura e Nilo muda de lugar. A peça destruída no meio da travessia não conta.</summary>
+        internal static bool Crossing => ativa != null && atravessando;
+        static bool atravessando;
+
         void Update()
         {
             if (!destino || Time.time < bloqueadaAte) return;
@@ -34,6 +38,7 @@ namespace Freyja.Prototype
         IEnumerator Atravessar()
         {
             ativa = this;
+            atravessando = true;
             for (float t = 0; t < escurecer; t += Time.unscaledDeltaTime) { opacidade = t / escurecer; yield return null; }
             opacidade = 1;
             var corpo = jogador.Body;
@@ -48,6 +53,7 @@ namespace Freyja.Prototype
             yield return new WaitForSecondsRealtime(0.25f);
             for (float t = 0; t < escurecer; t += Time.unscaledDeltaTime) { opacidade = 1 - t / escurecer; yield return null; }
             opacidade = 0;
+            atravessando = false;
         }
 
         void OnGUI()

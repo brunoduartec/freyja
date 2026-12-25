@@ -51,5 +51,22 @@ namespace Freyja.Prototype
             pickup.gameObject.SetActive(false);
             return true;
         }
+
+        internal void Capture(SavedGame game)
+        {
+            foreach (var item in items)
+                game.Items.Add(new SavedGame.Item { Id = item.Key, Name = item.Value.Name, Quantity = item.Value.Quantity });
+            game.Collected.AddRange(collected);
+        }
+
+        /// <summary>CollectedCount fica em zero: ele só marca o que foi pego agora, para o som.</summary>
+        internal void Restore(SavedGame game)
+        {
+            foreach (SavedGame.Item item in game.Items) items[item.Id] = (item.Name, item.Quantity);
+            collected.UnionWith(game.Collected);
+            if (pickups == null) return;
+            foreach (InventoryPickup pickup in pickups)
+                if (pickup != null && collected.Contains(pickup.PickupId)) pickup.gameObject.SetActive(false);
+        }
     }
 }

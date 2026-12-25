@@ -1,0 +1,93 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Freyja.Prototype
+{
+    /// <summary>
+    /// A partida como vai para o disco (spec 245). Só dados: cada sistema lê e escreve a sua parte. Campo novo é aceito
+    /// sem mudar <see cref="SaveFile.Version"/>; mudança de sentido, não.
+    /// </summary>
+    [Serializable]
+    internal sealed class SavedGame
+    {
+        [Serializable]
+        internal struct Entry
+        {
+            public string Id, Source, Location, Content, Time;
+            public bool Testimony;
+        }
+
+        [Serializable]
+        internal struct Lead
+        {
+            public string Scene, Text;
+        }
+
+        [Serializable]
+        internal struct Face
+        {
+            public string Name, Place, Landmark, Time;
+        }
+
+        [Serializable]
+        internal struct Item
+        {
+            public string Id, Name;
+            public int Quantity;
+        }
+
+        [Serializable]
+        internal struct Happening
+        {
+            public string Name;
+            public bool Running, Traced;
+        }
+
+        public int Version;
+
+        // Tempo. O dia do calendário move as rotinas; o da campanha, a história.
+        public float Hour;
+        public int CalendarDay = 1, Day = 1;
+        public List<string> DayFlags = new();
+
+        public Vector3 Position;
+        public float Yaw;
+        public List<Vector3> Trail = new();
+
+        // Cenas: tocadas, fora da espera, com a janela de horário já aberta e as que deixaram pista no mundo.
+        public List<string> Played = new(), Spent = new(), Opened = new(), Left = new();
+        public List<Happening> Events = new();
+
+        public List<string> Dead = new();
+        public string Victim = string.Empty;
+        public bool SunSeen;
+
+        public bool LizardHeld, LizardSpent, LizardMoved;
+        public Vector3 LizardHome;
+
+        public List<Entry> Notebook = new();
+        public List<Lead> Leads = new();
+        public List<Face> Faces = new();
+        public List<string> Asked = new(), NamedPlaces = new(), VisitedPlaces = new();
+        public string Hypothesis = string.Empty, Pinned = string.Empty;
+        public int DrawingDay = -1;
+        public bool MissionStarted;
+
+        public List<Item> Items = new();
+        public List<string> Collected = new();
+
+        public bool LaraGuided, HintAsked;
+        public List<string> Commented = new();
+
+        /// <summary>“Dia 2 · 14:20”.</summary>
+        internal string Label
+        {
+            get
+            {
+                int minute = Mathf.FloorToInt(Hour * 60f);
+                return $"Dia {Day} · {minute / 60:00}:{minute % 60:00}";
+            }
+        }
+    }
+}

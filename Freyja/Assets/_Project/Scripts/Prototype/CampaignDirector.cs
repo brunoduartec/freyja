@@ -35,6 +35,8 @@ namespace Freyja.Prototype
         private DayTransitionSequence dawn;
         private Func<bool> pending;
         private bool sunSeen;
+        // Sorteada e gravada antes da cena: fechar o jogo não troca quem morre (spec 245).
+        private string victim;
         private float nextCheck;
 
         /// <summary>1 a 3; 4 é o amanhecer do epílogo.</summary>
@@ -53,7 +55,35 @@ namespace Freyja.Prototype
             dawn = transition;
             scenes.MarkPlayed(Campaign.Today(Day));
             var gutter = Resources.Load<WaterRun>("Calha_Canteiro");
-            if (gutter != null) Instantiate(gutter).Init(scenes);
+            if (gutter == null) return;
+            channel = Instantiate(gutter);
+            channel.Init(scenes);
+        }
+
+        private WaterRun channel;
+
+        /// <summary>Nenhum passo da campanha espera a vez, e a história ainda não acabou.</summary>
+        internal bool Settled => pending == null && Day <= Campaign.LastDay;
+
+        internal void Capture(SavedGame game)
+        {
+            game.Day = Day;
+            game.Dead.AddRange(dead);
+            game.Victim = victim ?? string.Empty;
+            game.SunSeen = sunSeen;
+        }
+
+        internal void Restore(SavedGame game)
+        {
+            Day = game.Day;
+            sunSeen = game.SunSeen;
+            victim = string.IsNullOrEmpty(game.Victim) ? null : game.Victim;
+            foreach (string resident in game.Dead)
+            {
+                dead.Add(resident);
+                Remove(resident);
+            }
+            if (channel != null) channel.SkipDraining();
         }
 
         private bool SunUp => clock.Hour >= CoastalDayNight.DayStart && clock.Hour < CoastalDayNight.DayEnd;
@@ -105,8 +135,8 @@ namespace Freyja.Prototype
             }
             if (!sunSeen) return;
             panels.Dialogue.StopUse();
-            if (!scenes.Free) return;
-            sunSeen = false;
+            // A travessia da mina leva Nilo no escuro: a cena e a gravação esperam ele chegar.
+            if (!scenes.Free || PassagemMina.Crossing) return;
             Sunset();
         }
 
@@ -120,27 +150,38 @@ namespace Freyja.Prototype
         {
             if (scenes.Lizard.Held) scenes.Lizard.Escape();
             Action after = Day < Campaign.LastDay ? Turn : Feast;
-            string victim = CuredToday ? null : Campaign.DrawVictim(Day, dead, random);
+            victim = CuredToday ? null : victim ?? Campaign.DrawVictim(Day, dead, random);
+            // Ainda com sunSeen ligado: quem continuar daqui volta a este pôr do sol.
+            scenes.FinishLive();
+            scenes.Saves.Save();
+            sunSeen = false;
             if (victim != null)
             {
-                SceneStage door = SceneStage.AtHome(victim);
-                Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(victim), door, after));
+                string fallen = victim;
+                SceneStage door = SceneStage.AtHome(fallen);
+                Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(fallen), door, after));
             }
             else if (Day == 1) Next(() => scenes.Perform("M02_PorDoSolCura", null, null, after));
             else after();
         }
 
-        private void Bury(string victim)
+        private void Bury(string fallen)
         {
-            dead.Add(victim);
+            victim = null;
+            dead.Add(fallen);
             scenes.MarkPlayed("morte_" + Day);
-            Animator model = panels.Dialogue.ResidentModel(victim);
-            if (model == null) return;
+            if (Remove(fallen)) panels.Dialogue.RegisterDeath(fallen, Day);
+        }
+
+        private bool Remove(string resident)
+        {
+            Animator model = panels.Dialogue.ResidentModel(resident);
+            if (model == null) return false;
             var routine = model.GetComponentInParent<NpcActivityController>();
             GameObject body = routine != null ? routine.gameObject : model.gameObject;
             if (routine != null) routine.CancelExternal("campaign");
             body.SetActive(false);
-            panels.Dialogue.RegisterDeath(victim, Day);
+            return true;
         }
 
         private void Turn() => Next(() => dawn.Play(null, Day + 1 <= Campaign.LastDay, BeginDay, true));

@@ -49,6 +49,9 @@ namespace Freyja.Prototype
         private float menuOpenedAt;
         private bool titleView;
         private bool started;
+        private SaveKeeper saves;
+        // A partida que o título oferece, lida ao abri-lo.
+        private SavedGame saved;
         private bool enlarged;
         private bool recapture;
         private float volume;
@@ -134,9 +137,15 @@ namespace Freyja.Prototype
             if (!started)
             {
                 started = true;
+                saves = FindFirstObjectByType<SaveKeeper>();
+                if (saves != null && saves.TryResume()) return;
                 bool playOpening = restartIntoOpening;
                 restartIntoOpening = false;
-                if (playOpening && opening != null && opening.Play()) return;
+                if (playOpening && opening != null && opening.Play())
+                {
+                    if (saves != null) saves.Begin();
+                    return;
+                }
                 Open(Panel.Title);
                 return;
             }
@@ -148,7 +157,12 @@ namespace Freyja.Prototype
             if (session.IsModalOpen) Cursor.visible = !IslandInput.GamepadActive;
             if (panel == Panel.None)
             {
-                if (IslandInput.Pause && session.IsCaptured && !session.IsModalOpen) Open(Panel.Pause);
+                if (IslandInput.Pause && session.IsCaptured && !session.IsModalOpen)
+                {
+                    // Antes de abrir: daqui se sai para o título ou do jogo.
+                    if (saves != null) saves.Save();
+                    Open(Panel.Pause);
+                }
                 return;
             }
             if (focus.Tick()) return;
@@ -248,6 +262,7 @@ namespace Freyja.Prototype
             if (next == Panel.Title)
             {
                 titleView = true;
+                saved = saves != null ? SaveFile.Read(out _) : null;
                 DriftTitleView();
                 if (lighting != null) lighting.PreviewHour = TitleHour;
             }

@@ -16,7 +16,15 @@ namespace Freyja.Prototype
 
         public int Count => points.Count;
 
+        public IReadOnlyList<Vector3> Points => points;
+
         public void Clear() => points.Clear();
+
+        public void Restore(IEnumerable<Vector3> walked)
+        {
+            points.Clear();
+            points.AddRange(walked);
+        }
 
         public void Record(Vector3 point)
         {

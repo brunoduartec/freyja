@@ -1,6 +1,6 @@
 # 245 · Salvar e continuar a partida
 
-*25/12/2026 · Proposta, aguardando aprovação. Pedido do Bruno em 25/12.*
+*25/12/2026 · Aprovada em 25/12, com as duas recomendações. Pedido do Bruno em 25/12.*
 
 Hoje nada da partida vai para o disco. Fechar o jogo ou voltar ao título apaga tudo, e o menu avisa isso. Com esta spec, o jogo se salva sozinho, e **Continuar** devolve Nilo ao mesmo dia, hora e lugar, com o mesmo caderno. Uma campanha de três dias passa a caber em várias sessões.
 
@@ -49,7 +49,7 @@ JSON com número de versão, na pasta de dados do usuário. A gravação usa arq
 
 Vários espaços de save, save manual, nuvem, voltar a um dia anterior e guardar gestos ou posição exata dos moradores.
 
-## A decidir
+## Decidido em 25/12
 
-1. **Um save automático só** (recomendado) ou três espaços? Um só dá peso à morte persistente, e os três permitiriam desfazê-la.
-2. **Fracasso no dia 3 apaga a partida** (recomendado, segue o GDD) ou volta à manhã do dia 3? A volta poupa horas de jogo, mas muda a regra.
+1. **Um save automático só.** Três espaços permitiriam desfazer uma morte.
+2. **Fracasso no dia 3 apaga a partida**, como no GDD.

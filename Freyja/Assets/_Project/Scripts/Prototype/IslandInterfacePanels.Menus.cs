@@ -11,7 +11,10 @@ namespace Freyja.Prototype
     {
         private enum Exit { Restart, ToTitle, Quit }
 
-        private const string LossWarning = "O jogo ainda não guarda partidas.\nO que você fez até aqui se perde.";
+        private string LeaveWarning => leaving == Exit.Restart
+            ? "Você volta ao começo da história.\nA partida nova toma o lugar da guardada."
+            : saves != null && saves.LastSaved != null ? "Partida guardada.\n" + saves.LastSaved
+            : "Esta partida ainda não foi guardada.\nO que você fez até aqui se perde.";
         private const float SubtitleMaximum = 1.4f;
 
         // Os dois níveis mais baixos da Unity desligam as sombras e descaracterizam a vila.
@@ -30,6 +33,7 @@ namespace Freyja.Prototype
             menu.Clear();
             if (panel == Panel.Title)
             {
+                if (saved != null) menu.Add(("Continuar · " + saved.Label, () => saves.Continue(saved)));
                 menu.Add(("Novo jogo", StartNewGame));
                 menu.Add(("Configurações", OpenSettings));
                 menu.Add(("Sair", Application.Quit));
@@ -58,6 +62,7 @@ namespace Freyja.Prototype
         {
             Close(true);
             if (opening != null) opening.Play();
+            if (saves != null) saves.Begin();
         }
 
         private void AskToLeave(Exit exit)
@@ -110,13 +115,13 @@ namespace Freyja.Prototype
             y += 26;
             if (asking)
             {
-                ShadowLabel(new Rect(left, y - 8f, 460, 64), LossWarning, warning, 1f);
+                ShadowLabel(new Rect(left, y - 8f, 460, 64), LeaveWarning, warning, 1f);
                 y += 72;
             }
 
             ListMenu();
             for (int i = 0; i < menu.Count; i++)
-                DrawOption(new Rect(left, y + i * 46, titleScreen ? 230 : 340, 42), menu[i].Label, menu[i].Choose,
+                DrawOption(new Rect(left, y + i * 46, titleScreen ? saved != null ? 420 : 230 : 340, 42), menu[i].Label, menu[i].Choose,
                     Ease(age, 1.3f + i * .14f, .7f));
         }
 

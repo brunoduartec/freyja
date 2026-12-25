@@ -23,6 +23,12 @@ namespace Freyja.Prototype.Cinematics
 
         internal void Init(CinematicDirector director) => scenes = director;
 
+        /// <summary>Numa partida retomada depois da seca, a água já baixou (spec 245).</summary>
+        internal void SkipDraining()
+        {
+            if (scenes.HasPlayed(DryScene)) drained = .999f;
+        }
+
         private void Awake()
         {
             paint = new MaterialPropertyBlock();

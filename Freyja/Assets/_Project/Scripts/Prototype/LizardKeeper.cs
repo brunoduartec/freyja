@@ -85,6 +85,30 @@ namespace Freyja.Prototype
             lizard.Dismount(Place ?? lizard.transform.position);
         }
 
+        internal void Capture(SavedGame game)
+        {
+            game.LizardHeld = Held;
+            game.LizardSpent = spent;
+            game.LizardMoved = home.HasValue;
+            game.LizardHome = home ?? default;
+        }
+
+        /// <summary>Volta ao ombro, ao lugar do dia ou some, sem repetir a cena nem o registro no caderno.</summary>
+        internal void Restore(SavedGame game)
+        {
+            home = game.LizardMoved ? game.LizardHome : (Vector3?)null;
+            spent = game.LizardSpent;
+            staying = false;
+            if (lizard == null) return;
+            if (spent) lizard.gameObject.SetActive(false);
+            else if (game.LizardHeld)
+            {
+                Held = true;
+                lizard.Ride(panels.Player.GetComponentInChildren<Animator>());
+            }
+            else if (Place.HasValue && StaysInGarden(true, false, clock.Hour, Until)) lizard.Appear(Place.Value);
+        }
+
         internal Vector3 Position => lizard.transform.position;
 
         internal bool InReach(Vector3 player)

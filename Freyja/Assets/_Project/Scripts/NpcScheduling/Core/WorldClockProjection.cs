@@ -17,6 +17,11 @@ namespace Freyja.NpcScheduling
         private double lastHour;
         private GameTimeSnapshot currentSnapshot;
 
+        public WorldClockProjection() { }
+
+        /// <summary>Resumes a saved session: the first projected hour belongs to <paramref name="day"/>.</summary>
+        public WorldClockProjection(int day) => absoluteDay = Math.Max(1, day);
+
         public int AbsoluteDay => absoluteDay;
 
         public bool TryProject(double hour, out GameTimeSnapshot snapshot, out string reason)

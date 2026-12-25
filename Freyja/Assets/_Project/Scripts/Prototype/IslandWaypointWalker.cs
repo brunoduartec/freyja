@@ -59,6 +59,12 @@ namespace Freyja.Prototype
         private Vector3 waypointPosition;
         private bool allowNearbyArrival;
         private bool retriedArrival;
+        private bool arriving;
+
+        /// <summary>
+        /// Quem recebe um destino já aparece nele. Ligado só com a tela escura, ao retomar uma partida (spec 245).
+        /// </summary>
+        internal static bool ArrivesAtOnce { get; set; }
         private Vector3 lastPosition;
         private Vector3 movementDirection;
         private NavMeshPathStatus lastPathStatus = NavMeshPathStatus.PathInvalid;
@@ -131,7 +137,7 @@ namespace Freyja.Prototype
             requestedPosition = waypoint != null ? waypoint.position : Vector3.zero;
             effectivePosition = Vector3.zero;
             this.allowNearbyArrival = allowNearbyArrival;
-            retriedArrival = false;
+            retriedArrival = arriving = false;
             nextPassageAttempt = PassageDelay;
             lastPosition = transform.position;
             movementDirection = Vector3.zero;
@@ -219,6 +225,13 @@ namespace Freyja.Prototype
 
             stationaryObstacle.enabled = false;
             agent.enabled = true;
+            if (ArrivesAtOnce && agent.Warp(effectivePosition))
+            {
+                mineApproaching = false;
+                arriving = true;
+                lastPosition = transform.position;
+                return true;
+            }
             // A Smart Object pose can sit inside the carved footprint of a seat. Reposition the
             // disabled agent to the nearest valid NavMesh point before assigning the exit path.
             if (!agent.Warp(start.position))
@@ -457,6 +470,13 @@ namespace Freyja.Prototype
             if (destination == null)
             {
                 FinishMove(WaypointMoveStatus.Failed, "target_removed");
+                return;
+            }
+
+            if (arriving)
+            {
+                arriving = false;
+                FinishMove(WaypointMoveStatus.Succeeded, "arrived");
                 return;
             }
 

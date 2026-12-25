@@ -63,6 +63,8 @@ namespace Freyja.Prototype
         private Vector3 lastNilo;
         private bool started, cut, hasLast;
         private float nextStep, nextIgnore, regroupUntil;
+        // Partida retomada (spec 245): os dois chegam no escuro, e quem espera na porta já aparece lá.
+        private bool gathering;
 
         /// <summary>Nilo está num lugar em que os três não cabem.</summary>
         internal bool Waiting { get; private set; }
@@ -109,6 +111,26 @@ namespace Freyja.Prototype
         {
             Companion friend = Array.Find(companions, other => other.Name == name);
             if (friend != null) friend.Lent = false;
+        }
+
+        internal void Capture(SavedGame game) => game.Trail.AddRange(trail.Points);
+
+        /// <summary>Junta os dois a Nilo com a tela escura, até <see cref="EndGathering"/>.</summary>
+        internal void Restore(SavedGame game)
+        {
+            trail.Restore(game.Trail);
+            started = cut = gathering = true;
+            foreach (Companion friend in companions) friend.Away = true;
+        }
+
+        /// <summary>De noite ninguém acompanha Nilo.</summary>
+        internal bool Gathered => clock.Hour < CoastalDayNight.DayStart || clock.Hour >= CoastalDayNight.DayEnd ||
+            Array.TrueForAll(companions, friend => !friend.Away);
+
+        internal void EndGathering()
+        {
+            gathering = false;
+            regroupUntil = 0f;
         }
 
         private void Update()
@@ -447,8 +469,14 @@ namespace Freyja.Prototype
         private void Regroup(Companion friend, Vector3 nilo)
         {
             friend.Away = false;
+            if (gathering && Waiting && friend.HasPost)
+            {
+                Vector3 toward = CompanionTrail.Flat(nilo - friend.Post);
+                friend.Walker.PlaceAt(friend.Post, toward.sqrMagnitude > .01f ? Quaternion.LookRotation(toward) : friend.Root.rotation);
+                return;
+            }
             Vector3 offset = friend.Root.position - nilo;
-            if (Waiting || Time.time > regroupUntil ||
+            if (Waiting || !gathering && Time.time > regroupUntil ||
                 CompanionTrail.Flat(offset).magnitude <= StillNear && Mathf.Abs(offset.y) < 2f) return;
             PlaceNear(friend, nilo);
         }

@@ -34,6 +34,29 @@ namespace Freyja.Prototype.Cinematics
             waiting.AddRange(Resources.LoadAll<WorldEvent>("WorldEvents"));
         }
 
+        internal void Capture(SavedGame game)
+        {
+            foreach (WorldEvent happening in running)
+                game.Events.Add(new SavedGame.Happening { Name = happening.name, Running = true, Traced = traced.Contains(happening) });
+            foreach (WorldEvent happening in traced)
+                if (!running.Contains(happening)) game.Events.Add(new SavedGame.Happening { Name = happening.name, Traced = true });
+        }
+
+        /// <summary>O sinal da rotina volta pelo calendário; aqui voltam o evento, o rastro e o lugar do lagarto.</summary>
+        internal void Restore(SavedGame game)
+        {
+            foreach (SavedGame.Happening saved in game.Events)
+            {
+                WorldEvent happening = waiting.Find(other => other.name == saved.Name);
+                if (happening == null) continue;
+                waiting.Remove(happening);
+                if (saved.Running) running.Add(happening);
+                if (saved.Traced && traced.Add(happening)) LeaveTrace(happening);
+                if (saved.Running && lizard != null && happening.LizardRadius > 0f)
+                    lizard.StayNear(happening.LizardPosition, happening.LizardRadius, panels.Player);
+            }
+        }
+
         /// <summary>O morador está agora no lugar aonde um evento o levou.</summary>
         internal bool IsThere(string resident) =>
             running.Exists(happening => happening.Resident == resident && Arrived(happening));
