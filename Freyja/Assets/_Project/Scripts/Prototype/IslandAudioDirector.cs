@@ -68,7 +68,7 @@ namespace Freyja.Prototype
         {
             if (session == null || !session.IsInitialized) return;
             Panel panel = panels != null ? panels.CurrentPanel : Panel.None;
-            bool titleMenu = panel == Panel.Title || (panel == Panel.Settings && panels.ReturnPanel == Panel.Title);
+            bool titleMenu = panels != null && panels.OnTitle;
             bool notebook = dialogue != null && dialogue.AudioNotebook;
             bool map = dialogue != null && dialogue.AudioMap;
             bool conversation = dialogue != null && dialogue.AudioConversation;
@@ -223,6 +223,8 @@ namespace Freyja.Prototype
                 FreyjaAudio.Play("Caixinha_Corda", AudioBus.Interface, 0.5f, 0f, 0f, 0.4f);
             else if (to == Panel.Pause && from == Panel.None) FreyjaAudio.Play("Abrir", AudioBus.Interface, 0.55f);
             else if (to is Panel.Settings or Panel.Leave) FreyjaAudio.Play("Confirmar", AudioBus.Interface, 0.5f);
+            // Só um novo jogo confirmado sai do aviso direto para a ilha.
+            else if (from == Panel.Leave && to == Panel.None) FreyjaAudio.Play("Confirmar", AudioBus.Interface, 0.6f);
             else if (from is Panel.Settings or Panel.Leave) FreyjaAudio.Play("Voltar", AudioBus.Interface, 0.5f);
             else if (to == Panel.Inspection) FreyjaAudio.Play("Pagina_Folha", AudioBus.Interface, 0.8f);
             else if (to == Panel.Delivery) FreyjaAudio.Play("Livro_Folhear", AudioBus.Interface, 0.6f);

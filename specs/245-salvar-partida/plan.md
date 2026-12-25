@@ -1,6 +1,6 @@
 # 245 · Plano
 
-*Etapa 1 escrita em 25/12. A etapa 2 é planejada depois da avaliação da 1.*
+*Etapas 1 e 2 escritas em 25/12.*
 
 ## Etapa 1 · Guardar e devolver
 
@@ -12,3 +12,10 @@
 - `Continuar` recarrega a ilha e aplica tudo no primeiro quadro, antes das rotinas. O calendário recomeça no dia salvo, porque voltar a hora numa cena em curso para as rotinas (`clock_regressed`).
 - Na volta, a tela fica escura de 0,8 a 2,5 s. Nesse tempo, quem recebe um destino já aparece nele (`IslandWaypointWalker.ArrivesAtOnce`), e Lara e Breno se juntam a Nilo ou à porta onde esperam.
 - Pôr do sol: a vítima é sorteada e gravada antes da cena, com a hora já depois das 18h. Quem continua daí revê a mesma cena.
+
+## Etapa 2 · Interface e bordas
+
+- A confirmação reusa a tela de aviso da pausa. Aberta do título, `Voltar` devolve ao título.
+- `SaveFile.Erase` remove primeiro a cópia: uma falha no meio não faz voltar uma partida mais antiga.
+- O fim apaga o arquivo só com o desfecho na tela (`CampaignDirector.Conclude`). Quem fecha antes disso ainda pode revê-lo.
+- Depois do epílogo, a ilha segue aberta, mas nada mais é salvo.

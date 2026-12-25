@@ -102,6 +102,19 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void ErasingLeavesNoCopyToContinueFrom()
+        {
+            SaveFile.Write(Sample(10f));
+            SaveFile.Write(Sample(12f));
+            Assert.That(SaveFile.Erase(), Is.True);
+            Assert.That(SaveFile.Read(out SaveFile.Found found), Is.Null);
+            Assert.That(found, Is.EqualTo(SaveFile.Found.Nothing));
+            Assert.That(SaveFile.Erase(), Is.True, "sem arquivo não há o que recusar");
+            Assert.That(SaveFile.Write(Sample(9f)), Is.True);
+            Assert.That(SaveFile.Read(out _)?.Hour, Is.EqualTo(9f));
+        }
+
+        [Test]
         public void TheCalendarResumesOnTheSavedDayAndStillTurnsAtMidnight()
         {
             var calendar = new WorldClockProjection(3);

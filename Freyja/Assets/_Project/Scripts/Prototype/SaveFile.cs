@@ -49,6 +49,23 @@ namespace Freyja.Prototype
             }
         }
 
+        /// <summary>Apaga a partida e a cópia. Só por escolha do jogador ou no fim da história.</summary>
+        internal static bool Erase()
+        {
+            try
+            {
+                // A cópia sai primeiro: uma falha no meio não pode ressuscitar a partida mais antiga.
+                foreach (string path in new[] { Previous, Current + ".tmp", Current })
+                    if (File.Exists(path)) File.Delete(path);
+                return true;
+            }
+            catch (Exception problem) when (problem is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning("A partida guardada não foi apagada: " + problem.Message);
+                return false;
+            }
+        }
+
         /// <summary>A partida guardada, ou nulo. Com o arquivo danificado, vale a cópia anterior.</summary>
         internal static SavedGame Read(out Found found)
         {

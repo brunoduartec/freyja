@@ -9,12 +9,31 @@ namespace Freyja.Prototype
     // Título, pausa, confirmação de saída e Configurações (spec 241).
     public sealed partial class IslandInterfacePanels
     {
-        private enum Exit { Restart, ToTitle, Quit }
+        private enum Exit { NewGame, Restart, ToTitle, Quit }
 
-        private string LeaveWarning => leaving == Exit.Restart
-            ? "Você volta ao começo da história.\nA partida nova toma o lugar da guardada."
-            : saves != null && saves.LastSaved != null ? "Partida guardada.\n" + saves.LastSaved
-            : "Esta partida ainda não foi guardada.\nO que você fez até aqui se perde.";
+        private string LeaveWarning
+        {
+            get
+            {
+                if (leaving == Exit.NewGame)
+                    return saved != null ? "A partida guardada será apagada.\n" + saved.Label : found == SaveFile.Found.Unknown
+                        ? "A partida guardada é de outra versão\ndo jogo e será apagada." : "A partida danificada será apagada.";
+                bool finished = saves != null && saves.Finished;
+                if (leaving == Exit.Restart)
+                    return "Você volta ao começo da história." + (finished ? "" : "\nA partida guardada será apagada.");
+                if (finished) return "A história chegou ao fim.\nNão há partida para continuar.";
+                return saves != null && saves.LastSaved != null ? "Partida salva.\n" + saves.LastSaved
+                    : "Esta partida ainda não foi salva.\nO que você fez até aqui se perde.";
+            }
+        }
+
+        // Nada é apagado até o jogador confirmar um novo jogo.
+        private string TitleWarning => found switch
+        {
+            SaveFile.Found.Damaged => "A partida guardada está danificada\ne não pode ser aberta.",
+            SaveFile.Found.Unknown => "A partida guardada é de outra versão\ndo jogo e não pode ser aberta.",
+            _ => null
+        };
         private const float SubtitleMaximum = 1.4f;
 
         // Os dois níveis mais baixos da Unity desligam as sombras e descaracterizam a vila.
@@ -34,7 +53,7 @@ namespace Freyja.Prototype
             if (panel == Panel.Title)
             {
                 if (saved != null) menu.Add(("Continuar · " + saved.Label, () => saves.Continue(saved)));
-                menu.Add(("Novo jogo", StartNewGame));
+                menu.Add(("Novo jogo", AskForNewGame));
                 menu.Add(("Configurações", OpenSettings));
                 menu.Add(("Sair", Application.Quit));
             }
@@ -51,11 +70,18 @@ namespace Freyja.Prototype
                 menu.Add(("Voltar", GoBack));
                 menu.Add((leaving switch
                 {
+                    Exit.NewGame => "Começar novo jogo",
                     Exit.Restart => "Reiniciar e ver abertura",
                     Exit.ToTitle => "Sair para o título",
                     _ => "Sair do jogo"
                 }, Leave));
             }
+        }
+
+        private void AskForNewGame()
+        {
+            if (found == SaveFile.Found.Nothing) StartNewGame();
+            else AskToLeave(Exit.NewGame);
         }
 
         private void StartNewGame()
@@ -77,6 +103,12 @@ namespace Freyja.Prototype
             if (leaving == Exit.Quit)
             {
                 Application.Quit();
+                return;
+            }
+            if (leaving is Exit.NewGame or Exit.Restart) SaveFile.Erase();
+            if (leaving == Exit.NewGame)
+            {
+                StartNewGame();
                 return;
             }
             restartIntoOpening = leaving == Exit.Restart;
@@ -107,7 +139,7 @@ namespace Freyja.Prototype
             title.alignment = TextAnchor.LowerLeft;
             string heading = titleScreen ? "FREYJA" : !asking ? "Pausa" : leaving switch
             {
-                Exit.Restart => "Recomeçar o dia 1?", Exit.ToTitle => "Sair para o título?", _ => "Sair do jogo?"
+                Exit.NewGame => "Começar de novo?", Exit.Restart => "Recomeçar o dia 1?", Exit.ToTitle => "Sair para o título?", _ => "Sair do jogo?"
             };
             ShadowLabel(new Rect(left - 4, y + (1f - shown) * 10f, 560, 112), heading, title, shown);
             y += 112;
@@ -123,6 +155,8 @@ namespace Freyja.Prototype
             for (int i = 0; i < menu.Count; i++)
                 DrawOption(new Rect(left, y + i * 46, titleScreen ? saved != null ? 420 : 230 : 340, 42), menu[i].Label, menu[i].Choose,
                     Ease(age, 1.3f + i * .14f, .7f));
+            if (titleScreen && TitleWarning != null)
+                ShadowLabel(new Rect(left, y + menu.Count * 46 + 14f, 460, 64), TitleWarning, warning, Ease(age, 1.9f, .7f));
         }
 
         // A opção destacada avança um pouco e ganha o traço azul; as outras ficam mais discretas.

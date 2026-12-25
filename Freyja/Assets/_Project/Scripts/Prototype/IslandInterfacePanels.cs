@@ -52,6 +52,7 @@ namespace Freyja.Prototype
         private SaveKeeper saves;
         // A partida que o título oferece, lida ao abri-lo.
         private SavedGame saved;
+        private SaveFile.Found found;
         private bool enlarged;
         private bool recapture;
         private float volume;
@@ -77,7 +78,8 @@ namespace Freyja.Prototype
         internal Transform NoticeAnchor => boardingNotice;
         // Estado lido pelo diretor de áudio (spec 228).
         internal Panel CurrentPanel => panel;
-        internal Panel ReturnPanel => returnTo;
+        /// <summary>O título ou uma tela aberta a partir dele.</summary>
+        internal bool OnTitle => titleView;
         internal string DayResult => dayResult;
         internal bool ObjectiveVisible => ShowingObjective;
         internal Animator HarbourMaster => dialogue != null ? dialogue.HarbourMaster : null;
@@ -173,7 +175,7 @@ namespace Freyja.Prototype
         private void GoBack()
         {
             if (panel == Panel.Settings) CloseSettings();
-            else if (panel == Panel.Leave) Show(Panel.Pause, leaveOption);
+            else if (panel == Panel.Leave) Show(titleView ? Panel.Title : Panel.Pause, leaveOption);
             else if (panel is Panel.Pause or Panel.Inspection or Panel.Delivery) Close();
         }
 
@@ -262,7 +264,7 @@ namespace Freyja.Prototype
             if (next == Panel.Title)
             {
                 titleView = true;
-                saved = saves != null ? SaveFile.Read(out _) : null;
+                saved = saves != null ? SaveFile.Read(out found) : null;
                 DriftTitleView();
                 if (lighting != null) lighting.PreviewHour = TitleHour;
             }

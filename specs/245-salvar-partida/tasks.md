@@ -21,7 +21,14 @@
 - Gruta: o piso só liga quando ela vê Nilo dentro. A volta o recoloca no lugar nos quatro primeiros quadros.
 - Moradores sentados ou em tarefa: se ainda estão entrando na pose quando a tela clareia.
 
-## Etapa 2 · Interface e bordas
+## Etapa 2 · Interface e bordas (escrita em 25/12, falta validar no Unity)
 
-- [ ] T009 Confirmar `Novo jogo` com partida guardada. Até lá, a partida nova substitui a guardada na primeira gravação, sem perguntar.
-- [ ] T010 Sinal de salvo, aviso de arquivo danificado ou de outra versão, e fim da partida apagando o arquivo.
+- [x] T009 `Novo jogo` pede confirmação quando há arquivo, mesmo ilegível. Ele e `Reiniciar` apagam a partida ao confirmar.
+- [x] T010 Sinal "Partida salva" no canto inferior esquerdo, ou "A partida não foi salva" se o disco recusar.
+- [x] T011 Título avisa arquivo danificado ou de outra versão, sem apagar nada.
+- [x] T012 Fracasso no dia 3 e epílogo apagam a partida quando o desfecho aparece. A pausa passa a dizer que a história acabou.
+- [ ] T013 Play Mode: confirmar e cancelar `Novo jogo` (teclado e controle), sinal na tela, título com arquivo cortado e com `"Version":99`, e os dois finais.
+
+### Evidência (25/12, fora do Unity)
+
+- Mesma checagem de tipos da etapa 1, sem erro novo. `SaveFileTests`: 10 de 10, com o apagamento.

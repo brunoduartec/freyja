@@ -35,6 +35,16 @@ namespace Freyja.Prototype
         private (int, int, int, int, bool) mark;
         private float nextCheck, savedAt, shade;
 
+        private const float NoticeSeconds = 1.8f;
+        private float noticeUntil;
+        private bool refused;
+
+        /// <summary>Aviso do canto da tela logo depois de gravar, ou nulo.</summary>
+        internal string Notice => Time.unscaledTime >= noticeUntil ? null : refused ? "A partida não foi salva" : "Partida salva";
+
+        /// <summary>A história acabou e a partida foi apagada.</summary>
+        internal bool Finished { get; private set; }
+
         /// <summary>Momento da última gravação desta sessão (“Dia 1 · 14:20”), ou nulo.</summary>
         internal string LastSaved { get; private set; }
 
@@ -59,6 +69,19 @@ namespace Freyja.Prototype
         {
             recording = true;
             savedAt = Time.unscaledTime;
+        }
+
+        /// <summary>
+        /// A história chegou ao fim, bem ou mal: não há mais o que continuar (cânone v0.7). Fora de uma partida começada
+        /// pelo menu, o arquivo é de outra pessoa e fica como está.
+        /// </summary>
+        internal void Finish()
+        {
+            if (!recording) return;
+            recording = false;
+            Finished = true;
+            LastSaved = null;
+            SaveFile.Erase();
         }
 
         /// <summary>Recarrega a ilha na partida guardada.</summary>
@@ -94,7 +117,9 @@ namespace Freyja.Prototype
             SavedGame game = Capture();
             mark = Mark;
             savedAt = Time.unscaledTime;
-            if (!SaveFile.Write(game)) return false;
+            refused = !SaveFile.Write(game);
+            noticeUntil = Time.unscaledTime + NoticeSeconds;
+            if (refused) return false;
             LastSaved = game.Label;
             return true;
         }

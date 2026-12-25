@@ -213,10 +213,18 @@ namespace Freyja.Prototype
             if (scenes.HasPlayed(Secret))
                 Next(() => scenes.Perform("M08_Mesa", panels.Dialogue.CloseFeastLead, null, Turn));
             else
-                Next(() => panels.PresentDayEnd("Fim do terceiro dia", "A mesa ficou vazia. A maldição continua.", panels.Restart));
+                Next(() => Conclude("Fim do terceiro dia", "A mesa ficou vazia. A maldição continua.", panels.Restart));
         }
 
-        private void End() => Next(() => panels.PresentDayEnd("O livro do que se reparte",
+        // Só apaga a partida com o desfecho na tela: fechar o jogo antes disso ainda permite revê-lo.
+        private bool Conclude(string heading, string result, Action advance)
+        {
+            if (!panels.PresentDayEnd(heading, result, advance)) return false;
+            scenes.Saves.Finish();
+            return true;
+        }
+
+        private void End() => Next(() => Conclude("O livro do que se reparte",
             "Quarto amanhecer. Trinta em terra seria só um número.", () => { }));
     }
 }
