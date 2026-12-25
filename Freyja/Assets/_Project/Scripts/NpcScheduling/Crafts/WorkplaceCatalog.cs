@@ -14,8 +14,8 @@ namespace Freyja.NpcScheduling.Unity
     {
         private const string Path = "Oficios/postos";
         private const float NavMeshReach = .15f, GroundAbove = 2.2f, GroundBelow = 4.7f;
-        // O arquivo já está quase certo: um acerto maior que estes quer dizer que o raio pegou outra coisa.
-        private const float MaxShift = .5f, MaxRise = .12f;
+        // O arquivo já está quase certo: um acerto maior que este quer dizer que o raio pegou outra coisa.
+        private const float MaxShift = .5f;
         // Louça e papéis: o que passa disso é móvel e fica.
         private const float SmallItem = .75f;
 
@@ -31,7 +31,6 @@ namespace Freyja.NpcScheduling.Unity
         }
 
         private static readonly Dictionary<string, List<Renderer>> clutter = new Dictionary<string, List<Renderer>>(StringComparer.Ordinal);
-        private static readonly Dictionary<string, float> rises = new Dictionary<string, float>(StringComparer.Ordinal);
         // Mesas e caixas de rua. As cinematics tiram do quadro as que estão no caminho.
         private static readonly List<Transform> outdoors = new List<Transform>();
         internal static IReadOnlyList<Transform> Outdoors => outdoors;
@@ -40,7 +39,6 @@ namespace Freyja.NpcScheduling.Unity
         private static void Forget()
         {
             clutter.Clear();
-            rises.Clear();
             outdoors.Clear();
         }
 
@@ -72,9 +70,6 @@ namespace Freyja.NpcScheduling.Unity
             }
         }
 
-        /// <summary>Quanto o tampo de verdade está acima do que o gesto espera.</summary>
-        internal static float RiseOf(string post) => post != null && rises.TryGetValue(post, out float rise) ? rise : 0f;
-
         /// <summary>Some com a louça que ocupa a bancada enquanto o ofício usa o lugar dela.</summary>
         internal static void Clear(string post, bool working)
         {
@@ -100,7 +95,6 @@ namespace Freyja.NpcScheduling.Unity
             }
             position = MeetEdge(position, facing, place);
             if (place.ground && TryHit(position + Vector3.up * GroundAbove, Vector3.down, GroundBelow, out RaycastHit floor)) position.y = floor.point.y;
-            if (place.top) rises[place.id] = MeasureTop(position, facing, place.id);
 
             Transform known = points.Find(place.id);
             if (known && known.TryGetComponent(out SmartObject existing) && existing.Slots.Count > 0)
@@ -143,19 +137,6 @@ namespace Freyja.NpcScheduling.Unity
             if (nearest < float.MaxValue && nearest - place.edge > -MaxShift) return position + forward * (nearest - place.edge);
             Debug.LogWarning("Posto de ofício '" + place.id + "' não achou o móvel à frente. Fica onde o arquivo diz.");
             return position;
-        }
-
-        private static float MeasureTop(Vector3 position, Quaternion facing, string id)
-        {
-            if (!CraftLibrary.TryFindWork(id, out Vector3 work)) return 0f;
-            float lowest = float.MaxValue;
-            // A louça também tem colisor. O tampo é o mais baixo do que está perto da altura esperada.
-            foreach (RaycastHit hit in Physics.RaycastAll(position + facing * work + Vector3.up * .4f, Vector3.down, .8f, ~0, QueryTriggerInteraction.Ignore))
-            {
-                float rise = hit.point.y - position.y - work.y;
-                if (Mathf.Abs(rise) <= MaxRise && !IsSomeone(hit.collider)) lowest = Mathf.Min(lowest, rise);
-            }
-            return lowest < float.MaxValue ? lowest : 0f;
         }
 
         private static bool TryHit(Vector3 from, Vector3 direction, float reach, out RaycastHit nearest)
@@ -222,7 +203,7 @@ namespace Freyja.NpcScheduling.Unity
                 if ((bounds.center - pose.position).sqrMagnitude > 9f || Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z) > (place.small > 0f ? place.small : SmallItem)) continue;
                 Vector3 local = inverse * (bounds.center - pose.position) - work;
                 float reach = Mathf.Min(bounds.extents.x, bounds.extents.z) * .7f;
-                float foot = bounds.min.y - pose.position.y - work.y - RiseOf(place.id);
+                float foot = bounds.min.y - pose.position.y - work.y;
                 if (Mathf.Abs(local.x) < place.clear + reach && Mathf.Abs(local.z) < .28f + reach && foot > -.12f && foot < .25f) found.Add(item);
             }
             return found;
@@ -282,8 +263,8 @@ namespace Freyja.NpcScheduling.Unity
         public string[] activities;
         // Distância da pose à frente do móvel, medida na altura edgeHeight. Zero: não procura.
         public float edge, edgeHeight;
-        // ground: assenta no chão. sits: chega pelo lado do banco. top: mede a altura do tampo.
-        public bool ground, sits, top;
+        // ground: assenta no chão. sits: chega pelo lado do banco.
+        public bool ground, sits;
         // Meia largura da bancada que o ofício ocupa, e o maior objeto que sai dela (75 cm se zero).
         public float clear, small;
 

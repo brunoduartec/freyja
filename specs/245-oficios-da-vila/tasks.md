@@ -31,3 +31,15 @@
 **Corrigido no Mac:** Caio, Cecília e Joaquim paravam depois de um gesto (a ação publicada toca uma vez; agora dura o turno, `IActivityLastingPorts`). Caio andava sem a caixa e o cesto de pão de Joana não estava ligado (`carriesTo`). O posto de Inês na casa de Clara ficava sem caminho. A peça da cisterna cobria o poço da cena. A bola de Tomás não chegava à parede. As pontas dos pés de quem ajoelha entravam no chão. Dois testes novos cobrem o turno inteiro e o destino das cargas.
 
 **Não conferido:** das 6h às 8h, porque a medição do dia começou com todos já nos postos das 8h.
+
+## Revisão das mãos (24/12, pedida pelo Bruno)
+
+- [x] T014 Punhos de todos os ofícios refeitos. **Causa:** o gesto dizia para onde iam os dedos e o dorso sem olhar o antebraço, e o punho dobrava além do que um braço faz em 49,7% das leituras. Além disso, o clipe de espera abria e fechava os dedos até 18° por baixo do gesto. **Agora:** `Tools/Oficios245/punhos.py` escolhe o giro natural a partir dos braços de cada morador, e `HandPose.Bend` fixa os dedos. Em 9.932 leituras, nenhuma passa do limite do teste (5° de folga; a pior sobra 2,6°) e toda mão fica a até 1,3 cm do lugar pedido. A mão também não gira mais de repente: o pico dos gestos calmos caiu de ~500 para até 355°/s. [Prancha](../../output/Oficios245/Maos-de-perto.jpg). As capturas de T010 são de antes desta revisão.
+- [x] T015 Mãos fora do corpo e peças na mão. A malha de cada morador mostrou mãos que o atravessavam: Artur na barriga (11 cm), Mauro no quadril (10 cm), Cecília e Nuno na cabeça (mais de 7 cm), Inês e Dalva no rosto (3 cm). Resta contato leve: a mão livre de Mauro toca a coxa quando ele se curva (até 3 cm). Fruta, percevejo, pão, frascos, tampas, foto e livro agora ficam entre os dedos. O lápis e a agulha atravessavam a mão: o encaixe agora sai do ponto onde o polegar e o indicador de cada morador se encontram (`punhos.pinca`), e os outros dedos não entram na folha. Os dedos de Artur furavam a prancheta e os polegares de Elisa, a tampa: ele agora a segura pela borda, com a mão do lápis passando por fora, e ela pega o pote mais embaixo. A capina foi refeita por cálculo, com a mão livre na cintura. Joana leva o cesto com o punho reto (pendia até 45°).
+- [x] T016 Depois da revisão: Editor 461/461 e Play Mode 82/82.
+
+**Para mudar um gesto:** edite `gestos.py`, rode-o, use o menu `Freyja/Ofícios/Medir braços e mãos` e rode-o de novo, duas voltas. O teste `HandsReachTheWorkWithoutBentWrists` acusa o punho torto e a mão fora do lugar, no posto ou levando carga.
+
+**Corrigido junto:** alunos flutuavam no banco, potes de Elisa, tábua de Nina, álbum de Amélia, enxada de Mauro, mão de Raul no motor, aviso de Cecília, concha de Clara, costura de Helena e braços de Tomás. Inês atende à mesa de jantar, André limpa o peixe numa tábua, Sara corrige sentada, Caio pousa a caixa sobre as outras, Joana leva o pão na mão e nenhum pedaço de pão fica no ar no balcão da venda.
+
+**Mantido como estava:** o clipe de pesca de Vítor passa do limite só no arremesso (10–12% do tempo), e Bento, no balcão, até 8°. De perto, os dois parecem naturais.

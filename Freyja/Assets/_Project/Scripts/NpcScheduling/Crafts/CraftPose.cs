@@ -12,6 +12,8 @@ namespace Freyja.NpcScheduling.Unity
         private const float ReachableArm = .975f, MaxAutoLean = 32f;
         // Da palma: o centro fica a esta fração da distância entre o punho e o dedo médio.
         private const float PalmCenter = .8f, PalmDepth = .28f;
+        // O polegar vai para o lado, em graus, conforme a mão abre a partir daqui.
+        private const float ThumbOpening = 50f, HalfOpen = .4f;
         // Do osso do quadril ao assento, e quanto o joelho pode ficar abaixo do quadril, em pernas e em metros.
         private const float SeatedHips = .115f, KneeDrop = .03f, KneeThickness = .17f;
 
@@ -21,7 +23,7 @@ namespace Freyja.NpcScheduling.Unity
         private readonly Quaternion[] before;
         private readonly Limb leftArm, rightArm;
         private readonly LegReach leftLeg, rightLeg;
-        private readonly float[] hand = new float[10], other = new float[10], body = new float[6], look = new float[3], step = new float[5];
+        private readonly float[] hand = new float[CraftMotion.HandValues], other = new float[CraftMotion.HandValues], body = new float[6], look = new float[3], step = new float[5];
         private Transform actor;
         private Vector3 origin, hipsBefore;
         private bool applied;
@@ -176,6 +178,13 @@ namespace Freyja.NpcScheduling.Unity
             center = wrist.position + rotation * new Vector3(0f, -PalmDepth, PalmCenter) * arm.Palm;
         }
 
+        /// <summary>Fecha a mão: 0 é a mão solta e 1 é o punho cerrado. Mais aberta que a meia pinça, ela afasta o polegar.</summary>
+        internal static void Close(Animator animator, bool left, float fist)
+        {
+            HandPose.Bend(animator, left, 12f + fist * 62f, 28f + fist * 70f);
+            HandPose.OpenThumb(animator, left, Mathf.InverseLerp(HalfOpen, 0f, fist) * ThumbOpening);
+        }
+
         // O quadril leva um terço da inclinação, como em quem se curva sobre a mesa. A coluna divide o resto.
         private void Lean(float forward, float twist, float side)
         {
@@ -254,12 +263,12 @@ namespace Freyja.NpcScheduling.Unity
             internal void Reach(float[] key)
             {
                 Vector3 target = Target(key, out Vector3 fingers, out Vector3 back);
-                // Cotovelo para fora e para baixo; com a mão acima do ombro, mais para fora.
+                // Cotovelo para fora e para baixo; com a mão acima do ombro, mais para fora. O gesto pode abri-lo mais.
                 float raised = Mathf.InverseLerp(-.15f, .25f, target.y - arm.position.y);
                 Vector3 pole = owner.actor.rotation * new Vector3(left ? -.5f : .5f, Mathf.Lerp(-.8f, -.35f, raised), Mathf.Lerp(-.35f, 0f, raised));
-                HandPose.Reach(arm, elbow, Wrist, target, pole);
+                HandPose.Reach(arm, elbow, Wrist, target, Quaternion.AngleAxis(left ? -key[10] : key[10], target - arm.position) * pole);
                 HandPose.Turn(owner.animator, left, fingers, back);
-                HandPose.Curl(owner.animator, left, key[9] * 62f, key[9] * 70f);
+                Close(owner.animator, left, key[9]);
             }
         }
     }

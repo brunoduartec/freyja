@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
@@ -13,6 +14,8 @@ namespace Freyja.NpcScheduling.Unity
         private readonly float[] times;
         private readonly float[][] values, slopes;
         private readonly float length;
+
+        internal IReadOnlyList<float> Times => times;
 
         internal static CraftTrack Parse(string[] keys, int width, float length) =>
             keys == null || keys.Length == 0 ? null : new CraftTrack(keys, width, length);

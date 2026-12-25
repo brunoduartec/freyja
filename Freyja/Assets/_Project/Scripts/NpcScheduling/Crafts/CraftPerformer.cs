@@ -41,7 +41,7 @@ namespace Freyja.NpcScheduling.Unity
         {
             End();
             motion = chosen;
-            work = post.Work + Vector3.up * WorkplaceCatalog.RiseOf(post.post);
+            work = post.Work;
             cleared = post.post;
             WorkplaceCatalog.Clear(cleared, true);
             pose.Seat = new Vector2(post.seatZ, post.seat);

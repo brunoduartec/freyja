@@ -176,6 +176,22 @@ namespace Freyja.NpcScheduling.Tests
             Assert.That(loads, Is.EquivalentTo(document.motions.Select(motion => motion.id).Where(id => id.StartsWith("leva_", StringComparison.Ordinal))));
         }
 
+        /// <summary>No posto ou levando carga, toda mão chega ao lugar pedido e nenhum punho dobra além do que um braço de verdade faz.</summary>
+        [Test]
+        public void HandsReachTheWorkWithoutBentWrists()
+        {
+            const float Rate = 12f, Slack = 5f, Reach = .02f;
+            List<CraftHandMeter.Reading> hands = CraftHandMeter.Read((motion, _) => Enumerable.Range(0, (int)(motion.seconds * Rate)).Select(frame => frame / Rate)).ToList();
+            Assert.That(hands.Select(hand => hand.Npc).Distinct().Count(), Is.GreaterThanOrEqualTo(27));
+            List<CraftHandMeter.Reading> loaded = CraftHandMeter.ReadCarrying(8).ToList();
+            Assert.That(loaded.Select(hand => hand.Craft).Distinct().Count(), Is.GreaterThanOrEqualTo(3));
+            hands.AddRange(loaded);
+            var bent = hands.Where(hand => hand.Excess > Slack).OrderByDescending(hand => hand.Excess).ToList();
+            Assert.That(bent.Count, Is.Zero, string.Join("\n", bent.Take(8)));
+            var astray = hands.Where(hand => hand.Miss > Reach).OrderByDescending(hand => hand.Miss).ToList();
+            Assert.That(astray.Count, Is.Zero, string.Join("\n", astray.Take(8)));
+        }
+
         // Um posto que só termina o gesto quando alguém pede.
         private sealed class Bench : IActivityPorts, IActivityStopPorts, IActivityLastingPorts
         {

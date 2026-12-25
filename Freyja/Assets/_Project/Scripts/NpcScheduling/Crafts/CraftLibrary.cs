@@ -20,7 +20,7 @@ namespace Freyja.NpcScheduling.Unity
         private static readonly Dictionary<string, CraftMotion> motions = new Dictionary<string, CraftMotion>(StringComparer.Ordinal);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Forget()
+        internal static void Forget()
         {
             posts = null;
             motions.Clear();

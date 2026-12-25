@@ -16,7 +16,9 @@ namespace Freyja.NpcScheduling.Unity
         public bool keepsClip;
         [Tooltip("Senta no assento do posto, ou ajoelha com os dois joelhos no chão, sem clipe.")]
         public bool sits, kneels;
-        // Mãos: x y z da palma, para onde vão os dedos (3), para onde fica o dorso (3), quanto a mão fecha (0 a 1).
+        internal const int HandValues = 11;
+        // Mãos: x y z da palma, para onde vão os dedos (3), para onde fica o dorso (3), quanto a mão fecha (0 a 1) e
+        // quantos graus o cotovelo abre para fora.
         public string[] left, right;
         // Tronco: deslocamento do quadril (3), inclinar, torcer e pender, em graus.
         public string[] body;
@@ -35,8 +37,8 @@ namespace Freyja.NpcScheduling.Unity
 
         internal void Prepare()
         {
-            LeftHand = CraftTrack.Parse(left, 10, seconds);
-            RightHand = CraftTrack.Parse(right, 10, seconds);
+            LeftHand = CraftTrack.Parse(left, HandValues, seconds);
+            RightHand = CraftTrack.Parse(right, HandValues, seconds);
             Body = CraftTrack.Parse(body, 6, seconds);
             Look = CraftTrack.Parse(look, 3, seconds);
             Foot = CraftTrack.Parse(foot, 5, seconds);

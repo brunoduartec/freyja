@@ -27,6 +27,9 @@ namespace Freyja.NpcScheduling.Unity
 
         internal bool IsActive => hold != null;
 
+        /// <summary>De onde se medem as mãos: a carga sobe e desce com o quadril, na altura dele.</summary>
+        internal static Vector3 Grip(float standing, float walking) => new Vector3(0f, Mathf.Lerp(standing, walking, .6f), 0f);
+
         internal void Begin(CraftMotion carrying, Transform body)
         {
             End();
@@ -56,8 +59,7 @@ namespace Freyja.NpcScheduling.Unity
                 End();
                 return;
             }
-            // A carga sobe e desce com o quadril, na altura dele.
-            var grip = new Vector3(0f, Mathf.Lerp(height, hips.position.y - actor.position.y, .6f), 0f);
+            Vector3 grip = Grip(height, hips.position.y - actor.position.y);
             pose.Apply(hold, actor, grip, 0f, 1f);
             CraftPiece part = hold.pieces[0];
             part.Path.Sample(0f, place);

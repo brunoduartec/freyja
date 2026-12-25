@@ -13,9 +13,9 @@ SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../Freyja/A
 POSTOS, PECAS = [], []
 
 
-def posto(id, atividade, lugar=(0, 0, 0), giro=0, de='', frente=0, altura=0, chao=False, senta=False, tampo=False, limpa=0, miudo=0, outra=''):
+def posto(id, atividade, lugar=(0, 0, 0), giro=0, de='', frente=0, altura=0, chao=False, senta=False, limpa=0, miudo=0, outra=''):
     POSTOS.append(dict(id=id, region='oficios', **{'from': de}, x=lugar[0], y=lugar[1], z=lugar[2], yaw=giro, activities=[a for a in (atividade, outra) if a],
-                       edge=frente, edgeHeight=altura, ground=chao, sits=senta, top=tampo, clear=limpa, small=miudo))
+                       edge=frente, edgeHeight=altura, ground=chao, sits=senta, clear=limpa, small=miudo))
 
 
 def peca(nome, x, y, z, giro=0, inclina=0, escala=1, troca=0, firme=True, contorna=False):
@@ -33,7 +33,9 @@ posto('vida_pesagem', 'studio_anotar', (389.0, .90, -45.95), 165, chao=True)
 peca('Mesa', 0, 0, .50, contorna=True)
 peca('Saco', -.95, 0, .45, 30, escala=3.2)
 peca('Saco', -1.0, 0, -.12, 110, escala=3.0)
-posto('vida_peixe', 'studio_porcoes', de='vida_peixe', frente=.30, altura=.84, tampo=True, limpa=.45)
+posto('vida_peixe', 'studio_porcoes', de='vida_peixe', frente=.30, altura=.84, limpa=.45)
+# A mesa de triagem já tem caixas: a tábua fica sobre a de peixe.
+peca('Tabua_Massa', .02, .844, .56, escala=.6, firme=False)
 posto('vida_doca', 'studio_separar', (382.0, .90, -45.6), 20, chao=True)
 for lado in (-1, 1):
     peca('Estrado', .34 * lado, 0, .52, 34 * lado, escala=.7, contorna=True)
@@ -49,8 +51,8 @@ posto('vida_enseada', 'studio_desenhar', (377.3, .97, -46.3), 215, chao=True, se
 peca('Banco', 0, 0, -.31, escala=.93)
 
 # ---------- largo, venda e padaria ----------
-posto('vida_pedidos', 'studio_anotar', de='vida_pedidos', frente=.30, altura=.90, tampo=True, limpa=.32)
-posto('vida_pao', 'studio_atender', (393.25, 7.175, .18), 0, frente=.30, altura=.90, tampo=True, limpa=.42)
+posto('vida_pedidos', 'studio_anotar', de='vida_pedidos', frente=.30, altura=.90, limpa=.32)
+posto('vida_pao', 'studio_atender', (393.25, 7.175, .18), 0, frente=.30, altura=.90, limpa=.52)
 posto('vida_massa', 'studio_amassar', (.30, 0, 0), de='vida_massa', frente=.17, altura=.96, limpa=.50, miudo=.95)
 peca('Tabua_Massa', 0, .95, .50, firme=False)
 posto('vida_feira', 'studio_atender', (396.0, 7.04, -2.4), 180, chao=True)
@@ -61,13 +63,22 @@ posto('vida_parede', 'studio_bola', (407.13, 7.04, -1.6), 90, chao=True, frente=
 
 # ---------- salão ----------
 posto('vida_lousa', 'studio_dar_aula', (415.76, 7.175, -1.15), 90)
-posto('vida_preparo_aula', 'studio_organizar', de='vida_preparo_aula', frente=.28, altura=.76, tampo=True, limpa=.36)
 posto('vida_estante', 'studio_organizar', (412.89, 7.175, -6.87), 90)
 peca('Estante', 0, 0, .64, troca=.12)
-posto('vida_arquivo', 'studio_organizar', de='vida_arquivo', frente=.32, altura=.75, tampo=True, limpa=.45)
+# Mais para a esquerda, para o álbum caber na mesa.
+posto('vida_arquivo', 'studio_organizar', (-.13, 0, 0), de='vida_arquivo', frente=.32, altura=.75, limpa=.45)
+
+# Mais para a esquerda, onde a placa do mural está livre: em frente ao ponto antigo há um cartaz.
+posto('vida_mural', 'studio_afixar_aviso', (-.30, 0, 0), de='vida_mural')
+
+# O ponto dos alunos ficava acima do banco, cada um numa altura.
+for id, desce in (('vida_bia', .065), ('vida_aluna', .049), ('vida_aluno', .119)):
+    posto(id, 'studio_estudar', (0, -desce, 0), de=id)
+# A mesa da professora só tem meio metro de altura: à tarde ela corrige sentada numa carteira vazia.
+posto('vida_preparo_aula', 'studio_organizar', de='vida_aluna', senta=True)
 
 # ---------- casas, oficina e consertos ----------
-posto('vida_reparo', 'studio_bancada', de='vida_reparo', frente=.36, altura=.84, tampo=True, limpa=.50)
+posto('vida_reparo', 'studio_bancada', de='vida_reparo', frente=.36, altura=.84, limpa=.50)
 posto('vida_lampiao_largo', 'studio_bancada', (393.05, 5.9, -16.09), 300, chao=True)
 peca('Caixote', 0, 0, .47, contorna=True)
 peca('Escada', -.45, 0, .70, 0, 11, firme=False)
@@ -77,15 +88,15 @@ peca('Escada', -.45, 0, .70, 0, 11, firme=False)
 posto('vida_cisterna', 'studio_mureta', (0, 0, .04), de='vida_cisterna', chao=True)
 # O registro fica no pé do poço de telhado vermelho que já está na cena.
 peca('Registro', .12, 0, .36, firme=False)
-posto('vida_cozinha', 'studio_porcoes', de='vida_cozinha', frente=.38, altura=.75, tampo=True, limpa=.42)
-posto('vida_conservas', 'studio_porcoes', de='vida_conservas', frente=.27, altura=.88, tampo=True, limpa=.45)
+posto('vida_cozinha', 'studio_porcoes', de='vida_cozinha', frente=.38, altura=.75, limpa=.42)
+posto('vida_conservas', 'studio_porcoes', de='vida_conservas', frente=.27, altura=.88, limpa=.45)
 posto('vida_degrau', 'studio_assentar_pedra', de='vida_degrau')
 peca('Degrau', 0, 0, .58)
 # A cadeira da máquina fica apertada contra o manequim: Helena ganha um banco perto da porta, onde há luz.
 posto('vida_costura', 'studio_costurar', (368.1, 15.68, 24.55), 230, senta=True)
 peca('Banco', 0, 0, -.02, escala=1.07)
-# A enfermeira trabalha na bancada de frascos da própria casa.
-posto('vida_remedios', 'studio_enfermagem', (367.86, 18.425, 32.30), 180, frente=.28, altura=.70, tampo=True, limpa=.42)
+# A bancada de frascos já está cheia de potes: a enfermeira separa os remédios na mesa da casa.
+posto('vida_remedios', 'studio_enfermagem', (368.35, 18.425, 35.10), 180, limpa=.42)
 posto('vida_visita_helena', 'studio_enfermagem', (366.85, 15.68, 23.55), 54)
 peca('Caixote', 0, 0, .48, escala=1.35, firme=False)
 # A sala ao norte da mesa grande não tem passagem: a visita é no cômodo ao lado da cozinha.
