@@ -19,7 +19,12 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
-        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo, CrabPlea, HatOrigin }
+        private enum EntryId
+        {
+            None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard,
+            RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo, CrabPlea, HatOrigin,
+            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay
+        }
         private enum EntryKind { Depoimento, Observação }
 
         private sealed class Topic
@@ -78,6 +83,7 @@ namespace Freyja.Prototype
 
         private Resident[] residents;
         private OpeningSequence pierConversation;
+        internal IslandInterfacePanels PierPanels { private get; set; }
         internal Animator HarbourMaster => nuno != null && nuno.parent != null
             ? nuno.parent.Find("Artur Marçal")?.GetComponentInChildren<Animator>() : null;
         internal Animator NunoModel => nuno != null ? nuno.GetComponentInChildren<Animator>() : null;
@@ -182,10 +188,22 @@ namespace Freyja.Prototype
             residents = new[]
             {
                 new Resident(nuno, "Nuno Pires", "RetratoNuno", "Se é sobre o barco, fale baixo, por favor.",
+                    new Topic("E se o Breno ficar a bordo?",
+                        "É o que eu peço aos homens do barco de mantimentos. Nem um pé no cais.",
+                        EntryId.Aboard, when: () => !NoticeRead),
+                    new Topic("Se o Ivo for embora, ainda ficam trinta e dois. Por que ele?",
+                        "O nome dele já estava aí antes de vocês chegarem. Pergunta à Luana o que ela me pediu.",
+                        EntryId.IvoListed, when: () => NoticeRead && !Knows(EntryId.Aboard)),
                     new Topic("Quando sai o próximo barco?",
                         "O barco do continente volta antes do nascimento. Artur e eu combinamos de pôr Ivo a bordo nessa viagem. Fale com Luana, a filha dele. Fica no salão comunitário, no largo.",
-                        EntryId.NextBoat)),
+                        EntryId.NextBoat, when: () => NoticeRead || Knows(EntryId.Aboard))),
                 new Resident(luana, "Luana Batista", "RetratoLuana", "Se está procurando meu pai, deve estar nos degraus.",
+                    new Topic("Por que os homens do barco não podem descer?",
+                        "O Artur pode ver dez homens lá no barco que ele não conta nenhum. Basta um pôr o pé no cais que ele abre o caderno.",
+                        EntryId.LandingRule, clue: nameof(EntryId.Aboard)),
+                    new Topic("O que você pediu ao Nuno?",
+                        "Que atrasasse o barco até minha mãe dar à luz. Queria que meu pai pegasse o bebê no colo, nem que fosse uma vez.",
+                        EntryId.BoatDelay, clue: nameof(EntryId.IvoListed)),
                     new Topic("Como está Helena?",
                         "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora. Fale com ele. Está consertando a escadaria que sobe do largo para a igreja.",
                         EntryId.Helena)),
@@ -409,7 +427,7 @@ namespace Freyja.Prototype
             if (anchor.TryGetComponent(out heldShopkeeper) || (heldShopkeeper = anchor.GetComponentInChildren<ShopkeeperRoutine>()) != null)
                 heldShopkeeper.SetHeld(true);
             if (!anchor.TryGetComponent(out NpcActivityController routine)) return;
-            if (!routine.isActiveAndEnabled || pausedRoutines.Contains(routine)) return;
+            if (!routine.isActiveAndEnabled || routine.Suspended || pausedRoutines.Contains(routine)) return;
             if (routine.CancelExternal("conversation") != null) pausedRoutines.Add(routine);
         }
 
@@ -449,6 +467,7 @@ namespace Freyja.Prototype
 
         private void ClosePanel()
         {
+            bool askedAboard = speaker != null && speaker.Anchor == nuno && !NoticeRead && Knows(EntryId.Aboard);
             ResumeRoutines();
             framing?.End();
             framing = null;
@@ -463,6 +482,7 @@ namespace Freyja.Prototype
             var pier = pierConversation;
             pierConversation = null;
             if (pier != null) pier.EndPierConversation();
+            else if (askedAboard && isActiveAndEnabled && PierPanels != null && PierPanels.DiscussNotice(true)) return;
             else session.SetModalOpen(false);
             if (noticeAfterTalk != null) ShowExplorationNotice(noticeAfterTalk);
             noticeAfterTalk = null;

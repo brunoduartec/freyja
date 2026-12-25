@@ -66,7 +66,7 @@ namespace Freyja.Prototype
         private bool presentationCamera;
         private GUIStyle title, heading, line, evidenceLine, buttonLabel, paperButtonLabel, paperHeading, paperLine, largeLine, menuOption, outcomeHeading, outcomeLine;
         private float objectiveSeconds;
-        private bool firstNoticeReading;
+        private bool firstNoticeReading, noticeDiscussed;
         private ReadableClue reading;
         private GUIStyle clueLine, clueLineLarge;
         private GUIStyle objectiveTitle, objectiveText;
@@ -120,6 +120,7 @@ namespace Freyja.Prototype
 
         private void Awake()
         {
+            if (dialogue != null) dialogue.PierPanels = this;
             lighting = FindFirstObjectByType<CoastalDayNight>();
             volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumePreference, 1f));
             AudioListener.volume = volume;
@@ -295,13 +296,17 @@ namespace Freyja.Prototype
             continueDay = null;
             evidence = null;
             included = null;
-            if (discussNotice)
-            {
-                // Mantém o relógio e o controle na mesma pausa da leitura, inclusive ao clicar em Voltar.
-                if (opening != null && opening.PlayArgument(this, dialogue, player, recapture)) return;
-                ShowPierObjective();
-            }
+            if (discussNotice && DiscussNotice(recapture)) return;
             session.SetModalOpen(false, takeControl || recapture);
+        }
+
+        // A leitura e a conversa cedem a mesma pausa à discussão. E01 só se registra ao ler o papel.
+        internal bool DiscussNotice(bool capture)
+        {
+            if (noticeDiscussed) return false;
+            noticeDiscussed = opening != null && opening.PlayArgument(this, dialogue, player, capture);
+            if (!noticeDiscussed) ShowPierObjective();
+            return noticeDiscussed;
         }
 
         private bool ShowingObjective => objectiveSeconds > 0f && dialogue != null && dialogue.CanShowObjective;

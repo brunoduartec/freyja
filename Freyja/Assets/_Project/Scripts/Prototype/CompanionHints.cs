@@ -95,11 +95,11 @@ namespace Freyja.Prototype
 
         private static Hint OnMission(Step step, float hour) => step switch
         {
-            Step.Notice => Make("aviso", Says(Breno, "O aviso está no galpão do cais."),
-                Says(Lara, "O Artur quis tirar aquele aviso. Por quê?"),
-                Says(Lara, "Papel que alguém quer esconder é papel para ler.")),
+            Step.Notice => Make("aviso", Says(Lara, "No galpão tem um aviso. O Nuno também está por ali."),
+                Says(Breno, "O bote indo embora e o Artur lá, de caderno na mão."),
+                Says(Lara, "Ele mudou a conta quando o Breno pisou no cais.")),
             Step.Nuno => Make("nuno", Says(Lara, "O Nuno está no cais, perto das cargas."),
-                Says(Lara, "O Nuno só pregou o que o Artur mandou."),
+                Says(Lara, "O que o Artur tanto anota naquele caderno?"),
                 Says(Breno, "Quem separa a carga sabe quando o barco volta.")),
             Step.Luana => Make("luana", Says(Breno, "A Luana fica no salão, lá no largo."),
                 Says(Lara, "Esse Ivo tem família. Alguém sabe por que ele vai embora."),
@@ -170,7 +170,7 @@ namespace Freyja.Prototype
         /// <summary>Comentário sobre uma pista que Nilo deixou para trás; nulo se ela não tem um.</summary>
         internal static Line? Passed(string clue) => clue switch
         {
-            Notice => Says(Lara, "Você passou direto pelo aviso do galpão."),
+            Notice => Says(Lara, "Também tem um aviso no galpão, se quiser ler."),
             "E11" => Says(Lara, "Tinha uma folha no chão, ali atrás."),
             "E15" => Says(Breno, "Viu aquelas pegadas no canteiro?"),
             "E01b" => Says(Breno, "Largaram uma marmita nas pedras."),

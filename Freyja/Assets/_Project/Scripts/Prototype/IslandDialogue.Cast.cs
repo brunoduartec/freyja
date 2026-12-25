@@ -18,14 +18,26 @@ namespace Freyja.Prototype
                 new Resident(cast.Find(sceneName), name ?? sceneName, "Retrato" + portrait, greeting,
                     extra.Prepend(new Topic(question, answer)).ToArray());
 
-            // Visitantes
-            yield return Line("Amiga de coral", "Lara", "Nilo! Já viu a cara que fazem quando a gente diz que vai ficar?",
-                "O que você está achando da ilha?",
-                "Linda. Mas três pessoas já me perguntaram que horas a gente vai embora. E uma me deu pão para a viagem.",
-                "Lara");
-            yield return Line("Amigo de verde", "Breno", "Se alguém perguntar, o remo já estava assim.",
-                "Quer ir embora?",
-                "Depois do almoço. Ou depois de descobrir quem faz o almoço.", "Breno");
+            // A lembrança do bote continua fresca até a primeira conversa sobre a partida.
+            bool JustLanded() => Knows(EntryId.RescueCount) && !Knows(EntryId.NextBoat) && Today(1);
+            bool AwayFromPier() => !JustLanded();
+            yield return new Resident(cast.Find("Amiga de coral"), "Lara", "RetratoLara",
+                "Nilo! Já viu a cara que fazem quando a gente diz que vai ficar?",
+                new Topic("Você também viu a mão dele?",
+                    "Vi. Eu achei que ele ia ajudar. Mas ele queria impedir o Breno de subir.", when: JustLanded),
+                new Topic("O que você está achando da ilha?",
+                    "Linda. Mas três pessoas já me perguntaram que horas a gente vai embora. E uma me deu pão para a viagem.", when: AwayFromPier))
+            {
+                Mood = () => JustLanded() ? "Ele deixou a gente puxar o bote sozinho. E só esticou o braço quando o Breno ia subir." : null
+            };
+            yield return new Resident(cast.Find("Amigo de verde"), "Breno", "RetratoBreno",
+                "Se alguém perguntar, o remo já estava assim.",
+                new Topic("Machucou a mão?",
+                    "Só queimou na corda. O cara de vermelho ali viu tudo. Quero ouvir o que ele tem a dizer.", when: JustLanded),
+                new Topic("Quer ir embora?", "Depois do almoço. Ou depois de descobrir quem faz o almoço.", when: AwayFromPier))
+            {
+                Mood = () => JustLanded() ? "Ainda tô sentindo o bote balançar. Valeu por não soltar, Nilo." : null
+            };
 
             // Casas baixas
             yield return Line("Artur Marçal", "Artur", "Esse bote não volta ao mar assim. Conserte logo, enquanto há luz.",

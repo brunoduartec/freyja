@@ -52,6 +52,7 @@ namespace Freyja.Prototype.Cinematics
         private float loopFrom, loopTo;
         private Vector3 offerPoint;
         private float offerLeft, offerWeight;
+        private bool blocking;
         private Transform rider;
         private Vector3 riderFrom, riderFacing;
         private readonly Vector3[] riderPath = new Vector3[6];
@@ -728,6 +729,7 @@ namespace Freyja.Prototype.Cinematics
 
         /// <summary>A bordo, o giro é relativo ao barco: só o barco vira o corpo.</summary>
         public void Board() => aboard = true;
+        internal void Disembark() => aboard = false;
 
         public void Row(float seconds) => rowLeft = seconds;
 
@@ -828,8 +830,9 @@ namespace Freyja.Prototype.Cinematics
             HandPose.Curl(animator, false, 30f * ease, 35f * ease);
         }
 
-        public void Offer(Vector3 point, float seconds)
+        public void Offer(Vector3 point, float seconds, bool barPassage = false)
         {
+            blocking = barPassage;
             offerPoint = point;
             offerLeft = seconds;
         }
@@ -848,7 +851,17 @@ namespace Freyja.Prototype.Cinematics
             HandPose.Reach(rightArm, rightHand.parent, rightHand, Vector3.Lerp(rightHand.position, wrist, weight),
                 transform.right - transform.up * .4f - transform.forward * .5f);
             Vector3 forearm = (rightHand.position - rightHand.parent.position).normalized;
-            HandPose.Turn(animator, false, (fingers + forearm * .6f).normalized, Vector3.down, weight);
+            Vector3 reach = (fingers + forearm * .6f).normalized;
+            if (blocking)
+            {
+                // A mão se oferece por um instante, depois gira e barra a passagem.
+                float turn = Mathf.SmoothStep(0, 1, (2.65f - offerLeft) / .52f);
+                Quaternion palm = Quaternion.Slerp(Quaternion.LookRotation(reach, Vector3.down),
+                    Quaternion.LookRotation(Vector3.up + reach * .24f, -reach), turn);
+                HandPose.Turn(animator, false, palm * Vector3.forward, palm * Vector3.up, weight);
+                HandPose.Curl(animator, false, 4, 6);
+            }
+            else HandPose.Turn(animator, false, reach, Vector3.down, weight);
         }
 
         /// <summary>Um animal pequeno sobe da posição dele até a mão, segue pelo braço e para no ombro.</summary>

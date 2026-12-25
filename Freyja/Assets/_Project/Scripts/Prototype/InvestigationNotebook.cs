@@ -66,6 +66,15 @@ namespace Freyja.Prototype
         public bool RegisterObservedClue(string id, string source, string location, string content) =>
             RegisterEntry(id, EntryKind.Observação, source, location, content);
 
+        internal void RegisterRescue()
+        {
+            RegisterObservedClue(nameof(EntryId.RescueCount), "Desembarque de Breno", "Cais",
+                "Com Breno no bote, Artur disse “trinta e dois”. Tentou barrá-lo. Quando o pé de Breno tocou a madeira, disse “trinta e três”.");
+            if (RegisterEntry(nameof(EntryId.SunsetWarning), EntryKind.Depoimento, "Artur Marçal", "Cais",
+                "Então hoje, quando o sol baixar, alguém aqui vai morrer."))
+                MeetPerson("Artur Marçal", "Cais", "Cais");
+        }
+
         private string NotebookTime
         {
             get
@@ -263,7 +272,7 @@ namespace Freyja.Prototype
         internal bool CanShowObjective => CanExplore && PierObjective != null && (Crabs == null || !Crabs.Running);
         internal FirstMission.Step MissionStep => FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
             Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
-            cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"));
+            cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"), Knows(EntryId.Aboard));
         internal string PierObjective => FirstMissionStarted ? FirstMission.Objective(MissionStep) : null;
 
         /// <summary>A pergunta do momento e os registros que a levantaram.</summary>
@@ -275,9 +284,12 @@ namespace Freyja.Prototype
                     return ("Por que a vila decidiu que Ivo deveria partir?", new[] { nameof(EntryId.IvoDeparture), nameof(EntryId.NextBoat) });
                 if (Knows(EntryId.NextBoat) && Knows(EntryId.Helena))
                     return ("Por que Ivo precisa partir antes do nascimento?", new[] { nameof(EntryId.NextBoat), nameof(EntryId.Helena) });
+                if (Knows(EntryId.IvoListed) && !Knows(EntryId.BoatDelay))
+                    return ("O que Luana pediu a Nuno?", new[] { "E01", nameof(EntryId.IvoListed) });
                 if (NoticeRead || Knows(EntryId.NextBoat))
                     return ("Por que Ivo vai embora no próximo barco?", new[] { "E01", nameof(EntryId.NextBoat) });
-                return ("Por que Artur quer que a gente vá embora antes do pôr do sol?", System.Array.Empty<string>());
+                return ("O que mudou quando Breno pisou no cais?",
+                    new[] { nameof(EntryId.RescueCount), nameof(EntryId.SunsetWarning), nameof(EntryId.Aboard) });
             }
         }
 
@@ -449,7 +461,8 @@ namespace Freyja.Prototype
         {
             GUILayout.BeginArea(bounds);
             DrawHeading("Hipóteses");
-            GUILayout.Label("Anote uma leitura das pistas.", paperMeta);
+            GUILayout.Label(Knows(EntryId.RescueCount)
+                ? "E se Artur só contar quem pisa em terra?" : "Anote uma leitura das pistas.", paperMeta);
             GUILayout.Space(8f);
             detailScroll = GUILayout.BeginScrollView(detailScroll);
             DrawHypothesisField();

@@ -32,7 +32,7 @@ Quando uma gravidez é anunciada, a vila escolhe quem vai partir e prende uma ti
 
 Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Quando embarcar, vai se despedir de Helena e Luana. Ele sabe que voltar para conhecer o bebê custaria uma vida.
 
-A chegada abre com a abertura da Lore (missão M01, *Trinta e três*): Artur conta a população, o aviso de embarque e a tira azul de Ivo dão ao jogador uma pergunta humana antes do sobrenatural (por que Ivo precisa deixar a família e por que Artur quer que os visitantes saiam). O motivo para permanecer é o barco danificado pela tempestade, que precisa de conserto, somado ao vínculo com Ivo e Luana.
+A [chegada sob chuva](specs/246-chegada-sob-chuva/spec.md) abre a M01, *Trinta e três*. Depois do desembarque e do canto do galo, Breno volta ao bote para pegar a amarra. A corrente o leva. O jogador e Lara recuperam o bote no ritmo das ondas. Artur conta 32 com Breno a bordo e tenta barrar a volta dele. Quando Breno pisa no cais, Artur conta 33 e diz que alguém vai morrer ao pôr do sol. É uma previsão dele. O jogador decide se questiona Nuno sobre quem fica a bordo ou examina o aviso de embarque de Ivo. Cada caminho abre uma pergunta diferente para Luana. O barco danificado e o vínculo com a família de Ivo dão aos amigos motivos para ficar.
 
 ## Origem da maldição e condição de encerramento
 
