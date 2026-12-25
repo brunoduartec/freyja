@@ -12,8 +12,8 @@
 | [M04 · O menino das estações](m04-o-menino-das-estacoes.md) | **Dungeon:** galerias da mina | Jogável | Ouvir a mina com fone |
 | [M05 · A voz de Ivo](m05-a-voz-de-ivo.md) | Localizar a voz e cercar o lagarto | Jogável | Ouvir a direção da voz |
 | [M06 · Um nome na manga](m06-um-nome-na-manga.md) | **Dungeon:** andar das bombas | Jogável | Avaliar a dificuldade das bombas |
-| [M07 · A água por baixo](m07-a-agua-por-baixo.md) | Abrir as comportas antes do pôr do sol | Jogável | Medir o tempo até a cura |
-| [M08 · O avesso do aviso](m08-o-avesso-do-aviso.md) | Devolver três objetos e acender o caminho | Jogável | Medir o dia 3 inteiro |
+| [M07 · A água por baixo](m07-a-agua-por-baixo.md) | Abrir as comportas antes do pôr do sol | Jogável | Medir a cura com gente jogando (roteiro: 8h49) |
+| [M08 · O avesso do aviso](m08-o-avesso-do-aviso.md) | Devolver três objetos e acender o caminho | Jogável | Medir o dia 3 com gente jogando (roteiro: lampiões às 16h35) |
 | [M09 · Além da cabeça de pedra](m09-alem-da-cabeca-de-pedra.md) | Conduzir o barco para fora da ilha | Jogável | Sentir o peso do barco no controle |
 | [Caranguejos](caranguejos.md) | Pegar cinco em 40 s e trocar pelo chapéu | [Jogável](tasks.md) · aguardando avaliação | Confirmar menino, gatilho e tempo |
 

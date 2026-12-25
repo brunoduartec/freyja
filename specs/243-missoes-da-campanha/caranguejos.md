@@ -29,6 +29,6 @@
 
 - **Menino:** Tomás Faria, único menino do elenco. As falas ficam em `IslandDialogue.Crabs.cs`.
 - **Gatilho:** fim da volta da M01. Troca em `Resources/CrabHunt.asset`, campo `after`.
-- **Tempo:** 40 s, no mesmo asset. Um percurso automático, sem hesitar, pega os cinco em 9 a 12 s correndo e em 8 a 27 s andando. Falta medir com gente jogando. À mostra de 5 a 9 s e enterrado de 2,5 a 5 s, no prefab `Resources/Animals/IslandCrabs`.
+- **Tempo:** 40 s, no mesmo asset. Um percurso automático, sem hesitar, pega os cinco em 4 a 13 s correndo e em 8 a 27 s andando. Falta medir com gente jogando. À mostra de 5 a 9 s e enterrado de 2,5 a 5 s, no prefab `Resources/Animals/IslandCrabs`.
 - **Horário:** Tomás aceita começar até as 17h. Um salto de dia encerra a tentativa. Cenas e pôr do sol esperam o cronômetro.
 - **Origem da planta:** Tomás conta que achou o chapéu na oficina em ruínas, pendurado num prego. É depoimento dele. Concilia a 235 com a troca, mas ainda é proposta.
