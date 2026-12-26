@@ -358,19 +358,21 @@ namespace Freyja.Prototype
         }
 
         // O ponto com mais folga de paredes e de vizinhos, alcançável a pé a partir da porta de casa.
-        private bool FindSpot(BuildingReveal building, Vector3 from, out Vector3 spot)
+        internal bool FindSpot(BuildingReveal building, Vector3 from, out Vector3 spot, float step = SpotStep, Predicate<Vector3> free = null)
         {
             spot = from;
             Bounds room = building.EntryBounds;
             Vector3 scale = building.transform.lossyScale;
-            float stepX = SpotStep / Mathf.Max(.01f, Mathf.Abs(scale.x)), stepZ = SpotStep / Mathf.Max(.01f, Mathf.Abs(scale.z));
+            float stepX = step / Mathf.Max(.01f, Mathf.Abs(scale.x)), stepZ = step / Mathf.Max(.01f, Mathf.Abs(scale.z));
             var found = new List<(float Score, Vector3 Point)>();
             for (float x = room.min.x + stepX * .5f; x < room.max.x; x += stepX)
                 for (float z = room.min.z + stepZ * .5f; z < room.max.z; z += stepZ)
                 {
-                    Vector3 sample = building.transform.TransformPoint(new Vector3(x, room.center.y, z));
-                    if (!NavMesh.SamplePosition(sample, out NavMeshHit hit, 1.2f, RoutineAreas) || Flat(hit.position - sample) > .3f ||
-                        !building.ContainsPoint(hit.position) || !Vacant(hit.position) || !Covered(hit.position)) continue;
+                    // Rente ao piso, como em CompanionParty.FreeArea: do meio de um cômodo alto não se acha o chão.
+                    Vector3 sample = building.transform.TransformPoint(new Vector3(x, room.min.y + .3f, z));
+                    if (!NavMesh.SamplePosition(sample, out NavMeshHit hit, .6f, RoutineAreas) || Flat(hit.position - sample) > .3f ||
+                        !building.ContainsPoint(hit.position) || !Vacant(hit.position) || !Covered(hit.position) ||
+                        free != null && !free(hit.position)) continue;
                     float wall = NavMesh.FindClosestEdge(hit.position, out NavMeshHit edge, RoutineAreas) ? edge.distance : 0f;
                     if (wall < WallClearance) continue;
                     // Longe da porta de casa: quem chega depois ainda precisa entrar.

@@ -26,6 +26,7 @@ namespace Freyja.Prototype
         private const float LostDistance = 15f, StuckSeconds = 3f, RejoinRest = .5f;
         private const float StandingPace = .3f;
         // Na chuva, com Nilo parado, os dois esperam sob o telhado mais próximo (spec 245).
+        private const float RoomStep = .45f, NiloSpace = 1.1f;
         private const float RoofDistance = 12f, RoofDelay = 1.2f, RoofPace = 5.2f, RoofMoved = 1.5f;
         /// <summary>Área livre, em m², para três pessoas entrarem sem travar a passagem.</summary>
         internal const float RoomForThree = 11f;
@@ -436,6 +437,7 @@ namespace Freyja.Prototype
         }
 
         // Nilo parou, ou entrou onde os três não cabem: quem está na chuva procura um telhado. Sem nenhum, fica com ele.
+        // Na chuva vale entrar também na casa apertada: o corpo deles não barra Nilo.
         private bool WaitUnderRoof(Companion friend, Vector3 nilo)
         {
             if (!IslandWeather.Raining || !Waiting && Time.time < stillSince + RoofDelay)
@@ -444,14 +446,19 @@ namespace Freyja.Prototype
                 return false;
             }
             Vector3 from = !Waiting ? nilo : friend.HasPost ? friend.Post : friend.RoofSought ? friend.RoofFrom : friend.Root.position;
-            if (!friend.RoofSought || CompanionTrail.Flat(from - friend.RoofFrom).magnitude > RoofMoved)
+            // Nilo parou em cima do lugar de um deles.
+            bool pressed = Waiting && friend.HasRoof && player.PlanarVelocity.magnitude < StandingPace && Crowds(friend.Roof, nilo, NiloSpace * .6f);
+            if (pressed || !friend.RoofSought || CompanionTrail.Flat(from - friend.RoofFrom).magnitude > RoofMoved)
             {
                 friend.RoofSought = true;
                 friend.HasRoof = false;
                 friend.RoofFrom = from;
                 friend.RoofRadius = 1.2f;
+                if (Waiting && place != null)
+                    friend.HasRoof = scenes.Shelter.FindSpot(place, friend.Root.position, out friend.Roof, RoomStep,
+                        spot => !Crowds(spot, nilo, NiloSpace) && !TakenRoof(friend, spot));
                 // Já está abrigado: não troca de lugar.
-                if (scenes.Shelter.Covered(friend.Root.position) &&
+                if (!friend.HasRoof && scenes.Shelter.Covered(friend.Root.position) &&
                     CompanionTrail.Flat(friend.Root.position - from).magnitude <= RoofDistance)
                 {
                     friend.HasRoof = true;
@@ -467,6 +474,9 @@ namespace Freyja.Prototype
             WalkTo(friend, friend.Roof, RoofPace);
             return true;
         }
+
+        private static bool Crowds(Vector3 spot, Vector3 nilo, float space) =>
+            Mathf.Abs(spot.y - nilo.y) < 1f && CompanionTrail.Flat(spot - nilo).magnitude < space;
 
         private bool FindRoof(Companion friend)
         {

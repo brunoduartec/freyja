@@ -28,5 +28,5 @@ Risco principal: casas pequenas com família grande e portas estreitas. O levant
 - A altura da testa e a frente do cabelo ou do chapéu são medidas uma vez por morador, na malha deformada. A pose acompanha a cabeça.
 - Mão deitada em viseira sobre a testa. Quem tem braço curto, como Tomás, põe a palma diante do rosto.
 - `RainShelter` ergue as mãos de quem corre ao ar livre e as baixa sob o telhado. Enquanto corre, o morador não oferece conversa a Nilo.
-- `CompanionParty` cuida de Lara e Breno. Com Nilo parado por 1,2 s, ou num lugar em que os três não cabem, eles procuram telhado até 12 m, em anéis. Voltam quando ele anda.
+- `CompanionParty` cuida de Lara e Breno. Com Nilo parado por 1,2 s, ou num lugar em que os três não cabem, eles procuram telhado até 12 m, em anéis. Voltam quando ele anda. Na casa apertada, entram com ele enquanto chove, e a regra da spec 244 de esperar fora vale só no tempo seco.
 - Mãos baixas na conversa com Nilo e na passagem da mina.

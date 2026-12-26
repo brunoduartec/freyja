@@ -22,6 +22,7 @@
 - [x] T011 `CompanionParty`: mãos no rosto ao lado de Nilo e espera sob telhado a até 12 m.
 - [x] T012 Pose conferida fora do Unity, na malha dos 31 moradores.
 - [x] T016 Correção do teste do Bruno em Play Mode (26/12): Breno seguia com as mãos no rosto dentro de casa. O interior agora conta como coberto, e a mudança vale também para a escolha dos abrigos. Falta confirmar no Unity.
+- [x] T017 Correção do segundo teste (26/12): Lara e Breno esperavam na chuva fora da casa apertada e agora entram. A busca de lugar dentro das casas parte do piso, porque falhava em cômodo alto e deixava moradores sem abrigo. Falta confirmar no Unity.
 - [ ] T013 Compilação e Console no Unity.
 - [ ] T014 Play Mode, na câmera do jogo: 7 moradores correndo, com Tomás, Bia, Duda, Breno (aba), Artur e Teresa.
 - [ ] T015 Play Mode com Lara e Breno: Nilo parado perto e longe de telhado, dentro de casa pequena e em conversa.

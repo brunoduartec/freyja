@@ -37,5 +37,5 @@ Guarda-chuva, capa, roupa molhada, poças, animais, falas sobre a chuva e chuva 
 ## Decidido em 26/12
 
 1. **Quando chove?** Uma vez por dia, em hora sorteada, por 2 horas do jogo (cerca de 3 minutos de dia). Nunca na M01 nem durante cenas.
-2. **Lara e Breno**, que andam com Nilo? Continuam com ele, protegendo o rosto. Se Nilo para, esperam no telhado mais próximo, a até 12 m. Sem telhado perto, ficam com ele, e essa é a única exceção ao “nunca tomar chuva”.
+2. **Lara e Breno**, que andam com Nilo? Continuam com ele, protegendo o rosto. Se Nilo para, esperam no telhado mais próximo, a até 12 m. Sem telhado perto, ficam com ele, e essa é a única exceção ao “nunca tomar chuva”. Se ele entra numa casa apertada, entram também (print do Bruno, 26/12).
 3. **Casa sem interior utilizável**, se o levantamento achar alguma? O morador vai para o lugar coberto mais próximo.
