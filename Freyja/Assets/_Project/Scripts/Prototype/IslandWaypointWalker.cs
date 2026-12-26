@@ -416,6 +416,13 @@ namespace Freyja.Prototype
             }
         }
 
+        // Count real runtime seconds while running; pause the watchdog when game time is paused.
+        // Depois de um congelamento, o quadro traz de uma vez todo o tempo parado: sem o teto, quem anda falharia sem ter tido como andar.
+        internal static float WatchdogSeconds(float timeScale, float unscaled, float longest) =>
+            timeScale > 0f ? Mathf.Min(unscaled, longest) : 0f;
+
+        private static float WatchdogStep => WatchdogSeconds(Time.timeScale, Time.unscaledDeltaTime, Time.maximumDeltaTime);
+
         private void FinishMove(WaypointMoveStatus status, string reason)
         {
             EndPassage(this);
@@ -453,8 +460,7 @@ namespace Freyja.Prototype
             if (moveStatus != WaypointMoveStatus.Running)
                 return;
 
-            // Count real runtime seconds while running; pause the watchdog when game time is paused.
-            float deltaTime = Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f;
+            float deltaTime = WatchdogStep;
             elapsedSeconds += deltaTime;
             if (destination == null)
             {

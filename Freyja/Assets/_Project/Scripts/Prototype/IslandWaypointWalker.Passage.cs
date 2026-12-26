@@ -151,7 +151,7 @@ namespace Freyja.Prototype
         {
             if (passage == null) return false;
             Passage current = passage;
-            float deltaTime = Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f;
+            float deltaTime = WatchdogStep;
             IslandWaypointWalker yielder = current.Yielder;
             if (!yielder.CanStepAside() || !agent.enabled || !agent.isOnNavMesh ||
                 (destination == null && IsWalking))

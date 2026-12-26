@@ -83,7 +83,7 @@ namespace Freyja.Prototype.Missions
         {
             Dialogue.OpenScreen(new PaperScreen("Registro de hoje", "Todos os nomes riscados na folha de Artur estão nesta conta.",
                 "Em terra, de manhã: 33.", "Trinta da ilha. Três do bote que a tempestade trouxe.", "Caio Marçal, no cais desde cedo.", "Partidas de hoje: nenhuma."));
-            Dialogue.Note(Compared, false, "Registro do cais", "Galpão do cais",
+            Dialogue.Note(Compared, false, "Registro do cais", "Armazém do cais",
                 "O registro conta em terra, hoje, a gente que Artur riscou na folha. Caio é um deles. Ninguém partiu.");
         }
 

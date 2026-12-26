@@ -12,17 +12,18 @@ namespace Freyja.Prototype.Cinematics
     [DisallowMultipleComponent]
     public sealed class WorldEventDirector : MonoBehaviour
     {
-        private const float CheckSeconds = .25f;
+        private const float CheckSeconds = .25f, RetrySeconds = 5f;
 
         private readonly List<WorldEvent> waiting = new List<WorldEvent>();
         private readonly List<WorldEvent> running = new List<WorldEvent>();
+        private readonly Dictionary<WorldEvent, float> startedAt = new Dictionary<WorldEvent, float>();
         private readonly HashSet<WorldEvent> traced = new HashSet<WorldEvent>();
         private CinematicDirector scenes;
         private IslandInterfacePanels panels;
         private CoastalDayNight clock;
         private NpcWorldRuntimeDriver routines;
         private LizardPatrol lizard;
-        private float nextCheck;
+        private float nextCheck, nextRetry;
 
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time)
         {
@@ -65,6 +66,7 @@ namespace Freyja.Prototype.Cinematics
                 if (!happening.Starts(scenes.HasPlayed(happening.After), scenes.IsPlaying, clock.Hour)) continue;
                 waiting.RemoveAt(i);
                 running.Add(happening);
+                startedAt[happening] = clock.Hour;
                 if (routines != null) routines.RaiseForToday(happening.Flag);
                 if (lizard != null && happening.LizardRadius > 0f)
                     lizard.StayNear(happening.LizardPosition, happening.LizardRadius, panels.Player);
@@ -74,11 +76,28 @@ namespace Freyja.Prototype.Cinematics
                 WorldEvent happening = running[i];
                 // A madrugada também encerra, se o relógio saltar por cima da hora final.
                 bool over = clock.Hour >= happening.UntilHour || clock.Hour < CoastalDayNight.DayStart;
-                if ((over || Arrived(happening)) && traced.Add(happening)) LeaveTrace(happening);
-                if (!over) continue;
+                bool arrived = Arrived(happening);
+                if ((over || arrived || happening.Overdue(startedAt[happening], clock.Hour)) && traced.Add(happening)) LeaveTrace(happening);
+                if (!over)
+                {
+                    if (!arrived) SendAgain(happening);
+                    continue;
+                }
                 running.RemoveAt(i);
                 if (lizard != null && happening.LizardRadius > 0f) lizard.Roam();
             }
+        }
+
+        // A rotina dá por encerrada a atividade cuja caminhada falhou e só tentaria outra vez na próxima troca de turno.
+        private void SendAgain(WorldEvent happening)
+        {
+            if (Time.unscaledTime < nextRetry || !scenes.Free) return;
+            Animator model = panels.Dialogue.ResidentModel(happening.Resident);
+            var walker = model != null ? model.GetComponentInParent<IslandWaypointWalker>() : null;
+            if (walker == null || walker.MoveStatus != WaypointMoveStatus.Failed) return;
+            nextRetry = Time.unscaledTime + RetrySeconds;
+            if (walker.TryGetComponent(out NpcActivityController routine) && routine.isActiveAndEnabled &&
+                !routine.Suspended && routine.CurrentIntent != null) routine.Resume(routine.CurrentIntent);
         }
 
         private static void LeaveTrace(WorldEvent happening)

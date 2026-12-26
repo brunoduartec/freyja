@@ -78,7 +78,7 @@ namespace Freyja.Prototype.Missions
         {
             Talk("Rosa Marçal", "A Celina deixou a rede daquele jeito em que dia?",
                 "Antes de clarear, um barco encostou. Uma mulher pediu socorro. Depois ouvi o galo. Pra mim foi aquele canto que levou a Celina. A data tá no registro do cais. Nunca consegui abrir.",
-                Date, () => Dialogue.HasEntry("Celina"), () => { Dialogue.Reveal("Galpão do cais"); Follow(); });
+                Date, () => Dialogue.HasEntry("Celina"), Follow);
             Talk("Joaquim Neves", "O registro conta trinta e um naquela manhã.",
                 "Trinta e um. Eu lembro de uma mulher pedindo socorro. Quem foi acudir? A Maura. Dessa parte o pessoal daqui esquece quando conta a história.",
                 Maura, () => Dialogue.HasEntry(Register), Hear);
@@ -107,7 +107,7 @@ namespace Freyja.Prototype.Missions
             Dialogue.OpenScreen(new PaperScreen("Registro do cais", "A mulher pisou no cais antes de o sol nascer. A criança, no convés, não entrou na conta.",
                 "Barco sem nome, antes do sol. Uma mulher pediu socorro no cais.", "A criança ficou no convés. Não contar.", "Em terra, de manhã: 31.",
                 "~Rede da Celina, entrega sexta.", "De tarde, a mulher voltou a bordo.", "Em terra, de tarde: 30.", "Daqui em diante, carga se entrega sem desembarque."));
-            if (Dialogue.Note(Register, false, "Registro do cais", "Galpão do cais",
+            if (Dialogue.Note(Register, false, "Registro do cais", "Armazém do cais",
                     "No dia em que Celina se foi, havia 31 pessoas em terra de manhã e 30 à tarde. A mulher do barco pisou no cais antes do sol. A criança ficou a bordo e não contou."))
                 Dialogue.Suppose("Talvez não seja o canto do galo. No dia de Celina, amanheceu com mais de trinta em terra.");
             Follow();
@@ -118,13 +118,13 @@ namespace Freyja.Prototype.Missions
         {
             bool dated = Dialogue.HasEntry(Date), read = Dialogue.HasEntry(Register), earth = earthTaken;
             string next = earth && heardMaura ? Campaign.Day >= 2 && !Scenes.HasPlayed(SamePier) ? "De manhã, do píer, ver até onde André rema." : null
-                : earth ? read ? "Contar a Joaquim o que diz o registro da manhã de Celina." : dated ? "No galpão do cais, procurar no registro o dia de Celina."
+                : earth ? read ? "Contar a Joaquim o que diz o registro da manhã de Celina." : dated ? "No Armazém do cais, procurar no registro o dia de Celina."
                     : "Perguntar a Rosa quando Celina parou a rede."
                 : sided ? "Seguir a galeria norte da mina até a ilhota e falar com Joaquim."
                 : MineOpen ? "Na mina, seguir os vagonetes, a placa e as Três Escoras. A galeria do norte vai para a ilhota."
                 : Dialogue.Has(Crowbar) ? "Soltar as tábuas da mina com o pé de cabra. A boca fica na encosta, abaixo da oficina em ruínas."
                 : read ? "Joaquim, na ilhota, lembra desse tempo. O caminho é pela mina. Procurar uma alavanca na oficina em ruínas."
-                : dated ? "No galpão do cais, procurar no registro o dia de Celina."
+                : dated ? "No Armazém do cais, procurar no registro o dia de Celina."
                 : triedBoards ? "As tábuas que fecham a mina pedem uma alavanca."
                 // A mina é o único caminho até Joaquim, e sem ele não há festa.
                 : Campaign.Day >= 2 ? "Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas." : null;
@@ -141,7 +141,7 @@ namespace Freyja.Prototype.Missions
             if (Dialogue.HasEntry(Register) || !Dialogue.HasEntry(Date))
                 return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas ainda tem ferramenta. Lá em cima, na encosta."),
                     CompanionHints.Says("Breno", "Tábua pregada não sai com a mão. Tem que ser com ferro."));
-            return CompanionHints.Make("M04-registro", CompanionHints.Says("Lara", "O livro do registro fica no galpão do cais. Se a Rosa lembra do dia, é só achar a página."));
+            return CompanionHints.Make("M04-registro", CompanionHints.Says("Lara", "O livro do registro fica no armazém do cais. Se a Rosa lembra do dia, é só achar a página."));
         }
 
         // As tábuas

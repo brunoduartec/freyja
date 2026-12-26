@@ -19,6 +19,8 @@ namespace Freyja.Prototype.Cinematics
         [SerializeField, Min(.5f)] private float reach = 3f;
         [Tooltip("Hora em que o evento termina.")]
         [SerializeField, Range(0f, 24f)] private float untilHour = 19f;
+        [Tooltip("Horas de jogo que a chegada do morador pode levar. Depois disso, o que dependia dela acontece sem ele.")]
+        [SerializeField, Min(0f)] private float patienceHours = 1.5f;
         [Header("Rastro")]
         [SerializeField] private ReadableClue trace;
         [SerializeField] private Vector3 tracePosition;
@@ -43,6 +45,9 @@ namespace Freyja.Prototype.Cinematics
         /// <summary>Começa no mesmo dia da cena, depois que ela devolve o controle e antes da hora final.</summary>
         public bool Starts(bool sceneHappened, bool scenePlaying, float hour) =>
             sceneHappened && !scenePlaying && hour < untilHour;
+
+        /// <summary>O morador demorou demais: a história segue sem ele.</summary>
+        public bool Overdue(float startedAt, float hour) => hour >= startedAt + patienceHours;
 
         public bool Arrived(Vector3 position) => (position - place).sqrMagnitude <= reach * reach;
     }
