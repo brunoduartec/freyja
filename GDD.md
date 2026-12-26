@@ -86,11 +86,15 @@ Fatos aprovados junto: o recibo dos Seixas está atrás da pedra clara da cister
 
 ### Missão dos caranguejos
 
+Nilo encontra um menino correndo atrás de um caranguejo. O menino pede ajuda e só entrega o chapéu depois que Nilo pega os caranguejos pedidos e os leva até ele. Dentro do chapéu está o mapa da mina.
+
 Os caranguejos fazem parte da fauna permanente da costa. Andam alguns passos, se enterram na areia por um tempo e emergem para repetir o percurso.
 
 Um gatilho narrativo, ainda a definir, muda a rotina de um menino. Ele passa a andar de chapéu pela praia atrás de caranguejos. Quando Nilo aceita ajudá-lo, aparecem o cronômetro e o contador de capturas, e toca uma música rápida. O menino pede cinco caranguejos dentro de um tempo a validar em jogo. Ao receber os cinco, entrega o chapéu com a planta da mina. [Ficha da missão](specs/243-missoes-da-campanha/caranguejos.md)
 
 A planta da [gruta](specs/235-dungeon-da-mina/spec.md) vem no chapéu. Tomás conta que o achou na oficina em ruínas.
+
+A [proposta da gruta](specs/235-dungeon-da-mina/spec.md) ainda descreve a planta na oficina em ruínas. Ao retomar a implementação, alinhar a obtenção do mapa à missão.
 
 ## Mapa e elenco
 
