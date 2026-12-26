@@ -13,9 +13,10 @@ using UnityEngine.SceneManagement;
 namespace Freyja.Debugging
 {
     /// <summary>
-    /// Teste de brilho: piso do cais molhado e ferragem metálica nos lampiões próximos. F6 abre o painel.
-    /// Desligado por padrão. Só usa MaterialPropertyBlock, então nenhum material ou cena é alterado.
+    /// Teste de brilho e chuva: piso do cais molhado, ferragem metálica nos lampiões próximos e chuva forte
+    /// (<see cref="HeavyRain"/>). F6 abre o painel. Desligado por padrão; nenhum material ou cena é alterado.
     /// </summary>
+    [DefaultExecutionOrder(200)] // o reflexo do céu vem depois de HeavyRain fechar o céu
     [DisallowMultipleComponent]
     public sealed class WetPierProof : MonoBehaviour
     {
@@ -44,6 +45,13 @@ namespace Freyja.Debugging
         private float metalSmoothness = 0.55f, metallic = 0.85f;
         // No metal a cor vira a cor do reflexo; o marrom-escuro original refletiria quase nada.
         private Color metalColor = new Color(0.46f, 0.39f, 0.32f);
+
+        private HeavyRain rain;
+#if UNITY_EDITOR
+        private const int VideoRate = 30;
+        private const float VideoSeconds = 6f;
+        private UnityEditor.Media.MediaEncoder recorder;
+#endif
 
         private CaisSessionController session;
         private bool panelOpen, capturing, restoreCapture;
@@ -80,14 +88,21 @@ namespace Freyja.Debugging
             new GameObject("Teste do cais molhado").AddComponent<WetPierProof>();
         }
 
-        private void Awake() => block = new MaterialPropertyBlock();
+        private void Awake()
+        {
+            block = new MaterialPropertyBlock();
+            rain = gameObject.AddComponent<HeavyRain>();
+        }
 
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.f6Key.wasPressedThisFrame && !capturing)
                 SetPanelOpen(!panelOpen);
+        }
 
+        private void LateUpdate()
+        {
             if (probe == null || !probe.enabled || Time.unscaledTime < nextProbe) return;
             nextProbe = Time.unscaledTime + ProbeSeconds;
             probe.RenderProbe();
@@ -95,7 +110,10 @@ namespace Freyja.Debugging
 
         private void OnDisable()
         {
+            StopRecording();
+            capturing = false;
             SetPanelOpen(false);
+            if (rain != null) rain.Raining = false;
             wet = polished = false;
             Apply();
             if (probe != null) Destroy(probe.gameObject);
@@ -234,6 +252,13 @@ namespace Freyja.Debugging
             if (!QualitySettings.realtimeReflectionProbes)
                 GUILayout.Label("Esta qualidade não atualiza o reflexo do céu.");
 
+            bool raining = GUILayout.Toggle(rain.Raining, "Chuva forte");
+            if (raining != rain.Raining) SetRain(raining);
+            rain.Amount = Slider("Quantidade", rain.Amount, 0.3f, 1.6f);
+            rain.Opacity = Slider("Traço", rain.Opacity, 0.1f, 1f);
+            rain.Wind = Slider("Vento", rain.Wind, 0f, 8f);
+            rain.Overcast = Slider("Céu fechado", rain.Overcast, 0f, 1f);
+
             GUI.changed = false;
             wet = GUILayout.Toggle(wet, "Piso molhado");
             wetSmoothness = Slider("Brilho", wetSmoothness, 0f, 0.95f);
@@ -253,6 +278,7 @@ namespace Freyja.Debugging
                 if (GUILayout.Button("Soltar hora")) clock.ReleaseHour();
                 GUILayout.EndHorizontal();
                 if (GUILayout.Button("Capturar antes e depois")) StartCoroutine(Capture(clock));
+                if (GUILayout.Button("Gravar a chuva (prints e vídeo)")) StartCoroutine(CaptureRain(clock));
             }
             GUI.DragWindow();
         }
@@ -266,14 +292,96 @@ namespace Freyja.Debugging
             return value;
         }
 
+        // O piso acompanha a chuva; depois dá para mudar só um dos dois.
+        private void SetRain(bool on)
+        {
+            rain.Raining = on;
+            wet = on;
+            Apply();
+        }
+
+        private static string OutputFolder(string name)
+        {
+            string root = Application.isEditor ? Path.Combine(Application.dataPath, "..", "..", "output") : Application.persistentDataPath;
+            string folder = Path.GetFullPath(Path.Combine(root, name));
+            Directory.CreateDirectory(folder);
+            return folder;
+        }
+
+        // Dia e noite com a câmera do jogo: print sem chuva, print com chuva e, no Editor, um vídeo curto sem som.
+        private IEnumerator CaptureRain(CaisVisualProof clock)
+        {
+            capturing = true;
+            bool wasRaining = rain.Raining, wasWet = wet;
+            string folder = OutputFolder("Chuva");
+            foreach (float hour in new[] { 12f, 22f })
+            {
+                string moment = Path.Combine(folder, hour < 18f ? "Dia" : "Noite");
+                clock.HoldHour(hour);
+                foreach (bool on in new[] { false, true })
+                {
+                    SetRain(on);
+                    yield return new WaitForSeconds(SettleSeconds * 2f);
+                    ScreenCapture.CaptureScreenshot(moment + (on ? "-Chuva.png" : "-Seco.png"));
+                    yield return null;
+                    yield return null;
+                }
+#if UNITY_EDITOR
+                yield return Record(moment + "-Chuva.mp4");
+#endif
+            }
+            clock.ReleaseHour();
+            rain.Raining = wasRaining;
+            wet = wasWet;
+            Apply();
+            capturing = false;
+            message = "Chuva gravada em " + folder;
+            Debug.Log("WetPierProof: " + message);
+        }
+
+#if UNITY_EDITOR
+        private IEnumerator Record(string path)
+        {
+            yield return new WaitForEndOfFrame();
+            int width = Screen.width & ~1, height = Screen.height & ~1; // H.264 exige lados pares
+            recorder = new UnityEditor.Media.MediaEncoder(path, new UnityEditor.Media.VideoTrackAttributes
+            {
+                frameRate = new UnityEditor.Media.MediaRational(VideoRate),
+                width = (uint)width,
+                height = (uint)height,
+                includeAlpha = false,
+                bitRateMode = UnityEditor.VideoBitrateMode.High
+            });
+            Time.captureFramerate = VideoRate;
+            var frame = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            for (int i = 0; i < VideoRate * VideoSeconds; i++)
+            {
+                yield return new WaitForEndOfFrame();
+                frame.ReadPixels(new Rect(0f, 0f, width, height), 0, 0, false);
+                frame.Apply(false);
+                recorder.AddFrame(frame);
+            }
+            Destroy(frame);
+            StopRecording();
+        }
+#endif
+
+        private void StopRecording()
+        {
+#if UNITY_EDITOR
+            if (recorder == null) return;
+            recorder.Dispose();
+            recorder = null;
+            Time.captureFramerate = 0;
+#endif
+        }
+
         // Quatro imagens com a câmera do jogo: dia e noite, sem e com o efeito.
         private IEnumerator Capture(CaisVisualProof clock)
         {
             capturing = true;
             bool wasWet = wet, wasPolished = polished;
-            string root = Application.isEditor ? Path.Combine(Application.dataPath, "..", "..", "output") : Application.persistentDataPath;
-            string folder = Path.GetFullPath(Path.Combine(root, "CaisMolhado"));
-            Directory.CreateDirectory(folder);
+            string folder = OutputFolder("CaisMolhado");
             foreach (float hour in new[] { 12f, 22f })
             {
                 clock.HoldHour(hour);
