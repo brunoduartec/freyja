@@ -93,15 +93,20 @@ namespace Freyja.Prototype
         /// <summary>Uma missão diz quando ele ainda foge de quem chega perto (spec 243).</summary>
         internal Func<bool> Shy;
 
-        internal bool InReach(Vector3 player)
+        internal bool InReach(Vector3 player) => Takeable && (Position - player).sqrMagnitude <= Reach * Reach;
+
+        /// <summary>Ele se deixa pegar agora, por quem chegar perto.</summary>
+        internal bool Takeable
         {
-            if (lizard == null || clock == null) return false;
-            Vector3? garden = Place;
-            if (!garden.HasValue || spent || !CanBeTaken(true, Held, clock.Hour)) return false;
-            // Conduzido por uma missão, é ela quem diz se ele se deixa pegar, onde estiver.
-            if (Shy != null) return !Shy() && (Position - player).sqrMagnitude <= Reach * Reach;
-            return (Position - garden.Value).sqrMagnitude <= GardenRadius * GardenRadius &&
-                (Position - player).sqrMagnitude <= Reach * Reach;
+            get
+            {
+                if (lizard == null || clock == null) return false;
+                Vector3? garden = Place;
+                if (!garden.HasValue || spent || !CanBeTaken(true, Held, clock.Hour)) return false;
+                // Conduzido por uma missão, é ela quem diz se ele se deixa pegar, onde estiver.
+                if (Shy != null) return !Shy();
+                return (Position - garden.Value).sqrMagnitude <= GardenRadius * GardenRadius;
+            }
         }
 
         /// <summary>Na primeira vez toca a cena; nas outras ele sobe direto.</summary>

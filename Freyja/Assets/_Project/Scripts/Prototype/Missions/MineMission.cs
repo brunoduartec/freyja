@@ -65,7 +65,7 @@ namespace Freyja.Prototype.Missions
                 "Metal", after: Follow, range: 2f, scale: 1.25f);
             Spot(Boards, 2.3f, BoardsLabel, PullPlank, reaching: true).Thing = () => MineOpen ? null : boards[planks - 1];
             Spot(Inside, 2f, BoardsLabel, PullPlank, reaching: true);
-            Spot(Book, 1.9f, () => Board.Get<LureMission>().ToCompare ? null : "Ler o registro antigo", ReadRegister);
+            Spot(Book, 1.9f, () => Board.Get<LureMission>().ToCompare ? null : "Ler o registro antigo", ReadRegister).Thing = () => Dialogue.UsePropNear(Book);
             Spot(NoteAt, 1.8f, () => "Ler a nota do mineiro", ReadNote, reaching: true);
             LayTracks();
             PrepareTalk();
@@ -269,7 +269,7 @@ namespace Freyja.Prototype.Missions
             blocker.GetComponent<BoxCollider>().size = new Vector3(1f, 2f, 3.9f);
             mine.Acrescentar(blocker, false);
             Tip();
-            Spot(() => wagon.transform.position + Vector3.up * .4f, 2.4f, WagonLabel, PushWagon, reaching: true);
+            Spot(() => wagon.transform.position + Vector3.up * .4f, 2.4f, WagonLabel, PushWagon, reaching: true).Thing = () => wagon.transform;
             Point();
         }
 
@@ -305,7 +305,7 @@ namespace Freyja.Prototype.Missions
             levers[index] = bar.transform;
             Quaternion rest = bar.transform.rotation;
             bar.transform.rotation = rest * Quaternion.Euler(0f, 0f, 34f);
-            Spot(place + Vector3.up * .8f, 1.7f, () => sided ? null : label, () =>
+            MissionSpot lever = Spot(place + Vector3.up * .8f, 1.7f, () => sided ? null : label, () =>
             {
                 if (rolling)
                 {
@@ -317,6 +317,7 @@ namespace Freyja.Prototype.Missions
                 StartCoroutine(Swing(bar.transform, rest * Quaternion.Euler(0f, 0f, turned[index] ? -34f : 34f)));
                 Point();
             }, reaching: true);
+            lever.Thing = () => bar.transform;
         }
 
         private static IEnumerator Swing(Transform bar, Quaternion to)

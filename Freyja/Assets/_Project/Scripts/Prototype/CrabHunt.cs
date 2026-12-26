@@ -149,6 +149,9 @@ namespace Freyja.Prototype
         /// <summary>O caranguejo que o jogador pega se agir agora, ou nulo.</summary>
         internal ShoreCrab InReach => Running && !Paused ? colony.Nearest(panels.Player.position, settings.Reach) : null;
 
+        /// <summary>Os da praia enquanto dá para pegar, ou nulo.</summary>
+        internal System.Collections.Generic.IReadOnlyList<ShoreCrab> Loose => Running && !Paused ? colony.Crabs : null;
+
         internal bool TryCatch()
         {
             ShoreCrab crab = InReach;

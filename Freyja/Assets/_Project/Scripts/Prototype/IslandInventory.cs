@@ -37,6 +37,13 @@ namespace Freyja.Prototype
             return nearest;
         }
 
+        internal void GatherHighlights(List<HighlightCandidate> into)
+        {
+            if (pickups == null) return;
+            foreach (var pickup in pickups)
+                if (CanCollect(pickup)) into.Add(new HighlightCandidate(pickup.transform, pickup.transform.position, true));
+        }
+
         private bool CanCollect(InventoryPickup pickup) =>
             pickup != null && pickup.isActiveAndEnabled && pickup.IsConfigured && !collected.Contains(pickup.PickupId);
 

@@ -166,14 +166,17 @@ namespace Freyja.Prototype
             }
         }
 
-        /// <summary>O objeto que <see cref="ExplorationActionLabel"/> anuncia, para o contorno; nulo para pessoas e assentos.</summary>
+        /// <summary>O objeto que <see cref="ExplorationActionLabel"/> anuncia, para o contorno; nulo para pessoas.</summary>
         internal Transform ExplorationTarget
         {
             get
             {
-                if (!CanExplore || activeUse != null || CrabInReach || lizardFirst) return null;
+                if (!CanExplore || activeUse != null) return null;
+                if (CrabInReach) return Crabs.InReach.transform;
+                if (lizardFirst) return Lizard.Animal.transform;
                 if (nearbySpot?.Label != null) return nearbySpot.Thing?.Invoke();
-                return nearbyPickup != null ? nearbyPickup.transform : null;
+                if (nearbyPickup != null) return nearbyPickup.transform;
+                return nearbyUse?.Prop;
             }
         }
 

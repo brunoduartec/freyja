@@ -54,7 +54,7 @@ namespace Freyja.Prototype.Missions
                 flat[i] = Quaternion.LookRotation(Ground(seats[i] + way * .15f) - Ground(seats[i] - way * .15f));
                 Lay(i, 0f);
                 Spot(seats[i], 1.5f, () => !active || Trapped && !shut[index] ? null : shut[index] ? index == Mouth && nina ? null : "Abrir a tampa" : "Fechar a tampa",
-                    () => Toggle(index), reaching: true);
+                    () => Toggle(index), reaching: true).Thing = () => lids[index];
             }
             alert = Put("Marcador", Line[0], 0f, null, .8f);
             Glow(alert);

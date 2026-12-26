@@ -48,21 +48,22 @@ namespace Freyja.Prototype.Missions
 
         protected override void Prepare()
         {
-            Put("Degrau", Step).AddComponent<BoxCollider>();
+            GameObject step = Put("Degrau", Step);
+            step.AddComponent<BoxCollider>();
             foreach (Stone each in stones)
             {
                 Stone stone = each;
                 stone.Rest = Ground(stone.Rest);
                 stone.Body = Put("Pedra_" + stone.Shape, stone.Rest, 25f).transform;
-                Spot(() => stone.Body.position, 1.7f, () => held == null && !busy && !stone.Set && !Board.Get<VoiceMission>().Listening ? $"Pegar a pedra {stone.Shape.ToString().ToLowerInvariant()}" : null, () => Lift(stone), reaching: true);
+                Spot(() => stone.Body.position, 1.7f, () => held == null && !busy && !stone.Set && !Board.Get<VoiceMission>().Listening ? $"Pegar a pedra {stone.Shape.ToString().ToLowerInvariant()}" : null, () => Lift(stone), reaching: true).Thing = () => stone.Body;
             }
             for (int i = 0; i < Gaps.Length; i++)
             {
                 int gap = i;
                 Spot(Gap(i) + Vector3.up * .2f, Reach, () => busy || held == null || stones.Any(stone => stone.Set && stone.Shape == Gaps[gap].Shape) ? null
-                    : $"Encaixar no vão {Gaps[gap].Shape.ToString().ToLowerInvariant().Replace("quadrada", "quadrado").Replace("redonda", "redondo")}", () => StartCoroutine(Try(gap)), reaching: true);
+                    : $"Encaixar no vão {Gaps[gap].Shape.ToString().ToLowerInvariant().Replace("quadrada", "quadrado").Replace("redonda", "redondo")}", () => StartCoroutine(Try(gap)), reaching: true).Thing = () => step.transform;
             }
-            Spot(Step + Vector3.up * .3f, 1.7f, () => !firm && !busy && Placed == Gaps.Length ? Dialogue.Has(Wedge) ? "Travar com a cunha" : "Examinar o degrau" : null, Lock, reaching: true);
+            Spot(Step + Vector3.up * .3f, 1.7f, () => !firm && !busy && Placed == Gaps.Length ? Dialogue.Has(Wedge) ? "Travar com a cunha" : "Examinar o degrau" : null, Lock, reaching: true).Thing = () => step.transform;
 
             Talk("Ivo Batista", Task,
                 "Pode. São três pedras, e cada uma só aceita o vão dela. A cunha que trava a última está com Mauro, na horta. Sem ela, o degrau volta a dançar.", null,

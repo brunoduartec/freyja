@@ -113,6 +113,14 @@ namespace Freyja.Prototype
             }
         }
 
+        /// <summary>Aviso e papéis soltos, para o contorno fraco.</summary>
+        internal void GatherHighlights(List<HighlightCandidate> into)
+        {
+            if (boardingNotice != null) into.Add(new HighlightCandidate(boardingNotice, boardingNotice.position, true));
+            foreach (ReadableClue clue in ReadableClue.Active)
+                into.Add(new HighlightCandidate(clue.transform, clue.transform.position, true));
+        }
+
         private bool NoticeInReach => boardingNotice != null &&
             (player.position - boardingNotice.position).sqrMagnitude <= inspectionRange * inspectionRange;
 
