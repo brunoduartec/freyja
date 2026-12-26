@@ -9,7 +9,8 @@ using UnityEngine.Rendering;
 namespace Freyja.Debugging
 {
     /// <summary>
-    /// Chuva forte em volta da câmera: traços inclinados pelo vento, respingos onde a gota bate, céu fechado e som.
+    /// Chuva forte em volta da câmera: traços inclinados pelo vento, respingos onde a gota bate, céu fechado,
+    /// raios, trovões e som.
     /// Ligada pelo painel F6 (<see cref="WetPierProof"/>). Luz e céu mudam só no quadro; CoastalDayNight os refaz
     /// no Update seguinte, então desligar não deixa resto.
     /// </summary>
@@ -28,6 +29,8 @@ namespace Freyja.Debugging
         private const float Margin = 3f, CutDistance = 8f, RoomMargin = 0.6f;
         private const float NoonSun = 1.16f; // intensidade máxima do sol em CoastalDayNight
         private const int CaveLayer = 11;
+        private const float FlashSeconds = 1.2f, BoltHeight = 30f, BoltClearance = 6f;
+        private const int BoltPoints = 14;
         private const MeshUpdateFlags Quiet = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices |
             MeshUpdateFlags.DontNotifyMeshUsers;
 
@@ -64,6 +67,7 @@ namespace Freyja.Debugging
         public float Opacity { get; set; } = 0.42f;
         public float Wind { get; set; } = 3.5f;
         public float Overcast { get; set; } = 1f;
+        public float StrikesPerMinute { get; set; } = 4f;
 
         private readonly Drop[] drops = new Drop[MaxDrops];
         private readonly Vertex[] vertices = new Vertex[MaxVertices];
@@ -76,6 +80,12 @@ namespace Freyja.Debugging
         private GrutaDaMina cave;
         private float seaLevel = DefaultSeaLevel;
         private float weight, daylight = 1f;
+
+        private readonly Vector3[] bolt = new Vector3[BoltPoints];
+        private float strikeAge = FlashSeconds, nextStrike = 3f, flash;
+        private bool strikeRequested, boltInView;
+        private GlobalWindController breeze;
+        private GlobalWindController.Preset calmPreset;
 
         // Região de queda deste quadro, no chão visível.
         private Vector3 center, previousCenter, velocity, heading, right, up, forward;
@@ -120,6 +130,8 @@ namespace Freyja.Debugging
             if (sea != null && sea.TryGetComponent(out Renderer surface)) seaLevel = surface.bounds.max.y;
         }
 
+        private void OnDisable() => ReleaseWind();
+
         private void OnDestroy()
         {
             if (mesh != null) Destroy(mesh);
@@ -131,9 +143,95 @@ namespace Freyja.Debugging
         private void Update()
         {
             weight = Mathf.MoveTowards(weight, Raining ? 1f : 0f, Time.deltaTime / FadeSeconds);
+            BlowWind(Raining && !Suspended);
             if (weight <= 0f || Suspended) return;
             bool indoors = rig != null && rig.OccupiedBuilding != null;
             FreyjaAudio.SetBed("Tempestade", weight * (indoors ? 0.4f : 0.8f), 1f);
+            FreyjaAudio.SetBed("Campo_Vento", weight * (indoors ? 0.25f : 0.6f), 1f);
+        }
+
+        // Rajadas fortes nas plantas e no mar enquanto chove. O vento de antes volta quando a chuva para.
+        private void BlowWind(bool on)
+        {
+            if (!on)
+            {
+                ReleaseWind();
+                return;
+            }
+            if (breeze != null || GlobalWindController.Active == null) return;
+            breeze = GlobalWindController.Active;
+            calmPreset = breeze.CurrentPreset;
+            breeze.CurrentPreset = GlobalWindController.Preset.Strong;
+        }
+
+        private void ReleaseWind()
+        {
+            if (breeze != null) breeze.CurrentPreset = calmPreset;
+            breeze = null;
+        }
+
+        /// <summary>Pede um raio já no próximo quadro.</summary>
+        public void Strike() => strikeRequested = true;
+
+        // Dois clarões por raio, no máximo; os raios ficam a segundos um do outro.
+        private void Thunder(float delta)
+        {
+            strikeAge += delta;
+            if (StrikesPerMinute > 0f && Raining && weight >= 1f) nextStrike -= delta;
+            if (strikeRequested || nextStrike <= 0f && strikeAge >= FlashSeconds)
+            {
+                strikeRequested = false;
+                nextStrike = 60f / Mathf.Max(0.1f, StrikesPerMinute) * Random.Range(0.6f, 1.4f);
+                strikeAge = 0f;
+                boltInView = room == null && PlaceBolt();
+                float volume = room != null ? 0.45f : 0.9f;
+                // Raio à vista estala perto. Sem raio, só o clarão e o ronco que chega depois.
+                if (boltInView) FreyjaAudio.Play("Trovao", AudioBus.Ambient, volume, 0.06f, 0f, 0.3f);
+                else FreyjaAudio.Play("Trovao_Rumor", AudioBus.Ambient, volume, 0.08f, 0f, Random.Range(0.8f, 2.5f));
+            }
+            flash = strikeAge >= FlashSeconds ? 0f : Mathf.Max(Mathf.Exp(-strikeAge * 10f),
+                strikeAge > 0.16f ? 0.85f * Mathf.Exp(-(strikeAge - 0.16f) * 6f) : 0f) * weight;
+        }
+
+        // Cai de preferência no mar, dentro do quadro e nunca em cima de Nilo.
+        private bool PlaceBolt()
+        {
+            bool found = false;
+            Vector3 foot = Vector3.zero;
+            float reach = farDepth - Margin;
+            for (int i = 0; i < 16; i++)
+            {
+                Vector3 aim = center + right * Random.Range(-halfScreenWidth, halfScreenWidth) + heading * Random.Range(-reach, reach);
+                if ((aim - rig.Target.position).sqrMagnitude < BoltClearance * BoltClearance) continue;
+                if (!Physics.Raycast(aim + Vector3.up * BoltHeight, Vector3.down, out RaycastHit hit,
+                        BoltHeight + GroundSearch, solid, QueryTriggerInteraction.Ignore)) continue;
+                bool sea = hit.point.y < seaLevel;
+                if (found && !sea) continue;
+                foot = sea ? new Vector3(hit.point.x, seaLevel, hit.point.z) : hit.point;
+                found = true;
+                if (sea) break;
+            }
+            if (!found) return false;
+            float drift = 0f;
+            for (int i = 0; i < BoltPoints; i++)
+            {
+                bolt[i] = foot + right * drift + Vector3.up * (BoltHeight * i / (BoltPoints - 1f));
+                drift += Random.Range(-0.9f, 0.9f);
+            }
+            return true;
+        }
+
+        private void DrawBolt()
+        {
+            if (!boltInView || !(strikeAge < 0.07f || strikeAge > 0.16f && strikeAge < 0.3f)) return;
+            var core = new Color(1f, 1f, 1f, 1f);
+            var glow = new Color(.62f, .76f, 1f, .28f);
+            for (int i = 1; i < BoltPoints; i++)
+            {
+                Vector3 side = Vector3.Cross(bolt[i] - bolt[i - 1], forward).normalized;
+                Quad(bolt[i - 1] - side * 0.14f, bolt[i - 1] + side * 0.14f, bolt[i] - side * 0.14f, bolt[i] + side * 0.14f, glow, glow);
+                Quad(bolt[i - 1] - side * 0.035f, bolt[i - 1] + side * 0.035f, bolt[i] - side * 0.035f, bolt[i] + side * 0.035f, core, core);
+            }
         }
 
         private void LateUpdate()
@@ -143,9 +241,11 @@ namespace Freyja.Debugging
                 Clear();
                 return;
             }
-            CloseSky(Mathf.SmoothStep(0f, 1f, weight) * Overcast);
             Frame(rig.ViewCamera, rig.Target.position.y);
+            Thunder(Time.deltaTime);
+            CloseSky(Mathf.SmoothStep(0f, 1f, weight) * Overcast);
             Simulate(Time.deltaTime);
+            DrawBolt();
             if (vertexCount == 0) return;
             mesh.SetVertexBufferData(vertices, 0, 0, vertexCount, 0, Quiet);
             mesh.SetSubMesh(0, new SubMeshDescriptor(0, vertexCount / 4 * 6), Quiet);
@@ -170,6 +270,19 @@ namespace Freyja.Debugging
             sun.color = Color.Lerp(sun.color, new Color(.80f, .87f, .96f), amount);
             RenderSettings.ambientSkyColor = Cool(RenderSettings.ambientSkyColor, 0.88f, amount);
             RenderSettings.ambientGroundColor = Cool(RenderSettings.ambientGroundColor, 0.85f, amount);
+
+            if (flash > 0f)
+            {
+                // De noite o sol está sob a ilha: o clarão precisa vir do alto. O relógio o devolve no Update.
+                if (daylight < 0.3f)
+                {
+                    sun.transform.rotation = Quaternion.LookRotation(Vector3.down * 1.2f - right * 0.6f + heading * 0.5f);
+                    sun.shadowStrength = 0.6f;
+                }
+                sun.color = Color.Lerp(sun.color, new Color(.80f, .88f, 1f), flash);
+                sun.intensity += flash * 1.2f;
+                RenderSettings.ambientSkyColor = Color.Lerp(RenderSettings.ambientSkyColor, new Color(.75f, .82f, 1f), flash * 0.6f);
+            }
 
             Vector4 weather = Shader.GetGlobalVector(WeatherId);
             weather.y *= 1f - amount; // sem raios de sol entre as copas
@@ -199,7 +312,8 @@ namespace Freyja.Debugging
             right = eye.right;
             up = eye.up;
             heading = Vector3.ProjectOnPlane(forward, Vector3.up).normalized;
-            velocity = new Vector3(Wind * 0.8f, -FallSpeed, -Wind * 0.6f);
+            // Entre o rumo do vento da ilha e a lateral da câmera, para a inclinação aparecer na tela. Varia com a rajada.
+            velocity = new Vector3(Wind * (0.7f + 0.6f * Mathf.PerlinNoise(Time.time * 0.35f, 0f)), -FallSpeed, 0f);
             room = rig.OccupiedBuilding;
 
             float distance = forward.y < -0.2f ? (ground - eye.position.y) / forward.y : 12f;

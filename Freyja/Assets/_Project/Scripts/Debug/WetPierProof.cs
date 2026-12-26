@@ -257,6 +257,8 @@ namespace Freyja.Debugging
             rain.Amount = Slider("Quantidade", rain.Amount, 0.3f, 1.6f);
             rain.Opacity = Slider("Traço", rain.Opacity, 0.1f, 1f);
             rain.Wind = Slider("Vento", rain.Wind, 0f, 8f);
+            rain.StrikesPerMinute = Slider("Raios/min", rain.StrikesPerMinute, 0f, 10f);
+            if (GUILayout.Button("Raio agora") && rain.Raining) rain.Strike();
             rain.Overcast = Slider("Céu fechado", rain.Overcast, 0f, 1f);
 
             GUI.changed = false;
@@ -326,6 +328,9 @@ namespace Freyja.Debugging
                     yield return null;
                     yield return null;
                 }
+                rain.Strike(); // desenhado no LateUpdate deste mesmo quadro, antes do print
+                ScreenCapture.CaptureScreenshot(moment + "-Raio.png");
+                yield return new WaitForSeconds(SettleSeconds);
 #if UNITY_EDITOR
                 yield return Record(moment + "-Chuva.mp4");
 #endif
@@ -356,6 +361,7 @@ namespace Freyja.Debugging
             var frame = new Texture2D(width, height, TextureFormat.RGBA32, false);
             for (int i = 0; i < VideoRate * VideoSeconds; i++)
             {
+                if (i == VideoRate * 2) rain.Strike();
                 yield return new WaitForEndOfFrame();
                 frame.ReadPixels(new Rect(0f, 0f, width, height), 0, 0, false);
                 frame.Apply(false);
