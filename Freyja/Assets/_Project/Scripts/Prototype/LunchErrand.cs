@@ -96,7 +96,8 @@ namespace Freyja.Prototype
             state = State.Over;
             panels.Dialogue.Inventory.Remove(Item);
             panels.Dialogue.CloseLead(Lead);
-            panels.Dialogue.Announce("Luana levou o almoço ela mesma.");
+            // Diz para onde foi o item: não pode ficar sob o aviso do caderno.
+            panels.Dialogue.Tell("Luana levou o almoço ela mesma.");
         }
     }
 }

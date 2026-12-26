@@ -99,7 +99,7 @@ namespace Freyja.Prototype
 
         internal void ReceiveHat()
         {
-            if (inventory != null) inventory.Give(CrabHunt.HatId, CrabHunt.HatName, speaker != null ? speaker.Name + " · " + TalkPlace : FindNearestLandmark(player.position).Name);
+            if (inventory != null) inventory.Give(CrabHunt.HatId, CrabHunt.HatName, ItemOrigin);
             LeadToCrabs("Examine o chapéu de palha no inventário.");
             noticeAfterTalk = "Recebido: " + CrabHunt.HatName;
         }

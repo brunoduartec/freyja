@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Freyja.Prototype.Missions
 {
@@ -182,6 +183,13 @@ namespace Freyja.Prototype.Missions
             barricade.GetComponent<Renderer>().enabled = false;
             Transform set = Instantiate(Resources.Load<GameObject>("Missions/Mina_Tabuas"), barricade, false).transform;
             for (int i = 0; i < PlankCount; i++) boards[i] = set.Find("Tabua_" + (i + 1));
+            // A malha de navegação foi feita com a boca aberta: o recuo atrás das tábuas sai dela enquanto existirem.
+            var gap = barricade.gameObject.AddComponent<NavMeshObstacle>();
+            gap.shape = NavMeshObstacleShape.Box;
+            gap.center = new Vector3(0f, 1f, -.35f);
+            gap.size = new Vector3(1.9f, 2f, 1.4f);
+            gap.carving = true;
+            gap.carveOnlyStationary = false;
         }
 
         /// <summary>Um estado só para as tábuas, as duas passagens da encosta e a travessia dos moradores. A da ilhota segue livre.</summary>

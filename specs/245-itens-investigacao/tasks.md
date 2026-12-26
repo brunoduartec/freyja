@@ -4,18 +4,22 @@
 
 Aprovada pelo Bruno em 26/12.
 
-Código escrito em 26/12 numa sessão sem Editor. **Falta validar na Unity.**
+Escrita sem Editor e validada na Unity 6000.3 em 26/12, já dentro da main.
 
 - [x] Contorno do objeto anunciado na placa (`InteractionHighlight`): aviso, folha, rastro, marmita fria e itens a pegar.
 - [x] Inventário com seleção, desenho grande, descrição (`InventoryCatalog`) e origem.
 - [x] Luana entrega a marmita depois da pergunta sobre Helena, no dia 1, até as 15h. Ivo recebe e a põe nas pedras (`LunchErrand`).
 - [x] Boia e carretéis fora da `Ilha_Principal`. Os desenhos ficam para a cena de demonstração.
 - [x] Compilação fora da Unity contra os módulos da 2021.3: nenhum erro no código do jogo. Rodaram os testes de dicas e, em separado, as regras da marmita e do inventário.
-- [ ] Compilar na 6000.3, Console limpo e testes de Editor e Play Mode.
-- [ ] Contorno legível de dia e à noite, inclusive na folha caída e com Nilo na frente.
-- [ ] Página do item em 1280×720, 1920×1080 e 2560×1080.
-- [ ] Três caminhos da E01: marmita entregue, na mochila às 16h e nunca pedida.
-- [ ] Pegar, examinar e entregar só com teclado e só com controle.
+- [x] Compila na 6000.3, sem erro novo no Console. Testes de Editor: 496 de 496.
+- [ ] Bateria de testes de Play Mode depois da junção.
+- [x] Contorno legível de dia e à noite, nas tábuas e no pé de cabra.
+- [ ] Contorno na folha caída e com Nilo na frente.
+- [x] Página do item na janela do Editor (867×413), com desenho, texto e origem.
+- [ ] Página do item em 1280×720, 1920×1080 e 2560×1080. O texto parece claro demais em tela pequena.
+- [x] Três caminhos da E01: marmita entregue, na mochila às 16h e nunca pedida. Recomeçar zera. Conserto: às 16h, o aviso do caderno cobria “Luana levou o almoço ela mesma.”
+- [x] Pedir, ver na mochila e entregar só com controle virtual.
+- [ ] O mesmo só com teclado.
 
 ## Etapa 1: diferença da spec
 
@@ -30,43 +34,25 @@ A E01 espera enquanto Nilo leva a marmita e por uma hora do jogo depois da entre
 
 ## Etapa 2 · Fruta
 
-Aprovada pelo Bruno em 26/12.
+Aprovada em 26/12 e **substituída pela isca da [M02](../243-missoes-da-campanha/m02-o-caderno-aberto.md)**, que já estava na main: a fruta fica no chão, o lagarto vem comer e Nilo chega por trás. Duas frutas e duas regras para o mesmo lagarto se anulariam. Cestos, fuga de mãos vazias e fruta na palma da C05 saíram do código. O trabalho continua no commit `4b531459`.
 
-Código e modelos escritos em 26/12 numa sessão sem Editor. **Falta validar na Unity.**
-
-- [x] Fruta e cesto (`Source/Blender/Fruta245`), com a casca da fruta mordida do rastro.
-- [x] Dois cestos que não acabam (`LizardBait`): junto à casa dos Neves, a oeste da porta, e na venda, entre a porta e a banca. Uma fruta por vez.
-- [x] De mãos vazias, o lagarto corre para o outro lado do canteiro e o caderno anota o próximo passo. Com a fruta, a ação vira “Dar a fruta ao lagarto”.
-- [x] A fruta só é gasta quando ele sobe. Depois de uma entrega errada ou do pôr do sol, é preciso outra. Vale nos três dias.
-- [x] Na C05, Nilo oferece a fruta na palma e ela some quando o lagarto chega à mão.
-- [x] Compilação fora da Unity (módulos da 2021.3) sem erro no código do jogo. Rodaram os testes de dicas e, em separado, a regra dos cestos.
-- [ ] Compilar na 6000.3, Console limpo e testes de Editor (`LizardBaitTests`, `CompanionHintsTests`).
-- [ ] Os dois cestos assentados no chão, sem atravessar parede, degrau ou banca. As posições foram calculadas pela cena, não vistas.
-- [ ] Fuga: o lagarto não sai da horta, volta ao passo normal e pode ser alcançado de novo.
-- [ ] C05: a fruta assenta na palma e some no momento certo.
-- [ ] Dias 2 e 3, na cisterna e na parte úmida, com a fruta da venda.
-- [ ] Teclado e controle.
-
-**Tempo.** No dia 1 o cesto fica a 3 m do lagarto. Nos dias 2 e 3, ir à venda e voltar custa cerca de 30 s andando, ou 20 minutos do jogo. É estimativa por distância. A nova tentativa no dia 1 continua cabendo.
-
-**Fuga.** Ele foge quando Nilo tenta pegá-lo, não quando só chega perto. Assim quem conversa com Caio não o espanta sem querer.
-
-**Textos novos**
-
-- Aviso: “O lagarto fugiu das suas mãos vazias.”
-- Próximo passo: “O lagarto foge de mãos vazias. Leve algo para ele comer.”
-- Depois da entrega errada: “O lagarto voltou à horta de Mauro. Volte com outra fruta, durante o dia.”
-- Breno: “Leva uma fruta. Tem cesto na horta do Mauro e na venda.” · “Está na horta do Mauro. Chega perto e dá a fruta.” · “O lagarto voltou para a horta. Vai querer outra fruta.”
+- [ ] Bruno confirma a troca ou pede algo da versão dos cestos, como a fruta também nos dias 2 e 3.
 
 ## Etapa 3 · Pé de cabra
 
-Autorizada em 26/12 e **em andamento**. Só os desenhos estão prontos. Nenhum código foi escrito.
+Feita em 26/12 sobre a [M04](../243-missoes-da-campanha/m04-o-menino-das-estacoes.md), que já tinha a ferramenta na ruína e a boca fechada. **Aguarda avaliação do Bruno.** [Capturas](pe-de-cabra.jpg)
 
-- [x] Barricada separada em quatro tábuas (`Source/Blender/Tabuas245` → `Mina_Tabuas.fbx`) e ícone `InventoryCrowbar.png`. Vistos em render, fora da Unity.
-- [ ] Pé de cabra para pegar entre as ferramentas da ruína, com texto em `InventoryCatalog`.
-- [ ] Barricada ativa no começo: fecha as duas passagens da encosta e a travessia dos moradores (`IslandWaypointWalker.TryMineRoute`).
-- [ ] “Arrancar as tábuas” com a ferramenta e “Examinar as tábuas” sem ela. As tábuas não voltam e a ferramenta fica na mochila.
-- [ ] Dicas de Lara e Breno, insistindo a partir do dia 2, e próximo passo no caderno.
-- [ ] Testes, compilação, Console e Play Mode.
+- [x] As quatro tábuas da barricada saem uma a uma, a inclinada primeiro (`Source/Blender/Tabuas245` → `Resources/Missions/Mina_Tabuas.fbx`).
+- [x] Um só estado (`MineMission.Close`) fecha tábuas, colisor, as duas passagens da encosta e a travessia dos moradores. A da ilhota segue livre. Por dentro também dá para soltar.
+- [x] Lara e Breno paravam atrás das tábuas. O recuo agora sai da malha de navegação enquanto elas existem.
+- [x] Sem a ferramenta: “Pregadas por fora. Preciso de uma alavanca.” O caderno diz o que falta, sem o lugar. Quem aponta a ruína é a dica de Lara.
+- [x] Do dia 2 em diante, com a mina fechada e sem outra pista da M04, o caderno pede para ouvir Joaquim. Antes nada levava o jogador até lá.
+- [x] Contorno nas tábuas e nos itens das missões da 243. Descrição do pé de cabra, da fruta e do chapéu.
+- [x] Play Mode: teclado do começo ao fim; controle no dia 2, com a mina fechada, e abrindo por dentro. Aberta nos dias 2 e 3, sem duplicar, e fechada em partida nova. Dias virados por atalho.
+- [x] Só Joaquim usa a rota da mina, e a agenda o mantém na ilhota. Ele vem à mesa pela cena, não andando.
+- [ ] Campanha a pé até a festa depois da junção. A corrida dos quatro dias da 243 é de antes dela.
+- [ ] Descrição dos demais itens da 243, que hoje mostram só desenho, nome e origem.
 
-**Agendas.** A de Joaquim o mantém na ilhota o dia inteiro. Falta conferir os outros moradores e a cena da mesa.
+## Etapa 4 · Vara e garrafa
+
+Aguarda aprovação.

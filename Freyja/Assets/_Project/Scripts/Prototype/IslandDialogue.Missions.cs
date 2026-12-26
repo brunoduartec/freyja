@@ -97,7 +97,7 @@ namespace Freyja.Prototype
         /// <summary>Guarda um item e avisa. Durante uma conversa, o aviso espera ela acabar.</summary>
         internal void Give(string item, string name, string notice = null)
         {
-            if (inventory != null) inventory.Give(item, name, speaker != null ? speaker.Name + " · " + TalkPlace : FindNearestLandmark(player.position).Name);
+            if (inventory != null) inventory.Give(item, name, ItemOrigin);
             Tell(notice ?? "Guardado: " + name);
         }
 

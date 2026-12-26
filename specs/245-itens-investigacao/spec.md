@@ -13,6 +13,8 @@ Nilo encontra ou recebe um objeto, percebe para que serve e o leva a alguém ou 
 
 ## Etapas (cada uma termina com avaliação)
 
+*26/12, ao juntar com a main: a [243](../243-missoes-da-campanha/spec.md) já tinha a fruta (M02) e o pé de cabra (M04), jogados do começo ao fim. As regras dela valem. A etapa 2 desta spec não entrou, e a 3 completa a M04.*
+
 **1 · Marmita.** Inclui notar, examinar e entregar. Luana entrega a marmita na conversa da M01, no salão, e pede que Nilo a leve a Ivo, na escadaria. Ele agradece, põe a comida de lado e fala da família. Mais tarde, a E01 mostra a marmita fria nas pedras. A entrega é opcional e não segura a M01. Se a E01 começar antes, Luana leva a comida e o item sai do inventário.
 
 **2 · Fruta.** O lagarto foge de quem chega de mãos vazias. A fruta mordida no rastro e a fala de Caio sugerem a isca. Nilo pega uma fruta na horta de Mauro ou na venda, e o lagarto sobe na mão dele (C05). A fruta é gasta. Depois de uma entrega errada, é preciso outra. Elas não acabam.
