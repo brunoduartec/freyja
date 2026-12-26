@@ -93,6 +93,15 @@ namespace Freyja.Prototype.Tests
             Assert.That(CrossingMission.Point(CrossingMission.Length).y, Is.LessThan(CrossingMission.Head.z - 6f), "O caminho passa da cabeça de pedra");
         }
 
+        [TestCase(true, true, true, true, true, TestName = "Na mesma sala, a faísca chama")]
+        [TestCase(true, false, false, false, true, TestName = "Ao ar livre, a faísca chama")]
+        [TestCase(false, true, true, true, false, TestName = "O que ainda não se pega não chama")]
+        [TestCase(true, true, true, false, false, TestName = "O da casa ao lado não chama")]
+        [TestCase(true, false, true, false, false, TestName = "De fora, o da casa fechada não chama")]
+        [TestCase(true, true, false, false, false, TestName = "De dentro, o da rua não chama")]
+        public void SparksOnlyCallToWhatCanBeTaken(bool ready, bool inside, bool kept, bool shared, bool calls) =>
+            Assert.That(MissionItem.Calls(ready, inside, kept, shared), Is.EqualTo(calls));
+
         [Test]
         public void OneBoatNeverEntersTheOther()
         {

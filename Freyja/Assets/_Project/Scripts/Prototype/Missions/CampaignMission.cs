@@ -87,7 +87,9 @@ namespace Freyja.Prototype.Missions
             Func<bool> when = null, Action after = null, float range = 1.8f, float scale = 1f)
         {
             GameObject thing = Put(id, place, turn, null, scale);
-            thing.AddComponent<MissionItem>().Player = Player;
+            MissionItem call = thing.AddComponent<MissionItem>();
+            call.Player = Player;
+            call.Ready = when;
             MissionSpot spot = Spot(() => thing.transform.position, range, () => thing.activeInHierarchy && (when == null || when()) ? action : null, () =>
             {
                 thing.SetActive(false);

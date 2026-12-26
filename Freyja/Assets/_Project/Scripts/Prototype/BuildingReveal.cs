@@ -225,6 +225,19 @@ namespace Freyja.Prototype
             return false;
         }
 
+        /// <summary>Diz se <paramref name="feet"/> está em alguma construção, se alguma guarda <paramref name="thing"/> e se é a mesma.</summary>
+        internal static void Roofs(Vector3 feet, Vector3 thing, out bool inside, out bool kept, out bool shared)
+        {
+            inside = kept = shared = false;
+            foreach (BuildingReveal building in ActiveBuildings)
+            {
+                bool here = building.ContainsPoint(feet), holds = building.ContainsColumn(thing, 0f, 2.5f);
+                inside |= here;
+                kept |= holds;
+                shared |= here && holds;
+            }
+        }
+
         internal static bool SameInterior(Vector3 from, Vector3 to)
         {
             foreach (var building in ActiveBuildings)
@@ -242,12 +255,12 @@ namespace Freyja.Prototype
         }
 
         // Só a planta: serve para objetos acima ou abaixo da altura dos pés.
-        internal bool ContainsColumn(Vector3 world, float margin)
+        internal bool ContainsColumn(Vector3 world, float margin, float height = 100f)
         {
             Vector3 point = transform.InverseTransformPoint(world);
-            if (!HasFloors) return ContainsFeet(Interior, point, margin, 100f);
+            if (!HasFloors) return ContainsFeet(Interior, point, margin, height);
             foreach (Floor floor in Floors)
-                if (floor != null && ContainsFloor(floor, point, margin, 100f)) return true;
+                if (floor != null && ContainsFloor(floor, point, margin, height)) return true;
             return false;
         }
 

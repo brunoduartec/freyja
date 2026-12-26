@@ -241,9 +241,10 @@ namespace Freyja.Prototype.Missions
                 AddLamp(new Lamp { Place = foot, Flame = fire, Body = post.transform });
             }
 
-            GameObject spare = Item(Lighter, "Acendedor", "Pegar o acendedor", new Vector3(377.1f, 2.95f, -41f), 0f, "Uma vara com pavio. Dez lampiões, do cais ao largo.", "Bolsa",
+            GameObject spare = Item(Lighter, "Acendedor", "Pegar o acendedor", new Vector3(375.79f, 2.88f, -41.07f), 0f, "Uma vara com pavio. Dez lampiões, do cais ao largo.", "Bolsa",
                 () => Inviting && !Dialogue.Has(Lighter) && Campaign.IsDead("Marina Costa"), Follow);
-            spare.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+            // Deitado na beira da bancada, que acompanha a parede.
+            spare.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
             spare.AddComponent<MissionPresence>().Seen = () => Inviting && Campaign.IsDead("Marina Costa") && !Dialogue.Has(Lighter);
             Talk("Marina Costa", "Posso acender os lampiões hoje?",
                 "Do cais ao largo? São dez. Leve o acendedor. Quando o vento assobiar, pare: a chama aguenta parada, correndo não. Se apagar, volte ao último que você acendeu.", null,
