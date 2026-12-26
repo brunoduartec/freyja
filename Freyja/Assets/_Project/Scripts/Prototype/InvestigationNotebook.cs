@@ -1,3 +1,4 @@
+using Freyja.Prototype.Missions;
 using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
@@ -202,6 +203,12 @@ namespace Freyja.Prototype
         private void ShowEvidence(NotebookEntry entry)
         {
             choosingEvidence = false;
+            // O bilhete no caderno vale o mesmo que a garrafa na mão.
+            if (entry.Id == FishingMission.Bottle)
+            {
+                Reply("Pista mostrada · " + entry.Title, entry.Id);
+                return;
+            }
             string reaction = ReactionTo(entry);
             bool registered = speaker.Anchor == nuno && entry.Id == "E01" &&
                 RegisterEntry("E05", EntryKind.Depoimento, speaker.Name, TalkPlace, NoticeReaction);
@@ -216,12 +223,13 @@ namespace Freyja.Prototype
             var bounds = new Rect((width - 620f) / 2f, (height - 416f) / 2f, 620f, 416f);
             IslandUiArt.Page(bounds, false);
             GUILayout.BeginArea(new Rect(bounds.x + 38f, bounds.y + 18f, bounds.width - 72f, bounds.height - 44f));
-            GUILayout.Label("Mostrar pista", paperTitle);
+            GUILayout.Label("Mostrar", paperTitle);
             Rect line = GUILayoutUtility.GetRect(10f, 8f, GUILayout.ExpandWidth(true));
             NotebookArt.Thread(line.x, line.y, 230f);
             GUILayout.Label("A " + speaker.Name, paperMeta);
             GUILayout.Space(6f);
             evidenceScroll = GUILayout.BeginScrollView(evidenceScroll);
+            DrawItemChoices(bounds.width - 86f);
             if (notebook.Count == 0)
                 GUILayout.Label("Nenhum fato ou depoimento registrado.", paperBody);
             foreach (NotebookEntry entry in notebook)

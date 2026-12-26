@@ -1,6 +1,6 @@
 # 245 · Itens para levar e usar
 
-*26/12/2026 · Reescrita a pedido do Bruno e aprovada em 26/12. Os quatro itens e a garrafa que volta ao píer foram escolhidos por ele; o que está em “Decisões a aprovar” é proposta.*
+*26/12/2026 · Reescrita a pedido do Bruno e aprovada em 26/12, com o texto do bilhete. As quatro etapas estão feitas.*
 
 Nilo encontra ou recebe um objeto, percebe para que serve e o leva a alguém ou a um lugar. Cada item abre uma conversa, um caminho ou uma pista. A boia e os carretéis serviram para criar o inventário e saem da ilha.
 
@@ -23,7 +23,7 @@ Nilo encontra ou recebe um objeto, percebe para que serve e o leva a alguém ou 
 
 **4 · Vara e garrafa.** Vítor ou André empresta a vara depois de uma conversa. Num ponto do píer, Nilo lança a linha e puxa quando a boia afunda. Errar só repete a tentativa. Ele tira uma garrafa com um bilhete, que entra no caderno como fato observado e pode ser mostrado aos moradores.
 
-## Decisões a aprovar
+## Decisões
 
 - **Bilhete**, sem assinatura: “Remei a manhã inteira e cheguei ao píer de onde saí. Se isto chegar a alguém, o mar só não deixa passar gente.” O jogo não comenta que a garrafa também não saiu da enseada.
 - **Joaquim** usa a entrada da mina na rotina atual. Enquanto houver tábuas, ele fica na ilhota. Conferir na agenda quem mais passa por ali.

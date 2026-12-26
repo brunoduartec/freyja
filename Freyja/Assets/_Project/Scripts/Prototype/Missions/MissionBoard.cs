@@ -56,6 +56,7 @@ namespace Freyja.Prototype.Missions
             Open<FeastMission>();
             Open<PumpMission>();
             Open<PhotoMission>();
+            Open<FishingMission>();
         }
 
         // A cena tem milhares de objetos: os nomes são lidos uma vez só, na primeira busca.

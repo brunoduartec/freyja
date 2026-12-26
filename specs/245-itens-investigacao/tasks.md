@@ -50,9 +50,20 @@ Feita em 26/12 sobre a [M04](../243-missoes-da-campanha/m04-o-menino-das-estacoe
 - [x] Contorno nas tábuas e nos itens das missões da 243. Descrição do pé de cabra, da fruta e do chapéu.
 - [x] Play Mode: teclado do começo ao fim; controle no dia 2, com a mina fechada, e abrindo por dentro. Aberta nos dias 2 e 3, sem duplicar, e fechada em partida nova. Dias virados por atalho.
 - [x] Só Joaquim usa a rota da mina, e a agenda o mantém na ilhota. Ele vem à mesa pela cena, não andando.
-- [ ] Campanha a pé até a festa depois da junção. A corrida dos quatro dias da 243 é de antes dela.
-- [ ] Descrição dos demais itens da 243, que hoje mostram só desenho, nome e origem.
+- [x] Campanha até a festa e o quarto amanhecer depois da junção, em Play Mode. Foi por atalhos: lagarto posto no ombro, horas puladas, segredo de Joaquim marcado e mesa completada pelo F3.
+- [ ] A mesma campanha a pé, sem atalhos. A corrida da 243 é de antes da junção.
+- [x] Descrição dos demais itens da 243.
 
 ## Etapa 4 · Vara e garrafa
 
-Aguarda aprovação.
+Feita em 26/12, com o texto do bilhete aprovado pelo Bruno. Aguarda ele jogar. [Capturas](vara-e-garrafa.jpg)
+
+- [x] **Vara** (`FishingMission`): Vítor ou André empresta na segunda pergunta e recebe de volta depois da garrafa. Sem ela, o balde na ponta do píer diz o que falta.
+- [x] **Pesca:** a boia treme de uma a três vezes antes de afundar. Quem puxa cedo recolhe a linha vazia, e quem demora espera de novo. O pôr do sol e as cenas esperam a linha sair da água.
+- [x] **Garrafa:** cai nas tábuas com contorno, abre o bilhete e vira fato no caderno. Dá para reler pela bolsa. No epílogo o píer é só da travessia.
+- [x] **Mostrar algo** (antes “Mostrar pista”): a conversa oferece também os itens da bolsa. Mostrar não entrega nem gasta. `ItemReactions` tem respostas próprias por item e pessoa, e uma fala de cada morador para o que ele não conhece. Vítor, André e Rosa viram depoimento ao ver o bilhete. André muda a resposta depois da cena do mesmo píer.
+- [x] **Contorno na bolsa:** o item escolhido ganha a borda azul na lista, na página grande e em “Mostrar algo”.
+- [x] Dicas de Lara e Breno para vara, pesca e bilhete, e próximo passo no caderno.
+- [x] Play Mode do começo ao fim, com teclado (Vítor) e com controle (André), sem duplicar e zerando ao recomeçar. Garrafa e vara atravessam a virada do dia.
+- [x] Bolsa legível em 1280×720, 1920×1080 e 2560×1080. Nome comprido encostava em “Examinar” e foi corrigido.
+- [ ] Ouvir os sons da pesca, que reaproveitam os da travessia, e calibrar os tempos com gente jogando.

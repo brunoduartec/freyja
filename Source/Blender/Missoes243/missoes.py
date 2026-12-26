@@ -580,6 +580,34 @@ def Seta(s):
     s.prism([(-.12, .42), (-.12, -.02), (-.30, -.02), (0, -.42), (.30, -.02), (.12, -.02), (.12, .42)], 0, .05, ["gold", "brass", "brass"])
 
 
+def Vara_De_Pesca(s):
+    # Origem na mão: o cabo desce, a ponta sobe.
+    s.rod((0, 0, -.30), (0, 0, .16), .04, ["wood_dark", "wood"], 7)
+    s.tube([(.05, -.34), (.052, -.28)], 8, "brass")
+    s.tube([(.034, .16), (.016, 1.68), (0, 1.7)], 6, ["wood_light", "gold"])
+    for z in (.55, 1.0, 1.4):
+        s.tube([(.038, z), (.038, z + .05)], 6, "red")
+    # Carretel de linha, na frente do cabo.
+    s.rod((-.06, -.08, .06), (.06, -.08, .06), .06, ["paper", "paper_shade"], 9)
+    for x in (-.065, .065):
+        s.rod((x - .008, -.08, .06), (x + .008, -.08, .06), .08, "red_dark", 9)
+
+
+def Garrafa(s):
+    s.tube([(0, 0), (.062, .004), (.068, .03), (.068, .19), (.056, .225), (.026, .262), (.023, .325), (.031, .33), (.031, .345)], 10,
+           ["green", "leaf", "green"])
+    s.tube([(.021, .34), (.024, .385), (0, .387)], 8, ["wood_light", "wood"])
+    # O papel enrolado, atrás do vidro da frente.
+    s.box((.052, .02, .145), (0, -.058, .112), "paper", turn=(0, 7, 0))
+    s.box((.054, .022, .014), (0, -.058, .112), "red_dark", turn=(0, 7, 0))
+
+
+def Boia_De_Linha(s):
+    # Origem na linha da água.
+    s.tube([(0, -.09), (.05, -.06), (.066, 0)], 9, ["pale", "pale_shade"])
+    s.tube([(.066, 0), (.05, .06), (.012, .085), (.010, .17), (0, .175)], 9, ["red", "red_dark"])
+
+
 THINGS = {name: made for name, made in list(globals().items()) if callable(made) and name[:1].isupper() and name not in
           {"Path", "Euler", "Matrix", "Vector", "Shape", "Torrao"}}
 THINGS.update({"Pedra_" + shape: stone_of(shape) for shape in SHAPES})
@@ -589,7 +617,8 @@ THINGS.update({"Chave_Sala": key("brass", "wood", "round"), "Chave_Cisterna": ke
 ITEMS = {"Fruta": (0, 0, 0), "Etiqueta": (40, 0, -20), "Manivela": (0, 0, 55), "Barro": (0, 0, 0), "Terra_Clara": (0, 0, 0), "Cunha": (0, 0, -40),
          "Pedra_Redonda": (0, 0, 0), "Pedra_Triangular": (0, 0, 0), "Pedra_Quadrada": (0, 0, 20), "Papel_Dobrado": (40, 0, -12), "Foto": (40, 0, -12),
          "Chave_Sala": (40, 0, 35), "Chave_Cisterna": (40, 0, 35), "Gravador": (10, 0, -20), "Acendedor": (0, 42, 0), "Lista": (40, 0, -12),
-         "Pe_De_Cabra": (0, -35, 0), "Registro_Roda": (0, 0, 20), "Chama": (0, 0, 0), "Vagonete": (0, 0, -30), "Tampa": (0, 0, -30), "Ordem": (40, 0, -12), "Remo": (0, 42, 0)}
+         "Pe_De_Cabra": (0, -35, 0), "Registro_Roda": (0, 0, 20), "Chama": (0, 0, 0), "Vagonete": (0, 0, -30), "Tampa": (0, 0, -30), "Ordem": (40, 0, -12), "Remo": (0, 42, 0),
+         "Vara_De_Pesca": (0, 42, 0), "Garrafa": (0, 24, 0)}
 
 
 def export(thing):
@@ -680,9 +709,8 @@ def main():
     for i, thing in enumerate(o for o in bpy.context.scene.objects if o.type == "MESH"):
         thing.hide_render = False
         thing.location = (i % 8 * 3, -(i // 8) * 3, 0)
-    if not ONLY:
-        bpy.context.preferences.filepaths.save_version = 0
-        bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Missoes243.blend"))
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Missoes243.blend"))
     print("RESUMO " + json.dumps(summary))
 
 

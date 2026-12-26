@@ -196,6 +196,7 @@ namespace Freyja.Prototype
         private void DestroyMissionArt()
         {
             foreach (Texture2D icon in itemIcons.Values) Destroy(icon);
+            foreach (Texture2D edge in itemEdges.Values) Destroy(edge);
         }
     }
 }

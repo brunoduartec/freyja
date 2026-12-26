@@ -141,7 +141,7 @@ namespace Freyja.Prototype
         private float explorationNoticeUntil;
         private bool pendingNotebookNotice;
         private GUIStyle promptStyle;
-        private GUIStyle inventoryTitle, inventoryName, inventoryQuantity, inventoryBack, inventoryBackWord, inventoryNote;
+        private GUIStyle inventoryTitle, inventoryName, inventoryNameTight, inventoryQuantity, inventoryBack, inventoryBackWord, inventoryNote;
         private Texture2D inventoryPouch;
         private readonly Dictionary<string, Texture2D> itemImages = new();
         private string selectedItem;
@@ -673,13 +673,15 @@ namespace Freyja.Prototype
                     if (screenFocus.Add(row, () => selectedItem = key)) selectedItem = key;
                     if (selectedItem == key) IslandUiArt.Fill(row, new Color(IslandUiArt.Blue.r, IslandUiArt.Blue.g, IslandUiArt.Blue.b, .28f));
                     Texture2D icon = ItemImage(key);
-                    if (icon != null)
-                        GUI.DrawTexture(new Rect(2f, y + 8f, 67f, 64f), icon, ScaleMode.ScaleToFit);
+                    DrawItemImage(new Rect(2f, y + 8f, 67f, 64f), key, selectedItem == key);
                     float nameX = icon != null ? 80f : 4f;
                     itemUses.TryGetValue(item.Key, out System.Action examine);
                     if (item.Key == CrabHunt.HatId) examine = ExamineHat;
                     bool readable = examine != null;
-                    GUI.Label(new Rect(nameX, y, listWidth - nameX - 60f, readable ? rowHeight - 27f : rowHeight), item.Value.Name, inventoryName);
+                    var name = new Rect(nameX, y, listWidth - nameX - 60f, readable ? rowHeight - 34f : rowHeight);
+                    // Nome comprido em duas linhas menores, para não encostar em "Examinar".
+                    bool tight = readable && inventoryName.CalcHeight(new GUIContent(item.Value.Name), name.width) > name.height;
+                    GUI.Label(name, item.Value.Name, tight ? inventoryNameTight : inventoryName);
                     if (readable) DrawExamine(new Rect(nameX, y + rowHeight - 34f, 104f, 26f), examine);
                     GUI.Label(new Rect(listWidth - 56f, y, 51f, rowHeight), $"×{item.Value.Quantity}", inventoryQuantity);
                     IslandUiArt.Fill(new Rect(0f, y + rowHeight - 1f, listWidth, 1f), rule);
@@ -709,8 +711,7 @@ namespace Freyja.Prototype
                 var page = new Rect((right - 330f) * .5f, (height - 430f) * .5f, 330f, 430f);
                 IslandUiArt.Page(page, false);
                 float x = page.x + 34f, width = page.width - 62f;
-                Texture2D image = ItemImage(item.Key);
-                if (image != null) GUI.DrawTexture(new Rect(x, page.y + 22f, width, 190f), image, ScaleMode.ScaleToFit);
+                DrawItemImage(new Rect(x, page.y + 28f, width, 182f), item.Key, true);
                 GUI.Label(new Rect(x, page.y + 220f, width, 36f), item.Value.Name, inventoryName);
                 IslandUiArt.Fill(new Rect(x, page.y + 258f, width, 1.5f), new Color32(64, 96, 118, 160));
                 if (InventoryCatalog.ById.TryGetValue(item.Key, out InventoryCatalog.Look look))
@@ -741,6 +742,7 @@ namespace Freyja.Prototype
             IslandUiArt.SetInk(inventoryName, IslandUiArt.Ink);
             inventoryTitle = new GUIStyle(inventoryName) { fontSize = 43, fontStyle = FontStyle.Bold };
             inventoryQuantity = new GUIStyle(inventoryName) { alignment = TextAnchor.MiddleRight, fontSize = 27 };
+            inventoryNameTight = new GUIStyle(inventoryName) { fontSize = 17, padding = new RectOffset(inventoryName.padding.left, 0, 0, 0) };
             inventoryNote = new GUIStyle(inventoryName) { fontSize = 19, alignment = TextAnchor.UpperLeft };
             inventoryBack = new GUIStyle(inventoryName) { fontSize = 21, alignment = TextAnchor.MiddleCenter };
             inventoryBack.normal.background = focusBackground;

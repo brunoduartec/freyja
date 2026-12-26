@@ -36,6 +36,14 @@
 
 Do dia 2 em diante, com a mina fechada e sem pista de Celina, o caderno ganha: “Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas.”
 
+## Vara e garrafa (245)
+
+| Situação | Observações | Direção |
+| --- | --- | --- |
+| Balde examinado, sem vara | L “Balde e isca na ponta do píer. Alguém pesca ali.” | B “O Vítor e o André são pescadores. Um deles tem vara.” |
+| Com a vara | B “Boia tremendo ainda não é nada. Segura.” · L “Vara emprestada a gente devolve.” | B “Na ponta do píer. E só puxa quando a boia sumir.” |
+| Com o bilhete | L “Quem escreveu não pediu socorro. Só avisou.” · B “Remar a manhã toda e não sair do lugar. Dá dó do braço.” | L “O Vítor e o André vivem do mar. Mostra o bilhete a eles.” |
+
 ## Sem dica escrita
 
 - **Há um próximo passo aberto no caderno** (assuntos paralelos e dias 2 e 3): L “Ficou coisa aberta no caderno.” Depois ela lê o passo mais recente. O pedido de Joaquim fica de fora, porque só Nilo sabe.
