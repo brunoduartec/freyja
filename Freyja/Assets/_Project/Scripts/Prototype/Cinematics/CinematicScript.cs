@@ -93,7 +93,9 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>Um par: o primeiro é o remo esquerdo, o segundo o direito. Mexem com <see cref="Move.Row"/>.</summary>
             Oar,
             /// <summary>Mostrado entre as duas mãos, à frente do peito.</summary>
-            Show
+            Show,
+            /// <summary>Na mão direita, que o oferece na palma (<see cref="Move.Offer"/>). Some quando o animal sobe por ela.</summary>
+            Palm
         }
 
         [Serializable]

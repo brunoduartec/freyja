@@ -20,7 +20,7 @@ namespace Freyja.Prototype.Tests
         // Toda combinação do que Nilo pode saber no primeiro dia, na M02.
         private static IEnumerable<Known> EverySearch()
         {
-            for (int bits = 0; bits < 1 << 10; bits++)
+            for (int bits = 0; bits < 1 << 11; bits++)
             {
                 bool Bit(int index) => (bits & 1 << index) != 0;
                 Known known = Searching();
@@ -34,6 +34,7 @@ namespace Freyja.Prototype.Tests
                 known.Escaped = Bit(7);
                 known.Cured = Bit(8);
                 known.RosaAfterCure = Bit(9);
+                known.Fruit = Bit(10);
                 yield return known;
             }
         }
@@ -97,12 +98,16 @@ namespace Freyja.Prototype.Tests
             known.RosaOnGarden = true;
             Assert.That(Direction(), Does.Contain("horta"));
             known.CaioOnLizard = true;
-            Assert.That(Direction(), Does.Contain("pega"));
+            Assert.That(Direction(), Does.Contain("Leva uma fruta"));
+            known.Fruit = true;
+            Assert.That(Direction(), Does.Contain("dá a fruta"));
             known.Carrying = true;
             Assert.That(Direction(), Does.Contain("folha"));
             known.Carrying = false;
             known.Escaped = true;
-            Assert.That(Direction(), Does.Contain("voltou"));
+            Assert.That(Direction(), Does.Contain("voltou").And.Not.Contain("outra fruta"));
+            known.Fruit = false;
+            Assert.That(Direction(), Does.Contain("voltou").And.Contain("outra fruta"));
             known.Escaped = false;
             known.Cured = true;
             Assert.That(Direction(), Does.Contain("Rosa"));

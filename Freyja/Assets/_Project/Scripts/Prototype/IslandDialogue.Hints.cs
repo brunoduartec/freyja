@@ -33,6 +33,7 @@ namespace Freyja.Prototype
             Trail = HasEntry("E15"),
             CaioOnLizard = Knows(EntryId.CaioLizard),
             CarryingLunch = Lunch != null && Lunch.Carrying,
+            Fruit = Lizard != null && Lizard.HasBait,
             Carrying = CarryingLizard,
             Escaped = leads.Exists(lead => lead.Scene == GardenLead),
             Cured = Cured(1),

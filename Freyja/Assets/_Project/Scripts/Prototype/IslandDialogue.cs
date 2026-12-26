@@ -140,8 +140,8 @@ namespace Freyja.Prototype
             {
                 if (!CanExplore) return null;
                 if (activeUse != null) return "Interromper";
-                if (lizardFirst) return "Pegar o lagarto";
-                if (nearbyPickup != null) return "Pegar " + nearbyPickup.DisplayName;
+                if (lizardFirst) return Lizard.HasBait ? "Dar a fruta ao lagarto" : "Pegar o lagarto";
+                if (nearbyPickup != null) return "Pegar " + char.ToLowerInvariant(nearbyPickup.DisplayName[0]) + nearbyPickup.DisplayName.Substring(1);
                 if (nearbyUse != null) return nearbyUse.Label;
                 return nearby != null ? "Conversar com " + nearby.Name : null;
             }
@@ -233,7 +233,8 @@ namespace Freyja.Prototype
             if (!CanExplore) return;
             nearbyUse = FindNearbyUse();
             // Com um uso ao alcance a conversa já não apareceria: o lagarto passa na frente dos dois.
-            lizardFirst = Lizard != null && Lizard.InReach(player.position) && (alone || nearbyUse != null ||
+            // De mãos vazias ele só foge: a fruta ao alcance vem antes.
+            lizardFirst = Lizard != null && Lizard.InReach(player.position) && (nearbyPickup == null || Lizard.HasBait) && (alone || nearbyUse != null ||
                 LizardCost(Lizard.Position) <= LizardCost(nearby.Anchor.position));
             if (pendingNotebookNotice)
             {
@@ -312,6 +313,7 @@ namespace Freyja.Prototype
                 nearbyPickup = null;
                 nearby = null;
                 if (inventory == null || !inventory.TryCollect(pickup, FindNearestLandmark(pickup.transform.position).Name)) return false;
+                if (pickup.ItemId == LizardBait.Item) CloseLead(BaitLead);
                 ShowExplorationNotice("Guardado: " + pickup.DisplayName);
                 return true;
             }

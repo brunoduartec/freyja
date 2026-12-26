@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// Posse do lagarto rosa (spec 236): pode ser pego na horta de dia, vai no ombro de Nilo e volta para lá às 18h.
+    /// Posse do lagarto rosa (spec 236): com uma fruta (spec 245), pode ser pego na horta de dia, vai no ombro de Nilo e volta para lá às 18h.
     /// Criado pelo <see cref="CinematicDirector"/>, vive na cena: reiniciar zera tudo.
     /// </summary>
     [DisallowMultipleComponent]
@@ -37,6 +37,7 @@ namespace Freyja.Prototype
             panels = owner;
             clock = time;
             lizard = FindFirstObjectByType<LizardPatrol>();
+            LizardBait.PlaceBaskets(Bag);
         }
 
         /// <param name="found">Caio já chegou à horta, ou o dia dele lá já passou.</param>
@@ -46,6 +47,10 @@ namespace Freyja.Prototype
         /// <summary>De dia ele fica na horta, mesmo depois do dia em que Caio o mostrou.</summary>
         public static bool StaysInGarden(bool found, bool held, float hour, float untilHour) =>
             found && !held && hour >= CoastalDayNight.DayStart && hour < untilHour;
+
+        private IslandInventory Bag => panels.Dialogue != null ? panels.Dialogue.Inventory : null;
+        /// <summary>Nilo leva a fruta que faz o lagarto subir.</summary>
+        internal bool HasBait => Bag != null && Bag.GetQuantity(LizardBait.Item) > 0;
 
         private WorldEvent Garden => scenes.Events != null ? scenes.Events.LizardGarden : null;
         private Vector3? Place => home ?? (Garden != null ? Garden.LizardPosition : (Vector3?)null);
@@ -91,15 +96,21 @@ namespace Freyja.Prototype
         {
             if (lizard == null || clock == null) return false;
             Vector3? garden = Place;
-            return garden.HasValue && !spent && CanBeTaken(true, Held, clock.Hour) &&
+            return garden.HasValue && !spent && !lizard.Fleeing && CanBeTaken(true, Held, clock.Hour) &&
                 (Position - garden.Value).sqrMagnitude <= GardenRadius * GardenRadius &&
                 (Position - player).sqrMagnitude <= Reach * Reach;
         }
 
-        /// <summary>Na primeira vez toca a cena; nas outras ele sobe direto.</summary>
+        /// <summary>Foge de mãos vazias. Com a fruta, na primeira vez toca a cena; nas outras ele sobe direto.</summary>
         internal bool Take()
         {
             if (Held || !InReach(panels.Player.position)) return false;
+            if (!HasBait)
+            {
+                lizard.Flee(Place.Value, panels.Player.position);
+                panels.Dialogue.ShunEmptyHands();
+                return true;
+            }
             // A cena da primeira vez é na horta de Mauro; em outro lugar ele só sobe.
             if (home.HasValue || scenes.HasPlayed(Scene))
             {
@@ -112,6 +123,8 @@ namespace Freyja.Prototype
 
         private void Climb(bool accompanied)
         {
+            // Só gasta quando ele sobe: cena que não coube não leva a fruta.
+            Bag.Remove(LizardBait.Item);
             Held = true;
             staying = false;
             lizard.Ride(panels.Player.GetComponentInChildren<Animator>());

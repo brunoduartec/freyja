@@ -340,6 +340,15 @@ namespace Freyja.Prototype.Cinematics
             heldRotation = rotation;
         }
 
+        private bool heldInPalm;
+
+        /// <summary>Objeto pequeno na mão direita: fica sob ela com o braço solto e sobre a palma quando ela se oferece.</summary>
+        public void HoldInPalm(Transform item, Vector3 offset, Quaternion rotation)
+        {
+            Hold(item, offset, rotation, 0f, true);
+            heldInPalm = true;
+        }
+
         // Abre os braços para esticar o pano e junta as mãos para dobrá-lo, por cima do clipe que estiver tocando.
         private void Fold()
         {
@@ -465,6 +474,14 @@ namespace Freyja.Prototype.Cinematics
             if (heldHanging)
             {
                 Vector3 grip = Vector3.Lerp(rightHand.position, animator.GetBoneTransform(HumanBodyBones.RightMiddleProximal).position, .8f);
+                if (heldInPalm)
+                {
+                    if (!held.gameObject.activeSelf) return;
+                    float offered = Mathf.Lerp(-1f, 1f, Mathf.SmoothStep(0f, 1f, offerWeight));
+                    held.SetPositionAndRotation(grip + Vector3.up * (heldOffset.y * offered), transform.rotation * heldRotation);
+                    HandPose.Curl(animator, false, 25f, 30f);
+                    return;
+                }
                 held.SetPositionAndRotation(grip + transform.rotation * heldOffset, transform.rotation * heldRotation);
                 HandPose.Curl(animator, false, 50f, 65f);
                 return;
@@ -865,6 +882,8 @@ namespace Freyja.Prototype.Cinematics
                 rider = null;
                 return;
             }
+            // A cabeça chegou à palma: ele levou o que havia nela.
+            if (heldInPalm && held != null && progress > .2f) held.gameObject.SetActive(false);
             // O braço faz de ponte até ele chegar ao ombro.
             float bridge = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.15f, .4f, progress)) * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.8f, 1f, progress)));
             if (bridge > 0f)

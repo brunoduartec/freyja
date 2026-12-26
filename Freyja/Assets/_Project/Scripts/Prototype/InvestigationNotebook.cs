@@ -105,7 +105,15 @@ namespace Freyja.Prototype
             if (RegisterObservedClue(clue.Id, clue.Source, clue.Location, clue.Fact) && !answered) AddLead(clue.Id, clue.Lead);
         }
 
-        private const string LizardLead = "lagarto", GardenLead = "lagarto-horta";
+        private const string LizardLead = "lagarto", GardenLead = "lagarto-horta", BaitLead = "lagarto-isca";
+
+        /// <summary>O lagarto fugiu de quem não trouxe nada (spec 245).</summary>
+        internal void ShunEmptyHands()
+        {
+            AddLead(BaitLead, "O lagarto foge de mãos vazias. Leve algo para ele comer.");
+            pendingNotebookNotice = false;
+            Announce("O lagarto fugiu das suas mãos vazias.");
+        }
 
         /// <summary>O lagarto subiu na mão de Nilo (spec 236).</summary>
         /// <param name="withCaio">Caio estava ao lado e falou.</param>
@@ -113,6 +121,7 @@ namespace Freyja.Prototype
         {
             CloseLead("E15");
             CloseLead(GardenLead);
+            CloseLead(BaitLead);
             RegisterEntry(EntryId.LizardInHand.ToString(), EntryKind.Observação, "Lagarto rosa", "Horta",
                 "O lagarto rosa subiu na minha mão.");
             if (withCaio)
@@ -135,7 +144,7 @@ namespace Freyja.Prototype
         /// <summary>O possuído do dia foi curado: a busca acabou.</summary>
         internal void CloseCampaignLeads()
         {
-            foreach (string lead in new[] { CampaignLead, LizardLead, GardenLead, "E15" }) CloseLead(lead);
+            foreach (string lead in new[] { CampaignLead, LizardLead, GardenLead, BaitLead, "E15" }) CloseLead(lead);
         }
 
         /// <summary>A vila se sentou à mesa: o pedido de Joaquim (C16) foi cumprido.</summary>
@@ -159,8 +168,8 @@ namespace Freyja.Prototype
         internal void LoseLizard(bool elsewhere = false)
         {
             CloseLead(LizardLead);
-            AddLead(GardenLead, elsewhere ? "O lagarto fugiu para onde estava. Busque-o durante o dia."
-                : "O lagarto voltou à horta de Mauro. Busque-o durante o dia.");
+            AddLead(GardenLead, elsewhere ? "O lagarto fugiu para onde estava. Volte com outra fruta, durante o dia."
+                : "O lagarto voltou à horta de Mauro. Volte com outra fruta, durante o dia.");
             // Este aviso diz mais do que o do caderno.
             pendingNotebookNotice = false;
             Announce(elsewhere ? "O lagarto fugiu para onde estava." : "O lagarto fugiu de volta à horta.");

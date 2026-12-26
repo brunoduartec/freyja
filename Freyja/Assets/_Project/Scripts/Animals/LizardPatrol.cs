@@ -93,6 +93,43 @@ namespace Freyja.Prototype
             Restart();
         }
 
+        private const float FleeSpeed = 1.3f, FleeAcceleration = 12f, FleeSeconds = 2.6f, FleeDistance = 1.6f;
+        private float fleeUntil, calmSpeed, calmAcceleration;
+
+        internal bool Fleeing => fleeUntil > 0f;
+
+        /// <summary>Corre para o lado de <paramref name="place"/> mais longe de quem o assustou, sem sair dali.</summary>
+        internal void Flee(Vector3 place, Vector3 threat)
+        {
+            if (Fleeing || !agent.isOnNavMesh) return;
+            float farthest = 0f;
+            Vector3 escape = transform.position;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 point = place + Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward * FleeDistance;
+                if (!NavMesh.SamplePosition(point, out NavMeshHit hit, .4f, new NavMeshQueryFilter
+                    { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask })) continue;
+                float gap = (hit.position - threat).sqrMagnitude;
+                if (gap <= farthest) continue;
+                farthest = gap;
+                escape = hit.position;
+            }
+            calmSpeed = agent.speed;
+            calmAcceleration = agent.acceleration;
+            agent.speed = FleeSpeed;
+            agent.acceleration = FleeAcceleration;
+            fleeUntil = Time.time + FleeSeconds;
+            travelling = agent.SetDestination(escape);
+        }
+
+        private void Calm()
+        {
+            if (!Fleeing) return;
+            fleeUntil = 0f;
+            agent.speed = calmSpeed;
+            agent.acceleration = calmAcceleration;
+        }
+
         private void Restart()
         {
             nextStop = 0;
@@ -144,6 +181,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            if (agent != null) Calm();
             if (graph.IsValid())
                 graph.Destroy();
             if (agent != null && agent.isOnNavMesh)
@@ -159,6 +197,7 @@ namespace Freyja.Prototype
             if (!agent.isOnNavMesh)
                 return;
 
+            if (Fleeing && Time.time >= fleeUntil) Calm();
             if (refugeStops != null) ReachRefuge();
             if (travelling && !agent.pathPending)
             {

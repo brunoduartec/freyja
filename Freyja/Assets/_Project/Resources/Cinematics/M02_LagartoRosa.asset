@@ -92,7 +92,15 @@ MonoBehaviour:
     Stays: 0
     Leaves: 0
     Optional: 0
-  props: []
+  props:
+  - Prefab: {fileID: 919132149155446097, guid: 181c2094581a471e91b1663dbd5850f7, type: 3}
+    Role: Nilo
+    Position: {x: 0, y: 0.06, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 6
+    Pitch: 0
+    KeepRotation: 0
   beats:
   - Role: "Caio Mar\xE7al"
     Start: 0

@@ -9,6 +9,8 @@ namespace Freyja.Prototype
         [SerializeField, Min(0.1f)] private float pickupDistance = 1.8f;
 
         private readonly HashSet<string> collected = new();
+        // Postos na ilha durante o jogo, fora da lista da cena.
+        private readonly List<InventoryPickup> placed = new();
         private readonly SortedDictionary<string, (string Name, int Quantity, string Origin)> items = new();
 
         internal IEnumerable<KeyValuePair<string, (string Name, int Quantity, string Origin)>> Items => items;
@@ -24,28 +26,38 @@ namespace Freyja.Prototype
         {
             InventoryPickup nearest = null;
             float rangeSquared = pickupDistance * pickupDistance;
-            if (pickups == null) return null;
-
-            foreach (var pickup in pickups)
-            {
-                if (pickup == null || !pickup.isActiveAndEnabled || !pickup.IsConfigured ||
-                    collected.Contains(pickup.PickupId)) continue;
-
-                float distance = (pickup.transform.position - playerPosition).sqrMagnitude;
-                if (distance > rangeSquared || distance >= closerThan) continue;
-                nearest = pickup;
-                closerThan = distance;
-            }
+            if (pickups != null) Search(pickups);
+            Search(placed);
             return nearest;
+
+            void Search(IReadOnlyList<InventoryPickup> group)
+            {
+                for (int i = 0; i < group.Count; i++)
+                {
+                    if (!CanCollect(group[i])) continue;
+                    float distance = (group[i].transform.position - playerPosition).sqrMagnitude;
+                    if (distance > rangeSquared || distance >= closerThan) continue;
+                    nearest = group[i];
+                    closerThan = distance;
+                }
+            }
         }
+
+        internal void Register(InventoryPickup pickup) => placed.Add(pickup);
+
+        private bool CanCollect(InventoryPickup pickup) =>
+            pickup != null && pickup.isActiveAndEnabled && pickup.IsConfigured &&
+            (pickup.Endless ? GetQuantity(pickup.ItemId) == 0 : !collected.Contains(pickup.PickupId));
 
         /// <param name="place">Lugar onde o item estava.</param>
         internal bool TryCollect(InventoryPickup pickup, string place)
         {
-            if (pickup == null || !pickup.isActiveAndEnabled || !pickup.IsConfigured ||
-                !collected.Add(pickup.PickupId)) return false;
-
-            pickup.gameObject.SetActive(false);
+            if (!CanCollect(pickup)) return false;
+            if (!pickup.Endless)
+            {
+                collected.Add(pickup.PickupId);
+                pickup.gameObject.SetActive(false);
+            }
             return Give(pickup.ItemId, pickup.DisplayName, place);
         }
 

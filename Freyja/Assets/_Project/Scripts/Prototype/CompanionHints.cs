@@ -55,6 +55,8 @@ namespace Freyja.Prototype
             public bool PageRead, RosaOnNames, CaioOnNames, RosaOnGarden, Trail, CaioOnLizard;
             /// <summary>A marmita que Luana mandou a Ivo ainda está com Nilo (spec 245).</summary>
             public bool CarryingLunch;
+            /// <summary>Nilo leva uma fruta para o lagarto (spec 245).</summary>
+            public bool Fruit;
             public bool Carrying, Escaped, Cured, RosaAfterCure;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
             public string Lead;
@@ -66,7 +68,7 @@ namespace Freyja.Prototype
         internal static Hint For(in Known known)
         {
             if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch);
-            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known));
+            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known), known.Fruit);
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno."));
             Line rest = Says(Breno, "Por hoje, acho que é isso. Dá para andar até o sol cair.");
@@ -112,9 +114,11 @@ namespace Freyja.Prototype
                 Says(Lara, "Ninguém explicou por que temos que sair antes do pôr do sol."))
         };
 
-        private static Hint OnSearch(Search stage)
+        private static Hint OnSearch(Search stage, bool fruit)
         {
             string key = "m02:" + stage;
+            // Só nestas duas o próximo passo é o próprio lagarto.
+            if (fruit && (stage == Search.Lizard || stage == Search.Escaped)) key += ":fruta";
             switch (stage)
             {
                 case Search.Page:
@@ -138,11 +142,13 @@ namespace Freyja.Prototype
                         Says(Breno, "Pegada rosa. Essa eu nunca vi."),
                         Says(Breno, "Bicho não morde fruta e deixa o resto arrumado."));
                 case Search.Lizard:
-                    return Make(key, Says(Breno, "Está na horta do Mauro. Chega perto e pega."),
+                    return Make(key, Says(Breno, fruit ? "Está na horta do Mauro. Chega perto e dá a fruta."
+                            : "Leva uma fruta. Tem cesto na horta do Mauro e na venda."),
                         Says(Lara, "O Caio disse que antes o lagarto ia com ele. Antes."),
                         Says(Breno, "O bicho não larga aquele canteiro."));
                 case Search.Escaped:
-                    return Make(key, Says(Breno, "O lagarto voltou para a horta do Mauro."),
+                    return Make(key, Says(Breno, fruit ? "O lagarto voltou para a horta do Mauro."
+                            : "O lagarto voltou para a horta. Vai querer outra fruta."),
                         Says(Lara, "Ele não quis ficar. A gente leu alguma coisa torta."),
                         Says(Breno, "Ainda tem sol. Dá para tentar de novo."));
                 case Search.Cured:
