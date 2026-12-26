@@ -17,8 +17,8 @@ namespace Freyja.Prototype
         private const float Walking = .3f, Teleport = 8f, SameFloor = 1.2f;
         private const float StageReach = 9f, Earshot = 6f;
         private const float NoticeSeconds = 4f;
-        // Portas sem batente (casas de Amélia e de Joaquim): giro de mundo da folha fechada e largura dela. Ajustar no Editor.
-        private const float FramelessClosedYaw = 0f, FramelessOpenYaw = 96f;
+        // Portas sem batente (casas de Amélia e de Joaquim): a folha aberta está a 96° e fecha sobre o vão, a leste da dobradiça.
+        private const float FramelessClosing = 84f, FramelessReach = 1.6f;
 
         private sealed class Door
         {
@@ -110,6 +110,8 @@ namespace Freyja.Prototype
                 leaf.position = frame.position + frame.rotation * new Vector3(-.48f, 0f, .08f);
                 opened = frame.rotation * Quaternion.Euler(0f, 265f, 0f);
             }
+            // A dos Pires estava aberta para fora, por cima de quem chega.
+            else if (leaf.name == "Porta") opened = frame.rotation * Quaternion.Euler(0f, 265f, 0f);
             Quaternion local = Quaternion.Inverse(leaf.parent.rotation);
             return new Door
             {
@@ -123,7 +125,8 @@ namespace Freyja.Prototype
             Renderer mesh = leaf.GetComponentInChildren<Renderer>(true);
             if (mesh == null) return null;
             Quaternion authored = leaf.localRotation;
-            leaf.rotation = Quaternion.Euler(0f, FramelessClosedYaw - FramelessOpenYaw, 0f) * leaf.rotation;
+            leaf.rotation = Quaternion.Euler(0f, FramelessClosing, 0f) * leaf.rotation;
+            Fill(leaf, mesh);
             Quaternion closed = leaf.localRotation;
             Bounds bounds = mesh.bounds;
             // Folha sem colisor na cena: fechada, também é porta.
@@ -135,6 +138,19 @@ namespace Freyja.Prototype
                 Center = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z),
                 Inward = bounds.size.x < bounds.size.z ? Vector3.right * Mathf.Sign(middle.x) : Vector3.forward * Mathf.Sign(middle.z)
             };
+        }
+
+        // A folha da cena é mais estreita que o vão: encosta na ombreira e alarga até a outra.
+        private static void Fill(Transform leaf, Renderer mesh)
+        {
+            Bounds narrow = mesh.bounds;
+            var middle = new Vector3(leaf.position.x + FramelessReach * .4f, narrow.center.y, narrow.center.z);
+            if (!Physics.Raycast(middle, Vector3.left, out RaycastHit near, FramelessReach, ~0, QueryTriggerInteraction.Ignore) ||
+                !Physics.Raycast(middle, Vector3.right, out RaycastHit far, FramelessReach, ~0, QueryTriggerInteraction.Ignore)) return;
+            float tall = Physics.Raycast(middle, Vector3.up, out RaycastHit top, FramelessReach, ~0, QueryTriggerInteraction.Ignore)
+                ? (top.point.y - leaf.position.y) / (narrow.max.y - leaf.position.y) : 1f;
+            leaf.localScale = Vector3.Scale(leaf.localScale, new Vector3((far.point.x - near.point.x) / narrow.size.x, tall, 1f));
+            leaf.position += Vector3.right * (near.point.x - mesh.bounds.min.x);
         }
 
         /// <summary>No vão, ou andando para atravessá-lo. <paramref name="at"/> e a velocidade: x ao longo da parede, z através dela.</summary>

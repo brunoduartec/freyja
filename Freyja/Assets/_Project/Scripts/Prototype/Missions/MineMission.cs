@@ -66,7 +66,8 @@ namespace Freyja.Prototype.Missions
             Spot(Boards, 2.3f, BoardsLabel, PullPlank, reaching: true).Thing = () => MineOpen ? null : boards[planks - 1];
             Spot(Inside, 2f, BoardsLabel, PullPlank, reaching: true);
             Spot(Book, 1.9f, () => Board.Get<LureMission>().ToCompare ? null : "Ler o registro antigo", ReadRegister).Thing = () => Dialogue.UsePropNear(Book);
-            Spot(NoteAt, 1.8f, () => "Ler a nota do mineiro", ReadNote, reaching: true);
+            Transform note = Board.Locate("Pista_Nota_do_Mineiro");
+            Spot(NoteAt, 1.8f, () => "Ler a nota do mineiro", ReadNote, reaching: true).Thing = () => note;
             LayTracks();
             PrepareTalk();
         }

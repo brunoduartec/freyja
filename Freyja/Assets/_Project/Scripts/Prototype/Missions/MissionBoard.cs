@@ -76,6 +76,15 @@ namespace Freyja.Prototype.Missions
             return null;
         }
 
+        /// <summary>De vários objetos com este nome, o mais perto do lugar.</summary>
+        internal static Transform Locate(string name, Vector3 near)
+        {
+            Transform best = null;
+            foreach (Transform thing in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (thing.name == name && (best == null || (thing.position - near).sqrMagnitude < (best.position - near).sqrMagnitude)) best = thing;
+            return best;
+        }
+
         private void Open<T>() where T : CampaignMission
         {
             var mission = gameObject.AddComponent<T>();

@@ -67,3 +67,14 @@ Feita em 26/12, com o texto do bilhete aprovado pelo Bruno. Aguarda ele jogar. [
 - [x] Play Mode do começo ao fim, com teclado (Vítor) e com controle (André), sem duplicar e zerando ao recomeçar. Garrafa e vara atravessam a virada do dia.
 - [x] Bolsa legível em 1280×720, 1920×1080 e 2560×1080. Nome comprido encostava em “Examinar” e foi corrigido.
 - [ ] Ouvir os sons da pesca, que reaproveitam os da travessia, e calibrar os tempos com gente jogando.
+
+## Etapa 5 · Casas e contornos
+
+Pedida pelo Bruno em 26/12. Aguarda ele jogar. [Capturas](casas-e-contornos.jpg)
+
+- [x] **Contorno** em todo objeto de missão, uso, caranguejo e lagarto. O anunciado tem traço cheio, e até oito vizinhos a até 6 m têm um traço fraco. Pessoas e assentos ficam sem.
+- [x] **Portas** (`HouseDoors`): as 17 entradas das 13 casas ficam fechadas. O morador abre, passa e ela fecha. Parado na frente, não abre.
+- [x] **Nilo** (`HouseAccess`) só entra depois de conversar com alguém da casa, ou se todos dali morreram. Não passa atrás do dono. “Bater à porta” chama quem estiver dentro. Lara e Breno seguem a mesma regra.
+- [x] **Itens nas casas** (`CampaignMission.Kept`): cunha de Ivo na mesa dos Neves (M01), ordem no cesto de Rosa (M06), chave da cisterna na mesa de Cecília (M08) e vara no suporte dos Gomes. A conversa continua entregando os quatro. Não se pega pela parede.
+- [x] Play Mode: Nilo barrado nas 17 portas, moradores passando nos dois sentidos, os quatro itens e a campanha por atalhos até o epílogo.
+- [ ] Bruno decidir se a casa continua aberta para sempre depois da primeira conversa.
