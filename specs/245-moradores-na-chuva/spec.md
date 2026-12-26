@@ -21,11 +21,11 @@ Hoje a chuva não muda nada na vida da ilha: quem pesca, colhe ou conversa no la
 - Vento e trovão distante avisam 10 s antes das primeiras gotas. Os moradores já começam a correr no aviso.
 - A chuva passa a valer na ilha toda, com o chão escurecido também fora do cais. O F6 continua ligando e desligando à mão.
 
-**Chuva do começo (pedido do Bruno, 26/12).** Assim que o jogador assume o controle no cais, troveja e cai uma pancada curta, só na primeira vez.
+**Chuva do começo (pedido do Bruno, 26/12).** O jogo já começa com chuva: a da chegada ([246](../246-chegada-sob-chuva/spec.md)) vira chuva forte assim que o jogador assume o controle, depois do resgate do Breno. É curta e só acontece na primeira vez.
 - Lara e Breno correm para o Armazém do cais e chamam Nilo. Quem está ao ar livre perto do cais corre para lá também.
 - O objetivo na tela pede para correr ao armazém e, lá dentro, para conversar com quem está abrigado.
 - A chuva passa depois de duas conversas, ou 75 s após ele entrar. Se ele não entra, dura 60 s. Ler o aviso também a encerra.
-- No fim, Breno lembra o aviso no galpão do píer e a M01 segue como antes.
+- No fim, Breno volta à pergunta sobre o barco e a M01 segue como antes.
 
 ## Aceite
 

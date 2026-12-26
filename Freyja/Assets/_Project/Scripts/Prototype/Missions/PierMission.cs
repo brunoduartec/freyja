@@ -1,0 +1,122 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Freyja.Prototype.Missions
+{
+    /// <summary>
+    /// M07 · Embarque adiado: no cais, Nilo escolhe no caderno as duas peças que convencem Nuno e Artur. A cena
+    /// "Lado a lado" espera essa escolha.
+    /// </summary>
+    internal sealed class PierMission : CampaignMission
+    {
+        private const string Lead = "M07_Cais", Scene = "M07_LadoALado", Deal = "M07_Adiado", Register = "M04_Registro";
+        private static readonly Vector3 Stand = new Vector3(366f, 1.52f, -49.6f);
+        private bool settled;
+
+        /// <summary>Ivo está curado e falta convencer o cais.</summary>
+        internal bool Arguing => Campaign.Day == 3 && Campaign.CuredToday && !settled;
+        internal override bool Holds(string scene) => scene == Scene && !settled;
+
+        /// <summary>O que Nilo pode pôr no atril e a resposta de quem ouve.</summary>
+        private static readonly (string Record, string Name, string Reply)[] Papers =
+        {
+            ("Aviso", "O aviso do atril, com o visto", null),
+            (Register, "O registro da manhã de Celina", null),
+            ("M02_Registro", "O registro do primeiro dia", "Nuno: “Essa página conta quem estava em terra naquele dia. Não diz o que fazer quando sobra gente.”"),
+            ("C13", "A mala que Ivo não lembra de ter feito", "Artur: “A mala diz que ele ia. Eu preciso de uma razão para ele ficar.”"),
+            ("C14", "O casaco do bebê", "Artur: “É bonito, menino. Mas o barco não lê casaco.”"),
+            ("TiraAzul", "A tira azul no degrau", "Bento: “Obra parada segura escada. Barco, não.”"),
+            ("M05_Etiqueta", "A etiqueta riscada de Luana", "Nuno: “Isso é da escola. Aqui a conta é outra.”"),
+            ("BlueRibbon", "A tira azul na manga de Lara", "Nuno: “Tira azul eu tenho no bolso. Não prova nada.”")
+        };
+
+        protected override void Prepare()
+        {
+            Spot(Stand, 3f, () => Arguing ? "Defender que Ivo fique" : null, Argue, reaching: true);
+        }
+
+        private void Update()
+        {
+            if (Arguing && !Dialogue.HasLead(Lead))
+                Dialogue.SetLead(Lead, "No cais, convencer Nuno e Artur a adiar o embarque de Ivo. Levar duas peças do caderno.");
+            else if (!Arguing && Dialogue.HasLead(Lead)) Dialogue.SetLead(Lead, null);
+        }
+
+        internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : Dialogue.HasEntry(Register)
+            ? CompanionHints.Make("M07-cais", CompanionHints.Says("Lara", "O aviso manda embora. O registro mostra que quem dorme a bordo não conta. Põe os dois juntos."))
+            : CompanionHints.Make("M07-livro", CompanionHints.Says("Breno", "O livro do galpão guarda as manhãs antigas. Procura uma em que passou de trinta."));
+
+        private void Argue()
+        {
+            var papers = new List<(string, string, string)>();
+            foreach (var paper in Papers) if (paper.Record == "Aviso" || Dialogue.HasEntry(paper.Record)) papers.Add(paper);
+            Dialogue.OpenScreen(new PiecesScreen(papers, Dialogue.HasEntry(Register) ? null
+                : "Nuno: “E o que o registro diz disso? O livro está no galpão, menino.”", Agree));
+        }
+
+        private void Agree()
+        {
+            settled = true;
+            Dialogue.SetLead(Lead, null);
+            MissionBoard.Sound("Etapa");
+            Dialogue.Note(Deal, false, "Aviso e registro", "Cais", "O aviso mandava embora quem passasse de trinta em terra. O registro mostra que quem ficou a bordo não contou. O embarque de Ivo foi adiado.");
+            Board.Win("Embarque adiado", "Amanhã de manhã, os visitantes dormem a bordo", Stand);
+        }
+
+        internal override IEnumerable<(string Name, Action Go)> Rehearsals
+        {
+            get { yield return ("M07: embarque adiado", () => { if (!settled) Agree(); }); }
+        }
+    }
+
+    /// <summary>Escolher no caderno duas peças que, juntas, sustentam um pedido.</summary>
+    internal sealed class PiecesScreen : MissionScreen
+    {
+        private readonly List<(string Record, string Name, string Reply)> papers;
+        private readonly List<int> chosen = new List<int>();
+        private readonly Action agreed;
+        private string reply;
+
+        internal PiecesScreen(List<(string, string, string)> papers, string first, Action agreed)
+        {
+            this.papers = papers;
+            this.agreed = agreed;
+            reply = first ?? "Artur: “O aviso é claro. Mostre por que ele pode ficar.”";
+        }
+
+        internal override void Draw(float width, float height)
+        {
+            var sheet = new Rect(width * .5f - 300f, 20f, 600f, height - 96f);
+            Owner.ScreenSheet(width, height, sheet, "Duas peças, lado a lado");
+            float y = sheet.y + 88f;
+            for (int i = 0; i < papers.Count; i++)
+            {
+                int index = i;
+                Owner.ScreenOption(new Rect(sheet.x + 44f, y, sheet.width - 88f, 32f), papers[i].Name, () => Choose(index), chosen.Contains(i));
+                y += 37f;
+            }
+            Owner.ScreenText(new Rect(sheet.x + 44f, y + 10f, sheet.width - 88f, 0f), reply);
+            Owner.ScreenBack(width, sheet.yMax + 14f);
+        }
+
+        internal void Choose(int index)
+        {
+            if (!chosen.Remove(index)) chosen.Add(index);
+            MissionBoard.Sound("Pagina_Folha", .5f);
+            if (chosen.Count < 2) return;
+            int wrong = chosen.Find(piece => papers[piece].Reply != null);
+            bool right = chosen.TrueForAll(piece => papers[piece].Reply == null);
+            if (right)
+            {
+                Closed = agreed;
+                Owner.CloseScreen();
+                return;
+            }
+            reply = papers[wrong].Reply;
+            // A peça que serve fica no atril; a outra volta para o caderno.
+            chosen.RemoveAll(piece => papers[piece].Reply != null);
+            MissionBoard.Sound("Negar", .5f);
+        }
+    }
+}

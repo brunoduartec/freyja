@@ -38,3 +38,5 @@
 - [x] T019 `FirstRain`, corrida de Lara e Breno, refúgio dos moradores, objetivos e falas. Compilou com o código real, fora do Unity.
 - [ ] T020 Play Mode desde a abertura: correr ao armazém, conversar com duas pessoas, chuva passa, ler o aviso, M01 até Nuno.
 - [ ] T021 Play Mode: pular a abertura, não entrar no armazém, ler o aviso na chuva, reiniciar no meio da pancada.
+- [x] T022 Emenda com a chuva da 246 e integração à `main` a pedido do Bruno, em 26/12. Compilou com o código real, fora do Unity.
+- [ ] T023 Play Mode: passagem do resgate para a chuva forte sem falha de imagem ou som, e Nuno correndo do píer.

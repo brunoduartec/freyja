@@ -55,10 +55,10 @@ MonoBehaviour:
     FovEnd: 39
   - Note: "Os dois pap\xE9is"
     Start: 4
-    Eye: {x: 0.2, y: 1.5, z: 0.66}
-    EyeEnd: {x: 0.2, y: 1.4, z: 0.64}
-    Focus: {x: 0.18, y: 0.7, z: 0.42}
-    FocusEnd: {x: 0.18, y: 0.7, z: 0.42}
+    Eye: {x: 0.2, y: 1.26, z: 0.66}
+    EyeEnd: {x: 0.2, y: 1.16, z: 0.64}
+    Focus: {x: 0.18, y: 0.45999998, z: 0.42}
+    FocusEnd: {x: 0.18, y: 0.45999998, z: 0.42}
     Fov: 44
     FovEnd: 40
   - Note: Bento e Artur
@@ -114,17 +114,17 @@ MonoBehaviour:
     Optional: 0
     Aboard: 0
   props:
-  - Prefab: {fileID: 5150980472876470205, guid: 95bfba3b04066454e9baa43ad818c3b6, type: 3}
+  - Prefab: {fileID: 7654700041827015978, guid: 8a5c067546eef42b89010baea54e2f14, type: 3}
     Role: 
     Position: {x: 0.2, y: 0, z: 0.4}
-    Yaw: 0
+    Yaw: 15.5
     FoldUntil: 0
     Hand: 0
     Pitch: 0
     KeepRotation: 1
   - Prefab: {fileID: 919132149155446097, guid: 434c83a975e314047b483fd916c6c3cb, type: 3}
     Role: 
-    Position: {x: 0.42, y: 0.71, z: 0.42}
+    Position: {x: 0.42, y: 0.465, z: 0.42}
     Yaw: -4
     FoldUntil: 0
     Hand: 0
@@ -166,7 +166,7 @@ MonoBehaviour:
     Seconds: 0
     Yaw: 0
     TargetRole: 
-    Target: {x: 0.2, y: 0.7, z: 0.4}
+    Target: {x: 0.2, y: 0.47, z: 0.4}
   - Role: Ivo Batista
     Start: 0
     Kind: 2
@@ -178,7 +178,7 @@ MonoBehaviour:
     Seconds: 0
     Yaw: 0
     TargetRole: 
-    Target: {x: 0.2, y: 0.7, z: 0.4}
+    Target: {x: 0.2, y: 0.47, z: 0.4}
   - Role: Bento Nogueira
     Start: 0
     Kind: 2
@@ -190,7 +190,7 @@ MonoBehaviour:
     Seconds: 0
     Yaw: 0
     TargetRole: 
-    Target: {x: 0.2, y: 0.7, z: 0.4}
+    Target: {x: 0.2, y: 0.47, z: 0.4}
   - Role: Nilo
     Start: 0
     Kind: 2
@@ -202,7 +202,7 @@ MonoBehaviour:
     Seconds: 0
     Yaw: 0
     TargetRole: 
-    Target: {x: 0.2, y: 0.7, z: 0.4}
+    Target: {x: 0.2, y: 0.47, z: 0.4}
   - Role: Nuno
     Start: 0
     Kind: 2
@@ -214,7 +214,7 @@ MonoBehaviour:
     Seconds: 0
     Yaw: 0
     TargetRole: 
-    Target: {x: 0, y: 0.7, z: 0.4}
+    Target: {x: 0, y: 0.47, z: 0.4}
   - Role: Nuno
     Start: 1.2
     Kind: 17
@@ -226,7 +226,7 @@ MonoBehaviour:
     Seconds: 0.9
     Yaw: 6
     TargetRole: 
-    Target: {x: -0.08, y: 0.715, z: 0.42}
+    Target: {x: -0.08, y: 0.47, z: 0.42}
   - Role: Bento Nogueira
     Start: 8.8
     Kind: 2
@@ -331,7 +331,7 @@ MonoBehaviour:
     Start: 7.6
     Seconds: 0
     From: {x: 0, y: -60, z: 0}
-    To: {x: -0.08, y: 0.722, z: 0.42}
+    To: {x: -0.08, y: 0.477, z: 0.42}
     YawFrom: 6
     YawTo: 6
   record:

@@ -32,20 +32,22 @@ namespace Freyja.Prototype
             RosaOnGarden = Knows(EntryId.RosaGarden),
             Trail = HasEntry("E15"),
             CaioOnLizard = Knows(EntryId.CaioLizard),
+            CarryingLunch = Lunch != null && Lunch.Carrying,
             Carrying = CarryingLizard,
             Escaped = leads.Exists(lead => lead.Scene == GardenLead),
             Cured = Cured(1),
             RosaAfterCure = Knows(EntryId.RosaAfterCure),
-            Lead = LatestSharedLead
+            Lead = LatestSharedLead.Text,
+            Own = Missions != null ? Missions.HintFor(LatestSharedLead.Id) : null
         };
 
-        private string LatestSharedLead
+        private (string Id, string Text) LatestSharedLead
         {
             get
             {
                 for (int i = leads.Count - 1; i >= 0; i--)
-                    if (System.Array.IndexOf(unshared, leads[i].Scene) < 0) return leads[i].Text;
-                return null;
+                    if (System.Array.IndexOf(unshared, leads[i].Scene) < 0) return (leads[i].Scene, leads[i].Text);
+                return default;
             }
         }
     }

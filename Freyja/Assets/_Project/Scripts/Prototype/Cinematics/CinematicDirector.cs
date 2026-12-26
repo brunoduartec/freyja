@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 using UnityEngine.AI;
 using Object = UnityEngine.Object;
@@ -46,16 +47,25 @@ namespace Freyja.Prototype.Cinematics
         internal LizardKeeper Lizard { get; private set; }
         /// <summary>Dias, entregas e mortes (spec 237).</summary>
         internal CampaignDirector Campaign { get; private set; }
+        /// <summary>Missão dos caranguejos (spec 243).</summary>
+        internal CrabHunt Crabs { get; private set; }
+        /// <summary>As outras missões da campanha (spec 243).</summary>
+        internal MissionBoard Missions { get; private set; }
         /// <summary>Lara e Breno andam com Nilo (spec 244).</summary>
         internal CompanionParty Party { get; private set; }
         /// <summary>Moradores fogem da chuva (spec 245).</summary>
         internal RainShelter Shelter { get; private set; }
         /// <summary>Dicas de Lara e Breno (spec 244).</summary>
         internal CompanionVoice Voice { get; private set; }
+        /// <summary>A marmita de Ivo (spec 245).</summary>
+        internal LunchErrand Lunch { get; private set; }
         // Além disto, a legenda da cena ao vivo não alcança o jogador.
         private const float EarshotRadius = 14f;
         // Cena sem câmera, com o jogador no controle.
         private CinematicTake live;
+        private Vector3 takeAnchor;
+        /// <summary>Onde se passa a cena em andamento; nulo sem cena com lugar.</summary>
+        internal Vector3? StageAnchor => take != null ? takeAnchor : live != null ? liveScript.Anchor : (Vector3?)null;
         private CinematicScript liveScript;
         public bool IsPlaying => take != null;
         public bool HasPlayed(string id) => played.Contains(id);
@@ -89,8 +99,14 @@ namespace Freyja.Prototype.Cinematics
             Shelter.Init(this, panels, session);
             Voice = gameObject.AddComponent<CompanionVoice>();
             Voice.Init(this, panels, clock);
+            Lunch = gameObject.AddComponent<LunchErrand>();
+            Lunch.Init(this, panels, clock);
             gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
             gameObject.AddComponent<FirstRain>().Init(this, panels, clock);
+            Crabs = gameObject.AddComponent<CrabHunt>();
+            Crabs.Init(this, panels, clock, session);
+            Missions = gameObject.AddComponent<MissionBoard>();
+            Missions.Init(this, panels, clock, session);
         }
 
         private void Update()
@@ -117,7 +133,8 @@ namespace Freyja.Prototype.Cinematics
             {
                 CinematicScript script = waiting[i];
                 if (!script.Start.Met(panels.Player.position, place, clock.Hour, played)) continue;
-                if (script.Live && live != null) continue;
+                if (script.Live && live != null || Missions != null && Missions.Holds(script.Id)) continue;
+                if (script.Id == LunchErrand.Scene && Lunch.HoldsScene) continue;
                 waiting.RemoveAt(i);
                 windows.RemoveAt(i);
                 if (script.Live)
@@ -138,6 +155,7 @@ namespace Freyja.Prototype.Cinematics
             var others = new List<Transform> { panels.Player };
             foreach (NpcActivityController resident in FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None))
                 others.Add(resident.transform);
+            if (script.Id == LunchErrand.Scene) Lunch.Prepare(live);
             live.Mingle(others);
             live.Advance(0f, null);
         }
@@ -188,7 +206,9 @@ namespace Freyja.Prototype.Cinematics
 
         internal bool Free => session != null && session.IsInitialized && !session.IsModalOpen && session.CameraRig != null &&
             panels != null && panels.Player != null && panels.Dialogue != null && panels.Dialogue.ReadyForCinematic &&
-            clock != null && (opening == null || !opening.IsPlaying) && (dawn == null || !dawn.IsPlaying);
+            clock != null && (opening == null || !opening.IsPlaying) && (dawn == null || !dawn.IsPlaying) &&
+            // Cenas e pôr do sol esperam o desafio em andamento.
+            (Crabs == null || !Crabs.Running) && (Missions == null || !Missions.Running);
 
         /// <summary>Uma cena, a abertura ou a virada do dia ocupa a tela.</summary>
         internal bool Staged => IsPlaying || opening != null && opening.IsPlaying || dawn != null && dawn.IsPlaying;
@@ -209,6 +229,7 @@ namespace Freyja.Prototype.Cinematics
         {
             EndLive();
             Vector3 anchor = stage != null ? stage.Anchor : script.Anchor;
+            takeAnchor = anchor;
             Dictionary<string, Animator> cast = Cast(script, panels, panels.Dialogue, stage?.Target);
             foreach (CinematicScript.Actor role in script.Actors)
                 if (role.Optional && cast.TryGetValue(role.Role, out Animator model) &&
@@ -235,6 +256,7 @@ namespace Freyja.Prototype.Cinematics
                 yield return null;
             }
 
+            if (skipped) take.Finish();
             var lingering = new List<NpcActivityController>();
             foreach (CinematicScript.Actor role in script.Actors)
                 if (role.Stays && take.Actor(role.Role) is { } actor) Settle(role.Role, cast[role.Role], actor.transform, role.Leaves ? null : lingering);
@@ -267,7 +289,7 @@ namespace Freyja.Prototype.Cinematics
         }
 
         // O rastro fica no mundo pelo resto da partida, no lugar em que a cena o deixou.
-        private static void Leave(CinematicScript script)
+        private void Leave(CinematicScript script)
         {
             CinematicScript.Trace trace = script.Left;
             if (trace.Prefab == null) return;
@@ -275,6 +297,7 @@ namespace Freyja.Prototype.Cinematics
                 Quaternion.Euler(0f, trace.Yaw, 0f));
             clue.name = trace.Prefab.name;
             clue.Scene = script.Id;
+            if (script.Id == LunchErrand.Scene) Lunch.Cool(clue);
         }
 
         private void Release()
@@ -292,7 +315,7 @@ namespace Freyja.Prototype.Cinematics
         {
             if (role == "Nilo")
             {
-                if (panels.Player.TryGetComponent(out CaisPlayerController player)) player.ResetTo(spot.position, spot.rotation);
+                if (panels.Player.TryGetComponent(out CaisPlayerController player)) player.ResetTo(Footing(spot.position), spot.rotation);
                 return;
             }
             var routine = original.GetComponentInParent<NpcActivityController>();
@@ -303,6 +326,30 @@ namespace Freyja.Prototype.Cinematics
                 routine.transform.position = spot.position;
             routine.transform.rotation = spot.rotation;
             if (cancelled && lingering == null && routine.CurrentIntent != null) routine.Resume(routine.CurrentIntent);
+        }
+
+        // A marca da cena pode estar na beira do píer: quem joga volta ao chão firme mais perto dela.
+        private static Vector3 Footing(Vector3 spot)
+        {
+            if (Stands(spot)) return spot;
+            for (float reach = .2f; reach < 1.1f; reach += .2f)
+                for (int side = 0; side < 8; side++)
+                {
+                    Vector3 place = spot + Quaternion.Euler(0f, side * 45f, 0f) * Vector3.forward * reach;
+                    if (Stands(place) && !Physics.CheckCapsule(place + Vector3.up * .5f, place + Vector3.up * 1.4f, .3f, ~0, QueryTriggerInteraction.Ignore))
+                        return place;
+                }
+            return spot;
+        }
+
+        private static bool Stands(Vector3 place)
+        {
+            for (int side = 0; side < 8; side++)
+            {
+                Vector3 edge = place + Quaternion.Euler(0f, side * 45f, 0f) * Vector3.forward * .35f + Vector3.up * .5f;
+                if (!Physics.Raycast(edge, Vector3.down, 1f, ~0, QueryTriggerInteraction.Ignore)) return false;
+            }
+            return true;
         }
 
         /// <summary>Modelos que o jogador conhece, um por papel do roteiro.</summary>

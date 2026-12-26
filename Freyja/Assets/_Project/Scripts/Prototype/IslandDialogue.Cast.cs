@@ -18,14 +18,26 @@ namespace Freyja.Prototype
                 new Resident(cast.Find(sceneName), name ?? sceneName, "Retrato" + portrait, greeting,
                     extra.Prepend(new Topic(question, answer)).ToArray());
 
-            // Visitantes
-            yield return Line("Amiga de coral", "Lara", "Nilo! Já viu a cara que fazem quando a gente diz que vai ficar?",
-                "O que você está achando da ilha?",
-                "Linda. Mas três pessoas já me perguntaram que horas a gente vai embora. E uma me deu pão para a viagem.",
-                "Lara");
-            yield return Line("Amigo de verde", "Breno", "Se alguém perguntar, o remo já estava assim.",
-                "Quer ir embora?",
-                "Depois do almoço. Ou depois de descobrir quem faz o almoço.", "Breno");
+            // A lembrança do bote continua fresca até a primeira conversa sobre a partida.
+            bool JustLanded() => Knows(EntryId.RescueCount) && !Knows(EntryId.NextBoat) && Today(1);
+            bool AwayFromPier() => !JustLanded();
+            yield return new Resident(cast.Find("Amiga de coral"), "Lara", "RetratoLara",
+                "Nilo! Já viu a cara que fazem quando a gente diz que vai ficar?",
+                new Topic("Você também viu a mão dele?",
+                    "Vi. Eu achei que ele ia ajudar. Mas ele queria impedir o Breno de subir.", when: JustLanded),
+                new Topic("O que você está achando da ilha?",
+                    "Linda. Mas três pessoas já me perguntaram que horas a gente vai embora. E uma me deu pão para a viagem.", when: AwayFromPier))
+            {
+                Mood = () => JustLanded() ? "Ele deixou a gente puxar o bote sozinho. E só esticou o braço quando o Breno ia subir." : null
+            };
+            yield return new Resident(cast.Find("Amigo de verde"), "Breno", "RetratoBreno",
+                "Se alguém perguntar, o remo já estava assim.",
+                new Topic("Machucou a mão?",
+                    "Só queimou na corda. O cara de vermelho ali viu tudo. Quero ouvir o que ele tem a dizer.", when: JustLanded),
+                new Topic("Quer ir embora?", "Depois do almoço. Ou depois de descobrir quem faz o almoço.", when: AwayFromPier))
+            {
+                Mood = () => JustLanded() ? "Ainda tô sentindo o bote balançar. Valeu por não soltar, Nilo." : null
+            };
 
             // Casas baixas
             yield return Line("Artur Marçal", "Artur", "Esse bote não volta ao mar assim. Conserte logo, enquanto há luz.",
@@ -104,10 +116,11 @@ namespace Freyja.Prototype
                 "Ótimo. Início, meio e fim. Poucos alunos conseguem.",
                 null, new Topic("Luana está diferente?",
                     "Ela errou uma conta no quadro e não apagou. Luana sempre apaga. E terminou a minha frase com a voz do pai.",
-                    EntryId.SaraOnLuana, when: () => Today(2) && !Cured(2)));
-            yield return Line("Tomás Faria", "Tomas", "Você é o goleiro!",
+                    EntryId.SaraOnLuana, when: () => Today(2) && !Cured(2)),
+                WhereIsTheBoy());
+            yield return CrabBoy(Line("Tomás Faria", "Tomas", "Você é o goleiro!",
                 "Desde quando?",
-                "Desde agora. E já tomou dois gols.");
+                "Desde agora. E já tomou dois gols."));
             yield return Line("Helena Batista", "Helena", "Entre na luz um pouco. Essa sua manga está pedindo ponto.",
                 "Você conserta roupa de visitante?",
                 "Conserto. Visitante rasgado embarca do mesmo jeito, mas fica feio para a vila.",

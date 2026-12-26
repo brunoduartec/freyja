@@ -125,7 +125,10 @@ namespace Freyja.Prototype
             FreyjaAudio.MusicDuck = conversation ? 0.4f : 1f;
             if (openingPlaying) return;
             float now = Time.unscaledTime;
+            // A corrida dos caranguejos toma a frente enquanto o tempo corre; com um menu aberto ela só abaixa.
+            CrabHunt crabs = dialogue != null && dialogue.CrabMission != null && dialogue.CrabMission.Running ? dialogue.CrabMission : null;
             if (titleMenu) FreyjaAudio.SetMusic("Titulo_SpookyWaltz", 0.5f, 2f);
+            else if (crabs != null) FreyjaAudio.SetMusic(CrabHunt.Music, crabs.Paused ? .14f : .5f, .6f);
             else if (now < mourningUntil) FreyjaAudio.SetMusic("Luto_Intervention", 0.5f, 4f, false);
             else if (now < revealUntil) FreyjaAudio.SetMusic("Revelacao_UnsolvedInvestigation", 0.55f, 1.5f, false);
             else if (confronting) FreyjaAudio.SetMusic("Investigacao_InvestigationTheme", 0.45f, 2.5f);

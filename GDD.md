@@ -32,7 +32,7 @@ Quando uma gravidez é anunciada, a vila escolhe quem vai partir e prende uma ti
 
 Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Quando embarcar, vai se despedir de Helena e Luana. Ele sabe que voltar para conhecer o bebê custaria uma vida.
 
-A chegada abre com a abertura da Lore (missão M01, *Trinta e três*): Artur conta a população, o aviso de embarque e a tira azul de Ivo dão ao jogador uma pergunta humana antes do sobrenatural (por que Ivo precisa deixar a família e por que Artur quer que os visitantes saiam). O motivo para permanecer é o barco danificado pela tempestade, que precisa de conserto, somado ao vínculo com Ivo e Luana.
+A [chegada sob chuva](specs/246-chegada-sob-chuva/spec.md) abre a M01, *Trinta e três*. Depois do desembarque e do canto do galo, Breno volta ao bote para pegar a amarra. A corrente o leva. O jogador e Lara recuperam o bote no ritmo das ondas. Artur conta 32 com Breno a bordo e tenta barrar a volta dele. Quando Breno pisa no cais, Artur conta 33 e diz que alguém vai morrer ao pôr do sol. É uma previsão dele. O jogador decide se questiona Nuno sobre quem fica a bordo ou examina o aviso de embarque de Ivo. Cada caminho abre uma pergunta diferente para Luana. O barco danificado e o vínculo com a família de Ivo dão aos amigos motivos para ficar.
 
 ## Origem da maldição e condição de encerramento
 
@@ -77,6 +77,24 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 | Regra | Relaciona a marca de Ivo, os registros e mudanças de comportamento. | Por que a vila controla as chegadas e o que pode interromper a possessão. |
 
 O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. A página “Rostos” reúne quem já conversou com Nilo: retrato, nome, uma anotação dele, o lugar da última conversa e o que a pessoa contou. A anotação só usa o que ele viu e ouviu ao conhecê-la. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
+
+### Missões com desafio
+
+Decisão do Bruno em 24/12: toda missão da campanha pede uma ação, um item, uma dungeon ou um desafio. Falhar permite tentar de novo na hora e não tira item. O único prazo definitivo é o pôr do sol das curas e da festa. Vencer dá acesso, ferramenta ou pista, e o jogo nunca diz quem está possuído. Fichas e estado na [spec 243](specs/243-missoes-da-campanha/spec.md).
+
+Fatos aprovados junto: o recibo dos Seixas está atrás da pedra clara da cisterna, a segunda boca liga a cisterna ao andar das bombas da gruta, a mina fica fechada até o pé de cabra e o barco amanhece consertado no quarto dia.
+
+### Missão dos caranguejos
+
+Nilo encontra um menino correndo atrás de um caranguejo. O menino pede ajuda e só entrega o chapéu depois que Nilo pega os caranguejos pedidos e os leva até ele. Dentro do chapéu está o mapa da mina.
+
+Os caranguejos fazem parte da fauna permanente da costa. Andam alguns passos, se enterram na areia por um tempo e emergem para repetir o percurso.
+
+Um gatilho narrativo, ainda a definir, muda a rotina de um menino. Ele passa a andar de chapéu pela praia atrás de caranguejos. Quando Nilo aceita ajudá-lo, aparecem o cronômetro e o contador de capturas, e toca uma música rápida. O menino pede cinco caranguejos dentro de um tempo a validar em jogo. Ao receber os cinco, entrega o chapéu com a planta da mina. [Ficha da missão](specs/243-missoes-da-campanha/caranguejos.md)
+
+A planta da [gruta](specs/235-dungeon-da-mina/spec.md) vem no chapéu. Tomás conta que o achou na oficina em ruínas.
+
+A [proposta da gruta](specs/235-dungeon-da-mina/spec.md) ainda descreve a planta na oficina em ruínas. Ao retomar a implementação, alinhar a obtenção do mapa à missão.
 
 ## Mapa e elenco
 

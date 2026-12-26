@@ -8,14 +8,13 @@ using UnityEngine;
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// Pancada curta no começo da M01 (spec 245): Lara e Breno correm para o Armazém do cais e chamam Nilo. Passa quando
+    /// Pancada curta no começo da M01 (spec 245): já chove quando Nilo ganha o controle. Lara e Breno correm para o Armazém do cais e chamam Nilo. Passa quando
     /// ele conversou com duas pessoas ou depois de um tempo. Criado pelo <see cref="CinematicDirector"/>, vive na cena:
     /// reiniciar zera tudo.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class FirstRain : MonoBehaviour
     {
-        private const float QuietSeconds = 1.5f, WarningSeconds = 2.6f;
         // Ninguém fica preso à chuva, nem quem não entra nem quem não conversa.
         private const float LongestRun = 60f, LongestStay = 75f;
         private const int Talks = 2;
@@ -26,13 +25,13 @@ namespace Freyja.Prototype
 
         private static readonly (float At, string Speaker, string Text)[] Calls =
         {
-            (0f, Lara, "Corre, Nilo! Pro armazém!"),
+            (.6f, Lara, "Corre, Nilo! Pro armazém!"),
             (4f, Breno, "Vem com a gente!"),
             (14f, Lara, "Nilo, aqui dentro! Você vai se encharcar!"),
             (32f, Breno, "Nilo! O armazém está aberto!")
         };
 
-        private enum Phase { Before, Warning, Running, Sheltered, Over }
+        private enum Phase { Before, Running, Sheltered, Over }
 
         private readonly HashSet<Transform> met = new HashSet<Transform>();
         private CinematicDirector scenes;
@@ -74,7 +73,7 @@ namespace Freyja.Prototype
                 }
             }
             // Quem lê o aviso segue a missão. Nas cenas e à noite não há pancada, e o F6 também pode desligá-la.
-            else if (!due || scenes.Staged || phase >= Phase.Running && !IslandWeather.Raining)
+            else if (!due || scenes.Staged || !IslandWeather.Raining)
             {
                 Finish();
                 return;
@@ -89,10 +88,7 @@ namespace Freyja.Prototype
             switch (phase)
             {
                 case Phase.Before:
-                    if (time >= QuietSeconds) Warn();
-                    break;
-                case Phase.Warning:
-                    if (time >= WarningSeconds) Pour();
+                    Pour();
                     break;
                 case Phase.Running:
                     Call();
@@ -103,7 +99,7 @@ namespace Freyja.Prototype
             }
         }
 
-        private void Warn()
+        private void Pour()
         {
             IReadOnlyList<SmartObject> desks = SmartObjectRegistry.GetRegisteredObjects(objectId: HarbourDesk);
             warehouse = desks.Count > 0 ? scenes.Shelter.Nearest(desks[0].transform.position) : null;
@@ -113,14 +109,12 @@ namespace Freyja.Prototype
                 phase = Phase.Over;
                 return;
             }
-            FreyjaAudio.Play("Trovao_Rumor", AudioBus.Ambient, .8f, .08f, 0f, 0f);
-            scenes.Voice.Say(Breno, "Ih, olha o céu. Lá vem água.");
-            Enter(Phase.Warning);
-        }
-
-        private void Pour()
-        {
             HeavyRain.Shared().Raining = true;
+            // A chuva da chegada (spec 246) já cai desde a abertura: uma emenda na outra.
+            var arrival = FindFirstObjectByType<ArrivalRain>();
+            if (arrival != null) arrival.YieldToStorm();
+            if (TryGetComponent(out FirstMissionGuide guide)) guide.LeavePier();
+            FreyjaAudio.Play("Trovao_Rumor", AudioBus.Ambient, .8f, .08f, 0f, 0f);
             scenes.Party.Rally(warehouse);
             scenes.Shelter.Refuge = warehouse;
             Ask("Corra para o Armazém do cais.");
@@ -156,7 +150,7 @@ namespace Freyja.Prototype
         private void Clear()
         {
             Finish();
-            scenes.Voice.Say(Breno, panels.Dialogue.NoticeRead ? "Passou. Dá para sair." : "Passou! Agora o aviso, lá no galpão do cais.");
+            scenes.Voice.Say(Breno, panels.Dialogue.NoticeRead ? "Passou. Dá para sair." : "Passou! E eu ainda quero saber por que o Artur me queria no barco.");
             panels.RemindObjective();
         }
 

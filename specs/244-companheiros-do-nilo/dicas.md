@@ -9,7 +9,7 @@
 | Ler o aviso | L “O Artur quis tirar aquele aviso. Por quê?” · L “Papel que alguém quer esconder é papel para ler.” | B “O aviso está no galpão do cais.” |
 | Falar com Nuno | L “O Nuno só pregou o que o Artur mandou.” · B “Quem separa a carga sabe quando o barco volta.” | L “O Nuno está no cais, perto das cargas.” |
 | Falar com Luana | L “Esse Ivo tem família. Alguém sabe por que ele vai embora.” · L “A filha dele deve ter uma versão só dela.” | B “A Luana fica no salão, lá no largo.” |
-| Falar com Ivo | L “Todo mundo fala pelo Ivo. Falta ouvir o Ivo.” · L “A Helena queria o Ivo aqui quando o bebê nascer.” | B “Ele está na escadaria, entre o largo e a igreja.” Depois das 17h: B “A essa hora ele já deve estar em casa, a oeste do largo.” |
+| Falar com Ivo | L “Todo mundo fala pelo Ivo. Falta ouvir o Ivo.” · L “A Helena queria o Ivo aqui quando o bebê nascer.” (com a marmita, B “Leva logo esse almoço, antes que esfrie.”) | B “Ele está na escadaria, entre o largo e a igreja.” Depois das 17h: B “A essa hora ele já deve estar em casa, a oeste do largo.” |
 | Levar o recado | B “Promessa de muro é coisa séria.” · L “O Mauro ainda não sabe do recado do Ivo.” | B “A horta fica lá em cima, ao lado da casa dos Neves.” |
 | Voltar ao cais | L “O Artur falou em trinta e três. Por que contar a gente?” · L “Ninguém explicou por que temos que sair antes do pôr do sol.” | B “O Artur trabalha no cais, perto do galpão.” |
 
@@ -22,10 +22,27 @@
 | Só Rosa falou dos riscos | L “Falta ouvir o Caio. O nome riscado é o dele.” · B “Se riscassem meu nome, eu também sumia.” | L “A Rosa está no cais. Ela deve saber onde ele anda.” |
 | Caio ou Rosa levam à horta | B “O que tem de tão bom naquela horta?” · B “Ninguém se esconde numa horta por causa de couve.” | B “A horta do Mauro fica ao lado da casa dos Neves.” |
 | Só o rastro foi visto | B “Pegada rosa. Essa eu nunca vi.” · B “Bicho não morde fruta e deixa o resto arrumado.” | L “Pergunta ao Caio. Ele anda por essa horta.” |
-| Caio contou do lagarto | L “O Caio disse que antes o lagarto ia com ele. Antes.” · B “O bicho não larga aquele canteiro.” | B “Está na horta do Mauro. Chega perto e pega.” |
+| Caio contou do lagarto | L “O Caio disse que antes o lagarto ia com ele. Antes.” · B “O bicho não larga aquele canteiro.” | B “Está na horta do Mauro. Chega perto e pega.” Depois do primeiro susto, valem as dicas da isca, na [M02](../243-missoes-da-campanha/m02-o-caderno-aberto.md). |
 | Lagarto no ombro | L “Quem anda diferente por aqui?” · B “Comigo ele nem olha. Procura outra pessoa.” | Sem a folha: B “Tem uma folha no chão do cais. Lê antes de escolher.” Sem relato: L “Antes de escolher, ouve a Rosa, lá no cais.” Com os dois: L “Põe a folha ao lado do que te contaram. Aí você escolhe.” |
 | Entrega errada | L “Ele não quis ficar. A gente leu alguma coisa torta.” · B “Ainda tem sol. Dá para tentar de novo.” | B “O lagarto voltou para a horta do Mauro.” |
 | Artur curado | L “O Artur pediu desculpas ao Caio. Eu não esperava.” · B “Agora os dois puxam a mesma rede.” | L “A Rosa está no cais. Vale ouvir como ela está.” |
+
+## Mina (M04)
+
+| Situação | Observações | Direção |
+| --- | --- | --- |
+| Tábuas examinadas, registro lido ou dia 2 sem outro passo | B “Tábua pregada não sai com a mão. Tem que ser com ferro.” | L “A oficina em ruínas ainda tem ferramenta. Lá em cima, na encosta.” |
+| Com o pé de cabra | — | B “Com esse ferro, as tábuas da mina saem fácil. É logo abaixo da ruína.” |
+
+Do dia 2 em diante, com a mina fechada e sem pista de Celina, o caderno ganha: “Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas.”
+
+## Vara e garrafa (245)
+
+| Situação | Observações | Direção |
+| --- | --- | --- |
+| Balde examinado, sem vara | L “Balde e isca na ponta do píer. Alguém pesca ali.” | B “O Vítor e o André são pescadores. Um deles tem vara.” |
+| Com a vara | B “Boia tremendo ainda não é nada. Segura.” · L “Vara emprestada a gente devolve.” | B “Na ponta do píer. E só puxa quando a boia sumir.” |
+| Com o bilhete | L “Quem escreveu não pediu socorro. Só avisou.” · B “Remar a manhã toda e não sair do lugar. Dá dó do braço.” | L “O Vítor e o André vivem do mar. Mostra o bilhete a eles.” |
 
 ## Sem dica escrita
 

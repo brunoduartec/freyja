@@ -53,9 +53,13 @@ namespace Freyja.Prototype
             /// <summary>Artur já deixou cair a folha, vista ou não.</summary>
             public bool PageDropped;
             public bool PageRead, RosaOnNames, CaioOnNames, RosaOnGarden, Trail, CaioOnLizard;
+            /// <summary>A marmita que Luana mandou a Ivo ainda está com Nilo (spec 245).</summary>
+            public bool CarryingLunch;
             public bool Carrying, Escaped, Cured, RosaAfterCure;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
             public string Lead;
+            /// <summary>Dica própria da missão que deixou esse passo, ou nulo.</summary>
+            public Hint Own;
         }
 
         // Etapas da M02 no primeiro dia.
@@ -63,8 +67,14 @@ namespace Freyja.Prototype
 
         internal static Hint For(in Known known)
         {
-            if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour);
-            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known));
+            if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch);
+            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure))
+            {
+                Search stage = SearchStage(known);
+                // A isca do lagarto (spec 243) sabe melhor do que falta para pegá-lo.
+                return stage == Search.Lizard && known.Own != null && known.Own.Key.StartsWith("M02") ? known.Own : OnSearch(stage);
+            }
+            if (known.Own != null) return known.Own;
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno."));
             Line rest = Says(Breno, "Por hoje, acho que é isso. Dá para andar até o sol cair.");
@@ -85,13 +95,13 @@ namespace Freyja.Prototype
             return known.RosaOnNames ? Search.Caio : Search.Witnesses;
         }
 
-        private static Hint OnMission(Step step, float hour) => step switch
+        private static Hint OnMission(Step step, float hour, bool lunch) => step switch
         {
-            Step.Notice => Make("aviso", Says(Breno, "O aviso está no galpão do cais."),
-                Says(Lara, "O Artur quis tirar aquele aviso. Por quê?"),
-                Says(Lara, "Papel que alguém quer esconder é papel para ler.")),
+            Step.Notice => Make("aviso", Says(Lara, "No galpão tem um aviso. O Nuno também está por ali."),
+                Says(Breno, "O bote indo embora e o Artur lá, de caderno na mão."),
+                Says(Lara, "Ele mudou a conta quando o Breno pisou no cais.")),
             Step.Nuno => Make("nuno", Says(Lara, "O Nuno está no cais, perto das cargas."),
-                Says(Lara, "O Nuno só pregou o que o Artur mandou."),
+                Says(Lara, "O que o Artur tanto anota naquele caderno?"),
                 Says(Breno, "Quem separa a carga sabe quando o barco volta.")),
             Step.Luana => Make("luana", Says(Breno, "A Luana fica no salão, lá no largo."),
                 Says(Lara, "Esse Ivo tem família. Alguém sabe por que ele vai embora."),
@@ -100,7 +110,8 @@ namespace Freyja.Prototype
                     ? "Ele está na escadaria, entre o largo e a igreja."
                     : "A essa hora ele já deve estar em casa, a oeste do largo."),
                 Says(Lara, "Todo mundo fala pelo Ivo. Falta ouvir o Ivo."),
-                Says(Lara, "A Helena queria o Ivo aqui quando o bebê nascer.")),
+                lunch ? Says(Breno, "Leva logo esse almoço, antes que esfrie.")
+                    : Says(Lara, "A Helena queria o Ivo aqui quando o bebê nascer.")),
             Step.Mauro => Make("mauro", Says(Breno, "A horta fica lá em cima, ao lado da casa dos Neves."),
                 Says(Breno, "Promessa de muro é coisa séria."),
                 Says(Lara, "O Mauro ainda não sabe do recado do Ivo.")),
@@ -162,7 +173,7 @@ namespace Freyja.Prototype
         /// <summary>Comentário sobre uma pista que Nilo deixou para trás; nulo se ela não tem um.</summary>
         internal static Line? Passed(string clue) => clue switch
         {
-            Notice => Says(Lara, "Você passou direto pelo aviso do galpão."),
+            Notice => Says(Lara, "Também tem um aviso no galpão, se quiser ler."),
             "E11" => Says(Lara, "Tinha uma folha no chão, ali atrás."),
             "E15" => Says(Breno, "Viu aquelas pegadas no canteiro?"),
             "E01b" => Says(Breno, "Largaram uma marmita nas pedras."),
@@ -172,7 +183,7 @@ namespace Freyja.Prototype
         /// <summary>O aviso de embarque, que não é um <see cref="ReadableClue"/>.</summary>
         internal const string Notice = "aviso";
 
-        private static Hint Make(string key, Line direction, params Line[] remarks) => new Hint(key, direction, false, remarks);
-        private static Line Says(string speaker, string text) => new Line(speaker, text);
+        internal static Hint Make(string key, Line direction, params Line[] remarks) => new Hint(key, direction, false, remarks);
+        internal static Line Says(string speaker, string text) => new Line(speaker, text);
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Freyja.Audio;
+using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
 using UnityEngine;
 using UnityEngine.AI;
@@ -19,6 +20,7 @@ namespace Freyja.Prototype.Cinematics
         private readonly Vector3 anchor;
         private readonly Quaternion turn;
         private readonly Transform[] objects;
+        private readonly MooredBoat[] boats;
         private readonly Dictionary<string, CinematicActor> actors = new Dictionary<string, CinematicActor>();
         private readonly List<Renderer> hidden = new List<Renderer>();
         private readonly List<Transform> hiddenRoots = new List<Transform>();
@@ -53,13 +55,14 @@ namespace Freyja.Prototype.Cinematics
             passers = script.ClearRadius > 0f
                 ? UnityEngine.Object.FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None) : Array.Empty<NpcActivityController>();
             objects = Array.ConvertAll(script.Props, Place);
+            boats = Array.ConvertAll(objects, item => item != null ? item.GetComponentInChildren<MooredBoat>() : null);
             foreach (CinematicScript.Actor role in script.Actors)
             {
                 if (role.Aboard <= 0 || role.Aboard > objects.Length || objects[role.Aboard - 1] == null || Actor(role.Role) == null) continue;
                 Transform rider = Actor(role.Role).transform;
                 rider.SetParent(objects[role.Aboard - 1], false);
                 rider.SetLocalPositionAndRotation(role.Position, Quaternion.Euler(0f, role.Yaw, 0f));
-                Actor(role.Role).Board();
+                Actor(role.Role).Board(boats[role.Aboard - 1] != null);
             }
             foreach (CinematicScript.Beat beat in script.Beats)
                 if (beat.Kind == CinematicScript.Move.Walk) Actor(beat.Role)?.NaturalSpeed(beat.Clip);
@@ -100,8 +103,12 @@ namespace Freyja.Prototype.Cinematics
                 bool first = Array.FindIndex(script.Glides, other => other.Prop == path.Prop) == i;
                 if (path.Prop > objects.Length || objects[path.Prop - 1] == null || Elapsed < path.Start && !first) continue;
                 float progress = Mathf.Clamp01((Elapsed - path.Start) / Mathf.Max(.01f, path.Seconds));
-                objects[path.Prop - 1].SetPositionAndRotation(At(Vector3.Lerp(path.From, path.To, progress)),
-                    turn * Quaternion.Euler(0f, Mathf.LerpAngle(path.YawFrom, path.YawTo, Mathf.SmoothStep(0f, 1f, progress)), 0f));
+                Transform item = objects[path.Prop - 1];
+                Vector3 place = At(Vector3.Lerp(path.From, path.To, progress));
+                Quaternion heading = turn * Quaternion.Euler(0f, Mathf.LerpAngle(path.YawFrom, path.YawTo, Mathf.SmoothStep(0f, 1f, progress)), 0f);
+                // Barco sobe, desce e inclina com a mesma onda dos que estão atracados.
+                if (boats[path.Prop - 1] is { } boat) SeaSwell.Float(item, place, heading, boat.Amplitude, Time.timeSinceLevelLoad);
+                else item.SetPositionAndRotation(place, heading);
             }
         }
 
@@ -131,15 +138,39 @@ namespace Freyja.Prototype.Cinematics
             shot = current;
         }
 
+        /// <summary>Cena pulada: cada ator já está onde terminaria, e não no meio do caminho.</summary>
+        internal void Finish()
+        {
+            foreach (CinematicScript.Beat beat in script.Beats)
+            {
+                CinematicActor actor = Actor(beat.Role);
+                if (actor == null) continue;
+                if (beat.Kind == CinematicScript.Move.Walk) actor.Arrive(Ground(At(beat.Target)));
+                else if (beat.Kind == CinematicScript.Move.Turn) actor.transform.rotation = Quaternion.Euler(0f, turn.eulerAngles.y + beat.Yaw, 0f);
+            }
+        }
+
         public CinematicActor Actor(string role) => actors.TryGetValue(role, out CinematicActor actor) ? actor : null;
+
+        /// <summary>O papel entra sem o que carregaria.</summary>
+        internal void HideProp(string role)
+        {
+            for (int i = 0; i < objects.Length; i++)
+                if (script.Props[i].Role == role && objects[i] != null) objects[i].gameObject.SetActive(false);
+        }
 
         private Transform Place(CinematicScript.Prop prop)
         {
             CinematicActor holder = string.IsNullOrEmpty(prop.Role) ? null : Actor(prop.Role);
             if (prop.Prefab == null || holder == null && !string.IsNullOrEmpty(prop.Role)) return null;
             Quaternion rotation = Quaternion.Euler(prop.Pitch, prop.Yaw, 0f);
-            if (prop.KeepRotation) rotation *= prop.Prefab.transform.rotation;
-            GameObject item = UnityEngine.Object.Instantiate(prop.Prefab, At(prop.Position), holder == null ? turn * rotation : rotation);
+            GameObject item;
+            if (holder == null && prop.KeepRotation) item = OnCourse(prop.Prefab, At(prop.Position), turn * rotation);
+            else
+            {
+                if (prop.KeepRotation) rotation *= prop.Prefab.transform.rotation;
+                item = UnityEngine.Object.Instantiate(prop.Prefab, At(prop.Position), holder == null ? turn * rotation : rotation);
+            }
             item.name = "Cinemática · " + prop.Prefab.name;
             props.Add(item);
             // O objeto de cena é só visual, mesmo quando o modelo é uma pista do mundo.
@@ -152,6 +183,19 @@ namespace Freyja.Prototype.Cinematics
             else if (prop.Hand == CinematicScript.Hand.Both) holder.Hold(item.transform, prop.Position, rotation, prop.FoldUntil);
             else holder.HoldOneHanded(item.transform, prop.Position, rotation, prop.Hand == CinematicScript.Hand.Right);
             return item.transform;
+        }
+
+        /// <summary>
+        /// Monta o objeto num eixo com a frente (+Z) no rumo do roteiro, e o modelo guarda dentro dele o giro do prefab.
+        /// Sem isso o barco navega de lado: a proa da malha é +X, e só o giro do prefab a põe à frente.
+        /// </summary>
+        internal static GameObject OnCourse(GameObject prefab, Vector3 place, Quaternion heading)
+        {
+            var axis = new GameObject(prefab.name);
+            axis.transform.SetPositionAndRotation(place, heading);
+            GameObject model = UnityEngine.Object.Instantiate(prefab, axis.transform);
+            model.transform.SetLocalPositionAndRotation(Vector3.zero, prefab.transform.rotation);
+            return axis;
         }
 
         private void Run(CinematicScript.Beat beat)
@@ -255,7 +299,7 @@ namespace Freyja.Prototype.Cinematics
             return walker != null && walker.IsStairRamp(surface);
         }
 
-        private static CinematicActor Clone(Animator source, Vector3 position, float yaw, string role, bool alone)
+        internal static CinematicActor Clone(Animator source, Vector3 position, float yaw, string role, bool alone)
         {
             Animator copy = UnityEngine.Object.Instantiate(source, position, Quaternion.Euler(0f, yaw, 0f));
             copy.name = "Cinemática · " + role;

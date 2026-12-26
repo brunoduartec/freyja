@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using Freyja.NpcScheduling;
 using Freyja.Prototype.Cinematics;
 using NUnit.Framework;
@@ -29,14 +30,79 @@ namespace Freyja.Prototype.Tests
             Assert.That(FirstMission.Current(notice, boat, helena, departure, message, page), Is.EqualTo(expected));
 
         [Test]
-        public void EveryStepHasObjectiveAndPlace()
+        public void TheOpeningQuestionHasNoDestinationMarker()
         {
-            for (Step step = Step.Notice; step < Step.Done; step++)
+            Assert.That(FirstMission.Objective(Step.Notice), Is.EqualTo("Por que ele queria o Breno no barco?"));
+            Assert.That(FirstMission.Place(Step.Notice), Is.Null);
+            for (Step step = Step.Nuno; step < Step.Done; step++)
             {
                 Assert.That(FirstMission.Objective(step), Is.Not.Empty, step.ToString());
                 Assert.That(FirstMission.Place(step), Is.Not.Empty, step.ToString());
             }
             Assert.That(FirstMission.Objective(Step.Done), Is.Null);
+        }
+
+        [TestCase(false, "Aboard", "LandingRule", false)]
+        [TestCase(true, "IvoListed", "BoatDelay", true)]
+        public void FirstDiscoveryChangesNunoAndLuana(bool noticeFirst, string nunoClue, string luanaClue, bool helenaFirst)
+        {
+            var host = new GameObject("Conversa no cais");
+            try
+            {
+                var dialogue = host.AddComponent<IslandDialogue>();
+                const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+                FieldInfo Field(string name) => typeof(IslandDialogue).GetField(name, flags);
+                object Call(string name, params object[] args) =>
+                    typeof(IslandDialogue).GetMethod(name, flags).Invoke(dialogue, args);
+                foreach (string anchor in new[] { "nuno", "luana", "ivo" }) Field(anchor).SetValue(dialogue, host.transform);
+                Call("Awake");
+                var cast = (System.Array)Field("residents").GetValue(dialogue);
+                void Talk(int index) => Field("speaker").SetValue(dialogue, cast.GetValue(index));
+                void Ask(int index) => Call("SelectTopic", Call("AvailableTopic", index));
+                void Read() => dialogue.RegisterObservedClue("E01", "Aviso", "Cais", "Ivo Batista");
+
+                dialogue.RegisterRescue();
+                dialogue.RegisterRescue();
+                var notes = (System.Collections.IList)Field("notebook").GetValue(dialogue);
+                string Kind(int i) => notes[i].GetType().GetField("Kind").GetValue(notes[i]).ToString();
+                Assert.That(notes, Has.Count.EqualTo(2));
+                Assert.That(Kind(0), Is.EqualTo("Observação"));
+                Assert.That(Kind(1), Is.EqualTo("Depoimento"));
+                if (noticeFirst) Read();
+                Talk(0);
+                Ask(0);
+                Assert.That(dialogue.HasEntry(nunoClue), Is.True);
+                Assert.That(dialogue.MissionStep, Is.EqualTo(Step.Nuno));
+                Ask(0);
+                Assert.That(notes, Has.Count.EqualTo(noticeFirst ? 4 : 3));
+                if (helenaFirst)
+                {
+                    Talk(1);
+                    Ask(1);
+                    Talk(2);
+                    Assert.That(Call("AvailableTopic", 2), Is.Null, "Falta perguntar pelo próximo barco");
+                    Talk(0);
+                }
+                Ask(1);
+                Assert.That(dialogue.HasEntry("NextBoat"), Is.True);
+                Assert.That(dialogue.MissionStep, Is.EqualTo(helenaFirst ? Step.Ivo : Step.Luana));
+                if (!noticeFirst) Read();
+                Talk(1);
+                Ask(0);
+                Assert.That(dialogue.HasEntry(luanaClue), Is.True);
+                if (!helenaFirst)
+                {
+                    Talk(2);
+                    Assert.That(Call("AvailableTopic", 2), Is.Null, "Falta a notícia de Helena");
+                    Talk(1);
+                    Ask(1);
+                }
+                Assert.That(dialogue.MissionStep, Is.EqualTo(Step.Ivo));
+                Talk(2);
+                Ask(2);
+                Assert.That(dialogue.HasEntry("IvoDeparture"), Is.True);
+            }
+            finally { Object.DestroyImmediate(host); }
         }
 
         [Test]

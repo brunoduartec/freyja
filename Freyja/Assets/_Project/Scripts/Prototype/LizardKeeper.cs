@@ -1,3 +1,4 @@
+using System;
 using Freyja.Environment;
 using Freyja.Prototype.Cinematics;
 using UnityEngine;
@@ -71,6 +72,7 @@ namespace Freyja.Prototype
         {
             Release();
             spent = false;
+            Shy = null;
             home = place;
             lizard.gameObject.SetActive(true);
             lizard.Appear(place);
@@ -86,14 +88,25 @@ namespace Freyja.Prototype
         }
 
         internal Vector3 Position => lizard.transform.position;
+        internal LizardPatrol Animal => lizard;
 
-        internal bool InReach(Vector3 player)
+        /// <summary>Uma missão diz quando ele ainda foge de quem chega perto (spec 243).</summary>
+        internal Func<bool> Shy;
+
+        internal bool InReach(Vector3 player) => Takeable && (Position - player).sqrMagnitude <= Reach * Reach;
+
+        /// <summary>Ele se deixa pegar agora, por quem chegar perto.</summary>
+        internal bool Takeable
         {
-            if (lizard == null || clock == null) return false;
-            Vector3? garden = Place;
-            return garden.HasValue && !spent && CanBeTaken(true, Held, clock.Hour) &&
-                (Position - garden.Value).sqrMagnitude <= GardenRadius * GardenRadius &&
-                (Position - player).sqrMagnitude <= Reach * Reach;
+            get
+            {
+                if (lizard == null || clock == null) return false;
+                Vector3? garden = Place;
+                if (!garden.HasValue || spent || !CanBeTaken(true, Held, clock.Hour)) return false;
+                // Conduzido por uma missão, é ela quem diz se ele se deixa pegar, onde estiver.
+                if (Shy != null) return !Shy();
+                return (Position - garden.Value).sqrMagnitude <= GardenRadius * GardenRadius;
+            }
         }
 
         /// <summary>Na primeira vez toca a cena; nas outras ele sobe direto.</summary>
@@ -114,6 +127,7 @@ namespace Freyja.Prototype
         {
             Held = true;
             staying = false;
+            Shy = null;
             lizard.Ride(panels.Player.GetComponentInChildren<Animator>());
             panels.Dialogue.RegisterLizard(accompanied);
         }

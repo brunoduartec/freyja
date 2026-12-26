@@ -71,7 +71,7 @@ MonoBehaviour:
     FovEnd: 36
   actors:
   - Role: "Andr\xE9 Gomes"
-    Position: {x: 0, y: 0.35, z: 0.1}
+    Position: {x: 0, y: 0.27, z: 0.71}
     Yaw: 180
     Stays: 0
     Leaves: 0
@@ -199,15 +199,15 @@ MonoBehaviour:
   - Prop: 1
     Start: 0
     Seconds: 8.2
-    From: {x: 3.3, y: -1.52, z: -4}
-    To: {x: 3.6, y: -1.52, z: -13}
+    From: {x: 3.3, y: -1.8, z: -4}
+    To: {x: 3.6, y: -1.8, z: -13}
     YawFrom: 176
     YawTo: 176
   - Prop: 1
     Start: 8.2
     Seconds: 9
-    From: {x: 2.4, y: -1.52, z: -17}
-    To: {x: 1.9, y: -1.52, z: -6.2}
+    From: {x: 2.4, y: -1.8, z: -17}
+    To: {x: 1.9, y: -1.8, z: -6.2}
     YawFrom: 2
     YawTo: 2
   record:

@@ -24,7 +24,7 @@ namespace Freyja.Prototype
         private const float FallSpeed = 15f, FallHeight = 10f, RoofSearch = 20f, GroundSearch = 12f;
         private const float StreakLength = 1f, StreakWidth = 0.02f;
         private const float SplashSeconds = 0.22f;
-        private const float FadeSeconds = 1.5f;
+        internal const float FadeSeconds = 1.5f;
         private const float Margin = 3f, CutDistance = 8f, RoomMargin = 0.6f;
         private const float NoonSun = 1.16f; // intensidade máxima do sol em CoastalDayNight
         private const int CaveLayer = 11;

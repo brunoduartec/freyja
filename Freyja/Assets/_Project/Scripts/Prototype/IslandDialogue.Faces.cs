@@ -16,6 +16,17 @@ namespace Freyja.Prototype
         /// <summary>Lugar da conversa, como o caderno escreve nos depoimentos.</summary>
         private string TalkPlace => pierConversation != null ? "Galpão do cais" : FindNearestLandmark(speaker.Anchor.position).Name;
 
+        /// <summary>De quem ou de onde vem o que Nilo guarda agora.</summary>
+        private string ItemOrigin
+        {
+            get
+            {
+                if (speaker != null) return speaker.Name + " · " + TalkPlace;
+                BuildingReveal building = session.CameraRig != null ? session.CameraRig.OccupiedBuilding : null;
+                return building != null ? building.DisplayName : FindNearestLandmark(player.position).Name;
+            }
+        }
+
         /// <summary>Anota o rosto de quem está falando. Verdadeiro na primeira conversa.</summary>
         private bool MeetSpeaker()
         {

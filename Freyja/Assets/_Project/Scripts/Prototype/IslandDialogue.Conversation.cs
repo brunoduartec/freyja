@@ -65,7 +65,7 @@ namespace Freyja.Prototype
             conversationScroll = Vector2.zero;
             IslandInput.IgnoreHeldDirection();
             BeginExchange();
-            AddLine(LineKind.Speech, speaker.Greeting, MeetSpeaker() ? "Rosto anotado no caderno" : null);
+            AddLine(LineKind.Speech, speaker.Mood?.Invoke() ?? speaker.Greeting, MeetSpeaker() ? "Rosto anotado no caderno" : null);
             FocusNextTopic();
         }
 
@@ -96,7 +96,7 @@ namespace Freyja.Prototype
                 }
                 index++;
             }
-            focusedChoice = index + 1; // Encerrar, depois de Mostrar pista.
+            focusedChoice = index + 1; // Encerrar, depois de Mostrar.
         }
 
         private Topic AvailableTopic(int index)
@@ -120,7 +120,7 @@ namespace Freyja.Prototype
             int count = topics + 2;
             Vector2Int step = IslandInput.Step;
             if (step.y != 0) focusedChoice = (focusedChoice - step.y + count) % count;
-            // Mostrar pista e Encerrar ficam lado a lado.
+            // Mostrar e Encerrar ficam lado a lado.
             else if (step.x != 0 && focusedChoice >= topics) focusedChoice = step.x > 0 ? topics + 1 : topics;
             if (IslandInput.Scroll != 0f) ScrollConversation(IslandInput.Scroll * 420f * Time.unscaledDeltaTime);
 
@@ -208,7 +208,7 @@ namespace Freyja.Prototype
             if (focusedChoice == topics + 1 || Hovered(exit))
                 IslandUiArt.Fill(exit, FocusInk);
             choiceExit.alignment = TextAnchor.MiddleLeft;
-            if (GUI.Button(evidence, "Mostrar pista", choiceExit))
+            if (GUI.Button(evidence, "Mostrar algo", choiceExit))
             {
                 OpenEvidencePicker();
                 return -1f;

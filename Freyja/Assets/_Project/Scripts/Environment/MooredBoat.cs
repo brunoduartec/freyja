@@ -24,7 +24,7 @@ namespace Freyja.Environment
 
         private void LateUpdate()
         {
-            SeaSwell.Float(transform, berth, heading, Amplitude, Time.timeSinceLevelLoad, tiltResponse);
+            SeaSwell.Float(transform, berth, heading, Amplitude, Time.timeSinceLevelLoad, tiltResponse, Vector3.right);
         }
     }
 }
