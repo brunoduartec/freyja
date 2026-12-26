@@ -77,7 +77,8 @@ namespace Freyja.Prototype
             panels = owner;
             session = current;
             path = new NavMeshPath();
-            solid = LayerMask.GetMask("CaisSolid");
+            // O mesmo que para as gotas em HeavyRain.
+            solid = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Mina", "CaisPlayer", "Water");
         }
 
         private void Update()
@@ -266,9 +267,11 @@ namespace Freyja.Prototype
 
         // Onde
 
-        /// <summary>Há telhado sobre o corpo inteiro. Um poste ou um tronco cobre só um dos pontos.</summary>
+        /// <summary>Dentro de uma construção, ou com telhado sobre o corpo inteiro. Um poste ou um tronco cobre só um dos pontos.</summary>
         internal bool Covered(Vector3 feet)
         {
+            // Nem toda casa tem colisor no telhado.
+            if (BuildingReveal.At(feet) != null) return true;
             // De cima para baixo: as malhas das casas só têm colisão do lado de fora.
             foreach (Vector3 offset in BodyPoints)
                 if (!Physics.Raycast(feet + offset + Vector3.up * RoofHeight, Vector3.down, RoofHeight - HeadHeight, solid,

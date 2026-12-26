@@ -21,6 +21,7 @@
 - [x] T010 `RainShelter`: mãos erguidas só ao ar livre e sem conversa durante a corrida.
 - [x] T011 `CompanionParty`: mãos no rosto ao lado de Nilo e espera sob telhado a até 12 m.
 - [x] T012 Pose conferida fora do Unity, na malha dos 31 moradores.
+- [x] T016 Correção do teste do Bruno em Play Mode (26/12): Breno seguia com as mãos no rosto dentro de casa. O interior agora conta como coberto, e a mudança vale também para a escolha dos abrigos. Falta confirmar no Unity.
 - [ ] T013 Compilação e Console no Unity.
 - [ ] T014 Play Mode, na câmera do jogo: 7 moradores correndo, com Tomás, Bia, Duda, Breno (aba), Artur e Teresa.
 - [ ] T015 Play Mode com Lara e Breno: Nilo parado perto e longe de telhado, dentro de casa pequena e em conversa.

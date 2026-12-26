@@ -173,7 +173,12 @@ namespace Freyja.Prototype
             if (ignore) nextIgnore = Time.time + 1f;
             foreach (Companion friend in companions)
             {
-                if (friend.Lent || !Join(friend)) continue;
+                if (friend.Lent) continue;
+                if (!Join(friend))
+                {
+                    if (friend.Guard != null) friend.Guard.Raised = false;
+                    continue;
+                }
                 if (friend.Away) Regroup(friend, nilo);
                 // O corpo deles não barra Nilo. O motor esquece isto quando um dos dois é desligado, ao sentar ou na mina.
                 if (ignore) Pass(friend, true);

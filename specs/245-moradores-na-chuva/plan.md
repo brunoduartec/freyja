@@ -7,7 +7,7 @@
 - `IslandWeather.Raining` diz se chove. Por enquanto, só o painel F6 escreve nele.
 - `RainShelter` nasce do `CinematicDirector`, como `CompanionParty`, e não muda a cena salva. Ele suspende a rotina de quem precisa se abrigar e a devolve no fim da chuva.
 - O deslocamento usa o modo de seguir do `IslandWaypointWalker`, que já corre com o passo certo. As agendas em JSON não mudam.
-- O telhado é medido na hora, com raios de cima para baixo em cinco pontos do corpo. Por isso o levantamento sai da própria cena, e uma casa movida não exige refazer lista.
+- Está coberto quem está dentro de uma construção (`BuildingReveal`), porque nem todo telhado tem colisor. Fora delas, o telhado é medido na hora, com raios de cima para baixo em cinco pontos do corpo e as mesmas camadas que param as gotas. Por isso o levantamento sai da própria cena, e uma casa movida não exige refazer lista.
 
 | Situação | O que o morador faz |
 | --- | --- |
