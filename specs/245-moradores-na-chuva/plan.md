@@ -34,6 +34,6 @@ Risco principal: casas pequenas com família grande e portas estreitas. O levant
 ## Chuva do começo
 
 - `FirstRain`, criado pelo `CinematicDirector`, conduz a pancada: trovão e aviso de Breno, 2,6 s depois a chuva, chamados até Nilo entrar, espera e fim. O tempo só conta com o jogador andando.
-- O galpão é a construção mais próxima do aviso de embarque. `CompanionParty.Rally` manda os dois na frente e `RainShelter.Refuge` atrai quem está ao ar livre a até 45 m.
+- O destino é o Armazém do cais, achado pela mesa de registro de Artur (`vida_registro`). O galpão do píer, onde fica o aviso, é outro prédio e está vazio. `CompanionParty.Rally` manda os dois na frente e `RainShelter.Refuge` atrai quem está ao ar livre a até 45 m.
 - `HeavyRain` saiu de `Scripts/Debug` para `Scripts/Prototype` e entra também na versão final. O F6 usa a mesma chuva.
 - `IslandDialogue.Errand` põe o objetivo passageiro na frente do da etapa. As etapas da M01 não mudam.

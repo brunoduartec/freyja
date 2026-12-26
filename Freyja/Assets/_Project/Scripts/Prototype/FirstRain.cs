@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using Freyja.Audio;
 using Freyja.Environment;
 using Freyja.Prototype.Cinematics;
+using Freyja.SmartObjects;
 using UnityEngine;
 
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// Pancada curta no começo da M01 (spec 245): Lara e Breno correm para o galpão do cais e chamam Nilo. Passa quando
+    /// Pancada curta no começo da M01 (spec 245): Lara e Breno correm para o Armazém do cais e chamam Nilo. Passa quando
     /// ele conversou com duas pessoas ou depois de um tempo. Criado pelo <see cref="CinematicDirector"/>, vive na cena:
     /// reiniciar zera tudo.
     /// </summary>
@@ -19,14 +20,16 @@ namespace Freyja.Prototype
         private const float LongestRun = 60f, LongestStay = 75f;
         private const int Talks = 2;
         private const float AfterTalkSeconds = 3f;
+        // Mesa de registro de Artur: está no Armazém, onde trabalha quase todo o cais. O aviso fica no galpão do píer, vazio.
+        private const string HarbourDesk = "vida_registro";
         private const string Lara = CompanionHints.Lara, Breno = CompanionHints.Breno;
 
         private static readonly (float At, string Speaker, string Text)[] Calls =
         {
-            (0f, Lara, "Corre, Nilo! Pro galpão!"),
+            (0f, Lara, "Corre, Nilo! Pro armazém!"),
             (4f, Breno, "Vem com a gente!"),
             (14f, Lara, "Nilo, aqui dentro! Você vai se encharcar!"),
-            (32f, Breno, "Nilo! O galpão está aberto!")
+            (32f, Breno, "Nilo! O armazém está aberto!")
         };
 
         private enum Phase { Before, Warning, Running, Sheltered, Over }
@@ -35,7 +38,7 @@ namespace Freyja.Prototype
         private CinematicDirector scenes;
         private IslandInterfacePanels panels;
         private CoastalDayNight clock;
-        private BuildingReveal shed;
+        private BuildingReveal warehouse;
         private Phase phase;
         // Só conta o tempo em que o jogador anda pela ilha.
         private float time, lastTalk;
@@ -102,10 +105,11 @@ namespace Freyja.Prototype
 
         private void Warn()
         {
-            shed = panels.NoticeAnchor != null ? scenes.Shelter.Nearest(panels.NoticeAnchor.position) : null;
-            if (shed == null || clock.Hour < CoastalDayNight.DayStart || clock.Hour >= CoastalDayNight.DayEnd - 1f)
+            IReadOnlyList<SmartObject> desks = SmartObjectRegistry.GetRegisteredObjects(objectId: HarbourDesk);
+            warehouse = desks.Count > 0 ? scenes.Shelter.Nearest(desks[0].transform.position) : null;
+            if (warehouse == null || clock.Hour < CoastalDayNight.DayStart || clock.Hour >= CoastalDayNight.DayEnd - 1f)
             {
-                if (shed == null) Debug.LogWarning("FirstRain: galpão do cais não encontrado.", this);
+                if (warehouse == null) Debug.LogWarning("FirstRain: Armazém do cais não encontrado.", this);
                 phase = Phase.Over;
                 return;
             }
@@ -117,17 +121,17 @@ namespace Freyja.Prototype
         private void Pour()
         {
             HeavyRain.Shared().Raining = true;
-            scenes.Party.Rally(shed);
-            scenes.Shelter.Refuge = shed;
-            Ask("Corra para o galpão do cais.");
+            scenes.Party.Rally(warehouse);
+            scenes.Shelter.Refuge = warehouse;
+            Ask("Corra para o Armazém do cais.");
             Enter(Phase.Running);
         }
 
         private void Call()
         {
-            if (shed.ContainsPoint(panels.Player.position))
+            if (warehouse.ContainsPoint(panels.Player.position))
             {
-                Ask("Espere a chuva passar e converse com quem está no galpão.");
+                Ask("Espere a chuva passar e converse com quem está no armazém.");
                 Enter(Phase.Sheltered);
                 return;
             }
@@ -152,7 +156,7 @@ namespace Freyja.Prototype
         private void Clear()
         {
             Finish();
-            scenes.Voice.Say(Breno, panels.Dialogue.NoticeRead ? "Passou. Dá para sair." : "Passou! E o aviso está ali na porta, Nilo.");
+            scenes.Voice.Say(Breno, panels.Dialogue.NoticeRead ? "Passou. Dá para sair." : "Passou! Agora o aviso, lá no galpão do cais.");
             panels.RemindObjective();
         }
 

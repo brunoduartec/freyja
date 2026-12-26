@@ -36,5 +36,5 @@
 ## Chuva do começo
 
 - [x] T019 `FirstRain`, corrida de Lara e Breno, refúgio dos moradores, objetivos e falas. Compilou com o código real, fora do Unity.
-- [ ] T020 Play Mode desde a abertura: correr ao galpão, conversar com duas pessoas, chuva passa, ler o aviso, M01 até Nuno.
-- [ ] T021 Play Mode: pular a abertura, não entrar no galpão, ler o aviso na chuva, reiniciar no meio da pancada.
+- [ ] T020 Play Mode desde a abertura: correr ao armazém, conversar com duas pessoas, chuva passa, ler o aviso, M01 até Nuno.
+- [ ] T021 Play Mode: pular a abertura, não entrar no armazém, ler o aviso na chuva, reiniciar no meio da pancada.
