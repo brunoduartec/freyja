@@ -12,7 +12,7 @@ Escrita sem Editor e validada na Unity 6000.3 em 26/12, já dentro da main.
 - [x] Boia e carretéis fora da `Ilha_Principal`. Os desenhos ficam para a cena de demonstração.
 - [x] Compilação fora da Unity contra os módulos da 2021.3: nenhum erro no código do jogo. Rodaram os testes de dicas e, em separado, as regras da marmita e do inventário.
 - [x] Compila na 6000.3, sem erro novo no Console. Testes de Editor: 496 de 496.
-- [ ] Bateria de testes de Play Mode depois da junção.
+- [x] Testes de Play Mode depois da junção: 82 de 82.
 - [x] Contorno legível de dia e à noite, nas tábuas e no pé de cabra.
 - [ ] Contorno na folha caída e com Nilo na frente.
 - [x] Página do item na janela do Editor (867×413), com desenho, texto e origem.
