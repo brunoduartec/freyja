@@ -66,7 +66,7 @@ namespace Freyja.Prototype.Missions
             Spot(() => fruit != null ? fruit.transform.position : Vector3.down * 900f, 1.4f, () => Tempted || Keeper.Held ? null : "Recolher a fruta", PickUp, reaching: true)
                 .Thing = () => fruit != null ? fruit.transform : null;
             Talk("Mauro Neves", "Tem alguma fruta madura?",
-                "Essa caiu hoje cedo. Leva. Só não coma perto dos canteiros, que tem um bicho aí que sente o cheiro de longe.",
+                "Leva essa laranja. Caiu hoje cedo. Se abrir perto dos canteiros, vai ter companhia. Tem um bicho que sente o cheiro de longe.",
                 when: () => CanCarry, then: () => TakeFruit("Guardada: fruta madura."));
         }
 

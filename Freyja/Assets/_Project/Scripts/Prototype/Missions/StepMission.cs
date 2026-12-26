@@ -67,21 +67,21 @@ namespace Freyja.Prototype.Missions
 
             Talk("Ivo Batista", Task,
                 "Pode. São três pedras, e cada uma só aceita o vão dela. A cunha que trava a última está com Mauro, na horta. Sem ela, o degrau volta a dançar.", null,
-                () => !firm && !Dialogue.Has(Wedge), () =>
+                () => Campaign.Day <= Prototype.Campaign.LastDay && !firm && !Dialogue.Has(Wedge), () =>
                 {
                     asked = true;
                     Follow();
                 });
             Talk("Ivo Batista", Task,
-                "Você trouxe a cunha. Então Mauro lembrou de mim. São três pedras, e cada uma só aceita o vão dela. A cunha entra por último.", null,
-                () => !firm && Dialogue.Has(Wedge), () =>
+                "Você trouxe a cunha. Já posso desocupar as duas mãos. São três pedras, e cada uma só aceita o vão dela. A cunha entra por último.", null,
+                () => Campaign.Day <= Prototype.Campaign.LastDay && !firm && Dialogue.Has(Wedge), () =>
                 {
                     asked = true;
                     Follow();
                 });
             Talk("Mauro Neves", "Ivo deixou alguma coisa com você?",
-                "A cunha dele. Calcei o portão com ela, e agora o portão acha que é dono. Leve. Um degrau não se segura com promessa.", null,
-                () => !firm && !Dialogue.Has(Wedge), () =>
+                "A cunha dele. Calcei o portão com ela e fui deixando pra devolver depois. Leva. Sem isso a última pedra dele não para no lugar.", null,
+                () => !Campaign.IsDead("Mauro Neves") && !firm && !Dialogue.Has(Wedge), () =>
                 {
                     Dialogue.Give(Wedge, "Cunha de Ivo", "Madeira dura, gasta de um lado só.");
                     Follow();
@@ -90,7 +90,7 @@ namespace Freyja.Prototype.Missions
                 () => Known, () => firm, Follow);
             Talk("Ivo Batista", "E essa tira na sua manga?",
                 "Prenderam enquanto eu assentava pedra. Quem usa a tira já foi escolhido. A vila inteira viu antes de mim. Rita estava na reunião, se quer saber como foi.", Ribbon,
-                () => firm, Follow);
+                () => firm && Campaign.Day <= Prototype.Campaign.LastDay, Follow);
         }
 
         private void Lift(Stone stone)
@@ -159,7 +159,9 @@ namespace Freyja.Prototype.Missions
             if (!Dialogue.Has(Wedge))
             {
                 MissionBoard.Sound("Pedra_Solta", .6f);
-                Dialogue.Tell("A última pedra balança. A cunha de Ivo está com Mauro, na horta.");
+                Dialogue.Tell(Campaign.IsDead("Mauro Neves")
+                    ? "A última pedra balança. A cunha de Ivo está na mesa da casa dos Neves."
+                    : "A última pedra balança. A cunha de Ivo está com Mauro, na horta.");
                 asked = true;
                 Follow();
                 return;

@@ -360,13 +360,13 @@ namespace Freyja.Prototype.Missions
             }
 
             Talk("Osvaldo Seixas", "A água sempre passou por esta calha?",
-                "Esta é nova. Tem a idade do meu pai. A antiga vai por baixo e sai pela segunda boca. Ivo conta isso para a filha dormir. Não é história: fica no ramal da bomba, no fundo da mina.",
-                SecondMouth, later, Follow);
+                "Essa é a nova. Na antiga eu ouço a água correr por baixo do chão. Tem uma segunda boca no ramal da bomba, no fundo da mina.",
+                SecondMouth, () => later() && !Dialogue.HasEntry(SecondMouth), Follow);
             Talk("Nina Marçal", "Existe outra saída para a água?",
                 "A segunda boca. Osvaldo jura que existe, no ramal da bomba, lá no fundo da mina. Está alagado. Os registros pedem manivela, e tem uma na bancada do galpão do cais.",
                 SecondMouth, () => later() && !Dialogue.HasEntry(SecondMouth), Follow);
             Talk("Joaquim Neves", "Quem sabia onde Maura guardava os papéis?",
-                "Eu. Mostrei ao meu pai onde ela deixava a lista da água. Achei que ajudava. No dia seguinte a casa dela estava vazia. Nunca contei, porque ninguém perguntou, e eu não quis lembrar.",
+                "Eu. Mostrei ao meu pai onde ela deixava a lista da água. Achei que ajudava. No dia seguinte a casa dela estava vazia. Já plantei e colhi muita coisa pra não pensar nisso. Você é o primeiro a quem eu conto.",
                 Joaquim, () => Dialogue.HasEntry(Canal) || Dialogue.HasEntry(Matched), Follow);
             Talk("Rita Nogueira", "Foi um Seixas que recolheu a vasilha da água.",
                 "Um Seixas? Espere aqui. Vou só atravessar o largo um instante.", Accused,
@@ -376,17 +376,17 @@ namespace Freyja.Prototype.Missions
                 () => Dialogue.HasEntry(Accused) && Dialogue.HasEntry(Canal), Follow);
             const string receipt = "O nome da sua família está num recibo.";
             Talk("Dalva Seixas", receipt,
-                "Eu soube antes de você chegar. Três pessoas não compraram ovo hoje. Meu sogro assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
+                "Eu soube antes de você chegar. Três pessoas não compraram ovo hoje. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
                 () => Dialogue.HasEntry(PhotoMission.Holes) && Blamed && !Dialogue.HasEntry(Dalva), Follow);
             Talk("Dalva Seixas", receipt,
-                "Obrigada por perguntar a mim primeiro. Meu sogro assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
+                "Obrigada por perguntar a mim primeiro. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
                 () => Dialogue.HasEntry(PhotoMission.Holes) && !Blamed && !Dialogue.HasEntry(Dalva), Follow);
             Talk("Dalva Seixas", "Você iria no lugar de Ivo?",
-                "Iria. Tenho irmã do outro lado e sei esperar barco. Só não me perguntaram.", Offer,
+                "Ia. O bebê vai nascer uma vez só. O Ivo perde isso pra sempre. Meu irmão vai chiar, eu sei, mas eu mesma falo com ele.", Offer,
                 () => later() && !Scenes.HasPlayed(OfferScene) && (Campaign.Day > 2 || Clock.Hour >= 12f), Follow);
             Talk("Ivo Batista", "Você quer pedir para ficar?",
-                "Quero. Nunca disse, porque ninguém pôs a pergunta desse jeito. Se houver uma conta que me deixe ficar, eu peço. Sem tirar o lugar de ninguém.", Ivo,
-                () => later() && !(Campaign.Day == 3 && !Campaign.CuredToday) && (Scenes.HasPlayed(OfferScene) || Dialogue.HasEntry(Offer) || Dialogue.HasEntry(Canal)), Follow);
+                "Quero. Toda vez que eu ia dizer, alguém já tava falando da passagem. Se tiver um jeito de eu ficar sem tirar o lugar de ninguém, eu peço.", Ivo,
+                () => later() && !Dialogue.HasEntry("M07_Adiado") && !(Campaign.Day == 3 && !Campaign.CuredToday) && (Scenes.HasPlayed(OfferScene) || Dialogue.HasEntry(Offer) || Dialogue.HasEntry(Canal)), Follow);
         }
 
         private bool Blamed => Dialogue.HasEntry(Accused) && !Dialogue.HasEntry(Corrected);

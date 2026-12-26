@@ -52,6 +52,16 @@ namespace Freyja.Prototype.Tests
             Assert.That(ItemReactions.Of(FishingMission.Rod, son, true), Is.EqualTo(ItemReactions.Of(FishingMission.Rod, son)));
         }
 
+        [TestCase("Gravador", "Rosa Marçal", "voz")]
+        [TestCase("Chave_Sala", "Amélia Faria", "etiqueta")]
+        [TestCase("Chave_Cisterna", "Osvaldo Seixas", "cisterna")]
+        [TestCase("Etiqueta", "Luana Batista", "mesa")]
+        public void ShowingAnItemBeforeReturningItIsNotAShrug(string id, string person, string word)
+        {
+            Assert.That(ItemReactions.Of(id, person), Does.Contain(word));
+            Assert.IsNull(ItemReactions.RecordOf(id, person));
+        }
+
         [Test]
         public void RecordedRepliesHaveTheirTitle()
         {

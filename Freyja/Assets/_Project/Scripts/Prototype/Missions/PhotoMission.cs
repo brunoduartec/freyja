@@ -86,13 +86,13 @@ namespace Freyja.Prototype.Missions
         {
             Func<bool> asking = () => Dialogue.HasEntry("E05") || Dialogue.HasEntry("TiraAzul") || Dialogue.HasEntry("BlueRibbon") || Dialogue.HasEntry("M01_Tira") || Dialogue.HasEntry("IvoDeparture") || Dialogue.HasEntry("NextBoat");
             Talk("Nuno Pires", "O que quer dizer o seu visto no aviso?",
-                "Que Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Isso eu não escrevi porque ninguém me perguntou.", Seen, asking);
+                "Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado.", Seen, () => Dialogue.NoticeRead);
             Talk("Rita Nogueira", "Você estava na reunião que escolheu Ivo?",
                 "Servi vinte e duas xícaras. Sobraram duas cheias: a de Ivo e a de Helena. Os dois saíram antes da conta. Se quer ver quem sempre fez conta aqui, a Amélia guarda fotografia de tudo.",
                 Count, asking, Follow);
             Talk("Luana Batista", "Como foi a reunião sobre o seu pai?",
-                "Todo mundo concordou. Perguntaram, e ninguém levantou a mão contra. Meu pai também não.", Hall, asking);
-            Talk("Amélia Faria", "Você guarda fotografias antigas?",
+                "Perguntaram quem era contra. Ninguém levantou a mão. Nem meu pai. Eu saí de lá achando que ele tinha concordado.", Hall, asking);
+            Talk("Amélia Faria", "Tem alguma foto antiga da cisterna?",
                 "Da obra da cisterna, só três. Fique com elas por uns dias. Eu sei o ano, mas perdi os lugares. Se achar de onde foram tiradas, me conte.",
                 null, () => !Dialogue.Has(Photos), () =>
                 {

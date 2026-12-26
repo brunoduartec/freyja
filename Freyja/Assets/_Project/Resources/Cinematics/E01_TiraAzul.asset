@@ -256,7 +256,7 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Luana
-    Text: "Ivo, a comida est\xE1 esfriando."
+    Text: "Pai, a comida t\xE1 esfriando."
     Start: 9.8
     Seconds: 2.4
     Card: 0

@@ -89,7 +89,9 @@ namespace Freyja.Prototype.Cinematics
         public float Elapsed { get; private set; }
         public bool Finished => Elapsed >= script.Duration;
         public float Shade => script.Shade(Elapsed);
-        public CinematicScript.Line[] Lines { get; }
+        public CinematicScript.Line[] Lines { get; private set; }
+
+        internal void PrepareDialogue(DialogueMemory memory) => Lines = memory.ForScene(script.Id, Lines);
 
         /// <summary>Ponto do mundo de uma posição do roteiro.</summary>
         private Vector3 At(Vector3 local) => anchor + turn * local;

@@ -76,11 +76,11 @@ namespace Freyja.Prototype.Missions
 
         private void PrepareTalk()
         {
-            Talk("Rosa Marçal", "Quando foi que Celina parou a rede?",
-                "Num dia de sol. Antes de clarear, um barco encostou e uma mulher pediu socorro. O galo cantou, e foi isso que levou a Celina. A data está no registro do cais. Eu nunca quis abrir.",
+            Talk("Rosa Marçal", "A Celina deixou a rede daquele jeito em que dia?",
+                "Antes de clarear, um barco encostou. Uma mulher pediu socorro. Depois ouvi o galo. Pra mim foi aquele canto que levou a Celina. A data tá no registro do cais. Nunca consegui abrir.",
                 Date, () => Dialogue.HasEntry("Celina"), () => { Dialogue.Reveal("Galpão do cais"); Follow(); });
             Talk("Joaquim Neves", "O registro conta trinta e um naquela manhã.",
-                "Então você leu. Não foi o galo. Foi gente demais em terra quando o dia virou. Maura veio e ajudou como pôde. Ajudou, menino. Não acredite em quem diz outra coisa.",
+                "Trinta e um. Eu lembro de uma mulher pedindo socorro. Quem foi acudir? A Maura. Dessa parte o pessoal daqui esquece quando conta a história.",
                 Maura, () => Dialogue.HasEntry(Register), Hear);
             Talk("Joaquim Neves", "Quem era Maura?",
                 "Cuidava da água e da gente. Tinha um lagarto rosa que dormia no ombro dela. Depois que ela se foi, ele só sobe em quem escolhe.",

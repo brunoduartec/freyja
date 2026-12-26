@@ -111,6 +111,7 @@ namespace Freyja.Prototype
         internal void RegisterReading(ReadableClue clue)
         {
             if (!string.IsNullOrEmpty(clue.Scene)) CloseLead(clue.Scene);
+            if (clue.Scene == LunchErrand.Scene) CloseLead("TiraAzul");
             bool answered = clue.Id == "E15" && (Knows(EntryId.CaioLizard) || Knows(EntryId.LizardInHand));
             if (RegisterObservedClue(clue.Id, clue.Source, clue.Location, clue.Fact) && !answered) AddLead(clue.Id, clue.Lead);
         }
@@ -162,7 +163,8 @@ namespace Freyja.Prototype
         {
             RegisterEntry(note.Id, note.Testimony ? EntryKind.Depoimento : EntryKind.Observação, note.Source, note.Location, note.Text);
             if (note.Testimony && FindResident(note.Source) != null) MeetPerson(note.Source, note.Location, note.Location);
-            AddLead(note.Id, note.Lead);
+            if (note.Id != "TiraAzul" || !(Knows(EntryId.IvoDeparture) || HasEntry("M01_Tira") || HasEntry("E01b")))
+                AddLead(note.Id, note.Lead);
         }
 
         /// <param name="elsewhere">Depois do primeiro dia ele não volta à horta de Mauro.</param>
@@ -191,13 +193,31 @@ namespace Freyja.Prototype
             IslandInput.IgnoreHeldDirection();
         }
 
-        private const string NoticeReaction = "O visto registra a entrega do aviso.";
+        private const string NoticeReaction = "Esse visto é meu. Eu assinei quando entreguei o aviso ao Ivo. Ele não assinou nada.";
 
         private string ReactionTo(NotebookEntry entry)
         {
-            if (speaker.Anchor != nuno) return null;
-            if (entry.Id == "E01") return NoticeReaction;
-            return entry.Id == "E29" ? "O visto só prova a entrega." : null;
+            return (speaker.Name, entry.Id) switch
+            {
+                ("Nuno Pires", "E01") => NoticeReaction,
+                ("Nuno Pires", "E29") => "Eu vi o Ivo receber o papel. Não ouvi ele dizer que aceitava.",
+                ("Nuno Pires", "BoatDelay") => "Ela me pediu um dia. Eu fiquei procurando no livro uma desculpa pra dar esse dia a ela.",
+                ("Luana Batista", "E01" or "E05") => "Eu conheço a letra do meu pai. Aquele visto é do Nuno.",
+                ("Luana Batista", "IvoLunch") => "Três degraus? Pra mim ele só admitiu um.",
+                ("Helena Batista", "BlueRibbon" or "TiraAzul") => "Eu conheço cada ponto daquela camisa. A tira foi a única coisa que não costurei.",
+                ("Ivo Batista", "BoatDelay") => "Ela pediu isso por mim? Não sabia que tinha ido falar com o Nuno.",
+                ("Rosa Marçal", "E11") => "Eu conheço a letra do Artur. O que eu não entendo é esse risco no nome do nosso filho.",
+                ("Caio Marçal", "RosaGarden") => "A mãe sabe onde eu vou. Eu ia pra lá com meu pai.",
+                ("Caio Marçal", "E11") => "Olha como ele apertou o lápis. Até marcou do outro lado.",
+                ("Lara", "RescueCount") => "Trinta e dois. Foi o que eu ouvi antes de o Breno pisar na madeira.",
+                ("Breno", "RescueCount") => "Olha a hora em que ele mudou a conta. Eu ainda tava com um pé na água.",
+                ("Rita Nogueira", "M03_Luana") => "Eu tava servindo café. Tem certeza de que todo mundo ainda tava na sala?",
+                ("Cecília Moura", "M03_Rita") => "As duas xícaras ficaram cheias? E eu dei a reunião por encerrada.",
+                ("Sara Faria", "M05_Etiqueta") => "Olha as outras letras. Ela sempre deixou o próprio nome virado pra porta.",
+                ("Nina Marçal", "M06_Boca") => "Queria ver essa saída com meus próprios olhos. Um cano desse tamanho deixa marca.",
+                ("Tomás Faria", "HatOrigin") => "Eu esperei mesmo. Até a barriga fazer barulho.",
+                _ => null
+            };
         }
 
         private void ShowEvidence(NotebookEntry entry)
@@ -214,7 +234,7 @@ namespace Freyja.Prototype
                 RegisterEntry("E05", EntryKind.Depoimento, speaker.Name, TalkPlace, NoticeReaction);
             BeginExchange();
             AddLine(LineKind.Question, "Pista mostrada · " + entry.Title);
-            if (reaction != null) AddLine(LineKind.Speech, reaction, registered);
+            RespondToEvidence(reaction, registered);
         }
 
         private void DrawEvidencePicker(float width, float height)
@@ -233,7 +253,8 @@ namespace Freyja.Prototype
             if (notebook.Count == 0)
                 GUILayout.Label("Nenhum fato ou depoimento registrado.", paperBody);
             foreach (NotebookEntry entry in notebook)
-                DrawRecord(entry, () => ShowEvidence(entry), framed: true, open: true, width: bounds.width - 86f);
+                if (entry.Id != "C16") // Joaquim confiou a condição da festa apenas a Nilo.
+                    DrawRecord(entry, () => ShowEvidence(entry), framed: true, open: true, width: bounds.width - 86f);
             GUILayout.EndScrollView();
             GUILayout.Space(8);
             Rect back = GUILayoutUtility.GetRect(10f, 34f, GUILayout.ExpandWidth(true));
@@ -278,7 +299,7 @@ namespace Freyja.Prototype
         internal bool NoticeRead { get; private set; }
         internal bool FirstMissionStarted { get; set; }
         internal bool CanShowObjective => CanExplore && PierObjective != null && (Crabs == null || !Crabs.Running);
-        internal FirstMission.Step MissionStep => FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
+        internal FirstMission.Step MissionStep => StoryDay > 1 ? FirstMission.Step.Done : FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
             Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
             cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"), Knows(EntryId.Aboard));
         /// <summary>Objetivo passageiro, à frente do da etapa (chuva do começo, spec 245).</summary>

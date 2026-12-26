@@ -30,7 +30,7 @@ namespace Freyja.Prototype
             string seconds = CrabHunt.Spell(Mathf.RoundToInt(rules != null ? rules.Seconds : 40f));
             Topic greeting = boy.Topics[0];
             return new Resident(boy.Anchor, boy.Name, boy.Portrait, boy.Greeting,
-                new Topic(greeting.Question, greeting.Answer, when: () => !CrabsCalled),
+                new Topic(greeting.Question, greeting.Answer, when: () => !CrabsCalled) { Familiar = true, FollowUp = greeting.FollowUp },
                 new Topic("O que você está fazendo?",
                     $"Uma corrida de caranguejo. Preciso de {goal} e tenho zero. Eu conto até {seconds} e eles somem antes. " +
                     "Procure aqui na areia seca. Onde tem montinho, tem um esperando para sair.",
@@ -66,13 +66,13 @@ namespace Freyja.Prototype
 
         private string BoyMood() => !CrabsCalled ? null : CrabStage switch
         {
-            CrabChallenge.Stage.Full => "Um, dois, três, quatro... Conta você, que eu estou nervoso.",
-            CrabChallenge.Stage.Done => "O de cá ganhou a corrida. Ele foi de lado, mas valeu.",
+            CrabChallenge.Stage.Full => "Um, dois… Conta você. Eles ficam trocando de lugar!",
+            CrabChallenge.Stage.Done => "Ganhou o menor de todos. Soltei ele por último, pra ele saber que ganhou.",
             _ => Crabs.Misses > 0 ? "Escaparam? Comigo também. Eles se enterram bem na hora." : "Shhh. Pise devagar, que eles escutam com o pé."
         };
 
         private Topic WhereIsTheBoy() => new Topic("Onde está Tomás?",
-            "Na praia, de chapéu, atrás de caranguejo. Disse que era lição de casa. Não era.",
+            "Na praia, de chapéu, atrás de caranguejo. Disse que era lição de casa. Eu saberia se tivesse passado essa lição.",
             when: () => CrabsCalled && !Knows(EntryId.CrabPlea))
         {
             Then = () =>

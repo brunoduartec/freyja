@@ -60,7 +60,7 @@ namespace Freyja.Prototype.Missions
             Glow(alert);
             alert.SetActive(false);
             Talk("Nina Marçal", "Me ajuda a cercar o lagarto na calha?",
-                "Agora? Ainda bem. Eu tapo a boca de baixo e não saio dela. Você cuida das outras tampas. E a ideia foi minha.",
+                "Vou fechar a boca de baixo com a mão. Você fecha as outras tampas, uma de cada vez. Se ele voltar, eu aviso.",
                 when: () => active && !nina, then: () =>
                 {
                     nina = true;

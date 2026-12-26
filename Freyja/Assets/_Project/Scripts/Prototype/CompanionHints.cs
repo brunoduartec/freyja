@@ -77,7 +77,7 @@ namespace Freyja.Prototype
             if (known.Own != null) return known.Own;
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno."));
-            Line rest = Says(Breno, "Por hoje, acho que é isso. Dá para andar até o sol cair.");
+            Line rest = Says(Breno, "A gente pode parar um pouco. Eu fico aqui com você.");
             return new Hint("livre", rest, true, rest);
         }
 
@@ -98,7 +98,7 @@ namespace Freyja.Prototype
         private static Hint OnMission(Step step, float hour, bool lunch) => step switch
         {
             Step.Notice => Make("aviso", Says(Lara, "No galpão tem um aviso. O Nuno também está por ali."),
-                Says(Breno, "O bote indo embora e o Artur lá, de caderno na mão."),
+                Says(Breno, "A corda quase me escapa e ele lá, de caderno na mão."),
                 Says(Lara, "Ele mudou a conta quando o Breno pisou no cais.")),
             Step.Nuno => Make("nuno", Says(Lara, "O Nuno está no cais, perto das cargas."),
                 Says(Lara, "O que o Artur tanto anota naquele caderno?"),
@@ -113,7 +113,7 @@ namespace Freyja.Prototype
                 lunch ? Says(Breno, "Leva logo esse almoço, antes que esfrie.")
                     : Says(Lara, "A Helena queria o Ivo aqui quando o bebê nascer.")),
             Step.Mauro => Make("mauro", Says(Breno, "A horta fica lá em cima, ao lado da casa dos Neves."),
-                Says(Breno, "Promessa de muro é coisa séria."),
+                Says(Breno, "Ele vai embora e ainda tá preocupado com o muro."),
                 Says(Lara, "O Mauro ainda não sabe do recado do Ivo.")),
             _ => Make("cais", Says(Breno, "O Artur trabalha no cais, perto do galpão."),
                 Says(Lara, "O Artur falou em trinta e três. Por que contar a gente?"),
@@ -128,7 +128,7 @@ namespace Freyja.Prototype
                 case Search.Page:
                     return Make(key, Says(Breno, "Está no chão, a caminho do píer."),
                         Says(Lara, "Caiu uma folha no cais. Parece de caderno."),
-                        Says(Breno, "Vento não rasga caderno. Alguém rasgou."));
+                        Says(Breno, "A borda ficou toda dentada. Parece que arrancaram a folha."));
                 case Search.Witnesses:
                     return Make(key, Says(Lara, "Pergunta para a Rosa, no cais, ou para o Caio."),
                         Says(Lara, "Riscaram o Caio, e o Caio continua na ilha."),
@@ -139,15 +139,15 @@ namespace Freyja.Prototype
                         Says(Breno, "Se riscassem meu nome, eu também sumia."));
                 case Search.Garden:
                     return Make(key, Says(Breno, "A horta do Mauro fica ao lado da casa dos Neves."),
-                        Says(Breno, "O que tem de tão bom naquela horta?"),
-                        Says(Breno, "Ninguém se esconde numa horta por causa de couve."));
+                        Says(Breno, "Se eu quisesse sumir, ia pra longe do cais também."),
+                        Says(Breno, "Eu iria pelo canteiro de cima. Dá pra ver quem chega."));
                 case Search.Trail:
                     return Make(key, Says(Lara, "Pergunta ao Caio. Ele anda por essa horta."),
                         Says(Breno, "Pegada rosa. Essa eu nunca vi."),
                         Says(Breno, "Bicho não morde fruta e deixa o resto arrumado."));
                 case Search.Lizard:
                     return Make(key, Says(Breno, "Está na horta do Mauro. Chega perto e pega."),
-                        Says(Lara, "O Caio disse que antes o lagarto ia com ele. Antes."),
+                        Says(Lara, "O Caio falou que o pai ia junto dar comida. Antes."),
                         Says(Breno, "O bicho não larga aquele canteiro."));
                 case Search.Escaped:
                     return Make(key, Says(Breno, "O lagarto voltou para a horta do Mauro."),
@@ -156,14 +156,14 @@ namespace Freyja.Prototype
                 case Search.Cured:
                     return Make(key, Says(Lara, "A Rosa está no cais. Vale ouvir como ela está."),
                         Says(Lara, "O Artur pediu desculpas ao Caio. Eu não esperava."),
-                        Says(Breno, "Agora os dois puxam a mesma rede."));
+                        Says(Breno, "Você viu o Caio chamar o pai pra ajudar com a rede?"));
                 default:
                     // Com o lagarto no ombro, a direção aponta o que falta ler ou ouvir, nunca uma pessoa a curar.
                     return Make(key, stage switch
                         {
                             Search.CarryingUnread => Says(Breno, "Tem uma folha no chão do cais. Lê antes de escolher."),
                             Search.CarryingUnheard => Says(Lara, "Antes de escolher, ouve a Rosa, lá no cais."),
-                            _ => Says(Lara, "Põe a folha ao lado do que te contaram. Aí você escolhe.")
+                            _ => Says(Lara, "Compara a folha com o que te contaram. Aí você escolhe.")
                         },
                         Says(Lara, "Quem anda diferente por aqui?"),
                         Says(Breno, "Comigo ele nem olha. Procura outra pessoa."));
@@ -175,7 +175,7 @@ namespace Freyja.Prototype
         {
             Notice => Says(Lara, "Também tem um aviso no galpão, se quiser ler."),
             "E11" => Says(Lara, "Tinha uma folha no chão, ali atrás."),
-            "E15" => Says(Breno, "Viu aquelas pegadas no canteiro?"),
+            "E15" => Says(Breno, "Viu o rastro que ficou no canteiro?"),
             "E01b" => Says(Breno, "Largaram uma marmita nas pedras."),
             _ => null
         };

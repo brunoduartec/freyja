@@ -24,6 +24,8 @@ namespace Freyja.Prototype
             ["BlueRibbon"] = "Tira azul na manga",
             ["IvoDeparture"] = "A partida de Ivo",
             ["IvoLunch"] = "O almoço de Ivo",
+            ["ColdLunch"] = "A marmita intacta",
+            ["RibbonAtHome"] = "A mão sobre a tira",
             ["Celina"] = "A rede de Celina",
             ["CaioSentAway"] = "O nome de Caio riscado",
             ["RosaCrossedNames"] = "Os nomes riscados",

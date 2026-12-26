@@ -112,7 +112,7 @@ namespace Freyja.Prototype.Missions
             Func<bool> unsure = () => Today && Dialogue.HasEntry(Dry) && !KnowsEarth;
             void Ask(string resident, string answer) => Talk(resident, "De onde vem este barro claro?", answer, Told, unsure, Follow);
             Ask("Duda Neves", "De baixo da cisterna! Meu avô guarda um pote. Só aparece onde a água dela passa.");
-            Ask("Nina Marçal", "Isso sai do cano da cisterna quando a comporta mexe. Alguém mexeu. Não fui eu, hoje.");
+            Ask("Nina Marçal", "Da cisterna. Quer tirar a dúvida? Mexe na comporta e olha a cor da água que sai primeiro.");
             Ask("Osvaldo Seixas", "Da cisterna. A calha cospe esse barro antes da água. Se tem barro, ainda tem fio de água embaixo.");
         }
 

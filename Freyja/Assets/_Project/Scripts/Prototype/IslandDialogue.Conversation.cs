@@ -36,8 +36,10 @@ namespace Freyja.Prototype
         private static readonly Color FocusInk = new Color32(53, 89, 108, 255);
         private static readonly Color StampInk = new Color32(138, 59, 38, 255);
 
+        internal readonly DialogueMemory Memory = new();
         private readonly List<ConversationLine> conversationLines = new();
         private readonly HashSet<Topic> askedTopics = new();
+        private readonly HashSet<Topic> thisVisit = new();
         private readonly Dictionary<string, Texture2D> portraits = new();
         private int currentExchange;
         private int focusedChoice;
@@ -62,10 +64,12 @@ namespace Freyja.Prototype
         private void StartConversationLines()
         {
             conversationLines.Clear();
+            thisVisit.Clear();
             conversationScroll = Vector2.zero;
             IslandInput.IgnoreHeldDirection();
             BeginExchange();
-            AddLine(LineKind.Speech, speaker.Mood?.Invoke() ?? speaker.Greeting, MeetSpeaker() ? "Rosto anotado no caderno" : null);
+            string opening = OpenExchange(speaker);
+            AddLine(LineKind.Speech, opening, MeetSpeaker() ? "Rosto anotado no caderno" : null);
             FocusNextTopic();
         }
 
@@ -310,6 +314,7 @@ namespace Freyja.Prototype
 
             float x = card.x + PaddingX;
             float inner = card.width - PaddingX * 2f;
+            if (line.Text.Length == 0 && line.Stamp == null) y += (height - lineName.lineHeight) * .5f - PaddingY;
             float nameHeight = lineName.lineHeight + 2f;
             GUI.Label(new Rect(x, y + PaddingY - 1f, inner, nameHeight), observation ? "Observação" : speaker.Name, lineName);
             float textHeight = lineText.CalcHeight(new GUIContent(line.Text), inner);
@@ -322,7 +327,7 @@ namespace Freyja.Prototype
             }
 
             Texture2D face = portrait ? PortraitOf(speaker) : null;
-            if (face != null) DrawPortrait(new Rect(0f, y, PortraitWidth, PortraitHeight), face, tint);
+            if (face != null) DrawPortrait(new Rect(0f, card.y, PortraitWidth, PortraitHeight), face, tint);
             GUI.color = previous;
         }
 

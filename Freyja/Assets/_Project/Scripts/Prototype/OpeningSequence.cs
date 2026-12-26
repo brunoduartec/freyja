@@ -314,6 +314,7 @@ namespace Freyja.Prototype
             if (panels.Player != null) absent.Add(panels.Player);
             if (director != null && director.Party != null) absent.AddRange(director.Party.Bodies());
             take = new CinematicTake(script, panels.NoticeAnchor.position, CinematicDirector.Cast(script, panels, dialogue), absent);
+            take.PrepareDialogue(dialogue.Memory);
             take.Advance(0f, session.CameraRig);
             shade = take.Shade;
             if (director != null) director.MarkPlayed(script.Id);
@@ -724,11 +725,11 @@ namespace Freyja.Prototype
             if (atPier)
             {
                 IslandUiArt.BottomShade(new Rect(0, Screen.height * .62f, Screen.width, Screen.height * .38f));
-                if (take != null) CinematicSubtitles.Draw(take.Lines, take.Elapsed);
+                if (take != null) CinematicSubtitles.Draw(take.Lines, take.Elapsed, memory: panels.Dialogue.Memory);
             }
             if (white > 0f) IslandUiArt.Fill(screen, new Color(1f, 1f, 1f, Mathf.Clamp01(white)));
 
-            if (rescue != null) rescue.Draw();
+            if (rescue != null) rescue.Draw(panels.Dialogue.Memory);
             else CinematicSubtitles.DrawSkipHint(Time.unscaledTime - startedAt);
         }
     }

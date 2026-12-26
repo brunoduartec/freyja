@@ -306,7 +306,7 @@ namespace Freyja.Prototype.Missions
                     streak.localScale = new Vector3(.25f + 1.1f * flow.magnitude, .02f, .07f);
                 }
                 if (place.z < -72f) Say("Vítor", "A corrente puxa de lado. Reme contra ela, não contra a pedra.");
-                if (place.z < -87f) Say("André", null);
+                if (place.z < -87f) Say("Vítor", "Foi aqui que o André deu de cara com o mesmo píer. Continua remando.");
                 if (place.z < FarLine && ending < 0f)
                 {
                     ending = 0f;
@@ -339,11 +339,6 @@ namespace Freyja.Prototype.Missions
 
         private void Say(string name, string text)
         {
-            if (text == null)
-            {
-                name = "Vítor";
-                text = "Foi aqui que André viu o mesmo píer na frente. Continue remando.";
-            }
             if (said.Add(text)) Scenes.Voice.Say(name, text);
         }
 
@@ -375,8 +370,8 @@ namespace Freyja.Prototype.Missions
             : "O bote amanheceu consertado. Descer ao cais: Vítor espera no píer.");
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : CompanionHints.Make("M09", CompanionHints.Says("Breno", "Eu remo com os olhos. Você, com os braços."),
-                CompanionHints.Says("Lara", "Se cansar, o Vítor vai sozinho. A gente vê do cais."));
+            : CompanionHints.Make("M09", CompanionHints.Says("Breno", "O Vítor tá te esperando no píer. Dá pra ir atrás dele."),
+                CompanionHints.Says("Lara", "Se preferir ficar no cais, avisa o Vítor. Ele rema sozinho."));
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {

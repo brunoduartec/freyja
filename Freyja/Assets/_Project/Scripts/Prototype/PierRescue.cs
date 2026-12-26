@@ -298,7 +298,7 @@ namespace Freyja.Prototype
             rig.Tick(1);
         }
 
-        internal void Draw()
+        internal void Draw(DialogueMemory memory)
         {
             void Say(string who, string text, float start, float duration) =>
                 CinematicSubtitles.Draw(who, text, home - start, duration, .035f);
@@ -315,7 +315,8 @@ namespace Freyja.Prototype
             }
             Say("Artur", "Trinta e três.", Return, 2.25f);
             Say("Breno", "Podia ter dado uma mão.", 4.3f, 2.25f);
-            Say("Artur", "Esse barco ainda flutua?", 6.6f, 1.95f);
+            Say("Artur", "Sou o Artur. O bote flutua?", 6.6f, 1.95f);
+            if (home >= 6.95f && home < 8.55f) memory.Introduce("Artur Marçal");
             Say("Lara", "Olha o tamanho do rombo.", 8.6f, 1.9f);
             Say("Artur", "Então hoje, quando o sol baixar, alguém aqui vai morrer.", 10.6f, 3.95f);
             if (home > Return + 1) CinematicSubtitles.DrawSkipHint(home - Return);

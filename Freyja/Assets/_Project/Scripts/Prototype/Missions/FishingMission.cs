@@ -72,8 +72,8 @@ namespace Freyja.Prototype.Missions
                 "Pega a minha. Quando a boia treme, é peixe pensando. Quando some, puxa.", when: () => Lending && asked, then: Borrow);
             spare = Kept(Rod, "Vara de pesca", "Pegar a vara emprestada", Rack, 0f, "Vara emprestada. A ponta do píer é o lugar.", () => Lending && (asked || missing), () => false, Follow);
             spare.transform.rotation = Quaternion.LookRotation(Vector3.up, Vector3.forward);
-            Talk(Father, "Trouxe a vara de volta.", "Seca e inteira. Pode voltar a pedir.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
-            Talk(Son, "Trouxe a vara de volta.", "Voltou inteira. Meu pai vai dizer que o vento ajudou.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
+            Talk(Father, "Trouxe a vara de volta.", "Seca e inteira. Tem gente que devolve com o anzol enterrado no cabo.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
+            Talk(Son, "Trouxe a vara de volta.", "Obrigado. Vou enrolar a linha agora, antes que meu pai venha desfazer os nós por mim.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
         }
 
         private void Borrow()

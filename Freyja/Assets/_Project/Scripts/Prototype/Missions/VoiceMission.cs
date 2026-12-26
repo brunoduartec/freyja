@@ -60,7 +60,7 @@ namespace Freyja.Prototype.Missions
             label = Item(Label, "Etiqueta riscada", "Pegar a etiqueta", Desk, -20f, "Etiqueta de mesa. O nome de Luana está riscado.", "Pano",
                 after: Pick, range: 1.9f);
             label.SetActive(false);
-            Talk("Sara Faria", "Como Luana costuma arrumar a sala?",
+            Talk("Sara Faria", "Achei esta etiqueta riscada. A Luana costuma fazer isso?",
                 "Cada mesa com o nome virado para a porta, para ninguém se sentir visita. Ela refaz a etiqueta se borra uma letra. Riscar o próprio nome? Nunca.",
                 Habit, () => Dialogue.Has(Label));
         }

@@ -24,11 +24,11 @@ namespace Freyja.Prototype.Missions
             ("Aviso", "O aviso do atril, com o visto", null),
             (Register, "O registro da manhã de Celina", null),
             ("M02_Registro", "O registro do primeiro dia", "Nuno: “Essa página conta quem estava em terra naquele dia. Não diz o que fazer quando sobra gente.”"),
-            ("C13", "A mala que Ivo não lembra de ter feito", "Artur: “A mala diz que ele ia. Eu preciso de uma razão para ele ficar.”"),
-            ("C14", "O casaco do bebê", "Artur: “É bonito, menino. Mas o barco não lê casaco.”"),
-            ("TiraAzul", "A tira azul no degrau", "Bento: “Obra parada segura escada. Barco, não.”"),
+            ("C13", "A mala que Ivo não lembra de ter feito", "Artur: “Eu também vi a mala. Você viu o Ivo arrumando?”"),
+            ("C14", "O casaco do bebê", "Artur: “Eu queria que ele visse o filho dentro desse casaco. Como é que eu fecho a conta?”"),
+            ("TiraAzul", "Ivo na escadaria", "Bento: “Quem fica com a obra, a gente resolve. Quem fica em terra é outra conversa.”"),
             ("M05_Etiqueta", "A etiqueta riscada de Luana", "Nuno: “Isso é da escola. Aqui a conta é outra.”"),
-            ("BlueRibbon", "A tira azul na manga de Lara", "Nuno: “Tira azul eu tenho no bolso. Não prova nada.”")
+            ("BlueRibbon", "A tira azul na manga de Ivo", "Nuno: “A tira mostra quem a vila escolheu. Ainda preciso saber quem entra na conta.”")
         };
 
         protected override void Prepare()
@@ -61,7 +61,7 @@ namespace Freyja.Prototype.Missions
             Dialogue.SetLead(Lead, null);
             MissionBoard.Sound("Etapa");
             Dialogue.Note(Deal, false, "Aviso e registro", "Cais", "O aviso mandava embora quem passasse de trinta em terra. O registro mostra que quem ficou a bordo não contou. O embarque de Ivo foi adiado.");
-            Board.Win("Embarque adiado", "Amanhã de manhã, os visitantes dormem a bordo", Stand);
+            Board.Win("Embarque adiado", "Os visitantes passam a noite a bordo", Stand);
         }
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals

@@ -32,6 +32,7 @@ namespace Freyja.Prototype
         private Vector3Int progress;
         // Falas espontâneas já feitas neste passo desde o último avanço: as observações e, por fim, a direção.
         private int turn;
+        private readonly HashSet<(string Step, string Text)> volunteered = new();
         private bool heard;
         private float idle, lastUnasked = float.NegativeInfinity, nextCheck, lastCheck;
         private string lastText, lastKey;
@@ -42,7 +43,8 @@ namespace Freyja.Prototype
         internal bool Asked { get; private set; }
 
         /// <summary>Há dica e alguém por perto para falar.</summary>
-        internal bool Available => hint != null && !hint.Quiet && Near(hint.Direction.Speaker) != null;
+        internal bool Available => hint != null && !hint.Quiet &&
+            (Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null);
 
         /// <summary>A fala na tela, ou nulo.</summary>
         internal string Spoken => speech != null && Time.unscaledTime - saidAt <= seconds ? speaker + ": " + speech : null;
@@ -106,6 +108,20 @@ namespace Freyja.Prototype
             CompanionHints.Line line = heard ? hint.Direction : Remark(0);
             if (Near(line.Speaker) == null)
             {
+                // Se só um amigo está junto, ele pode dar a própria observação.
+                // A direção continua acessível como anotação, sem trocar o dono da fala.
+                foreach (var remark in hint.Remarks)
+                    if (!heard && Near(remark.Speaker) != null)
+                    {
+                        Tell(remark);
+                        idle = 0f;
+                        return;
+                    }
+                if (Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null)
+                {
+                    Show("Próximo passo", hint.Direction.Text);
+                    return;
+                }
                 Recall();
                 return;
             }
@@ -118,7 +134,7 @@ namespace Freyja.Prototype
         // Longe dos dois, Nilo só tem o que já ouviu.
         private void Recall()
         {
-            if (lastText != null && (lastKey == hint.Key || panels.Dialogue.PierObjective == null)) Show(Memory, lastText);
+            if (lastText != null && lastKey == hint.Key) Show(Memory, lastText);
             else if (panels.Dialogue.PierObjective != null) panels.RemindObjective();
             else panels.Dialogue.Announce("Lara e Breno estão longe.");
         }
@@ -132,7 +148,11 @@ namespace Freyja.Prototype
             float wait = turn == 0 ? FirstSeconds : turn < remarks ? SpacingSeconds : DirectionSeconds;
             if (idle < wait || Time.unscaledTime - lastUnasked < SpacingSeconds) return;
             CompanionHints.Line line = turn < remarks ? Remark(turn) : hint.Direction;
-            if (Near(line.Speaker) == null) return;
+            if (Near(line.Speaker) == null || volunteered.Contains((hint.Key, line.Text)))
+            {
+                turn++;
+                return;
+            }
             turn++;
             idle = 0f;
             lastUnasked = Time.unscaledTime;
@@ -175,6 +195,7 @@ namespace Freyja.Prototype
         private void Tell(CompanionHints.Line line)
         {
             heard = true;
+            volunteered.Add((hint.Key, line.Text));
             lastText = line.Text;
             lastKey = hint.Key;
             Show(Near(line.Speaker), line.Text);
@@ -195,15 +216,8 @@ namespace Freyja.Prototype
             seconds = Mathf.Clamp(1.6f + text.Length * .055f, 3f, 6f);
         }
 
-        /// <summary>Quem fala: a pessoa pedida ou, com ela longe, a outra. Nulo sem ninguém por perto.</summary>
-        private string Near(string name)
-        {
-            if (scenes.Party == null) return null;
-            string other = name == CompanionHints.Lara ? CompanionHints.Breno : CompanionHints.Lara;
-            Vector3 nilo = panels.Player.position;
-            return scenes.Party.CanTalk(name, nilo, EarshotDistance) ? name :
-                scenes.Party.CanTalk(other, nilo, EarshotDistance) ? other : null;
-        }
+        private string Near(string name) => scenes.Party != null &&
+            scenes.Party.CanTalk(name, panels.Player.position, EarshotDistance) ? name : null;
 
         private void OnGUI()
         {

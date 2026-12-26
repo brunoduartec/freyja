@@ -9,7 +9,7 @@ namespace Freyja.Prototype
         private const int EdgeSize = 144, EdgeWidth = 4;
         private readonly Dictionary<string, Texture2D> itemEdges = new();
 
-        /// <summary>Uma pergunta por item: ele abre a boca do mesmo jeito se for mostrado de novo.</summary>
+        /// <summary>Mostrar mantém o item na bolsa. Entregar continua sendo uma escolha à parte.</summary>
         private void ShowItem(string id, string name)
         {
             choosingEvidence = false;
@@ -23,7 +23,18 @@ namespace Freyja.Prototype
             bool registered = answer != null && record != null && RegisterEntry(record, EntryKind.Depoimento, speaker.Name, TalkPlace, answer);
             BeginExchange();
             AddLine(LineKind.Question, shown);
-            if (answer != null) AddLine(LineKind.Speech, answer, registered);
+            RespondToEvidence(answer, registered);
+        }
+
+        private void RespondToEvidence(string answer, bool registered)
+        {
+            RememberReply(speaker.Name, null);
+            if (answer == null)
+                AddLine(LineKind.Observation, "Nenhum comentário sobre essa pista.");
+            else if (Memory.Once(speaker.Name, answer) != null)
+                AddLine(LineKind.Speech, answer, registered);
+            else
+                AddLine(LineKind.Observation, "Já conversamos sobre isso.");
         }
 
         private void DrawItemChoices(float width)

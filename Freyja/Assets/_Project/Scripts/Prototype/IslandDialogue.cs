@@ -23,7 +23,7 @@ namespace Freyja.Prototype
         {
             None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard,
             RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo, CrabPlea, HatOrigin,
-            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch
+            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch, ColdLunch, RibbonAtHome
         }
         private enum EntryKind { Depoimento, Observação }
 
@@ -48,6 +48,8 @@ namespace Freyja.Prototype
             /// <summary>Id do registro de um assunto de missão, no lugar de <see cref="Entry"/>.</summary>
             public string Record;
             public bool FromMission;
+            public string FollowUp;
+            public bool Familiar;
 
             public Topic(string question, string answer, EntryId entry = EntryId.None,
                 EntryKind kind = EntryKind.Depoimento, string scene = null, string clue = null,
@@ -208,46 +210,57 @@ namespace Freyja.Prototype
             calendar = FindFirstObjectByType<NpcWorldRuntimeDriver>();
             residents = new[]
             {
-                new Resident(nuno, "Nuno Pires", "RetratoNuno", "Se é sobre o barco, fale baixo, por favor.",
+                new Resident(nuno, "Nuno Pires", "RetratoNuno", "Sou o Nuno. Eu cuido dos embarques.",
                     new Topic("E se o Breno ficar a bordo?",
-                        "É o que eu peço aos homens do barco de mantimentos. Nem um pé no cais.",
-                        EntryId.Aboard, when: () => !NoticeRead),
+                        "É o que eu peço aos homens do barco de mantimentos. Nem um pé no cais. Já tive de levar um prato de comida até a amurada.",
+                        EntryId.Aboard, when: () => StoryDay == 1 && !NoticeRead),
                     new Topic("Se o Ivo for embora, ainda ficam trinta e dois. Por que ele?",
-                        "O nome dele já estava aí antes de vocês chegarem. Pergunta à Luana o que ela me pediu.",
-                        EntryId.IvoListed, when: () => NoticeRead && !Knows(EntryId.Aboard)),
+                        "O nome dele já estava aí antes de vocês chegarem. A Luana, filha dele, veio me pedir uma coisa. É melhor ouvir dela.",
+                        EntryId.IvoListed, when: () => StoryDay == 1 && NoticeRead && !Knows(EntryId.Aboard)),
                     new Topic("Quando sai o próximo barco?",
-                        "O barco do continente volta antes do nascimento. Artur e eu combinamos de pôr Ivo a bordo nessa viagem. Fale com Luana, a filha dele. Fica no salão comunitário, no largo.",
-                        EntryId.NextBoat, when: () => NoticeRead || Knows(EntryId.Aboard))),
-                new Resident(luana, "Luana Batista", "RetratoLuana", "Se está procurando meu pai, deve estar nos degraus.",
+                        "Antes de o bebê nascer. O Artur e eu reservamos um lugar pro Ivo no barco do continente. A filha dele, Luana, trabalha no salão comunitário, lá no largo.",
+                        EntryId.NextBoat, when: () => StoryDay == 1 && (NoticeRead || Knows(EntryId.Aboard))),
+                    new Topic("O embarque do Ivo foi combinado quando?",
+                        "Antes da tempestade. Eu reservei a passagem pro Ivo antes mesmo de saber da vinda de vocês. A filha dele, Luana, veio me procurar no cais.",
+                        EntryId.NextBoat, when: () => StoryDay is 2 or 3 && !Knows(EntryId.NextBoat) && !HasEntry("M07_Adiado"))),
+                new Resident(luana, "Luana Batista", "RetratoLuana", "Sou a Luana, filha do Ivo.",
                     new Topic("Por que os homens do barco não podem descer?",
                         "O Artur pode ver dez homens lá no barco que ele não conta nenhum. Basta um pôr o pé no cais que ele abre o caderno.",
                         EntryId.LandingRule, clue: nameof(EntryId.Aboard)),
                     new Topic("O que você pediu ao Nuno?",
                         "Que atrasasse o barco até minha mãe dar à luz. Queria que meu pai pegasse o bebê no colo, nem que fosse uma vez.",
                         EntryId.BoatDelay, clue: nameof(EntryId.IvoListed)),
-                    new Topic("Como está Helena?",
-                        "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora. Fale com ele. Está consertando a escadaria que sobe do largo para a igreja.",
-                        EntryId.Helena),
-                    new Topic("Quer que eu leve algo para ele?",
-                        "Leve o almoço. Está neste pano. Se eu for, ele diz que já vem e não vem.",
+                    new Topic("E na sua casa, como estão as coisas?",
+                        "Minha mãe, a Helena, tá grávida. Ela queria o pai aqui no dia do parto. Agora só perguntam a data do barco. Ele anda consertando a escadaria entre o largo e a igreja.",
+                        EntryId.Helena, when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado")),
+                    new Topic("Por que ele fica mexendo na tira azul?",
+                        "Quando alguém olha pra manga, ele cobre a tira com a mão. Quando acha que tá sozinho, fica alisando o pano.",
+                        EntryId.RibbonAtHome, clue: "TiraAzul", when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado")),
+                    new Topic("O almoço ficou lá nas pedras. Ele costuma fazer isso?",
+                        "Antes, se esfriasse, ele comia frio. Agora, quando a gente fala do barco, ele diz que tá sem fome. Eu também digo isso pra mãe.",
+                        EntryId.ColdLunch, clue: "E01b"),
+                    new Topic("Quer que eu leve o almoço pro seu pai?",
+                        "Leva, sim. Eu embrulhei nesse pano. Se eu for lá, ele diz “já vou”. Aí eu fico esperando.",
                         when: () => Knows(EntryId.Helena) && inventory != null && Lunch != null && Lunch.Offered)
                     {
                         Hand = () => Lunch.Take(TalkPlace)
                     }),
-                new Resident(ivo, "Ivo Batista", "RetratoIvo", "Cuidado com a beirada. Ainda falta firmar umas pedras.",
-                    new Topic("O que você está fazendo?",
-                        "Consertando os degraus. Quero deixar o caminho em ordem para Helena e Luana."),
+                new Resident(ivo, "Ivo Batista", "RetratoIvo", "Ivo Batista. Sou eu que cuido dos caminhos.",
+                    new Topic("Como você sabe qual pedra precisa de conserto?",
+                        "Minha mulher, a Helena, sobe devagar agora. Procuro as pedras soltas com a ponta da bota. Ela faz isso com o pé inteiro.")
+                        { Familiar = true, FollowUp = "Pisa com o calcanhar. Se a pedra mexer, me chama." },
                     new Topic("Trouxe o almoço que a Luana mandou.",
-                        "Obrigado. Deixe ali, nas pedras. Em casa, toda conversa é sobre o que falta preparar antes de eu ir. Aqui eu só preciso contar degrau.",
-                        EntryId.IvoLunch, when: () => Lunch != null && (Lunch.Carrying || Lunch.Delivered))
+                        "A Luana mandou? Eu disse que ia pra casa assim que acabasse esse degrau. Foi uns três degraus atrás.",
+                        EntryId.IvoLunch, when: () => Lunch != null && Lunch.Carrying)
                     {
-                        Then = () => Lunch.HandOver()
+                        Then = () => Lunch.HandOver(),
+                        FollowUp = "A Luana ficou brava? Pode falar. Eu conheço a minha filha."
                     },
                     new Topic("Observar a manga",
-                        "Uma tira de pano azul está presa à manga de Ivo.", EntryId.BlueRibbon, EntryKind.Observação),
+                        "Uma tira de pano azul está presa à manga de Ivo.", EntryId.BlueRibbon, EntryKind.Observação, when: () => StoryDay <= Campaign.LastDay),
                     new Topic("Por que você precisa partir antes do nascimento?",
-                        "O bebê passa a contar quando nasce. A vila já me escolheu para partir antes. Queria estar aqui com Helena e Luana quando ele chegasse. Se passar pela horta, diga ao Mauro que o muro dele eu termino antes de ir.",
-                        EntryId.IvoDeparture))
+                        "O bebê entra na conta quando nasce. A vila me escolheu pra sair antes. Eu queria tanto ver a Luana pegar o bebê no colo… Se passar na horta, avisa o Mauro que termino o muro dele antes de ir.",
+                        EntryId.IvoDeparture, when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado") && !IsDeadResident("Mauro Neves")))
             };
             var everyone = new List<Resident>(residents);
             everyone.AddRange(AmbientCast());
@@ -534,6 +547,9 @@ namespace Freyja.Prototype
 
         private bool IsAvailable(Topic topic)
         {
+            // Durante a troca a pergunta fica marcada. Em outra visita sai da lista.
+            if (askedTopics.Contains(topic) && !thisVisit.Contains(topic)) return false;
+            if (topic.Familiar && !CanChat(speaker.Name)) return false;
             if (topic.When != null && !topic.When()) return false;
             if (topic.Clue != null) return notebook.Exists(entry => entry.Id == topic.Clue);
             if (topic.Scene != null) return cinematics != null && cinematics.HasPlayed(topic.Scene);
@@ -565,9 +581,12 @@ namespace Freyja.Prototype
             if (stamp != null) AddLine(reply, topic.Answer, stamp);
             else AddLine(reply, topic.Answer, registered);
             askedTopics.Add(topic);
+            thisVisit.Add(topic);
+            RememberReply(speaker.Name, topic.FollowUp);
             topic.Then?.Invoke();
             foreach (string place in MentionedPlaces(topic.Entry)) NamePlace(place);
             if (topic.Scene != null) CloseLead(topic.Scene);
+            if (topic.Entry == EntryId.IvoDeparture || record == "M01_Tira") CloseLead("TiraAzul");
             if (topic.Clue != null) CloseLead(topic.Clue);
             // Perguntado na horta, Caio responde também ao rastro (spec 232).
             if (topic.Entry == EntryId.CaioLizard) CloseLead("E15");
