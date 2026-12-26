@@ -42,6 +42,7 @@ namespace Freyja.Prototype
             public IslandWaypointWalker Walker;
             public NpcAnimationDriver Motion;
             public NpcUnityActivityPorts Ports;
+            public RainGuard Guard;
             public Transform Home;
             // Ponto coberto próprio. Fica o mesmo a partida inteira.
             public Transform Shelter;
@@ -52,7 +53,7 @@ namespace Freyja.Prototype
             public bool Works;
             public Vector3 WorkPlace;
             // A suspensão da rotina é nossa.
-            public bool Held, Crossing, Dry;
+            public bool Held, Crossing, Dry, Fleeing;
             public float NextStep, LeaveAt, Stuck, RetryAt;
             // Medidas do aceite, zeradas a cada chuva.
             public float StoodInRain, WorstStood, ShelteredAfter;
@@ -111,6 +112,7 @@ namespace Freyja.Prototype
                     Walker = walker,
                     Motion = routine.GetComponent<NpcAnimationDriver>(),
                     Ports = routine.GetComponent<NpcUnityActivityPorts>(),
+                    Guard = RainGuard.For(routine),
                     // Cada um decide num quadro diferente.
                     NextStep = Time.time + residents.Count % 12 * StepSeconds / 12f
                 });
@@ -141,10 +143,12 @@ namespace Freyja.Prototype
             if (panels.Dialogue.Partner == resident.Body)
             {
                 if (resident.Held) resident.Walker.Halt();
+                Protect(resident, false);
                 return;
             }
             if (!raining)
             {
+                Protect(resident, false);
                 if (Time.time >= resident.LeaveAt) Release(resident);
                 return;
             }
@@ -175,6 +179,8 @@ namespace Freyja.Prototype
             if (resident.Motion != null && resident.Motion.IsPerformingAction ||
                 routine.CurrentActivitySnapshot?.HasResidualOwnership == true) return;
             Run(resident, here, resident.Works ? resident.WorkPlace : resident.Shelter.position);
+            // Na travessia da ilhota ele anda no passo da rotina, dentro da mina: mãos livres.
+            Protect(resident, resident.Walker.Following && !resident.Dry);
         }
 
         private void Run(Resident resident, Vector3 here, Vector3 goal)
@@ -214,9 +220,26 @@ namespace Freyja.Prototype
             walker.PlaceAt(goal, resident.Body.rotation);
         }
 
+        // Mãos no rosto só ao ar livre. Quem corre não para para conversar.
+        private static void Protect(Resident resident, bool wet)
+        {
+            resident.Fleeing = wet && resident.Walker.Velocity.sqrMagnitude > .09f;
+            if (resident.Guard != null) resident.Guard.Raised = wet;
+        }
+
+        /// <summary>Corre para o abrigo: a conversa fica para quando ele chegar.</summary>
+        internal bool Flees(Transform body)
+        {
+            if (body == null) return false;
+            foreach (Resident resident in residents)
+                if (resident.Fleeing && resident.Routine != null && resident.Body == body) return true;
+            return false;
+        }
+
         private static void Release(Resident resident)
         {
             if (!resident.Held) return;
+            Protect(resident, false);
             resident.Held = resident.Crossing = false;
             if (resident.Routine == null) return;
             if (resident.Walker != null)

@@ -294,7 +294,7 @@ namespace Freyja.Prototype
             }
 
             if (nearbyUse != null) return BeginUse(nearbyUse);
-            if (nearby == null || !InReach(nearby)) return false;
+            if (nearby == null || !InReach(nearby) || Flees(nearby)) return false;
             OpenConversation(nearby);
             return true;
         }
@@ -315,6 +315,9 @@ namespace Freyja.Prototype
             explorationNotice = message;
             explorationNoticeUntil = Time.unscaledTime + ExplorationNoticeDuration;
         }
+
+        private bool Flees(Resident resident) => cinematics != null && cinematics.Shelter != null &&
+            cinematics.Shelter.Flees(resident.Anchor);
 
         private bool InReach(Resident resident) =>
             resident.Anchor != null && resident.Anchor.gameObject.activeInHierarchy &&
@@ -339,7 +342,7 @@ namespace Freyja.Prototype
             float lowest = float.PositiveInfinity, closest = float.PositiveInfinity;
             foreach (var resident in residents)
             {
-                if (!InReach(resident)) continue;
+                if (!InReach(resident) || Flees(resident)) continue;
                 if (IsCompanion(resident))
                 {
                     // Quem anda junto está sempre perto: só conversa com Nilo parado e virado para ele.

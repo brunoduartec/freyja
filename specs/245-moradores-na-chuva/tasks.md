@@ -14,3 +14,18 @@
 ### Evidência (26/12, fora do Unity)
 
 - T001 a T004 compilaram com o código real do projeto contra as bibliotecas da Unity 2021.3, com substitutos para entrada e interface. Nenhum erro nos arquivos da entrega. Nada rodou em Play Mode.
+
+## Etapa 2 · Correr e proteger o rosto
+
+- [x] T009 `RainGuard`: medida da cabeça, pose das duas mãos ou só da mão livre, entrada e saída suaves.
+- [x] T010 `RainShelter`: mãos erguidas só ao ar livre e sem conversa durante a corrida.
+- [x] T011 `CompanionParty`: mãos no rosto ao lado de Nilo e espera sob telhado a até 12 m.
+- [x] T012 Pose conferida fora do Unity, na malha dos 31 moradores.
+- [ ] T013 Compilação e Console no Unity.
+- [ ] T014 Play Mode, na câmera do jogo: 7 moradores correndo, com Tomás, Bia, Duda, Breno (aba), Artur e Teresa.
+- [ ] T015 Play Mode com Lara e Breno: Nilo parado perto e longe de telhado, dentro de casa pequena e em conversa.
+
+### Evidência (26/12, fora do Unity)
+
+- T012: a mesma conta, refeita em Python sobre os FBX, em 3 posturas por morador (93 casos), sem vértice da mão ou do antebraço dentro da cabeça. O corpo estava parado, com tronco e cabeça inclinados à mão: o clipe de corrida não foi usado.
+- T009 a T011 compilaram com o código real, como na etapa 1, sem erro nos arquivos da entrega.

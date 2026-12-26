@@ -25,6 +25,8 @@ namespace Freyja.Prototype
         private const float RegroupSeconds = .6f;
         private const float LostDistance = 15f, StuckSeconds = 3f, RejoinRest = .5f;
         private const float StandingPace = .3f;
+        // Na chuva, com Nilo parado, os dois esperam sob o telhado mais próximo (spec 245).
+        private const float RoofDistance = 12f, RoofDelay = 1.2f, RoofPace = 5.2f, RoofMoved = 1.5f;
         /// <summary>Área livre, em m², para três pessoas entrarem sem travar a passagem.</summary>
         internal const float RoomForThree = 11f;
 
@@ -42,7 +44,11 @@ namespace Freyja.Prototype
             public bool Lent, Moving, HasPost, Turning, Away;
             public Vector3 Post, Refuge, Room;
             public Transform RoomFor;
-            public float RefugeUntil, Stuck, NextRejoin;
+            public RainGuard Guard;
+            // Telhado procurado em anéis em volta de RoofFrom, um por passo.
+            public bool RoofSought, HasRoof;
+            public Vector3 RoofFrom, Roof;
+            public float RoofRadius, RefugeUntil, Stuck, NextRejoin;
             public Transform Root => Routine != null ? Routine.transform : null;
             public bool Following => Walker != null && Walker.Following;
         }
@@ -64,7 +70,7 @@ namespace Freyja.Prototype
         private BuildingReveal place;
         private Vector3 lastNilo;
         private bool started, cut, hasLast;
-        private float nextStep, nextIgnore, regroupUntil;
+        private float nextStep, nextIgnore, regroupUntil, stillSince;
 
         /// <summary>Nilo está num lugar em que os três não cabem.</summary>
         internal bool Waiting { get; private set; }
@@ -98,12 +104,12 @@ namespace Freyja.Prototype
                 if (friend.Following) yield return friend.Root;
         }
 
-        /// <summary>Devolve alguém à própria rotina por um tempo.</summary>
         /// <summary>De dia os dois são de Nilo, mesmo enquanto Lara guia. A chuva só manda neles à noite (spec 245).</summary>
         internal bool Escorts(NpcActivityController routine) => clock != null &&
             clock.Hour >= CoastalDayNight.DayStart && clock.Hour < CoastalDayNight.DayEnd &&
             Array.Exists(companions, friend => friend.Routine == routine);
 
+        /// <summary>Devolve alguém à própria rotina por um tempo.</summary>
         internal void Lend(string name)
         {
             Companion friend = Array.Find(companions, other => other.Name == name);
@@ -162,6 +168,7 @@ namespace Freyja.Prototype
 
             if (Time.time < nextStep) return;
             nextStep = Time.time + StepSeconds;
+            if (player.PlanarVelocity.magnitude >= StandingPace) stillSince = Time.time;
             bool ignore = Time.time >= nextIgnore;
             if (ignore) nextIgnore = Time.time + 1f;
             foreach (Companion friend in companions)
@@ -171,6 +178,7 @@ namespace Freyja.Prototype
                 // O corpo deles não barra Nilo. O motor esquece isto quando um dos dois é desligado, ao sentar ou na mina.
                 if (ignore) Pass(friend, true);
                 Step(friend, nilo);
+                Protect(friend);
             }
         }
 
@@ -183,6 +191,7 @@ namespace Freyja.Prototype
                 Stop(friend);
                 return;
             }
+            if (WaitUnderRoof(friend, nilo)) return;
             if (partner != null)
             {
                 MakeRoom(friend, nilo, partner);
@@ -236,6 +245,7 @@ namespace Freyja.Prototype
                 friend.Walker = friend.Routine.GetComponent<IslandWaypointWalker>();
                 friend.Motion = friend.Routine.GetComponent<NpcAnimationDriver>();
                 friend.Body = friend.Routine.GetComponent<Collider>();
+                friend.Guard = RainGuard.For(friend.Routine);
             }
             if (!friend.Held && friend.Routine.Suspended) return false;
             if (friend.Walker == null || !friend.Routine.isActiveAndEnabled || !friend.Routine.IsReady ||
@@ -257,7 +267,8 @@ namespace Freyja.Prototype
         {
             if (friend.Routine == null) return;
             if (!friend.Held && friend.Routine.Suspended) return;
-            friend.Held = false;
+            friend.Held = friend.RoofSought = friend.HasRoof = false;
+            if (friend.Guard != null) friend.Guard.Raised = false;
             Pass(friend, false);
             if (friend.Walker != null) friend.Walker.EndFollowing();
             friend.Routine.EndSuspension();
@@ -410,6 +421,67 @@ namespace Freyja.Prototype
             CompanionTrail.Flat((other.RoomFor != null ? other.Room : other.Root.position) - spot).magnitude < .9f);
 
         // Esperar
+
+        // Mãos no rosto ao ar livre, menos na conversa com Nilo.
+        private void Protect(Companion friend)
+        {
+            if (friend.Guard == null) return;
+            friend.Guard.Raised = IslandWeather.Raining && friend.Following && !scenes.Busy(friend.Name) &&
+                panels.Dialogue.Partner != friend.Root && !scenes.Shelter.Covered(friend.Root.position);
+        }
+
+        // Nilo parou, ou entrou onde os três não cabem: quem está na chuva procura um telhado. Sem nenhum, fica com ele.
+        private bool WaitUnderRoof(Companion friend, Vector3 nilo)
+        {
+            if (!IslandWeather.Raining || !Waiting && Time.time < stillSince + RoofDelay)
+            {
+                friend.RoofSought = friend.HasRoof = false;
+                return false;
+            }
+            Vector3 from = !Waiting ? nilo : friend.HasPost ? friend.Post : friend.RoofSought ? friend.RoofFrom : friend.Root.position;
+            if (!friend.RoofSought || CompanionTrail.Flat(from - friend.RoofFrom).magnitude > RoofMoved)
+            {
+                friend.RoofSought = true;
+                friend.HasRoof = false;
+                friend.RoofFrom = from;
+                friend.RoofRadius = 1.2f;
+                // Já está abrigado: não troca de lugar.
+                if (scenes.Shelter.Covered(friend.Root.position) &&
+                    CompanionTrail.Flat(friend.Root.position - from).magnitude <= RoofDistance)
+                {
+                    friend.HasRoof = true;
+                    friend.Roof = friend.Root.position;
+                }
+            }
+            if (!friend.HasRoof && friend.RoofRadius <= RoofDistance)
+            {
+                friend.HasRoof = FindRoof(friend);
+                friend.RoofRadius += .9f;
+            }
+            if (!friend.HasRoof) return false;
+            WalkTo(friend, friend.Roof, RoofPace);
+            return true;
+        }
+
+        private bool FindRoof(Companion friend)
+        {
+            int turns = Mathf.CeilToInt(friend.RoofRadius * 2f * Mathf.PI / .9f);
+            float nearest = float.PositiveInfinity;
+            for (int turn = 0; turn < turns; turn++)
+            {
+                Vector3 sample = friend.RoofFrom + Quaternion.Euler(0f, turn * 360f / turns, 0f) * Vector3.forward * friend.RoofRadius;
+                if (!Ground(sample, 1.2f, out Vector3 spot) || CompanionTrail.Flat(spot - sample).magnitude > .4f) continue;
+                float away = (spot - friend.Root.position).sqrMagnitude;
+                if (away >= nearest || !scenes.Shelter.Covered(spot) || Waiting && BuildingReveal.At(spot) == place ||
+                    TakenRoof(friend, spot) || !Connected(friend.Root.position, spot, out float length) || length > RoofDistance * 2f) continue;
+                nearest = away;
+                friend.Roof = spot;
+            }
+            return nearest < float.PositiveInfinity;
+        }
+
+        private bool TakenRoof(Companion friend, Vector3 spot) => Taken(friend, spot) || Array.Exists(companions,
+            other => other != friend && other.HasRoof && CompanionTrail.Flat(other.Roof - spot).magnitude < .9f);
 
         private void Enter(BuildingReveal next, Vector3 nilo)
         {

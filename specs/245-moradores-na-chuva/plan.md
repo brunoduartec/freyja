@@ -1,6 +1,6 @@
 # 245 · Plano
 
-*Etapa 1 em andamento. As etapas 2 e 3 são planejadas depois da avaliação da anterior.*
+*Etapas 1 e 2 escritas, sem validação no Unity. A etapa 3 é planejada depois da avaliação da 2.*
 
 ## Etapa 1 · Todos têm abrigo
 
@@ -21,3 +21,12 @@
 | Preso por 4 s | Só reaparece no abrigo se o lugar atual e o abrigo estiverem fora da tela |
 
 Risco principal: casas pequenas com família grande e portas estreitas. O levantamento do F6 mostra quem ficou em casa e quem foi para outra construção.
+
+## Etapa 2 · Correr e proteger o rosto
+
+- `RainGuard` ergue as mãos em `LateUpdate`, com as contas de `HandPose` já usadas no barco e nas cenas. Não há clipe novo: a corrida continua a mesma.
+- A altura da testa e a frente do cabelo ou do chapéu são medidas uma vez por morador, na malha deformada. A pose acompanha a cabeça.
+- Mão deitada em viseira sobre a testa. Quem tem braço curto, como Tomás, põe a palma diante do rosto.
+- `RainShelter` ergue as mãos de quem corre ao ar livre e as baixa sob o telhado. Enquanto corre, o morador não oferece conversa a Nilo.
+- `CompanionParty` cuida de Lara e Breno. Com Nilo parado por 1,2 s, ou num lugar em que os três não cabem, eles procuram telhado até 12 m, em anéis. Voltam quando ele anda.
+- Mãos baixas na conversa com Nilo e na passagem da mina.
