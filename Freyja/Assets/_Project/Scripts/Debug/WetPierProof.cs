@@ -91,7 +91,7 @@ namespace Freyja.Debugging
         private void Awake()
         {
             block = new MaterialPropertyBlock();
-            rain = gameObject.AddComponent<HeavyRain>();
+            rain = HeavyRain.Shared();
         }
 
         private void Update()
@@ -254,6 +254,8 @@ namespace Freyja.Debugging
 
             bool raining = GUILayout.Toggle(rain.Raining, "Chuva forte");
             if (raining != rain.Raining) SetRain(raining);
+            FirstRain intro = FindFirstObjectByType<FirstRain>();
+            if (intro != null && GUILayout.Button("Repetir a chuva do começo (feche o painel)")) intro.Repeat();
             RainShelter shelter = FindFirstObjectByType<RainShelter>();
             if (shelter != null && rain.Raining)
             {

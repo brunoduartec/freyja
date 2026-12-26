@@ -32,3 +32,9 @@
 
 - T012: a mesma conta, refeita em Python sobre os FBX, em 3 posturas por morador (93 casos), sem vértice da mão ou do antebraço dentro da cabeça. O corpo estava parado, com tronco e cabeça inclinados à mão: o clipe de corrida não foi usado.
 - T009 a T011 compilaram com o código real, como na etapa 1, sem erro nos arquivos da entrega.
+
+## Chuva do começo
+
+- [x] T019 `FirstRain`, corrida de Lara e Breno, refúgio dos moradores, objetivos e falas. Compilou com o código real, fora do Unity.
+- [ ] T020 Play Mode desde a abertura: correr ao galpão, conversar com duas pessoas, chuva passa, ler o aviso, M01 até Nuno.
+- [ ] T021 Play Mode: pular a abertura, não entrar no galpão, ler o aviso na chuva, reiniciar no meio da pancada.

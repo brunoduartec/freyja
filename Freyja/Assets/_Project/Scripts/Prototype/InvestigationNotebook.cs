@@ -264,7 +264,9 @@ namespace Freyja.Prototype
         internal FirstMission.Step MissionStep => FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
             Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
             cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"));
-        internal string PierObjective => FirstMissionStarted ? FirstMission.Objective(MissionStep) : null;
+        /// <summary>Objetivo passageiro, à frente do da etapa (chuva do começo, spec 245).</summary>
+        internal string Errand { get; set; }
+        internal string PierObjective => Errand ?? (FirstMissionStarted ? FirstMission.Objective(MissionStep) : null);
 
         /// <summary>A pergunta do momento e os registros que a levantaram.</summary>
         private (string Text, string[] RaisedBy) LeadingQuestion

@@ -1,18 +1,16 @@
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System.Runtime.InteropServices;
 using Freyja.Audio;
 using Freyja.Environment;
-using Freyja.Prototype;
 using Freyja.Prototype.Cinematics;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Freyja.Debugging
+namespace Freyja.Prototype
 {
     /// <summary>
     /// Chuva forte em volta da câmera: traços inclinados pelo vento, respingos onde a gota bate, céu fechado,
     /// raios, trovões e som.
-    /// Ligada pelo painel F6 (<see cref="WetPierProof"/>). Luz e céu mudam só no quadro; CoastalDayNight os refaz
+    /// Ligada por <see cref="FirstRain"/> e pelo painel F6. Luz e céu mudam só no quadro; CoastalDayNight os refaz
     /// no Update seguinte, então desligar não deixa resto.
     /// </summary>
     [DefaultExecutionOrder(150)] // depois da câmera e do relógio, antes da gruta (1000)
@@ -138,7 +136,18 @@ namespace Freyja.Debugging
             if (sea != null && sea.TryGetComponent(out Renderer surface)) seaLevel = surface.bounds.max.y;
         }
 
-        private void OnDisable() => ReleaseWind();
+        /// <summary>A chuva da cena, criada no primeiro uso.</summary>
+        internal static HeavyRain Shared()
+        {
+            var rain = FindFirstObjectByType<HeavyRain>();
+            return rain != null ? rain : new GameObject("Chuva").AddComponent<HeavyRain>();
+        }
+
+        private void OnDisable()
+        {
+            Raining = false; // reiniciar a partida não herda a chuva
+            ReleaseWind();
+        }
 
         private void OnDestroy()
         {
@@ -489,4 +498,3 @@ namespace Freyja.Debugging
         }
     }
 }
-#endif

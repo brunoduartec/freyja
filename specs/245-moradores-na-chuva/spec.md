@@ -21,6 +21,12 @@ Hoje a chuva não muda nada na vida da ilha: quem pesca, colhe ou conversa no la
 - Vento e trovão distante avisam 10 s antes das primeiras gotas. Os moradores já começam a correr no aviso.
 - A chuva passa a valer na ilha toda, com o chão escurecido também fora do cais. O F6 continua ligando e desligando à mão.
 
+**Chuva do começo (pedido do Bruno, 26/12).** Assim que o jogador assume o controle no cais, troveja e cai uma pancada curta, só na primeira vez.
+- Lara e Breno correm para o galpão e chamam Nilo. Quem está ao ar livre perto do cais corre para lá também.
+- O objetivo na tela pede para correr ao galpão e, lá dentro, para conversar com quem está abrigado.
+- A chuva passa depois de duas conversas, ou 75 s após ele entrar. Se ele não entra, dura 60 s. Ler o aviso também a encerra.
+- No fim, Breno aponta o aviso na porta e a M01 segue como antes.
+
 ## Aceite
 
 - Chuva ligada às 8h, às 12h, às 16h e às 22h: em até 60 s os 30 moradores estão sob um telhado, e ninguém fica parado na chuva por mais de 3 s.
@@ -36,6 +42,6 @@ Guarda-chuva, capa, roupa molhada, poças, animais, falas sobre a chuva e chuva 
 
 ## Decidido em 26/12
 
-1. **Quando chove?** Uma vez por dia, em hora sorteada, por 2 horas do jogo (cerca de 3 minutos de dia). Nunca na M01 nem durante cenas.
+1. **Quando chove?** Uma vez por dia, em hora sorteada, por 2 horas do jogo (cerca de 3 minutos de dia). Nunca na M01 nem durante cenas, **com uma exceção pedida pelo Bruno no mesmo dia: a chuva do começo**, descrita abaixo.
 2. **Lara e Breno**, que andam com Nilo? Continuam com ele, protegendo o rosto. Se Nilo para, esperam no telhado mais próximo, a até 12 m. Sem telhado perto, ficam com ele, e essa é a única exceção ao “nunca tomar chuva”. Se ele entra numa casa apertada, entram também (print do Bruno, 26/12).
 3. **Casa sem interior utilizável**, se o levantamento achar alguma? O morador vai para o lugar coberto mais próximo.

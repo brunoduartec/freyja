@@ -24,6 +24,7 @@ namespace Freyja.Prototype
         private const float StepSeconds = .2f;
         private const float RunSpeed = 5.2f, WalkSpeed = 1.6f;
         private const float ArrivalDistance = .35f, WorkDistance = 1.2f;
+        private const float RefugeDistance = 45f;
         private const float StuckSeconds = 4f, RetrySeconds = 5f;
         // Ninguém sai de casa no mesmo instante quando a chuva passa.
         private const float LeaveSpread = 6f;
@@ -48,6 +49,9 @@ namespace Freyja.Prototype
             public Transform Shelter;
             public string ShelterName = "";
             public bool Searched, AtHome;
+            // Lugar no refúgio desta chuva. Vale antes do abrigo próprio.
+            public Vector3 Guest;
+            public bool HasGuest, SoughtGuest;
             // Trabalho da agenda atual.
             public string Intent;
             public bool Works;
@@ -70,6 +74,9 @@ namespace Freyja.Prototype
         private bool raining;
         private float rainStarted;
         private int searchedFrame = -1;
+
+        /// <summary>Quem está ao ar livre por perto corre para cá em vez de ir para casa. Nulo desfaz.</summary>
+        internal BuildingReveal Refuge { get; set; }
 
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CaisSessionController current)
         {
@@ -103,7 +110,6 @@ namespace Freyja.Prototype
         private void StartRain()
         {
             rainStarted = Time.time;
-            if (buildings == null) buildings = FindObjectsByType<BuildingReveal>(FindObjectsSortMode.None);
             foreach (NpcActivityController routine in FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None))
             {
                 if (residents.Exists(known => known.Routine == routine)) continue;
@@ -124,6 +130,7 @@ namespace Freyja.Prototype
                 resident.StoodInRain = resident.WorstStood = 0f;
                 resident.ShelteredAfter = -1f;
                 resident.Intent = null;
+                resident.HasGuest = resident.SoughtGuest = false;
             }
         }
 
@@ -175,12 +182,17 @@ namespace Freyja.Prototype
                 resident.Stuck = resident.RetryAt = 0f;
                 routine.Suspend("rain");
             }
-            if (!resident.Works && !resident.Searched && !FindShelter(resident)) return;
-            if (!resident.Works && resident.Shelter == null) return;
+            if (!resident.Works && !resident.SoughtGuest && Refuge != null)
+            {
+                resident.SoughtGuest = true;
+                resident.HasGuest = Away(Refuge, here) <= RefugeDistance * RefugeDistance && FindSpot(Refuge, here, out resident.Guest);
+            }
+            if (!resident.Works && !resident.HasGuest && !resident.Searched && !FindShelter(resident)) return;
+            if (!resident.Works && !resident.HasGuest && resident.Shelter == null) return;
             // Levantar e soltar o que segura vem antes de correr.
             if (resident.Motion != null && resident.Motion.IsPerformingAction ||
                 routine.CurrentActivitySnapshot?.HasResidualOwnership == true) return;
-            Run(resident, here, resident.Works ? resident.WorkPlace : resident.Shelter.position);
+            Run(resident, here, resident.Works ? resident.WorkPlace : resident.HasGuest ? resident.Guest : resident.Shelter.position);
             // Na travessia da ilhota ele anda no passo da rotina, dentro da mina: mãos livres.
             Protect(resident, resident.Walker.Following && !resident.Dry);
         }
@@ -205,7 +217,7 @@ namespace Freyja.Prototype
                 if (Time.time < resident.RetryAt) return;
                 resident.RetryAt = Time.time + RetrySeconds;
                 // A ilhota só se liga à ilha pela mina, e essa passagem é da caminhada de rotina.
-                if (!Connected(here, goal) && !resident.Works)
+                if (!resident.Works && !resident.HasGuest && !Connected(here, goal))
                 {
                     resident.Crossing = walker.TryMoveTo(resident.Shelter);
                     if (!resident.Crossing)
@@ -328,7 +340,7 @@ namespace Freyja.Prototype
                 Settle(resident, door.position, null);
                 return true;
             }
-            var nearest = new List<BuildingReveal>(buildings);
+            var nearest = new List<BuildingReveal>(Buildings);
             nearest.RemoveAll(building => building == null || !building.isActiveAndEnabled);
             nearest.Sort((first, second) => Away(first, home).CompareTo(Away(second, home)));
             for (int i = 0; i < nearest.Count; i++)
@@ -350,6 +362,18 @@ namespace Freyja.Prototype
             if (building == null) building = BuildingReveal.At(spot);
             resident.ShelterName = building != null ? building.DisplayName : "ponto de casa";
             resident.AtHome = true;
+        }
+
+        private BuildingReveal[] Buildings => buildings ??= FindObjectsByType<BuildingReveal>(FindObjectsSortMode.None);
+
+        /// <summary>A construção mais próxima do ponto.</summary>
+        internal BuildingReveal Nearest(Vector3 point)
+        {
+            BuildingReveal best = null;
+            foreach (BuildingReveal building in Buildings)
+                if (building != null && building.isActiveAndEnabled && (best == null || Away(building, point) < Away(best, point)))
+                    best = building;
+            return best;
         }
 
         private static float Away(BuildingReveal building, Vector3 point)
@@ -392,10 +416,12 @@ namespace Freyja.Prototype
         private bool Vacant(Vector3 point)
         {
             foreach (Resident other in residents)
-                if (other.Shelter != null && Mathf.Abs(other.Shelter.position.y - point.y) < 1f &&
-                    Flat(other.Shelter.position - point) < SpotSpacing) return false;
+                if (other.HasGuest && Near(other.Guest, point) || other.Shelter != null && Near(other.Shelter.position, point)) return false;
             return true;
         }
+
+        private static bool Near(Vector3 taken, Vector3 point) =>
+            Mathf.Abs(taken.y - point.y) < 1f && Flat(taken - point) < SpotSpacing;
 
         private bool Connected(Vector3 from, Vector3 to) =>
             NavMesh.SamplePosition(from, out NavMeshHit start, 1.5f, RoutineAreas) &&

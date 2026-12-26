@@ -48,6 +48,7 @@ namespace Freyja.Prototype.Cinematics
         internal CampaignDirector Campaign { get; private set; }
         /// <summary>Lara e Breno andam com Nilo (spec 244).</summary>
         internal CompanionParty Party { get; private set; }
+        /// <summary>Moradores fogem da chuva (spec 245).</summary>
         internal RainShelter Shelter { get; private set; }
         /// <summary>Dicas de Lara e Breno (spec 244).</summary>
         internal CompanionVoice Voice { get; private set; }
@@ -89,6 +90,7 @@ namespace Freyja.Prototype.Cinematics
             Voice = gameObject.AddComponent<CompanionVoice>();
             Voice.Init(this, panels, clock);
             gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
+            gameObject.AddComponent<FirstRain>().Init(this, panels, clock);
         }
 
         private void Update()

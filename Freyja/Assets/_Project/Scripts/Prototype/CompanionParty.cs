@@ -27,7 +27,7 @@ namespace Freyja.Prototype
         private const float StandingPace = .3f;
         // Na chuva, com Nilo parado, os dois esperam sob o telhado mais próximo (spec 245).
         private const float RoomStep = .45f, NiloSpace = 1.1f;
-        private const float RoofDistance = 12f, RoofDelay = 1.2f, RoofPace = 5.2f, RoofMoved = 1.5f;
+        private const float RoofDistance = 12f, RoofDelay = 1.2f, RoofPace = 5.2f, RallyPace = 6f, RoofMoved = 1.5f;
         /// <summary>Área livre, em m², para três pessoas entrarem sem travar a passagem.</summary>
         internal const float RoomForThree = 11f;
 
@@ -68,7 +68,7 @@ namespace Freyja.Prototype
         private CaisSessionController session;
         private CaisPlayerController player;
         private NavMeshPath path;
-        private BuildingReveal place;
+        private BuildingReveal place, rally;
         private Vector3 lastNilo;
         private bool started, cut, hasLast;
         private float nextStep, nextIgnore, regroupUntil, stillSince;
@@ -109,6 +109,9 @@ namespace Freyja.Prototype
         internal bool Escorts(NpcActivityController routine) => clock != null &&
             clock.Hour >= CoastalDayNight.DayStart && clock.Hour < CoastalDayNight.DayEnd &&
             Array.Exists(companions, friend => friend.Routine == routine);
+
+        /// <summary>Enquanto chove, os dois correm na frente até esta construção e esperam Nilo lá. Nulo desfaz.</summary>
+        internal void Rally(BuildingReveal building) => rally = building;
 
         /// <summary>Devolve alguém à própria rotina por um tempo.</summary>
         internal void Lend(string name)
@@ -440,25 +443,26 @@ namespace Freyja.Prototype
         // Na chuva vale entrar também na casa apertada: o corpo deles não barra Nilo.
         private bool WaitUnderRoof(Companion friend, Vector3 nilo)
         {
-            if (!IslandWeather.Raining || !Waiting && Time.time < stillSince + RoofDelay)
+            BuildingReveal room = rally != null ? rally : Waiting ? place : null;
+            if (!IslandWeather.Raining || room == null && !Waiting && Time.time < stillSince + RoofDelay)
             {
                 friend.RoofSought = friend.HasRoof = false;
                 return false;
             }
-            Vector3 from = !Waiting ? nilo : friend.HasPost ? friend.Post : friend.RoofSought ? friend.RoofFrom : friend.Root.position;
+            Vector3 from = rally != null ? rally.transform.TransformPoint(rally.EntryBounds.center) : !Waiting ? nilo : friend.HasPost ? friend.Post : friend.RoofSought ? friend.RoofFrom : friend.Root.position;
             // Nilo parou em cima do lugar de um deles.
-            bool pressed = Waiting && friend.HasRoof && player.PlanarVelocity.magnitude < StandingPace && Crowds(friend.Roof, nilo, NiloSpace * .6f);
+            bool pressed = room != null && friend.HasRoof && player.PlanarVelocity.magnitude < StandingPace && Crowds(friend.Roof, nilo, NiloSpace * .6f);
             if (pressed || !friend.RoofSought || CompanionTrail.Flat(from - friend.RoofFrom).magnitude > RoofMoved)
             {
                 friend.RoofSought = true;
                 friend.HasRoof = false;
                 friend.RoofFrom = from;
                 friend.RoofRadius = 1.2f;
-                if (Waiting && place != null)
-                    friend.HasRoof = scenes.Shelter.FindSpot(place, friend.Root.position, out friend.Roof, RoomStep,
+                if (room != null)
+                    friend.HasRoof = scenes.Shelter.FindSpot(room, friend.Root.position, out friend.Roof, RoomStep,
                         spot => !Crowds(spot, nilo, NiloSpace) && !TakenRoof(friend, spot));
                 // Já está abrigado: não troca de lugar.
-                if (!friend.HasRoof && scenes.Shelter.Covered(friend.Root.position) &&
+                if (!friend.HasRoof && (rally == null || pressed) && scenes.Shelter.Covered(friend.Root.position) &&
                     CompanionTrail.Flat(friend.Root.position - from).magnitude <= RoofDistance)
                 {
                     friend.HasRoof = true;
@@ -471,7 +475,7 @@ namespace Freyja.Prototype
                 friend.RoofRadius += .9f;
             }
             if (!friend.HasRoof) return false;
-            WalkTo(friend, friend.Roof, RoofPace);
+            WalkTo(friend, friend.Roof, rally != null ? RallyPace : RoofPace);
             return true;
         }
 

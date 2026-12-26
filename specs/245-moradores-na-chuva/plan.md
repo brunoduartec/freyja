@@ -30,3 +30,10 @@ Risco principal: casas pequenas com família grande e portas estreitas. O levant
 - `RainShelter` ergue as mãos de quem corre ao ar livre e as baixa sob o telhado. Enquanto corre, o morador não oferece conversa a Nilo.
 - `CompanionParty` cuida de Lara e Breno. Com Nilo parado por 1,2 s, ou num lugar em que os três não cabem, eles procuram telhado até 12 m, em anéis. Voltam quando ele anda. Na casa apertada, entram com ele enquanto chove, e a regra da spec 244 de esperar fora vale só no tempo seco.
 - Mãos baixas na conversa com Nilo e na passagem da mina.
+
+## Chuva do começo
+
+- `FirstRain`, criado pelo `CinematicDirector`, conduz a pancada: trovão e aviso de Breno, 2,6 s depois a chuva, chamados até Nilo entrar, espera e fim. O tempo só conta com o jogador andando.
+- O galpão é a construção mais próxima do aviso de embarque. `CompanionParty.Rally` manda os dois na frente e `RainShelter.Refuge` atrai quem está ao ar livre a até 45 m.
+- `HeavyRain` saiu de `Scripts/Debug` para `Scripts/Prototype` e entra também na versão final. O F6 usa a mesma chuva.
+- `IslandDialogue.Errand` põe o objetivo passageiro na frente do da etapa. As etapas da M01 não mudam.
