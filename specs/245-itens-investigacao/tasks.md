@@ -30,6 +30,8 @@ A E01 espera enquanto Nilo leva a marmita e por uma hora do jogo depois da entre
 
 ## Etapa 2 · Fruta
 
+Aprovada pelo Bruno em 26/12.
+
 Código e modelos escritos em 26/12 numa sessão sem Editor. **Falta validar na Unity.**
 
 - [x] Fruta e cesto (`Source/Blender/Fruta245`), com a casca da fruta mordida do rastro.
@@ -55,3 +57,16 @@ Código e modelos escritos em 26/12 numa sessão sem Editor. **Falta validar na 
 - Próximo passo: “O lagarto foge de mãos vazias. Leve algo para ele comer.”
 - Depois da entrega errada: “O lagarto voltou à horta de Mauro. Volte com outra fruta, durante o dia.”
 - Breno: “Leva uma fruta. Tem cesto na horta do Mauro e na venda.” · “Está na horta do Mauro. Chega perto e dá a fruta.” · “O lagarto voltou para a horta. Vai querer outra fruta.”
+
+## Etapa 3 · Pé de cabra
+
+Autorizada em 26/12 e **em andamento**. Só os desenhos estão prontos. Nenhum código foi escrito.
+
+- [x] Barricada separada em quatro tábuas (`Source/Blender/Tabuas245` → `Mina_Tabuas.fbx`) e ícone `InventoryCrowbar.png`. Vistos em render, fora da Unity.
+- [ ] Pé de cabra para pegar entre as ferramentas da ruína, com texto em `InventoryCatalog`.
+- [ ] Barricada ativa no começo: fecha as duas passagens da encosta e a travessia dos moradores (`IslandWaypointWalker.TryMineRoute`).
+- [ ] “Arrancar as tábuas” com a ferramenta e “Examinar as tábuas” sem ela. As tábuas não voltam e a ferramenta fica na mochila.
+- [ ] Dicas de Lara e Breno, insistindo a partir do dia 2, e próximo passo no caderno.
+- [ ] Testes, compilação, Console e Play Mode.
+
+**Agendas.** A de Joaquim o mantém na ilhota o dia inteiro. Falta conferir os outros moradores e a cena da mesa.
