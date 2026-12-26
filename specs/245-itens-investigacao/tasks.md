@@ -36,11 +36,11 @@ A E01 espera enquanto Nilo leva a marmita e por uma hora do jogo depois da entre
 
 Aprovada em 26/12 e **substituída pela isca da [M02](../243-missoes-da-campanha/m02-o-caderno-aberto.md)**, que já estava na main: a fruta fica no chão, o lagarto vem comer e Nilo chega por trás. Duas frutas e duas regras para o mesmo lagarto se anulariam. Cestos, fuga de mãos vazias e fruta na palma da C05 saíram do código. O trabalho continua no commit `4b531459`.
 
-- [ ] Bruno confirma a troca ou pede algo da versão dos cestos, como a fruta também nos dias 2 e 3.
+- [x] Troca confirmada pelo Bruno em 26/12.
 
 ## Etapa 3 · Pé de cabra
 
-Feita em 26/12 sobre a [M04](../243-missoes-da-campanha/m04-o-menino-das-estacoes.md), que já tinha a ferramenta na ruína e a boca fechada. **Aguarda avaliação do Bruno.** [Capturas](pe-de-cabra.jpg)
+Feita em 26/12 sobre a [M04](../243-missoes-da-campanha/m04-o-menino-das-estacoes.md), que já tinha a ferramenta na ruína e a boca fechada. **Aprovada pelo Bruno em 26/12.** [Capturas](pe-de-cabra.jpg)
 
 - [x] As quatro tábuas da barricada saem uma a uma, a inclinada primeiro (`Source/Blender/Tabuas245` → `Resources/Missions/Mina_Tabuas.fbx`).
 - [x] Um só estado (`MineMission.Close`) fecha tábuas, colisor, as duas passagens da encosta e a travessia dos moradores. A da ilhota segue livre. Por dentro também dá para soltar.
