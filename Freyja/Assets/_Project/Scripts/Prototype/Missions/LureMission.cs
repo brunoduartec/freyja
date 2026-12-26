@@ -59,10 +59,11 @@ namespace Freyja.Prototype.Missions
             Glow(alert);
             alert.SetActive(false);
 
-            Spot(Book, 1.9f, () => ToCompare ? "Comparar a folha com o registro" : null, Compare);
+            Spot(Book, 1.9f, () => ToCompare ? "Comparar a folha com o registro" : null, Compare).Thing = () => Dialogue.UsePropNear(Book);
             Spot(Stall, 2.4f, () => CanCarry ? "Pegar uma fruta da banca" : null, () => TakeFruit("Uma laranja madura. Rita já anotou na conta."), reaching: true);
             Spot(() => Player.position, .5f, () => leading && fruit == null && Dialogue.Has(Fruit) && Near(Middle, 3.4f) ? "Deixar a fruta" : null, Leave, reaching: true);
-            Spot(() => fruit != null ? fruit.transform.position : Vector3.down * 900f, 1.4f, () => Tempted || Keeper.Held ? null : "Recolher a fruta", PickUp, reaching: true);
+            Spot(() => fruit != null ? fruit.transform.position : Vector3.down * 900f, 1.4f, () => Tempted || Keeper.Held ? null : "Recolher a fruta", PickUp, reaching: true)
+                .Thing = () => fruit != null ? fruit.transform : null;
             Talk("Mauro Neves", "Tem alguma fruta madura?",
                 "Essa caiu hoje cedo. Leva. Só não coma perto dos canteiros, que tem um bicho aí que sente o cheiro de longe.",
                 when: () => CanCarry, then: () => TakeFruit("Guardada: fruta madura."));

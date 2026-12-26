@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
 using Freyja.Prototype.Missions;
@@ -29,6 +31,12 @@ namespace Freyja.Prototype
         private MissionHud missions;
         private InputAction interact;
         private InteractionHighlight highlight;
+        // A lista do contorno fraco é refeita poucas vezes por segundo, nas mesmas listas.
+        private const float AroundSeconds = .2f;
+        private readonly List<HighlightCandidate> candidates = new List<HighlightCandidate>(), around = new List<HighlightCandidate>();
+        private Func<Vector3, bool> sameRoom;
+        private Transform announced;
+        private float nextAround;
 
         /// <summary>Atalho lembrado nos primeiros minutos, até o jogador usar.</summary>
         private sealed class Shortcut
@@ -84,6 +92,7 @@ namespace Freyja.Prototype
             crabs = new CrabCounter(root);
             missions = new MissionHud(root);
             highlight = new InteractionHighlight();
+            sameRoom = place => BuildingReveal.SameInterior(dialogue.PlayerPosition, place);
             if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
         }
 
@@ -138,10 +147,7 @@ namespace Freyja.Prototype
             exploring &= session == null || (session.IsCaptured && !session.IsModalOpen);
             string action = exploring ? inspectionAction ?? storyAction ?? (physical.Visible ? physical.Label : null) : null;
             actionPlate.Refresh(action, exploring);
-            // O contorno segue a placa: só o objeto que ela anuncia.
-            Transform target = !exploring ? null : inspectionAction != null ? panels.InspectionTarget
-                : storyAction != null ? dialogue.ExplorationTarget : null;
-            highlight.Refresh(cameraRig != null ? cameraRig.ViewCamera : null, target, Time.unscaledDeltaTime);
+            RefreshHighlight(exploring, inspectionAction, storyAction);
             noticePlate.Refresh(dialogue != null ? dialogue.ExplorationNotice : null, exploring);
 
             // Enquanto o jogador está dentro de uma construção, o nome do lugar fica no alto da tela.
@@ -158,6 +164,31 @@ namespace Freyja.Prototype
             notebookShortcut.Refresh(exploring, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
             inventoryShortcut.Refresh(exploring, dialogue.AudioInventory, dialogue.InventoryCount);
             hintShortcut.Refresh(exploring && dialogue.OffersHints, dialogue.HintAsked, 0);
+        }
+
+        // O contorno cheio segue a placa; o fraco mostra o resto que dá para usar por perto.
+        private void RefreshHighlight(bool exploring, string inspectionAction, string storyAction)
+        {
+            if (!exploring || dialogue == null || !dialogue.ShowsHighlights || interaction.State != PlayerInteractionState.Idle)
+            {
+                // Sentar ou usar um objeto também apaga o contorno fraco.
+                highlight.Clear();
+                nextAround = 0f;
+                return;
+            }
+            Transform target = inspectionAction != null ? panels.InspectionTarget
+                : storyAction != null ? dialogue.ExplorationTarget : null;
+            if (target != announced || Time.unscaledTime >= nextAround)
+            {
+                announced = target;
+                nextAround = Time.unscaledTime + AroundSeconds;
+                candidates.Clear();
+                dialogue.GatherHighlights(candidates);
+                if (panels != null) panels.GatherHighlights(candidates);
+                NearbyHighlights.Select(dialogue.PlayerPosition, candidates, target, sameRoom, around);
+                highlight.SetAround(around);
+            }
+            highlight.Refresh(cameraRig != null ? cameraRig.ViewCamera : null, target, dialogue.PlayerPosition, Time.unscaledDeltaTime);
         }
 
         private void OnDisable()

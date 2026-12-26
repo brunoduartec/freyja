@@ -108,6 +108,18 @@ namespace Freyja.Prototype.Missions
             return best;
         }
 
+        /// <summary>Os objetos dos pontos em volta, para o contorno fraco.</summary>
+        internal void GatherHighlights(Vector3 player, List<HighlightCandidate> into)
+        {
+            foreach (MissionSpot spot in spots)
+            {
+                if (spot.Thing == null) continue;
+                Vector3 place = spot.Place;
+                if ((place - player).sqrMagnitude > NearbyHighlights.Range * NearbyHighlights.Range || spot.Label == null) continue;
+                into.Add(new HighlightCandidate(spot.Thing(), place, true));
+            }
+        }
+
         internal bool Holds(string scene) => missions.Exists(mission => mission.Holds(scene));
 
         internal MissionMeter? Meter

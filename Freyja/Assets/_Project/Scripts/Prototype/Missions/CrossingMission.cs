@@ -57,7 +57,9 @@ namespace Freyja.Prototype.Missions
         protected override void Prepare()
         {
             walker = Player.GetComponent<CaisPlayerController>();
-            Spot(Berth, 3.2f, () => Waiting ? "Embarcar atrás de Vítor" : null, Embark, reaching: true);
+            MissionSpot board = Spot(Berth, 3.2f, () => Waiting ? "Embarcar atrás de Vítor" : null, Embark, reaching: true);
+            Transform moored = Board.Locate("Bote dos visitantes");
+            board.Thing = () => moored;
             Spot(() => Player.position, 4f, () => rowing && ending < 0f ? "Deixar Vítor levar" : null, Finish, reaching: true);
             Talk("Vítor Gomes", "Você vai remar até onde?",
                 "Até passar a cabeça de pedra. Nunca fui escolhido, então nunca passei. Hoje não perguntei a ninguém. Se quiser vir, eu vou na frente. Se não, olhe do cais.", null, () => Waiting);

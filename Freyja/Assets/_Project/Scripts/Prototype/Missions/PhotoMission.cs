@@ -77,7 +77,8 @@ namespace Freyja.Prototype.Missions
             Dialogue.Examinable(Receipt, ReadReceipt);
             Spot(() => Player.position, .5f, () => fits == 7 ? "Erguer a foto" : null, Raise, reaching: true);
             pale = Put("Pedra_Clara", Ground(Well + PaleSide * 1.6f) + Vector3.up * .12f - PaleSide * .62f, Mathf.Atan2(PaleSide.x, PaleSide.z) * Mathf.Rad2Deg).transform;
-            Spot(Well + PaleSide * .95f + Vector3.up * .2f, 1.7f, () => pulling || pulls <= 0 || fits == 7 ? null : pulls == 3 ? "Examinar a pedra clara" : "Puxar a pedra", Pull, reaching: true);
+            Spot(Well + PaleSide * .95f + Vector3.up * .2f, 1.7f, () => pulling || pulls <= 0 || fits == 7 ? null : pulls == 3 ? "Examinar a pedra clara" : "Puxar a pedra", Pull, reaching: true)
+                .Thing = () => pale;
             PrepareTalk();
         }
 

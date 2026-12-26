@@ -32,7 +32,7 @@ namespace Freyja.Prototype.Missions
         private GrutaDaMina mine;
         private Collider cave;
         private CaisPlayerController walker;
-        private Transform barrier, handle;
+        private Transform barrier, handle, sealedMouth;
         private GameObject barrierSolid;
         private int open = -1;
         private bool busy, cleared, passing, solved, told;
@@ -61,8 +61,9 @@ namespace Freyja.Prototype.Missions
             barrierSolid = solid != null ? solid.gameObject : null;
             LayBed();
             LayPump();
-            Spot(Boards + Vector3.up * .5f, 2f, () => cleared ? null : level[0] > 0 ? "Examinar a barreira" : "Derrubar a barreira", Push, reaching: true);
-            Spot(Outlet + Vector3.up * .3f, 2.2f, () => cleared && Dry(level) && !Dialogue.HasEntry(Canal) ? "Examinar o canal antigo" : null, FindCanal, reaching: true);
+            Spot(Boards + Vector3.up * .5f, 2f, () => cleared ? null : level[0] > 0 ? "Examinar a barreira" : "Derrubar a barreira", Push, reaching: true).Thing = () => barrier;
+            Spot(Outlet + Vector3.up * .3f, 2.2f, () => cleared && Dry(level) && !Dialogue.HasEntry(Canal) ? "Examinar o canal antigo" : null, FindCanal, reaching: true)
+                .Thing = () => sealedMouth;
             Dialogue.Examinable(Order, ReadOrder);
             PrepareTalk();
         }
@@ -118,7 +119,9 @@ namespace Freyja.Prototype.Missions
             for (int i = 0; i < 2; i++)
             {
                 Vector3 mouth = new Vector3(Outlet.x, Bed, Outlet.z) + along * (i * 1.7f - 1.1f) + wall * 1.05f;
-                Hang(Put("Bueiro", mouth, face, null, .95f));
+                GameObject drain = Put("Bueiro", mouth, face, null, .95f);
+                Hang(drain);
+                if (i == 1) sealedMouth = drain.transform;
                 if (i == 1)
                     for (int k = 0; k < 3; k++)
                         Hang(Put("Pedra_Quadrada", mouth - wall * .42f + along * (.24f * (k % 2 * 2 - 1) * (k < 2 ? 1 : 0)) + Vector3.up * (k < 2 ? .02f : .26f), face + 14f * k));
@@ -190,13 +193,14 @@ namespace Freyja.Prototype.Missions
                 mark.transform.localScale = new Vector3(.34f, .035f, .12f);
                 Hang(mark);
                 Spot(Valves[i] + Vector3.up * .6f, 1.4f, () => busy || open == index ? null : Dialogue.Has(SluiceMission.Crank) ? "Abrir o registro " + Names[index] : "Examinar o registro",
-                    () => Open(index), reaching: true);
+                    () => Open(index), reaching: true).Thing = () => wheels[index];
             }
-            Hang(Put("Bomba_Corpo", Pump, 225f));
+            GameObject pump = Put("Bomba_Corpo", Pump, 225f);
+            Hang(pump);
             handle = Put("Bomba_Haste", Pump + Vector3.up * 1.16f, 225f).transform;
             Hang(handle.gameObject);
             Box("Bomba", Pump + Vector3.up * .5f, Quaternion.Euler(0f, 45f, 0f), new Vector3(.6f, 1f, .5f));
-            Spot(Pump + Vector3.up * .7f, 1.7f, () => busy ? null : open < 0 ? "Examinar a bomba" : "Bombear", Work, reaching: true);
+            Spot(Pump + Vector3.up * .7f, 1.7f, () => busy ? null : open < 0 ? "Examinar a bomba" : "Bombear", Work, reaching: true).Thing = () => pump.transform;
         }
 
         private void Open(int part)

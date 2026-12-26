@@ -72,7 +72,7 @@ namespace Freyja.Prototype.Missions
                 for (int k = 0; k < 3; k++) foam[i * 3 + k] = Strip("Espuma", MissionBurst.Foam);
                 beds[i] = Put("Canteiro", Ground(new Vector3(Lanes[i], High, BedZ)), 0f, null, 1.15f).GetComponentsInChildren<Renderer>();
                 Spot(gate, 1.7f, () => turning ? null : !Dialogue.Has(Crank) ? "Examinar a comporta" : open[index] ? "Baixar a comporta" : "Erguer a comporta",
-                    () => Turn(index), reaching: true);
+                    () => Turn(index), reaching: true).Thing = () => leaves[index];
             }
             // A corrente passa por cima das três.
             for (int i = 0; i < Gates - 1; i++)
@@ -86,21 +86,23 @@ namespace Freyja.Prototype.Missions
                     link.transform.Rotate(0f, 0f, k % 2 == 0 ? 0f : 90f, Space.Self);
                 }
             }
+            // Os pedaços de barro juntos, para o contorno marcar o rastro inteiro.
+            Transform trail = new GameObject("Barro claro").transform;
             for (int i = 0; i < 5; i++)
             {
-                GameObject clay = Put("Terra_Clara", Ground(Vector3.Lerp(Clay, Mouth + new Vector3(.5f, 0f, .8f), i / 4f) + Vector3.right * (.18f * (i % 2 * 2 - 1))), 70f * i, null, .8f);
+                GameObject clay = Put("Terra_Clara", Ground(Vector3.Lerp(Clay, Mouth + new Vector3(.5f, 0f, .8f), i / 4f) + Vector3.right * (.18f * (i % 2 * 2 - 1))), 70f * i, trail, .8f);
                 clay.transform.localScale = Vector3.Scale(clay.transform.localScale, new Vector3(1f, .45f, 1f));
             }
             prints = Put("Terra_Clara", Mouth, 0f, null, .7f).transform;
             prints.gameObject.SetActive(false);
-            Spot(Clay, 1.7f, () => Today && !Dialogue.HasEntry(Dry) ? "Examinar o barro claro" : null, ExamineClay, reaching: true);
+            Spot(Clay, 1.7f, () => Today && !Dialogue.HasEntry(Dry) ? "Examinar o barro claro" : null, ExamineClay, reaching: true).Thing = () => trail;
             Item(Crank, "Manivela", "Pegar a manivela", Bench, 35f, "Manivela de eixo quadrado. Serve em comporta e em registro.", "Metal", () => Campaign.Day >= 2, Follow, 1.9f);
-            Put("Ferramentas", Ground(Steps), 40f);
+            Transform kit = Put("Ferramentas", Ground(Steps), 40f).transform;
             Spot(Steps, 1.6f, () => Today && !Dialogue.HasEntry(Tools) ? "Examinar as ferramentas de Ivo" : null, () =>
             {
                 Dialogue.Note(Tools, false, "Ferramentas de Ivo", "Escadaria", "A massa secou no balde e a pá ficou suja. Ivo lava a pá todo fim de tarde.");
                 MissionBoard.Sound("Metal", .5f);
-            }, reaching: true);
+            }, reaching: true).Thing = () => kit;
             PrepareTalk();
             Lift(0f);
         }

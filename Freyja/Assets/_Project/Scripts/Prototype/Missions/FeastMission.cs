@@ -76,6 +76,7 @@ namespace Freyja.Prototype.Missions
         {
             internal Vector3 Place;
             internal Light Own;
+            internal Transform Body;
             internal GameObject Flame;
             internal bool Lit;
         }
@@ -110,7 +111,8 @@ namespace Freyja.Prototype.Missions
             PrepareHouses();
             GameObject list = Put("Quadro", Ground(Easel), 225f);
             list.AddComponent<BoxCollider>();
-            Spot(Easel + Vector3.up, 2f, () => Knows ? "Ler a lista da mesa" : null, () => Dialogue.OpenScreen(new TableScreen(this)), reaching: true);
+            Spot(Easel + Vector3.up, 2f, () => Knows ? "Ler a lista da mesa" : null, () => Dialogue.OpenScreen(new TableScreen(this)), reaching: true)
+                .Thing = () => list.transform;
             PrepareLamps();
         }
 
@@ -221,7 +223,7 @@ namespace Freyja.Prototype.Missions
                     Debug.LogError("Falta o lampião " + post);
                     continue;
                 }
-                AddLamp(new Lamp { Place = found.position, Own = own });
+                AddLamp(new Lamp { Place = found.position, Own = own, Body = found });
             }
             foreach (Vector3 place in Extra)
             {
@@ -236,7 +238,7 @@ namespace Freyja.Prototype.Missions
                 shine.range = 8f;
                 shine.intensity = 2f;
                 fire.SetActive(false);
-                AddLamp(new Lamp { Place = foot, Flame = fire });
+                AddLamp(new Lamp { Place = foot, Flame = fire, Body = post.transform });
             }
 
             GameObject spare = Item(Lighter, "Acendedor", "Pegar o acendedor", new Vector3(377.1f, 2.95f, -41f), 0f, "Uma vara com pavio. Dez lampiões, do cais ao largo.", "Bolsa",
@@ -270,7 +272,7 @@ namespace Freyja.Prototype.Missions
             lamps.Add(lamp);
             Spot(lamp.Place + Vector3.up, 2.2f, () => !Inviting || !Dialogue.Has(Lighter) ? null
                 : !lamp.Lit ? burning || Lit == 0 ? "Acender o lampião" : null
-                : !burning && Lit < lamps.Count ? "Avivar a chama" : null, () => Touch(lamp), reaching: true);
+                : !burning && Lit < lamps.Count ? "Avivar a chama" : null, () => Touch(lamp), reaching: true).Thing = () => lamp.Body;
         }
 
         private void Touch(Lamp lamp)
