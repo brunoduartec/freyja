@@ -254,6 +254,12 @@ namespace Freyja.Debugging
 
             bool raining = GUILayout.Toggle(rain.Raining, "Chuva forte");
             if (raining != rain.Raining) SetRain(raining);
+            RainShelter shelter = FindFirstObjectByType<RainShelter>();
+            if (shelter != null && rain.Raining)
+            {
+                GUILayout.Label(shelter.Status());
+                if (GUILayout.Button("Salvar levantamento dos abrigos")) SaveSurvey(shelter);
+            }
             rain.Amount = Slider("Quantidade", rain.Amount, 0.3f, 1.6f);
             rain.Opacity = Slider("Traço", rain.Opacity, 0.1f, 1f);
             rain.Wind = Slider("Vento", rain.Wind, 0f, 8f);
@@ -300,6 +306,14 @@ namespace Freyja.Debugging
             rain.Raining = on;
             wet = on;
             Apply();
+        }
+
+        private void SaveSurvey(RainShelter shelter)
+        {
+            string file = Path.Combine(OutputFolder("Chuva"), "Abrigos.csv");
+            File.WriteAllText(file, shelter.Survey(), new System.Text.UTF8Encoding(true));
+            message = "Levantamento em " + file;
+            Debug.Log("WetPierProof: " + message + "\n" + shelter.Status());
         }
 
         private static string OutputFolder(string name)

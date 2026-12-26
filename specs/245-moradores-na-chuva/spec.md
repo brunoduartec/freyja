@@ -1,6 +1,6 @@
 # 245 · Moradores fogem da chuva
 
-*26/12/2026 · Aguardando aprovação. Pedido do Bruno em 26/12: quando chover, as pessoas correm protegendo o rosto com as mãos e voltam para casa ou para o trabalho, conforme o horário, sem nunca ficar tomando chuva. Vento, raios e trovões já entraram no painel F6, ainda sem teste no Unity.*
+*26/12/2026 · Aprovada em 26/12, com as três sugestões abaixo. Pedido do Bruno em 26/12: quando chover, as pessoas correm protegendo o rosto com as mãos e voltam para casa ou para o trabalho, conforme o horário, sem nunca ficar tomando chuva. Vento, raios e trovões já entraram no painel F6, ainda sem teste no Unity.*
 
 Hoje a chuva não muda nada na vida da ilha: quem pesca, colhe ou conversa no largo continua no lugar. Com esta spec, a chuva esvazia as ruas. O jogador vê a correria e encontra os moradores em lugares cobertos.
 
@@ -34,8 +34,8 @@ Hoje a chuva não muda nada na vida da ilha: quem pesca, colhe ou conversa no la
 
 Guarda-chuva, capa, roupa molhada, poças, animais, falas sobre a chuva e chuva que muda pistas ou missões.
 
-## Decisões para o Bruno
+## Decidido em 26/12
 
-1. **Quando chove?** Sugestão: uma vez por dia, em hora sorteada, por 2 horas do jogo (cerca de 3 minutos de dia). Nunca na M01 nem durante cenas.
-2. **Lara e Breno**, que andam com Nilo? Sugestão: continuam com ele, protegendo o rosto. Se Nilo para, esperam no telhado mais próximo, a até 12 m. Sem telhado perto, ficam com ele, e essa é a única exceção ao “nunca tomar chuva”.
-3. **Casa sem interior utilizável**, se o levantamento achar alguma? Sugestão: o morador vai para o lugar coberto mais próximo.
+1. **Quando chove?** Uma vez por dia, em hora sorteada, por 2 horas do jogo (cerca de 3 minutos de dia). Nunca na M01 nem durante cenas.
+2. **Lara e Breno**, que andam com Nilo? Continuam com ele, protegendo o rosto. Se Nilo para, esperam no telhado mais próximo, a até 12 m. Sem telhado perto, ficam com ele, e essa é a única exceção ao “nunca tomar chuva”.
+3. **Casa sem interior utilizável**, se o levantamento achar alguma? O morador vai para o lugar coberto mais próximo.

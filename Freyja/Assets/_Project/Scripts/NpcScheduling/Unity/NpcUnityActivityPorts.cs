@@ -15,6 +15,8 @@ namespace Freyja.NpcScheduling.Unity
     {
         [SerializeField] private StudioAction[] studioActions = Array.Empty<StudioAction>();
         internal Transform HomePosition { get; set; }
+        /// <summary>Ponto em que o morador fica fora do trabalho. Pode estar na porta, do lado de fora (spec 245).</summary>
+        internal bool TryGetHome(out Transform point) => TryResolvePoint(idleDestinationPointId, out point) && point != null;
         internal StudioActionLibrary Library => studioActionLibrary;
         // spec 115: biblioteca única de ações Studio, consultada depois da lista local.
         [SerializeField] private StudioActionLibrary studioActionLibrary;

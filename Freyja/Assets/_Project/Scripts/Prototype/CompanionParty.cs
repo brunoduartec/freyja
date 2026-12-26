@@ -37,6 +37,8 @@ namespace Freyja.Prototype
             public IslandWaypointWalker Walker;
             public NpcAnimationDriver Motion;
             public Collider Body;
+            // A suspensão da rotina é do grupo, e não da chuva (spec 245).
+            public bool Held;
             public bool Lent, Moving, HasPost, Turning, Away;
             public Vector3 Post, Refuge, Room;
             public Transform RoomFor;
@@ -97,6 +99,11 @@ namespace Freyja.Prototype
         }
 
         /// <summary>Devolve alguém à própria rotina por um tempo.</summary>
+        /// <summary>De dia os dois são de Nilo, mesmo enquanto Lara guia. A chuva só manda neles à noite (spec 245).</summary>
+        internal bool Escorts(NpcActivityController routine) => clock != null &&
+            clock.Hour >= CoastalDayNight.DayStart && clock.Hour < CoastalDayNight.DayEnd &&
+            Array.Exists(companions, friend => friend.Routine == routine);
+
         internal void Lend(string name)
         {
             Companion friend = Array.Find(companions, other => other.Name == name);
@@ -230,10 +237,12 @@ namespace Freyja.Prototype
                 friend.Motion = friend.Routine.GetComponent<NpcAnimationDriver>();
                 friend.Body = friend.Routine.GetComponent<Collider>();
             }
+            if (!friend.Held && friend.Routine.Suspended) return false;
             if (friend.Walker == null || !friend.Routine.isActiveAndEnabled || !friend.Routine.IsReady ||
                 !friend.Routine.HasWorldSnapshot) return false;
             if (friend.Walker.Following) return true;
             friend.Routine.Suspend("companion");
+            friend.Held = true;
             // Quem estava numa tarefa termina de soltar o que segura antes de andar.
             if (friend.Motion != null && friend.Motion.IsPerformingAction ||
                 friend.Routine.CurrentActivitySnapshot?.HasResidualOwnership == true) return false;
@@ -247,6 +256,8 @@ namespace Freyja.Prototype
         private void Leave(Companion friend)
         {
             if (friend.Routine == null) return;
+            if (!friend.Held && friend.Routine.Suspended) return;
+            friend.Held = false;
             Pass(friend, false);
             if (friend.Walker != null) friend.Walker.EndFollowing();
             friend.Routine.EndSuspension();
@@ -255,7 +266,7 @@ namespace Freyja.Prototype
         private void Disband()
         {
             foreach (Companion friend in companions)
-                if (friend.Routine != null && friend.Routine.Suspended) Leave(friend);
+                if (friend.Held) Leave(friend);
             trail.Clear();
             place = null;
             Waiting = hasLast = false;
@@ -526,7 +537,7 @@ namespace Freyja.Prototype
         private void OnDisable()
         {
             foreach (Companion friend in companions)
-                if (friend.Routine != null && friend.Routine.Suspended) Leave(friend);
+                if (friend.Held) Leave(friend);
         }
     }
 }

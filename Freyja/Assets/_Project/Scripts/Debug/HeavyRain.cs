@@ -62,7 +62,12 @@ namespace Freyja.Debugging
             public bool Alive, Splashes;
         }
 
-        public bool Raining { get; set; }
+        /// <summary>Chove na ilha: os moradores também leem isto (spec 245).</summary>
+        public bool Raining
+        {
+            get => IslandWeather.Raining;
+            set => IslandWeather.Raining = value;
+        }
         public float Amount { get; set; } = 1f;
         public float Opacity { get; set; } = 0.42f;
         public float Wind { get; set; } = 3.5f;
