@@ -1,0 +1,70 @@
+using System.Linq;
+using UnityEngine;
+
+namespace Freyja.Prototype
+{
+    // Casas particulares: Nilo só entra onde já conhece alguém. Nas outras, bate à porta.
+    public sealed partial class IslandDialogue
+    {
+        private HouseDoors houses;
+        // Conversa pela porta fechada: não vale o alcance, que a parede negaria.
+        private Resident knocked;
+
+        /// <summary>A casa fechada em cuja porta Nilo está, ou nulo.</summary>
+        private string DoorAtHand => houses != null ? houses.AtHand : null;
+
+        /// <summary>Casa em que Nilo ainda não pode entrar.</summary>
+        internal bool HouseClosed(string house) => !HouseAccess.IsOpen(house,
+            name => faces.All.Any(face => face.Name == name), IsDeadResident);
+
+        private bool IsDeadResident(string name) =>
+            cinematics != null && cinematics.Campaign != null && cinematics.Campaign.IsDead(name);
+
+        private void SetUpHouses()
+        {
+            if (player == null || !player.TryGetComponent(out CaisPlayerController nilo)) return;
+            houses = gameObject.AddComponent<HouseDoors>();
+            houses.Init(nilo, cinematics, residents.Select(resident => resident.Anchor).ToArray(),
+                residents.Select(resident => resident.Name == "Lara" || resident.Name == "Breno").ToArray(),
+                house => !HouseClosed(house), ShowExplorationNotice);
+            nilo.Gate = HoldAtFacade;
+        }
+
+        // Garantia além da porta: nem pelo vão aberto para o dono, nem onde a folha faltar.
+        private Vector3 HoldAtFacade(Vector3 from, Vector3 to)
+        {
+            BuildingReveal house = BuildingReveal.At(to);
+            if (house == null) return to;
+            string origin = BuildingReveal.At(from)?.DisplayName;
+            if (!HouseAccess.Bars(origin, house.DisplayName, name => !HouseClosed(name))) return to;
+            houses.Refuse();
+            return HouseAccess.Slide(from, to, house.transform.rotation, spot =>
+                HouseAccess.Bars(origin, BuildingReveal.At(spot)?.DisplayName, name => !HouseClosed(name)));
+        }
+
+        private bool Knock()
+        {
+            string house = DoorAtHand;
+            Resident host = System.Array.Find(residents, resident => AtHome(resident, house));
+            if (host == null)
+            {
+                ShowExplorationNotice("Ninguém atende.");
+                return true;
+            }
+            PauseRoutinesAt(host.Anchor);
+            speaker = knocked = host;
+            StartConversationLines();
+            session.SetModalOpen(true);
+            return true;
+        }
+
+        private bool AtHome(Resident resident, string house)
+        {
+            if (resident.Anchor == null || !resident.Anchor.gameObject.activeInHierarchy || IsDeadResident(resident.Name) ||
+                !HouseAccess.Residents[house].Contains(resident.Name) || WaitingForCrabs(resident) ||
+                cinematics != null && cinematics.Busy(resident.Name)) return false;
+            BuildingReveal inside = BuildingReveal.At(resident.Anchor.position);
+            return inside != null && HouseAccess.SameHouse(inside.DisplayName, house);
+        }
+    }
+}
