@@ -85,6 +85,8 @@ namespace Freyja.Prototype.Missions
                     Dialogue.Give(Wedge, "Cunha de Ivo", "Madeira dura, gasta de um lado só.");
                     Follow();
                 });
+            Kept(Wedge, "Cunha de Ivo", "Pegar a cunha de Ivo", new Vector3(376.85f, 19.475f, 32.40f), 70f, "Madeira dura, gasta de um lado só.",
+                () => Known, () => firm, Follow);
             Talk("Ivo Batista", "E essa tira na sua manga?",
                 "Prenderam enquanto eu assentava pedra. Quem usa a tira já foi escolhido. A vila inteira viu antes de mim. Rita estava na reunião, se quer saber como foi.", Ribbon,
                 () => firm, Follow);
@@ -186,11 +188,12 @@ namespace Freyja.Prototype.Missions
             Follow();
         }
 
+        private bool Known => asked || Dialogue.Has(Wedge) || Placed > 0 || Dialogue.HasEntry("IvoDeparture");
+
         private void Follow()
         {
-            bool known = asked || Dialogue.Has(Wedge) || Placed > 0 || Dialogue.HasEntry("IvoDeparture");
-            Dialogue.SetLead(Lead, Campaign.Day > Prototype.Campaign.LastDay || !known ? null
-                : !firm ? !Dialogue.Has(Wedge) ? "Buscar com Mauro, na horta, a cunha que firma o degrau de Ivo."
+            Dialogue.SetLead(Lead, Campaign.Day > Prototype.Campaign.LastDay || !Known ? null
+                : !firm ? !Dialogue.Has(Wedge) ? "Buscar a cunha de Ivo com Mauro, na horta, ou na mesa da casa dele."
                     : Placed < Gaps.Length ? "Assentar as três pedras do degrau, ao pé da escadaria." : "Travar o degrau com a cunha."
                 : !Dialogue.HasEntry(Ribbon) && Campaign.Day == 1 ? "Perguntar a Ivo sobre a tira azul na manga." : null);
         }

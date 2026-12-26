@@ -101,6 +101,15 @@ namespace Freyja.Prototype.Missions
             return thing;
         }
 
+        /// <summary>Um item que alguém guarda em casa. Quem mora ali também o entrega em conversa; o que vier primeiro vale.</summary>
+        internal GameObject Kept(string id, string name, string action, Vector3 place, float turn, string notice, Func<bool> when, Func<bool> gone,
+            Action after)
+        {
+            GameObject thing = Item(id, name, action, place, turn, notice, "Bolsa", () => !Dialogue.Has(id) && when() && BuildingReveal.Shares(Player.position, place), after, 2.4f);
+            thing.GetComponent<MissionItem>().Gone = () => Dialogue.Has(id) || gone();
+            return thing;
+        }
+
         /// <summary>Faz o objeto brilhar com as próprias cores: chama, seta, marcador.</summary>
         internal static void Glow(GameObject thing)
         {

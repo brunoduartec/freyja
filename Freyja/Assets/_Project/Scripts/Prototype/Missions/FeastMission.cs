@@ -133,6 +133,8 @@ namespace Freyja.Prototype.Missions
                     Dialogue.Give(CisternKey, "Chave da cisterna", "Pesada, com o ferro gasto na ponta.");
                     Follow();
                 });
+            Kept(CisternKey, "Chave da cisterna", "Pegar a chave da cisterna", new Vector3(384.08f, 7.24f, -8.02f), 60f, "Pesada, com o ferro gasto na ponta.",
+                () => Knows && !water, () => water, Follow);
             Talk("Osvaldo Seixas", "Esta chave é sua.",
                 "Achei que iam me devolver quando eu morresse. Pode deixar. Hoje a água corre para os dois lados.", null,
                 () => Dialogue.Has(CisternKey), () => Return(CisternKey, ref water, "Água de todos", "Osvaldo voltou a cuidar da cisterna"));
@@ -377,7 +379,7 @@ namespace Freyja.Prototype.Missions
                     : stuck != null ? stuck.Name switch
                     {
                         "Marçal" => "Pedir a Lara a gravação de Rosa.", "Faria" => "Procurar a chave da sala, num prego da parede da escola.",
-                        "Seixas" => "Perguntar a Cecília pela chave da cisterna.", _ => "Ler a lista da mesa, no largo, e conferir os nomes riscados."
+                        "Seixas" => "Buscar a chave da cisterna com Cecília, ou na mesa da casa dela.", _ => "Ler a lista da mesa, no largo, e conferir os nomes riscados."
                     }
                     : left.Length > 0 ? "Chamar as casas para a mesa do largo: " + string.Join(", ", left.Take(3)) + (left.Length > 3 ? $" e mais {left.Length - 3}." : ".")
                     : Lit < lamps.Count ? Dialogue.Has(Lighter) ? "Acender os dez lampiões, do cais ao largo, antes de escurecer."

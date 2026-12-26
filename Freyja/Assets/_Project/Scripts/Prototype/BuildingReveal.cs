@@ -217,6 +217,14 @@ namespace Freyja.Prototype
             return null;
         }
 
+        /// <summary>Quem está em <paramref name="feet"/> está dentro da construção que guarda <paramref name="thing"/>, em qualquer altura.</summary>
+        internal static bool Shares(Vector3 feet, Vector3 thing)
+        {
+            foreach (BuildingReveal building in ActiveBuildings)
+                if (building.ContainsPoint(feet) && building.ContainsColumn(thing, 0f)) return true;
+            return false;
+        }
+
         internal static bool SameInterior(Vector3 from, Vector3 to)
         {
             foreach (var building in ActiveBuildings)

@@ -344,9 +344,17 @@ namespace Freyja.Prototype.Missions
                 () => later() && !Dialogue.Has(Order), () =>
                 {
                     Dialogue.Give(Order, "Ordem sem assinatura", "Uma ordem velha, com dois furos na margem.");
-                    Dialogue.Note(Written, false, "Ordem sem assinatura", "Casa de Rosa", "A ordem manda recolher a vasilha da casa da água e fechar a levada de baixo. O nome de Maura está riscado. Ninguém assina.");
-                    Follow();
+                    Read();
                 });
+            Kept(Order, "Ordem sem assinatura", "Pegar o papel no cesto", new Vector3(378.3f, 1.92f, -37.7f), 25f, "Uma ordem velha, com dois furos na margem.",
+                later, () => false, Read);
+
+            void Read()
+            {
+                Dialogue.Note(Written, false, "Ordem sem assinatura", "Casa de Rosa", "A ordem manda recolher a vasilha da casa da água e fechar a levada de baixo. O nome de Maura está riscado. Ninguém assina.");
+                Follow();
+            }
+
             Talk("Osvaldo Seixas", "A água sempre passou por esta calha?",
                 "Esta é nova. Tem a idade do meu pai. A antiga vai por baixo e sai pela segunda boca. Ivo conta isso para a filha dormir. Não é história: fica no ramal da bomba, no fundo da mina.",
                 SecondMouth, later, Follow);
@@ -414,7 +422,7 @@ namespace Freyja.Prototype.Missions
                     : !Dialogue.Has(SluiceMission.Crank) ? "Os registros da bomba pedem manivela. Procurar na bancada do galpão do cais."
                     : "No fundo da mina, levar a água da entrada até o fundo do ramal, com os registros e a bomba."
                 : order ? "Perguntar a Osvaldo ou a Nina por onde a água passava antes."
-                : receipt ? "Rosa guarda um papel que Caio achou. Comparar com o recibo." : null;
+                : receipt ? "Rosa guarda no cesto da corda, em casa, um papel que Caio achou." : null;
             Dialogue.SetLead(Lead, next);
         }
 

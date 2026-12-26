@@ -17,6 +17,8 @@ namespace Freyja.Prototype.Missions
         private const float ThrowSeconds = 1.25f, Release = .55f, SinkSeconds = 1.5f, PullSeconds = .9f, RodLength = 1.68f, FloatScale = 2.2f;
 
         private static readonly Vector3 Place = new Vector3(363.02f, 1.52f, -60.45f), Water = new Vector3(364.4f, .03f, -63.9f);
+        /// <summary>O suporte de varas, no térreo da casa dos Gomes.</summary>
+        private static readonly Vector3 Rack = new Vector3(390.0f, 3.06f, -41.6f);
 
         internal enum Phase { Idle, Throwing, Waiting, Nibbling, Sinking, Pulling }
 
@@ -24,7 +26,7 @@ namespace Freyja.Prototype.Missions
         private CaisPlayerController walker;
         private CinematicActor angler;
         private Animator body;
-        private GameObject bucket, floating, bottle;
+        private GameObject bucket, floating, bottle, spare;
         private Transform rod, hand;
         private LineRenderer line;
         private bool asked, missing, caught, hooked;
@@ -68,6 +70,8 @@ namespace Freyja.Prototype.Missions
                 "Leva a minha. Espera a boia afundar de vez. Quem puxa no primeiro toque puxa água.", when: () => Lending && asked, then: Borrow);
             Talk(Son, "Você tem uma vara sobrando?",
                 "Pega a minha. Quando a boia treme, é peixe pensando. Quando some, puxa.", when: () => Lending && asked, then: Borrow);
+            spare = Kept(Rod, "Vara de pesca", "Pegar a vara emprestada", Rack, 0f, "Vara emprestada. A ponta do píer é o lugar.", () => Lending && (asked || missing), () => false, Follow);
+            spare.transform.rotation = Quaternion.LookRotation(Vector3.up, Vector3.forward);
             Talk(Father, "Trouxe a vara de volta.", "Seca e inteira. Pode voltar a pedir.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
             Talk(Son, "Trouxe a vara de volta.", "Voltou inteira. Meu pai vai dizer que o vento ajudou.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
         }
@@ -83,13 +87,14 @@ namespace Freyja.Prototype.Missions
         private void GiveBack()
         {
             Dialogue.Take(Rod);
+            spare.SetActive(true);
             MissionBoard.Sound("Bolsa");
         }
 
         private void Follow() => Dialogue.SetLead(Lead, caught
             ? Dialogue.Has(Bottle) && !Shown ? "Mostrar o bilhete da garrafa a quem vive do mar." : null
             : Dialogue.Has(Rod) ? "Pescar na ponta do píer com a vara emprestada."
-            : missing ? "Conseguir uma vara para pescar na ponta do píer." : null);
+            : missing ? "Pedir uma vara a Vítor ou André, ou buscar na casa dos Gomes." : null);
 
         private bool Shown => Dialogue.HasEntry(ItemReactions.RecordOf(Bottle, Father)) || Dialogue.HasEntry(ItemReactions.RecordOf(Bottle, Son));
 
