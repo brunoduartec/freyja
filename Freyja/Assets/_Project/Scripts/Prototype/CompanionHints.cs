@@ -53,6 +53,8 @@ namespace Freyja.Prototype
             /// <summary>Artur já deixou cair a folha, vista ou não.</summary>
             public bool PageDropped;
             public bool PageRead, RosaOnNames, CaioOnNames, RosaOnGarden, Trail, CaioOnLizard;
+            /// <summary>A marmita que Luana mandou a Ivo ainda está com Nilo (spec 245).</summary>
+            public bool CarryingLunch;
             public bool Carrying, Escaped, Cured, RosaAfterCure;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
             public string Lead;
@@ -63,7 +65,7 @@ namespace Freyja.Prototype
 
         internal static Hint For(in Known known)
         {
-            if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour);
+            if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch);
             if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known));
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno."));
@@ -85,7 +87,7 @@ namespace Freyja.Prototype
             return known.RosaOnNames ? Search.Caio : Search.Witnesses;
         }
 
-        private static Hint OnMission(Step step, float hour) => step switch
+        private static Hint OnMission(Step step, float hour, bool lunch) => step switch
         {
             Step.Notice => Make("aviso", Says(Breno, "O aviso está no galpão do cais."),
                 Says(Lara, "O Artur quis tirar aquele aviso. Por quê?"),
@@ -100,7 +102,8 @@ namespace Freyja.Prototype
                     ? "Ele está na escadaria, entre o largo e a igreja."
                     : "A essa hora ele já deve estar em casa, a oeste do largo."),
                 Says(Lara, "Todo mundo fala pelo Ivo. Falta ouvir o Ivo."),
-                Says(Lara, "A Helena queria o Ivo aqui quando o bebê nascer.")),
+                lunch ? Says(Breno, "Leva logo esse almoço, antes que esfrie.")
+                    : Says(Lara, "A Helena queria o Ivo aqui quando o bebê nascer.")),
             Step.Mauro => Make("mauro", Says(Breno, "A horta fica lá em cima, ao lado da casa dos Neves."),
                 Says(Breno, "Promessa de muro é coisa séria."),
                 Says(Lara, "O Mauro ainda não sabe do recado do Ivo.")),

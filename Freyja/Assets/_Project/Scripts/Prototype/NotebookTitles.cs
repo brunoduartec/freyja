@@ -17,6 +17,7 @@ namespace Freyja.Prototype
             ["Helena"] = "A gravidez de Helena",
             ["BlueRibbon"] = "Tira azul na manga",
             ["IvoDeparture"] = "A partida de Ivo",
+            ["IvoLunch"] = "O almoço de Ivo",
             ["Celina"] = "A rede de Celina",
             ["CaioSentAway"] = "O nome de Caio riscado",
             ["RosaCrossedNames"] = "Os nomes riscados",

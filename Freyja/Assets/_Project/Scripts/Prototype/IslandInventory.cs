@@ -9,9 +9,9 @@ namespace Freyja.Prototype
         [SerializeField, Min(0.1f)] private float pickupDistance = 1.8f;
 
         private readonly HashSet<string> collected = new();
-        private readonly SortedDictionary<string, (string Name, int Quantity)> items = new();
+        private readonly SortedDictionary<string, (string Name, int Quantity, string Origin)> items = new();
 
-        internal IEnumerable<KeyValuePair<string, (string Name, int Quantity)>> Items => items;
+        internal IEnumerable<KeyValuePair<string, (string Name, int Quantity, string Origin)>> Items => items;
         internal int ItemTypeCount => items.Count;
         // Lidos pelo diretor de áudio para escolher o som do material (spec 228).
         internal string LastCollected { get; private set; }
@@ -39,16 +39,33 @@ namespace Freyja.Prototype
             return nearest;
         }
 
-        internal bool TryCollect(InventoryPickup pickup)
+        /// <param name="place">Lugar onde o item estava.</param>
+        internal bool TryCollect(InventoryPickup pickup, string place)
         {
             if (pickup == null || !pickup.isActiveAndEnabled || !pickup.IsConfigured ||
                 !collected.Add(pickup.PickupId)) return false;
 
-            items.TryGetValue(pickup.ItemId, out var entry);
-            items[pickup.ItemId] = (entry.Name ?? pickup.DisplayName, entry.Quantity + 1);
-            LastCollected = pickup.ItemId + " " + pickup.DisplayName;
-            CollectedCount++;
             pickup.gameObject.SetActive(false);
+            return Give(pickup.ItemId, pickup.DisplayName, place);
+        }
+
+        /// <param name="origin">Quem entregou ou onde estava. Fica a primeira origem.</param>
+        internal bool Give(string itemId, string displayName, string origin)
+        {
+            if (string.IsNullOrWhiteSpace(itemId) || string.IsNullOrWhiteSpace(displayName)) return false;
+            items.TryGetValue(itemId, out var entry);
+            items[itemId] = (entry.Name ?? displayName, entry.Quantity + 1, entry.Origin ?? origin);
+            LastCollected = itemId + " " + displayName;
+            CollectedCount++;
+            return true;
+        }
+
+        /// <summary>Tira uma unidade, entregue ou gasta.</summary>
+        internal bool Remove(string itemId)
+        {
+            if (itemId == null || !items.TryGetValue(itemId, out var entry)) return false;
+            if (entry.Quantity > 1) items[itemId] = (entry.Name, entry.Quantity - 1, entry.Origin);
+            else items.Remove(itemId);
             return true;
         }
     }

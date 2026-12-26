@@ -25,6 +25,7 @@ namespace Freyja.Prototype
         private Shortcut notebookShortcut, inventoryShortcut, hintShortcut;
         private SunDial dial;
         private InputAction interact;
+        private InteractionHighlight highlight;
 
         /// <summary>Atalho lembrado nos primeiros minutos, até o jogador usar.</summary>
         private sealed class Shortcut
@@ -77,6 +78,7 @@ namespace Freyja.Prototype
             hintShortcut = new Shortcut(new HudPlate(root, "Atalho da dica", Vector2.right, new Vector2(-22f, 102f), 34f, 18,
                 IslandInput.Button.Hint), "Dica");
             dial = new SunDial(root);
+            highlight = new InteractionHighlight();
             if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
         }
 
@@ -131,6 +133,10 @@ namespace Freyja.Prototype
             exploring &= session == null || (session.IsCaptured && !session.IsModalOpen);
             string action = exploring ? inspectionAction ?? storyAction ?? (physical.Visible ? physical.Label : null) : null;
             actionPlate.Refresh(action, exploring);
+            // O contorno segue a placa: só o objeto que ela anuncia.
+            Transform target = !exploring ? null : inspectionAction != null ? panels.InspectionTarget
+                : storyAction != null ? dialogue.ExplorationTarget : null;
+            highlight.Refresh(cameraRig != null ? cameraRig.ViewCamera : null, target, Time.unscaledDeltaTime);
             noticePlate.Refresh(dialogue != null ? dialogue.ExplorationNotice : null, exploring);
 
             // Enquanto o jogador está dentro de uma construção, o nome do lugar fica no alto da tela.
@@ -158,10 +164,13 @@ namespace Freyja.Prototype
                 inventoryShortcut.Hide();
                 hintShortcut.Hide();
                 dial.Refresh(false, 0, 0f);
+                highlight.Clear();
             }
 
             interact?.Dispose();
             interact = null;
         }
+
+        private void OnDestroy() => highlight?.Dispose();
     }
 }

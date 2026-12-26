@@ -35764,10 +35764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fe43c409a60c4e47a9f5afc4de86c03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.IslandInventory
-  pickups:
-  - {fileID: 2126740694}
-  - {fileID: 806361699}
-  - {fileID: 1736594717}
+  pickups: []
   pickupDistance: 1.8
 --- !u!114 &227909047
 MonoBehaviour:
@@ -106719,40 +106716,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1079200070}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &701419658
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 701419659}
-  m_Layer: 0
-  m_Name: "Invent\xE1rio 065 \u2014 colet\xE1veis"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &701419659
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 701419658}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2126740693}
-  - {fileID: 806361698}
-  - {fileID: 1736594716}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &701696609
 GameObject:
   m_ObjectHideFlags: 0
@@ -123072,54 +123035,6 @@ Transform:
   - {fileID: 1762215511}
   m_Father: {fileID: 520773757}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &806361697
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 806361698}
-  - component: {fileID: 806361699}
-  m_Layer: 0
-  m_Name: "Boia de pesca \u2014 pier-float"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &806361698
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806361697}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 367.5, y: 2.167801, z: -42.8}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2029381133}
-  m_Father: {fileID: 701419659}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &806361699
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806361697}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17ad4d52845cb411e9ce0a458552a943, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.InventoryPickup
-  pickupId: pier-float
-  itemId: fishing-float
-  displayName: Boia de pesca
 --- !u!1 &806395731
 GameObject:
   m_ObjectHideFlags: 0
@@ -205769,68 +205684,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7ad8671987f9d424d97156114ce47b50, type: 3}
   m_PrefabInstance: {fileID: 1404122250}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1351864874
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1736594716}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_Name
-      value: LineSpool
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
---- !u!4 &1351864875 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-  m_PrefabInstance: {fileID: 1351864874}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1352747194
 GameObject:
   m_ObjectHideFlags: 0
@@ -223731,68 +223584,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1397749462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1467166154
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2126740693}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-      propertyPath: m_Name
-      value: LineSpool
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
---- !u!4 &1467166155 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7cf6c1fb63b044f35ac68ab85dfbc6f4, type: 3}
-  m_PrefabInstance: {fileID: 1467166154}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1467179364
 GameObject:
   m_ObjectHideFlags: 0
@@ -270948,54 +270739,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a506acdb66d04e9aba8462fbe7ee98f, type: 3}
   m_PrefabInstance: {fileID: 1736586673}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1736594715
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1736594716}
-  - component: {fileID: 1736594717}
-  m_Layer: 0
-  m_Name: "Carretel de linha \u2014 square-spool"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1736594716
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1736594715}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.35836798, z: -0, w: 0.93358046}
-  m_LocalPosition: {x: 403.19455, y: 7.2633257, z: 5.5800004}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1351864875}
-  m_Father: {fileID: 701419659}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1736594717
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1736594715}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17ad4d52845cb411e9ce0a458552a943, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.InventoryPickup
-  pickupId: square-spool
-  itemId: line-spool
-  displayName: Carretel de linha
 --- !u!23 &1736606212 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6240206282865806422, guid: 2bdc3fc44a0db48a0a3319b10e370180, type: 3}
@@ -321957,68 +321700,6 @@ Transform:
   - {fileID: 1687623735}
   m_Father: {fileID: 1828943794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2029381132
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 806361698}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-      propertyPath: m_Name
-      value: FishingFloat
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
---- !u!4 &2029381133 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4a89e6e67a1ce491cb91e8d8e14f31a9, type: 3}
-  m_PrefabInstance: {fileID: 2029381132}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &2029791271 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4748717257960994664, guid: 04868eb563ded498586a26ba3c97de58, type: 3}
@@ -337593,54 +337274,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7886836127160915407, guid: 2bdc3fc44a0db48a0a3319b10e370180, type: 3}
   m_PrefabInstance: {fileID: 2074453166}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2126740692
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2126740693}
-  - component: {fileID: 2126740694}
-  m_Layer: 0
-  m_Name: "Carretel de linha \u2014 pier-spool"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2126740693
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2126740692}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.1305262, z: -0, w: 0.9914449}
-  m_LocalPosition: {x: 364.12878, y: 1.6250011, z: -59.950512}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1467166155}
-  m_Father: {fileID: 701419659}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2126740694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2126740692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17ad4d52845cb411e9ce0a458552a943, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.InventoryPickup
-  pickupId: pier-spool
-  itemId: line-spool
-  displayName: Carretel de linha
 --- !u!1 &2126948546
 GameObject:
   m_ObjectHideFlags: 0
@@ -341395,7 +341028,6 @@ SceneRoots:
   - {fileID: 1834557625}
   - {fileID: 227909044}
   - {fileID: 2118786611}
-  - {fileID: 701419659}
   - {fileID: 1497803572}
   - {fileID: 2009272150}
   - {fileID: 362333986}

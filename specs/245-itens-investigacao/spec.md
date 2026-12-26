@@ -1,6 +1,6 @@
 # 245 · Itens para levar e usar
 
-*26/12/2026 · Reescrita a pedido do Bruno, aguardando aprovação. Os quatro itens e a garrafa que volta ao píer foram escolhidos por ele; o que está em “Decisões a aprovar” é proposta.*
+*26/12/2026 · Reescrita a pedido do Bruno e aprovada em 26/12. Os quatro itens e a garrafa que volta ao píer foram escolhidos por ele; o que está em “Decisões a aprovar” é proposta.*
 
 Nilo encontra ou recebe um objeto, percebe para que serve e o leva a alguém ou a um lugar. Cada item abre uma conversa, um caminho ou uma pista. A boia e os carretéis serviram para criar o inventário e saem da ilha.
 

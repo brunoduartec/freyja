@@ -9,7 +9,7 @@
 | Ler o aviso | L “O Artur quis tirar aquele aviso. Por quê?” · L “Papel que alguém quer esconder é papel para ler.” | B “O aviso está no galpão do cais.” |
 | Falar com Nuno | L “O Nuno só pregou o que o Artur mandou.” · B “Quem separa a carga sabe quando o barco volta.” | L “O Nuno está no cais, perto das cargas.” |
 | Falar com Luana | L “Esse Ivo tem família. Alguém sabe por que ele vai embora.” · L “A filha dele deve ter uma versão só dela.” | B “A Luana fica no salão, lá no largo.” |
-| Falar com Ivo | L “Todo mundo fala pelo Ivo. Falta ouvir o Ivo.” · L “A Helena queria o Ivo aqui quando o bebê nascer.” | B “Ele está na escadaria, entre o largo e a igreja.” Depois das 17h: B “A essa hora ele já deve estar em casa, a oeste do largo.” |
+| Falar com Ivo | L “Todo mundo fala pelo Ivo. Falta ouvir o Ivo.” · L “A Helena queria o Ivo aqui quando o bebê nascer.” (com a marmita, B “Leva logo esse almoço, antes que esfrie.”) | B “Ele está na escadaria, entre o largo e a igreja.” Depois das 17h: B “A essa hora ele já deve estar em casa, a oeste do largo.” |
 | Levar o recado | B “Promessa de muro é coisa séria.” · L “O Mauro ainda não sabe do recado do Ivo.” | B “A horta fica lá em cima, ao lado da casa dos Neves.” |
 | Voltar ao cais | L “O Artur falou em trinta e três. Por que contar a gente?” · L “Ninguém explicou por que temos que sair antes do pôr do sol.” | B “O Artur trabalha no cais, perto do galpão.” |
 
