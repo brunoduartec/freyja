@@ -43,6 +43,7 @@ namespace Freyja.Prototype.Tests
             for (Step step = Step.Notice; step < Step.Done; step++)
                 foreach (float hour in new[] { 8f, 17.5f })
                     yield return new Known { Mission = step, Hour = hour, FirstDay = true };
+            yield return new Known { Mission = Step.Ivo, Hour = 10f, FirstDay = true, CarryingLunch = true };
             foreach (Known known in EverySearch()) yield return known;
             yield return new Known { Mission = Step.Done, Hour = 12f, Lead = "O lagarto foi visto perto da cisterna." };
             yield return new Known { Mission = Step.Done, Hour = 12f };

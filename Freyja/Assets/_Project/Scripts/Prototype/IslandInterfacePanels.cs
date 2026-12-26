@@ -103,6 +103,16 @@ namespace Freyja.Prototype
             }
         }
 
+        /// <summary>O que <see cref="InspectionAction"/> anuncia, para o contorno.</summary>
+        internal Transform InspectionTarget
+        {
+            get
+            {
+                ReadableClue clue = ClueInReach;
+                return clue != null ? clue.transform : NoticeInReach ? boardingNotice : null;
+            }
+        }
+
         private bool NoticeInReach => boardingNotice != null &&
             (player.position - boardingNotice.position).sqrMagnitude <= inspectionRange * inspectionRange;
 

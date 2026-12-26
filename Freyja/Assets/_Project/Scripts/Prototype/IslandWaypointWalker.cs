@@ -29,6 +29,8 @@ namespace Freyja.Prototype
         [SerializeField] private Transform mineMainlandEntrance;
         [SerializeField] private Transform mineIsletEntrance;
         [SerializeField, Min(0.1f)] private float mineTravelSeconds = 3f;
+        /// <summary>As tábuas da entrada fecham a travessia também para os moradores (spec 245).</summary>
+        internal static bool MineClosed;
         private Vector3 mineEntry;
         private Vector3 mineExit;
         private float previousStoppingDistance;
@@ -332,7 +334,7 @@ namespace Freyja.Prototype
 
         private bool TryMineRoute(Vector3 start, Vector3 end, NavMeshPath firstLeg)
         {
-            if (mineMainlandEntrance == null || mineIsletEntrance == null) return false;
+            if (MineClosed || mineMainlandEntrance == null || mineIsletEntrance == null) return false;
             if (!NavMesh.SamplePosition(mineMainlandEntrance.position, out var mainland, 0.5f, agent.areaMask) ||
                 !NavMesh.SamplePosition(mineIsletEntrance.position, out var islet, 0.5f, agent.areaMask)) return false;
             var secondLeg = new NavMeshPath();

@@ -13,10 +13,11 @@ namespace Freyja.Prototype.Missions
     {
         internal const string Crowbar = "Pe_De_Cabra", PaleEarth = "Terra_Clara";
         private const string SamePier = "M04_MesmoPier", Lead = "M04", Date = "M04_Data", Register = "M04_Registro", Maura = "M04_Maura", Lizard = "M04_Lagarto", Earth = "M04_Terra";
-        private const int PlankCount = 3;
+        private const int PlankCount = 4;
         private const float RollSpeed = 3.4f, Clearance = 1f;
 
         private static readonly Vector3 Bench = new Vector3(402.3f, 24.36f, 41.3f), Boards = new Vector3(405.93f, 19.3f, 37.9f),
+            Inside = new Vector3(405.9f, -23.9f, 40.3f),
             Book = new Vector3(369.35f, 2.85f, -41.42f), NoteAt = new Vector3(397.95f, -23.94f, 23.55f), Islet = new Vector3(399.7f, 3.29f, 93.9f);
 
         // Trilhos da junção norte, no piso das escoras. O vagonete para em H; os dois desvios escolhem o fim.
@@ -30,14 +31,16 @@ namespace Freyja.Prototype.Missions
         };
         private static Vector3 On(float x, float z) => new Vector3(x, Floor, z);
 
-        private Transform barricade, mouth;
+        private Transform barricade, mouth, wayBack;
+        // A última da lista sai primeiro: é a inclinada, pregada por cima das outras.
+        private readonly Transform[] boards = new Transform[PlankCount];
         private GameObject crowbar, wagon, blocker;
         private GrutaDaMina mine;
         private readonly Transform[] levers = new Transform[2];
         private readonly bool[] turned = new bool[2];
         private readonly List<(Transform Arrow, int Route)> arrows = new List<(Transform, int)>();
         private int planks = PlankCount;
-        private bool upright, rolling, sided, warned, heardMaura, earthTaken;
+        private bool upright, rolling, sided, warned, triedBoards, heardMaura, earthTaken;
         private float nextLook;
 
         internal bool MineOpen => planks == 0;
@@ -47,18 +50,20 @@ namespace Freyja.Prototype.Missions
         {
             barricade = Board.Locate("Mina_Barricada");
             mouth = Board.Locate("Passagem — boca da mina (ruína)");
+            wayBack = Board.Locate("Passagem — volta à encosta");
             mine = FindFirstObjectByType<GrutaDaMina>();
-            if (barricade == null || mouth == null || mine == null)
+            if (barricade == null || mouth == null || wayBack == null || mine == null)
             {
                 enabled = false;
                 return;
             }
-            barricade.gameObject.SetActive(true);
-            mouth.gameObject.SetActive(false);
+            NailBoards();
+            Close(true);
 
             crowbar = Item(Crowbar, "Pé de cabra", "Pegar o pé de cabra", Bench, 24f, "Pé de cabra: solta tábuas e endireita o que tombou.",
                 "Metal", after: Follow, range: 2f, scale: 1.25f);
-            Spot(Boards, 2.3f, BoardsLabel, PullPlank, reaching: true);
+            Spot(Boards, 2.3f, BoardsLabel, PullPlank, reaching: true).Thing = () => MineOpen ? null : boards[planks - 1];
+            Spot(Inside, 2f, BoardsLabel, PullPlank, reaching: true);
             Spot(Book, 1.9f, () => Board.Get<LureMission>().ToCompare ? null : "Ler o registro antigo", ReadRegister);
             Spot(NoteAt, 1.8f, () => "Ler a nota do mineiro", ReadNote, reaching: true);
             LayTracks();
@@ -117,7 +122,10 @@ namespace Freyja.Prototype.Missions
                 : MineOpen ? "Na mina, seguir os vagonetes, a placa e as Três Escoras. A galeria do norte vai para a ilhota."
                 : Dialogue.Has(Crowbar) ? "Soltar as tábuas da mina com o pé de cabra. A boca fica na encosta, abaixo da oficina em ruínas."
                 : read ? "Joaquim, na ilhota, lembra desse tempo. O caminho é pela mina. Procurar uma alavanca na oficina em ruínas."
-                : dated ? "No galpão do cais, procurar no registro o dia de Celina." : null;
+                : dated ? "No galpão do cais, procurar no registro o dia de Celina."
+                : triedBoards ? "As tábuas que fecham a mina pedem uma alavanca."
+                // A mina é o único caminho até Joaquim, e sem ele não há festa.
+                : Campaign.Day >= 2 ? "Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas." : null;
             Dialogue.SetLead(Lead, next);
         }
 
@@ -128,7 +136,9 @@ namespace Freyja.Prototype.Missions
             if (MineOpen) return CompanionHints.Make("M04-mina", CompanionHints.Says("Lara", "A mina abriu. Vai pelos vagonetes e pela placa. A gente guarda a saída."),
                 CompanionHints.Says("Breno", "Vagonete anda sozinho quando o trilho deixa. Olha para onde as setas apontam."));
             if (Dialogue.Has(Crowbar)) return CompanionHints.Make("M04-tabuas", CompanionHints.Says("Breno", "Com esse ferro, as tábuas da mina saem fácil. É logo abaixo da ruína."));
-            if (Dialogue.HasEntry(Register)) return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas ainda tem ferramenta. Lá em cima, na encosta."));
+            if (Dialogue.HasEntry(Register) || !Dialogue.HasEntry(Date))
+                return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas ainda tem ferramenta. Lá em cima, na encosta."),
+                    CompanionHints.Says("Breno", "Tábua pregada não sai com a mão. Tem que ser com ferro."));
             return CompanionHints.Make("M04-registro", CompanionHints.Says("Lara", "O livro do registro fica no galpão do cais. Se a Rosa lembra do dia, é só achar a página."));
         }
 
@@ -143,39 +153,53 @@ namespace Freyja.Prototype.Missions
             {
                 MissionBoard.Sound("Madeira_Ranger");
                 Dialogue.Tell("Pregadas por fora. Preciso de uma alavanca.");
-                if (Dialogue.HasLead(Lead) || Dialogue.HasEntry(Date)) Follow();
-                else Dialogue.SetLead(Lead, "As tábuas da mina pedem uma alavanca. Procurar na oficina em ruínas, logo acima.");
+                triedBoards = true;
+                Follow();
                 return;
             }
-            planks--;
+            Transform board = boards[--planks];
             MissionBoard.Sound("Tabua_Estalo");
             Vector3 out_ = Player.position - barricade.position;
             out_.y = 0f;
             out_ = out_.sqrMagnitude > .01f ? out_.normalized : Vector3.forward;
-            Vector3 from = barricade.position + Vector3.up * (.5f + .35f * planks) + out_ * .25f;
-            MissionBurst.Dust(from, 12);
-            StartCoroutine(Fly(Put("Tabua", from, barricade.eulerAngles.y + UnityEngine.Random.Range(-14f, 14f)).transform, out_));
+            board.SetParent(null, true);
+            MissionBurst.Dust(board.position, 12);
+            StartCoroutine(Fly(board, out_, barricade.position.y + .08f));
             if (planks > 0)
             {
                 StartCoroutine(Shake(barricade));
                 return;
             }
-            for (int i = 0; i < 3; i++)
-                StartCoroutine(Fly(Put("Tabua", barricade.position + Vector3.up * (.4f + .45f * i), barricade.eulerAngles.y + 18f * (i - 1)).transform,
-                    Quaternion.Euler(0f, 40f * (i - 1), 0f) * out_));
-            barricade.gameObject.SetActive(false);
-            mouth.gameObject.SetActive(true);
+            Close(false);
             Dialogue.Reveal("Entrada da mina");
             Board.Win("Mina aberta", "Lara e Breno esperam do lado de fora", barricade.position);
             Follow();
         }
 
+        // As quatro tábuas tomam o lugar da barricada inteira, que segue com o colisor.
+        private void NailBoards()
+        {
+            barricade.GetComponent<Renderer>().enabled = false;
+            Transform set = Instantiate(Resources.Load<GameObject>("Missions/Mina_Tabuas"), barricade, false).transform;
+            for (int i = 0; i < PlankCount; i++) boards[i] = set.Find("Tabua_" + (i + 1));
+        }
+
+        /// <summary>Um estado só para as tábuas, as duas passagens da encosta e a travessia dos moradores. A da ilhota segue livre.</summary>
+        private void Close(bool closed)
+        {
+            barricade.gameObject.SetActive(closed);
+            mouth.gameObject.SetActive(!closed);
+            wayBack.gameObject.SetActive(!closed);
+            IslandWaypointWalker.MineClosed = closed;
+        }
+
+        private void OnDestroy() => IslandWaypointWalker.MineClosed = false;
+
         // A tábua salta, dá uma volta e some depois de cair.
-        private static IEnumerator Fly(Transform plank, Vector3 way)
+        private static IEnumerator Fly(Transform plank, Vector3 way, float floor)
         {
             Vector3 speed = way * UnityEngine.Random.Range(1.8f, 2.8f) + Vector3.up * 3.2f;
             Vector3 spin = UnityEngine.Random.onUnitSphere * 320f;
-            float floor = plank.position.y - .9f;
             for (float t = 0f; t < 1.6f; t += Time.deltaTime)
             {
                 if (plank.position.y > floor || speed.y > 0f)
@@ -443,7 +467,7 @@ namespace Freyja.Prototype.Missions
 
         private void Update()
         {
-            if (earthTaken && heardMaura && Time.time >= nextLook)
+            if ((earthTaken && heardMaura || !MineOpen && Campaign.Day >= 2) && Time.time >= nextLook)
             {
                 nextLook = Time.time + 2f;
                 Follow();

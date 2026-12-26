@@ -55,6 +55,8 @@ namespace Freyja.Prototype.Cinematics
         internal CompanionParty Party { get; private set; }
         /// <summary>Dicas de Lara e Breno (spec 244).</summary>
         internal CompanionVoice Voice { get; private set; }
+        /// <summary>A marmita de Ivo (spec 245).</summary>
+        internal LunchErrand Lunch { get; private set; }
         // Além disto, a legenda da cena ao vivo não alcança o jogador.
         private const float EarshotRadius = 14f;
         // Cena sem câmera, com o jogador no controle.
@@ -90,6 +92,8 @@ namespace Freyja.Prototype.Cinematics
             Party.Init(this, panels, clock, session);
             Voice = gameObject.AddComponent<CompanionVoice>();
             Voice.Init(this, panels, clock);
+            Lunch = gameObject.AddComponent<LunchErrand>();
+            Lunch.Init(this, panels, clock);
             gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
             Crabs = gameObject.AddComponent<CrabHunt>();
             Crabs.Init(this, panels, clock, session);
@@ -122,6 +126,7 @@ namespace Freyja.Prototype.Cinematics
                 CinematicScript script = waiting[i];
                 if (!script.Start.Met(panels.Player.position, place, clock.Hour, played)) continue;
                 if (script.Live && live != null || Missions != null && Missions.Holds(script.Id)) continue;
+                if (script.Id == LunchErrand.Scene && Lunch.HoldsScene) continue;
                 waiting.RemoveAt(i);
                 windows.RemoveAt(i);
                 if (script.Live)
@@ -142,6 +147,7 @@ namespace Freyja.Prototype.Cinematics
             var others = new List<Transform> { panels.Player };
             foreach (NpcActivityController resident in FindObjectsByType<NpcActivityController>(FindObjectsSortMode.None))
                 others.Add(resident.transform);
+            if (script.Id == LunchErrand.Scene) Lunch.Prepare(live);
             live.Mingle(others);
             live.Advance(0f, null);
         }
@@ -274,7 +280,7 @@ namespace Freyja.Prototype.Cinematics
         }
 
         // O rastro fica no mundo pelo resto da partida, no lugar em que a cena o deixou.
-        private static void Leave(CinematicScript script)
+        private void Leave(CinematicScript script)
         {
             CinematicScript.Trace trace = script.Left;
             if (trace.Prefab == null) return;
@@ -282,6 +288,7 @@ namespace Freyja.Prototype.Cinematics
                 Quaternion.Euler(0f, trace.Yaw, 0f));
             clue.name = trace.Prefab.name;
             clue.Scene = script.Id;
+            if (script.Id == LunchErrand.Scene) Lunch.Cool(clue);
         }
 
         private void Release()

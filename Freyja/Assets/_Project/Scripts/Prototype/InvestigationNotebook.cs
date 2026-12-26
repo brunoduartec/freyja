@@ -175,7 +175,7 @@ namespace Freyja.Prototype
             Announce(elsewhere ? "O lagarto fugiu para onde estava." : "O lagarto fugiu de volta à horta.");
         }
 
-        private void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);
+        internal void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);
 
         private void OpenEvidencePicker()
         {

@@ -9,7 +9,7 @@
 | Ler o aviso | L “O Artur quis tirar aquele aviso. Por quê?” · L “Papel que alguém quer esconder é papel para ler.” | B “O aviso está no galpão do cais.” |
 | Falar com Nuno | L “O Nuno só pregou o que o Artur mandou.” · B “Quem separa a carga sabe quando o barco volta.” | L “O Nuno está no cais, perto das cargas.” |
 | Falar com Luana | L “Esse Ivo tem família. Alguém sabe por que ele vai embora.” · L “A filha dele deve ter uma versão só dela.” | B “A Luana fica no salão, lá no largo.” |
-| Falar com Ivo | L “Todo mundo fala pelo Ivo. Falta ouvir o Ivo.” · L “A Helena queria o Ivo aqui quando o bebê nascer.” | B “Ele está na escadaria, entre o largo e a igreja.” Depois das 17h: B “A essa hora ele já deve estar em casa, a oeste do largo.” |
+| Falar com Ivo | L “Todo mundo fala pelo Ivo. Falta ouvir o Ivo.” · L “A Helena queria o Ivo aqui quando o bebê nascer.” (com a marmita, B “Leva logo esse almoço, antes que esfrie.”) | B “Ele está na escadaria, entre o largo e a igreja.” Depois das 17h: B “A essa hora ele já deve estar em casa, a oeste do largo.” |
 | Levar o recado | B “Promessa de muro é coisa séria.” · L “O Mauro ainda não sabe do recado do Ivo.” | B “A horta fica lá em cima, ao lado da casa dos Neves.” |
 | Voltar ao cais | L “O Artur falou em trinta e três. Por que contar a gente?” · L “Ninguém explicou por que temos que sair antes do pôr do sol.” | B “O Artur trabalha no cais, perto do galpão.” |
 
@@ -22,9 +22,9 @@
 | Só Rosa falou dos riscos | L “Falta ouvir o Caio. O nome riscado é o dele.” · B “Se riscassem meu nome, eu também sumia.” | L “A Rosa está no cais. Ela deve saber onde ele anda.” |
 | Caio ou Rosa levam à horta | B “O que tem de tão bom naquela horta?” · B “Ninguém se esconde numa horta por causa de couve.” | B “A horta do Mauro fica ao lado da casa dos Neves.” |
 | Só o rastro foi visto | B “Pegada rosa. Essa eu nunca vi.” · B “Bicho não morde fruta e deixa o resto arrumado.” | L “Pergunta ao Caio. Ele anda por essa horta.” |
-| Caio contou do lagarto | L “O Caio disse que antes o lagarto ia com ele. Antes.” · B “O bicho não larga aquele canteiro.” | B “Está na horta do Mauro. Chega perto e pega.” |
+| Caio contou do lagarto | L “O Caio disse que antes o lagarto ia com ele. Antes.” · B “O bicho não larga aquele canteiro.” | Sem fruta: B “Leva uma fruta. Tem cesto na horta do Mauro e na venda.” Com fruta: B “Está na horta do Mauro. Chega perto e dá a fruta.” |
 | Lagarto no ombro | L “Quem anda diferente por aqui?” · B “Comigo ele nem olha. Procura outra pessoa.” | Sem a folha: B “Tem uma folha no chão do cais. Lê antes de escolher.” Sem relato: L “Antes de escolher, ouve a Rosa, lá no cais.” Com os dois: L “Põe a folha ao lado do que te contaram. Aí você escolhe.” |
-| Entrega errada | L “Ele não quis ficar. A gente leu alguma coisa torta.” · B “Ainda tem sol. Dá para tentar de novo.” | B “O lagarto voltou para a horta do Mauro.” |
+| Entrega errada | L “Ele não quis ficar. A gente leu alguma coisa torta.” · B “Ainda tem sol. Dá para tentar de novo.” | Sem fruta: B “O lagarto voltou para a horta. Vai querer outra fruta.” Com fruta: B “O lagarto voltou para a horta do Mauro.” |
 | Artur curado | L “O Artur pediu desculpas ao Caio. Eu não esperava.” · B “Agora os dois puxam a mesma rede.” | L “A Rosa está no cais. Vale ouvir como ela está.” |
 
 ## Sem dica escrita

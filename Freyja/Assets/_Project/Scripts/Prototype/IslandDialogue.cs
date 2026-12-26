@@ -23,7 +23,7 @@ namespace Freyja.Prototype
         {
             None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard,
             RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo, CrabPlea, HatOrigin,
-            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay
+            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch
         }
         private enum EntryKind { Depoimento, Observação }
 
@@ -43,6 +43,8 @@ namespace Freyja.Prototype
             public System.Action Do;
             /// <summary>Acontece junto com a resposta, sem encerrar a conversa.</summary>
             public System.Action Then;
+            /// <summary>Entrega algo junto com a resposta. Devolve o aviso que aparece sob ela, ou nulo.</summary>
+            public System.Func<string> Hand;
             /// <summary>Id do registro de um assunto de missão, no lugar de <see cref="Entry"/>.</summary>
             public string Record;
             public bool FromMission;
@@ -99,6 +101,8 @@ namespace Freyja.Prototype
         // Entre Caio e o lagarto, vale quem está mais à frente do jogador.
         private bool lizardFirst;
         private LizardKeeper Lizard => cinematics != null ? cinematics.Lizard : null;
+        private LunchErrand Lunch => cinematics != null ? cinematics.Lunch : null;
+        internal IslandInventory Inventory => inventory;
         // Quem leva o lagarto pode entregá-lo a qualquer um, e é aí que se erra (spec 237).
         private Resident WithDelivery(Resident resident)
         {
@@ -137,8 +141,10 @@ namespace Freyja.Prototype
         private float explorationNoticeUntil;
         private bool pendingNotebookNotice;
         private GUIStyle promptStyle;
-        private GUIStyle inventoryTitle, inventoryName, inventoryQuantity, inventoryBack, inventoryBackWord;
-        private Texture2D inventoryPouch, floatIcon, spoolIcon, hatIcon;
+        private GUIStyle inventoryTitle, inventoryName, inventoryQuantity, inventoryBack, inventoryBackWord, inventoryNote;
+        private Texture2D inventoryPouch;
+        private readonly Dictionary<string, Texture2D> itemImages = new();
+        private string selectedItem;
         private Texture2D focusBackground;
 
         public bool HasLocalModal => speaker != null || readingNotebook || readingInventory || openScreen != null;
@@ -154,9 +160,20 @@ namespace Freyja.Prototype
                 if (CrabInReach) return "Pegar o caranguejo";
                 if (lizardFirst) return "Pegar o lagarto";
                 if (nearbySpot?.Label is string task) return task;
-                if (nearbyPickup != null) return "Pegar " + nearbyPickup.DisplayName;
+                if (nearbyPickup != null) return "Pegar " + char.ToLowerInvariant(nearbyPickup.DisplayName[0]) + nearbyPickup.DisplayName.Substring(1);
                 if (nearbyUse != null) return nearbyUse.Label;
                 return nearby != null ? "Conversar com " + nearby.Name : null;
+            }
+        }
+
+        /// <summary>O objeto que <see cref="ExplorationActionLabel"/> anuncia, para o contorno; nulo para pessoas e assentos.</summary>
+        internal Transform ExplorationTarget
+        {
+            get
+            {
+                if (!CanExplore || activeUse != null || CrabInReach || lizardFirst) return null;
+                if (nearbySpot?.Label != null) return nearbySpot.Thing?.Invoke();
+                return nearbyPickup != null ? nearbyPickup.transform : null;
             }
         }
 
@@ -206,10 +223,22 @@ namespace Freyja.Prototype
                         EntryId.BoatDelay, clue: nameof(EntryId.IvoListed)),
                     new Topic("Como está Helena?",
                         "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora. Fale com ele. Está consertando a escadaria que sobe do largo para a igreja.",
-                        EntryId.Helena)),
+                        EntryId.Helena),
+                    new Topic("Quer que eu leve algo para ele?",
+                        "Leve o almoço. Está neste pano. Se eu for, ele diz que já vem e não vem.",
+                        when: () => Knows(EntryId.Helena) && inventory != null && Lunch != null && Lunch.Offered)
+                    {
+                        Hand = () => Lunch.Take(TalkPlace)
+                    }),
                 new Resident(ivo, "Ivo Batista", "RetratoIvo", "Cuidado com a beirada. Ainda falta firmar umas pedras.",
                     new Topic("O que você está fazendo?",
                         "Consertando os degraus. Quero deixar o caminho em ordem para Helena e Luana."),
+                    new Topic("Trouxe o almoço que a Luana mandou.",
+                        "Obrigado. Deixe ali, nas pedras. Em casa, toda conversa é sobre o que falta preparar antes de eu ir. Aqui eu só preciso contar degrau.",
+                        EntryId.IvoLunch, when: () => Lunch != null && (Lunch.Carrying || Lunch.Delivered))
+                    {
+                        Then = () => Lunch.HandOver()
+                    },
                     new Topic("Observar a manga",
                         "Uma tira de pano azul está presa à manga de Ivo.", EntryId.BlueRibbon, EntryKind.Observação),
                     new Topic("Por que você precisa partir antes do nascimento?",
@@ -266,6 +295,7 @@ namespace Freyja.Prototype
             else if (inventory != null && IslandInput.Inventory)
             {
                 readingInventory = true;
+                selectedItem = null;
                 inventoryScroll = Vector2.zero;
                 screenFocus.Reset();
                 session.SetModalOpen(true);
@@ -297,7 +327,7 @@ namespace Freyja.Prototype
             else if (readingInventory)
             {
                 if (!screenFocus.Tick())
-                    inventoryScroll.y += (IslandInput.Scroll * 300f * Time.unscaledDeltaTime) - IslandInput.Step.y * 81f;
+                    inventoryScroll.y += IslandInput.Scroll * 300f * Time.unscaledDeltaTime;
             }
             else
                 HandleChoiceInput();
@@ -336,7 +366,7 @@ namespace Freyja.Prototype
                 var pickup = nearbyPickup;
                 nearbyPickup = null;
                 nearby = null;
-                if (inventory == null || !inventory.TryCollect(pickup)) return false;
+                if (inventory == null || !inventory.TryCollect(pickup, FindNearestLandmark(pickup.transform.position).Name)) return false;
                 ShowExplorationNotice("Guardado: " + pickup.DisplayName);
                 return true;
             }
@@ -520,9 +550,12 @@ namespace Freyja.Prototype
                 registered = RegisterEntry(record, topic.Kind, source, TalkPlace, topic.Answer);
             }
 
+            string stamp = topic.Hand?.Invoke();
             BeginExchange();
             if (!observation) AddLine(LineKind.Question, topic.Question);
-            AddLine(observation ? LineKind.Observation : LineKind.Speech, topic.Answer, registered);
+            LineKind reply = observation ? LineKind.Observation : LineKind.Speech;
+            if (stamp != null) AddLine(reply, topic.Answer, stamp);
+            else AddLine(reply, topic.Answer, registered);
             askedTopics.Add(topic);
             topic.Then?.Invoke();
             foreach (string place in MentionedPlaces(topic.Entry)) NamePlace(place);
@@ -546,6 +579,8 @@ namespace Freyja.Prototype
             Destroy(planDrawing);
             DestroyMissionArt();
             foreach (Texture2D portrait in portraits.Values) Destroy(portrait);
+            foreach (var image in itemImages)
+                if (InventoryCatalog.ById.ContainsKey(image.Key)) Destroy(image.Value);
             Destroy(focusBackground);
         }
 
@@ -632,13 +667,12 @@ namespace Freyja.Prototype
                 foreach (var item in inventory.Items)
                 {
                     float y = index++ * rowHeight;
-                    Texture2D icon = item.Key switch
-                    {
-                        "fishing-float" => floatIcon,
-                        "line-spool" => spoolIcon,
-                        CrabHunt.HatId => hatIcon,
-                        _ => IconOf(item.Key)
-                    };
+                    string key = item.Key;
+                    var row = new Rect(0f, y, listWidth, rowHeight - 1f);
+                    // O foco escolhe o item; em "Voltar", o último escolhido continua aberto.
+                    if (screenFocus.Add(row, () => selectedItem = key)) selectedItem = key;
+                    if (selectedItem == key) IslandUiArt.Fill(row, new Color(IslandUiArt.Blue.r, IslandUiArt.Blue.g, IslandUiArt.Blue.b, .28f));
+                    Texture2D icon = ItemImage(key);
                     if (icon != null)
                         GUI.DrawTexture(new Rect(2f, y + 8f, 67f, 64f), icon, ScaleMode.ScaleToFit);
                     float nameX = icon != null ? 80f : 4f;
@@ -651,6 +685,7 @@ namespace Freyja.Prototype
                     IslandUiArt.Fill(new Rect(0f, y + rowHeight - 1f, listWidth, 1f), rule);
                 }
                 GUI.EndScrollView();
+                DrawSelectedItem(panel.x, height);
             }
 
             var back = new Rect(right - 146f, panel.y + panel.height * .763f, 146f, 35f);
@@ -664,14 +699,41 @@ namespace Freyja.Prototype
             if (focused) IslandUiArt.Frame(back, IslandUiArt.Blue);
         }
 
+        // O item escolhido, de perto, na folha à esquerda da bolsa.
+        private void DrawSelectedItem(float right, float height)
+        {
+            if (selectedItem == null) return;
+            foreach (var item in inventory.Items)
+            {
+                if (item.Key != selectedItem) continue;
+                var page = new Rect((right - 330f) * .5f, (height - 430f) * .5f, 330f, 430f);
+                IslandUiArt.Page(page, false);
+                float x = page.x + 34f, width = page.width - 62f;
+                Texture2D image = ItemImage(item.Key);
+                if (image != null) GUI.DrawTexture(new Rect(x, page.y + 22f, width, 190f), image, ScaleMode.ScaleToFit);
+                GUI.Label(new Rect(x, page.y + 220f, width, 36f), item.Value.Name, inventoryName);
+                IslandUiArt.Fill(new Rect(x, page.y + 258f, width, 1.5f), new Color32(64, 96, 118, 160));
+                if (InventoryCatalog.ById.TryGetValue(item.Key, out InventoryCatalog.Look look))
+                    GUI.Label(new Rect(x, page.y + 266f, width, 88f), look.Description, inventoryNote);
+                if (item.Value.Origin != null)
+                    GUI.Label(new Rect(x, page.y + 358f, width, 52f), item.Value.Origin, inventoryNote);
+                return;
+            }
+        }
+
+        private Texture2D ItemImage(string itemId)
+        {
+            if (!itemImages.TryGetValue(itemId, out Texture2D image))
+                itemImages[itemId] = image = InventoryCatalog.ById.TryGetValue(itemId, out InventoryCatalog.Look look)
+                    ? IslandUiArt.Image(look.Image) : IconOf(itemId);
+            return image;
+        }
+
         private void InitializeInventoryStyles()
         {
             if (inventoryTitle != null) return;
 
             inventoryPouch = IslandUiArt.Image("InventoryPouch");
-            floatIcon = IslandUiArt.Image("InventoryFloat");
-            spoolIcon = IslandUiArt.Image("InventorySpool");
-            hatIcon = IslandUiArt.Image("InventoryHat");
             inventoryName = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 24, alignment = TextAnchor.MiddleLeft, wordWrap = true
@@ -679,6 +741,7 @@ namespace Freyja.Prototype
             IslandUiArt.SetInk(inventoryName, IslandUiArt.Ink);
             inventoryTitle = new GUIStyle(inventoryName) { fontSize = 43, fontStyle = FontStyle.Bold };
             inventoryQuantity = new GUIStyle(inventoryName) { alignment = TextAnchor.MiddleRight, fontSize = 27 };
+            inventoryNote = new GUIStyle(inventoryName) { fontSize = 19, alignment = TextAnchor.UpperLeft };
             inventoryBack = new GUIStyle(inventoryName) { fontSize = 21, alignment = TextAnchor.MiddleCenter };
             inventoryBack.normal.background = focusBackground;
             IslandUiArt.SetInk(inventoryBack, IslandUiArt.Ivory);

@@ -14,6 +14,8 @@ namespace Freyja.Prototype.Missions
         internal bool Reaching;
         /// <summary>Some depois de usado: passa na frente de quem está ao lado, sem prender a conversa.</summary>
         internal bool Once;
+        /// <summary>O objeto que o contorno marca (spec 245); nulo, o lugar não tem um.</summary>
+        internal Func<Transform> Thing;
 
         /// <param name="label">O que o botão faz agora; nulo, o lugar não oferece nada.</param>
         internal MissionSpot(Func<Vector3> place, float range, Func<string> label, Action act)

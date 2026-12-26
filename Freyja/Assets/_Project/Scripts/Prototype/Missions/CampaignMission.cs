@@ -88,14 +88,16 @@ namespace Freyja.Prototype.Missions
         {
             GameObject thing = Put(id, place, turn, null, scale);
             thing.AddComponent<MissionItem>().Player = Player;
-            Spot(() => thing.transform.position, range, () => thing.activeInHierarchy && (when == null || when()) ? action : null, () =>
+            MissionSpot spot = Spot(() => thing.transform.position, range, () => thing.activeInHierarchy && (when == null || when()) ? action : null, () =>
             {
                 thing.SetActive(false);
                 MissionBoard.Sound(sound);
                 MissionBurst.Sparks(thing.transform.position, 8);
                 Dialogue.Give(id, name, notice);
                 after?.Invoke();
-            }, reaching: true).Once = true;
+            }, reaching: true);
+            spot.Once = true;
+            spot.Thing = () => thing.transform;
             return thing;
         }
 

@@ -145,6 +145,13 @@ namespace Freyja.Prototype.Cinematics
 
         public CinematicActor Actor(string role) => actors.TryGetValue(role, out CinematicActor actor) ? actor : null;
 
+        /// <summary>O papel entra sem o que carregaria.</summary>
+        internal void HideProp(string role)
+        {
+            for (int i = 0; i < objects.Length; i++)
+                if (script.Props[i].Role == role && objects[i] != null) objects[i].gameObject.SetActive(false);
+        }
+
         private Transform Place(CinematicScript.Prop prop)
         {
             CinematicActor holder = string.IsNullOrEmpty(prop.Role) ? null : Actor(prop.Role);
