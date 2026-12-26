@@ -41,6 +41,9 @@ namespace Freyja.Prototype
         /// <summary>O morador está na chuva e com as mãos livres para se proteger.</summary>
         internal bool Raised { get; set; }
 
+        /// <summary>Nas cenas não chove: ninguém ao fundo protege o rosto.</summary>
+        internal static bool Paused { get; set; }
+
         internal static RainGuard For(Component resident)
         {
             if (!resident.TryGetComponent(out RainGuard guard)) guard = resident.gameObject.AddComponent<RainGuard>();
@@ -76,14 +79,15 @@ namespace Freyja.Prototype
 
         private void LateUpdate()
         {
-            if (!ready || weight <= 0f && !Raised) return;
+            bool raise = Raised && !Paused;
+            if (!ready || weight <= 0f && !raise) return;
             if (weight <= 0f)
             {
                 left.Free = Empty(left);
                 right.Free = Empty(right);
                 left.Upright = right.Upright = -1f;
             }
-            weight = Mathf.MoveTowards(weight, Raised ? 1f : 0f, Time.deltaTime / (Raised ? RaiseSeconds : LowerSeconds));
+            weight = Mathf.MoveTowards(weight, raise ? 1f : 0f, Time.deltaTime / (raise ? RaiseSeconds : LowerSeconds));
             if (weight <= 0f)
             {
                 posed = false;

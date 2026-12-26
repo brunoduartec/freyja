@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using Freyja.Audio;
 using Freyja.Environment;
 using Freyja.Prototype;
+using Freyja.Prototype.Cinematics;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -83,6 +84,7 @@ namespace Freyja.Debugging
         private CoastalDayNight clock;
         private OpeningSequence opening;
         private GrutaDaMina cave;
+        private CinematicDirector scenes;
         private float seaLevel = DefaultSeaLevel;
         private float weight, daylight = 1f;
 
@@ -131,6 +133,7 @@ namespace Freyja.Debugging
             clock = FindFirstObjectByType<CoastalDayNight>();
             opening = FindFirstObjectByType<OpeningSequence>();
             cave = FindFirstObjectByType<GrutaDaMina>();
+            scenes = FindFirstObjectByType<CinematicDirector>();
             GameObject sea = GameObject.Find(SeaName);
             if (sea != null && sea.TryGetComponent(out Renderer surface)) seaLevel = surface.bounds.max.y;
         }
@@ -143,7 +146,9 @@ namespace Freyja.Debugging
             if (material != null) Destroy(material);
         }
 
-        private bool Suspended => (opening != null && opening.IsPlaying) || (cave != null && cave.Dentro);
+        // Nas cenas não chove (spec 245): imagem, som, vento e raios param juntos e voltam no fim.
+        private bool Suspended => (opening != null && opening.IsPlaying) || (cave != null && cave.Dentro) ||
+            (scenes != null && scenes.Staged);
 
         private void Update()
         {

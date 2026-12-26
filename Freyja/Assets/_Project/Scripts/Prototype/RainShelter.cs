@@ -83,6 +83,7 @@ namespace Freyja.Prototype
 
         private void Update()
         {
+            RainGuard.Paused = scenes != null && scenes.Staged;
             if (panels == null || panels.Dialogue == null) return;
             if (IslandWeather.Raining != raining)
             {
@@ -468,6 +469,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            RainGuard.Paused = false;
             foreach (Resident resident in residents) Release(resident);
         }
     }
