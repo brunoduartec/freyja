@@ -262,9 +262,9 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Nuno
-    Text: Os dois dormiram no barco. Com o menino, {terra}.
+    Text: Os dois dormiram no barco. {perda}Com o menino, {terra}.
     Start: 0.8
-    Seconds: 2.8
+    Seconds: 3.4
     Card: 0
   - Speaker: Artur
     Text: Conta de novo.

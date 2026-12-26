@@ -186,7 +186,7 @@ namespace Freyja.Prototype.Missions
             ReadReceipt();
             Dialogue.Note(Holes, false, "Papel de dois furos", "Cisterna",
                 "Atrás da pedra clara havia um recibo com dois furos: a vasilha da casa da água foi recolhida e entregue. Quem assina é um Seixas.");
-            Dialogue.Suppose("Talvez os Seixas soubessem mais da água do que contam. O recibo estava na cisterna.");
+            Dialogue.Wonder("Por que esconderam o recibo na cisterna?");
             Board.Win("Papel escondido", "Dois furos e o nome dos Seixas", pale.position);
             Follow();
         }

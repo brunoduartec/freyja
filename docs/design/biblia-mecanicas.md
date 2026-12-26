@@ -51,7 +51,7 @@ Ao retomar o controle de Nilo, o jogador pode seguir a sugestão ou investigar o
 | Quando | No amanhecer do dia, sem condição numérica na campanha escrita (P1 = B) |
 | Sinal | Mudança de fala, rotina e lugar, descrita na matriz de sinais |
 | Elegibilidade | Nunca: Joaquim, Nilo, Lara, Breno. Nunca o morto |
-| Sem cura | No pôr do sol, uma pessoa sorteada entre as 3 vítimas possíveis do possuído morre fora de cena. A possessão termina |
+| Sem cura | No pôr do sol, uma pessoa sorteada entre as 3 vítimas possíveis do possuído morre fora de cena. O sorteio prefere quem Nilo já conhece (v0.7.5). A possessão termina |
 | Com cura | A possessão termina. O possuído não é mais possuído na campanha |
 
 **Casos de borda.**
@@ -119,7 +119,7 @@ Era o lagarto de Maura (decisão de 22/12/2026). Ninguém diz isso ao jogador an
 ## 8. Resolução do pôr do sol
 
 1. Se o lagarto curou o possuído: mensagem de cura; a vila muda (estado de ato).
-2. Se não: o possuído mata uma vítima sorteada das 3; mensagem de morte ("[nome] morreu"), fora de cena; a possessão termina.
+2. Se não: o possuído mata uma vítima sorteada das 3, primeiro entre as que Nilo já conhece (v0.7.5); mensagem de morte ("[nome] morreu"), fora de cena; a possessão termina.
 3. Gravar o estado do dia seguinte (mortos, visitantes em terra, atos).
 4. Dia 3: depois do pôr do sol o relógio segue até a meia-noite só para a festa (seção 7). Festa concluída → vitória; senão, fim do jogo (seção 9).
 

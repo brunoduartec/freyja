@@ -33,7 +33,7 @@ namespace Freyja.Prototype.Cinematics
         private int nextBeat, nextSound, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
-            IEnumerable<Transform> alsoHide = null, float yaw = 0f, string target = null, string ashore = null)
+            IEnumerable<Transform> alsoHide = null, float yaw = 0f, string target = null, string ashore = null, string missing = null)
         {
             turn = Quaternion.Euler(0f, yaw, 0f);
             this.script = script ? script : throw new ArgumentNullException(nameof(script));
@@ -73,7 +73,7 @@ namespace Freyja.Prototype.Cinematics
             if (!string.IsNullOrEmpty(ashore))
                 Lines = Array.ConvertAll(Lines, line =>
                 {
-                    line.Text = line.Text.Replace("{terra}", ashore);
+                    line.Text = line.Text.Replace("{perda}", missing).Replace("{terra}", ashore);
                     return line;
                 });
             if (!string.IsNullOrEmpty(target))

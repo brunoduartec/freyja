@@ -78,11 +78,11 @@ namespace Freyja.Prototype
             if (Time.unscaledTime < explorationNoticeUntil) pendingNotebookNotice = false;
         }
 
-        /// <summary>Uma leitura possível, na página de hipóteses. Não entra entre os fatos.</summary>
-        internal void Suppose(string text)
+        /// <summary>Uma pergunta na página de hipóteses. Quem responde é o jogador.</summary>
+        internal void Wonder(string question)
         {
-            if (hypothesis.Contains(text) || hypothesis.Length + text.Length > 780) return;
-            hypothesis = hypothesis.Length == 0 ? text : hypothesis + "\n" + text;
+            if (wondered.Contains(question)) return;
+            wondered.Add(question);
             pendingNotebookNotice = true;
         }
 

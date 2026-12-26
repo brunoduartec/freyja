@@ -55,6 +55,8 @@ namespace Freyja.Prototype
         private static readonly Color PaperFill = new Color32(224, 208, 175, 255);
         private static readonly Color RuledInk = new Color32(62, 108, 142, 70);
         private string hypothesis = string.Empty;
+        // O que as missões deixam no ar. A resposta é de quem joga.
+        private readonly List<string> wondered = new();
         private bool typing;
         private int typingSince;
         private GUIStyle hypothesisField;
@@ -197,6 +199,7 @@ namespace Freyja.Prototype
 
         private string ReactionTo(NotebookEntry entry)
         {
+            if (speaker.Name == "Artur Marçal") return ArturOn(entry.Id, Today(1) && !Cured(1), StoryDay > Campaign.LastDay);
             return (speaker.Name, entry.Id) switch
             {
                 ("Nuno Pires", "E01") => NoticeReaction,
@@ -212,6 +215,7 @@ namespace Freyja.Prototype
                 ("Lara", "RescueCount") => "Trinta e dois. Foi o que eu ouvi antes de o Breno pisar na madeira.",
                 ("Breno", "RescueCount") => "Olha a hora em que ele mudou a conta. Eu ainda tava com um pé na água.",
                 ("Rita Nogueira", "M03_Luana") => "Eu tava servindo café. Tem certeza de que todo mundo ainda tava na sala?",
+                ("Cecília Moura", "M03_Luana") => "Eu perguntei pra sala inteira quem era contra. Pro Ivo, olhando pra ele, eu não perguntei.",
                 ("Cecília Moura", "M03_Rita") => "As duas xícaras ficaram cheias? E eu dei a reunião por encerrada.",
                 ("Sara Faria", "M05_Etiqueta") => "Olha as outras letras. Ela sempre deixou o próprio nome virado pra porta.",
                 ("Nina Marçal", "M06_Boca") => "Queria ver essa saída com meus próprios olhos. Um cano desse tamanho deixa marca.",
@@ -219,6 +223,22 @@ namespace Freyja.Prototype
                 _ => null
             };
         }
+
+        /// <summary>Artur diante do que ele mesmo contou. No primeiro dia ele se agarra à conta; livre dela, vê as pessoas.</summary>
+        internal static string ArturOn(string id, bool counting, bool forgot) => forgot ? null : (id, counting) switch
+        {
+            (nameof(EntryId.SunsetWarning), true) => "Eu falei a hora. Quando o sol baixar. Que horas são agora?",
+            (nameof(EntryId.RescueCount), true) => "Trinta e dois. Aí ele pisou. Trinta e três. Quer que eu conte de novo?",
+            ("E01", true) => "Um embarca, ficam trinta e dois. Ainda não dá.",
+            ("E11", true) => "Isso é do meu caderno. Onde tava? A que horas você pegou?",
+            ("M04_Registro", true) => "Trinta e um de manhã, trinta de tarde. Tá certo. Tá tudo certo.",
+            (nameof(EntryId.SunsetWarning), false) => "Eu disse isso pra vocês? A Rosa me contou. Eu só lembro da chuva.",
+            (nameof(EntryId.RescueCount), false) => "Seu amigo dentro da água, e eu de lápis na mão.",
+            ("E01", false) => "O Nuno me disse que o Ivo não tinha assinado. Mandei pregar assim mesmo.",
+            ("E11", false) => "A letra é minha. Risquei o meu filho. Risquei o meu irmão.",
+            ("M04_Registro", false) => "Riscaram a entrega da Celina e fecharam a conta. Abri esse livro tantas vezes. Nunca parei nessa linha.",
+            _ => null
+        };
 
         private void ShowEvidence(NotebookEntry entry)
         {
@@ -234,7 +254,7 @@ namespace Freyja.Prototype
                 RegisterEntry("E05", EntryKind.Depoimento, speaker.Name, TalkPlace, NoticeReaction);
             BeginExchange();
             AddLine(LineKind.Question, "Pista mostrada · " + entry.Title);
-            RespondToEvidence(reaction, registered);
+            RespondToEvidence(reaction, registered, ResidentGestures.Reading[speaker.Name]);
         }
 
         private void DrawEvidencePicker(float width, float height)
@@ -306,11 +326,23 @@ namespace Freyja.Prototype
         internal string Errand { get; set; }
         internal string PierObjective => Errand ?? (FirstMissionStarted ? FirstMission.Objective(MissionStep) : null);
 
+        internal const string CelinaQuestion = "O que mudou na conta no dia em que Celina se foi?";
+
         /// <summary>A pergunta do momento e os registros que a levantaram.</summary>
         private (string Text, string[] RaisedBy) LeadingQuestion
         {
             get
             {
+                if (Today(2) && !Cured(2) && HasEntry("M05_Voz"))
+                    return ("De quem era a voz que veio da escola?", new[] { "M05_Voz", "M05_Etiqueta" });
+                if (StoryDay > 1 && StoryDay <= Campaign.LastDay && LostYesterday != null)
+                    return Today(2) ? ("Como Artur sabia que alguém ia morrer?", new[] { nameof(EntryId.SunsetWarning), "morte_1" })
+                        : ("Por que as mortes vêm quando o sol baixa?", new[] { "morte_1", "morte_2" });
+                if (Today(1) && !Cured(1) && HasEntry("E11"))
+                    return ("Por que Artur riscou gente que continua na ilha?",
+                        new[] { "E11", nameof(EntryId.CaioSentAway), nameof(EntryId.RosaCrossedNames) });
+                if (HasEntry("M04_Registro"))
+                    return (CelinaQuestion, new[] { "Celina", "M04_Registro" });
                 if (Knows(EntryId.IvoDeparture))
                     return ("Por que a vila decidiu que Ivo deveria partir?", new[] { nameof(EntryId.IvoDeparture), nameof(EntryId.NextBoat) });
                 if (Knows(EntryId.NextBoat) && Knows(EntryId.Helena))
@@ -492,10 +524,12 @@ namespace Freyja.Prototype
         {
             GUILayout.BeginArea(bounds);
             DrawHeading("Hipóteses");
-            GUILayout.Label(Knows(EntryId.RescueCount)
-                ? "E se Artur só contar quem pisa em terra?" : "Anote uma leitura das pistas.", paperMeta);
+            GUILayout.Label("Anote uma leitura das pistas.", paperMeta);
             GUILayout.Space(8f);
             detailScroll = GUILayout.BeginScrollView(detailScroll);
+            if (Knows(EntryId.RescueCount)) GUILayout.Label("O que mudou na conta quando Breno pisou no cais?", paperMeta);
+            foreach (string question in wondered) GUILayout.Label(question, paperMeta);
+            GUILayout.Space(6f);
             DrawHypothesisField();
             GUILayout.EndScrollView();
             GUILayout.Space(6f);

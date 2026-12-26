@@ -1,6 +1,6 @@
 # Freyja · Plano de melhorias do playtest
 
-*26/12/2026 · Lote 1 implementado; os outros aguardam as decisões. Origem: [diário do jogador](https://claude.ai/artifact/GcA3mMP9ts8CY1bgk5aC3n), do Dia 1 às 9h40 do Dia 2.*
+*26/12/2026 · Lotes 1 e 2 implementados; os outros aguardam. Origem: [diário do jogador](https://claude.ai/artifact/GcA3mMP9ts8CY1bgk5aC3n), do Dia 1 às 9h40 do Dia 2.*
 
 **Objetivo:** quem joga sempre tem um próximo passo, recebe resposta quando mostra uma prova importante e sente a primeira morte.
 
@@ -34,29 +34,28 @@
 
 **Achado novo:** no teste sem pausa, Duda também desistiu de uma caminhada, no largo, em (414,7; 7,2; 2,0). Fora dos eventos, quem falha segue parado até a próxima troca de turno.
 
-## Lote 2 · Fazer a investigação responder
+## Lote 2 · Fazer a investigação responder (feito em 26/12)
 
-**2.1 Artur reage às provas.** Das 17 reações a registros em `InvestigationNotebook.ReactionTo`, nenhuma é dele. Escrever cinco: previsão da morte, contagem do resgate, aviso de embarque, folha rasgada e registro de Celina. Ele desvia, corrige a conta ou pergunta as horas, sem confirmar a possessão. Rascunhos, a revisar por [vozes.md](specs/247-dialogos-com-memoria/vozes.md):
+**2.1 Artur reage às provas.** Cinco registros têm resposta dele: previsão, contagem do resgate, aviso de embarque, folha rasgada e registro de Celina. No Dia 1 ele se agarra à conta; curado ou nos dias seguintes, enxerga as pessoas.
 
-> **Previsão:** “Eu disse a hora. Que horas são agora?”
->
-> **Folha rasgada:** “Isso é conta minha. Quem te deu?”
+**2.2 Cecília e a reunião.** Ela responde a “Ninguém levantou a mão”.
 
-**2.2 Cecília e a reunião.** Dar a ela uma reação a “Ninguém levantou a mão”, de Luana. É a ligação mais natural do Dia 1 e hoje fica sem resposta.
+**2.3 Gestos.** Os 32 rostos têm um gesto para o registro que não lhes diz nada e outro para quando não há novidade (`ResidentGestures.cs`). Item sem resposta usa o segundo.
 
-**2.3 Trocar “Nenhum comentário sobre essa pista.”** Usar um gesto, como “Cecília lê até o fim e devolve o papel.” O jogador entende que foi ouvido e que ali não há pista.
+**2.4 A primeira morte tem rosto.**
 
-**2.4 A primeira morte tem rosto.** A vítima do Dia 1 é sorteada entre Raul, Lídia e Marina. Saiu Marina, que eu não conhecia, e só Inês tem fala de luto por ela.
+- O sorteio prefere quem Nilo já conhece ([v0.7.5](docs/canon/decisoes-v0.7.5.md)).
+- Nuno diz o nome na contagem da manhã: “Sem a Marina. Com o menino, trinta.”
+- O caderno aponta um familiar e onde procurar, e Lara pergunta por ele.
+- Vítor, Bento e Cecília têm uma fala para cada vítima do Dia 1, só na manhã seguinte.
 
-- Sortear primeiro entre as vítimas que Nilo já conheceu (decisão 1).
-- Dizer o nome na contagem do cais, na manhã seguinte.
-- Fazer Lara ou Breno sugerir uma visita à família.
-- Escrever uma fala de alguém de fora da família para cada vítima do Dia 1.
-- **Pronto quando:** com qualquer das três vítimas, o jogador ouve o nome e sabe quem procurar até as 9h do Dia 2.
+**2.5 Perguntas do caderno.** Novas depois da folha rasgada, do registro de Celina, da voz na escola e de cada morte.
 
-**2.5 O caderno mantém o fio.** `LeadingQuestion` para em “Por que a vila decidiu que Ivo deveria partir?”. Acrescentar perguntas depois da folha rasgada, do registro de Celina, da primeira morte e da voz na escola.
+**2.6 Hipóteses.** Mina, bomba e fotografia deixam uma pergunta acima do campo, que fica só para o jogador.
 
-**2.6 A dedução fica com o jogador.** Três missões escrevem uma leitura pronta no campo de hipóteses (`Suppose`). Trocar por perguntas, fora do campo do jogador (decisão 2). Exemplo: “O que mudou na conta no dia em que Celina se foi?”
+**Provas:** 247 testes de Editor sem falhas. Em Play Mode, por roteiro, a manhã do Dia 2 com Raul, Lídia e Marina: nome, pista, comentário de Lara, falas dos vizinhos e luto da família. Com Marina, a noite inteira, do pôr do sol à contagem. Gestos e página de hipóteses conferidos na tela.
+
+**Falta:** jogar à mão. As conversas foram abertas pelo roteiro, sem andar até as pessoas. As respostas de Artur depois da cura, as perguntas da voz e do Dia 3 e os textos deixados pelas três missões passaram só por teste ou leitura do código.
 
 ## Lote 3 · Começo e enigma da voz
 
@@ -70,6 +69,8 @@
 Não achei gravação de partida: o código guarda só preferências. Proponho gravar sozinho a cada amanhecer, com “Continuar” no título. É o item mais caro, porque caderno, inventário, conversas, missões, cenas vistas e mortes precisam voltar juntos. Fazer depois dos lotes 1 e 2.
 
 ## Decisões suas
+
+*1, 2 e 3 aprovadas em 26/12. Falta a 4.*
 
 1. **Vítima:** sortear entre as que Nilo já conheceu? *Recomendo sim.* Se não conheceu nenhuma, vale o sorteio atual. Muda uma regra do GDD.
 2. **Hipóteses:** o jogo pergunta em vez de concluir? *Recomendo sim.*

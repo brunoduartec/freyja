@@ -319,7 +319,7 @@ namespace Freyja.Prototype.Missions
             MissionBoard.Sound("Pedra_Encaixe", .5f);
             Dialogue.Note(Canal, false, "Canal antigo", "Ramal da mina",
                 "Sob a água havia um canal com duas bocas iguais: uma para as casas altas, outra para as baixas. A de baixo foi tapada com pedra, por fora.");
-            Dialogue.Suppose("Talvez a pergunta não seja quem assinou o recibo, e sim quem mandou fechar a água das casas baixas.");
+            Dialogue.Wonder("Quem mandou fechar a água das casas baixas?");
             Board.Win("O canal antigo", "A água já chegou às casas baixas", Outlet + Vector3.up * .3f);
             Follow();
         }

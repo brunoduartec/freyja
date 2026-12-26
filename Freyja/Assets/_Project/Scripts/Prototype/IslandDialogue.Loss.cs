@@ -1,0 +1,43 @@
+using System.Linq;
+
+namespace Freyja.Prototype
+{
+    // A manhã depois de uma morte: quem a vila cita, quem Nilo pode visitar e o que diz quem não é da família.
+    public sealed partial class IslandDialogue
+    {
+        internal const string LossLead = "luto";
+
+        /// <summary>Nilo já conversou com esta pessoa.</summary>
+        internal bool HasMet(string name) => faces.All.Any(face => face.Name == name);
+
+        /// <summary>Quem perdeu a vítima, com artigo, e o próximo passo do caderno; nulo, ninguém.</summary>
+        internal static (string Mourner, string Lead)? VisitAfter(string victim) => victim switch
+        {
+            "Raul Marçal" => ("a Nina", "Nina perdeu o pai. Ver como ela está, perto da escadaria do largo."),
+            "Lídia Pires" => ("a Bia", "Bia perdeu a mãe. Ver como ela está, no salão comunitário."),
+            "Marina Costa" => ("a Inês", "Inês perdeu Marina. Ver como ela está, em casa, a leste do largo."),
+            "Teresa Faria" => ("a Clara", "Clara perdeu a mãe. Ver como ela está."),
+            "Clara Faria" => ("a Teresa", "Teresa perdeu a filha. Ver como ela está."),
+            "Joana Nogueira" => ("o Bento", "Bento perdeu Joana. Ver como ele está."),
+            _ => null
+        };
+
+        /// <summary>Quem morreu ontem, ou nulo.</summary>
+        private string LostYesterday => notebook.Find(entry => entry.Id == "morte_" + (StoryDay - 1))?.Source;
+
+        /// <summary>Quem não é da família também sente a falta, uma vez, na manhã seguinte.</summary>
+        internal static string Remembrance(string name, string victim) => (name, victim) switch
+        {
+            ("Vítor Gomes", "Marina Costa") => "Ontem a luz do cais acendeu atrasada. A Marina nunca atrasava.",
+            ("Vítor Gomes", "Raul Marçal") => "Meu remo ficou na oficina. O Raul ia me entregar hoje.",
+            ("Vítor Gomes", "Lídia Pires") => "A Lídia me mandou amarrar de novo a última caixa. Amarrei. Ela tinha razão.",
+            ("Bento Nogueira", "Marina Costa") => "A encomenda da Marina chegou. Eu ia avisar hoje cedo.",
+            ("Bento Nogueira", "Raul Marçal") => "Tenho um troco do Raul guardado. É da Nina agora. Só não sei como entregar.",
+            ("Bento Nogueira", "Lídia Pires") => "A lista de hoje veio sem a letra da Lídia. Li duas vezes, procurando o que faltava.",
+            ("Cecília Moura", "Marina Costa") => "Bati cedo na casa da Inês. Ela abriu, me agradeceu e voltou a separar os remédios.",
+            ("Cecília Moura", "Raul Marçal") => "Passei pela Nina hoje cedo. Ela não parou o conserto. Fiquei ali do lado.",
+            ("Cecília Moura", "Lídia Pires") => "Acompanhei a Bia até o salão. Ela quis saber quem vai conferir os pedidos agora.",
+            _ => null
+        };
+    }
+}

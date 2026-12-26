@@ -8,7 +8,7 @@ namespace Freyja.Prototype
     // Coluna de conversa sobre a vista elevada (spec 215).
     public sealed partial class IslandDialogue
     {
-        private enum LineKind { Speech, Observation, Question }
+        private enum LineKind { Speech, Observation, Question, Gesture }
 
         private sealed class ConversationLine
         {
@@ -69,7 +69,9 @@ namespace Freyja.Prototype
             IslandInput.IgnoreHeldDirection();
             BeginExchange();
             string opening = OpenExchange(speaker);
-            AddLine(LineKind.Speech, opening, MeetSpeaker() ? "Rosto anotado no caderno" : null);
+            bool silent = opening.Length == 0;
+            AddLine(silent ? LineKind.Gesture : LineKind.Speech, silent ? ResidentGestures.Waiting[speaker.Name] : opening,
+                MeetSpeaker() ? "Rosto anotado no caderno" : null);
             FocusNextTopic();
         }
 
@@ -241,7 +243,7 @@ namespace Freyja.Prototype
             int latestSpeech = -1;
             for (int i = 0; i < conversationLines.Count; i++)
             {
-                if (conversationLines[i].Kind == LineKind.Speech) latestSpeech = i;
+                if (conversationLines[i].Kind is LineKind.Speech or LineKind.Gesture) latestSpeech = i;
             }
             for (int i = 0; i < conversationLines.Count; i++)
                 contentHeight += LineHeight(conversationLines[i], innerWidth, i == latestSpeech) + LineGap;
@@ -308,13 +310,13 @@ namespace Freyja.Prototype
 
             bool observation = line.Kind == LineKind.Observation;
             var card = new Rect(PortraitGutter, y, width - PortraitGutter, height);
-            DrawCard(card, (observation ? ObservationPaper : SpeechPaper) * tint);
-            if (observation)
+            bool spoken = line.Kind == LineKind.Speech;
+            DrawCard(card, (spoken ? SpeechPaper : ObservationPaper) * tint);
+            if (!spoken)
                 IslandUiArt.Fill(new Rect(card.x, card.y, 3.5f, card.height), IslandUiArt.Blue * tint);
 
             float x = card.x + PaddingX;
             float inner = card.width - PaddingX * 2f;
-            if (line.Text.Length == 0 && line.Stamp == null) y += (height - lineName.lineHeight) * .5f - PaddingY;
             float nameHeight = lineName.lineHeight + 2f;
             GUI.Label(new Rect(x, y + PaddingY - 1f, inner, nameHeight), observation ? "Observação" : speaker.Name, lineName);
             float textHeight = lineText.CalcHeight(new GUIContent(line.Text), inner);

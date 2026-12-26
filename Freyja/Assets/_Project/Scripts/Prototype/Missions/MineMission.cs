@@ -109,7 +109,7 @@ namespace Freyja.Prototype.Missions
                 "~Rede da Celina, entrega sexta.", "De tarde, a mulher voltou a bordo.", "Em terra, de tarde: 30.", "Daqui em diante, carga se entrega sem desembarque."));
             if (Dialogue.Note(Register, false, "Registro do cais", "Armazém do cais",
                     "No dia em que Celina se foi, havia 31 pessoas em terra de manhã e 30 à tarde. A mulher do barco pisou no cais antes do sol. A criança ficou a bordo e não contou."))
-                Dialogue.Suppose("Talvez não seja o canto do galo. No dia de Celina, amanheceu com mais de trinta em terra.");
+                Dialogue.Wonder(IslandDialogue.CelinaQuestion);
             Follow();
         }
 

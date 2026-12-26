@@ -35,6 +35,8 @@ namespace Freyja.Prototype
         private DayTransitionSequence dawn;
         private Func<bool> pending;
         private bool sunSeen;
+        // Quem morreu no último pôr do sol, e o que um dos amigos diz disso de manhã.
+        private string lost, remark;
         private float nextCheck;
 
         /// <summary>1 a 3; 4 é o amanhecer do epílogo.</summary>
@@ -44,6 +46,12 @@ namespace Freyja.Prototype
 
         /// <summary>Quantos amanhecem em terra com Nilo, enquanto Lara e Breno dormem a bordo.</summary>
         internal string Ashore => Prototype.Campaign.InWords(31 - dead.Count);
+
+        /// <summary>Como Nuno cita, na contagem, quem morreu na véspera; vazio se ninguém morreu.</summary>
+        internal string Missing => lost == null ? "" : "Sem " + Named(lost) + ". ";
+
+        internal static string Named(string name) =>
+            (name is "Raul Marçal" or "Mauro Neves" or "Osvaldo Seixas" ? "o " : "a ") + name.Split(' ')[0];
 
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time, DayTransitionSequence transition)
         {
@@ -97,6 +105,11 @@ namespace Freyja.Prototype
                 return;
             }
             if (Day > Campaign.LastDay || scenes.IsPlaying) return;
+            if (remark != null && SunUp && scenes.Free)
+            {
+                scenes.Voice.Say("Lara", remark);
+                remark = null;
+            }
             if (SunUp)
             {
                 // Só anoitece para quem jogou de dia: a abertura e o título mostram outras horas.
@@ -120,7 +133,8 @@ namespace Freyja.Prototype
         {
             if (scenes.Lizard.Held) scenes.Lizard.Escape();
             Action after = Day < Campaign.LastDay ? Turn : Feast;
-            string victim = CuredToday ? null : Campaign.DrawVictim(Day, dead, random);
+            lost = null;
+            string victim = CuredToday ? null : Campaign.DrawVictim(Day, dead, random, panels.Dialogue.HasMet);
             if (victim != null)
             {
                 SceneStage door = SceneStage.AtHome(victim);
@@ -133,6 +147,7 @@ namespace Freyja.Prototype
         private void Bury(string victim)
         {
             dead.Add(victim);
+            lost = victim;
             scenes.MarkPlayed("morte_" + Day);
             Animator model = panels.Dialogue.ResidentModel(victim);
             if (model == null) return;
@@ -158,10 +173,17 @@ namespace Freyja.Prototype
         {
             scenes.Unmark(Campaign.Today(Day));
             Day++;
+            panels.Dialogue.CloseLead(IslandDialogue.LossLead);
             scenes.MarkPlayed(Campaign.Today(Day));
             if (Day <= Campaign.LastDay)
             {
                 scenes.Lizard.Renew(Gardens[Day - 1]);
+                // Antes do passo do dia, que continua sendo o mais recente.
+                if (IslandDialogue.VisitAfter(lost) is { } visit)
+                {
+                    panels.Dialogue.AddLead(IslandDialogue.LossLead, visit.Lead);
+                    remark = $"Alguém foi ver como está {visit.Mourner}?";
+                }
                 panels.Dialogue.OpenCampaignLead(Leads[Day - 1]);
             }
             else panels.Dialogue.CloseCampaignLeads();

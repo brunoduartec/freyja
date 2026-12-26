@@ -13,9 +13,12 @@ namespace Freyja.Prototype
         internal bool Known(string name) => known.Contains(name);
         internal bool Introduce(string name) => known.Add(name);
 
-        // Sem novidade, fica só o retrato à espera da pergunta.
+        // Sem novidade, sobra o gesto de quem espera a pergunta (ResidentGestures).
         internal string Once(string name, string text) =>
             !string.IsNullOrEmpty(text) && heard.Add((name, text)) ? text : null;
+
+        /// <summary>O texto, se esta pessoa ainda não o disse. Não o dá por dito.</summary>
+        internal string Unheard(string name, string text) => text == null || heard.Contains((name, text)) ? null : text;
 
         internal void Witness(Line line, float elapsed)
         {

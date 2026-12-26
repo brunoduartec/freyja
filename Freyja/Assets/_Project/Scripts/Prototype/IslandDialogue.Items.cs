@@ -23,14 +23,15 @@ namespace Freyja.Prototype
             bool registered = answer != null && record != null && RegisterEntry(record, EntryKind.Depoimento, speaker.Name, TalkPlace, answer);
             BeginExchange();
             AddLine(LineKind.Question, shown);
-            RespondToEvidence(answer, registered);
+            RespondToEvidence(answer, registered, null);
         }
 
-        private void RespondToEvidence(string answer, bool registered)
+        /// <param name="gesture">O que a pessoa faz se aquilo não lhe diz nada.</param>
+        private void RespondToEvidence(string answer, bool registered, string gesture)
         {
             RememberReply(speaker.Name, null);
             if (answer == null)
-                AddLine(LineKind.Observation, "Nenhum comentário sobre essa pista.");
+                AddLine(LineKind.Gesture, gesture ?? ResidentGestures.Waiting[speaker.Name]);
             else if (Memory.Once(speaker.Name, answer) != null)
                 AddLine(LineKind.Speech, answer, registered);
             else
