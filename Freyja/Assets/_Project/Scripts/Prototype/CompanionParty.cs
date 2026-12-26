@@ -315,7 +315,7 @@ namespace Freyja.Prototype
         }
 
         // Só abre para o lado se sobra passagem além do ombro.
-        private static bool Beside(Vector3 center, Vector3 heading, float side, out Vector3 goal)
+        private bool Beside(Vector3 center, Vector3 heading, float side, out Vector3 goal)
         {
             Vector3 right = Vector3.Cross(Vector3.up, heading) * side;
             goal = center;
@@ -507,9 +507,12 @@ namespace Freyja.Prototype
             return false;
         }
 
-        private static bool Ground(Vector3 point, float reach, out Vector3 ground)
+        private bool Ground(Vector3 point, float reach, out Vector3 ground)
         {
             bool found = NavMesh.SamplePosition(point, out NavMeshHit hit, reach, NavMesh.AllAreas);
+            // Sozinhos, os dois não vão para dentro de casa em que Nilo não entra.
+            BuildingReveal house = found ? BuildingReveal.At(hit.position) : null;
+            if (house != null && house != place && panels.Dialogue.HouseClosed(house.DisplayName)) found = false;
             ground = found ? hit.position : point;
             return found;
         }

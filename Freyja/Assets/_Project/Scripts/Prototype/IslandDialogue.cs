@@ -162,6 +162,7 @@ namespace Freyja.Prototype
                 if (nearbySpot?.Label is string task) return task;
                 if (nearbyPickup != null) return "Pegar " + char.ToLowerInvariant(nearbyPickup.DisplayName[0]) + nearbyPickup.DisplayName.Substring(1);
                 if (nearbyUse != null) return nearbyUse.Label;
+                if (DoorAtHand != null && (nearby == null || IsCompanion(nearby))) return "Bater à porta";
                 return nearby != null ? "Conversar com " + nearby.Name : null;
             }
         }
@@ -189,7 +190,7 @@ namespace Freyja.Prototype
 
         /// <summary>A única conversa ao alcance é com quem já anda com Nilo: qualquer outra ação vem antes (spec 244).</summary>
         internal bool OffersCompanion => activeUse == null && !lizardFirst && nearbySpot == null && nearbyPickup == null && nearbyUse == null &&
-            IsCompanion(nearby);
+            DoorAtHand == null && IsCompanion(nearby);
 
         private bool IsCompanion(Resident resident) => resident != null && cinematics != null && cinematics.Party != null &&
             cinematics.Party.Has(resident.Anchor);
@@ -306,7 +307,7 @@ namespace Freyja.Prototype
 
         private void UpdatePanel(bool back)
         {
-            if (speaker != null && (pierConversation != null ? !pierConversation.IsPlaying : !InReach(speaker)))
+            if (speaker != null && (pierConversation != null ? !pierConversation.IsPlaying : speaker != knocked && !InReach(speaker)))
                 ClosePanel();
             else if (openScreen != null)
                 UpdateScreen(back);
@@ -372,6 +373,7 @@ namespace Freyja.Prototype
             }
 
             if (nearbyUse != null) return BeginUse(nearbyUse);
+            if (DoorAtHand != null && (nearby == null || IsCompanion(nearby))) return Knock();
             if (nearby == null || !InReach(nearby)) return false;
             OpenConversation(nearby);
             return true;
@@ -503,7 +505,7 @@ namespace Freyja.Prototype
             framing = null;
             // A coluna já mostrou o selo do caderno na própria fala.
             if (speaker != null) pendingNotebookNotice = false;
-            speaker = nearby = null;
+            speaker = nearby = knocked = null;
             nearbySpot = null;
             openScreen = null;
             conversationLines.Clear();

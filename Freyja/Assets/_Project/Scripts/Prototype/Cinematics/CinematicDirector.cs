@@ -61,6 +61,9 @@ namespace Freyja.Prototype.Cinematics
         private const float EarshotRadius = 14f;
         // Cena sem câmera, com o jogador no controle.
         private CinematicTake live;
+        private Vector3 takeAnchor;
+        /// <summary>Onde se passa a cena em andamento; nulo sem cena com lugar.</summary>
+        internal Vector3? StageAnchor => take != null ? takeAnchor : live != null ? liveScript.Anchor : (Vector3?)null;
         private CinematicScript liveScript;
         public bool IsPlaying => take != null;
         public bool HasPlayed(string id) => played.Contains(id);
@@ -221,6 +224,7 @@ namespace Freyja.Prototype.Cinematics
         {
             EndLive();
             Vector3 anchor = stage != null ? stage.Anchor : script.Anchor;
+            takeAnchor = anchor;
             Dictionary<string, Animator> cast = Cast(script, panels, panels.Dialogue, stage?.Target);
             foreach (CinematicScript.Actor role in script.Actors)
                 if (role.Optional && cast.TryGetValue(role.Role, out Animator model) &&

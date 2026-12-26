@@ -41,6 +41,8 @@ namespace Freyja.Prototype
         }
 
         public bool ControlEnabled { get; set; } = true;
+        /// <summary>Recebe de onde e até onde o passo foi e devolve onde Nilo pode ficar. Só o passo andado passa por aqui.</summary>
+        public System.Func<Vector3, Vector3, Vector3> Gate { private get; set; }
         public float MoveSpeed
         {
             get => moveSpeed;
@@ -201,6 +203,17 @@ namespace Freyja.Prototype
             CollisionFlags collisions = body.Move(displacement);
             if ((collisions & CollisionFlags.Above) != 0 && verticalVelocity > 0f)
                 verticalVelocity = 0f;
+
+            if (Gate != null)
+            {
+                Vector3 allowed = Gate(previousPosition, transform.position);
+                if (allowed != transform.position)
+                {
+                    transform.position = allowed;
+                    // Sem isto o próximo Move parte da posição antiga do motor.
+                    Physics.SyncTransforms();
+                }
+            }
 
             if (body.isGrounded && planarVelocity.sqrMagnitude > 0f)
             {
