@@ -14,7 +14,7 @@ namespace Freyja.Prototype.Missions
     internal sealed class CrossingMission : CampaignMission
     {
         private const string Lead = "M09", Epilogue = "M09_AlemDaCabecaDePedra", Finished = "M09_Travessia";
-        private const float Speed = 3.1f, Pull = 2.6f, Water = 1.05f, Hull = .85f, FarLine = -100.5f;
+        private const float Speed = 3.1f, Pull = 2.6f, Water = 1.05f, Hull = .85f, FarLine = -100.5f, Start = 3.2f;
         private static readonly Vector3 Berth = new Vector3(362.6f, 1.5f, -57.8f), Launch = new Vector3(360.4f, 0f, -64.5f);
         internal static readonly Vector3 Head = new Vector3(355.2f, -.3f, -94.3f);
 
@@ -36,6 +36,7 @@ namespace Freyja.Prototype.Missions
         private readonly List<GameObject> stage = new List<GameObject>();
         private readonly List<Renderer> hidden = new List<Renderer>();
         private readonly List<Transform> streaks = new List<Transform>();
+        private readonly List<Renderer> foam = new List<Renderer>();
         private readonly HashSet<string> said = new HashSet<string>();
         private CaisPlayerController walker;
         private Transform boat, guide;
@@ -60,7 +61,8 @@ namespace Freyja.Prototype.Missions
             MissionSpot board = Spot(Berth, 3.2f, () => Waiting ? "Embarcar atrás de Vítor" : null, Embark, reaching: true);
             Transform moored = Board.Locate("Bote dos visitantes");
             board.Thing = () => moored;
-            Spot(() => Player.position, 4f, () => rowing && ending < 0f ? "Deixar Vítor levar" : null, Finish, reaching: true);
+            // Vale até o fim da travessia: sem ela, apareceria a conversa com quem ficou perto de Nilo no píer.
+            Spot(() => Player.position, 4f, () => !rowing ? null : ending < 0f ? "Deixar Vítor levar" : "Continuar", Finish, reaching: true);
             Talk("Vítor Gomes", "Você vai remar até onde?",
                 "Até passar a cabeça de pedra. Nunca fui escolhido, então nunca passei. Hoje não perguntei a ninguém. Se quiser vir, eu vou na frente. Se não, olhe do cais.", null, () => Waiting);
             Talk("Vítor Gomes", "Vai você. Eu vejo do cais.", null, null, () => Waiting, null, Finish);
@@ -90,7 +92,7 @@ namespace Freyja.Prototype.Missions
             rowing = true;
             bumps = 0;
             ending = -1f;
-            guideWay = 0f;
+            guideWay = Start;
             said.Clear();
             walker.ControlEnabled = false;
             GameObject hull = scene.Props[0].Prefab, oar = scene.Props[1].Prefab;
@@ -100,14 +102,17 @@ namespace Freyja.Prototype.Missions
 
             place = Launch;
             speed = Vector3.zero;
-            heading = guideHeading = 180f;
-            guidePlace = new Vector3(Course[0].x, 0f, Course[0].y);
+            heading = 180f;
+            Vector2 first = Point(Start), then = Point(Start + .5f);
+            guidePlace = new Vector3(first.x, 0f, first.y);
+            guideHeading = Mathf.Atan2(then.x - first.x, then.y - first.y) * Mathf.Rad2Deg;
             boat = Place_(hull, place, heading).transform;
             guide = Place_(hull, guidePlace, guideHeading).transform;
-            nilo = Seat(Dialogue.ResidentModel("Nilo") ?? Player.GetComponentInChildren<Animator>(), boat, new Vector3(0f, .35f, .1f), 180f, seat);
-            Seat(Dialogue.ResidentModel("Lara"), boat, new Vector3(-.05f, .35f, -1.2f), 0f, seat);
-            Seat(Dialogue.ResidentModel("Breno"), boat, new Vector3(0f, .35f, 1.15f), 180f, seat);
-            vitor = Seat(Dialogue.ResidentModel("Vítor Gomes"), guide, new Vector3(0f, .35f, .1f), 180f, seat);
+            // Quem rema fica no banco da proa, de costas para ela; os amigos, no da popa, de frente para Nilo.
+            nilo = Seat(Dialogue.ResidentModel("Nilo") ?? Player.GetComponentInChildren<Animator>(), boat, new Vector3(0f, .34f, .71f), 180f, seat);
+            Seat(Dialogue.ResidentModel("Lara"), boat, new Vector3(-.3f, .27f, -.71f), 0f, seat);
+            Seat(Dialogue.ResidentModel("Breno"), boat, new Vector3(.3f, .27f, -.71f), 0f, seat);
+            vitor = Seat(Dialogue.ResidentModel("Vítor Gomes"), guide, new Vector3(0f, .27f, .71f), 180f, seat);
             foreach (CinematicActor rower in new[] { nilo, vitor })
                 for (int i = 0; i < 2 && rower != null; i++) rower.HoldOar(Place_(oar, Vector3.zero, 0f).transform);
             foreach (Animator original in new[] { Player.GetComponentInChildren<Animator>(), Dialogue.ResidentModel("Lara"), Dialogue.ResidentModel("Breno"), Dialogue.ResidentModel("Vítor Gomes") })
@@ -127,14 +132,14 @@ namespace Freyja.Prototype.Missions
             stage.Add(actor.gameObject);
             actor.transform.SetParent(vessel, false);
             actor.transform.SetLocalPositionAndRotation(bench, Quaternion.Euler(0f, yaw, 0f));
-            actor.Board();
+            actor.Board(true);
             actor.Gesture(clip, true, 100000f, 1f, .05f, 1.6f);
             return actor;
         }
 
         private GameObject Place_(GameObject prefab, Vector3 at, float yaw)
         {
-            GameObject made = Instantiate(prefab, at, Quaternion.Euler(0f, yaw, 0f) * prefab.transform.rotation);
+            GameObject made = CinematicTake.OnCourse(prefab, at, Quaternion.Euler(0f, yaw, 0f));
             foreach (Collider body in made.GetComponentsInChildren<Collider>()) body.enabled = false;
             foreach (MonoBehaviour behaviour in made.GetComponentsInChildren<MonoBehaviour>()) behaviour.enabled = false;
             stage.Add(made);
@@ -194,6 +199,7 @@ namespace Freyja.Prototype.Missions
             look.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             bar.transform.localScale = size;
             stage.Add(bar);
+            foam.Add(look);
             return bar.transform;
         }
 
@@ -211,8 +217,7 @@ namespace Freyja.Prototype.Missions
             place.z = Mathf.Min(place.z, -62.5f);
 
             foreach (Vector3 rock in Rocks) Bump(new Vector3(rock.x, 0f, rock.y), rock.z + Hull);
-            Vector3 gap = place - guidePlace;
-            if (gap.magnitude < 2.6f) place = guidePlace + gap.normalized * 2.6f;
+            place = Astern(place, guidePlace, guideHeading);
 
             if (speed.sqrMagnitude > .12f) heading = Mathf.MoveTowardsAngle(heading, Mathf.Atan2(speed.x, speed.z) * Mathf.Rad2Deg, 95f * dt);
             if (pulling)
@@ -226,6 +231,15 @@ namespace Freyja.Prototype.Missions
                     MissionBurst.Splash(place + Quaternion.Euler(0f, heading, 0f) * new Vector3(-1.1f, .1f, 0f), 4);
                 }
             }
+        }
+
+        /// <summary>Um barco não entra no outro: 5,8 m em fila, 3 m lado a lado.</summary>
+        internal static Vector3 Astern(Vector3 place, Vector3 other, float heading)
+        {
+            Quaternion bow = Quaternion.Euler(0f, heading, 0f);
+            Vector3 gap = Quaternion.Inverse(bow) * (place - other);
+            float share = new Vector2(gap.x / 3f, gap.z / 5.8f).magnitude;
+            return share >= 1f || share < .001f ? place : other + bow * (gap / share);
         }
 
         private void Bump(Vector3 rock, float reach)
@@ -311,8 +325,16 @@ namespace Freyja.Prototype.Missions
         {
             if (!rowing) return;
             float wave = .07f * GlobalWindController.WaveScale;
-            SeaSwell.Float(boat, place, Quaternion.Euler(0f, heading, 0f), wave, Time.timeSinceLevelLoad);
-            SeaSwell.Float(guide, guidePlace, Quaternion.Euler(0f, guideHeading, 0f), wave, Time.timeSinceLevelLoad);
+            SeaSwell.Float(boat, place + Vector3.down * CinematicActor.Draft, Quaternion.Euler(0f, heading, 0f), wave, Time.timeSinceLevelLoad);
+            SeaSwell.Float(guide, guidePlace + Vector3.down * CinematicActor.Draft, Quaternion.Euler(0f, guideHeading, 0f), wave, Time.timeSinceLevelLoad);
+            foreach (Renderer bit in foam) bit.enabled = !Under(boat, bit.transform.position) && !Under(guide, bit.transform.position);
+        }
+
+        /// <summary>A espuma flutua acima do fundo do barco: debaixo do casco, ela apareceria dentro dele.</summary>
+        private static bool Under(Transform hull, Vector3 at)
+        {
+            Vector3 inside = hull.InverseTransformPoint(at);
+            return Mathf.Abs(inside.x) < 1.2f && Mathf.Abs(inside.z) < 2.8f;
         }
 
         private void Say(string name, string text)
@@ -333,6 +355,7 @@ namespace Freyja.Prototype.Missions
             foreach (GameObject thing in stage) if (thing != null) Destroy(thing);
             stage.Clear();
             streaks.Clear();
+            foam.Clear();
             foreach (Renderer part in hidden) if (part != null) part.forceRenderingOff = false;
             hidden.Clear();
             if (sailed)

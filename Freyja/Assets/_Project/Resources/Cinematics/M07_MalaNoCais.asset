@@ -85,7 +85,7 @@ MonoBehaviour:
     Optional: 0
     Aboard: 0
   - Role: "Andr\xE9 Gomes"
-    Position: {x: 0, y: 0.35, z: 0.1}
+    Position: {x: 0, y: 0.27, z: 0.71}
     Yaw: 180
     Stays: 0
     Leaves: 0
@@ -315,22 +315,22 @@ MonoBehaviour:
   - Prop: 2
     Start: 0
     Seconds: 8.4
-    From: {x: 9, y: -1.52, z: -27}
-    To: {x: 6, y: -1.52, z: -17}
+    From: {x: 9, y: -1.8, z: -27}
+    To: {x: 6, y: -1.8, z: -17}
     YawFrom: -15
     YawTo: -20
   - Prop: 2
     Start: 8.4
     Seconds: 3
-    From: {x: 6, y: -1.52, z: -17}
-    To: {x: 6.6, y: -1.52, z: -18}
+    From: {x: 6, y: -1.8, z: -17}
+    To: {x: 6.6, y: -1.8, z: -18}
     YawFrom: -20
     YawTo: -150
   - Prop: 2
     Start: 11.4
     Seconds: 8
-    From: {x: 6.6, y: -1.52, z: -18}
-    To: {x: 1, y: -1.52, z: -30}
+    From: {x: 6.6, y: -1.8, z: -18}
+    To: {x: 1, y: -1.8, z: -30}
     YawFrom: -150
     YawTo: -155
   record:

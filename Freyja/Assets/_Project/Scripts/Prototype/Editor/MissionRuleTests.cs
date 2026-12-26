@@ -94,6 +94,15 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void OneBoatNeverEntersTheOther()
+        {
+            var other = new Vector3(360f, 0f, -80f);
+            Assert.That(Vector3.Distance(CrossingMission.Astern(new Vector3(360f, 0f, -77f), other, 180f), other), Is.EqualTo(5.8f).Within(.01f), "Em fila");
+            Assert.That(Vector3.Distance(CrossingMission.Astern(new Vector3(361f, 0f, -80f), other, 180f), other), Is.EqualTo(3f).Within(.01f), "Lado a lado");
+            Assert.That(CrossingMission.Astern(new Vector3(360f, 0f, -70f), other, 180f), Is.EqualTo(new Vector3(360f, 0f, -70f)));
+        }
+
+        [Test]
         public void EveryResidentButJoaquimBelongsToOneHouse()
         {
             var place = new GameObject("Festa");

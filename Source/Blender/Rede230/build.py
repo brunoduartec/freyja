@@ -100,31 +100,43 @@ def held():
         g.tube([(x - .028, y, z), (x + .028, y, z)], .022, 3, 6)
     return g.build("Rede_NaMao")
 
-# Origem embaixo, no centro.
+# Rede dobrada em sanfona, origem embaixo, no centro. É a mesma malha vazada da que Rosa segura: cada volta deixa ver
+# a de baixo e o banco. Malha larga e poucas voltas: fechada, de longe ela vira uma mancha.
 def pile():
-    g, z = Mesh(), 0
-    for layer in range(5):
-        w, d, h, n = .36 - layer * .018, .17 - layer * .006, .032, 14
-        ox, oy = random.uniform(-.015, .015), random.uniform(-.01, .01)
-        def ring(grow, top):
-            out = []
-            for k in range(n):
-                a = 2 * math.pi * k / n
-                s, c = math.sin(a), math.cos(a)
-                e = lambda v: math.copysign(abs(v) ** .55, v)
-                out.append((ox + e(c) * (w + grow), oy + e(s) * (d + grow), top + .005 * math.sin(k * 2.3 + layer)))
-            return out
-        rings = [ring(-.014, z), ring(0, z + h * .5), ring(-.014, z + h)]
-        for a, b in zip(rings, rings[1:]):
-            for k in range(n):
-                q = (k + 1) % n
-                g.face([a[k], a[q], b[q], b[k]], [(k * .5, 0), (k * .5 + .5, 0), (k * .5 + .5, .15), (k * .5, .15)], 1)
-        g.face(rings[-1], [(p[0] / .16, p[1] / .16) for p in rings[-1]], 1)
-        z += h * .92
-    g.tube([(-.30 + .6 * i / 12, .05 * math.sin(i * 1.1), z + .012) for i in range(13)], .010, 2)
+    g, folds, cols, rows, lift, tile = Mesh(), 4, 12, 6, .034, .26
+    W, D = .72, .34
+    wave = [(random.uniform(0, 6), random.uniform(-.014, .014), random.uniform(.94, 1.04)) for _ in range(folds)]
+    def point(k, c, r):
+        turn, shift, wide = wave[k]
+        x, y = c / cols - .5, r / rows - .5
+        edge = .008 * math.sin(c * 1.9 + turn)
+        # As pontas do pano caem um pouco; o meio de cada volta ondula sobre a de baixo.
+        z = .008 + k * lift + .007 * math.sin(c * 1.1 + turn) * math.cos(r * 1.3 + turn) - .010 * k / folds * (2 * abs(x)) ** 4
+        return (x * W * wide + shift, y * (D - k * .006) + edge, z)
+    along = 0
+    for k in range(folds):
+        order = range(rows + 1) if k % 2 == 0 else range(rows, -1, -1)
+        strip = [[point(k, c, r) for c in range(cols + 1)] for r in order]
+        if k + 1 < folds:
+            # A volta: meia-cana que liga esta camada à de cima.
+            last, over = strip[-1], [point(k + 1, c, rows if k % 2 == 0 else 0) for c in range(cols + 1)]
+            out = 1 if k % 2 == 0 else -1
+            for a in (.25, .5, .75):
+                bulge = .020 * math.sin(math.pi * a)
+                strip.append([tuple(Vector(p).lerp(Vector(q), a) + Vector((0, out * bulge, 0))) for p, q in zip(last, over)])
+            strip.append(over)
+        for low, high in zip(strip, strip[1:]):
+            step = (Vector(high[cols // 2]) - Vector(low[cols // 2])).length
+            for c in range(cols):
+                u = [c / cols * W / tile, (c + 1) / cols * W / tile]
+                v = [along / tile, (along + step) / tile]
+                g.face([low[c], low[c + 1], high[c + 1], high[c]], [(u[0], v[0]), (u[1], v[0]), (u[1], v[1]), (u[0], v[1])], 0, both=True)
+            along += step
+    z = .008 + folds * lift
+    g.tube([(-.30 + .6 * i / 12, .05 * math.sin(i * 1.1), z + .004) for i in range(13)], .010, 2)
     for x in (-.2, -.02, .17):
         y = .05 * math.sin((x + .30) / .6 * 12 * 1.1)
-        g.tube([(x - .03, y, z + .018), (x + .03, y, z + .018)], .024, 3, 6)
+        g.tube([(x - .03, y, z + .010), (x + .03, y, z + .010)], .024, 3, 6)
     return g.build("Rede_Monte")
 
 # Spec 238: madeira das estacas do varal, em veios verticais de 32 px (sorteio próprio, não mexe na C03).

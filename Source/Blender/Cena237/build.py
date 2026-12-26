@@ -72,8 +72,9 @@ for z in (-.24, -.20): k.box((0, 0, z), (.246, .05, .014), WOOL2)
 for z in (-.05, -.11, -.17): k.box((0, -.026, z), (.022, .012, .022), BLUE)
 k.box((0, 0, .0), (.10, .05, .02), WOOL2); k.save(2.5)
 # Remo: punho em +Y, pá em -Y; origem na forqueta
-k = Kit("Remo"); k.cone((0, -.15, 0), .024, .02, 2.0, WOOD, 6, R(90, "X")); k.box((0, -1.3, 0), (.14, .55, .025), WOOD, bevel=.01)
-k.box((0, -1.5, 0), (.144, .10, .029), BLUE); k.box((0, 0, 0), (.055, .10, .055), DARK); k.save(3.2)
+# Da forqueta à água são 62 cm: com menos cabo para fora, a pá só chegaria nela furando o casco.
+k = Kit("Remo"); k.cone((0, -.45, 0), .024, .02, 2.62, WOOD, 6, R(90, "X")); k.box((0, -1.92, 0), (.15, .55, .025), WOOD, bevel=.01)
+k.box((0, -2.12, 0), (.154, .10, .029), BLUE); k.box((0, 0, 0), (.055, .10, .055), DARK); k.save(3.2)
 # Aviso: folha escrita, com o risco e a correção
 k = Kit("Aviso"); k.box((0, 0, .003), (.21, .30, .004), PAPER); z = .006
 k.box((0, .105, z), (.13, .018, .002), INK)

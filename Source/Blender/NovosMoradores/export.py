@@ -1,6 +1,10 @@
 """Blender --factory-startup -b -P Source/Blender/NovosMoradores/export.py"""
 from pathlib import Path
+import sys
 import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from saias import free_skirt
 
 source = Path(__file__).resolve().parent
 root = source.parents[2]
@@ -75,6 +79,7 @@ def export(folder):
           round(min((mesh.matrix_world @ v.co).z for v in mesh.data.vertices), 5),
           'unweighted', missing, 'texture', image.size[:], flush=True)
     assert not missing
+    print('SAIA', name, free_skirt(mesh, rig), 'vértices soltos das mãos', flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(source / (name + '.blend')), compress=True)
     bpy.ops.export_scene.fbx(filepath=str(dest / (name + '.fbx')), use_selection=True,
                              axis_forward='-Z', axis_up='Y', add_leaf_bones=False,

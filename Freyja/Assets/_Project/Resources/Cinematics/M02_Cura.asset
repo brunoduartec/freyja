@@ -203,7 +203,7 @@ MonoBehaviour:
     Seconds: 0.6
     Yaw: 0
     TargetRole: 
-    Target: {x: -0.1, y: 0, z: -0.9}
+    Target: {x: -0.2, y: 0, z: -0.6}
   - Role: Nilo
     Start: 7.2
     Kind: 2
@@ -251,7 +251,7 @@ MonoBehaviour:
     Seconds: 4
     Yaw: 0
     TargetRole: 
-    Target: {x: 2.2, y: 0, z: -1.9}
+    Target: {x: 1.95, y: 0, z: -0.7}
   - Role: "Caio Mar\xE7al"
     Start: 8.5
     Kind: 2
