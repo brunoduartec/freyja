@@ -15,7 +15,7 @@ namespace Freyja.Prototype.Cinematics
     /// "Reiniciar e ver abertura" a recarrega e zera tudo.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class CinematicDirector : MonoBehaviour
+    public sealed partial class CinematicDirector : MonoBehaviour
     {
         private const float CheckSeconds = .25f;
         private const float RevealSeconds = .5f;
@@ -113,6 +113,7 @@ namespace Freyja.Prototype.Cinematics
         {
             if (IsPlaying)
             {
+                if (patrol != null) patrol.Tick(0f);
                 if (Time.unscaledTime - startedAt >= .5f && OpeningSequence.SkipPressed())
                 {
                     // O mesmo botão conversa e examina: pular não pode abrir o que está perto.
@@ -121,12 +122,13 @@ namespace Freyja.Prototype.Cinematics
                 }
                 return;
             }
+            TickPatrol();
             AdvanceLive();
             if (waiting.Count == 0 || Time.unscaledTime < nextCheck) return;
             nextCheck = Time.unscaledTime + CheckSeconds;
             HappenUnseen();
             if (opening != null && opening.IsPlaying) restUntil = Time.unscaledTime + RestSeconds;
-            if (!Free || Time.unscaledTime < restUntil) return;
+            if (!Free || Pursued || Time.unscaledTime < restUntil) return;
             BuildingReveal building = session.CameraRig.OccupiedBuilding;
             string place = building != null ? building.DisplayName : null;
             for (int i = 0; i < waiting.Count; i++)
@@ -244,6 +246,8 @@ namespace Freyja.Prototype.Cinematics
             if (stage?.OpenDoor != null) absent.Add(stage.OpenDoor);
             absent.AddRange(Party.Bodies());
             take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore);
+            if (script.Id == "M02_NoiteNoBote" || script.Id == "M05_Desembarque")
+                dock = PoliceLanding.Begin(take, panels, opening, Campaign, script.Id == "M02_NoiteNoBote");
             take.PrepareDialogue(panels.Dialogue.Memory);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;
             take.Advance(0f, session.CameraRig);
@@ -303,6 +307,8 @@ namespace Freyja.Prototype.Cinematics
 
         private void Release()
         {
+            if (dock) dock.Close();
+            dock = null;
             take?.Dispose();
             take = null;
             if (clock != null) clock.PreviewHour = null;
@@ -377,6 +383,7 @@ namespace Freyja.Prototype.Cinematics
 
         private void OnDisable()
         {
+            StopPatrol();
             live?.Dispose();
             live = null;
             if (IsPlaying) Release();
@@ -390,6 +397,7 @@ namespace Freyja.Prototype.Cinematics
         private void OnGUI()
         {
             if (Event.current.type != EventType.Repaint) return;
+            if (!Staged && Free) patrol?.Draw();
             if (LiveInEarshot)
                 CinematicSubtitles.Draw(live.Lines, live.Elapsed, .1f);
             if (!IsPlaying && shade <= 0f) return;

@@ -131,7 +131,7 @@ namespace Freyja.Prototype
         private void Update()
         {
             if (panels == null || panels.Dialogue == null || panels.Player == null || clock == null) return;
-            if (scenes.Staged)
+            if (scenes.Staged || scenes.Campaign.Police.Sleeping)
             {
                 foreach (Companion friend in companions) Stop(friend);
                 cut = started;
@@ -156,6 +156,7 @@ namespace Freyja.Prototype
             cut = false;
             BuildingReveal here = BuildingReveal.At(nilo);
             if (here != place) Enter(here, nilo);
+            regroupingAtShelter = false;
             if (!Waiting) trail.Record(nilo);
             if (moved)
             {
@@ -509,7 +510,8 @@ namespace Freyja.Prototype
             foreach (Companion friend in companions) friend.HasPost = false;
             if (next == null) return;
             bool outside = trail.Latest(point => !next.ContainsPoint(point), out Vector3 door);
-            Waiting = !outside || !Welcomes(next, door, nilo);
+            Waiting = outside ? !Welcomes(next, door, nilo) :
+                !regroupingAtShelter || FreeArea(next) < RoomForThree;
             if (!Waiting || !outside) return;
             foreach (Companion friend in companions)
             {
@@ -546,6 +548,22 @@ namespace Freyja.Prototype
         // Reaparecer
 
         // No corte ou com a tela escura, quem ficou para trás já aparece ao lado.
+        private bool regroupingAtShelter;
+
+        internal void RegroupAfterCapture()
+        {
+            cut = true;
+            trail.Clear();
+            regroupingAtShelter = true;
+            place = null;
+            Waiting = false;
+            foreach (var friend in companions)
+            {
+                friend.HasPost = false;
+                friend.Away = true;
+            }
+        }
+
         private void Regroup(Companion friend, Vector3 nilo)
         {
             friend.Away = false;
@@ -566,6 +584,7 @@ namespace Freyja.Prototype
                     float angle = 28f * -Mathf.Sign(friend.Side) + 30f * ((turn + 1) / 2) * (turn % 2 == 0 ? 1f : -1f);
                     Vector3 sample = center + Quaternion.Euler(0f, angle, 0f) * back * radius;
                     if (!Ground(sample, .3f, out Vector3 spot) || Taken(friend, spot) ||
+                        (place != null && BuildingReveal.At(spot) != place) ||
                         NavMesh.Raycast(center, spot, out _, NavMesh.AllAreas)) continue;
                     if (friend.Walker.PlaceAt(spot, player.transform.rotation)) Stop(friend);
                     return;

@@ -13,6 +13,8 @@ namespace Freyja.Prototype
 
         public static readonly IReadOnlyDictionary<string, string> ById = new Dictionary<string, string>
         {
+            ["NoiteNoBote"] = "Uma noite no bote",
+            ["PatrulhaNoCais"] = "Os dois do continente",
             ["RescueCount"] = "O pé de Breno no cais",
             ["SunsetWarning"] = "A previsão de Artur",
             ["Aboard"] = "Nem um pé no cais",

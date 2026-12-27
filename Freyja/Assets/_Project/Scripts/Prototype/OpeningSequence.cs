@@ -110,6 +110,9 @@ namespace Freyja.Prototype
         private ArrivalRain rain;
         private const float StormSeconds = 6.6f;
 
+        internal MooredBoat Berth => mooredBoat;
+        internal Transform Vessel => boat;
+        internal Mesh Intact => intactHull;
         public bool IsPlaying { get; private set; }
 
         /// <returns>Falso se outra tela estiver aberta ou se a cena estiver incompleta.</returns>

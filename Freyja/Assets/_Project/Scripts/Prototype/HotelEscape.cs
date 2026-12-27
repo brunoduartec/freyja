@@ -15,7 +15,7 @@ namespace Freyja.Prototype
         private CaisSessionController session;
         private HotelActor hero, lara, breno, woman, officer, partner;
         private Transform door, luggage, boat, engine, gun, cape;
-        private Cap cap, secondCap;
+        private PoliceCast police;
         private Quaternion closed;
         private Vector3 origin;
         private readonly Vector3[] takeOff = new Vector3[3];
@@ -72,14 +72,10 @@ namespace Freyja.Prototype
             // Ajuste ao xale autoral, em metros. O broche deve ficar abaixo do pescoço.
             float neck = Bone(woman, HumanBodyBones.Neck).position.y - woman.transform.position.y;
             if (neck > .1f) woman.transform.localScale *= 1.48f / neck;
-            officer = Actor(guard, "Polícia", false, 1.86f, 3.7f, 5.45f);
-            partner = Actor(other, "Patrulha", false, 1.86f, 3.7f, 5.45f);
+            police = new PoliceCast(transform, guard, other);
+            officer = police.First;
+            partner = police.Second;
             Transform Prop(string id) => Instantiate(props.transform.Find(id), transform);
-            // Medidas de cada cabeça. O parceiro tem um gorro na malha, que precisa caber inteiro no aro.
-            cap = new Cap(officer, Prop("Quepe"), .118f, .135f, new Vector3(.003f, .062f, .012f), 8);
-            secondCap = new Cap(partner, Prop("Quepe"), .137f, .149f, new Vector3(.002f, .049f, .002f), 13.5f);
-            Enlist(officer, cap, .001f, false);
-            Enlist(partner, secondCap, -.012f, true);
             gun = Prop("Arma");
             cape = Prop("Xale");
             boat = Instantiate(vessel, transform);
@@ -104,8 +100,7 @@ namespace Freyja.Prototype
         {
             Group(officer, visible);
             Group(partner, visible);
-            cap.gameObject.SetActive(visible);
-            secondCap.gameObject.SetActive(visible);
+            police.ShowCaps(visible);
             gun.gameObject.SetActive(visible);
         }
 

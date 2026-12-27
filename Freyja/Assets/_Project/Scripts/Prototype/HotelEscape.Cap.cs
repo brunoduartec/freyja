@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Freyja.Prototype
 {
     // Farda da polícia: quepe na medida da cabeça, cabelo assentado por baixo dele e só a roupa azul.
-    internal sealed partial class HotelEscape
+    internal sealed partial class PoliceCast
     {
         // Meias-medidas do aro no figurino.py.
         private const float BandWidth = .125f, BandLength = .14f;
@@ -62,7 +62,7 @@ namespace Freyja.Prototype
                     float reach = new Vector2(p.x / width, p.z / length).magnitude;
                     if (reach > rim)
                     {
-                        float inside = Mathf.Lerp(1, rim / reach, Ease((p.y + soft) / (soft - .004f)));
+                        float inside = Mathf.Lerp(1, rim / reach, Mathf.SmoothStep(0, 1, (p.y + soft) / (soft - .004f)));
                         p.x *= inside;
                         p.z *= inside;
                     }
@@ -88,7 +88,7 @@ namespace Freyja.Prototype
             RenderTexture.active = active;
             RenderTexture.ReleaseTemporary(small);
             var pixels = copy.GetPixels32();
-            Destroy(copy);
+            Object.Destroy(copy);
             return pixels;
         }
 
@@ -99,7 +99,7 @@ namespace Freyja.Prototype
             const int size = 512;
             var skin = actor.Body.GetComponentInChildren<SkinnedMeshRenderer>();
             var original = skin.sharedMaterial;
-            var mesh = Own(Instantiate(skin.sharedMesh));
+            var mesh = Own(Object.Instantiate(skin.sharedMesh));
             var bones = skin.bones;
             var head = actor.Bone(HumanBodyBones.Head);
             Transform left = actor.Bone(HumanBodyBones.LeftHand), right = actor.Bone(HumanBodyBones.RightHand);

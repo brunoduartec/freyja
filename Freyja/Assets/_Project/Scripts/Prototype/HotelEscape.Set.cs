@@ -22,6 +22,7 @@ namespace Freyja.Prototype
 
         private void OnDestroy()
         {
+            police?.Dispose();
             foreach (var obj in temporary) Destroy(obj);
         }
 

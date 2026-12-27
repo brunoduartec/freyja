@@ -40,6 +40,8 @@ namespace Freyja.Prototype
         /// <summary>1 a 3; 4 é o amanhecer do epílogo.</summary>
         public int Day { get; private set; } = 1;
         public bool CuredToday => scenes.HasPlayed(Campaign.Cure(Day));
+        internal readonly PoliceState Police = new();
+        internal string CountOnLand => Prototype.Campaign.InWords(Police.Count(dead.Count));
         public bool IsDead(string resident) => dead.Contains(resident);
 
         /// <summary>Quantos amanhecem em terra com Nilo, enquanto Lara e Breno dormem a bordo.</summary>
@@ -119,7 +121,9 @@ namespace Freyja.Prototype
         private void Sunset()
         {
             if (scenes.Lizard.Held) scenes.Lizard.Escape();
-            Action after = Day < Campaign.LastDay ? Turn : Feast;
+            panels.Dialogue.CloseLead("PatrulhaNoCais");
+            scenes.StopPatrol();
+            Action after = Day == 1 ? NightAtPier : Day < Campaign.LastDay ? Turn : Feast;
             string victim = CuredToday ? null : Campaign.DrawVictim(Day, dead, random);
             if (victim != null)
             {
@@ -142,6 +146,17 @@ namespace Freyja.Prototype
             body.SetActive(false);
             panels.Dialogue.RegisterDeath(victim, Day);
         }
+
+        private void NightAtPier() =>
+            Next(() => scenes.Perform("M02_NoiteNoBote", Police.Sleep, null, Turn));
+
+        private void Landing() =>
+            Next(() => scenes.Perform("M05_Desembarque", null, null, () =>
+            {
+                Police.Reunite();
+                Police.Land();
+                scenes.StartPatrol(true);
+            }));
 
         private void Turn() => Next(() => dawn.Play(null, Day + 1 <= Campaign.LastDay, BeginDay, true));
 
@@ -166,7 +181,17 @@ namespace Freyja.Prototype
             }
             else panels.Dialogue.CloseCampaignLeads();
             string morning = Mornings[Day];
-            Action after = Day > Campaign.LastDay ? End : (Action)null;
+            if (Day > Campaign.LastDay)
+            {
+                Police.Leave();
+                scenes.StopPatrol();
+            }
+            Action after = Day switch
+            {
+                2 => Landing,
+                3 => () => scenes.StartPatrol(false),
+                _ => End
+            };
             if (Resources.Load<CinematicScript>("Cinematics/" + morning) == null)
             {
                 after?.Invoke();

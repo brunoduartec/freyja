@@ -195,8 +195,7 @@ namespace Freyja.Prototype
             officer.Watch(dt);
             partner.Watch(dt);
             Aim();
-            cap.Wear();
-            secondCap.Wear();
+            police.Wear();
             StartMotor();
         }
 

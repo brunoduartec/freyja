@@ -1,0 +1,209 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M05_Desembarque
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M05_Desembarque
+  duration: 19.5
+  fadeIn: 0.45
+  fadeOut: 0.55
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 362.7, y: 1.5, z: -57.16}
+  objective: 
+  clearRadius: 10
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Barco_Bater
+    Start: 7.95
+    Volume: 0.52
+  - Key: Passo_Madeira_2
+    Start: 12.42
+    Volume: 0.52
+  - Key: Passo_Madeira_2
+    Start: 13.23
+    Volume: 0.52
+  shots:
+  - Note: De volta ao cais
+    Start: 0
+    Eye: {x: -3.7, y: 1.6, z: -3.4}
+    EyeEnd: {x: -3.403, y: 1.4758, z: -3.094}
+    Focus: {x: -0.4, y: 0.22, z: 0}
+    FocusEnd: {x: -0.4, y: 0.22, z: 0}
+    Fov: 45
+    FovEnd: 45
+  - Note: Do continente
+    Start: 3.7
+    Eye: {x: -7.7, y: 2.65, z: -5.5}
+    EyeEnd: {x: -7.1239996, y: 2.4160001, z: -4.7746}
+    Focus: {x: -1.3, y: 0.05, z: 2.56}
+    FocusEnd: {x: -1.3, y: 0.05, z: 2.56}
+    Fov: 50
+    FovEnd: 50
+  - Note: O cabo e o motor
+    Start: 7.9
+    Eye: {x: -3.86, y: 1.08, z: 1.45}
+    EyeEnd: {x: -3.5612, y: 1.0152, z: 1.6363001}
+    Focus: {x: -0.54, y: 0.36, z: 3.52}
+    FocusEnd: {x: -0.54, y: 0.36, z: 3.52}
+    Fov: 40
+    FovEnd: 40
+  - Note: Dois em terra
+    Start: 11.2
+    Eye: {x: -3, y: 2.1, z: 1.4}
+    EyeEnd: {x: -2.6895, y: 1.9829999, z: 1.6115}
+    Focus: {x: 0.45, y: 0.8, z: 3.75}
+    FocusEnd: {x: 0.45, y: 0.8, z: 3.75}
+    Fov: 45
+    FovEnd: 45
+  - Note: "O bra\xE7o de Nuno"
+    Start: 13.18
+    Eye: {x: -0.35, y: 2.21, z: 6.3}
+    EyeEnd: {x: -0.22039999, y: 2.1182, z: 6.0993004}
+    Focus: {x: 1.09, y: 1.19, z: 4.07}
+    FocusEnd: {x: 1.09, y: 1.19, z: 4.07}
+    Fov: 39
+    FovEnd: 39
+  - Note: Outra vez pela manga
+    Start: 16.55
+    Eye: {x: 2, y: 1.6, z: 5.9}
+    EyeEnd: {x: 1.9397, y: 1.5568, z: 6.044}
+    Focus: {x: 1.33, y: 1.12, z: 7.5}
+    FocusEnd: {x: 1.33, y: 1.12, z: 7.5}
+    Fov: 42
+    FovEnd: 42
+  actors:
+  - Role: Nuno
+    Position: {x: 1.44, y: 0, z: 4.34}
+    Yaw: -113
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 919132149155446097, guid: 79f165db53c8e47b6ac5d4111b96ee0f, type: 3}
+    Role: Nuno
+    Position: {x: 0.12, y: 0.03, z: 0.06}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 1
+    Pitch: -30
+    KeepRotation: 0
+  beats:
+  - Role: Nuno
+    Start: 10.55
+    Kind: 9
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0
+    Seconds: 2.21
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.63, y: 1.34, z: 4.05}
+  - Role: Nuno
+    Start: 13
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.63, y: 1.34, z: 4.05}
+  - Role: Nuno
+    Start: 13.2
+    Kind: 6
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0
+    Seconds: 1.7
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.63, y: 1.34, z: 4.05}
+  - Role: Nuno
+    Start: 15.1
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 0
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.63, y: 1.34, z: 4.05}
+  lines:
+  - Speaker: Lara
+    Text: Nilo! Uma lancha!
+    Start: 0.24
+    Seconds: 1.87
+    Card: 0
+  - Speaker: Nuno
+    Text: "Com voc\xEAs dois, {hoje}."
+    Start: 2.25
+    Seconds: 2.38
+    Card: 0
+  - Speaker: Policial
+    Text: "\xC9 o bote. Olha a marca no motor."
+    Start: 8.12
+    Seconds: 2.6
+    Card: 0
+  - Speaker: Nuno
+    Text: "Perguntem da\xED mesmo!"
+    Start: 11.2
+    Seconds: 2.1
+    Card: 0
+  - Speaker: Nuno
+    Text: Mais dois, {hoje}.
+    Start: 13.28
+    Seconds: 1.89
+    Card: 0
+  - Speaker: Policial
+    Text: "Viu tr\xEAs jovens?"
+    Start: 15.2
+    Seconds: 1.49
+    Card: 0
+  - Speaker: Lara
+    Text: Dessa vez eu vi quem vinha.
+    Start: 16.8
+    Seconds: 2.35
+    Card: 0
+  glides: []
+  record:
+    Id: PatrulhaNoCais
+    Source: Nilo
+    Location: Cais
+    Text: "Dois policiais desceram da lancha. Um deles reconheceu a marca no motor
+      e perguntou por tr\xEAs jovens."
+    Testimony: 0
+    Lead: "Espere a dupla passar ou v\xE1 pelos fundos at\xE9 a escola."
+  live: 0
+  showHour: -1
