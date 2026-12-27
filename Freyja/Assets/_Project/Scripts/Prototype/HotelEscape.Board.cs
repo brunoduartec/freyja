@@ -212,7 +212,20 @@ namespace Freyja.Prototype
             var head = Bone(hero, HumanBodyBones.Head);
             float turn = 34 * Ease((age - .42f) / .34f) + 23 * Ease((age - 1.3f) / .42f);
             head.rotation = Quaternion.AngleAxis(-turn, Vector3.right) * head.rotation;
+            LayLeg(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftFoot);
+            LayLeg(HumanBodyBones.RightUpperLeg, HumanBodyBones.RightFoot);
             breno.Reach(false, Upstairs(.13f + .07f * Mathf.Cos(age * 22), 1.46f, .4f), Vector3.left, Vector3.up, 1, 77, 72);
+        }
+
+        // O clipe é de pé e deixa um joelho no ar. A manta foi modelada com as duas pernas no colchão (manta.py).
+        private void LayLeg(HumanBodyBones hip, HumanBodyBones ankle)
+        {
+            Transform thigh = Bone(hero, hip);
+            Vector3 along = Bone(hero, ankle).position - thigh.position;
+            float drop = Upstairs(0, .607f, 0).y - thigh.position.y;
+            Vector3 flat = Vector3.ProjectOnPlane(along, Vector3.up).normalized;
+            Vector3 level = flat * Mathf.Sqrt(along.sqrMagnitude - drop * drop) + Vector3.up * drop;
+            thigh.rotation = Quaternion.FromToRotation(along, level) * thigh.rotation;
         }
 
         // “Por aqui”: a mão sai do peito, abre para o lado com a palma para cima e chama com dois toques.

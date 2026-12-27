@@ -241,7 +241,7 @@ namespace Freyja.Prototype
             lara.Focus = warning ? corridor : face;
             if (bed)
             {
-                Frame(Upstairs(-4.14f + age * .07f, 1.19f, -1.79f), Upstairs(-2.6f, .878f + .1f * Ease((age - 1.4f) / 1.1f), -.55f), 56);
+                Frame(Upstairs(-4.12f + age * .07f, 1.25f, -1.9f), Upstairs(-2.83f, .84f + .1f * Ease((age - 1.4f) / 1.1f), -.55f), 56);
                 return;
             }
             Vector3 stand = Upstairs(-.24f + .06f * pull, 0, .04f);

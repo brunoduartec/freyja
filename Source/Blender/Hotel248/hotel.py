@@ -10,6 +10,7 @@ from random import Random
 import sys
 import bpy
 import bmesh
+import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -36,7 +37,7 @@ colors = dict(
     Tabua1='56484a', Tabua2='6e5652', Tabua3='66504b', Tabua4='77605b',
     Folha='386148', Lima='7d944b', Musgo='25504a', Rosa='c23364', Flor='ef5682',
     Tapete='8b283a', Vaso='ad5337', Telha='874436', Costa='40536a', Monte='32455b', Nuvem='52677c',
-    Branco='e6dcc2', Anil='2f5f93', Manta='c1c9c6', Listra='2a4a78', Vidraca='2b4c66', Tinta='7fa3ad', Ceu='c78f72',
+    Branco='e6dcc2', Anil='2f5f93', Manta='8ea2a8', Listra='2a4a78', Vidraca='2b4c66', Tinta='7fa3ad', Ceu='c78f72',
     TelaMar='2c5876', TelaSombra='2b2f3e', TelaPele='b9825f', TelaClara='d9d0ba',
     Pena='ece8dc', PenaCinza='8794a6', Bico='e2a23c'
 )
@@ -53,6 +54,8 @@ for name, color in colors.items():
     materials[name] = m
 
 verts, faces, slots, parts, rims = [], [], [], [], []
+# Faces de pano, com a normal suavizada entre elas.
+macias = set()
 SUBMERSO = -1.2
 morros, estacas = [], []
 # Estes revestimentos atravessam peças vizinhas, sem emenda. Os demais variam a cada peça.
@@ -106,7 +109,8 @@ def finish(name, origin=(0, 0, 0)):
         for i, p in enumerate(corner):
             normal += p.cross(corner[i-1])
         normal = normal.normalized() if normal.length > 1e-12 else Vector((0, 1, 0))
-        for uv in unwrap(corner, normal, axis, ou, ov):
+        # O pano traz o próprio mapa, que acompanha as dobras.
+        for uv in (axis if isinstance(axis, list) else unwrap(corner, normal, axis, ou, ov)):
             metres.extend(uv)
         for i in range(len(face)):
             inside.extend(rim[0][i] if rim else (0, 0))
@@ -115,6 +119,8 @@ def finish(name, origin=(0, 0, 0)):
     for layer, data in (('Metros', metres), ('Dentro', inside), ('Tamanho', size)):
         mesh.uv_layers.new(name=layer, do_init=False).data.foreach_set('uv', data)
     mesh.color_attributes.new('Tom', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', tones)
+    mesh.polygons.foreach_set('use_smooth', [i in macias for i in range(len(faces))])
+    macias.clear()
     assert not mesh.validate(), name
     # O contorno da câmera desenha o que está sob a água (mar em -0,85). Cortar abaixo do balanço das ondas e dos barcos.
     if min(v.co.z for v in mesh.vertices)+y < SUBMERSO:
@@ -169,6 +175,10 @@ def occlusion(reach=1.3, rays=18):
             corner = [at[i] for i in p.vertices]
             centre = sum(corner, Vector())/len(corner)
             n = p.normal
+            if p.use_smooth:
+                for k, i in zip(p.loop_indices, p.vertices):
+                    colors_now[4*k+1] = shade(at[i], mesh.vertices[i].normal)
+                continue
             widest = max((a-centre).length for a in corner)
             if widest < .24:
                 value = shade(centre, n)
@@ -254,6 +264,70 @@ def box(mat, x, y, z, w, h, d):
                         rims.append(([(size[u]*a_/cuts[u], size[v]*b/cuts[v]) for a_, b in grid], (size[u], size[v])))
 
 
+def drape(mat, grid, step, thick=0, lining=4):
+    """Pano em grade [linha ao longo de X, coluna ao longo de Z]. `mat` recebe a linha. Com espessura, ganha avesso e barra."""
+    rows, cols = grid.shape[:2]
+    top = len(verts)
+    verts.extend(map(tuple, grid.reshape(-1, 3).tolist()))
+
+    def face(ring, i, cells):
+        macias.add(len(faces))
+        faces.append(tuple(ring))
+        slots.append(mat(i))
+        parts.append(([(a*step, b*step) for a, b in cells], 0, 0, 1, .5))
+        rims.append(None)
+
+    def at(base, i, j):
+        return base+i*cols+j
+
+    for i in range(rows-1):
+        for j in range(cols-1):
+            cells = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]
+            face([at(top, *c) for c in cells], i, cells)
+    if not thick:
+        return
+    under = len(verts)
+    normal = np.cross(np.gradient(grid, axis=1), np.gradient(grid, axis=0))
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    verts.extend(map(tuple, (grid-normal*thick).reshape(-1, 3).tolist()))
+    for i in range(rows-1):
+        for j in range(cols-1):
+            # Só a faixa junto da barra aparece por baixo.
+            if min(i, j, rows-2-i, cols-2-j) < lining:
+                cells = [(i, j+1), (i+1, j+1), (i+1, j), (i, j)]
+                face([at(under, *c) for c in cells], i, cells)
+    edge = [(i, 0) for i in range(rows)]+[(rows-1, j) for j in range(1, cols)]
+    edge += [(i, cols-1) for i in range(rows-2, -1, -1)]+[(0, j) for j in range(cols-2, 0, -1)]
+    for a, b in zip(edge, edge[1:]+edge[:1]):
+        face([at(top, *b), at(top, *a), at(under, *a), at(under, *b)], min(a[0], b[0], rows-2), [b, a, a, b])
+
+
+def cushion(mat, x, z, half, layers, corner=.09, dent=None):
+    """Almofada de cantos redondos. `layers` traz altura e recuo da borda, de baixo para cima."""
+    ring = []
+    for a, (sx, sz) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        ring += [(sx*(half[0]-corner), sz*(half[1]-corner), cos(q), sin(q)) for q in ((a+k/4)*pi/2 for k in range(5))]
+    first = len(faces)
+    rings = []
+    for y, inset in layers:
+        fit = [max(.05, 1-inset/h) for h in half]
+        rings.append([(x+(cx+corner*c)*fit[0], y-(dent(x+(cx+corner*c)*fit[0], z+(cz+corner*d)*fit[1]) if dent else 0),
+                       z+(cz+corner*d)*fit[1]) for cx, cz, c, d in ring])
+    size, base = len(ring), len(verts)
+    verts.extend(p for r_ in rings for p in r_)
+    faces.append(tuple(range(base+size-1, base-1, -1)))
+    faces.append(tuple(range(len(verts)-size, len(verts))))
+    for i in range(base, len(verts)-size, size):
+        for j in range(size):
+            a, b = i+j, i+(j+1) % size
+            faces.append((a, b, b+size, a+size))
+    count = len(faces)-first
+    macias.update(range(first, len(faces)))
+    slots.extend([mat]*count)
+    parts.extend([(Vector((0, 0, 1)), .3, .1, 1, .5)]*count)
+    rims.extend([None]*count)
+
+
 def lathe(mat, x, z, profile, n=8, depth=1):
     loft(mat, [[(x+r*cos(i*tau/n), y, z+depth*r*sin(i*tau/n)) for i in range(n)]
                for y, r in profile])
@@ -309,23 +383,36 @@ def bedroom():
         rod('Ferro',(-4.16,.35,i*.105),(-4.16,1.095,i*.105),.016)
     for y in (.82,1.1):
         rod('Ferro',(-4.16,y,-.51),(-4.16,y,.51),.024)
-    for x,y,w,h,d in [(-3.1,.45,1.028,.08,.496),(-3.8,.59,.282,.06,.428)]:
-        loft('Linho',[[(x+w*s*a,y+h*t,z*d*s) for a,z in
-                        [(-1,-.8),(-.85,-1),(.85,-1),(1,-.8),(1,.8),(.85,1),(-.85,1),(-1,.8)]]
-                      for s,t in [(.84,-1),(1,-.1),(.84,1)]])
-    coords = [-3.42,-3.36,-3.32,-3.30,-3.25,-3.21,-3.19,-3.15,-2.98,-2.8,-2.68,
-              -2.63,-2.61,-2.56,-2.54,-2.48,-2.3,-2.17,-2.07,-2.04]
-    folds = []
-    for x in coords:
-        folds.append([(x+rand(-.012,.012),.554+dy+rand(-.008,.008),z) for z,dy in
-                      [(-.553,-.34),(-.546,-.15),(-.527,-.048),(-.455,0),(-.32,.226),
-                       (-.17,.339),(.21,.352),(.4,.024),(.51,-.04),(.539,-.29)]])
-    for i, (a,b) in enumerate(zip(folds,folds[1:])):
-        for j in range(len(a)-1):
-            poly('Listra' if i in (1,3,5,10,12,14) else 'Manta',[a[j],b[j],b[j+1],a[j+1]],True)
-    # A dobra fecha o pé da manta e encobre o calçado no plano do leito.
-    for a,b in zip(folds[-1],folds[-1][1:]):
-        poly('Manta',[a,b,(b[0],.43,b[2]),(a[0],.43,a[2])],True)
+    roll = [(1-cos(a*pi/8), sin(a*pi/8)) for a in range(5)]
+    cushion('Linho',-3.1,0,(1.028,.496),[(.37+.06*c,.06*(1-b)) for c,b in roll]
+            +[(.53-.06*c,.06*(1-b)) for c,b in reversed(roll)])
+    # O travesseiro cede sob a cabeça.
+    cushion('Linho',-3.83,0,(.285,.425),
+            [(.532,.10),(.54,.045),(.565,.008),(.60,0),(.635,.018),(.664,.055),(.683,.115),(.694,.19)],.1,
+            lambda x,z: .05*np.exp(-((x+3.86)**2+z*z)/.024))
+    # A manta caiu sobre o corpo em manta.py. Aqui ela ganha espessura, listras e a dobra do lençol no peito.
+    manta = np.load(src/'manta.npy').astype(float)
+    listras = {13,15,16,17,19,31,33,34,35,37}
+    drape(lambda i: 'Listra' if i in listras else 'Manta', manta, .034, .013)
+    side = np.cross(np.gradient(manta, axis=1), np.gradient(manta, axis=0))
+    side /= np.linalg.norm(side, axis=-1, keepdims=True)
+    hem = manta[0]-manta[1]
+    hem /= np.linalg.norm(hem, axis=-1, keepdims=True)
+    fold = [manta[0]-side[0]*.02, manta[0]+hem*.012-side[0]*.012, manta[0]+hem*.02+side[0]*.004]
+    wave = np.arange(manta.shape[1])
+    for k in range(8):
+        # A ponta do lençol não fica reta.
+        row = k/7*(6.3+.55*np.sin(wave*.31)+.3*np.sin(wave*.83+1))
+        low = np.minimum(row.astype(int), manta.shape[0]-2)
+        t = (row-low)[:,None]
+        lift = (.017+.005*np.sin(wave*.47+k*.9) if k<7 else np.full(len(wave),.004))[:,None]
+        fold.append(manta[low,wave]*(1-t)+manta[low+1,wave]*t+(side[low,wave]*(1-t)+side[low+1,wave]*t)*lift)
+    drape(lambda i: 'Linho', np.array(fold), .034)
+    # A cama antiga gastava estes sorteios. Mantê-los conserva a posição e o tom de tudo que vem depois.
+    for _ in range(400):
+        rng.random()
+    for _ in range(728):
+        acaso.random()
     finish('Cama')
     # Mochila de lona, com bolsos, alças e fivelas.
     x,z = -1.52,.92
