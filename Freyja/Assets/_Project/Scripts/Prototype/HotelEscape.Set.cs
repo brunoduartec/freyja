@@ -22,6 +22,8 @@ namespace Freyja.Prototype
 
         private void OnDestroy()
         {
+            if (purr.IsValid()) purr.Destroy();
+            ReleaseTrace();
             foreach (var obj in temporary) Destroy(obj);
         }
 
@@ -39,6 +41,7 @@ namespace Freyja.Prototype
             lamp.range = range;
             lamp.intensity = intensity * .22f;
             lamp.renderMode = LightRenderMode.ForcePixel;
+            if (color.r > color.b) lamps.Add((lamp, lamp.intensity));
             return lamp;
         }
 
@@ -57,6 +60,7 @@ namespace Freyja.Prototype
                     mats[i] = mat;
                 }
                 part.sharedMaterials = mats;
+                haunted.Add(part);
             }
         }
 
@@ -88,7 +92,10 @@ namespace Freyja.Prototype
             Lamp(At(-2.62f, 2.4f, 24.32f), blue, 6.3f, 3.1f);
             halo = Lamp(origin, blue, 4.5f, 0);
             flare = Lamp(origin, amber, 4, 0);
+            lamps.RemoveAt(lamps.Count - 1);
             Lamp(Upstairs(-.36f, 1.9f, -.77f), blue, 2.7f, 1.2f);
+            Shader.SetGlobalVector("_HotelOrigin", origin);
+            Shader.SetGlobalFloat(Awake_, .62f);
             var converted = new Dictionary<Material, Material>();
             foreach (var r in set.GetComponentsInChildren<Renderer>())
             {
@@ -104,14 +111,8 @@ namespace Freyja.Prototype
                     Material m = mats[i];
                     if (!converted.TryGetValue(m, out var copy))
                     {
-                        copy = Own(new Material(m));
+                        copy = Finish(m);
                         converted.Add(m, copy);
-                        if (m.name is "Chama" or "Vidro")
-                        {
-                            copy.EnableKeyword("_EMISSION");
-                            copy.SetColor("_EmissionColor", amber * (m.name == "Chama" ? 2.5f : .58f));
-                        }
-                        if (m.name.StartsWith("Tabua") || m.name.StartsWith("Laje")) copy.SetFloat("_Glossiness", .72f);
                     }
                     mats[i] = copy;
                 }
@@ -149,9 +150,8 @@ namespace Freyja.Prototype
             drops.gameObject.SetActive(true);
             drops.Play();
             BuildRope();
-            var hot = Own(new Material(set.Find("Mesa").GetComponent<Renderer>().sharedMaterial));
-            hot.EnableKeyword("_EMISSION");
-            hot.SetColor("_EmissionColor", amber * 2.8f);
+            var hot = Own(new Material(scenery));
+            hot.SetColor("_Glow", amber * 2.8f);
             for (int i = 0; i < sparks.Length; i++)
             {
                 var spark = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -167,6 +167,7 @@ namespace Freyja.Prototype
             gunshot = Load("Disparo");
             motor = Load("Arranque");
             impact = Load("Impacto");
+            Liven(set);
         }
 
         private Transform sheen;
@@ -178,6 +179,13 @@ namespace Freyja.Prototype
         {
             sinkRate -= .62f * weight;
             heelRate -= 46 * weight;
+            for (int side = -1; side <= 1; side += 2)
+                for (int i = -1; i <= 1; i++)
+                {
+                    Vector3 at = boat.TransformPoint(side * .82f, 0, i * .8f);
+                    at.y = origin.y - .8f;
+                    spray.Splash(at, .5f * weight, 7);
+                }
         }
 
         private void FloatBoat(Vector3 castOff, float dt)
@@ -211,6 +219,9 @@ namespace Freyja.Prototype
             halo.transform.position = pos + Vector3.up;
             halo.intensity = woman.gameObject.activeSelf ? 1.12f + bob * .18f : 0;
             UpdateMist(pos);
+            Stir(Time.deltaTime);
+            ShineLamps();
+            TraceWoman();
             float localZ = pos.z - origin.z;
             // Não desenhar uma mancha plana flutuando acima da escada.
             sheen.gameObject.SetActive(localZ <= Top || localZ >= Bottom);
@@ -219,7 +230,7 @@ namespace Freyja.Prototype
             float t = beat == Beat.Board ? age : -1;
             PoseRope(t, ropeNear, ropeFar, Time.deltaTime);
             float burst = t < Hit ? t - Shot : t - Hit;
-            Vector3 at = t < Hit ? gun.TransformPoint(0, .065f, .19f) : engine.TransformPoint(.19f, .17f, -.21f);
+            Vector3 at = t < Hit ? gun.TransformPoint(0, .065f, .19f) : engine.Vent;
             flare.transform.position = at;
             flare.intensity = burst < 0 ? 0 : 4.5f * Mathf.Clamp01(1 - burst * 6);
             for (int i = 0; i < sparks.Length; i++)

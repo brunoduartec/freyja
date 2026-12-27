@@ -11,6 +11,7 @@ Shader "Freyja/Fumaca"
         _Drift ("Arrasto do vento (m)", Float) = 2.6
         _Size ("Raio do tufo (m)", Float) = 0.58
         _Least ("Menor tufo (m)", Float) = 0.045
+        _Blow ("Vendaval próprio (m, na vida do tufo)", Vector) = (0, 0, 0, 0)
     }
     CGINCLUDE
     #include "UnityCG.cginc"
@@ -21,6 +22,7 @@ Shader "Freyja/Fumaca"
     static const float FadeIn = 1.2, FadeOut = 1.6;
     fixed4 _Light, _Shade;
     float _Life, _Rise, _Drift, _Size, _Least;
+    float4 _Blow;
     float4 _FreyjaWind, _FreyjaWindGust;
     float4 _FumacaNilo; // centro do corpo e raio que fica livre à frente dele
 
@@ -69,6 +71,7 @@ Shader "Freyja/Fumaca"
         center.y += _Rise * lerp(.7, 1, flow.z) * age * (1.45 - .45 * age);
         float gust = 1 + .3 * sin(_FreyjaWind.w - age * 2.4) * _FreyjaWindGust.y;
         center.xz += _FreyjaWind.xy * _FreyjaWind.z * _Drift * gust * age * age;
+        center += _Blow.xyz * age * (.6 + .4 * age);
         float sway = 6.2832 * (chance.y + age * .7);
         float2 aside = float2(sin(sway), cos(sway)) * .95 * _Size * age * flow.z;
         center.xz += aside;

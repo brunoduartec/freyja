@@ -145,23 +145,105 @@ namespace Freyja.Prototype
                 return color.r > color.b * 1.12f;
             }
             var all = mesh.triangles;
-            List<int> cloth = new List<int>(all.Length), body = new List<int>(all.Length / 3);
+            List<int> cloth = new List<int>(all.Length), body = new List<int>(all.Length / 3), sleeve = new List<int>();
+            // O morador usa manga curta. O antebraço nu vira manga, no tom médio do pano do braço.
+            bool[] Under(HumanBodyBones a, HumanBodyBones b)
+            {
+                var set = new bool[bones.Length];
+                for (int i = 0; i < bones.Length; i++)
+                    set[i] = bones[i] && !hand[i] && (bones[i].IsChildOf(actor.Bone(a)) || bones[i].IsChildOf(actor.Bone(b)));
+                return set;
+            }
+            bool[] fore = Under(HumanBodyBones.LeftLowerArm, HumanBodyBones.RightLowerArm), arm = Under(HumanBodyBones.LeftUpperArm, HumanBodyBones.RightUpperArm);
+            Color tone = Color.black;
+            int samples = 0;
             for (int i = 0; i < all.Length; i += 3)
             {
-                var part = Bare(all[i], all[i + 1], all[i + 2]) ? body : cloth;
+                int a = all[i], b = all[i + 1], c = all[i + 2];
+                float forearm = Share(a, fore) + Share(b, fore) + Share(c, fore);
+                bool bare = Bare(a, b, c);
+                var part = bare ? body : forearm >= 1.5f ? sleeve : cloth;
                 for (int k = 0; k < 3; k++) part.Add(all[i + k]);
+                if (bare || forearm > .3f || Share(a, arm) + Share(b, arm) + Share(c, arm) < 2.4f) continue;
+                Vector2 at = (uv[a] + uv[b] + uv[c]) / 3;
+                Color pixel = colors[Mathf.Clamp((int)(Mathf.Repeat(at.y, 1) * size), 0, size - 1) * size + Mathf.Clamp((int)(Mathf.Repeat(at.x, 1) * size), 0, size - 1)];
+                tone += pixel.linear;
+                samples++;
             }
-            mesh.subMeshCount = 2;
+            mesh.subMeshCount = 3;
             mesh.SetTriangles(cloth, 0, false);
             mesh.SetTriangles(body, 1, false);
+            mesh.SetTriangles(sleeve, 2, false);
             skin.sharedMesh = mesh;
             var uniform = Own(new Material(original) { color = new Color(.24f, .34f, .56f) });
+            var plainCloth = Own(new Material(uniform) { mainTexture = null });
+            tone = tone / Mathf.Max(1, samples) * uniform.color.linear;
+            tone.a = 1;
+            plainCloth.color = tone.gamma;
             if (plain)
             {
                 uniform.mainTexture = null;
-                uniform.color = new Color(.09f, .14f, .27f);
+                plainCloth.color = uniform.color = new Color(.09f, .14f, .27f);
             }
-            skin.sharedMaterials = new[] { uniform, original };
+            skin.sharedMaterials = new[] { uniform, original, plainCloth };
+            var trim = Own(new Material(plainCloth) { color = plainCloth.color * .55f });
+            for (int side = 0; side < 2; side++)
+            {
+                var lower = actor.Bone(side == 0 ? HumanBodyBones.LeftLowerArm : HumanBodyBones.RightLowerArm);
+                int from = System.Array.IndexOf(bones, lower), to = System.Array.IndexOf(bones, side == 0 ? left : right);
+                if (from >= 0 && to >= 0) Cuff(lower, mesh.bindposes[from], mesh.bindposes[to], vertices, weights, hand, trim);
+            }
+        }
+
+        // Punho da farda. Contorna o pulso medido na malha e cobre a emenda entre a manga e a pele.
+        private void Cuff(Transform lower, Matrix4x4 bind, Matrix4x4 handBind, Vector3[] vertices, BoneWeight[] weights, bool[] hand, Material cloth)
+        {
+            const int sides = 14;
+            Vector3 end = (bind * handBind.inverse).MultiplyPoint3x4(Vector3.zero);
+            float length = end.magnitude;
+            Vector3 axis = end / length, u = Vector3.Cross(axis, Mathf.Abs(axis.y) < .8f ? Vector3.up : Vector3.right).normalized, v = Vector3.Cross(axis, u);
+            var girth = new float[sides];
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                Vector3 p = bind.MultiplyPoint3x4(vertices[i]);
+                float along = Vector3.Dot(p, axis) / length;
+                Vector3 off = p - axis * (along * length);
+                if (along < .74f || along > .98f || off.magnitude > length * .4f) continue;
+                int k = Mathf.RoundToInt(Mathf.Repeat(Mathf.Atan2(Vector3.Dot(off, v), Vector3.Dot(off, u)) / (2 * Mathf.PI), 1) * sides) % sides;
+                girth[k] = Mathf.Max(girth[k], off.magnitude);
+            }
+            float widest = Mathf.Max(girth);
+            if (widest <= 0) return;
+            var smooth = new float[sides];
+            for (int k = 0; k < sides; k++)
+                smooth[k] = Mathf.Max(widest * .72f, Mathf.Max(girth[k], .5f * (girth[(k + 1) % sides] + girth[(k + sides - 1) % sides])));
+            var rings = new[] { (.76f, 1.02f), (.775f, 1.13f), (1.03f, 1.17f), (1.045f, .8f) };
+            var points = new List<Vector3>();
+            for (int r = 0; r + 1 < rings.Length; r++)
+                for (int k = 0; k < sides; k++)
+                {
+                    Vector3 At_(int ring, int side)
+                    {
+                        side %= sides;
+                        float angle = side * 2 * Mathf.PI / sides;
+                        return axis * (rings[ring].Item1 * length) + (u * Mathf.Cos(angle) + v * Mathf.Sin(angle)) * (smooth[side] * rings[ring].Item2);
+                    }
+                    Vector3 a = At_(r, k), b = At_(r, k + 1), c = At_(r + 1, k + 1), d = At_(r + 1, k);
+                    points.AddRange(new[] { a, b, c, a, c, d });
+                }
+            // Fora para fora, seja qual for a mão do osso.
+            Vector3 centre = axis * (.9f * length), first = Vector3.Cross(points[7 * 6 + 1] - points[7 * 6], points[7 * 6 + 2] - points[7 * 6]);
+            bool inward = Vector3.Dot(first, points[7 * 6] - centre) < 0;
+            var order = new int[points.Count];
+            for (int i = 0; i < order.Length; i++) order[i] = inward ? i / 3 * 3 + 2 - i % 3 : i;
+            var mesh = Own(new Mesh { name = "Punho" });
+            mesh.SetVertices(points);
+            mesh.triangles = order;
+            mesh.RecalculateNormals();
+            var item = new GameObject("Punho", typeof(MeshFilter), typeof(MeshRenderer)) { layer = lower.gameObject.layer };
+            item.transform.SetParent(lower, false);
+            item.GetComponent<MeshFilter>().sharedMesh = mesh;
+            item.GetComponent<MeshRenderer>().sharedMaterial = cloth;
         }
     }
 }

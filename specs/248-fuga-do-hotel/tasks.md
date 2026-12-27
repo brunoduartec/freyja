@@ -7,6 +7,8 @@
 - [x] T005 [US1] Estender a fuga pelos quartos e pela recepção em Source/Blender/Hotel248/hotel.py e HotelEscape.cs. Acrescentar a fumaça em HotelEscape.Mist.cs e Resources/Hotel248/FumacaAzul.shader.
 - [x] T006 [US1] Pôr o hotel sobre o próprio píer e detalhar o exterior, a pedido do usuário em 27/12 (“A parte de fora está muito simples. O hotel é em no pier”). Fontes em Source/Blender/Hotel248/fachada.py e porto.py, água em Resources/Hotel248/Enseada.shader.
 - [x] T007 [US1] Refazer a encenação do elenco, a pedido do usuário em 27/12 (“A qualidade da animação está muito robótica”, “Quando ele embarca o remo dobrou”, quepe desproporcional e “cabelo furando”). HotelActor.cs, HotelEscape.Board.cs, HotelEscape.Rope.cs, HotelEscape.Cap.cs e Editor/Hotel248/HotelCastBuilder.cs.
+- [x] T008 [US1] Atender à segunda avaliação do usuário em 27/12: aviso na fala de Lara, motor na popa em todas as cenas e fumegando na ilha, remo nas mãos de Nilo até cair, traineiras com popa. OutboardMotor.cs, StormOar.cs, SeaSpray.cs, BoatPassenger.cs, OpeningSequence.cs e Editor/Hotel248/MotorBuilder.cs.
+- [x] T009 [US1] Dar textura e vida ao hotel e ao píer (“está tudo muito chapado, sem textura. Tem que ter mais vida”). Source/Blender/Hotel248/texturas.py e vida.py, Resources/Hotel248/Cenario.shader, HotelEscape.Finish.cs e HotelEscape.Life.cs.
 
 ## Evidência de 27/12/2026
 
@@ -17,6 +19,7 @@
 - T005. [24 capturas da revisão](../../output/Hotel248/AndarSuperior/index.html). Em Play Mode com teclado e controle simulados, o trio parou, voltou alguns degraus e seguiu do andar superior à recepção e ao corredor externo. No último teste com controle foram 58,49 m de avanço, de y=4 a y=0. A fumaça teve até 44 partículas ao redor do xale e 26 no rastro. A tempestade tocou uma vez (6,60 s) e o resgate iniciou sem o hotel ativo. O Editor repetiu a exceção de SearchInit na entrada do Play Mode, sem novos erros durante a execução.
 - T006. [29 capturas do exterior](../../output/Hotel248/Pier/index.html). Hotel.fbx com 30 malhas e 151.782 triângulos. Última passada com controle simulado: 58,52 m, volta na escada, uma tempestade de 6,60 s e resgate sem o palco do hotel. A passada com teclado foi feita antes do corte das malhas submersas e da mudança final dos varais, sem mexer em código de entrada depois dela. Esc no quarto levou à tempestade. No Editor, quadro médio de 6,9 ms durante o hotel e pior de 145 ms, com as capturas de tela incluídas. Única exceção: a do SearchInit, ao entrar em Play Mode.
 - T007. [Vídeo de 1080p com som](../../output/Hotel248/Video/Abertura-1080p-leve.mp4), do quarto à ilha. Play Mode do quarto ao resgate, com volta na escada. Controle: 58,60 m, quadro médio de 8,4 ms e pior de 146 ms, com capturas. Teclado: 58,44 m, 8,2 ms e 57 ms. Nas duas, uma tempestade de 6,6 s e nenhum palco do hotel na ilha. Esc no quarto levou à tempestade. O pé apoiado desliza de 20% a 27% do avanço. A calibração mostrou de 22% a 25% para os mesmos clipes na velocidade exata, então o resto é do clipe. Única exceção no Console: a do SearchInit. Mãos, punhos, nucas e quepes conferidos de perto, inclusive com a cabeça baixa na mira.
+- T008 e T009. [Vídeo de 1080p com som](../../output/Hotel248/Video/Abertura-1080p-leve.mp4) refeito, conferido por quadros do quarto ao resgate. Play Mode com volta na escada. Controle: 58,46 m, quadro médio de 10,0 ms e pior de 179 ms, com capturas. Teclado: 58,49 m, 9,3 ms e 84 ms. Nas duas, uma tempestade de 6,6 s, resgate iniciado e nenhum palco do hotel na ilha. Esc no quarto levou à tempestade. O quadro médio subiu de 8,2–8,4 ms para 9,3–10,0 ms, com o cenário em 243.533 triângulos e as sombras. Lara agora espera a folha da porta passar antes de entrar. Única exceção no Console: a do SearchInit. Mac no mudo, sem avaliação auditiva.
 
 ## Passagem para o Codex · 27/12/2026
 
@@ -37,9 +40,21 @@ Depois do vídeo, o usuário achou a animação robótica. O Claude Code refez a
 - Quepe novo, oval, em Source/Blender/Prologo248/figurino.py. HotelEscape.Cap.cs assenta o cabelo sob o aro e separa farda, pele e cabelo. Por isso Artur e RaulMarcal estão com `isReadable: 1`. Alterar só essa linha do .meta: salvar pelo ModelImporter congela o esqueleto e muda a escala do avatar.
 - Nada de posicionar pés na escada (decisão do usuário em 23/12).
 
+Na segunda avaliação (T008 e T009), o Claude Code mexeu também na tempestade, na chegada e no cenário:
+
+- O motor é um prefab, `Resources/Hotel248/Motor`, montado por `OutboardMotor.Mount` no bote do palco e no bote atracado. `Freyja/Hotel 248/Montar motor e remo` refaz os prefabs a partir de Source/Blender/Prologo248/motor.py. A caixa “Motor” de Detalhes.fbx não é mais usada.
+- O casco da tempestade é BoteUmRemo.fbx, sem o remo de bombordo, que virou RemoDoBote.fbx. Os dois saem de Source/Blender/Barcos/danificar_bote.py, junto com o casco avariado da ilha. StormOar.cs tem os tempos (`Snag`, `LeftSlip`, `Lost`).
+- hotel.py grava na malha três UVs e a cor de vértice (tom, oclusão, sorteio). Uma cor nova em `colors` precisa de um caso em HotelEscape.Finish.cs, senão vira tecido. `--sem-sombra` pula a oclusão.
+- Texturas em pixels saem de `python3 texturas.py`. Importação: ponto, sem sRGB, sem compressão.
+- Todo shader opaco próprio precisa declarar `_SrcBlend` = 1, `_DstBlend` = 0 e `_ZWrite` = 1. No Unity 6 o passe interno de `_CameraDepthNormalsTexture` lê os três do material. Sem eles o objeto grava zeros, perde contorno e sombra de contato, e o que está atrás aparece riscado por cima. Era a causa do contorno submerso, agora corrigida em Cenario.shader e Enseada.shader. Pelo texto, também não declaram: Gruta, LagoDaGruta, Mirante, PierCord, BloodPool e CoastalGrass, entre outros. Não testei nem mexi neles.
+- A mulher é transparente e entra na mesma textura por CommandBuffer (`TraceWoman`, em HotelEscape.Mist.cs).
+- As gaivotas pousam nas alturas que hotel.py imprime em “Estacas”. Não usar a de (3,91, 22): tapa o motor na hora do tiro.
+- Objeto com nome `Balanca_…` balança no próprio pivô e leva a luz junto. Bandeirinhas, bandeira e cortinas são malhas geradas em HotelEscape.Life.cs.
+- `_HotelLamps` alimenta o reflexo no piso, com até 19 lampiões e a mulher. Os que passarem disso iluminam, mas não refletem.
+
 Em aberto:
 
-- Causa do contorno submerso. Em `BuiltinRenderTextureType.DepthNormals` os pixels de água saem zerados, embora Enseada seja Opaque. O corte das malhas resolve o que se vê, não a causa.
+- Travessia do quarto dia (M09): usa Barco_Pescador, com proa nas duas pontas, no lugar do bote dos três. Não tem motor. Trocar o casco exige refazer bancos, remos e colisão da missão.
 - Mixagem ainda não ouvida. Mac no mudo em todos os testes.
 - Avaliação do usuário sobre o exterior e a nova encenação.
 

@@ -1,6 +1,13 @@
 Shader "Freyja/Enseada"
 {
-    Properties { _Origin ("Referência do cais", Vector) = (0,0,0,0) }
+    Properties
+    {
+        _Origin ("Referência do cais", Vector) = (0,0,0,0)
+        // Lidos pelo passe interno de _CameraDepthNormalsTexture. Sem eles, a água sai zerada.
+        [HideInInspector] _SrcBlend ("", Float) = 1
+        [HideInInspector] _DstBlend ("", Float) = 0
+        [HideInInspector] _ZWrite ("", Float) = 1
+    }
     SubShader
     {
         Tags { "RenderType"="Opaque" }

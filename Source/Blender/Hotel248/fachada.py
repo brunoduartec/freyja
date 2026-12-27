@@ -179,7 +179,7 @@ def fachada():
             lathe('Vaso',1.72,z+.25*s,[(10.65,.194),(10.92,.145),(10.961,.174),(11.046,.182)])
     finish('Telhado')
 
-    # Mirante octogonal do hotel e bandeirola no remate.
+    # Mirante octogonal do hotel. A bandeira do mastro tremula em HotelEscape.Life.
     x,z = 2.7,5.9
     for mat,perfil in [('Cal',[(7.861,1.11),(9.074,1.11)]),
                        ('Pinho',[(8.953,1.181),(9.114,1.181),(9.213,.964)]),
@@ -195,9 +195,6 @@ def fachada():
         rod('Ouro',ponto(1.161,10.458),ponto(.676,10.874),.036)
         rod('Ouro',ponto(.676,10.874),ponto(.122,11.587),.036)
     rod('Bronze',(x,11.556,z),(x,12.86,z),.038)
-    for j,m in enumerate(('Tapete','Marfim','Tapete')):
-        poly(m,[(x,12.721-j*.217,z),(x,12.506-j*.217,z),
-                (x+1.379,12.385-j*.159,z-.406),(x+1.379,12.54-j*.159,z-.406)],True)
     finish('Mirante_do_hotel')
 
     # Azulejo figurativo e boia presos à parede voltada para os arcos.
