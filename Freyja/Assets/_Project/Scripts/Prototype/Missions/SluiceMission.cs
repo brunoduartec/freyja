@@ -47,6 +47,10 @@ namespace Freyja.Prototype.Missions
         /// <summary>A corrente prende cada comporta à vizinha: girar uma mexe nas duas ou nas três.</summary>
         internal static bool Moves(int crank, int gate) => Mathf.Abs(crank - gate) <= 1;
 
+        // A primeira comporta girada marca o começo: daí em diante, a horta fica livre.
+        internal override QuietZone? Quiet => !active || !Near(new Vector3(Lanes[1], High, GateZ), 14f) ? (QuietZone?)null
+            : new QuietZone(new Vector3(Lanes[1], High, GateZ), 12f, searched);
+
         internal override MissionMeter? Meter => !active || !Near(new Vector3(Lanes[1], High, GateZ), 7.5f) ? (MissionMeter?)null
             : new MissionMeter("Item_" + Crank, Wet >= 0 ? "A água chegou ao canteiro" : OpenCount == 0 ? "Ramais abertos: nenhum" : OpenCount == 1 ? "A água está chegando" : $"Água dividida em {OpenCount}",
                 share: OpenCount == 0 ? 0f : 1f / OpenCount);
@@ -140,7 +144,8 @@ namespace Freyja.Prototype.Missions
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
             : searched && !Dialogue.Has(Crank) ? CompanionHints.Make("M07-manivela", CompanionHints.Says("Breno", "No galpão do cais tem uma bancada cheia de ferro. Deve ter manivela lá."))
             : CompanionHints.Make("M07-comportas", CompanionHints.Says("Lara", "Olha a corrente. Mexeu numa, a vizinha vai junto."),
-                CompanionHints.Says("Breno", "É pouca água. Se dividir, não chega em lugar nenhum."));
+                CompanionHints.Says("Breno", "É pouca água. Se dividir, não chega em lugar nenhum."),
+                CompanionHints.Says("Lara", "De manhã os dois esperam o barco no píer. A horta fica livre."));
 
         // As comportas
 

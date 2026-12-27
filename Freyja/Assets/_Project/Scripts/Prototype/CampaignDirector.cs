@@ -181,11 +181,6 @@ namespace Freyja.Prototype
             }
             else panels.Dialogue.CloseCampaignLeads();
             string morning = Mornings[Day];
-            if (Day > Campaign.LastDay)
-            {
-                Police.Leave();
-                scenes.StopPatrol();
-            }
             Action after = Day switch
             {
                 2 => Landing,
@@ -198,8 +193,24 @@ namespace Freyja.Prototype
                 return;
             }
             // No último amanhecer, a travessia é de Nilo; a cena de Vítor e Ivo vem depois dela.
-            if (Day > Campaign.LastDay) scenes.Missions.Get<Missions.CrossingMission>().Open(() => Next(() => scenes.Perform(morning, null, null, after)));
+            if (Day > Campaign.LastDay) Farewell(() => scenes.Missions.Get<Missions.CrossingMission>().Open(() => Next(() => scenes.Perform(morning, null, null, after))));
             else Next(() => scenes.Perform(morning, null, null, after));
+        }
+
+        /// <summary>A dupla sai para a costa oposta antes da travessia. Vista ou pulada, os dois deixam a conta uma vez só.</summary>
+        private void Farewell(Action cross)
+        {
+            scenes.StopPatrol();
+            if (!Police.Present)
+            {
+                cross();
+                return;
+            }
+            Next(() => scenes.Perform("M09_PartidaPolicial", () =>
+            {
+                Police.Leave();
+                cross();
+            }));
         }
 
         // A festa só junta a vila se Nilo souber por que a mesa importa (M08).

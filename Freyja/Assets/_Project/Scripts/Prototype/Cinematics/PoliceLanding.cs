@@ -9,6 +9,7 @@ namespace Freyja.Prototype.Cinematics
     [DefaultExecutionOrder(465)]
     internal sealed class PoliceLanding : MonoBehaviour
     {
+        internal const string Night = "M02_NoiteNoBote", Arrival = "M05_Desembarque", Departure = "M09_PartidaPolicial";
         private CinematicTake take;
         private HotelActor nilo, lara, breno;
         private CampaignDirector campaign;
@@ -17,7 +18,7 @@ namespace Freyja.Prototype.Cinematics
         private Transform hull, launch, bagL, bagB, motor;
         private LineRenderer cord;
         private Material twine;
-        private bool night;
+        private bool night, leaving;
         private Vector3 berth;
         private float swell;
         private float TimeInShot => take.Elapsed;
@@ -25,11 +26,14 @@ namespace Freyja.Prototype.Cinematics
         private float Ramp(float start, float length) => Mathf.SmoothStep(0, 1, (TimeInShot - start) / length);
         private static Vector3 Head(HotelActor a) => a.Bone(HumanBodyBones.Head).position;
 
-        internal static PoliceLanding Begin(CinematicTake take, IslandInterfacePanels panels, OpeningSequence opening, CampaignDirector campaign, bool night)
+        internal static bool Directs(string scene) => scene is Night or Arrival or Departure;
+
+        internal static PoliceLanding Begin(CinematicTake take, IslandInterfacePanels panels, OpeningSequence opening, CampaignDirector campaign)
         {
             var stage = new GameObject(take.Script.Id).AddComponent<PoliceLanding>();
             stage.transform.position = take.Script.Anchor;
-            stage.night = night;
+            stage.night = take.Script.Id == Night;
+            stage.leaving = take.Script.Id == Departure;
             stage.campaign = campaign;
             stage.take = take;
             stage.Setup(panels, opening);
@@ -53,17 +57,9 @@ namespace Freyja.Prototype.Cinematics
             take.Hide(opening.Berth.transform);
             foreach (var c in Physics.OverlapSphere(At(0, .55f, 0), .38f))
                 if (c.name.StartsWith("pier_corda_de_guarda")) take.Hide(c.transform);
-            hull = Boat(opening, false);
-            var props = Resources.Load<GameObject>("Hotel248/Detalhes").transform;
-            motor = Instantiate(props.Find("Motor"), hull);
-            motor.localPosition = new Vector3(0, .68f, -1.42f);
-            cord = gameObject.AddComponent<LineRenderer>();
-            twine = new Material(Resources.Load<Shader>("PierCord"));
-            cord.sharedMaterial = twine;
-            cord.textureMode = LineTextureMode.Tile;
-            cord.positionCount = 16;
-            cord.widthMultiplier = .037f;
-            cord.useWorldSpace = true;
+            hull = Boat(opening);
+            motor = PoliceDock.Motor(hull);
+            cord = PoliceDock.Cord(gameObject, out twine);
             if (night)
             {
                 bagL = Pack();
@@ -74,30 +70,40 @@ namespace Freyja.Prototype.Cinematics
             }
             else
             {
-                launch = Boat(opening, true);
+                launch = PoliceDock.Launch(transform, opening);
                 nuno = take.Actor("Nuno").transform;
                 foreach (var c in Physics.OverlapSphere(At(0, .5f, 3.6f), .27f))
                     if (c.name.StartsWith("pier_corda_de_guarda")) take.Hide(c.transform);
                 pair = new PoliceCast(transform, dialogue.OfficerTemplate, dialogue.HarbourMaster);
-                pair.First.Place(At(-2, -1, 3), 90);
-                pair.Second.Place(At(-2, -1, 4), 90);
+                pair.First.Place(leaving ? BoardFirst : At(-2, -1, 3), leaving ? 60 : 90);
+                pair.Second.Place(leaving ? BoardSecond : At(-2, -1, 4), 90);
+                if (leaving)
+                {
+                    Watchers();
+                    return;
+                }
                 nilo.Place(At(1.43f, 0, .38f), -90);
                 lara.Place(berth + new Vector3(.23f, .6f, .4f), 90);
                 breno.Place(berth + new Vector3(-.23f, .6f, -.45f), 90);
             }
         }
 
-        private Transform Boat(OpeningSequence opening, bool police)
+        private Vector3 BoardFirst => At(.74f, 0, 3.36f);
+        private Vector3 BoardSecond => At(.62f, 0, 4.62f);
+
+        // Atrás de Nuno, na mesma fila do desembarque.
+        private void Watchers()
+        {
+            nilo.Place(At(1.15f, 0, 7.84f), 200);
+            lara.Place(At(1.8f, 0, 7.67f), 215);
+            breno.Place(At(.47f, 0, 8.07f), 190);
+        }
+
+        private Transform Boat(OpeningSequence opening)
         {
             var vessel = Instantiate(opening.Vessel, transform);
             foreach (var passenger in vessel.GetComponentsInChildren<BoatPassenger>(true))
                 passenger.gameObject.SetActive(false);
-            if (police)
-            {
-                vessel.Find("Casco").GetComponent<MeshFilter>().sharedMesh = opening.Intact;
-                var engine = Instantiate(motor, vessel, false);
-                engine.localPosition = motor.localPosition;
-            }
             vessel.gameObject.SetActive(true);
             return vessel;
         }
@@ -119,17 +125,11 @@ namespace Freyja.Prototype.Cinematics
             float dt = Time.deltaTime;
             SeaSwell.Float(hull, berth, Quaternion.identity, swell, Time.timeSinceLevelLoad);
             if (night) Bedtime(dt);
+            else if (leaving) Depart(dt);
             else Arrive(dt);
         }
 
-        private void Tie(Vector3 a, Vector3 b)
-        {
-            for (int i = 0; i < cord.positionCount; i++)
-            {
-                float u = i / (cord.positionCount - 1f);
-                cord.SetPosition(i, Vector3.Lerp(a, b, u) + Vector3.down * (.45f * u * (1 - u)));
-            }
-        }
+        private void Tie(Vector3 a, Vector3 b) => PoliceDock.Hang(cord, a, b);
 
         private void Bedtime(float dt)
         {
@@ -219,7 +219,61 @@ namespace Freyja.Prototype.Cinematics
                 ref var line = ref take.Lines[i];
                 if (line.Start <= TimeInShot && line.Text.Contains("{hoje}"))
                     line.Text = line.Text.Replace("{hoje}", campaign.CountOnLand);
+                // Sem a conversa da véspera, o relato veio da tripulação do barco de mantimentos.
+                if (line.Text.Contains("{relato}"))
+                    line.Text = line.Text.Replace("{relato}", campaign.Police.Tipped ? "o Vítor" : "a tripulação do abastecimento");
             }
+        }
+
+        private const float Aboard = 4.1f, Untie = 7.2f, Underway = 9.1f;
+
+        // Os dois embarcam juntos, soltam o cabo e saem para o mar aberto. Nuno desconta quando a lancha já vai longe.
+        private void Depart(float dt)
+        {
+            float t = TimeInShot;
+            if (t >= 11.9f && campaign.Police.Present) campaign.Police.Leave();
+            Count();
+            float turn = Ramp(Underway, 3.4f), way = Mathf.Max(0, t - Underway - .4f);
+            var at = berth + PoliceDock.Beside + new Vector3(-.55f * Ramp(Untie + .7f, 1.5f) - .42f * way * way, 0, .16f * way);
+            SeaSwell.Float(launch, at, Quaternion.Euler(0, 180 + 84 * turn, 0), swell, Time.timeSinceLevelLoad);
+            StepAboard(pair.First, -.25f, .48f, Aboard, BoardFirst, dt);
+            StepAboard(pair.Second, .23f, -.56f, Aboard + .95f, BoardSecond, dt);
+            foreach (var officer in new[] { pair.First, pair.Second })
+            {
+                officer.Focus = t < Untie ? nuno.position + Vector3.up * 1.55f : (Vector3?)null;
+                officer.Watch(dt);
+            }
+            float loose = Ramp(Untie, .8f);
+            cord.enabled = loose < 1;
+            if (cord.enabled)
+            {
+                var post = At(PoliceDock.Post.x, PoliceDock.Post.y, PoliceDock.Post.z);
+                var hand = pair.Second.Bone(RightHand).position;
+                pair.Second.Reach(false, post, Vector3.right, Vector3.up, Ramp(Untie - .9f, .7f) * (1 - loose), 35, 44);
+                Tie(launch.TransformPoint(PoliceDock.Cleat), Vector3.Lerp(post, hand, loose));
+            }
+            foreach (var friend in new[] { nilo, lara, breno })
+            {
+                friend.Focus = launch.position + Vector3.up;
+                friend.Watch(dt);
+            }
+            pair.Wear();
+        }
+
+        private void StepAboard(HotelActor person, float side, float z, float start, Vector3 from, float dt)
+        {
+            float walk = Ramp(start, .95f), go = Ramp(start + .9f, 1.04f);
+            var seat = launch.TransformPoint(side, .61f, z);
+            if (go >= 1)
+            {
+                // A bordo, o corpo acompanha o casco sem andar.
+                person.Play("Crouch", .54f, .9f);
+                person.Place(seat, launch.eulerAngles.y);
+                return;
+            }
+            var edge = At(.25f, 0, side < 0 ? 3.33f : 3.95f);
+            person.Move(Vector3.Lerp(Vector3.Lerp(from, edge, walk), seat, go) + Vector3.up * (.32f * Mathf.Sin(go * Mathf.PI)),
+                Mathf.Lerp(-90, -180, go), dt);
         }
 
         private void Arrive(float dt)
@@ -252,7 +306,7 @@ namespace Freyja.Prototype.Cinematics
                 lara.Watch(dt);
             }
             float approach = 1 - Ramp(3.4f, 4.75f);
-            var mooring = berth + new Vector3(-2.4f * approach, 0, 4.06f + 10 * approach);
+            var mooring = berth + PoliceDock.Beside + new Vector3(-2.4f * approach, 0, 10 * approach);
             SeaSwell.Float(launch, mooring, Quaternion.Euler(0, 180 - 20 * approach, 0), swell, Time.timeSinceLevelLoad);
             var a = pair.First;
             var b = pair.Second;
@@ -263,13 +317,13 @@ namespace Freyja.Prototype.Cinematics
             a.Watch(dt);
             b.Watch(dt);
 
-            var post = At(.03f, .24f, 4.32f);
+            var post = At(PoliceDock.Post.x, PoliceDock.Post.y, PoliceDock.Post.z);
             cord.enabled = t > 7.7f;
             if (cord.enabled)
             {
                 float tie = Ramp(7.78f, 1.38f);
                 b.Reach(false, post, Vector3.right, Vector3.up, tie * (1 - Ramp(10.43f, .74f)), 35, 44);
-                Tie(launch.TransformPoint(-.49f, .61f, -.46f), Vector3.Lerp(b.Bone(RightHand).position, post, tie));
+                Tie(launch.TransformPoint(PoliceDock.Cleat), Vector3.Lerp(b.Bone(RightHand).position, post, tie));
                 a.Reach(true, a.Bone(LeftUpperArm).position + (motor.position - Head(a)).normalized * .64f,
                     Vector3.back, Vector3.up, Ramp(8.27f, .42f) * (1 - Ramp(10.5f, .53f)));
             }

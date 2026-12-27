@@ -268,7 +268,7 @@ namespace Freyja.Prototype
             };
             var everyone = new List<Resident>(residents);
             everyone.AddRange(AmbientCast());
-            residents = everyone.ConvertAll(WithDelivery).ToArray();
+            residents = everyone.ConvertAll(person => WithDelivery(WithPolice(person))).ToArray();
         }
 
         private void Update()

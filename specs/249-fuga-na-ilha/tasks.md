@@ -51,31 +51,44 @@ Aceite independente com dois caminhos de fuga e uma captura, inclusive sem casa 
 
 Aceite independente até o fim do dia 2, com retomada da mina e caminhos alternativos.
 
-- [ ] T021 [P] [US3] M01–M02 em Missions/StepMission.cs, Missions/LureMission.cs e IslandDialogue.Missions.cs. Plantar o relato do bote, ensinar o atalho e ganhar abrigo pela fruta sem fechar aviso ou Nuno.
-- [ ] T022 [P] [US3] M03–M04 em Missions/PhotoMission.cs e Missions/MineMission.cs. Revelar a passagem nas fotos, proteger galerias, mostrar a ronda na saída e manter progresso entre dias.
-- [ ] T023 [US3] M05 em Missions/VoiceMission.cs e Missions/GutterMission.cs. Alternar interrogatório e caminho livre, preservar os três pontos de escuta, a etiqueta, o cerco e a entrega.
-- [ ] T024 [P] [US3] M06 em Missions/PumpMission.cs. Relacionar acusação, testemunha alternativa e prova da água, com acesso seguro às bombas e retomada fora de ordem.
-- [ ] T025 [US3] Em Missions/MissionBoard.cs e CrabChallenge.cs reservar intervalos seguros nos desafios, exigir praia livre, proteger 40 s e liberar ao terminar, falhar ou cancelar.
-- [ ] T026 [US3] Ampliar PolicePatrol.cs para escola, entradas da mina, praia e vila. Respeitar rotinas, ausências, chuva e locais reservados. Garantir passagem sem ajuda de morador.
-- [ ] T027 [US3] Revisar prólogo a M06 em IslandDialogue.cs, DialogueMemory.cs, CompanionHints.cs, InvestigationNotebook.cs e NotebookTitles.cs. Distinguir ajuda, medo, luto, tiro visto, relato e hipótese sobre Maura.
-- [ ] T028 [US3] Executar cenário 3 de quickstart.md, incluindo rotas sem amizade, testemunha morta e cura de Luana. Registrar em output/Policia249/Investigacao/.
+- [X] T021 [P] [US3] M01–M02 em Missions/StepMission.cs, Missions/LureMission.cs e IslandDialogue.Missions.cs. Plantar o relato do bote, ensinar o atalho e ganhar abrigo pela fruta sem fechar aviso ou Nuno.
+- [X] T022 [P] [US3] M03–M04 em Missions/PhotoMission.cs e Missions/MineMission.cs. Revelar a passagem nas fotos, proteger galerias, mostrar a ronda na saída e manter progresso entre dias.
+- [X] T023 [US3] M05 em Missions/VoiceMission.cs e Missions/GutterMission.cs. Alternar interrogatório e caminho livre, preservar os três pontos de escuta, a etiqueta, o cerco e a entrega.
+- [X] T024 [P] [US3] M06 em Missions/PumpMission.cs. Relacionar acusação, testemunha alternativa e prova da água, com acesso seguro às bombas e retomada fora de ordem.
+- [X] T025 [US3] Em Missions/MissionBoard.cs e CrabChallenge.cs reservar intervalos seguros nos desafios, exigir praia livre, proteger 40 s e liberar ao terminar, falhar ou cancelar.
+- [X] T026 [US3] Ampliar PolicePatrol.cs para escola, entradas da mina, praia e vila. Respeitar rotinas, ausências, chuva e locais reservados. Garantir passagem sem ajuda de morador.
+- [X] T027 [US3] Revisar prólogo a M06 em IslandDialogue.cs, DialogueMemory.cs, CompanionHints.cs, InvestigationNotebook.cs e NotebookTitles.cs. Distinguir ajuda, medo, luto, tiro visto, relato e hipótese sobre Maura.
+- [X] T028 [US3] Executar cenário 3 de quickstart.md, incluindo rotas sem amizade, testemunha morta e cura de Luana. Registrar em output/Policia249/Investigacao/.
 
 ## 6 · US4 · P2 · Salvar a vila e partir
 
 Aceite independente a partir do dia 3 com festa concluída e frustrada.
 
-- [ ] T029 [P] [US4] M07 em Missions/PierMission.cs, Missions/SluiceMission.cs e M07_LadoALado.asset. Atrair a dupla ao abastecimento, preservar o confronto histórico e abrir janela para as comportas.
-- [ ] T030 [P] [US4] M08 em Missions/FeastMission.cs e M08_Mesa.asset. Permitir devoluções e lampiões em ordens diferentes, manter dez casas e preparar o relato da costa oposta com fonte alternativa.
-- [ ] T031 [US4] M09 em CampaignDirector.cs, Missions/CrossingMission.cs e M09_PartidaPolicial.asset. Mostrar a saída conjunta, descontar dois uma vez e encerrar ronda antes da travessia. Manter o final sem festa.
-- [ ] T032 [US4] Atualizar M07–M09 em IslandDialogue.Missions.cs, CompanionHints.cs, InvestigationNotebook.cs e NotebookTitles.cs. Conferir contagem, pistas, luto, Vítor e despedida de Ivo.
-- [ ] T033 [US4] Seguir quickstart.md em Play Mode para testar os dois finais e a partida pulada. Registrar contagens e ausência da ronda em output/Policia249/Desfecho/.
+- [X] T029 [P] [US4] M07 em Missions/PierMission.cs, Missions/SluiceMission.cs e M07_LadoALado.asset. Atrair a dupla ao abastecimento, preservar o confronto histórico e abrir janela para as comportas.
+- [X] T030 [P] [US4] M08 em Missions/FeastMission.cs e M08_Mesa.asset. Permitir devoluções e lampiões em ordens diferentes, manter dez casas e preparar o relato da costa oposta com fonte alternativa.
+- [X] T031 [US4] M09 em CampaignDirector.cs, Missions/CrossingMission.cs e M09_PartidaPolicial.asset. Mostrar a saída conjunta, descontar dois uma vez e encerrar ronda antes da travessia. Manter o final sem festa.
+- [X] T032 [US4] Atualizar M07–M09 em IslandDialogue.Missions.cs, CompanionHints.cs, InvestigationNotebook.cs e NotebookTitles.cs. Conferir contagem, pistas, luto, Vítor e despedida de Ivo.
+- [X] T033 [US4] Seguir quickstart.md em Play Mode para testar os dois finais e a partida pulada. Registrar contagens e ausência da ronda em output/Policia249/Desfecho/.
 
 ## 7 · Campanha e arte final
 
 - [ ] T034 Executar cenário 4 de quickstart.md sem atalhos. Registrar tempos das três curas, captura, morte, contribuições e travessia em output/Policia249/Campanha/. Ajustar rondas e repetir trechos afetados.
-- [ ] T035 Consolidar em GDD.md decisões implementadas, contagens e falas. Atualizar NOTES.md e este tasks.md com provas, pendências e estado da versão provisória.
+- [X] T035 Consolidar em GDD.md decisões implementadas, contagens e falas. Atualizar NOTES.md e este tasks.md com provas, pendências e estado da versão provisória.
 - [ ] T036 Após Bruno fornecer os dois modelos, substituir os provisórios em PoliceCast.cs e ajustar quepes, apoios, escala e animações no hotel, lancha e rua. Preservar GUIDs e regras.
 - [ ] T037 Comparar os enquadramentos do cenário 5 de quickstart.md, testar fuga e captura com arte final e registrar em output/Policia249/Elenco/. Conferir diff, testes afetados e integração validada à main em tasks.md.
+
+### Evidência da segunda entrega · 27/12/2026
+
+Ensaios em Play Mode sem som, por um roteiro temporário já retirado do projeto. Ele posicionou Nilo, adiantou o relógio e entregou o lagarto por atalho.
+
+- T021–T024 · Relato do bote (Nuno, dia 1), subida por trás da padaria (Ivo), casas abertas (Mauro, Rita), passagem nas fotos, passos na boca da mina, espera na escuta da voz e Osvaldo como segunda testemunha do recibo.
+- T025–T026 · [Desafios](../../output/Policia249/Investigacao/ensaio_Desafios.txt): a dupla deixa voz, calha, comportas, píer, degrau e lampiões e volta depois. [Caranguejos](../../output/Policia249/Investigacao/ensaio_Caranguejos.txt): 40 s sem interrupção. [Rondas](../../output/Policia249/Investigacao/ensaio_Rondas.txt) da vila, encosta, praia e barco. A dupla ficava presa nos bancos do largo, fora da malha de navegação, e agora os contorna.
+- T027 · [Falas](../../output/Policia249/Investigacao/ensaio_Falas.txt): os 30 moradores, Lara e Breno falam da dupla nos dias 2, 3 e 4, com no máximo cinco perguntas por pessoa.
+- T028 · [Interrogatórios e conversa na câmera do jogo](../../output/Policia249/Investigacao/vigilancia.jpg). [Capturas](../../output/Policia249/Investigacao/ensaio_Captura.txt) nas quatro rondas, [mina](../../output/Policia249/Investigacao/ensaio_Mina.txt) e [luto](../../output/Policia249/Investigacao/ensaio_Luto.txt).
+- T029–T032 · Nuno ou Lídia antecipam a espera no píer, que também acontece sozinha das 9h às 13h do dia 3. Vítor ou André contam do bote visto na costa oposta. A [partida](../../output/Policia249/Desfecho/partida.jpg) dura 18,6 s.
+- T033–T034 · [Três curas](../../output/Policia249/Campanha/ensaio_CampanhaTresCuras.txt), 33 → 35 → 33. [Uma morte e partida pulada](../../output/Policia249/Campanha/ensaio_CampanhaComMorte.txt), 34 → 32. [Festa frustrada](../../output/Policia249/Campanha/ensaio_FestaFrustrada.txt): a M09 não abre.
+- [576 testes aprovados](../../output/Policia249/Campanha/testes.txt).
+- **Pendente em T034** · Partida inteira jogada sem atalhos, com teclado e com controle, medindo a hora de cada cura.
 
 ## Dependências e entregas
 

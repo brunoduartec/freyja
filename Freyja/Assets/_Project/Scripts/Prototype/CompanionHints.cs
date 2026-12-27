@@ -56,6 +56,8 @@ namespace Freyja.Prototype
             /// <summary>A marmita que Luana mandou a Ivo ainda está com Nilo (spec 245).</summary>
             public bool CarryingLunch;
             public bool Carrying, Escaped, Cured, RosaAfterCure;
+            /// <summary>Os dois policiais andam por perto (spec 249).</summary>
+            public bool PatrolNear;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
             public string Lead;
             /// <summary>Dica própria da missão que deixou esse passo, ou nulo.</summary>
@@ -65,8 +67,13 @@ namespace Freyja.Prototype
         // Etapas da M02 no primeiro dia.
         private enum Search { Page, Witnesses, Caio, Garden, Trail, Lizard, CarryingUnread, CarryingUnheard, Carrying, Escaped, Cured }
 
+        // Só responde ao botão: o passo em aberto volta quando a dupla se afasta.
+        private static readonly Hint Patrol = new Hint("patrulha", Says(Breno, "Dá a volta por trás de uma casa. Porta amiga também serve."), true,
+            Says(Lara, "Enquanto eles perguntam, olham para quem responde."), Says(Breno, "Se um apontar, a gente recua antes de correr."));
+
         internal static Hint For(in Known known)
         {
+            if (known.PatrolNear) return Patrol;
             if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch);
             if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure))
             {

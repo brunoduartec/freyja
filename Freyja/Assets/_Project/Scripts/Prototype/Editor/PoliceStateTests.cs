@@ -26,8 +26,28 @@ namespace Freyja.Prototype.Tests
             Assert.That(new PoliceState().Present, Is.False);
         }
 
+        [Test]
+        public void TheBoatCallAndTheReportEndWithTheVisit()
+        {
+            var state = new PoliceState();
+            state.Leave();
+            Assert.That(state.Gone, Is.False, "quem nunca desembarcou não parte");
+            state.Land();
+            state.Call();
+            state.Tip();
+            Assert.That(state.Called && state.Tipped, Is.True);
+            state.Dismiss();
+            Assert.That(state.Called, Is.False);
+            Assert.That(state.Present, Is.True, "a espera no píer acaba e a dupla continua na ilha");
+            state.Call();
+            state.Leave();
+            Assert.That(state.Gone && state.Tipped, Is.True);
+            Assert.That(state.Called || state.Present, Is.False);
+        }
+
         [TestCase("M02_NoiteNoBote")]
         [TestCase("M05_Desembarque")]
+        [TestCase("M09_PartidaPolicial")]
         public void PierScenesAreDirectedOnlyByCampaign(string id)
         {
             var script = Resources.Load<CinematicScript>("Cinematics/" + id);

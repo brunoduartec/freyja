@@ -41,6 +41,15 @@ namespace Freyja.Prototype
         }
 
         internal void Wear() { cap.Wear(); secondCap.Wear(); }
+
+        internal IEnumerable<Transform> Bodies()
+        {
+            yield return First.transform;
+            yield return Second.transform;
+            yield return cap.gameObject.transform;
+            yield return secondCap.gameObject.transform;
+        }
+
         public void Dispose()
         {
             foreach (var item in owned) Object.Destroy(item);

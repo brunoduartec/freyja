@@ -306,10 +306,10 @@ MonoBehaviour:
     Seconds: 3
     Card: 0
   - Speaker: Nuno
-    Text: "O registro n\xE3o pede isso. Se os tr\xEAs dormirem no barco, a conta
-      fecha."
+    Text: "O registro n\xE3o pede isso. Com os tr\xEAs no bote e os dois na lancha,
+      a conta fecha."
     Start: 4.4
-    Seconds: 3.2
+    Seconds: 4.1
     Card: 0
   - Speaker: Bento
     Text: "E amanh\xE3?"
@@ -339,7 +339,8 @@ MonoBehaviour:
     Source: Aviso e registro do cais
     Location: Cais
     Text: "Nuno p\xF4s o aviso e o registro lado a lado. Se n\xF3s tr\xEAs dormirmos
-      no barco, Ivo pode ficar esta noite. O embarque foi adiado."
+      no bote e os dois policiais na lancha, Ivo pode ficar esta noite. O embarque
+      foi adiado."
     Testimony: 0
     Lead: 
   live: 0

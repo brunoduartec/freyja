@@ -10,13 +10,16 @@ namespace Freyja.Prototype.Missions
     /// </summary>
     internal sealed class PierMission : CampaignMission
     {
-        private const string Lead = "M07_Cais", Scene = "M07_LadoALado", Deal = "M07_Adiado", Register = "M04_Registro";
+        private const string Lead = "M07_Cais", Scene = "M07_LadoALado", Deal = "M07_Adiado", Register = "M04_Registro", Boat = "M07_Barco";
         private static readonly Vector3 Stand = new Vector3(366f, 1.52f, -49.6f);
         private bool settled;
 
         /// <summary>Ivo está curado e falta convencer o cais.</summary>
         internal bool Arguing => Campaign.Day == 3 && Campaign.CuredToday && !settled;
         internal override bool Holds(string scene) => scene == Scene && !settled;
+
+        // O cais fica livre para a discussão: a dupla sobe a encosta.
+        internal override QuietZone? Quiet => Arguing ? new QuietZone(Stand, 12f, true) : (QuietZone?)null;
 
         /// <summary>O que Nilo pode pôr no atril e a resposta de quem ouve.</summary>
         private static readonly (string Record, string Name, string Reply)[] Papers =
@@ -34,10 +37,20 @@ namespace Freyja.Prototype.Missions
         protected override void Prepare()
         {
             Spot(Stand, 3f, () => Arguing ? "Defender que Ivo fique" : null, Argue, reaching: true);
+            Func<bool> offered = () => Campaign.Day == 3 && !Campaign.CuredToday && Campaign.Police.Present && !Campaign.Police.Called;
+            const string away = "Dá pra tirar os dois da vila por um tempo?";
+            Talk("Nuno Pires", away,
+                "Mentir eu não minto. O barco de mantimentos volta hoje, e a tripulação viu o bote de vocês. Eu conto isso a eles. Vão querer esperar na ponta do píer.",
+                Boat, offered, Campaign.Police.Call);
+            Talk("Lídia Pires", away,
+                "Os pedidos chegam no barco de hoje, e foi a tripulação dele que viu o bote. Digo que alguém tem de conferir a carga. Eles não saem do píer enquanto eu não riscar a última linha.",
+                Boat, offered, Campaign.Police.Call);
         }
 
         private void Update()
         {
+            // Com Ivo curado, a espera pelo barco acabou.
+            if (Campaign.Police.Called && Campaign.CuredToday) Campaign.Police.Dismiss();
             if (Arguing && !Dialogue.HasLead(Lead))
                 Dialogue.SetLead(Lead, "No cais, convencer Nuno e Artur a adiar o embarque de Ivo. Levar duas peças do caderno.");
             else if (!Arguing && Dialogue.HasLead(Lead)) Dialogue.SetLead(Lead, null);
@@ -60,8 +73,8 @@ namespace Freyja.Prototype.Missions
             settled = true;
             Dialogue.SetLead(Lead, null);
             MissionBoard.Sound("Etapa");
-            Dialogue.Note(Deal, false, "Aviso e registro", "Cais", "O aviso mandava embora quem passasse de trinta em terra. O registro mostra que quem ficou a bordo não contou. O embarque de Ivo foi adiado.");
-            Board.Win("Embarque adiado", "Os visitantes passam a noite a bordo", Stand);
+            Dialogue.Note(Deal, false, "Aviso e registro", "Cais", "O aviso mandava embora quem passasse de trinta em terra. O registro mostra que quem ficou a bordo não contou. Nós três dormimos no bote, os dois policiais na lancha. O embarque de Ivo foi adiado.");
+            Board.Win("Embarque adiado", "Os visitantes e a dupla passam a noite a bordo", Stand);
         }
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals

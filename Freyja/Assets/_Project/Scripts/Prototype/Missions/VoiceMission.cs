@@ -33,6 +33,9 @@ namespace Freyja.Prototype.Missions
         private bool Today => Campaign.Day == 2 && Clock.Hour >= 8f && Clock.Hour < 17.5f;
         internal bool Solved => solved;
         internal bool Listening => listening >= 0;
+        // Da primeira chamada até a etiqueta, a dupla deixa o largo e a porta da escola.
+        internal override QuietZone? Quiet => !open && !solved || !Today || Dialogue.Has(Label) || !Near(Plaza, 20f) ? (QuietZone?)null
+            : new QuietZone(Plaza, 14f, Listening);
         // Sem a escuta, a cena ainda acontece mais tarde.
         internal override bool Holds(string scene) => scene == Scene && !solved && !Dialogue.Has(Label) && Clock.Hour < 15f;
 
@@ -63,6 +66,9 @@ namespace Freyja.Prototype.Missions
             Talk("Sara Faria", "Achei esta etiqueta riscada. A Luana costuma fazer isso?",
                 "Cada mesa com o nome virado para a porta, para ninguém se sentir visita. Ela refaz a etiqueta se borra uma letra. Riscar o próprio nome? Nunca.",
                 Habit, () => Dialogue.Has(Label));
+            Talk("Sara Faria", "Os policiais entraram na sala da Luana?",
+                "Ficaram na porta. Perguntaram às crianças por três jovens. O mais alto leu os nomes das mesas em voz alta. Quando chegou no da Luana, já estava riscado.",
+                "M05_Porta", () => Campaign.Police.Present && Dialogue.Has(Label));
         }
 
         private void Pick()
@@ -101,7 +107,7 @@ namespace Freyja.Prototype.Missions
             nextCall = Time.time + 16f;
             foreach (GameObject ring in rings) ring.SetActive(true);
             MissionBoard.Sound("Voz_Longe", .6f);
-            Dialogue.Tell("É a voz de Ivo. O eco do largo não deixa saber de onde.");
+            Dialogue.Tell(Scenes.PatrolWithin(Plaza, 16f) ? "É a voz de Ivo. Os policiais nem viraram a cabeça." : "É a voz de Ivo. O eco do largo não deixa saber de onde.");
             Dialogue.SetLead(Lead, "Escutar a voz de três pontos do largo e marcar de que lado ela vem.");
         }
 
@@ -130,6 +136,11 @@ namespace Freyja.Prototype.Missions
 
         private void Listen(int point)
         {
+            if (Scenes.PatrolWithin(Points[point], 11f))
+            {
+                Dialogue.Tell("Os passos dos policiais cobrem a voz. Espero eles se afastarem.");
+                return;
+            }
             listening = point;
             Call();
         }

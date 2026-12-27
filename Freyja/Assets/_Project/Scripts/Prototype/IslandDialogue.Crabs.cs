@@ -48,7 +48,9 @@ namespace Freyja.Prototype
                     Do = () => Crabs.Begin()
                 },
                 new Topic("Dá para começar agora?", "Só na praia e de dia. No escuro eles ganham sempre.",
-                    when: () => CrabsCalled && Knows(EntryId.CrabPlea) && CrabStage == CrabChallenge.Stage.Waiting && !Crabs.CanStart),
+                    when: () => CrabsCalled && Knows(EntryId.CrabPlea) && CrabStage == CrabChallenge.Stage.Waiting && !Crabs.CanStart && !Crabs.Watched),
+                new Topic("E com os policiais na praia?", "Agora não. Um deles pisou em dois montinhos sem ver. Espera eles subirem.",
+                    when: () => CrabsCalled && CrabStage == CrabChallenge.Stage.Waiting && Crabs.Watched),
                 new Topic("Aqui estão os " + goal + ".",
                     "Todos! Vou dar nome, fazer a corrida e soltar. Troca é troca: o chapéu é seu. " +
                     "Tem um papel dobrado na fita, mas o desenho não é meu.",

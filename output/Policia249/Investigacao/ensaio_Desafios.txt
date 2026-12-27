@@ -1,0 +1,7 @@
+voz: dupla a 8 m no começo; livre após 15.2s; voltou por 0.0s; menor distância depois 14 m; perseguição 0.0s; Nilo deslocado 0.0 m; ronda Village → Hillside → Village
+calha: dupla a 23 m no começo; livre após 0.0s; voltou por 0.0s; menor distância depois 22 m; perseguição 0.0s; Nilo deslocado 0.0 m; ronda Hillside → Shore → Hillside
+comportas de manhã: dupla a 73 m no começo; livre após 0.0s; voltou por 0.0s; menor distância depois 62 m; perseguição 0.0s; Nilo deslocado 0.0 m; ronda Supply → Supply → Supply
+comportas à tarde: dupla a 50 m no começo; livre após 0.0s; voltou por 0.0s; menor distância depois 27 m; perseguição 0.0s; Nilo deslocado 0.0 m; ronda Shore → Hillside → Shore
+discussão no píer: dupla a 4 m no começo; livre após 10.7s; voltou por 0.0s; menor distância depois 12 m; perseguição 0.0s; Nilo deslocado 0.0 m; ronda Supply → Hillside → Supply
+degrau: dupla a 16 m no começo; livre após 0.0s; voltou por 0.0s; menor distância depois 16 m; perseguição 0.0s; Nilo deslocado 0.0 m; ronda Village → Shore → Village
+lampiões: dupla a 7 m no começo; livre após 42.9s; voltou por 0.2s; menor distância depois 45 m; perseguição 0.0s; Nilo deslocado 0.0 m; ronda Hillside → Hillside → Hillside

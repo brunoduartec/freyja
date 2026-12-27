@@ -1,0 +1,4 @@
+Nuno antes: Como eles souberam que a gente estava aqui? | Dá pra tirar os dois da vila por um tempo? | O embarque do Ivo foi combinado quando? | O que esses dois querem com a gente? | Você contou a eles onde a gente está?
+Nuno viúvo: Como eles souberam que a gente estava aqui? | Dá pra tirar os dois da vila por um tempo? | O embarque do Ivo foi combinado quando? | O que esses dois querem com a gente? || Nuno: “Hoje não. Por favor.”
+Osvaldo sem Dalva: A água sempre passou por esta calha? | O nome da sua família está num recibo. || Osvaldo: “Hoje não. Por favor.”
+sem ajuda de ninguém, às 10h: Supply; dia 3, em terra trinta e três, dupla presente True, foi embora False, ronda Village, livre True

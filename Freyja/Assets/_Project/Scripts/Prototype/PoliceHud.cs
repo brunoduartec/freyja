@@ -9,7 +9,7 @@ namespace Freyja.Prototype
         private GUIStyle label;
         private static readonly string[] Direction = { "↑", "↗", "→", "↘", "↓", "↙", "←", "↖" };
 
-        internal void Draw(PolicePatrol.Mode mode, Vector3 player, Vector3 officer)
+        internal void Draw(PolicePatrol.Mode mode, Vector3 player, Vector3 officer, string reply = null)
         {
             Vector3 offset = officer - player;
             if ((mode is PolicePatrol.Mode.Patrol or PolicePatrol.Mode.Question) && offset.sqrMagnitude > Earshot * Earshot) return;
@@ -21,7 +21,7 @@ namespace Freyja.Prototype
                 PolicePatrol.Mode.Chase => "Estão atrás de você!",
                 PolicePatrol.Mode.Search => "Procuram onde viram você",
                 PolicePatrol.Mode.Recovery => "O trio voltou ao abrigo",
-                PolicePatrol.Mode.Question => "Dois policiais parados",
+                PolicePatrol.Mode.Question => reply == null ? "Dois policiais parados" : "Policial: “Três jovens, num bote. Viu?”  " + reply,
                 _ => "Passos da patrulha"
             };
             if (mode != PolicePatrol.Mode.Recovery)

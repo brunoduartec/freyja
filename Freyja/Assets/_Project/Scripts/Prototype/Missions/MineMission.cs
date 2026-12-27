@@ -41,7 +41,7 @@ namespace Freyja.Prototype.Missions
         private readonly bool[] turned = new bool[2];
         private readonly List<(Transform Arrow, int Route)> arrows = new List<(Transform, int)>();
         private int planks = PlankCount;
-        private bool upright, rolling, sided, warned, triedBoards, heardMaura, earthTaken;
+        private bool upright, rolling, sided, warned, triedBoards, heardMaura, earthTaken, peeked;
         private float nextLook;
 
         internal bool MineOpen => planks == 0;
@@ -475,8 +475,20 @@ namespace Freyja.Prototype.Missions
             return line[0];
         }
 
+        /// <summary>Do pé da saída, dá para ouvir se a dupla está diante das tábuas (spec 249).</summary>
+        private void Peek()
+        {
+            if (!mine.Dentro || !Near(Inside, 8f)) peeked = false;
+            else if (!peeked && Campaign.Police.Present && Near(Inside, 5f))
+            {
+                peeked = true;
+                Dialogue.Tell(Scenes.PatrolWithin(mouth.position, 16f) ? "Passos lá fora, perto da boca da mina. Melhor esperar aqui." : "Nenhum passo lá fora. Dá para sair.");
+            }
+        }
+
         private void Update()
         {
+            Peek();
             if ((earthTaken && heardMaura || !MineOpen && Campaign.Day >= 2) && Time.time >= nextLook)
             {
                 nextLook = Time.time + 2f;

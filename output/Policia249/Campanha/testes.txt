@@ -1,0 +1,2 @@
+576 testes, 576 aprovados em 27/12/2026 (Unity 6000.3.25f1, modo Editor, 42 s).
+EveryAgendaUsesOnlyExistingActivitiesAndValidRegions precisa de Tools/FreyjaStudioProof/previews/locations.json, ignorado pelo Git: foi copiado da pasta principal para esta rodada e retirado depois. Sem ele, 575 de 576.

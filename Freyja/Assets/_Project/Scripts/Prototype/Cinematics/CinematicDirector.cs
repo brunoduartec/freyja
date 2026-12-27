@@ -245,9 +245,9 @@ namespace Freyja.Prototype.Cinematics
             var absent = new List<Transform> { panels.Player };
             if (stage?.OpenDoor != null) absent.Add(stage.OpenDoor);
             absent.AddRange(Party.Bodies());
+            absent.AddRange(PatrolBodies());
             take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore);
-            if (script.Id == "M02_NoiteNoBote" || script.Id == "M05_Desembarque")
-                dock = PoliceLanding.Begin(take, panels, opening, Campaign, script.Id == "M02_NoiteNoBote");
+            if (PoliceLanding.Directs(script.Id)) dock = PoliceLanding.Begin(take, panels, opening, Campaign);
             take.PrepareDialogue(panels.Dialogue.Memory);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;
             take.Advance(0f, session.CameraRig);

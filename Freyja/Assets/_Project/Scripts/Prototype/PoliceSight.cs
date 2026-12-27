@@ -1,3 +1,4 @@
+using Freyja.NpcScheduling.Unity;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -44,10 +45,11 @@ namespace Freyja.Prototype
             if (count == hits.Length) return false;
             for (int i = 0; i < count; i++)
             {
-                Transform part = hits[i].transform;
+                Transform part = hits[i].collider.transform;
                 if (part.IsChildOf(first) || part.IsChildOf(second) || part.IsChildOf(player)) continue;
                 // Os corpos animados dos moradores não escondem Nilo.
-                if (part.GetComponentInParent<Animator>() != null) continue;
+                // O colisor deles fica na raiz, acima do modelo animado.
+                if (part.GetComponentInParent<Animator>() != null || part.GetComponentInParent<NpcActivityController>() != null) continue;
                 return false;
             }
             return true;

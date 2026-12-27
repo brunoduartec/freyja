@@ -1,0 +1,10 @@
+dia 2, cura False, dupla em terra: 32 falam dela; mudos: ; máximo 4 perguntas (Nuno Pires)
+   Rita: “Soletra os nomes. Ah, não sabe?”  Ivo: “Passa muita bota por esse degrau.”    Caio: “Eu olho barco. Gente eu nem reparo.”
+dia 2, cura True, dupla em terra: 32 falam dela; mudos: ; máximo 4 perguntas (Nuno Pires)
+   Rita: “Soletra os nomes. Ah, não sabe?”  Ivo: “Passa muita bota por esse degrau.”    Caio: “Eu olho barco. Gente eu nem reparo.”
+dia 3, cura False, dupla em terra: 32 falam dela; mudos: ; máximo 5 perguntas (Nuno Pires)
+   Rita: “Soletra os nomes. Ah, não sabe?”  Ivo: “Eu não sou daqui. Espero o barco.”    Caio: “Eu olho barco. Gente eu nem reparo.”
+dia 3, cura True, dupla em terra: 32 falam dela; mudos: ; máximo 4 perguntas (Nuno Pires)
+   Rita: “Soletra os nomes. Ah, não sabe?”  Ivo: “Passa muita bota por esse degrau.”    Caio: “Eu olho barco. Gente eu nem reparo.”
+dia 4, cura True, dupla fora: 32 falam dela; mudos: ; máximo 3 perguntas (Rosa Marçal)
+   Rita: “Soletra os nomes. Ah, não sabe?”  Ivo: “Passa muita bota por esse degrau.”    Caio: “Eu olho barco. Gente eu nem reparo.”

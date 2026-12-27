@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Freyja.Prototype.Cinematics;
 using UnityEngine;
 
 namespace Freyja.Prototype.Missions
@@ -12,7 +13,7 @@ namespace Freyja.Prototype.Missions
     /// </summary>
     internal sealed class StepMission : CampaignMission
     {
-        internal const string Wedge = "Cunha";
+        internal const string Wedge = "Cunha", Shortcut = "M01_Atalho";
         private const string Lead = "M01_Degrau", Ribbon = "M01_Tira", Task = "Posso ajudar com o degrau?";
         private const float Reach = 1.35f, Astray = 16f;
         private static readonly Vector3 Step = new Vector3(405.5f, 6.97f, 2.15f);
@@ -45,6 +46,9 @@ namespace Freyja.Prototype.Missions
         private int Placed => stones.Count(stone => stone.Set);
         internal static bool Fits(Shape stone, int gap) => Gaps[gap].Shape == stone;
         private static Vector3 Gap(int index) => Step + new Vector3(Gaps[index].X, .26f, 0f);
+
+        // Com uma pedra na mão, ninguém interroga Nilo ao pé da escadaria.
+        internal override QuietZone? Quiet => firm || !Near(Step, 12f) || !Holding && Placed == 0 ? (QuietZone?)null : new QuietZone(Step, 8f, Holding);
 
         protected override void Prepare()
         {
@@ -91,6 +95,13 @@ namespace Freyja.Prototype.Missions
             Talk("Ivo Batista", "E essa tira na sua manga?",
                 "Prenderam enquanto eu assentava pedra. Quem usa a tira já foi escolhido. A vila inteira viu antes de mim. Rita estava na reunião, se quer saber como foi.", Ribbon,
                 () => firm && Campaign.Day <= Prototype.Campaign.LastDay, Follow);
+            Talk("Ivo Batista", "Dá pra subir do cais sem passar pelo largo?",
+                "Quase. Da praia sai uma subida por trás da padaria. Firmei aquelas pedras quando a Helena passou a andar mais devagar. Quem sobe direto do cais nem repara nela.",
+                Shortcut, () => firm && !Dialogue.HasEntry(Shortcut) && Campaign.Day <= Prototype.Campaign.LastDay, () =>
+                {
+                    Dialogue.Reveal("Praia");
+                    Dialogue.Reveal("Padaria");
+                });
         }
 
         private void Lift(Stone stone)
@@ -201,7 +212,13 @@ namespace Freyja.Prototype.Missions
                 : !Dialogue.HasEntry(Ribbon) && Campaign.Day == 1 ? "Perguntar a Ivo sobre a tira azul na manga." : null);
         }
 
-        internal override CompanionHints.Hint HintFor(string lead) => lead != Lead || firm ? null
+        internal override CompanionHints.Hint HintFor(string lead) => lead == CinematicDirector.PierLead
+            ? Dialogue.HasEntry(Shortcut)
+                ? CompanionHints.Make("M01-atalho", CompanionHints.Says("Breno", "Pela praia, atrás da padaria. O Ivo firmou aquelas pedras."),
+                    CompanionHints.Says("Lara", "Eles foram para o Armazém. A praia ficou livre."))
+                : CompanionHints.Make("M05-cais", CompanionHints.Says("Lara", "Espera virarem as costas. Depois, pelos fundos até a escola."),
+                    CompanionHints.Says("Breno", "Andam sempre juntos. Onde um para, o outro para."))
+            : lead != Lead || firm ? null
             : Dialogue.Has(Wedge) || Placed > 0 ? CompanionHints.Make("M01-pedras", CompanionHints.Says("Breno", "Pedra redonda em buraco de três pontas não vai. Eu testei com o pé."))
             : CompanionHints.Make("M01-cunha", CompanionHints.Says("Lara", "O Mauro fica na horta, lá em cima. Se a cunha é do Ivo, ele devolve."));
 

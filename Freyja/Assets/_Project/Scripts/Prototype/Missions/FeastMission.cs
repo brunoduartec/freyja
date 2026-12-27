@@ -179,6 +179,10 @@ namespace Freyja.Prototype.Missions
         internal bool Blowing => blowing;
         internal override bool Running => burning;
 
+        internal const string Coast = "M08_Costa";
+        // O caminho dos lampiões passa por todas as paradas de baixo. Com a chama na mão, a dupla fica na encosta.
+        internal override QuietZone? Quiet => burning ? new QuietZone(new Vector3(388f, 4f, -25f), 45f, true) : (QuietZone?)null;
+
         private bool Knows => Campaign.Day >= 2 && Campaign.Day <= Prototype.Campaign.LastDay && Scenes.HasPlayed(Secret);
         private bool Inviting => Knows && Campaign.Day == Prototype.Campaign.LastDay;
 
@@ -200,6 +204,7 @@ namespace Freyja.Prototype.Missions
             walker = Player.GetComponent<CaisPlayerController>();
             PrepareReturns();
             PrepareHouses();
+            PrepareReport();
             GameObject list = Put("Quadro", Ground(Easel), 225f);
             list.AddComponent<BoxCollider>();
             Spot(Easel + Vector3.up, 2f, () => Knows ? "Ler a lista da mesa" : null, () => Dialogue.OpenScreen(new TableScreen(this)), reaching: true)
@@ -249,6 +254,19 @@ namespace Freyja.Prototype.Missions
             done = true;
             Board.Win(title, detail, Player.position);
             Follow();
+        }
+
+        // O relato da véspera: ninguém mente, e ninguém é perguntado sobre a data.
+        private void PrepareReport()
+        {
+            Func<bool> silent = () => Campaign.Day == Prototype.Campaign.LastDay && Campaign.Police.Present && !Campaign.Police.Tipped;
+            const string asked = "Os policiais já perguntaram alguma coisa a você?";
+            Talk("Vítor Gomes", asked,
+                "Se eu tinha visto um bote. Vi, perto da cabeça de pedra, do lado de lá. Faz uns dez dias. Eles não perguntaram quando. Amanhã cedo vão até lá na lancha.",
+                Coast, silent, Campaign.Police.Tip);
+            Talk("André Gomes", asked,
+                "Perguntaram de bote. Meu pai falou de um que a gente viu do outro lado da pedra. Era verdade, só que faz uns dez dias. Eles saem amanhã cedo.",
+                Coast, silent, Campaign.Police.Tip);
         }
 
         // As casas

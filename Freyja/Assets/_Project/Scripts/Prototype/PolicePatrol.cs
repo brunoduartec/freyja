@@ -10,17 +10,6 @@ namespace Freyja.Prototype
 
         private const float Walk = 1.65f, Run = 4.45f, PairReach = 3.2f;
         private const float ReplanSeconds = .35f;
-        private const int School = 3;
-        private static readonly Vector3[] Stops =
-        {
-            new(369f, 1.6f, -41.5f), // Armazém do cais
-            new(395f, 7f, -10.45f), // Subida para o largo
-            new(401.75f, 7f, -9.55f), // Curva livre até a rua da escola
-            new(407.5f, 7f, -4.5f), // Rua da escola
-            new(401.75f, 7f, -9.55f),
-            new(395f, 7f, -10.45f)
-        };
-
         private readonly Officer first, second;
         private readonly Transform player;
         private readonly Action<Vector3> recover;
@@ -29,8 +18,10 @@ namespace Freyja.Prototype
         private readonly PoliceHud hud = new();
         private readonly Alert alert = new();
         private readonly GrutaDaMina mine;
-        private Transform[] witnesses = Array.Empty<Transform>();
+        private (string Name, Transform Body)[] witnesses = Array.Empty<(string, Transform)>();
         private Transform witness;
+        private PoliceRounds.Round round = PoliceRounds.Round.Village;
+        private float nextChoice;
         private Vector3 questionFacing;
         private int next, detour;
         private float wait, replan, blocked;
@@ -38,6 +29,19 @@ namespace Freyja.Prototype
 
         internal bool Chasing => alert.Current is Mode.Chase or Mode.Search;
         internal Func<bool> Quiet { private get; set; }
+        /// <summary>O percurso que vale agora, pela hora e pelos desafios em andamento.</summary>
+        internal Func<PoliceRounds.Round> Choose { private get; set; }
+        /// <summary>Nilo está num desafio que a ronda respeita.</summary>
+        internal Func<Vector3, bool> Guarded { private get; set; }
+        /// <summary>O que cada morador responde quando a dupla pergunta pelos três.</summary>
+        internal Func<string, string> Reply { private get; set; }
+        internal PoliceRounds.Round Round => round;
+        internal Mode State => alert.Current;
+        /// <summary>Quem responde ao interrogatório de agora, ou nulo.</summary>
+        internal string Questioned { get; private set; }
+        private PoliceRounds.Stop[] Stops => PoliceRounds.Of(round);
+
+        internal float Distance(Vector3 place) => Mathf.Min(Vector3.Distance(first.Position, place), Vector3.Distance(second.Position, place));
 
         internal PolicePatrol(HotelActor first, HotelActor second, Transform player, Action<Vector3> recover)
         {
@@ -52,15 +56,28 @@ namespace Freyja.Prototype
 
         internal void SetHouseAccess(Func<string, bool> isOpen) => refuge.IsOpen = isOpen;
 
-        internal void SetWitnesses(params Transform[] possible) => witnesses = possible;
+        internal void SetWitnesses((string, Transform)[] possible) => witnesses = possible;
 
         internal void ResetDay()
         {
             if (disposed) return;
             ResetRoute();
             alert.Reset(3f);
-            first.Place(PoliceDock.Lead, PoliceDock.Second, Stops[0]);
-            second.Place(PoliceDock.Second, PoliceDock.Lead, Stops[0]);
+            first.Place(PoliceDock.Lead, PoliceDock.Second, Stops[0].Place);
+            second.Place(PoliceDock.Second, PoliceDock.Lead, Stops[0].Place);
+        }
+
+        // Só muda de percurso andando ou interrogando: uma busca em curso termina antes.
+        private void Reroute(float dt)
+        {
+            if (Choose == null || (nextChoice -= dt) > 0f || alert.Current is not (Mode.Patrol or Mode.Question)) return;
+            nextChoice = .5f;
+            PoliceRounds.Round wanted = Choose();
+            if (wanted == round) return;
+            round = wanted;
+            ResetRoute();
+            next = PoliceRounds.Nearest(round, first.Position);
+            alert.ResumePatrol();
         }
 
         internal void Tick(float dt)
@@ -76,7 +93,8 @@ namespace Freyja.Prototype
             Vector3 feet = player.position;
             BuildingReveal building = BuildingReveal.At(feet);
             refuge.Remember(feet, building);
-            bool hidden = refuge.Shelters(building) || InMine(feet);
+            Reroute(dt);
+            bool hidden = refuge.Shelters(building) || InMine(feet) || !Chasing && (Guarded?.Invoke(feet) == true || BehindCrates(feet));
             Mode before = alert.Current;
             bool seenFirst = !hidden && sight.Sees(first.Actor.transform, feet);
             bool seenSecond = !hidden && sight.Sees(second.Actor.transform, feet);
@@ -109,7 +127,7 @@ namespace Freyja.Prototype
             }
 
             bool hunting = Chasing;
-            Vector3 goal = hunting ? alert.LastSeen : Stops[next];
+            Vector3 goal = hunting ? alert.LastSeen : Stops[next].Place;
             replan -= dt;
             if (replan <= 0f && (!planned || hunting && !takingDetour))
             {
@@ -145,7 +163,7 @@ namespace Freyja.Prototype
                         }
                         if (alert.Current == Mode.Patrol)
                         {
-                            if (next is 0 or School) BeginQuestion();
+                            if (Stops[next].Asks) BeginQuestion();
                             else Advance();
                         }
                         else if (hunting) FacePair(goal, dt);
@@ -201,18 +219,23 @@ namespace Freyja.Prototype
             if (!PoliceRefuge.Ground(requested, radius, out var goal) || !Outside(goal)) return false;
             Vector3 offset = CompanionTrail.Flat(goal - first.Position);
             Vector3 along = offset.sqrMagnitude > .04f ? offset.normalized : first.Actor.transform.forward;
-            if (!first.Plan(goal, 0f, Outside)) return false;
+            if (!first.Plan(goal, 0f, Outside, Open)) return false;
             Vector3 behind = goal - along * 1.35f;
             if (PoliceRefuge.Ground(behind, .8f, out var partnerGoal) && Outside(partnerGoal) &&
-                second.Plan(partnerGoal, 0f, Outside)) return true;
-            return second.Plan(goal, 1.25f, Outside);
+                second.Plan(partnerGoal, 0f, Outside, Open)) return true;
+            return second.Plan(goal, 1.25f, Outside, Open);
         }
 
         private bool Allowed(Vector3 from, Vector3 to)
         {
             if ((from - to).sqrMagnitude < .000001f) return true;
-            return Outside(to) && sight.Clear(from + Vector3.up * .65f, to + Vector3.up * .65f);
+            return Outside(to) && Open(from, to);
         }
+
+        private bool Open(Vector3 from, Vector3 to) => sight.Clear(from + Vector3.up * .65f, to + Vector3.up * .65f);
+
+        // Quem espera atrás dos caixotes do cais só é visto se a dupla encostar neles.
+        private bool BehindCrates(Vector3 feet) => (feet - PoliceDock.Cover).sqrMagnitude < 1.4f * 1.4f && Distance(feet) > 3f;
 
         private bool InMine(Vector3 point) => mine != null && mine.limites.Contains(mine.transform.InverseTransformPoint(point));
 
@@ -224,16 +247,20 @@ namespace Freyja.Prototype
             questionFacing = middle + first.Actor.transform.right * 2f;
             witness = null;
             float nearest = 5f * 5f;
-            foreach (Transform candidate in witnesses)
+            Questioned = null;
+            foreach ((string name, Transform candidate) in witnesses)
             {
-                if (candidate == null || !candidate.gameObject.activeInHierarchy || !Outside(candidate.position)) continue;
+                // Quem está dentro de casa também responde, se a porta não estiver no meio.
+                if (candidate == null || !candidate.gameObject.activeInHierarchy) continue;
                 float distance = (middle - candidate.position).sqrMagnitude;
                 if (distance >= nearest ||
                     !sight.Clear(middle + Vector3.up * 1.5f, candidate.position + Vector3.up * 1.5f)) continue;
                 nearest = distance;
                 witness = candidate;
+                Questioned = name;
             }
-            wait = 5f;
+            // No píer, à espera do barco, eles demoram mais.
+            wait = round == PoliceRounds.Round.Supply ? 14f : 5f;
             alert.Question();
         }
 
@@ -258,6 +285,7 @@ namespace Freyja.Prototype
             wait = replan = blocked = 0f;
             planned = detectingSecond = takingDetour = false;
             witness = null;
+            Questioned = null;
         }
 
         private void Recover()
@@ -265,17 +293,21 @@ namespace Freyja.Prototype
             Vector3 safe = refuge.Resolve();
             ResetRoute();
             // Durante a retomada, a dupla começa longe da saída do abrigo.
-            if ((safe - PoliceDock.Lead).sqrMagnitude < (safe - Stops[School]).sqrMagnitude)
+            Vector3 school = PoliceRounds.SchoolDoor, bend = PoliceRounds.SchoolBend;
+            if ((safe - PoliceDock.Lead).sqrMagnitude < (safe - school).sqrMagnitude)
             {
-                first.Place(Stops[School], Stops[School + 1], Stops[School + 1]);
-                second.Place(Stops[School] - Vector3.right * 1.35f, Stops[School + 1], Stops[School + 1]);
-                next = School + 1;
+                first.Place(school, bend, bend);
+                second.Place(school - Vector3.right * 1.35f, bend, bend);
             }
             else
             {
-                first.Place(PoliceDock.Lead, PoliceDock.Second, Stops[0]);
-                second.Place(PoliceDock.Second, PoliceDock.Lead, Stops[0]);
+                first.Place(PoliceDock.Lead, PoliceDock.Second, PoliceRounds.StoreDoor);
+                second.Place(PoliceDock.Second, PoliceDock.Lead, PoliceRounds.StoreDoor);
             }
+            // Segue para a parada seguinte à mais próxima, para não interrogar na porta do abrigo.
+            // Na espera do barco, passa antes no Armazém: dá tempo de sair do cais.
+            next = PoliceRounds.Nearest(round, first.Position);
+            if (round != PoliceRounds.Round.Supply) next = (next + 1) % Stops.Length;
             recover(safe);
         }
 
@@ -301,7 +333,7 @@ namespace Freyja.Prototype
             Vector3 here = player.position;
             Vector3 nearby = (here - first.Position).sqrMagnitude <= (here - second.Position).sqrMagnitude
                 ? first.Position : second.Position;
-            hud.Draw(alert.Current, here, nearby);
+            hud.Draw(alert.Current, here, nearby, Questioned != null ? Reply?.Invoke(Questioned) : null);
         }
 
         internal void Dispose()
@@ -384,6 +416,8 @@ namespace Freyja.Prototype
         {
             public HotelActor Actor { get; }
             public Vector3 Position => Actor.transform.position;
+            private const float Stride = .45f;
+            private static readonly float[] Sidesteps = { 1.2f, -1.2f, 1.9f, -1.9f, 2.7f, -2.7f };
             private readonly NavMeshPath path = new();
             private Vector3[] corners = Array.Empty<Vector3>();
             private int corner;
@@ -412,24 +446,66 @@ namespace Freyja.Prototype
                 Actor.Place(grounded, heading);
             }
 
-            public bool Plan(Vector3 target, float stoppingDistance, Predicate<Vector3> walkable)
+            public bool Plan(Vector3 target, float stoppingDistance, Predicate<Vector3> walkable, Func<Vector3, Vector3, bool> open)
             {
-                if (!PoliceRefuge.Ground(Position, 1.2f, out var from) ||
-                    !NavMesh.CalculatePath(from, target, NavMesh.AllAreas, path) ||
-                    path.status != NavMeshPathStatus.PathComplete) return false;
-                Vector3[] points = path.corners;
-                // A malha também tem interiores. Uma rota ao ar livre pode passar diante da porta, mas não entrar.
-                for (int i = 1; i < points.Length; i++)
-                {
-                    var start = points[i - 1];
-                    float length = Vector3.Distance(start, points[i]);
-                    for (float m = .45f; m < length; m += .45f)
-                        if (!walkable(Vector3.Lerp(start, points[i], m / length))) return false;
-                }
+                if (!PoliceRefuge.Ground(Position, 1.2f, out var from) || !Route(from, target, walkable, out Vector3[] points)) return false;
+                if (Obstacle(points, open, out Vector3 at, out Vector3 along))
+                    points = Around(from, target, at, Vector3.Cross(Vector3.up, along), walkable, open) ?? points;
                 corners = points;
                 corner = points.Length > 1 ? 1 : 0;
                 stop = stoppingDistance;
                 return true;
+            }
+
+            // A malha também tem interiores. Uma rota ao ar livre pode passar diante da porta, mas não entrar.
+            private bool Route(Vector3 from, Vector3 to, Predicate<Vector3> walkable, out Vector3[] points)
+            {
+                points = null;
+                if (!NavMesh.CalculatePath(from, to, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) return false;
+                points = path.corners;
+                for (int i = 1; i < points.Length; i++)
+                {
+                    float length = Vector3.Distance(points[i - 1], points[i]);
+                    for (float m = Stride; m < length; m += Stride)
+                        if (!walkable(Vector3.Lerp(points[i - 1], points[i], m / length))) return false;
+                }
+                return true;
+            }
+
+            // Os bancos do largo não estão na malha: sem isto, a dupla encosta em um e não sai mais.
+            private static bool Obstacle(Vector3[] points, Func<Vector3, Vector3, bool> open, out Vector3 at, out Vector3 along)
+            {
+                for (int i = 1; i < points.Length; i++)
+                {
+                    float length = Vector3.Distance(points[i - 1], points[i]);
+                    at = points[i - 1];
+                    along = CompanionTrail.Flat(points[i] - at).normalized;
+                    for (float m = Stride; at != points[i]; m += Stride)
+                    {
+                        Vector3 next = m < length ? Vector3.Lerp(points[i - 1], points[i], m / length) : points[i];
+                        if (!open(at, next)) return true;
+                        at = next;
+                    }
+                }
+                at = along = default;
+                return false;
+            }
+
+            private Vector3[] Around(Vector3 from, Vector3 to, Vector3 at, Vector3 side, Predicate<Vector3> walkable, Func<Vector3, Vector3, bool> open)
+            {
+                foreach (float reach in Sidesteps)
+                {
+                    if (!PoliceRefuge.Ground(at + side * reach, .4f, out Vector3 beside) || !walkable(beside) ||
+                        !Route(from, beside, walkable, out Vector3[] before) || Obstacle(before, open, out _, out _) ||
+                        !Route(beside, to, walkable, out Vector3[] after)) continue;
+                    // Um obstáculo mais adiante é contornado quando chegar a vez dele.
+                    if (Obstacle(after, open, out Vector3 other, out _) && (other - at).sqrMagnitude < 9f) continue;
+                    var whole = new Vector3[before.Length + after.Length - 1];
+                    before.CopyTo(whole, 0);
+                    Array.Copy(after, 1, whole, before.Length, after.Length - 1);
+                    return whole;
+                }
+                return null;
             }
 
             public Vector3 Propose(float step)

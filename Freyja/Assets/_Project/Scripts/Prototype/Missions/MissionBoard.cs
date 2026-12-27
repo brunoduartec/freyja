@@ -129,6 +129,14 @@ namespace Freyja.Prototype.Missions
             }
         }
 
+        /// <summary>Todos os lugares de que a dupla se afasta agora.</summary>
+        internal void GatherQuiet(List<QuietZone> into)
+        {
+            foreach (CampaignMission mission in missions)
+                if (mission.Quiet is QuietZone zone) into.Add(zone);
+            if (Scenes.Crabs != null && Scenes.Crabs.Quiet is QuietZone shore) into.Add(shore);
+        }
+
         internal bool Holds(string scene) => missions.Exists(mission => mission.Holds(scene));
 
         internal MissionMeter? Meter
