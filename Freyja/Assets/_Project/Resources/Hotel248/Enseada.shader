@@ -4,21 +4,27 @@ Shader "Freyja/Enseada"
     SubShader
     {
         Tags { "RenderType"="Opaque" }
+        CGINCLUDE
+        #include "UnityCG.cginc"
+        float4 swell(float4 v)
+        {
+            float t = _Time.y;
+            v.y += .048*sin(v.z * 1.8 + t * 2.1) + .034*sin(dot(v.xz,float2(1.23,.8)) - t * 1.5);
+            return v;
+        }
+        ENDCG
         Pass
         {
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #include "UnityCG.cginc"
             float4 _Origin;
             struct v2f { float4 pos:SV_POSITION; float3 p:TEXCOORD0; };
 
             v2f vert(appdata_base v)
             {
                 v2f o;
-                float t = _Time.y;
-                v.vertex.y += .048*sin(v.vertex.z * 1.8 + t * 2.1)
-                            + .034*sin(dot(v.vertex.xz,float2(1.23,.8)) - t * 1.5);
+                v.vertex = swell(v.vertex);
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.p = mul(unity_ObjectToWorld,v.vertex).xyz - _Origin.xyz;
                 return o;
@@ -65,6 +71,17 @@ Shader "Freyja/Enseada"
                 col += float3(1.06,.42,.085)*gold*step(.42,sparkle)*sparkle;
                 return float4(lerp(col,float3(.058,.107,.16),smoothstep(27,93,d)),1);
             }
+            ENDCG
+        }
+        // Sem este passe a água fica fora de _CameraDepthTexture e o contorno desenha as estacas submersas.
+        Pass
+        {
+            Tags { "LightMode"="ShadowCaster" }
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            float4 vert(appdata_base v):SV_POSITION { return UnityObjectToClipPos(swell(v.vertex)); }
+            fixed4 frag():SV_Target { return 0; }
             ENDCG
         }
     }

@@ -131,7 +131,9 @@ namespace Freyja.Prototype
             surface.transform.SetParent(transform, false);
             surface.transform.localPosition = new Vector3(0, -.85f, 20);
             surface.AddComponent<MeshFilter>().sharedMesh = Own(OpeningSequence.BuildSea(130, 144));
-            surface.AddComponent<MeshRenderer>().sharedMaterial = water;
+            var sheet = surface.AddComponent<MeshRenderer>();
+            sheet.sharedMaterial = water;
+            sheet.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var reflection = GameObject.CreatePrimitive(PrimitiveType.Quad);
             reflection.GetComponent<Collider>().enabled = false;
             reflection.transform.SetParent(transform, false);

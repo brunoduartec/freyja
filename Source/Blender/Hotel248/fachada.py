@@ -7,6 +7,9 @@ def fachada():
     box('Cal',-.21,5.992,1.943,8.42,3.766,10.064)
     box('Areia',4.022,2,-.353,.191,4,.799)
     box('Cal',4.037,6,-1.87,.226,4,2.42)
+    # Térreo sob o corredor e o quarto. Antes a ala do andar de cima ficava suspensa sobre o mar.
+    box('Cal',2.04,1.8,-26.59,4.26,3.8,19.18)
+    box('Cal',-2.335,1.82,-32.025,4.49,3.84,4.19)
 
     def painel(frente):
         def ponto(u,y,d):
@@ -109,9 +112,9 @@ def fachada():
             superiores = (-3.021,-.913,1.196,3.296)
             baixos = (1.052,3.251)
         else:
-            inicio,fim = -17,7
-            superiores = (-15.61,-12.566,-9.5,-6.686,-3.875,-1.111,1.354,3.593,5.866)
-            baixos = (-8.51,-5.35,-1.93)
+            inicio,fim = -36.18,7
+            superiores = (-34.45,-31.55,-28.65,-25.75,-22.85,-19.95,-15.61,-12.566,-9.5,-6.686,-3.875,-1.111,1.354,3.593,5.866)
+            baixos = (-33,-28.65,-24.3,-19.95,-15.61,-8.51,-5.35,-1.93)
         for y,h,d,m in [(4.016,.223,.152,'Cantaria'),(4.188,.114,.206,'Marfim'),
                         (7.444,.12,.112,'Corda'),(7.762,.175,.212,'Pinho')]:
             peca(m,(inicio+fim)/2,y,d,fim-inicio,h,.196)
@@ -119,11 +122,11 @@ def fachada():
             janela(u,4.49)
         for u in baixos:
             janela(u,1.063,False)
-        for u in ((.147,4.224) if frente else (-10.878,-7.032,-.42,6.83)):
+        for u in ((.147,4.224) if frente else (-36,-26.95,-17.5,-10.878,-7.032,-.42,6.83)):
             peca('Areia',u,5.993,.114,.266,3.51,.168)
             for j in range(7):
                 peca('Marfim',u,4.66+j*.416,.213,.315,.196,.093)
-        for u in ((-3.518,2.914) if frente else (-8.918,-4.249,.846,6.112)):
+        for u in ((-3.518,2.914) if frente else (-30.1,-21.4,-8.918,-4.249,.846,6.112)):
             trepadeira(u,5.035,.763)
         letreiro(-.021 if frente else 3.424)
         t=2.15 if frente else -3.60
@@ -159,6 +162,16 @@ def fachada():
             if f>.01:
                 rod(flores.choice(('Telha','Vaso','Vaso','Couro')),(x,7.944,z),(u,7.944+1.98*f,v),.104,5)
     rod('Vaso',(0,9.95,-13),(0,9.95,3),.202)
+    # Telhado da ala dos quartos, com a mesma inclinação, encaixado no espigão de trás.
+    fundo,encaixe = -36.6,-14
+    for beira in (4.762,-.65):
+        poly('Telha',[(2.056,9.117,fundo),(2.056,9.117,encaixe),(beira,7.957,encaixe),(beira,7.957,fundo)],True)
+        rod('Noz',(beira,7.874,fundo),(beira,7.874,-17.515),.135,4)
+        for k in range(67):
+            z=fundo+.143+k*.286
+            rod(flores.choice(('Telha','Vaso','Vaso','Couro')),(beira,7.944,z),(2.056,9.104,z),.104,5)
+    poly('Cal',[(4.17,7.9,-36.17),(-.1,7.9,-36.17),(2.056,9.1,-36.17)],True)
+    rod('Vaso',(2.056,9.117,fundo),(2.056,9.117,encaixe),.17)
     for z in (-10.5,-3.12):
         box('Cal',1.72,9.297,z,.684,2.493,.973)
         box('Telha',1.72,10.565,z,.888,.183,1.154)

@@ -31,6 +31,14 @@ def stilts():
                 rod('Cedro',(x,-1.2,z),(x,-.32,z+2.92),.102,4)
                 rod('Cedro',(x,-.32,z),(x,-1.2,z+2.92),.102,4)
             if x==-5.11: box('Cedro',-.12,-.37,z,10.44,.236,.23)
+    # Ala dos quartos: passadiço lateral e estacas até o fundo do corredor.
+    deck(4.67,-23.32,.9,26.32,-.086)
+    for j in range(7,16):
+        z=7.85-j*2.93
+        for x in (.09,2.17,4.87) if z<-17 else (-5.11,-2.51,.09,2.17,4.87):
+            pile(x,z,.71 if x==4.87 else -.17)
+            rod('Cedro',(x,-1.2,z),(x,-.32,z+2.92),.102,4)
+        box('Cedro',2.4,-.37,z,5.4,.236,.23)
     for x in (.09,3.91):
         for z in (8.21,10.28):
             pile(x,z,.86)
@@ -136,11 +144,12 @@ def stalls():
     ring(.055,1.23,12,True)
     ring(4.076,1.29,15.5,True)
     ring(-.07,1.24,26,True)
-    for z in (10.35,22.44):
+    # A câmera da corrida passa a 3,63 m. As bandeirinhas ficam acima dela, antes do embarque e fora da vista do letreiro.
+    for z in (13.2,17.6):
         for x in (-.22,4.22):
-            box('Cedro',x,1.8,z,.124,3.84,.124)
-            lathe('Ouro',x,z,[(3.721,.114),(3.86,.006)])
-        flags(-.22,4.22,z,3.64)
+            box('Cedro',x,2.43,z,.124,5.1,.124)
+            lathe('Ouro',x,z,[(4.981,.114),(5.12,.006)])
+        flags(-.22,4.22,z,4.9)
     finish('Mercado')
 
 

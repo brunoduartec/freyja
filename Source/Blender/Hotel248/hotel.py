@@ -3,6 +3,7 @@ from pathlib import Path
 from math import sin, cos, tau, pi
 from random import Random
 import bpy
+import bmesh
 from mathutils import Vector
 
 src = Path(__file__).resolve().parent
@@ -40,6 +41,7 @@ for name, color in colors.items():
     materials[name] = m
 
 verts, faces, slots = [], [], []
+SUBMERSO = -1.2
 
 
 def finish(name, origin=(0, 0, 0)):
@@ -55,6 +57,14 @@ def finish(name, origin=(0, 0, 0)):
         mesh.materials.append(materials[mat])
     mesh.polygons.foreach_set('material_index', [palette.index(mat) for mat in slots])
     assert not mesh.validate(), name
+    # O contorno da câmera desenha o que está sob a água (mar em -0,85). Cortar abaixo do balanço das ondas e dos barcos.
+    if min(v.co.z for v in mesh.vertices)+y < SUBMERSO:
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.bisect_plane(bm, geom=[*bm.verts,*bm.edges,*bm.faces], plane_co=(0,0,SUBMERSO-y),
+                               plane_no=(0,0,1), clear_inner=True)
+        bm.to_mesh(mesh)
+        bm.free()
     mesh.update()
     verts.clear()
     faces.clear()
