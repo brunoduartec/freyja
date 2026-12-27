@@ -7,7 +7,8 @@ namespace Freyja.Prototype
     internal sealed partial class HotelEscape
     {
         private readonly List<Object> temporary = new List<Object>();
-        private Material water, glint;
+        private Material glint;
+        private readonly List<(Transform hull, Vector3 pivot)> fishingBoats = new List<(Transform, Vector3)>();
         private Light halo, flare;
         private LineRenderer cord;
         private readonly Transform[] sparks = new Transform[17];
@@ -61,7 +62,7 @@ namespace Freyja.Prototype
             }
         }
 
-        private void DressSet(Transform set, Material sea, ParticleSystem rain)
+        private void DressSet(Transform set, ParticleSystem rain)
         {
             var amber = new Color(1, .69f, .38f);
             var blue = new Color(.23f, .7f, 1);
@@ -81,12 +82,24 @@ namespace Freyja.Prototype
             foreach (float z in new[] { 12f, 19, 26 }) Lamp(At(.52f, 2.27f, z), amber, 6.4f, 4);
             Lamp(At(3.52f, 2.27f, 15.5f), amber, 6, 3);
             Lamp(At(5.3f, 1.9f, 26), amber, 5, 2);
+            Lamp(At(-2.15f, 2.55f, 7.88f), amber, 6, 4);
+            Lamp(At(4.94f, 2.55f, -3.6f), amber, 6, 4);
+            Lamp(At(5.13f, 4.8f, 6.3f), amber, 7, 3);
+            Lamp(At(-1.08f, 1.82f, 13.4f), amber, 5, 4);
+            Lamp(At(5.35f, 2.54f, 19.3f), amber, 5, 2.8f);
+            Lamp(At(-2.62f, 2.4f, 24.32f), blue, 6.3f, 3.1f);
             halo = Lamp(origin, blue, 4.5f, 0);
             flare = Lamp(origin, amber, 4, 0);
             Lamp(Upstairs(-.36f, 1.9f, -.77f), blue, 2.7f, 1.2f);
             var converted = new Dictionary<Material, Material>();
             foreach (var r in set.GetComponentsInChildren<Renderer>())
             {
+                if (r.name.StartsWith("Traineira_"))
+                {
+                    var pivot = r.bounds.center;
+                    pivot.y = origin.y - .85f;
+                    fishingBoats.Add((r.transform, pivot - origin));
+                }
                 var mats = r.sharedMaterials;
                 for (int i = 0; i < mats.Length; i++)
                 {
@@ -112,8 +125,8 @@ namespace Freyja.Prototype
             Costume(officer.transform, false);
             Costume(partner.transform, false);
             cape.gameObject.SetActive(false);
-            water = Own(new Material(sea));
-            water.SetFloat("_WaveHeight", .19f);
+            var water = Own(new Material(Resources.Load<Shader>("Hotel248/Enseada")));
+            water.SetVector("_Origin", origin);
             var surface = new GameObject("Mar do continente");
             surface.transform.SetParent(transform, false);
             surface.transform.localPosition = new Vector3(0, -.85f, 20);
@@ -172,7 +185,15 @@ namespace Freyja.Prototype
 
         private void LateUpdate()
         {
-            water.SetFloat("_PreviewTime", Time.time);
+            for (int i = 0; i < fishingBoats.Count; i++)
+            {
+                var (hull, pivot) = fishingBoats[i];
+                float swell = Time.time * 1.73f + i * 2.47f;
+                Quaternion lean = Quaternion.Euler(.8f * Mathf.Cos(swell), 0, 2.3f * Mathf.Sin(swell));
+                // As malhas compartilham a origem do cais. Girar cada uma em torno da própria quilha.
+                hull.localRotation = lean;
+                hull.localPosition = pivot - lean * pivot + Vector3.up * (.057f * Mathf.Sin(swell * 1.17f));
+            }
             Pose();
             var pos = woman.transform.position;
             halo.transform.position = pos + Vector3.up;

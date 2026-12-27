@@ -34,16 +34,16 @@ namespace Freyja.Prototype
 
         private void Board()
         {
-            float launch = Mathf.Max(0, age - 3.43f);
+            float launch = Mathf.Max(0, age - Launch);
             // Perde propulsão no impacto, depois deriva com velocidade decrescente.
-            float thrust = Mathf.Min(launch, Hit - 3.43f);
+            float thrust = Mathf.Min(launch, Hit - Launch);
             float coast = 1 - Mathf.Exp(-(launch - thrust));
             FloatBoat(new Vector3(.49f, 0, 1.36f) * (.49f * thrust * (thrust + 2 * coast)));
             Jump(breno, 2, .54f, -.77f);
             Jump(lara, 1, 1.39f, .73f);
             Jump(hero, 0, 2.39f, .02f);
             Stand(woman, At(4.15f + age * .52f, .32f, 29.3f + age * .82f), 195);
-            if (age >= 3.1f && !arrived)
+            if (age >= Chase && !arrived)
             {
                 arrived = true;
                 Group(woman, false);
@@ -52,9 +52,10 @@ namespace Freyja.Prototype
                 officer.Play("Base Layer.Run");
                 partner.Play("Base Layer.Run");
             }
-            float chase = Mathf.Clamp01((age - 3.1f) / 1.44f);
-            Stand(officer, At(2.47f, 0, 15 + chase * 6.15f), 22);
-            Stand(partner, At(1, 0, 13.6f + Mathf.Clamp(age - 3.1f, 0, 1.97f) * 3.72f), 22);
+            float chase = Mathf.Clamp01((age - Chase) / (Shot - .51f - Chase));
+            float backup = Mathf.Clamp01((age - Chase) / (Shot - .12f - Chase));
+            Stand(officer, At(2.47f, 0, Mathf.Lerp(4.8f, 21.15f, chase)), 22 * Ease(chase));
+            Stand(partner, At(1, 0, Mathf.Lerp(3.4f, 20.93f, backup)), 22 * Ease(backup));
             if (chase >= 1 && !aiming)
             {
                 aiming = true;
@@ -63,8 +64,14 @@ namespace Freyja.Prototype
             }
             if (age < 1.96f)
                 Frame(At(7.64f, 2.1f, 23.86f), At(4.4f, .72f, 26.9f), 43);
-            else if (age < 3.77f)
+            else if (age < Chase + .24f)
                 Frame(At(2.11f, 1.60f, 30.59f), At(4.38f, 1.09f, 27), 39);
+            else if (age < Chase + .24f + HarbourView)
+            {
+                float pan = Ease((age - Chase - .24f) / HarbourView);
+                Frame(At(14.3f - pan * 1.8f, 3.12f + pan, 17.3f + pan * 2),
+                    At(.8f, 4.49f - pan * 2, 5.1f + pan * 3.2f), 51);
+            }
             else if (age < Hit)
                 Frame(officer.transform.position + new Vector3(.16f, 1.68f, -1.57f), boat.position + new Vector3(-1.17f, 1.18f, 0), 37);
             else
@@ -122,6 +129,12 @@ namespace Freyja.Prototype
             if (!arrived) return;
             Wear(officer, cap);
             Wear(partner, secondCap);
+            if (age < Chase + HarbourView)
+            {
+                var hand = Bone(officer, HumanBodyBones.RightHand);
+                gun.SetPositionAndRotation(hand.position, Quaternion.Euler(48, 0, 0));
+                return;
+            }
             var shoulder = Bone(officer, HumanBodyBones.RightUpperArm).position;
             float recoil = Mathf.Clamp01(1 - Mathf.Abs(age - Shot - .06f) * 6);
             Vector3 direction = (engine.position - shoulder).normalized + Vector3.up * (.36f * recoil);

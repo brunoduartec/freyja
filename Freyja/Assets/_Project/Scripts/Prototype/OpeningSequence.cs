@@ -145,7 +145,7 @@ namespace Freyja.Prototype
             foreach (Transform group in absent) Hide(group);
             clock.PreviewHour = 5.35f;
             hotel = new GameObject("Fuga do hotel").AddComponent<HotelEscape>();
-            bool withHotel = hotel.Begin(session, panels, openSea + Vector3.up * 42, boat, intactHull, stormSea,
+            bool withHotel = hotel.Begin(session, panels, openSea + Vector3.up * 42, boat, intactHull,
                 weather.GetComponentInChildren<ParticleSystem>(true));
             if (withHotel)
             {

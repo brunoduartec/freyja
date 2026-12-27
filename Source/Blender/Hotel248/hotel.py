@@ -17,7 +17,7 @@ scene.name = 'Continente'
 scene.unit_settings.system = 'METRIC'
 
 colors = dict(
-    Ferro='222432', Bronze='855233', Ouro='e9a355', Chama='ffd681', Vidro='ffb054',
+    Boia='D64129', AcoFrio='638495', Ferro='222432', Bronze='855233', Ouro='e9a355', Chama='ffd681', Vidro='ffb054',
     Cal='e4d1b2', Areia='c9b49a', Sombra='88796f', Cantaria='a9978f', Junta='554a51',
     Marfim='eee4c7', Esmalte='c1d1d0', Cobalto='225080', Azul='4885a0',
     Pinho='235255', Verde='327475', Sulco='182e39', Noz='473038', Cedro='764736',
@@ -315,31 +315,6 @@ def building():
     for x,z in [(-.46,-8.39),(-.49,-1.53),(.206,2.84),(.206,6.23)]:
         plant(x,z)
     finish('Arcos')
-    # Fachada superior e sacadas sobre os arcos.
-    box('Cal',-.21,5.56,1.955,8.22,3.04,10.01)
-    box('Telha',-.21,7.11,2.075,8.858,.235,10.465)
-    box('Vaso',-.21,7.326,2.075,7.675,.225,9.681)
-    for x in (-3.11,-1.35,.41,2.17):
-        box('Pinho',x,5.304,7,1.14,2.241,.166)
-        box('Vidro',x,5.351,7.09,.881,1.935,.061)
-        box('Pinho',x,5.337,7.145,.06,2.141,.06)
-        for y in (5.09,5.917):
-            box('Pinho',x,y,7.145,1,.059,.057)
-        box('Cantaria',x,4.151,7.176,1.573,.133,.655)
-        for y in (4.345,4.902):
-            box('Ferro',x,y,7.44,1.464,.048,.048)
-        for i in range(-5,6):
-            box('Ferro',x+i*.138,4.55,7.44,.026,.696,.026)
-    for x in (-3.916,-.531,3.959):
-        for _ in range(58):
-            y = rand(2.11,6.16)
-            u = x+rand(-.198,.198)*(y-1.84)
-            if x>3:
-                u = max(u,3.54)
-            z = rand(7.234,7.54)
-            r = rand(.081,.204)
-            lathe(pick(['Musgo','Folha','Rosa','Flor']),u,z,[(y-r,.013),(y,r),(y+r,.019)],5)
-    finish('Sacadas')
 
 
 def guest_door(x,z,index):
@@ -536,20 +511,6 @@ def reception():
 
 
 def quay():
-    box('Junta',-1.25,-1.093,-3.05,11.46,2.129,28.1)
-    for i in range(-10,9):
-        for j in range(-14,22):
-            mat = pick(['Vaso','Telha','Couro']) if i<0 and j<14 else 'Laje'+str(rng.randint(1,4))
-            box(mat,i*.5+.25,-.037,j*.5+.25,.493,.074,.493)
-    for i in range(11):
-        box('Cantaria',4.196,.342,.516+i,.52,.684,.991)
-        box('Areia',4.196,.729,.516+i,.56,.09,.997)
-    for z in (7.6,9.1,10.6):
-        box('Cantaria',-.42,.366,z,.418,.732,.416)
-        box('Areia',-.42,.777,z,.466,.09,.466)
-    box('Cantaria',-.42,.228,9.05,.321,.456,3.65)
-    box('Areia',-.42,.51,9.05,.334,.108,3.65)
-    finish('Largo')
     for i in range(72):
         z = 11.125+i*.25
         box('Tabua'+str(rng.randint(1,4)),2,-.076,z,rand(4,4.074),.152,.24)
@@ -633,6 +594,11 @@ def bay():
     finish('Enseada')
 
 
+# As duas partes usam os mesmos construtores, materiais e sistema de coordenadas.
+for script in ('fachada.py','porto.py'):
+    path=src/script
+    exec(compile(path.read_text(),str(path),'exec'),globals())
+
 door()
 bedroom()
 bedroom_walls()
@@ -644,6 +610,10 @@ bay()
 corridor()
 stairs()
 reception()
+fachada()
+stilts()
+stalls()
+haven()
 dest.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(src/'Hotel.blend'),compress=True)

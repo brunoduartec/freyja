@@ -19,7 +19,8 @@ namespace Freyja.Prototype
         private Quaternion closed;
         private Vector3 origin;
         private readonly Vector3[] takeOff = new Vector3[3];
-        private const float Shot = 5.05f, Hit = 5.43f;
+        private const float Chase = 3.17f, HarbourView = 2.35f;
+        private const float Launch = 3.43f + HarbourView, Shot = 5.05f + HarbourView, Hit = Shot + .38f;
         private Vector3 At(float x, float y, float z) => origin + new Vector3(x, y, z);
         // Mesmo referencial do hotel.py. O píer e o bote continuam nas coordenadas do cais.
         private const float RoomZ = -32, UpperFloor = 4, Top = -17, Tread = .32f;
@@ -29,7 +30,7 @@ namespace Freyja.Prototype
         private bool AtBoat => distance >= 25.6f;
 
         internal bool Begin(CaisSessionController owner, IslandInterfacePanels panels, Vector3 place,
-            Transform vessel, Mesh hull, Material sea, ParticleSystem rain)
+            Transform vessel, Mesh hull, ParticleSystem rain)
         {
             session = owner;
             transform.position = origin = place;
@@ -85,7 +86,7 @@ namespace Freyja.Prototype
             engine.SetParent(boat, false);
             engine.localPosition = new Vector3(0, .68f, -1.42f);
             FloatBoat(Vector3.zero);
-            DressSet(set, sea, rain);
+            DressSet(set, rain);
             Group(woman, false);
             Police(false);
             Room();
@@ -152,7 +153,7 @@ namespace Freyja.Prototype
             }
             else
             {
-                if (Crossed(3.62f)) Sound(motor);
+                if (Crossed(Launch + .19f)) Sound(motor);
                 if (Crossed(Shot)) Sound(gunshot);
                 if (Crossed(Hit)) Sound(impact);
                 Board();
@@ -291,7 +292,7 @@ namespace Freyja.Prototype
             else CinematicSubtitles.DrawSkipHint(age);
             if (beat == Beat.Board)
             {
-                CinematicSubtitles.Draw("Polícia", "Parem o barco!", age - 3.58f, 1.61f);
+                CinematicSubtitles.Draw("Polícia", "Parem o barco!", age - Launch - .15f, 1.61f);
                 CinematicSubtitles.Draw("Breno", "Acertaram o motor!", age - Hit, 1.29f);
                 float flash = Ease((age - Hit - 1.14f) / .2f);
                 if (flash > 0) IslandUiArt.Fill(new Rect(0, 0, Screen.width, Screen.height), new Color(1, .93f, .75f, flash));
