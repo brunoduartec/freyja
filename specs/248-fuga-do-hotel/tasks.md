@@ -6,6 +6,7 @@
 - [x] T004 [US2] Validar em Play Mode, registrar resultados e capturas em output/Hotel248.
 - [x] T005 [US1] Estender a fuga pelos quartos e pela recepção em Source/Blender/Hotel248/hotel.py e HotelEscape.cs. Acrescentar a fumaça em HotelEscape.Mist.cs e Resources/Hotel248/FumacaAzul.shader.
 - [x] T006 [US1] Pôr o hotel sobre o próprio píer e detalhar o exterior, a pedido do usuário em 27/12 (“A parte de fora está muito simples. O hotel é em no pier”). Fontes em Source/Blender/Hotel248/fachada.py e porto.py, água em Resources/Hotel248/Enseada.shader.
+- [x] T007 [US1] Refazer a encenação do elenco, a pedido do usuário em 27/12 (“A qualidade da animação está muito robótica”, “Quando ele embarca o remo dobrou”, quepe desproporcional e “cabelo furando”). HotelActor.cs, HotelEscape.Board.cs, HotelEscape.Rope.cs, HotelEscape.Cap.cs e Editor/Hotel248/HotelCastBuilder.cs.
 
 ## Evidência de 27/12/2026
 
@@ -15,6 +16,7 @@
 - T004. [Galeria de 16 capturas locais](../../output/Hotel248/index.html). Compilação sem falhas. Ao entrar em Play Mode, o Editor registrou ArgumentOutOfRangeException em UnityEditor.Search.SearchInit.IndexationOnStartup, antes de Novo jogo. Nenhum erro novo entre o início da fuga e o resgate. Mac no mudo, sem avaliação auditiva. Teste termina no resgate.
 - T005. [24 capturas da revisão](../../output/Hotel248/AndarSuperior/index.html). Em Play Mode com teclado e controle simulados, o trio parou, voltou alguns degraus e seguiu do andar superior à recepção e ao corredor externo. No último teste com controle foram 58,49 m de avanço, de y=4 a y=0. A fumaça teve até 44 partículas ao redor do xale e 26 no rastro. A tempestade tocou uma vez (6,60 s) e o resgate iniciou sem o hotel ativo. O Editor repetiu a exceção de SearchInit na entrada do Play Mode, sem novos erros durante a execução.
 - T006. [29 capturas do exterior](../../output/Hotel248/Pier/index.html). Hotel.fbx com 30 malhas e 151.782 triângulos. Última passada com controle simulado: 58,52 m, volta na escada, uma tempestade de 6,60 s e resgate sem o palco do hotel. A passada com teclado foi feita antes do corte das malhas submersas e da mudança final dos varais, sem mexer em código de entrada depois dela. Esc no quarto levou à tempestade. No Editor, quadro médio de 6,9 ms durante o hotel e pior de 145 ms, com as capturas de tela incluídas. Única exceção: a do SearchInit, ao entrar em Play Mode.
+- T007. [Vídeo de 1080p com som](../../output/Hotel248/Video/Abertura-1080p-leve.mp4), do quarto à ilha. Play Mode do quarto ao resgate, com volta na escada. Controle: 58,60 m, quadro médio de 8,4 ms e pior de 146 ms, com capturas. Teclado: 58,44 m, 8,2 ms e 57 ms. Nas duas, uma tempestade de 6,6 s e nenhum palco do hotel na ilha. Esc no quarto levou à tempestade. O pé apoiado desliza de 20% a 27% do avanço. A calibração mostrou de 22% a 25% para os mesmos clipes na velocidade exata, então o resto é do clipe. Única exceção no Console: a do SearchInit. Mãos, punhos, nucas e quepes conferidos de perto, inclusive com a cabeça baixa na mira.
 
 ## Passagem para o Codex · 27/12/2026
 
@@ -27,13 +29,19 @@ O Codex parou às 09:57 com o T006 modelado e sem compilar. O Claude Code termin
   - porto.py: varais de bandeirinhas mais altos e em z=13,2 e 17,6. Em z=22,44 cobriam o trio no embarque.
   - hotel.py: `finish()` corta as malhas abaixo de y=−1,2 (`SUBMERSO`), porque o contorno desenhava estacas e cascos sob a água.
 
+Depois do vídeo, o usuário achou a animação robótica. O Claude Code refez a encenação (T007), sem mexer no cenário, na tempestade nem na ilha:
+
+- HotelActor.cs é cada intérprete: cadência pela velocidade real, inclinação, olhar, braços e dedos. As velocidades naturais em HotelEscape.cs foram medidas pela ponta do pé apoiado. Ao trocar um clipe, medir de novo, senão o pé patina.
+- `Freyja/Hotel 248/Montar elenco` gera Elenco.controller e ElencoF.overrideController. Mudar o construtor, não os arquivos.
+- O “remo” era a amarra, uma linha reta de menos de 1 m. Virou corda simulada, com cabeço de verdade, em HotelEscape.Rope.cs.
+- Quepe novo, oval, em Source/Blender/Prologo248/figurino.py. HotelEscape.Cap.cs assenta o cabelo sob o aro e separa farda, pele e cabelo. Por isso Artur e RaulMarcal estão com `isReadable: 1`. Alterar só essa linha do .meta: salvar pelo ModelImporter congela o esqueleto e muda a escala do avatar.
+- Nada de posicionar pés na escada (decisão do usuário em 23/12).
+
 Em aberto:
 
 - Causa do contorno submerso. Em `BuiltinRenderTextureType.DepthNormals` os pixels de água saem zerados, embora Enseada seja Opaque. O corte das malhas resolve o que se vê, não a causa.
-- Quepe do policial grande, reto e solto acima do cabelo no plano do disparo. Já era assim antes do T006.
-- Maura chama os três com a mão fechada, aos 10 s do [vídeo](../../output/Hotel248/Video/Abertura-1080p-leve.mp4). O gesto pede a mão aberta.
 - Mixagem ainda não ouvida. Mac no mudo em todos os testes.
-- Avaliação do usuário sobre o exterior.
+- Avaliação do usuário sobre o exterior e a nova encenação.
 
 O MCP do Unity pode estar ligado ao editor da pasta principal. Para esta cópia, use `unity command … --project-path "$PWD/Freyja"`. O roteiro do teste está em output/Hotel248/Pier/jogar.cs (`padMode` alterna controle e teclado). O do vídeo em 1080p com som está em output/Hotel248/Video/gravar.cs. Antes de rodar, ponha a Game view em 1920×1080.
 

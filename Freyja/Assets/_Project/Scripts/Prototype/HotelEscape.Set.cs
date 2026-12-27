@@ -10,7 +10,6 @@ namespace Freyja.Prototype
         private Material glint;
         private readonly List<(Transform hull, Vector3 pivot)> fishingBoats = new List<(Transform, Vector3)>();
         private Light halo, flare;
-        private LineRenderer cord;
         private readonly Transform[] sparks = new Transform[17];
         private AudioClip knock, motor, foot, gunshot, impact;
         private AudioSource audioFx;
@@ -43,7 +42,7 @@ namespace Freyja.Prototype
             return lamp;
         }
 
-        private void Costume(Transform root, bool spectral)
+        private void Haunt(Transform root)
         {
             foreach (var part in root.GetComponentsInChildren<Renderer>(true))
             {
@@ -52,10 +51,9 @@ namespace Freyja.Prototype
                 {
                     var original = mats[i];
                     if (!original) continue;
-                    var mat = Own(new Material(spectral ? Resources.Load<Shader>("Hotel248/Aparicao") : Shader.Find("Standard")));
+                    var mat = Own(new Material(Resources.Load<Shader>("Hotel248/Aparicao")));
                     if (original.HasProperty("_MainTex")) mat.mainTexture = original.GetTexture("_MainTex");
-                    if (spectral && original.HasProperty("_Color")) mat.color = original.color;
-                    if (!spectral) mat.color = new Color(.25f, .41f, .76f);
+                    if (original.HasProperty("_Color")) mat.color = original.color;
                     mats[i] = mat;
                 }
                 part.sharedMaterials = mats;
@@ -119,11 +117,9 @@ namespace Freyja.Prototype
                 }
                 r.sharedMaterials = mats;
             }
-            Costume(woman.transform, true);
+            Haunt(woman.transform);
             CreateMist();
-            Costume(cape, true);
-            Costume(officer.transform, false);
-            Costume(partner.transform, false);
+            Haunt(cape);
             cape.gameObject.SetActive(false);
             var water = Own(new Material(Resources.Load<Shader>("Hotel248/Enseada")));
             water.SetVector("_Origin", origin);
@@ -152,11 +148,7 @@ namespace Freyja.Prototype
             main.startColor = new Color(.69f, .82f, 1, .33f);
             drops.gameObject.SetActive(true);
             drops.Play();
-            cord = new GameObject("Amarra").AddComponent<LineRenderer>();
-            cord.transform.SetParent(transform, false);
-            cord.sharedMaterial = Own(new Material(Resources.Load<Shader>("PierCord")));
-            cord.widthMultiplier = .038f;
-            cord.positionCount = 3;
+            BuildRope();
             var hot = Own(new Material(set.Find("Mesa").GetComponent<Renderer>().sharedMaterial));
             hot.EnableKeyword("_EMISSION");
             hot.SetColor("_EmissionColor", amber * 2.8f);
@@ -179,10 +171,28 @@ namespace Freyja.Prototype
 
         private Transform sheen;
 
-        private void FloatBoat(Vector3 castOff)
+        private float sink, sinkRate, heel, heelRate, trim;
+
+        // Alguém caiu no bote: ele afunda, aderna e se recompõe.
+        private void Thud(float weight)
         {
-            boat.SetPositionAndRotation(At(5.17f, -.76f + .034f * Mathf.Sin(Time.time * 2), 27) + castOff,
-                Quaternion.Euler(0, 0, 2 * Mathf.Sin(Time.time * 2.2f)));
+            sinkRate -= .62f * weight;
+            heelRate -= 46 * weight;
+        }
+
+        private void FloatBoat(Vector3 castOff, float dt)
+        {
+            for (float left = Mathf.Min(dt, .1f); left > 0; left -= .01f)
+            {
+                float h = Mathf.Min(left, .01f);
+                sinkRate += (-sink * 58 - sinkRate * 5.2f) * h;
+                sink += sinkRate * h;
+                heelRate += (-heel * 44 - heelRate * 3.6f) * h;
+                heel += heelRate * h;
+            }
+            float t = Time.time;
+            boat.SetPositionAndRotation(At(5.17f, -.76f + .028f * Mathf.Sin(t * 1.7f) + .012f * Mathf.Sin(t * 2.9f) + sink, 27) + castOff,
+                Quaternion.Euler(trim + .9f * Mathf.Sin(t * 1.3f), 0, 1.7f * Mathf.Sin(t * 1.9f) + heel));
         }
 
         private void LateUpdate()
@@ -196,7 +206,7 @@ namespace Freyja.Prototype
                 hull.localRotation = lean;
                 hull.localPosition = pivot - lean * pivot + Vector3.up * (.057f * Mathf.Sin(swell * 1.17f));
             }
-            Pose();
+            Pose(Time.deltaTime);
             var pos = woman.transform.position;
             halo.transform.position = pos + Vector3.up;
             halo.intensity = woman.gameObject.activeSelf ? 1.12f + bob * .18f : 0;
@@ -207,11 +217,7 @@ namespace Freyja.Prototype
             sheen.position = new Vector3(pos.x, origin.y + Floor(localZ) + .045f, pos.z);
             glint.SetVector("_Guia", new Vector4(pos.x, pos.y, pos.z, halo.intensity / 3));
             float t = beat == Beat.Board ? age : -1;
-            cord.enabled = t < 3.45f;
-            cord.SetPosition(0, boat.TransformPoint(-.51f, .58f, -.95f));
-            var end = At(3.95f, .24f, 26.15f);
-            if (t <= 1.23f) cord.SetPosition(2, end);
-            cord.SetPosition(1, Vector3.Lerp(end, cord.GetPosition(2), Ease((t - 2.78f) / .63f)) - Vector3.up * .08f);
+            PoseRope(t, ropeNear, ropeFar, Time.deltaTime);
             float burst = t < Hit ? t - Shot : t - Hit;
             Vector3 at = t < Hit ? gun.TransformPoint(0, .065f, .19f) : engine.TransformPoint(.19f, .17f, -.21f);
             flare.transform.position = at;

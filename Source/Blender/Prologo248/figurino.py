@@ -48,12 +48,58 @@ def finish(name):
     o.data.transform(o.matrix_world)
     o.matrix_world=Matrix.Identity(4)
     parts.clear()
-disk(0,0,.01,.148,.072,night,0,.178)
-disk(0,0,-.031,.148,.045,band)
-disk(0,0,-.045,.15,.008,gold)
-disk(0,-.102,-.059,.119,.014,black,.14)
-disk(0,-.155,.002,.034,.015,gold,pi/2)
-disk(0,-.166,.002,.017,.006,band,pi/2)
+def surface(name,v,faces,mats,index):
+    mesh=b.data.meshes.new(name)
+    mesh.from_pydata(v,[],faces)
+    o=b.data.objects.new(name,mesh)
+    b.context.collection.objects.link(o)
+    add(o,mats[0])
+    for m in mats[1:]: mesh.materials.append(m)
+    for f,i in zip(mesh.polygons,index): f.material_index=i
+def quepe(A=.125,B=.14,n=16):
+    """Aro oval de meia-largura A e meio-comprimento B, base em z=0. As mesmas medidas estão em HotelEscape.Cap.cs."""
+    def around(a,k,back,front): return (k*A*sin(a),-k*B*cos(a),back+(front-back)*(1+cos(a))/2)
+    # Fator do aro, altura atrás e na frente, material da faixa que termina neste anel.
+    rings=[(1,0,0,0),(1.01,.032,.034,1),(1.045,.035,.037,2),(1.045,.041,.043,2),(1,.044,.046,2),
+           (1.16,.078,.1,0),(1.18,.086,.109,0),(1.13,.094,.118,0)]
+    v=[]; faces=[]; index=[]
+    for j,(k,back,front,m) in enumerate(rings):
+        for i in range(n):
+            v.append(around(i*2*pi/n,k,back,front))
+            u=j*n+i; w=j*n+(i+1)%n
+            if j: faces.append((u-n,w-n,w,u)); index.append(m)
+    top=len(v); v+=[(0,0,.1),(0,0,.012)]
+    last=(len(rings)-1)*n
+    for i in range(n):
+        faces.append((last+i,last+(i+1)%n,top)); index.append(0)
+        faces.append(((i+1)%n,i,top+1)); index.append(3)
+    surface('copa',v,faces,[night,band,gold,black],index)
+    # Pala em meia-lua, caída para a frente, e a jugular com dois botões.
+    v=[]; faces=[]; m=12
+    for i in range(m+1):
+        a=(i/m*2-1)*1.12
+        c=max(0,cos(a/1.12*pi/2))
+        x,y,_=around(a,.985,0,0)
+        reach=.004+.064*c**.8; drop=.004+.031*c**.9
+        X,Y=x+sin(a)*reach,y-cos(a)*reach
+        v+=[(x,y,.008),(X,Y,.008-drop),(X,Y,.002-drop),(x,y,.001)]
+        if i:
+            q=4*i; r=q-4
+            faces+=[(r,r+1,q+1,q),(r+1,r+2,q+2,q+1),(r+2,r+3,q+3,q+2)]
+    surface('pala',v,faces,[black],[0]*len(faces))
+    v=[]; faces=[]
+    for i in range(m+1):
+        a=(i/m*2-1)*1.2
+        v+=[around(a,1.035,z,z) for z in (.009,.019)]
+        if i: q=2*i; faces.append((q-2,q,q+1,q-1))
+    surface('jugular',v,faces,[gold],[0]*len(faces))
+    for side in (-1,1):
+        x,y,z=around(1.2*side,1.04,.014,.014)
+        b.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.0095,location=(x,y,z))
+        add(b.context.object,gold)
+    disk(0,-.1545,.074,.025,.012,gold,pi/2+.36)
+    disk(0,-.1605,.072,.0125,.005,band,pi/2+.36)
+quepe()
 finish('Quepe')
 box(0,-.066,.062,.054,.228,.058,black)
 box(0,-.079,.075,.056,.167,.023,steel)
