@@ -87,7 +87,7 @@ namespace Freyja.Prototype
                 {
                     var head = Bone(hero, HumanBodyBones.Head);
                     head.rotation = Quaternion.AngleAxis(-57 * Ease((age - .45f) / .78f), Vector3.right) * head.rotation;
-                    Reach(breno, false, At(.13f + .07f * Mathf.Cos(age * 22), 1.46f, .4f), Vector3.left);
+                    Reach(breno, false, Upstairs(.13f + .07f * Mathf.Cos(age * 22), 1.46f, .4f), Vector3.left);
                     HandPose.Curl(breno, false, 77, 72);
                 }
                 else if (age > 3.08f)

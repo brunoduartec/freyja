@@ -65,18 +65,25 @@ namespace Freyja.Prototype
         {
             var amber = new Color(1, .69f, .38f);
             var blue = new Color(.23f, .7f, 1);
-            var gap = Lamp(At(2.3f, .56f, 1.1f), amber, 3.65f, 4.5f);
+            var gap = Lamp(Upstairs(2.3f, .56f, 1.1f), amber, 3.65f, 4.5f);
             gap.shadows = LightShadows.Hard;
             gap.shadowStrength = .94f;
-            Lamp(At(-1.52f, 1.04f, 1.38f), amber, 5, 4);
-            Lamp(At(-3.52f, 1.62f, 1.33f), blue, 4, 1.45f);
-            foreach (float z in new[] { -3.3f, 1, 5.2f }) Lamp(At(.56f, 2.1f, z), amber, 5, 3.6f);
+            Lamp(Upstairs(-1.52f, 1.04f, 1.38f), amber, 5, 4);
+            Lamp(Upstairs(-3.52f, 1.62f, 1.33f), blue, 4, 1.45f);
+            foreach (float z in new[] { -31f, -23 }) Lamp(At(.71f, 6.1f, z), amber, 5, 3.5f);
+            foreach (float z in new[] { -34f, -27, -19 }) Lamp(At(3.29f, 6.1f, z), amber, 5, 3.5f);
+            Lamp(At(.71f, 5.05f, -15), amber, 5.6f, 4);
+            Lamp(At(3.29f, 3.05f, -11), amber, 5.6f, 4);
+            Lamp(At(1.9f, 4.1f, -7.3f), amber, 7.4f, 6);
+            Lamp(At(-.41f, 1.48f, -5.82f), amber, 4.6f, 3);
+            Lamp(At(3.26f, 2.1f, -3.15f), amber, 5, 3.5f);
+            foreach (float z in new[] { 1f, 5.2f }) Lamp(At(.71f, 2.1f, z), amber, 5, 3.6f);
             foreach (float z in new[] { 12f, 19, 26 }) Lamp(At(.52f, 2.27f, z), amber, 6.4f, 4);
             Lamp(At(3.52f, 2.27f, 15.5f), amber, 6, 3);
             Lamp(At(5.3f, 1.9f, 26), amber, 5, 2);
             halo = Lamp(origin, blue, 4.5f, 0);
             flare = Lamp(origin, amber, 4, 0);
-            Lamp(At(-.36f, 1.9f, -.77f), blue, 2.7f, 1.2f);
+            Lamp(Upstairs(-.36f, 1.9f, -.77f), blue, 2.7f, 1.2f);
             var converted = new Dictionary<Material, Material>();
             foreach (var r in set.GetComponentsInChildren<Renderer>())
             {
@@ -100,6 +107,7 @@ namespace Freyja.Prototype
                 r.sharedMaterials = mats;
             }
             Costume(woman.transform, true);
+            CreateMist();
             Costume(cape, true);
             Costume(officer.transform, false);
             Costume(partner.transform, false);
@@ -169,7 +177,11 @@ namespace Freyja.Prototype
             var pos = woman.transform.position;
             halo.transform.position = pos + Vector3.up;
             halo.intensity = woman.gameObject.activeSelf ? 1.12f + bob * .18f : 0;
-            sheen.position = new Vector3(pos.x, origin.y + .035f, pos.z);
+            UpdateMist(pos);
+            float localZ = pos.z - origin.z;
+            // Não desenhar uma mancha plana flutuando acima da escada.
+            sheen.gameObject.SetActive(localZ <= Top || localZ >= Bottom);
+            sheen.position = new Vector3(pos.x, origin.y + Floor(localZ) + .045f, pos.z);
             glint.SetVector("_Guia", new Vector4(pos.x, pos.y, pos.z, halo.intensity / 3));
             float t = beat == Beat.Board ? age : -1;
             cord.enabled = t < 3.45f;

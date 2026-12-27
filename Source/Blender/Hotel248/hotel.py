@@ -25,7 +25,7 @@ colors = dict(
     Laje1='79818b', Laje2='6b7482', Laje3='827e7d', Laje4='897469',
     Tabua1='56484a', Tabua2='6e5652', Tabua3='66504b', Tabua4='77605b',
     Folha='386148', Lima='7d944b', Musgo='25504a', Rosa='c23364', Flor='ef5682',
-    Vaso='ad5337', Telha='874436', Costa='40536a', Monte='32455b', Nuvem='52677c'
+    Tapete='8b283a', Vaso='ad5337', Telha='874436', Costa='40536a', Monte='32455b', Nuvem='52677c'
 )
 materials = {}
 for name, color in colors.items():
@@ -259,8 +259,8 @@ def plant(x,z):
                   leaf(r,0,h-.082),leaf(.19,0,h*.855)],True)
 
 
-def building():
-    box('Cal',-4.48,2,0,.2,4,14)
+def bedroom_walls():
+    box('Cal',-4.48,2,0,.2,4,4.2)
     box('Cal',-2.25,2,-2.05,4.51,4,.14)
     # Janela com veneziana e vista da baía.
     for x,w in [(-4.16,.56),(-.88,1.76)]:
@@ -273,43 +273,52 @@ def building():
         box('Pinho',-2.82,y,1.987,2.37,.123,.249)
     for i in range(9):
         box('Verde',-3.37,1.04+i*.164,1.96,1.03,.098,.093)
-    for z in (-3.82,3.82):
-        box('Cal',-.042,2,z,.163,4,6.36)
+    box('Cal',-.042,2,-2.32,.163,4,3.36)
+    box('Cal',-.042,2,7.82,.163,4,14.36)
     box('Cal',-.042,3.18,0,.163,1.64,1.281)
     for x in (-.121,.113):
         box('Pinho',x,2.425,0,.167,.137,1.61)
         for z in (-.705,.705):
             box('Pinho',x,1.19,z,.151,2.38,.126)
-    for z in (-4.2,4.2):
-        box('Pinho',.084,1.226,z,.105,2.45,1.43)
-        for offset in (-.31,.31):
-            for y in (.664,1.78):
-                box('Verde',.147,y,z+offset,.049,.92,.53)
-    for start,end in [(-7,-4.92),(-3.48,-.773),(.773,3.48),(4.92,7)]:
+    for start,end in [(-3.48,-.773),(.773,3.48),(4.92,7),(7,9.08)]:
         tiles(.047,start,end,1)
     tiles(-.126,.763,1.985,-1)
     tiles(-.126,-1.985,-.763,-1)
-    box('Noz',-.12,4.086,0,8.93,.25,14.42)
-    for i in range(-7,8):
-        box('Cedro',-.12,3.872,i,8.93,.211,.136)
-    for z in (-3.3,1,5.2):
-        box('Bronze',.14,2.32,z,.194,.384,.121)
-        box('Ferro',.292,2.517,z,.366,.049,.051)
-        lamp(.42,2.10,z)
+    box('Junta',-2.25,-.122,0,4.5,.214,4.2)
+    for i in range(-9,0):
+        for j in range(-4,4):
+            box(('Vaso','Telha','Couro')[(i+2*j)%3], i*.5+.25,-.037,j*.5+.25,.493,.074,.493)
+    box('Noz',-2.25,4.086,0,4.5,.25,4.2)
     finish('Quarto_e_varanda')
-    for z in (-6.82,-3.41,0,3.41,6.82):
+
+
+def sconce(x, y, z):
+    side = 1 if x < 2 else -1
+    box('Bronze',x+.14*side,y+.22,z,.194,.384,.121)
+    box('Ferro',x+.292*side,y+.417,z,.366,.049,.051)
+    lamp(x+.42*side,y,z)
+
+
+def building():
+    box('Cal',-2.18,2,3.125,4.4,4,7.75)
+    box('Noz',-.12,4.086,3.23,8.93,.25,7.96)
+    for i in range(8):
+        box('Cedro',-.12,3.872,i,8.93,.211,.136)
+    for z in (1,5.2):
+        sconce(0,2.10,z)
+    for z in (0,3.41,6.82):
         column(3.94,z)
         if z<6.81:
             arch(z,z+3.41)
     column(.06,6.82)
     arch(.06,3.94,True)
-    for z in (-5.44,-1.19,2.84,6.23):
-        plant(.478,z)
+    for x,z in [(-.46,-8.39),(-.49,-1.53),(.206,2.84),(.206,6.23)]:
+        plant(x,z)
     finish('Arcos')
     # Fachada superior e sacadas sobre os arcos.
-    box('Cal',-.21,5.56,0,8.22,3.04,13.92)
-    box('Telha',-.21,7.11,0,8.858,.235,14.615)
-    box('Vaso',-.21,7.326,0,7.675,.225,13.831)
+    box('Cal',-.21,5.56,1.955,8.22,3.04,10.01)
+    box('Telha',-.21,7.11,2.075,8.858,.235,10.465)
+    box('Vaso',-.21,7.326,2.075,7.675,.225,9.681)
     for x in (-3.11,-1.35,.41,2.17):
         box('Pinho',x,5.304,7,1.14,2.241,.166)
         box('Vidro',x,5.351,7.09,.881,1.935,.061)
@@ -321,14 +330,209 @@ def building():
             box('Ferro',x,y,7.44,1.464,.048,.048)
         for i in range(-5,6):
             box('Ferro',x+i*.138,4.55,7.44,.026,.696,.026)
-    for x in (-3.916,-.531,3.53):
+    for x in (-3.916,-.531,3.959):
         for _ in range(58):
             y = rand(2.11,6.16)
             u = x+rand(-.198,.198)*(y-1.84)
+            if x>3:
+                u = max(u,3.54)
             z = rand(7.234,7.54)
             r = rand(.081,.204)
             lathe(pick(['Musgo','Folha','Rosa','Flor']),u,z,[(y-r,.013),(y,r),(y+r,.019)],5)
     finish('Sacadas')
+
+
+def guest_door(x,z,index):
+    sign = 1 if x == 0 else -1
+    box('Pinho',x+.091*sign,1.231,z,.105,2.462,1.43)
+    for offset in (-.69,.69):
+        box('Verde',x+.154*sign,1.243,z+offset,.115,2.486,.11)
+    box('Verde',x+.147*sign,2.473,z,.143,.125,1.636)
+    for offset in (-.285,.285):
+        for y in (.664,1.72):
+            box('Sulco',x+.151*sign,y,z+offset,.036,.937,.488)
+            box('Verde',x+.171*sign,y,z+offset,.035,.847,.405)
+    box('Bronze',x+.184*sign,1.124,z+.49,.055,.22,.102)
+    rod('Ouro',(x+.196*sign,1.14,z+.49),(x+.263*sign,1.14,z+.49),.053)
+    box('Bronze',x+.211*sign,1.826,z,.048,.224,.456)
+    box('Ouro',x+.236*sign,1.826,z,.021,.184,.411)
+    for i in range(index):
+        box('Noz',x+.251*sign,1.826,z+.053*(i-(index-1)/2),.015,.104,.018)
+
+
+def corridor():
+    # A parede do quarto contém o vão real. As demais portas são fechadas.
+    box('Cal',4.085,2,-26.5,.17,4,19)
+    box('Cal',2,2,-36.091,4.26,4,.182)
+    box('Noz',2,4.087,-26.5,4.31,.233,19.31)
+    box('Noz',2,-.171,-26.5,4.31,.256,19)
+    for i in range(16):
+        box('Cedro' if i%3 else 'Couro',.125+i*.25,-.034,-26.5,.244,.068,19)
+    for z in range(-36,-16,2):
+        box('Cedro',2,3.866,z,4.163,.212,.135)
+    for x in (0,4):
+        for y,mat,h in [(3.63,'Cedro',.193),(3.48,'Corda',.058)]:
+            box(mat,x,y,-26.5,.286,h,19)
+        doors = (-27.8,-22.2,-18.4) if x==0 else (-32.86,-29.12,-24.6,-20.8)
+        for i,z in enumerate(doors):
+            guest_door(x,z,i+1)
+        start = -22.92 if x==0 else -36
+        for z in doors:
+            if z-.747 > start+.24:
+                tiles(x+(.047 if x==0 else -.009),start,z-.747,1 if x==0 else -1)
+            if z+.747>start:
+                start = z+.747
+        tiles(x+(.047 if x==0 else -.009),start,-17,1 if x==0 else -1)
+        for z in ((-31,-23) if x==0 else (-34,-27,-19)):
+            sconce(x,2.1,z)
+    finish('Corredor')
+    scene.objects['Corredor'].location.z = 4
+
+
+def carpet(y,z,d):
+    box('Tapete',2,y+.004,z,2.32,.008,d)
+    for side in (-1,1):
+        for offset,w in [(.974,.015),(1.028,.046),(1.096,.014)]:
+            box('Ouro',2+side*offset,y+.009,z,w,.003,d)
+
+
+def stairs():
+    box('Cal',-.085,4,-13.16,.17,8,7.68)
+    box('Noz',2,8.01,-10.05,4.31,.264,13.9)
+    for i in range(24):
+        y = 4-(i+1)/6
+        z = -17+(i+.5)*.32
+        box('Noz',2,y-.134,z,4,.227,.32)
+        box('Cedro',2,y-.032,z,4,.064,.318)
+        box('Ouro',2,y-.034,z+.16,3.8,.021,.022)
+        for x in (.25,3.75):
+            lathe('Cedro',x,z,[(y,.06),(y+.105,.06),(y+.19,.034),(y+.283,.056),
+                               (y+.337,.033),(y+.68,.026),(y+.77,.048),(y+.947,.045)])
+            lathe('Ouro',x,z,[(y+.255,.055),(y+.283,.057)])
+    for x in (.25,3.75):
+        for a,z in [(4,-17),(0,-9.32)]:
+            box('Noz',x,a+.54,z,.212,1.08,.212)
+            for h in (.115,.842,1.031):
+                box('Couro',x,a+h,z,.246,.084,.246)
+            lathe('Ouro',x,z,[(a+1.083,.064),(a+1.171,.124),(a+1.249,.048)])
+        rod('Noz',(x,4.91,-17),(x,.91,-9.32),.083,8)
+        rod('Ouro',(x,4.99,-17),(x,.99,-9.32),.022)
+    sconce(0,5.05,-15)
+    sconce(4,3.05,-11)
+    finish('Escada')
+    carpet(4,-26.5,19)
+    for i in range(18):
+        z = -35.65+i*1.03
+        for x in (1.147,2.853):
+            poly('Ouro',[(x,4.011,z-.127),(x+.072,4.011,z),(x,4.011,z+.127),(x-.072,4.011,z)])
+    for i in range(24):
+        y = 4-(i+1)/6
+        z = -17+(i+.5)*.32
+        carpet(y,z,.32)
+        box('Tapete',2,y+.0833,z-.156,2.32,.168,.016)
+        for x in (.972,3.028):
+            box('Ouro',x,y+.0833,z-.144,.046,.168,.008)
+    finish('Tapete')
+
+
+def front_desk():
+    # Balcão em L virado para a escada.
+    box('Cedro',-2.323,.514,-5.72,4.13,1.028,.622)
+    box('Noz',-2.323,1.07,-5.72,4.324,.097,.84)
+    box('Cedro',-.57,.514,-4.68,.624,1.028,1.472)
+    box('Noz',-.57,1.07,-4.57,.838,.097,1.451)
+    for h in (.124,.942,1.033):
+        box('Couro',-2.32,h,-6.065,4.189,.057,.081)
+        box('Couro',-.237,h,-4.984,.071,.057,2.182)
+    for i in range(6):
+        x = -4.04+.69*i
+        box('Noz',x,.513,-6.055,.546,.684,.062)
+        box('Cedro',x,.513,-6.087,.469,.586,.032)
+    # Livro aberto e sineta.
+    for side in (-1,1):
+        box('Bronze',-1.91+side*.143,1.146,-5.79,.286,.053,.41)
+        box('Marfim',-1.91+side*.143,1.182,-5.79,.268,.033,.388)
+        for i in range(5):
+            box('Sombra',-1.91+side*.143,1.201,-5.92+.056*i,.187,.005,.011)
+    lathe('Noz',-1.21,-5.92,[(1.12,.147),(1.17,.137)])
+    lathe('Ouro',-1.21,-5.92,[(1.17,.128),(1.228,.119),(1.283,.058),
+                              (1.289,.017),(1.331,.017),(1.344,.039)],12)
+    lamp(-.54,1.37,-5.82,.87)
+    # Chaveiro do hotel, chaves penduradas e relógio na divisória.
+    box('Pinho',-2.384,1.832,-2.592,3.756,3.664,.177)
+    box('Noz',-2.359,1.974,-2.715,2.816,1.485,.148)
+    for i in range(6):
+        for j in range(3):
+            x, y = -3.445+i*.428, 1.541+j*.439
+            box('Cedro',x,y,-2.826,.388,.403,.093)
+            box('Ouro',x,y+.102,-2.879,.169,.066,.026)
+            if (i+2*j)%4:
+                rod('Bronze',(x,y+.015,-2.87),(x,y+.015,-2.978),.034)
+                box('Ouro',x,y-.062,-2.935,.026,.163,.03)
+                box('Ouro',x+.024,y-.121,-2.935,.06,.029,.03)
+    for mat,z,r in [('Noz',-2.75,.438),('Ouro',-2.907,.397),('Marfim',-3.02,.366)]:
+        rod(mat,(-2.38,3.2,z+.125),(-2.38,3.2,z),r,24)
+    for i in range(12):
+        a = i*pi/6
+        rod('Noz',(-2.38+.277*sin(a),3.2+.277*cos(a),-3.026),
+            (-2.38+.323*sin(a),3.2+.323*cos(a),-3.026),.018)
+    for x,y in [(-2.61,3.301),(-2.49,2.962)]:
+        rod('Noz',(-2.38,3.2,-3.044),(x,y,-3.044),.023)
+    finish('Balcao')
+
+
+def reception():
+    box('Cal',4.085,4,-8.875,.17,8,16.25)
+    box('Cal',-4.434,4,-5.035,.176,8,8.57)
+    box('Cal',-2.191,4,-9.425,4.399,8,.21)
+    box('Cal',-2.191,4,-.749,4.399,8,.172)
+    box('Noz',-2.133,8,-6.251,4.371,.24,6.291)
+    box('Cal',-.19,5.933,-3.1,8.33,4.134,.19)
+    box('Noz',-.19,3.924,-1.889,8.33,.145,2.486)
+    box('Junta',-.19,-.108,-8.16,8.33,.144,2.32)
+    for i in range(-9,8):
+        for j in range(5):
+            box('Laje'+str((i+j)%4+1),i*.5+.25,-.044,-9.088+j*.464,.494,.088,.457)
+    for x in (.069,3.931):
+        box('Pinho',x,1.716,-.75,.316,3.432,.347)
+        for h in (.261,3.123):
+            box('Couro',x,h,-.75,.401,.207,.396)
+        box('Ouro',x,3.277,-.75,.392,.061,.39)
+    box('Pinho',2,3.665,-.75,4.2,.556,.346)
+    box('Ouro',2,3.444,-.75,4.147,.058,.369)
+    tiles(3.991,-9.32,-.75,-1)
+    for start,end in [(-.75,3.48),(4.92,6.8)]:
+        tiles(.027,start,end,1)
+    guest_door(0,4.2,3)
+    sconce(4,2.1,-3.15)
+    # Janelões voltados ao mar.
+    for z in (-13,-8.51,-5.35,-1.93):
+        y = 4.92 if z == -13 else 2.298
+        box('Pinho',3.91,y,z,.182,2.225,1.603)
+        box('Azul',3.811,y,z,.036,2.03,1.384)
+        box('Verde',3.779,y,z,.048,2.072,.089)
+        for h in (-.303,.481):
+            box('Verde',3.779,y+h,z,.048,.087,1.492)
+        box('Cedro',3.836,y-1.125,z,.359,.136,1.764)
+    # Lustre de latão no pé-direito duplo.
+    rod('Bronze',(1.9,7.976,-7.3),(1.9,4.31,-7.3),.039)
+    for i in range(6):
+        a = tau*i/6
+        x,z = 1.9+.748*cos(a),-7.3+.748*sin(a)
+        rod('Bronze',(1.9,4.32,-7.3),(x,4.126,z),.054)
+        rod('Ouro',(1.9,5.351,-7.3),(x,4.126,z),.021)
+        lamp(x,4.391,z,.904)
+    finish('Recepcao')
+    for x,y,z,w,h,d,m in [(-2.34,0,-6.605,1.15,.445,.569,'Couro'),
+                          (-2.299,.445,-6.605,.937,.371,.493,'Pinho'),
+                          (-1.225,0,-6.584,.685,.714,.451,'Cedro')]:
+        box(m,x,y+h/2,z,w,h,d)
+        for sign in (-1,1):
+            box('Noz',x+sign*w*.311,y+h/2,z,.062,h+.006,d+.018)
+            box('Ouro',x+sign*w*.311,y+h*.585,z-d*.5,.102,.097,.049)
+        rod('Bronze',(x-.122,y+h*.788,z-d*.5-.03),(x+.122,y+h*.788,z-d*.5-.03),.032)
+    finish('Malas')
+    front_desk()
 
 
 def quay():
@@ -431,9 +635,15 @@ def bay():
 
 door()
 bedroom()
+bedroom_walls()
+for obj in scene.objects:
+    obj.location += Vector((0,32,4))
 building()
 quay()
 bay()
+corridor()
+stairs()
+reception()
 dest.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(src/'Hotel.blend'),compress=True)

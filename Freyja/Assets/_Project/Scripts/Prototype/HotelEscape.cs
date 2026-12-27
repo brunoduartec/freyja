@@ -10,8 +10,9 @@ namespace Freyja.Prototype
     {
         private enum Beat { Room, Run, Board }
         private Beat beat;
-        private float age, step, speed, side = 2, distance, guide = 5, bob;
-        private bool arrived, moving, laraRunning, brenoRunning;
+        private float age, step, speed, side = 2, distance = RoomZ, guide = RoomZ + 5, bob;
+        private bool arrived;
+        private Gait heroGait, laraGait, brenoGait;
         private CaisSessionController session;
         private Animator hero, lara, breno, woman, officer, partner;
         private Transform door, luggage, boat, engine, gun, cape, cap, secondCap;
@@ -20,6 +21,11 @@ namespace Freyja.Prototype
         private readonly Vector3[] takeOff = new Vector3[3];
         private const float Shot = 5.05f, Hit = 5.43f;
         private Vector3 At(float x, float y, float z) => origin + new Vector3(x, y, z);
+        // Mesmo referencial do hotel.py. O píer e o bote continuam nas coordenadas do cais.
+        private const float RoomZ = -32, UpperFloor = 4, Top = -17, Tread = .32f;
+        private const float Bottom = Top + 24 * Tread;
+        private Vector3 Upstairs(float x, float y, float z) => At(x, y + UpperFloor, z + RoomZ);
+        private static float Floor(float z) => UpperFloor * (1 - Mathf.InverseLerp(Top, Bottom, z));
         private bool AtBoat => distance >= 25.6f;
 
         internal bool Begin(CaisSessionController owner, IslandInterfacePanels panels, Vector3 place,
@@ -58,7 +64,7 @@ namespace Freyja.Prototype
             hero = Actor(player, "Nilo");
             lara = Actor(friend, "Lara");
             breno = Actor(companion, "Breno");
-            woman = Actor(guideModel, "Mulher na varanda");
+            woman = Actor(guideModel, "Mulher do corredor");
             // Ajuste ao xale autoral, em metros. O broche deve ficar abaixo do pescoço.
             float neck = Bone(woman, HumanBodyBones.Neck).position.y - woman.transform.position.y;
             if (neck > .1f) woman.transform.localScale *= 1.48f / neck;
@@ -119,8 +125,8 @@ namespace Freyja.Prototype
                     cape.gameObject.SetActive(true);
                     float reveal = age - 9.4f;
                     bob = Mathf.Sin(reveal * 2.7f);
-                    Stand(woman, At(1.86f, .16f + .055f * bob, 4.68f), 150);
-                    Frame(At(3.02f, 1.71f, 3.12f - reveal * .15f), At(1.93f, 1.61f, 4.68f), 38);
+                    Stand(woman, Upstairs(1.86f, .16f + .055f * bob, 4.68f), 150);
+                    Frame(Upstairs(3.02f, 1.71f, 3.12f - reveal * .15f), Upstairs(1.93f, 1.61f, 4.68f), 38);
                 }
                 if (age >= 11.75f)
                 {
@@ -171,29 +177,45 @@ namespace Freyja.Prototype
             bool bed = age < 2.65f;
             luggage.gameObject.SetActive(bed);
             door.localRotation = Quaternion.AngleAxis(98 * Ease((age - 2.68f) / .55f), Vector3.up) * closed;
-            Stand(lara, At(.36f, 0, .07f), -90);
-            Stand(breno, At(1.18f, 0, .82f), -86 + 51 * Ease((age - 6) / .5f));
+            Stand(lara, Upstairs(.36f, 0, .07f), -90);
+            Stand(breno, Upstairs(1.18f, 0, .82f), -86 + 51 * Ease((age - 6) / .5f));
             if (bed)
             {
                 // Leito transversal, cabeça junto ao travesseiro. Usar a altura real do avatar.
                 var body = hero.transform;
                 body.SetPositionAndRotation(origin, Quaternion.Euler(0, 0, 90) * Quaternion.Euler(0, 90, 0));
-                body.position += At(-3.79f, .78f, 0) - Bone(hero, HumanBodyBones.Head).position;
-                Frame(At(-4.14f + age * .07f, 1.19f, -1.79f), At(-2.6f, .878f, -.55f), 56);
+                body.position += Upstairs(-3.79f, .78f, 0) - Bone(hero, HumanBodyBones.Head).position;
+                Frame(Upstairs(-4.14f + age * .07f, 1.19f, -1.79f), Upstairs(-2.6f, .878f, -.55f), 56);
             }
             else
             {
-                Stand(hero, At(-.24f, 0, .04f), 90);
-                if (age < 5.78f) Frame(At(-1.36f, 1.62f, .52f), At(.39f, 1.37f, .07f), 43);
-                else Frame(At(.31f, 1.69f, 1.96f), At(1.18f, 1.49f, .82f), 42);
+                Stand(hero, Upstairs(-.24f, 0, .04f), 90);
+                if (age < 5.78f) Frame(Upstairs(-1.36f, 1.62f, .52f), Upstairs(.39f, 1.37f, .07f), 43);
+                else Frame(Upstairs(.31f, 1.69f, 1.96f), Upstairs(1.18f, 1.49f, .82f), 42);
             }
         }
 
-        private static void Travel(Animator actor, ref bool running, bool value, float offset)
+        private enum Gait { Idle, Run, Stairs }
+        private static readonly int StairClip = Animator.StringToHash("Base Layer.StairAscent");
+
+        private static void Travel(Animator actor, ref Gait gait, bool walking, float z, float offset)
         {
-            if (running == value) return;
-            running = value;
-            actor.CrossFadeInFixedTime(value ? "Base Layer.Run" : "Base Layer.Idle", .13f, 0, offset);
+            // A pose acompanha a distância, inclusive ao parar ou voltar no meio da escada.
+            if (z >= Top && z < Bottom)
+            {
+                // Correndo, cada passada cobre dois degraus. Um ciclo alterna os dois pés.
+                float phase = (z - Top) / (4 * Tread);
+                actor.speed = 0;
+                bool descending = actor.transform.forward.z >= 0;
+                actor.Play(StairClip, 0, Mathf.Repeat(descending ? -phase : phase, 1));
+                gait = Gait.Stairs;
+                return;
+            }
+            var next = walking ? Gait.Run : Gait.Idle;
+            if (gait == next) return;
+            actor.speed = 1;
+            gait = next;
+            actor.CrossFadeInFixedTime(walking ? "Base Layer.Run" : "Base Layer.Idle", .13f, 0, offset);
         }
 
         private void Run(float dt)
@@ -201,36 +223,53 @@ namespace Freyja.Prototype
             FloatBoat(Vector3.zero);
             var input = Vector2.ClampMagnitude(session.OpeningMove, 1);
             float last = distance, x = side;
-            speed = Mathf.MoveTowards(speed, input.y * 4.55f, dt * 21);
-            distance = Mathf.Clamp(distance + speed * dt, 0, 27.4f);
+            float stairs = Ease((distance - Top + 1.2f) / 1.2f) * Ease((Bottom + 1.2f - distance) / 1.2f);
+            float pace = Mathf.Lerp(4.55f, 2.45f, stairs);
+            speed = Mathf.MoveTowards(speed, input.y * pace, dt * 21);
+            distance = Mathf.Clamp(distance + speed * dt, RoomZ, 27.4f);
             float width = .85f - .47f * Ease((distance - 21) / 3);
             side = Mathf.Clamp(side + input.x * 2.7f * dt, 2 - width, 2 + width);
             Vector3 delta = new Vector3(side - x, 0, distance - last);
-            Travel(hero, ref moving, delta.sqrMagnitude > .000001f, 0);
+            bool moving = delta.sqrMagnitude > .000001f;
             if (moving)
             {
                 hero.transform.rotation = Quaternion.RotateTowards(hero.transform.rotation, Quaternion.LookRotation(delta), dt * 620);
                 step += delta.magnitude;
-                if (step > 1.38f) { step = 0; Sound(foot); }
+                if (step > Mathf.Lerp(1.38f, 2 * Tread, stairs)) { step = 0; Sound(foot); }
             }
             else if (age == 0) hero.transform.rotation = Quaternion.identity;
-            hero.transform.position = At(side, 0, distance);
+            hero.transform.position = At(side, Floor(distance), distance);
+            Travel(hero, ref heroGait, moving, distance, 0);
             // Corredores laterais livres de colunas e lampiões. Os amigos chegam primeiro ao bote.
             float lead = Mathf.Lerp(1.35f, 2.25f, Ease((distance - 21) / 4));
             float yaw = speed < -.2f ? 180 : 0;
             float lz = Mathf.Min(27.6f, distance + lead);
             float bz = Mathf.Min(26.2f, distance + lead + .83f);
-            Travel(lara, ref laraRunning, age > 0 && Mathf.Abs(lara.transform.localPosition.z - lz) > .0001f, .18f);
-            Travel(breno, ref brenoRunning, age > 0 && Mathf.Abs(breno.transform.localPosition.z - bz) > .0001f, .33f);
-            Stand(lara, At(.99f, 0, lz), AtBoat ? 95 : yaw);
-            Stand(breno, At(3.01f, 0, bz), AtBoat ? 100 : yaw);
+            bool laraMoves = age > 0 && Mathf.Abs(lara.transform.localPosition.z - lz) > .0001f;
+            bool brenoMoves = age > 0 && Mathf.Abs(breno.transform.localPosition.z - bz) > .0001f;
+            Stand(lara, At(.99f, Floor(lz), lz), AtBoat ? 95 : yaw);
+            Stand(breno, At(3.01f, Floor(bz), bz), AtBoat ? 100 : yaw);
+            Travel(lara, ref laraGait, laraMoves, lz, .18f);
+            Travel(breno, ref brenoGait, brenoMoves, bz, .33f);
             guide = Mathf.MoveTowards(guide, Mathf.Min(28.6f, distance + 5), 5.8f * dt);
             bob = Mathf.Sin(age * 2.7f);
-            float xGuide = 2 + 1.62f * Ease((distance - 21) / 4);
-            Stand(woman, At(xGuide, .21f + .08f * bob, guide), 161 - 73 * Ease((distance - 21) / 4));
-            float outOfHotel = Ease((distance - 7) / 6);
-            Frame(At(2 + (side - 2) * .54f, 2.23f + 1.4f * outOfHotel, distance - 3.22f - outOfHotel),
-                At(Mathf.Lerp(2, 3.46f, Ease((distance - 20) / 6)), 1.03f, distance + 2.8f), 53);
+            float xGuide = 2 + .72f * stairs + 1.62f * Ease((distance - 21) / 4);
+            Stand(woman, At(xGuide, Floor(guide) + .21f + .08f * bob, guide), 161 - 73 * Ease((distance - 21) / 4));
+            Follow();
+        }
+
+        private void Follow()
+        {
+            float outside = Ease((distance - 7) / 6);
+            float stairs = Ease((distance - Top + 3) / 3) * Ease((Bottom + 3 - distance) / 3);
+            float desk = Ease((distance - Bottom + 2) / 3) * Ease((-distance - 1) / 3);
+            float behind = distance - 3.22f - outside;
+            float ahead = distance + 2.8f;
+            // O olho ainda está no patamar quando o alvo já está descendo.
+            float eyeY = Floor(behind) + 2.23f + .27f * stairs + 1.4f * outside;
+            float focusX = Mathf.Lerp(2, 3.46f, Ease((distance - 20) / 6)) - desk * .84f;
+            Frame(At(2 + (side - 2) * .54f, eyeY, behind),
+                At(focusX, Floor(ahead) + 1.03f, ahead), 53 + stairs * 6 + desk * 5);
         }
 
         internal void Draw()
