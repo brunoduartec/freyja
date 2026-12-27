@@ -12,7 +12,7 @@
 
 ## Visão
 
-Jogo 3D de investigação narrativa em um vilarejo pesqueiro acessível só por barco. Três amigos (Nilo, Lara e Breno) chegam de férias a uma ilha ensolarada, a Ilha dos Trinta. Os moradores pedem que saiam antes de anoitecer. O jogador conhece o povoado pela rotina das famílias e junta pistas para entender por que uma visita tão breve provoca tanto medo.
+Jogo 3D de investigação narrativa em um vilarejo pesqueiro acessível só por barco. Três amigos em fuga (Nilo, Lara e Breno) chegam à Ilha dos Trinta com o motor do bote avariado. Os moradores pedem que saiam antes de anoitecer. O jogador conhece o povoado pela rotina das famílias e junta pistas para entender por que uma visita tão breve provoca tanto medo.
 
 A investigação combina exploração a pé, conversas e observação. **Em momentos pontuais da exploração, cinematics guiam a atenção do jogador e sugerem o que Nilo pode investigar a seguir.** O jogador decide qual pista seguir e em que ordem.
 
@@ -20,7 +20,9 @@ O jogador deve reconhecer as pessoas pelo rosto, pela silhueta, pelo lugar onde 
 
 ## Abertura e segredo
 
-O protagonista, Nilo, e os amigos Lara e Breno navegam pela região num barco pequeno quando uma tempestade os arrasta até a ilha e danifica o barco. Desembarcam antes que Artur, responsável pelo cais, os veja. A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
+Na [fuga do hotel](specs/248-fuga-do-hotel/spec.md), Nilo acorda com batidas na porta do quarto em que se esconde no continente. Lara e Breno dizem que um fantasma os avisou de que seriam pegos. Uma mulher azul e translúcida guia os três pelo píer. Assim que embarcam, a polícia abre fogo e um tiro atinge o motor. O motivo da perseguição permanece em aberto.
+
+A mulher é Maura. Sem revelar sua identidade, ela conduz os três até o bote. A tempestade os arrasta até a ilha. Desembarcam antes que Artur, responsável pelo cais, os veja. A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
 
 Maura, uma bruxa, amaldiçoou o povoado a nunca crescer. Os moradores associam as mortes ao canto do galo nos dias em que há mais de trinta pessoas em terra e ainda esperam descobrir a causa. A história da bruxa circula entre eles com diferentes graus de crença. A verdade da maldição e o que cada morador sabe devem ser tratados separadamente nos diálogos.
 
@@ -32,7 +34,7 @@ Quando uma gravidez é anunciada, a vila escolhe quem vai partir e prende uma ti
 
 Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Quando embarcar, vai se despedir de Helena e Luana. Ele sabe que voltar para conhecer o bebê custaria uma vida.
 
-A [chegada sob chuva](specs/246-chegada-sob-chuva/spec.md) abre a M01, *Trinta e três*. Depois do desembarque e do canto do galo, Breno volta ao bote para pegar a amarra. A corrente o leva. O jogador e Lara recuperam o bote no ritmo das ondas. Artur conta 32 com Breno a bordo e tenta barrar a volta dele. Quando Breno pisa no cais, Artur conta 33 e diz que alguém vai morrer ao pôr do sol. É uma previsão dele. O jogador decide se questiona Nuno sobre quem fica a bordo ou examina o aviso de embarque de Ivo. Cada caminho abre uma pergunta diferente para Luana. O barco danificado e o vínculo com a família de Ivo dão aos amigos motivos para ficar.
+Após a fuga e a tempestade, a [chegada sob chuva](specs/246-chegada-sob-chuva/spec.md) abre a M01, *Trinta e três*. Depois do desembarque e do canto do galo, Breno volta ao bote para pegar a amarra. A corrente o leva. O jogador e Lara recuperam o bote no ritmo das ondas. Artur conta 32 com Breno a bordo e tenta barrar a volta dele. Quando Breno pisa no cais, Artur conta 33 e diz que alguém vai morrer ao pôr do sol. É uma previsão dele. O jogador decide se questiona Nuno sobre quem fica a bordo ou examina o aviso de embarque de Ivo. Cada caminho abre uma pergunta diferente para Luana. O barco danificado e o vínculo com a família de Ivo dão aos amigos motivos para ficar.
 
 ## Origem da maldição e condição de encerramento
 

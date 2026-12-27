@@ -43,6 +43,7 @@ namespace Freyja.Prototype
         private Vector3 safePosition;
         private Quaternion safeRotation;
         public CaisCameraRig CameraRig => cameraRig;
+        internal Vector2 OpeningMove => move?.ReadValue<Vector2>() ?? Vector2.zero;
         public bool IsCaptured => captured;
         public bool IsModalOpen => modalOpen;
         public bool HasFocus => focused;

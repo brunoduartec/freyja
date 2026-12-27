@@ -10,7 +10,7 @@ using UnityEngine.Rendering;
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// Abertura do jogo (222/246): tempestade, chegada sob chuva, desembarque no píer e, só com
+    /// Abertura do jogo (248/222/246): fuga, tempestade, chegada sob chuva, desembarque no píer e, só com
     /// os três em terra, o galo vermelho e o resgate de Breno no cais (M01).
     /// </summary>
     [DisallowMultipleComponent]
@@ -106,6 +106,7 @@ namespace Freyja.Prototype
         private bool skipped, atPier, inConversation;
         private CinematicTake take;
         private PierRescue rescue;
+        private HotelEscape hotel;
         private ArrivalRain rain;
         private const float StormSeconds = 6.6f;
 
@@ -142,8 +143,19 @@ namespace Freyja.Prototype
         {
             Hide(mooredBoat.transform);
             foreach (Transform group in absent) Hide(group);
+            clock.PreviewHour = 5.35f;
+            hotel = new GameObject("Fuga do hotel").AddComponent<HotelEscape>();
+            bool withHotel = hotel.Begin(session, panels, openSea + Vector3.up * 42, boat, intactHull, stormSea,
+                weather.GetComponentInChildren<ParticleSystem>(true));
+            if (withHotel)
+            {
+                shade = 0;
+                PlayLoop(stormLoop);
+                while (!hotel.Advance()) yield return null;
+            }
+            CloseHotel();
+            startedAt = Time.unscaledTime;
             stage.SetActive(true);
-
             StartStorm();
             float length = 0f;
             foreach (Shot shot in stormShots) length += shot.Seconds;
@@ -154,7 +166,8 @@ namespace Freyja.Prototype
                 for (float time = 0f; time < shot.Seconds; time += Time.deltaTime * pace, elapsed += Time.deltaTime)
                 {
                     stormElapsed = elapsed;
-                    shade = 1f - Mathf.SmoothStep(0f, 1f, elapsed / 1.2f);
+                    if (withHotel) white = 1f - Mathf.SmoothStep(0f, 1f, elapsed / .28f);
+                    else shade = 1f - Mathf.SmoothStep(0f, 1f, elapsed / 1.2f);
                     RideStorm();
                     Aim(shot, time / shot.Seconds, openSea, Quaternion.Euler(0f, stormHeading, 0f), time <= 0f, .45f);
                     yield return null;
@@ -198,7 +211,7 @@ namespace Freyja.Prototype
         {
             // A rotina dos moradores ausentes segue: vara ou cesto equipado depois também some.
             foreach (Transform root in hiddenRoots) HideParts(root);
-            if (rescue != null) return; // A também é o comando de puxar.
+            if (hotel != null || rescue != null) return; // A também é o comando de puxar.
             if (!IsPlaying || inConversation || skipped || Time.unscaledTime - startedAt < .5f || !SkipPressed()) return;
             skipped = true;
             IslandInput.Use();
@@ -540,7 +553,7 @@ namespace Freyja.Prototype
         // CoastalDayNight refaz céu e luz a cada Update. O que muda aqui vale só para o quadro da tempestade.
         private void LateUpdate()
         {
-            if (!storm) return;
+            if (!storm && !hotel) return;
             Material sky = RenderSettings.skybox;
             Color Lit(Color dark, Color bright) => Color.Lerp(dark, bright, flash);
             sky.SetColor("_Zenith", Lit(new Color(.018f, .026f, .045f), new Color(.40f, .46f, .62f)));
@@ -576,7 +589,7 @@ namespace Freyja.Prototype
         }
 
         // O mar da ilha tem um vértice a cada 3–4 m, pouco para ondas altas.
-        private static Mesh BuildSea(float halfSize, int cells)
+        internal static Mesh BuildSea(float halfSize, int cells)
         {
             int row = cells + 1;
             var vertices = new Vector3[row * row];
@@ -662,8 +675,17 @@ namespace Freyja.Prototype
             }
         }
 
+        private void CloseHotel()
+        {
+            if (!hotel) return;
+            hotel.gameObject.SetActive(false);
+            Destroy(hotel.gameObject);
+            hotel = null;
+        }
+
         private void Dismantle()
         {
+            CloseHotel();
             StopAllCoroutines();
             if (rescue != null)
             {
@@ -714,6 +736,7 @@ namespace Freyja.Prototype
         {
             if (!IsPlaying || inConversation || Event.current.type != EventType.Repaint) return;
             GUI.depth = -110;
+            if (hotel != null) { hotel.Draw(); return; }
             var screen = new Rect(0f, 0f, Screen.width, Screen.height);
             if (shade > 0f) IslandUiArt.Fill(screen, new Color(Night.r, Night.g, Night.b, Mathf.Clamp01(shade)));
             if (storm && lines.Length > 0)
