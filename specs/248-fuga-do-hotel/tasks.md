@@ -30,10 +30,11 @@ O Codex parou às 09:57 com o T006 modelado e sem compilar. O Claude Code termin
 Em aberto:
 
 - Causa do contorno submerso. Em `BuiltinRenderTextureType.DepthNormals` os pixels de água saem zerados, embora Enseada seja Opaque. O corte das malhas resolve o que se vê, não a causa.
-- Quepe do policial grande e reto no plano do disparo (10-Disparo). Já era assim antes do T006.
+- Quepe do policial grande, reto e solto acima do cabelo no plano do disparo. Já era assim antes do T006.
+- Maura chama os três com a mão fechada, aos 10 s do [vídeo](../../output/Hotel248/Video/Abertura-1080p-leve.mp4). O gesto pede a mão aberta.
 - Mixagem ainda não ouvida. Mac no mudo em todos os testes.
 - Avaliação do usuário sobre o exterior.
 
-O MCP do Unity pode estar ligado ao editor da pasta principal. Para esta cópia, use `unity command … --project-path "$PWD/Freyja"`. O roteiro do teste está em output/Hotel248/Pier/jogar.cs (`padMode` alterna controle e teclado).
+O MCP do Unity pode estar ligado ao editor da pasta principal. Para esta cópia, use `unity command … --project-path "$PWD/Freyja"`. O roteiro do teste está em output/Hotel248/Pier/jogar.cs (`padMode` alterna controle e teclado). O do vídeo em 1080p com som está em output/Hotel248/Video/gravar.cs. Antes de rodar, ponha a Game view em 1920×1080.
 
 Para repetir, selecione Novo jogo. Pare no meio da escada, volte alguns degraus e observe a fumaça ao redor de Maura. Retome com W ou o analógico esquerdo. Junto ao bote, pressione E ou o botão inferior do controle uma vez. Confira o disparo, a falha do motor, o clarão e a animação da tempestade sem uma segunda partida do bote.
