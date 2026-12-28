@@ -77,16 +77,16 @@ namespace Freyja.Prototype.Missions
         private void PrepareTalk()
         {
             Talk("Rosa Marçal", "A Celina deixou a rede daquele jeito em que dia?",
-                "Antes de clarear, um barco encostou. Uma mulher pediu socorro. Depois ouvi o galo. Pra mim foi aquele canto que levou a Celina. A data tá no registro do cais. Nunca consegui abrir.",
+                "Antes de clarear, um barco encostou. Uma mulher pediu socorro. Depois ouvi o galo. Pra mim foi aquele canto que levou a Celina. A data tá no registro do cais. Eu abro peixe, criatura. Aquele livro eu nunca abri.",
                 Date, () => Dialogue.HasEntry("Celina"), Follow);
             Talk("Joaquim Neves", "O registro conta trinta e um naquela manhã.",
-                "Trinta e um. Eu lembro de uma mulher pedindo socorro. Quem foi acudir? A Maura. Dessa parte o pessoal daqui esquece quando conta a história.",
+                "Trinta e um. Eu lembro de uma mulher pedindo socorro. Sabe quem foi acudir, doutor? A Maura. Quando contam a história, pulam essa parte. E o doido sou eu.",
                 Maura, () => Dialogue.HasEntry(Register), Hear);
             Talk("Joaquim Neves", "Quem era Maura?",
-                "Cuidava da água e da gente. Tinha um lagarto rosa que dormia no ombro dela. Depois que ela se foi, ele só sobe em quem escolhe.",
+                "Cuidava da água e da gente. Ria alto, dava pra ouvir do largo. Tinha um lagarto rosa que dormia no ombro dela. Depois que ela se foi, ele só sobe em quem escolhe. … Hoje eu não termino a piada, doutor.",
                 Lizard, () => Dialogue.HasEntry(Maura));
             Talk("Joaquim Neves", "Para que tanta terra em vaso?",
-                "Cada uma é de um canto da ilha. Esta clara só existe onde passa a água da cisterna. Leva um punhado. Quando vir dela no chão, vai saber de onde a água veio.",
+                "É a minha coleção, doutor. Cada uma de um canto da ilha. Essa clara só existe onde passa a água da cisterna. Leva um punhado. Quando vir dela no chão, vai saber de onde a água veio. E que eu não sou tão doido.",
                 Earth, then: TakeEarth);
         }
 
@@ -134,14 +134,14 @@ namespace Freyja.Prototype.Missions
         internal override CompanionHints.Hint HintFor(string lead)
         {
             if (lead != Lead) return null;
-            if (sided) return CompanionHints.Make("M04-ilhota", CompanionHints.Says("Breno", "Agora o caminho do norte está livre. A gente espera aqui fora."));
-            if (MineOpen) return CompanionHints.Make("M04-mina", CompanionHints.Says("Lara", "A mina abriu. Vai pelos vagonetes e pela placa. A gente guarda a saída."),
-                CompanionHints.Says("Breno", "Vagonete anda sozinho quando o trilho deixa. Olha para onde as setas apontam."));
-            if (Dialogue.Has(Crowbar)) return CompanionHints.Make("M04-tabuas", CompanionHints.Says("Breno", "Com esse ferro, as tábuas da mina saem fácil. É logo abaixo da ruína."));
+            if (sided) return CompanionHints.Make("M04-ilhota", CompanionHints.Says("Breno", "O caminho do norte tá livre. A gente fica aqui fora, vigiando o sol. Difícil."));
+            if (MineOpen) return CompanionHints.Make("M04-mina", CompanionHints.Says("Lara", "A mina abriu. Segue os vagonetes e a placa. A gente guarda a saída. E volta, tá?"),
+                CompanionHints.Says("Breno", "Vagonete anda sozinho se o trilho deixa. Olha as setas. E sai da frente."));
+            if (Dialogue.Has(Crowbar)) return CompanionHints.Make("M04-tabuas", CompanionHints.Says("Breno", "Com esse ferro, as tábuas da mina saem fácil. É logo abaixo da ruína, Nilão."));
             if (Dialogue.HasEntry(Register) || !Dialogue.HasEntry(Date))
-                return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas ainda tem ferramenta. Lá em cima, na encosta."),
-                    CompanionHints.Says("Breno", "Tábua pregada não sai com a mão. Tem que ser com ferro."));
-            return CompanionHints.Make("M04-registro", CompanionHints.Says("Lara", "O livro do registro fica no armazém do cais. Se a Rosa lembra do dia, é só achar a página."));
+                return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas, lá na encosta, tem ferramenta. Caindo aos pedaços, tipo o Breno."),
+                    CompanionHints.Says("Breno", "Tábua pregada não sai com a mão. Eu tentei. Tem que ser com ferro."));
+            return CompanionHints.Make("M04-registro", CompanionHints.Says("Lara", "O registro fica no armazém do cais. A Rosa lembra do dia. Falta a página, gênio."));
         }
 
         // As tábuas

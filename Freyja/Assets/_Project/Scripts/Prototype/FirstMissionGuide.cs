@@ -125,7 +125,7 @@ namespace Freyja.Prototype
                 laraSpeed = laraAgent.speed;
                 laraAgent.speed = GuideSpeed;
             }
-            scenes.Voice.Say("Lara", "Vem, o largo é lá em cima.");
+            scenes.Voice.Say("Lara", "Vem, o largo é lá em cima. O Breno já tá reclamando.");
         }
 
         private bool Arrived => Flat(lara.transform.position - Square) <= ArrivalDistance;

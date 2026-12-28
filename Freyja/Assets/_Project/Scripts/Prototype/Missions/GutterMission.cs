@@ -60,7 +60,7 @@ namespace Freyja.Prototype.Missions
             Glow(alert);
             alert.SetActive(false);
             Talk("Nina Marçal", "Me ajuda a cercar o lagarto na calha?",
-                "Vou fechar a boca de baixo com a mão. Você fecha as outras tampas, uma de cada vez. Se ele voltar, eu aviso.",
+                "Agora! Eu fecho a boca de baixo com a mão. Você fecha as outras tampas, uma de cada vez. Uma! De cada! Vez! Se ele voltar, eu aviso.",
                 when: () => active && !nina, then: () =>
                 {
                     nina = true;
@@ -70,8 +70,8 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : CompanionHints.Make("M05-calha",
-            CompanionHints.Says("Breno", "Chega nele pelo lado de baixo e vai fechando as tampas atrás. Senão ele sai pela boca."),
-            CompanionHints.Says("Lara", "A Nina conhece essa calha. Ela pode segurar a boca de baixo."));
+            CompanionHints.Says("Breno", "Vai por baixo e fecha as tampas atrás dele. Senão ele sai pela boca. Eu sairia."),
+            CompanionHints.Says("Lara", "A Nina conhece essa calha e segura a boca de baixo. Vai te dar ordem. Aceita."));
 
         // As tampas
 

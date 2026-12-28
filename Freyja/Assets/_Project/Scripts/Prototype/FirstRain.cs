@@ -25,10 +25,10 @@ namespace Freyja.Prototype
 
         private static readonly (float At, string Speaker, string Text)[] Calls =
         {
-            (.6f, Lara, "Corre, Nilo! Pro armazém!"),
-            (4f, Breno, "Vem com a gente!"),
-            (14f, Lara, "Nilo, aqui dentro! Você vai se encharcar!"),
-            (32f, Breno, "Nilo! O armazém está aberto!")
+            (.6f, Lara, "Corre, gênio! Pro armazém!"),
+            (4f, Breno, "Vem, Nilão! Eu já me molhei hoje!"),
+            (14f, Lara, "Aqui dentro! Tá admirando a chuva, gênio?"),
+            (32f, Breno, "Nilão! O armazém tá aberto! É a porta grande!")
         };
 
         private enum Phase { Before, Running, Sheltered, Over }
@@ -142,7 +142,7 @@ namespace Freyja.Prototype
             if (!invited && time >= 1.5f)
             {
                 invited = true;
-                scenes.Voice.Say(Lara, "Enquanto não passa, conversa com o pessoal.");
+                scenes.Voice.Say(Lara, "Enquanto não passa, conversa com o pessoal. Pergunta o nome antes da idade.");
             }
             if (met.Count >= Talks && time >= lastTalk + AfterTalkSeconds || time >= LongestStay) Clear();
         }
@@ -150,7 +150,7 @@ namespace Freyja.Prototype
         private void Clear()
         {
             Finish();
-            scenes.Voice.Say(Breno, panels.Dialogue.NoticeRead ? "Passou. Dá para sair." : "Passou! E eu ainda quero saber por que o Artur me queria no barco.");
+            scenes.Voice.Say(Breno, panels.Dialogue.NoticeRead ? "Passou. Dá pra sair. Minha meia não concorda." : "Passou! E por que o Artur me queria no barco? Eu nem tinha feito nada ainda.");
             panels.RemindObjective();
         }
 

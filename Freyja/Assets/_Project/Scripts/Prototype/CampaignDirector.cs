@@ -182,7 +182,7 @@ namespace Freyja.Prototype
                 if (IslandDialogue.VisitAfter(lost) is { } visit)
                 {
                     panels.Dialogue.AddLead(IslandDialogue.LossLead, visit.Lead);
-                    remark = $"Alguém foi ver como está {visit.Mourner}?";
+                    remark = $"Alguém foi ver como tá {visit.Mourner}?";
                 }
                 panels.Dialogue.OpenCampaignLead(Leads[Day - 1]);
             }

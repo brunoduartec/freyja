@@ -59,94 +59,94 @@ namespace Freyja.Prototype.Missions
         private readonly House[] houses =
         {
             new House("Marçal", "peixe",
-                new Reply("Rosa Marçal", "Vamos. Eu limpo o peixe e você come comigo. Já vi que, se deixar, você só serve os outros.",
-                    "Ainda não. Quero de volta a gravação que a Lara fez quando falei da minha irmã."),
-                new Reply("Caio Marçal", "Eu levo o peixe! Quer que eu frite também? Bom, pra fritar eu vou precisar da mãe.",
-                    "Ih, agora não. A mãe tá atrás da gravação que a Lara fez. Você consegue trazer pra ela?"),
-                new Reply("Raul Marçal", "Vou. Levo o peixe. Faca eu levo a minha.",
-                    "Primeiro devolvam pra Rosa a gravação que a Lara fez."),
-                new Reply("Artur Marçal", "Que horas? É que o Caio vai querer levar o peixe sozinho. Vou com ele.",
-                    "Espere. A Rosa pediu de volta a gravação que a Lara fez. Ela tem esse direito."),
-                new Reply("Nina Marçal", "Vou. Fiz uma caixa pro peixe. Até o meu pai já pediu uma igual.",
-                    "Minha tia quer a gravação que a Lara fez. Vamos esperar até ela ter a fita de volta."),
-                new Reply("Rosa Marçal", "Vou levar o peixe. Deixa a caneca do Raul do lado do prato do Artur.",
-                    "Desde que o Raul morreu, tenho pensado tanto na minha irmã. Quero a gravação da Lara de volta primeiro.", "Raul Marçal"),
-                new Reply("Caio Marçal", "Vou levar o peixe com a Nina. Eu carrego a caixa. Ela quer levar a caneca do tio.",
-                    "Depois que o tio morreu, a mãe só fala de uma gravação que a Lara fez. Consegue devolver pra ela?", "Raul Marçal"),
-                new Reply("Artur Marçal", "Levo o peixe. Posso pôr a caneca do meu irmão ao lado da minha?",
-                    "Já perdi meu irmão. Hoje a Rosa quer a gravação que a Lara fez sobre a irmã dela. Devolvam, por favor.", "Raul Marçal"),
-                new Reply("Nina Marçal", "Levo o peixe. Desamassei a caneca do pai pra pôr na mesa. A asa eu deixei torta mesmo.",
-                    "Hoje eu queria poder ouvir meu pai. Vamos devolver pra tia a gravação que a Lara fez primeiro?", "Raul Marçal")),
+                new Reply("Rosa Marçal", "Vamos. Eu limpo o peixe e você come, criatura. Sentado. Já vi que, se deixar, você só serve os outros.",
+                    "Agora não. Primeiro eu quero de volta a gravação que a Lara fez quando falei da minha irmã. Peixe espera. Eu não."),
+                new Reply("Caio Marçal", "Deixa comigo! Eu levo o peixe e ainda frito! Quer dizer, levar eu levo. Fritar é com a mãe.",
+                    "Ih, agora não, cara. A mãe tá atrás da gravação que a Lara fez. Eu falei “deixa comigo”, mas não tá comigo. Você traz pra ela?"),
+                new Reply("Raul Marçal", "Vou. Levo o peixe. E levo a minha faca, que as dos outros são uma porcaria.",
+                    "Primeiro devolvam pra Rosa a gravação que a Lara fez. Pegar e não devolver é serviço porco, rapaz."),
+                new Reply("Artur Marçal", "Que horas? O Caio vai querer levar o peixe sozinho. Ele consegue. … Eu vou junto. Ele consegue, mas eu vou junto.",
+                    "Espera. A Rosa pediu de volta a gravação que a Lara fez. Pediu uma vez. Você não quer ver ela pedir a segunda, visitante."),
+                new Reply("Nina Marçal", "Vou! Fiz uma caixa pro peixe. Meu pai pediu uma igual. Ele. Pediu. Uma igual!",
+                    "Para, para. Falta uma peça. Minha tia quer a gravação que a Lara fez. Devolve a fita, aí a gente monta o resto."),
+                new Reply("Rosa Marçal", "Vou levar o peixe. Deixa a caneca do Raul do lado do prato do Artur. Do lado. Não na frente.",
+                    "Desde que o Raul morreu eu só penso na minha irmã. Quero a gravação da Lara de volta primeiro. Depois a gente come.", "Raul Marçal"),
+                new Reply("Caio Marçal", "Vou levar o peixe com a Nina. Eu carrego a caixa. Ela leva a caneca do tio. Essa eu nem pedi pra carregar.",
+                    "Depois que o tio morreu, a mãe só fala de uma gravação que a Lara fez. Consegue devolver pra ela? Eu não sei o que dizer, cara.", "Raul Marçal"),
+                new Reply("Artur Marçal", "Levo o peixe. Posso pôr a caneca do meu irmão ao lado da minha? Não é ordem. Eu tô perguntando.",
+                    "Já perdi meu irmão. Hoje a Rosa quer a gravação que a Lara fez sobre a irmã dela. Devolvam. … Por favor.", "Raul Marçal"),
+                new Reply("Nina Marçal", "Levo o peixe. Desamassei a caneca do pai pra pôr na mesa. A asa eu deixei torta. Foi ele que entortou.",
+                    "Hoje eu dava tudo pra ouvir meu pai reclamar. Devolve pra tia a gravação que a Lara fez. Aí eu vou.", "Raul Marçal")),
             new House("Pires", "o desenho dos lugares",
-                new Reply("Nuno Pires", "Vamos. A Bia leva o desenho dos lugares. Me pôs na ponta. Disse que é a proa."),
-                new Reply("Lídia Pires", "Vamos levar o desenho dos lugares. Pedi à Bia que começasse por quem vai servir. Também tem que sentar."),
-                new Reply("Bia Pires", "Eu desenhei os lugares! Fiz a mesa comprida que nem um barco. Você quer ir na proa ou na popa?"),
-                new Reply("Nuno Pires", "Vamos levar o desenho da Bia. Ela me perguntou se precisava apagar o lugar da Lídia. Eu disse que não.", loss: "Lídia Pires"),
-                new Reply("Bia Pires", "Eu levo o desenho. Aqui é o meu lugar. Deixei o da mãe do lado. Pode deixar?", loss: "Lídia Pires")),
+                new Reply("Nuno Pires", "Vamos, seu Nilo. A Bia leva o desenho dos lugares. Me pôs na ponta. Disse que é a proa. Tecnicamente, é uma promoção."),
+                new Reply("Lídia Pires", "Vamos levar o desenho dos lugares. Primeiro, quem serve também senta. Segundo, quem senta também lava. Tá no desenho."),
+                new Reply("Bia Pires", "Eu desenhei os lugares, moço. A mesa é um barco. Você quer ir na proa ou na popa? Se afundar, a popa vai por último."),
+                new Reply("Nuno Pires", "Vamos levar o desenho da Bia. Ela me perguntou se precisava apagar o lugar da Lídia. Eu disse que não. Não perguntei a ninguém se podia.", loss: "Lídia Pires"),
+                new Reply("Bia Pires", "Eu levo o desenho. Aqui é o meu lugar. Do lado é o da mãe. Esse eu fiz a tinta.", loss: "Lídia Pires")),
             new House("Batista", "o caldo",
-                new Reply("Helena Batista", "Vamos. Eu faço o caldo e o Ivo segura a outra alça da panela. Quero chegar com ele.",
-                    "Com o nome do meu marido riscado na lista do largo? Primeiro acertem isso."),
-                new Reply("Luana Batista", "O pai tá na lista de novo? Então vamos. Eu ajudo a mãe com o caldo.",
-                    "Olha a lista no largo. Riscaram o nome do meu pai. Alguém viu ele embarcar?"),
+                new Reply("Helena Batista", "Vamos! Eu faço o caldo e o Ivo segura a outra alça da panela. Quero chegar com ele. E quero que todo mundo veja!",
+                    "Com o nome do meu marido riscado na lista do largo? Eu vou é riscar o de vocês! Acertem isso primeiro, Nilo."),
+                new Reply("Luana Batista", "O pai tá na lista de novo? Quem escreveu? Com que letra? … Tá bom. Então vamos. Eu ajudo a mãe com o caldo.",
+                    "Olha a lista no largo. Riscaram o nome do meu pai. Quem riscou? Alguém viu ele embarcar? Então."),
                 new Reply("Ivo Batista", "Ainda tem lugar pra mim? Então vou. A Helena faz o caldo, eu levo a panela.",
                     "Acho que não, Nilo. Na lista do largo já riscaram o meu nome. E eu ainda tô aqui.")),
             new House("Faria", "os bancos da escola",
-                new Reply("Amélia Faria", "Vamos levar os bancos da escola. Guardei uma foto da última mesa. Dá pra ver como eles cabem.",
-                    "Ainda não. Preciso da chave da sala dos fundos pra tirar os bancos. Deixei num prego na escola."),
-                new Reply("Sara Faria", "Vamos levar os bancos da escola. O Tomás vai contar quantos cabem em cada um. Deixa ele tentar?",
-                    "Primeiro a chave da sala dos fundos, depois os bancos. Leva a chave da escola pra minha mãe?"),
-                new Reply("Teresa Faria", "Levo os bancos da escola. Se achar um livro embaixo de algum, já sabe pra quem devolver.",
-                    "Vamos comer em pé? Os bancos estão trancados na escola. Leve a chave pra minha irmã Amélia."),
-                new Reply("Clara Faria", "Vou, sim. Deixo os bancos da escola perto de quem vai servir. Uma hora a gente cansa.",
-                    "Os bancos estão na sala dos fundos. Se levar a chave da escola pra tia Amélia, a gente conversa."),
-                new Reply("Tomás Faria", "Vou! Eu e a vó levamos os bancos da escola. Eu pego na ponta que anda de costas.",
-                    "Ainda não dá. A vó precisa da chave da escola. Trancou os bancos lá dentro!"),
-                new Reply("Amélia Faria", "Vou levar os bancos da escola. Reconheço o da minha irmã pela mancha de tinta. Esse fica vazio.",
-                    "Preciso da chave da escola primeiro. Quero separar o banco da minha irmã antes que tirem os outros.", "Teresa Faria"),
-                new Reply("Sara Faria", "Vamos levar os bancos da escola. Já expliquei ao Tomás por que o da tia Teresa vai ficar vazio.",
-                    "Sem a chave da escola os bancos não saem. Minha mãe quer separar o da tia Teresa. Leva pra ela?", "Teresa Faria"),
-                new Reply("Clara Faria", "Levo os bancos da escola. Queria ficar um pouco no da minha mãe antes de todo mundo chegar. Posso?",
-                    "Ainda não consigo ir buscar os bancos. A tia Amélia abre a sala se você levar a chave da escola.", "Teresa Faria"),
-                new Reply("Tomás Faria", "A gente leva os bancos da escola. No da tia Teresa pode pôr um livro? Assim ninguém senta.",
-                    "A vó quer achar o banco da tia Teresa primeiro. Você leva a chave da escola pra ela?", "Teresa Faria"),
-                new Reply("Amélia Faria", "Vamos levar os bancos da escola. Minha irmã me pediu pra deixar o da Clara vazio. Eu mesma cuido disso.",
-                    "Antes preciso da chave da escola. Prometi à minha irmã que ia separar o banco da Clara.", "Clara Faria"),
-                new Reply("Sara Faria", "Levo os bancos da escola. Vou sentar com a tia Teresa. Ela quer deixar o da Clara livre.",
-                    "Ainda não. Quero tirar os bancos antes que a tia Teresa chegue e dê pela falta da Clara. Leva a chave da escola pra minha mãe?", "Clara Faria"),
-                new Reply("Teresa Faria", "Vou com os bancos da escola. Minha filha só sentava quando todo mundo tinha comido. Deixa o dela livre.",
-                    "Preciso de um minuto, meu bem. A Clara é que vinha comigo buscar os bancos. Leve a chave da escola pra Amélia.", "Clara Faria"),
-                new Reply("Tomás Faria", "Vou levar os bancos da escola. A tia Clara sentava na ponta. Posso guardar a ponta pra ela?",
-                    "Ainda não. A vó quer pegar o banco da tia Clara. A chave da escola tá com você?", "Clara Faria")),
+                new Reply("Amélia Faria", "Levaremos os bancos da escola. Tenho uma foto da última mesa. Dá para ver como eles cabem. E quem não ajudou a carregar.",
+                    "Ainda não. Preciso da chave da sala dos fundos para tirar os bancos. Está num prego, na escola, com etiqueta. O senhor lê etiquetas?"),
+                new Reply("Sara Faria", "Muito bem! Vamos levar os bancos da escola. O Tomás vai contar quantos cabem em cada um. Se der número quebrado, ninguém corrige.",
+                    "Vamos por partes. Primeiro a chave da sala dos fundos, depois os bancos. Leva a chave da escola pra minha mãe? Obrigada, turma. … Nilo."),
+                new Reply("Teresa Faria", "Levo os bancos da escola, meu bem. Se achar um livro embaixo de algum, não mostre à Amélia. É assunto antigo.",
+                    "Comer em pé, meu bem? Feito cavalo? Os bancos estão trancados na escola. Leve a chave para a minha irmã Amélia e seremos gente."),
+                new Reply("Clara Faria", "Vou. Deixo os bancos da escola perto de quem vai servir. Quem serve cansa primeiro e fala por último.",
+                    "Os bancos estão na sala dos fundos. Leva a chave da escola pra tia Amélia. Sem banco, todo mundo come rápido e vai embora."),
+                new Reply("Tomás Faria", "Vou! Eu e a vó levamos os bancos da escola. Eu pego na ponta que anda de costas, tio, que é a perigosa.",
+                    "Ainda não dá, tio. A vó precisa da chave da escola. Os bancos tão trancados lá dentro. Não fui eu! Dessa vez não fui."),
+                new Reply("Amélia Faria", "Vou levar os bancos da escola. Reconheço o da minha irmã pela mancha de tinta. Eu sempre reclamei dessa mancha. Esse fica vazio.",
+                    "Preciso da chave da escola primeiro. Quero separar o banco da minha irmã antes que tirem os outros. Por favor.", "Teresa Faria"),
+                new Reply("Sara Faria", "Vamos levar os bancos da escola. Fui explicar ao Tomás por que o da tia Teresa vai ficar vazio. Ele já sabia.",
+                    "Sem a chave da escola os bancos não saem. Minha mãe quer separar o da tia Teresa. Leva pra ela? Ela não vai pedir.", "Teresa Faria"),
+                new Reply("Clara Faria", "Levo os bancos da escola. Quero ficar um pouco no da minha mãe antes de todo mundo chegar. Não precisa ficar comigo.",
+                    "Ainda não consigo ir buscar os bancos. A tia Amélia abre a sala se você levar a chave da escola. Vai você. Eu espero.", "Teresa Faria"),
+                new Reply("Tomás Faria", "A gente leva os bancos da escola. No da tia Teresa eu vou pôr um livro. Aí ninguém senta. É a regra.",
+                    "A vó quer achar o banco da tia Teresa primeiro. Você leva a chave da escola pra ela, tio? Ela tá falando pouco.", "Teresa Faria"),
+                new Reply("Amélia Faria", "Levaremos os bancos da escola. Minha irmã pediu que o da Clara ficasse vazio. Eu mesma cuido disso. Ninguém mais encosta.",
+                    "Antes preciso da chave da escola. Prometi à minha irmã separar o banco da Clara. E eu não atraso.", "Clara Faria"),
+                new Reply("Sara Faria", "Levo os bancos da escola. Vou sentar com a tia Teresa. Ela quer deixar o da Clara livre. Eu não vou puxar assunto.",
+                    "Ainda não. Quero tirar os bancos antes que a tia Teresa chegue e conte um a menos. Leva a chave da escola pra minha mãe?", "Clara Faria"),
+                new Reply("Teresa Faria", "Vou com os bancos da escola. Minha filha só se sentava quando todos já tinham comido. Deixe o dela livre. Hoje ela é a primeira.",
+                    "Preciso de um minuto. A Clara é que vinha comigo buscar os bancos. Leve a chave da escola para a Amélia.", "Clara Faria"),
+                new Reply("Tomás Faria", "Vou levar os bancos da escola. A tia Clara sentava na ponta. Eu vou guardar a ponta pra ela. Eu sei que ela não vem. É pra guardar.",
+                    "Ainda não. A vó quer pegar o banco da tia Clara. A chave da escola tá com você, tio?", "Clara Faria")),
             new House("Gomes", "a vela, para fazer sombra",
-                new Reply("Vítor Gomes", "Vou. A vela do barco dá sombra. Se o vento virar, eu baixo."),
-                new Reply("André Gomes", "Vamos estender a vela do barco pra dar sombra. Deixa as amarras com o pai. Ele gosta de conferir.")),
+                new Reply("Vítor Gomes", "Vou. Levo a vela do barco. Dá sombra. Se ventar, eu baixo. Se tiver discurso, também."),
+                new Reply("André Gomes", "Vamos. A vela do barco dá sombra. Deixa as amarras com o meu pai, amigo. Ele vai refazer as suas de qualquer jeito.")),
             new House("Nogueira", "pão e canecas",
-                new Reply("Rita Nogueira", "Vou. Anotei pão e vinte e duas canecas. Posso anotar também quem vai lavar?"),
-                new Reply("Bento Nogueira", "Vamos, sim. Pão e vinte e duas canecas. Pra você eu separo a ponta mais tostada, pode ser?"),
-                new Reply("Joana Nogueira", "Levo o pão e as canecas. Me ajuda a cortar as fatias? A gente conversa enquanto corta."),
-                new Reply("Rita Nogueira", "Anotei a receita da mãe palavra por palavra. O pão saiu torto. Vou levar assim mesmo, junto com as canecas.", loss: "Joana Nogueira"),
-                new Reply("Bento Nogueira", "Levo as canecas e o pão. É a receita da Joana. Se gostar, fala pra Rita. Foi ela que fez.", loss: "Joana Nogueira")),
+                new Reply("Rita Nogueira", "Vou. Anotado: pão e vinte e duas canecas. Falta a coluna de quem lava. Zero compras, você é o primeiro."),
+                new Reply("Bento Nogueira", "Com prazer, freguês! Pão e vinte e duas canecas, por conta da casa. … Doeu um pouco falar isso. Leva um sabonete, pra me animar."),
+                new Reply("Joana Nogueira", "Levo o pão e as canecas, querido. Ajudar a cortar as fatias? Imagina, não precisa. Eu tô de pé desde as quatro, mas não precisa."),
+                new Reply("Rita Nogueira", "Anotei a receita da mãe palavra por palavra e o pão saiu torto. Conferi três vezes. Vou levar assim mesmo, junto com as canecas.", loss: "Joana Nogueira"),
+                new Reply("Bento Nogueira", "Levo as canecas e o pão. É a receita da Joana. Se gostar, fala pra Rita, que foi ela que fez. Ninguém vai pagar nada.", loss: "Joana Nogueira")),
             new House("Moura", "a toalha",
-                new Reply("Cecília Moura", "Vou. Faz nove anos que organizo as reuniões. É a primeira vez que me convidam pra mesa. Levo a toalha.")),
+                new Reply("Cecília Moura", "Vou. Faz nove anos que organizo as reuniões e é a primeira vez que me convidam para a mesa. Levo a toalha. A ata fica em casa.")),
             new House("Seixas", "ovos e água da cisterna",
-                new Reply("Osvaldo Seixas", "Vou. Levo água da cisterna e os ovos da Dalva. Em viagens separadas.",
-                    "Sem a chave da cisterna, não. A Cecília levou na última reunião."),
-                new Reply("Dalva Seixas", "Vamos! Levo os ovos de hoje e meu irmão traz água da cisterna. Quero ver quem ainda reclama dessa água!",
-                    "E a água? A Cecília levou a chave da cisterna. Enquanto não voltar pro meu irmão, daqui não sai nem ovo."),
-                new Reply("Osvaldo Seixas", "Levo os ovos, a água e o banco da Dalva. Faz um rangido quando a gente senta. Nunca quis que eu consertasse.",
-                    "A Dalva queria água pra todos. Preciso da chave da cisterna que ficou com a Cecília.", "Dalva Seixas"),
-                new Reply("Dalva Seixas", "Vou levar os ovos e a água. Meu irmão ouvia de longe quando a torneira ficava pingando. Eu vou conferir.",
-                    "Agora que perdi meu irmão, não sei nem onde pôr a mão. E a chave da cisterna ainda não voltou.", "Osvaldo Seixas")),
+                new Reply("Osvaldo Seixas", "Vou. Água da cisterna numa viagem, ovos da Dalva na outra. Juntos, dá desastre. Eu avisei da última vez.",
+                    "Shh. … Ouviu? A cisterna. Fechada. Sem a chave, não vou. A Cecília levou na última reunião."),
+                new Reply("Dalva Seixas", "Vamos! Levo os ovos de hoje e meu irmão traz água da cisterna. Só a Cecília não vai. A galinha, meu anjo! A outra vai.",
+                    "E a água, meu anjo? A Cecília levou a chave da cisterna! A gente, não a galinha. Enquanto não voltar pro meu irmão, daqui não sai nem ovo."),
+                new Reply("Osvaldo Seixas", "Levo os ovos, a água e o banco da Dalva. Range quando a gente senta. Ela nunca quis que eu consertasse. Não vou consertar.",
+                    "A Dalva queria água pra todos. Preciso da chave da cisterna que ficou com a Cecília. Só isso. Obrigado.", "Dalva Seixas"),
+                new Reply("Dalva Seixas", "Vou levar os ovos e a água. Meu irmão ouvia de longe quando a torneira ficava pingando. Eu vou ter que ir lá olhar.",
+                    "Perdi meu irmão e não sei nem onde pôr a mão. E a chave da cisterna ainda não voltou.", "Osvaldo Seixas")),
             new House("Neves", "figos e um prato a mais",
-                new Reply("Elisa Neves", "Levo os figos. E mais um prato, pro Joaquim. Se ele vier, senta comigo."),
-                new Reply("Mauro Neves", "Eu levo os vidros de figo pra minha mãe não pegar peso. E um prato a mais, pro pai."),
-                new Reply("Duda Neves", "Vamos. A vó leva os figos e eu levo um prato pro vô. Se ele vier, ninguém manda ele sentar longe."),
-                new Reply("Elisa Neves", "Levo os figos que o Mauro colheu. E um prato pro Joaquim. Quero meu marido perto de mim hoje.", loss: "Mauro Neves"),
-                new Reply("Duda Neves", "O pai sempre carregava os figos. Hoje eu levo. E o prato do vô também. A vó quer ele por perto.", loss: "Mauro Neves")),
+                new Reply("Elisa Neves", "Levo os figos. E mais um prato, pro Joaquim. Se ele vier, senta comigo. Se não vier, você come os dois, meu filho."),
+                new Reply("Mauro Neves", "Imagina, chefe, claro que eu vou. Levo os vidros de figo pra minha mãe não pegar peso. E um prato pro pai. Se alguém achar ruim, eu… eu converso."),
+                new Reply("Duda Neves", "Nossa, todo mundo na mesma mesa. Vou. A vó leva os figos e eu levo um prato pro vô. Se mandarem ele sentar longe, os figos vão junto."),
+                new Reply("Elisa Neves", "Levo os figos que o Mauro colheu. E um prato pro Joaquim. Hoje eu quero meu marido do meu lado.", loss: "Mauro Neves"),
+                new Reply("Duda Neves", "O pai sempre carregava os figos. Hoje eu levo. E o prato do vô também. Pesa mais do que parecia.", loss: "Mauro Neves")),
             new House("Costa", "bolo de milho",
-                new Reply("Marina Costa", "Levo o bolo de milho. Se alguém perguntar, a beirada é tostada de propósito."),
-                new Reply("Inês Costa", "Vamos levar bolo de milho. Posso guardar um pedaço pra quem chegar depois?"),
-                new Reply("Inês Costa", "Vou fazer o bolo de milho da Marina. Você raspa a forma comigo? Era a parte que ela mais gostava.", loss: "Marina Costa"))
+                new Reply("Marina Costa", "Levo o bolo de milho. Se alguém perguntar, a beirada queimada é de propósito. Se ninguém perguntar, também."),
+                new Reply("Inês Costa", "Vamos, e você vai comer, olheira. É bolo de milho. Guardo um pedaço pra quem chegar depois. Sempre chega alguém depois."),
+                new Reply("Inês Costa", "Vou fazer o bolo de milho da Marina. Você raspa a forma comigo? Ela falava que era a única parte que prestava.", loss: "Marina Costa"))
         };
 
         private static readonly string[] Posts = { "Lampião do percurso 2 (v3 — Galpão do cais)", "Lampião do cais (v3)", "Poste 209 — cais meio", "Poste 209 — cais escada",
@@ -217,10 +217,10 @@ namespace Freyja.Prototype.Missions
             key.transform.rotation = Quaternion.LookRotation(Vector3.down, Vector3.left);
 
             Talk("Amélia Faria", "A etiqueta diz “sala dos fundos”. É da escola?",
-                "É. Tranquei a sala no dia em que ninguém quis sentar ao lado de ninguém. Deixei a chave à vista. Só você trouxe de volta. Vou abrir.", null,
+                "É. Tranquei a sala no dia em que ninguém quis sentar ao lado de ninguém. Deixei a chave à vista, para ver quem trazia de volta. Demoraram. Vou abrir.", null,
                 () => Dialogue.Has(RoomKey), () => Return(RoomKey, ref room, "Sala reaberta", "Amélia tirou os bancos do escuro"));
             Talk("Cecília Moura", "Quem ficou com a chave da cisterna?",
-                "Eu. Na última reunião, guardei a chave pra duas casas pararem de brigar. Elas pararam de se falar. Pode levar. Já guardei tempo demais.", null,
+                "Eu. Duas casas brigavam por ela na última reunião. Guardei a chave e a briga acabou. A conversa entre as duas também. Isso não foi para a ata. O visitante pode levar.", null,
                 () => Knows && !water && !Dialogue.Has(CisternKey), () =>
                 {
                     Dialogue.Give(CisternKey, "Chave da cisterna", "Pesada, com o ferro gasto na ponta.");
@@ -229,17 +229,17 @@ namespace Freyja.Prototype.Missions
             Kept(CisternKey, "Chave da cisterna", "Pegar a chave da cisterna", new Vector3(384.08f, 7.24f, -8.02f), 60f, "Pesada, com o ferro gasto na ponta.",
                 () => Knows && !water, () => water, Follow);
             Talk("Osvaldo Seixas", "A ponta dessa chave tá gasta. Ainda abre a cisterna?",
-                "Abre. É só levantar um pouco na hora de girar. Deixa comigo. Hoje a água corre pros dois lados.", null,
+                "Abre. É só levantar um pouco na hora de girar. Shh. … Ouviu? Ela tá esperando. Deixa comigo. Hoje a água corre pros dois lados.", null,
                 () => Dialogue.Has(CisternKey), () => Return(CisternKey, ref water, "Água de todos", "Osvaldo voltou a cuidar da cisterna"));
-            Talk("Lara", "Você ainda tem a gravação da Rosa?",
-                "Tenho. Depois que ela falou da Celina, ficou um tempão calada, olhando a rede. Leva pra ela. Só a Rosa pode decidir quem ouve.", null,
+            Talk("Lara", "Lara, você ainda tem a gravação da Rosa?",
+                "Tenho, e ninguém ouviu. Nem o Breno, que pediu de boca cheia. Depois que falou da Celina, ela ficou um tempão calada, olhando a rede. Leva, gênio. Só a Rosa decide quem ouve.", null,
                 () => Knows && !tape && !Dialogue.Has(Tape), () =>
                 {
                     Dialogue.Give(Tape, "Gravação de Rosa", "Rosa fala de Celina. A decisão é dela.");
                     Follow();
                 });
             Talk("Rosa Marçal", "Trouxe a gravação. Quer ficar com ela?",
-                "Quero. Achei que ia apagar, mas vou guardar. Na mesa ninguém toca essa fita. Da minha irmã eu conto com a minha boca, quando eu quiser.", "M08_Rosa",
+                "Quero. Achei que ia apagar, mas vou guardar. Na mesa ninguém toca essa fita, ouviu? Da minha irmã eu conto com a minha boca, quando eu quiser. Agora vai lavar essa mão, criatura.", "M08_Rosa",
                 () => Dialogue.Has(Tape), () => Return(Tape, ref tape, "A voz é de Rosa", "Ela guarda a gravação e conta quando quiser"));
         }
 
@@ -274,9 +274,9 @@ namespace Freyja.Prototype.Missions
                         Follow();
                     });
             }
-            Talk("Joaquim Neves", "Você também vem?", "Levo as mudas de tempero. Faz tantas colheitas que nem lembro de que lado eu sentava. Nosso assunto fica aqui.",
+            Talk("Joaquim Neves", "Você também vem?", "Levo as mudas de tempero, doutor. Faz tantas colheitas que nem lembro de que lado eu sentava. Vou sentar nos dois. O nosso assunto fica aqui.",
                 null, () => Inviting && !isDead("Mauro Neves"));
-            Talk("Joaquim Neves", "Você também vem?", "Vou me sentar com a Elisa. Levo as mudas de tempero que o meu filho me ajudou a plantar.",
+            Talk("Joaquim Neves", "Você também vem?", "Vou me sentar com a Elisa. Levo as mudas de tempero que o meu filho plantou. Fundo demais. Vingaram todas.",
                 null, () => Inviting && isDead("Mauro Neves"));
         }
 
@@ -336,14 +336,14 @@ namespace Freyja.Prototype.Missions
             spare.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
             spare.AddComponent<MissionPresence>().Seen = () => Inviting && Campaign.IsDead("Marina Costa") && !Dialogue.Has(Lighter);
             Talk("Marina Costa", "Posso acender os lampiões do cais até o largo?",
-                "São dez. Leva o acendedor. Se o vento assobiar, para. A chama não ganha corrida contra o vento. Apagou? Volta a um lampião aceso.", null,
+                "São dez. Leva o acendedor. Se o vento assobiar, para. A chama não ganha corrida contra o vento, campeão. Apagou? Volta a um lampião aceso. E finge que foi de propósito.", null,
                 () => Inviting && !Dialogue.Has(Lighter), () =>
                 {
                     Dialogue.Give(Lighter, "Acendedor", "Uma vara com pavio. Dez lampiões, do cais ao largo.");
                     Follow();
                 });
             Talk("Inês Costa", "Você sabe onde a Marina guardava o acendedor?",
-                "Na bancada do galpão do cais. Quando o vento assobiava, ela parava. Eu achava que era pra me esperar. Era pra proteger a chama.", null,
+                "Na bancada do galpão do cais. Quando o vento assobiava, ela parava. Eu achava que era pra me esperar. Ela dizia que era pra proteger a chama. Nem piscava.", null,
                 () => Inviting && !Dialogue.Has(Lighter) && Campaign.IsDead("Marina Costa"));
 
             torch = Put(Lighter, Vector3.zero).transform;
@@ -484,12 +484,12 @@ namespace Freyja.Prototype.Missions
         private bool Everything => room && water && tape && listed;
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : !Knows ? CompanionHints.Make("M08-joaquim", CompanionHints.Says("Lara", "Se ficou algo por perguntar ao Joaquim, dá tempo de voltar à ilhota."))
+            : !Knows ? CompanionHints.Make("M08-joaquim", CompanionHints.Says("Lara", "Ficou pergunta pro Joaquim? Ainda dá tempo de voltar à ilhota."))
             : !Inviting ? null
             : houses.All(house => house.Coming) ? Lit == lamps.Count || !Dialogue.Has(Lighter) ? null
-                : CompanionHints.Make("M08-luz", CompanionHints.Says("Breno", "Ouviu o vento assobiar? Para e protege a chama com a mão. Se apagar, volta a um lampião aceso."))
-            : CompanionHints.Make("M08-casas", CompanionHints.Says("Lara", "Chama uma pessoa de cada casa. Se ela hesitar, escuta o motivo."),
-                CompanionHints.Says("Breno", "Eu carrego os bancos. Você vai chamando o pessoal."));
+                : CompanionHints.Make("M08-luz", CompanionHints.Says("Breno", "Vento assobiou? Para e protege a chama. Se apagar, volta a um lampião aceso."))
+            : CompanionHints.Make("M08-casas", CompanionHints.Says("Lara", "Chama uma pessoa de cada casa. Se hesitar, escuta o motivo. De boca fechada."),
+                CompanionHints.Says("Breno", "Eu carrego os bancos e provo a comida. Você só chama o pessoal. Moleza."));
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {

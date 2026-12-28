@@ -22,188 +22,188 @@ namespace Freyja.Prototype
             bool JustLanded() => Knows(EntryId.RescueCount) && !Knows(EntryId.NextBoat) && Today(1);
             bool AwayFromPier() => Today(1) && !JustLanded();
             yield return new Resident(cast.Find("Amiga de coral"), "Lara", "RetratoLara",
-                "Nilo, escuta um instante.",
+                "Fala, gênio.",
                 new Topic("Você viu quando ele esticou a mão?",
-                    "Vi. Fiquei esperando ele puxar o Breno pelo braço. Só que a palma tava virada pro Breno. Ele queria barrar a subida.", when: JustLanded),
+                    "Vi. Achei que ele ia puxar o Breno. Que nada! A palma tava virada pra fora, tipo “pare”. O Breno pendurado no bote e o homem organizando fila.", when: JustLanded),
                 new Topic("Acha que eles querem mesmo que a gente vá embora?",
-                    "Repara nas perguntas. Ninguém quer saber de onde a gente veio. Todo mundo quer saber a que horas a gente sai.", when: AwayFromPier),
+                    "Gênio, ninguém perguntou de onde a gente veio. Só a que horas a gente sai. Já me perguntaram isso mais do que o meu nome.", when: AwayFromPier),
                 new Topic("Aquela voz vinha da escola?",
-                    "O eco me enganou na primeira vez. A voz chega antes, bem nítida. Depois é que o som se espalha.", when: () => Today(2) && HasEntry("M05_Voz") && !Cured(2)),
+                    "O eco me enganou na primeira, e eu odeio ser enganada por parede. A voz chega antes, bem limpinha. O resto vem depois, todo espalhado.", when: () => Today(2) && HasEntry("M05_Voz") && !Cured(2)),
                 new Topic("Você ouviu o que a Luana disse?",
-                    "Ela reconheceu a voz do pai na própria boca. Eu queria ter perguntado há quanto tempo ela ouvia aquilo.", when: () => Cured(2) && StoryDay <= Campaign.LastDay),
+                    "Ouvi. Ela percebeu a voz do pai saindo da própria boca. Eu tinha uma piada pronta, sabia? Engoli. Devia ter perguntado há quanto tempo ela ouvia aquilo.", when: () => Cured(2) && StoryDay <= Campaign.LastDay),
                 new Topic("O que eu digo quando for chamar o pessoal?",
-                    "Pergunta se querem vir. Depois espera um pouco. Tem gente que precisa de tempo pra responder.", when: () => Today(3) && HasEntry("C16")))
+                    "Pergunta se querem vir e fecha a boca. Essa é a parte difícil pra você, gênio: esperar a resposta.", when: () => Today(3) && HasEntry("C16")))
             {
-                Mood = () => JustLanded() ? "Quando o Breno tava no bote, o homem do cais ficou contando. Você ouviu?" : null
+                Mood = () => JustLanded() ? "Ouviu o homem do cais? O Breno pendurado no bote e ele contando. Contando, Nilo! Em voz alta!" : null
             };
             yield return new Resident(cast.Find("Amigo de verde"), "Breno", "RetratoBreno",
-                "Nilo, tô aqui.",
+                "Nilão! Tem comida?",
                 new Topic("Machucou a mão?",
-                    "Só queimou um pouco. Na hora eu pensei em soltar. Aí vi você e a Lara fazendo força do outro lado.", when: JustLanded),
-                new Topic("Você ainda quer voltar pro bote?", "Se você for junto, quero. Por um instante eu achei que ia ver vocês dois ficando cada vez menores.", when: AwayFromPier),
+                    "Vou perder os dez dedos. … Tá, queimou um pouco. Na hora eu pensei em soltar. Aí vi você e a Lara puxando do outro lado e fiquei com vergonha.", when: JustLanded),
+                new Topic("Você ainda quer voltar pro bote?", "Querer, querer, eu quero um bife. Mas se você for, eu vou. É que uma hora ali eu vi vocês dois ficando pequenininhos, e não gostei do tamanho.", when: AwayFromPier),
                 new Topic("Você viu o barco do André fazer a curva?",
-                    "Não. Fiquei de olho na proa. Ele remou reto e deu de cara com a gente de novo.", when: () => HasEntry("C08")),
+                    "Que curva, Nilão? Não teve curva! Eu não tirei o olho da proa. Ele remou reto, reto, e deu de cara com a gente de novo.", when: () => HasEntry("C08")),
                 new Topic("Como foi dormir no barco?",
-                    "Eu deitava, ouvia um estalo, ia conferir a amarra. Na terceira vez a Lara foi junto.", when: () => Today(2)),
+                    "Dormir? Estalava, eu levantava e ia conferir a amarra. Umas quarenta vezes. Três. Na terceira a Lara foi junto e nem tirou sarro.", when: () => Today(2)),
                 new Topic("Acha que o Vítor passa da pedra?",
-                    "Se ele passar, eu vou querer ver esse tal de outro lado. Você rema a primeira metade?", when: () => Today(4)))
+                    "Se passar, eu quero ver esse tal de outro lado. Deve ter padaria. Você rema a primeira metade, Nilão, que eu tô fraco.", when: () => Today(4)))
             {
-                Mood = () => JustLanded() ? "Ainda tô sentindo o bote balançar. Valeu por não soltar, Nilo." : null
+                Mood = () => JustLanded() ? "Tô bem! Tô ótimo. É o chão que tá balançando ou sou eu? … Valeu por não soltar, Nilão." : null
             };
 
             // Casas baixas
-            yield return Line("Artur Marçal", "Artur", "Sou o Artur. Respondo pelo cais.",
+            yield return Line("Artur Marçal", "Artur", "Nome. Hora que chegou. Hora que vai embora. Nessa ordem. O meu é Artur.",
                 "Você sempre conta quem desembarca?",
-                "Na volta eu confiro um por um. Se faltar alguém, ainda dá tempo de ir buscar.",
-                "De noite eu ainda faço a conta. Às vezes tenho de levantar pra conferir.",
+                "E você não conta? Conto na ida, conto na volta, um por um. Se faltar alguém, ainda dá tempo de ir buscar. Que horas são?",
+                "De noite eu conto de novo. Levanto, confiro, deito. Não anota isso, visitante. Quem anota aqui sou eu.",
                 null, new Topic("Por que tentou impedir meu amigo de subir?",
-                    "Eu tinha acabado de contar. Trinta e dois. Ele pôs o pé na madeira e eu tive que abrir o caderno de novo.",
+                    "Eu tinha acabado de fechar a conta. Trinta e dois! Aí ele me põe o pé na madeira, sem avisar, e eu tenho que abrir o caderno de novo. Você acha certo?",
                     when: () => Today(1) && !Cured(1) && Knows(EntryId.RescueCount)));
-            yield return Line("Rosa Marçal", "Rosa", "Sou a Rosa. Trabalho com as redes e com o peixe.",
+            yield return Line("Rosa Marçal", "Rosa", "Que cara é essa, criatura? Comeu? Não comeu. Segura essa ponta. Rosa.",
                 "Quem te ensinou a remendar rede?",
-                "Aprendi com minha irmã. Ela fechava um olho pra achar o fio arrebentado. Hoje eu faço igual. Até quando o buraco é do tamanho da minha mão.",
-                "Você me fez lembrar de uma coisa. Ela fechava o olho esquerdo. Eu fecho o direito.",
+                "Minha irmã. Ela fechava um olho pra achar o fio arrebentado. Eu faço igual, até quando o buraco é do tamanho da minha mão. Para de rir e segura direito.",
+                "Por sua culpa passei o dia pensando nisso. Ela fechava o olho esquerdo. Eu fecho o direito. A vida inteira fechando o olho errado.",
                 null, new Topic("Quem era a Celina da rede?",
-                    "Minha irmã. Fazia rede melhor do que eu. Essa ficou com a última carreira por terminar, e eu não tive coragem de acabar.",
+                    "Minha irmã. Fazia rede melhor que eu e não me deixava esquecer. Nessa falta a última carreira, e eu não tive coragem de acabar. Pronto, falei. Agora larga essa ponta.",
                     EntryId.Celina, scene: "M01_RedeDeCelina"),
                 new Topic("Artur riscou nomes no caderno?",
-                    "Antes do café ele lê a lista inteira, até sei a ordem. Na manhã em que vocês chegaram, só ouvi o lápis riscando. Vi os nomes. Gente que ainda tava em terra.",
+                    "Antes do café ele lê a lista inteira. Até eu sei a ordem, e eu tenho peixe pra limpar. Na manhã em que vocês chegaram, só ouvi o lápis riscando. Fui olhar os nomes, criatura. Era gente que ainda tava em terra.",
                     EntryId.RosaCrossedNames, clue: "E11"),
-                new Topic("Onde está Caio?", "Quando o pai fica assim, ele some pra horta do Mauro.",
+                new Topic("Onde está Caio?", "Na horta do Mauro. Quando o pai fica assim, ele some pra lá. E sem almoço, que eu reparei.",
                     EntryId.RosaGarden, when: () => Today(1) && !Cured(1) && cinematics.HasPlayed("M02_FolhaRasgada")),
-                new Topic("Como está Artur?", "Ele pediu desculpas ao Caio. Agora quem puxa a rede é o menino, e o pai segura a ponta.",
+                new Topic("Como está Artur?", "Pediu desculpa ao Caio. O Artur! Desculpa! Achei que era febre. Agora quem puxa a rede é o Caio, e o pai segura a ponta, quietinho.",
                     EntryId.RosaAfterCure, when: () => Cured(1)));
-            yield return Line("Caio Marçal", "Caio", "Caio. Se precisar de uma mão no cais, pode me chamar.",
+            yield return Line("Caio Marçal", "Caio", "Caio! Quem manda no cais sou eu. Quer dizer, é meu pai. Mas quando ele almoça, sou eu.",
                 "Seu pai já deixa você cuidar dos barcos sozinho?",
-                "Deixa. Quer dizer, ele fica ali por perto. Depois que eu amarro, vai e puxa a corda. Nunca soltou.",
-                "Na primeira vez que ele não conferir meu nó, acho que vou lá conferir o dele.",
+                "Sozinho, sozinho! Quer dizer, ele fica ali perto. Aí eu amarro, ele vem e puxa a corda pra ver. Mas nunca soltou, cara. Nunca!",
+                "No dia que ele não conferir o meu nó, eu vou lá e confiro o dele. Fazendo a mesma cara.",
                 null, new Topic("Seu nome está riscado nesta folha.",
-                    "Foi meu pai. Me mandou voltar pro barco. Nem me chamou pelo nome.",
+                    "Foi meu pai. Ele me mandou voltar pro barco. Que barco, cara? Eu moro aqui! E nem me chamou pelo nome.",
                     EntryId.CaioSentAway, clue: "E11"),
-                new Topic("O que você está fazendo aqui?",
-                    "Dando comida pro lagarto. O rosa. Meu pai diz que é bobagem. Antes ele vinha comigo.",
+                new Topic("Desculpa, mas o que você está fazendo aqui?",
+                    "Nada! Quer dizer, dando comida pro lagarto. O rosa. Meu pai diz que é bobagem. Antes ele vinha comigo.",
                     EntryId.CaioLizard, when: () => !CarryingLizard && cinematics != null && cinematics.Events != null &&
                         cinematics.Events.IsThere("Caio Marçal")),
-                new Topic("E a comida do lagarto?", "Agora ele está com você. Cuida dele.",
+                new Topic("E a comida do lagarto?", "Ele tá com você agora, né? Deixa comigo. Quer dizer, deixa com você. Cuida dele, cara.",
                     when: () => CarryingLizard && (Knows(EntryId.CaioLizard) || Knows(EntryId.CaioNotMine))),
                 // Para quem só achou o rastro, com Caio já longe da horta.
                 new Topic("Que bicho deixou pegadas na horta?",
-                    "O lagarto. O rosa. Eu levo comida pra ele. Meu pai diz que é bobagem. Antes ele vinha comigo.",
+                    "O lagarto. O rosa. Não ri, cara, é rosa mesmo! Eu levo comida pra ele. Meu pai diz que é bobagem. Antes ele vinha comigo.",
                     EntryId.CaioLizard, clue: "E15", when: () => !CarryingLizard && !Knows(EntryId.LizardInHand) && !Knows(EntryId.CaioLizard) && (cinematics == null ||
                         cinematics.Events == null || !cinematics.Events.IsThere("Caio Marçal"))));
-            yield return Line("Lídia Pires", "Lidia", "Sou a Lídia. Os pedidos do continente passam por mim.",
+            yield return Line("Lídia Pires", "Lidia", "Lídia. Se é pedido, tem fila. Se é urgente, tem fila também.",
                 "Como você decide quem recebe primeiro?",
-                "Guardo a vez de quem teve que sair da fila. A pessoa vai acudir um filho, volta e acabou a farinha. Aconteceu comigo uma vez.",
-                "Quando a Bia era pequena, era ela que guardava meu lugar. Sentava em cima do saco.");
-            yield return Line("Bia Pires", "Bia", "Eu sou a Bia. Você veio naquele barco pequeno?",
-                "Como é que você reconhece um barco de longe?",
-                "Desenho a frente. De lado é fácil, tem o nome. Quero saber qual é quando ainda tá vindo. Assim dá tempo de chamar a mãe.",
-                "No desenho de vocês eu fiz três cabeças. Se eu apagar uma, dá pra ver o remendo no barco.");
-            yield return Line("Teresa Faria", "Teresa", "Teresa. Se quiser um livro emprestado, fale comigo.",
+                "Primeiro, a ordem da lista. Segundo, quem saiu da fila pra acudir um filho não perde a vez. Terceiro, não adianta inventar filho. Eu conheço todos.",
+                "Uma vez fui acudir a Bia, voltei e tinha acabado a farinha. Não levantei a voz. No dia seguinte a fila tinha regra.");
+            yield return Line("Bia Pires", "Bia", "Eu sou a Bia. Você é o que fala ou o que quase morreu? É pra eu pôr a boca certa no desenho.",
+                "Desculpa, mas como você reconhece um barco de longe?",
+                "Pela frente. De lado é fácil, tem o nome escrito. Eu gosto de saber antes, aí dá tempo de chamar a mãe. O de vocês eu não chamei, moço. Achei que era um pedaço de barco.",
+                "No desenho de vocês eu fiz três cabeças. A lápis. É mais fácil de apagar, se precisar.");
+            yield return Line("Teresa Faria", "Teresa", "Teresa. Eu empresto livros. Você lê, meu bem? Não precisa responder, a sua cara já teve essa gentileza.",
                 "Dá tempo de ler antes de ir embora?",
-                "Leia um capítulo. Eu marco onde você parou e empresto o livro aberto ali pra outra pessoa. Minha filha Clara detesta. Sempre volta ao começo.",
-                "Já sei qual livro. Tem um sujeito que passa a história toda adiando uma viagem.");
-            yield return Line("Clara Faria", "Clara", "Eu sou a Clara. Faço comida por encomenda.",
-                "Você cozinha até pra quem tá de viagem?",
-                "Faço duas porções. Uma vai pro barco. A outra fica com quem deu tchau. Geralmente é essa que volta inteira.",
-                "Tem gente que só consegue comer depois que o barco some de vista. Guardo a panela no fogo baixo.");
-            yield return Line("Raul Marçal", "Raul", "Raul. Conserto casco e motor.",
-                "Tem conserto pro nosso bote?",
-                "Preciso ver o rombo por dentro. Por fora, qualquer tábua bem pregada engana. Até a primeira onda.",
-                "Se a minha filha, a Nina, pedir pra olhar também, deixa. Ela enxerga trinca onde eu vejo risco.");
-            yield return Line("Nina Marçal", "Nina", "Sou a Nina, da oficina.",
+                "Um capítulo, meu bem, se você não mover os lábios. Eu marco a página e empresto o livro aberto ali à próxima pessoa. Minha filha Clara detesta. Ela é da opinião excêntrica de que história tem começo.",
+                "Já escolhi o seu. É sobre um homem que passa trezentas páginas adiando uma viagem. Achei que você se sentiria em casa.");
+            yield return Line("Clara Faria", "Clara", "Oi. Eu sou a Clara. Você tá com cheiro de peixe molhado. Fiz sopa. Uma coisa não tem a ver com a outra.",
+                "Você cozinha até pra quem tá indo embora?",
+                "Faço duas porções. Uma vai pro barco. A outra fica com quem deu tchau, e é essa que volta inteira. Não é o tempero. Eu provei.",
+                "Tem gente que só come depois que o barco some de vista. Aí come bem. Repete, até. Eu deixo a panela no fogo baixo.");
+            yield return Line("Raul Marçal", "Raul", "Esse bote é seu, rapaz? Meus pêsames. Raul.",
+                "Tem conserto pro nosso bote? Pode falar a verdade.",
+                "Conserto tem. O que não tem é vergonha na cara de quem pregou isso. Por fora qualquer tábua engana, rapaz. Até a primeira onda. Quero ver o rombo por dentro.",
+                "Minha filha, a Nina, vai querer olhar também. Deixa. Ela acha trinca onde eu só vejo risco. É um defeito que ela tem.");
+            yield return Line("Nina Marçal", "Nina", "Tá com as duas mãos livres? Ótimo. Aperta aqui. Com força. Nina, prazer.",
                 "Como você encontra uma rachadura pequena?",
-                "Encho de água por dentro e espero a primeira gota aparecer por fora. Meu pai já vem com a tábua cortada. Às vezes a gota aparece do outro lado.",
-                "Quer saber a parte boa? Ele fica quietinho, esperando a gota comigo.");
+                "Encho de água por dentro e espero a gota. Segura aqui. Meu pai já vem com a tábua cortada, aí a gota sai do outro lado. Não, não esse lado. O outro! É a melhor parte.",
+                "Ô, mão livre! Sabe quem fica quieto do meu lado, esperando a gota? Meu pai. Ele. Quieto. Eu cronometrei. Quase um minuto!");
 
             // Casas altas
-            yield return Line("Joaquim Neves", "Joaquim", "Joaquim Neves. Cuido das mudas aqui na ilhota.",
+            yield return Line("Joaquim Neves", "Joaquim", "Veio ver o doido, doutor? Pode olhar. Só não pisa na salsa, que a salsa não tem culpa. Joaquim.",
                 "Como o senhor sabe quando uma muda pegou?",
-                "Tem que esperar a folha nova. A que veio junto pode ficar verdinha um tempão, mesmo sem raiz. Aprendi isso perdendo um pé de limão.",
-                "Na primavera seguinte, o Mauro apareceu com duas mudas de limão. Uma pra cada um tentar.");
-            yield return Line("Elisa Neves", "Elisa", "Meu nome é Elisa. Faço as conservas que vão pra venda.",
+                "Eu pergunto pra ela. … Olha aí, o doutor acreditou. Tem que esperar a folha nova. A que veio junto fica verdinha um tempão, mesmo sem raiz. Foi assim que eu perdi um pé de limão.",
+                "Aí o Mauro me apareceu com duas mudas de limão. Uma pra cada um tentar. A dele morreu primeiro. Não conta que eu contei, doutor.");
+            yield return Line("Elisa Neves", "Elisa", "Senta. Come. Meu nome é Elisa. O seu você me diz depois, meu filho, que de barriga vazia todo mundo mente.",
                 "Como sabe quantos vidros guardar pra casa?",
-                "Se eu contar só quem dorme lá, falta. O Joaquim mora na ilhota. Ainda gosta do figo com a casca inteira.",
-                "O vidro dele fica atrás dos outros. Se eu deixar na frente, acabo abrindo pra ver se tá bom.");
-            yield return Line("Mauro Neves", "Mauro", "Sou o Mauro. Tomo conta da horta lá em cima.",
+                "Conto quem dorme lá e ponho mais um, que o Joaquim mora na ilhota e gosta do figo com a casca inteira. Prova esse. Eu não perguntei se você quer, meu filho.",
+                "O vidro dele fica atrás dos outros. Na frente, eu acabo abrindo pra ver se tá bom. Já abri três. Tavam bons.");
+            yield return Line("Mauro Neves", "Mauro", "Opa. Mauro. Tá tudo bem, chefe. Por quê? Alguém disse que não tava?",
                 "Você dá conta da horta toda sozinho?",
-                "Eu ia dizer que sim. Minha filha Duda me ouve dizer isso e pergunta se os cestos descem a encosta sozinhos.",
-                "Se encontrar a Duda, diga que eu contei dos cestos. Vai ser bom ela ouvir de outra pessoa.",
+                "Dou, imagina. Minha filha, a Duda, é que pergunta se os cestos descem a encosta sozinhos. Acho uma pergunta ótima. Eu não tô bravo, chefe. É mato, tem que arrancar com força.",
+                "Se encontrar a Duda, fala que eu contei dos cestos. Com calma. Eu ensaiei com a abobrinha e não ficou bom.",
                 null, new Topic("Ivo disse que termina o seu muro antes de ir.",
-                    "Antes de ir... Ele falou assim? Pergunte a Artur por que tanta pressa.",
+                    "Antes de ir… Ele falou assim? Tudo bem. Não. Não tá tudo bem. Pergunta pro Artur por que tanta pressa, chefe. Com educação. Ou sem.",
                     EntryId.MauroMessage, clue: nameof(EntryId.IvoDeparture), when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado")));
-            yield return Line("Duda Neves", "Duda", "Pode me chamar de Duda.",
+            yield return Line("Duda Neves", "Duda", "Ah, os famosos trinta e três. Nossa. Achei que vocês eram mais altos. Duda.",
                 "O que é que dizem quando chega visita?",
-                "“Que horas você vai embora?” Eu achava engraçado até ver meu pai perguntar isso com a mão tremendo.",
-                "Ele esconde a mão no bolso agora. Eu finjo que não vejo.");
-            yield return Line("Amélia Faria", "Amelia", "Sou Amélia Faria. Guardo as fotografias e as chaves do salão.",
+                "“Que horas você vai embora?” É tipo bom-dia, turista. Eu imitava, com voz e tudo. Aí vi meu pai perguntar isso com a mão tremendo e perdeu a graça.",
+                "Agora ele esconde a mão no bolso. Uau, que disfarce. Eu finjo que não vejo. Finge também.");
+            yield return Line("Amélia Faria", "Amelia", "Mãos limpas? Mostre. Dos dois lados. Amélia Faria. As fotografias e as chaves do salão ficam comigo.",
                 "Quem põe os nomes no verso das fotos?",
-                "Pergunto a duas pessoas, em separado. Às vezes elas discordam até sobre quem tirou a foto. Nesses casos, deixo a lápis.",
-                "É difícil lembrar quem ficou atrás da câmera. A voz fica mais tempo que o rosto.");
-            yield return Line("Sara Faria", "Sara", "Sou a Sara, professora do salão. Pode falar, eu escuto.",
-                "Como você explica a uma criança que alguém vai partir?",
-                "Primeiro eu pergunto o que ela ouviu. O Tomás achava que o navio trazia todo mundo de volta na viagem seguinte.",
-                "Ainda tô procurando um jeito de explicar o que é pra sempre pra um menino de nove anos.",
+                "Eu. Pergunto a duas pessoas, em separado. Quando concordam, escrevo a tinta. Quando discordam, a lápis. Quando alguém diz “eu acho”, acompanho até a porta.",
+                "O senhor não perguntou, mas deveria: quem tira a foto não aparece nela. É o primeiro nome que eu anoto. É o que some mais depressa.");
+            yield return Line("Sara Faria", "Sara", "Muito bem! Nome e idade. … Desculpa. Você é adulto. Só o nome. Eu sou a Sara, a professora.",
+                "Como você explica pra uma criança que alguém vai embora?",
+                "Vamos por partes. Primeiro eu pergunto o que ela ouviu. O Tomás, meu filho, achava que o navio trazia todo mundo de volta na viagem seguinte. Eu falei “muito bem” e fui contar giz.",
+                "Turma, atenção. … Nilo. Desculpa. Meu filho tem nove anos e me perguntou quanto dura “pra sempre”. Eu ensino conta. Essa eu não sei montar.",
                 null, new Topic("Luana está diferente?",
-                    "Ela errou uma conta no quadro e não apagou. Luana sempre apaga. E terminou a minha frase com a voz do pai.",
+                    "Vamos por partes. Ela errou uma conta no quadro e não apagou. A Luana sempre apaga. Aí terminou a minha frase, com a voz do pai. Mandei a turma pro recreio. Não era hora do recreio.",
                     EntryId.SaraOnLuana, when: () => Today(2) && !Cured(2) && (Memory.Known("Luana Batista") || HasEntry("M05_Voz") || HasEntry("M05_Etiqueta"))),
                 WhereIsTheBoy());
-            yield return CrabBoy(Line("Tomás Faria", "Tomas", "Eu sou o Tomás.",
+            yield return CrabBoy(Line("Tomás Faria", "Tomas", "Tio, segura isso! É um caranguejo. Era pra avisar antes? Eu sou o Tomás.",
                 "Onde é que você joga bola?",
-                "No largo. Uma trave é a minha mochila, a outra é onde a bola passa. Senão eu erro muito.",
-                "Pensei melhor. Se você ficar no gol, as duas traves têm que ficar paradas."));
-            yield return Line("Helena Batista", "Helena", "Sou a Helena. O Ivo é meu marido.",
+                "No largo, tio. Uma trave é a minha mochila, a outra é onde a bola passar. Aí é sempre gol. Eu que inventei a regra.",
+                "Pensei melhor. Se você ficar no gol, as traves ficam paradas. Mas aí você joga sentado, tio."));
+            yield return Line("Helena Batista", "Helena", "Se veio com cara de pena, dá meia-volta. Se veio com pão, fica. Helena.",
                 "O que vocês já prepararam pro bebê?",
-                "Tô fazendo um casaquinho. A Luana quer dobrar a manga pra durar mais. Eu queria que o pai dela visse como fica pequenininho agora.",
-                "Eu sei soltar uma bainha, Nilo. O que eu não sei é como vou contar pro bebê quem fez os degraus lá de casa.",
+                "Um casaquinho e meia dúzia de brigas! A Luana quer dobrar a manga pra durar mais. Eu quero que o pai dela veja enquanto ainda tá pequenininho. É pedir muito, Nilo?",
+                "Sei soltar bainha, sei pregar manga, sei brigar com três pessoas ao mesmo tempo. Agora me diz, Nilo: como é que eu conto pro bebê quem fez os degraus lá de casa?",
                 null, new Topic("Ivo falou com você hoje?",
-                    "Falou como quem já foi. Deixou um degrau pela metade e não disse o nome do bebê. Ontem ele dizia.",
+                    "Falou como quem já foi! Eu xinguei e ele nem fez piada. Deixou um degrau pela metade e não disse o nome do bebê. Ontem ele dizia.",
                     EntryId.HelenaOnIvo, when: () => Today(3) && !Cured(3)),
                 new Topic("O que o Ivo disse do casaquinho?",
-                    "Perguntou se cabia a mão dele na manga. A mão dele, Nilo! Deu pra enfiar dois dedos. A gente riu até o bebê chutar.",
+                    "Perguntou se cabia a mão dele na manga. A mão dele, Nilo! Aquela pá! Entraram dois dedos. A gente riu tanto que o bebê chutou os dois.",
                     when: () => Cured(3) && HasEntry("C14")));
-            yield return Line("Dalva Seixas", "Dalva", "Sou a Dalva, dos ovos. E você é um dos três, acertei?",
+            yield return Line("Dalva Seixas", "Dalva", "É você! Eu já sabia. Quer dizer, me contaram. Quer dizer, fui eu que espalhei. Dalva!",
                 "Como soube da gente tão depressa?",
-                "O pessoal queria saber se eu tinha mais três ovos. Perguntei se era visita. Quando cheguei no largo já tavam dizendo que fui eu que vi o barco.",
-                "Se você ouvir que eu tava no cais, corrige pra mim. Eu também vou corrigir.");
-            yield return Line("Osvaldo Seixas", "Osvaldo", "Osvaldo. Cuido das calhas e da cisterna.",
+                "Eu não falei nada, mas vieram me pedir mais três ovos. Três! Perguntei se era visita. Só perguntei, meu anjo! Quando cheguei no largo já era eu que tinha visto o barco.",
+                "Se disserem que eu tava no cais, desmente, meu anjo. Eu também tô desmentindo. Já fui em quatro portas. Numa delas eu acabei contando mais um pouco.");
+            yield return Line("Osvaldo Seixas", "Osvaldo", "Shh. … Ouviu? … Nem eu. É isso que me preocupa. Osvaldo.",
                 "Como você descobre onde a água parou?",
-                "Vou escutando. Uma calha seca ainda estala um pouco. A última que estalou me diz onde começar.",
-                "De madrugada é mais fácil. Até um pingo no fundo do balde se ouve.");
+                "Escutando. Calha seca ainda estala um pouco. A última que estalou é por onde eu… Shh. … Não era nada. É por ela que eu começo.",
+                "De madrugada é melhor. Dá pra ouvir um pingo no fundo do balde. Ontem foram dois. Ninguém se preocupou. Só eu.");
 
             // Casas do leste
-            yield return Line("Bento Nogueira", "Bento", "Bento Nogueira, da venda. Diga o que precisa.",
+            yield return Line("Bento Nogueira", "Bento", "Freguês novo! Que alegria. Bento Nogueira, da venda. E que horas o senhor vai embora? É só pra eu fechar a conta.",
                 "O que o pessoal leva quando embarca?",
-                "Uns pedem pão, outros linha. Quase todos compram duas vezes. Voltam sozinhos pra deixar uma coisa paga pra quem fica.",
-                "O nome de quem pagou eu guardo pra mim. Tem freguês que conta com isso.");
-            yield return Line("Joana Nogueira", "Joana", "Eu sou a Joana. O pão da venda sai do meu forno.",
+                "Pão, linha e, se eu insistir, sabonete. Quase todos compram duas vezes, freguês. Voltam sozinhos e deixam uma coisa paga pra quem fica. Bonito, né? Eu cobro na hora.",
+                "Quem deixou pago? Ah, freguês, isso eu não conto nem com desconto. Agora, se o senhor levar um sabonete… também não conto.");
+            yield return Line("Joana Nogueira", "Joana", "Entra, querido. Eu sou a Joana. Não repara na bagunça. Reparou, né? Tudo bem.",
                 "Dá pra saber quem chegou só pelo pedido?",
-                "Pelo pedido, às vezes. Pelo jeito de partir o pão, quase sempre. Minha filha, a Rita, tira o miolo de uma vez e me dá a casca. Desde pequena.",
-                "Ela já tem dezessete anos. Ainda guarda a casca pra mim quando a gente briga.");
-            yield return Line("Rita Nogueira", "Rita", "Eu sou a Rita. Anoto os pedidos no balcão.",
-                "Você anota tudo o que ouve na venda?",
-                "Se eu anotasse, não sobrava espaço pro preço. Tem gente que baixa a voz e esquece que eu ainda tô ali com o lápis na mão.",
-                "Quando eu paro de escrever é que começam a escolher as palavras.");
-            yield return Line("Inês Costa", "Ines", "Sou a Inês, enfermeira. Posso te fazer uma pergunta? Vocês três estão bem?",
+                "Pelo jeito de partir o pão, querido. Minha filha, a Rita, tira o miolo e me dá a casca. Desde pequena. Não tô chateada, imagina. Eu gosto de casca. Aprendi a gostar.",
+                "Ela já tem dezessete anos e ainda guarda a casca pra mim. Quando a gente briga, larga em cima da mesa e bate a porta. Mas guarda.");
+            yield return Line("Rita Nogueira", "Rita", "Três pessoas, um bote, zero compras. Rita. Eu reparo em tudo.",
+                "Você anota tudo? Tudo mesmo?",
+                "Só o preço. O resto fica na cabeça, que é de graça. Tem gente que baixa a voz e esquece que eu tô ali, a dois palmos, com o lápis na mão.",
+                "Quer um truque, zero compras? Para de escrever no meio da frase deles. Na mesma hora começam a escolher as palavras.");
+            yield return Line("Inês Costa", "Ines", "Com licença. Põe a língua pra fora. Ótimo. Inês, enfermeira. Agora responde, olheira: vocês três tão bem?",
                 "Eu tô. O que eu preciso observar nos outros dois?",
-                "Pergunta a eles quando estiverem a sós. Na frente dos amigos, todo mundo responde igual a você.",
-                "Se alguém quiser conversar em particular, eu vou até lá.");
-            yield return Line("Marina Costa", "Marina", "Marina. Os lampiões do cais ficam por minha conta.",
+                "Pergunta a um de cada vez, a sós. Na frente dos amigos todo mundo responde “eu tô”, igualzinho a você agora. E olha a mão antes de olhar a cara.",
+                "Se alguém quiser conversar em particular, eu vou até lá. Se não quiser, eu vou também.");
+            yield return Line("Marina Costa", "Marina", "Marina. Luz. Se tá claro, fui eu. Se tá escuro, foi o vento.",
                 "Qual você acende primeiro?",
-                "O da ponta. É o último que o pessoal vê quando vai embora. Se eu começar pelo largo, o barco sai antes de eu chegar lá.",
-                "A Inês reconhece de longe quando sou eu. Diz que os outros fazem o caminho mais curto.");
-            yield return Line("Vítor Gomes", "Vitor", "Vítor Gomes. Pesco aqui na costa.",
+                "O da ponta. É o último que o pessoal vê quando vai embora. Se eu começar pelo largo, o barco sai no escuro. E ninguém volta pra reclamar.",
+                "A Inês me reconhece de longe. Diz que os outros pegam o caminho mais curto. Eu também pego. Não conta pra ela, campeão.");
+            yield return Line("Vítor Gomes", "Vitor", "Vítor. Vi você remar. Achei que era pedido de socorro.",
                 "Como o senhor sabe que é hora de voltar?",
-                "Olho pro meu filho, o André. Se ele muda a mão no remo duas vezes seguidas, já deu. Digo que o vento virou.",
-                "Ele sabe que eu vi. Mesmo assim dá uma olhada pro vento.");
-            yield return Line("André Gomes", "Andre", "André. Pesco com meu pai, o Vítor.",
+                "Meu filho, o André. Mudou a mão no remo duas vezes, o vento virou. … Que vento, marinheiro? Não tem vento.",
+                "Ele sabe. Olha pro céu assim mesmo. Bom filho. Mau ator.");
+            yield return Line("André Gomes", "Andre", "André. Meu pai, o Vítor, viu vocês chegando e disse “hm”. Quer dizer bem-vindos e não encostem no barco.",
                 "Quem decide a hora de voltar?",
-                "Meu pai diz que é o vento. Engraçado que o vento sempre vira quando começa a arder a palma da minha mão.",
-                "Eu podia trocar de mão mais cedo. Mas gosto de ficar lá com ele, mesmo sem peixe.");
-            yield return Line("Cecília Moura", "Cecilia", "Cecília Moura. Eu conduzo as reuniões da vila.",
-                "E se alguém ficar calado na reunião?",
-                "Eu tento perguntar em particular, depois. Já confundi silêncio com concordância. É bem mais fácil cometer esse erro quando a sala inteira quer ir pra casa.",
-                "Às vezes a pessoa só encontra as palavras depois que a gente já escreveu a ata.");
+                "Meu pai diz que é o vento. É um vento muito atencioso, amigo. Só vira quando começa a arder a palma da minha mão.",
+                "Eu podia trocar de mão mais cedo. Mas aí a gente voltava mais cedo. Não comenta com ele, amigo. Ele ia dizer “hm”.");
+            yield return Line("Cecília Moura", "Cecilia", "Cecília Moura. Eu conduzo as reuniões da vila. O visitante tem dois minutos. Já usou um olhando para mim.",
+                "Desculpa, mas e se alguém ficar calado na reunião?",
+                "Questão de ordem: silêncio não é voto. Eu já confundi os dois, numa noite em que a sala inteira queria ir para casa. Hoje pergunto em particular, depois. Fica registrado.",
+                "Há quem só encontre as palavras depois da ata pronta. É uma falta de consideração com a ata. E comigo, que não perguntei antes.");
         }
     }
 }

@@ -301,18 +301,17 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Nuno
-    Text: O aviso manda Ivo embora hoje.
+    Text: "O aviso manda o Ivo embora hoje."
     Start: 0.5
     Seconds: 3
     Card: 0
   - Speaker: Nuno
-    Text: "O registro n\xE3o pede isso. Se os tr\xEAs dormirem no barco, a conta
-      fecha."
+    Text: "Tecnicamente, o registro n\xE3o pede. Se os tr\xEAs dormirem no barco, a conta fecha."
     Start: 4.4
-    Seconds: 3.2
+    Seconds: 4.3
     Card: 0
   - Speaker: Bento
-    Text: "E amanh\xE3?"
+    Text: "E amanh\xE3, quem paga?"
     Start: 8.8
     Seconds: 2
     Card: 0
@@ -322,9 +321,9 @@ MonoBehaviour:
     Seconds: 1.8
     Card: 0
   - Speaker: Nuno
-    Text: Embarque adiado.
+    Text: "Embarque adiado. Abri uma coluna pra isso."
     Start: 13.6
-    Seconds: 2
+    Seconds: 2.4
     Card: 0
   glides:
   - Prop: 4

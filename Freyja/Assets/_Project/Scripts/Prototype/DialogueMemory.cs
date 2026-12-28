@@ -49,17 +49,17 @@ namespace Freyja.Prototype
                         ref Line last = ref lines[^1];
                         last.Text = "Isso foi antes dos trinta e três.";
                         last.Seconds = 1.95f;
-                        Add("Nuno Pires", "Artur", "Este é o Nuno. Ele cuida dos barcos.", 7.65f, 2.3f);
+                        Add("Nuno Pires", "Artur", "Esse é o Nuno. Barco é com ele.", 7.65f, 2.3f);
                     }
                     break;
                 case "M01_RedeDeCelina":
-                    Add("Rosa Marçal", "Rosa", "Sou a Rosa. Segura essa ponta pra mim?", 2.55f, 2.7f);
+                    Add("Rosa Marçal", "Rosa", "Rosa. Segura essa ponta, criatura.", 2.55f, 2.7f);
                     break;
                 case "M02_LagartoRosa":
-                    Add("Caio Marçal", "Caio", "Sou o Caio. Deixa ele vir até você.", 2.8f, 2.75f);
+                    Add("Caio Marçal", "Caio", "Caio. Deixa ele vir até você, cara.", 2.8f, 2.75f);
                     break;
                 case "M04_Joaquim":
-                    Add("Joaquim Neves", "Joaquim", "Sou Joaquim. Chegue mais perto da luz.", 3.55f, 2.9f);
+                    Add("Joaquim Neves", "Joaquim", "Joaquim. Chega na luz, doutor. Eu não mordo.", 3.55f, 2.9f);
                     break;
                 case "M08_Segredo":
                     // Pode ser a primeira vez que o jogador escuta Joaquim se pulou a chegada à ilhota.
@@ -67,7 +67,7 @@ namespace Freyja.Prototype
                     {
                         lines = (Line[])original.Clone();
                         lines[0].Introduces = "Joaquim Neves";
-                        lines[0].Text = "Sou Joaquim. Trinta é conta de lista, não de gente.";
+                        lines[0].Text = "Joaquim. Trinta é conta de lista, não de gente.";
                     }
                     break;
                 case "M05_TrintaEUm":
@@ -78,7 +78,7 @@ namespace Freyja.Prototype
                         if (i >= 0)
                         {
                             lines[i].Introduces = "Bento Nogueira";
-                            lines[i].Text = "Sou o Bento, da venda. Dormir aqui tem um preço.";
+                            lines[i].Text = "Bento, da venda. Dormir em terra tem preço, freguês.";
                         }
                     }
                     break;

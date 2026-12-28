@@ -314,10 +314,10 @@ namespace Freyja.Prototype
                 return;
             }
             Say("Artur", "Trinta e três.", Return, 2.25f);
-            Say("Breno", "Podia ter dado uma mão.", 4.3f, 2.25f);
-            Say("Artur", "Sou o Artur. O bote flutua?", 6.6f, 1.95f);
+            Say("Breno", "Podia ter dado uma mão. Ou um dedo.", 4.3f, 2.25f);
+            Say("Artur", "Artur. Esse bote flutua?", 6.6f, 1.95f);
             if (home >= 6.95f && home < 8.55f) memory.Introduce("Artur Marçal");
-            Say("Lara", "Olha o tamanho do rombo.", 8.6f, 1.9f);
+            Say("Lara", "Com esse rombo? Adivinha.", 8.6f, 1.9f);
             Say("Artur", "Então hoje, quando o sol baixar, alguém aqui vai morrer.", 10.6f, 3.95f);
             if (home > Return + 1) CinematicSubtitles.DrawSkipHint(home - Return);
         }

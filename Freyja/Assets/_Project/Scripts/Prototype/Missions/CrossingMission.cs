@@ -64,10 +64,10 @@ namespace Freyja.Prototype.Missions
             // Vale até o fim da travessia: sem ela, apareceria a conversa com quem ficou perto de Nilo no píer.
             Spot(() => Player.position, 4f, () => !rowing ? null : ending < 0f ? "Deixar Vítor levar" : "Continuar", Finish, reaching: true);
             Talk("Vítor Gomes", "Você vai remar até onde?",
-                "Até passar a cabeça de pedra. Nunca fui escolhido, então nunca passei. Hoje não perguntei a ninguém. Se quiser vir, eu vou na frente. Se não, olhe do cais.", null, () => Waiting);
+                "Até passar a cabeça de pedra. Nunca fui escolhido, então nunca passei. Hoje não perguntei a ninguém. Quer vir, vem atrás. Não quer, olha do cais.", null, () => Waiting);
             Talk("Vítor Gomes", "Vai você. Eu vejo do cais.", null, null, () => Waiting, null, Finish);
             Talk("Artur Marçal", "Quantos somos em terra hoje?",
-                "Eu ia contar. Rosa me chamou para o café, e quando voltei tinha esquecido o número. Está fazendo um dia bonito, não está?", null, () => Waiting);
+                "Eu ia contar. A Rosa me chamou pro café e quando voltei tinha esquecido o número. Você acredita? … Tá fazendo um dia bonito. Tá ou não tá?", null, () => Waiting);
         }
 
         /// <summary>O último amanhecer começou: a travessia fica à espera e a cena final vem depois dela.</summary>
@@ -121,7 +121,7 @@ namespace Freyja.Prototype.Missions
 
             Board.Session.CameraRig.Target = boat;
             MissionBoard.Sound("Remada");
-            Say("Vítor", "Na minha popa, menino. Onde eu passo, você passa.");
+            Say("Vítor", "Na minha popa, marinheiro. Onde eu passo, você passa.");
             Follow();
         }
 
@@ -255,8 +255,8 @@ namespace Freyja.Prototype.Missions
             bumps++;
             MissionBoard.Sound("Barco_Bater", .8f);
             MissionBurst.Splash(place - side * Hull + Vector3.up * .2f, 14);
-            if (bumps == 1) Say("Breno", "Foi só um beijo. O barco nem percebeu.");
-            else if (bumps == 4) Say("Lara", "Olha a espuma: ela mostra para onde a corrente puxa.");
+            if (bumps == 1) Say("Breno", "Foi só um beijo, Nilão. O barco nem percebeu. Eu percebi.");
+            else if (bumps == 4) Say("Lara", "Olha a espuma! Ela mostra pra onde a corrente puxa.");
         }
 
         private void Guide(float dt)
@@ -305,14 +305,14 @@ namespace Freyja.Prototype.Missions
                     streak.position = at;
                     streak.localScale = new Vector3(.25f + 1.1f * flow.magnitude, .02f, .07f);
                 }
-                if (place.z < -72f) Say("Vítor", "A corrente puxa de lado. Reme contra ela, não contra a pedra.");
-                if (place.z < -87f) Say("Vítor", "Foi aqui que o André deu de cara com o mesmo píer. Continua remando.");
+                if (place.z < -72f) Say("Vítor", "A corrente puxa de lado. Rema contra ela. A pedra não te fez nada.");
+                if (place.z < -87f) Say("Vítor", "Foi aqui que o André deu de cara com o mesmo píer. … Continua remando.");
                 if (place.z < FarLine && ending < 0f)
                 {
                     ending = 0f;
                     Dialogue.Note(Finished, false, "Travessia com Vítor", "Além da cabeça de pedra", "Remamos para além da cabeça de pedra, e o píer ficou para trás. Vítor nunca foi escolhido e passou.");
                     Board.Win("Além da cabeça de pedra", "Desta vez, o píer ficou para trás", place + Vector3.up);
-                    Say("Lara", "Olha para trás. Ele ficou onde estava.");
+                    Say("Lara", "Olha pra trás. O píer. Ele ficou onde tava.");
                 }
                 if (ending >= 0f && (ending += dt) > 4.5f) Finish();
             }
@@ -370,8 +370,8 @@ namespace Freyja.Prototype.Missions
             : "O bote amanheceu consertado. Descer ao cais: Vítor espera no píer.");
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : CompanionHints.Make("M09", CompanionHints.Says("Breno", "O Vítor tá te esperando no píer. Dá pra ir atrás dele."),
-                CompanionHints.Says("Lara", "Se preferir ficar no cais, avisa o Vítor. Ele rema sozinho."));
+            : CompanionHints.Make("M09", CompanionHints.Says("Breno", "O Vítor tá te esperando no píer. Dá pra ir atrás dele. Eu levo o lanche."),
+                CompanionHints.Says("Lara", "Se preferir ficar no cais, avisa o Vítor. Remar sozinho ele já sabe."));
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {

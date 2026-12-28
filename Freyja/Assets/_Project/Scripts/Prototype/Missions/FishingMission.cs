@@ -63,17 +63,17 @@ namespace Freyja.Prototype.Missions
             Dialogue.Examinable(Bottle, () => Dialogue.OpenScreen(Letter()));
 
             Talk(Father, "O que dá para pescar do píer?",
-                "Da ponta, de tudo. Depende mais da paciência do que da isca.", when: () => Lending, then: () => asked = true);
+                "Da ponta, de tudo. Isca ajuda. Calar a boca ajuda mais.", when: () => Lending, then: () => asked = true);
             Talk(Son, "Dá para pescar sem barco?",
-                "Da ponta do píer, dá. Meu pai prefere assim. Eu prefiro o peixe já limpo.", when: () => Lending, then: () => asked = true);
+                "Da ponta do píer, dá. Meu pai prefere assim, que não precisa conversar. Eu prefiro o peixe já limpo, amigo.", when: () => Lending, then: () => asked = true);
             Talk(Father, "Me empresta a vara?",
-                "Leva a minha. Espera a boia afundar de vez. Quem puxa no primeiro toque puxa água.", when: () => Lending && asked, then: Borrow);
+                "Leva a minha. Espera a boia afundar de vez. Quem puxa no primeiro toque puxa água. Você tem cara de primeiro toque, marinheiro.", when: () => Lending && asked, then: Borrow);
             Talk(Son, "Você tem uma vara sobrando?",
-                "Pega a minha. Quando a boia treme, é peixe pensando. Quando some, puxa.", when: () => Lending && asked, then: Borrow);
+                "Pega a minha. Quando a boia treme, é peixe pensando. Quando some, puxa. Meu pai diria isso em uma palavra.", when: () => Lending && asked, then: Borrow);
             spare = Kept(Rod, "Vara de pesca", "Pegar a vara emprestada", Rack, 0f, "Vara emprestada. A ponta do píer é o lugar.", () => Lending && (asked || missing), () => false, Follow);
             spare.transform.rotation = Quaternion.LookRotation(Vector3.up, Vector3.forward);
-            Talk(Father, "Trouxe a vara de volta.", "Seca e inteira. Tem gente que devolve com o anzol enterrado no cabo.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
-            Talk(Son, "Trouxe a vara de volta.", "Obrigado. Vou enrolar a linha agora, antes que meu pai venha desfazer os nós por mim.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
+            Talk(Father, "Trouxe a vara de volta.", "Seca e inteira. Hm.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
+            Talk(Son, "Trouxe a vara de volta.", "Obrigado, amigo. Vou enrolar a linha agora, antes que meu pai venha refazer os nós e dizer que não refez.", when: () => caught && Dialogue.Has(Rod), then: GiveBack);
         }
 
         private void Borrow()
@@ -99,14 +99,14 @@ namespace Freyja.Prototype.Missions
         private bool Shown => Dialogue.HasEntry(ItemReactions.RecordOf(Bottle, Father)) || Dialogue.HasEntry(ItemReactions.RecordOf(Bottle, Son));
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : caught ? CompanionHints.Make("245-bilhete", CompanionHints.Says("Lara", "O Vítor e o André vivem do mar. Mostra o bilhete a eles."),
-                CompanionHints.Says("Lara", "Quem escreveu não pediu socorro. Só avisou."),
-                CompanionHints.Says("Breno", "Remar a manhã toda e não sair do lugar. Dá dó do braço."))
-            : Dialogue.Has(Rod) ? CompanionHints.Make("245-pesca", CompanionHints.Says("Breno", "Na ponta do píer. E só puxa quando a boia sumir."),
-                CompanionHints.Says("Breno", "Boia tremendo ainda não é nada. Segura."),
-                CompanionHints.Says("Lara", "Vara emprestada a gente devolve."))
-            : CompanionHints.Make("245-vara", CompanionHints.Says("Breno", "O Vítor e o André são pescadores. Um deles tem vara."),
-                CompanionHints.Says("Lara", "Balde e isca na ponta do píer. Alguém pesca ali."));
+            : caught ? CompanionHints.Make("245-bilhete", CompanionHints.Says("Lara", "O Vítor e o André vivem do mar. Mostra o bilhete e repara na cara deles."),
+                CompanionHints.Says("Lara", "Quem escreveu não pediu socorro. Só avisou. Isso é pior."),
+                CompanionHints.Says("Breno", "Remar a manhã toda e não sair do lugar. Tô com dó do braço de um desconhecido."))
+            : Dialogue.Has(Rod) ? CompanionHints.Make("245-pesca", CompanionHints.Says("Breno", "Na ponta do píer, Nilão. E só puxa quando a boia sumir. Pensa no jantar."),
+                CompanionHints.Says("Breno", "Boia tremendo ainda não é nada. Segura. Segura! Eu que não aguento."),
+                CompanionHints.Says("Lara", "Vara emprestada a gente devolve. Limpa, de preferência."))
+            : CompanionHints.Make("245-vara", CompanionHints.Says("Breno", "O Vítor e o André pescam. Um deles tem vara. E peixe. Pergunta do peixe."),
+                CompanionHints.Says("Lara", "Balde e isca na ponta do píer. Alguém pesca ali. Pelo cheiro, todo dia."));
 
         // A linha na água
 

@@ -344,7 +344,7 @@ namespace Freyja.Prototype.Missions
         {
             Func<bool> later = () => Campaign.Day >= 2;
             Talk("Rosa Marçal", "Caio deixou algum papel com você?",
-                "Deixou. Achou no forro do galpão, pensando que era outra lista de nomes. É uma ordem velha, sem assinatura. Leve, antes que Artur pergunte por ela.", null,
+                "Deixou. Achou no forro do galpão, pensando que era outra lista de nomes. É uma ordem velha, sem assinatura. Leva, criatura, antes que o Artur pergunte. E não põe em cima do peixe.", null,
                 () => later() && !Dialogue.Has(Order), () =>
                 {
                     Dialogue.Give(Order, "Ordem sem assinatura", "Uma ordem velha, com dois furos na margem.");
@@ -360,32 +360,32 @@ namespace Freyja.Prototype.Missions
             }
 
             Talk("Osvaldo Seixas", "A água sempre passou por esta calha?",
-                "Essa é a nova. Na antiga eu ouço a água correr por baixo do chão. Tem uma segunda boca no ramal da bomba, no fundo da mina.",
+                "Shh. … Essa é a nova. A antiga eu ouço, correndo por baixo do chão. Tem uma segunda boca no ramal da bomba, no fundo da mina. Eu falo isso há anos. Riem.",
                 SecondMouth, () => later() && !Dialogue.HasEntry(SecondMouth), Follow);
             Talk("Nina Marçal", "Existe outra saída para a água?",
-                "A segunda boca. Osvaldo jura que existe, no ramal da bomba, lá no fundo da mina. Está alagado. Os registros pedem manivela, e tem uma na bancada do galpão do cais.",
+                "A segunda boca! O Osvaldo jura que existe, no ramal da bomba, lá no fundo da mina. Tá alagado. Os registros pedem manivela, e tem uma na bancada do galpão do cais. Vai lá e me conta tudo. Tudo!",
                 SecondMouth, () => later() && !Dialogue.HasEntry(SecondMouth), Follow);
             Talk("Joaquim Neves", "Quem sabia onde Maura guardava os papéis?",
-                "Eu. Mostrei ao meu pai onde ela deixava a lista da água. Achei que ajudava. No dia seguinte a casa dela estava vazia. Já plantei e colhi muita coisa pra não pensar nisso. Você é o primeiro a quem eu conto.",
+                "Hein? Não ouvi. … Ouvi, sim. Eu. Mostrei ao meu pai onde ela deixava a lista da água. Achei que ajudava. No dia seguinte a casa dela tava vazia. Já plantei muita coisa pra não pensar nisso. Você é o primeiro a quem eu conto.",
                 Joaquim, () => Dialogue.HasEntry(Canal) || Dialogue.HasEntry(Matched), Follow);
             Talk("Rita Nogueira", "Foi um Seixas que recolheu a vasilha da água.",
-                "Um Seixas? Espere aqui. Vou só atravessar o largo um instante.", Accused,
+                "Um Seixas? Anotado! Espera aqui. Vou só atravessar o largo um instante.", Accused,
                 () => Dialogue.HasEntry(PhotoMission.Holes) && !Dialogue.HasEntry(Canal), Follow);
             Talk("Rita Nogueira", "Eu acusei os Seixas cedo demais.",
-                "Então conte no mesmo lugar em que eu contei: no largo, em voz alta. Eu vou com você. Metade do erro andou nas minhas pernas.", Corrected,
+                "Eu também, e bem alto. Pra desdizer, eu ia falar baixinho. Não vale, né? Vai ser no largo, no mesmo volume. Eu vou com você. Metade do erro andou nas minhas pernas.", Corrected,
                 () => Dialogue.HasEntry(Accused) && Dialogue.HasEntry(Canal), Follow);
             const string receipt = "O nome da sua família está num recibo.";
             Talk("Dalva Seixas", receipt,
-                "Eu soube antes de você chegar. Três pessoas não compraram ovo hoje. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
+                "Já sei. Três pessoas não compraram ovo hoje. Eu espalho as coisas, meu anjo, eu sei como é que anda. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
                 () => Dialogue.HasEntry(PhotoMission.Holes) && Blamed && !Dialogue.HasEntry(Dalva), Follow);
             Talk("Dalva Seixas", receipt,
-                "Obrigada por perguntar a mim primeiro. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
+                "Você veio perguntar pra mim primeiro? Pra mim? Ninguém faz isso, meu anjo, nem eu. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
                 () => Dialogue.HasEntry(PhotoMission.Holes) && !Blamed && !Dialogue.HasEntry(Dalva), Follow);
             Talk("Dalva Seixas", "Você iria no lugar de Ivo?",
-                "Ia. O bebê vai nascer uma vez só. O Ivo perde isso pra sempre. Meu irmão vai chiar, eu sei, mas eu mesma falo com ele.", Offer,
+                "Ia. O bebê vai nascer uma vez só. O Ivo perde isso pra sempre. Eu perco o quê? Fofoca eu arrumo em qualquer lugar. Meu irmão vai chiar, eu sei. Eu mesma falo com ele.", Offer,
                 () => later() && !Scenes.HasPlayed(OfferScene) && (Campaign.Day > 2 || Clock.Hour >= 12f), Follow);
             Talk("Ivo Batista", "Você quer pedir para ficar?",
-                "Quero. Toda vez que eu ia dizer, alguém já tava falando da passagem. Se tiver um jeito de eu ficar sem tirar o lugar de ninguém, eu peço.", Ivo,
+                "Olha ali, uma pedra… Não. Quero. Toda vez que eu ia dizer, alguém já tava falando da passagem, e aí eu fazia uma piada. Se tiver um jeito de eu ficar sem tirar o lugar de ninguém, eu peço.", Ivo,
                 () => later() && !Dialogue.HasEntry("M07_Adiado") && !(Campaign.Day == 3 && !Campaign.CuredToday) && (Scenes.HasPlayed(OfferScene) || Dialogue.HasEntry(Offer) || Dialogue.HasEntry(Canal)), Follow);
         }
 
@@ -431,10 +431,10 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : Dialogue.HasEntry(Canal) ? CompanionHints.Make("M06-canal", CompanionHints.Says("Lara", "O Joaquim conheceu a Maura. Ele precisa ouvir isso de você."))
-            : Dialogue.Has(SluiceMission.Crank) && MineOpen ? CompanionHints.Make("M06-bomba", CompanionHints.Says("Breno", "A bomba tira de um trecho e joga no seguinte. Começa pela entrada."),
-                CompanionHints.Says("Lara", "O risco dourado na régua mostra onde a água ficava. É lá que ela tem que parar."))
-            : CompanionHints.Make("M06-papel", CompanionHints.Says("Lara", "Papel com dois furos sai de maço. Se os furos batem, era o mesmo."));
+            : Dialogue.HasEntry(Canal) ? CompanionHints.Make("M06-canal", CompanionHints.Says("Lara", "O Joaquim conheceu a Maura. Conta você, Nilo. E sem gracinha."))
+            : Dialogue.Has(SluiceMission.Crank) && MineOpen ? CompanionHints.Make("M06-bomba", CompanionHints.Says("Breno", "A bomba tira de um trecho e joga no seguinte. Começa pela entrada. Eu torço no seco."),
+                CompanionHints.Says("Lara", "Tá vendo o risco dourado na régua? É ali que a água tem que parar. Ali, gênio."))
+            : CompanionHints.Make("M06-papel", CompanionHints.Says("Lara", "Dois furos, papel de maço. Bota um em cima do outro. Se bater, era o mesmo."));
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {

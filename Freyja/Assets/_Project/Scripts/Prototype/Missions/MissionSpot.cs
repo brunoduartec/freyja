@@ -45,6 +45,8 @@ namespace Freyja.Prototype.Missions
         /// <summary>Id do registro no caderno; nulo, a resposta não é anotada.</summary>
         internal string Record;
         internal bool Observation;
+        /// <summary>A resposta de quem está possuído, sem o jeito de sempre; nulo, vale a outra.</summary>
+        internal string Plain;
         internal Func<bool> When;
         /// <summary>Acontece junto com a resposta.</summary>
         internal Action Then;

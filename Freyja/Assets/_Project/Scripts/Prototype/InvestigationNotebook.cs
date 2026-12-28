@@ -195,7 +195,7 @@ namespace Freyja.Prototype
             IslandInput.IgnoreHeldDirection();
         }
 
-        private const string NoticeReaction = "Esse visto é meu. Eu assinei quando entreguei o aviso ao Ivo. Ele não assinou nada.";
+        private const string NoticeReaction = "Fala baixo, seu Nilo. Esse visto é meu. Eu marquei quando entreguei o aviso ao Ivo. Tecnicamente, ele não assinou nada.";
 
         private string ReactionTo(NotebookEntry entry)
         {
@@ -203,23 +203,23 @@ namespace Freyja.Prototype
             return (speaker.Name, entry.Id) switch
             {
                 ("Nuno Pires", "E01") => NoticeReaction,
-                ("Nuno Pires", "E29") => "Eu vi o Ivo receber o papel. Não ouvi ele dizer que aceitava.",
-                ("Nuno Pires", "BoatDelay") => "Ela me pediu um dia. Eu fiquei procurando no livro uma desculpa pra dar esse dia a ela.",
-                ("Luana Batista", "E01" or "E05") => "Eu conheço a letra do meu pai. Aquele visto é do Nuno.",
-                ("Luana Batista", "IvoLunch") => "Três degraus? Pra mim ele só admitiu um.",
-                ("Helena Batista", "BlueRibbon" or "TiraAzul") => "Eu conheço cada ponto daquela camisa. A tira foi a única coisa que não costurei.",
-                ("Ivo Batista", "BoatDelay") => "Ela pediu isso por mim? Não sabia que tinha ido falar com o Nuno.",
-                ("Rosa Marçal", "E11") => "Eu conheço a letra do Artur. O que eu não entendo é esse risco no nome do nosso filho.",
-                ("Caio Marçal", "RosaGarden") => "A mãe sabe onde eu vou. Eu ia pra lá com meu pai.",
-                ("Caio Marçal", "E11") => "Olha como ele apertou o lápis. Até marcou do outro lado.",
-                ("Lara", "RescueCount") => "Trinta e dois. Foi o que eu ouvi antes de o Breno pisar na madeira.",
-                ("Breno", "RescueCount") => "Olha a hora em que ele mudou a conta. Eu ainda tava com um pé na água.",
-                ("Rita Nogueira", "M03_Luana") => "Eu tava servindo café. Tem certeza de que todo mundo ainda tava na sala?",
-                ("Cecília Moura", "M03_Luana") => "Eu perguntei pra sala inteira quem era contra. Pro Ivo, olhando pra ele, eu não perguntei.",
-                ("Cecília Moura", "M03_Rita") => "As duas xícaras ficaram cheias? E eu dei a reunião por encerrada.",
-                ("Sara Faria", "M05_Etiqueta") => "Olha as outras letras. Ela sempre deixou o próprio nome virado pra porta.",
-                ("Nina Marçal", "M06_Boca") => "Queria ver essa saída com meus próprios olhos. Um cano desse tamanho deixa marca.",
-                ("Tomás Faria", "HatOrigin") => "Eu esperei mesmo. Até a barriga fazer barulho.",
+                ("Nuno Pires", "E29") => "Eu vi o Ivo receber o papel. Escrevi “recebeu”. “Aceitou” eu não ouvi, e não tem coluna pra isso.",
+                ("Nuno Pires", "BoatDelay") => "Ela me pediu um dia. Fiquei a noite procurando no livro uma regra que deixasse. Tem regra até pra galinha a bordo, seu Nilo. Pra isso, não.",
+                ("Luana Batista", "E01" or "E05") => "Quem disse que ele assinou? Eu conheço a letra do meu pai. Aquele visto é do Nuno.",
+                ("Luana Batista", "IvoLunch") => "Três degraus? Quem disse? Ele? Pra mim ele só admitiu um!",
+                ("Helena Batista", "BlueRibbon" or "TiraAzul") => "Cada ponto daquela camisa fui eu que dei, Nilo! Menos a tira. A tira eu não costurei. E ninguém teve coragem de me pedir.",
+                ("Ivo Batista", "BoatDelay") => "Ela pediu isso por mim? Pro Nuno? Olha ali, uma pedra… Não. Não tem pedra nenhuma. Eu não sabia.",
+                ("Rosa Marçal", "E11") => "A letra é do Artur. Até aí, criatura, normal, ele escreve até em papel de peixe. O que eu não engulo é esse risco no nome do nosso filho.",
+                ("Caio Marçal", "RosaGarden") => "A mãe sabe onde eu vou? Achei que era segredo, cara. … Eu ia pra lá com meu pai.",
+                ("Caio Marçal", "E11") => "Olha como ele apertou o lápis no meu nome, cara. Marcou até do outro lado. Nos outros nem apertou tanto.",
+                ("Lara", "RescueCount") => "Trinta e dois. Foi o que eu ouvi antes de o Breno pisar na madeira. Eu tenho ouvido, gênio. Você tem lápis.",
+                ("Breno", "RescueCount") => "Olha a hora em que ele mudou a conta! Eu ainda tava com um pé na água. Meio Breno já contou como um inteiro.",
+                ("Rita Nogueira", "M03_Luana") => "Eu tava servindo o café. Todo mundo ainda tava na sala? Tem certeza? Quer que eu anote que você tem certeza?",
+                ("Cecília Moura", "M03_Luana") => "Perguntei à sala inteira quem era contra. Fica registrado. Ao Ivo, olhando para ele, eu não perguntei. Isso também fica registrado.",
+                ("Cecília Moura", "M03_Rita") => "As duas xícaras ficaram cheias? E eu dei a reunião por encerrada. Dentro do horário, inclusive.",
+                ("Sara Faria", "M05_Etiqueta") => "Vamos por partes. Olha as outras letras. E ela sempre deixou o próprio nome virado pra porta. Sempre, turma. … Nilo.",
+                ("Nina Marçal", "M06_Boca") => "Eu quero ver essa saída! Agora. Um cano desse tamanho deixa marca, tem que deixar. Você mediu? Não mediu.",
+                ("Tomás Faria", "HatOrigin") => "Eu esperei mesmo, tio. Até a barriga fazer barulho. Aí esperei mais dez, pra ser justo.",
                 _ => null
             };
         }
@@ -227,16 +227,16 @@ namespace Freyja.Prototype
         /// <summary>Artur diante do que ele mesmo contou. No primeiro dia ele se agarra à conta; livre dela, vê as pessoas.</summary>
         internal static string ArturOn(string id, bool counting, bool forgot) => forgot ? null : (id, counting) switch
         {
-            (nameof(EntryId.SunsetWarning), true) => "Eu falei a hora. Quando o sol baixar. Que horas são agora?",
-            (nameof(EntryId.RescueCount), true) => "Trinta e dois. Aí ele pisou. Trinta e três. Quer que eu conte de novo?",
-            ("E01", true) => "Um embarca, ficam trinta e dois. Ainda não dá.",
-            ("E11", true) => "Isso é do meu caderno. Onde tava? A que horas você pegou?",
-            ("M04_Registro", true) => "Trinta e um de manhã, trinta de tarde. Tá certo. Tá tudo certo.",
-            (nameof(EntryId.SunsetWarning), false) => "Eu disse isso pra vocês? A Rosa me contou. Eu só lembro da chuva.",
-            (nameof(EntryId.RescueCount), false) => "Seu amigo dentro da água, e eu de lápis na mão.",
-            ("E01", false) => "O Nuno me disse que o Ivo não tinha assinado. Mandei pregar assim mesmo.",
-            ("E11", false) => "A letra é minha. Risquei o meu filho. Risquei o meu irmão.",
-            ("M04_Registro", false) => "Riscaram a entrega da Celina e fecharam a conta. Abri esse livro tantas vezes. Nunca parei nessa linha.",
+            (nameof(EntryId.SunsetWarning), true) => "Eu já falei a hora. Quando o sol baixar. Que horas são agora? Responde, visitante.",
+            (nameof(EntryId.RescueCount), true) => "Trinta e dois. Aí ele pisou. Trinta e três. Quer que eu conte de novo? Eu conto de novo.",
+            ("E01", true) => "Um embarca, ficam trinta e dois. Ainda não dá. Faz a conta você. Faz!",
+            ("E11", true) => "Isso é do meu caderno! Onde tava? A que horas você pegou?",
+            ("M04_Registro", true) => "Trinta e um de manhã, trinta de tarde. Tá certo. Tá tudo certo. Eu não tô gritando!",
+            (nameof(EntryId.SunsetWarning), false) => "Eu disse isso pra vocês? A Rosa me contou. Eu só lembro da chuva. … Não foi… Não devia. É isso.",
+            (nameof(EntryId.RescueCount), false) => "Seu amigo dentro da água, e eu de lápis na mão. De lápis, visitante.",
+            ("E01", false) => "O Nuno me disse que o Ivo não tinha assinado. Mandei pregar assim mesmo. Devo ter gritado. Gritei.",
+            ("E11", false) => "A letra é minha. Risquei o meu filho. Risquei o meu irmão. … Não me pergunta a que horas.",
+            ("M04_Registro", false) => "Riscaram a entrega da Celina e fecharam a conta. Abri esse livro todo dia. Nunca parei nessa linha. Tava ocupado contando.",
             _ => null
         };
 

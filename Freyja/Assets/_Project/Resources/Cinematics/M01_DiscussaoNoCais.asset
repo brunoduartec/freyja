@@ -196,12 +196,12 @@ MonoBehaviour:
     Target: {x: -3.34, y: 1.02, z: -2.75}
   lines:
   - Speaker: Artur
-    Text: "Nuno, tira esse aviso da\xED."
+    Text: "Nuno! Tira esse aviso da\xED. Agora."
     Start: 0.35
-    Seconds: 2
+    Seconds: 1.9
     Card: 0
   - Speaker: Nuno
-    Text: "U\xE9, Artur. Foi voc\xEA que mandou p\xF4r."
+    Text: "Tecnicamente, Artur, foi voc\xEA que mandou."
     Start: 2.3
     Seconds: 3
     Card: 0

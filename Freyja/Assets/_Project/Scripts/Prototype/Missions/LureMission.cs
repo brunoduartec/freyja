@@ -66,7 +66,7 @@ namespace Freyja.Prototype.Missions
             Spot(() => fruit != null ? fruit.transform.position : Vector3.down * 900f, 1.4f, () => Tempted || Keeper.Held ? null : "Recolher a fruta", PickUp, reaching: true)
                 .Thing = () => fruit != null ? fruit.transform : null;
             Talk("Mauro Neves", "Tem alguma fruta madura?",
-                "Leva essa laranja. Caiu hoje cedo. Se abrir perto dos canteiros, vai ter companhia. Tem um bicho que sente o cheiro de longe.",
+                "Leva essa laranja, chefe, imagina. Caiu hoje cedo. Se abrir perto dos canteiros, vai ter companhia. Tem um bicho que sente o cheiro de longe. Ele come a horta toda. Tudo bem.",
                 when: () => CanCarry, then: () => TakeFruit("Guardada: fruta madura."));
         }
 
@@ -100,10 +100,10 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : fruit != null || Dialogue.Has(Fruit)
-            ? CompanionHints.Make("M02-isca", CompanionHints.Says("Lara", "Deixa a fruta no meio dos canteiros e se afasta. Quando ele levantar a cabeça, fica parado."),
-                CompanionHints.Says("Breno", "Por trás e andando. Bicho escuta corrida."))
-            : CompanionHints.Make("M02-fruta", CompanionHints.Says("Breno", "Ele foge da gente, mas não foge de comida. O Mauro tem fruta, e a venda também."),
-                CompanionHints.Says("Lara", "A mordida naquela fruta diz do que ele gosta."));
+            ? CompanionHints.Make("M02-isca", CompanionHints.Says("Lara", "Larga a fruta no meio dos canteiros e sai. Ele levantou a cabeça? Vira estátua."),
+                CompanionHints.Says("Breno", "Por trás e andando. Bicho escuta corrida. E barriga roncando. Eu fico aqui."))
+            : CompanionHints.Make("M02-fruta", CompanionHints.Says("Breno", "Ele foge da gente, não de comida. Respeito. O Mauro tem fruta, a venda também."),
+                CompanionHints.Says("Lara", "A mordida naquela fruta diz do que ele gosta. Bicho mais sincero que a vila."));
 
         // A isca
 

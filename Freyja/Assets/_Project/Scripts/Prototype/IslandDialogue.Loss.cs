@@ -28,15 +28,15 @@ namespace Freyja.Prototype
         /// <summary>Quem não é da família também sente a falta, uma vez, na manhã seguinte.</summary>
         internal static string Remembrance(string name, string victim) => (name, victim) switch
         {
-            ("Vítor Gomes", "Marina Costa") => "Ontem a luz do cais acendeu atrasada. A Marina nunca atrasava.",
-            ("Vítor Gomes", "Raul Marçal") => "Meu remo ficou na oficina. O Raul ia me entregar hoje.",
-            ("Vítor Gomes", "Lídia Pires") => "A Lídia me mandou amarrar de novo a última caixa. Amarrei. Ela tinha razão.",
-            ("Bento Nogueira", "Marina Costa") => "A encomenda da Marina chegou. Eu ia avisar hoje cedo.",
-            ("Bento Nogueira", "Raul Marçal") => "Tenho um troco do Raul guardado. É da Nina agora. Só não sei como entregar.",
-            ("Bento Nogueira", "Lídia Pires") => "A lista de hoje veio sem a letra da Lídia. Li duas vezes, procurando o que faltava.",
-            ("Cecília Moura", "Marina Costa") => "Bati cedo na casa da Inês. Ela abriu, me agradeceu e voltou a separar os remédios.",
-            ("Cecília Moura", "Raul Marçal") => "Passei pela Nina hoje cedo. Ela não parou o conserto. Fiquei ali do lado.",
-            ("Cecília Moura", "Lídia Pires") => "Acompanhei a Bia até o salão. Ela quis saber quem vai conferir os pedidos agora.",
+            ("Vítor Gomes", "Marina Costa") => "Ontem a luz do cais acendeu atrasada. A Marina não atrasava.",
+            ("Vítor Gomes", "Raul Marçal") => "Meu remo ficou na oficina. O Raul ia entregar hoje. … Deixa lá.",
+            ("Vítor Gomes", "Lídia Pires") => "A Lídia me fez amarrar a última caixa duas vezes. Xinguei. Ela tinha razão.",
+            ("Bento Nogueira", "Marina Costa") => "A encomenda da Marina chegou. Eu ia avisar hoje cedo. E ia cobrar o frete. … Não vou cobrar o frete.",
+            ("Bento Nogueira", "Raul Marçal") => "Tenho um troco do Raul guardado. É da Nina agora. Já fui até a porta dela duas vezes. Voltei com o troco.",
+            ("Bento Nogueira", "Lídia Pires") => "A lista de hoje veio sem a letra da Lídia. Li duas vezes, procurando a bronca.",
+            ("Cecília Moura", "Marina Costa") => "Bati cedo na casa da Inês. Levei umas palavras por escrito. Ela agradeceu e voltou a separar os remédios. Não cheguei a ler.",
+            ("Cecília Moura", "Raul Marçal") => "Passei pela Nina hoje cedo. Ela não parou o conserto. Fiquei ao lado. Não havia pauta.",
+            ("Cecília Moura", "Lídia Pires") => "Acompanhei a Bia até o salão. Ela perguntou quem vai conferir os pedidos agora. Respondi que ia pôr na pauta. Ela tem onze anos.",
             _ => null
         };
     }

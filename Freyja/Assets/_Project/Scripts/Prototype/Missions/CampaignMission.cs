@@ -44,10 +44,10 @@ namespace Freyja.Prototype.Missions
             Spot(() => place, range, label, act, reaching);
 
         internal void Talk(string resident, string question, string answer, string record = null, Func<bool> when = null,
-            Action then = null, Action instead = null, bool observation = false) =>
+            Action then = null, Action instead = null, bool observation = false, string plain = null) =>
             Dialogue.AddTalk(new MissionTalk(resident, question, answer)
             {
-                Record = record, When = when, Then = then, Do = instead, Observation = observation
+                Record = record, When = when, Then = then, Do = instead, Observation = observation, Plain = plain
             });
 
         /// <summary>Copia um modelo de Resources/Missions para o mundo.</summary>

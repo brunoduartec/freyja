@@ -191,7 +191,7 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Breno
-    Text: "Ele n\xE3o virou o barco."
+    Text: "Ele n\xE3o virou o barco, Nil\xE3o. Eu juro."
     Start: 14.4
     Seconds: 2.4
     Card: 0

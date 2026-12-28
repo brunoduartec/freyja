@@ -276,9 +276,9 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Caio
-    Text: Comigo ele nunca subiu.
+    Text: "Comigo ele nunca subiu, cara. Nunca!"
     Start: 6
-    Seconds: 2.3
+    Seconds: 2.5
   - Speaker: Caio
     Text: "Ele n\xE3o \xE9 meu. Dizem que ele s\xF3 sossega na m\xE3o certa."
     Start: 8.8

@@ -76,8 +76,8 @@ namespace Freyja.Prototype
             }
             if (known.Own != null) return known.Own;
             if (known.Lead != null)
-                return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno."));
-            Line rest = Says(Breno, "A gente pode parar um pouco. Eu fico aqui com você.");
+                return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno. Dá pra ler até daqui."));
+            Line rest = Says(Breno, "A gente pode parar um pouco. Eu fico aqui com você, Nilão.");
             return new Hint("livre", rest, true, rest);
         }
 
@@ -97,27 +97,27 @@ namespace Freyja.Prototype
 
         private static Hint OnMission(Step step, float hour, bool lunch) => step switch
         {
-            Step.Notice => Make("aviso", Says(Lara, "No galpão tem um aviso. O Nuno também está por ali."),
-                Says(Breno, "A corda quase me escapa e ele lá, de caderno na mão."),
-                Says(Lara, "Ele mudou a conta quando o Breno pisou no cais.")),
-            Step.Nuno => Make("nuno", Says(Lara, "O Nuno está no cais, perto das cargas."),
-                Says(Lara, "O que o Artur tanto anota naquele caderno?"),
-                Says(Breno, "Quem separa a carga sabe quando o barco volta.")),
-            Step.Luana => Make("luana", Says(Breno, "A Luana fica no salão, lá no largo."),
-                Says(Lara, "Esse Ivo tem família. Alguém sabe por que ele vai embora."),
-                Says(Lara, "A filha dele deve ter uma versão só dela.")),
+            Step.Notice => Make("aviso", Says(Lara, "Tem um aviso no galpão, gênio. O Nuno anda por ali também."),
+                Says(Breno, "Eu quase viro peixe e ele lá, de caderno na mão."),
+                Says(Lara, "O Breno pisou no cais e ele mudou a conta. Na hora.")),
+            Step.Nuno => Make("nuno", Says(Lara, "O Nuno tá no cais, cochichando com as cargas."),
+                Says(Lara, "Aposto que o Artur anota até espirro naquele caderno."),
+                Says(Breno, "Quem mexe com a carga sabe do barco. E do lanche.")),
+            Step.Luana => Make("luana", Says(Breno, "A Luana fica no salão, lá no largo. É subida, claro."),
+                Says(Lara, "Esse Ivo tem família. Alguém lá sabe por que ele vai embora."),
+                Says(Lara, "A filha dele deve ter uma versão. Essa eu quero ouvir.")),
             Step.Ivo => Make("ivo", Says(Breno, hour < IvoLeavesAt
-                    ? "Ele está na escadaria, entre o largo e a igreja."
-                    : "A essa hora ele já deve estar em casa, a oeste do largo."),
-                Says(Lara, "Todo mundo fala pelo Ivo. Falta ouvir o Ivo."),
-                lunch ? Says(Breno, "Leva logo esse almoço, antes que esfrie.")
-                    : Says(Lara, "A Helena queria o Ivo aqui quando o bebê nascer.")),
-            Step.Mauro => Make("mauro", Says(Breno, "A horta fica lá em cima, ao lado da casa dos Neves."),
-                Says(Breno, "Ele vai embora e ainda tá preocupado com o muro."),
-                Says(Lara, "O Mauro ainda não sabe do recado do Ivo.")),
-            _ => Make("cais", Says(Breno, "O Artur trabalha no cais, perto do galpão."),
-                Says(Lara, "O Artur falou em trinta e três. Por que contar a gente?"),
-                Says(Lara, "Ninguém explicou por que temos que sair antes do pôr do sol."))
+                    ? "Ele tá na escadaria, entre o largo e a igreja. Mais escada!"
+                    : "A essa hora ele já tá em casa, a oeste do largo. Jantando."),
+                Says(Lara, "Todo mundo fala pelo Ivo. Que tal o Ivo falar, gênio?"),
+                lunch ? Says(Breno, "Entrega logo esse almoço. Eu não sou de ferro.")
+                    : Says(Lara, "A Helena quer o Ivo aqui no parto. E tão marcando barco.")),
+            Step.Mauro => Make("mauro", Says(Breno, "A horta é lá em cima, do lado da casa dos Neves. Sobe."),
+                Says(Breno, "O cara vai embora e tá preocupado com o muro dos outros."),
+                Says(Lara, "O Mauro não sabe do recado do Ivo. Adivinha quem é o correio.")),
+            _ => Make("cais", Says(Breno, "O Artur fica no cais, perto do galpão. Pisa de leve."),
+                Says(Lara, "Trinta e três. Por que ele conta a gente? A gente é carga?"),
+                Says(Lara, "Sair antes do pôr do sol, tá. Por quê? Aí ninguém sabe."))
         };
 
         private static Hint OnSearch(Search stage)
@@ -126,57 +126,57 @@ namespace Freyja.Prototype
             switch (stage)
             {
                 case Search.Page:
-                    return Make(key, Says(Breno, "Está no chão, a caminho do píer."),
-                        Says(Lara, "Caiu uma folha no cais. Parece de caderno."),
-                        Says(Breno, "A borda ficou toda dentada. Parece que arrancaram a folha."));
+                    return Make(key, Says(Breno, "Tá no chão, a caminho do píer. Olha pra baixo, Nilão."),
+                        Says(Lara, "Caiu uma folha no cais. Parece de caderno. Adorei."),
+                        Says(Breno, "A borda tá toda dentada. Arrancaram com raiva. Ou com fome."));
                 case Search.Witnesses:
-                    return Make(key, Says(Lara, "Pergunta para a Rosa, no cais, ou para o Caio."),
-                        Says(Lara, "Riscaram o Caio, e o Caio continua na ilha."),
-                        Says(Lara, "A folha diz uma coisa. A ilha diz outra."));
+                    return Make(key, Says(Lara, "Pergunta pra Rosa, no cais, ou pro Caio. Um por vez, gênio."),
+                        Says(Lara, "Riscaram o Caio. E o Caio tá aqui, inteiro, falando."),
+                        Says(Lara, "A folha diz uma coisa. A ilha diz outra. Adoro uma briga."));
                 case Search.Caio:
-                    return Make(key, Says(Lara, "A Rosa está no cais. Ela deve saber onde ele anda."),
-                        Says(Lara, "Falta ouvir o Caio. O nome riscado é o dele."),
-                        Says(Breno, "Se riscassem meu nome, eu também sumia."));
+                    return Make(key, Says(Lara, "A Rosa tá no cais. Mãe sabe onde filho se esconde."),
+                        Says(Lara, "Falta ouvir o Caio. O nome riscado é o dele, né?"),
+                        Says(Breno, "Se riscassem meu nome, eu sumia. Com lanche, mas sumia."));
                 case Search.Garden:
-                    return Make(key, Says(Breno, "A horta do Mauro fica ao lado da casa dos Neves."),
-                        Says(Breno, "Se eu quisesse sumir, ia pra longe do cais também."),
+                    return Make(key, Says(Breno, "A horta do Mauro é ao lado da casa dos Neves. Mais subida."),
+                        Says(Breno, "Se eu quisesse sumir, também ia pra onde tem comida."),
                         Says(Breno, "Eu iria pelo canteiro de cima. Dá pra ver quem chega."));
                 case Search.Trail:
-                    return Make(key, Says(Lara, "Pergunta ao Caio. Ele anda por essa horta."),
-                        Says(Breno, "Pegada rosa. Essa eu nunca vi."),
-                        Says(Breno, "Bicho não morde fruta e deixa o resto arrumado."));
+                    return Make(key, Says(Lara, "Pergunta ao Caio. Ele anda por essa horta. Acha que é segredo."),
+                        Says(Breno, "Pegada rosa, Nilão. Rosa! Essa eu nunca vi."),
+                        Says(Breno, "Bicho não morde fruta e deixa o resto arrumado. Nem eu."));
                 case Search.Lizard:
-                    return Make(key, Says(Breno, "Está na horta do Mauro. Chega perto e pega."),
-                        Says(Lara, "O Caio falou que o pai ia junto dar comida. Antes."),
-                        Says(Breno, "O bicho não larga aquele canteiro."));
+                    return Make(key, Says(Breno, "Tá na horta do Mauro. Chega perto e pega. Você, Nilão."),
+                        Says(Lara, "O Caio falou que o pai ia junto. “Antes.” Ouviu esse “antes”?"),
+                        Says(Breno, "O bicho não larga aquele canteiro. Eu entendo o bicho."));
                 case Search.Escaped:
-                    return Make(key, Says(Breno, "O lagarto voltou para a horta do Mauro."),
-                        Says(Lara, "Ele não quis ficar. A gente leu alguma coisa torta."),
-                        Says(Breno, "Ainda tem sol. Dá para tentar de novo."));
+                    return Make(key, Says(Breno, "O lagarto voltou pra horta do Mauro. Ele janta lá."),
+                        Says(Lara, "Ele não quis ficar. A gente leu alguma coisa torta. Você leu."),
+                        Says(Breno, "Ainda tem sol. Dá pra tentar de novo. Dá, né? Dá."));
                 case Search.Cured:
-                    return Make(key, Says(Lara, "A Rosa está no cais. Vale ouvir como ela está."),
-                        Says(Lara, "O Artur pediu desculpas ao Caio. Eu não esperava."),
-                        Says(Breno, "Você viu o Caio chamar o pai pra ajudar com a rede?"));
+                    return Make(key, Says(Lara, "A Rosa tá no cais. Vai ouvir como ela tá. Vai sobrar rede."),
+                        Says(Lara, "O Artur pediu desculpa ao Caio. Eu já tinha ofensa pronta."),
+                        Says(Breno, "Viu o Caio chamar o pai pra rede? Entrou um cisco em mim."));
                 default:
                     // Com o lagarto no ombro, a direção aponta o que falta ler ou ouvir, nunca uma pessoa a curar.
                     return Make(key, stage switch
                         {
-                            Search.CarryingUnread => Says(Breno, "Tem uma folha no chão do cais. Lê antes de escolher."),
-                            Search.CarryingUnheard => Says(Lara, "Antes de escolher, ouve a Rosa, lá no cais."),
-                            _ => Says(Lara, "Compara a folha com o que te contaram. Aí você escolhe.")
+                            Search.CarryingUnread => Says(Breno, "Tem uma folha no chão do cais. Lê antes de escolher, Nilão."),
+                            Search.CarryingUnheard => Says(Lara, "Antes de escolher, ouve a Rosa, lá no cais. Ouve mesmo."),
+                            _ => Says(Lara, "Compara a folha com o que te contaram. Só aí você escolhe.")
                         },
-                        Says(Lara, "Quem anda diferente por aqui?"),
-                        Says(Breno, "Comigo ele nem olha. Procura outra pessoa."));
+                        Says(Lara, "Quem anda diferente por aqui? Tirando o Breno."),
+                        Says(Breno, "Comigo ele nem olha. Procura outra pessoa. Eu nem ligo."));
             }
         }
 
         /// <summary>Comentário sobre uma pista que Nilo deixou para trás; nulo se ela não tem um.</summary>
         internal static Line? Passed(string clue) => clue switch
         {
-            Notice => Says(Lara, "Também tem um aviso no galpão, se quiser ler."),
-            "E11" => Says(Lara, "Tinha uma folha no chão, ali atrás."),
-            "E15" => Says(Breno, "Viu o rastro que ficou no canteiro?"),
-            "E01b" => Says(Breno, "Largaram uma marmita nas pedras."),
+            Notice => Says(Lara, "Tem um aviso ali no galpão. Ele não morde."),
+            "E11" => Says(Lara, "Você acabou de passar por uma folha no chão. Parabéns."),
+            "E15" => Says(Breno, "Nilão, volta. Viu o rastro que ficou no canteiro?"),
+            "E01b" => Says(Breno, "Largaram uma marmita nas pedras. Que tipo de gente faz isso?"),
             _ => null
         };
 

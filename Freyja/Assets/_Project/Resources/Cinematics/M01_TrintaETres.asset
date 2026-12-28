@@ -248,7 +248,7 @@ MonoBehaviour:
     Seconds: 4.1
     Card: 0
   - Speaker: Lara
-    Text: Nilo, olha o aviso ali na porta.
+    Text: "G\xEAnio, olha o aviso ali na porta."
     Start: 8
     Seconds: 2.9
     Card: 0

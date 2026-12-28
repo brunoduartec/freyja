@@ -66,21 +66,21 @@ namespace Freyja.Prototype.Missions
             Spot(Step + Vector3.up * .3f, 1.7f, () => !firm && !busy && Placed == Gaps.Length ? Dialogue.Has(Wedge) ? "Travar com a cunha" : "Examinar o degrau" : null, Lock, reaching: true).Thing = () => step.transform;
 
             Talk("Ivo Batista", Task,
-                "Pode. São três pedras, e cada uma só aceita o vão dela. A cunha que trava a última está com Mauro, na horta. Sem ela, o degrau volta a dançar.", null,
+                "Pode, menino. São três pedras, e cada uma só aceita o vão dela. Pedra é teimosa, puxou a Helena. A cunha que trava a última tá com o Mauro, na horta. Sem ela, o degrau volta a dançar. E dança mal.", null,
                 () => Campaign.Day <= Prototype.Campaign.LastDay && !firm && !Dialogue.Has(Wedge), () =>
                 {
                     asked = true;
                     Follow();
-                });
+                }, plain: "Pode. São três pedras, e cada uma só aceita o vão dela. A cunha que trava a última está com Mauro, na horta. Sem ela, o degrau volta a dançar.");
             Talk("Ivo Batista", Task,
-                "Você trouxe a cunha. Já posso desocupar as duas mãos. São três pedras, e cada uma só aceita o vão dela. A cunha entra por último.", null,
+                "Você trouxe a cunha! São três pedras, menino, e cada uma só aceita o vão dela. A cunha entra por último, que nem convidado importante.", null,
                 () => Campaign.Day <= Prototype.Campaign.LastDay && !firm && Dialogue.Has(Wedge), () =>
                 {
                     asked = true;
                     Follow();
-                });
+                }, plain: "São três pedras, e cada uma só aceita o vão dela. A cunha entra por último.");
             Talk("Mauro Neves", "Ivo deixou alguma coisa com você?",
-                "A cunha dele. Calcei o portão com ela e fui deixando pra devolver depois. Leva. Sem isso a última pedra dele não para no lugar.", null,
+                "A cunha dele. Calcei o portão com ela e ia devolver no dia seguinte. Faz um tempinho. Leva, chefe, sem isso a última pedra dele não para no lugar. Fala que foi sem querer. Tudo bem?", null,
                 () => !Campaign.IsDead("Mauro Neves") && !firm && !Dialogue.Has(Wedge), () =>
                 {
                     Dialogue.Give(Wedge, "Cunha de Ivo", "Madeira dura, gasta de um lado só.");
@@ -89,8 +89,9 @@ namespace Freyja.Prototype.Missions
             Kept(Wedge, "Cunha de Ivo", "Pegar a cunha de Ivo", new Vector3(376.85f, 19.475f, 32.40f), 70f, "Madeira dura, gasta de um lado só.",
                 () => Known, () => firm, Follow);
             Talk("Ivo Batista", "E essa tira na sua manga?",
-                "Prenderam enquanto eu assentava pedra. Quem usa a tira já foi escolhido. A vila inteira viu antes de mim. Rita estava na reunião, se quer saber como foi.", Ribbon,
-                () => firm && Campaign.Day <= Prototype.Campaign.LastDay, Follow);
+                "Bonita, né? Presente. Prenderam enquanto eu assentava pedra. Quem usa a tira já foi escolhido. A vila inteira viu antes de mim. A Rita tava na reunião, menino, se quer saber como foi.", Ribbon,
+                () => firm && Campaign.Day <= Prototype.Campaign.LastDay, Follow,
+                plain: "Prenderam enquanto eu assentava pedra. Quem usa a tira já foi escolhido. A vila inteira viu antes de mim. A Rita tava na reunião.");
         }
 
         private void Lift(Stone stone)
@@ -202,8 +203,8 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead || firm ? null
-            : Dialogue.Has(Wedge) || Placed > 0 ? CompanionHints.Make("M01-pedras", CompanionHints.Says("Breno", "Pedra redonda em buraco de três pontas não vai. Eu testei com o pé."))
-            : CompanionHints.Make("M01-cunha", CompanionHints.Says("Lara", "O Mauro fica na horta, lá em cima. Se a cunha é do Ivo, ele devolve."));
+            : Dialogue.Has(Wedge) || Placed > 0 ? CompanionHints.Make("M01-pedras", CompanionHints.Says("Breno", "Pedra redonda em buraco de três pontas não vai. Eu testei com o pé. Perdi."))
+            : CompanionHints.Make("M01-cunha", CompanionHints.Says("Lara", "A cunha tá com o Mauro, na horta, lá em cima. Ele devolve. Com três desculpas."));
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {

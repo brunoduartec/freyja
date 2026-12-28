@@ -41,7 +41,7 @@ namespace Freyja.Prototype
             // Depois dos assuntos de missão já postos, para a ordem de leitura ser a de escrita.
             int place = topics.FindLastIndex(topic => topic.FromMission) + 1;
             topics.Insert(place, new Topic(talk.Question, talk.Answer, kind: talk.Observation ? EntryKind.Observação : EntryKind.Depoimento,
-                when: talk.When) { Record = talk.Record, Then = talk.Then, Do = talk.Do, FromMission = true });
+                when: talk.When) { Record = talk.Record, Then = talk.Then, Do = talk.Do, Plain = talk.Plain, FromMission = true });
             residents[index] = new Resident(old.Anchor, old.Name, old.Portrait, old.Greeting, topics.ToArray()) { Mood = old.Mood };
         }
 

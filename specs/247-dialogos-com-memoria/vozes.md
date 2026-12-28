@@ -1,5 +1,7 @@
 # 247 · Vozes
 
+*Substituído em 28/12/2026 pelo [mapa de personas](../250-conversas-que-continuam/personas.md). Fica como registro.*
+
 Tom de quem fala, a partir do [GDD](../../GDD.md#personalidade-dos-30-moradores), da [Lore](../../Lore/snowflake/07_fichas_personagens.json) e das falas do jogo. Português falado, sem frase de efeito. Cada fala parte de um gesto ou de um objeto concreto e deixa ver um vínculo, uma dúvida ou uma escolha.
 
 ## Visitantes

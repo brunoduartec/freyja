@@ -23,12 +23,12 @@ namespace Freyja.Prototype.Missions
         {
             ("Aviso", "O aviso do atril, com o visto", null),
             (Register, "O registro da manhã de Celina", null),
-            ("M02_Registro", "O registro do primeiro dia", "Nuno: “Essa página conta quem estava em terra naquele dia. Não diz o que fazer quando sobra gente.”"),
-            ("C13", "A mala que Ivo não lembra de ter feito", "Artur: “Eu também vi a mala. Você viu o Ivo arrumando?”"),
-            ("C14", "O casaco do bebê", "Artur: “Eu queria que ele visse o filho dentro desse casaco. Como é que eu fecho a conta?”"),
-            ("TiraAzul", "Ivo na escadaria", "Bento: “Quem fica com a obra, a gente resolve. Quem fica em terra é outra conversa.”"),
-            ("M05_Etiqueta", "A etiqueta riscada de Luana", "Nuno: “Isso é da escola. Aqui a conta é outra.”"),
-            ("BlueRibbon", "A tira azul na manga de Ivo", "Nuno: “A tira mostra quem a vila escolheu. Ainda preciso saber quem entra na conta.”")
+            ("M02_Registro", "O registro do primeiro dia", "Nuno: “Essa página diz quem estava em terra naquele dia. O que fazer quando sobra gente… não tem coluna, seu Nilo.”"),
+            ("C13", "A mala que Ivo não lembra de ter feito", "Artur: “A mala eu também vi. Você viu o Ivo arrumando? A que horas? Então.”"),
+            ("C14", "O casaco do bebê", "Artur: “Acha que eu não quero que ele veja o filho nesse casaco? Agora me diz como é que eu fecho a conta!”"),
+            ("TiraAzul", "Ivo na escadaria", "Bento: “A obra se resolve, freguês, tudo tem preço. Quem fica em terra é outra conversa.”"),
+            ("M05_Etiqueta", "A etiqueta riscada de Luana", "Nuno: “Tecnicamente, isso é da escola. Aqui a conta é outra.”"),
+            ("BlueRibbon", "A tira azul na manga de Ivo", "Nuno: “A tira mostra quem a vila escolheu. Eu preciso saber quem entra na conta. São duas vias diferentes.”")
         };
 
         protected override void Prepare()
@@ -44,15 +44,15 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : Dialogue.HasEntry(Register)
-            ? CompanionHints.Make("M07-cais", CompanionHints.Says("Lara", "O aviso manda embora. O registro mostra que quem dorme a bordo não conta. Põe os dois juntos."))
-            : CompanionHints.Make("M07-livro", CompanionHints.Says("Breno", "O livro do galpão guarda as manhãs antigas. Procura uma em que passou de trinta."));
+            ? CompanionHints.Make("M07-cais", CompanionHints.Says("Lara", "O aviso expulsa. O registro diz que quem dorme a bordo não conta. Junta os dois."))
+            : CompanionHints.Make("M07-livro", CompanionHints.Says("Breno", "O livro do galpão tem as manhãs antigas. Acha uma que passou de trinta. Com café."));
 
         private void Argue()
         {
             var papers = new List<(string, string, string)>();
             foreach (var paper in Papers) if (paper.Record == "Aviso" || Dialogue.HasEntry(paper.Record)) papers.Add(paper);
             Dialogue.OpenScreen(new PiecesScreen(papers, Dialogue.HasEntry(Register) ? null
-                : "Nuno: “E o que o registro diz disso? O livro está no galpão, menino.”", Agree));
+                : "Nuno: “E o que o registro diz disso? O livro está no galpão, seu Nilo. Eu não falei pra abrir. Falei onde fica.”", Agree));
         }
 
         private void Agree()
@@ -82,7 +82,7 @@ namespace Freyja.Prototype.Missions
         {
             this.papers = papers;
             this.agreed = agreed;
-            reply = first ?? "Artur: “O aviso é claro. Mostre por que ele pode ficar.”";
+            reply = first ?? "Artur: “O aviso é claro. Quer que ele fique? Me mostra por quê. Anda.”";
         }
 
         internal override void Draw(float width, float height)

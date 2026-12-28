@@ -391,9 +391,9 @@ MonoBehaviour:
     Seconds: 2.6
     Card: 0
   - Speaker: Helena
-    Text: "Terminei a manga ontem. Falta voc\xEA ver."
+    Text: "Terminei a manga ontem, seu teimoso. Falta voc\xEA ver."
     Start: 11.2
-    Seconds: 2.6
+    Seconds: 3.4
     Card: 0
   - Speaker: Ivo
     Text: "\xC9 azul."

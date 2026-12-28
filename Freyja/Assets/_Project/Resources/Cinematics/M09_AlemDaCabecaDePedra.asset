@@ -493,7 +493,7 @@ MonoBehaviour:
     Seconds: 1.9
     Card: 0
   - Speaker: Helena
-    Text: Eu sei.
+    Text: "Eu sei. Traz p\xE3o."
     Start: 18
     Seconds: 1.9
     Card: 0

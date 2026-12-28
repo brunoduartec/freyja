@@ -38,8 +38,8 @@ namespace Freyja.Prototype
         // Parentesco, segredos e respostas ficam para os depoimentos.
         internal static readonly IReadOnlyDictionary<string, string> Notes = new Dictionary<string, string>
         {
-            ["Lara"] = "Veio comigo. Costuma ouvir até o que as pessoas deixam pela metade.",
-            ["Breno"] = "Veio comigo. Foi buscar a amarra quando o bote escapou.",
+            ["Lara"] = "Veio comigo. Ouve até o que as pessoas deixam pela metade. E comenta.",
+            ["Breno"] = "Veio comigo. Foi buscar a amarra quando o bote escapou. Diz que está com fome.",
 
             ["Artur Marçal"] = "Responde pelo cais e confere os desembarques.",
             ["Rosa Marçal"] = "Remenda as redes e separa o pescado.",

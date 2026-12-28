@@ -262,7 +262,7 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Nuno
-    Text: Os dois dormiram no barco. {perda}Com o menino, {terra}.
+    Text: "Os dois dormiram no barco. {perda}Com o Nilo, {terra}."
     Start: 0.8
     Seconds: 3.4
     Card: 0
@@ -272,17 +272,17 @@ MonoBehaviour:
     Seconds: 1.6
     Card: 0
   - Speaker: Nuno
-    Text: "J\xE1 contei."
+    Text: "J\xE1 contei. Em tr\xEAs vias."
     Start: 6.1
-    Seconds: 1.4
+    Seconds: 1.9
     Card: 0
   - Speaker: Bento
-    Text: "Menino. Noite em terra n\xE3o \xE9 de gra\xE7a."
+    Text: "Fregu\xEAs. Noite em terra n\xE3o \xE9 de gra\xE7a."
     Start: 8.6
     Seconds: 3.2
     Card: 0
   - Speaker: Bento
-    Text: "Hoje voc\xEA dorme no barco."
+    Text: "Hoje o senhor dorme no barco. \xC9 cortesia."
     Start: 12
     Seconds: 2.6
     Card: 0

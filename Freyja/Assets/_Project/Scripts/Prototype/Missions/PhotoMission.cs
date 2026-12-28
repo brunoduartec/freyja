@@ -86,14 +86,15 @@ namespace Freyja.Prototype.Missions
         {
             Func<bool> asking = () => Dialogue.HasEntry("E05") || Dialogue.HasEntry("TiraAzul") || Dialogue.HasEntry("BlueRibbon") || Dialogue.HasEntry("M01_Tira") || Dialogue.HasEntry("IvoDeparture") || Dialogue.HasEntry("NextBoat");
             Talk("Nuno Pires", "O que quer dizer o seu visto no aviso?",
-                "Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado.", Seen, () => Dialogue.NoticeRead);
+                "Tecnicamente? Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado, seu Nilo. Tinha espaço.", Seen, () => Dialogue.NoticeRead);
             Talk("Rita Nogueira", "Você estava na reunião que escolheu Ivo?",
-                "Servi vinte e duas xícaras. Sobraram duas cheias: a de Ivo e a de Helena. Os dois saíram antes da conta. Se quer ver quem sempre fez conta aqui, a Amélia guarda fotografia de tudo.",
+                "Servi vinte e duas xícaras. Pra pegar o café, todo mundo tinha mão. Sobraram duas cheias: a do Ivo e a da Helena. Os dois saíram antes da conta. Se quer ver quem sempre fez conta aqui, a Amélia guarda fotografia de tudo.",
                 Count, asking, Follow);
             Talk("Luana Batista", "Como foi a reunião sobre o seu pai?",
-                "Perguntaram quem era contra. Ninguém levantou a mão. Nem meu pai. Eu saí de lá achando que ele tinha concordado.", Hall, asking);
+                "Perguntaram quem era contra. Ninguém levantou a mão. Nem meu pai. “Então tá aprovado.” Quem disse que mão abaixada é sim? Eu também saí de lá achando que ele tinha concordado.", Hall, asking,
+                plain: "Perguntaram quem era contra. Ninguém levantou a mão. Nem meu pai. Eu saí de lá achando que ele tinha concordado.");
             Talk("Amélia Faria", "Tem alguma foto antiga da cisterna?",
-                "Da obra da cisterna, só três. Fique com elas por uns dias. Eu sei o ano, mas perdi os lugares. Se achar de onde foram tiradas, me conte.",
+                "Da obra da cisterna, só três. Mãos limpas? Então pode levar por uns dias. O ano eu sei. Os lugares, perdi. Se o senhor achar de onde foram tiradas, eu quero por escrito.",
                 null, () => !Dialogue.Has(Photos), () =>
                 {
                     photosOnDesk.SetActive(false);
@@ -117,11 +118,11 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : !Dialogue.Has(Photos) ? CompanionHints.Make("M03-amelia", CompanionHints.Says("Lara", "A Amélia fica no salão, no largo. Se ela não estiver, a mesa do caderno é dela."))
-            : !matched[1] ? CompanionHints.Make("M03-fila", CompanionHints.Says("Lara", "Fila de balde pede água. Onde tem água no meio da vila?"))
-            : !matched[2] ? CompanionHints.Make("M03-borda", CompanionHints.Says("Breno", "Borda redonda de pedra… isso é um poço. Tem um lá em cima, passando a oficina."))
+            : !Dialogue.Has(Photos) ? CompanionHints.Make("M03-amelia", CompanionHints.Says("Lara", "A Amélia fica no salão, no largo. Se não estiver, olha a mesa dela. Mão limpa."))
+            : !matched[1] ? CompanionHints.Make("M03-fila", CompanionHints.Says("Lara", "Ninguém faz fila de balde por esporte. Onde tem água no meio da vila?"))
+            : !matched[2] ? CompanionHints.Make("M03-borda", CompanionHints.Says("Breno", "Borda redonda de pedra… é poço. Ou bolo. Tem um lá em cima, passando a oficina."))
             : !matched[0] ? CompanionHints.Make("M03-escada", CompanionHints.Says("Lara", "Aquela ponta é a torre da igreja. A escada fica atrás dela, junto da horta."))
-            : CompanionHints.Make("M03-pedra", CompanionHints.Says("Breno", "Uma pedra mais clara que as outras. Será que está solta?"));
+            : CompanionHints.Make("M03-pedra", CompanionHints.Says("Breno", "Uma pedra mais clara que as outras. Puxa. Não, você puxa. Eu olho."));
 
         // As fotos
 

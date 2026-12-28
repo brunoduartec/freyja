@@ -61,7 +61,7 @@ namespace Freyja.Prototype.Missions
                 after: Pick, range: 1.9f);
             label.SetActive(false);
             Talk("Sara Faria", "Achei esta etiqueta riscada. A Luana costuma fazer isso?",
-                "Cada mesa com o nome virado para a porta, para ninguém se sentir visita. Ela refaz a etiqueta se borra uma letra. Riscar o próprio nome? Nunca.",
+                "Vamos por partes. Ela deixa cada mesa com o nome virado pra porta, pra ninguém se sentir visita. Se borra uma letra, refaz a etiqueta. Riscar o próprio nome? Nunca. Nem o Tomás faz isso, e ele risca até parede.",
                 Habit, () => Dialogue.Has(Label));
         }
 
@@ -114,10 +114,10 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : Dialogue.Has(Label)
-            ? CompanionHints.Make("M05-sara", CompanionHints.Says("Lara", "A Sara dá aula com ela. Se alguém sabe como a Luana arruma a sala, é a Sara."))
-            : solved ? CompanionHints.Make("M05-sala", CompanionHints.Says("Breno", "As linhas se cruzam na escola. Vamos olhar lá dentro."))
+            ? CompanionHints.Make("M05-sara", CompanionHints.Says("Lara", "A Sara dá aula com ela. Ninguém conhece melhor aquela sala. Levanta a mão antes."))
+            : solved ? CompanionHints.Make("M05-sala", CompanionHints.Says("Breno", "As linhas se cruzam na escola. Vamos olhar lá dentro. Você primeiro, Nilão."))
             : CompanionHints.Make("M05-voz", CompanionHints.Says("Lara", "Fica parado num daqueles pontos e escuta. O eco chega depois e mais fraco."),
-                CompanionHints.Says("Breno", "A primeira onda é a verdadeira. O resto é parede."));
+                CompanionHints.Says("Breno", "A primeira onda é a verdadeira. O resto é parede se metendo."));
 
         // A escuta
 

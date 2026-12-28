@@ -1016,34 +1016,34 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Caio
-    Text: Eu que pesquei.
+    Text: "Eu que pesquei! Quer dizer, eu que carreguei."
     Start: 3.2
-    Seconds: 1.9
+    Seconds: 2.6
     Card: 0
   - Speaker: Helena
-    Text: "Cuidado, est\xE1 quente."
+    Text: "T\xE1 quente! Quem se queimar n\xE3o reclama!"
     Start: 5.9
-    Seconds: 1.8
+    Seconds: 2.5
     Card: 0
   - Speaker: Bento
-    Text: "Hoje n\xE3o anota, Rita."
+    Text: "Hoje n\xE3o anota, Rita. \xC9 de gra\xE7a."
     Start: 8.5
-    Seconds: 1.8
+    Seconds: 2.4
     Card: 0
   - Speaker: Elisa
-    Text: "Voc\xEA veio, Joaquim."
+    Text: "Voc\xEA veio, Joaquim. Senta. Come."
     Start: 11.1
-    Seconds: 1.8
+    Seconds: 2.4
     Card: 0
   - Speaker: Dalva
-    Text: Postos hoje.
+    Text: "Postos hoje. Pela Cec\xEDlia. A galinha!"
     Start: 13.6
-    Seconds: 1.8
+    Seconds: 2.6
     Card: 0
   - Speaker: Joaquim
-    Text: Come, gente. Antes que esfrie.
+    Text: "Come, gente, antes que esfrie. \xC9 ordem do doido."
     Start: 16.4
-    Seconds: 2.6
+    Seconds: 3.2
     Card: 0
   glides: []
   record:

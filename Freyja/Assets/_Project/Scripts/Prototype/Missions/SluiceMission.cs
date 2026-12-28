@@ -111,9 +111,9 @@ namespace Freyja.Prototype.Missions
         {
             Func<bool> unsure = () => Today && Dialogue.HasEntry(Dry) && !KnowsEarth;
             void Ask(string resident, string answer) => Talk(resident, "De onde vem este barro claro?", answer, Told, unsure, Follow);
-            Ask("Duda Neves", "De baixo da cisterna! Meu avô guarda um pote. Só aparece onde a água dela passa.");
-            Ask("Nina Marçal", "Da cisterna. Quer tirar a dúvida? Mexe na comporta e olha a cor da água que sai primeiro.");
-            Ask("Osvaldo Seixas", "Da cisterna. A calha cospe esse barro antes da água. Se tem barro, ainda tem fio de água embaixo.");
+            Ask("Duda Neves", "De baixo da cisterna. Meu avô guarda um pote disso. Sim, um pote de terra. Só aparece onde a água dela passa, turista.");
+            Ask("Nina Marçal", "Da cisterna! Quer ver? Mexe na comporta e olha a cor da água que sai primeiro. Vai, mão livre, mexe!");
+            Ask("Osvaldo Seixas", "Da cisterna. A calha cospe esse barro antes da água. Se tem barro, ainda tem fio de água embaixo. Shh. … Tem. Eu avisei.");
         }
 
         private bool KnowsEarth => Dialogue.HasEntry("M04_Terra") || Dialogue.HasEntry(Told) || Dialogue.Has("Terra_Clara");
@@ -138,9 +138,9 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : searched && !Dialogue.Has(Crank) ? CompanionHints.Make("M07-manivela", CompanionHints.Says("Breno", "No galpão do cais tem uma bancada cheia de ferro. Deve ter manivela lá."))
-            : CompanionHints.Make("M07-comportas", CompanionHints.Says("Lara", "Olha a corrente. Mexeu numa, a vizinha vai junto."),
-                CompanionHints.Says("Breno", "É pouca água. Se dividir, não chega em lugar nenhum."));
+            : searched && !Dialogue.Has(Crank) ? CompanionHints.Make("M07-manivela", CompanionHints.Says("Breno", "A bancada do galpão do cais deve ter manivela. Tem de tudo lá, menos lanche."))
+            : CompanionHints.Make("M07-comportas", CompanionHints.Says("Lara", "Olha a corrente. Mexeu numa, a vizinha vai junto. Que nem fofoca."),
+                CompanionHints.Says("Breno", "É pouca água. Se dividir, não chega em lugar nenhum. Que nem pão, Nilão."));
 
         // As comportas
 
