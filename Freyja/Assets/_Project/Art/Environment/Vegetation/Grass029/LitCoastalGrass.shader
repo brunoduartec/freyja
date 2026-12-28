@@ -79,12 +79,7 @@ Shader "Freyja/Lit Coastal Grass"
             half4 _TipColor;
             half _Translucency;
             half _NormalUp;
-            float4 _FreyjaGrassLightPositionRange[4];
-            half4 _FreyjaGrassLightColor[4];
-            int _FreyjaGrassLightCount;
-            half4 _FreyjaGrassAmbientSky;
-            half4 _FreyjaGrassAmbientEquator;
-            half4 _FreyjaGrassAmbientGround;
+            #include "FoliageLighting.hlsl"
 
             struct Varyings
             {
@@ -108,28 +103,11 @@ Shader "Freyja/Lit Coastal Grass"
                 Deform(input, output.world, normal, height, variation);
                 output.normal = normal;
                 output.pos = UnityWorldToClipPos(output.world);
-                output.albedo = lerp(_RootColor.rgb, _TipColor.rgb, height) * lerp(0.87, 1.08, variation);
+                output.albedo = lerp(_RootColor.rgb, _TipColor.rgb, height) * lerp(0.84, 1.12, variation)
+                    * FoliagePatch(unity_ObjectToWorld._m03_m23);
                 UNITY_TRANSFER_FOG(output, output.pos);
                 TRANSFER_SHADOW_WPOS(output, output.world);
                 return output;
-            }
-
-            half BladeLighting(half3 normal, half3 lightDir, half3 viewDir)
-            {
-                half incidence = dot(normal, lightDir);
-                half backlight = saturate(-dot(lightDir, viewDir));
-                return saturate(incidence) + saturate(-incidence) * backlight * backlight * _Translucency;
-            }
-
-            half3 AmbientLighting(half3 normal)
-            {
-                if (_FreyjaGrassAmbientSky.w > 0)
-                {
-                    half3 pole = normal.y >= 0 ? _FreyjaGrassAmbientSky.rgb : _FreyjaGrassAmbientGround.rgb;
-                    return lerp(_FreyjaGrassAmbientEquator.rgb, pole, abs(normal.y));
-                }
-
-                return max(ShadeSH9(half4(normal, 1)), 0);
             }
 
             half4 Frag(Varyings input, fixed facing : VFACE) : SV_Target
@@ -137,31 +115,15 @@ Shader "Freyja/Lit Coastal Grass"
                 UNITY_SETUP_INSTANCE_ID(input);
                 half3 normal = normalize(input.normal) * (facing > 0 ? 1 : -1);
                 normal = normalize(lerp(normal, half3(0, 1, 0), _NormalUp));
-                half3 viewDir = normalize(_WorldSpaceCameraPos - input.world);
-                half3 lighting = AmbientLighting(normal);
-
                 // ForwardBase supplies the directional light. The draw's local lights are explicit.
                 #if defined(SHADOWS_SCREEN)
                     half shadow = UnityComputeForwardShadows(0, input.world, input._ShadowCoord);
                 #else
                     half shadow = 1;
                 #endif
-                half3 sunDirection = _WorldSpaceLightPos0.xyz;
-                lighting += _LightColor0.rgb * (shadow * BladeLighting(normal, sunDirection, viewDir));
+                half3 lighting = FoliageLighting(input.world, normal, shadow, _Translucency);
 
-                for (int index = 0; index < min(_FreyjaGrassLightCount, 4); index++)
-                {
-                    float4 source = _FreyjaGrassLightPositionRange[index];
-                    float3 toLight = source.xyz - input.world;
-                    float distanceSquared = dot(toLight, toLight);
-                    half rangeFade = saturate(1 - distanceSquared / max(source.w * source.w, 0.0001));
-                    half attenuation = rangeFade * rangeFade / (1 + distanceSquared);
-                    half3 lightDirection = toLight * rsqrt(max(distanceSquared, 0.0001));
-                    lighting += _FreyjaGrassLightColor[index].rgb
-                        * (attenuation * BladeLighting(normal, lightDirection, viewDir));
-                }
-
-                half4 color = half4(input.albedo * lighting, 1);
+                half4 color = half4(input.albedo * lighting, FOLIAGE_ALPHA);
                 UNITY_APPLY_FOG(input.fogCoord, color);
                 return color;
             }

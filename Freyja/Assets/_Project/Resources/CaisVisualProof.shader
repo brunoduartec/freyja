@@ -377,6 +377,9 @@ Shader "Hidden/Freyja/CaisVisualProof"
         return c;
     }
 
+    // Alfa escrito pela grama e pelas flores (FOLIAGE_ALPHA em FoliageLighting.hlsl).
+    float IsFoliage(float alpha) { return step(abs(alpha - 0.25), 0.03); }
+
     fixed4 fragInk(v2f i) : SV_Target
     {
         fixed4 c = tex2D(_MainTex, i.uv);
@@ -387,6 +390,7 @@ Shader "Hidden/Freyja/CaisVisualProof"
         float2 cell = floor(pix / 4.0);                 // traços em blocos de 4 px
         float frame = _ProofInkTime.x;
         float edge = 0.0;
+        float foliage = IsFoliage(c.a);
         float2 dirs[4] = { float2(1, 0), float2(-1, 0), float2(0, 1), float2(0, -1) };
         for (int k = 0; k < 4; k++)
         {
@@ -397,7 +401,9 @@ Shader "Hidden/Freyja/CaisVisualProof"
             float rel = abs(d - dC) / max(dC, 0.1);
             float de = smoothstep(_ProofInk.y, _ProofInk.y * 2.0, rel);
             float ne = smoothstep(_ProofInk.z, _ProofInk.z + 0.3, 1.0 - dot(n, nC));
-            edge = max(edge, max(de, ne));
+            // Dobra do relevo coberta de capim dos dois lados não leva traço.
+            float covered = foliage * IsFoliage(tex2Dlod(_MainTex, float4(i.uv + o, 0, 0)).a);
+            edge = max(edge, max(de, ne) * (1.0 - covered));
         }
         float gap = Hash1(cell + 17.0, frame * 1.7);
         edge *= lerp(1.0, step(0.3, gap), _ProofInkTime.z); // falhas no traço

@@ -83,27 +83,38 @@ def leaf(x,y,z,angle,l,h,c,w):
     mid=p+a*l*.56+Vector((0,0,h*.58+.045))
     tip=p+a*l+Vector((0,0,h))
     for quad in [[p,mid-b,tip],[p,tip,mid+b]]:
-        face(quad,c)
-        face(quad[::-1],16)
+        face(quad,17 if c==16 else c)
+        face(quad[::-1],c)
 
-def blossom(x,y,z,r,c):
-    # Flores levemente voltadas para cima.
+def blossom(x,y,z,r,c,n=(0,-.84,.55),spin=0):
+    # Cinco pétalas largas e um miolo, voltados para n (por padrão, a rua e um pouco para cima).
     center=Vector((x,y,z))
-    def pt(a,k):
-        return center+Vector((cos(a),sin(a)*.55,sin(a)*.84))*r*k
+    n=Vector(n).normalized()
+    u=n.orthogonal().normalized()
+    v=n.cross(u)
+    def pt(a,k,h=0):
+        return center+(u*cos(a)+v*sin(a))*r*k+n*r*h
     for j in range(5):
-        a=j*tau/5
-        face([center,pt(a-.62,.54),pt(a,1),pt(a+.62,.54)],c)
-    rod(center,center+Vector((0,-.019,.017)),r*.32,31,5)
+        a=j*tau/5+spin
+        petal=[pt(a,.1),pt(a-.55,.7,.16),pt(a,1,.05),pt(a+.55,.7,.16)]
+        face(petal,c)
+        face(petal[::-1],c)
+    rod(center,center+n*r*.3,r*.3,31,5,r*.2)
 
 def bush(x,y,z,w,c,n=15):
+    # Moita redonda: folhas largas do pé à borda e flores por cima, viradas para fora.
+    size=[rng.uniform(.53,1.08) for j in range(n)]
     for j in range(n):
         a=j*2.4
-        l=w*rng.uniform(.53,1.08)
-        h=w*(.45+1.35*(1-j/n))
-        leaf(x,y,z,a,l,h,16+j%4,w*.25)
-        if j%3==0 and c:
-            blossom(x+l*cos(a),y+l*sin(a),z+h,w*.36,c)
+        q=math.sqrt((j+.5)/n)
+        leaf(x+w*.4*q*cos(a),y+w*.4*q*sin(a),z,a,w*(.35+.45*size[j]),w*(1.25-.95*q),18 if j%3==1 else 17,w*.3)
+    if not c:return
+    count=7 if w<.2 else 15
+    for k in range(count):
+        a=k*2.4+.7
+        q=math.sqrt((k+.4)/count)
+        p=(x+w*.95*q*cos(a),y+w*.85*q*sin(a),z+w*(1.5-.85*q*q))
+        blossom(*p,min(w*.4,.072)*(.85+.3*size[k%n]),c if k%3 else {14:13,7:6}.get(c,c),(cos(a)*q,sin(a)*q-.35,.95),k)
 
 def pot(x,y,z,r,c,n=9):
     turned(x,y,z,[(0,r*.66,1),(r*1.1,r*.95,3),(r*1.12,r,5),(r*1.3,r,13),(r*1.3,r*.85,4),(r*1.17,r*.83,0)],n)
