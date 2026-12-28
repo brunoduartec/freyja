@@ -37,6 +37,7 @@ namespace Freyja.Prototype
             Escaped = leads.Exists(lead => lead.Scene == GardenLead),
             Cured = Cured(1),
             RosaAfterCure = Knows(EntryId.RosaAfterCure),
+            PatrolNear = cinematics != null && cinematics.PatrolWithin(player.position, 24f),
             Lead = LatestSharedLead.Text,
             Own = Missions != null ? Missions.HintFor(LatestSharedLead.Id) : null
         };

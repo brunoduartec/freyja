@@ -42,6 +42,8 @@ namespace Freyja.Prototype
         /// <summary>1 a 3; 4 é o amanhecer do epílogo.</summary>
         public int Day { get; private set; } = 1;
         public bool CuredToday => scenes.HasPlayed(Campaign.Cure(Day));
+        internal readonly PoliceState Police = new();
+        internal string CountOnLand => Prototype.Campaign.InWords(Police.Count(dead.Count));
         public bool IsDead(string resident) => dead.Contains(resident);
 
         /// <summary>Quantos amanhecem em terra com Nilo, enquanto Lara e Breno dormem a bordo.</summary>
@@ -132,7 +134,9 @@ namespace Freyja.Prototype
         private void Sunset()
         {
             if (scenes.Lizard.Held) scenes.Lizard.Escape();
-            Action after = Day < Campaign.LastDay ? Turn : Feast;
+            panels.Dialogue.CloseLead("PatrulhaNoCais");
+            scenes.StopPatrol();
+            Action after = Day == 1 ? NightAtPier : Day < Campaign.LastDay ? Turn : Feast;
             lost = null;
             string victim = CuredToday ? null : Campaign.DrawVictim(Day, dead, random, panels.Dialogue.HasMet);
             if (victim != null)
@@ -157,6 +161,17 @@ namespace Freyja.Prototype
             body.SetActive(false);
             panels.Dialogue.RegisterDeath(victim, Day);
         }
+
+        private void NightAtPier() =>
+            Next(() => scenes.Perform("M02_NoiteNoBote", Police.Sleep, null, Turn));
+
+        private void Landing() =>
+            Next(() => scenes.Perform("M05_Desembarque", null, null, () =>
+            {
+                Police.Reunite();
+                Police.Land();
+                scenes.StartPatrol(true);
+            }));
 
         private void Turn() => Next(() => dawn.Play(null, Day + 1 <= Campaign.LastDay, BeginDay, true));
 
@@ -188,15 +203,36 @@ namespace Freyja.Prototype
             }
             else panels.Dialogue.CloseCampaignLeads();
             string morning = Mornings[Day];
-            Action after = Day > Campaign.LastDay ? End : (Action)null;
+            Action after = Day switch
+            {
+                2 => Landing,
+                3 => () => scenes.StartPatrol(false),
+                _ => End
+            };
             if (Resources.Load<CinematicScript>("Cinematics/" + morning) == null)
             {
                 after?.Invoke();
                 return;
             }
             // No último amanhecer, a travessia é de Nilo; a cena de Vítor e Ivo vem depois dela.
-            if (Day > Campaign.LastDay) scenes.Missions.Get<Missions.CrossingMission>().Open(() => Next(() => scenes.Perform(morning, null, null, after)));
+            if (Day > Campaign.LastDay) Farewell(() => scenes.Missions.Get<Missions.CrossingMission>().Open(() => Next(() => scenes.Perform(morning, null, null, after))));
             else Next(() => scenes.Perform(morning, null, null, after));
+        }
+
+        /// <summary>A dupla sai para a costa oposta antes da travessia. Vista ou pulada, os dois deixam a conta uma vez só.</summary>
+        private void Farewell(Action cross)
+        {
+            scenes.StopPatrol();
+            if (!Police.Present)
+            {
+                cross();
+                return;
+            }
+            Next(() => scenes.Perform("M09_PartidaPolicial", () =>
+            {
+                Police.Leave();
+                cross();
+            }));
         }
 
         // A festa só junta a vila se Nilo souber por que a mesa importa (M08).

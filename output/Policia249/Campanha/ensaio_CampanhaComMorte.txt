@@ -1,0 +1,8 @@
+dia 1, em terra trinta e três, dupla presente False, foi embora False, ronda não, livre True
+dia 2, em terra trinta e quatro, dupla presente True, foi embora False, ronda Village, livre True
+captura no dia 2: Patrol, Nilo em (362.2, 1.5, -50.1), caderno 4 → 4
+cura do dia 2: entregue True, curado True
+dia 3, em terra trinta e quatro, dupla presente True, foi embora False, ronda Village, livre True
+cura do dia 3: entregue True, curado True
+depois da partida: dia 4, em terra trinta e dois, dupla presente False, foi embora True, ronda não, livre True, travessia à espera True, registro True
+fim: painel DayEnd, O livro do que se reparte, dia 4, em terra trinta e dois, dupla presente False, foi embora True, ronda não, livre False, mortos 1

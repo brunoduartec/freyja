@@ -377,7 +377,14 @@ namespace Freyja.Prototype.Missions
             const string receipt = "O nome da sua família está num recibo.";
             Talk("Dalva Seixas", receipt,
                 "Já sei. Três pessoas não compraram ovo hoje. Eu espalho as coisas, meu anjo, eu sei como é que anda. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
-                () => Dialogue.HasEntry(PhotoMission.Holes) && Blamed && !Dialogue.HasEntry(Dalva), Follow);
+                () => Dialogue.HasEntry(PhotoMission.Holes) && Blamed && !Campaign.Police.Present && !Dialogue.HasEntry(Dalva), Follow);
+            Talk("Dalva Seixas", receipt,
+                "Já sei. Três pessoas não compraram ovo hoje. Os policiais compraram meia dúzia, meu anjo, e perguntaram que família era essa do recibo. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
+                () => Dialogue.HasEntry(PhotoMission.Holes) && Blamed && Campaign.Police.Present && !Dialogue.HasEntry(Dalva), Follow);
+            // Outra testemunha do mesmo papel, para quem não alcança Dalva.
+            Talk("Osvaldo Seixas", receipt,
+                "É a letra do meu pai. Ele assinou o que mandaram fazer. Quem mandou não assinou. Depois disso ele nunca mais limpou a levada de baixo.", Dalva,
+                () => Dialogue.HasEntry(PhotoMission.Holes) && !Dialogue.HasEntry(Dalva), Follow);
             Talk("Dalva Seixas", receipt,
                 "Você veio perguntar pra mim primeiro? Pra mim? Ninguém faz isso, meu anjo, nem eu. Meu pai assinou o que mandaram fazer. Quem mandou não assinou.", Dalva,
                 () => Dialogue.HasEntry(PhotoMission.Holes) && !Blamed && !Dialogue.HasEntry(Dalva), Follow);
@@ -417,7 +424,7 @@ namespace Freyja.Prototype.Missions
             bool order = Dialogue.Has(Order), receipt = Dialogue.Has(PhotoMission.Receipt);
             string next = Dialogue.HasEntry(Canal) ? !Dialogue.HasEntry(Joaquim) ? "Contar a Joaquim do canal antigo."
                     : Blamed ? "No largo, corrigir com Rita o que foi dito dos Seixas."
-                    : receipt && !Dialogue.HasEntry(Dalva) && !Campaign.IsDead("Dalva Seixas") ? "Falar com Dalva sobre o recibo."
+                    : receipt && !Dialogue.HasEntry(Dalva) ? "Falar com Dalva ou Osvaldo sobre o recibo."
                     : !Dialogue.HasEntry(Ivo) && Campaign.Day == 2 ? "Perguntar a Ivo se ele quer pedir para ficar." : null
                 : order && receipt && !Dialogue.HasEntry(Matched) ? "Na bolsa, pôr o recibo sobre a ordem."
                 : Dialogue.HasEntry(SecondMouth) || told ? cleared && Dry(level) ? "Seguir o ramal seco até o canal antigo."

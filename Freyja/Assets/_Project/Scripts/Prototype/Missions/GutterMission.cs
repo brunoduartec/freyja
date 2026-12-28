@@ -37,6 +37,9 @@ namespace Freyja.Prototype.Missions
         private int High { get { int i = cell; while (i < Cells - 1 && !shut[i]) i++; return i; } }
         internal bool Trapped => active && !moving && Low == High && (cell < Mouth || shut[Mouth]);
         private int Closed => Array.FindAll(shut, lid => lid).Length;
+        internal bool WithNina => nina;
+        // A dupla interroga gente junto do poço. Com Nilo na calha, ela desce; com o cerco começado, não o vê.
+        internal override QuietZone? Quiet => !active || !Near(Line[2], 14f) ? (QuietZone?)null : new QuietZone(Line[2], 12f, nina || Closed > 0);
 
         internal override MissionMeter? Meter => !active || !Near(Line[2], 9f) ? (MissionMeter?)null
             : new MissionMeter("Item_Tampa", Trapped ? "Cercado! Pegue o lagarto" : cornered > .05f ? "Feche a tampa atrás dele!" : $"Tampas fechadas: {Closed}",
@@ -71,7 +74,8 @@ namespace Freyja.Prototype.Missions
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : CompanionHints.Make("M05-calha",
             CompanionHints.Says("Breno", "Vai por baixo e fecha as tampas atrás dele. Senão ele sai pela boca. Eu sairia."),
-            CompanionHints.Says("Lara", "A Nina conhece essa calha e segura a boca de baixo. Vai te dar ordem. Aceita."));
+            CompanionHints.Says("Lara", "A Nina conhece essa calha e segura a boca de baixo. Vai te dar ordem. Aceita."),
+            CompanionHints.Says("Breno", "Os dois param no poço para perguntar. Espera eles descerem."));
 
         // As tampas
 

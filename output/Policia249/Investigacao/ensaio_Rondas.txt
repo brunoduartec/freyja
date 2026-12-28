@@ -1,0 +1,4 @@
+Village: paradas 6s (371,2.0,-42) 43s (389,7.1,-3) 62s (409,7.1,-5) 72s (405,7.1,3) 116s (371,2.0,-42) | responderam: Raul: “Conserto casco. De gente eu não sei.”, Duda: “Vi três cestos. Jovens, não.” | afastamento máx. 1.4 m | perseguição 0s
+Hillside: paradas 52s (409,10.3,9) 76s (406,19.3,36) 100s (409,10.3,9) 123s (406,19.3,36) | responderam: Osvaldo: “Escuta. Ouviu? É a calha.” | afastamento máx. 1.4 m | perseguição 0s
+Shore: paradas 6s (371,2.0,-42) 39s (417,1.7,-36) 54s (411,4.1,-21) 69s (417,1.8,-36) 103s (371,2.0,-42) | responderam: Raul: “Conserto casco. De gente eu não sei.” | afastamento máx. 1.4 m | perseguição 0s
+Supply: paradas 6s (371,2.0,-42) 30s (364,1.5,-55) 54s (371,2.0,-42) 79s (364,1.5,-55) 103s (371,2.0,-42) 128s (364,1.5,-55) | responderam: Raul: “Conserto casco. De gente eu não sei.” | afastamento máx. 1.3 m | perseguição 0s

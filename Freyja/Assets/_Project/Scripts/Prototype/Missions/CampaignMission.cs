@@ -21,6 +21,8 @@ namespace Freyja.Prototype.Missions
         internal virtual bool Running => false;
         /// <summary>Contador do desafio, ou nulo.</summary>
         internal virtual MissionMeter? Meter => null;
+        /// <summary>Onde a ronda não passa enquanto dura um desafio desta missão, ou nulo (spec 249).</summary>
+        internal virtual QuietZone? Quiet => null;
         /// <summary>Dicas de Lara e Breno para um próximo passo desta missão, pelo id dele.</summary>
         internal virtual CompanionHints.Hint HintFor(string lead) => null;
         /// <summary>Atalhos do painel F3: nome e o que cada um prepara.</summary>

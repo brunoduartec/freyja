@@ -306,9 +306,9 @@ MonoBehaviour:
     Seconds: 3
     Card: 0
   - Speaker: Nuno
-    Text: "Tecnicamente, o registro n\xE3o pede. Se os tr\xEAs dormirem no barco, a conta fecha."
+    Text: "O registro, tecnicamente, n\xE3o. Tr\xEAs no bote, dois na lancha: a conta fecha."
     Start: 4.4
-    Seconds: 4.3
+    Seconds: 4.2
     Card: 0
   - Speaker: Bento
     Text: "E amanh\xE3, quem paga?"
@@ -338,7 +338,8 @@ MonoBehaviour:
     Source: Aviso e registro do cais
     Location: Cais
     Text: "Nuno p\xF4s o aviso e o registro lado a lado. Se n\xF3s tr\xEAs dormirmos
-      no barco, Ivo pode ficar esta noite. O embarque foi adiado."
+      no bote e os dois policiais na lancha, Ivo pode ficar esta noite. O embarque
+      foi adiado."
     Testimony: 0
     Lead: 
   live: 0

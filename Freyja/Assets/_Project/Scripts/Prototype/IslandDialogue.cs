@@ -101,6 +101,9 @@ namespace Freyja.Prototype
             Resident resident = System.Array.Find(residents, r => r.Name == name || r.Portrait == name);
             return resident != null && resident.Anchor != null ? resident.Anchor.GetComponentInChildren<Animator>() : null;
         }
+        // O figurino usa uma cópia do rig de Raul, mesmo quando o morador já morreu.
+        internal Animator OfficerTemplate => System.Array.Find(residents, r => r.Portrait == "RetratoRaul")
+            ?.Anchor?.GetComponentInChildren<Animator>(true);
         private CinematicDirector cinematics;
         // Entre Caio e o lagarto, vale quem está mais à frente do jogador.
         private bool lizardFirst;
@@ -203,6 +206,7 @@ namespace Freyja.Prototype
             cinematics.Party.Has(resident.Anchor);
 
         /// <summary>O jogador explora sem conversa, painel ou uso de objeto em andamento.</summary>
+        internal bool Pursued => cinematics != null && cinematics.Pursued;
         internal bool ReadyForCinematic => CanExplore && activeUse == null;
 
         private void Awake()
@@ -274,7 +278,7 @@ namespace Freyja.Prototype
             };
             var everyone = new List<Resident>(residents);
             everyone.AddRange(AmbientCast());
-            residents = everyone.ConvertAll(WithDelivery).ToArray();
+            residents = everyone.ConvertAll(person => WithDelivery(WithPolice(person))).ToArray();
         }
 
         private void Update()
@@ -373,6 +377,7 @@ namespace Freyja.Prototype
 
         public bool TryExplorationAction()
         {
+            if (Pursued && activeUse == null) return false;
             if (!CanExplore) return false;
             if (activeUse != null)
             {

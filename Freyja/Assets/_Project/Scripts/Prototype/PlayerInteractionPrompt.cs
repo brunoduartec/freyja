@@ -117,6 +117,8 @@ namespace Freyja.Prototype
             if (interaction == null || actionPlate == null || interact == null) return;
 
             bool exploring = session == null || (session.HasFocus && session.IsCaptured && !session.IsModalOpen);
+            if (dialogue != null && dialogue.Pursued && interaction.State == PlayerInteractionState.Idle)
+                exploring = false;
             PlayerInteractionPromptInfo physical = interaction.CurrentPrompt;
             string storyAction = exploring &&
                 interaction.State == PlayerInteractionState.Idle && dialogue != null && dialogue.isActiveAndEnabled

@@ -12,7 +12,7 @@
 
 ## Visão
 
-Jogo 3D de investigação narrativa em um vilarejo pesqueiro acessível só por barco. Três amigos (Nilo, Lara e Breno) chegam de férias a uma ilha ensolarada, a Ilha dos Trinta. Os moradores pedem que saiam antes de anoitecer. O jogador conhece o povoado pela rotina das famílias e junta pistas para entender por que uma visita tão breve provoca tanto medo.
+Jogo 3D de investigação narrativa em um vilarejo pesqueiro acessível só por barco. Três amigos em fuga (Nilo, Lara e Breno) chegam à Ilha dos Trinta com o motor do bote avariado. Os moradores pedem que saiam antes de anoitecer. O jogador conhece o povoado pela rotina das famílias e junta pistas para entender por que uma visita tão breve provoca tanto medo.
 
 A investigação combina exploração a pé, conversas e observação. **Em momentos pontuais da exploração, cinematics guiam a atenção do jogador e sugerem o que Nilo pode investigar a seguir.** O jogador decide qual pista seguir e em que ordem.
 
@@ -20,7 +20,9 @@ O jogador deve reconhecer as pessoas pelo rosto, pela silhueta, pelo lugar onde 
 
 ## Abertura e segredo
 
-O protagonista, Nilo, e os amigos Lara e Breno navegam pela região num barco pequeno quando uma tempestade os arrasta até a ilha e danifica o barco. Desembarcam antes que Artur, responsável pelo cais, os veja. A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
+Na [fuga do hotel](specs/248-fuga-do-hotel/spec.md), Nilo acorda com batidas na porta do quarto onde se esconde com os amigos, no andar de cima de um hotel no continente. Lara e Breno dizem que um fantasma os avisou de que seriam pegos. Uma mulher translúcida envolta em fumaça azul guia os três pelo corredor dos quartos. Eles descem a escada, atravessam a recepção e seguem pelo corredor externo até o píer. Assim que embarcam, a polícia abre fogo e um tiro atinge o motor. O motivo da perseguição permanece em aberto.
+
+A mulher é Maura. Sem revelar sua identidade, ela conduz os três até o bote. A tempestade os arrasta até a ilha. Desembarcam antes que Artur, responsável pelo cais, os veja. A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
 
 Maura, uma bruxa, amaldiçoou o povoado a nunca crescer. Os moradores associam as mortes ao canto do galo nos dias em que há mais de trinta pessoas em terra e ainda esperam descobrir a causa. A história da bruxa circula entre eles com diferentes graus de crença. A verdade da maldição e o que cada morador sabe devem ser tratados separadamente nos diálogos.
 
@@ -32,7 +34,7 @@ Quando uma gravidez é anunciada, a vila escolhe quem vai partir e prende uma ti
 
 Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Quando embarcar, vai se despedir de Helena e Luana. Ele sabe que voltar para conhecer o bebê custaria uma vida.
 
-A [chegada sob chuva](specs/246-chegada-sob-chuva/spec.md) abre a M01, *Trinta e três*. Depois do desembarque e do canto do galo, Breno volta ao bote para pegar a amarra. A corrente o leva. O jogador e Lara recuperam o bote no ritmo das ondas. Artur conta 32 com Breno a bordo e tenta barrar a volta dele. Quando Breno pisa no cais, Artur conta 33 e diz que alguém vai morrer ao pôr do sol. É uma previsão dele. O jogador decide se questiona Nuno sobre quem fica a bordo ou examina o aviso de embarque de Ivo. Cada caminho abre uma pergunta diferente para Luana. O barco danificado e o vínculo com a família de Ivo dão aos amigos motivos para ficar.
+Após a fuga e a tempestade, a [chegada sob chuva](specs/246-chegada-sob-chuva/spec.md) abre a M01, *Trinta e três*. Depois do desembarque e do canto do galo, Breno volta ao bote para pegar a amarra. A corrente o leva. O jogador e Lara recuperam o bote no ritmo das ondas. Artur conta 32 com Breno a bordo e tenta barrar a volta dele. Quando Breno pisa no cais, Artur conta 33 e diz que alguém vai morrer ao pôr do sol. É uma previsão dele. O jogador decide se questiona Nuno sobre quem fica a bordo ou examina o aviso de embarque de Ivo. Cada caminho abre uma pergunta diferente para Luana. O barco danificado e o vínculo com a família de Ivo dão aos amigos motivos para ficar.
 
 ## Origem da maldição e condição de encerramento
 
@@ -83,6 +85,18 @@ O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado.
 Decisão do Bruno em 24/12: toda missão da campanha pede uma ação, um item, uma dungeon ou um desafio. Falhar permite tentar de novo na hora e não tira item. O único prazo definitivo é o pôr do sol das curas e da festa. Vencer dá acesso, ferramenta ou pista, e o jogo nunca diz quem está possuído. Fichas e estado na [spec 243](specs/243-missoes-da-campanha/spec.md).
 
 Fatos aprovados junto: o recibo dos Seixas está atrás da pedra clara da cisterna, a segunda boca liga a cisterna ao andar das bombas da gruta, a mina fica fechada até o pé de cabra e o barco amanhece consertado no quarto dia.
+
+### A dupla do continente
+
+Implementado em 27/12 pela [spec 249](specs/249-fuga-na-ilha/spec.md), com modelos provisórios. Na primeira noite, Lara e Breno dormem sobre uma colcha no bote. Ao amanhecer, o trio deixa o cais e se esconde junto à varanda antes de a lancha atracar. No dia 2, os dois policiais do hotel desembarcam e andam sempre juntos até o quarto amanhecer.
+
+- **Ronda.** No dia 2 passam pela vila, encosta e praia. No dia 3, das 9h às 13h, esperam o barco de mantimentos no píer. Nuno ou Lídia podem antecipar essa espera. Param para interrogar, e dá para ouvir de longe o que o morador responde.
+- **Fuga.** Ao ver Nilo, um aponta antes da corrida. Esquinas, casas amigas, escola, salão, mina e os caixotes da varanda escondem o trio. A captura devolve os três ao último abrigo, sem perder itens nem pistas.
+- **Desafios.** A dupla se afasta dos lugares em que uma missão está em curso. Os caranguejos só começam com a praia livre.
+- **Contagem.** São 31 em terra na primeira manhã, 33 com Lara e Breno e 35 com a dupla, menos as mortes. A partida desconta dois.
+- **Partida.** Vítor ou André contam do bote que viram na costa oposta dez dias antes. Os dois saem de lancha antes da travessia.
+
+O motivo da perseguição continua em aberto. Nuno e Rita só relatam que eles perguntam também por uma mulher. No caderno, a ligação com quem mostrou a saída do hotel é hipótese.
 
 ### Missão dos caranguejos
 

@@ -14,6 +14,7 @@ namespace Freyja.Prototype.Missions
     {
         internal const string Photos = "Foto", Receipt = "Papel_Dobrado", Holes = "M03_Papel";
         private const string Lead = "M03", Seen = "M03_Visto", Count = "M03_Rita", Hall = "M03_Luana", Back = "M03_Verso";
+        internal const string Passage = "M03_Passagem";
         /// <summary>Metade da altura de mundo que a foto mostra.</summary>
         internal const float HalfHeight = 4.6f;
         private const float ZoneRadius = 7.5f, ZoneOffset = 5.6f;
@@ -156,6 +157,10 @@ namespace Freyja.Prototype.Missions
             near = -1;
             fits = 0;
             Dialogue.Note(Record(photo), false, Names[photo], Places[photo], Changes[photo]);
+            // Quem desceu a pedra e quem ergueu a borda usavam a mesma encosta.
+            if (photo != 1 && Dialogue.Note(Passage, false, "Subida da cisterna", "Cisterna",
+                    "A pedra da cisterna veio da encosta. A subida ao lado da borda ainda existe: chega à boca da mina sem passar pelo largo."))
+                Dialogue.Reveal("Entrada da mina");
             Board.Win(Solved == 3 ? "As três fotografias" : "O lugar da foto", Solved == 3 ? "No verso, o mesmo nome: Maura" : Places[photo], Player.position);
             Follow();
         }

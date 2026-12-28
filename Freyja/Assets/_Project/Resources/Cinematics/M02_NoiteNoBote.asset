@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_NoiteNoBote
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_NoiteNoBote
+  duration: 14.5
+  fadeIn: 0.45
+  fadeOut: 0.55
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 362.7, y: 1.5, z: -57.16}
+  objective: 
+  clearRadius: 10
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Madeira_Ranger
+    Start: 4.55
+    Volume: 0.52
+  - Key: Barco_Bater
+    Start: 5.7
+    Volume: 0.52
+  - Key: Madeira_Ranger
+    Start: 8.15
+    Volume: 0.52
+  shots:
+  - Note: "A \xFAltima volta ao cais"
+    Start: 0
+    Eye: {x: -3, y: 2.2, z: -3.8}
+    EyeEnd: {x: -2.6445, y: 2.0875, z: -3.3904998}
+    Focus: {x: 0.95, y: 0.95, z: 0.75}
+    FocusEnd: {x: 0.95, y: 0.95, z: 0.75}
+    Fov: 47
+    FovEnd: 47
+  - Note: Breno firma o bote
+    Start: 3.65
+    Eye: {x: -3.15, y: 1.42, z: -3.28}
+    EyeEnd: {x: -2.8899, y: 1.3183, z: -2.9803}
+    Focus: {x: -0.26, y: 0.29, z: 0.05}
+    FocusEnd: {x: -0.26, y: 0.29, z: 0.05}
+    Fov: 46
+    FovEnd: 46
+  - Note: "Lara oferece a m\xE3o"
+    Start: 6.55
+    Eye: {x: -4.05, y: 1.39, z: 2.65}
+    EyeEnd: {x: -3.7233002, y: 1.2856, z: 2.4115}
+    Focus: {x: -0.42, y: 0.23, z: 0}
+    FocusEnd: {x: -0.42, y: 0.23, z: 0}
+    Fov: 46
+    FovEnd: 46
+  - Note: "O balan\xE7o"
+    Start: 9.2
+    Eye: {x: -3.6, y: 2.4, z: -1.7}
+    EyeEnd: {x: -3.366, y: 2.1273, z: -1.547}
+    Focus: {x: -1, y: -0.63, z: 0}
+    FocusEnd: {x: -1, y: -0.63, z: 0}
+    Fov: 43
+    FovEnd: 43
+  - Note: Nilo fica em terra
+    Start: 12
+    Eye: {x: -4, y: 1.65, z: -3.4}
+    EyeEnd: {x: -3.667, y: 1.5114, z: -3.0715}
+    Focus: {x: -0.3, y: 0.11, z: 0.25}
+    FocusEnd: {x: -0.3, y: 0.11, z: 0.25}
+    Fov: 43
+    FovEnd: 43
+  actors: []
+  props: []
+  beats: []
+  lines:
+  - Speaker: Breno
+    Text: "Se a gente dormir no bote, eles contam s\xF3 voc\xEA."
+    Start: 0.65
+    Seconds: 2.85
+    Card: 0
+  - Speaker: Lara
+    Text: Segura aqui, Breno.
+    Start: 4.1
+    Seconds: 2.1
+    Card: 0
+  - Speaker: Lara
+    Text: "Agora me d\xE1 a m\xE3o."
+    Start: 7.2
+    Seconds: 2
+    Card: 0
+  - Speaker: Nilo
+    Text: Eu fico de olho na amarra.
+    Start: 10.3
+    Seconds: 2.65
+    Card: 0
+  glides: []
+  record:
+    Id: NoiteNoBote
+    Source: Nilo
+    Location: Cais
+    Text: Lara e Breno foram dormir no bote. Eu fiquei no cais.
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: 19.1

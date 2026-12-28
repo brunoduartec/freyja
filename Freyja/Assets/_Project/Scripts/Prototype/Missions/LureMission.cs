@@ -13,6 +13,7 @@ namespace Freyja.Prototype.Missions
     {
         internal const string Fruit = "Fruta";
         private const string Lead = "M02", Page = "E11", Compared = "M02_Registro";
+        internal const string Shelter = "M02_Abrigo", Bill = "M02_Conta", Sighting = "M02_Bote";
         private const float Startle = 2.3f, Distance = 3.4f, Hear = 7f;
 
         private static readonly Vector3 Middle = new Vector3(379.4f, 18.52f, 28f), Book = new Vector3(369.35f, 2.85f, -41.42f),
@@ -26,7 +27,7 @@ namespace Freyja.Prototype.Missions
         private Mood mood;
         private int bed;
         private float alarm, until, rest, frights;
-        private bool leading, told;
+        private bool leading, told, fromMauro, fromStall;
 
         private LizardKeeper Keeper => Scenes.Lizard;
         private LizardPatrol Animal => Keeper.Animal;
@@ -61,13 +62,39 @@ namespace Freyja.Prototype.Missions
 
             Spot(Book, 1.9f, () => ToCompare ? "Comparar a folha com o registro" : null, Compare).Thing = () => Dialogue.UsePropNear(Book);
             Transform oranges = MissionBoard.Locate("INT-112_caixa_laranjas", Stall);
-            Spot(Stall, 2.4f, () => CanCarry ? "Pegar uma fruta da banca" : null, () => TakeFruit("Uma laranja madura. Rita já anotou na conta."), reaching: true).Thing = () => oranges;
+            Spot(Stall, 2.4f, () => CanCarry ? "Pegar uma fruta da banca" : null, () =>
+            {
+                fromStall = true;
+                TakeFruit("Uma laranja madura. Rita já anotou na conta.");
+            }, reaching: true).Thing = () => oranges;
             Spot(() => Player.position, .5f, () => leading && fruit == null && Dialogue.Has(Fruit) && Near(Middle, 3.4f) ? "Deixar a fruta" : null, Leave, reaching: true);
             Spot(() => fruit != null ? fruit.transform.position : Vector3.down * 900f, 1.4f, () => Tempted || Keeper.Held ? null : "Recolher a fruta", PickUp, reaching: true)
                 .Thing = () => fruit != null ? fruit.transform : null;
             Talk("Mauro Neves", "Tem alguma fruta madura?",
                 "Leva essa laranja, chefe, imagina. Caiu hoje cedo. Se abrir perto dos canteiros, vai ter companhia. Tem um bicho que sente o cheiro de longe. Ele come a horta toda. Tudo bem.",
-                when: () => CanCarry, then: () => TakeFruit("Guardada: fruta madura."));
+                when: () => CanCarry, then: () =>
+                {
+                    fromMauro = true;
+                    TakeFruit("Guardada: fruta madura.");
+                });
+            PrepareFriends();
+        }
+
+        // A fruta abre duas portas, e o barco de mantimentos explica como a notícia chegou ao continente (spec 249).
+        private void PrepareFriends()
+        {
+            Talk("Mauro Neves", "Se a gente precisar de um teto, pode bater na sua casa?",
+                "Pode entrar sem bater. A porta fica no trinco. A Elisa vai reclamar do barro e servir figo pros três.", Shelter,
+                () => fromMauro && Campaign.Day <= Prototype.Campaign.LastDay);
+            Talk("Rita Nogueira", "Peguei uma laranja da banca. Quanto devo?",
+                "Já anotei. Laranja, uma. Visitantes, três. Minha mãe viu vocês encharcados e perguntou por que ninguém tinha oferecido a casa. Estou oferecendo. Fica ao lado da padaria.",
+                Bill, () => fromStall && !Campaign.IsDead("Joana Nogueira") && Campaign.Day <= Prototype.Campaign.LastDay);
+            Talk("Nuno Pires", "Alguém de fora viu o nosso bote?",
+                "O barco de mantimentos passou ao largo logo depois da chuva. Da amurada, um deles apontou pro bote de vocês. Isso eu vi. O que eles contam do outro lado, eu não tenho como registrar.",
+                Sighting, () => Campaign.Day == 1 && Dialogue.HasEntry("NextBoat"));
+            Talk("Nuno Pires", "Como eles souberam que a gente estava aqui?",
+                "Eu não mandei recado. No dia em que vocês chegaram, o barco de mantimentos passou ao largo e um tripulante apontou pro bote. Se foi ele que contou, não sei.",
+                Sighting, () => Campaign.Day > 1 && Campaign.Police.Present && !Dialogue.HasEntry(Sighting));
         }
 
         private bool CanCarry => Campaign.Day == 1 && !Dialogue.Has(Fruit) && fruit == null && !Scenes.HasPlayed(LizardKeeper.Scene);

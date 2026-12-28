@@ -301,7 +301,7 @@ namespace Freyja.Prototype.Cinematics
             return walker != null && walker.IsStairRamp(surface);
         }
 
-        internal static CinematicActor Clone(Animator source, Vector3 position, float yaw, string role, bool alone)
+        internal static Animator CloneVisual(Animator source, Vector3 position, float yaw, string role, bool alone)
         {
             Animator copy = UnityEngine.Object.Instantiate(source, position, Quaternion.Euler(0f, yaw, 0f));
             copy.name = "Cinemática · " + role;
@@ -318,6 +318,12 @@ namespace Freyja.Prototype.Cinematics
             copy.applyRootMotion = false;
             copy.Rebind();
             copy.Update(0f);
+            return copy;
+        }
+
+        internal static CinematicActor Clone(Animator source, Vector3 position, float yaw, string role, bool alone)
+        {
+            Animator copy = CloneVisual(source, position, yaw, role, alone);
             GameObject root = copy.gameObject;
             if (!copy.isHuman)
             {

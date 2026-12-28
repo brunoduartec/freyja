@@ -13,6 +13,8 @@ namespace Freyja.Prototype
 
         public static readonly IReadOnlyDictionary<string, string> ById = new Dictionary<string, string>
         {
+            ["NoiteNoBote"] = "Uma noite no bote",
+            ["PatrulhaNoCais"] = "Os dois do continente",
             ["RescueCount"] = "O pé de Breno no cais",
             ["SunsetWarning"] = "A previsão de Artur",
             ["Aboard"] = "Nem um pé no cais",
@@ -38,7 +40,18 @@ namespace Freyja.Prototype
             ["SaraOnLuana"] = "A conta no quadro",
             ["HelenaOnIvo"] = "O degrau pela metade",
             ["M01_Tira"] = "Quem prendeu a tira",
+            ["M01_Atalho"] = "Por trás da padaria",
             ["M02_Registro"] = "Riscados, mas em terra",
+            ["M02_Bote"] = "Quem viu o bote",
+            ["M02_Abrigo"] = "A porta dos Neves",
+            ["M02_Conta"] = "A laranja na conta",
+            ["M03_Passagem"] = "A subida da cisterna",
+            ["TiroNoMotor"] = "O furo no motor",
+            ["BuscaDaDupla"] = "O que os dois perguntam",
+            ["M05_Porta"] = "Os dois na porta da sala",
+            ["M07_Barco"] = "O barco volta hoje",
+            ["M08_Costa"] = "Um bote do outro lado",
+            ["PartidaPolicial"] = "Dois a menos",
             ["M03_Visto"] = "Receber não é concordar",
             ["M03_Rita"] = "Vinte e duas xícaras",
             ["M03_Luana"] = "Ninguém levantou a mão",

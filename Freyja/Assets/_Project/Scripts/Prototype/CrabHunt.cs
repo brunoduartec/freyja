@@ -19,7 +19,7 @@ namespace Freyja.Prototype
         public const string HatId = "straw-hat", HatName = "Chapéu de palha";
         private const float CheckSeconds = .25f;
         private const int WarningSeconds = 10;
-        private const float ShoreRadius = 30f;
+        private const float ShoreRadius = 30f, WatchedRadius = 24f;
 
         private CinematicDirector scenes;
         private IslandInterfacePanels panels;
@@ -49,10 +49,15 @@ namespace Freyja.Prototype
         internal bool Paused => session.IsModalOpen || !session.IsCaptured;
         internal bool IsBoy(string resident) => challenge != null && resident == Boy;
         /// <summary>Ele está na praia e ainda há dia pela frente.</summary>
-        internal bool CanStart => Stage == CrabChallenge.Stage.Waiting && chaser != null && chaser.OnShore &&
+        internal bool CanStart => Stage == CrabChallenge.Stage.Waiting && chaser != null && chaser.OnShore && !Watched && !scenes.Pursued &&
             clock.Hour < settings.LastHour && clock.Hour >= CoastalDayNight.DayStart;
         internal bool NearShore => colony != null && Flat(panels.Player.position - colony.Center) <= ShoreRadius;
         internal bool MineVisited { get; private set; }
+        /// <summary>A dupla do continente ainda anda na areia: a corrida espera por ela.</summary>
+        internal bool Watched => colony != null && scenes.PatrolWithin(colony.Center, WatchedRadius);
+        /// <summary>Com Nilo na praia, a ronda vai para outro lado. Com o tempo correndo, ninguém o interrompe.</summary>
+        internal QuietZone? Quiet => challenge == null || !Called || !Running && (Stage != CrabChallenge.Stage.Waiting || !NearShore) ? (QuietZone?)null
+            : new QuietZone(colony.Center, ShoreRadius, Running);
 
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time, CaisSessionController controller)
         {
