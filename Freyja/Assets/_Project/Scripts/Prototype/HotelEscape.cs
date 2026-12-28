@@ -1,3 +1,4 @@
+using Freyja.Environment;
 using Freyja.Prototype.Cinematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,7 +15,8 @@ namespace Freyja.Prototype
         private bool arrived;
         private CaisSessionController session;
         private HotelActor hero, lara, breno, woman, officer, partner;
-        private Transform door, luggage, boat, engine, gun, cape;
+        private Transform door, luggage, boat, gun, cape;
+        private OutboardMotor engine;
         private PoliceCast police;
         private Quaternion closed;
         private Vector3 origin;
@@ -84,9 +86,9 @@ namespace Freyja.Prototype
                 passenger.gameObject.SetActive(false);
             var shell = boat.Find("Casco");
             if (shell && shell.TryGetComponent(out MeshFilter skin)) skin.sharedMesh = hull;
-            engine = Prop("Motor");
-            engine.SetParent(boat, false);
-            engine.localPosition = new Vector3(0, .68f, -1.42f);
+            // O motor já vem na popa: é o mesmo da tempestade e da ilha.
+            engine = boat.GetComponentInChildren<OutboardMotor>();
+            engine.Broken = engine.Folded = false;
             FloatBoat(Vector3.zero, 0);
             DressSet(set, rain);
             Group(woman, false);
@@ -110,6 +112,7 @@ namespace Freyja.Prototype
             float dt = Time.deltaTime;
             float previous = age;
             age += dt;
+            Weather(dt);
             bool skip = beat == Beat.Run ? IslandInput.Pause : OpeningSequence.SkipPressed();
             if (!IslandInput.Used && age > .45f && skip)
             {
@@ -162,6 +165,8 @@ namespace Freyja.Prototype
             else
             {
                 if (Crossed(Launch + .19f)) Sound(motor);
+                if (Crossed(Launch + .19f)) engine.Running = true;
+                if (Crossed(Hit)) engine.Hit();
                 if (Crossed(Shot)) Sound(gunshot);
                 if (Crossed(Hit)) Sound(impact);
                 Board(dt);
@@ -190,7 +195,7 @@ namespace Freyja.Prototype
         // Um puxão: vai rápido, volta devagar.
         private static float Tug(float t) => t < 0 ? 0 : t < .16f ? Ease(t / .16f) : Mathf.Exp(-(t - .16f) * 4.2f);
 
-        private bool upright;
+        private bool upright, warned;
         private void Room(float dt)
         {
             bool bed = age < 2.65f;
@@ -205,28 +210,33 @@ namespace Freyja.Prototype
                 var body = hero.transform;
                 body.SetPositionAndRotation(origin, Quaternion.Euler(0, 0, 90) * Quaternion.Euler(0, 90, 0));
                 body.position += Upstairs(-3.79f, .78f, 0) - Bone(hero, HumanBodyBones.Head).position;
-                lara.Place(Upstairs(.92f, 0, .34f), -90);
-                breno.Place(Upstairs(1.18f, 0, .82f), -86);
+                lara.Place(Upstairs(1.04f, 0, .36f), -90);
+                breno.Place(Upstairs(1.34f, 0, .52f), -46);
                 breno.Play("Rest", 0);
                 lara.Play("Locomotion", 0, .8f);
             }
-            // Lara avança quando a porta abre, segura a manga e puxa duas vezes.
-            float rush = Ease((age - 2.72f) / .52f);
-            lara.Move(Upstairs(Mathf.Lerp(.92f, .37f, rush) + .07f * pull, 0, Mathf.Lerp(.34f, .07f, rush)), -90, dt);
+            // Lara espera a folha da porta passar por ela, avança, segura a manga e puxa duas vezes.
+            float rush = Ease((age - 2.98f) / .56f);
+            lara.Move(Upstairs(Mathf.Lerp(1.04f, .37f, rush) + .07f * pull, 0, Mathf.Lerp(.36f, .07f, rush)), -90, dt);
             lara.Lean = -5 * pull;
+            // “Ela disse…”: olha para o corredor, onde a mulher espera, e volta para Nilo.
+            bool warning = age > 5.78f && age < 6.95f || age > 8.55f;
             if (age > 3.1f) lara.Play("Talk", .3f);
-            if (age > 5.5f) lara.Play("Rest", .4f);
-            // Breno vigia o corredor, volta-se para falar e torna a olhar para trás.
-            breno.Move(Upstairs(1.18f, 0, .82f), -86 + 44 * Ease((age - 5.55f) / .6f), dt, .24f);
-            if (age > 5.7f) breno.Play("Talk", .35f);
-            if (age > 7.9f) breno.Play("Rest", .45f);
+            // Breno vigia o corredor atrás dela e se volta quando ouve o aviso. No plano dela ele fica ao lado, não atrás do cabelo.
+            Vector3 post = age < 5.78f ? Upstairs(1.34f, 0, .52f) : Upstairs(1.98f, 0, -.34f);
+            if (!warned && age >= 5.78f)
+            {
+                warned = true;
+                breno.Place(post, -4);
+            }
+            breno.Move(post, age < 5.78f ? -46 : -4 - 58 * Ease((age - 6.9f) / .6f), dt, .24f);
             Vector3 corridor = Upstairs(2.6f, 1.4f, 7);
             Vector3 face = Bone(hero, HumanBodyBones.Head).position;
-            breno.Focus = age < 3.9f || age > 7.15f && age < 8.35f ? corridor : face;
-            lara.Focus = age > 5.9f ? Bone(breno, HumanBodyBones.Head).position : face;
+            breno.Focus = age < 6.9f || age > 8.4f ? corridor : Bone(lara, HumanBodyBones.Head).position;
+            lara.Focus = warning ? corridor : face;
             if (bed)
             {
-                Frame(Upstairs(-4.14f + age * .07f, 1.19f, -1.79f), Upstairs(-2.6f, .878f + .1f * Ease((age - 1.4f) / 1.1f), -.55f), 56);
+                Frame(Upstairs(-4.12f + age * .07f, 1.25f, -1.9f), Upstairs(-2.83f, .84f + .1f * Ease((age - 1.4f) / 1.1f), -.55f), 56);
                 return;
             }
             Vector3 stand = Upstairs(-.24f + .06f * pull, 0, .04f);
@@ -238,9 +248,9 @@ namespace Freyja.Prototype
             }
             hero.Lean = 4 * pull;
             hero.Move(stand, 90, dt);
-            hero.Focus = Bone(age < 5.65f ? lara : breno, HumanBodyBones.Head).position;
+            hero.Focus = age > 8.7f ? corridor : Bone(lara, HumanBodyBones.Head).position;
             if (age < 5.78f) Frame(Upstairs(-1.36f + .05f * (age - 2.65f), 1.62f, .52f), Upstairs(.39f, 1.37f, .07f), 43);
-            else Frame(Upstairs(.31f, 1.69f, 1.96f - .05f * (age - 5.78f)), Upstairs(1.18f, 1.49f, .82f), 42);
+            else Frame(Upstairs(-.62f + .03f * (age - 5.78f), 1.6f, -.36f), Upstairs(.44f, 1.42f, .16f), 38);
         }
 
         private float laraZ, brenoZ, laraRate, brenoRate, heading, guideRate, trackZ, trackRate, trackX, trackXRate, still;
@@ -353,7 +363,7 @@ namespace Freyja.Prototype
                 CinematicSubtitles.Draw("", "Toc, toc…", age - .26f, 1.94f);
                 CinematicSubtitles.Draw("", "Por aqui. Depressa!", age - 9.42f, 2.21f);
                 CinematicSubtitles.Draw("Lara", "Corre! A gente viu um fantasma.", age - 2.99f, 2.81f);
-                CinematicSubtitles.Draw("Breno", "Ela disse que vão pegar a gente se a gente ficar aqui.", age - 5.81f, 3.57f);
+                CinematicSubtitles.Draw("Lara", "Ela disse que vão pegar a gente.", age - 5.81f, 3.4f);
             }
             if (beat == Beat.Run)
             {

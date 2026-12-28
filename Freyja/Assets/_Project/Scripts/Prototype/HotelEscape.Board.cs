@@ -80,7 +80,8 @@ namespace Freyja.Prototype
             float coast = 1 - Mathf.Exp(-(launch - thrust));
             trim = -4.5f * Hold(age, Launch + .1f, Hit + .3f, .4f);
             FloatBoat(new Vector3(.49f, 0, 1.36f) * (.49f * thrust * (thrust + 2 * coast)), dt);
-            Embark(breno, 2, 0, -.77f, 1.1f, dt);
+            // Solta a amarra e dá um passo até o motor.
+            Embark(breno, 2, 0, Mathf.Lerp(-.77f, -1.03f, Ease((age - Launch + 1.15f) / .55f)), 1.1f, dt);
             Embark(lara, 1, .5f, .73f, .85f, dt);
             Embark(hero, 0, 1.5f, .02f, .8f, dt);
             CrewLooks();
@@ -127,7 +128,7 @@ namespace Freyja.Prototype
             else if (age < Hit)
                 Frame(officer.transform.position + new Vector3(.16f, 1.68f, -1.57f), boat.position + new Vector3(-1.17f, 1.18f, 0), 37);
             else
-                Frame(engine.position + new Vector3(1.24f, .81f, -1.38f), engine.position + new Vector3(0, .51f, .36f), 49);
+                Frame(engine.transform.position + new Vector3(1.32f, .74f, -1.62f), engine.transform.position + new Vector3(-.03f, .37f, .34f), 47);
         }
 
         // Quem está a bordo acompanha o próximo a saltar, depois a polícia, e se abaixa no tiro.
@@ -136,7 +137,7 @@ namespace Freyja.Prototype
             Vector3 Face(HotelActor actor) => Bone(actor, HumanBodyBones.Head).position;
             bool pursued = age > Launch - .5f;
             Vector3 threat = pursued ? Face(officer) : Vector3.zero;
-            breno.Focus = pursued ? age > Launch - .1f && age < Launch + .7f ? engine.position : threat
+            breno.Focus = pursued ? age > Launch - .5f && age < Launch + .7f ? engine.Cord : threat
                 : age < 1.3f ? boat.position : age < 2.3f ? Face(lara) : Face(hero);
             lara.Focus = pursued ? threat : age < 1.2f ? Face(breno) : Face(hero);
             hero.Focus = pursued ? threat : age < 1.4f ? Face(lara) : age < 2.3f ? boat.position + Vector3.up * .5f : Face(lara);
@@ -148,7 +149,8 @@ namespace Freyja.Prototype
             if (age > Shot + .07f) lara.Play("Crouch", .17f);
             // Nilo se agarra ao banco quando o bote arranca. No tiro, só se encolhe mais.
             if (age > Launch + .42f) hero.Play("Crouch", .34f, .9f);
-            if (age > Hit + .02f) breno.Play("Crouch", .22f, .4f);
+            // Breno se agacha para dar a partida e pilota assim, com a mão na cana.
+            if (age > Launch - .85f) breno.Play("Crouch", .36f, .4f);
         }
 
         private void Pose(float dt)
@@ -209,7 +211,20 @@ namespace Freyja.Prototype
             var head = Bone(hero, HumanBodyBones.Head);
             float turn = 34 * Ease((age - .42f) / .34f) + 23 * Ease((age - 1.3f) / .42f);
             head.rotation = Quaternion.AngleAxis(-turn, Vector3.right) * head.rotation;
+            LayLeg(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftFoot);
+            LayLeg(HumanBodyBones.RightUpperLeg, HumanBodyBones.RightFoot);
             breno.Reach(false, Upstairs(.13f + .07f * Mathf.Cos(age * 22), 1.46f, .4f), Vector3.left, Vector3.up, 1, 77, 72);
+        }
+
+        // O clipe é de pé e deixa um joelho no ar. A manta foi modelada com as duas pernas no colchão (manta.py).
+        private void LayLeg(HumanBodyBones hip, HumanBodyBones ankle)
+        {
+            Transform thigh = Bone(hero, hip);
+            Vector3 along = Bone(hero, ankle).position - thigh.position;
+            float drop = Upstairs(0, .607f, 0).y - thigh.position.y;
+            Vector3 flat = Vector3.ProjectOnPlane(along, Vector3.up).normalized;
+            Vector3 level = flat * Mathf.Sqrt(along.sqrMagnitude - drop * drop) + Vector3.up * drop;
+            thigh.rotation = Quaternion.FromToRotation(along, level) * thigh.rotation;
         }
 
         // “Por aqui”: a mão sai do peito, abre para o lado com a palma para cima e chama com dois toques.
@@ -262,12 +277,14 @@ namespace Freyja.Prototype
         {
             float start = Hold(age, Launch - .55f, Launch + .62f, .22f);
             float pull = Tug(age - Launch + .2f) + Tug(age - Launch - .19f);
-            breno.Bend(HumanBodyBones.Spine, 24 * start - 9 * pull * start);
-            breno.Reach(false, engine.position + new Vector3(0, .3f, 0) + (breno.transform.right * .16f + Vector3.up * .3f) * Mathf.Min(pull, 1),
+            breno.Bend(HumanBodyBones.Spine, 14 * start - 15 * pull * start);
+            breno.Reach(false, engine.Cord + (breno.transform.right * .27f - breno.transform.forward * .33f + Vector3.up * .1f) * Mathf.Min(pull, 1),
                 Vector3.down + breno.transform.forward * .4f, breno.transform.forward + Vector3.up, start, 62, 60);
             float steer = Hold(age, Launch + .5f, Hit + .1f, .26f);
-            breno.Bend(HumanBodyBones.Spine, 23 * steer);
-            breno.Reach(true, engine.position + new Vector3(-.05f, .33f, .1f), Vector3.back + Vector3.down * .35f, Vector3.up, steer, 46, 44);
+            breno.Bend(HumanBodyBones.Spine, 16 * steer);
+            // Os dedos cruzam o punho e fecham por baixo. O pulso fica atrás e acima dele.
+            Vector3 across = boat.TransformDirection(-.86f, -.42f, -.2f).normalized;
+            breno.Reach(true, engine.Grip - across * .06f + Vector3.up * .036f, across, Vector3.up - across * .3f, steer, 66, 72);
             float duck = Ease((age - Hit + .04f) / .2f);
             if (duck <= 0) return;
             float flinch = 1 + .16f * Mathf.Exp((Hit - age) * 5) * Mathf.Sin((age - Hit) * 30);
@@ -285,7 +302,7 @@ namespace Freyja.Prototype
             var shoulder = Bone(officer, HumanBodyBones.RightUpperArm).position;
             float after = age - Shot;
             float recoil = after < 0 ? 0 : (1 - Mathf.Exp(-after * 70)) * Mathf.Exp(-after * 8.5f);
-            Vector3 line = (engine.position - shoulder).normalized;
+            Vector3 line = (engine.Vent - shoulder).normalized;
             Vector3 direction = (line + Vector3.up * (.34f * recoil)).normalized;
             // Coronhada curta: o tronco recebe o coice.
             officer.Bend(HumanBodyBones.Chest, -7 * recoil);

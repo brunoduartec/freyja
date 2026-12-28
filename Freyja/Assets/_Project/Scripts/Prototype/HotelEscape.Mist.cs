@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -9,6 +10,41 @@ namespace Freyja.Prototype
         private ParticleSystem veil, wake;
         private Transform face;
         private float trailRemainder;
+
+        private const int TracePass = 2;
+        private readonly List<Renderer> haunted = new List<Renderer>();
+        private CommandBuffer trace;
+        private Camera traceView;
+
+        // Ela é transparente e não entra sozinha na textura que gera o contorno.
+        private void TraceWoman()
+        {
+            var view = session.CameraRig.ViewCamera;
+            if (traceView != view)
+            {
+                ReleaseTrace();
+                trace = new CommandBuffer { name = "Contorno da mulher" };
+                view.AddCommandBuffer(CameraEvent.AfterDepthNormalsTexture, trace);
+                traceView = view;
+            }
+            trace.Clear();
+            foreach (var part in haunted)
+            {
+                if (!part || !part.enabled || !part.gameObject.activeInHierarchy) continue;
+                var mats = part.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                    if (mats[i]) trace.DrawRenderer(part, mats[i], i, TracePass);
+            }
+        }
+
+        private void ReleaseTrace()
+        {
+            if (trace == null) return;
+            if (traceView) traceView.RemoveCommandBuffer(CameraEvent.AfterDepthNormalsTexture, trace);
+            trace.Release();
+            trace = null;
+            traceView = null;
+        }
 
         private void CreateMist()
         {

@@ -37,6 +37,25 @@ namespace Freyja.Prototype
         /// <summary>0: tranquilo, mãos nos joelhos. 1: agarrado à borda.</summary>
         public float Brace { get; set; }
 
+        /// <summary>Remo no colo: +Z do objeto aponta para a pá. Nulo: mãos no banco ou na borda.</summary>
+        public Transform Oar { get; set; }
+        /// <summary>Onde cada mão pega o cabo, em metros a partir da origem do remo.</summary>
+        public float LeftGrasp { get; set; }
+        public float RightGrasp { get; set; }
+        /// <summary>1: a mão está no cabo. 0: escapou.</summary>
+        public float LeftHold { get; set; }
+        public float RightHold { get; set; }
+        /// <summary>Ponto que a mão esquerda tenta alcançar, e com quanta vontade.</summary>
+        public Vector3 Grab { get; set; }
+        public float Reaching { get; set; }
+        /// <summary>Tronco: para a frente e para bombordo, em graus.</summary>
+        public Vector2 Sway { get; set; }
+        /// <summary>Quanto o quadril escorrega no banco, em metros no eixo do assento.</summary>
+        public Vector3 Shift { get; set; }
+        /// <summary>Para onde olhar, e quanto.</summary>
+        public Vector3 Gaze { get; set; }
+        public float Attention { get; set; }
+
         public void Sit()
         {
             seated = true;
@@ -89,21 +108,22 @@ namespace Freyja.Prototype
             if (!seated || !graph.IsValid()) return;
             float time = Time.time + seed;
             transform.rotation = seat.rotation;
-            transform.position += seat.position - Bone(HumanBodyBones.Hips).position;
+            transform.position += seat.TransformPoint(Shift) - Bone(HumanBodyBones.Hips).position;
 
             Vector3 right = seat.right, forward = seat.forward;
             float jolt = Mathf.PerlinNoise(time * 1.7f, seed) - .5f;
             float roll = Mathf.PerlinNoise(seed, time * 1.3f) - .5f;
             // O corpo tenta ficar de pé em relação ao mundo enquanto o bote inclina.
             float counter = Mathf.Asin(Mathf.Clamp(right.y, -1f, 1f)) * Mathf.Rad2Deg;
-            Quaternion torso = Quaternion.AngleAxis(Mathf.Lerp(3f, braceLean + jolt * 16f, Brace), right) *
-                               Quaternion.AngleAxis(roll * Mathf.Lerp(3f, 16f, Brace) - counter * .6f, forward);
+            Quaternion torso = Quaternion.AngleAxis(Mathf.Lerp(3f, braceLean + jolt * 16f, Brace) + Sway.x, right) *
+                               Quaternion.AngleAxis(roll * Mathf.Lerp(3f, 16f, Brace) - counter * .6f + Sway.y, forward);
             Transform spine = Bone(HumanBodyBones.Spine);
             spine.rotation = torso * spine.rotation;
             Transform head = Bone(HumanBodyBones.Head);
             float glance = (Mathf.PerlinNoise(time * .35f, seed + 3f) - .5f) * Mathf.Lerp(70f, 40f, Brace);
             head.rotation = Quaternion.AngleAxis(glance, seat.up) *
                             Quaternion.AngleAxis(Mathf.Lerp(-3f, -braceLean * .45f, Brace), right) * head.rotation;
+            if (Attention > 0f) Watch(head);
 
             PlaceLeg(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, -1f);
             PlaceLeg(HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, 1f);
@@ -111,6 +131,64 @@ namespace Freyja.Prototype
                 HumanBodyBones.LeftLowerLeg, leftGrip, -1f);
             PlaceArm(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand,
                 HumanBodyBones.RightLowerLeg, rightGrip, 1f);
+            if (Oar != null)
+            {
+                HoldOar(true, LeftGrasp, LeftHold);
+                HoldOar(false, RightGrasp, RightHold);
+            }
+            if (Reaching > 0f) Stretch();
+        }
+
+        // O pescoço leva um terço do giro. O rosto não passa de 75° para o lado.
+        private void Watch(Transform head)
+        {
+            Transform neck = Bone(HumanBodyBones.Neck);
+            Vector3 way = Quaternion.Inverse(seat.rotation) * (Gaze - head.position);
+            float yaw = Mathf.Clamp(Mathf.Atan2(way.x, way.z) * Mathf.Rad2Deg, -75f, 75f);
+            float pitch = Mathf.Clamp(-Mathf.Atan2(way.y, new Vector2(way.x, way.z).magnitude) * Mathf.Rad2Deg, -25f, 30f);
+            Vector3 face = seat.rotation * Quaternion.Euler(pitch, yaw, 0f) * Vector3.forward;
+            // A cabeça já está inclinada com o tronco: a referência é para onde o rosto aponta agora.
+            Vector3 now = Quaternion.AngleAxis(90f, seat.right) * Vector3.ProjectOnPlane(head.position - neck.position, seat.right).normalized;
+            Quaternion turn = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(now, face), Attention);
+            if (neck != null) neck.rotation = Quaternion.Slerp(Quaternion.identity, turn, .33f) * neck.rotation;
+            head.rotation = Quaternion.Slerp(Quaternion.identity, turn, neck != null ? .67f : 1f) * head.rotation;
+        }
+
+        // Palma por cima do cabo, dedos fechados à frente e em volta dele.
+        private void HoldOar(bool left, float along, float weight)
+        {
+            if (weight <= .001f) return;
+            Vector3 shaft = Oar.forward, point = Oar.position + shaft * along;
+            Vector3 up = Vector3.ProjectOnPlane(seat.up, shaft).normalized;
+            Vector3 fingers = (Vector3.ProjectOnPlane(seat.forward, shaft).normalized - up * .35f).normalized;
+            Vector3 back = Vector3.ProjectOnPlane(up, fingers).normalized;
+            float side = left ? -1f : 1f;
+            Pose(left, point + up * .034f - fingers * (HandPose.Palm(animator, left) * .92f), fingers, back,
+                seat.right * (side * .7f) - seat.up - seat.forward * .25f, weight, 52f, 58f);
+        }
+
+        // Braço esticado para o que o mar levou: palma para baixo e dedos abertos.
+        private void Stretch()
+        {
+            Transform shoulder = Bone(HumanBodyBones.LeftUpperArm);
+            Vector3 way = (Grab - shoulder.position).normalized;
+            float length = Vector3.Distance(shoulder.position, Bone(HumanBodyBones.LeftLowerArm).position) +
+                Vector3.Distance(Bone(HumanBodyBones.LeftLowerArm).position, Bone(HumanBodyBones.LeftHand).position);
+            Vector3 goal = shoulder.position + way * Mathf.Min(length * .97f, Vector3.Distance(Grab, shoulder.position));
+            Pose(true, goal, way, Vector3.ProjectOnPlane(seat.up, way).normalized, seat.up * -.4f - seat.right, Reaching, 7f, 12f);
+        }
+
+        private void Pose(bool left, Vector3 goal, Vector3 fingers, Vector3 back, Vector3 pole, float weight, float knuckle, float joints)
+        {
+            Transform hand = Bone(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand);
+            Transform elbow = hand.parent, arm = Bone(left ? HumanBodyBones.LeftUpperArm : HumanBodyBones.RightUpperArm);
+            Quaternion a = arm.localRotation, e = elbow.localRotation, h = hand.localRotation;
+            HandPose.Reach(arm, elbow, hand, goal, pole);
+            HandPose.Turn(animator, left, fingers, back);
+            arm.localRotation = Quaternion.Slerp(a, arm.localRotation, weight);
+            elbow.localRotation = Quaternion.Slerp(e, elbow.localRotation, weight);
+            hand.localRotation = Quaternion.Slerp(h, hand.localRotation, weight);
+            HandPose.Curl(animator, left, (knuckle - 30f * Brace) * weight, (joints - 38f * Brace) * weight);
         }
 
         private void PlaceLeg(HumanBodyBones upper, HumanBodyBones lower, HumanBodyBones foot, float side)

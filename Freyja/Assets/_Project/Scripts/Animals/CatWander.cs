@@ -72,6 +72,22 @@ namespace Freyja.Prototype
             return group;
         }
 
+        /// <summary>Só o corpo e os clipes de um gato, para cenas fora do NavMesh da ilha (abertura, 248).</summary>
+        internal static Animator Figure(Transform parent, int coat, out AnimationClip idle, out AnimationClip walk)
+        {
+            idle = walk = null;
+            var template = Resources.Load<CatWander>("Animals/IslandCat");
+            if (template == null)
+                return null;
+
+            idle = template.idle;
+            walk = template.walk;
+            var body = Instantiate(template.animator, parent);
+            body.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            body.GetComponentInChildren<SkinnedMeshRenderer>().sharedMaterial = template.coats[coat];
+            return body;
+        }
+
         private void OnEnable()
         {
             agent = GetComponent<NavMeshAgent>();

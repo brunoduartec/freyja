@@ -76,7 +76,7 @@ namespace Freyja.Prototype
             };
         }
 
-        // Relato do que a dupla pergunta. A leitura de Nilo vai para as hipóteses, sem virar fato.
+        // Relato do que a dupla pergunta. A dúvida de Nilo vai para as hipóteses, sem virar fato.
         private Topic WhatTheyWant(string name) => new Topic("O que esses dois querem com a gente?",
             name == "Nuno Pires"
                 ? "Perguntam por três jovens e um bote. Depois baixam a voz e querem saber se uma mulher veio junto. O motivo, não dizem. Eu perguntei duas vezes."
@@ -84,7 +84,7 @@ namespace Freyja.Prototype
             when: () => OfficersHere && !StillPossessed(name) && !HasEntry(Search) && (name == "Nuno Pires" || Mourning(name) == null))
         {
             Record = Search,
-            Then = () => Suppose("Talvez os dois procurem a mulher que nos mostrou a saída do hotel. Ninguém confirmou.")
+            Then = () => Wonder("Os dois procuram a mulher que nos mostrou a saída do hotel?")
         };
 
         private IEnumerable<Topic> LaraOnOfficers()

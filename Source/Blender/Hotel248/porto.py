@@ -86,16 +86,6 @@ def ring(x,y,z,along=False):
         rod('Linho' if i%5<2 else 'Boia',rim(i*pi/10),rim((i+1.05)*pi/10),.082,7)
 
 
-def flags(x0,x1,z,h):
-    def line(k):
-        t=k/12
-        return (x0+(x1-x0)*t,h-.55*4*t*(1-t),z)
-    for k in range(12):
-        a,b=line(k),line(k+1)
-        rod('Corda',a,b,.013,4)
-        poly(['Boia','Linho','Azul','Ouro'][k%4],[a,b,((a[0]+b[0])/2+.072,a[1]-.36,z+.187)],True)
-
-
 def stalls():
     # O acesso lateral abriga o equipamento da pesca da madrugada.
     for x,z,w,d in [(-2.16,16.01,4.31,6.6),(5.42,19.8,2.84,4.5),(-1.44,24.36,2.88,3.4)]:
@@ -124,7 +114,6 @@ def stalls():
     box('Cedro',-1.58,.59,15.29,1.02,.151,3.388)
     for z in (13.92,16.55):
         for x in (-1.92,-1.24): box('Noz',x,.24,z,.11,.63,.104)
-    lamp(-1.08,1.93,13.4,.86)
     for x,z in [(4.62,18.53),(4.63,19.22),(-.81,23.55),(-1.63,23.55),(-1.42,24.21)]:
         crate(x,z,-.085)
     crate(-1.1,23.55,.339)
@@ -144,13 +133,14 @@ def stalls():
     ring(.055,1.23,12,True)
     ring(4.076,1.29,15.5,True)
     ring(-.07,1.24,26,True)
-    # A câmera da corrida passa a 3,63 m. As bandeirinhas ficam acima dela, antes do embarque e fora da vista do letreiro.
+    # A câmera da corrida passa a 3,63 m. As bandeirinhas (HotelEscape.Life) ficam acima dela, antes do embarque e fora da vista do letreiro.
     for z in (13.2,17.6):
         for x in (-.22,4.22):
             box('Cedro',x,2.43,z,.124,5.1,.124)
             lathe('Ouro',x,z,[(4.981,.114),(5.12,.006)])
-        flags(-.22,4.22,z,4.9)
     finish('Mercado')
+    lamp(-1.08,1.93,13.4,.86)
+    finish('Balanca_Toldo',(-1.08,2.257,13.4))
 
 
 def lugger(x,z,scale,paint):
@@ -159,13 +149,21 @@ def lugger(x,z,scale,paint):
     hull=[(-2.6,.53,.6),(-1.92,.81,.54),(-.65,.94,.49),(.79,.87,.5),(1.88,.53,.64),(2.65,.018,.99)]
     for side in (-1,1):
         for (a,u,ha),(b,v,hb) in zip(hull,hull[1:]):
-            for m,h1,h2,r1,r2 in [('Noz',-.61,.21,.46,.96),(paint,.21,.72,.96,1),('Linho',.72,.88,1,1),('Pinho',.88,1,1,1)]:
+            for m,h1,h2,r1,r2 in [('Noz',-.61,.21,.46,.96),(paint,.21,.72,.96,1),('Branco',.72,.88,1,1),('Pinho',.88,1,1,1)]:
                 poly(m,[p(side*u*r1,ha*h1,a),p(side*u*r2,ha*h2,a),
                         p(side*v*r2,hb*h2,b),p(side*v*r1,hb*h1,b)],True)
             rod('Couro',p(side*u,ha,a),p(side*v,hb,b),.047*scale)
+    # Espelho de popa: fecha o casco nas mesmas faixas do costado, com verdugo, leme e cadaste.
+    a,u,ha=hull[0]
+    for m,h1,h2,r1,r2 in [('Noz',-.61,.21,.46,.96),(paint,.21,.72,.96,1),('Branco',.72,.88,1,1),('Pinho',.88,1,1,1)]:
+        poly(m,[p(-u*r1,ha*h1,a),p(u*r1,ha*h1,a),p(u*r2,ha*h2,a),p(-u*r2,ha*h2,a)],True)
+    rod('Couro',p(-u,ha,a),p(u,ha,a),.056*scale)
+    box('Cedro',*p(0,.02,a-.05),.085*scale,.98*scale,.09*scale)
+    box('Noz',*p(0,-.16,a-.23),.05*scale,.92*scale,.31*scale)
+    box('Bronze',*p(0,.26,a-.1),.075*scale,.05*scale,.17*scale)
     for y,d,w,h,m in [(.25,0,1.31,3.9,'Cedro'),(.53,-2.55,1.05,.11,paint),(.56,1,1.6,.26,'Couro')]:
         box(m,*p(0,y,d),scale*w,scale*.091,h*scale)
-    box('Marfim',*p(0,.98,-.72),scale*1.29,scale*1.27,scale*1.58)
+    box('Branco',*p(0,.98,-.72),scale*1.29,scale*1.27,scale*1.58)
     box(paint,*p(0,1.68,-.72),scale*1.51,scale*.131,scale*1.82)
     for side in (-1,1):
         for d in (-1.08,-.36):
@@ -183,8 +181,8 @@ def lugger(x,z,scale,paint):
 
 def haven():
     for i,(x,z,r,c) in enumerate([(-5.66,16.5,1.11,'Boia'),(8.42,19.81,1.12,'Verde'),
-                                 (-4.39,24.31,1.03,'Azul'),(-7.62,33,1.23,'Pinho'),
-                                 (12,39,1.64,'Boia'),(19,23,1.25,'Cobalto')]):
+                                 (-4.39,24.31,1.03,'Anil'),(-7.62,33,1.23,'Pinho'),
+                                 (12,39,1.64,'Boia'),(19,23,1.25,'Anil')]):
         lugger(x,z,r,c)
         finish('Traineira_'+str(i))
     # Molhe baixo com baliza na entrada da enseada.
@@ -197,8 +195,8 @@ def haven():
         box('Pinho',x,1,40,.151,2.67,.161)
         lamp(x,2.39,40,1.21)
     x,z=-9,39.75
-    for m,y,h,r,s in [('Cantaria',-.42,1.21,1.84,1.61),('Marfim',.79,1.7,1.23,1.08),
-                      ('Boia',2.49,1.08,1.08,1),('Marfim',3.57,1.77,1,.83),
+    for m,y,h,r,s in [('Cantaria',-.42,1.21,1.84,1.61),('Branco',.79,1.7,1.23,1.08),
+                      ('Boia',2.49,1.08,1.08,1),('Branco',3.57,1.77,1,.83),
                       ('Boia',5.34,1.01,.83,.75),('Noz',6.35,.32,1.11,1.11),
                       ('Chama',6.67,1.36,.74,.74),('Boia',8.03,.94,1.07,.055)]:
         lathe(m,x,z,[(y,r),(y+h,s)],10)
