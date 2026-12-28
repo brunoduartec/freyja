@@ -678,6 +678,24 @@ namespace Freyja.Prototype
                 GUI.Label(new Rect(left, height - 118f, 380f, 32f), notice, promptStyle);
         }
 
+        private void RestoreInventoryFocus()
+        {
+            // A lista ordenada pode ter mudado enquanto o papel estava aberto.
+            int index = 0;
+            foreach (var item in inventory.Items)
+            {
+                if (item.Key == selectedItem)
+                {
+                    screenFocus.Reset(index);
+                    return;
+                }
+                index++;
+            }
+            selectedItem = null;
+            inventoryScroll = Vector2.zero;
+            screenFocus.Reset();
+        }
+
         private void DrawInventoryPanel(float width, float height)
         {
             InitializeInventoryStyles();
@@ -714,20 +732,25 @@ namespace Freyja.Prototype
                     float y = index++ * rowHeight;
                     string key = item.Key;
                     var row = new Rect(0f, y, listWidth, rowHeight - 1f);
-                    // O foco escolhe o item; em "Voltar", o último escolhido continua aberto.
-                    if (screenFocus.Add(row, () => selectedItem = key)) selectedItem = key;
+                    itemUses.TryGetValue(key, out System.Action examine);
+                    if (key == CrabHunt.HatId) examine = ExamineHat;
+                    // Uma opção por linha. A área de Examinar faz parte do mesmo botão.
+                    bool rowFocused = screenFocus.Add(row, () =>
+                    {
+                        selectedItem = key;
+                        examine?.Invoke();
+                    });
+                    if (rowFocused) selectedItem = key;
                     if (selectedItem == key) IslandUiArt.Fill(row, new Color(IslandUiArt.Blue.r, IslandUiArt.Blue.g, IslandUiArt.Blue.b, .28f));
                     Texture2D icon = ItemImage(key);
                     DrawItemImage(new Rect(2f, y + 8f, 67f, 64f), key, selectedItem == key);
                     float nameX = icon != null ? 80f : 4f;
-                    itemUses.TryGetValue(item.Key, out System.Action examine);
-                    if (item.Key == CrabHunt.HatId) examine = ExamineHat;
                     bool readable = examine != null;
                     var name = new Rect(nameX, y, listWidth - nameX - 60f, readable ? rowHeight - 34f : rowHeight);
                     // Nome comprido em duas linhas menores, para não encostar em "Examinar".
                     bool tight = readable && inventoryName.CalcHeight(new GUIContent(item.Value.Name), name.width) > name.height;
                     GUI.Label(name, item.Value.Name, tight ? inventoryNameTight : inventoryName);
-                    if (readable) DrawExamine(new Rect(nameX, y + rowHeight - 34f, 104f, 26f), examine);
+                    if (readable) DrawExamine(new Rect(nameX, y + rowHeight - 34f, 104f, 26f), rowFocused);
                     GUI.Label(new Rect(listWidth - 56f, y, 51f, rowHeight), $"×{item.Value.Quantity}", inventoryQuantity);
                     IslandUiArt.Fill(new Rect(0f, y + rowHeight - 1f, listWidth, 1f), rule);
                 }

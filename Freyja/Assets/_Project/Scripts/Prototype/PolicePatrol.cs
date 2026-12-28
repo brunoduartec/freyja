@@ -45,8 +45,8 @@ namespace Freyja.Prototype
 
         internal PolicePatrol(HotelActor first, HotelActor second, Transform player, Action<Vector3> recover)
         {
-            this.first = new Officer(first);
-            this.second = new Officer(second);
+            this.first = new Officer(first, false);
+            this.second = new Officer(second, true);
             this.player = player;
             this.recover = recover;
             sight = new PoliceSight(player, first.transform, second.transform);
@@ -152,6 +152,7 @@ namespace Freyja.Prototype
                     bool audible = Quiet?.Invoke() != true;
                     first.Move(a, dt, feet, ran, audible);
                     second.Move(b, dt, feet, ran, audible);
+                    second.Alternate(first);
                     if (first.Arrived && second.Arrived)
                     {
                         if (takingDetour)
@@ -166,7 +167,12 @@ namespace Freyja.Prototype
                             if (Stops[next].Asks) BeginQuestion();
                             else Advance();
                         }
-                        else if (hunting) FacePair(goal, dt);
+                        else if (hunting)
+                        {
+                            FacePair(goal, dt);
+                            // Onde Nilo sumiu não há o que fitar. O corpo mantém o rumo e a cabeça procura.
+                            if (alert.Current == Mode.Search) first.Actor.Focus = second.Actor.Focus = null;
+                        }
                         return;
                     }
                 }
@@ -314,8 +320,13 @@ namespace Freyja.Prototype
         internal void LateTick(float dt)
         {
             if (disposed || paused || dt <= 0f) return;
-            if (first.Actor.Body.isHuman) first.Actor.Watch(dt);
-            if (second.Actor.Body.isHuman) second.Actor.Watch(dt);
+            // O olhar não altera o rumo usado pela visão e pelo caminho.
+            float glance = Mathf.Sin(Time.time * 2.2f);
+            bool searching = alert.Current == Mode.Search;
+            float degrees = searching ? 46f : alert.Current == Mode.Chase ? 18f : 32f;
+            // Na ronda, um olha de cada vez. Na busca, cada um varre os dois lados, em sentidos opostos.
+            if (first.Actor.Body.isHuman) first.Actor.Watch(dt, -degrees * (searching ? glance : Mathf.Max(0f, glance)));
+            if (second.Actor.Body.isHuman) second.Actor.Watch(dt, degrees * (searching ? glance : Mathf.Max(0f, -glance)));
             if (alert.Current != Mode.Suspect) return;
             HotelActor pointer = detectingSecond ? second.Actor : first.Actor;
             if (!pointer.Body.isHuman) return;
@@ -417,6 +428,8 @@ namespace Freyja.Prototype
             public HotelActor Actor { get; }
             public Vector3 Position => Actor.transform.position;
             private const float Stride = .45f;
+            // Um quarto do ciclo de dois passos.
+            private const float HalfStep = .25f;
             private static readonly float[] Sidesteps = { 1.2f, -1.2f, 1.9f, -1.9f, 2.7f, -2.7f };
             private readonly NavMeshPath path = new();
             private Vector3[] corners = Array.Empty<Vector3>();
@@ -425,10 +438,24 @@ namespace Freyja.Prototype
             public bool Arrived => corner >= corners.Length ||
                 corner == corners.Length - 1 && (Position - corners[corner]).sqrMagnitude <= (stop + .075f) * (stop + .075f);
 
-            public Officer(HotelActor actor)
+            private readonly bool trailing;
+
+            public Officer(HotelActor actor, bool trailing)
             {
                 Actor = actor;
+                this.trailing = trailing;
                 Actor.Play("Locomotion");
+                // Em segundos, o atraso contava sobre a pose parada e sumia na caminhada.
+                if (trailing) Actor.Body.Play("Base Layer.Locomotion", 0, HalfStep);
+            }
+
+            private float Cycle => Actor.Body.GetCurrentAnimatorStateInfo(0).normalizedTime;
+
+            /// <summary>Quem chega antes a uma parada perde o compasso. Ele volta aos poucos, só pelo ritmo da animação.</summary>
+            public void Alternate(Officer lead)
+            {
+                float gap = Mathf.Repeat(Cycle - lead.Cycle - HalfStep + .5f, 1f) - .5f;
+                Actor.Rate(Actor.Body.speed * (1f - Mathf.Clamp(gap, -.25f, .25f) * .4f));
             }
 
             public void Place(Vector3 point, Vector3 partner, Vector3 facing)
@@ -441,7 +468,7 @@ namespace Freyja.Prototype
                 heading = Heading(facing - grounded);
                 corners = Array.Empty<Vector3>();
                 corner = 0;
-                stride = .25f;
+                stride = trailing ? .625f : .25f;
                 Actor.Focus = null;
                 Actor.Place(grounded, heading);
             }

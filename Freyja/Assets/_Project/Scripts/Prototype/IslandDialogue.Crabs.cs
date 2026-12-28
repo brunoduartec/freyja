@@ -128,13 +128,12 @@ namespace Freyja.Prototype
         private void ClosePlan()
         {
             readingPlan = false;
-            screenFocus.Reset();
+            RestoreInventoryFocus();
         }
 
-        private void DrawExamine(Rect area, System.Action examine)
+        private void DrawExamine(Rect area, bool focused)
         {
             inventoryExamine ??= new GUIStyle(inventoryBack) { fontSize = 17, padding = new RectOffset() };
-            bool focused = screenFocus.Add(area, examine);
             GUI.Label(area, "Examinar", inventoryExamine);
             if (focused) IslandUiArt.Frame(area, IslandUiArt.Blue);
         }

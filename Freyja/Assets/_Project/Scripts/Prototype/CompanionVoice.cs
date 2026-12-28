@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.Prototype.Cinematics;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -29,6 +30,8 @@ namespace Freyja.Prototype
         private IslandInterfacePanels panels;
         private CoastalDayNight clock;
         private CompanionHints.Hint hint;
+        private LureMission garden;
+        private CompanionHints.Hint gardenSpeech;
         private Vector3Int progress;
         // Falas espontâneas já feitas neste passo desde o último avanço: as observações e, por fim, a direção.
         private int turn;
@@ -105,28 +108,30 @@ namespace Freyja.Prototype
         {
             if (hint == null) return;
             Asked = true;
-            CompanionHints.Line line = heard ? hint.Direction : Remark(0);
+            bool direct = heard || hint.DirectionFirst;
+            CompanionHints.Line line = direct ? hint.Direction : Remark(0);
             if (Near(line.Speaker) == null)
             {
                 // Se só um amigo está junto, ele pode dar a própria observação.
                 // A direção continua acessível como anotação, sem trocar o dono da fala.
                 foreach (var remark in hint.Remarks)
-                    if (!heard && Near(remark.Speaker) != null)
+                    if (!direct && Near(remark.Speaker) != null)
                     {
                         Tell(remark);
                         idle = 0f;
                         return;
                     }
-                if (Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null)
+                if (hint.DirectionFirst || Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null)
                 {
-                    Show("Próximo passo", hint.Direction.Text);
+                    idle = 0f;
+                    Show("Próximo passo", hint.Direction.Text, hint);
                     return;
                 }
                 Recall();
                 return;
             }
             // Quem já ouviu aonde ir não precisa que insistam.
-            turn = heard ? hint.Remarks.Length + 1 : Mathf.Max(turn, 1);
+            if (!hint.DirectionFirst) turn = heard ? hint.Remarks.Length + 1 : Mathf.Max(turn, 1);
             idle = 0f;
             Tell(line);
         }
@@ -134,7 +139,7 @@ namespace Freyja.Prototype
         // Longe dos dois, Nilo só tem o que já ouviu.
         private void Recall()
         {
-            if (lastText != null && lastKey == hint.Key) Show(Memory, lastText);
+            if (lastText != null && lastKey == hint.Key) Show(Memory, lastText, hint);
             else if (panels.Dialogue.PierObjective != null) panels.RemindObjective();
             else panels.Dialogue.Announce("Lara e Breno estão longe.");
         }
@@ -198,7 +203,7 @@ namespace Freyja.Prototype
             volunteered.Add((hint.Key, line.Text));
             lastText = line.Text;
             lastKey = hint.Key;
-            Show(Near(line.Speaker), line.Text);
+            Show(Near(line.Speaker), line.Text, hint);
         }
 
         /// <summary>Uma fala solta de Lara ou Breno, na mesma legenda das dicas.</summary>
@@ -208,12 +213,25 @@ namespace Freyja.Prototype
             Show(name, text);
         }
 
-        private void Show(string name, string text)
+        private void Show(string name, string text, CompanionHints.Hint source = null)
         {
+            if (source != null && garden == null) garden = panels.Dialogue.Missions?.Get<LureMission>();
+            gardenSpeech = source != null && garden != null && source == garden.GardenHint ? source : null;
             speaker = name;
             speech = text;
             saidAt = Time.unscaledTime;
             seconds = Mathf.Clamp(1.6f + text.Length * .055f, 3f, 6f);
+        }
+
+        // O lagarto pode erguer a cabeça antes do fim de “vai por trás”.
+        private void LateUpdate()
+        {
+            if (gardenSpeech == null) return;
+            if (speech == null || Time.unscaledTime - saidAt > seconds || garden == null || garden.GardenHint != gardenSpeech)
+            {
+                gardenSpeech = null;
+                speech = null;
+            }
         }
 
         private string Near(string name) => scenes.Party != null &&

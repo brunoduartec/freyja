@@ -195,17 +195,28 @@ namespace Freyja.Prototype
             IslandInput.IgnoreHeldDirection();
         }
 
-        private const string NoticeReaction = "Fala baixo, seu Nilo. Esse visto é meu. Eu marquei quando entreguei o aviso ao Ivo. Tecnicamente, ele não assinou nada.";
+        internal const string NoticeReaction = "Fala baixo, seu Nilo. Esse visto é meu. Eu marquei quando entreguei o aviso ao Ivo. Tecnicamente, ele não assinou nada.";
+        internal const string LuanaReaction = "Quem disse que ele assinou? Eu conheço a letra do meu pai. Aquele visto é do Nuno.";
+        internal bool KnowsNoticeAuthor => HasEntry("E05") || HasEntry("VistoLuana");
 
-        private string ReactionTo(NotebookEntry entry)
+        private string ReactionTo(NotebookEntry entry, out string record)
         {
+            record = null;
+            if (speaker.Name == "Nuno Pires" && entry.Id == "E01")
+            {
+                record = "E05";
+                return NoticeReaction;
+            }
+            if (speaker.Name == "Luana Batista" && entry.Id is "E01" or "E05")
+            {
+                record = "VistoLuana";
+                return LuanaReaction;
+            }
             if (speaker.Name == "Artur Marçal") return ArturOn(entry.Id, Today(1) && !Cured(1), StoryDay > Campaign.LastDay);
             return (speaker.Name, entry.Id) switch
             {
-                ("Nuno Pires", "E01") => NoticeReaction,
                 ("Nuno Pires", "E29") => "Eu vi o Ivo receber o papel. Escrevi “recebeu”. “Aceitou” eu não ouvi, e não tem coluna pra isso.",
                 ("Nuno Pires", "BoatDelay") => "Ela me pediu um dia. Fiquei a noite procurando no livro uma regra que deixasse. Tem regra até pra galinha a bordo, seu Nilo. Pra isso, não.",
-                ("Luana Batista", "E01" or "E05") => "Quem disse que ele assinou? Eu conheço a letra do meu pai. Aquele visto é do Nuno.",
                 ("Luana Batista", "IvoLunch") => "Três degraus? Quem disse? Ele? Pra mim ele só admitiu um!",
                 ("Helena Batista", "BlueRibbon" or "TiraAzul") => "Cada ponto daquela camisa fui eu que dei, Nilo! Menos a tira. A tira eu não costurei. E ninguém teve coragem de me pedir.",
                 ("Ivo Batista", "BoatDelay") => "Ela pediu isso por mim? Pro Nuno? Olha ali, uma pedra… Não. Não tem pedra nenhuma. Eu não sabia.",
@@ -249,12 +260,12 @@ namespace Freyja.Prototype
                 Reply("Pista mostrada · " + entry.Title, entry.Id);
                 return;
             }
-            string reaction = ReactionTo(entry);
-            bool registered = speaker.Anchor == nuno && entry.Id == "E01" &&
-                RegisterEntry("E05", EntryKind.Depoimento, speaker.Name, TalkPlace, NoticeReaction);
+            string reaction = ReactionTo(entry, out string record);
+            bool registered = record != null && RegisterEntry(record, EntryKind.Depoimento, speaker.Name, TalkPlace, reaction);
             BeginExchange();
             AddLine(LineKind.Question, "Pista mostrada · " + entry.Title);
             RespondToEvidence(reaction, registered, ResidentGestures.Reading[speaker.Name]);
+            if (registered) FocusNextTopic();
         }
 
         private void DrawEvidencePicker(float width, float height)
@@ -289,6 +300,7 @@ namespace Freyja.Prototype
             notebookScroll = detailScroll = Vector2.zero;
             selectedEntry = null;
             typing = false;
+            if (view == NotebookView.Questions) RefreshNurseVisit();
             if (view == NotebookView.Map) SelectDestination();
             // Depois de “Fechar” vêm as abas e, na página de rostos, os rostos; no mapa, os lugares com nome.
             screenFocus.Focus(view switch

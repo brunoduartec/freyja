@@ -134,6 +134,7 @@ namespace Freyja.Prototype
 
         private void Sunset()
         {
+            if (Day == 1) scenes.Missions?.Get<Missions.LureMission>()?.FinishHunt();
             if (scenes.Lizard.Held) scenes.Lizard.Escape();
             panels.Dialogue.CloseLead("PatrulhaNoCais");
             scenes.StopPatrol();

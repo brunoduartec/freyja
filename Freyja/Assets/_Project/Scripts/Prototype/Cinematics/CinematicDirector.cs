@@ -244,6 +244,7 @@ namespace Freyja.Prototype.Cinematics
             // Nilo nunca aparece em dobro: o jogador some enquanto a cena toca.
             var absent = new List<Transform> { panels.Player };
             if (stage?.OpenDoor != null) absent.Add(stage.OpenDoor);
+            if (script.Id == "M02_PorDoSolMorte" && stage?.BehindChair != null) absent.Add(stage.BehindChair);
             absent.AddRange(Party.Bodies());
             absent.AddRange(PatrolBodies());
             take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore, Campaign.Missing);

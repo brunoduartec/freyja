@@ -15,6 +15,7 @@ namespace Freyja.Prototype.Cinematics
         public string Target { get; private set; }
         /// <summary>Folha aberta da porta, que a cena troca por uma fechada.</summary>
         public Transform OpenDoor { get; private set; }
+        internal Transform BehindChair { get; private set; }
 
         /// <summary>Gira a cena em torno de <paramref name="place"/> até a câmera ter vista e os atores, chão.</summary>
         public static SceneStage Find(string scene, Vector3 place, string target)
@@ -87,6 +88,9 @@ namespace Freyja.Prototype.Cinematics
                     : Vector3.forward * Mathf.Sign(walls.center.z - leaf.center.z);
                 var step = new Vector3(leaf.center.x, leaf.min.y, leaf.center.z);
                 return new SceneStage { Anchor = step, Yaw = Quaternion.LookRotation(inward).eulerAngles.y, Target = resident,
+                    // Só nos Costa o banco ocupa a silhueta da cadeira no segundo plano.
+                    BehindChair = resident == "Marina Costa" ? System.Array.Find(house.GetComponentsInChildren<Transform>(true),
+                        part => part.name == "Banco" && (part.position - step).sqrMagnitude < 9f) : null,
                     OpenDoor = System.Array.Find(house.GetComponentsInChildren<Transform>(true), part =>
                         (part.name == "porta" || part.name.StartsWith("folha_porta")) && (part.position - step).sqrMagnitude < 2.5f) };
             }

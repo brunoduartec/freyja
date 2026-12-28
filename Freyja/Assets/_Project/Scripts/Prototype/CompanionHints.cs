@@ -33,6 +33,8 @@ namespace Freyja.Prototype
             public readonly Line Direction;
             /// <summary>Só responde ao botão.</summary>
             public readonly bool Quiet;
+            /// <summary>Ao procurar Nuno, o comentário sobre Artur fica para uma pausa.</summary>
+            public bool DirectionFirst => Key == "nuno";
 
             public Hint(string key, Line direction, bool quiet, params Line[] remarks)
             {
@@ -48,11 +50,13 @@ namespace Freyja.Prototype
         {
             /// <summary>Etapa da M01; <see cref="Step.Done"/> quando ela acabou.</summary>
             public Step Mission;
+            public (string Place, string Task) Nuno;
             public float Hour;
             public bool FirstDay;
             /// <summary>Artur já deixou cair a folha, vista ou não.</summary>
             public bool PageDropped;
             public bool PageRead, RosaOnNames, CaioOnNames, RosaOnGarden, Trail, CaioOnLizard;
+            public Hint Garden;
             /// <summary>A marmita que Luana mandou a Ivo ainda está com Nilo (spec 245).</summary>
             public bool CarryingLunch;
             public bool Carrying, Escaped, Cured, RosaAfterCure;
@@ -74,13 +78,9 @@ namespace Freyja.Prototype
         internal static Hint For(in Known known)
         {
             if (known.PatrolNear) return Patrol;
-            if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch);
-            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure))
-            {
-                Search stage = SearchStage(known);
-                // A isca do lagarto (spec 243) sabe melhor do que falta para pegá-lo.
-                return stage == Search.Lizard && known.Own != null && known.Own.Key.StartsWith("M02") ? known.Own : OnSearch(stage);
-            }
+            if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch, known.Nuno);
+            if (known.FirstDay && !known.Carrying && !known.Cured && !known.Escaped && known.Garden != null) return known.Garden;
+            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known));
             if (known.Own != null) return known.Own;
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno. Dá pra ler até daqui."));
@@ -102,12 +102,22 @@ namespace Freyja.Prototype
             return known.RosaOnNames ? Search.Caio : Search.Witnesses;
         }
 
-        private static Hint OnMission(Step step, float hour, bool lunch) => step switch
+        private static string FindNuno((string Place, string Task) now) => now switch
+        {
+            ("Píer" or "Galpão do cais" or "Galpão do píer", _) => "O Nuno é o de casaco vermelho no píer, perto do aviso.",
+            ("Armazém do cais" or "Armazém", "vida_lista") => "Nuno, de casaco vermelho. Tá com a lista no Armazém do cais.",
+            ("Armazém do cais" or "Armazém", _) => "O Nuno tá de casaco vermelho no Armazém, junto das caixas.",
+            ("Cais", "vida_carga" or "vida_lista") => "Procura o casaco vermelho do Nuno entre o píer e o Armazém.",
+            (null or "Cais", _) => "O Nuno é o de casaco vermelho, lá no cais.",
+            _ => $"{now.Place}! Procura o casaco vermelho do Nuno."
+        };
+
+        private static Hint OnMission(Step step, float hour, bool lunch, (string Place, string Task) nuno) => step switch
         {
             Step.Notice => Make("aviso", Says(Lara, "Tem um aviso no galpão, gênio. O Nuno anda por ali também."),
                 Says(Breno, "Eu quase viro peixe e ele lá, de caderno na mão."),
                 Says(Lara, "O Breno pisou no cais e ele mudou a conta. Na hora.")),
-            Step.Nuno => Make("nuno", Says(Lara, "O Nuno tá no cais, cochichando com as cargas."),
+            Step.Nuno => Make("nuno", Says(Lara, FindNuno(nuno)),
                 Says(Lara, "Aposto que o Artur anota até espirro naquele caderno."),
                 Says(Breno, "Quem mexe com a carga sabe do barco. E do lanche.")),
             Step.Luana => Make("luana", Says(Breno, "A Luana fica no salão, lá no largo. É subida, claro."),

@@ -181,6 +181,47 @@ namespace Freyja.Prototype.Tests
             finally { Object.DestroyImmediate(host); }
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void InesRemembersMarinaWithoutLeavingAnUnanswerableQuestion(bool metYesterday)
+        {
+            var host = new GameObject("Visita");
+            try
+            {
+                var dialogue = host.AddComponent<IslandDialogue>();
+                const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+                var type = typeof(IslandDialogue);
+                object Call(string method, params object[] args) => type.GetMethod(method, flags).Invoke(dialogue, args);
+                var anchor = new GameObject("Inês Costa").transform;
+                anchor.SetParent(host.transform);
+                type.GetField("nuno", flags).SetValue(dialogue, anchor);
+                Call("Awake");
+                var ines = Call("FindResident", "Inês Costa");
+                string Open() => (string)Call("OpenExchange", ines);
+                if (metYesterday) Assert.That(Open(), Does.Contain("vocês três"));
+
+                var director = host.AddComponent<CinematicDirector>();
+                var campaign = host.AddComponent<CampaignDirector>();
+                typeof(CampaignDirector).GetProperty("Day").SetValue(campaign, 2);
+                var dead = (System.Collections.Generic.HashSet<string>)typeof(CampaignDirector).GetField("dead", flags).GetValue(campaign);
+                dead.Add("Marina Costa");
+                typeof(CinematicDirector).GetProperty("Campaign", flags).SetValue(director, campaign);
+                type.GetField("cinematics", flags).SetValue(dialogue, director);
+                dialogue.RegisterDeath("Marina Costa", 1);
+                dialogue.AddLead(IslandDialogue.LossLead, IslandDialogue.VisitAfter("Marina Costa").Value.Lead);
+                Call("RefreshNurseVisit");
+                Assert.IsTrue(dialogue.HasLead(IslandDialogue.LossLead));
+                Assert.IsTrue(dialogue.HouseClosed("Casa dos Seixas"));
+                string greeting = Open();
+                Assert.That(greeting, Does.Contain("janela").And.Not.Contain("?"));
+                Assert.AreEqual(!metYesterday, greeting.StartsWith("Inês."));
+                Assert.IsFalse(dialogue.HasLead(IslandDialogue.LossLead));
+                Assert.IsFalse((bool)Call("CanChat", "Inês Costa"));
+                Assert.IsEmpty(Open());
+            }
+            finally { Object.DestroyImmediate(host); }
+        }
+
         [Test]
         public void MentionOrAbsentActorDoesNotIntroduceAnyone()
         {

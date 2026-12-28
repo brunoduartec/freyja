@@ -14,6 +14,8 @@ namespace Freyja.Prototype.Missions
         internal bool Reaching;
         /// <summary>Some depois de usado: passa na frente de quem está ao lado, sem prender a conversa.</summary>
         internal bool Once;
+        /// <summary>Deixar ou recolher a fruta na horta.</summary>
+        internal bool Bait;
         /// <summary>O objeto que o contorno marca (spec 245); nulo, o lugar não tem um.</summary>
         internal Func<Transform> Thing;
 
@@ -31,6 +33,9 @@ namespace Freyja.Prototype.Missions
 
         /// <summary>A tarefa está tão perto de quem joga quanto a pista: o botão é dela.</summary>
         internal static bool Wins(Vector3 player, Vector3 task, Vector3 clue) => Flat(task - player) <= Flat(clue - player) + SamePiece;
+
+        internal bool WinsAgainst(Vector3 player, Vector3 clue, string unreadClue) =>
+            !(Bait && unreadClue == "E15") && Wins(player, Place, clue);
 
         private static float Flat(Vector3 way) => new Vector2(way.x, way.z).magnitude;
 

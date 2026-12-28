@@ -149,6 +149,16 @@ namespace Freyja.Prototype.Tests
         public void WhatSharesAPieceWithAClueKeepsTheButton() =>
             Assert.That(MissionSpot.Wins(Vector3.zero, new Vector3(1.2f, 0f, 0f), new Vector3(1f, .8f, 0f)), Is.True);
 
+        [TestCase(true, "E15", false)]
+        [TestCase(true, null, true)]
+        [TestCase(true, "E11", true)]
+        [TestCase(false, "E15", true)]
+        public void OnlyBaitYieldsToUnreadTracks(bool bait, string unreadClue, bool wins)
+        {
+            var spot = new MissionSpot(() => Vector3.zero, .5f, () => "Objeto", null) { Bait = bait };
+            Assert.That(spot.WinsAgainst(Vector3.zero, Vector3.forward, unreadClue), Is.EqualTo(wins));
+        }
+
         [Test]
         public void EveryModelAndIconUsedByAMissionExists()
         {

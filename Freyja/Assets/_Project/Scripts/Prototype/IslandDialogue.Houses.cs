@@ -45,10 +45,15 @@ namespace Freyja.Prototype
         private bool Knock()
         {
             string house = DoorAtHand;
-            Resident host = System.Array.Find(residents, resident => AtHome(resident, house));
+            Resident nurse = NurseOnVisit;
+            Resident host = nurse != null && CanAnswer(nurse, house) ? nurse
+                : System.Array.Find(residents, resident => HouseAccess.Residents[house].Contains(resident.Name) && CanAnswer(resident, house));
             if (host == null)
             {
-                ShowExplorationNotice("Ninguém atende.");
+                string where = nurse != null && house == "Casa dos Costa" ? NurseLocation(nurse) : null;
+                ShowExplorationNotice(where == null ? "Ninguém atende."
+                    : where == house ? "Inês atende em domicílio."
+                    : $"Procurar Inês · {where}");
                 return true;
             }
             PauseRoutinesAt(host.Anchor);
@@ -58,10 +63,10 @@ namespace Freyja.Prototype
             return true;
         }
 
-        private bool AtHome(Resident resident, string house)
+        private bool CanAnswer(Resident resident, string house)
         {
             if (resident.Anchor == null || !resident.Anchor.gameObject.activeInHierarchy || IsDeadResident(resident.Name) ||
-                !HouseAccess.Residents[house].Contains(resident.Name) || WaitingForCrabs(resident) ||
+                WaitingForCrabs(resident) ||
                 cinematics != null && cinematics.Busy(resident.Name)) return false;
             BuildingReveal inside = BuildingReveal.At(resident.Anchor.position);
             return inside != null && HouseAccess.SameHouse(inside.DisplayName, house);

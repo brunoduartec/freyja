@@ -103,7 +103,9 @@ namespace Freyja.Prototype
             if (shelter && drops.isPlaying) drops.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             if (!shelter && !drops.isPlaying) drops.Play();
             var emit = drops.emission;
-            emit.rateOverTime = 3700 * outside;
+            // Na devolução do controle os traços já emitidos caem até o fim.
+            // Só a chuva da ilha emite novos traços sobre os personagens.
+            emit.rateOverTime = yielding ? 0 : 3700 * outside;
             var cam = rig.ViewCamera;
             Vector3 focus = cam.orthographic && player != null ? player.position :
                 cam.transform.position + cam.transform.forward * 6f;

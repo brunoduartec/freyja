@@ -16,8 +16,9 @@ namespace Freyja.Prototype
         internal MissionBoard Missions => cinematics != null ? cinematics.Missions : null;
         internal bool ScreenOpen => openScreen != null;
 
-        /// <summary>A missão pede algo aqui, tão perto quanto esta pista: o botão é dela.</summary>
-        internal bool TaskNearer(Vector3 clue) => nearbySpot?.Label != null && MissionSpot.Wins(player.position, nearbySpot.Place, clue);
+        /// <summary>A primeira leitura do rastro passa à frente da isca.</summary>
+        internal bool TaskNearer(Vector3 clue, string id) => nearbySpot?.Label != null &&
+            nearbySpot.WinsAgainst(player.position, clue, nearbySpot.Bait && id != null && !HasEntry(id) ? id : null);
 
         // Uma pessoa mais à frente do que o objeto fica com o botão.
         private MissionSpot FindMissionSpot(bool alone)
@@ -140,9 +141,13 @@ namespace Freyja.Prototype
             if (openScreen == null) return;
             MissionScreen closing = openScreen;
             openScreen = null;
-            screenFocus.Reset();
             // Aberta pela bolsa, volta para ela.
-            if (!readingInventory) ClosePanel();
+            if (readingInventory) RestoreInventoryFocus();
+            else
+            {
+                screenFocus.Reset();
+                ClosePanel();
+            }
             closing.Closed?.Invoke();
         }
 

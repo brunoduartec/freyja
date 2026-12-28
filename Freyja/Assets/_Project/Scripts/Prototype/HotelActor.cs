@@ -78,9 +78,9 @@ namespace Freyja.Prototype
             if (joint) joint.rotation = Quaternion.AngleAxis(degrees, transform.right) * joint.rotation;
         }
 
-        public void Watch(float dt)
+        public void Watch(float dt, float glance = 0f)
         {
-            float toYaw = 0, toNod = 0;
+            float toYaw = glance, toNod = 0;
             if (Focus.HasValue)
             {
                 Vector3 local = Quaternion.Inverse(transform.rotation) * (Focus.Value - Bone(HumanBodyBones.Head).position);

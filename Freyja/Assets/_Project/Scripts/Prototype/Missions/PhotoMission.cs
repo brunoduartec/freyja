@@ -85,9 +85,15 @@ namespace Freyja.Prototype.Missions
 
         private void PrepareTalk()
         {
-            Func<bool> asking = () => Dialogue.HasEntry("E05") || Dialogue.HasEntry("TiraAzul") || Dialogue.HasEntry("BlueRibbon") || Dialogue.HasEntry("M01_Tira") || Dialogue.HasEntry("IvoDeparture") || Dialogue.HasEntry("NextBoat");
+            Func<bool> asking = () => Dialogue.KnowsNoticeAuthor || Dialogue.HasEntry("TiraAzul") || Dialogue.HasEntry("BlueRibbon") || Dialogue.HasEntry("M01_Tira") || Dialogue.HasEntry("IvoDeparture") || Dialogue.HasEntry("NextBoat");
+            bool UnknownMark() => Dialogue.NoticeRead && !Dialogue.KnowsNoticeAuthor;
+            const string mark = "Quem fez essa marca no aviso?";
+            Talk("Nuno Pires", mark, IslandDialogue.NoticeReaction, "E05", UnknownMark,
+                () => Dialogue.Memory.Once("Nuno Pires", IslandDialogue.NoticeReaction));
+            Talk("Luana Batista", mark, IslandDialogue.LuanaReaction, "VistoLuana", UnknownMark,
+                () => Dialogue.Memory.Once("Luana Batista", IslandDialogue.LuanaReaction));
             Talk("Nuno Pires", "O que quer dizer o seu visto no aviso?",
-                "Tecnicamente? Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado, seu Nilo. Tinha espaço.", Seen, () => Dialogue.NoticeRead);
+                "Tecnicamente? Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado, seu Nilo. Tinha espaço.", Seen, () => Dialogue.KnowsNoticeAuthor);
             Talk("Rita Nogueira", "Você estava na reunião que escolheu Ivo?",
                 "Servi vinte e duas xícaras. Pra pegar o café, todo mundo tinha mão. Sobraram duas cheias: a do Ivo e a da Helena. Os dois saíram antes da conta. Se quer ver quem sempre fez conta aqui, a Amélia guarda fotografia de tudo.",
                 Count, asking, Follow);

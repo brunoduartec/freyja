@@ -1,0 +1,55 @@
+## sem ajuda, controle, código final
+resgate montado em 2.5 s; op=True
+J_0-Pull fase=0.14 puxadas=0 ajuda=False
+J_0-Release fase=1.00 puxadas=0 ajuda=False
+J_0-Slip fase=3.02 puxadas=0 ajuda=False
+J_1-Pull fase=0.08 puxadas=0 ajuda=False
+J_1-Release fase=1.10 puxadas=0 ajuda=False
+J_1-Wait fase=1.69 puxadas=0 ajuda=False
+J_1-Secured fase=3.03 puxadas=1 ajuda=False
+J_2-Pull fase=0.09 puxadas=1 ajuda=False
+J_2-Release fase=1.24 puxadas=1 ajuda=False
+J_2-Wait fase=1.72 puxadas=1 ajuda=False
+J_feito=True puxadas=2 | mão de Lara no máximo 0.38 m/s em 2-Pull fase 0.19
+J_controle de volta; exploração=True passo=Notice
+aviso: painel=Inspection ampliada=True
+discussão vista em 10.1 s; conversa com Nuno Pires :: | Quem fez essa marca no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+   Nuno Pires ← Quem fez essa marca → Fala baixo, seu Nilo. Esse visto é meu. Eu marquei quando entreguei o aviso ao Ivo. Tecnicamente, ele não assinou nada.  [Registrado no caderno · depoimento]
+   agora :: | O que quer dizer o seu visto no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+etapa=Nuno
+falou com Nuno Pires em Nuno Pires (374.8, 2.0, -36.6) Armazém do cais: A hora em que eu entrego o aviso, eu anoto. A hora em que a pessoa abre o papel… não tem coluna, seu Nilo. Eu procurei.  [sem registro] :: | O que quer dizer o seu visto no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+mapa aberto=True página=Map; andar para o alto da tela vai para (0.00, 1.00) no mapa; para a direita, (1.00, 0.00)
+fim painel=None exploração=False
+
+## punho e dedos de Artur na contagem
+resgate montado em 2.3 s; op=True
+home=0.12 peso=0.35 resta=1.47 punho=(-0.25, 0.99, 0.07) dedos=(-0.50, -0.30, -0.81)
+home=0.27 peso=0.60 resta=1.32 punho=(-0.30, 1.13, -0.17) dedos=(-0.58, 0.61, -0.54)
+home=0.42 peso=0.85 resta=1.17 punho=(-0.29, 1.24, -0.23) dedos=(-0.17, 0.95, -0.28)
+home=0.58 peso=1.00 resta=1.02 punho=(-0.30, 1.26, -0.24) dedos=(-0.07, 0.97, -0.23)
+home=0.74 peso=1.00 resta=0.85 punho=(-0.30, 1.25, -0.24) dedos=(-0.07, 0.97, -0.23)
+home=0.92 peso=1.00 resta=0.67 punho=(-0.30, 1.25, -0.25) dedos=(-0.07, 0.97, -0.23)
+home=1.07 peso=1.00 resta=0.52 punho=(-0.31, 1.25, -0.25) dedos=(-0.06, 0.97, -0.23)
+home=1.21 peso=1.00 resta=0.38 punho=(-0.31, 1.25, -0.25) dedos=(-0.06, 0.97, -0.23)
+home=1.36 peso=1.00 resta=0.23 punho=(-0.31, 1.25, -0.25) dedos=(-0.06, 0.97, -0.23)
+home=1.51 peso=1.00 resta=0.08 punho=(-0.31, 1.25, -0.25) dedos=(-0.07, 0.97, -0.23)
+home=1.66 peso=0.76 resta=-0.06 punho=(-0.31, 1.20, -0.23) dedos=(-0.31, 0.88, -0.36)
+home=1.81 peso=0.50 resta=-0.21 punho=(-0.31, 1.05, -0.12) dedos=(-0.62, 0.30, -0.73)
+home=1.96 peso=0.25 resta=-0.37 punho=(-0.24, 0.96, 0.18) dedos=(-0.32, -0.71, -0.63)
+home=2.13 peso=0.00 resta=-0.54 punho=(-0.21, 0.91, 0.31) dedos=(-0.24, -0.97, 0.03)
+home=2.32 peso=0.00 resta=-0.73 punho=(-0.20, 0.91, 0.30) dedos=(-0.23, -0.97, 0.03)
+home=2.49 peso=0.00 resta=-0.89 punho=(-0.20, 0.91, 0.30) dedos=(-0.22, -0.97, 0.02)
+home=2.67 peso=0.00 resta=-1.08 punho=(-0.20, 0.91, 0.30) dedos=(-0.21, -0.98, 0.01)
+home=2.83 peso=0.00 resta=-1.24 punho=(-0.19, 0.91, 0.30) dedos=(-0.19, -0.98, 0.00)
+home=2.99 peso=0.00 resta=-1.39 punho=(-0.19, 0.91, 0.30) dedos=(-0.17, -0.99, -0.01)
+home=3.17 peso=0.00 resta=-1.57 punho=(-0.20, 0.91, 0.30) dedos=(-0.15, -0.99, -0.02)
+home=3.34 peso=0.00 resta=-1.74 punho=(-0.20, 0.92, 0.30) dedos=(-0.14, -0.99, -0.02)
+home=3.52 peso=0.00 resta=-1.93 punho=(-0.21, 0.92, 0.30) dedos=(-0.14, -0.99, -0.03)
+home=3.69 peso=0.00 resta=-2.10 punho=(-0.21, 0.92, 0.31) dedos=(-0.14, -0.99, -0.02)
+home=3.87 peso=0.00 resta=-2.28 punho=(-0.21, 0.92, 0.31) dedos=(-0.15, -0.99, -0.01)
+home=4.02 peso=0.00 resta=-2.43 punho=(-0.22, 0.92, 0.31) dedos=(-0.17, -0.99, -0.01)
+home=4.22 peso=0.00 resta=-2.63 punho=(-0.22, 0.92, 0.31) dedos=(-0.19, -0.98, 0.01)
+home=4.37 peso=0.00 resta=-2.78 punho=(-0.22, 0.92, 0.31) dedos=(-0.21, -0.98, 0.02)
+home=4.51 peso=0.00 resta=-2.92 punho=(-0.22, 0.91, 0.31) dedos=(-0.22, -0.97, 0.02)
+home=4.66 peso=0.00 resta=-3.06 punho=(-0.21, 0.91, 0.31) dedos=(-0.23, -0.97, 0.03)
+home=4.82 peso=0.00 resta=-3.22 punho=(-0.21, 0.91, 0.31) dedos=(-0.24, -0.97, 0.03)

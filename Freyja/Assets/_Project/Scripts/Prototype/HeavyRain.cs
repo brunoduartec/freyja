@@ -85,6 +85,16 @@ namespace Freyja.Prototype
         private CinematicDirector scenes;
         private float seaLevel = DefaultSeaLevel;
         private float weight, daylight = 1f;
+        private bool firstShower;
+
+        internal void BeginShower(bool fromPier)
+        {
+            firstShower = true;
+            Raining = true;
+            // A iluminação da chegada cede em FadeSeconds. Mesmo se a leitura
+            // interromper a entrada, o céu não pode abrir no quadro seguinte.
+            if (fromPier) weight = Mathf.Max(weight, .65f);
+        }
 
         private readonly Vector3[] bolt = new Vector3[BoltPoints];
         private float strikeAge = FlashSeconds, nextStrike = 3f, flash;
@@ -161,7 +171,9 @@ namespace Freyja.Prototype
 
         private void Update()
         {
-            weight = Mathf.MoveTowards(weight, Raining ? 1f : 0f, Time.deltaTime / FadeSeconds);
+            float fade = firstShower && !Raining ? 6f : FadeSeconds;
+            weight = Mathf.MoveTowards(weight, Raining ? 1f : 0f, Time.deltaTime / fade);
+            if (weight <= 0f) firstShower = false;
             BlowWind(Raining && !Suspended);
             if (weight <= 0f || Suspended) return;
             bool indoors = rig != null && rig.OccupiedBuilding != null;
@@ -255,8 +267,16 @@ namespace Freyja.Prototype
 
         private void LateUpdate()
         {
-            if (weight <= 0f || Suspended || rig == null || rig.ViewCamera == null || rig.Target == null)
+            if (weight <= 0f || rig == null || rig.ViewCamera == null || rig.Target == null)
             {
+                Clear();
+                return;
+            }
+            if (Suspended)
+            {
+                // A primeira chuva termina de se abrir durante a cena que vier: sem isto, o sol voltaria num quadro só.
+                if (firstShower && !Raining && (cave == null || !cave.Dentro))
+                    CloseSky(Mathf.SmoothStep(0f, 1f, weight) * Overcast);
                 Clear();
                 return;
             }
@@ -358,7 +378,8 @@ namespace Freyja.Prototype
         {
             vertexCount = 0;
             float area = 2f * halfWidth * (nearDepth + farDepth);
-            int wanted = Mathf.Min(MaxDrops, Mathf.RoundToInt(area * DropsPerSquareMeter * Amount * weight));
+            float density = firstShower ? .55f : 1f;
+            int wanted = Mathf.Min(MaxDrops, Mathf.RoundToInt(area * DropsPerSquareMeter * Amount * weight * density));
             Vector3 along = velocity.normalized;
             Vector3 side = Vector3.Cross(along, forward).normalized * (StreakWidth * 0.5f);
             // Traço sem luz própria: de noite a cor cai junto, senão a chuva brilharia no escuro.
@@ -399,6 +420,14 @@ namespace Freyja.Prototype
                     Vector3 tail = head - along * (StreakLength * drop.Size);
                     Color faint = tint, strong = tint;
                     strong.a = Opacity * drop.Size;
+                    if (firstShower)
+                    {
+                        // Menos riscos na faixa das legendas e no centro da câmera.
+                        float y = Vector3.Dot(head - eye, up) / halfScreenHeight;
+                        float x = Vector3.Dot(head - eye, right) / halfScreenWidth;
+                        float edge = Mathf.SmoothStep(0f, 1f, Mathf.Max(Mathf.Abs(x), y) * 1.4f);
+                        strong.a *= weight * Mathf.Lerp(.22f, .85f, edge);
+                    }
                     faint.a = strong.a * 0.15f;
                     Quad(tail - side, tail + side, head - side, head + side, faint, strong);
                 }

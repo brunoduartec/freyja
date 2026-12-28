@@ -1,0 +1,32 @@
+## US1 e US2 no código final
+US1 volta 1: item=straw-hat abriu a planta=True; ao fechar, planta=False bolsa=True item=straw-hat registros=1
+US1 volta 2: item=straw-hat abriu a planta=True; ao fechar, planta=False bolsa=True item=straw-hat registros=1
+US2 ação=Comparar a folha com o registro → registro:
+US2 depois: ação=Ler o registro antigo registros=1
+(o roteiro procurou o rastro antes de ele existir; continua abaixo, na mesma partida)
+
+## US3, US4 e virada com a isca no chão
+US2 registro: Na manhã da chegada, Dia 1, o registro contou 33 em terra. Os nomes que Artur riscou na folha estão na conta, inclusive o de Caio. Ninguém partiu naquela manhã.
+rastro em (378.1, 18.5, 27.5) às 11.5h
+US3 sem fruta: examinar=Examinar rastro outra ação=Conversar com Mauro Neves
+US4 dica sem fruta: Breno: Com uma fruta do Mauro eu aposto que ele sai do canteiro.
+US3 com fruta: examinar=Examinar rastro outra ação=Deixar a fruta fruta=True
+US3 um toque: painel=Inspection fruta=True E15=1
+US3 lido: examinar=- outra ação=Deixar a fruta
+US4 dica com fruta: Breno: Põe a fruta entre os canteiros dos Neves, Nilão.
+US3 deixou: fruta na bolsa=False no chão=True ação=Recolher a fruta
+US4 dica junto da isca: Lara: Dá espaço, gênio. Ele tá de olho na fruta.
+US4 dica de longe: Lara: Ele tá comendo. Agora, por trás, sem correr. estado=Eating
+antes da virada: tarefas=M01_Degrau=Buscar a cunha de Ivo com Mauro, na horta, ou na mesa da casa dele. ; mina=Procure a entrada da mina na encosta. ; E15=Um bicho pequeno come na horta de Mauro. Pergunte a Caio. ; M02=Esperar longe da fruta e chegar por trás enquanto o lagarto come. Parar quando levantar a cabeça.
+Dia 2 às 8.0h em 12 s; perda=Lídia Pires; tarefas=M01_Degrau=Buscar a cunha de Ivo com Mauro, na horta, ou na mesa da casa dele. ; mina=Procure a entrada da mina na encosta. ; luto=Bia perdeu a mãe. Ver como ela está, no salão comunitário. ; campanha=O lagarto foi visto perto da cisterna. Alguém precisa dele hoje. ; M04=Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas. ; PatrulhaNoCais=Espere a dupla passar ou vá pelos fundos até a escola.
+US4 Dia 2: tarefa da horta=False cisterna=True isca no chão=False fatos E15=1 registro=1
+US2 no Dia 2: ação=Ler o registro antigo; contagem da manhã=
+
+## trio na escada
+largada: Nilo (404.6, 7.0, 0.4) | Lara (405.2, 7.1, 1.9) | Breno (404.1, 7.1, 2.6)
+andou 13.7 m em 5.2 s; chegou=True em rua (406.8, 9.9, 12.3)
+sobe: menor distância 0.52 m (Lara–Breno em (404.7, 7.0, 4.9)); mais longe de Nilo 3.5 m; pé de apoio ao chão Nilo 0.04 a 0.31 | Lara -0.04 a 0.34 | Breno 0.06 a 0.30; presos: Lara 0.0 s, Breno 0.0 s; 514 quadros
+  chegada: Nilo (406.8, 9.9, 12.3) | Lara (405.8, 9.5, 11.3) | Breno (405.4, 9.1, 10.1)
+andou 13.4 m em 4.9 s; chegou=True em rua (404.7, 7.0, 0.7)
+desce: menor distância 0.49 m (Lara–Breno em (405.9, 9.1, 10.2)); mais longe de Nilo 3.6 m; pé de apoio ao chão Nilo 0.04 a 0.32 | Lara -0.03 a 0.34 | Breno -0.03 a 0.30; presos: Lara 0.0 s, Breno 0.0 s; 489 quadros
+  chegada: Nilo (404.7, 7.0, 0.7) | Lara (406.0, 7.1, 2.0) | Breno (404.8, 7.1, 2.7)

@@ -299,7 +299,7 @@ namespace Freyja.Prototype
             GUI.DrawTexture(new Rect(center.x - radius, center.y - radius, 2f * radius, 2f * radius), Texture2D.whiteTexture,
                 ScaleMode.StretchToFill, true, 0f, IslandUiArt.Tone(color), thickness, radius);
 
-        private static void DrawInkLine(Vector2 start, Vector2 end, float width, Color color)
+        internal static void DrawInkLine(Vector2 start, Vector2 end, float width, Color color)
         {
             Vector2 direction = end - start;
             Matrix4x4 matrix = GUI.matrix;

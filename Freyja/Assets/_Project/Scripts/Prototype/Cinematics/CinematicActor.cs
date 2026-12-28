@@ -51,8 +51,8 @@ namespace Freyja.Prototype.Cinematics
         private bool bowed;
         private float loopFrom, loopTo;
         private Vector3 offerPoint;
-        private float offerLeft, offerWeight;
-        private bool blocking;
+        private float offerLeft, offerWeight, barLeft;
+        private bool barring;
         private Transform rider;
         private Vector3 riderFrom, riderFacing;
         private readonly Vector3[] riderPath = new Vector3[6];
@@ -394,11 +394,14 @@ namespace Freyja.Prototype.Cinematics
 
         private bool showing;
         private float showWeight;
+        private bool presentingFish, holdingCoat;
 
         /// <summary>Leva o objeto entre as mãos, erguido à frente do peito, seja qual for o clipe.</summary>
-        public void Show(Transform item, Vector3 offset, Quaternion rotation)
+        public void Show(Transform item, Vector3 offset, Quaternion rotation, bool fish = false, bool coat = false)
         {
             Hold(item, offset, rotation);
+            presentingFish = fish;
+            holdingCoat = coat;
             showing = true;
             showWeight = 1f;
             var box = new Bounds();
@@ -475,7 +478,8 @@ namespace Freyja.Prototype.Cinematics
             putFrom = held.position;
             putTurn = held.rotation;
             putTo = point;
-            putEnd = rotation;
+            // O peixe desce atravessado entre as mãos: dar meia-volta no ar o soltaria das palmas.
+            putEnd = presentingFish && Quaternion.Angle(putTurn, rotation) > 90f ? rotation * Quaternion.Euler(0f, 180f, 0f) : rotation;
             putSeconds = Mathf.Max(seconds, .01f);
             putTime = 0f;
         }
@@ -558,7 +562,10 @@ namespace Freyja.Prototype.Cinematics
             {
                 float ease = Mathf.SmoothStep(0f, 1f, hugWeight);
                 Vector3 palm = Vector3.Lerp(rightHand.position, animator.GetBoneTransform(HumanBodyBones.RightMiddleProximal).position, .7f);
-                held.SetPositionAndRotation(Vector3.Lerp(held.position, palm - backOutward * .02f + Vector3.down * .07f, ease),
+                // A origem do casaco é a gola. As pontas dos dedos prendem o tecido contra as costas.
+                Vector3 support = holdingCoat ? palm - backOutward * .038f : palm - backOutward * .02f + Vector3.down * .07f;
+                if (holdingCoat) HandPose.Curl(animator, false, 32f * ease, 42f * ease);
+                held.SetPositionAndRotation(Vector3.Lerp(held.position, support, ease),
                     Quaternion.Slerp(held.rotation, Quaternion.LookRotation(-backOutward) * Quaternion.Euler(0f, 0f, 8f), ease));
                 held.localScale = new Vector3(Mathf.Lerp(1f, .6f, ease), 1f, 1f);
             }
@@ -860,7 +867,7 @@ namespace Freyja.Prototype.Cinematics
             if (showWeight > 0f && hugWeight < 1f)
             {
                 float raise = Mathf.SmoothStep(0f, 1f, showWeight);
-                Vector3 middle = Chest(0f, -.42f, .74f);
+                Vector3 middle = presentingFish ? Chest(0f, -.16f, .79f) : Chest(0f, -.42f, .74f);
                 Quaternion facing = transform.rotation;
                 if (putSeconds > 0f && held != null)
                 {
@@ -913,11 +920,13 @@ namespace Freyja.Prototype.Cinematics
             if (!left) backOutward = outward;
         }
 
-        public void Offer(Vector3 point, float seconds, bool barPassage = false)
+        /// <param name="barAfter">Passado esse tempo, a palma oferecida gira e barra a passagem.</param>
+        public void Offer(Vector3 point, float seconds, float barAfter = 0f)
         {
-            blocking = barPassage;
             offerPoint = point;
             offerLeft = seconds;
+            barLeft = barAfter;
+            barring = barAfter > 0f;
         }
 
         // A palma fica no ponto pedido, virada para cima, com o cotovelo para fora.
@@ -935,10 +944,10 @@ namespace Freyja.Prototype.Cinematics
                 transform.right - transform.up * .4f - transform.forward * .5f);
             Vector3 forearm = (rightHand.position - rightHand.parent.position).normalized;
             Vector3 reach = (fingers + forearm * .6f).normalized;
-            if (blocking)
+            if (barring)
             {
-                // A mão se oferece por um instante, depois gira e barra a passagem.
-                float turn = Mathf.SmoothStep(0, 1, (2.65f - offerLeft) / .52f);
+                barLeft -= Time.deltaTime;
+                float turn = Mathf.SmoothStep(0, 1, -barLeft / .5f);
                 Quaternion palm = Quaternion.Slerp(Quaternion.LookRotation(reach, Vector3.down),
                     Quaternion.LookRotation(Vector3.up + reach * .24f, -reach), turn);
                 HandPose.Turn(animator, false, palm * Vector3.forward, palm * Vector3.up, weight);

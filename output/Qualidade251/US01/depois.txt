@@ -1,0 +1,26 @@
+I panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=False records=0
+Enter panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=True records=1
+fechar panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=False records=1
+A panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=True records=1
+B panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=False records=1
+RB panel=None open=False available=True focus=0 item=straw-hat scroll=(0.00, 0.00) inv=False planta=False records=1
+comum panel=None open=False available=False focus=0 item=item-0 scroll=(0.00, 0.00) inv=True planta=False records=1
+descer0 panel=None open=False available=False focus=1 item=item-1 scroll=(0.00, 0.00) inv=True planta=False records=1
+descer1 panel=None open=False available=False focus=2 item=item-2 scroll=(0.00, 15.50) inv=True planta=False records=1
+descer2 panel=None open=False available=False focus=3 item=item-3 scroll=(0.00, 96.50) inv=True planta=False records=1
+descer3 panel=None open=False available=False focus=4 item=item-4 scroll=(0.00, 177.50) inv=True planta=False records=1
+descer4 panel=None open=False available=False focus=5 item=item-5 scroll=(0.00, 258.50) inv=True planta=False records=1
+descer5 panel=None open=False available=False focus=6 item=straw-hat scroll=(0.00, 334.50) inv=True planta=False records=1
+Enter longo panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 334.50) inv=True planta=True records=1
+Esc longo panel=None open=False available=False focus=6 item=straw-hat scroll=(0.00, 334.50) inv=True planta=False records=1
+comum panel=None open=False available=False focus=0 item=item-0 scroll=(0.00, 0.00) inv=True planta=False records=1
+descer0 panel=None open=False available=False focus=1 item=item-1 scroll=(0.00, 0.00) inv=True planta=False records=1
+descer1 panel=None open=False available=False focus=2 item=item-2 scroll=(0.00, 15.50) inv=True planta=False records=1
+descer2 panel=None open=False available=False focus=3 item=item-3 scroll=(0.00, 96.50) inv=True planta=False records=1
+descer3 panel=None open=False available=False focus=4 item=item-4 scroll=(0.00, 177.50) inv=True planta=False records=1
+descer4 panel=None open=False available=False focus=5 item=item-5 scroll=(0.00, 258.50) inv=True planta=False records=1
+descer5 panel=None open=False available=False focus=6 item=straw-hat scroll=(0.00, 334.50) inv=True planta=False records=1
+A longo panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 334.50) inv=True planta=True records=1
+B longo panel=None open=False available=False focus=6 item=straw-hat scroll=(0.00, 334.50) inv=True planta=False records=1
+fim panel=None open=False available=False focus=6 item=straw-hat scroll=(0.00, 334.50) inv=True planta=False records=1
+clique panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 334.50) inv=True planta=True records=1

@@ -1,0 +1,6 @@
+etapa=Done livre=True D1 12.21 pos=(371.50, 0.93, -44.50) panel=None E15=False ação= alvo= uso=Conversar com Breno fruta=0 chão=False ativo=True estado=Hidden dica=- tarefas=M01_Degrau
+come fala=Lara: Ele tá comendo. Agora, por trás, sem correr. D1 12.26 pos=(374.00, 18.54, 26.70) panel=None E15=False ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Eating dica=M02-comendo tarefas=M01_Degrau,M02
+mudou fala=∅ D1 12.27 pos=(374.00, 18.54, 26.70) panel=None E15=False ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Watching dica=M02-alerta tarefas=M01_Degrau,M02
+pergunta fala=Breno: Parado, Nilão! Ele levantou a cabeça. D1 12.28 pos=(374.00, 18.54, 26.70) panel=None E15=False ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Watching dica=M02-alerta tarefas=M01_Degrau,M02
+avulsa fala=Lara: Fala avulsa de teste D1 12.28 pos=(374.00, 18.54, 26.70) panel=None E15=False ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Eating dica=M02-comendo tarefas=M01_Degrau,M02
+fugiu fala=Lara: Fugiu! Deixa a fruta lá e dá espaço pra ele voltar. D1 12.29 pos=(374.00, 18.54, 26.70) panel=None E15=False ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Fleeing dica=M02-fuga tarefas=M01_Degrau,M02

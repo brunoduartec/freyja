@@ -11,7 +11,7 @@ namespace Freyja.Prototype
     [DefaultExecutionOrder(250)]
     internal sealed class PierRescue : MonoBehaviour
     {
-        private const float Catch = 3.35f, Return = 1.95f, End = 14.7f;
+        private const float Catch = 3.35f, Counts = 1.6f, Return = 1.95f, End = 14.7f;
         private readonly RescueWave wave = new RescueWave();
         private CaisCameraRig rig;
         private MooredBoat berth;
@@ -22,7 +22,7 @@ namespace Freyja.Prototype
         private GameObject book;
         private Renderer barrier;
         private LineRenderer rope;
-        private float elapsed, drift, pull, home, sag;
+        private float elapsed, drift, pull, home, sag, lift = -.06f;
         private bool help, blocked, closed, began, casting;
         private GUIStyle cue;
         internal bool Finished { get; private set; }
@@ -134,17 +134,27 @@ namespace Freyja.Prototype
                     FreyjaAudio.Play("Madeira_Ranger", AudioBus.Effects, .65f);
                 if (phase < RescueWave.Surge && wave.Phase >= RescueWave.Surge && wave.Slipped)
                     FreyjaAudio.Play("Barco_Bater", AudioBus.Effects, .38f);
-                pull = Mathf.MoveTowards(pull, wave.Bracing ? 1 : wave.Effort, dt * 3);
+                float strain = wave.Signal switch
+                {
+                    RescueWave.Cue.Slip => 0f,
+                    RescueWave.Cue.Secured => 1f,
+                    RescueWave.Cue.Wait => .55f,
+                    _ => wave.Effort * .82f
+                };
+                pull = Mathf.MoveTowards(pull, strain, dt * 4f);
                 drift = Mathf.Lerp(drift, wave.Distance, 1 - Mathf.Exp(-dt * 3.6f));
                 if (wave.Done)
                 {
                     artur.Look(breno.transform, default);
-                    artur.Offer(Point(.22f, 1.28f, .57f), 3.4f, barPassage: true);
+                    // Ao lado do caderno: por cima dele, a palma parecia bater na capa.
+                    artur.Offer(Point(-.06f, 1.16f, 1.09f), Counts, barAfter: .78f);
                     FreyjaAudio.Play("Barco_Bater", AudioBus.Effects, .4f);
                 }
                 return;
             }
             home += dt;
+            // Sem ajudar ninguém, a mão volta à página e anota Breno enquanto Artur o encara.
+            if (home >= Counts && home - dt < Counts) artur.Write(2.4f);
             drift = Mathf.MoveTowards(drift, 0, dt * .92f);
             if (home >= Return && home - dt < Return)
             {
@@ -219,11 +229,19 @@ namespace Freyja.Prototype
         private void PoseRope()
         {
             float cast = Mathf.Clamp01((elapsed - 1.55f) / 1.08f);
-            float taut = wave.Bracing || wave.Done ? 0 : 1 - wave.Effort;
+            float taut = wave.Signal switch
+            {
+                RescueWave.Cue.Slip => 1f,
+                RescueWave.Cue.Wait => .28f,
+                RescueWave.Cue.Pull => 1f - wave.Effort,
+                _ => 0f
+            };
             sag = Mathf.MoveTowards(sag, taut, Time.deltaTime * 2);
             Vector3 start = Grip(b, .2f, .12f, 1);
             Vector3 finish = Grip(n, pull, -.03f, -1);
-            Vector3 tail = Grip(l, pull, -.06f, -1);
+            // As mãos de Lara caem quando a corda escapa e sobem ao firmar, sem saltar de um quadro para o outro.
+            lift = Mathf.MoveTowards(lift, wave.Slipped ? -.18f : wave.Signal == RescueWave.Cue.Secured ? .025f : -.06f, Time.deltaTime * .5f);
+            Vector3 tail = Grip(l, pull, lift, -1);
             for (int i = 0; i <= 20; i++)
             {
                 float t = i / 20f * cast;
@@ -307,7 +325,7 @@ namespace Freyja.Prototype
                 CinematicSubtitles.Draw("Breno", "Nilo, segura!", elapsed - 1.03f, 2.3f);
                 return;
             }
-            if (!wave.Done)
+            if (!wave.Done || home < .78f)
             {
                 DrawCue();
                 CinematicSubtitles.Draw("Artur", "Trinta e dois…", elapsed - Catch, 2.55f, .14f);
@@ -326,23 +344,32 @@ namespace Freyja.Prototype
         {
             float height = Mathf.Clamp(Screen.height * .047f, 19, 46);
             cue ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.MiddleLeft };
-            bool slipping = wave.Slipped;
-            string action = blocked ? "Solte antes de puxar" : slipping ? "A corda escapou!" : wave.Bracing ? "Solte para firmar" : "Segure para puxar";
-            void Line(string text, IslandInput.Button key, float y, float size)
+            var (action, call) = wave.Signal switch
+            {
+                RescueWave.Cue.Slip => ("A corda escapou!", "Escapou! Na próxima, solta antes da onda!"),
+                RescueWave.Cue.Secured => ("Puxada firme!  1 de 2", "Uma foi, gênio! Falta só mais uma!"),
+                RescueWave.Cue.Wait => ("Espere a onda passar", "Espera, Nilo. Deixa a onda passar."),
+                RescueWave.Cue.Release => ("Solte agora", "Solta! Eu seguro!"),
+                _ => ("Segure para puxar", "Agora, Nilo! Puxa!")
+            };
+            if (wave.Done) action = "Puxada firme!  2 de 2";
+            else if (blocked) (action, call) = ("Solte antes de puxar", "Solta primeiro, Nilo!");
+            void Line(string text, IslandInput.Button key, float y, float size, bool command = true)
             {
                 cue.fontSize = Mathf.RoundToInt(size * .89f);
                 cue.normal.textColor = IslandUiArt.Tone(IslandUiArt.Ivory);
-                float keyWidth = KeyGlyph.Width(key, size);
-                float width = keyWidth + .4f * size + cue.CalcSize(new GUIContent(text)).x;
+                float keyWidth = command ? KeyGlyph.Width(key, size) + .4f * size : 0f;
+                float width = keyWidth + cue.CalcSize(new GUIContent(text)).x;
                 float x = (Screen.width - width) / 2;
-                KeyGlyph.Draw(new Vector2(x, y), size, key);
-                GUI.Label(new Rect(x + keyWidth + .4f * size, y - .1f * size, width, size * 1.2f), text, cue);
+                if (command) KeyGlyph.Draw(new Vector2(x, y), size, key);
+                GUI.Label(new Rect(x + keyWidth, y - .1f * size, width, size * 1.2f), text, cue);
             }
-            Line(action, IslandInput.Button.Act, Screen.height - 2.52f * height, height);
+            Line(action, IslandInput.Button.Act, Screen.height - 2.52f * height, height,
+                blocked || wave.Signal is RescueWave.Cue.Pull or RescueWave.Cue.Release);
+            if (wave.Done) return;
             if (!help) Line("Pedir ajuda a Lara", IslandInput.Button.Hint, Screen.height - 1.23f * height, height * .68f);
             else if (elapsed - Catch > 2.55f)
             {
-                string call = wave.Bracing ? "Solta! Eu seguro!" : "Agora, Nilo! Puxa!";
                 CinematicSubtitles.Draw("Lara", call, 1, 2, .14f);
             }
         }

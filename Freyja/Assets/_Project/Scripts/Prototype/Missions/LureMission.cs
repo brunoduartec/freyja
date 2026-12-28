@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Freyja.Environment;
 using UnityEngine;
+using static Freyja.Prototype.CompanionHints;
 
 namespace Freyja.Prototype.Missions
 {
@@ -20,18 +21,19 @@ namespace Freyja.Prototype.Missions
             Stall = new Vector3(393f, 8f, -2f);
         private static readonly Vector3[] Beds = { new Vector3(381.6f, 18.52f, 26.9f), new Vector3(375.4f, 18.52f, 28.6f), new Vector3(372.3f, 18.52f, 29f) };
 
-        private enum Mood { Hidden, Coming, Eating, Watching, Fleeing }
+        internal enum Mood { Hidden, Coming, Eating, Watching, Fleeing }
 
         private readonly Transform[] leaves = new Transform[3];
         private GameObject fruit, alert;
         private Mood mood;
         private int bed;
         private float alarm, until, rest, frights;
-        private bool leading, told, fromMauro, fromStall;
+        private bool leading, finished, told, fromMauro, fromStall;
 
         private LizardKeeper Keeper => Scenes.Lizard;
         private LizardPatrol Animal => Keeper.Animal;
-        private bool Wanted => Campaign.Day == 1 && !Keeper.Held && !Scenes.HasPlayed(LizardKeeper.Scene) && Scenes.Events != null &&
+        private bool HuntOpen => !finished && Campaign.Day == 1 && !Keeper.Held && !Scenes.HasPlayed(LizardKeeper.Scene);
+        private bool Wanted => HuntOpen && Scenes.Events != null &&
             Scenes.Events.LizardGarden != null && Clock.Hour >= CoastalDayNight.DayStart && Clock.Hour < CoastalDayNight.DayEnd;
         internal bool ToCompare => Dialogue.HasEntry(Page) && !Dialogue.HasEntry(Compared);
         internal bool Tempted => mood is Mood.Eating or Mood.Watching;
@@ -67,9 +69,11 @@ namespace Freyja.Prototype.Missions
                 fromStall = true;
                 TakeFruit("Uma laranja madura. Rita já anotou na conta.");
             }, reaching: true).Thing = () => oranges;
-            Spot(() => Player.position, .5f, () => leading && fruit == null && Dialogue.Has(Fruit) && Near(Middle, 3.4f) ? "Deixar a fruta" : null, Leave, reaching: true);
-            Spot(() => fruit != null ? fruit.transform.position : Vector3.down * 900f, 1.4f, () => Tempted || Keeper.Held ? null : "Recolher a fruta", PickUp, reaching: true)
-                .Thing = () => fruit != null ? fruit.transform : null;
+            Spot(() => Player.position, .5f, () => leading && fruit == null && Dialogue.Has(Fruit) && Near(Middle, Distance) ? "Deixar a fruta" : null, Leave, reaching: true).Bait = true;
+            MissionSpot pickup = Spot(() => fruit != null ? fruit.transform.position : Vector3.down * 900f, 1.4f,
+                () => Tempted || Keeper.Held ? null : "Recolher a fruta", PickUp, reaching: true);
+            pickup.Bait = true;
+            pickup.Thing = () => fruit != null ? fruit.transform : null;
             Talk("Mauro Neves", "Tem alguma fruta madura?",
                 "Leva essa laranja, chefe, imagina. Caiu hoje cedo. Se abrir perto dos canteiros, vai ter companhia. Tem um bicho que sente o cheiro de longe. Ele come a horta toda. Tudo bem.",
                 when: () => CanCarry, then: () =>
@@ -97,7 +101,7 @@ namespace Freyja.Prototype.Missions
                 Sighting, () => Campaign.Day > 1 && Campaign.Police.Present && !Dialogue.HasEntry(Sighting));
         }
 
-        private bool CanCarry => Campaign.Day == 1 && !Dialogue.Has(Fruit) && fruit == null && !Scenes.HasPlayed(LizardKeeper.Scene);
+        private bool CanCarry => HuntOpen && !Dialogue.Has(Fruit) && fruit == null;
 
         private void TakeFruit(string notice)
         {
@@ -108,29 +112,69 @@ namespace Freyja.Prototype.Missions
 
         private void Compare()
         {
-            Dialogue.OpenScreen(new PaperScreen("Registro de hoje", "Todos os nomes riscados na folha de Artur estão nesta conta.",
-                "Em terra, de manhã: 33.", "Trinta da ilha. Três do bote que a tempestade trouxe.", "Caio Marçal, no cais desde cedo.", "Partidas de hoje: nenhuma."));
+            Dialogue.OpenScreen(new PaperScreen("Manhã da chegada · Dia 1", "Todos os nomes riscados na folha de Artur estão nesta conta.",
+                "33 em terra na manhã do Dia 1.", "Trinta da ilha. Três do bote que a tempestade trouxe.", "Caio Marçal, no cais desde cedo.", "Nenhuma partida naquela manhã."));
             Dialogue.Note(Compared, false, "Registro do cais", "Armazém do cais",
-                "O registro conta em terra, hoje, a gente que Artur riscou na folha. Caio é um deles. Ninguém partiu.");
+                "Na manhã da chegada, Dia 1, o registro contou 33 em terra. Os nomes que Artur riscou na folha estão na conta, inclusive o de Caio. Ninguém partiu naquela manhã.");
         }
 
         private void Follow()
         {
-            if (!leading)
-            {
-                if (Scenes.HasPlayed(LizardKeeper.Scene) || Campaign.Day != 1) Dialogue.SetLead(Lead, null);
-                return;
-            }
-            Dialogue.SetLead(Lead, fruit != null || Dialogue.Has(Fruit)
-                ? "Deixar a fruta entre os canteiros, ao lado da casa dos Neves, e chegar por trás enquanto o lagarto come."
+            if (!leading) return;
+            Dialogue.SetLead(Lead, fruit != null
+                ? "Esperar longe da fruta e chegar por trás enquanto o lagarto come. Parar quando levantar a cabeça."
+                : Dialogue.Has(Fruit) ? "Deixar a fruta entre os canteiros, ao lado da casa dos Neves, e me afastar."
                 : told ? "O lagarto foge de quem chega direto. Conseguir uma fruta madura com Mauro ou na banca da venda." : null);
         }
 
-        internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : fruit != null || Dialogue.Has(Fruit)
-            ? CompanionHints.Make("M02-isca", CompanionHints.Says("Lara", "Larga a fruta no meio dos canteiros e sai. Ele levantou a cabeça? Vira estátua."),
-                CompanionHints.Says("Breno", "Por trás e andando. Bicho escuta corrida. E barriga roncando. Eu fico aqui."))
-            : CompanionHints.Make("M02-fruta", CompanionHints.Says("Breno", "Ele foge da gente, não de comida. Respeito. O Mauro tem fruta, a venda também."),
-                CompanionHints.Says("Lara", "A mordida naquela fruta diz do que ele gosta. Bicho mais sincero que a vila."));
+        internal Hint GardenHint
+        {
+            get
+            {
+                if (!leading || !Wanted) return null;
+                bool carrying = Dialogue.Has(Fruit);
+                if (!carrying && fruit == null && !told && !Near(Middle, 12f)) return null;
+                return HuntHint(mood, carrying, fruit != null, fruit != null && Near(fruit.transform.position, Distance));
+            }
+        }
+
+        internal static Hint HuntHint(Mood state, bool carrying, bool placed, bool close)
+        {
+            if (!placed) return carrying ? PlaceFruit : FindFruit;
+            return state switch
+            {
+                Mood.Coming => Coming,
+                Mood.Eating => Approach,
+                Mood.Watching => Freeze,
+                Mood.Fleeing => Fled,
+                _ => close ? BackAway : Wait
+            };
+        }
+
+        private static readonly Hint FindFruit = Make("M02-fruta", Says(Breno, "Pede uma fruta pro Mauro ou pega uma na banca da venda."),
+            Says(Breno, "Com uma fruta do Mauro eu aposto que ele sai do canteiro."),
+            Says(Lara, "E se a gente desse uma olhada na banca de frutas?"));
+        private static readonly Hint PlaceFruit = Make("M02-isca", Says(Lara, "Deixa a fruta na horta dos Neves e dá uns passos pra trás."),
+            Says(Breno, "Põe a fruta entre os canteiros dos Neves, Nilão."),
+            Says(Lara, "Vai deixar a fruta lá ou esperar ela virar suco na bolsa?"));
+        private static readonly Hint BackAway = Make("M02-afastar", Says(Breno, "Afasta mais um pouco da fruta, sem correr."),
+            Says(Lara, "Dá espaço, gênio. Ele tá de olho na fruta."),
+            Says(Breno, "Daqui ele sente o cheiro da gente também. Mais pra trás."));
+        private static readonly Hint Wait = Make("M02-espera", Says(Lara, "Espera aí. Deixa ele sair do canteiro."),
+            Says(Breno, "Agora espera. Eu sei, também tô com fome."),
+            Says(Lara, "A fruta tá lá. Vamos ver quanto tempo ele aguenta."));
+        private static readonly Hint Coming = Make("M02-cheiro", Says(Lara, "Espera ele começar a comer antes de chegar perto."),
+            Says(Breno, "Ele vem vindo! Espera, Nilão. Deixa ele dar uma mordida."),
+            Says(Lara, "Olha o focinho dele. Já sentiu o cheiro."));
+        private static readonly Hint Approach = Make("M02-comendo", Says(Breno, "Vai por trás, andando. Se ele olhar, para."),
+            Says(Lara, "Ele tá comendo. Agora, por trás, sem correr."),
+            Says(Breno, "Vai devagar. Bicho escuta corrida. E barriga roncando."));
+        private static readonly Hint Freeze = Make("M02-alerta", Says(Lara, "Fica parado até ele voltar a comer."),
+            Says(Breno, "Parado, Nilão! Ele levantou a cabeça."),
+            Says(Lara, "Ele tá olhando. Vira estátua."));
+        private static readonly Hint Fled = Make("M02-fuga", Says(Breno, "Afasta da fruta e espera ele voltar. Nada de correr."),
+            Says(Lara, "Fugiu! Deixa a fruta lá e dá espaço pra ele voltar."),
+            Says(Breno, "Ele mudou de canteiro. A fruta ainda tá lá."));
 
         // A isca
 
@@ -156,10 +200,11 @@ namespace Freyja.Prototype.Missions
 
         private void Update()
         {
-            if (Board.Paused || Scenes.IsPlaying || Animal == null) return;
+            if (leading && Keeper.Held) FinishHunt();
+            if (finished || Board.Paused || Scenes.IsPlaying || Animal == null) return;
             if (Wanted != leading)
             {
-                if (leading) Stop();
+                if (leading) FinishHunt();
                 else Begin();
             }
             if (!leading) return;
@@ -297,8 +342,12 @@ namespace Freyja.Prototype.Missions
             Follow();
         }
 
-        private void Stop()
+        internal void FinishHunt()
         {
+            if (finished) return;
+            finished = true;
+            Dialogue.CloseLead(Lead);
+            if (!leading) return;
             leading = false;
             alert.SetActive(false);
             if (fruit != null) Destroy(fruit);
@@ -309,7 +358,6 @@ namespace Freyja.Prototype.Missions
                 Keeper.Shy = null;
                 Animal.Release();
             }
-            Follow();
         }
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals

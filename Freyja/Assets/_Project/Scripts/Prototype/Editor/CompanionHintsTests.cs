@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Freyja.NpcScheduling;
+using Freyja.Prototype.Missions;
 using NUnit.Framework;
 using Hint = Freyja.Prototype.CompanionHints.Hint;
 using Known = Freyja.Prototype.CompanionHints.Known;
 using Line = Freyja.Prototype.CompanionHints.Line;
+using Mood = Freyja.Prototype.Missions.LureMission.Mood;
 using Step = Freyja.Prototype.FirstMission.Step;
 
 namespace Freyja.Prototype.Tests
@@ -84,6 +86,23 @@ namespace Freyja.Prototype.Tests
             Assert.That(Direction(Step.Harbour), Does.Contain("cais"));
         }
 
+        [TestCase("Píer", "vida_carga", "píer")]
+        [TestCase("Armazém do cais", "vida_carga", "caixas")]
+        [TestCase("Armazém do cais", "vida_lista", "lista")]
+        [TestCase("Cais", "vida_carga", "Armazém")]
+        [TestCase("Casa dos Pires", null, "Casa dos Pires")]
+        public void NunoDirectionsFollowHisPositionEvenBeforeNine(string place, string task, string detail)
+        {
+            var known = new Known { Mission = Step.Nuno, Hour = 8f, FirstDay = true, Nuno = (place, task) };
+            Hint hint = CompanionHints.For(known);
+            Assert.IsTrue(hint.DirectionFirst);
+            Assert.That(hint.Direction.Text, Does.Contain(detail).And.Contain("casaco vermelho").And.Contain("Nuno"));
+            Assert.LessOrEqual(hint.Direction.Text.Length, 64);
+            Assert.That(hint.Remarks[0].Text, Does.Contain("Artur"));
+            known.PatrolNear = true;
+            Assert.That(CompanionHints.For(known).Key, Is.EqualTo("patrulha"));
+        }
+
         [Test]
         public void SearchHintsFollowWhatNiloFound()
         {
@@ -122,6 +141,53 @@ namespace Freyja.Prototype.Tests
             Assert.That(CompanionHints.For(known).Direction.Text, Does.Contain("ouve a Rosa"));
             known.CaioOnNames = true;
             Assert.That(CompanionHints.For(known).Direction.Text, Does.Contain("você escolhe"));
+        }
+
+        [Test]
+        public void HuntFollowsTheFruitAndAnimalEvenWithoutCaio()
+        {
+            Known known = Searching();
+            known.Trail = true;
+            known.Own = CompanionHints.Make("outra", CompanionHints.Says("Lara", "Outro assunto."));
+            foreach (var (state, carrying, placed, close, direction) in new[]
+            {
+                (Mood.Hidden, false, false, false, "Mauro"),
+                (Mood.Hidden, true, false, false, "horta"),
+                (Mood.Hidden, false, true, true, "Afasta"),
+                (Mood.Hidden, false, true, false, "Espera"),
+                (Mood.Coming, false, true, false, "começar a comer"),
+                (Mood.Eating, false, true, true, "por trás"),
+                (Mood.Watching, false, true, true, "parado"),
+                (Mood.Fleeing, false, true, true, "voltar"),
+                (Mood.Fleeing, true, false, false, "horta")
+            })
+            {
+                known.Garden = LureMission.HuntHint(state, carrying, placed, close);
+                foreach (bool heard in new[] { false, true })
+                {
+                    known.CaioOnLizard = heard;
+                    Hint hint = CompanionHints.For(known);
+                    Assert.That(hint.Direction.Text, Does.Contain(direction), hint.Key);
+                    Assert.That(hint.Remarks.Length, Is.EqualTo(2));
+                    foreach (Line line in Lines(hint)) Assert.That(line.Text, Does.Not.Contain("Caio").And.Length.LessThanOrEqualTo(64));
+                }
+            }
+        }
+
+        [Test]
+        public void CaptureAndDawnRetireTheBaitHint()
+        {
+            Known known = Searching();
+            known.Garden = LureMission.HuntHint(Mood.Eating, false, true, true);
+            known.Carrying = true;
+            Assert.That(CompanionHints.For(known).Direction.Text, Does.Contain("folha"));
+            known.Carrying = false;
+            known.Escaped = true;
+            Assert.That(CompanionHints.For(known).Direction.Text, Does.Contain("voltou"));
+            known.Escaped = false;
+            known.FirstDay = false;
+            known.Lead = "O lagarto foi visto perto da cisterna.";
+            Assert.That(CompanionHints.For(known).Direction.Text, Is.EqualTo(known.Lead));
         }
 
         [Test]

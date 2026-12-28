@@ -479,6 +479,8 @@ namespace Freyja.Prototype
         {
             motor.Running = false;
             motor.Folded = motor.Broken = true;
+            // Só a tempestade tem vento próprio. Pular a abertura não pode levá-lo para o resgate.
+            motor.Gale = Vector3.zero;
             motor.Smoke(smoke, 6f);
         }
 
@@ -520,7 +522,6 @@ namespace Freyja.Prototype
             if (lantern != null) lantern.enabled = true;
             hull.sharedMesh = damagedHull;
             BreakMotor(1f);
-            motor.Gale = Vector3.zero;
             foreach (BoatPassenger passenger in passengers) passenger.Brace = 0f;
             Sail(0f);
             if (ambience != null) ambience.Stop();

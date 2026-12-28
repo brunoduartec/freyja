@@ -26,6 +26,7 @@ namespace Freyja.Prototype
 
         private HudPlate actionPlate, noticePlate, placePlate;
         private Shortcut notebookShortcut, inventoryShortcut, hintShortcut;
+        private FirstRain firstRain;
         private SunDial dial;
         private CrabCounter crabs;
         private MissionHud missions;
@@ -163,9 +164,11 @@ namespace Freyja.Prototype
             missions.Refresh(dialogue != null ? dialogue.Missions : null, exploring, building != null);
 
             if (dialogue == null) return;
-            notebookShortcut.Refresh(exploring, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
-            inventoryShortcut.Refresh(exploring, dialogue.AudioInventory, dialogue.InventoryCount);
-            hintShortcut.Refresh(exploring && dialogue.OffersHints, dialogue.HintAsked, 0);
+            if (firstRain == null && dialogue.Missions != null) firstRain = dialogue.Missions.GetComponent<FirstRain>();
+            bool shortcuts = exploring && (firstRain == null || !firstRain.Calling);
+            notebookShortcut.Refresh(shortcuts, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
+            inventoryShortcut.Refresh(shortcuts, dialogue.AudioInventory, dialogue.InventoryCount);
+            hintShortcut.Refresh(shortcuts && dialogue.OffersHints, dialogue.HintAsked, 0);
         }
 
         // O contorno cheio segue a placa; o fraco mostra o resto que dá para usar por perto.

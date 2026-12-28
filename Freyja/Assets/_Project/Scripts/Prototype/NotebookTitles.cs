@@ -81,6 +81,7 @@ namespace Freyja.Prototype
             ["CrabPlea"] = "Os caranguejos de Tomás",
             ["HatOrigin"] = "De onde veio o chapéu",
             ["E05"] = "O visto no aviso",
+            ["VistoLuana"] = "A letra do pai de Luana",
             ["TiraAzul"] = "Ivo parou a obra",
             ["C06"] = "O lagarto e Artur",
             ["C06b2"] = "O lagarto e Luana",

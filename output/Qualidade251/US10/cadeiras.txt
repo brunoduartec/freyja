@@ -1,0 +1,21 @@
+## três perdas, uma pulada e uma reiniciada
+s_Raul antes: porta à vista, banco -; iniciou=True
+  s_Raul0 2.20s porta oculta, banco -
+  s_Raul1 4.60s porta oculta, banco -
+  s_Raul2 6.10s porta oculta, banco -
+s_Raul depois: porta à vista, banco -; livre=True exploração=True
+s_Lidia antes: porta à vista, banco -; iniciou=True
+  s_Lidia0 2.21s porta oculta, banco -
+  s_Lidia1 4.61s porta oculta, banco -
+  s_Lidia2 6.10s porta oculta, banco -
+s_Lidia depois: porta à vista, banco -; livre=True exploração=True
+s_Marina antes: porta à vista, banco à vista; iniciou=True
+  s_Marina0 2.21s porta oculta, banco oculto
+  s_Marina1 4.60s porta oculta, banco oculto
+  s_Marina2 6.10s porta oculta, banco oculto
+s_Marina depois: porta à vista, banco à vista; livre=True exploração=True
+s_Meio antes: porta à vista, banco à vista; iniciou=True
+  s_Meio0 1.51s porta oculta, banco oculto
+s_Meio depois: porta à vista, banco à vista; livre=True exploração=True
+reinicia no meio da cena: True
+  no meio: porta oculta, banco oculto

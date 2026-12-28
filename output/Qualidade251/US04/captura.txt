@@ -1,0 +1,11 @@
+etapa=Done livre=True D1 12.21 pos=(371.50, 0.93, -44.50) panel=None E15=False ação= alvo= uso=Conversar com Breno fruta=0 chão=False ativo=True estado=Hidden dica=- tarefas=M01_Degrau
+sem Caio D1 12.22 pos=(379.80, 18.54, 28.50) panel=None E15=True ação= alvo= uso=Deixar a fruta fruta=1 chão=False ativo=True estado=Hidden dica=M02-isca tarefas=M01_Degrau,M02
+isca D1 12.23 pos=(379.80, 18.54, 28.50) panel=None E15=True ação= alvo= uso=Recolher a fruta fruta=0 chão=True ativo=True estado=Hidden dica=M02-afastar tarefas=M01_Degrau,M02
+espera D1 12.23 pos=(374.00, 18.54, 26.70) panel=None E15=True ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Hidden dica=M02-espera tarefas=M01_Degrau,M02
+fuga simulada D1 12.25 pos=(374.00, 18.54, 26.70) panel=None E15=True ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Fleeing dica=M02-fuga tarefas=M01_Degrau,M02
+estado D1 12.25 pos=(374.00, 18.54, 26.70) panel=None E15=True ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Fleeing dica=M02-fuga tarefas=M01_Degrau,M02
+estado D1 12.27 pos=(374.00, 18.54, 26.70) panel=None E15=True ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Hidden dica=M02-espera tarefas=M01_Degrau,M02
+estado D1 12.29 pos=(374.00, 18.54, 26.70) panel=None E15=True ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Coming dica=M02-cheiro tarefas=M01_Degrau,M02
+estado D1 12.34 pos=(374.00, 18.54, 26.70) panel=None E15=True ação= alvo= uso=Conversar com Lara fruta=0 chão=True ativo=True estado=Eating dica=M02-comendo tarefas=M01_Degrau,M02
+ao lado D1 12.35 pos=(380.36, 18.54, 29.05) panel=None E15=True ação= alvo= uso=Pegar o lagarto fruta=0 chão=True ativo=True estado=Eating dica=M02-comendo tarefas=M01_Degrau,M02
+captura=True origem Mauro=True fim=True D1 12.36 pos=(378.30, 18.54, 28.30) panel=None E15=True ação=Examinar rastro alvo=Rastro_Lagarto (UnityEngine.Transform) uso=Conversar com Mauro Neves fruta=0 chão=False ativo=False estado=Eating dica=- tarefas=M01_Degrau,lagarto

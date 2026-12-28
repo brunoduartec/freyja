@@ -1,0 +1,47 @@
+## ronda, alerta, perseguição, busca e captura, código final
+Dia 2 às 8.0h em 11 s; perda=Raul Marçal; tarefas=M01_Degrau=Buscar a cunha de Ivo com Mauro, na horta, ou na mesa da casa dele. ; luto=Nina perdeu o pai. Ver como ela está, perto da escadaria do largo. ; campanha=O lagarto foi visto perto da cisterna. Alguém precisa dele hoje. ; M04=Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas. ; PatrulhaNoCais=Espere a dupla passar ou vá pelos fundos até a escola.
+dupla: (367.4, 1.7, -47.1) e (366.9, 1.5, -47.7) modo=Patrol ronda=Village Nilo (361.8, 2.6, -35.2)
+saíram da parada em 10 s; parou=True
+diferença de fase a cada 1/3 s: 0.10 0.12 0.13 0.15 0.16 0.17 0.18 0.19 0.20 0.21 0.21 0.22 0.22
+ronda0 Patrol fase 0.72/0.94 olhar 100/116 pés 0.30·0.15 / 0.10·0.15 dist 1.0
+ronda1 Patrol fase 0.16/0.39 olhar 96/102 pés 0.14·0.31 / 0.11·0.10 dist 1.0
+ronda2 Patrol fase 0.60/0.83 olhar 79/90 pés 0.27·0.14 / 0.17·0.11 dist 1.0
+ronda3 Patrol fase 0.05/0.29 olhar 66/94 pés 0.14·0.26 / 0.09·0.18 dist 1.0
+Nilo a 5.8 m, em (384.8, 1.3, -37.4)
+→ Suspect após 0.02 s fase 0.07/0.31 olhar 68/93 pés 0.14·0.26 / 0.08·0.15 dist 1.0
+alerta fase 0.29/0.52 olhar 98/90 pés 0.15·0.15 / 0.09·0.09 dist 1.0
+→ Chase após 1.05 s fase 0.47/0.71 olhar 99/92 pés 0.15·0.15 / 0.09·0.09 dist 1.0
+corre0 fase 0.91/0.13 olhar 95/102 pés 0.20·0.40 / 0.06·0.53 dist 1.2 até Nilo 4.6
+corre1 fase 0.16/0.38 olhar 94/110 pés 0.14·0.63 / 0.25·0.23 dist 1.2 até Nilo 4.0
+corre2 fase 0.44/0.66 olhar 103/109 pés 0.40·0.21 / 0.53·0.09 dist 1.2 até Nilo 3.3
+corre3 fase 0.54/1.00 olhar 101/91 pés 0.15·0.14 / 0.12·0.40 dist 0.4 até Nilo 3.2
+corre4 fase 0.73/0.21 olhar 101/91 pés 0.49·0.17 / 0.09·0.51 dist 0.3 até Nilo 2.7
+corre5 fase 0.01/0.47 olhar 87/98 pés 0.13·0.54 / 0.33·0.16 dist 0.3 até Nilo 2.0
+Nilo some de vista (teleporte)
+→ Search após 1.13 s fase 0.11/0.56 olhar 82/105 pés 0.12·0.46 / 0.28·0.09 dist 0.3
+busca0 fase 0.29/0.72 olhar 72/120 pés 0.15·0.25 / 0.21·0.09 dist 0.3 parados=False
+busca1 fase 0.77/0.10 olhar 56/134 pés 0.28·0.16 / 0.09·0.09 dist 0.6 parados=False
+busca2 fase 0.23/0.28 olhar 92/100 pés 0.15·0.16 / 0.08·0.09 dist 1.4 parados=True
+busca3 fase 0.42/0.47 olhar 134/57 pés 0.15·0.15 / 0.09·0.09 dist 1.4 parados=True
+busca4 fase 0.60/0.66 olhar 138/52 pés 0.15·0.15 / 0.09·0.09 dist 1.4 parados=True
+busca5 fase 0.79/0.84 olhar 99/90 pés 0.15·0.15 / 0.09·0.09 dist 1.4 parados=True
+busca6 fase 0.98/0.03 olhar 58/132 pés 0.15·0.15 / 0.08·0.10 dist 1.4 parados=True
+busca7 fase 0.16/0.21 olhar 63/129 pés 0.15·0.15 / 0.08·0.09 dist 1.4 parados=True
+busca8 fase 0.34/0.40 olhar 105/86 pés 0.15·0.15 / 0.09·0.09 dist 1.4 parados=True
+→ Patrol após 5.00 s fase 0.66/0.71 olhar 138/51 pés 0.15·0.15 / 0.09·0.09 dist 1.4
+depois: Patrol fase 0.66/0.71 olhar 138/51 pés 0.15·0.15 / 0.09·0.09 dist 1.4
+volta à ronda fase 0.77/0.90 olhar 68/89 pés 0.28·0.16 / 0.11·0.13 dist 1.4
+Nilo a 7.1 m, em (388.2, 2.8, -28.2)
+→ Patrol após 0.00 s; Nilo (388.2, 2.8, -28.2)
+→ Suspect após 0.01 s; Nilo (388.2, 2.8, -28.2)
+→ Chase após 1.05 s; Nilo (388.2, 2.8, -28.2)
+→ Recovery após 1.33 s; Nilo (361.8, 2.6, -35.2)
+capturado=True levado a (361.8, 2.6, -35.2) (rua), a 27 m de onde foi pego; dupla em (408.6, 7.1, -5.1)
+
+## distância entre os dois em fugas andando
+andou 31.1 m em 3.0 s; chegou=False em rua (361.8, 2.6, -35.2)
+fuga 0: perseguição 3.0 s, dupla a no mínimo 0.99 m em (380.8, 1.7, -41.8); abaixo de 0,45 m por 0.00 s, de 0,6 m por 0.00 s; erro médio do compasso 0.10; fim Recovery
+andou 51.2 m em 2.0 s; chegou=False em rua (361.8, 2.6, -35.2)
+fuga 1: perseguição 1.9 s, dupla a no mínimo 1.12 m em (397.4, 7.0, -8.2); abaixo de 0,45 m por 0.00 s, de 0,6 m por 0.00 s; erro médio do compasso 0.04; fim Recovery
+fuga 2: sem perseguição (Patrol) dupla em (417.1, 4.6, -16.4)
+fuga 3: sem perseguição (Patrol) dupla em (389.5, 7.1, 2.0)

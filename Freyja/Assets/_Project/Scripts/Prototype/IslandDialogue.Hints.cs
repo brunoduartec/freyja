@@ -1,3 +1,5 @@
+using Freyja.Prototype.Missions;
+using Freyja.NpcScheduling.Unity;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -20,9 +22,19 @@ namespace Freyja.Prototype
         /// <summary>Cresce ou muda sempre que Nilo descobre algo ou chega a um lugar novo.</summary>
         internal Vector3Int Progress => new Vector3Int(notebook.Count, visitedPlaces.Count, leads.Count);
 
+        // Nuno pode deixar o píer antes das nove. O lugar real vem antes do turno na agenda.
+        private (string Place, string Task) NunoNow()
+        {
+            if (nuno == null) return default;
+            string place = BuildingReveal.At(nuno.position)?.DisplayName ?? FindNearestLandmark(nuno.position).Name;
+            string task = nuno.TryGetComponent(out NpcActivityController routine) ? routine.CurrentIntent?.TargetId : null;
+            return (place, task);
+        }
+
         internal CompanionHints.Known Hints(float hour) => new CompanionHints.Known
         {
             Mission = MissionStep,
+            Nuno = MissionStep == FirstMission.Step.Nuno ? NunoNow() : default,
             Hour = hour,
             FirstDay = Today(1),
             PageDropped = cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"),
@@ -31,6 +43,7 @@ namespace Freyja.Prototype
             CaioOnNames = Knows(EntryId.CaioSentAway),
             RosaOnGarden = Knows(EntryId.RosaGarden),
             Trail = HasEntry("E15"),
+            Garden = Missions?.Get<LureMission>()?.GardenHint,
             CaioOnLizard = Knows(EntryId.CaioLizard),
             CarryingLunch = Lunch != null && Lunch.Carrying,
             Carrying = CarryingLizard,

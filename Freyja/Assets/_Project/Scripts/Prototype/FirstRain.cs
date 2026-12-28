@@ -43,6 +43,7 @@ namespace Freyja.Prototype
         private float time, lastTalk;
         private int calls;
         private bool invited, repeated;
+        internal bool Calling => phase == Phase.Running && (calls == 0 || calls == 1 && scenes.Voice.Spoken != null);
 
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight current)
         {
@@ -109,9 +110,8 @@ namespace Freyja.Prototype
                 phase = Phase.Over;
                 return;
             }
-            HeavyRain.Shared().Raining = true;
-            // A chuva da chegada (spec 246) já cai desde a abertura: uma emenda na outra.
             var arrival = FindFirstObjectByType<ArrivalRain>();
+            HeavyRain.Shared().BeginShower(arrival != null);
             if (arrival != null) arrival.YieldToStorm();
             if (TryGetComponent(out FirstMissionGuide guide)) guide.LeavePier();
             FreyjaAudio.Play("Trovao_Rumor", AudioBus.Ambient, .8f, .08f, 0f, 0f);

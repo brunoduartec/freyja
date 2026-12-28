@@ -13,6 +13,8 @@ namespace Freyja.Prototype
         public float Phase { get; private set; }
         public int Pulls { get; private set; }
         public bool Slipped { get; private set; }
+        public enum Cue { Pull, Release, Wait, Secured, Slip }
+        public Cue Signal { get; private set; }
         public bool Done => Pulls == 2;
         public bool Bracing => Phase >= Warning || grip >= GripTime;
         public float Effort => Mathf.Clamp01(grip / GripTime);
@@ -29,6 +31,7 @@ namespace Freyja.Prototype
                 if (Phase < Surge && next >= Surge)
                 {
                     Slipped = held;
+                    Signal = held ? Cue.Slip : grip >= GripTime ? Cue.Secured : Cue.Wait;
                     if (held) Pulls = Mathf.Max(0, Pulls - 1);
                     else if (grip >= GripTime) Pulls++;
                     grip = 0;
@@ -38,6 +41,8 @@ namespace Freyja.Prototype
                 Phase = 0;
                 Slipped = false;
             }
+            if (Phase < Surge)
+                Signal = !Bracing ? Cue.Pull : held ? Cue.Release : Cue.Wait;
         }
     }
 }

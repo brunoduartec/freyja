@@ -1,0 +1,22 @@
+## discussão pulada, horas avançadas pelo relógio
+resgate montado em 2.1 s; op=True
+aviso: painel=Inspection ampliada=True
+discussão pulada em 1.4 s; conversa com ninguém
+8.0h no píer: Lara: O Nuno tá de casaco vermelho no Armazém, junto das caixas.   || Nuno Pires (374.2, 2.0, -37.3) Armazém do cais tarefa=vida_carga || Lara a 1 m
+  sem pedir, 0.0 s depois: Lara: O Nuno tá de casaco vermelho no Armazém, junto das caixas.
+  sem pedir, 0.8 s depois: Lara: Aposto que o Artur anota até espirro naquele caderno.
+9.6h no píer: Lara: O Nuno tá de casaco vermelho no Armazém, junto das caixas.   || Nuno Pires (374.8, 2.0, -36.6) Armazém do cais tarefa=vida_carga || Lara a 1 m
+11.0h no píer: -   || Nuno Pires (374.8, 2.0, -36.6) Armazém do cais tarefa=vida_carga || Lara a 1 m
+Nilo em Padaria (410, 4, -18)
+12.4h no largo: -   || Nuno Pires (374.8, 2.0, -36.6) Armazém do cais tarefa=vida_carga || Lara a 56 m
+14.5h no largo: -   || Nuno Pires (373.7, 2.0, -36.0) Armazém do cais tarefa=vida_lista || Lara a 56 m
+16.6h no largo: Lara: Nuno, de casaco vermelho. Tá com a lista no Armazém do cais.   || Nuno Pires (373.7, 2.0, -36.0) Armazém do cais tarefa=vida_lista || Lara a 2 m
+
+## longe dos amigos e no largo
+resgate montado em 2.7 s; op=True
+aviso: painel=Inspection ampliada=True
+discussão pulada em 1.4 s; conversa com ninguém
+8.0h longe dos amigos [rua]: Lara: Procura o casaco vermelho do Nuno entre o píer e o Armazém.   || Nuno Pires (369.3, 2.0, -43.1) rua tarefa=vida_carga || amigo mais perto a 2 m, etapa Nuno
+amigos chegaram em 0.0 s
+8.1h no largo, com os amigos [rua]: -   || Nuno Pires (373.3, 2.0, -39.0) Armazém do cais tarefa=vida_carga || amigo mais perto a 2 m, etapa Nuno
+14.6h no largo, depois do turno [rua]: -   || Nuno Pires (373.4, 2.0, -38.8) Armazém do cais tarefa=vida_lista || amigo mais perto a 2 m, etapa Nuno

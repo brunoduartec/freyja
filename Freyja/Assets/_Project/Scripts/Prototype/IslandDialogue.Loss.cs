@@ -15,7 +15,7 @@ namespace Freyja.Prototype
         {
             "Raul Marçal" => ("a Nina", "Nina perdeu o pai. Ver como ela está, perto da escadaria do largo."),
             "Lídia Pires" => ("a Bia", "Bia perdeu a mãe. Ver como ela está, no salão comunitário."),
-            "Marina Costa" => ("a Inês", "Inês perdeu Marina. Ver como ela está, em casa, a leste do largo."),
+            "Marina Costa" => ("a Inês", "Inês perdeu Marina. Ver como ela está. Ela faz visitas a domicílio."),
             "Teresa Faria" => ("a Clara", "Clara perdeu a mãe. Ver como ela está."),
             "Clara Faria" => ("a Teresa", "Teresa perdeu a filha. Ver como ela está."),
             "Joana Nogueira" => ("o Bento", "Bento perdeu Joana. Ver como ele está."),
@@ -24,6 +24,28 @@ namespace Freyja.Prototype
 
         /// <summary>Quem morreu ontem, ou nulo.</summary>
         private string LostYesterday => notebook.Find(entry => entry.Id == "morte_" + (StoryDay - 1))?.Source;
+
+        private Resident NurseOnVisit => HasLead(LossLead) && LostYesterday == "Marina Costa"
+            ? FindResident("Inês Costa") : null;
+
+        // A enfermeira muda de casa durante o dia. Conferir ao abrir o caderno e ao bater, sem mudar a ordem dos passos.
+        private static string NurseLocation(Resident nurse)
+        {
+            if (nurse.Anchor == null || !nurse.Anchor.gameObject.activeInHierarchy) return null;
+            var position = nurse.Anchor.position;
+            return BuildingReveal.At(position)?.DisplayName ?? FindNearestLandmark(position).Name;
+        }
+
+        private void RefreshNurseVisit()
+        {
+            if (NurseOnVisit is not { } nurse) return;
+            string where = NurseLocation(nurse);
+            if (where == null) return;
+            string next = where == "Casa dos Costa" ? "Passar em casa, a leste do largo."
+                : HouseAccess.IsPrivate(where) ? "Bater à porta da " + where + "."
+                : "Procurá-la por aqui · " + where;
+            leads[leads.FindIndex(lead => lead.Scene == LossLead)] = (LossLead, "Inês perdeu Marina. Ver como ela está. " + next);
+        }
 
         /// <summary>Quem não é da família também sente a falta, uma vez, na manhã seguinte.</summary>
         internal static string Remembrance(string name, string victim) => (name, victim) switch

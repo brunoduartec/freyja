@@ -13,7 +13,7 @@ namespace Freyja.Prototype
     {
         internal enum Panel { None, Title, Pause, Settings, Leave, Inspection, Delivery, DayEnd }
 
-        private const string BoardingNotice = "A passagem de Ivo está prevista no próximo barco do continente.";
+        private const string BoardingNotice = "A passagem de Ivo está prevista no próximo barco do continente. Há uma marca a tinta sob o texto.";
         private const string NoticeText = "Passageiro: Ivo Batista\nEmbarque: próximo barco do continente";
         private const string VolumePreference = "freyja.volume";
         private const string SubtitlePreference = "freyja.subtitleScale";
@@ -98,7 +98,7 @@ namespace Freyja.Prototype
                 if (session == null || !session.IsCaptured || session.IsModalOpen || player == null) return null;
                 ReadableClue clue = ClueInReach;
                 if (clue == null && !NoticeInReach) return null;
-                if (dialogue != null && dialogue.TaskNearer(clue != null ? clue.transform.position : boardingNotice.position)) return null;
+                if (dialogue != null && dialogue.TaskNearer(clue != null ? clue.transform.position : boardingNotice.position, clue?.Id)) return null;
                 return clue != null ? clue.Action : "Examinar aviso de embarque";
             }
         }
@@ -408,13 +408,27 @@ namespace Freyja.Prototype
             GUILayout.Space(12);
             IslandUiArt.Fill(GUILayoutUtility.GetRect(120, 1, GUILayout.ExpandWidth(true)), IslandUiArt.Blue);
             GUILayout.Space(20);
+            Rect tick = default;
             if (reading != null) DrawClueLines();
-            else GUILayout.Label(NoticeText, enlarged ? largeLine : paperLine);
+            else
+            {
+                GUILayout.Label(NoticeText, enlarged ? largeLine : paperLine);
+                tick = GUILayoutUtility.GetRect(10f, enlarged ? 44f : 34f, GUILayout.ExpandWidth(true));
+            }
             GUILayout.FlexibleSpace();
             if (!enlarged) DrawButton("Leitura ampliada", () => enlarged = true, true);
             GUILayout.Space(8);
             DrawButton("Voltar", () => Close(), true);
             GUILayout.EndArea();
+            if (tick.height > 1f) DrawTick(new Vector2(bounds.x + 34 + tick.xMax, bounds.y + 36 + tick.yMax - 5f), tick.height - 12f);
+        }
+
+        // Fora da área da página: dentro dela, o giro de cada traço giraria junto o deslocamento e jogaria o visto para fora da tela.
+        private static void DrawTick(Vector2 corner, float size)
+        {
+            Vector2 tip = corner - Vector2.right * size;
+            IslandDialogue.DrawInkLine(tip - new Vector2(.36f, .42f) * size, tip, 3f, IslandUiArt.Blue);
+            IslandDialogue.DrawInkLine(tip, tip + new Vector2(.82f, -1f) * size, 3f, IslandUiArt.Blue);
         }
 
         private void DrawClueLines()
