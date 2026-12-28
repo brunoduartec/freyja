@@ -107,7 +107,8 @@ namespace Freyja.Prototype
                 return;
             }
             if (Day > Campaign.LastDay || scenes.IsPlaying) return;
-            if (remark != null && SunUp && scenes.Free)
+            // Escondida da dupla no cais, Lara espera para falar de quem ficou.
+            if (remark != null && SunUp && scenes.Free && !panels.Dialogue.HasLead(CinematicDirector.PierLead))
             {
                 scenes.Voice.Say("Lara", remark);
                 remark = null;
