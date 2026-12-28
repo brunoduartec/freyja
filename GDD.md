@@ -88,10 +88,10 @@ Fatos aprovados junto: o recibo dos Seixas está atrás da pedra clara da cister
 
 ### A dupla do continente
 
-Implementado em 27/12 pela [spec 249](specs/249-fuga-na-ilha/spec.md), com modelos provisórios. Na primeira noite, Lara e Breno dormem no bote. No dia 2, os dois policiais do hotel desembarcam e andam sempre juntos até o quarto amanhecer.
+Implementado em 27/12 pela [spec 249](specs/249-fuga-na-ilha/spec.md), com modelos provisórios. Na primeira noite, Lara e Breno dormem sobre uma colcha no bote. Ao amanhecer, o trio deixa o cais e se esconde junto à varanda antes de a lancha atracar. No dia 2, os dois policiais do hotel desembarcam e andam sempre juntos até o quarto amanhecer.
 
 - **Ronda.** No dia 2 passam pela vila, encosta e praia. No dia 3, das 9h às 13h, esperam o barco de mantimentos no píer. Nuno ou Lídia podem antecipar essa espera. Param para interrogar, e dá para ouvir de longe o que o morador responde.
-- **Fuga.** Ao ver Nilo, um aponta antes da corrida. Esquinas, casas amigas, escola, salão, mina e os caixotes do cais escondem o trio. A captura devolve os três ao último abrigo, sem perder itens nem pistas.
+- **Fuga.** Ao ver Nilo, um aponta antes da corrida. Esquinas, casas amigas, escola, salão, mina e os caixotes da varanda escondem o trio. A captura devolve os três ao último abrigo, sem perder itens nem pistas.
 - **Desafios.** A dupla se afasta dos lugares em que uma missão está em curso. Os caranguejos só começam com a praia livre.
 - **Contagem.** São 31 em terra na primeira manhã, 33 com Lara e Breno e 35 com a dupla, menos as mortes. A partida desconta dois.
 - **Partida.** Vítor ou André contam do bote que viram na costa oposta dez dias antes. Os dois saem de lancha antes da travessia.

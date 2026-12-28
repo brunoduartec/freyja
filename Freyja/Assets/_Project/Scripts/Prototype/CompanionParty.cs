@@ -150,6 +150,7 @@ namespace Freyja.Prototype
             if (player == null && !panels.Player.TryGetComponent(out player)) return;
 
             Vector3 nilo = player.transform.position;
+            if (takingCover && (nilo - PoliceDock.Cover).sqrMagnitude > .36f) takingCover = false;
             bool moved = cut || hasLast && (nilo - lastNilo).sqrMagnitude > Leap * Leap;
             lastNilo = nilo;
             hasLast = true;
@@ -201,6 +202,7 @@ namespace Freyja.Prototype
                 Stop(friend);
                 return;
             }
+            if (takingCover) { Stop(friend); return; }
             if (WaitUnderRoof(friend, nilo)) return;
             if (partner != null)
             {
@@ -548,13 +550,14 @@ namespace Freyja.Prototype
         // Reaparecer
 
         // No corte ou com a tela escura, quem ficou para trás já aparece ao lado.
-        private bool regroupingAtShelter;
+        private bool regroupingAtShelter, takingCover;
 
         internal void RegroupAfterCapture()
         {
             cut = true;
             trail.Clear();
             regroupingAtShelter = true;
+            takingCover = (panels.Player.position - PoliceDock.Cover).sqrMagnitude < .25f;
             place = null;
             Waiting = false;
             foreach (var friend in companions)
@@ -567,6 +570,15 @@ namespace Freyja.Prototype
         private void Regroup(Companion friend, Vector3 nilo)
         {
             friend.Away = false;
+            if (takingCover)
+            {
+                var spot = PoliceDock.Cover + (friend.Name == "Lara" ? PoliceDock.Lara : PoliceDock.Breno);
+                if (Ground(spot, .45f, out var feet) && friend.Walker.PlaceAt(feet, Quaternion.Euler(0, 163, 0)))
+                {
+                    Stop(friend);
+                    return;
+                }
+            }
             Vector3 offset = friend.Root.position - nilo;
             if (Waiting || Time.time > regroupUntil ||
                 CompanionTrail.Flat(offset).magnitude <= StillNear && Mathf.Abs(offset.y) < 2f) return;

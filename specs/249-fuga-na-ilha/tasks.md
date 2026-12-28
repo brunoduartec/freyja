@@ -95,3 +95,8 @@ Ensaios em Play Mode sem som, por um roteiro temporário já retirado do projeto
 T001–T002 → T003–T006 → US1 → US2 → US3 → US4 → T034–T035. **Primeira entrega jogável até T020.** Avaliar cada trecho antes de ampliar o percurso. Só T036–T037 aguardam os modelos após o dia 13.
 
 Paralelismo possível entre T003 e T005, T007, T009 e T010, T013 e T016, T021 e T022, T029 e T030. Integrar cada par antes do aceite da etapa.
+
+### Ajustes de 28/12
+
+- [x] Estender a [colcha](../../output/Policia249/Ajuste/M02_NoiteNoBote1.png) sob Lara e Breno e ajustar os apoios em `PoliceLanding.cs`. Fonte em `Source/Blender/Colcha249/`.
+- [x] Mostrar a [corrida até a varanda](../../output/Policia249/Ajuste/M05_Desembarque1.png) antes da aproximação da lancha. Em Play Mode, com a cena completa e [pulando](../../output/Policia249/Ajuste/Pulo.png), nenhum dos policiais via os três na retomada. 258 testes de `Freyja.Prototype.Tests` passaram. Persiste a exceção de SearchDatabase do Editor ao iniciar.

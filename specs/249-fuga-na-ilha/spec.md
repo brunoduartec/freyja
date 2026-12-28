@@ -6,9 +6,9 @@ Maura guia o trio do continente à ilha. No dia 2, os dois policiais do hotel ch
 
 ## A primeira noite e a chegada da polícia
 
-**Noite do dia 1.** Depois da cura ou da morte, Lara e Breno levam as mochilas até o bote amarrado. Breno firma a embarcação para Lara entrar. Ela estende a mão de volta. Os dois se acomodam para dormir, com as mochilas sob a cabeça. Do cais, Nilo vê Lara fechar os olhos. O mesmo enquadramento abre a manhã com Nilo ainda em terra. Nuno faz a primeira contagem antes de os dois descerem.
+**Noite do dia 1.** Depois da cura ou da morte, Lara e Breno levam as mochilas até o bote amarrado. Breno firma a embarcação para Lara entrar. Ela estende a mão de volta. Os dois se acomodam sobre uma colcha para dormir, com as mochilas sob a cabeça. Do cais, Nilo vê Lara fechar os olhos. O mesmo enquadramento abre a manhã com Nilo ainda em terra. Nuno faz a primeira contagem antes de os dois descerem.
 
-Após o luto, se houver, uma lancha encosta. Um policial amarra o cabo. O outro reconhece o furo no motor do bote. Nuno estende a mão. “Perguntem daí mesmo.” Os dois desembarcam. Nuno acrescenta dois riscos à conta. “Viram três jovens?” Lara puxa Nilo pela manga, como no hotel. “Dessa vez eu vi quem vinha.”
+Após o luto, se houver, os três deixam o cais e correm para trás dos caixotes junto à varanda. Só então a lancha se aproxima e encosta. Um policial amarra o cabo. O outro reconhece o furo no motor do bote. Nuno estende a mão. “Perguntem daí mesmo.” Os dois desembarcam. Nuno acrescenta dois riscos à conta. “Viram três jovens?” Lara puxa Nilo pela manga, como no hotel. “Dessa vez eu vi quem vinha.”
 
 Atrás dos caixotes, o jogador vê a dupla virar para o Armazém. Pode esperar ou contornar pelos fundos rumo à escola. Pular a cena leva ao mesmo abrigo. A animação usará figuras provisórias até Bruno modelar os policiais após a renovação do Tripo no dia 13.
 

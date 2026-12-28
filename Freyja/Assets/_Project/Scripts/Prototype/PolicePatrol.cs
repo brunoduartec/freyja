@@ -234,7 +234,7 @@ namespace Freyja.Prototype
 
         private bool Open(Vector3 from, Vector3 to) => sight.Clear(from + Vector3.up * .65f, to + Vector3.up * .65f);
 
-        // Quem espera atrás dos caixotes do cais só é visto se a dupla encostar neles.
+        // Quem espera atrás dos caixotes da varanda só é visto se a dupla encostar neles.
         private bool BehindCrates(Vector3 feet) => (feet - PoliceDock.Cover).sqrMagnitude < 1.4f * 1.4f && Distance(feet) > 3f;
 
         private bool InMine(Vector3 point) => mine != null && mine.limites.Contains(mine.transform.InverseTransformPoint(point));

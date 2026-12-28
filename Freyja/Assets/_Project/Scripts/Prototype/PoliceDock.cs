@@ -5,7 +5,9 @@ namespace Freyja.Prototype
 {
     internal static class PoliceDock
     {
-        public static readonly Vector3 Cover = new(362.2f, 1.52f, -50.06f);
+        public static readonly Vector3 Cover = new(361.79f, 2.54f, -35.13f);
+        internal static readonly Vector3 Lara = new(.66f, .025f, .13f);
+        internal static readonly Vector3 Breno = new(-.69f, -.035f, .14f);
         public static readonly Vector3 Lead = new(367.3f, 1.52f, -48.9f);
         public static readonly Vector3 Second = new(366.3f, 1.52f, -49.45f);
         /// <summary>O ponto do píer que as cenas da dupla usam como origem.</summary>
@@ -16,14 +18,15 @@ namespace Freyja.Prototype
 
         internal static void StackCrates(Transform parent)
         {
-            // A mesma caixa de pesca do galpão. Mantém livre o corredor até a porta.
+            // Duas pilhas em terra, entre a varanda e a rua da patrulha.
             var box = GameObject.Find("pier_caixa_de_pesca_reaproveitada_06");
             if (!box) return;
+            for (int row = 0; row < 2; row++)
             for (int i = 0; i < 4; i++)
             {
-                var basePoint = new Vector3(363.08f, 1.50f + i * .448f, -50.12f);
+                var basePoint = new Vector3(363.1f, 2.51f + row * .04f + i * .448f, -35.62f + row * .62f);
                 var copy = Object.Instantiate(box, basePoint, Quaternion.Euler(0, (i % 2 == 0 ? -4 : 3), 0), parent);
-                copy.name = "Caixa de pesca " + (i + 1);
+                copy.name = "Caixa de pesca " + (row * 4 + i + 1);
             }
         }
 
