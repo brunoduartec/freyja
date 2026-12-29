@@ -143,7 +143,7 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Joaquim
-    Text: "O galo n\xE3o conta ningu\xE9m."
+    Text: "O galo n\xE3o conta ningu\xE9m, doutor. Ele canta."
     Start: 6.9
     Seconds: 3
     Card: 0
@@ -166,8 +166,7 @@ MonoBehaviour:
     Id: C09
     Source: Joaquim Neves
     Location: Ilhota
-    Text: "\u201CO galo n\xE3o conta ningu\xE9m.\u201D Joaquim disse isso sem se
-      virar, acendendo o lampi\xE3o."
+    Text: "\u201CO galo n\xE3o conta ningu\xE9m, doutor. Ele canta.\u201D Joaquim disse isso sem se virar, acendendo o lampi\xE3o."
     Testimony: 1
     Lead: "Se n\xE3o \xE9 o galo, o que faz algu\xE9m amanhecer diferente?"
   live: 0

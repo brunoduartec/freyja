@@ -1,0 +1,22 @@
+## peixe da M08 e abraço da M07
+elenco antes: Cinemática · Artur
+peixe antes: porta -, banco -; iniciou=True
+  peixe0 2.43s porta -, banco -
+  peixe1 2.75s porta -, banco -
+  peixe2 3.04s porta -, banco -
+  peixe3 3.32s porta -, banco -
+  peixe4 3.51s porta -, banco -
+  peixe5 3.75s porta -, banco -
+  peixe6 4.04s porta -, banco -
+  peixe7 4.37s porta -, banco -
+  peixe8 4.71s porta -, banco -
+  peixe9 5.26s porta -, banco -
+peixe depois: porta -, banco -; livre=True exploração=True
+abraco antes: porta -, banco -; iniciou=True
+elenco: Cinemática · Ivo Batista,Cinemática · Nilo,Cinemática · Helena Batista,Cinemática · Lagarto
+  abraco0 14.90s porta -, banco -
+  abraco1 15.71s porta -, banco -
+  abraco2 16.64s porta -, banco -
+  abraco3 17.63s porta -, banco -
+  abraco4 18.51s porta -, banco -
+abraco depois: porta -, banco -; livre=True exploração=True

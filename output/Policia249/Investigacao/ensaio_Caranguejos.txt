@@ -1,0 +1,5 @@
+com a dupla na areia: a 38 m, vigiada False, pode começar False
+Nilo na praia: areia livre depois de 0s, ronda Village, perseguido na espera False
+começo: cena False, livre False, pausada False, correndo True, modal False, capturado True, ativo True, Nilo (416.0, 2.2, -31.0) de (416.0, 2.3, -31.0)
+corrida: terminou True restando 0.0s, dupla nunca a menos de 31 m, perseguição False, Nilo a 5.8 m do centro
+depois: ronda Village, dupla a 40 m da praia

@@ -8,7 +8,7 @@ namespace Freyja.Prototype
     // Coluna de conversa sobre a vista elevada (spec 215).
     public sealed partial class IslandDialogue
     {
-        private enum LineKind { Speech, Observation, Question }
+        private enum LineKind { Speech, Observation, Question, Gesture }
 
         private sealed class ConversationLine
         {
@@ -36,8 +36,10 @@ namespace Freyja.Prototype
         private static readonly Color FocusInk = new Color32(53, 89, 108, 255);
         private static readonly Color StampInk = new Color32(138, 59, 38, 255);
 
+        internal readonly DialogueMemory Memory = new();
         private readonly List<ConversationLine> conversationLines = new();
         private readonly HashSet<Topic> askedTopics = new();
+        private readonly HashSet<Topic> thisVisit = new();
         private readonly Dictionary<string, Texture2D> portraits = new();
         private int currentExchange;
         private int focusedChoice;
@@ -62,10 +64,14 @@ namespace Freyja.Prototype
         private void StartConversationLines()
         {
             conversationLines.Clear();
+            thisVisit.Clear();
             conversationScroll = Vector2.zero;
             IslandInput.IgnoreHeldDirection();
             BeginExchange();
-            AddLine(LineKind.Speech, speaker.Greeting, MeetSpeaker() ? "Rosto anotado no caderno" : null);
+            string opening = OpenExchange(speaker);
+            bool silent = opening.Length == 0;
+            AddLine(silent ? LineKind.Gesture : LineKind.Speech, silent ? ResidentGestures.Waiting[speaker.Name] : opening,
+                MeetSpeaker() ? "Rosto anotado no caderno" : null);
             FocusNextTopic();
         }
 
@@ -96,7 +102,7 @@ namespace Freyja.Prototype
                 }
                 index++;
             }
-            focusedChoice = index + 1; // Encerrar, depois de Mostrar pista.
+            focusedChoice = index + 1; // Encerrar, depois de Mostrar.
         }
 
         private Topic AvailableTopic(int index)
@@ -120,7 +126,7 @@ namespace Freyja.Prototype
             int count = topics + 2;
             Vector2Int step = IslandInput.Step;
             if (step.y != 0) focusedChoice = (focusedChoice - step.y + count) % count;
-            // Mostrar pista e Encerrar ficam lado a lado.
+            // Mostrar e Encerrar ficam lado a lado.
             else if (step.x != 0 && focusedChoice >= topics) focusedChoice = step.x > 0 ? topics + 1 : topics;
             if (IslandInput.Scroll != 0f) ScrollConversation(IslandInput.Scroll * 420f * Time.unscaledDeltaTime);
 
@@ -208,7 +214,7 @@ namespace Freyja.Prototype
             if (focusedChoice == topics + 1 || Hovered(exit))
                 IslandUiArt.Fill(exit, FocusInk);
             choiceExit.alignment = TextAnchor.MiddleLeft;
-            if (GUI.Button(evidence, "Mostrar pista", choiceExit))
+            if (GUI.Button(evidence, "Mostrar algo", choiceExit))
             {
                 OpenEvidencePicker();
                 return -1f;
@@ -237,7 +243,7 @@ namespace Freyja.Prototype
             int latestSpeech = -1;
             for (int i = 0; i < conversationLines.Count; i++)
             {
-                if (conversationLines[i].Kind == LineKind.Speech) latestSpeech = i;
+                if (conversationLines[i].Kind is LineKind.Speech or LineKind.Gesture) latestSpeech = i;
             }
             for (int i = 0; i < conversationLines.Count; i++)
                 contentHeight += LineHeight(conversationLines[i], innerWidth, i == latestSpeech) + LineGap;
@@ -304,8 +310,9 @@ namespace Freyja.Prototype
 
             bool observation = line.Kind == LineKind.Observation;
             var card = new Rect(PortraitGutter, y, width - PortraitGutter, height);
-            DrawCard(card, (observation ? ObservationPaper : SpeechPaper) * tint);
-            if (observation)
+            bool spoken = line.Kind == LineKind.Speech;
+            DrawCard(card, (spoken ? SpeechPaper : ObservationPaper) * tint);
+            if (!spoken)
                 IslandUiArt.Fill(new Rect(card.x, card.y, 3.5f, card.height), IslandUiArt.Blue * tint);
 
             float x = card.x + PaddingX;
@@ -322,7 +329,7 @@ namespace Freyja.Prototype
             }
 
             Texture2D face = portrait ? PortraitOf(speaker) : null;
-            if (face != null) DrawPortrait(new Rect(0f, y, PortraitWidth, PortraitHeight), face, tint);
+            if (face != null) DrawPortrait(new Rect(0f, card.y, PortraitWidth, PortraitHeight), face, tint);
             GUI.color = previous;
         }
 

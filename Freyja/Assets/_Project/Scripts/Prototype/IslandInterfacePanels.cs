@@ -13,7 +13,7 @@ namespace Freyja.Prototype
     {
         internal enum Panel { None, Title, Pause, Settings, Leave, Inspection, Delivery, DayEnd }
 
-        private const string BoardingNotice = "A passagem de Ivo está prevista no próximo barco do continente.";
+        private const string BoardingNotice = "A passagem de Ivo está prevista no próximo barco do continente. Há uma marca a tinta sob o texto.";
         private const string NoticeText = "Passageiro: Ivo Batista\nEmbarque: próximo barco do continente";
         private const string VolumePreference = "freyja.volume";
         private const string SubtitlePreference = "freyja.subtitleScale";
@@ -66,7 +66,7 @@ namespace Freyja.Prototype
         private bool presentationCamera;
         private GUIStyle title, heading, line, evidenceLine, buttonLabel, paperButtonLabel, paperHeading, paperLine, largeLine, menuOption, outcomeHeading, outcomeLine;
         private float objectiveSeconds;
-        private bool firstNoticeReading;
+        private bool firstNoticeReading, noticeDiscussed;
         private ReadableClue reading;
         private GUIStyle clueLine, clueLineLarge;
         private GUIStyle objectiveTitle, objectiveText;
@@ -97,8 +97,28 @@ namespace Freyja.Prototype
             {
                 if (session == null || !session.IsCaptured || session.IsModalOpen || player == null) return null;
                 ReadableClue clue = ClueInReach;
-                return clue != null ? clue.Action : NoticeInReach ? "Examinar aviso de embarque" : null;
+                if (clue == null && !NoticeInReach) return null;
+                if (dialogue != null && dialogue.TaskNearer(clue != null ? clue.transform.position : boardingNotice.position, clue?.Id)) return null;
+                return clue != null ? clue.Action : "Examinar aviso de embarque";
             }
+        }
+
+        /// <summary>O que <see cref="InspectionAction"/> anuncia, para o contorno.</summary>
+        internal Transform InspectionTarget
+        {
+            get
+            {
+                ReadableClue clue = ClueInReach;
+                return clue != null ? clue.transform : NoticeInReach ? boardingNotice : null;
+            }
+        }
+
+        /// <summary>Aviso e papéis soltos, para o contorno fraco.</summary>
+        internal void GatherHighlights(List<HighlightCandidate> into)
+        {
+            if (boardingNotice != null) into.Add(new HighlightCandidate(boardingNotice, boardingNotice.position, true));
+            foreach (ReadableClue clue in ReadableClue.Active)
+                into.Add(new HighlightCandidate(clue.transform, clue.transform.position, true));
         }
 
         private bool NoticeInReach => boardingNotice != null &&
@@ -118,6 +138,7 @@ namespace Freyja.Prototype
 
         private void Awake()
         {
+            if (dialogue != null) dialogue.PierPanels = this;
             lighting = FindFirstObjectByType<CoastalDayNight>();
             volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumePreference, 1f));
             AudioListener.volume = volume;
@@ -293,13 +314,17 @@ namespace Freyja.Prototype
             continueDay = null;
             evidence = null;
             included = null;
-            if (discussNotice)
-            {
-                // Mantém o relógio e o controle na mesma pausa da leitura, inclusive ao clicar em Voltar.
-                if (opening != null && opening.PlayArgument(this, dialogue, player, recapture)) return;
-                ShowPierObjective();
-            }
+            if (discussNotice && DiscussNotice(recapture)) return;
             session.SetModalOpen(false, takeControl || recapture);
+        }
+
+        // A leitura e a conversa cedem a mesma pausa à discussão. E01 só se registra ao ler o papel.
+        internal bool DiscussNotice(bool capture)
+        {
+            if (noticeDiscussed) return false;
+            noticeDiscussed = opening != null && opening.PlayArgument(this, dialogue, player, capture);
+            if (!noticeDiscussed) ShowPierObjective();
+            return noticeDiscussed;
         }
 
         private bool ShowingObjective => objectiveSeconds > 0f && dialogue != null && dialogue.CanShowObjective;
@@ -383,13 +408,27 @@ namespace Freyja.Prototype
             GUILayout.Space(12);
             IslandUiArt.Fill(GUILayoutUtility.GetRect(120, 1, GUILayout.ExpandWidth(true)), IslandUiArt.Blue);
             GUILayout.Space(20);
+            Rect tick = default;
             if (reading != null) DrawClueLines();
-            else GUILayout.Label(NoticeText, enlarged ? largeLine : paperLine);
+            else
+            {
+                GUILayout.Label(NoticeText, enlarged ? largeLine : paperLine);
+                tick = GUILayoutUtility.GetRect(10f, enlarged ? 44f : 34f, GUILayout.ExpandWidth(true));
+            }
             GUILayout.FlexibleSpace();
             if (!enlarged) DrawButton("Leitura ampliada", () => enlarged = true, true);
             GUILayout.Space(8);
             DrawButton("Voltar", () => Close(), true);
             GUILayout.EndArea();
+            if (tick.height > 1f) DrawTick(new Vector2(bounds.x + 34 + tick.xMax, bounds.y + 36 + tick.yMax - 5f), tick.height - 12f);
+        }
+
+        // Fora da área da página: dentro dela, o giro de cada traço giraria junto o deslocamento e jogaria o visto para fora da tela.
+        private static void DrawTick(Vector2 corner, float size)
+        {
+            Vector2 tip = corner - Vector2.right * size;
+            IslandDialogue.DrawInkLine(tip - new Vector2(.36f, .42f) * size, tip, 3f, IslandUiArt.Blue);
+            IslandDialogue.DrawInkLine(tip, tip + new Vector2(.82f, -1f) * size, 3f, IslandUiArt.Blue);
         }
 
         private void DrawClueLines()

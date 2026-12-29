@@ -345,7 +345,7 @@ public static class BuildFarol
             var c = g.gameObject.AddComponent<BoxCollider>(); c.center = new Vector3(.95f, -.28f, 0); c.size = new Vector3(1.9f, 1.1f, .12f);
         }
 
-        // Arbustos e flores copiados da própria ilha
+        // Arbustos copiados da própria ilha; as flores vêm de Freyja/Campo florido.
         var plants = Child(lot.transform, "Vegetação").transform; var rng = new System.Random(236); int planted = 0;
         void Plant(string group, int amount, float min, float max)
         {
@@ -353,10 +353,10 @@ public static class BuildFarol
             for (int tries = 0, done = 0; done < amount && tries < 400; tries++)
             {
                 float a = (float)rng.NextDouble() * Mathf.PI * 2, r = Mathf.Lerp(min, max, (float)rng.NextDouble()); var p = Center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r; if (Rim(p) > -.35f || RouteDistance(p, out _) < 1.15f || p.x < Center.x - 3 && Mathf.Abs(p.y - Center.y) < 1.7f) continue;
-                var g = UnityEngine.Object.Instantiate(source[rng.Next(source.Length)].gameObject, plants); g.name = group == "Flores" ? "Flor do farol" : "Arbusto do farol"; g.transform.position = new Vector3(p.x, HeightAt(p), p.y); g.transform.rotation = Quaternion.Euler(0, (float)rng.NextDouble() * 360, 0); done++; planted++;
+                var g = UnityEngine.Object.Instantiate(source[rng.Next(source.Length)].gameObject, plants); g.name = "Arbusto do farol"; g.transform.position = new Vector3(p.x, HeightAt(p), p.y); g.transform.rotation = Quaternion.Euler(0, (float)rng.NextDouble() * 360, 0); done++; planted++;
             }
         }
-        Plant("Arbustos", 9, 4.1f, 6f); Plant("Flores", 16, 3.9f, 6f);
+        Plant("Arbustos", 9, 4.1f, 6f);
         int tufts = Grass(lot.transform, rng);
         EditorSceneManager.MarkSceneDirty(scene);
         return $"rochas={rocks} plantas={planted} tufos={tufts} em {lot.transform.position}";

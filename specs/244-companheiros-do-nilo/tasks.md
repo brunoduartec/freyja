@@ -1,6 +1,6 @@
 # 244 · Tarefas
 
-## Etapa 1 · Andar juntos
+## Etapa 1 · Andar juntos (aprovada em 23/12)
 
 - [x] T001 Rastro de Nilo e lugar de cada amigo (`CompanionTrail`), com testes.
 - [x] T002 Modo de seguir no `IslandWaypointWalker`, rotina suspensa e passo na velocidade certa.
@@ -29,7 +29,33 @@
 
 ## Etapa 2 · Dicas
 
-- [ ] A planejar depois da avaliação da etapa 1.
+*[Plano](plan.md) e [falas](dicas.md) aprovados em 23/12.*
+
+- [x] T009 Escolha da dica (`CompanionHints`) e leitura do caderno, com testes de cada situação, inclusive fora de ordem.
+- [x] T010 Teste das direções contra as agendas e de que nenhuma dica cita o possuído com o lagarto no ombro, nem o segredo de Joaquim.
+- [x] T011 Botão: `H`, direcional para cima, símbolo e atalho “Dica” nos primeiros minutos.
+- [x] T012 `CompanionVoice`: legenda, dois toques, distância e última dica lembrada.
+- [x] T013 Falas espontâneas: 40 s sem avanço no lugar do lembrete, pista esquecida e intervalo de 60 s.
+- [x] T014 Compilação, Console e testes de Editor e Play Mode.
+- [ ] T015 Play Mode com a câmera real: M01 e M02 até a cura, uma entrega errada, dez minutos parado no mesmo passo, mina, teclado e controle. Falta só jogar as conversas em sequência, sem atalho de teste.
+
+### Evidência (24/12, Play Mode na Ilha_Principal, com a tecla de verdade)
+
+- As duas dicas batem com o objetivo ou o próximo passo do caderno nos 6 passos da M01, nas 9 situações da M02 e no dia 2. `H` e direcional para cima respondem igual.
+- Caminho real do lagarto, com as cenas: folha, captura, entrega errada a Mauro, nova captura e cura.
+- Dez minutos parado, com o tempo acelerado 10 vezes: falas aos 40, 101 e 222 s e silêncio até um registro novo. Depois dele, a sequência recomeça.
+- Passar pelo aviso sem ler rende um comentário, uma vez só. Lara chama para o largo na mesma legenda.
+- Na mina, sai “Nilo lembra” com a última dica. Com caderno ou conversa abertos, ninguém fala.
+- Com a legenda no maior tamanho e duas linhas, a fala não cobre o aviso do caderno nem a ação do `E`.
+- Custo: 0,06 ms por checagem, quatro vezes por segundo.
+- Testes novos: 14, com todas as combinações da M02 no dia 1 e as agendas de quem é citado.
+- Play Mode: 82 de 82 na branch. Depois de juntar com a etapa 4 da 241: Editor 436 de 436 e as dicas da M02 repetidas no jogo.
+
+### Limites
+
+- Os registros das conversas entraram direto no caderno. A M01 e a M02 não foram jogadas de ponta a ponta, conversa por conversa.
+- A noite não tem dica: às 18h o jogo já emenda o pôr do sol e a virada do dia.
+- Duas falas mudaram da versão aprovada, porque só valiam se Nilo estivesse no lugar certo: “O aviso está no galpão do cais.” e “O Artur trabalha no cais, perto do galpão.”
 
 ## Etapa 3 · Os três dias
 

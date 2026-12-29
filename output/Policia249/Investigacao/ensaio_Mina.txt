@@ -1,0 +1,2 @@
+dupla a 0 m da boca, dentro True: NoticeReaction=Esse visto é meu. Eu assinei quando entreguei o aviso ao Ivo. Ele não assinou nada. / noticeAfterTalk= / explorationNotice=Passos lá fora, perto da boca da mina. Melhor esperar aqui.
+dupla a 88 m da boca, dentro True: NoticeReaction=Esse visto é meu. Eu assinei quando entreguei o aviso ao Ivo. Ele não assinou nada. / noticeAfterTalk= / explorationNotice=Nenhum passo lá fora. Dá para sair.

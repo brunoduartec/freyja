@@ -29,6 +29,8 @@ namespace Freyja.Prototype
         [SerializeField] private Transform mineMainlandEntrance;
         [SerializeField] private Transform mineIsletEntrance;
         [SerializeField, Min(0.1f)] private float mineTravelSeconds = 3f;
+        /// <summary>As tábuas da entrada fecham a travessia também para os moradores (spec 245).</summary>
+        internal static bool MineClosed;
         private Vector3 mineEntry;
         private Vector3 mineExit;
         private float previousStoppingDistance;
@@ -332,7 +334,7 @@ namespace Freyja.Prototype
 
         private bool TryMineRoute(Vector3 start, Vector3 end, NavMeshPath firstLeg)
         {
-            if (mineMainlandEntrance == null || mineIsletEntrance == null) return false;
+            if (MineClosed || mineMainlandEntrance == null || mineIsletEntrance == null) return false;
             if (!NavMesh.SamplePosition(mineMainlandEntrance.position, out var mainland, 0.5f, agent.areaMask) ||
                 !NavMesh.SamplePosition(mineIsletEntrance.position, out var islet, 0.5f, agent.areaMask)) return false;
             var secondLeg = new NavMeshPath();
@@ -414,6 +416,13 @@ namespace Freyja.Prototype
             }
         }
 
+        // Count real runtime seconds while running; pause the watchdog when game time is paused.
+        // Depois de um congelamento, o quadro traz de uma vez todo o tempo parado: sem o teto, quem anda falharia sem ter tido como andar.
+        internal static float WatchdogSeconds(float timeScale, float unscaled, float longest) =>
+            timeScale > 0f ? Mathf.Min(unscaled, longest) : 0f;
+
+        private static float WatchdogStep => WatchdogSeconds(Time.timeScale, Time.unscaledDeltaTime, Time.maximumDeltaTime);
+
         private void FinishMove(WaypointMoveStatus status, string reason)
         {
             EndPassage(this);
@@ -451,8 +460,7 @@ namespace Freyja.Prototype
             if (moveStatus != WaypointMoveStatus.Running)
                 return;
 
-            // Count real runtime seconds while running; pause the watchdog when game time is paused.
-            float deltaTime = Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f;
+            float deltaTime = WatchdogStep;
             elapsedSeconds += deltaTime;
             if (destination == null)
             {

@@ -366,6 +366,10 @@ Shader "Freyja/Island Water 079"
                 return o;
             }
 
+            // Barcos na água (SeaSwell): posição em xy e proa em zw.
+            float4 _FreyjaHulls[8];
+            float _FreyjaHullCount;
+
             fixed4 sprayFrag(v2f i) : SV_Target
             {
                 float2 uv = i.screen.xy / i.screen.w;
@@ -379,6 +383,13 @@ Shader "Freyja/Island Water 079"
                 clip(min(min(height, .6 - height), wall - .01));
 
                 float2 p = surface.xz;
+                for (int k = 0; k < (int)_FreyjaHullCount; k++)
+                {
+                    float2 off = p - _FreyjaHulls[k].xy, bow = _FreyjaHulls[k].zw;
+                    // Retângulo, para a popa reta também ficar dentro.
+                    float2 hull = abs(float2(dot(off, bow), dot(off, float2(-bow.y, bow.x)))) - float2(2.9, 1.15);
+                    clip(max(hull.x, hull.y));
+                }
                 float strength = CoastStrength(p);
                 float age = ImpactAge(p);
                 clip(1 - age);

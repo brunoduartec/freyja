@@ -33,6 +33,22 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void GardenOpensWithoutCaioWhenHeTakesTooLong()
+        {
+            var happening = Resources.Load<WorldEvent>("WorldEvents/E02_CaioNaHorta");
+            Assert.That(happening.Overdue(12f, 13f), Is.False);
+            Assert.That(happening.Overdue(12f, 13.5f), Is.True);
+            // A folha pode cair só às 15h: ainda sobra dia para a isca.
+            Assert.That(happening.Overdue(15f, CoastalDayNight.DayEnd - 1f), Is.True);
+        }
+
+        [TestCase(1f, .016f, .016f)]
+        [TestCase(1f, 60f, .33f, Description = "Congelamento não conta como caminhada parada")]
+        [TestCase(0f, .016f, 0f)]
+        public void WalkersOnlyCountTheTimeTheyCouldWalk(float timeScale, float unscaled, float expected) =>
+            Assert.That(IslandWaypointWalker.WatchdogSeconds(timeScale, unscaled, .33f), Is.EqualTo(expected).Within(.001f));
+
+        [Test]
         public void SignalSendsCaioToTheGardenUntilSeven()
         {
             ScheduleTextDocument Read(string path) => new ScheduleTextDocument(path, File.ReadAllText(Data + path));

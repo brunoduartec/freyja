@@ -225,14 +225,14 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Duda
-    Text: Seu Osvaldo! Parou de correr.
+    Text: "Nossa. Seu Osvaldo! Parou de correr."
     Start: 3.2
     Seconds: 2.4
     Card: 0
   - Speaker: Osvaldo
-    Text: "A calha est\xE1 boa. Fecharam l\xE1 em cima."
+    Text: "Shh. A calha t\xE1 boa. Fecharam l\xE1 em cima."
     Start: 10.6
-    Seconds: 2.4
+    Seconds: 2.6
     Card: 0
   - Speaker: Osvaldo
     Text: "E n\xE3o fui eu."

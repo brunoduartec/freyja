@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
 using Freyja.Prototype.Cinematics;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,7 +19,12 @@ namespace Freyja.Prototype
         [SerializeField, Min(1f)] private float talkDistance = 2.5f;
         private readonly List<NpcActivityController> pausedRoutines = new List<NpcActivityController>();
 
-        private enum EntryId { None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard, RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo }
+        private enum EntryId
+        {
+            None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard,
+            RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo, CrabPlea, HatOrigin,
+            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch, ColdLunch, RibbonAtHome
+        }
         private enum EntryKind { Depoimento, Observação }
 
         private sealed class Topic
@@ -35,6 +41,17 @@ namespace Freyja.Prototype
             public readonly System.Func<bool> When;
             /// <summary>Encerra a conversa e faz isto, em vez de responder.</summary>
             public System.Action Do;
+            /// <summary>Acontece junto com a resposta, sem encerrar a conversa.</summary>
+            public System.Action Then;
+            /// <summary>Entrega algo junto com a resposta. Devolve o aviso que aparece sob ela, ou nulo.</summary>
+            public System.Func<string> Hand;
+            /// <summary>Id do registro de um assunto de missão, no lugar de <see cref="Entry"/>.</summary>
+            public string Record;
+            public bool FromMission;
+            public string FollowUp;
+            /// <summary>A mesma resposta sem o jeito da pessoa, para quando ela está possuída; nulo, vale <see cref="Answer"/> (spec 250).</summary>
+            public string Plain;
+            public bool Familiar;
 
             public Topic(string question, string answer, EntryId entry = EntryId.None,
                 EntryKind kind = EntryKind.Depoimento, string scene = null, string clue = null,
@@ -57,6 +74,8 @@ namespace Freyja.Prototype
             public readonly string Portrait;
             public readonly string Greeting;
             public readonly Topic[] Topics;
+            /// <summary>Saudação que muda com a história; nula ou sem texto, vale a de sempre.</summary>
+            public System.Func<string> Mood;
 
             public Resident(Transform anchor, string name, string portrait, string greeting, params Topic[] topics)
             {
@@ -70,6 +89,7 @@ namespace Freyja.Prototype
 
         private Resident[] residents;
         private OpeningSequence pierConversation;
+        internal IslandInterfacePanels PierPanels { private get; set; }
         internal Animator HarbourMaster => nuno != null && nuno.parent != null
             ? nuno.parent.Find("Artur Marçal")?.GetComponentInChildren<Animator>() : null;
         internal Animator NunoModel => nuno != null ? nuno.GetComponentInChildren<Animator>() : null;
@@ -81,10 +101,15 @@ namespace Freyja.Prototype
             Resident resident = System.Array.Find(residents, r => r.Name == name || r.Portrait == name);
             return resident != null && resident.Anchor != null ? resident.Anchor.GetComponentInChildren<Animator>() : null;
         }
+        // O figurino usa uma cópia do rig de Raul, mesmo quando o morador já morreu.
+        internal Animator OfficerTemplate => System.Array.Find(residents, r => r.Portrait == "RetratoRaul")
+            ?.Anchor?.GetComponentInChildren<Animator>(true);
         private CinematicDirector cinematics;
         // Entre Caio e o lagarto, vale quem está mais à frente do jogador.
         private bool lizardFirst;
         private LizardKeeper Lizard => cinematics != null ? cinematics.Lizard : null;
+        private LunchErrand Lunch => cinematics != null ? cinematics.Lunch : null;
+        internal IslandInventory Inventory => inventory;
         // Quem leva o lagarto pode entregá-lo a qualquer um, e é aí que se erra (spec 237).
         private Resident WithDelivery(Resident resident)
         {
@@ -95,7 +120,10 @@ namespace Freyja.Prototype
                     Do = () => cinematics.Campaign.Offer(resident.Name)
                 }
             };
-            return new Resident(resident.Anchor, resident.Name, resident.Portrait, resident.Greeting, topics.ToArray());
+            return new Resident(resident.Anchor, resident.Name, resident.Portrait, resident.Greeting, topics.ToArray())
+            {
+                Mood = resident.Mood
+            };
         }
 
         private bool Today(int day) => cinematics != null && cinematics.HasPlayed(Campaign.Today(day));
@@ -120,11 +148,13 @@ namespace Freyja.Prototype
         private float explorationNoticeUntil;
         private bool pendingNotebookNotice;
         private GUIStyle promptStyle;
-        private GUIStyle inventoryTitle, inventoryName, inventoryQuantity, inventoryBack, inventoryBackWord;
-        private Texture2D inventoryPouch, floatIcon, spoolIcon;
+        private GUIStyle inventoryTitle, inventoryName, inventoryNameTight, inventoryQuantity, inventoryBack, inventoryBackWord, inventoryNote;
+        private Texture2D inventoryPouch;
+        private readonly Dictionary<string, Texture2D> itemImages = new();
+        private string selectedItem;
         private Texture2D focusBackground;
 
-        public bool HasLocalModal => speaker != null || readingNotebook || readingInventory;
+        public bool HasLocalModal => speaker != null || readingNotebook || readingInventory || openScreen != null;
 
         public bool UsesExplorationHud { get; set; }
 
@@ -134,10 +164,27 @@ namespace Freyja.Prototype
             {
                 if (!CanExplore) return null;
                 if (activeUse != null) return "Interromper";
+                if (CrabInReach) return "Pegar o caranguejo";
                 if (lizardFirst) return "Pegar o lagarto";
-                if (nearbyPickup != null) return "Pegar " + nearbyPickup.DisplayName;
+                if (nearbySpot?.Label is string task) return task;
+                if (nearbyPickup != null) return "Pegar " + char.ToLowerInvariant(nearbyPickup.DisplayName[0]) + nearbyPickup.DisplayName.Substring(1);
                 if (nearbyUse != null) return nearbyUse.Label;
+                if (DoorAtHand != null && (nearby == null || IsCompanion(nearby))) return "Bater à porta";
                 return nearby != null ? "Conversar com " + nearby.Name : null;
+            }
+        }
+
+        /// <summary>O objeto que <see cref="ExplorationActionLabel"/> anuncia, para o contorno; nulo para pessoas.</summary>
+        internal Transform ExplorationTarget
+        {
+            get
+            {
+                if (!CanExplore || activeUse != null) return null;
+                if (CrabInReach) return Crabs.InReach.transform;
+                if (lizardFirst) return Lizard.Animal.transform;
+                if (nearbySpot?.Label != null) return nearbySpot.Thing?.Invoke();
+                if (nearbyPickup != null) return nearbyPickup.transform;
+                return nearbyUse?.Prop;
             }
         }
 
@@ -146,19 +193,20 @@ namespace Freyja.Prototype
 
         private bool CanExplore => isActiveAndEnabled && session != null && session.IsInitialized &&
             session.IsCaptured && !session.IsModalOpen && player != null &&
-            speaker == null && !readingNotebook && !readingInventory;
+            !HasLocalModal;
 
         /// <summary>Com quem Nilo conversa agora, ou nulo.</summary>
         internal Transform Partner => speaker?.Anchor;
 
         /// <summary>A única conversa ao alcance é com quem já anda com Nilo: qualquer outra ação vem antes (spec 244).</summary>
-        internal bool OffersCompanion => activeUse == null && !lizardFirst && nearbyPickup == null && nearbyUse == null &&
-            IsCompanion(nearby);
+        internal bool OffersCompanion => activeUse == null && !lizardFirst && nearbySpot == null && nearbyPickup == null && nearbyUse == null &&
+            DoorAtHand == null && IsCompanion(nearby);
 
         private bool IsCompanion(Resident resident) => resident != null && cinematics != null && cinematics.Party != null &&
             cinematics.Party.Has(resident.Anchor);
 
         /// <summary>O jogador explora sem conversa, painel ou uso de objeto em andamento.</summary>
+        internal bool Pursued => cinematics != null && cinematics.Pursued;
         internal bool ReadyForCinematic => CanExplore && activeUse == null;
 
         private void Awake()
@@ -168,26 +216,69 @@ namespace Freyja.Prototype
             calendar = FindFirstObjectByType<NpcWorldRuntimeDriver>();
             residents = new[]
             {
-                new Resident(nuno, "Nuno Pires", "RetratoNuno", "Se é sobre o barco, fale baixo, por favor.",
+                new Resident(nuno, "Nuno Pires", "RetratoNuno", "Nuno. Embarque é comigo. Desembarque é com o Artur. Reclamação… também é com o Artur.",
+                    new Topic("Desculpa, mas e se o Breno ficar a bordo?",
+                        "Tecnicamente, pode. É o que eu peço aos homens do barco de mantimentos: nem um pé no cais. Já levei prato de comida até a amurada, seu Nilo. Com guardanapo.",
+                        EntryId.Aboard, when: () => StoryDay == 1 && !NoticeRead),
+                    new Topic("Se o Ivo for embora, ainda ficam trinta e dois. Por que ele?",
+                        "Fala baixo, seu Nilo. O nome dele já tava aí antes de vocês chegarem. A filha dele, a Luana, veio me pedir uma coisa. Não cabia na coluna. Pergunta pra ela.",
+                        EntryId.IvoListed, when: () => StoryDay == 1 && NoticeRead && !Knows(EntryId.Aboard)),
                     new Topic("Quando sai o próximo barco?",
-                        "O barco do continente volta antes do nascimento. Artur e eu combinamos de pôr Ivo a bordo nessa viagem. Fale com Luana, a filha dele. Fica no salão comunitário, no largo.",
-                        EntryId.NextBoat)),
-                new Resident(luana, "Luana Batista", "RetratoLuana", "Se está procurando meu pai, deve estar nos degraus.",
-                    new Topic("Como está Helena?",
-                        "Minha mãe está grávida. Ela queria que meu pai estivesse aqui quando o bebê nascer. Agora todo mundo só fala de quando ele vai embora. Fale com ele. Está consertando a escadaria que sobe do largo para a igreja.",
-                        EntryId.Helena)),
-                new Resident(ivo, "Ivo Batista", "RetratoIvo", "Cuidado com a beirada. Ainda falta firmar umas pedras.",
-                    new Topic("O que você está fazendo?",
-                        "Consertando os degraus. Quero deixar o caminho em ordem para Helena e Luana."),
+                        "Antes de o bebê nascer. O Artur e eu reservamos um lugar pro Ivo no barco do continente. Quer dizer, o Artur falou e eu segurei a caneta. A filha dele, a Luana, trabalha no salão comunitário, lá no largo.",
+                        EntryId.NextBoat, when: () => StoryDay == 1 && (NoticeRead || Knows(EntryId.Aboard))),
+                    new Topic("O embarque do Ivo foi combinado quando?",
+                        "Antes da tempestade. Tenho a data, tenho a hora, tenho até a cor da tinta. Reservei a passagem do Ivo sem saber que vocês vinham, seu Nilo. A filha dele, a Luana, veio me procurar no cais.",
+                        EntryId.NextBoat, when: () => StoryDay is 2 or 3 && !Knows(EntryId.NextBoat) && !HasEntry("M07_Adiado"))),
+                new Resident(luana, "Luana Batista", "RetratoLuana", "Luana, filha do Ivo. Se for “sinto muito”, já ouvi onze hoje. Faz uma pergunta ou pega uma vassoura.",
+                    new Topic("Por que os homens do barco não podem descer?",
+                        "Quem disse que não podem? O Artur. Dez homens lá no barco e ele não conta nenhum. Um pé no cais e ele abre o caderno. Me explica você, que eu já desisti.",
+                        EntryId.LandingRule, clue: nameof(EntryId.Aboard))
+                        { Plain = "O Artur pode ver dez homens lá no barco que ele não conta nenhum. Basta um pôr o pé no cais que ele abre o caderno." },
+                    new Topic("O que você pediu ao Nuno?",
+                        "Que atrasasse o barco até minha mãe dar à luz. Pro meu pai pegar o bebê no colo uma vez. Uma! Ele foi ver no livro se podia. Colo! No livro!",
+                        EntryId.BoatDelay, clue: nameof(EntryId.IvoListed))
+                        { Plain = "Que atrasasse o barco até minha mãe dar à luz. Queria que meu pai pegasse o bebê no colo, nem que fosse uma vez." },
+                    new Topic("E na sua casa, como estão as coisas?",
+                        "Minha mãe, a Helena, tá grávida e quer o meu pai aqui no parto. Sabe o que vêm perguntar pra ela? A data do barco. E ele? Consertando a escadaria entre o largo e a igreja. Pra quem? Boa pergunta. Faz pra ele.",
+                        EntryId.Helena, when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado"))
+                        { Plain = "Minha mãe, a Helena, tá grávida. Ela queria o pai aqui no dia do parto. Agora só perguntam a data do barco. Ele anda consertando a escadaria entre o largo e a igreja." },
+                    new Topic("Por que ele fica mexendo na tira azul?",
+                        "Pergunta pra ele. Ele vai te mostrar uma pedra. Quando alguém olha pra manga, ele cobre a tira com a mão. Quando acha que tá sozinho, fica alisando o pano. Ninguém me contou. Eu vi.",
+                        EntryId.RibbonAtHome, clue: "TiraAzul", when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado"))
+                        { Plain = "Quando alguém olha pra manga, ele cobre a tira com a mão. Quando acha que tá sozinho, fica alisando o pano." },
+                    new Topic("O almoço dele ficou lá nas pedras. Ele costuma fazer isso?",
+                        "Antes ele comia até frio. Agora é só falar do barco e ele “tá sem fome”. Com essas palavras. Eu uso as mesmas com a minha mãe.",
+                        EntryId.ColdLunch, clue: "E01b")
+                        { Plain = "Antes, se esfriasse, ele comia frio. Agora, quando a gente fala do barco, ele diz que tá sem fome. Eu também digo isso pra mãe." },
+                    new Topic("Quer que eu leve o almoço pro seu pai?",
+                        "Leva. Tá embrulhado nesse pano. Se eu for, ele diz “já vou”. Aí eu fico lá em pé, esperando um “já” que não chega.",
+                        when: () => Knows(EntryId.Helena) && inventory != null && Lunch != null && Lunch.Offered)
+                    {
+                        Hand = () => Lunch.Take(TalkPlace),
+                        Plain = "Leva, sim. Eu embrulhei nesse pano. Se eu for lá, ele diz “já vou”. Aí eu fico esperando."
+                    }),
+                new Resident(ivo, "Ivo Batista", "RetratoIvo", "Cuidado com esse degrau, menino. E com aquele. Olha, aprende a voar que é mais rápido. Ivo Batista.",
+                    new Topic("Como você sabe qual pedra precisa de conserto?",
+                        "Pergunto com a ponta da bota. Se a pedra responde, tá solta. Minha mulher, a Helena, sobe devagar agora e acha todas com o pé inteiro. Acha e avisa a rua toda.")
+                        { Familiar = true, FollowUp = "Pisa com o calcanhar, menino. Se a pedra mexer, me chama. Se você cair, me chama mais alto." },
+                    new Topic("Trouxe o almoço que a Luana mandou.",
+                        "A Luana mandou? Eu disse que ia pra casa assim que acabasse esse degrau. Foi uns três degraus atrás. É o problema da escada, menino: sempre tem mais um.",
+                        EntryId.IvoLunch, when: () => Lunch != null && Lunch.Carrying)
+                    {
+                        Then = () => Lunch.HandOver(),
+                        Plain = "A Luana mandou? Eu disse que ia pra casa assim que acabasse esse degrau. Foi uns três degraus atrás.",
+                        FollowUp = "A Luana ficou brava? Quantas perguntas ela fez? Até três tá tudo bem."
+                    },
                     new Topic("Observar a manga",
-                        "Uma tira de pano azul está presa à manga de Ivo.", EntryId.BlueRibbon, EntryKind.Observação),
+                        "Uma tira de pano azul está presa à manga de Ivo.", EntryId.BlueRibbon, EntryKind.Observação, when: () => StoryDay <= Campaign.LastDay),
                     new Topic("Por que você precisa partir antes do nascimento?",
-                        "O bebê passa a contar quando nasce. A vila já me escolheu para partir antes. Queria estar aqui com Helena e Luana quando ele chegasse. Se passar pela horta, diga ao Mauro que o muro dele eu termino antes de ir.",
-                        EntryId.IvoDeparture))
+                        "O bebê entra na conta quando nasce. A vila me escolheu pra sair antes. Só ida, que sai mais barato. … Queria ver a Luana pegar o bebê no colo. Olha, menino, se passar na horta, avisa o Mauro que termino o muro dele antes de ir.",
+                        EntryId.IvoDeparture, when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado") && !IsDeadResident("Mauro Neves"))
+                        { Plain = "O bebê entra na conta quando nasce. A vila me escolheu pra sair antes. Se passar na horta, avisa o Mauro que termino o muro dele antes de ir." })
             };
             var everyone = new List<Resident>(residents);
             everyone.AddRange(AmbientCast());
-            residents = everyone.ConvertAll(WithDelivery).ToArray();
+            residents = everyone.ConvertAll(person => WithDelivery(WithPolice(person))).ToArray();
         }
 
         private void Update()
@@ -208,11 +299,13 @@ namespace Freyja.Prototype
                 ? inventory.FindNearby(player.position, residentDistance)
                 : null;
             lizardFirst = false;
+            nearbySpot = null;
             if (!CanExplore) return;
             nearbyUse = FindNearbyUse();
             // Com um uso ao alcance a conversa já não apareceria: o lagarto passa na frente dos dois.
             lizardFirst = Lizard != null && Lizard.InReach(player.position) && (alone || nearbyUse != null ||
                 LizardCost(Lizard.Position) <= LizardCost(nearby.Anchor.position));
+            nearbySpot = FindMissionSpot(alone);
             if (pendingNotebookNotice)
             {
                 pendingNotebookNotice = false;
@@ -233,6 +326,7 @@ namespace Freyja.Prototype
             else if (inventory != null && IslandInput.Inventory)
             {
                 readingInventory = true;
+                selectedItem = null;
                 inventoryScroll = Vector2.zero;
                 screenFocus.Reset();
                 session.SetModalOpen(true);
@@ -243,8 +337,15 @@ namespace Freyja.Prototype
 
         private void UpdatePanel(bool back)
         {
-            if (speaker != null && (pierConversation != null ? !pierConversation.IsPlaying : !InReach(speaker)))
+            if (speaker != null && (pierConversation != null ? !pierConversation.IsPlaying : speaker != knocked && !InReach(speaker)))
                 ClosePanel();
+            else if (openScreen != null)
+                UpdateScreen(back);
+            else if (readingPlan)
+            {
+                if (back) ClosePlan();
+                else screenFocus.Tick();
+            }
             else if (choosingEvidence)
             {
                 if (back) CloseEvidencePicker();
@@ -257,7 +358,7 @@ namespace Freyja.Prototype
             else if (readingInventory)
             {
                 if (!screenFocus.Tick())
-                    inventoryScroll.y += (IslandInput.Scroll * 300f * Time.unscaledDeltaTime) - IslandInput.Step.y * 81f;
+                    inventoryScroll.y += IslandInput.Scroll * 300f * Time.unscaledDeltaTime;
             }
             else
                 HandleChoiceInput();
@@ -276,25 +377,35 @@ namespace Freyja.Prototype
 
         public bool TryExplorationAction()
         {
+            if (Pursued && activeUse == null) return false;
             if (!CanExplore) return false;
             if (activeUse != null)
             {
                 EndUse();
                 return true;
             }
+            if (CrabInReach) return Crabs.TryCatch();
             if (lizardFirst) return Lizard.Take();
+            if (nearbySpot?.Label != null)
+            {
+                MissionSpot spot = nearbySpot;
+                nearbySpot = null;
+                spot.Act();
+                return true;
+            }
             if (nearbyPickup != null)
             {
                 var pickup = nearbyPickup;
                 nearbyPickup = null;
                 nearby = null;
-                if (inventory == null || !inventory.TryCollect(pickup)) return false;
+                if (inventory == null || !inventory.TryCollect(pickup, FindNearestLandmark(pickup.transform.position).Name)) return false;
                 ShowExplorationNotice("Guardado: " + pickup.DisplayName);
                 return true;
             }
 
             if (nearbyUse != null) return BeginUse(nearbyUse);
-            if (nearby == null || !InReach(nearby)) return false;
+            if (DoorAtHand != null && (nearby == null || IsCompanion(nearby))) return Knock();
+            if (nearby == null || !InReach(nearby) || Flees(nearby)) return false;
             OpenConversation(nearby);
             return true;
         }
@@ -316,9 +427,12 @@ namespace Freyja.Prototype
             explorationNoticeUntil = Time.unscaledTime + ExplorationNoticeDuration;
         }
 
+        private bool Flees(Resident resident) => cinematics != null && cinematics.Shelter != null &&
+            cinematics.Shelter.Flees(resident.Anchor);
+
         private bool InReach(Resident resident) =>
             resident.Anchor != null && resident.Anchor.gameObject.activeInHierarchy &&
-            (cinematics == null || !cinematics.Busy(resident.Name)) &&
+            (cinematics == null || !cinematics.Busy(resident.Name)) && !WaitingForCrabs(resident) &&
             (resident.Anchor.position - player.position).sqrMagnitude <= talkDistance * talkDistance &&
             ClearInteractionPath(resident.Anchor.position);
 
@@ -339,7 +453,7 @@ namespace Freyja.Prototype
             float lowest = float.PositiveInfinity, closest = float.PositiveInfinity;
             foreach (var resident in residents)
             {
-                if (!InReach(resident)) continue;
+                if (!InReach(resident) || Flees(resident)) continue;
                 if (IsCompanion(resident))
                 {
                     // Quem anda junto está sempre perto: só conversa com Nilo parado e virado para ele.
@@ -379,7 +493,7 @@ namespace Freyja.Prototype
             if (anchor.TryGetComponent(out heldShopkeeper) || (heldShopkeeper = anchor.GetComponentInChildren<ShopkeeperRoutine>()) != null)
                 heldShopkeeper.SetHeld(true);
             if (!anchor.TryGetComponent(out NpcActivityController routine)) return;
-            if (!routine.isActiveAndEnabled || pausedRoutines.Contains(routine)) return;
+            if (!routine.isActiveAndEnabled || routine.Suspended || pausedRoutines.Contains(routine)) return;
             if (routine.CancelExternal("conversation") != null) pausedRoutines.Add(routine);
         }
 
@@ -419,29 +533,40 @@ namespace Freyja.Prototype
 
         private void ClosePanel()
         {
+            bool askedAboard = speaker != null && speaker.Anchor == nuno && !NoticeRead && Knows(EntryId.Aboard);
             ResumeRoutines();
             framing?.End();
             framing = null;
             // A coluna já mostrou o selo do caderno na própria fala.
             if (speaker != null) pendingNotebookNotice = false;
-            speaker = nearby = null;
+            speaker = nearby = knocked = null;
+            nearbySpot = null;
+            openScreen = null;
             conversationLines.Clear();
-            readingNotebook = readingInventory = choosingEvidence = typing = false;
+            readingNotebook = readingInventory = readingPlan = choosingEvidence = typing = false;
+            // O confronto vale enquanto o caderno está aberto.
+            pinnedEntry = null;
             nearbyPickup = null;
             var pier = pierConversation;
             pierConversation = null;
             if (pier != null) pier.EndPierConversation();
+            else if (askedAboard && isActiveAndEnabled && PierPanels != null && PierPanels.DiscussNotice(true)) return;
             else session.SetModalOpen(false);
+            if (noticeAfterTalk != null) ShowExplorationNotice(noticeAfterTalk);
+            noticeAfterTalk = null;
         }
 
         private bool Knows(EntryId id)
         {
             string key = id.ToString();
-            return notebook.Exists(entry => entry.Id == key);
+            return HasEntry(key);
         }
 
         private bool IsAvailable(Topic topic)
         {
+            // Durante a troca a pergunta fica marcada. Em outra visita sai da lista.
+            if (askedTopics.Contains(topic) && !thisVisit.Contains(topic)) return false;
+            if (topic.Familiar && !CanChat(speaker.Name)) return false;
             if (topic.When != null && !topic.When()) return false;
             if (topic.Clue != null) return notebook.Exists(entry => entry.Id == topic.Clue);
             if (topic.Scene != null) return cinematics != null && cinematics.HasPlayed(topic.Scene);
@@ -459,18 +584,27 @@ namespace Freyja.Prototype
             }
             bool observation = topic.Kind == EntryKind.Observação;
             bool registered = false;
-            if (topic.Entry != EntryId.None)
+            string record = topic.Record ?? (topic.Entry != EntryId.None ? topic.Entry.ToString() : null);
+            string answer = topic.Plain != null && Subdued(speaker.Name) ? topic.Plain : topic.Answer;
+            if (record != null)
             {
-                string source = observation ? "Manga de Ivo Batista" : speaker.Name;
-                registered = RegisterEntry(topic.Entry.ToString(), topic.Kind, source, TalkPlace, topic.Answer);
+                string source = !observation || topic.FromMission ? speaker.Name : "Manga de Ivo Batista";
+                registered = RegisterEntry(record, topic.Kind, source, TalkPlace, answer);
             }
 
+            string stamp = topic.Hand?.Invoke();
             BeginExchange();
             if (!observation) AddLine(LineKind.Question, topic.Question);
-            AddLine(observation ? LineKind.Observation : LineKind.Speech, topic.Answer, registered);
+            LineKind reply = observation ? LineKind.Observation : LineKind.Speech;
+            if (stamp != null) AddLine(reply, answer, stamp);
+            else AddLine(reply, answer, registered);
             askedTopics.Add(topic);
+            thisVisit.Add(topic);
+            RememberReply(speaker.Name, topic.FollowUp);
+            topic.Then?.Invoke();
             foreach (string place in MentionedPlaces(topic.Entry)) NamePlace(place);
             if (topic.Scene != null) CloseLead(topic.Scene);
+            if (topic.Entry == EntryId.IvoDeparture || record == "M01_Tira") CloseLead("TiraAzul");
             if (topic.Clue != null) CloseLead(topic.Clue);
             // Perguntado na horta, Caio responde também ao rastro (spec 232).
             if (topic.Entry == EntryId.CaioLizard) CloseLead("E15");
@@ -480,22 +614,25 @@ namespace Freyja.Prototype
         private void OnDisable()
         {
             EndUse();
-            if ((speaker != null || readingNotebook || readingInventory) && session != null)
+            if (HasLocalModal && session != null)
                 ClosePanel();
         }
 
         private void OnDestroy()
         {
             Destroy(columnShade);
+            Destroy(planDrawing);
+            DestroyMissionArt();
             foreach (Texture2D portrait in portraits.Values) Destroy(portrait);
+            foreach (var image in itemImages)
+                if (InventoryCatalog.ById.ContainsKey(image.Key)) Destroy(image.Value);
             Destroy(focusBackground);
-            DestroyNotebookStyles();
         }
 
         private void OnGUI()
         {
             bool exploring = session != null && session.IsCaptured;
-            if (!exploring && speaker == null && !readingNotebook && !readingInventory) return;
+            if (!exploring && !HasLocalModal) return;
 
             IslandUiArt.UseSkin();
             InitializeStyles();
@@ -506,7 +643,11 @@ namespace Freyja.Prototype
             float width = Screen.width / scale;
             float height = Screen.height / scale;
 
-            if (choosingEvidence)
+            if (openScreen != null)
+                openScreen.Draw(width, height);
+            else if (readingPlan)
+                DrawPlan(width, height);
+            else if (choosingEvidence)
                 DrawEvidencePicker(width, height);
             else if (readingNotebook)
                 DrawNotebookPanel(width, height);
@@ -535,6 +676,24 @@ namespace Freyja.Prototype
             string notice = ExplorationNotice;
             if (notice != null)
                 GUI.Label(new Rect(left, height - 118f, 380f, 32f), notice, promptStyle);
+        }
+
+        private void RestoreInventoryFocus()
+        {
+            // A lista ordenada pode ter mudado enquanto o papel estava aberto.
+            int index = 0;
+            foreach (var item in inventory.Items)
+            {
+                if (item.Key == selectedItem)
+                {
+                    screenFocus.Reset(index);
+                    return;
+                }
+                index++;
+            }
+            selectedItem = null;
+            inventoryScroll = Vector2.zero;
+            screenFocus.Reset();
         }
 
         private void DrawInventoryPanel(float width, float height)
@@ -571,20 +730,32 @@ namespace Freyja.Prototype
                 foreach (var item in inventory.Items)
                 {
                     float y = index++ * rowHeight;
-                    Texture2D icon = item.Key switch
+                    string key = item.Key;
+                    var row = new Rect(0f, y, listWidth, rowHeight - 1f);
+                    itemUses.TryGetValue(key, out System.Action examine);
+                    if (key == CrabHunt.HatId) examine = ExamineHat;
+                    // Uma opção por linha. A área de Examinar faz parte do mesmo botão.
+                    bool rowFocused = screenFocus.Add(row, () =>
                     {
-                        "fishing-float" => floatIcon,
-                        "line-spool" => spoolIcon,
-                        _ => null
-                    };
-                    if (icon != null)
-                        GUI.DrawTexture(new Rect(2f, y + 8f, 67f, 64f), icon, ScaleMode.ScaleToFit);
+                        selectedItem = key;
+                        examine?.Invoke();
+                    });
+                    if (rowFocused) selectedItem = key;
+                    if (selectedItem == key) IslandUiArt.Fill(row, new Color(IslandUiArt.Blue.r, IslandUiArt.Blue.g, IslandUiArt.Blue.b, .28f));
+                    Texture2D icon = ItemImage(key);
+                    DrawItemImage(new Rect(2f, y + 8f, 67f, 64f), key, selectedItem == key);
                     float nameX = icon != null ? 80f : 4f;
-                    GUI.Label(new Rect(nameX, y, listWidth - nameX - 60f, rowHeight), item.Value.Name, inventoryName);
+                    bool readable = examine != null;
+                    var name = new Rect(nameX, y, listWidth - nameX - 60f, readable ? rowHeight - 34f : rowHeight);
+                    // Nome comprido em duas linhas menores, para não encostar em "Examinar".
+                    bool tight = readable && inventoryName.CalcHeight(new GUIContent(item.Value.Name), name.width) > name.height;
+                    GUI.Label(name, item.Value.Name, tight ? inventoryNameTight : inventoryName);
+                    if (readable) DrawExamine(new Rect(nameX, y + rowHeight - 34f, 104f, 26f), rowFocused);
                     GUI.Label(new Rect(listWidth - 56f, y, 51f, rowHeight), $"×{item.Value.Quantity}", inventoryQuantity);
                     IslandUiArt.Fill(new Rect(0f, y + rowHeight - 1f, listWidth, 1f), rule);
                 }
                 GUI.EndScrollView();
+                DrawSelectedItem(panel.x, height);
             }
 
             var back = new Rect(right - 146f, panel.y + panel.height * .763f, 146f, 35f);
@@ -598,13 +769,40 @@ namespace Freyja.Prototype
             if (focused) IslandUiArt.Frame(back, IslandUiArt.Blue);
         }
 
+        // O item escolhido, de perto, na folha à esquerda da bolsa.
+        private void DrawSelectedItem(float right, float height)
+        {
+            if (selectedItem == null) return;
+            foreach (var item in inventory.Items)
+            {
+                if (item.Key != selectedItem) continue;
+                var page = new Rect((right - 330f) * .5f, (height - 430f) * .5f, 330f, 430f);
+                IslandUiArt.Page(page, false);
+                float x = page.x + 34f, width = page.width - 62f;
+                DrawItemImage(new Rect(x, page.y + 28f, width, 182f), item.Key, true);
+                GUI.Label(new Rect(x, page.y + 220f, width, 36f), item.Value.Name, inventoryName);
+                IslandUiArt.Fill(new Rect(x, page.y + 258f, width, 1.5f), new Color32(64, 96, 118, 160));
+                if (InventoryCatalog.ById.TryGetValue(item.Key, out InventoryCatalog.Look look))
+                    GUI.Label(new Rect(x, page.y + 266f, width, 88f), look.Description, inventoryNote);
+                if (item.Value.Origin != null)
+                    GUI.Label(new Rect(x, page.y + 358f, width, 52f), item.Value.Origin, inventoryNote);
+                return;
+            }
+        }
+
+        private Texture2D ItemImage(string itemId)
+        {
+            if (!itemImages.TryGetValue(itemId, out Texture2D image))
+                itemImages[itemId] = image = InventoryCatalog.ById.TryGetValue(itemId, out InventoryCatalog.Look look)
+                    ? IslandUiArt.Image(look.Image) : IconOf(itemId);
+            return image;
+        }
+
         private void InitializeInventoryStyles()
         {
             if (inventoryTitle != null) return;
 
             inventoryPouch = IslandUiArt.Image("InventoryPouch");
-            floatIcon = IslandUiArt.Image("InventoryFloat");
-            spoolIcon = IslandUiArt.Image("InventorySpool");
             inventoryName = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 24, alignment = TextAnchor.MiddleLeft, wordWrap = true
@@ -612,6 +810,8 @@ namespace Freyja.Prototype
             IslandUiArt.SetInk(inventoryName, IslandUiArt.Ink);
             inventoryTitle = new GUIStyle(inventoryName) { fontSize = 43, fontStyle = FontStyle.Bold };
             inventoryQuantity = new GUIStyle(inventoryName) { alignment = TextAnchor.MiddleRight, fontSize = 27 };
+            inventoryNameTight = new GUIStyle(inventoryName) { fontSize = 17, padding = new RectOffset(inventoryName.padding.left, 0, 0, 0) };
+            inventoryNote = new GUIStyle(inventoryName) { fontSize = 19, alignment = TextAnchor.UpperLeft };
             inventoryBack = new GUIStyle(inventoryName) { fontSize = 21, alignment = TextAnchor.MiddleCenter };
             inventoryBack.normal.background = focusBackground;
             IslandUiArt.SetInk(inventoryBack, IslandUiArt.Ivory);

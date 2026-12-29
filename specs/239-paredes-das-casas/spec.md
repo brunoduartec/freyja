@@ -1,6 +1,6 @@
 # 239 · Paredes das casas
 
-*23/12/2026 · Etapas 1 a 3 integradas à main: pontas recuadas, Nogueira, Moura, Faria, Batista, Neves e Costa. Etapas 4 e 5 e as dezesseis pinturas aprovadas em 23/12. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
+*24/12/2026 · Concluída: as cinco etapas estão aprovadas e na main. As dezesseis pinturas foram aprovadas em 23/12. Origem: [auditoria de texturas](../../output/Auditoria-Texturas/index.html), ponto 6. Dados por casa, técnica e cuidados: [medidas.md](medidas.md).*
 
 As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede entre elas é uma cor só ([como estão](casas.jpg)). O jogador deve reconhecer cada casa pela parede: onde a chuva escorre, onde o reboco caiu, o que os moradores fazem ali. A referência é o reboco do [farol](../../output/Farol/Capturas/Farol-Dia.png).
 
@@ -12,11 +12,11 @@ As casas têm bom telhado, pedra nas quinas e janelas com madeira, mas a parede 
 
 **3 · Moura e Faria (Teresa); depois Batista, Neves e Costa.**
 
-**4 · Gomes, Marçal (Artur), Marçal (Raul), Pires e Seixas.**
+**4 · Gomes, Marçal (Artur), Marçal (Raul), Pires e Seixas.** Aplicada, validada em Play Mode e aprovada em 23/12: [antes e depois](../../output/Paredes239/Etapa4/index.html).
 
-**5 · Prédios públicos: Igreja, Salão, Venda, Padaria e Armazém.** Mesma técnica e mesmas regras. Hoje os cinco têm o mesmo creme; cada um ganha um tom próximo.
+**5 · Prédios públicos: Igreja, Salão, Venda, Padaria e Armazém.** Mesma técnica e mesmas regras. Os cinco tinham o mesmo creme; cada um ganhou um tom próximo. Aplicada, validada em Play Mode e aprovada em 24/12: [antes e depois](../../output/Paredes239/Etapa5/index.html).
 
-As pinturas das dezesseis construções estão na [galeria](../../output/Paredes239/Piloto/index.html), feitas fora do Unity. Todas foram aprovadas em 23/12. Falta aplicar no jogo e validar em Play Mode, uma etapa por vez.
+As pinturas das dezesseis construções estão na [galeria](../../output/Paredes239/Piloto/index.html), feitas fora do Unity. Todas foram aprovadas em 23/12. As cinco etapas estão aplicadas no jogo e aprovadas.
 
 ## Como devem ser
 

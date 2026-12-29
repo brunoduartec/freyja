@@ -7,14 +7,13 @@ using UnityEngine.AI;
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// Guia da M01 (spec 233): repete o objetivo, anota os lugares visitados e leva Lara na frente até o largo.
+    /// Guia da M01 (spec 233): mostra o objetivo quando ele muda, anota os lugares visitados e leva Lara na frente até o largo.
     /// Criado pelo <see cref="CinematicDirector"/>, vive na cena: reiniciar zera tudo.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class FirstMissionGuide : MonoBehaviour
     {
         private const float CheckSeconds = .25f;
-        private const float RemindSeconds = 40f;
         // Lara espera a partir de uma distância e só retoma mais perto, para não parar e andar a cada passo.
         private const float WaitDistance = 10f, RejoinDistance = 6f;
         // Quem não vem não a prende para sempre.
@@ -24,14 +23,14 @@ namespace Freyja.Prototype
         // A partir desta hora a própria rotina já a leva ao largo.
         private const float RoutineLeavesAt = 9f, RoutineEndsAt = 19f;
         // Ponto vida_vizinha, no largo, para onde a rotina e o sinal a levam.
-        private static readonly Vector3 Square = new Vector3(400f, 7.04f, -3.06f);
+        internal static readonly Vector3 Square = new Vector3(400f, 7.04f, -3.06f);
         private const float ArrivalDistance = 3f;
 
         private CinematicDirector scenes;
         private IslandInterfacePanels panels;
         private CoastalDayNight clock;
         private FirstMission.Step step;
-        private float nextCheck, lastCheck, sinceReminder, waited;
+        private float nextCheck, lastCheck, waited;
         private bool guided, holding;
         private NpcActivityController lara;
         private NavMeshAgent laraAgent;
@@ -44,6 +43,36 @@ namespace Freyja.Prototype
             clock = time;
         }
 
+        private NpcActivityController nuno;
+        private IslandWaypointWalker atPier;
+
+        internal void WaitAtPier()
+        {
+            var model = panels.Dialogue.NunoModel;
+            if (model == null || panels.NoticeAnchor == null) return;
+            var routine = model.GetComponentInParent<NpcActivityController>();
+            if (routine == null || !routine.IsReady || routine.Suspended ||
+                !routine.TryGetComponent(out IslandWaypointWalker walker) || walker.Following) return;
+            Vector3 spot = panels.NoticeAnchor.position + new Vector3(1.65f, -.78f, -.9f);
+            if (!NavMesh.SamplePosition(spot, out NavMeshHit ground, .85f, NavMesh.AllAreas)) return;
+            nuno = routine;
+            atPier = walker;
+            nuno.Suspend("desembarque");
+            atPier.BeginFollowing(55);
+            if (!atPier.PlaceAt(ground.position, Quaternion.Euler(0, -118, 0))) ResumeNuno();
+        }
+
+        /// <summary>Nuno deixa o píer e volta à rotina. Na chuva, ele também corre (spec 245).</summary>
+        internal void LeavePier() => ResumeNuno();
+
+        private void ResumeNuno()
+        {
+            if (atPier != null) atPier.EndFollowing();
+            if (nuno != null) nuno.EndSuspension();
+            nuno = null;
+            atPier = null;
+        }
+
         private void Update()
         {
             if (panels == null || panels.Dialogue == null || panels.Player == null || clock == null ||
@@ -54,29 +83,24 @@ namespace Freyja.Prototype
 
             IslandDialogue dialogue = panels.Dialogue;
             FirstMission.Step current = dialogue.MissionStep;
+            if (nuno != null && (current >= FirstMission.Step.Luana || clock.Hour >= RoutineLeavesAt ||
+                Flat(panels.Player.position - nuno.transform.position) > 18f)) ResumeNuno();
             if (current >= FirstMission.Step.Harbour) scenes.MarkPlayed(FirstMission.WalkDone);
             if (!dialogue.FirstMissionStarted) return;
             if (current != step)
             {
                 step = current;
                 dialogue.NamePlace(FirstMission.Place(step));
-                Remind();
+                panels.RemindObjective();
             }
 
             if (dialogue.ReadyForCinematic)
             {
-                // O tempo de conversa, leitura, cena e menu não conta como estar perdido.
-                sinceReminder += elapsed;
-                if (dialogue.VisitPlace(panels.Player.position) || sinceReminder >= RemindSeconds) Remind();
+                // Quem demora ouve uma dica de Lara ou Breno (CompanionVoice).
+                if (dialogue.VisitPlace(panels.Player.position)) panels.RemindObjective();
                 if (!guided && step == FirstMission.Step.Luana) StartGuiding();
                 if (lara != null) Guide(elapsed);
             }
-        }
-
-        private void Remind()
-        {
-            sinceReminder = 0f;
-            panels.RemindObjective();
         }
 
         private void StartGuiding()
@@ -101,7 +125,7 @@ namespace Freyja.Prototype
                 laraSpeed = laraAgent.speed;
                 laraAgent.speed = GuideSpeed;
             }
-            panels.Dialogue.Announce("Lara: “Vem, o largo é lá em cima.”");
+            scenes.Voice.Say("Lara", "Vem, o largo é lá em cima. O Breno já tá reclamando.");
         }
 
         private bool Arrived => Flat(lara.transform.position - Square) <= ArrivalDistance;
@@ -148,6 +172,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            ResumeNuno();
             if (lara != null) StopGuiding();
         }
     }

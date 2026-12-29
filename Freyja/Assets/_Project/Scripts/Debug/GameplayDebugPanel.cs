@@ -1,5 +1,6 @@
 using Freyja.Environment;
 using Freyja.Prototype;
+using Freyja.Prototype.Cinematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -32,6 +33,7 @@ namespace Freyja.Diagnostics
         private Vector2 cameraScroll;
         private DayTransitionSequence dayTransition;
         private OpeningSequence opening;
+        private CinematicDirector cinematics;
 
         private void OnEnable()
         {
@@ -48,6 +50,7 @@ namespace Freyja.Diagnostics
             physicsOverlay = new PhysicsDebugOverlay(colliderShader);
             dayTransition = FindFirstObjectByType<DayTransitionSequence>();
             opening = FindFirstObjectByType<OpeningSequence>();
+            cinematics = FindFirstObjectByType<CinematicDirector>();
             timeSlider.onValueChanged.AddListener(HoldAt);
             noonButton.onClick.AddListener(SelectNoon);
             midnightButton.onClick.AddListener(SelectMidnight);
@@ -153,6 +156,13 @@ namespace Freyja.Diagnostics
                 Close();
                 opening.Play();
             }
+            if (cinematics != null && cinematics.Crabs != null && !cinematics.Crabs.Called &&
+                GUILayout.Button("Tomás na praia: caranguejos (243)"))
+                cinematics.MarkPlayed(cinematics.Crabs.Settings.After);
+            if (cinematics != null && cinematics.Missions != null && cinematics.Missions.isActiveAndEnabled)
+                foreach (var mission in cinematics.Missions.Missions)
+                    foreach ((string name, System.Action go) in mission.Rehearsals)
+                        if (GUILayout.Button(name)) go();
             GUILayout.Label("Câmera experimental");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Original")) rig.SetExperimental(false);

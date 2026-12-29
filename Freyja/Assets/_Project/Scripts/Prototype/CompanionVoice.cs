@@ -1,0 +1,246 @@
+using System.Collections.Generic;
+using Freyja.Environment;
+using Freyja.Prototype.Cinematics;
+using Freyja.Prototype.Missions;
+using UnityEngine;
+
+namespace Freyja.Prototype
+{
+    /// <summary>
+    /// Quando Lara e Breno falam (spec 244): a pedido do jogador, depois de um tempo sem avanço ou quando ele deixa uma
+    /// pista para trás. A fala sai na legenda das cenas ao vivo e não para o jogo. Criado pelo
+    /// <see cref="CinematicDirector"/>, vive na cena: reiniciar zera tudo.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class CompanionVoice : MonoBehaviour
+    {
+        private const float CheckSeconds = .25f;
+        internal const float EarshotDistance = 15f;
+        /// <summary>Intervalo mínimo entre duas falas que ninguém pediu.</summary>
+        internal const float SpacingSeconds = 60f;
+        private const float FirstSeconds = 40f, DirectionSeconds = 120f;
+        // Uma pista passa a contar de perto e fica para trás quando Nilo se afasta.
+        private const float PassingDistance = 4f, LeavingDistance = 7f, SameFloor = 2.5f;
+        // Duas linhas na legenda maior ainda cabem acima do aviso do caderno e da ação do E.
+        private const float Lift = .155f;
+        private const string Memory = "Nilo lembra";
+
+        private readonly HashSet<string> approached = new HashSet<string>(), commented = new HashSet<string>();
+        private CinematicDirector scenes;
+        private IslandInterfacePanels panels;
+        private CoastalDayNight clock;
+        private CompanionHints.Hint hint;
+        private LureMission garden;
+        private CompanionHints.Hint gardenSpeech;
+        private Vector3Int progress;
+        // Falas espontâneas já feitas neste passo desde o último avanço: as observações e, por fim, a direção.
+        private int turn;
+        private readonly HashSet<(string Step, string Text)> volunteered = new();
+        private bool heard;
+        private float idle, lastUnasked = float.NegativeInfinity, nextCheck, lastCheck;
+        private string lastText, lastKey;
+        private string speaker, speech;
+        private float saidAt, seconds;
+
+        /// <summary>O jogador já pediu uma dica.</summary>
+        internal bool Asked { get; private set; }
+
+        /// <summary>Há dica e alguém por perto para falar.</summary>
+        internal bool Available => hint != null && !hint.Quiet &&
+            (Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null);
+
+        /// <summary>A fala na tela, ou nulo.</summary>
+        internal string Spoken => speech != null && Time.unscaledTime - saidAt <= seconds ? speaker + ": " + speech : null;
+
+        internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time)
+        {
+            scenes = director;
+            panels = owner;
+            clock = time;
+        }
+
+        private bool Exploring => panels.Dialogue.Exploring && !scenes.Staged && !scenes.LiveInEarshot;
+
+        private void Update()
+        {
+            if (panels == null || panels.Dialogue == null || panels.Player == null || clock == null) return;
+            if (!Exploring)
+            {
+                // Conversa, leitura, cena e menu calam os dois, e o tempo ali não conta como estar perdido.
+                speech = null;
+                lastCheck = Time.unscaledTime;
+                return;
+            }
+            if (IslandInput.Hint && !IslandInput.Used)
+            {
+                Refresh();
+                Ask();
+            }
+            if (Time.unscaledTime < nextCheck) return;
+            float elapsed = Mathf.Min(Time.unscaledTime - lastCheck, 2f * CheckSeconds);
+            lastCheck = Time.unscaledTime;
+            nextCheck = Time.unscaledTime + CheckSeconds;
+            Refresh();
+            if (hint == null) return;
+            WatchClues();
+            if (!panels.Dialogue.ReadyForCinematic) return;
+            idle += elapsed;
+            Volunteer();
+        }
+
+        private void Refresh()
+        {
+            IslandDialogue dialogue = panels.Dialogue;
+            CompanionHints.Hint next = dialogue.FirstMissionStarted ? CompanionHints.For(dialogue.Hints(clock.Hour)) : null;
+            Vector3Int now = dialogue.Progress;
+            bool changed = next?.Key != hint?.Key;
+            hint = next;
+            if (!changed && now == progress) return;
+            progress = now;
+            idle = 0f;
+            turn = 0;
+            heard &= !changed;
+        }
+
+        // A pedido
+
+        private void Ask()
+        {
+            if (hint == null) return;
+            Asked = true;
+            bool direct = heard || hint.DirectionFirst;
+            CompanionHints.Line line = direct ? hint.Direction : Remark(0);
+            if (Near(line.Speaker) == null)
+            {
+                // Se só um amigo está junto, ele pode dar a própria observação.
+                // A direção continua acessível como anotação, sem trocar o dono da fala.
+                foreach (var remark in hint.Remarks)
+                    if (!direct && Near(remark.Speaker) != null)
+                    {
+                        Tell(remark);
+                        idle = 0f;
+                        return;
+                    }
+                if (hint.DirectionFirst || Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null)
+                {
+                    idle = 0f;
+                    Show("Próximo passo", hint.Direction.Text, hint);
+                    return;
+                }
+                Recall();
+                return;
+            }
+            // Quem já ouviu aonde ir não precisa que insistam.
+            if (!hint.DirectionFirst) turn = heard ? hint.Remarks.Length + 1 : Mathf.Max(turn, 1);
+            idle = 0f;
+            Tell(line);
+        }
+
+        // Longe dos dois, Nilo só tem o que já ouviu.
+        private void Recall()
+        {
+            if (lastText != null && lastKey == hint.Key) Show(Memory, lastText, hint);
+            else if (panels.Dialogue.PierObjective != null) panels.RemindObjective();
+            else panels.Dialogue.Announce("Lara e Breno estão longe.");
+        }
+
+        // Sem pedido
+
+        private void Volunteer()
+        {
+            int remarks = hint.Remarks.Length;
+            if (hint.Quiet || turn > remarks) return;
+            float wait = turn == 0 ? FirstSeconds : turn < remarks ? SpacingSeconds : DirectionSeconds;
+            if (idle < wait || Time.unscaledTime - lastUnasked < SpacingSeconds) return;
+            CompanionHints.Line line = turn < remarks ? Remark(turn) : hint.Direction;
+            if (Near(line.Speaker) == null || volunteered.Contains((hint.Key, line.Text)))
+            {
+                turn++;
+                return;
+            }
+            turn++;
+            idle = 0f;
+            lastUnasked = Time.unscaledTime;
+            Tell(line);
+        }
+
+        private void WatchClues()
+        {
+            if (!panels.Dialogue.NoticeRead && panels.NoticeAnchor != null) Watch(CompanionHints.Notice, panels.NoticeAnchor.position);
+            foreach (ReadableClue clue in ReadableClue.Active)
+                if (!panels.Dialogue.HasEntry(clue.Id)) Watch(clue.Id, clue.transform.position);
+        }
+
+        private void Watch(string clue, Vector3 place)
+        {
+            if (commented.Contains(clue)) return;
+            Vector3 offset = panels.Player.position - place;
+            float distance = CompanionTrail.Flat(offset).magnitude;
+            if (distance <= PassingDistance && Mathf.Abs(offset.y) <= SameFloor) approached.Add(clue);
+            else if (distance >= LeavingDistance && approached.Remove(clue))
+            {
+                // Se não é hora de falar, fica para a próxima vez que ele passar.
+                if (Time.unscaledTime - lastUnasked < SpacingSeconds || Spoken != null ||
+                    !(CompanionHints.Passed(clue) is CompanionHints.Line line) || Near(line.Speaker) == null) return;
+                commented.Add(clue);
+                lastUnasked = Time.unscaledTime;
+                Show(Near(line.Speaker), line.Text);
+            }
+        }
+
+        // Falar
+
+        /// <summary>A observação pedida, ou a outra, se ela foi a última coisa dita.</summary>
+        private CompanionHints.Line Remark(int index)
+        {
+            CompanionHints.Line line = hint.Remarks[index];
+            return line.Text == lastText ? hint.Remarks[(index + 1) % hint.Remarks.Length] : line;
+        }
+
+        private void Tell(CompanionHints.Line line)
+        {
+            heard = true;
+            volunteered.Add((hint.Key, line.Text));
+            lastText = line.Text;
+            lastKey = hint.Key;
+            Show(Near(line.Speaker), line.Text, hint);
+        }
+
+        /// <summary>Uma fala solta de Lara ou Breno, na mesma legenda das dicas.</summary>
+        internal void Say(string name, string text)
+        {
+            lastUnasked = Time.unscaledTime;
+            Show(name, text);
+        }
+
+        private void Show(string name, string text, CompanionHints.Hint source = null)
+        {
+            if (source != null && garden == null) garden = panels.Dialogue.Missions?.Get<LureMission>();
+            gardenSpeech = source != null && garden != null && source == garden.GardenHint ? source : null;
+            speaker = name;
+            speech = text;
+            saidAt = Time.unscaledTime;
+            seconds = Mathf.Clamp(1.6f + text.Length * .055f, 3f, 6f);
+        }
+
+        // O lagarto pode erguer a cabeça antes do fim de “vai por trás”.
+        private void LateUpdate()
+        {
+            if (gardenSpeech == null) return;
+            if (speech == null || Time.unscaledTime - saidAt > seconds || garden == null || garden.GardenHint != gardenSpeech)
+            {
+                gardenSpeech = null;
+                speech = null;
+            }
+        }
+
+        private string Near(string name) => scenes.Party != null &&
+            scenes.Party.CanTalk(name, panels.Player.position, EarshotDistance) ? name : null;
+
+        private void OnGUI()
+        {
+            if (speech == null || Event.current.type != EventType.Repaint || !Exploring) return;
+            CinematicSubtitles.Draw(speaker, speech, Time.unscaledTime - saidAt, seconds, Lift);
+        }
+    }
+}

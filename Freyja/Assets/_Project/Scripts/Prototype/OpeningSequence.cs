@@ -10,8 +10,8 @@ using UnityEngine.Rendering;
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// Abertura do jogo (spec 222): tempestade em mar aberto, clarão, chegada calma, desembarque no píer e, só com
-    /// os três em terra, o galo vermelho e a contagem de Artur no cais (M01).
+    /// Abertura do jogo (248/222/246): fuga, tempestade, chegada sob chuva, desembarque no píer e, só com
+    /// os três em terra, o galo vermelho e o resgate de Breno no cais (M01).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class OpeningSequence : MonoBehaviour
@@ -105,8 +105,28 @@ namespace Freyja.Prototype
         private const string ArgumentScene = "Cinematics/M01_DiscussaoNoCais";
         private bool skipped, atPier, inConversation;
         private CinematicTake take;
+        private PierRescue rescue;
+        private HotelEscape hotel;
+        private ArrivalRain rain;
+        private OutboardMotor motor, mooredMotor;
+        private StormOar oar;
+        private const float StormSeconds = 6.6f, OarCut = 3.55f;
+        private static readonly Shot OarShot = new Shot
+        {
+            From = new Vector3(-3.35f, 1.95f, 1.75f), To = new Vector3(-3.05f, 1.85f, 1.35f), Focus = new Vector3(-.42f, .84f, -.42f), Fov = 42f
+        };
 
+        internal MooredBoat Berth => mooredBoat;
+        internal Transform Vessel => boat;
+        internal Mesh Intact => intactHull;
         public bool IsPlaying { get; private set; }
+
+        // O motor vai na popa dos dois botes: o do palco, que o hotel também usa, e o que fica no píer.
+        private void Awake()
+        {
+            if (boat != null) motor = OutboardMotor.Mount(boat, Vector3.forward);
+            if (mooredBoat != null) mooredMotor = OutboardMotor.Mount(mooredBoat.transform, Vector3.right);
+        }
 
         /// <returns>Falso se outra tela estiver aberta ou se a cena estiver incompleta.</returns>
         public bool Play(Action onFinished = null)
@@ -120,6 +140,7 @@ namespace Freyja.Prototype
                 return false;
             }
 
+            if (rain != null) Destroy(rain.gameObject);
             finished = onFinished;
             panels = session.GetComponent<IslandInterfacePanels>();
             skipped = false;
@@ -138,20 +159,45 @@ namespace Freyja.Prototype
         {
             Hide(mooredBoat.transform);
             foreach (Transform group in absent) Hide(group);
+            clock.PreviewHour = 5.35f;
+            hotel = new GameObject("Fuga do hotel").AddComponent<HotelEscape>();
+            bool withHotel = hotel.Begin(session, panels, openSea + Vector3.up * 42, boat, intactHull,
+                weather.GetComponentInChildren<ParticleSystem>(true));
+            if (withHotel)
+            {
+                shade = 0;
+                PlayLoop(stormLoop);
+                while (!hotel.Advance()) yield return null;
+            }
+            CloseHotel();
+            startedAt = Time.unscaledTime;
             stage.SetActive(true);
-
             StartStorm();
             float length = 0f;
             foreach (Shot shot in stormShots) length += shot.Seconds;
-            StartCoroutine(Strike(length));
+            StartCoroutine(Strike(StormSeconds));
+            float pace = length / StormSeconds;
             float elapsed = 0f;
+            bool lost = false;
             foreach (Shot shot in stormShots)
-                for (float time = 0f; time < shot.Seconds; time += Time.deltaTime, elapsed += Time.deltaTime)
+                for (float time = 0f; time < shot.Seconds; time += Time.deltaTime * pace, elapsed += Time.deltaTime)
                 {
                     stormElapsed = elapsed;
-                    shade = 1f - Mathf.SmoothStep(0f, 1f, elapsed / 1.2f);
+                    if (withHotel) white = 1f - Mathf.SmoothStep(0f, 1f, elapsed / .28f);
+                    else shade = 1f - Mathf.SmoothStep(0f, 1f, elapsed / 1.2f);
                     RideStorm();
-                    Aim(shot, time / shot.Seconds, openSea, Quaternion.Euler(0f, stormHeading, 0f), time <= 0f, .45f);
+                    oar.Tick(elapsed, Time.deltaTime, waveHeight * .12f);
+                    if (elapsed < OarCut)
+                    {
+                        Aim(shot, time / shot.Seconds, openSea, Quaternion.Euler(0f, stormHeading, 0f), time <= 0f, .45f);
+                        yield return null;
+                        continue;
+                    }
+                    // Lara grita: a câmera chega perto de Nilo e desce com o remo.
+                    Shot close = OarShot;
+                    close.Focus = Vector3.Lerp(close.Focus, Quaternion.Euler(0f, -stormHeading, 0f) * (oar.Place - boat.position), oar.Pull * .5f);
+                    Aim(close, (elapsed - OarCut) / (StormSeconds - OarCut), openSea, Quaternion.Euler(0f, stormHeading, 0f), !lost, .3f);
+                    lost = true;
                     yield return null;
                 }
 
@@ -160,25 +206,28 @@ namespace Freyja.Prototype
             {
                 white = time / .12f;
                 RideStorm();
+                oar.Tick(StormSeconds + time, Time.deltaTime, waveHeight * .12f);
                 yield return null;
             }
             white = 1f;
             EndStorm();
             StartArrival();
-            for (float time = 0f; time < arrivalShot.Seconds; time += Time.deltaTime)
+            const float approachSeconds = 4.6f;
+            for (float time = 0f; time < approachSeconds; time += Time.deltaTime)
             {
                 white = 1f - Mathf.SmoothStep(0f, 1f, (time - .5f) / 1.4f);
-                Sail(time / (arrivalShot.Seconds - .8f));
-                Aim(arrivalShot, time / arrivalShot.Seconds, mooredBoat.Berth, Heading, time <= 0f, 0f);
+                Sail(time / (approachSeconds - .5f));
+                Aim(arrivalShot, time / approachSeconds, mooredBoat.Berth, Heading, time <= 0f, 0f);
                 yield return null;
             }
             white = 0f;
             yield return Fade(1f, .3f);
 
             StartLanding();
-            for (float time = 0f; time < landingSeconds; time += Time.deltaTime)
+            float landing = Mathf.Min(landingSeconds, 2.4f);
+            for (float time = 0f; time < landing; time += Time.deltaTime)
             {
-                shade = Mathf.Max(1f - time / .3f, (time - landingSeconds + .5f) / .5f);
+                shade = Mathf.Max(1f - time / .3f, (time - landing + .5f) / .5f);
                 Sail(1f);
                 yield return null;
             }
@@ -191,6 +240,8 @@ namespace Freyja.Prototype
         {
             // A rotina dos moradores ausentes segue: vara ou cesto equipado depois também some.
             foreach (Transform root in hiddenRoots) HideParts(root);
+            TendMotor();
+            if (hotel != null || rescue != null) return; // A também é o comando de puxar.
             if (!IsPlaying || inConversation || skipped || Time.unscaledTime - startedAt < .5f || !SkipPressed()) return;
             skipped = true;
             IslandInput.Use();
@@ -202,6 +253,15 @@ namespace Freyja.Prototype
             }
             if (!handedOver) HandOver();
             dawn.SkipDawn();
+        }
+
+        // Avariado até o quarto amanhecer, quando o bote aparece consertado. No primeiro dia ainda solta fumaça.
+        private void TendMotor()
+        {
+            if (mooredMotor == null) return;
+            int day = director != null && director.Campaign != null ? director.Campaign.Day : 1;
+            mooredMotor.Broken = day <= Campaign.LastDay;
+            mooredMotor.Smoke(day == 1 ? .62f : 0f, 6f);
         }
 
         internal static bool SkipPressed()
@@ -227,7 +287,7 @@ namespace Freyja.Prototype
         private void AfterDawn()
         {
             if (!IsPlaying) return;
-            if (skipped || panels == null || panels.NoticeAnchor == null)
+            if (panels == null || panels.NoticeAnchor == null)
             {
                 Complete();
                 return;
@@ -236,13 +296,60 @@ namespace Freyja.Prototype
             session.SetModalOpen(true);
             holdsSession = atPier = true;
             startedAt = Time.unscaledTime;
-            PlayLoop(calmLoop);
-            if (!StartTake(CountScene, panels.Dialogue))
+            StartRain();
+            Hide(mooredBoat.transform);
+            foreach (Transform group in absent) Hide(group);
+            stage.SetActive(true);
+            hull.sharedMesh = damagedHull;
+            BreakMotor(.8f);
+            if (lantern != null) lantern.enabled = true;
+            foreach (BoatPassenger passenger in passengers) Hide(passenger.transform);
+            Sail(1f);
+            var count = Resources.Load<CinematicScript>(CountScene);
+            var cast = CinematicDirector.Cast(count, panels, panels.Dialogue);
+            rescue = gameObject.AddComponent<PierRescue>();
+            if (!rescue.Begin(session.CameraRig, cast, mooredBoat, boat, landings[0].position.y, skipped))
             {
-                Complete();
+                Debug.LogError("Falta um dos quatro personagens do resgate.", this);
+                EndRescue();
                 return;
             }
-            StartCoroutine(RunTake(Complete));
+            StartCoroutine(WaitForRescue());
+        }
+
+        private IEnumerator WaitForRescue()
+        {
+            while (rescue != null && !rescue.Finished)
+            {
+                if (rain != null) rain.SoundLevel = rescue.RainSound;
+                yield return null;
+            }
+            if (rain != null) rain.SoundLevel = 1;
+            EndRescue();
+        }
+
+        private void EndRescue()
+        {
+            if (director != null) director.MarkPlayed("M01_TrintaETres");
+            if (!panels.Dialogue.HasEntry("RescueCount") && panels.Player.TryGetComponent(out CaisPlayerController nilo))
+            {
+                // De volta ao jogo, Nuno e o aviso estão dos dois lados da saída do píer.
+                Vector3 pier = landings[0].position;
+                nilo.ResetTo(new Vector3(pier.x - .3f, pier.y + .04f, pier.z + 4.55f), Quaternion.Euler(0, 25, 0));
+                panels.GetComponent<FirstMissionGuide>()?.WaitAtPier();
+            }
+            panels.Dialogue.RegisterRescue();
+            if (rain != null) rain.ClearAtLargo(panels.Player);
+            Dismantle();
+            Complete();
+        }
+
+        private void StartRain()
+        {
+            if (rain != null) return;
+            rain = new GameObject("Chuva no cais").AddComponent<ArrivalRain>();
+            rain.Begin(session.CameraRig, weather.GetComponentInChildren<ParticleSystem>(true),
+                mooredBoat.Berth, landings[0].position.y, stormLoop);
         }
 
         // A âncora das cenas do cais é o aviso que o jogador examina com E. Cada papel do roteiro usa o modelo
@@ -260,6 +367,7 @@ namespace Freyja.Prototype
             if (panels.Player != null) absent.Add(panels.Player);
             if (director != null && director.Party != null) absent.AddRange(director.Party.Bodies());
             take = new CinematicTake(script, panels.NoticeAnchor.position, CinematicDirector.Cast(script, panels, dialogue), absent);
+            take.PrepareDialogue(dialogue.Memory);
             take.Advance(0f, session.CameraRig);
             shade = take.Shade;
             if (director != null) director.MarkPlayed(script.Id);
@@ -337,7 +445,9 @@ namespace Freyja.Prototype
             stormTime = 20f;
             stormElapsed = 0f;
             clock.PreviewHour = 0f;
-            hull.sharedMesh = intactHull;
+            // Um dos dois remos está nas mãos de Nilo.
+            hull.sharedMesh = Resources.Load<GameObject>("Hotel248/BoteUmRemo").GetComponentInChildren<MeshFilter>().sharedMesh;
+            BreakMotor(1f);
             weather.SetActive(true);
             weather.transform.position = openSea;
             if (lantern != null) lantern.enabled = true;
@@ -357,8 +467,21 @@ namespace Freyja.Prototype
                 passenger.Brace = 1f;
                 passenger.Sit();
             }
+            oar = new StormOar(boat, Passenger("Nilo"), Passenger("Lara"), Passenger("Breno"));
             RideStorm();
             PlayLoop(stormLoop);
+        }
+
+        private BoatPassenger Passenger(string role) => Array.Find(passengers, one => one.name == role) ?? passengers[0];
+
+        // Parado desde o tiro, com a cana erguida para Lara caber no banco da popa.
+        private void BreakMotor(float smoke)
+        {
+            motor.Running = false;
+            motor.Folded = motor.Broken = true;
+            // Só a tempestade tem vento próprio. Pular a abertura não pode levá-lo para o resgate.
+            motor.Gale = Vector3.zero;
+            motor.Smoke(smoke, 6f);
         }
 
         private void RideStorm()
@@ -371,12 +494,16 @@ namespace Freyja.Prototype
             sea.SetFloat(WaveHeight, waveHeight);
             sea.SetFloat(WaterClock, stormTime);
             SeaSwell.Float(boat, openSea, Quaternion.Euler(0f, stormHeading, 0f), waveHeight * scale, stormTime, 1.15f);
+            // O vento da chuva deita a fumaça para longe da câmera.
+            motor.Gale = Quaternion.Euler(0f, stormHeading, 0f) * new Vector3(1.9f, -.75f, -2.3f);
         }
 
         private void EndStorm()
         {
             storm = false;
             flash = 0f;
+            oar?.Clear();
+            oar = null;
             if (bolt != null) bolt.enabled = false;
             if (weather != null) weather.SetActive(false);
             if (lantern != null) lantern.enabled = false;
@@ -391,10 +518,13 @@ namespace Freyja.Prototype
         private void StartArrival()
         {
             clock.PreviewHour = arrivalHour;
+            StartRain();
+            if (lantern != null) lantern.enabled = true;
             hull.sharedMesh = damagedHull;
+            BreakMotor(1f);
             foreach (BoatPassenger passenger in passengers) passenger.Brace = 0f;
             Sail(0f);
-            PlayLoop(calmLoop);
+            if (ambience != null) ambience.Stop();
         }
 
         private void Sail(float progress)
@@ -433,6 +563,7 @@ namespace Freyja.Prototype
             float start = Time.time;
             foreach (float moment in strikes)
             {
+                if (moment >= length - 1f) break;
                 while (storm && Time.time - start < moment) yield return null;
                 if (!storm) yield break;
                 StartCoroutine(Flash());
@@ -482,8 +613,9 @@ namespace Freyja.Prototype
         // CoastalDayNight refaz céu e luz a cada Update. O que muda aqui vale só para o quadro da tempestade.
         private void LateUpdate()
         {
-            if (!storm) return;
+            if (!storm && !hotel) return;
             Material sky = RenderSettings.skybox;
+            if (hotel) flash = hotel.Lightning;
             Color Lit(Color dark, Color bright) => Color.Lerp(dark, bright, flash);
             sky.SetColor("_Zenith", Lit(new Color(.018f, .026f, .045f), new Color(.40f, .46f, .62f)));
             sky.SetColor("_Middle", Lit(new Color(.035f, .052f, .080f), new Color(.60f, .68f, .84f)));
@@ -518,7 +650,7 @@ namespace Freyja.Prototype
         }
 
         // O mar da ilha tem um vértice a cada 3–4 m, pouco para ondas altas.
-        private static Mesh BuildSea(float halfSize, int cells)
+        internal static Mesh BuildSea(float halfSize, int cells)
         {
             int row = cells + 1;
             var vertices = new Vector3[row * row];
@@ -604,9 +736,25 @@ namespace Freyja.Prototype
             }
         }
 
+        private void CloseHotel()
+        {
+            if (!hotel) return;
+            hotel.gameObject.SetActive(false);
+            Destroy(hotel.gameObject);
+            hotel = null;
+        }
+
         private void Dismantle()
         {
+            CloseHotel();
             StopAllCoroutines();
+            if (rescue != null)
+            {
+                rescue.Close();
+                Destroy(rescue);
+                rescue = null;
+            }
+            if (lantern != null) lantern.enabled = false;
             if (storm) EndStorm();
             if (ambience != null) ambience.Stop();
             if (thunder != null) thunder.Stop();
@@ -636,6 +784,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            if (rain != null) Destroy(rain.gameObject);
             if (!IsPlaying) return;
             ClearPier();
             Dismantle();
@@ -644,27 +793,28 @@ namespace Freyja.Prototype
             finished = null;
         }
 
-        private static void DrawSubtitle(Subtitle[] subtitles, float elapsed)
-        {
-            foreach (Subtitle entry in subtitles)
-                CinematicSubtitles.Draw(entry.Speaker, entry.Text, elapsed - entry.Start, entry.Seconds);
-        }
-
         private void OnGUI()
         {
             if (!IsPlaying || inConversation || Event.current.type != EventType.Repaint) return;
             GUI.depth = -110;
+            if (hotel != null) { hotel.Draw(); return; }
             var screen = new Rect(0f, 0f, Screen.width, Screen.height);
             if (shade > 0f) IslandUiArt.Fill(screen, new Color(Night.r, Night.g, Night.b, Mathf.Clamp01(shade)));
-            if (storm) DrawSubtitle(lines, stormElapsed);
+            if (storm && lines.Length > 0)
+            {
+                Subtitle first = lines[0], last = lines[lines.Length - 1];
+                CinematicSubtitles.Draw(first.Speaker, first.Text, stormElapsed - .8f, 2.4f);
+                CinematicSubtitles.Draw(last.Speaker, last.Text, stormElapsed - 3.65f, 2.95f);
+            }
             if (atPier)
             {
                 IslandUiArt.BottomShade(new Rect(0, Screen.height * .62f, Screen.width, Screen.height * .38f));
-                if (take != null) CinematicSubtitles.Draw(take.Lines, take.Elapsed);
+                if (take != null) CinematicSubtitles.Draw(take.Lines, take.Elapsed, memory: panels.Dialogue.Memory);
             }
             if (white > 0f) IslandUiArt.Fill(screen, new Color(1f, 1f, 1f, Mathf.Clamp01(white)));
 
-            CinematicSubtitles.DrawSkipHint(Time.unscaledTime - startedAt);
+            if (rescue != null) rescue.Draw(panels.Dialogue.Memory);
+            else CinematicSubtitles.DrawSkipHint(Time.unscaledTime - startedAt);
         }
     }
 }

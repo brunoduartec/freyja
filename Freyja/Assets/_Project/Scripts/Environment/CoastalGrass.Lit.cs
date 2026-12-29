@@ -43,6 +43,10 @@ namespace Freyja.Environment
         }
 
         private const int Profiles = 3;
+        // De cima, o capim do alto da tela tem o mesmo tamanho do de baixo: a troca de detalhe fica fora do quadro.
+        private const float OrthographicReach = 2.2f;
+        // Em perspectiva a ilha aparece inteira ao fundo, no título e nas chegadas de barco.
+        internal const float DistantReach = 3f;
         private const int MaxLights = 4;
         private const int DetailVariants = 3;
         private const int Stages = DetailVariants + 2;
@@ -258,7 +262,11 @@ namespace Freyja.Environment
             }
         }
 
-        private bool IsExcluded(Vector3 position)
+        internal Camera ViewCamera => gameplayCamera;
+        /// <summary>Muda a cada clareira aberta, movida ou fechada.</summary>
+        internal int ExclusionVersion { get; private set; }
+
+        internal bool IsExcluded(Vector3 position)
         {
             foreach (GrassExclusionVolume volume in exclusions)
                 if (volume.Contains(position))
@@ -283,6 +291,7 @@ namespace Freyja.Environment
         internal void MoveExclusion(Bounds previous, Bounds current)
         {
             RebuiltRegions = 0;
+            ExclusionVersion++;
             if (regions == null)
                 return;
             for (int i = 0; i < regions.Length; i++)
@@ -300,7 +309,7 @@ namespace Freyja.Environment
 
             bool all = mode == RenderMode.AllInstances;
             float lensScale = gameplayCamera.orthographic
-                ? Mathf.Clamp(8 / Mathf.Max(1, gameplayCamera.orthographicSize), 0.7f, 1.65f)
+                ? Mathf.Clamp(8 / Mathf.Max(1, gameplayCamera.orthographicSize), 0.7f, 1.65f) * OrthographicReach
                 : Mathf.Clamp(58 / Mathf.Max(1, gameplayCamera.fieldOfView), 0.7f, 1.65f);
             float scale = lodRangeScale * lensScale;
             Vector3 eye = gameplayCamera.transform.position;
@@ -315,34 +324,16 @@ namespace Freyja.Environment
                 motionVectorMode = MotionVectorGenerationMode.ForceNoMotion
             };
 
-            if (RenderSettings.ambientMode == AmbientMode.Trilight)
-            {
-                Color sky = LightingColor(RenderSettings.ambientSkyColor);
-                Color equator = LightingColor(RenderSettings.ambientEquatorColor);
-                Color ground = LightingColor(RenderSettings.ambientGroundColor);
-                ApplyAmbient(unlitBlock, sky, equator, ground);
-                ApplyAmbient(localBlock, sky, equator, ground);
-            }
-            else
-            {
-                unlitBlock.SetVector(AmbientSkyId, Vector4.zero);
-                localBlock.SetVector(AmbientSkyId, Vector4.zero);
-            }
+            ApplyAmbient(unlitBlock);
+            ApplyAmbient(localBlock);
 
             foreach (Region region in regions)
             {
                 float near = region.Bounds.SqrDistance(eye);
-                if (!all && (near >= Square(42 * scale) || !GeometryUtility.TestPlanesAABB(planes, region.Bounds)))
+                if (!all && (near >= Square(42 * scale * Horizon) || !GeometryUtility.TestPlanesAABB(planes, region.Bounds)))
                     continue;
 
-                int lights = CollectLights(region.Bounds);
-                MaterialPropertyBlock block = lights > 0 ? localBlock : unlitBlock;
-                block.SetInt(LightCountId, lights);
-                if (lights > 0)
-                {
-                    block.SetVectorArray(LightPositionsId, lightPositions);
-                    block.SetVectorArray(LightColorsId, lightColors);
-                }
+                MaterialPropertyBlock block = ApplyLights(region.Bounds, unlitBlock, localBlock, out int lights);
 
                 bool submitted = false;
                 for (int i = 0; i < region.Batches.Length; i++)
@@ -367,12 +358,35 @@ namespace Freyja.Environment
         private static Color LightingColor(Color color) =>
             QualitySettings.activeColorSpace == ColorSpace.Linear ? color.linear : color;
 
-        private static void ApplyAmbient(MaterialPropertyBlock block, Color sky, Color equator, Color ground)
+        internal static void ApplyAmbient(MaterialPropertyBlock block)
         {
+            if (RenderSettings.ambientMode != AmbientMode.Trilight)
+            {
+                block.SetVector(AmbientSkyId, Vector4.zero);
+                return;
+            }
+            Color sky = LightingColor(RenderSettings.ambientSkyColor);
             block.SetVector(AmbientSkyId, new Vector4(sky.r, sky.g, sky.b, 1));
-            block.SetVector(AmbientEquatorId, equator);
-            block.SetVector(AmbientGroundId, ground);
+            block.SetVector(AmbientEquatorId, LightingColor(RenderSettings.ambientEquatorColor));
+            block.SetVector(AmbientGroundId, LightingColor(RenderSettings.ambientGroundColor));
         }
+
+        /// <summary>Escolhe o bloco da área: o comum, ou o que leva as luzes pontuais que a alcançam.</summary>
+        internal MaterialPropertyBlock ApplyLights(Bounds bounds, MaterialPropertyBlock plain,
+            MaterialPropertyBlock lit, out int lights)
+        {
+            lights = CollectLights(bounds);
+            MaterialPropertyBlock block = lights > 0 ? lit : plain;
+            block.SetInt(LightCountId, lights);
+            if (lights > 0)
+            {
+                block.SetVectorArray(LightPositionsId, lightPositions);
+                block.SetVectorArray(LightColorsId, lightColors);
+            }
+            return block;
+        }
+
+        private float Horizon => gameplayCamera.orthographic ? 1f : DistantReach;
 
         private static float Square(float value) => value * value;
 
@@ -420,7 +434,7 @@ namespace Freyja.Environment
             bool detail = stage < DetailVariants;
             bool middle = stage == DetailVariants;
             Vector4 fade = detail || all ? new Vector4(100000, 100002, 0, 0) :
-                middle ? new Vector4(25, 32, 0, 0) * scale : new Vector4(34, 42, 0, 0) * scale;
+                middle ? new Vector4(25, 32, 0, 0) * scale : new Vector4(34, 42, 0, 0) * (scale * Horizon);
             Vector4 transition = all ? Vector4.zero : detail ? new Vector4(12 * scale, 20 * scale, -1, 0) :
                 middle ? new Vector4(12 * scale, 20 * scale, 1, 0) : new Vector4(25 * scale, 32 * scale, 1, 0);
             Profile profile = (index / Stages) switch

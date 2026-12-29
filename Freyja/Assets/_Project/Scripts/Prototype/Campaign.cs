@@ -36,10 +36,13 @@ namespace Freyja.Prototype
         public static bool Cures(int day, string resident, bool alreadyCured) => !alreadyCured && resident == Possessed(day);
 
         /// <returns>Uma das três vítimas do possuído que ainda vive, ou nulo se nenhuma resta.</returns>
-        public static string DrawVictim(int day, ICollection<string> dead, Random random)
+        /// <param name="met">Quem Nilo já conheceu. Havendo algum entre os três, o sorteio fica entre eles.</param>
+        public static string DrawVictim(int day, ICollection<string> dead, Random random, Predicate<string> met = null)
         {
             if (day < 1 || day > LastDay) return null;
             string[] alive = Array.FindAll(victims[day - 1], name => !dead.Contains(name));
+            string[] familiar = met == null ? alive : Array.FindAll(alive, met);
+            if (familiar.Length > 0) alive = familiar;
             return alive.Length == 0 ? null : alive[random.Next(alive.Length)];
         }
     }

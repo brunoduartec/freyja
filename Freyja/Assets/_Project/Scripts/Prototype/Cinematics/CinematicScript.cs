@@ -250,6 +250,7 @@ namespace Freyja.Prototype.Cinematics
         public struct Line
         {
             public string Speaker;
+            [NonSerialized] internal string Introduces;
             [TextArea] public string Text;
             [Min(0f)] public float Start;
             [Min(.5f)] public float Seconds;

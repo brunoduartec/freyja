@@ -114,21 +114,21 @@ MonoBehaviour:
     Optional: 0
     Aboard: 0
   - Role: "V\xEDtor Gomes"
-    Position: {x: 0, y: 0.35, z: 0.1}
+    Position: {x: 0, y: 0.27, z: 0.71}
     Yaw: 180
     Stays: 0
     Leaves: 0
     Optional: 0
     Aboard: 1
   - Role: "Andr\xE9 Gomes"
-    Position: {x: 0, y: 0.35, z: 0.1}
+    Position: {x: 0, y: 0.27, z: 0.71}
     Yaw: 180
     Stays: 0
     Leaves: 0
     Optional: 0
     Aboard: 4
   - Role: Ivo Batista
-    Position: {x: 0, y: 0.35, z: -1.25}
+    Position: {x: 0, y: 0.27, z: -0.71}
     Yaw: 0
     Stays: 0
     Leaves: 0
@@ -493,7 +493,7 @@ MonoBehaviour:
     Seconds: 1.9
     Card: 0
   - Speaker: Helena
-    Text: Eu sei.
+    Text: "Eu sei. Traz p\xE3o."
     Start: 18
     Seconds: 1.9
     Card: 0
@@ -501,43 +501,43 @@ MonoBehaviour:
   - Prop: 1
     Start: 0
     Seconds: 5
-    From: {x: -1, y: -1.52, z: -16}
-    To: {x: -2.5, y: -1.52, z: -24}
+    From: {x: -1, y: -1.8, z: -16}
+    To: {x: -2.5, y: -1.8, z: -24}
     YawFrom: 190
     YawTo: 190
   - Prop: 1
     Start: 5
     Seconds: 5.4
-    From: {x: -3, y: -1.52, z: -26.5}
-    To: {x: -4.4, y: -1.52, z: -37.5}
+    From: {x: -3, y: -1.8, z: -26.5}
+    To: {x: -4.4, y: -1.8, z: -37.5}
     YawFrom: 187
     YawTo: 187
   - Prop: 1
     Start: 10.4
     Seconds: 4.6
-    From: {x: -4.6, y: -1.52, z: -41}
-    To: {x: -5.4, y: -1.52, z: -50}
+    From: {x: -4.6, y: -1.8, z: -41}
+    To: {x: -5.4, y: -1.8, z: -50}
     YawFrom: 185
     YawTo: 185
   - Prop: 1
     Start: 15
     Seconds: 14
-    From: {x: -7, y: -1.52, z: -33}
-    To: {x: -1.5, y: -1.52, z: -11}
+    From: {x: -7, y: -1.8, z: -33}
+    To: {x: -1.5, y: -1.8, z: -11}
     YawFrom: 14
     YawTo: 14
   - Prop: 4
     Start: 0
     Seconds: 18.6
-    From: {x: 3.4, y: -1.52, z: -3.4}
-    To: {x: 3.4, y: -1.52, z: -3.4}
+    From: {x: 3.4, y: -1.8, z: -3.4}
+    To: {x: 3.4, y: -1.8, z: -3.4}
     YawFrom: 176
     YawTo: 176
   - Prop: 4
     Start: 18.6
     Seconds: 10
-    From: {x: 3.4, y: -1.52, z: -3.4}
-    To: {x: 4.8, y: -1.52, z: -19}
+    From: {x: 3.4, y: -1.8, z: -3.4}
+    To: {x: 4.8, y: -1.8, z: -19}
     YawFrom: 174
     YawTo: 174
   record:

@@ -12,7 +12,7 @@
 
 ## Visão
 
-Jogo 3D de investigação narrativa em um vilarejo pesqueiro acessível só por barco. Três amigos (Nilo, Lara e Breno) chegam de férias a uma ilha ensolarada, a Ilha dos Trinta. Os moradores pedem que saiam antes de anoitecer. O jogador conhece o povoado pela rotina das famílias e junta pistas para entender por que uma visita tão breve provoca tanto medo.
+Jogo 3D de investigação narrativa em um vilarejo pesqueiro acessível só por barco. Três amigos em fuga (Nilo, Lara e Breno) chegam à Ilha dos Trinta com o motor do bote avariado. Os moradores pedem que saiam antes de anoitecer. O jogador conhece o povoado pela rotina das famílias e junta pistas para entender por que uma visita tão breve provoca tanto medo.
 
 A investigação combina exploração a pé, conversas e observação. **Em momentos pontuais da exploração, cinematics guiam a atenção do jogador e sugerem o que Nilo pode investigar a seguir.** O jogador decide qual pista seguir e em que ordem.
 
@@ -20,7 +20,9 @@ O jogador deve reconhecer as pessoas pelo rosto, pela silhueta, pelo lugar onde 
 
 ## Abertura e segredo
 
-O protagonista, Nilo, e os amigos Lara e Breno navegam pela região num barco pequeno quando uma tempestade os arrasta até a ilha e danifica o barco. Desembarcam antes que Artur, responsável pelo cais, os veja. A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
+Na [fuga do hotel](specs/248-fuga-do-hotel/spec.md), Nilo acorda com batidas na porta do quarto onde se esconde com os amigos, no andar de cima de um hotel no continente. Lara diz que viram um fantasma e que ela avisou: vão pegar os três. Uma mulher translúcida envolta em fumaça azul guia os três pelo corredor dos quartos. Eles descem a escada, atravessam a recepção e seguem pelo corredor externo até o píer. Assim que embarcam, a polícia abre fogo e um tiro atinge o motor de popa, que chega à ilha soltando fumaça. O motivo da perseguição permanece em aberto.
+
+A mulher é Maura. Sem revelar sua identidade, ela conduz os três até o bote. A tempestade os arrasta até a ilha. Desembarcam antes que Artur, responsável pelo cais, os veja. A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
 
 Maura, uma bruxa, amaldiçoou o povoado a nunca crescer. Os moradores associam as mortes ao canto do galo nos dias em que há mais de trinta pessoas em terra e ainda esperam descobrir a causa. A história da bruxa circula entre eles com diferentes graus de crença. A verdade da maldição e o que cada morador sabe devem ser tratados separadamente nos diálogos.
 
@@ -32,7 +34,7 @@ Quando uma gravidez é anunciada, a vila escolhe quem vai partir e prende uma ti
 
 Helena Batista está grávida. A vila marcou Ivo, seu marido, para partir antes do nascimento. Ele continua consertando os degraus da encosta, mas demora a voltar para casa. Quando embarcar, vai se despedir de Helena e Luana. Ele sabe que voltar para conhecer o bebê custaria uma vida.
 
-A chegada abre com a abertura da Lore (missão M01, *Trinta e três*): Artur conta a população, o aviso de embarque e a tira azul de Ivo dão ao jogador uma pergunta humana antes do sobrenatural (por que Ivo precisa deixar a família e por que Artur quer que os visitantes saiam). O motivo para permanecer é o barco danificado pela tempestade, que precisa de conserto, somado ao vínculo com Ivo e Luana.
+Após a fuga e a tempestade, a [chegada sob chuva](specs/246-chegada-sob-chuva/spec.md) abre a M01, *Trinta e três*. Depois do desembarque e do canto do galo, Breno volta ao bote para pegar a amarra. A corrente o leva. O jogador e Lara recuperam o bote no ritmo das ondas. Artur conta 32 com Breno a bordo e tenta barrar a volta dele. Quando Breno pisa no cais, Artur conta 33 e diz que alguém vai morrer ao pôr do sol. É uma previsão dele. O jogador decide se questiona Nuno sobre quem fica a bordo ou examina o aviso de embarque de Ivo. Cada caminho abre uma pergunta diferente para Luana. O barco danificado e o vínculo com a família de Ivo dão aos amigos motivos para ficar.
 
 ## Origem da maldição e condição de encerramento
 
@@ -55,10 +57,10 @@ A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em
 | Durante o dia | O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura um lagarto rosa, em qualquer ordem. |
 | Entrega correta antes do pôr do sol | A possessão desaparece e a pessoa sobrevive. Isso não resolve automaticamente a maldição nem concede dias extras. |
 | Entrega à pessoa errada | O lagarto escapa. O inocente sobrevive e o possuído continua ameaçado. É possível reencontrá-lo e tentar novamente antes do pôr do sol, sem ganhar tempo extra. |
-| Pôr do sol sem cura correta | O possuído mata uma pessoa sorteada entre três vítimas possíveis definidas para ele. A morte ocorre fora de cena e a mensagem informa quem morreu. |
+| Pôr do sol sem cura correta | O possuído mata uma pessoa sorteada entre três vítimas possíveis definidas para ele, de preferência alguém com quem Nilo já conversou (v0.7.5). A morte ocorre fora de cena e a mensagem informa quem morreu. |
 | Fim do terceiro dia sem resolver a maldição | GAME OVER e reinício da partida. Na campanha escrita, a festa do dia 3 pode se estender além do pôr do sol (ver `docs/design/biblia-mecanicas.md`). |
 
-O sorteio do amanhecer escolhe um morador vivo presente na ilha, excluindo o idoso. Os três visitantes contam na população, mas nunca são possuídos. Eles também não podem ser mortos por um possuído e ficam fora de todas as listas de vítimas. Para cada possuído comum, a autoria define três outras pessoas como vítimas possíveis, excluindo o idoso e os três visitantes; uma é sorteada se não houver cura. Não existe personagem que tire a própria vida: essa exceção foi removida do jogo na v0.7. O usuário delegou a escolha dos três alvos de cada pessoa à autoria do dossiê. Não há morte inevitável se o possuído for curado a tempo. As personalidades e rotinas habituais permitem reconhecer mudanças de fala e atitude. Depois de uma cura, a próxima pessoa possuída deve ser outra. As mortes alteram conversas e relações na vila.
+O sorteio do amanhecer escolhe um morador vivo presente na ilha, excluindo o idoso. Os três visitantes contam na população, mas nunca são possuídos. Eles também não podem ser mortos por um possuído e ficam fora de todas as listas de vítimas. Para cada possuído comum, a autoria define três outras pessoas como vítimas possíveis, excluindo o idoso e os três visitantes; uma é sorteada se não houver cura, primeiro entre as que Nilo já conhece (v0.7.5). Não existe personagem que tire a própria vida: essa exceção foi removida do jogo na v0.7. O usuário delegou a escolha dos três alvos de cada pessoa à autoria do dossiê. Não há morte inevitável se o possuído for curado a tempo. As personalidades e rotinas habituais permitem reconhecer mudanças de fala e atitude. Depois de uma cura, a próxima pessoa possuída deve ser outra. As mortes alteram conversas e relações na vila.
 
 A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma morte por dia, os amanheceres têm 33, 32 e 31 pessoas; a terceira morte leva a 30 ao pôr do sol. Na campanha escrita, a contagem em terra é indício no cais, e depende de quantos visitantes passaram a noite a bordo. Curas não estendem o prazo. É difícil, mas possível resolver a maldição no primeiro dia, antes de Ivo precisar partir. A vitória exige descobrir a condição de união e realizar a festa de ações de graças, com contribuições de bom grado e sem que os participantes conheçam sua finalidade contra a maldição. O relógio avança continuamente durante deslocamento e investigação; diálogos e leitura, incluindo o caderno, pausam o tempo. A festa exige a contribuição dos moradores vivos ainda presentes na ilha, sem exigir os visitantes ou quem morreu ou partiu. O idoso é a única exceção entre os moradores à exigência de desconhecer a finalidade da festa. Os três visitantes são protegidos tanto da possessão quanto de mortes causadas por ela. A duração real de cada dia ainda será calibrada. Na entrega errada, o lagarto escapa e pode ser procurado novamente antes do pôr do sol. A criatura é um lagarto rosa, que era de Maura; o jogador só descobre isso a partir da M04.
 
@@ -77,6 +79,36 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 | Regra | Relaciona a marca de Ivo, os registros e mudanças de comportamento. | Por que a vila controla as chegadas e o que pode interromper a possessão. |
 
 O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. A página “Rostos” reúne quem já conversou com Nilo: retrato, nome, uma anotação dele, o lugar da última conversa e o que a pessoa contou. A anotação só usa o que ele viu e ouviu ao conhecê-la. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
+
+### Missões com desafio
+
+Decisão do Bruno em 24/12: toda missão da campanha pede uma ação, um item, uma dungeon ou um desafio. Falhar permite tentar de novo na hora e não tira item. O único prazo definitivo é o pôr do sol das curas e da festa. Vencer dá acesso, ferramenta ou pista, e o jogo nunca diz quem está possuído. Fichas e estado na [spec 243](specs/243-missoes-da-campanha/spec.md).
+
+Fatos aprovados junto: o recibo dos Seixas está atrás da pedra clara da cisterna, a segunda boca liga a cisterna ao andar das bombas da gruta, a mina fica fechada até o pé de cabra e o barco amanhece consertado no quarto dia.
+
+### A dupla do continente
+
+Implementado em 27/12 pela [spec 249](specs/249-fuga-na-ilha/spec.md), com modelos provisórios. Na primeira noite, Lara e Breno dormem sobre uma colcha no bote. Ao amanhecer, o trio deixa o cais e se esconde junto à varanda antes de a lancha atracar. No dia 2, os dois policiais do hotel desembarcam e andam sempre juntos até o quarto amanhecer.
+
+- **Ronda.** No dia 2 passam pela vila, encosta e praia. No dia 3, das 9h às 13h, esperam o barco de mantimentos no píer. Nuno ou Lídia podem antecipar essa espera. Param para interrogar, e dá para ouvir de longe o que o morador responde.
+- **Fuga.** Ao ver Nilo, um aponta antes da corrida. Esquinas, casas amigas, escola, salão, mina e os caixotes da varanda escondem o trio. A captura devolve os três ao último abrigo, sem perder itens nem pistas.
+- **Desafios.** A dupla se afasta dos lugares em que uma missão está em curso. Os caranguejos só começam com a praia livre.
+- **Contagem.** São 31 em terra na primeira manhã, 33 com Lara e Breno e 35 com a dupla, menos as mortes. A partida desconta dois.
+- **Partida.** Vítor ou André contam do bote que viram na costa oposta dez dias antes. Os dois saem de lancha antes da travessia.
+
+O motivo da perseguição continua em aberto. Nuno e Rita só relatam que eles perguntam também por uma mulher. No caderno, a ligação com quem mostrou a saída do hotel é hipótese.
+
+### Missão dos caranguejos
+
+Nilo encontra um menino correndo atrás de um caranguejo. O menino pede ajuda e só entrega o chapéu depois que Nilo pega os caranguejos pedidos e os leva até ele. Dentro do chapéu está o mapa da mina.
+
+Os caranguejos fazem parte da fauna permanente da costa. Andam alguns passos, se enterram na areia por um tempo e emergem para repetir o percurso.
+
+Um gatilho narrativo, ainda a definir, muda a rotina de um menino. Ele passa a andar de chapéu pela praia atrás de caranguejos. Quando Nilo aceita ajudá-lo, aparecem o cronômetro e o contador de capturas, e toca uma música rápida. O menino pede cinco caranguejos dentro de um tempo a validar em jogo. Ao receber os cinco, entrega o chapéu com a planta da mina. [Ficha da missão](specs/243-missoes-da-campanha/caranguejos.md)
+
+A planta da [gruta](specs/235-dungeon-da-mina/spec.md) vem no chapéu. Tomás conta que o achou na oficina em ruínas.
+
+A [proposta da gruta](specs/235-dungeon-da-mina/spec.md) ainda descreve a planta na oficina em ruínas. Ao retomar a implementação, alinhar a obtenção do mapa à missão.
 
 ## Mapa e elenco
 

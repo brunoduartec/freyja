@@ -43,6 +43,13 @@ namespace Freyja.Environment
                 fixture.SetAmount(0f, glassProperties);
         }
 
+        /// <summary>Aceso ou apagado à mão, a qualquer hora; nulo devolve o lampião ao relógio.</summary>
+        public void Force(Light source, bool? lit)
+        {
+            foreach (Fixture fixture in fixtures)
+                if (fixture.Source == source) fixture.Forced = lit;
+        }
+
         private void ApplyHour(float hour)
         {
             foreach (Fixture fixture in fixtures)
@@ -51,7 +58,7 @@ namespace Freyja.Environment
                     DuskStart + fixture.DelayHours + TransitionHours, hour);
                 float dawn = Mathf.InverseLerp(DawnStart + fixture.DelayHours + TransitionHours,
                     DawnStart + fixture.DelayHours, hour);
-                fixture.SetAmount(Mathf.SmoothStep(0f, 1f, Mathf.Max(dusk, dawn)), glassProperties);
+                fixture.SetAmount(fixture.Forced is bool lit ? lit ? 1f : 0f : Mathf.SmoothStep(0f, 1f, Mathf.Max(dusk, dawn)), glassProperties);
             }
         }
 
@@ -65,6 +72,8 @@ namespace Freyja.Environment
             [SerializeField, Range(0f, 0.5f)] private float delayHours;
 
             public float DelayHours => delayHours;
+            public Light Source => source;
+            public bool? Forced { get; set; }
             private float lastAmount = -1f;
 
             public void SetAmount(float amount, MaterialPropertyBlock properties)

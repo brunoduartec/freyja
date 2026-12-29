@@ -335,7 +335,7 @@ MonoBehaviour:
     Seconds: 0.6
     Yaw: 0
     TargetRole: 
-    Target: {x: -0.57, y: 0, z: 0.47}
+    Target: {x: -0.66, y: 0, z: 0.4}
   - Role: Ivo Batista
     Start: 14.7
     Kind: 14
@@ -391,9 +391,9 @@ MonoBehaviour:
     Seconds: 2.6
     Card: 0
   - Speaker: Helena
-    Text: "Terminei a manga ontem. Falta voc\xEA ver."
+    Text: "Terminei a manga ontem, seu teimoso. Falta voc\xEA ver."
     Start: 11.2
-    Seconds: 2.6
+    Seconds: 3.4
     Card: 0
   - Speaker: Ivo
     Text: "\xC9 azul."

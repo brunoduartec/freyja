@@ -63,8 +63,8 @@ MonoBehaviour:
     FovEnd: 46
   actors:
   - Role: Artur
-    Position: {x: -0.75, y: 0, z: 0.12}
-    Yaw: 150
+    Position: {x: -0.58, y: 0, z: 0.26}
+    Yaw: 125
     Stays: 0
     Leaves: 0
     Optional: 0
@@ -87,7 +87,7 @@ MonoBehaviour:
     KeepRotation: 0
   - Prefab: {fileID: 919132149155446097, guid: acd72b16183fd4552b1f0899d28f5962, type: 3}
     Role: 
-    Position: {x: -0.1, y: 0, z: -0.7}
+    Position: {x: -0.55, y: 0, z: -0.64}
     Yaw: 10
     FoldUntil: 0
     Hand: 0
@@ -95,7 +95,7 @@ MonoBehaviour:
     KeepRotation: 1
   - Prefab: {fileID: 4337320481286328168, guid: 56309e67cadc044eda0433beccf38116, type: 3}
     Role: 
-    Position: {x: -0.75, y: 0, z: 0.45}
+    Position: {x: -0.85, y: 0, z: 0.45}
     Yaw: 0
     FoldUntil: 0
     Hand: 0

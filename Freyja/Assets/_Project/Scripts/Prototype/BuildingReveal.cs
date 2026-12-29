@@ -126,6 +126,10 @@ namespace Freyja.Prototype
         public Transform[] SceneWindows = System.Array.Empty<Transform>();
         public Section[] Sections = System.Array.Empty<Section>();
         public Floor[] Floors = System.Array.Empty<Floor>();
+        [Tooltip("Interior que a câmera do jogo não mostra com a casa fechada. Menu Freyja/Casas/Refazer interiores ocultos.")]
+        public Renderer[] Concealed = System.Array.Empty<Renderer>();
+        [Tooltip("Interior que só se percebe de perto, pelas janelas e portas. Mesmo menu.")]
+        public Renderer[] Distant = System.Array.Empty<Renderer>();
         private readonly List<RendererState> renderers = new List<RendererState>();
         private readonly List<WallState> details = new List<WallState>();
         private readonly List<WallState> walls = new List<WallState>();
@@ -213,6 +217,27 @@ namespace Freyja.Prototype
             return null;
         }
 
+        /// <summary>Quem está em <paramref name="feet"/> está dentro da construção que guarda <paramref name="thing"/>, em qualquer altura.</summary>
+        internal static bool Shares(Vector3 feet, Vector3 thing)
+        {
+            foreach (BuildingReveal building in ActiveBuildings)
+                if (building.ContainsPoint(feet) && building.ContainsColumn(thing, 0f)) return true;
+            return false;
+        }
+
+        /// <summary>Diz se <paramref name="feet"/> está em alguma construção, se alguma guarda <paramref name="thing"/> e se é a mesma.</summary>
+        internal static void Roofs(Vector3 feet, Vector3 thing, out bool inside, out bool kept, out bool shared)
+        {
+            inside = kept = shared = false;
+            foreach (BuildingReveal building in ActiveBuildings)
+            {
+                bool here = building.ContainsPoint(feet), holds = building.ContainsColumn(thing, 0f, 2.5f);
+                inside |= here;
+                kept |= holds;
+                shared |= here && holds;
+            }
+        }
+
         internal static bool SameInterior(Vector3 from, Vector3 to)
         {
             foreach (var building in ActiveBuildings)
@@ -230,12 +255,12 @@ namespace Freyja.Prototype
         }
 
         // Só a planta: serve para objetos acima ou abaixo da altura dos pés.
-        internal bool ContainsColumn(Vector3 world, float margin)
+        internal bool ContainsColumn(Vector3 world, float margin, float height = 100f)
         {
             Vector3 point = transform.InverseTransformPoint(world);
-            if (!HasFloors) return ContainsFeet(Interior, point, margin, 100f);
+            if (!HasFloors) return ContainsFeet(Interior, point, margin, height);
             foreach (Floor floor in Floors)
-                if (floor != null && ContainsFloor(floor, point, margin, 100f)) return true;
+                if (floor != null && ContainsFloor(floor, point, margin, height)) return true;
             return false;
         }
 

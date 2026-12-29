@@ -1,0 +1,68 @@
+## discussão pulada, Nuno primeiro, teclado
+resgate montado em 2.7 s; op=True
+aviso: painel=Inspection ampliada=True
+discussão pulada em 1.3 s; conversa com ninguém
+antes de perguntar: autoria conhecida=False notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque
+etapa=Nuno Nuno Pires (372.3, 2.0, -40.8) Armazém do cais
+DICA → Lara: O Nuno tá de casaco vermelho no Armazém, junto das caixas.
+falou com Nuno Pires em Nuno Pires (374.6, 2.0, -37.9) Armazém do cais: Nuno. Embarque é comigo. Desembarque é com o Artur. Reclamação… também é com o Artur. Se é sobre o aviso do Ivo, fala baixo, seu Nilo. Mais baixo. … Agora quem não ouviu fui eu.  [Rosto anotado no caderno] :: | Quem fez essa marca no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+   Nuno Pires ← Quem fez essa marca → Fala baixo, seu Nilo. Esse visto é meu. Eu marquei quando entreguei o aviso ao Ivo. Tecnicamente, ele não assinou nada.  [Registrado no caderno · depoimento]
+   agora :: | O que quer dizer o seu visto no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+falou com Luana Batista em Luana Batista (413.2, 7.2, -6.7) Salão comunitário e escola: Luana, filha do Ivo. Se for “sinto muito”, já ouvi onze hoje. Faz uma pergunta ou pega uma vassoura. Veio perguntar do meu pai? Então eu pergunto primeiro. Quem disse que ele quer ir? Com que palavras?  [Rosto anotado no caderno] :: | Como foi a reunião sobre o seu pai? | E na sua casa, como estão as coisas?
+   Luana Batista viu E01 → Quem disse que ele assinou? Eu conheço a letra do meu pai. Aquele visto é do Nuno.  [Registrado no caderno · depoimento]
+   Luana Batista viu E01 → Já conversamos sobre isso.  [sem registro]
+falou com Nuno Pires em Nuno Pires (374.8, 2.0, -36.6) Armazém do cais: A hora em que eu entrego o aviso, eu anoto. A hora em que a pessoa abre o papel… não tem coluna, seu Nilo. Eu procurei.  [sem registro] :: | O que quer dizer o seu visto no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+   Nuno Pires viu E01 → Já conversamos sobre isso.  [sem registro]
+   Nuno Pires viu E01 → Já conversamos sobre isso.  [sem registro]
+   Nuno Pires ← O que quer dizer o seu visto → Tecnicamente? Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado, seu Nilo. Tinha espaço.  [Registrado no caderno · depoimento]
+FIM repetidos=0 etapa=Nuno notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque,E05/Depoimento/Nuno Pires,VistoLuana/Depoimento/Luana Batista,M03_Visto/Depoimento/Nuno Pires
+
+## pulada, Luana primeiro, controle
+resgate montado em 2.5 s; op=True
+aviso: painel=Inspection ampliada=True
+discussão pulada em 1.2 s; conversa com ninguém
+antes de perguntar: autoria conhecida=False notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque
+etapa=Nuno Nuno Pires (372.9, 2.0, -39.8) Armazém do cais
+DICA → Lara: O Nuno tá de casaco vermelho no Armazém, junto das caixas.
+falou com Luana Batista em Luana Batista (413.2, 7.2, -6.7) Salão comunitário e escola: Luana, filha do Ivo. Se for “sinto muito”, já ouvi onze hoje. Faz uma pergunta ou pega uma vassoura. Veio perguntar do meu pai? Então eu pergunto primeiro. Quem disse que ele quer ir? Com que palavras?  [Rosto anotado no caderno] :: | Quem fez essa marca no aviso? | E na sua casa, como estão as coisas?
+   Luana Batista ← Quem fez essa marca → Quem disse que ele assinou? Eu conheço a letra do meu pai. Aquele visto é do Nuno.  [Registrado no caderno · depoimento]
+   Luana Batista viu E01 → Já conversamos sobre isso.  [sem registro]
+falou com Nuno Pires em Nuno Pires (374.8, 2.0, -36.6) Armazém do cais: Nuno. Embarque é comigo. Desembarque é com o Artur. Reclamação… também é com o Artur. Se é sobre o aviso do Ivo, fala baixo, seu Nilo. Mais baixo. … Agora quem não ouviu fui eu.  [Rosto anotado no caderno] :: | O que quer dizer o seu visto no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+   Nuno Pires viu E01 → Fala baixo, seu Nilo. Esse visto é meu. Eu marquei quando entreguei o aviso ao Ivo. Tecnicamente, ele não assinou nada.  [Registrado no caderno · depoimento]
+   Nuno Pires viu E01 → Já conversamos sobre isso.  [sem registro]
+   Nuno Pires ← O que quer dizer o seu visto → Tecnicamente? Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado, seu Nilo. Tinha espaço.  [Registrado no caderno · depoimento]
+FIM repetidos=0 etapa=Nuno notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque,VistoLuana/Depoimento/Luana Batista,E05/Depoimento/Nuno Pires,M03_Visto/Depoimento/Nuno Pires
+
+## vista, Nuno no píer, controle
+resgate montado em 2.5 s; op=True
+aviso: painel=Inspection ampliada=True
+discussão vista em 10.2 s; conversa com Nuno Pires :: | Quem fez essa marca no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+antes de perguntar: autoria conhecida=False notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque
+   Nuno Pires ← Quem fez essa marca → Fala baixo, seu Nilo. Esse visto é meu. Eu marquei quando entreguei o aviso ao Ivo. Tecnicamente, ele não assinou nada.  [Registrado no caderno · depoimento]
+   agora :: | O que quer dizer o seu visto no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+etapa=Nuno Nuno Pires (374.8, 2.0, -36.6) Armazém do cais
+DICA → Lara: O Nuno tá de casaco vermelho no Armazém, junto das caixas.
+falou com Luana Batista em Luana Batista (413.2, 7.2, -6.7) Salão comunitário e escola: Luana, filha do Ivo. Se for “sinto muito”, já ouvi onze hoje. Faz uma pergunta ou pega uma vassoura. Veio perguntar do meu pai? Então eu pergunto primeiro. Quem disse que ele quer ir? Com que palavras?  [Rosto anotado no caderno] :: | Como foi a reunião sobre o seu pai? | E na sua casa, como estão as coisas?
+   Luana Batista viu E01 → Quem disse que ele assinou? Eu conheço a letra do meu pai. Aquele visto é do Nuno.  [Registrado no caderno · depoimento]
+   Luana Batista viu E01 → Já conversamos sobre isso.  [sem registro]
+falou com Nuno Pires em Nuno Pires (374.8, 2.0, -36.6) Armazém do cais: A hora em que eu entrego o aviso, eu anoto. A hora em que a pessoa abre o papel… não tem coluna, seu Nilo. Eu procurei.  [sem registro] :: | O que quer dizer o seu visto no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+   Nuno Pires viu E01 → Já conversamos sobre isso.  [sem registro]
+   Nuno Pires viu E01 → Já conversamos sobre isso.  [sem registro]
+   Nuno Pires ← O que quer dizer o seu visto → Tecnicamente? Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado, seu Nilo. Tinha espaço.  [Registrado no caderno · depoimento]
+FIM repetidos=0 etapa=Nuno notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque,E05/Depoimento/Nuno Pires,VistoLuana/Depoimento/Luana Batista,M03_Visto/Depoimento/Nuno Pires
+
+## vista, Luana primeiro, teclado
+resgate montado em 2.7 s; op=True
+aviso: painel=Inspection ampliada=True
+discussão vista em 10.5 s; conversa com Nuno Pires :: | Quem fez essa marca no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+antes de perguntar: autoria conhecida=False notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque
+etapa=Nuno Nuno Pires (374.8, 2.0, -36.6) Armazém do cais
+DICA → Lara: O Nuno tá de casaco vermelho no Armazém, junto das caixas.
+falou com Luana Batista em Luana Batista (413.2, 7.2, -6.7) Salão comunitário e escola: Luana, filha do Ivo. Se for “sinto muito”, já ouvi onze hoje. Faz uma pergunta ou pega uma vassoura. Veio perguntar do meu pai? Então eu pergunto primeiro. Quem disse que ele quer ir? Com que palavras?  [Rosto anotado no caderno] :: | Quem fez essa marca no aviso? | E na sua casa, como estão as coisas?
+   Luana Batista ← Quem fez essa marca → Quem disse que ele assinou? Eu conheço a letra do meu pai. Aquele visto é do Nuno.  [Registrado no caderno · depoimento]
+   Luana Batista viu E01 → Já conversamos sobre isso.  [sem registro]
+falou com Nuno Pires em Nuno Pires (374.8, 2.0, -36.6) Armazém do cais: Nuno olha para os dois lados antes de chegar perto.  [sem registro] :: | O que quer dizer o seu visto no aviso? | Se o Ivo for embora, ainda ficam trinta e dois. Por que ele? | Quando sai o próximo barco?
+   Nuno Pires viu E01 → Fala baixo, seu Nilo. Esse visto é meu. Eu marquei quando entreguei o aviso ao Ivo. Tecnicamente, ele não assinou nada.  [Registrado no caderno · depoimento]
+   Nuno Pires viu E01 → Já conversamos sobre isso.  [sem registro]
+   Nuno Pires ← O que quer dizer o seu visto → Tecnicamente? Que o Ivo recebeu. Entreguei de manhã, antes da rede, e marquei a hora. Receber não é concordar. Eu devia ter escrito isso do lado, seu Nilo. Tinha espaço.  [Registrado no caderno · depoimento]
+FIM repetidos=0 etapa=Nuno notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque,VistoLuana/Depoimento/Luana Batista,E05/Depoimento/Nuno Pires,M03_Visto/Depoimento/Nuno Pires

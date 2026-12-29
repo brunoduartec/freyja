@@ -1,0 +1,6 @@
+I panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=False records=0
+Enter panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=False records=0
+A panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=False records=0
+Baixo panel=None open=False available=False focus=2 item=straw-hat scroll=(0.00, 0.00) inv=True planta=False records=0
+Cima panel=None open=False available=False focus=0 item=straw-hat scroll=(0.00, 0.00) inv=True planta=False records=0
+fim panel=None open=False available=True focus=0 item=straw-hat scroll=(0.00, 0.00) inv=False planta=False records=0

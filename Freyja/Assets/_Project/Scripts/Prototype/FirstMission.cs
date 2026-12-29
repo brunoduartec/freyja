@@ -11,9 +11,10 @@ namespace Freyja.Prototype
 
         public enum Step { Notice, Nuno, Luana, Ivo, Mauro, Harbour, Done }
 
-        public static Step Current(bool noticeRead, bool nextBoat, bool helena, bool departure, bool message, bool tornPage)
+        public static Step Current(bool noticeRead, bool nextBoat, bool helena, bool departure, bool message, bool tornPage,
+            bool askedAboard = false)
         {
-            if (!noticeRead) return Step.Notice;
+            if (!noticeRead && !askedAboard) return Step.Notice;
             if (!nextBoat) return Step.Nuno;
             if (!helena) return Step.Luana;
             if (!departure) return Step.Ivo;
@@ -23,7 +24,7 @@ namespace Freyja.Prototype
 
         public static string Objective(Step step) => step switch
         {
-            Step.Notice => "Examine o aviso de embarque no galpão do cais.",
+            Step.Notice => "Por que ele queria o Breno no barco?",
             Step.Nuno => "Pergunte a Nuno quando sai o próximo barco.",
             Step.Luana => "Suba ao largo e procure Luana no salão comunitário.",
             Step.Ivo => "Encontre Ivo na escadaria entre o largo e a igreja.",
@@ -38,7 +39,7 @@ namespace Freyja.Prototype
             Step.Luana => "Salão comunitário",
             Step.Ivo => "Degraus",
             Step.Mauro => "Horta",
-            Step.Done => null,
+            Step.Notice or Step.Done => null,
             _ => "Cais"
         };
     }

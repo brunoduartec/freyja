@@ -41,6 +41,7 @@ namespace Freyja.Prototype
 
         private void Start()
         {
+            SetUpHouses();
             var table = Vector3.up * .829f;
             AddUse("Vida_Registro", "Consultar registro", "Entradas e saídas de barcos.", table);
             AddUse("Vida_Mural", "Ler mural", "Aviso de troca de livros no largo.", Vector3.up * 1.45f);

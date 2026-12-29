@@ -8,6 +8,7 @@ namespace Freyja.Prototype
     public sealed class ReadableClue : MonoBehaviour
     {
         private static readonly List<ReadableClue> active = new List<ReadableClue>();
+        internal static IReadOnlyList<ReadableClue> Active => active;
 
         [Tooltip("Registro no caderno.")]
         [SerializeField] private string id;
@@ -31,7 +32,9 @@ namespace Freyja.Prototype
         public string Source => source;
         public string Location => location;
         public string Fact => fact;
-        public string Lead => lead;
+        public string Lead => string.IsNullOrEmpty(NextStep) ? lead : NextStep;
+        /// <summary>Próximo passo escolhido pelo que o jogador já fez, no lugar do escrito na pista.</summary>
+        public string NextStep { get; set; }
         /// <summary>Cinematic que deixou a pista; ler encerra o próximo passo dela.</summary>
         public string Scene { get; set; }
 

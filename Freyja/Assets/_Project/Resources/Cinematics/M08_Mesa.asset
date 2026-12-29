@@ -144,21 +144,21 @@ MonoBehaviour:
     Optional: 0
     Aboard: 0
   - Role: Joaquim Neves
-    Position: {x: 3.25, y: 0, z: 0.05}
+    Position: {x: 3.5, y: 0, z: 0.05}
     Yaw: 270
     Stays: 0
     Leaves: 0
     Optional: 0
     Aboard: 0
   - Role: Dalva Seixas
-    Position: {x: -3.18, y: 0, z: -0.22}
+    Position: {x: -3.43, y: 0, z: -0.22}
     Yaw: 85
     Stays: 0
     Leaves: 0
     Optional: 0
     Aboard: 0
   - Role: Osvaldo Seixas
-    Position: {x: -3.35, y: 0, z: 0.5}
+    Position: {x: -3.6, y: 0, z: 0.5}
     Yaw: 100
     Stays: 0
     Leaves: 0
@@ -221,41 +221,41 @@ MonoBehaviour:
     Optional: 0
     Aboard: 0
   props:
-  - Prefab: {fileID: 5150980472876470205, guid: 95bfba3b04066454e9baa43ad818c3b6, type: 3}
+  - Prefab: {fileID: 7654700041827015978, guid: 8a5c067546eef42b89010baea54e2f14, type: 3}
     Role: 
-    Position: {x: -2.1, y: 0, z: 0}
-    Yaw: 0
+    Position: {x: -2.16, y: 0, z: 0}
+    Yaw: 15.5
     FoldUntil: 0
     Hand: 0
     Pitch: 0
     KeepRotation: 1
-  - Prefab: {fileID: 5150980472876470205, guid: 95bfba3b04066454e9baa43ad818c3b6, type: 3}
+  - Prefab: {fileID: 7654700041827015978, guid: 8a5c067546eef42b89010baea54e2f14, type: 3}
     Role: 
-    Position: {x: -1.05, y: 0, z: 0}
-    Yaw: 0
+    Position: {x: -0.72, y: 0, z: 0}
+    Yaw: 15.5
     FoldUntil: 0
     Hand: 0
     Pitch: 0
     KeepRotation: 1
-  - Prefab: {fileID: 5150980472876470205, guid: 95bfba3b04066454e9baa43ad818c3b6, type: 3}
+  - Prefab: {fileID: 7654700041827015978, guid: 8a5c067546eef42b89010baea54e2f14, type: 3}
     Role: 
-    Position: {x: 0, y: 0, z: 0}
-    Yaw: 0
+    Position: {x: 0.72, y: 0, z: 0}
+    Yaw: 15.5
     FoldUntil: 0
     Hand: 0
     Pitch: 0
     KeepRotation: 1
-  - Prefab: {fileID: 5150980472876470205, guid: 95bfba3b04066454e9baa43ad818c3b6, type: 3}
+  - Prefab: {fileID: 7654700041827015978, guid: 8a5c067546eef42b89010baea54e2f14, type: 3}
     Role: 
-    Position: {x: 1.05, y: 0, z: 0}
-    Yaw: 0
+    Position: {x: 2.16, y: 0, z: 0}
+    Yaw: 15.5
     FoldUntil: 0
     Hand: 0
     Pitch: 0
     KeepRotation: 1
-  - Prefab: {fileID: 5150980472876470205, guid: 95bfba3b04066454e9baa43ad818c3b6, type: 3}
+  - Prefab: {fileID: 4665046744812588726, guid: b00a9aae4dcad4cf3892cbe13972e4c0, type: 3}
     Role: 
-    Position: {x: 2.1, y: 0, z: 0}
+    Position: {x: -1.4, y: 0.46, z: 0.02}
     Yaw: 0
     FoldUntil: 0
     Hand: 0
@@ -263,7 +263,7 @@ MonoBehaviour:
     KeepRotation: 1
   - Prefab: {fileID: 4665046744812588726, guid: b00a9aae4dcad4cf3892cbe13972e4c0, type: 3}
     Role: 
-    Position: {x: -1.55, y: 0.7, z: 0.02}
+    Position: {x: -0.3, y: 0.46, z: 0.02}
     Yaw: 0
     FoldUntil: 0
     Hand: 0
@@ -271,15 +271,7 @@ MonoBehaviour:
     KeepRotation: 1
   - Prefab: {fileID: 4665046744812588726, guid: b00a9aae4dcad4cf3892cbe13972e4c0, type: 3}
     Role: 
-    Position: {x: 0.1, y: 0.7, z: 0.02}
-    Yaw: 0
-    FoldUntil: 0
-    Hand: 0
-    Pitch: 0
-    KeepRotation: 1
-  - Prefab: {fileID: 4665046744812588726, guid: b00a9aae4dcad4cf3892cbe13972e4c0, type: 3}
-    Role: 
-    Position: {x: 1.75, y: 0.7, z: 0.02}
+    Position: {x: 1.75, y: 0.46, z: 0.02}
     Yaw: 0
     FoldUntil: 0
     Hand: 0
@@ -383,7 +375,7 @@ MonoBehaviour:
     KeepRotation: 1
   - Prefab: {fileID: 1426769948029441575, guid: dd0ddd05675174c8383ece6acdb69909, type: 3}
     Role: 
-    Position: {x: 3.61, y: 0, z: 0.04999998}
+    Position: {x: 3.86, y: 0, z: 0.04999998}
     Yaw: 450
     FoldUntil: 0
     Hand: 0
@@ -391,7 +383,7 @@ MonoBehaviour:
     KeepRotation: 1
   - Prefab: {fileID: 1426769948029441575, guid: dd0ddd05675174c8383ece6acdb69909, type: 3}
     Role: 
-    Position: {x: -3.53863, y: 0, z: -0.25137612}
+    Position: {x: -3.78863, y: 0, z: -0.25137612}
     Yaw: 265
     FoldUntil: 0
     Hand: 0
@@ -399,7 +391,7 @@ MonoBehaviour:
     KeepRotation: 1
   - Prefab: {fileID: 1426769948029441575, guid: dd0ddd05675174c8383ece6acdb69909, type: 3}
     Role: 
-    Position: {x: -3.7045307, y: 0, z: 0.56251335}
+    Position: {x: -3.9545307, y: 0, z: 0.56251335}
     Yaw: 280
     FoldUntil: 0
     Hand: 0
@@ -505,7 +497,7 @@ MonoBehaviour:
     Seconds: 0.8
     Yaw: 0
     TargetRole: 
-    Target: {x: -1.7, y: 0.81, z: 0.17}
+    Target: {x: -1.72, y: 0.57, z: 0.13}
   - Role: "Rosa Mar\xE7al"
     Start: 4
     Kind: 2
@@ -577,7 +569,7 @@ MonoBehaviour:
     Seconds: 0.8
     Yaw: 0
     TargetRole: 
-    Target: {x: 0.75, y: 0.71, z: 0.17}
+    Target: {x: 0.78, y: 0.465, z: 0.08}
   - Role: Ivo Batista
     Start: 6.6
     Kind: 2
@@ -589,7 +581,7 @@ MonoBehaviour:
     Seconds: 0
     Yaw: 0
     TargetRole: 
-    Target: {x: 0.75, y: 0.8, z: 0.15}
+    Target: {x: 0.75, y: 0.6, z: 0.15}
   - Role: Duda Neves
     Start: 7.2
     Kind: 4
@@ -649,7 +641,7 @@ MonoBehaviour:
     Seconds: 0.8
     Yaw: 0
     TargetRole: 
-    Target: {x: -2.1, y: 0.71, z: -0.17}
+    Target: {x: -2.08, y: 0.465, z: -0.08}
   - Role: Elisa Neves
     Start: 10.6
     Kind: 2
@@ -685,7 +677,7 @@ MonoBehaviour:
     Seconds: 0.8
     Yaw: 0
     TargetRole: 
-    Target: {x: 0.58, y: 0.71, z: -0.17}
+    Target: {x: 0.2, y: 0.465, z: -0.06}
   - Role: "Rosa Mar\xE7al"
     Start: 13
     Kind: 2
@@ -721,18 +713,18 @@ MonoBehaviour:
     Seconds: 0.8
     Yaw: 0
     TargetRole: 
-    Target: {x: -2.45, y: 0.71, z: -0.12}
-  - Role: Artur
+    Target: {x: -2.62, y: 0.465, z: -0.08}
+  - Role: Helena Batista
     Start: 15.6
-    Kind: 2
-    Clip: {fileID: 0}
-    Loop: 0
-    LoopFrom: 0
-    LoopTo: 0
-    Speed: 1
-    Seconds: 0
+    Kind: 0
+    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
+    Loop: 1
+    LoopFrom: 0.05
+    LoopTo: 1.6
+    Speed: 0.936
+    Seconds: 30
     Yaw: 0
-    TargetRole: Joaquim Neves
+    TargetRole: 
     Target: {x: 0, y: 0, z: 0}
   - Role: Nuno
     Start: 15.6
@@ -830,26 +822,26 @@ MonoBehaviour:
     Yaw: 0
     TargetRole: 
     Target: {x: 0, y: 0, z: 0}
-  - Role: Helena Batista
+  - Role: Artur
     Start: 15.6
-    Kind: 0
-    Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
-    Loop: 1
-    LoopFrom: 0.05
-    LoopTo: 1.6
-    Speed: 0.936
-    Seconds: 30
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
     Yaw: 0
-    TargetRole: 
+    TargetRole: Joaquim Neves
     Target: {x: 0, y: 0, z: 0}
-  - Role: Ivo Batista
+  - Role: "Cec\xEDlia Moura"
     Start: 15.6
     Kind: 0
     Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     Loop: 1
     LoopFrom: 0.05
     LoopTo: 1.6
-    Speed: 0.97499996
+    Speed: 1.005
     Seconds: 30
     Yaw: 0
     TargetRole: 
@@ -950,41 +942,17 @@ MonoBehaviour:
     Yaw: 0
     TargetRole: 
     Target: {x: 0, y: 0, z: 0}
-  - Role: "Cec\xEDlia Moura"
+  - Role: Ivo Batista
     Start: 15.6
     Kind: 0
     Clip: {fileID: -6676812269523803463, guid: 5e220a3c389264677988ae10c5482184, type: 3}
     Loop: 1
     LoopFrom: 0.05
     LoopTo: 1.6
-    Speed: 1.005
+    Speed: 0.97499996
     Seconds: 30
     Yaw: 0
     TargetRole: 
-    Target: {x: 0, y: 0, z: 0}
-  - Role: "Rosa Mar\xE7al"
-    Start: 15.8
-    Kind: 2
-    Clip: {fileID: 0}
-    Loop: 0
-    LoopFrom: 0
-    LoopTo: 0
-    Speed: 1
-    Seconds: 0
-    Yaw: 0
-    TargetRole: Nuno
-    Target: {x: 0, y: 0, z: 0}
-  - Role: Rita Nogueira
-    Start: 15.8
-    Kind: 2
-    Clip: {fileID: 0}
-    Loop: 0
-    LoopFrom: 0
-    LoopTo: 0
-    Speed: 1
-    Seconds: 0
-    Yaw: 0
-    TargetRole: Nuno
     Target: {x: 0, y: 0, z: 0}
   - Role: "Caio Mar\xE7al"
     Start: 15.8
@@ -1010,6 +978,30 @@ MonoBehaviour:
     Yaw: 0
     TargetRole: Elisa Neves
     Target: {x: 0, y: 0, z: 0}
+  - Role: "Rosa Mar\xE7al"
+    Start: 15.8
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nuno
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Rita Nogueira
+    Start: 15.8
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nuno
+    Target: {x: 0, y: 0, z: 0}
   - Role: Artur
     Start: 17
     Kind: 2
@@ -1024,34 +1016,34 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Caio
-    Text: Eu que pesquei.
+    Text: "Eu que pesquei! Quer dizer, eu que carreguei."
     Start: 3.2
-    Seconds: 1.9
+    Seconds: 2.6
     Card: 0
   - Speaker: Helena
-    Text: "Cuidado, est\xE1 quente."
+    Text: "T\xE1 quente! Quem se queimar n\xE3o reclama!"
     Start: 5.9
-    Seconds: 1.8
+    Seconds: 2.5
     Card: 0
   - Speaker: Bento
-    Text: "Hoje n\xE3o anota, Rita."
+    Text: "Hoje n\xE3o anota, Rita. \xC9 de gra\xE7a."
     Start: 8.5
-    Seconds: 1.8
+    Seconds: 2.4
     Card: 0
   - Speaker: Elisa
-    Text: "Voc\xEA veio, Joaquim."
+    Text: "Voc\xEA veio, Joaquim. Senta. Come."
     Start: 11.1
-    Seconds: 1.8
+    Seconds: 2.4
     Card: 0
   - Speaker: Dalva
-    Text: Postos hoje.
+    Text: "Postos hoje. Pela Cec\xEDlia. A galinha!"
     Start: 13.6
-    Seconds: 1.8
+    Seconds: 2.6
     Card: 0
   - Speaker: Joaquim
-    Text: Come, gente. Antes que esfrie.
+    Text: "Come, gente, antes que esfrie. \xC9 ordem do doido."
     Start: 16.4
-    Seconds: 2.6
+    Seconds: 3.2
     Card: 0
   glides: []
   record:
@@ -1059,7 +1051,7 @@ MonoBehaviour:
     Source: A vila
     Location: Largo
     Text: "A vila comeu junta no largo. Cada casa trouxe o que quis, e ningu\xE9m
-      perguntou por qu\xEA."
+      perguntou por qu\xEA. Da lancha, os dois policiais viram as luzes acesas."
     Testimony: 0
     Lead: 
   live: 0

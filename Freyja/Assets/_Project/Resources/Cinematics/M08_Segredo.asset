@@ -249,9 +249,9 @@ MonoBehaviour:
     Seconds: 3
     Card: 0
   - Speaker: Joaquim
-    Text: "Ent\xE3o s\xF3 chama para comer. O resto fica entre n\xF3s."
+    Text: "Ent\xE3o s\xF3 chama pra comer. O resto fica entre n\xF3s. E a salsa."
     Start: 14.6
-    Seconds: 2.8
+    Seconds: 3.4
     Card: 0
   glides: []
   record:

@@ -22,7 +22,7 @@ Shader "Freyja/Storm Streak"
                 v2f o;
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.color = v.color * _Color;
-                o.color.a *= smoothstep(1.5, 5, o.pos.w); // gota colada na câmera viraria uma barra
+                o.color.a *= lerp(smoothstep(1.5, 5, o.pos.w), .64, unity_OrthoParams.w); // gota colada na câmera viraria uma barra
                 return o;
             }
             fixed4 frag(v2f i) : SV_Target { return i.color; }

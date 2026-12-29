@@ -1,4 +1,4 @@
-// Spec 175 — ambiente da ilha atual na ilha v3: mar, cais e barcos, árvores e arbustos MegaKit, flores e grama.
+// Spec 175 — ambiente da ilha atual na ilha v3: mar, cais e barcos, árvores e arbustos MegaKit e grama.
 // Tudo o que cria fica sob "Ilha v3 — teste".
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +14,6 @@ public static partial class BuildTerrain174
     static JObject ambienteRep = new JObject();
 
     const string Trees = "Assets/_Project/Art/Environment/MegaKitTrees156/";
-    const string Nature = "Assets/ThirdParty/Nature032/";
     const string SeaMat = "Assets/_Project/Art/Environment/Water/Water079/IslandWaterMain.mat";
     const string GrassArt = "Assets/_Project/Art/Environment/Vegetation/Grass029/";
 
@@ -143,58 +142,8 @@ public static partial class BuildTerrain174
         ambienteRep["arbustos"] = parent.childCount;
     }
 
-    // Flores como "Campo florido - Quintais": canteiros em volta das casas e na borda do largo.
-    static void Flowers()
-    {
-        var parent = new GameObject("Flores").transform; parent.SetParent(root, false);
-        var fbx = AssetDatabase.LoadAssetAtPath<GameObject>(Nature + "CoastalFlowers.fbx");
-        var leaf = AssetDatabase.LoadAssetAtPath<Material>(Nature + "Folhagem oliva.mat");
-        var petals = new[] { "Pétala coral suave", "Pétala creme", "Pétala amarela" }.Select(n => AssetDatabase.LoadAssetAtPath<Material>(Nature + n + ".mat")).ToArray();
-        var rng = new System.Random(175);
-        var beds = lots.Where(l => l.type == "casa").Select(l => (l, 1.6f)).ToList();
-        if (largo != null) beds.Add((largo, 1.0f));
-        foreach (var (l, ring) in beds)
-        {
-            var petal = petals[rng.Next(petals.Length)];
-            float hw = l.w / 2 + ring, hd = l.d / 2 + ring, per = 4 * (hw + hd); int n = Mathf.CeilToInt(per / 1.3f);
-            for (int k = 0; k < n; k++)
-            {
-                float u = (k + (float)rng.NextDouble() * 0.5f) / n * per; Vector2 o;
-                if (u < 2 * hw) o = new Vector2(-hw + u, -hd);
-                else if ((u -= 2 * hw) < 2 * hd) o = new Vector2(hw, -hd + u);
-                else if ((u -= 2 * hd) < 2 * hw) o = new Vector2(hw - u, hd);
-                else { u -= 2 * hw; o = new Vector2(-hw, hd - u); }
-                var p = l.c + o + new Vector2((float)rng.NextDouble() - .5f, (float)rng.NextDouble() - .5f) * 0.6f;
-                float h = Height(p.x, p.y);
-                if (h < 1.2f || RoadClear(p) < 0.7f || InLot(p, 0.4f) || Alpha(p, 2) > 0.3f || Alpha(p, 1) > 0.5f) continue;
-                if (Mathf.Abs(h - l.y) > 1.2f) continue; // só no nível do quintal, não na encosta
-                var go = (GameObject)PrefabUtility.InstantiatePrefab(fbx, parent); go.name = "CoastalFlowers — " + l.name;
-                go.transform.localPosition = new Vector3(p.x, h, p.y); go.transform.localRotation = Quaternion.Euler(270, rng.Next(360), 0);
-                go.transform.localScale = Vector3.one * rng.Next(90, 121); go.isStatic = true;
-                foreach (var r in go.GetComponentsInChildren<Renderer>()) { var m = r.sharedMaterials; if (m.Length >= 3) r.sharedMaterials = new[] { leaf, petal, petal }; }
-            }
-        }
-        // Manchas pela área verde inteira (Grama e Mata), longe de caminhos, lotes, portas e do largo.
-        var meadow = new System.Random(1751); int field = 0;
-        for (float z = MinZ + 2; z < MaxZ - 2; z += 1.15f)
-            for (float x = MinX + 2; x < MaxX - 2; x += 1.15f)
-            {
-                var p = new Vector2(x + ((float)meadow.NextDouble() - .5f) * 0.9f, z + ((float)meadow.NextDouble() - .5f) * 0.9f);
-                float patch = Mathf.PerlinNoise(p.x * 0.085f + 11.3f, p.y * 0.085f + 52.9f), roll = (float)meadow.NextDouble();
-                if (patch < 0.56f || roll > Mathf.InverseLerp(0.56f, 0.72f, patch)) continue;
-                if (Mathf.Max(Alpha(p, 0), Alpha(p, 4)) < 0.6f || Alpha(p, 1) > 0.3f || Alpha(p, 2) > 0.3f) continue;
-                if (RoadClear(p) < 1.0f || InLot(p, 0.8f) || (largo != null && RectDist(p, largo.c, largo.w + 1.0f, largo.d + 1.0f) <= 0)) continue;
-                float h = Height(p.x, p.y); if (h < 1.2f) continue;
-                var petal = petals[Mathf.FloorToInt(Mathf.PerlinNoise(p.x * 0.05f + 3.1f, p.y * 0.05f + 8.7f) * 2.999f)];
-                var go = (GameObject)PrefabUtility.InstantiatePrefab(fbx, parent); go.name = "CoastalFlowers — campo";
-                go.transform.localPosition = new Vector3(p.x, h, p.y); go.transform.localRotation = Quaternion.Euler(270, meadow.Next(360), 0);
-                go.transform.localScale = Vector3.one * meadow.Next(85, 121); go.isStatic = true;
-                foreach (var r in go.GetComponentsInChildren<Renderer>()) { var m = r.sharedMaterials; if (m.Length >= 3) r.sharedMaterials = new[] { leaf, petal, petal }; }
-                field++;
-            }
-        ambienteRep["flores_campo"] = field;
-        ambienteRep["flores"] = parent.childCount;
-    }
+    // As flores (e a grama final) são plantadas por Freyja/Campo florido/Refazer tudo, depois que a cena estiver montada.
+    static void Flowers() => new GameObject("Flores").transform.SetParent(root, false);
 
     // ---------- grama ----------
     // Mesmo CoastalGrass da ilha atual (cópia das configurações) com layout próprio, calculado da pintura do terreno v3:

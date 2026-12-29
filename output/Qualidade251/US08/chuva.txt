@@ -1,0 +1,106 @@
+## leitura imediata do aviso, teclado
+resgate montado em 2.3 s; op=True
+mão de Artur no máximo 2.1 m/s em 4.07
+aviso=(364.6, 2.3, -48.6) alcance=2
+luz t=0.0 lum=0.432 sol=0.20 zênite=0.19 peso=0.79 chove=True chegada=0.86 painel=None abertura=False
+luz t=0.3 lum=0.386 sol=0.21 zênite=0.22 peso=0.97 chove=True chegada=0.68 painel=None abertura=False
+luz t=0.6 lum=0.377 sol=0.25 zênite=0.25 peso=1.00 chove=True chegada=0.50 painel=None abertura=False
+luz t=0.8 lum=0.352 sol=0.29 zênite=0.29 peso=1.00 chove=True chegada=0.32 painel=None abertura=False
+junto do aviso fase=Running chamando=True ação=Examinar aviso de embarque fala=Lara: Corre, gênio! Pro armazém! pos=(363.9, 1.5, -49.1)
+luz t=1.1 lum=0.439 sol=0.34 zênite=0.32 peso=0.99 chove=False chegada=0.14 painel=Inspection abertura=False
+luz t=1.4 lum=0.427 sol=0.38 zênite=0.34 peso=0.94 chove=False chegada=0.00 painel=Inspection abertura=False
+lendo fase=Over chamando=False ação= fala= pos=(363.9, 1.5, -49.1) painel=Inspection
+luz t=1.7 lum=0.441 sol=0.40 zênite=0.34 peso=0.90 chove=False chegada=0.00 painel=Inspection abertura=False
+luz t=2.0 lum=0.443 sol=0.42 zênite=0.35 peso=0.84 chove=False chegada=0.00 painel=Inspection abertura=False
+luz t=2.3 lum=0.449 sol=0.46 zênite=0.35 peso=0.80 chove=False chegada=0.00 painel=Inspection abertura=False
+luz t=2.5 lum=0.443 sol=0.49 zênite=0.35 peso=0.75 chove=False chegada=0.00 painel=Inspection abertura=False
+ampliada=True
+luz t=2.9 lum=0.438 sol=0.55 zênite=0.35 peso=0.69 chove=False chegada=0.00 painel=Inspection abertura=False
+luz t=3.2 lum=0.441 sol=0.61 zênite=0.36 peso=0.63 chove=False chegada=0.00 painel=Inspection abertura=False
+luz t=3.5 lum=0.445 sol=0.67 zênite=0.36 peso=0.58 chove=False chegada=0.00 painel=Inspection abertura=False
+luz t=4.0 lum=0.303 sol=0.75 zênite=0.36 peso=0.51 chove=False chegada=0.00 painel=None abertura=True
+discussão abertura=True
+luz t=4.4 lum=0.323 sol=0.83 zênite=0.37 peso=0.45 chove=False chegada=0.00 painel=None abertura=True
+luz t=4.8 lum=0.338 sol=0.91 zênite=0.37 peso=0.38 chove=False chegada=0.00 painel=None abertura=True
+luz t=5.1 lum=0.334 sol=0.96 zênite=0.38 peso=0.33 chove=False chegada=0.00 painel=None abertura=True
+luz t=5.6 lum=0.341 sol=1.04 zênite=0.38 peso=0.25 chove=False chegada=0.00 painel=None abertura=True
+luz t=5.8 lum=0.362 sol=1.08 zênite=0.38 peso=0.20 chove=False chegada=0.00 painel=None abertura=True
+luz t=6.1 lum=0.370 sol=1.11 zênite=0.38 peso=0.15 chove=False chegada=0.00 painel=None abertura=True
+luz t=6.4 lum=0.377 sol=1.13 zênite=0.38 peso=0.11 chove=False chegada=0.00 painel=None abertura=True
+luz t=6.7 lum=0.373 sol=1.15 zênite=0.39 peso=0.06 chove=False chegada=0.00 painel=None abertura=True
+luz t=6.9 lum=0.380 sol=1.16 zênite=0.39 peso=0.02 chove=False chegada=0.00 painel=None abertura=True
+luz t=7.2 lum=0.377 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=7.5 lum=0.379 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=7.8 lum=0.375 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=8.1 lum=0.376 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=8.3 lum=0.379 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=8.6 lum=0.377 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=8.9 lum=0.377 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=9.1 lum=0.400 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=9.4 lum=0.395 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=9.7 lum=0.404 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+luz t=10.0 lum=0.392 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=True
+notas=RescueCount/Observação/Desembarque de Breno,SunsetWarning/Depoimento/Artur Marçal,E01/Observação/Aviso de embarque
+
+## corrida ao Armazém com ajuda de Lara, controle
+resgate montado em 2.3 s; op=True
+D_0-Pull fase=0.36 puxadas=0 ajuda=True
+D_0-Release fase=1.26 puxadas=0 ajuda=True
+D_0-Slip fase=2.95 puxadas=0 ajuda=True
+D_1-Pull fase=0.01 puxadas=0 ajuda=True
+D_1-Release fase=1.20 puxadas=0 ajuda=True
+D_1-Wait fase=1.67 puxadas=0 ajuda=True
+D_1-Secured fase=2.96 puxadas=1 ajuda=True
+D_2-Pull fase=0.08 puxadas=1 ajuda=True
+D_2-Release fase=1.19 puxadas=1 ajuda=True
+D_2-Wait fase=1.69 puxadas=1 ajuda=True
+D_feito=True puxadas=2 | mão de Lara no máximo 0.36 m/s em 1-Secured fase 3.10
+D_controle de volta; exploração=True passo=Notice
+luz t=0.0 lum=0.291 sol=0.41 zênite=0.16 peso=0.00 chove=False chegada=1.00 painel=None abertura=False
+luz t=0.5 lum=0.415 sol=0.21 zênite=0.22 peso=0.98 chove=True chegada=0.67 painel=None abertura=False
++0,75 fase=Running chamando=True ação= fala=Lara: Corre, gênio! Pro armazém! tarefa=Corra para o Armazém do cais.
+luz t=1.0 lum=0.375 sol=0.29 zênite=0.28 peso=1.00 chove=True chegada=0.32 painel=None abertura=False
+luz t=1.5 lum=0.323 sol=0.36 zênite=0.33 peso=1.00 chove=True chegada=0.05 painel=None abertura=False
+luz t=2.0 lum=0.304 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=2.5 lum=0.286 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=3.0 lum=0.257 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=3.5 lum=0.292 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=3.9 lum=0.318 sol=0.62 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=4.4 lum=0.295 sol=0.39 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=4.9 lum=0.312 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+andou 15.0 m em 4.4 s; chegou=False em Armazém do cais (371.3, 2.1, -42.0)
+chegou fase=Sheltered chamando=False ação= fala=Breno: Vem, Nilão! Eu já me molhei hoje! tarefa=Espere a chuva passar e converse com quem está no armazém.
+luz t=5.4 lum=0.303 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=5.9 lum=0.304 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=6.3 lum=0.302 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=6.8 lum=0.309 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+abrigo fase=Sheltered chamando=False ação= fala=Lara: Enquanto não passa, conversa com o pessoal. Pergunta o nome antes da idade. tarefa=Espere a chuva passar e converse com quem está no armazém.
+luz t=7.3 lum=0.303 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+falou com Nuno Pires em Nuno Pires (374.8, 2.0, -36.6) Armazém do cais: Nuno. Embarque é comigo. Desembarque é com o Artur. Reclamação… também é com o Artur. Seu amigo tá bem? A corda pode ter queimado a mão dele. Eu anotei. Com interrogação.  [Rosto anotado no caderno] :: | Desculpa, mas e se o Breno ficar a bordo?
+luz t=7.8 lum=0.235 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=8.3 lum=0.259 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=8.8 lum=0.268 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+falou com Artur Marçal em Artur Marçal (369.1, 2.0, -40.8) Armazém do cais: Os três ainda em terra. Que horas vocês saem? “Mais tarde” não é hora.  [sem registro] :: | Por que tentou impedir meu amigo de subir?
+luz t=9.3 lum=0.242 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+conversou com dois; fase=Sheltered chamando=False ação= fala=- tarefa=Espere a chuva passar e converse com quem está no armazém.
+luz t=9.8 lum=0.250 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=10.2 lum=0.251 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=10.7 lum=0.254 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=11.2 lum=0.254 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+luz t=11.7 lum=0.257 sol=0.37 zênite=0.34 peso=1.00 chove=True chegada=0.00 painel=None abertura=False
+chuva cede fase=Over chamando=False ação= fala=Breno: Passou! E por que o Artur me queria no barco? Eu nem tinha feito nada ainda. tarefa=Por que ele queria o Breno no barco?
+luz t=12.2 lum=0.247 sol=0.38 zênite=0.34 peso=0.95 chove=False chegada=0.00 painel=None abertura=False
+luz t=12.6 lum=0.248 sol=0.41 zênite=0.35 peso=0.87 chove=False chegada=0.00 painel=None abertura=False
+luz t=13.1 lum=0.253 sol=0.46 zênite=0.35 peso=0.79 chove=False chegada=0.00 painel=None abertura=False
+luz t=13.6 lum=0.262 sol=0.53 zênite=0.35 peso=0.71 chove=False chegada=0.00 painel=None abertura=False
+luz t=14.1 lum=0.278 sol=0.62 zênite=0.36 peso=0.63 chove=False chegada=0.00 painel=None abertura=False
+luz t=14.5 lum=0.280 sol=0.71 zênite=0.36 peso=0.55 chove=False chegada=0.00 painel=None abertura=False
+luz t=15.0 lum=0.287 sol=0.80 zênite=0.37 peso=0.47 chove=False chegada=0.00 painel=None abertura=False
+luz t=15.6 lum=0.294 sol=0.92 zênite=0.37 peso=0.37 chove=False chegada=0.00 painel=None abertura=False
+luz t=16.1 lum=0.310 sol=1.00 zênite=0.38 peso=0.28 chove=False chegada=0.00 painel=None abertura=False
+luz t=16.6 lum=0.314 sol=1.07 zênite=0.38 peso=0.20 chove=False chegada=0.00 painel=None abertura=False
+luz t=17.1 lum=0.317 sol=1.13 zênite=0.38 peso=0.13 chove=False chegada=0.00 painel=None abertura=False
+luz t=17.5 lum=0.315 sol=1.15 zênite=0.38 peso=0.05 chove=False chegada=0.00 painel=None abertura=False
+luz t=18.0 lum=0.315 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=False
+luz t=18.5 lum=0.322 sol=1.16 zênite=0.39 peso=0.00 chove=False chegada=- painel=None abertura=False
+fim fase=Over chamando=False ação= fala=- tarefa=Por que ele queria o Breno no barco? etapa=Notice

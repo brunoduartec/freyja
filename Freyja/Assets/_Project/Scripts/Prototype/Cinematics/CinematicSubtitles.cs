@@ -9,11 +9,17 @@ namespace Freyja.Prototype.Cinematics
         private static GUIStyle speaker, speech, hint, card;
 
         /// <param name="lift">Fração da tela que a legenda sobe, para não cobrir a ação do jogador nas cenas ao vivo.</param>
-        public static void Draw(CinematicScript.Line[] lines, float elapsed, float lift = 0f)
+        internal static void Draw(CinematicScript.Line[] lines, float elapsed, float lift = 0f, DialogueMemory memory = null)
         {
             foreach (CinematicScript.Line line in lines)
+            {
                 if (line.Card) DrawCard(line.Text, elapsed - line.Start, line.Seconds);
-                else Draw(line.Speaker, line.Text, elapsed - line.Start, line.Seconds, lift);
+                else
+                {
+                    Draw(line.Speaker, line.Text, elapsed - line.Start, line.Seconds, lift);
+                    memory?.Witness(line, elapsed);
+                }
+            }
         }
 
         private static void DrawCard(string text, float age, float seconds)

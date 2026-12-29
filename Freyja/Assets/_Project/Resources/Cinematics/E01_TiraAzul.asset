@@ -256,18 +256,18 @@ MonoBehaviour:
     Target: {x: 0, y: 0, z: 0}
   lines:
   - Speaker: Luana
-    Text: "Ivo, a comida est\xE1 esfriando."
+    Text: "Pai! A comida t\xE1 esfriando. De novo."
     Start: 9.8
     Seconds: 2.4
     Card: 0
   - Speaker: Luana
-    Text: "Voc\xEA nem me ouviu."
+    Text: "Nem \u201Cj\xE1 vou\u201D voc\xEA falou."
     Start: 12.6
     Seconds: 2
     Card: 0
   glides: []
   record:
-    Id: E01
+    Id: TiraAzul
     Source: Ivo e Luana Batista
     Location: Escadaria
     Text: "Ivo parou a obra, ajeitou a tira azul do bra\xE7o e ficou olhando o mar.

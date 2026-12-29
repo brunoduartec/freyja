@@ -1,5 +1,8 @@
+using System;
+using System.Collections.Generic;
 using Freyja.Environment;
 using Freyja.NpcScheduling.Unity;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -22,9 +25,19 @@ namespace Freyja.Prototype
         private const float ShortcutReminder = 12f;
 
         private HudPlate actionPlate, noticePlate, placePlate;
-        private Shortcut notebookShortcut, inventoryShortcut;
+        private Shortcut notebookShortcut, inventoryShortcut, hintShortcut;
+        private FirstRain firstRain;
         private SunDial dial;
+        private CrabCounter crabs;
+        private MissionHud missions;
         private InputAction interact;
+        private InteractionHighlight highlight;
+        // A lista do contorno fraco é refeita poucas vezes por segundo, nas mesmas listas.
+        private const float AroundSeconds = .2f;
+        private readonly List<HighlightCandidate> candidates = new List<HighlightCandidate>(), around = new List<HighlightCandidate>();
+        private Func<Vector3, bool> sameRoom;
+        private Transform announced;
+        private float nextAround;
 
         /// <summary>Atalho lembrado nos primeiros minutos, até o jogador usar.</summary>
         private sealed class Shortcut
@@ -74,7 +87,13 @@ namespace Freyja.Prototype
                 IslandInput.Button.Notebook), "Caderno");
             inventoryShortcut = new Shortcut(new HudPlate(root, "Atalho do inventário", Vector2.right, new Vector2(-22f, 22f), 34f, 18,
                 IslandInput.Button.Inventory), "Inventário");
+            hintShortcut = new Shortcut(new HudPlate(root, "Atalho da dica", Vector2.right, new Vector2(-22f, 102f), 34f, 18,
+                IslandInput.Button.Hint), "Dica");
             dial = new SunDial(root);
+            crabs = new CrabCounter(root);
+            missions = new MissionHud(root);
+            highlight = new InteractionHighlight();
+            sameRoom = place => BuildingReveal.SameInterior(dialogue.PlayerPosition, place);
             if (cameraRig == null) cameraRig = FindFirstObjectByType<CaisCameraRig>();
         }
 
@@ -99,6 +118,8 @@ namespace Freyja.Prototype
             if (interaction == null || actionPlate == null || interact == null) return;
 
             bool exploring = session == null || (session.HasFocus && session.IsCaptured && !session.IsModalOpen);
+            if (dialogue != null && dialogue.Pursued && interaction.State == PlayerInteractionState.Idle)
+                exploring = false;
             PlayerInteractionPromptInfo physical = interaction.CurrentPrompt;
             string storyAction = exploring &&
                 interaction.State == PlayerInteractionState.Idle && dialogue != null && dialogue.isActiveAndEnabled
@@ -129,6 +150,7 @@ namespace Freyja.Prototype
             exploring &= session == null || (session.IsCaptured && !session.IsModalOpen);
             string action = exploring ? inspectionAction ?? storyAction ?? (physical.Visible ? physical.Label : null) : null;
             actionPlate.Refresh(action, exploring);
+            RefreshHighlight(exploring, inspectionAction, storyAction);
             noticePlate.Refresh(dialogue != null ? dialogue.ExplorationNotice : null, exploring);
 
             // Enquanto o jogador está dentro de uma construção, o nome do lugar fica no alto da tela.
@@ -138,9 +160,40 @@ namespace Freyja.Prototype
             bool timed = clock != null && clock.isActiveAndEnabled;
             dial.Refresh(exploring && timed, calendar != null ? calendar.CurrentGameTime?.AbsoluteDay ?? 1 : 1, timed ? clock.Hour : 0f);
 
+            crabs.Refresh(dialogue != null ? dialogue.CrabMission : null, exploring, building != null);
+            missions.Refresh(dialogue != null ? dialogue.Missions : null, exploring, building != null);
+
             if (dialogue == null) return;
-            notebookShortcut.Refresh(exploring, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
-            inventoryShortcut.Refresh(exploring, dialogue.AudioInventory, dialogue.InventoryCount);
+            if (firstRain == null && dialogue.Missions != null) firstRain = dialogue.Missions.GetComponent<FirstRain>();
+            bool shortcuts = exploring && (firstRain == null || !firstRain.Calling);
+            notebookShortcut.Refresh(shortcuts, dialogue.AudioNotebook && !dialogue.AudioMap, dialogue.AudioNotebookCount);
+            inventoryShortcut.Refresh(shortcuts, dialogue.AudioInventory, dialogue.InventoryCount);
+            hintShortcut.Refresh(shortcuts && dialogue.OffersHints, dialogue.HintAsked, 0);
+        }
+
+        // O contorno cheio segue a placa; o fraco mostra o resto que dá para usar por perto.
+        private void RefreshHighlight(bool exploring, string inspectionAction, string storyAction)
+        {
+            if (!exploring || dialogue == null || !dialogue.ShowsHighlights || interaction.State != PlayerInteractionState.Idle)
+            {
+                // Sentar ou usar um objeto também apaga o contorno fraco.
+                highlight.Clear();
+                nextAround = 0f;
+                return;
+            }
+            Transform target = inspectionAction != null ? panels.InspectionTarget
+                : storyAction != null ? dialogue.ExplorationTarget : null;
+            if (target != announced || Time.unscaledTime >= nextAround)
+            {
+                announced = target;
+                nextAround = Time.unscaledTime + AroundSeconds;
+                candidates.Clear();
+                dialogue.GatherHighlights(candidates);
+                if (panels != null) panels.GatherHighlights(candidates);
+                NearbyHighlights.Select(dialogue.PlayerPosition, candidates, target, sameRoom, around);
+                highlight.SetAround(around);
+            }
+            highlight.Refresh(cameraRig != null ? cameraRig.ViewCamera : null, target, dialogue.PlayerPosition, Time.unscaledDeltaTime);
         }
 
         private void OnDisable()
@@ -153,11 +206,17 @@ namespace Freyja.Prototype
                 placePlate.Hide();
                 notebookShortcut.Hide();
                 inventoryShortcut.Hide();
+                hintShortcut.Hide();
                 dial.Refresh(false, 0, 0f);
+                crabs.Hide();
+                missions.Hide();
+                highlight.Clear();
             }
 
             interact?.Dispose();
             interact = null;
         }
+
+        private void OnDestroy() => highlight?.Dispose();
     }
 }

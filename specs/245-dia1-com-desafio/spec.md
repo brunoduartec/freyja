@@ -11,15 +11,15 @@ O jogador deve sentir que tem um dia para descobrir quem não está em si, que p
 | Ninguém explica o perigo | O jogador sabe cedo que alguém pode morrer às 18h |
 | Um recado leva ao outro | Três suspeitos, investigados em qualquer ordem |
 | Confrontar e marcar pistas não têm efeito | As pistas se contradizem, destravam falas e sustentam a entrega |
-| Errar devolve o lagarto ao mesmo lugar | Errar custa 1h15, e o lagarto se esconde em outro canto da horta |
-| Pegar o lagarto é apertar um botão | É preciso se aproximar sem assustá-lo |
+| Errar devolve o lagarto ao mesmo lugar | Errar também custa 1h15 |
+
+**Já feito na main depois da proposta:** a isca de fruta e a aproximação sem susto (M02) e a festa que depende dos moradores (M08), na [243](../243-missoes-da-campanha/spec.md). Os dois saem desta spec.
 
 ## Etapas (cada uma termina com avaliação)
 
-**1 · Perigo, lagarto e erro.**
+**1 · Perigo e erro.**
 - Depois da discussão no cais, um morador conta a crença da vila: em certos dias o galo canta, alguém acorda sem ser quem é e, ao pôr do sol, falta uma pessoa. O caderno abre a pergunta "Quem não está em si hoje?".
 - Rosa ou Joaquim contam que o lagarto rosa acalma quem não é mais quem era (pistas E25 e E24). Ninguém diz de quem ele era.
-- O lagarto foge se Nilo corre a menos de 5 m e se esconde em um de três pontos da horta. Andando, dá para chegar perto. Uma fruta colhida na horta e deixada no chão o atrai.
 - A entrega errada adianta o relógio em 1h15. Se passar das 18h, o dia acaba.
 
 **2 · Dedução.**
@@ -40,10 +40,10 @@ O jogador deve sentir que tem um dia para descobrir quem não está em si, que p
 
 ## Fora desta spec
 
-Dias 2 e 3, sorteio do possuído, arte nova e a festa. A festa é a próxima: hoje basta visitar Joaquim no dia 3 para vencer.
+Dias 2 e 3, sorteio do possuído, arte nova, lagarto e festa.
 
 ## Decidido em 29/12
 
 As etapas 1 e 2 seguem sem esperar o playtest do protótipo web, o que substitui a decisão de 17/12. O primeiro teste com gente de fora é o da etapa 3, no Unity.
 
-*Autoria desta spec, aprovada junto: a fala sobre a crença, a fruta como isca, os três esconderijos e a distância de 5 m.*
+*Autoria desta spec, aprovada junto: a fala sobre a crença do galo.*
