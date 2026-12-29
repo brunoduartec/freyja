@@ -26,7 +26,8 @@ namespace Freyja.Prototype
         {
             Step.Notice => "Por que ele queria o Breno no barco?",
             Step.Nuno => "Pergunte a Nuno quando sai o próximo barco.",
-            Step.Luana => "Suba ao largo e procure Luana no salão comunitário.",
+            // Depois de Nuno, três conversas abertas, em qualquer ordem (spec 245). A volta segue por Luana.
+            Step.Luana => "Escolha por onde seguir: Luana no salão, Rosa no cais ou Caio na horta.",
             Step.Ivo => "Encontre Ivo na escadaria entre o largo e a igreja.",
             Step.Mauro => "Leve o recado de Ivo a Mauro, na horta.",
             Step.Harbour => "Volte ao cais e procure Artur.",
