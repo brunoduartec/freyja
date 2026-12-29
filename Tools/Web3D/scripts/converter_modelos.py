@@ -17,7 +17,7 @@ def conv(out,kind,tris,ts,files):
             for sl in o.material_slots:
                 m=sl.material
                 if not m: continue
-                if kind=='kit': continue
+                if kind in('kit','boneco'): continue
                 img=None
                 if m.node_tree:
                     for n in m.node_tree.nodes:
@@ -30,6 +30,9 @@ def conv(out,kind,tris,ts,files):
                     if img.size[0]>ts: img.scale(ts,ts)
                     x=nt.nodes.new('ShaderNodeTexImage'); x.image=img; nt.links.new(x.outputs[0],b.inputs['Base Color'])
                 m.blend_method='OPAQUE'
+    if kind=='boneco':
+        for a in list(bpy.data.actions):
+            if not a.name.endswith(('Man_Idle','Man_Run','Man_Death')): bpy.data.actions.remove(a)
     ms=[o for o in bpy.data.objects if o.type=='MESH']
     tot=0
     for o in ms: o.data.calc_loop_triangles(); tot+=len(o.data.loop_triangles)
@@ -45,7 +48,7 @@ def conv(out,kind,tris,ts,files):
             while o.modifiers[0]!=md: bpy.ops.object.modifier_move_up(modifier='d')
             bpy.ops.object.modifier_apply(modifier='d')
         for a in list(o.data.color_attributes): o.data.color_attributes.remove(a)
-    bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',export_image_format='JPEG' if kind!='kit' else 'AUTO',export_jpeg_quality=82,export_animations=kind in('anim',),export_tangents=False,export_morph=False,export_all_influences=False,export_animation_mode='ACTIONS')
+    bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',export_image_format='JPEG' if kind!='kit' else 'AUTO',export_jpeg_quality=82,export_animations=kind in('anim','boneco'),export_tangents=False,export_morph=False,export_all_influences=False,export_animation_mode='ACTIONS')
     print('OK',out,tot,os.path.getsize(out)//1024,'K',flush=True)
 if __name__=='__main__':
     import json

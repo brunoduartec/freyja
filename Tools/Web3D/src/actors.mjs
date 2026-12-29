@@ -10,7 +10,8 @@ const PAIRS = {
     [`${s}_UpperLeg`, `${s}UpLeg`], [`${s}_LowerLeg`, `${s}Leg`], [`${s}_Foot`, `${s}Foot`], [`${s}_Toes`, `${s}ToeBase`],
   ])),
 };
-const HEIGHTS = { nilo: 1.72, lara: 1.68, breno: 1.76, tomas: 1.25, duda: 1.35, caio: 1.6, artur: 1.8, joaquim: 1.68, dalva: 1.58, elisa: 1.55, teresa: 1.58 };
+const HEIGHTS = { nilo: 1.72, lara: 1.68, breno: 1.76, tomas: 1.25, duda: 1.35, caio: 1.6, artur: 1.8, joaquim: 1.68, dalva: 1.58, elisa: 1.55, teresa: 1.58,
+  marinheiro: .66, vulto: .68 }; // a malha destes dois vem encolhida dentro do esqueleto: na tela dão 1,72 m
 const skinOf = root => { let skin; root.traverse(n => { if (n.isSkinnedMesh) skin = n; }); return skin; };
 const plain = name => PAIRS[name] ?? name.replace(/^mixamorig:?/, '');
 // Os clipes foram feitos com os braços abertos: aqui eles descem para junto do corpo.
@@ -75,11 +76,16 @@ export class Actor {
     this.group.add(this.body);
     this.mixer = new THREE.AnimationMixer(this.body);
     const own = pattern => gltf.animations.find(a => pattern.test(a.name));
-    const idle = samples ? carry(this.body, samples.idle, 'idle') : own(/idle/i), walk = samples ? carry(this.body, samples.walk, 'walk') : own(/walk/i);
+    const idle = samples ? carry(this.body, samples.idle, 'idle') : own(/idle/i), walk = samples ? carry(this.body, samples.walk, 'walk') : own(/walk/i) ?? own(/run/i);
     const box = new THREE.Box3().setFromObject(this.body);
     this.body.scale.multiplyScalar(this.tall / (box.max.y - box.min.y));
     this.body.position.y = -box.min.y * this.body.scale.y;
-    skinOf(this.body).frustumCulled = false;
+    this.body.traverse(n => { n.frustumCulled = false; });
+    this.bones = {};
+    this.body.traverse(n => { if (n.isBone) this.bones[plain(n.name)] = n; });
+    this.rest = new Map();
+    this.jolt = 0;
+    this.fury = 0;
     this.idle = this.mixer.clipAction(idle);
     this.walk = this.mixer.clipAction(walk);
     this.idle.play();
@@ -113,7 +119,41 @@ export class Actor {
     this.walk.setEffectiveWeight(w);
     this.idle.setEffectiveWeight(1 - w);
     this.walk.timeScale = Math.max(.6, this.pace / 1.75);
+    // O mixer só regrava osso que mudou: devolve antes a pose que o contorcer mexeu.
+    for (const [bone, pose] of this.rest) bone.quaternion.copy(pose);
+    this.rest.clear();
     this.mixer.update(dt);
+    this.jolt = Math.max(0, this.jolt - dt);
+    if (this.jolt || this.fury || this.bent) this.contort(dt);
+  }
+  // Corpo que falha: tranco curto (jolt), grito com a cabeça para trás e os braços abertos (fury).
+  contort() {
+    this.bent = Boolean(this.jolt || this.fury);
+    const wild = Math.max(this.fury, this.jolt ? .8 : 0), shake = k => (Math.random() - .5) * k * wild;
+    this.body.rotation.set(shake(.1), shake(.22), shake(.12));
+    if (!this.bent) return;
+    this.group.updateMatrixWorld(true);
+    const ahead = new THREE.Vector3(Math.sin(this.yaw), 0, Math.cos(this.yaw)), side = new THREE.Vector3(ahead.z, 0, -ahead.x);
+    this.bend('Head', side, -.4 * this.fury + shake(.4));
+    this.bend('Head', ahead, (this.jolt ? .75 : 0) + shake(.5));
+    this.bend('LeftArm', ahead, 1.1 * this.fury + shake(.4));
+    this.bend('RightArm', ahead, -1.1 * this.fury + shake(.4));
+  }
+  bend(name, axis, angle) {
+    const bone = this.bones[name];
+    if (!bone) return;
+    if (!this.rest.has(bone)) this.rest.set(bone, bone.quaternion.clone());
+    const parent = bone.parent.getWorldQuaternion(new THREE.Quaternion());
+    const turn = new THREE.Quaternion().setFromAxisAngle(axis, angle);
+    bone.quaternion.premultiply(parent.clone().invert().multiply(turn).multiply(parent));
+    bone.updateMatrixWorld(true);
+  }
+  // Corpo caído de costas. Devolve onde fica o peito.
+  fall() {
+    this.fallen = true;
+    this.group.rotation.set(-Math.PI / 2, this.yaw, 0, 'YXZ');
+    this.group.position.y = ground(this.x, this.z) + .16;
+    return [this.x - Math.sin(this.yaw) * 1.15, this.z - Math.cos(this.yaw) * 1.15];
   }
 }
 
@@ -124,15 +164,22 @@ export class Resident extends Actor {
     this.post = post;
     this.place(...post);
     this.wait = 2 + Math.random() * 8;
+    this.odd = false;   // quem está possuído não passeia nem se vira para Nilo
+    this.stage = 0;     // quanto a possessão já aparece no corpo
+    this.nextJolt = 3;
     this.goal = null;
     this.turn(Math.random() * 6);
   }
   update(dt, player, busy) {
     const near = Math.hypot(player.x - this.x, player.z - this.z);
     this.speed = 0;
-    if (near < 4.5 || busy) {
+    if (this.odd && this.stage && (this.nextJolt -= dt) < 0) {
+      this.jolt = .18 + this.stage * .16;
+      this.nextJolt = (this.stage > 1 ? 1.4 : 3) + Math.random() * 2.5;
+    }
+    if (near < 4.5 || busy || this.odd) {
       this.goal = null;
-      if (near < 4.5) this.lookAt(player.x, player.z, dt * .6);
+      if (near < 4.5 && (busy || !this.odd)) this.lookAt(player.x, player.z, dt * .6);
     } else if (this.goal) {
       const dx = this.goal[0] - this.x, dz = this.goal[1] - this.z, d = Math.hypot(dx, dz);
       const moved = d > .15 ? this.step(dx / d * dt, dz / d * dt) : 0;

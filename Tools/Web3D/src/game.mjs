@@ -22,6 +22,7 @@ export class Game {
       this.knownAt = new Map(saved.knownAt);
       this.sinceClue = saved.sinceClue;
       this.sunset = saved.sunset;
+      this.signs = saved.signs ?? 0;
       return;
     }
     this.day = createDay(data, { seed });
@@ -32,6 +33,7 @@ export class Game {
     this.knownAt = new Map();
     this.sinceClue = 0;
     this.sunset = null;
+    this.signs = 0;
     this.state = { ...this.state, knownEvidence: [...new Set([...this.state.knownEvidence, ...initialKnown(data)])] };
     this.noteClues();
     this.leads();
@@ -41,7 +43,7 @@ export class Game {
     // Uma conversa interrompida recomeça do início: o assunto já fica marcado como ouvido.
     return {
       state: { ...this.state, dialogue: null }, day: this.day, log: this.log, done: [...this.done],
-      seenLeads: [...this.seenLeads], knownAt: [...this.knownAt], sinceClue: this.sinceClue, sunset: this.sunset,
+      seenLeads: [...this.seenLeads], knownAt: [...this.knownAt], sinceClue: this.sinceClue, sunset: this.sunset, signs: this.signs,
     };
   }
 
@@ -66,7 +68,8 @@ export class Game {
     const { state, data } = this;
     return {
       knownEvidence: state.knownEvidence,
-      askedInteractions: [...this.done],
+      // Olhar de perto e perguntar pela vila não são pistas a seguir: contam como já feitos.
+      askedInteractions: [...this.done, ...data.interactions.filter(i => /^d-(perto|vila)/.test(i.id)).map(i => i.id)],
       examinedInteractions: [...this.done],
       reachedHypotheses: data.hypotheses
         .filter(h => h.alternatives.some(alt => alt.evidenceIds.every(id => state.knownEvidence.includes(id))))
@@ -100,7 +103,7 @@ export class Game {
       .map(i => ({
         id: i.id, title: i.title, done: this.done.has(i.id),
         show: i.responseToEvidenceId ? this.evidence(i.responseToEvidenceId).title : null,
-        free: Boolean(i.responseToEvidenceId) || (!i.point && this.done.has(i.id)),
+        free: Boolean(i.free) || Boolean(i.responseToEvidenceId) || (!i.point && this.done.has(i.id)),
       }))
       .filter(topic => target.type === 'character' || !topic.done);
   }
@@ -114,7 +117,7 @@ export class Game {
     const result = applyAction(this.data, this.state, { type, interactionId: id, evidenceId: interaction.responseToEvidenceId });
     if (!result.ok) return null;
     this.state = result.state;
-    if (type !== 'present') this.day = spendAction(this.day, type === 'talk' && this.done.has(id) ? 'reread' : type).day;
+    if (type !== 'present' && !interaction.free) this.day = spendAction(this.day, type === 'talk' && this.done.has(id) ? 'reread' : type).day;
     this.done.add(id);
     this.log = logEvent(this.log, type, { interactionId: id, evidenceId: interaction.responseToEvidenceId, remaining: this.day.remaining });
     for (const lead of leads) {
@@ -132,7 +135,7 @@ export class Game {
     const line = interaction.lines[this.open.index];
     if (!line) {
       if (this.state.knownEvidence.length > this.open.known) this.sinceClue = 0;
-      else if (type !== 'present') this.sinceClue += 1;
+      else if (type !== 'present' && !interaction.free) this.sinceClue += 1;
       this.open = null;
       this.noteClues();
       return null;
@@ -172,15 +175,35 @@ export class Game {
     return CONFRONT[result];
   }
 
+  // A possessão cresce com o dia: 1 = um grito ao longe, 2 = o galo canta fora de hora. Devolve o sinal novo, uma vez.
+  sign() {
+    const part = this.spent / this.data.clock.actions;
+    const now = this.day.over ? 0 : part >= .7 ? 2 : part >= .4 ? 1 : 0;
+    if (now <= this.signs) return 0;
+    this.signs = now;
+    if (!this.state.markers.includes('grito')) this.state = { ...this.state, markers: [...this.state.markers, 'grito'] };
+    return now;
+  }
+
+  // O sol tocou o mar e ninguém trouxe a pessoa de volta: ela grita, e o lagarto já não serve.
+  get turned() { return !this.over && !this.open && !this.day.over && isSunset(this.day); }
+
+  // Entre as vítimas do dia, a coisa prefere quem falou com Nilo.
+  doomed() {
+    const met = new Set([...this.done].map(id => this.interaction(id)?.characterId));
+    const all = this.data.victims, known = all.filter(id => met.has(id)), pool = known.length ? known : all;
+    return pool[this.day.seed % pool.length];
+  }
+
   // Fecha o dia quando a luz acaba ou alguém é curado. Devolve o desfecho uma única vez.
   settle() {
     if (this.sunset || this.open || !isSunset(this.day)) return null;
     const cured = this.day.outcome === 'cured';
-    const resolved = resolveSunset(this.data, this.day);
+    const resolved = resolveSunset({ ...this.data, victims: [this.doomed()] }, this.day);
     this.day = resolved.day;
     this.sunset = {
       outcome: this.day.outcome, victim: this.day.victim,
-      text: cured ? `${this.person(this.data.possessed).name} voltou a si com o lagarto nas mãos.` : resolved.feedback,
+      text: cured ? `${this.person(this.data.possessed).name} voltou a si com o lagarto nas mãos.` : `${this.person(this.data.possessed).name.split(' ')[0]} matou ${this.person(this.day.victim).name} e voltou a si sem lembrar de nada.`,
     };
     this.log = logEvent(this.log, 'sunset', { outcome: this.day.outcome, victim: this.day.victim, remaining: this.day.remaining });
     return this.sunset;

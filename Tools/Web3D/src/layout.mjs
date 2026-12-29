@@ -8,7 +8,7 @@ export const PLACES = {
 export const LIZARD = { 'horta': 'Horta da encosta', 'cisterna': 'Cisterna', 'horta das casas altas': 'Horta das casas altas' };
 // Quem tem posto certo na história do dia. Os demais saem da posição do caso.
 const POSTS = {
-  1: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], caio: [9.5, 27], rosa: [20, 6] },
+  1: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], caio: [9.5, 27], rosa: [20, 6], joaquim: [7.6, 25.2] },
   2: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], luana: [-7, -6.5], sara: [-17, -6.5] },
   3: { artur: [3.2, 28.5], ivo: [9, 27.5], luana: [-14, 10.5], helena: [-20, 10.5] },
 };

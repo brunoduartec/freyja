@@ -19,9 +19,14 @@
   <button id="objective" aria-expanded="false"><b>Objetivo</b><span id="goal"></span><em id="hint"></em></button>
   <canvas id="map" width="96" height="76" role="button" tabindex="0" aria-label="Abrir mapa"></canvas>
   <button id="book">Caderno<i id="fresh" hidden></i></button>
+  <button id="sound" aria-pressed="true">Som</button>
   <button id="act" hidden></button>
   <div id="stick" aria-hidden="true"><i></i></div>
 </div>
+<div id="red" aria-hidden="true"></div>
+<div id="black" aria-hidden="true"></div>
+<p id="caption" role="status" hidden></p>
+<button id="skip" hidden>Pular cena</button>
 <p id="toast" role="status" hidden></p>
 
 <section id="talk" hidden aria-live="polite">
@@ -32,7 +37,7 @@
 
 <section id="title">
   <h1>Freyja</h1>
-  <p>Alguém na Ilha dos Trinta deixou de ser quem era. Descubra quem é e entregue o lagarto rosa a essa pessoa antes do pôr do sol.</p>
+  <p>Ao pôr do sol, um morador da Ilha dos Trinta grita e mata alguém. De manhã ele ainda não sabe que será ele. Descubra quem é e entregue o lagarto rosa antes do grito.</p>
   <div id="days"></div>
   <p id="load" role="status">Preparando a ilha…</p>
   <progress id="bar" max="1" value="0"></progress>

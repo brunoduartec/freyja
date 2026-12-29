@@ -3,9 +3,10 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 out="${1:?informe a pasta de destino}"
-mkdir -p "$out"/{src,rules,data,vendor,models}
+mkdir -p "$out"/{src,rules,data,vendor,models,audio}
 cp "$here"/index.html "$here"/styles.css "$out"/
 cp "$here"/src/*.mjs "$out"/src/
+cp "$here"/audio/*.mp3 "$out"/audio/
 cp "$here"/vendor/* "$out"/vendor/
 node -e '
 const {readdirSync, readFileSync, writeFileSync} = require("fs"), [from, to] = process.argv.slice(1);
