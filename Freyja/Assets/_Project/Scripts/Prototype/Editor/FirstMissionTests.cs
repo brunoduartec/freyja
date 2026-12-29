@@ -29,6 +29,13 @@ namespace Freyja.Prototype.Tests
             bool page, Step expected) =>
             Assert.That(FirstMission.Current(notice, boat, helena, departure, message, page), Is.EqualTo(expected));
 
+        // Rosa e Caio no lugar de Luana, Ivo e Mauro: só depois de Nuno.
+        [TestCase(false, false, Step.Nuno)]
+        [TestCase(true, false, Step.Harbour)]
+        [TestCase(true, true, Step.Done)]
+        public void ThePierFamilyAlsoClosesTheWalk(bool boat, bool page, Step expected) =>
+            Assert.That(FirstMission.Current(true, boat, false, false, false, page, pierFamily: true), Is.EqualTo(expected));
+
         [Test]
         public void TheOpeningQuestionHasNoDestinationMarker()
         {

@@ -41,32 +41,33 @@ namespace Freyja.Prototype
         /// <summary>Hora depois de uma entrega errada; nunca passa do pôr do sol.</summary>
         public static float AfterWrongDelivery(float hour, float sunset) => Math.Min(hour + WrongDeliveryHours, sunset);
 
-        // De quem fala cada registro, quando o texto não diz o nome (spec 245). O resto vale pelo primeiro nome no texto.
-        private static readonly Dictionary<string, string> about = new()
+        // Sinais de autoria: o que cada registro mostra e sobre quem (spec 245). Citar o nome não basta para valer como sinal.
+        // A origem vem escrita quando o caderno guarda outra: a voz ouvida duas vezes é uma só, e a mala não é fala de Ivo.
+        private static readonly Dictionary<string, (string Resident, string Origin)> signs = new()
         {
-            ["E11"] = "Artur Marçal", ["RosaCrossedNames"] = "Artur Marçal", ["CaioSentAway"] = "Artur Marçal",
-            ["CaioAdmits"] = "Artur Marçal", ["SunsetWarning"] = "Artur Marçal", ["RescueCount"] = "Artur Marçal",
-            ["NunoNumbers"] = "Nuno Pires", ["DalvaOnRosa"] = "Rosa Marçal",
-            ["M05_Voz"] = "Luana Batista", ["C13"] = "Ivo Batista",
+            ["E11"] = ("Artur Marçal", null), ["RosaCrossedNames"] = ("Artur Marçal", null),
+            ["CaioSentAway"] = ("Artur Marçal", null), ["CaioAdmits"] = ("Artur Marçal", null),
+            ["C11"] = ("Luana Batista", "A voz na escola"), ["M05_Voz"] = ("Luana Batista", "A voz na escola"),
+            ["M05_Etiqueta"] = ("Luana Batista", null), ["M05_Sara"] = ("Luana Batista", null),
+            ["SaraOnLuana"] = ("Luana Batista", null), ["HelenaAdmits"] = ("Luana Batista", null),
+            ["C13"] = ("Ivo Batista", "A mala no cais"), ["HelenaOnIvo"] = ("Ivo Batista", null),
+            ["LuanaAdmits"] = ("Ivo Batista", null), ["OsvaldoOnIvo"] = ("Ivo Batista", null),
         };
 
         /// <summary>
-        /// A entrega é sustentada quando o jogador aponta duas peças sobre a pessoa, de origens distintas e que não
-        /// sejam dela mesma (spec 245, regra do protótipo web). Sem isso, a cura certa vale como palpite.
+        /// A entrega é sustentada quando o jogador aponta dois sinais da pessoa, de origens distintas e que não
+        /// sejam fala dela mesma (spec 245, regra do protótipo web). Sem isso, a cura certa vale como palpite.
         /// </summary>
-        /// <param name="pieces">Origem, registro e texto de cada peça apontada.</param>
-        public static bool Sustained(string resident, IEnumerable<(string Source, string Id, string Text)> pieces)
+        /// <param name="pieces">Origem e registro de cada peça apontada.</param>
+        public static bool Sustained(string resident, IEnumerable<(string Source, string Id)> pieces)
         {
             if (string.IsNullOrWhiteSpace(resident) || pieces == null) return false;
-            string first = resident.Split(' ')[0];
             var origins = new HashSet<string>();
-            foreach (var (source, id, text) in pieces)
+            foreach (var (source, id) in pieces)
             {
-                if (string.IsNullOrWhiteSpace(source) || source == resident) continue;
-                bool onThem = id != null && about.TryGetValue(id, out string subject)
-                    ? subject == resident
-                    : (text ?? "").IndexOf(first, StringComparison.OrdinalIgnoreCase) >= 0;
-                if (onThem) origins.Add(source);
+                if (id == null || !signs.TryGetValue(id, out var sign) || sign.Resident != resident) continue;
+                string origin = sign.Origin ?? source;
+                if (!string.IsNullOrWhiteSpace(origin) && origin != resident) origins.Add(origin);
             }
             return origins.Count >= 2;
         }

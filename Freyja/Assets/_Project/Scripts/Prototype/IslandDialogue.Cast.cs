@@ -139,7 +139,10 @@ namespace Freyja.Prototype
             yield return Line("Elisa Neves", "Elisa", "Senta. Come. Meu nome é Elisa. O seu você me diz depois, meu filho, que de barriga vazia todo mundo mente.",
                 "Como sabe quantos vidros guardar pra casa?",
                 "Conto quem dorme lá e ponho mais um, que o Joaquim mora na ilhota e gosta do figo com a casca inteira. Prova esse. Eu não perguntei se você quer, meu filho.",
-                "O vidro dele fica atrás dos outros. Na frente, eu acabo abrindo pra ver se tá bom. Já abri três. Tavam bons.");
+                "O vidro dele fica atrás dos outros. Na frente, eu acabo abrindo pra ver se tá bom. Já abri três. Tavam bons.",
+                null, new Topic("O Mauro está calado hoje?",
+                    "Fui eu, meu filho. Ele veio com aquele “tudo bem, mãe” e eu mandei engolir o “tudo bem” com pão e me responder direito. Tá mastigando até agora. Senta.",
+                    EntryId.ElisaOnMauro, when: () => Today(3) && !Cured(3) && Knows(EntryId.DudaOnMauro)));
             yield return Line("Mauro Neves", "Mauro", "Opa. Mauro. Tá tudo bem, chefe. Por quê? Alguém disse que não tava?",
                 "Você dá conta da horta toda sozinho?",
                 "Dou, imagina. Minha filha, a Duda, é que pergunta se os cestos descem a encosta sozinhos. Acho uma pergunta ótima. Eu não tô bravo, chefe. É mato, tem que arrancar com força.",
@@ -150,7 +153,13 @@ namespace Freyja.Prototype
             yield return Line("Duda Neves", "Duda", "Ah, os famosos trinta e três. Nossa. Achei que vocês eram mais altos. Duda.",
                 "O que é que dizem quando chega visita?",
                 "“Que horas você vai embora?” É tipo bom-dia, turista. Eu imitava, com voz e tudo. Aí vi meu pai perguntar isso com a mão tremendo e perdeu a graça.",
-                "Agora ele esconde a mão no bolso. Uau, que disfarce. Eu finjo que não vejo. Finge também.");
+                "Agora ele esconde a mão no bolso. Uau, que disfarce. Eu finjo que não vejo. Finge também.",
+                null, new Topic("Alguém está estranho hoje?",
+                    "Nossa, a professora Sara. Recreio antes da hora. Ela mandou a turma pro largo e ficou na porta, branca. “Muito bem, turma.” Muito bem o quê?",
+                    EntryId.DudaOnSara, when: () => Today(2) && !Cured(2)),
+                new Topic("Notou alguém diferente hoje?",
+                    "Meu pai. Uau, que novidade. Só que hoje ele tava na horta sem falar nada. Nem com a abobrinha. Ela deve estar arrasada, turista.",
+                    EntryId.DudaOnMauro, when: () => Today(3) && !Cured(3)));
             yield return Line("Amélia Faria", "Amelia", "Mãos limpas? Mostre. Dos dois lados. Amélia Faria. As fotografias e as chaves do salão ficam comigo.",
                 "Quem põe os nomes no verso das fotos?",
                 "Eu. Pergunto a duas pessoas, em separado. Quando concordam, escrevo a tinta. Quando discordam, a lápis. Quando alguém diz “eu acho”, acompanho até a porta.",
@@ -174,6 +183,13 @@ namespace Freyja.Prototype
                 null, new Topic("Ivo falou com você hoje?",
                     "Falou como quem já foi! Eu xinguei e ele nem fez piada. Deixou um degrau pela metade e não disse o nome do bebê. Ontem ele dizia.",
                     EntryId.HelenaOnIvo, when: () => Today(3) && !Cured(3)),
+                // Dia 2: ela cobre a filha, até Nilo contar o que Sara viu.
+                new Topic("A Luana está bem hoje?",
+                    "Tá ótima! Já brigou comigo por causa da janela! Se a minha filha não brigar comigo até as nove, aí você me pergunta se ela tá bem!",
+                    EntryId.HelenaCovers, when: () => Today(2) && !Cured(2) && !Knows(EntryId.HelenaAdmits)),
+                new Topic("A Sara ouviu a Luana falar com a voz do pai.",
+                    "Tá! Quem brigou pela janela fui eu! Sozinha! Ela disse “já vou”. Virei pra xingar o Ivo, Nilo, e quem tava na porta era ela. Vai, conta pra vila inteira!",
+                    EntryId.HelenaAdmits, clue: nameof(EntryId.SaraOnLuana), when: () => Today(2) && !Cured(2) && Knows(EntryId.HelenaCovers)),
                 new Topic("O que o Ivo disse do casaquinho?",
                     "Perguntou se cabia a mão dele na manga. A mão dele, Nilo! Aquela pá! Entraram dois dedos. A gente riu tanto que o bebê chutou os dois.",
                     when: () => Cured(3) && HasEntry("C14")));
@@ -190,7 +206,13 @@ namespace Freyja.Prototype
             yield return Line("Osvaldo Seixas", "Osvaldo", "Shh. … Ouviu? … Nem eu. É isso que me preocupa. Osvaldo.",
                 "Como você descobre onde a água parou?",
                 "Escutando. Calha seca ainda estala um pouco. A última que estalou é por onde eu… Shh. … Não era nada. É por ela que eu começo.",
-                "De madrugada é melhor. Dá pra ouvir um pingo no fundo do balde. Ontem foram dois. Ninguém se preocupou. Só eu.");
+                "De madrugada é melhor. Dá pra ouvir um pingo no fundo do balde. Ontem foram dois. Ninguém se preocupou. Só eu.",
+                null, new Topic("O Ivo saiu da escadaria hoje?",
+                    "Shh. … Esse é o martelo dele. Três batidas e para. Tá assim desde cedo. Se ele tivesse saído, a escada calava. Escada calada eu escuto daqui.",
+                    EntryId.OsvaldoHeardIvo, when: () => Today(2) && !Cured(2) && (HasEntry("C11") || HasEntry("M05_Voz"))),
+                new Topic("O que você ouviu hoje de manhã?",
+                    "Nada. Esse é o problema. Eram três batidas e uma pausa. Hoje foi uma. E ninguém foi ver. … Eu também não fui.",
+                    EntryId.OsvaldoOnIvo, when: () => Today(3) && !Cured(3)));
 
             // Casas do leste
             yield return Line("Bento Nogueira", "Bento", "Freguês novo! Que alegria. Bento Nogueira, da venda. E que horas o senhor vai embora? É só pra eu fechar a conta.",

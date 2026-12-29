@@ -158,8 +158,8 @@ namespace Freyja.Prototype
         internal IReadOnlyList<string> NotebookPieces() => notebook.ConvertAll(entry => entry.Source + ": " + entry.Content);
 
         /// <summary>As mesmas peças, com a origem separada do texto, para julgar a entrega.</summary>
-        internal IReadOnlyList<(string Source, string Id, string Text)> NotebookPieceSources() =>
-            notebook.ConvertAll(entry => (entry.Source, entry.Id, entry.Title + " " + entry.Content));
+        internal IReadOnlyList<(string Source, string Id)> NotebookPieceSources() =>
+            notebook.ConvertAll(entry => (entry.Source, entry.Id));
 
         /// <summary>Como a entrega terminou: prova, palpite ou erro (spec 245).</summary>
         internal void RegisterDelivery(int day, string resident, bool cured, bool sustained) => RegisterEntry(
@@ -344,7 +344,8 @@ namespace Freyja.Prototype
         internal bool CanShowObjective => CanExplore && PierObjective != null && (Crabs == null || !Crabs.Running);
         internal FirstMission.Step MissionStep => StoryDay > 1 ? FirstMission.Step.Done : FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
             Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
-            cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"), Knows(EntryId.Aboard));
+            cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"), Knows(EntryId.Aboard),
+            Knows(EntryId.Celina) && (Knows(EntryId.CaioTired) || Knows(EntryId.CaioSentAway)));
         /// <summary>Objetivo passageiro, à frente do da etapa (chuva do começo, spec 245).</summary>
         internal string Errand { get; set; }
         internal string PierObjective => Errand ?? (FirstMissionStarted ? FirstMission.Objective(MissionStep) : null);

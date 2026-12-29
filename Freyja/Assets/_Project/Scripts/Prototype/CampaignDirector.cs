@@ -78,10 +78,10 @@ namespace Freyja.Prototype
                 model.transform);
         }
 
-        private static List<(string Source, string Id, string Text)> Pointed(IReadOnlyList<(string Source, string Id, string Text)> sources,
+        private static List<(string Source, string Id)> Pointed(IReadOnlyList<(string Source, string Id)> sources,
             IReadOnlyList<int> marked)
         {
-            var pointed = new List<(string Source, string Id, string Text)>();
+            var pointed = new List<(string Source, string Id)>();
             if (marked == null) return pointed;
             foreach (int i in marked)
                 if (i >= 0 && i < sources.Count) pointed.Add(sources[i]);
@@ -91,7 +91,7 @@ namespace Freyja.Prototype
         /// <summary>Se a cura de hoje foi sustentada pelas peças; o fim do dia diz se foi prova ou palpite.</summary>
         public bool ProvedToday { get; private set; }
 
-        internal bool Deliver(string resident, IEnumerable<(string Source, string Id, string Text)> pointed = null)
+        internal bool Deliver(string resident, IEnumerable<(string Source, string Id)> pointed = null)
         {
             if (!scenes.Lizard.Held || !SunUp) return false;
             if (Campaign.Cures(Day, resident, CuredToday))
