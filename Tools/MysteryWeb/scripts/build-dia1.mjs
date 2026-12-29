@@ -9,6 +9,7 @@ import { validateCase } from '../src/case-loader.mjs';
 const RELIABILITY = new Set(['true', 'belief', 'omission', 'protective_lie', 'opinion']);
 
 const DEFAULTS = {
+  dayLabel: 'Dia 1',
   clockActions: 24,
   wrongDeliveryCost: 3,
   victims: ['raul', 'lidia', 'marina'],
@@ -20,7 +21,8 @@ const fail = message => { throw new Error(message); };
 const low = id => String(id).toLowerCase();
 
 export function buildCase(graph, text, options = {}) {
-  const cfg = { ...DEFAULTS, ...options };
+  // O grafo de cada dia traz as próprias opções (possuído, vítimas, relógio, lugar do lagarto).
+  const cfg = { ...DEFAULTS, ...(graph.options ?? {}), ...options };
   const meta = text.meta ?? fail('Texto ausente: meta');
   for (const key of ['id', 'title', 'introduction', 'question', 'opening']) {
     if (!meta[key]) fail(`Texto ausente: meta.${key}`);
@@ -172,7 +174,8 @@ export function buildCase(graph, text, options = {}) {
     clock: { actions: cfg.clockActions, wrongDeliveryCost: cfg.wrongDeliveryCost }, victims: cfg.victims, possessed: cfg.possessed,
     caterpillar: { foundBy: cfg.caterpillar.foundBy.map(low), location: cfg.caterpillar.location },
     markers: [], characters: characterList, origins: [...origins.values()], claims, evidence, interactions, hypotheses,
-    scenarios: [{ id: 'dia1', title: 'Dia 1', opening: meta.opening, prepareActions: [], lostSources: [] }],
+    ...(graph.options ? { dayLabel: cfg.dayLabel } : {}),
+    scenarios: [{ id: cfg.dayLabel.toLowerCase().replace(/\s+/g, ''), title: cfg.dayLabel, opening: meta.opening, prepareActions: [], lostSources: [] }],
     assets: [],
   };
   if (text.guidance) {
@@ -211,7 +214,7 @@ async function main(args) {
   const outPath = path.resolve(outArg);
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, JSON.stringify(data, null, 2) + '\n');
-  process.stdout.write(`Caso do Dia 1 gerado: ${data.evidence.length} pistas, ${data.hypotheses.length} conclusões, ${data.interactions.length} interações -> ${outPath}\n`);
+  process.stdout.write(`Caso ${data.id} gerado: ${data.evidence.length} pistas, ${data.hypotheses.length} conclusões, ${data.interactions.length} interações -> ${outPath}\n`);
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {

@@ -31,13 +31,24 @@ export function renderMap(data, state, actions, dead = [], asked = null, guide =
         const lost = !state.aliveSources.includes(character.id) || dead.includes(character.id);
         const isLead = leadChar(character.id) && !lost;
         return `<button class="roster-chip${lost ? ' is-lost' : ''}${isLead ? ' is-lead' : ''}" data-character="${esc(character.id)}" ${lost ? 'disabled' : ''}${isLead ? ' aria-label="' + esc(character.name) + ', tem encaminhamento"' : ''}>${esc(character.name)}${isLead ? ' ' + leadBadge : ''}${fresh(character.id) && !lost ? ` <span class="new-badge inline">${fresh(character.id)}</span>` : ''}</button>`;
-      }).join('')}</div>`
+      }).join('')}</div>${renderPlaces(data, state, actions, guide, leadBadge)}`
     : '';
   return `<section class="panel map-panel" aria-labelledby="map-heading"><div class="panel-heading"><div><p class="eyebrow">Caderno de campo</p><h2 id="map-heading">A ilha</h2></div><span class="map-hint">Escolha um morador ou ponto</span></div><div class="map-frame"><img class="island-map" src="${esc(mapPath)}" alt="Mapa ilustrado da ilha, com casas, largo, enseada e cais">${points}${people}</div>${roster}<div class="map-legend"><span><i class="legend-dot"></i> disponível</span><span><i class="legend-dot muted"></i> fonte indisponível</span></div></section>`;
 }
 
+// Os pontos do mapa também em lista: no celular, retratos vizinhos cobrem parte deles.
+function renderPlaces(data, state, actions, guide, leadBadge) {
+  // Lugar já lido sai da lista, para ninguém gastar ação à toa.
+  const unread = item => item.lines.some(line => (line.effects?.evidence ?? []).some(id => !state.knownEvidence.includes(id)));
+  const chips = data.interactions.filter(item => item.point && unread(item) && actions.some(action => action.interactionId === item.id)).map(item => {
+    const isLead = Boolean(guide?.leadPlaces?.has(item.point.label));
+    return `<button class="roster-chip place-chip${isLead ? ' is-lead' : ''}" data-interaction="${esc(item.id)}">${esc(item.point.label)}: ${esc(item.title.replace(/^./, first => first.toLowerCase()))}${isLead ? ' ' + leadBadge : ''}</button>`;
+  });
+  return chips.length ? `<div class="map-roster place-roster" role="group" aria-label="Lugares para examinar">${chips.join('')}</div>` : '';
+}
+
 export function bindMap(root, data, actions, onAction, onCharacter) {
-  root.querySelectorAll('.map-point[data-interaction]').forEach(button => button.addEventListener('click', () => {
+  root.querySelectorAll('.map-point[data-interaction], .place-chip').forEach(button => button.addEventListener('click', () => {
     const action = actions.find(item => item.interactionId === button.dataset.interaction);
     if (action) onAction(action);
   }));

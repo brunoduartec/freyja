@@ -48,6 +48,12 @@ Abra <http://localhost:8009/?case=dia1> (opcional `&seed=N` para repetir o sorte
 
 Evidência da entrega: `specs/161-prototipo-dia1-playtest/evidencias/`.
 
+## Dias 2 e 3
+
+`?case=dia2` (A voz na escola) e `?case=dia3` (A mala no cais) usam as mesmas regras, com grafos `docs/design/grafo-pistas-dia2.json` e `dia3.json` e textos `data/dia2-texto.json` e `dia3-texto.json`. As opções de cada dia (possuído, vítimas, ações, lugar do lagarto) ficam em `options` no grafo. Gere com o mesmo `build-dia1.mjs`, trocando os três caminhos. `tests/dias2e3.content.test.mjs` cobra caminhos independentes, perda de vítima, mentiras desmentidas e folga para um erro.
+
+Cada dia começa do zero e supõe que o anterior acabou em cura. Pistas com `new: true` são propostas de autoria.
+
 ## Assets e autoria
 
 `assets/map.png` e `assets/characters-sheet.png` são cópias das duas referências existentes. Caminhos originais, dimensões, hashes e retângulos estão em `assets/manifest.json`. Os círculos são máscaras CSS do atlas; nenhum raster novo foi criado. Artur e Teresa seguem as associações do GDD. O adulto da extrema direita representa Ivo **provisoriamente**.

@@ -14,7 +14,9 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 }[char]));
 const CASES = {
   '009': {url: 'data/case.json', label: 'A partida de Ivo (009)'},
-  dia1: {url: 'data/case-dia1.json', label: 'Dia 1 · Artur'},
+  dia1: {url: 'data/case-dia1.json', label: 'Dia 1 · O caderno do cais'},
+  dia2: {url: 'data/case-dia2.json', label: 'Dia 2 · A voz na escola'},
+  dia3: {url: 'data/case-dia3.json', label: 'Dia 3 · A mala no cais'},
 };
 const LOG_KIND = {talk: 'talk', examine: 'examine', present: 'present', advance: 'advance', closeDialogue: 'close'};
 const CONFRONT_TEXT = {
@@ -373,7 +375,7 @@ function render() {
     objectivePanel = renderObjective(currentObjective(data, ctx), idleHint(data, ctx));
   }
   const workspace = dayMode
-    ? (daySunset ? renderSunset(daySunset) : dayWorkspace(actions))
+    ? (daySunset ? renderSunset(daySunset, data.dayLabel) : dayWorkspace(actions))
     : `<div class="workspace"><div class="left-column">${renderMap(data, state, actions)}${renderExaminedLines(data, examinedInteraction)}</div><div class="middle-column">${renderDialogue(data, state, actions, selectedCharacterId)}${renderTopics(data, state, actions, selectedCharacterId)}</div><aside class="right-column">${renderEvidence(data, state, selectedEvidenceIds)}${hypothesisPanel()}</aside></div>`;
   const footer = dayMode
     ? `<footer class="page-footer"><span>Fatos observados, depoimentos e hipóteses ficam registrados separadamente. <span class="export-note">O arquivo não contém dados pessoais.</span></span><button class="text-button" data-export data-focus-key="export">Exportar sessão</button></footer>`
