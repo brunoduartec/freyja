@@ -9,7 +9,7 @@ namespace Freyja.Prototype
     public static class NotebookTitles
     {
         public const int Longest = 28;
-        private const string Death = "morte_";
+        private const string Death = "morte_", Delivery = "entrega_";
 
         public static readonly IReadOnlyDictionary<string, string> ById = new Dictionary<string, string>
         {
@@ -31,6 +31,24 @@ namespace Freyja.Prototype
             ["Celina"] = "A rede de Celina",
             ["CaioSentAway"] = "O nome de Caio riscado",
             ["RosaCrossedNames"] = "Os nomes riscados",
+            ["CaioTired"] = "Só cansado, diz Caio",
+            ["CaioAdmits"] = "Caio admite o medo",
+            ["VillageBelief"] = "O dia em que falta um",
+            ["LizardCalms"] = "O bicho que acalma",
+            ["NunoNumbers"] = "Nuno chama por número",
+            ["LidiaOnNuno"] = "Mania antiga de Nuno",
+            ["DalvaOnRosa"] = "Rosa calada demais",
+            ["CaioOnRosa"] = "Por que Rosa se cala",
+            ["IvoOnVoice"] = "Ivo não saiu do degrau",
+            ["OsvaldoHeardIvo"] = "O martelo na escada",
+            ["DudaOnSara"] = "Recreio antes da hora",
+            ["HelenaCovers"] = "Tudo ótimo, diz Helena",
+            ["HelenaAdmits"] = "O “já vou” de Luana",
+            ["DudaOnMauro"] = "Mauro não fala nem só",
+            ["ElisaOnMauro"] = "A bronca de Elisa",
+            ["LuanaCovers"] = "Tudo igual, diz Luana",
+            ["LuanaAdmits"] = "De quem você é filha?",
+            ["OsvaldoOnIvo"] = "Uma batida só",
             ["CaioLizard"] = "Comida para o lagarto",
             ["RosaGarden"] = "Onde Caio se esconde",
             ["MauroMessage"] = "A pressa de Artur",
@@ -96,6 +114,6 @@ namespace Freyja.Prototype
 
         /// <summary>Um objeto examinado já tem nome próprio e fica com ele.</summary>
         public static string Of(string id, string source) =>
-            ById.TryGetValue(id, out string title) ? title : id.StartsWith(Death) ? "A morte de " + source : source;
+            ById.TryGetValue(id, out string title) ? title : id.StartsWith(Death) ? "A morte de " + source : id.StartsWith(Delivery) ? "A entrega do lagarto" : source;
     }
 }

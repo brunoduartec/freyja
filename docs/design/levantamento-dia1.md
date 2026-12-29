@@ -9,7 +9,7 @@
 | C1 | Ivo foi marcado para partir (a vila escolhe quem sai quando há gravidez) | M01, M03 | Tira azul e aviso de embarque |
 | C2 | Artur quer que os visitantes saiam porque a contagem em terra importa | M01, M04 | Contagem do cais |
 | C3 | Artur está possuído (desvio de rotina) | M02 | O jogador não recebe o nome do possuído |
-| C4 | A lagarta rosa está na horta e cura quem a recebe | M02 | Entrega errada a faz escapar |
+| C4 | O lagarto rosa está na horta e cura quem o recebe | M02 | Entrega errada o faz escapar |
 | C5 | O galo não é o gatilho; o limiar é "mais de 30 em terra" | M04 | Cruzar data de Celina com contagens |
 | C6 | Maura ajudou a vila antes de ser excluída | M04 | Hipótese até haver evidência |
 
@@ -37,6 +37,6 @@ Lacunas visíveis: C3 depende muito de Artur e de objetos do cais; C4 só tem fo
 ## Regras já decididas relevantes
 
 - Possuídos escritos: Artur (dia 1), Luana (dia 2), Ivo (dia 3). Morte persistente. Vítimas aprovadas em `docs/canon/decisoes-v0.7.md`.
-- Visitantes e Joaquim nunca são possuídos nem vítimas. Cura: lagarta rosa antes do pôr do sol; entrega errada a faz escapar.
+- Visitantes e Joaquim nunca são possuídos nem vítimas. Cura: lagarto rosa antes do pôr do sol; entrega errada o faz escapar.
 - O relógio avança em deslocamento e investigação; diálogo e leitura pausam.
 - Vítimas de Artur (Raul, Lídia, Marina) não podem ser fonte única de conclusão necessária.

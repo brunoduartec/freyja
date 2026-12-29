@@ -8,11 +8,11 @@ export function renderDayBar(data, day, notice, seed) {
 
 // Objetivo atual (spec 162). objective null = todas as perguntas respondidas; hint só quando houver dica ociosa.
 export function renderObjective(objective, hint = null) {
-  const text = objective ? esc(objective.text) : 'Todas as perguntas respondidas. Falta agir com a lagarta.';
+  const text = objective ? esc(objective.text) : 'Todas as perguntas respondidas. Falta agir com o lagarto.';
   return `<section class="panel objective-panel" aria-label="Objetivo"><p class="eyebrow">Objetivo</p><p class="objective-text">${text}</p>${hint ? `<p class="objective-hint" role="status"><strong>Dica:</strong> ${esc(hint)}</p>` : ''}</section>`;
 }
 
-// Painel da lagarta: aparece só quando as pistas já levam até ela.
+// Painel do lagarto: aparece só quando as pistas já levam até ele.
 // supported: null (sem pessoa escolhida), true (sustentada pelas peças marcadas) ou false (chute).
 export function renderCaterpillar(data, state, day, targetId = '', locked = false, supported = null) {
   if (!canTakeCaterpillar(data, state.knownEvidence)) return '';
@@ -22,9 +22,9 @@ export function renderCaterpillar(data, state, day, targetId = '', locked = fals
     ? '<p class="muted">Escolha uma pessoa e marque no caderno as peças que a sustentam.</p>'
     : `<p class="accuse-status" role="status">${supported ? 'Sustentada pelas peças marcadas' : 'Sem sustentação: será um chute'}</p>`;
   const body = day.caterpillar === 'held'
-    ? `<p class="muted">Você está com a lagarta. Escolha para quem entregá-la.</p><label class="field-label" for="deliver-select">Entregar a quem?</label><select id="deliver-select"><option value="">Escolha uma pessoa</option>${alive.map(person => `<option value="${esc(person.id)}" ${person.id === targetId ? 'selected' : ''}>${esc(person.name)}</option>`).join('')}</select>${accuseNote}<button class="primary-button" data-deliver data-focus-key="deliver" ${!targetId || locked ? 'disabled' : ''}>Entregar a lagarta</button>`
-    : `<button class="primary-button" data-take data-focus-key="take" ${locked || day.caterpillar !== 'hidden' ? 'disabled' : ''}>Procurar a lagarta (1 ação)</button>`;
-  return `<section class="panel caterpillar-panel" aria-labelledby="caterpillar-heading"><div class="panel-heading"><div><p class="eyebrow">Horta</p><h2 id="caterpillar-heading">Lagarta</h2></div></div><div class="caterpillar-body">${lockNote}${body}</div></section>`;
+    ? `<p class="muted">Você está com o lagarto. Escolha para quem entregá-lo.</p><label class="field-label" for="deliver-select">Entregar a quem?</label><select id="deliver-select"><option value="">Escolha uma pessoa</option>${alive.map(person => `<option value="${esc(person.id)}" ${person.id === targetId ? 'selected' : ''}>${esc(person.name)}</option>`).join('')}</select>${accuseNote}<button class="primary-button" data-deliver data-focus-key="deliver" ${!targetId || locked ? 'disabled' : ''}>Entregar o lagarto</button>`
+    : `<button class="primary-button" data-take data-focus-key="take" ${locked || day.caterpillar !== 'hidden' ? 'disabled' : ''}>Procurar o lagarto (1 ação)</button>`;
+  return `<section class="panel caterpillar-panel" aria-labelledby="caterpillar-heading"><div class="panel-heading"><div><p class="eyebrow">Horta</p><h2 id="caterpillar-heading">Lagarto</h2></div></div><div class="caterpillar-body">${lockNote}${body}</div></section>`;
 }
 
 // Hipótese do modo day: propor não encerra a partida; o resultado vai ao caderno.

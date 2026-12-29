@@ -157,6 +157,17 @@ namespace Freyja.Prototype
         /// <summary>Peças do caderno que o jogador pode apontar ao entregar o lagarto.</summary>
         internal IReadOnlyList<string> NotebookPieces() => notebook.ConvertAll(entry => entry.Source + ": " + entry.Content);
 
+        /// <summary>As mesmas peças, com a origem separada do texto, para julgar a entrega.</summary>
+        internal IReadOnlyList<(string Source, string Id)> NotebookPieceSources() =>
+            notebook.ConvertAll(entry => (entry.Source, entry.Id));
+
+        /// <summary>Como a entrega terminou: prova, palpite ou erro (spec 245).</summary>
+        internal void RegisterDelivery(int day, string resident, bool cured, bool sustained) => RegisterEntry(
+            "entrega_" + day + "_" + resident, EntryKind.Observação, resident, "Vila",
+            cured ? (sustained ? "O lagarto sossegou na mão de " + resident + ". As peças que apontei sustentavam a escolha."
+                    : "O lagarto sossegou na mão de " + resident + ". Acertei, mas foi palpite: as peças não bastavam.")
+                : "O lagarto fugiu da mão de " + resident + ". Perdi mais de uma hora procurando de novo.");
+
         internal void RegisterDeath(string victim, int day) => RegisterEntry("morte_" + day, EntryKind.Observação, victim,
             "Vila", victim + " morreu ao pôr do sol.");
 
@@ -333,7 +344,8 @@ namespace Freyja.Prototype
         internal bool CanShowObjective => CanExplore && PierObjective != null && (Crabs == null || !Crabs.Running);
         internal FirstMission.Step MissionStep => StoryDay > 1 ? FirstMission.Step.Done : FirstMission.Current(NoticeRead, Knows(EntryId.NextBoat),
             Knows(EntryId.Helena), Knows(EntryId.IvoDeparture), Knows(EntryId.MauroMessage),
-            cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"), Knows(EntryId.Aboard));
+            cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"), Knows(EntryId.Aboard),
+            Knows(EntryId.Celina) && (Knows(EntryId.CaioTired) || Knows(EntryId.CaioSentAway)));
         /// <summary>Objetivo passageiro, à frente do da etapa (chuva do começo, spec 245).</summary>
         internal string Errand { get; set; }
         internal string PierObjective => Errand ?? (FirstMissionStarted ? FirstMission.Objective(MissionStep) : null);
@@ -353,6 +365,8 @@ namespace Freyja.Prototype
                 if (Today(1) && !Cured(1) && HasEntry("E11"))
                     return ("Por que Artur riscou gente que continua na ilha?",
                         new[] { "E11", nameof(EntryId.CaioSentAway), nameof(EntryId.RosaCrossedNames) });
+                if (Today(1) && !Cured(1) && Knows(EntryId.VillageBelief))
+                    return ("Quem não está em si hoje?", new[] { nameof(EntryId.VillageBelief), nameof(EntryId.LizardCalms) });
                 if (HasEntry("M04_Registro"))
                     return (CelinaQuestion, new[] { "Celina", "M04_Registro" });
                 if (Knows(EntryId.IvoDeparture))

@@ -42,13 +42,13 @@ Regras: pausa o relógio; fato, depoimento e hipótese são abas separadas; cada
 
 Regras: pausa o relógio; assuntos aparecem só com a pista conhecida; "Mostrar" abre a lista de fatos e depoimentos do caderno.
 
-## 3. Entrega da lagarta
+## 3. Entrega do lagarto
 
 | Passo | Tela |
 | --- | --- |
-| 1 | Com a lagarta em posse, uma ação "Entregar" aparece ao aproximar de uma pessoa |
+| 1 | Com o lagarto em posse, uma ação "Entregar" aparece ao aproximar de uma pessoa |
 | 2a (certa) | Mensagem: "A possessão desapareceu." O caderno registra o que foi observado. Ato concluído |
-| 2b (errada) | Mensagem: "A lagarta escapou." A lagarta volta à horta ou a um local próximo; o relógio segue |
+| 2b (errada) | Mensagem: "O lagarto escapou." O lagarto volta à horta ou a um local próximo; o relógio segue |
 
 ## 4. Pôr do sol
 

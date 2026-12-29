@@ -18,6 +18,52 @@ namespace Freyja.Prototype.Tests
             Assert.That(Campaign.Cures(day, resident, cured), Is.EqualTo(expected));
 
         [Test]
+        public void DeliveryNeedsTwoOriginsAboutThePerson()
+        {
+            var rosa = ("Rosa Marçal", "RosaCrossedNames");
+            var caio = ("Caio Marçal", "CaioSentAway");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, caio }), Is.True);
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, rosa }), Is.False, "mesma origem duas vezes");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { caio, ("Caio Marçal", "CaioAdmits") }), Is.False, "Caio duas vezes");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, ("Artur Marçal", "SunsetWarning") }), Is.False, "a própria pessoa não conta");
+            Assert.That(Campaign.Sustained("Rosa Marçal", new[] { rosa, caio }), Is.False, "as peças falam de Artur");
+            Assert.That(Campaign.Sustained("Artur Marçal", null), Is.False);
+        }
+
+        // Registros que citam Artur sem mostrar nada de errado com ele.
+        [TestCase("Nuno Pires", "NextBoat")]
+        [TestCase("Luana Batista", "LandingRule")]
+        [TestCase("Contagem", "RescueCount")]
+        [TestCase("Caio Marçal", "CaioTired")]
+        public void NamingThePersonIsNotASign(string source, string id) =>
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { ("Rosa Marçal", "RosaCrossedNames"), (source, id) }), Is.False);
+
+        [TestCase("Luana Batista", "Sara Faria", "SaraOnLuana", "Helena Batista", "HelenaAdmits", true)]
+        [TestCase("Luana Batista", "Etiqueta de mesa", "M05_Etiqueta", "Escuta no largo", "M05_Voz", true)]
+        [TestCase("Luana Batista", "Janela da sala", "C11", "Escuta no largo", "M05_Voz", false)]
+        [TestCase("Luana Batista", "Sara Faria", "SaraOnLuana", "Helena Batista", "HelenaCovers", false)]
+        [TestCase("Ivo Batista", "Helena Batista", "HelenaOnIvo", "Luana Batista", "LuanaAdmits", true)]
+        [TestCase("Ivo Batista", "Ivo Batista", "C13", "Osvaldo Seixas", "OsvaldoOnIvo", true)]
+        [TestCase("Ivo Batista", "Helena Batista", "HelenaOnIvo", "Luana Batista", "LuanaCovers", false)]
+        public void LaterDaysHaveTheirOwnSigns(string resident, string sourceA, string a, string sourceB, string b, bool expected) =>
+            Assert.That(Campaign.Sustained(resident, new[] { (sourceA, a), (sourceB, b) }), Is.EqualTo(expected));
+
+        [TestCase(10f, 11.25f)]
+        [TestCase(17.5f, 18f)]
+        public void WrongDeliveryCostsTimeUntilSunset(float hour, float expected) =>
+            Assert.That(Campaign.AfterWrongDelivery(hour, 18f), Is.EqualTo(expected).Within(1e-4f));
+
+        [TestCase("E11", "RosaCrossedNames", Confrontations.Supports)]
+        [TestCase("RosaCrossedNames", "E11", Confrontations.Supports)]
+        [TestCase("CaioTired", "E11", Confrontations.Contradicts)]
+        [TestCase("C11", "OsvaldoHeardIvo", Confrontations.Contradicts)]
+        [TestCase("LuanaCovers", "HelenaOnIvo", Confrontations.Contradicts)]
+        [TestCase("E11", "NextBoat", Confrontations.Nothing)]
+        [TestCase("E11", "E11", Confrontations.Nothing)]
+        public void ConfrontingConcludesOnlyAuthoredPairs(string a, string b, string expected) =>
+            Assert.That(Confrontations.Verdict(a, b), Is.EqualTo(expected));
+
+        [Test]
         public void VictimsAreAliveAndRunOut()
         {
             var random = new System.Random(7);

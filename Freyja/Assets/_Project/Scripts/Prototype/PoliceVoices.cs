@@ -53,7 +53,7 @@ namespace Freyja.Prototype
             {
                 Near = "Senta aqui atrás da rede. Eles olham pro peixe, não olham pro chão.",
                 AskSecond = "Os policiais perguntaram da gente?",
-                Second = "Perguntaram. Eu disse que tava com a mão cheia de escama. Eles voltam, menino. Se é pra resolver, vai você falar antes que achem.",
+                Second = "Perguntaram. Eu disse que tava com a mão cheia de escama. Eles voltam, criatura. Come isso e vai falar com eles antes que te achem.",
                 Helped = "Perguntaram. Dei uma ponta da rede pra cada um segurar e fui contando nó. Cansaram antes do décimo. Quando precisar, entra lá em casa. Deixa que eu falo.",
                 AskThird = "Você não tem medo deles?",
                 Third = "Medo eu tenho de rede vazia. Desses dois eu tenho é pressa. O pessoal vê os quepes na rua e volta pra casa sem comprar peixe.",
@@ -119,14 +119,14 @@ namespace Freyja.Prototype
                 AskThird = "Dá pra consertar o motor com eles por perto?",
                 Third = "Dá pra abrir e limpar. A lima faz barulho. Espero eles subirem a rua.",
                 Gone = "Foram. O motor deles tossiu na saída. Eu ia avisar, mas ninguém me perguntou.",
-                Reply = "Conserto casco. De gente eu não sei."
+                Reply = "Conserto casco, rapaz. Gente, não."
             },
             ["Nina Marçal"] = new()
             {
                 Near = "Vem pro lado da calha. Eles olham pra frente, nunca pra baixo.",
                 AskSecond = "O que eles olharam na oficina?",
                 Second = "As ferramentas. Um pegou uma chave do meu pai e pendurou no prego errado. Eu troquei depois.",
-                Helped = "Quiseram saber se eu conhecia você. Falei que conheço um menino que fecha tampa de calha sem prender o dedo. Se precisar, entra lá em casa. Eu falo com eles.",
+                Helped = "Quiseram saber se eu conhecia você. Falei que conheço um mão livre que fecha tampa de calha sem prender o dedo. Ô, mão livre, se apertar, entra lá em casa. Eu falo.",
                 AskThird = "A lancha deles está inteira?",
                 Third = "Tem água entrando perto da popa. Eu vi a gota. Vou contar pra eles. Só não resolvi se conto hoje.",
                 Gone = "Foram. Contei da gota antes de eles saírem. Um disse obrigado.",
@@ -143,17 +143,17 @@ namespace Freyja.Prototype
                 AskThird = "E se eles acharem a passagem da mina?",
                 Third = "Vão encontrar um velho regando muda. Digo que por aqui ninguém passa. Você não passou. Sentou e ficou pra conversar.",
                 Gone = "Ouvi o motor passar do outro lado. Dessa vez deixei o fogo aceso.",
-                Reply = "Daqui só levo muda. Quer uma?"
+                Reply = "Daqui só sai muda, doutor. Quer uma?"
             },
             ["Elisa Neves"] = new()
             {
-                Near = "Entra, menino. Fica longe da janela que eu já ponho a água no fogo.",
+                Near = "Entra, meu filho. Longe da janela. Senta, que a água já tá no fogo.",
                 AskSecond = "Eles foram até a sua casa?",
                 Second = "Foram. Contaram os vidros de figo e quiseram saber pra quem era tanto. Eu disse que era pra família. Contei nos dedos na frente deles, e faltou dedo.",
                 AskThird = "A senhora ficou com medo?",
                 Third = "Fiquei. Servi figo pros dois, e a colher bateu no prato. Acharam que era da idade. Deixei que achassem.",
                 Gone = "Foram. Levaram um vidro. O do Joaquim eu tinha escondido.",
-                Reply = "Primeiro o senhor prova o figo."
+                Reply = "Primeiro prova o figo, meu filho."
             },
             ["Mauro Neves"] = new()
             {
@@ -164,7 +164,7 @@ namespace Freyja.Prototype
                 AskThird = "Eles perguntaram da horta seca?",
                 Third = "Perguntaram. Respondi que resolvo hoje. Já é a segunda vez que eu respondo isso, e a primeira foi pra Duda.",
                 Gone = "Foram. Fiquei olhando da encosta. A Duda me pegou sorrindo e quis saber de quê.",
-                Reply = "Olha o canteiro, moço! Pisa fora."
+                Reply = "Olha o canteiro, chefe! Pisa fora."
             },
             ["Duda Neves"] = new()
             {
@@ -174,7 +174,7 @@ namespace Freyja.Prototype
                 AskThird = "Eles ainda perguntam de mim?",
                 Third = "Querem saber se você sobe a encosta sozinho. Falei que aqui ninguém sobe sozinho. Meu pai é que acha que sobe.",
                 Gone = "Foram. Eu ia perguntar a que horas voltavam. Mordi a língua.",
-                Reply = "Vi três cestos. Jovens, não."
+                Reply = "Vi três cestos, turista. Jovens, não."
             },
             ["Amélia Faria"] = new()
             {
@@ -206,7 +206,7 @@ namespace Freyja.Prototype
                 AskThird = "O que eles fizeram na praia?",
                 Third = "Um tirou o sapato pra jogar a areia fora. A meia tinha um furo, e o dedão ficou olhando pra mim.",
                 Gone = "Foram! Dei tchau. Um deu tchau de volta, com a mão bem baixinha.",
-                Reply = "Três? Três o quê?"
+                Reply = "Três? Três o quê, tio?"
             },
             ["Luana Batista"] = new()
             {
@@ -233,7 +233,7 @@ namespace Freyja.Prototype
             {
                 Near = "Entra. Eu fico na porta. Ninguém pede licença pra uma barriga desse tamanho.",
                 AskSecond = "Os policiais incomodaram a senhora?",
-                Second = "Perguntaram se eu tinha medo de vocês. Eu tenho medo é de mais gente na conta. Se vocês falassem com eles, Nilo, talvez fossem embora todos juntos.",
+                Second = "Perguntaram se eu tinha medo de vocês. Eu tenho medo é de mais gente na conta. Fala com eles, Nilo. Talvez vão embora todos juntos.",
                 Helped = "Perguntaram por onde vocês andam. Falei que não reparei em ninguém. Reparei no degrau, que não balança mais. Se apertar, entra aqui em casa. Deixa que eu falo.",
                 AskThird = "Eles viram o Ivo com a mala?",
                 Third = "Viram. Meu marido no cais, de mala na mão, e eles só queriam saber se ele era um dos três.",
@@ -244,7 +244,7 @@ namespace Freyja.Prototype
             {
                 Near = "Fica do meu lado e deixa que eu converso. Eu converso muito.",
                 AskSecond = "O que andam dizendo dos policiais?",
-                Second = "Que vieram prender a vila inteira! Corrigi. Vieram atrás de vocês três. Me perguntaram, e eu disse que vi um bote. Só depois pensei que podia ter dito que não vi. Fala com eles, menino.",
+                Second = "Que vieram prender a vila inteira! Corrigi. Vieram atrás de vocês três. Me perguntaram, e eu disse que vi um bote. Só depois pensei que podia ter dito que não vi. Fala com eles, meu anjo.",
                 Helped = "Que você fugiu a nado! Corrigi. Pros dois eu contei a história dos ovos, desde a primeira galinha. Você me ouviu antes de acreditar no recibo. Entra lá em casa quando quiser. Deixa que eu falo.",
                 AskThird = "Já estão dizendo que acharam a gente?",
                 Third = "Já! Na igreja, no poço e dentro de um barril. Corrigi dois. O do barril eu deixei, porque eles foram olhar os barris.",
@@ -268,7 +268,7 @@ namespace Freyja.Prototype
             {
                 Near = "Encosta no balcão e pede alguma coisa. Freguês eles deixam em paz.",
                 AskSecond = "Eles compraram alguma coisa na venda?",
-                Second = "Pão e fósforo. Queriam saber quem anda comprando pra três. O nome do freguês eu guardo. Mas noite com gente a mais não sai de graça, menino. Conversa com eles.",
+                Second = "Pão e fósforo. Queriam saber quem anda comprando pra três. O nome do freguês eu guardo. Mas noite com gente a mais não sai de graça, freguês. Conversa com eles. Leva um sabonete.",
                 AskThird = "Eles pagaram direito?",
                 Third = "Adiantado. Quem paga adiantado não pretende ficar. Foi a melhor notícia que eu ouvi no balcão esta semana.",
                 Gone = "Foram. Um voltou do cais correndo pra pagar um fósforo que faltava.",
@@ -283,7 +283,7 @@ namespace Freyja.Prototype
                 AskThird = "Eles vêm todo dia?",
                 Third = "Vêm antes de eu abrir. Ficam na porta, olhando a fumaça. Hoje eu demorei de propósito.",
                 Gone = "Foram. Fiz dois pães a mais sem pensar. Leva pros seus amigos.",
-                Reply = "Olha a forma, que tá quente!"
+                Reply = "Olha a forma, querido, que tá quente!"
             },
             ["Rita Nogueira"] = new()
             {
@@ -304,7 +304,7 @@ namespace Freyja.Prototype
                 AskThird = "Eles estão dormindo bem?",
                 Third = "Perguntei aos dois, em separado. Um disse que quer ir pra casa. O outro disse que o primeiro está ótimo.",
                 Gone = "Foram. Mandei pomada pra queimadura. Espero que ele use.",
-                Reply = "De quem eu atendo, eu não falo."
+                Reply = "De quem eu atendo eu não falo, olheira."
             },
             ["Marina Costa"] = new()
             {
@@ -314,7 +314,7 @@ namespace Freyja.Prototype
                 AskThird = "E de noite, o que eles fazem?",
                 Third = "Deixam uma luz na popa. É a primeira luz do cais que não sou eu que acendo. A Inês veio perguntar se eu tinha mudado o caminho.",
                 Gone = "Foram, com a luz da popa acesa. Essa eu não precisei apagar.",
-                Reply = "Dá licença? O senhor tá na minha luz."
+                Reply = "Dá licença, campeão? Tá na minha luz."
             },
             ["Vítor Gomes"] = new()
             {
@@ -334,7 +334,7 @@ namespace Freyja.Prototype
                 AskThird = "Eles já saíram pro mar?",
                 Third = "Ainda não. Olham pra lancha, olham pra onda e voltam pra rua. O mais calado chegou aqui verde de enjoo.",
                 Gone = "Foram. Meu pai ficou no cais até a espuma sumir. Depois foi buscar os remos.",
-                Reply = "Pergunta pro meu pai. Ele tá ocupado."
+                Reply = "Pergunta pro meu pai, amigo. Ele tá ocupado."
             },
             ["Cecília Moura"] = new()
             {

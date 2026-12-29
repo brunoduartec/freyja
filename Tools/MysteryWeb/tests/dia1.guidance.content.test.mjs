@@ -82,8 +82,8 @@ test('o início tem pistas imediatas e moradores abertos, sem gastar ação', ()
 
 test('seguir só os encaminhamentos permite acusar com prova dentro do limite de ações', () => {
   const focused = playGuided({focused: true});
-  assert.equal(focused.stuck, false, 'encaminhamentos esgotaram sem chegar à lagarta e a duas peças de sinal');
-  const total = focused.spent + 2; // pegar a lagarta e entregar
+  assert.equal(focused.stuck, false, 'encaminhamentos esgotaram sem chegar ao lagarto e a duas peças de sinal');
+  const total = focused.spent + 2; // pegar o lagarto e entregar
   assert.ok(total <= MAX_GUIDED_ACTIONS, `jogador focado: ${total} ações (limite ${MAX_GUIDED_ACTIONS})`);
   // Pior caso: segue o primeiro encaminhamento que rende qualquer pista, sem olhar o objetivo.
   const naive = playGuided();

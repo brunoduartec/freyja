@@ -56,7 +56,7 @@ A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em
 | Amanhecer com 30 pessoas ou menos | Não há nova possessão no modo sistêmico. Na campanha escrita, Artur, Luana e Ivo continuam sendo possuídos nos dias 1, 2 e 3. |
 | Durante o dia | O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura um lagarto rosa, em qualquer ordem. |
 | Entrega correta antes do pôr do sol | A possessão desaparece e a pessoa sobrevive. Isso não resolve automaticamente a maldição nem concede dias extras. |
-| Entrega à pessoa errada | O lagarto escapa. O inocente sobrevive e o possuído continua ameaçado. É possível reencontrá-lo e tentar novamente antes do pôr do sol, sem ganhar tempo extra. |
+| Entrega à pessoa errada | O lagarto escapa e o relógio adianta 1h15, sem passar do pôr do sol (spec 245). O inocente sobrevive e o possuído continua ameaçado. É possível reencontrar o lagarto e tentar novamente antes do pôr do sol, sem ganhar tempo extra. |
 | Pôr do sol sem cura correta | O possuído mata uma pessoa sorteada entre três vítimas possíveis definidas para ele, de preferência alguém com quem Nilo já conversou (v0.7.5). A morte ocorre fora de cena e a mensagem informa quem morreu. |
 | Fim do terceiro dia sem resolver a maldição | GAME OVER e reinício da partida. Na campanha escrita, a festa do dia 3 pode se estender além do pôr do sol (ver `docs/design/biblia-mecanicas.md`). |
 
@@ -79,6 +79,19 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 | Regra | Relaciona a marca de Ivo, os registros e mudanças de comportamento. | Por que a vila controla as chegadas e o que pode interromper a possessão. |
 
 O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. A página “Rostos” reúne quem já conversou com Nilo: retrato, nome, uma anotação dele, o lugar da última conversa e o que a pessoa contou. A anotação só usa o que ele viu e ouviu ao conhecê-la. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
+
+### Deduzir e entregar
+
+Regras da spec 245, no código desde 29/12 e **ainda sem Play Mode**.
+
+- **Prova ou palpite.** Entregar à pessoa certa sempre cura. Com dois sinais dela, de origens distintas e que não sejam fala da própria pessoa, a escolha foi provada. Sem isso, o caderno e Lara dizem que foi palpite. Uma peça que só cita o nome não é sinal.
+- **Confrontar.** Dois registros respondem "Contradiz", "Apoia a mesma leitura" ou "Nada a concluir". O caderno nunca diz quem está possuído.
+
+| Dia | Possuído | Suspeitos que não são | Quem cobre a verdade |
+| --- | --- | --- | --- |
+| 1 | Artur | Nuno, que chama por número; Rosa, calada | Caio diz que o pai só está cansado |
+| 2 | Luana | Ivo, dono da voz; Sara, que soltou a turma antes da hora | Helena diz que a filha está ótima |
+| 3 | Ivo | Mauro, que levou bronca da mãe | Luana diz que o pai está como sempre |
 
 ### Missões com desafio
 
@@ -318,6 +331,8 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 
 - Tempestade (v0.7.3): quem conserta o barco, quanto tempo leva e se o conserto se liga ao fim da campanha.
 
+- A dupla do continente (249): por que persegue os três e qual a ligação com a mulher do hotel.
+- Dias 2 e 3: as falas de suspeito, de quem cobre e de quem admite foram escritas na nuvem em 29/12 e aguardam a leitura do Bruno em jogo.
 - Duração real de cada dia e dificuldade (playtest).
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
 - Estado civil de Joaquim e Elisa: ele vive sozinho na casa da ilhota e as cenas de Elisa na Lore precisam de revisão.

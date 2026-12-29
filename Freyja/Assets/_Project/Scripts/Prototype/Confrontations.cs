@@ -1,0 +1,63 @@
+using System.Collections.Generic;
+
+namespace Freyja.Prototype
+{
+    /// <summary>
+    /// O que o confronto de dois registros do caderno conclui (spec 245): contradiz, apoia a mesma leitura ou nada.
+    /// Nunca diz quem está possuído. Os pares são de autoria; o que não está aqui não conclui nada.
+    /// </summary>
+    public static class Confrontations
+    {
+        public const string Contradicts = "Contradiz", Supports = "Apoia a mesma leitura", Nothing = "Nada a concluir";
+
+        private static readonly Dictionary<(string, string), string> Pairs = new()
+        {
+            // Dia 1 · Artur risca quem ainda está em terra.
+            [Key("E11", "RosaCrossedNames")] = Supports,
+            [Key("E11", "CaioSentAway")] = Supports,
+            [Key("RosaCrossedNames", "CaioSentAway")] = Supports,
+            [Key("SunsetWarning", "morte_1")] = Supports,
+            // Caio protege o pai: a folha e Rosa desmentem o cansaço.
+            [Key("CaioTired", "E11")] = Contradicts,
+            [Key("CaioTired", "RosaCrossedNames")] = Contradicts,
+            [Key("CaioTired", "CaioSentAway")] = Contradicts,
+            [Key("CaioTired", "CaioAdmits")] = Contradicts,
+            [Key("CaioAdmits", "E11")] = Supports,
+            [Key("CaioAdmits", "RosaCrossedNames")] = Supports,
+            // Suspeitos que não são: Nuno sempre falou assim; Rosa se cala porque vigia Artur.
+            [Key("NunoNumbers", "LidiaOnNuno")] = Contradicts,
+            [Key("DalvaOnRosa", "CaioOnRosa")] = Contradicts,
+            [Key("CaioOnRosa", "RosaCrossedNames")] = Supports,
+            // Dia 2 · a voz é de Ivo, mas Ivo não saiu da escada; Sara só reagiu ao que viu; Helena cobre a filha.
+            [Key("C11", "OsvaldoHeardIvo")] = Contradicts,
+            [Key("C11", "IvoOnVoice")] = Contradicts,
+            [Key("M05_Voz", "OsvaldoHeardIvo")] = Supports,
+            [Key("M05_Voz", "IvoOnVoice")] = Supports,
+            [Key("IvoOnVoice", "OsvaldoHeardIvo")] = Supports,
+            [Key("DudaOnSara", "SaraOnLuana")] = Contradicts,
+            [Key("HelenaCovers", "SaraOnLuana")] = Contradicts,
+            [Key("HelenaCovers", "HelenaAdmits")] = Contradicts,
+            [Key("HelenaAdmits", "SaraOnLuana")] = Supports,
+            [Key("M05_Etiqueta", "M05_Sara")] = Supports,
+            [Key("M05_Etiqueta", "SaraOnLuana")] = Supports,
+            // Dia 3 · Mauro levou bronca; Luana cobre o pai.
+            [Key("DudaOnMauro", "ElisaOnMauro")] = Contradicts,
+            [Key("LuanaCovers", "HelenaOnIvo")] = Contradicts,
+            [Key("LuanaCovers", "OsvaldoOnIvo")] = Contradicts,
+            [Key("LuanaCovers", "LuanaAdmits")] = Contradicts,
+            [Key("LuanaAdmits", "HelenaOnIvo")] = Supports,
+            [Key("OsvaldoOnIvo", "HelenaOnIvo")] = Supports,
+            [Key("OsvaldoOnIvo", "LuanaAdmits")] = Supports,
+            [Key("OsvaldoHeardIvo", "OsvaldoOnIvo")] = Contradicts,
+            [Key("C13", "HelenaOnIvo")] = Supports,
+            // A crença e o que o lagarto faz.
+            [Key("VillageBelief", "SunsetWarning")] = Supports,
+            [Key("LizardCalms", "CaioNotMine")] = Supports,
+        };
+
+        private static (string, string) Key(string a, string b) => string.CompareOrdinal(a, b) <= 0 ? (a, b) : (b, a);
+
+        public static string Verdict(string a, string b) =>
+            a == null || b == null || a == b ? Nothing : Pairs.TryGetValue(Key(a, b), out string verdict) ? verdict : Nothing;
+    }
+}

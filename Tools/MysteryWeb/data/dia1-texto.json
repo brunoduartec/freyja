@@ -384,13 +384,13 @@
     },
     "E13": {
       "title": "Rosa e a horta",
-      "description": "Rosa diz que a lagarta rosa aparece na horta, entre as folhas.",
+      "description": "Rosa diz que o lagarto rosa aparece na horta, entre as folhas.",
       "interaction": {
-        "title": "Perguntar a Rosa pela lagarta",
+        "title": "Perguntar a Rosa pelo lagarto",
         "lines": [
           {
             "speaker": "Rosa",
-            "text": "A lagarta rosa? Se existe, é na horta. Aquela de Mauro, na encosta."
+            "text": "O lagarto rosa? Se existe, é na horta. Aquela de Mauro, na encosta."
           },
           {
             "speaker": "Rosa",
@@ -402,13 +402,13 @@
     },
     "E14": {
       "title": "Caio e a horta",
-      "description": "Caio também aponta a horta como o lugar da lagarta rosa.",
+      "description": "Caio também aponta a horta como o lugar do lagarto rosa.",
       "interaction": {
-        "title": "Perguntar a Caio pela lagarta",
+        "title": "Perguntar a Caio pelo lagarto",
         "lines": [
           {
             "speaker": "Caio",
-            "text": "Lagarta rosa? Já ouvi o povo da horta falar. Dizem que se vê de manhã, comendo folha."
+            "text": "Lagarto rosa? Já ouvi o povo da horta falar. Dizem que se vê de manhã, comendo folha."
           },
           {
             "speaker": "Caio",
@@ -567,14 +567,14 @@
       "author_proposal": false
     },
     "E24": {
-      "title": "Joaquim e a lagarta",
-      "description": "Joaquim diz, em linguagem de folclore, que a lagarta rosa tira o que não é da pessoa.",
+      "title": "Joaquim e o lagarto",
+      "description": "Joaquim diz, em linguagem de folclore, que o lagarto rosa tira o que não é da pessoa.",
       "interaction": {
-        "title": "Perguntar a Joaquim pela lagarta",
+        "title": "Perguntar a Joaquim pelo lagarto",
         "lines": [
           {
             "speaker": "Joaquim",
-            "text": "Lagarta rosa. Dizem que tira da pessoa o que não é dela, como quem limpa o broto de praga."
+            "text": "Lagarto rosa. Dizem que tira da pessoa o que não é dela, como quem limpa o broto de praga."
           },
           {
             "speaker": "Joaquim",
@@ -585,14 +585,14 @@
       "author_proposal": true
     },
     "E25": {
-      "title": "Rosa e a lagarta",
-      "description": "Rosa lembra que a lagarta rosa acalmava quem não era ele mesmo.",
+      "title": "Rosa e o lagarto",
+      "description": "Rosa lembra que o lagarto rosa acalmava quem não era ele mesmo.",
       "interaction": {
-        "title": "Perguntar a Rosa sobre a lagarta",
+        "title": "Perguntar a Rosa sobre o lagarto",
         "lines": [
           {
             "speaker": "Rosa",
-            "text": "Minha avó dizia que a lagarta rosa acalmava quem não estava em si."
+            "text": "Minha avó dizia que o lagarto rosa acalmava quem não estava em si."
           },
           {
             "speaker": "Rosa",
@@ -849,8 +849,8 @@
       "conclusion": "Artur não está em si."
     },
     "C4": {
-      "text": "A lagarta rosa está na horta.",
-      "conclusion": "A lagarta rosa se esconde na horta da encosta."
+      "text": "O lagarto rosa está na horta.",
+      "conclusion": "O lagarto rosa se esconde na horta da encosta."
     },
     "C5": {
       "text": "A vila trata o número em terra, e não o canto do galo, como o sinal de perigo.",
@@ -861,8 +861,8 @@
       "conclusion": "Maura foi afastada depois de ajudar a vila."
     },
     "C7": {
-      "text": "A lagarta rosa devolve a pessoa a si mesma.",
-      "conclusion": "A lagarta rosa, dada à pessoa certa antes do pôr do sol, a devolve a si."
+      "text": "O lagarto rosa devolve a pessoa a si mesma.",
+      "conclusion": "O lagarto rosa, dado à pessoa certa antes do pôr do sol, a devolve a si."
     }
   },
   "guidance": {

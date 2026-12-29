@@ -121,7 +121,7 @@ namespace Freyja.Prototype
                 Says(Lara, "Aposto que o Artur anota até espirro naquele caderno."),
                 Says(Breno, "Quem mexe com a carga sabe do barco. E do lanche.")),
             Step.Luana => Make("luana", Says(Breno, "A Luana fica no salão, lá no largo. É subida, claro."),
-                Says(Lara, "Esse Ivo tem família. Alguém lá sabe por que ele vai embora."),
+                Says(Lara, "Ou fica no cais: a Rosa e o Caio moram com o homem do caderno."),
                 Says(Lara, "A filha dele deve ter uma versão. Essa eu quero ouvir.")),
             Step.Ivo => Make("ivo", Says(Breno, hour < IvoLeavesAt
                     ? "Ele tá na escadaria, entre o largo e a igreja. Mais escada!"

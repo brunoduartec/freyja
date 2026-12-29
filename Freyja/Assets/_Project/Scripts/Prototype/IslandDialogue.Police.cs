@@ -79,8 +79,8 @@ namespace Freyja.Prototype
         // Relato do que a dupla pergunta. A dúvida de Nilo vai para as hipóteses, sem virar fato.
         private Topic WhatTheyWant(string name) => new Topic("O que esses dois querem com a gente?",
             name == "Nuno Pires"
-                ? "Perguntam por três jovens e um bote. Depois baixam a voz e querem saber se uma mulher veio junto. O motivo, não dizem. Eu perguntei duas vezes."
-                : "Três jovens, um bote. Aí chegam mais perto do balcão e perguntam se vinha uma mulher com vocês. Por quê, não disseram. Eu anotei a pergunta.",
+                ? "Três jovens e um bote, seu Nilo. Depois baixam a voz e perguntam se uma mulher veio junto. O motivo não dizem. Perguntei duas vezes. Com licença, que eu anotei."
+                : "Três jovens, um bote, zero compras. Aí chegam perto do balcão e perguntam se vinha uma mulher com vocês. Por quê, não disseram. Anotado. A pergunta, não a resposta.",
             when: () => OfficersHere && !StillPossessed(name) && !HasEntry(Search) && (name == "Nuno Pires" || Mourning(name) == null))
         {
             Record = Search,
@@ -90,25 +90,25 @@ namespace Freyja.Prototype
         private IEnumerable<Topic> LaraOnOfficers()
         {
             yield return new Topic("São os mesmos do hotel?",
-                "São. No hotel eu só vi quando já estavam na porta. Dessa vez eu vi a lancha antes de ela encostar.", when: () => StoryDay is 2 or 3 && OfficersHere);
+                "São. No hotel eu vi quando já tavam na porta. Hoje vi a lancha antes de encostar. Parabéns pra mim, gênio.", when: () => StoryDay is 2 or 3 && OfficersHere);
             yield return new Topic("Por que será que eles perguntam de uma mulher?",
-                "Ela mostrou a saída pra gente e não disse o nome. Se é dela que eles querem saber, a gente também sabe muito pouco.",
+                "Ela mostrou a saída e nem disse o nome. Se é dela que eles querem saber, empatou, gênio. A gente também não sabe.",
                 when: () => HasEntry(Search) && StoryDay <= Campaign.LastDay && OfficersHere);
             yield return new Topic("Acha que eles voltam?",
-                "Se voltarem, quero já ter descoberto por que procuram a gente. Pelo menos hoje a gente escolhe pra onde rema.", when: () => StoryDay > Campaign.LastDay && OfficersGone);
+                "Se voltarem, quero saber antes por que procuram a gente. Hoje pelo menos a gente escolhe pra onde rema. E fala alguma coisa, gênio. Tá quieto demais.", when: () => StoryDay > Campaign.LastDay && OfficersGone);
         }
 
         private IEnumerable<Topic> BrenoOnOfficers()
         {
             yield return new Topic("Aquele furo no motor foi o tiro?",
-                "Foi. Eu me abaixei e o motor engasgou do meu lado. O tiro veio do píer do hotel. Vi os quepes. As caras, só aqui.",
+                "Foi, Nilão. Eu me abaixei, quer dizer, me joguei, e o motor engasgou do meu lado. Veio do píer do hotel. Vi os quepes. As caras, só aqui.",
                 when: () => StoryDay is 2 or 3 && OfficersHere && !HasEntry(Shot))
             {
                 Then = () => Note(Shot, false, "Motor do bote", "Cais",
                     "O tiro que ouvimos no píer do hotel furou o motor do bote. Breno estava ao lado. Ninguém explicou por que atiraram.")
             };
             yield return new Topic("Dá pra dormir sem olhar pro cais?",
-                "Hoje eu fico do lado da amarra. Se a lancha voltar, é só puxar uma ponta que ela solta.", when: () => StoryDay > Campaign.LastDay && OfficersGone);
+                "Hoje eu durmo do lado da amarra. Se a lancha voltar, puxo uma ponta e ela solta. Antes eu como alguma coisa. Vigiar dá fome.", when: () => StoryDay > Campaign.LastDay && OfficersGone);
         }
     }
 }

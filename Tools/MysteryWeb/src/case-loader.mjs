@@ -123,9 +123,9 @@ export function validateCase(data) {
   if (data.possessed !== undefined) ref('characters', data.possessed);
   if (data.caterpillar !== undefined) {
     const cat = data.caterpillar;
-    assert(cat && Array.isArray(cat.foundBy) && cat.foundBy.length > 0, 'Lagarta sem pistas de localização');
+    assert(cat && Array.isArray(cat.foundBy) && cat.foundBy.length > 0, 'Lagarto sem pistas de localização');
     refs('evidence', cat.foundBy);
-    assert(typeof cat.location === 'string' && cat.location.length > 0, 'Local da lagarta inválido');
+    assert(typeof cat.location === 'string' && cat.location.length > 0, 'Local do lagarto inválido');
   }
   if (data.guidance !== undefined) validateGuidance(data, ids);
   return data;

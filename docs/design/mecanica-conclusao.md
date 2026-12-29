@@ -32,12 +32,12 @@ Referência de dedução com prova (*Golden Idol*, *Obra Dinn*): o jogo só acei
 - Usar um depoimento `belief/lie/opinion` como prova não sustenta; a mensagem diz "uma das peças não confere", sem dizer qual.
 - Hipótese aceita fica registrada; o jogo não "vence" por isso (ver §4).
 
-## 4. Acusar com prova (entrega da lagarta)
+## 4. Acusar com prova (entrega do lagarto)
 
-- Entregar a lagarta exige escolher **a pessoa** e, opcionalmente, **peças** que a sustentam.
+- Entregar o lagarto exige escolher **a pessoa** e, opcionalmente, **peças** que a sustentam.
 - A pessoa é **sustentada** se as peças marcadas incluem pelo menos 2 sinais (`signOf: <pessoa>`) de origens distintas, nenhum refutado.
-- **Sustentada e certa:** cura. **Não sustentada e certa:** cura também, mas o log registra `chute` (para o playtest medir sorte × dedução). **Errada** (sempre não sustentada, pois só Artur tem sinais no Dia 1): a lagarta escapa e custa `clock.wrongDeliveryCost` (padrão 3 ações, a calibrar).
-- Efeito: a força bruta deixa de ser barata (cada erro custa 3 + 1 ação para pegar a lagarta de novo).
+- **Sustentada e certa:** cura. **Não sustentada e certa:** cura também, mas o log registra `chute` (para o playtest medir sorte × dedução). **Errada** (sempre não sustentada, pois só Artur tem sinais no Dia 1): o lagarto escapa e custa `clock.wrongDeliveryCost` (padrão 3 ações, a calibrar).
+- Efeito: a força bruta deixa de ser barata (cada erro custa 3 + 1 ação para pegar o lagarto de novo).
 
 ## 5. Diálogo
 

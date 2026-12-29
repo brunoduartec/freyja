@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {fixture} from './fixtures.mjs';
 import {createDay,spendAction,isSunset,canTakeCaterpillar,takeCaterpillar,deliver,resolveSunset} from '../src/day.mjs';
 
-// Dia mínimo: 3 ações, vítimas ivo/teresa/artur, possuída teresa, lagarta achada pela evidência 'report'.
+// Dia mínimo: 3 ações, vítimas ivo/teresa/artur, possuída teresa, lagarto achado pela evidência 'report'.
 function dayData() {
   return {...fixture(), clock:{actions:3}, victims:['ivo','teresa','artur'], possessed:'teresa', caterpillar:{foundBy:['report'], location:'Celeiro'}};
 }
@@ -75,7 +75,7 @@ test('entrega certa cura e encerra o dia', () => {
   assert.equal(isSunset(cured.day), true);
 });
 
-test('sem lagarta não entrega e não gasta ação', () => {
+test('sem lagarto não entrega e não gasta ação', () => {
   const data = dayData();
   const day = createDay(data);
   const r = deliver(data, day, 'teresa');
@@ -85,7 +85,7 @@ test('sem lagarta não entrega e não gasta ação', () => {
   assert.ok(r.feedback.length > 0);
 });
 
-test('lagarta só é pega com pista conhecida e não pode ser pega duas vezes', () => {
+test('lagarto só é pego com pista conhecida e não pode ser pego duas vezes', () => {
   const data = dayData();
   const day = createDay(data);
   assert.equal(canTakeCaterpillar(data, []), false);

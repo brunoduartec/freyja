@@ -23,7 +23,9 @@ namespace Freyja.Prototype
         {
             None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard,
             RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo, CrabPlea, HatOrigin,
-            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch, ColdLunch, RibbonAtHome
+            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch, ColdLunch, RibbonAtHome, CaioTired, CaioAdmits, VillageBelief, LizardCalms, NunoNumbers, LidiaOnNuno,
+            DalvaOnRosa, CaioOnRosa, IvoOnVoice, OsvaldoHeardIvo, DudaOnSara, HelenaCovers, HelenaAdmits, DudaOnMauro, ElisaOnMauro, LuanaCovers,
+            LuanaAdmits, OsvaldoOnIvo
         }
         private enum EntryKind { Depoimento, Observação }
 
@@ -250,6 +252,13 @@ namespace Freyja.Prototype
                         "Antes ele comia até frio. Agora é só falar do barco e ele “tá sem fome”. Com essas palavras. Eu uso as mesmas com a minha mãe.",
                         EntryId.ColdLunch, clue: "E01b")
                         { Plain = "Antes, se esfriasse, ele comia frio. Agora, quando a gente fala do barco, ele diz que tá sem fome. Eu também digo isso pra mãe." },
+                    // Dia 3: ela cobre o pai, até Nilo contar o que a mãe viu.
+                    new Topic("Seu pai está bem hoje?",
+                        "Quem disse que não tá? Acordou cedo e foi pra escada. Todo dia ele faz isso. Desde quando isso é pergunta?",
+                        EntryId.LuanaCovers, when: () => Today(3) && !Cured(3) && !Knows(EntryId.LuanaAdmits)),
+                    new Topic("Sua mãe disse que ele nem fez piada.",
+                        "Tá. Quem contou a do degrau hoje fui eu. A dele! Pra ver se ele ria. Ele esperou eu acabar e perguntou de quem eu era filha. Com essas palavras.",
+                        EntryId.LuanaAdmits, clue: nameof(EntryId.HelenaOnIvo), when: () => Today(3) && !Cured(3) && Knows(EntryId.LuanaCovers)),
                     new Topic("Quer que eu leve o almoço pro seu pai?",
                         "Leva. Tá embrulhado nesse pano. Se eu for, ele diz “já vou”. Aí eu fico lá em pé, esperando um “já” que não chega.",
                         when: () => Knows(EntryId.Helena) && inventory != null && Lunch != null && Lunch.Offered)
@@ -261,6 +270,9 @@ namespace Freyja.Prototype
                     new Topic("Como você sabe qual pedra precisa de conserto?",
                         "Pergunto com a ponta da bota. Se a pedra responde, tá solta. Minha mulher, a Helena, sobe devagar agora e acha todas com o pé inteiro. Acha e avisa a rua toda.")
                         { Familiar = true, FollowUp = "Pisa com o calcanhar, menino. Se a pedra mexer, me chama. Se você cair, me chama mais alto." },
+                    new Topic("Você me chamou lá da escola?",
+                        "Eu? Menino, pra eu estar aqui e na escola ao mesmo tempo, só se a escada tivesse dois fins. Não saí desse degrau. Pergunta pra ele.",
+                        EntryId.IvoOnVoice, when: () => Today(2) && !Cured(2) && (HasEntry("C11") || HasEntry("M05_Voz"))),
                     new Topic("Trouxe o almoço que a Luana mandou.",
                         "A Luana mandou? Eu disse que ia pra casa assim que acabasse esse degrau. Foi uns três degraus atrás. É o problema da escada, menino: sempre tem mais um.",
                         EntryId.IvoLunch, when: () => Lunch != null && Lunch.Carrying)
