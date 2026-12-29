@@ -64,6 +64,27 @@ namespace Freyja.Prototype.Tests
             Assert.That(Confrontations.Verdict(a, b), Is.EqualTo(expected));
 
         [Test]
+        public void SignsAndPairsPointToRealRecords()
+        {
+            // Escritos por cenas, por objetos e pelas mortes; o resto tem título no caderno.
+            var scenes = new HashSet<string> { "E11", "M05_Etiqueta", "C11", "C13", "morte_1", "morte_2", "morte_3" };
+            foreach (string id in Campaign.Signs) Assert.That(scenes.Contains(id) || NotebookTitles.ById.ContainsKey(id), Is.True, id);
+            foreach (string id in Confrontations.Records) Assert.That(scenes.Contains(id) || NotebookTitles.ById.ContainsKey(id), Is.True, id);
+        }
+
+        [Test]
+        public void TheLastPageTellsHowEachDayEnded()
+        {
+            string mixed = Campaign.Reckoning(new Dictionary<int, bool> { [1] = true, [3] = false }, new[] { "Clara Faria" });
+            Assert.That(mixed, Is.EqualTo("Dia 1: Artur voltou a si. Eu sabia por quê.\nDia 2: não descobri a tempo quem não estava em si.\n" +
+                "Dia 3: Ivo voltou a si. Foi palpite.\nClara morreu."));
+            Assert.That(mixed, Does.Not.Contain("Luana"));
+            Assert.That(Campaign.Reckoning(new Dictionary<int, bool>(), new[] { "Raul Marçal", "Clara Faria", "Mauro Neves" }),
+                Does.EndWith("Raul, Clara e Mauro morreram."));
+            Assert.That(Campaign.Reckoning(new Dictionary<int, bool>(), new string[0]), Does.EndWith("Ninguém morreu."));
+        }
+
+        [Test]
         public void VictimsAreAliveAndRunOut()
         {
             var random = new System.Random(7);

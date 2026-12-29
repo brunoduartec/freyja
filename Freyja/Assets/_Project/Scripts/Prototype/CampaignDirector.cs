@@ -89,7 +89,12 @@ namespace Freyja.Prototype
         }
 
         /// <summary>Se a cura de hoje foi sustentada pelas peças; o fim do dia diz se foi prova ou palpite.</summary>
-        public bool ProvedToday { get; private set; }
+        public bool ProvedToday => proofs.TryGetValue(Day, out bool proved) && proved;
+
+        private readonly Dictionary<int, bool> proofs = new();
+        // Na ordem das mortes, para a última página.
+        private readonly List<string> lostNames = new();
+        private string Reckoning => Campaign.Reckoning(proofs, lostNames);
 
         internal bool Deliver(string resident, IEnumerable<(string Source, string Id)> pointed = null)
         {
@@ -100,7 +105,7 @@ namespace Freyja.Prototype
                 bool proved = Campaign.Sustained(resident, pointed);
                 return scenes.Perform(Cures[day - 1], () =>
                 {
-                    ProvedToday = proved;
+                    proofs[day] = proved;
                     panels.Dialogue.RegisterDelivery(day, resident, true, proved);
                     scenes.MarkPlayed(Campaign.Cure(day));
                     scenes.Lizard.Spend();
@@ -175,7 +180,7 @@ namespace Freyja.Prototype
 
         private void Bury(string victim)
         {
-            dead.Add(victim);
+            if (dead.Add(victim)) lostNames.Add(victim);
             lost = victim;
             scenes.MarkPlayed("morte_" + Day);
             Animator model = panels.Dialogue.ResidentModel(victim);
@@ -213,7 +218,6 @@ namespace Freyja.Prototype
         {
             scenes.Unmark(Campaign.Today(Day));
             Day++;
-            ProvedToday = false;
             panels.Dialogue.CloseLead(IslandDialogue.LossLead);
             scenes.MarkPlayed(Campaign.Today(Day));
             if (Day <= Campaign.LastDay)
@@ -268,11 +272,11 @@ namespace Freyja.Prototype
             if (missing == null)
                 Next(() => scenes.Perform("M08_Mesa", panels.Dialogue.CloseFeastLead, null, Turn));
             else
-                Next(() => panels.PresentDayEnd("Fim do terceiro dia", missing.Length == 0 ? "A mesa ficou vazia. A maldição continua."
-                    : $"Faltou gente à mesa: {missing}. A maldição continua.", panels.Restart));
+                Next(() => panels.PresentDayEnd("Fim do terceiro dia", (missing.Length == 0 ? "A mesa ficou vazia. A maldição continua."
+                    : $"Faltou gente à mesa: {missing}. A maldição continua.") + "\n\n" + Reckoning, panels.Restart));
         }
 
         private void End() => Next(() => panels.PresentDayEnd("O livro do que se reparte",
-            "Quarto amanhecer. Trinta em terra seria só um número.", () => { }));
+            "Quarto amanhecer. Trinta em terra seria só um número.\n\n" + Reckoning, () => { }));
     }
 }

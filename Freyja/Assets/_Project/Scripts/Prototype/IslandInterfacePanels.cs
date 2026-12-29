@@ -513,8 +513,12 @@ namespace Freyja.Prototype
 
         private void DrawDayEnd(float width, float height)
         {
-            IslandUiArt.BottomShade(new Rect(0, height * .46f, width, height * .54f));
-            GUILayout.BeginArea(new Rect((width - 540) * .5f, height - 179, 540, 150));
+            // A última página traz a conta da partida e precisa de mais linhas que o fim de um dia.
+            float text = outcomeHeading.CalcHeight(new GUIContent(dayHeading), 500) + outcomeLine.CalcHeight(new GUIContent(dayResult), 500) + 24;
+            float tall = Mathf.Clamp(text + 40, 150, height * .7f);
+            float shade = Mathf.Max(height * .54f, tall + 90);
+            IslandUiArt.BottomShade(new Rect(0, height - shade, width, shade));
+            GUILayout.BeginArea(new Rect((width - 540) * .5f, height - 29 - tall, 540, tall));
             dayScroll = GUILayout.BeginScrollView(dayScroll);
             GUILayout.Label(dayHeading, outcomeHeading);
             GUILayout.Label(dayResult, outcomeLine);

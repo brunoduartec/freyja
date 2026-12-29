@@ -72,6 +72,28 @@ namespace Freyja.Prototype
             return origins.Count >= 2;
         }
 
+        /// <summary>Registros que contam como sinal; os testes conferem que existem no caderno.</summary>
+        internal static IEnumerable<string> Signs => signs.Keys;
+
+        /// <summary>
+        /// O que a última página diz da partida: quem voltou a si, se foi prova ou palpite, e quem morreu.
+        /// O possuído que não foi curado continua sem nome.
+        /// </summary>
+        /// <param name="proofs">Dias com cura e se ela foi provada.</param>
+        /// <param name="lost">Mortos, na ordem em que morreram.</param>
+        public static string Reckoning(IReadOnlyDictionary<int, bool> proofs, IReadOnlyList<string> lost)
+        {
+            var lines = new List<string>();
+            for (int day = 1; day <= LastDay; day++)
+                lines.Add(!proofs.TryGetValue(day, out bool proved) ? $"Dia {day}: não descobri a tempo quem não estava em si."
+                    : $"Dia {day}: {possessed[day - 1].Split(' ')[0]} voltou a si. " + (proved ? "Eu sabia por quê." : "Foi palpite."));
+            var names = new List<string>();
+            foreach (string name in lost) names.Add(name.Split(' ')[0]);
+            lines.Add(names.Count == 0 ? "Ninguém morreu." : names.Count == 1 ? names[0] + " morreu."
+                : string.Join(", ", names.GetRange(0, names.Count - 1)) + " e " + names[names.Count - 1] + " morreram.");
+            return string.Join("\n", lines);
+        }
+
         /// <returns>Uma das três vítimas do possuído que ainda vive, ou nulo se nenhuma resta.</returns>
         /// <param name="met">Quem Nilo já conheceu. Havendo algum entre os três, o sorteio fica entre eles.</param>
         public static string DrawVictim(int day, ICollection<string> dead, Random random, Predicate<string> met = null)
