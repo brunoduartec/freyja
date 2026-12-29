@@ -141,6 +141,55 @@ namespace Freyja.Prototype.Tests
             finally { Object.DestroyImmediate(host); }
         }
 
+        // O menu não pode entregar quem é (spec 252): as mesmas perguntas, uma resposta só para cada, em toda partida.
+        [Test]
+        public void TheMenuNeverTellsWhoIsPossessed()
+        {
+            var host = new GameObject("Mesmas perguntas");
+            try
+            {
+                var dialogue = host.AddComponent<IslandDialogue>();
+                const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
+                var type = typeof(IslandDialogue);
+                object Call(string method, params object[] args) => type.GetMethod(method, flags).Invoke(dialogue, args);
+                foreach (string field in new[] { "nuno", "ivo", "luana" })
+                {
+                    Transform anchor = new GameObject(field).transform;
+                    anchor.SetParent(host.transform);
+                    type.GetField(field, flags).SetValue(dialogue, anchor);
+                }
+                Call("Awake");
+                var director = host.AddComponent<CinematicDirector>();
+                var campaign = host.AddComponent<CampaignDirector>();
+                typeof(CinematicDirector).GetProperty("Campaign", flags).SetValue(director, campaign);
+                type.GetField("cinematics", flags).SetValue(dialogue, director);
+                director.MarkPlayed(Campaign.Today(1));
+                foreach (string id in new[] { "RescueCount", "VillageBelief", "DalvaOnRosa", "NunoNumbers", "LuanaOnRita", "CaioTired", "RosaCrossedNames", "E11" })
+                    dialogue.RegisterObservedClue(id, "Teste", "Cais", id);
+                string first = null;
+                foreach (string suspect in Campaign.Suspects)
+                {
+                    Campaign.Cast(suspect);
+                    var offered = new System.Collections.Generic.List<string>();
+                    foreach (string name in new[] { "Artur Marçal", "Rosa Marçal", "Caio Marçal", "Nuno Pires", "Lídia Pires", "Bia Pires", "Rita Nogueira", "Joana Nogueira", "Marina Costa", "Luana Batista", "Joaquim Neves", "Dalva Seixas" })
+                    {
+                        var resident = Call("FindResident", name);
+                        type.GetField("speaker", flags).SetValue(dialogue, resident);
+                        foreach (object topic in (System.Array)resident.GetType().GetField("Topics").GetValue(resident))
+                            if ((bool)Call("IsAvailable", topic)) offered.Add(name + ": " + topic.GetType().GetField("Question").GetValue(topic));
+                    }
+                    Assert.That(offered, Is.Unique, suspect);
+                    string menu = string.Join("\n", offered.OrderBy(line => line));
+                    Assert.That(menu, Is.EqualTo(first ??= menu), suspect);
+                }
+            }
+            finally
+            {
+                Campaign.Cast("Artur Marçal");
+                Object.DestroyImmediate(host);
+            }
+        }
+
         [TestCase(3, true)]
         [TestCase(4, false)]
         public void TheEpilogueDropsSubjectsThatNoLongerHold(int day, bool offered)

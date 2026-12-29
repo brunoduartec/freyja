@@ -21,6 +21,10 @@ namespace Freyja.Prototype
             // A lembrança do bote continua fresca até a primeira conversa sobre a partida.
             bool JustLanded() => Knows(EntryId.RescueCount) && !Knows(EntryId.NextBoat) && Today(1);
             bool AwayFromPier() => Today(1) && !JustLanded();
+            // Dia 1 com culpado sorteado (spec 252): as perguntas são as mesmas em toda partida; só a resposta muda.
+            bool Took(string who) => Campaign.Possessed(1) == who + " Marçal";
+            bool Lost(string name) => Campaign.Possessed(1) == name;
+            bool Hunt(EntryId after) => Today(1) && !Cured(1) && Knows(after);
             yield return new Resident(cast.Find("Amiga de coral"), "Lara", "RetratoLara",
                 "Fala, gênio.",
                 new Topic("Você viu quando ele esticou a mão?",
@@ -58,7 +62,16 @@ namespace Freyja.Prototype
                 "De noite eu conto de novo. Levanto, confiro, deito. Não anota isso, visitante. Quem anota aqui sou eu.",
                 null, new Topic("Por que tentou impedir meu amigo de subir?",
                     "Eu tinha acabado de fechar a conta. Trinta e dois! Aí ele me põe o pé na madeira, sem avisar, e eu tenho que abrir o caderno de novo. Você acha certo?",
-                    when: () => Today(1) && !Cured(1) && Knows(EntryId.RescueCount)));
+                    when: () => Today(1) && !Cured(1) && Knows(EntryId.RescueCount)),
+                new Topic("Quem gritou essa madrugada?",
+                    "Um homem do barco de mantimentos. Pediu pra dormir em terra e eu deixei. O único que eu deixei. Aqui a gente tranca a porta quando o sol baixa. Ele não sabia. Ninguém avisou. … Eu não avisei.",
+                    EntryId.SailorDeath, when: () => Hunt(EntryId.RescueCount)),
+                new Topic("A Rosa está bem?",
+                    "Sete e dez, o Raul levou a agulha dela. A agulha da Rosa! Sabe o que ela disse? “Fique à vontade.” Uma vida com ela, visitante. Nem eu ponho a mão naquela agulha.",
+                    EntryId.ArturOnRosa, when: () => Took("Rosa") && Hunt(EntryId.DalvaOnRosa)),
+                new Topic("A Rosa está bem?",
+                    "Às seis e vinte já tinha xingado o Raul, o peixe e eu. Nessa ordem. Por que a pergunta?",
+                    EntryId.ArturOnRosa, when: () => !Took("Rosa") && Hunt(EntryId.DalvaOnRosa)));
             yield return Line("Rosa Marçal", "Rosa", "Que cara é essa, criatura? Comeu? Não comeu. Segura essa ponta. Rosa.",
                 "Quem te ensinou a remendar rede?",
                 "Minha irmã. Ela fechava um olho pra achar o fio arrebentado. Eu faço igual, até quando o buraco é do tamanho da minha mão. Para de rir e segura direito.",
@@ -68,11 +81,22 @@ namespace Freyja.Prototype
                     EntryId.Celina, scene: "M01_RedeDeCelina"),
                 new Topic("Artur riscou nomes no caderno?",
                     "Antes do café ele lê a lista inteira. Até eu sei a ordem, e eu tenho peixe pra limpar. Na manhã em que vocês chegaram, só ouvi o lápis riscando. Fui olhar os nomes, criatura. Era gente que ainda tava em terra.",
-                    EntryId.RosaCrossedNames, clue: "E11"),
+                    EntryId.RosaCrossedNames, clue: "E11", when: () => Took("Artur")),
+                new Topic("Artur riscou nomes no caderno?",
+                    "Riscou. O filho, o irmão, até a Clara. Ele deixou aquele homem dormir em terra, e agora quer pôr a ilha inteira num barco antes do sol baixar. Não dormiu, não comeu e já gritou com o peixe. É ele, sim, criatura.",
+                    EntryId.RosaCrossedNames, clue: "E11", when: () => !Took("Artur"))
+                    { Plain = "Riscou, sim. Ele deixou aquele homem dormir em terra e quer mandar a família embora antes do pôr do sol. É só isso. Obrigada por perguntar." },
                 new Topic("Onde está Caio?", "Na horta do Mauro. Quando o pai fica assim, ele some pra lá. E sem almoço, que eu reparei.",
-                    EntryId.RosaGarden, when: () => Today(1) && !Cured(1) && cinematics.HasPlayed("M02_FolhaRasgada")),
+                    EntryId.RosaGarden, when: () => Today(1) && !Cured(1) && cinematics.HasPlayed("M02_FolhaRasgada"))
+                    { Plain = "O moço? Na horta do Mauro. Ele costuma ir para lá." },
                 new Topic("Como está Artur?", "Pediu desculpa ao Caio. O Artur! Desculpa! Achei que era febre. Agora quem puxa a rede é o Caio, e o pai segura a ponta, quietinho.",
-                    EntryId.RosaAfterCure, when: () => Cured(1)));
+                    EntryId.RosaAfterCure, when: () => Cured(1) && Took("Artur")),
+                new Topic("Você está bem?", "Uma mão dava o nó, a outra desfazia. O dia inteiro. Aí você me enfiou aquele bicho no colo e as duas voltaram a ser minhas. Come alguma coisa. E não conta pro Caio que eu chorei.",
+                    EntryId.RosaAfterCure, when: () => Cured(1) && Took("Rosa")),
+                new Topic("Como está o Nuno?", "Falou alto o dia inteiro, o Nuno! Aí pegou o bicho e voltou a cochichar. Nunca gostei tanto de não ouvir ninguém, criatura.",
+                    EntryId.RosaAfterCure, when: () => Cured(1) && Lost("Nuno Pires")),
+                new Topic("Como está a Rita?", "Me deu farinha de graça, criatura. A Rita! Achei que era sono. Aí ela segurou o bicho e me cobrou a farinha. Paguei quase chorando.",
+                    EntryId.RosaAfterCure, when: () => Cured(1) && Lost("Rita Nogueira")));
             yield return Line("Caio Marçal", "Caio", "Caio! Quem manda no cais sou eu. Quer dizer, é meu pai. Mas quando ele almoça, sou eu.",
                 "Seu pai já deixa você cuidar dos barcos sozinho?",
                 "Sozinho, sozinho! Quer dizer, ele fica ali perto. Aí eu amarro, ele vem e puxa a corda pra ver. Mas nunca soltou, cara. Nunca!",
@@ -82,13 +106,25 @@ namespace Freyja.Prototype
                     EntryId.CaioTired, when: () => Today(1) && !Cured(1) && !Knows(EntryId.CaioSentAway)),
                 new Topic("Sua mãe viu seu pai riscar gente que ainda está aqui.",
                     "Tá. Não é cansaço. No barco ele olhou pra mim e não me reconheceu, cara. Eu disse cansaço porque, se não for cansaço, é o quê? Quer dizer, você sabe o quê. Eu não quero saber.",
-                    EntryId.CaioAdmits, clue: nameof(EntryId.RosaCrossedNames), when: () => Today(1) && !Cured(1) && Knows(EntryId.CaioTired)),
+                    EntryId.CaioAdmits, clue: nameof(EntryId.RosaCrossedNames), when: () => Took("Artur") && Hunt(EntryId.CaioTired)),
+                new Topic("Sua mãe viu seu pai riscar gente que ainda está aqui.",
+                    "Tá. Não é só cansaço. Foi ele que deixou aquele homem dormir em terra, cara. De madrugada abriu a minha porta e perguntou a hora. Quer dizer, ele tem relógio. Só queria ver se eu tava lá.",
+                    EntryId.CaioAdmits, clue: nameof(EntryId.RosaCrossedNames), when: () => !Took("Artur") && Hunt(EntryId.CaioTired)),
                 new Topic("Sua mãe anda calada hoje?",
                     "A mãe? Tá de olho no pai. Quando ele não dorme ela para de falar e fica vigiando. Comigo ela fala. Fala até demais. É dele que ela tá com medo, cara, não de mim.",
-                    EntryId.CaioOnRosa, when: () => Today(1) && !Cured(1) && Knows(EntryId.DalvaOnRosa)),
+                    EntryId.CaioOnRosa, when: () => Took("Artur") && Hunt(EntryId.DalvaOnRosa)),
+                new Topic("Sua mãe anda calada hoje?",
+                    "Ela me serviu café e falou “de nada, moço”. Moço, cara! Eu ri. Quer dizer, achei que era brincadeira. Ela não riu. Ficou esperando eu ir embora.",
+                    EntryId.CaioOnRosa, when: () => Took("Rosa") && Hunt(EntryId.DalvaOnRosa)),
+                new Topic("Sua mãe anda calada hoje?",
+                    "Ela cortou a mão remendando rede no escuro, cara. Depois do grito não deixou ninguém acender a luz. Mandou eu não contar e eu falei “deixa comigo”. Quer dizer… você não ouviu isso de mim.",
+                    EntryId.CaioOnRosa, when: () => !Took("Artur") && !Took("Rosa") && Hunt(EntryId.DalvaOnRosa)),
                 new Topic("Seu nome está riscado nesta folha.",
                     "Foi meu pai. Ele me mandou voltar pro barco. Que barco, cara? Eu moro aqui! E nem me chamou pelo nome.",
-                    EntryId.CaioSentAway, clue: "E11"),
+                    EntryId.CaioSentAway, clue: "E11", when: () => Took("Artur")),
+                new Topic("Seu nome está riscado nesta folha.",
+                    "Foi meu pai. Ele quer me pôr num barco antes do sol baixar. Que barco, cara? Eu moro aqui! Aí ele voltou, me chamou pelo nome e mandou eu almoçar. Quer dizer, gritou.",
+                    EntryId.CaioSentAway, clue: "E11", when: () => !Took("Artur")),
                 new Topic("Desculpa, mas o que você está fazendo aqui?",
                     "Nada! Quer dizer, dando comida pro lagarto. O rosa. Meu pai diz que é bobagem. Antes ele vinha comigo.",
                     EntryId.CaioLizard, when: () => !CarryingLizard && cinematics != null && cinematics.Events != null &&
@@ -106,11 +142,20 @@ namespace Freyja.Prototype
                 "Uma vez fui acudir a Bia, voltei e tinha acabado a farinha. Não levantei a voz. No dia seguinte a fila tinha regra.",
                 null, new Topic("O Nuno chamou a Rita pelo número da casa.",
                     "Primeiro: ele chama assim desde que pegou as listas. Segundo: em casa me chama de B2 quando quer ganhar discussão. Não ganha. Se ele mudasse, eu saberia antes da fila.",
-                    EntryId.LidiaOnNuno, when: () => Today(1) && !Cured(1) && Knows(EntryId.NunoNumbers)));
+                    EntryId.LidiaOnNuno, when: () => !Lost("Nuno Pires") && Hunt(EntryId.NunoNumbers)),
+                new Topic("O Nuno chamou a Rita pelo número da casa.",
+                    "Primeiro: isso é antigo. Segundo: hoje ele me chamou de “a senhora”. Terceiro: passou a noite em pé do lado da cama, me olhando. Não me pergunte o quarto.",
+                    EntryId.LidiaOnNuno, when: () => Lost("Nuno Pires") && Hunt(EntryId.NunoNumbers)));
             yield return Line("Bia Pires", "Bia", "Eu sou a Bia. Você é o que fala ou o que quase morreu? É pra eu pôr a boca certa no desenho.",
                 "Desculpa, mas como você reconhece um barco de longe?",
                 "Pela frente. De lado é fácil, tem o nome escrito. Eu gosto de saber antes, aí dá tempo de chamar a mãe. O de vocês eu não chamei, moço. Achei que era um pedaço de barco.",
-                "No desenho de vocês eu fiz três cabeças. A lápis. É mais fácil de apagar, se precisar.");
+                "No desenho de vocês eu fiz três cabeças. A lápis. É mais fácil de apagar, se precisar.",
+                null, new Topic("Seu pai esperou a gota com você hoje?",
+                    "Esperou. Só que a gota caiu e ele continuou olhando pra tábua. Falei “pai” três vezes, eu contei. Na quarta ele respondeu “bom dia”. Alto.",
+                    EntryId.BiaOnNuno, when: () => Lost("Nuno Pires") && Hunt(EntryId.NunoNumbers)),
+                new Topic("Seu pai esperou a gota com você hoje?",
+                    "Não. Tá escrevendo carta de desculpa pro seu Ivo. Já amassou nove! Esconde a décima no sapato e acha que eu não vi. Eu desenhei o sapato.",
+                    EntryId.BiaOnNuno, when: () => !Lost("Nuno Pires") && Hunt(EntryId.NunoNumbers)));
             yield return Line("Teresa Faria", "Teresa", "Teresa. Eu empresto livros. Você lê, meu bem? Não precisa responder, a sua cara já teve essa gentileza.",
                 "Dá tempo de ler antes de ir embora?",
                 "Um capítulo, meu bem, se você não mover os lábios. Eu marco a página e empresto o livro aberto ali à próxima pessoa. Minha filha Clara detesta. Ela é da opinião excêntrica de que história tem começo.",
@@ -135,7 +180,13 @@ namespace Freyja.Prototype
                 "Aí o Mauro me apareceu com duas mudas de limão. Uma pra cada um tentar. A dele morreu primeiro. Não conta que eu contei, doutor.",
                 null, new Topic("O que se faz com quem acorda sem ser quem é?",
                     "Tem um bicho rosa que acalma quem não é mais quem era, doutor. Na mão certa ele sossega. Na errada ele foge, e aí é correr atrás. De quem ele é? Bicho não é de ninguém. Nem doido.",
-                    EntryId.LizardCalms, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)));
+                    EntryId.LizardCalms, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)),
+                new Topic("Se é gente da vila, por que ninguém faz nada?",
+                    "Já contei, doutor. Riram. O dia em que acreditarem vai ser pior: vão amarrar o vizinho errado. Ontem o sol baixou e todo mundo se trancou com medo. Quem ficou de fora foi o homem do barco.",
+                    when: () => Hunt(EntryId.VillageBelief)),
+                new Topic("Quem pode ter acordado diferente hoje?",
+                    "A praga pega quem tá na rua quando o galo canta. Da ilhota eu conto lanterna, que cada um balança a sua de um jeito. Eram quatro: Artur, Rosa, Nuno e a Rita. Um entrou em casa sem ser quem era. Os outros três só têm segredo.",
+                    EntryId.FourOutside, when: () => Hunt(EntryId.VillageBelief)));
             yield return Line("Elisa Neves", "Elisa", "Senta. Come. Meu nome é Elisa. O seu você me diz depois, meu filho, que de barriga vazia todo mundo mente.",
                 "Como sabe quantos vidros guardar pra casa?",
                 "Conto quem dorme lá e ponho mais um, que o Joaquim mora na ilhota e gosta do figo com a casca inteira. Prova esse. Eu não perguntei se você quer, meu filho.",
@@ -222,14 +273,21 @@ namespace Freyja.Prototype
             yield return Line("Joana Nogueira", "Joana", "Entra, querido. Eu sou a Joana. Não repara na bagunça. Reparou, né? Tudo bem.",
                 "Dá pra saber quem chegou só pelo pedido?",
                 "Pelo jeito de partir o pão, querido. Minha filha, a Rita, tira o miolo e me dá a casca. Desde pequena. Não tô chateada, imagina. Eu gosto de casca. Aprendi a gostar.",
-                "Ela já tem dezessete anos e ainda guarda a casca pra mim. Quando a gente briga, larga em cima da mesa e bate a porta. Mas guarda.");
+                "Ela já tem dezessete anos e ainda guarda a casca pra mim. Quando a gente briga, larga em cima da mesa e bate a porta. Mas guarda.",
+                null, new Topic("A Rita está bem hoje?",
+                    "Hoje ela comeu o pão inteiro, querido. Com casca. Eu fiquei com a mão estendida. Ela olhou pra minha mão e disse “obrigada, senhora”. Não tô chateada, imagina. Eu tô com medo.",
+                    EntryId.JoanaOnRita, when: () => Lost("Rita Nogueira") && Hunt(EntryId.LuanaOnRita)),
+                new Topic("A Rita está bem hoje?",
+                    "Bateu a porta e largou a casca na mesa. Tá ótima, querido. Tá é fazendo lista de quem tava na rua na hora do grito, e senta em cima pra ninguém ler. Tem medo de achar o pai de alguém ali.",
+                    EntryId.JoanaOnRita, when: () => !Lost("Rita Nogueira") && Hunt(EntryId.LuanaOnRita)));
             yield return Line("Rita Nogueira", "Rita", "Três pessoas, um bote, zero compras. Rita. Eu reparo em tudo.",
                 "Você anota tudo? Tudo mesmo?",
                 "Só o preço. O resto fica na cabeça, que é de graça. Tem gente que baixa a voz e esquece que eu tô ali, a dois palmos, com o lápis na mão.",
                 "Quer um truque, zero compras? Para de escrever no meio da frase deles. Na mesma hora começam a escolher as palavras.",
                 null, new Topic("Notou alguém estranho hoje?",
                     "O seu Nuno passou e me chamou de L1. L1, zero compras. Como se eu fosse a casa. Anotado. Não o preço, a frase.",
-                    EntryId.NunoNumbers, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)));
+                    EntryId.NunoNumbers, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief))
+                    { Plain = "O Nuno me chamou de L1. É o número da casa. Pode levar o que quiser." });
             yield return Line("Inês Costa", "Ines", "Com licença. Põe a língua pra fora. Ótimo. Inês, enfermeira. Agora responde, olheira: vocês três tão bem?",
                 "Eu tô. O que eu preciso observar nos outros dois?",
                 "Pergunta a um de cada vez, a sós. Na frente dos amigos todo mundo responde “eu tô”, igualzinho a você agora. E olha a mão antes de olhar a cara.",
@@ -237,7 +295,13 @@ namespace Freyja.Prototype
             yield return Line("Marina Costa", "Marina", "Marina. Luz. Se tá claro, fui eu. Se tá escuro, foi o vento.",
                 "Qual você acende primeiro?",
                 "O da ponta. É o último que o pessoal vê quando vai embora. Se eu começar pelo largo, o barco sai no escuro. E ninguém volta pra reclamar.",
-                "A Inês me reconhece de longe. Diz que os outros pegam o caminho mais curto. Eu também pego. Não conta pra ela, campeão.");
+                "A Inês me reconhece de longe. Diz que os outros pegam o caminho mais curto. Eu também pego. Não conta pra ela, campeão.",
+                null, new Topic("Você viu a Rita hoje?",
+                    "Fui apagar o lampião da venda às cinco. Ela já tava no balcão, no escuro, atendendo ninguém. Eu não pisquei, campeão. Ela também não.",
+                    EntryId.MarinaOnRita, when: () => Lost("Rita Nogueira") && Hunt(EntryId.LuanaOnRita)),
+                new Topic("Você viu a Rita hoje?",
+                    "Vi. Me cobrou o pavio de março. Com juros. Tá ótima, campeão.",
+                    EntryId.MarinaOnRita, when: () => !Lost("Rita Nogueira") && Hunt(EntryId.LuanaOnRita)));
             yield return Line("Vítor Gomes", "Vitor", "Vítor. Vi você remar. Achei que era pedido de socorro.",
                 "Como o senhor sabe que é hora de voltar?",
                 "Meu filho, o André. Mudou a mão no remo duas vezes, o vento virou. … Que vento, marinheiro? Não tem vento.",

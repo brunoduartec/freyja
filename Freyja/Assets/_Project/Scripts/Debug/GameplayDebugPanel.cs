@@ -156,6 +156,11 @@ namespace Freyja.Diagnostics
                 Close();
                 opening.Play();
             }
+            GUILayout.Label("Possuído do Dia 1: " + Campaign.Possessed(1));
+            GUILayout.BeginHorizontal();
+            foreach (string suspect in Campaign.Suspects)
+                if (GUILayout.Button(suspect.Split(' ')[0])) Campaign.Cast(suspect);
+            GUILayout.EndHorizontal();
             if (cinematics != null && cinematics.Crabs != null && !cinematics.Crabs.Called &&
                 GUILayout.Button("Tomás na praia: caranguejos (243)"))
                 cinematics.MarkPlayed(cinematics.Crabs.Settings.After);

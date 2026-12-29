@@ -110,6 +110,7 @@ namespace Freyja.Prototype
         private ArrivalRain rain;
         private OutboardMotor motor, mooredMotor;
         private StormOar oar;
+        private const float BeforeDawn = 5.7f;
         private const float StormSeconds = 6.6f, OarCut = 3.55f;
         private static readonly Shot OarShot = new Shot
         {
@@ -273,13 +274,14 @@ namespace Freyja.Prototype
                    pad != null && (pad.buttonSouth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame);
         }
 
-        // O galo avança o calendário antes da contagem no cais.
+        // A morte da madrugada e o galo, que avança o calendário antes da contagem no cais.
         private void HandOver()
         {
             Dismantle();
             ReleaseSession();
             handedOver = true;
-            if (dawn.PlayDawn(true, AfterDawn, endInBlack: panels != null && panels.NoticeAnchor != null)) return;
+            bool pier = panels != null && panels.NoticeAnchor != null;
+            if (dawn.PlayDawn(true, AfterDawn, endInBlack: pier, death: true)) return;
             Debug.LogError("Abertura: o galo do amanhecer não pôde tocar.", this);
             Complete();
         }
@@ -338,6 +340,7 @@ namespace Freyja.Prototype
                 nilo.ResetTo(new Vector3(pier.x - .3f, pier.y + .04f, pier.z + 4.55f), Quaternion.Euler(0, 25, 0));
                 panels.GetComponent<FirstMissionGuide>()?.WaitAtPier();
             }
+            panels.Dialogue.RegisterArrivalDeath();
             panels.Dialogue.RegisterRescue();
             if (rain != null) rain.ClearAtLargo(panels.Player);
             Dismantle();
@@ -517,7 +520,8 @@ namespace Freyja.Prototype
 
         private void StartArrival()
         {
-            clock.PreviewHour = arrivalHour;
+            // Eles atracam ainda no escuro: é nessa hora que alguém grita na vila (spec 252).
+            clock.PreviewHour = Mathf.Min(arrivalHour, BeforeDawn);
             StartRain();
             if (lantern != null) lantern.enabled = true;
             hull.sharedMesh = damagedHull;

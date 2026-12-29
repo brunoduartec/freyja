@@ -25,7 +25,7 @@ namespace Freyja.Prototype
             RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo, CrabPlea, HatOrigin,
             RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch, ColdLunch, RibbonAtHome, CaioTired, CaioAdmits, VillageBelief, LizardCalms, NunoNumbers, LidiaOnNuno,
             DalvaOnRosa, CaioOnRosa, IvoOnVoice, OsvaldoHeardIvo, DudaOnSara, HelenaCovers, HelenaAdmits, DudaOnMauro, ElisaOnMauro, LuanaCovers,
-            LuanaAdmits, OsvaldoOnIvo
+            LuanaAdmits, OsvaldoOnIvo, SailorDeath, FourOutside, ArturOnRosa, BiaOnNuno, LuanaOnRita, JoanaOnRita, MarinaOnRita
         }
         private enum EntryKind { Depoimento, Observação }
 
@@ -221,13 +221,16 @@ namespace Freyja.Prototype
                 new Resident(nuno, "Nuno Pires", "RetratoNuno", "Nuno. Embarque é comigo. Desembarque é com o Artur. Reclamação… também é com o Artur.",
                     new Topic("Desculpa, mas e se o Breno ficar a bordo?",
                         "Tecnicamente, pode. É o que eu peço aos homens do barco de mantimentos: nem um pé no cais. Já levei prato de comida até a amurada, seu Nilo. Com guardanapo.",
-                        EntryId.Aboard, when: () => StoryDay == 1 && !NoticeRead),
+                        EntryId.Aboard, when: () => StoryDay == 1 && !NoticeRead)
+                        { Plain = "Tecnicamente, pode! Homem nenhum do barco de mantimentos desce no cais! Nem um pé! É a regra!" },
                     new Topic("Se o Ivo for embora, ainda ficam trinta e dois. Por que ele?",
                         "Fala baixo, seu Nilo. O nome dele já tava aí antes de vocês chegarem. A filha dele, a Luana, veio me pedir uma coisa. Não cabia na coluna. Pergunta pra ela.",
-                        EntryId.IvoListed, when: () => StoryDay == 1 && NoticeRead && !Knows(EntryId.Aboard)),
+                        EntryId.IvoListed, when: () => StoryDay == 1 && NoticeRead && !Knows(EntryId.Aboard))
+                        { Plain = "O nome dele já tava aí antes de vocês chegarem! A filha dele, a Luana, veio me pedir uma coisa. Eu não atendi. Pergunta pra ela!" },
                     new Topic("Quando sai o próximo barco?",
                         "Antes de o bebê nascer. O Artur e eu reservamos um lugar pro Ivo no barco do continente. Quer dizer, o Artur falou e eu segurei a caneta. A filha dele, a Luana, trabalha no salão comunitário, lá no largo.",
-                        EntryId.NextBoat, when: () => StoryDay == 1 && (NoticeRead || Knows(EntryId.Aboard))),
+                        EntryId.NextBoat, when: () => StoryDay == 1 && (NoticeRead || Knows(EntryId.Aboard)))
+                        { Plain = "Antes de o bebê nascer! O lugar do Ivo tá reservado no barco do continente! A filha dele, a Luana, trabalha no salão comunitário, lá no largo!" },
                     new Topic("O embarque do Ivo foi combinado quando?",
                         "Antes da tempestade. Tenho a data, tenho a hora, tenho até a cor da tinta. Reservei a passagem do Ivo sem saber que vocês vinham, seu Nilo. A filha dele, a Luana, veio me procurar no cais.",
                         EntryId.NextBoat, when: () => StoryDay is 2 or 3 && !Knows(EntryId.NextBoat) && !HasEntry("M07_Adiado"))),
@@ -244,6 +247,9 @@ namespace Freyja.Prototype
                         "Minha mãe, a Helena, tá grávida e quer o meu pai aqui no parto. Sabe o que vêm perguntar pra ela? A data do barco. E ele? Consertando a escadaria entre o largo e a igreja. Pra quem? Boa pergunta. Faz pra ele.",
                         EntryId.Helena, when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado"))
                         { Plain = "Minha mãe, a Helena, tá grávida. Ela queria o pai aqui no dia do parto. Agora só perguntam a data do barco. Ele anda consertando a escadaria entre o largo e a igreja." },
+                    new Topic("Alguém amanheceu estranho hoje?",
+                        "A Rita. Ela fechou o caderno quando eu cheguei e sentou em cima. Quem é que senta num caderno? E com que palavras eu pergunto isso pra ela?",
+                        EntryId.LuanaOnRita, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)),
                     new Topic("Por que ele fica mexendo na tira azul?",
                         "Pergunta pra ele. Ele vai te mostrar uma pedra. Quando alguém olha pra manga, ele cobre a tira com a mão. Quando acha que tá sozinho, fica alisando o pano. Ninguém me contou. Eu vi.",
                         EntryId.RibbonAtHome, clue: "TiraAzul", when: () => StoryDay <= Campaign.LastDay && !HasEntry("M07_Adiado"))

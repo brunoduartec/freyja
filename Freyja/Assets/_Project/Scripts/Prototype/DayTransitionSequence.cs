@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Freyja.Environment;
+using Freyja.Prototype.Cinematics;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
@@ -119,8 +120,18 @@ namespace Freyja.Prototype
             return true;
         }
 
+        // A morte da madrugada em que os três chegam (spec 252). Falas sobre a tela preta e o que o clarão mostra.
+        private const float ScreamAt = .5f, DoubtAt = 2.1f, AnswerAt = 3.7f, FlashAt = 5f;
+        private const string Doubt = "Isso foi gente?", Answer = "Foi.";
+        private const string SailorLabel = "Um marinheiro morreu";
+        private AudioSource scream;
+        private GameObject shadow;
+        private Material shadowInk, sailorCloth;
+        private float voices = -1f;
+
         /// <summary>Só o galo, a partir do escuro e sem "Novo dia": encerra a abertura do Dia 1 (spec 222).</summary>
-        public bool PlayDawn(bool possessed, Action onFinished = null, bool endInBlack = false)
+        /// <param name="death">Antes do galo, o grito e o marinheiro morto na vila (spec 252).</param>
+        public bool PlayDawn(bool possessed, Action onFinished = null, bool endInBlack = false, bool death = false)
         {
             if (!CanPlay) return false;
             HasVictim = false;
@@ -130,8 +141,85 @@ namespace Freyja.Prototype
             this.endInBlack = endInBlack;
             shade = 1f;
             labelAlpha = 0f;
-            StartCoroutine(RunDawn(possessed));
+            StartCoroutine(death ? RunArrivalDeath(possessed) : RunDawn(possessed));
             return true;
+        }
+
+        private IEnumerator RunArrivalDeath(bool possessed)
+        {
+            // Sem corpo cadastrado o grito ainda se ouve, e o dia segue.
+            bool staged = victims.Length > 0 && victims[0].Model != null && fallenPose != null && bodySpots.Length > 0;
+            yield return new WaitForSeconds(ScreamAt);
+            Scream();
+            for (voices = ScreamAt; voices < FlashAt; voices += Time.deltaTime) yield return null;
+            voices = -1f;
+            if (staged)
+            {
+                // O marinheiro ainda não tem modelo próprio: é o corpo de Raul, de bruços e com outra roupa.
+                Victim sailor = victims[0];
+                if (sailor.Skin != null) sailor.Skin = sailorCloth = new Material(sailor.Skin) { color = new Color(.42f, .5f, .62f) };
+                ShowBody(sailor);
+                StandOver(sailor.Model);
+                // Dois clarões: no primeiro há alguém de pé; no segundo, ninguém.
+                yield return Animate(.08f, t => shade = 1f - t * .85f);
+                yield return new WaitForSeconds(.5f);
+                yield return Animate(.12f, t => shade = .15f + t * .85f);
+                yield return new WaitForSeconds(.45f);
+                RemoveShadow();
+                yield return Animate(bodySeconds + fadeSeconds, t =>
+                {
+                    shade = 1f - Mathf.SmoothStep(0f, 1f, t * 4f) * .9f;
+                    if (pool != null) pool.transform.localScale = Vector3.one * Mathf.Lerp(.6f, 1f, t);
+                });
+                yield return Animate(fadeSeconds * .6f, t => shade = Mathf.Max(shade, t));
+                RemoveBody();
+            }
+            cardTop = .4f;
+            label = SailorLabel;
+            yield return Animate(fadeSeconds * .5f, t => labelAlpha = t);
+            yield return new WaitForSeconds(deathCardSeconds);
+            yield return Animate(fadeSeconds * .5f, t => labelAlpha = 1f - t);
+            yield return RunDawn(possessed);
+        }
+
+        private void Scream()
+        {
+            var clip = Resources.Load<AudioClip>("Hotel248/Grito");
+            if (clip == null) return;
+            if (scream == null)
+            {
+                scream = gameObject.AddComponent<AudioSource>();
+                scream.playOnAwake = false;
+                scream.spatialBlend = 0f;
+            }
+            scream.PlayOneShot(clip, .8f * Freyja.Audio.FreyjaAudio.EffectsVolume);
+        }
+
+        // Uma silhueta sem rosto ao lado do corpo. Não pode parecer nenhum dos suspeitos.
+        private void StandOver(GameObject model)
+        {
+            Transform spot = body.transform;
+            Vector3 side = Quaternion.LookRotation(Vector3.ProjectOnPlane(bodyCameraOffset, Vector3.up)) * new Vector3(.35f, 0f, -1.1f);
+            Vector3 place = BloodPool.OnGround(spot.position + spot.rotation * side, spot.position.y, session.CameraRig.ObstacleMask);
+            Vector3 toward = Vector3.ProjectOnPlane(spot.position - place, Vector3.up);
+            shadow = Instantiate(model, place, toward.sqrMagnitude > .01f ? Quaternion.LookRotation(toward) : spot.rotation);
+            shadow.name = "Vulto";
+            shadowInk = new Material(blood != null ? blood : victims[0].Skin) { color = Color.black, mainTexture = null };
+            foreach (Renderer part in shadow.GetComponentsInChildren<Renderer>()) part.sharedMaterial = shadowInk;
+            Animator animator = shadow.GetComponentInChildren<Animator>();
+            animator.runtimeAnimatorController = Resources.Load<RuntimeAnimatorController>("Hotel248/Elenco");
+            animator.applyRootMotion = false;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.Rebind();
+            animator.Update(0f);
+        }
+
+        private void RemoveShadow()
+        {
+            if (shadow != null) Destroy(shadow);
+            if (shadowInk != null) Destroy(shadowInk);
+            shadow = null;
+            shadowInk = null;
         }
 
         /// <summary>Pula o que falta do galo e entrega o mesmo estado final. Vale só na abertura.</summary>
@@ -140,6 +228,11 @@ namespace Freyja.Prototype
             if (!IsPlaying || !dawnOnly) return;
             StopAllCoroutines();
             if (voice != null) voice.Stop();
+            if (scream != null) scream.Stop();
+            voices = -1f;
+            labelAlpha = 0f;
+            if (body != null) shade = 1f;
+            RemoveBody();
             StartCoroutine(Finish());
         }
 
@@ -344,6 +437,9 @@ namespace Freyja.Prototype
 
         private void RemoveBody()
         {
+            RemoveShadow();
+            if (sailorCloth != null) Destroy(sailorCloth);
+            sailorCloth = null;
             if (bodyGraph.IsValid()) bodyGraph.Destroy();
             BloodPool.Remove(pool);
             pool = null;
@@ -391,6 +487,7 @@ namespace Freyja.Prototype
             IsPlaying = false;
             finished = null;
             shade = labelAlpha = 0f;
+            voices = -1f;
         }
 
         private void OnGUI()
@@ -399,6 +496,11 @@ namespace Freyja.Prototype
             GUI.depth = -100;
             if (shade > 0f)
                 IslandUiArt.Fill(new Rect(0f, 0f, Screen.width, Screen.height), new Color(Night.r, Night.g, Night.b, shade));
+            if (voices >= 0f)
+            {
+                CinematicSubtitles.Draw("Breno", Doubt, voices - DoubtAt, 1.4f);
+                CinematicSubtitles.Draw("Lara", Answer, voices - AnswerAt, 1.2f);
+            }
             if (labelAlpha <= 0f) return;
 
             card ??= new GUIStyle { font = IslandUiArt.Serif, alignment = TextAnchor.MiddleCenter };
