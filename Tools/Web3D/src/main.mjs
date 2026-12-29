@@ -1,0 +1,643 @@
+// Página: carrega modelos, lê toque e teclado, move a câmera e mostra conversas, caderno e mapa.
+import * as THREE from 'three';
+import { GLTFLoader } from '../vendor/GLTFLoader.js';
+import { Game } from './game.mjs';
+import { HOUSES, LIZARD, PIER, PLACES, colliders, free, ground, height, postings } from './layout.mjs';
+import { World, flatten, tint } from './world.mjs';
+import { Actor, Companion, Lizard, Resident, sampleClip } from './actors.mjs';
+
+const $ = id => document.getElementById(id);
+const make = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children.filter(Boolean)); return node; };
+const DAYS = [null, 'Dia 1 · O caderno do cais', 'Dia 2 · A voz na escola', 'Dia 3 · A mala no cais'];
+let pixel = 1.6;
+const KEY = 'freyja3d';
+
+const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: false, powerPreference: 'high-performance' });
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.BasicShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(52, 1, .1, 260);
+const resize = () => {
+  const w = innerWidth, h = innerHeight;
+  renderer.setPixelRatio(1 / pixel);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w < h ? 62 : 48;
+  camera.updateProjectionMatrix();
+};
+addEventListener('resize', resize);
+resize();
+
+// Modelos -----------------------------------------------------------------
+const cache = new Map(), loader = new GLTFLoader();
+// Texturas por <img>: a página hospedada pode recusar fetch de blob:, que é o caminho padrão do carregador.
+loader.register(parser => { parser.textureLoader = new THREE.TextureLoader(parser.options.manager); return { name: 'textura-por-imagem' }; });
+let wanted = 0, ready = 0;
+const progress = () => { $('bar').value = wanted ? ready / wanted : 0; $('load').textContent = `Carregando a ilha: ${ready} de ${wanted} modelos`; };
+async function load(names) {
+  await Promise.all(names.map(async name => {
+    if (cache.has(name)) return;
+    wanted += 1; progress();
+    const gltf = await loader.loadAsync(`models/${name}.glb`);
+    flatten(gltf.scene);
+    cache.set(name, gltf);
+    ready += 1; progress();
+  }));
+}
+const SCENERY = [...new Set(HOUSES.map(h => h[0])), 'chafariz', 'pier', 'bote', 'barco', 'pine', 'cypress'];
+
+// Estado da cena ----------------------------------------------------------
+let world, samples, player, lizard, companions = [], residents = new Map(), extras = [];
+let game = null, dayNumber = 1, places = {}, data = null;
+let mode = 'title'; // title, walk, talk, sheet, end
+let near = null, talkTo = null, trail = [], yaw = 0, pitch = .3, dragged = 0, leads = [], stage = null, fresh = false;
+let saved = null;
+
+const store = {
+  read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
+  write(value) { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* sem armazenamento: joga sem continuar depois */ } },
+};
+const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), at: [player.x, player.z], yaw } : saved;
+const keep = () => store.write(saved = snapshot());
+
+async function start(number, from = null) {
+  $('days').querySelectorAll('button').forEach(b => { b.disabled = true; });
+  $('load').hidden = $('bar').hidden = false;
+  const response = await fetch(`data/case-dia${number}.json`);
+  data = await response.json();
+  await load(data.characters.map(c => c.id));
+  dayNumber = number;
+  game = new Game(data, { saved: from?.game });
+  for (const r of residents.values()) scene.remove(r.group);
+  residents = new Map();
+  const posts = postings(data, number);
+  for (const c of data.characters) {
+    const resident = new Resident(c.id, cache.get(c.id), samples, posts[c.id]);
+    residents.set(c.id, resident);
+    scene.add(resident.group);
+  }
+  places = Object.fromEntries([...new Set(data.interactions.filter(i => i.point).map(i => i.point.label))].map(label => [label, PLACES[label]]));
+  setMarkers();
+  player.place(...(from?.at ?? [6, 32]));
+  yaw = from?.yaw ?? Math.PI;
+  player.turn(yaw);
+  trail = [[player.x, player.z]];
+  companions.forEach((c, i) => { c.group.visible = true; c.place(player.x + (i ? .9 : -.9), player.z + 1.2); c.turn(yaw); });
+  lizard.group.visible = false;
+  stage = null;
+  fresh = false;
+  $('title').hidden = true;
+  $('hud').hidden = false;
+  mode = 'walk';
+  refresh();
+  if (from) keep();
+  else opening();
+}
+
+function opening() {
+  mode = 'sheet';
+  sheet(DAYS[dayNumber], [
+    make('p', { textContent: data.introduction }),
+    make('p', { textContent: data.scenarios[0].opening }),
+    make('p', { className: 'note', textContent: 'Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. Perguntar e examinar gastam a luz do dia. O losango rosa mostra onde há uma pista a seguir.' }),
+  ], make('button', { className: 'main', textContent: 'Descer do bote', onclick: closeSheet }));
+}
+
+// Losangos sobre os lugares.
+const markers = new Map();
+function setMarkers() {
+  for (const m of markers.values()) scene.remove(m);
+  markers.clear();
+  for (const [label, [x, z]] of Object.entries(places)) {
+    const m = new THREE.Mesh(new THREE.OctahedronGeometry(.24), new THREE.MeshBasicMaterial({ color: '#fff4df' }));
+    m.position.set(x, ground(x, z) + 2, z);
+    scene.add(m);
+    markers.set(label, m);
+  }
+}
+
+// Relógio, objetivo e pistas ----------------------------------------------
+function refresh() {
+  const total = data.clock.actions, left = game.day.remaining;
+  const minutes = 8 * 60 + Math.round((total - left) / total * 600 / 5) * 5;
+  $('hour').textContent = `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}`;
+  $('light').firstElementChild.style.width = `${left / total * 100}%`;
+  $('left').textContent = left === 1 ? 'resta 1 ação' : `restam ${left} ações`;
+  const { text, hint } = game.objective();
+  leads = game.leads();
+  $('goal').textContent = game.holding ? 'Entregue o lagarto a quem mudou.' : game.lizardOut() ? `O lagarto está por perto: ${LIZARD[data.caterpillar.location]}.` : text;
+  $('hint').textContent = hint ?? leads.map(l => l.text).slice(-2).join(' ');
+  $('fresh').hidden = !fresh;
+  for (const [label, m] of markers) {
+    m.visible = game.topics({ type: 'place', id: label }).length > 0;
+    m.material.color.set(leads.some(l => l.target.id === label) ? '#ff6f8b' : '#fff4df');
+  }
+  if (game.lizardOut() && !lizard.group.visible) lizard.appear(PLACES[LIZARD[data.caterpillar.location]]);
+  if (game.holding) hold();
+}
+function hold() {
+  lizard.group.visible = true;
+  lizard.goal = null;
+}
+let toastTimer;
+function toast(text, time = 2600) {
+  $('toast').textContent = text;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, time);
+}
+
+// Conversa ----------------------------------------------------------------
+function openTalk(target) {
+  talkTo = target;
+  mode = 'talk';
+  $('talk').hidden = false;
+  $('hud').hidden = true;
+  $('toast').hidden = true;
+  $('who').textContent = target.type === 'character' ? game.person(target.id).name : target.id;
+  topics();
+}
+function topics() {
+  const list = game.topics(talkTo).sort((a, b) => a.done - b.done), box = $('say');
+  if (talkTo.type === 'place' && !list.length) return closeTalk();
+  const nodes = [];
+  if (game.holding && talkTo.type === 'character') nodes.push(make('button', { className: 'row give', textContent: 'Entregar o lagarto', onclick: giving }));
+  for (const topic of list) nodes.push(make('button', { className: `row${topic.done ? ' done' : ''}`, onclick: () => speak(topic.id) },
+    make('span', { textContent: topic.show ? `Mostrar: ${topic.show}` : topic.title }),
+    make('small', { textContent: topic.done ? 'já ouvido' : topic.free ? 'sem custo' : '1 ação' })));
+  if (!list.length) nodes.push(make('p', { className: 'note', textContent: 'Por enquanto não há o que perguntar aqui.' }));
+  box.replaceChildren(...nodes);
+  box.scrollTop = 0;
+}
+function speak(id) {
+  if (game.begin(id)) say();
+}
+function say() {
+  const line = game.next();
+  refresh();
+  keep();
+  if (!line) {
+    if (game.day.remaining <= 0) { closeTalk(); return finish(); }
+    return topics();
+  }
+  if (line.clues.length) fresh = true;
+  const button = make('button', { className: 'main', textContent: line.last ? 'Concluir' : 'Continuar', onclick: say });
+  $('say').replaceChildren(
+    make('p', { className: 'who', textContent: line.speaker }),
+    make('p', { className: 'line', textContent: line.text }),
+    ...line.clues.map(c => make('p', { className: 'clue' }, make('b', { textContent: `Pista: ${c.title}` }))),
+    button);
+  $('say').scrollTop = 0;
+  button.focus({ preventScroll: true });
+}
+function closeTalk() {
+  // Sair no meio da fala ainda registra o que faltava ouvir: a ação já foi paga.
+  while (game.open) if (game.next()?.clues.length) fresh = true;
+  $('talk').hidden = true;
+  $('hud').hidden = false;
+  talkTo = null;
+  mode = 'walk';
+  refresh();
+  keep();
+  if (game.day.remaining <= 0) finish();
+}
+$('leave').onclick = closeTalk;
+
+// Telas cheias ------------------------------------------------------------
+function sheet(title, body, foot) {
+  const box = $('sheet');
+  box.className = '';
+  box.replaceChildren(make('div', {},
+    make('div', { className: 'top' }, make('h2', { textContent: title }), make('button', { className: 'close', ariaLabel: 'Fechar', textContent: '×', onclick: closeSheet })),
+    ...body.filter(Boolean), foot && make('div', { className: 'foot' }, foot)));
+  box.hidden = false;
+  box.scrollTop = 0;
+}
+function closeSheet() {
+  $('sheet').hidden = true;
+  mode = talkTo ? 'talk' : 'walk';
+  if (!talkTo) { refresh(); keep(); }
+}
+function pieces(picked, limit, changed) {
+  return game.clues().map(clue => {
+    const node = make('button', { className: `piece${game.refuted(clue.id) ? ' false' : ''}`, ariaPressed: String(picked.has(clue.id)) },
+      make('b', { textContent: clue.title }), make('span', { textContent: clue.description }),
+      make('small', { textContent: `${clue.nature === 'testimony' ? 'Depoimento' : 'Observação'} · ${clue.source.label}${game.refuted(clue.id) ? ' · desmentida por outra pista' : ''}` }));
+    node.onclick = () => {
+      if (picked.has(clue.id)) picked.delete(clue.id);
+      else { if (picked.size >= limit) picked.delete([...picked][0]); picked.add(clue.id); }
+      node.parentElement.querySelectorAll('.piece').forEach((n, i) => { n.ariaPressed = String(picked.has(game.clues()[i].id)); });
+      changed();
+    };
+    return node;
+  });
+}
+function notebook() {
+  mode = 'sheet';
+  fresh = false;
+  const picked = new Set(), result = make('p', { textContent: 'Marque duas pistas para confrontar.' });
+  const button = make('button', { className: 'main', disabled: true, textContent: 'Confrontar', onclick: () => { result.textContent = game.compare(...picked); } });
+  sheet('Caderno', [
+    make('h3', { textContent: `Pistas (${game.clues().length})` }),
+    ...pieces(picked, 2, () => { button.disabled = picked.size !== 2; result.textContent = 'Marque duas pistas para confrontar.'; }),
+    leads.length && make('h3', { textContent: 'Para seguir' }), ...leads.map(l => make('p', { className: 'note', textContent: l.text })),
+  ], make('div', {}, result, button));
+}
+function giving() {
+  mode = 'sheet';
+  const person = game.person(talkTo.id), picked = new Set(), note = make('p');
+  const update = () => { note.textContent = game.supported(person.id, [...picked]) ? 'As pistas marcadas sustentam sua escolha.' : `Sem sustentação ainda: será um palpite. Errar custa ${data.clock.wrongDeliveryCost} ações.`; };
+  update();
+  sheet(`Entregar a ${person.name.split(' ')[0]}?`, [
+    make('p', { textContent: `Marque o que mostra que ${person.name} deixou de ser quem era.` }), ...pieces(picked, 9, update),
+  ], make('div', {}, note, make('button', { className: 'main', textContent: 'Entregar o lagarto', onclick: () => deliverTo(person, [...picked]) })));
+}
+function deliverTo(person, evidence) {
+  const result = game.give(person.id, evidence);
+  $('sheet').hidden = true;
+  $('talk').hidden = true;
+  $('hud').hidden = false;
+  talkTo = null;
+  mode = 'walk';
+  if (!result.correct) lizard.group.visible = false;
+  refresh();
+  keep();
+  if (game.day.over || game.day.remaining <= 0) return finish(result);
+  toast(`${person.name.split(' ')[0]} não era a pessoa. ${result.feedback}`, 4200);
+}
+
+function finish() {
+  const end = game.settle() ?? game.sunset;
+  if (!end) return;
+  mode = 'end';
+  $('hud').hidden = true;
+  const cured = end.outcome === 'cured', person = residents.get(cured ? data.possessed : end.victim);
+  stage = cured ? person : 'night';
+  if (cured) { lizard.group.visible = true; lizard.goal = null; } else { if (person) person.group.visible = false; lizard.group.visible = false; }
+  const last = [...game.log.events].reverse().find(e => e.type === 'deliver' && e.correct);
+  const wrong = game.day.wrongDeliveries;
+  const proof = cured ? (last?.result === 'sustentada' ? 'Você provou a escolha com as pistas. ' : 'Foi um palpite, sem pistas que o sustentassem. ') : `Quem tinha mudado era ${game.person(data.possessed).name}. `;
+  const erros = wrong === 1 ? ' e 1 entrega errada' : wrong ? ` e ${wrong} entregas erradas` : '';
+  const actions = [];
+  if (dayNumber < 3) actions.push(make('button', { className: 'main', textContent: `Seguir para o Dia ${dayNumber + 1}`, onclick: () => again(dayNumber + 1) }));
+  actions.push(make('button', { className: actions.length ? 'plain' : 'main', textContent: `Recomeçar o Dia ${dayNumber}`, onclick: () => again(dayNumber) }));
+  const copy = make('button', { className: 'plain', textContent: 'Copiar registro da partida', onclick: async () => {
+    try { await navigator.clipboard.writeText(game.report()); copy.textContent = 'Registro copiado'; } catch { copy.textContent = 'Este aparelho não deixou copiar'; }
+  } });
+  $('sheet').className = 'see';
+  $('sheet').replaceChildren(make('div', { id: 'end' },
+    make('h2', { textContent: cured ? 'O sol ainda está no céu.' : 'O sol se põe.' }), make('p', { textContent: end.text }),
+    make('p', { className: 'note', textContent: `${proof}${game.clues().length} pistas reunidas${erros}.` }), ...actions, copy));
+  $('sheet').hidden = false;
+  keep();
+  record();
+}
+function again(number) {
+  $('sheet').hidden = true;
+  $('title').hidden = false;
+  start(number).catch(fail);
+}
+// Guarda a partida terminada no banco da página, quando ele existe, para revisar o teste depois.
+async function record() {
+  try {
+    const db = await window.claude?.use?.('db');
+    await db?.doc(`sessoes/d${dayNumber}-${game.day.seed}`).set({ savedAt: new Date().toString(), session: game.report() });
+  } catch { /* sem permissão: o botão de copiar continua valendo */ }
+}
+
+// Mapa --------------------------------------------------------------------
+const MAP = { x: -50, z: -36, w: 100, d: 80 };
+let mapBase;
+function drawBase() {
+  mapBase = make('canvas', { width: 200, height: 160 });
+  const g = mapBase.getContext('2d');
+  for (let i = 0; i < 200; i++) for (let j = 0; j < 160; j++) {
+    const x = MAP.x + i / 2, z = MAP.z + j / 2;
+    g.fillStyle = height(x, z) < .1 ? '#3f9cab' : tint(x, z);
+    g.fillRect(i, j, 1, 1);
+  }
+  g.fillStyle = '#a0713f';
+  g.fillRect((PIER.x0 - MAP.x) * 2, (PIER.z0 - MAP.z) * 2, (PIER.x1 - PIER.x0) * 2, 40);
+  g.fillStyle = '#cf5a35';
+  for (const c of colliders.slice(0, HOUSES.length)) g.fillRect((c.x - c.hw - MAP.x) * 2, (c.z - c.hd - MAP.z) * 2, c.hw * 4, c.hd * 4);
+}
+const spots = () => [
+  ...data.characters.filter(c => game.state.aliveSources.includes(c.id)).map(c => ({ name: c.name.split(' ')[0], x: residents.get(c.id).x, z: residents.get(c.id).z, lead: leads.some(l => l.target.id === c.id) })),
+  ...Object.entries(places).filter(([label]) => game.topics({ type: 'place', id: label }).length).map(([label, [x, z]]) => ({ name: label, x, z, place: true, lead: leads.some(l => l.target.id === label) })),
+  ...(game.lizardOut() ? [{ name: 'Lagarto', x: lizard.x, z: lizard.z, lead: true }] : []),
+];
+function minimap() {
+  const g = $('map').getContext('2d'), k = 96 / MAP.w, at = p => [(p.x - MAP.x) * k, (p.z - MAP.z) * k];
+  g.drawImage(mapBase, 0, 0, 96, 77);
+  for (const p of spots()) { g.fillStyle = p.lead ? '#ff4f76' : p.place ? '#fff4df' : '#232547'; const [x, y] = at(p), s = p.lead ? 5 : 3; g.fillRect(x - s / 2, y - s / 2, s, s); }
+  const [x, y] = at(player);
+  g.save(); g.translate(x, Math.min(74, y)); g.rotate(-player.yaw); g.fillStyle = '#ffdf6b'; g.strokeStyle = '#232547';
+  g.beginPath(); g.moveTo(0, 6); g.lineTo(4, -4); g.lineTo(-4, -4); g.closePath(); g.fill(); g.stroke(); g.restore();
+}
+function bigMap() {
+  mode = 'sheet';
+  const box = make('div', { id: 'bigmap' });
+  const canvas = make('canvas', { width: 200, height: 160 });
+  canvas.getContext('2d').drawImage(mapBase, 0, 0);
+  const g = canvas.getContext('2d');
+  for (const s of spots()) { g.fillStyle = s.lead ? '#ff4f76' : s.place ? '#fff4df' : '#232547'; g.fillRect((s.x - MAP.x) * 2 - 1.5, (s.z - MAP.z) * 2 - 1.5, 3, 3); }
+  box.append(canvas);
+  const used = [];
+  const label = (p, className) => {
+    const s = make('span', { textContent: p.name, className });
+    // Rótulos vizinhos descem um degrau para não se cobrirem.
+    let left = Math.min(88, Math.max(12, (p.x - MAP.x) / MAP.w * 100)), top = Math.min(95, (p.z - MAP.z) / MAP.d * 100);
+    const half = p.name.length * 1.05 + 2;
+    const base = top, clash = () => used.some(u => Math.abs(u.left - left) < u.half + half && Math.abs(u.top - top) < 6.6);
+    for (let i = 1; i < 20 && (clash() || top > 96 || top < 3); i++) top = base + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 6.7;
+    used.push({ left, top, half });
+    s.style.left = `${left}%`; s.style.top = `${top}%`;
+    box.append(s);
+  };
+  spots().filter(p => p.lead).forEach(p => label(p, 'lead'));
+  label({ name: 'Nilo', x: player.x, z: player.z }, 'you');
+  const rest = spots().filter(p => !p.lead).map(p => p.name).join(', ');
+  sheet('Mapa', [box, make('h3', { textContent: 'Para seguir' }), ...leads.map(l => make('p', { className: 'note', textContent: l.text })), make('h3', { textContent: 'Também na ilha' }), make('p', { className: 'note', textContent: `${rest}.` })]);
+}
+$('map').onclick = bigMap;
+$('map').onkeydown = e => { if (e.key === 'Enter') bigMap(); };
+$('book').onclick = notebook;
+$('objective').onclick = () => { $('objective').ariaExpanded = String($('objective').ariaExpanded !== 'true'); };
+
+// Toque e teclado ---------------------------------------------------------
+const stick = { id: null, x: 0, y: 0, dx: 0, dy: 0 }, look = { id: null, x: 0, y: 0 }, keys = new Set();
+const view = $('view');
+view.addEventListener('pointerdown', e => {
+  if (mode !== 'walk') return;
+  view.setPointerCapture(e.pointerId);
+  if (e.pointerType !== 'mouse' && e.clientX < innerWidth * .5 && stick.id === null) {
+    Object.assign(stick, { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 });
+    Object.assign($('stick').style, { left: `${Math.max(4, e.clientX - 58)}px`, top: `${Math.min(innerHeight - 120, e.clientY - 58)}px`, bottom: 'auto' });
+  } else if (look.id === null) Object.assign(look, { id: e.pointerId, x: e.clientX, y: e.clientY });
+});
+view.addEventListener('pointermove', e => {
+  if (e.pointerId === stick.id) {
+    const dx = e.clientX - stick.x, dy = e.clientY - stick.y, d = Math.hypot(dx, dy), k = Math.min(1, d / 48) / (d || 1);
+    stick.dx = dx * k; stick.dy = dy * k;
+    $('stick').firstElementChild.style.transform = `translate(${stick.dx * 42}px,${stick.dy * 42}px)`;
+  } else if (e.pointerId === look.id) {
+    yaw -= (e.clientX - look.x) * .0075;
+    pitch = Math.min(.95, Math.max(.06, pitch + (e.clientY - look.y) * .005));
+    look.x = e.clientX; look.y = e.clientY;
+    dragged = 1.6;
+  }
+});
+const release = e => {
+  if (e.pointerId === stick.id) { stick.id = null; stick.dx = stick.dy = 0; $('stick').removeAttribute('style'); $('stick').firstElementChild.style.transform = ''; }
+  if (e.pointerId === look.id) look.id = null;
+};
+view.addEventListener('pointerup', release);
+view.addEventListener('pointercancel', release);
+addEventListener('blur', () => keys.clear());
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+addEventListener('keydown', e => {
+  const key = e.key.toLowerCase();
+  if (mode === 'walk') {
+    keys.add(key);
+    if (key.startsWith('arrow')) e.preventDefault();
+    if (key === 'e' && near) act();
+    if (key === 'c') notebook();
+    if (key === 'm') bigMap();
+  } else if (key === 'escape') { if (mode === 'talk') closeTalk(); else if (mode === 'sheet') closeSheet(); }
+});
+function input() {
+  const k = (...names) => names.some(n => keys.has(n)) ? 1 : 0;
+  let x = stick.dx + k('d', 'arrowright') - k('a', 'arrowleft'), y = stick.dy + k('s', 'arrowdown') - k('w', 'arrowup');
+  const d = Math.hypot(x, y);
+  if (d < .12) return { x: 0, y: 0, d: 0 };
+  const slow = keys.has('shift') ? .45 : 1;
+  return { x: x / d, y: y / d, d: Math.min(1, d) * slow };
+}
+
+function findNear() {
+  let best = null;
+  const offer = (target, x, z, reach, text) => {
+    const d = Math.hypot(player.x - x, player.z - z) / reach;
+    if (d < 1 && (!best || d < best.d)) best = { ...target, d, text };
+  };
+  if (game.lizardOut() && lizard.group.visible) offer({ type: 'lizard' }, lizard.x, lizard.z, 1.7, 'Pegar o lagarto');
+  if (best) return best;
+  for (const [id, r] of residents) if (r.group.visible) offer({ type: 'character', id }, r.x, r.z, 2.6, `Falar com ${game.person(id).name.split(' ')[0]}`);
+  for (const [id, [x, z]] of Object.entries(places)) if (markers.get(id).visible) offer({ type: 'place', id }, x, z, 2.6, `Examinar: ${id}`);
+  return best;
+}
+function act() {
+  if (!near) return;
+  if (near.type !== 'lizard') return openTalk(near);
+  if (!game.catchLizard()) return;
+  toast('Você pegou o lagarto. Agora decida a quem entregar.', 3600);
+  refresh();
+  keep();
+  if (game.day.remaining <= 0) finish();
+}
+$('act').onclick = act;
+
+// Câmera e nomes ----------------------------------------------------------
+const eye = new THREE.Vector3(), aim = new THREE.Vector3(), goalEye = new THREE.Vector3(), goalAim = new THREE.Vector3();
+let snap = true;
+function clearDistance(from, dir, wantedDistance) {
+  for (let d = .8; d < wantedDistance; d += .25) {
+    const x = from.x + dir.x * d, y = from.y + dir.y * d, z = from.z + dir.z * d;
+    if (y < ground(x, z) + .3 || colliders.some(c => c.hw && y < height(c.x, c.z) + c.h && Math.abs(x - c.x) < c.hw + .35 && Math.abs(z - c.z) < c.hd + .35)) return Math.max(.8, d - .3);
+  }
+  return wantedDistance;
+}
+const dir = new THREE.Vector3();
+function portrait(actor, toward, low) {
+  // Rosto na metade de cima da tela: o painel ocupa a de baixo.
+  const y = actor.group.position.y + actor.tall, d = camera.aspect < 1 ? 2.5 : 2.2;
+  dir.set(Math.sin(toward), 0, Math.cos(toward));
+  goalEye.set(actor.x, y - .1, actor.z).addScaledVector(dir, d);
+  goalEye.y = Math.max(goalEye.y, ground(goalEye.x, goalEye.z) + .5);
+  goalAim.set(actor.x, y - low, actor.z);
+}
+// Celular deitado: o painel fica à direita e a cena desliza para a esquerda.
+const sideways = () => innerHeight <= 480 && innerWidth > innerHeight;
+let shift = 0;
+function film(dt) {
+  const side = sideways() && (mode === 'talk' || mode === 'end') ? 1 : 0;
+  if (side !== shift) {
+    shift = side;
+    if (side) camera.setViewOffset(innerWidth, innerHeight, innerWidth * .26, 0, innerWidth, innerHeight);
+    else camera.clearViewOffset();
+  }
+  player.body.visible = true;
+  companions.forEach(c => { c.body.visible = true; });
+  if (mode === 'title') {
+    const a = performance.now() / 24000;
+    goalEye.set(Math.sin(a) * 24, 13, 6 + Math.cos(a) * 26);
+    goalAim.set(0, 3, 0);
+    if (goalEye.distanceTo(eye) > 30) snap = true;
+  } else if (stage === 'night') {
+    goalEye.set(9, height(9, 10) + 5, 11);
+    goalAim.set(0, 2.2, -2);
+  } else if (stage) {
+    portrait(stage, stage.yaw + .35, sideways() ? .72 : 1.35);
+    player.body.visible = false;
+    companions.forEach(c => { c.body.visible = false; });
+  } else if (talkTo?.type === 'character') {
+    const r = residents.get(talkTo.id);
+    portrait(r, Math.atan2(player.x - r.x, player.z - r.z) + .3, .72);
+    player.body.visible = false;
+    companions.forEach(c => { c.body.visible = false; });
+  } else {
+    const slope = talkTo ? .45 : pitch;
+    dir.set(-Math.sin(yaw) * Math.cos(slope), Math.sin(slope), -Math.cos(yaw) * Math.cos(slope));
+    goalAim.set(player.x, player.group.position.y + 1.45, player.z);
+    const d = clearDistance(goalAim, dir, camera.aspect < 1 ? 6.4 : 5.6);
+    goalEye.copy(goalAim).addScaledVector(dir, d);
+    if (d < 1.4) player.body.visible = false;
+    companions.forEach(c => { if (Math.hypot(c.x - goalEye.x, c.z - goalEye.z) < 1.3) c.body.visible = false; });
+  }
+  const k = snap ? 1 : 1 - Math.exp(-dt * (mode === 'walk' ? 14 : 6));
+  snap = false;
+  eye.lerp(goalEye, k);
+  aim.lerp(goalAim, k);
+  camera.position.copy(eye);
+  camera.lookAt(aim);
+}
+const tags = new Map(), point = new THREE.Vector3();
+function names() {
+  const show = new Set();
+  const tag = (id, text, x, y, z, reach, className) => {
+    const d = Math.hypot(x - player.x, z - player.z);
+    if (d > reach) return;
+    point.set(x, y, z).project(camera);
+    if (point.z > 1 || Math.abs(point.x) > 1.05 || Math.abs(point.y) > 1 || (1 - point.y) / 2 * innerHeight < 118) return;
+    let node = tags.get(id);
+    if (!node) { node = make('span'); $('names').append(node); tags.set(id, node); }
+    if (node.textContent !== text) node.textContent = text;
+    if (node.className !== className) node.className = className;
+    node.style.transform = `translate(${((point.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - point.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-100%)`;
+    show.add(id);
+  };
+  if (mode === 'walk') {
+    for (const [id, r] of residents) if (r.group.visible) { const lead = leads.some(l => l.target.id === id); tag(id, game.person(id).name.split(' ')[0], r.x, r.group.position.y + r.tall + .22, r.z, lead ? 26 : 11, lead ? 'lead' : ''); }
+    for (const [id, [x, z]] of Object.entries(places)) if (markers.get(id).visible) { const lead = leads.some(l => l.target.id === id); tag(`p:${id}`, id, x, ground(x, z) + 2.5, z, lead ? 40 : 14, lead ? 'place lead' : 'place'); }
+    if (game.lizardOut()) tag('lizard', 'Lagarto', lizard.x, lizard.group.position.y + .7, lizard.z, 30, 'lead');
+  }
+  for (const [id, node] of tags) node.hidden = !show.has(id);
+}
+
+// Laço --------------------------------------------------------------------
+let before = performance.now(), ticks = 0, slow = 0, level = 0;
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - before) / 1000);
+  before = now;
+  if (!world || document.hidden) return;
+  ticks += 1;
+  // Aparelho lento: primeiro pixels maiores, depois sem sombras.
+  if (mode === 'walk') slow = slow * .97 + (dt > .04 ? .03 : 0);
+  if (slow > .7 && level < 2) { level += 1; slow = 0; if (level === 1) { pixel = 2.3; resize(); } else world.sun.castShadow = false; }
+  let speed = 0;
+  if (game && mode === 'walk') {
+    const move = input();
+    if (move.d) {
+      const heading = yaw + Math.atan2(-move.x, -move.y);
+      speed = move.d * 4.9;
+      const done = player.step(Math.sin(heading) * speed * dt, Math.cos(heading) * speed * dt);
+      player.face(heading, dt);
+      if (dragged <= 0) yaw -= move.x * dt * 1.35;
+      if (done < speed * dt * .2) speed *= .3;
+      const last = trail.at(-1);
+      if (Math.hypot(player.x - last[0], player.z - last[1]) > .25) { trail.push([player.x, player.z]); if (trail.length > 60) trail.shift(); }
+    }
+    dragged -= dt;
+    if (game.lizardOut() && lizard.update(dt, player, speed)) toast(lizard.scares < 3 ? 'O lagarto se assustou. Chegue devagar.' : 'O lagarto cansou de fugir.');
+    if (ticks % 6 === 0) {
+      near = findNear();
+      $('act').hidden = !near;
+      if (near && $('act').textContent !== near.text) $('act').textContent = near.text;
+      minimap();
+    }
+  }
+  if (game) {
+    player.speed = speed;
+    player.animate(dt);
+    companions.forEach(c => c.update(dt, player, trail));
+    for (const [id, r] of residents) {
+      const talking = talkTo?.id === id;
+      if (stage === r) { r.speed = 0; r.animate(dt); } else r.update(dt, talking ? player : mode === 'walk' ? player : { x: 999, z: 999 }, mode !== 'walk');
+    }
+    if (game.holding) {
+      const side = player.yaw - 1.25;
+      lizard.group.position.set(player.x + Math.sin(side) * .2, player.group.position.y + 1.36, player.z + Math.cos(side) * .2);
+      lizard.group.rotation.y = player.yaw;
+      lizard.group.scale.setScalar(.5);
+      lizard.group.visible = player.body.visible;
+    } else if (stage && stage !== 'night') {
+      const f = stage.yaw + .5;
+      lizard.group.position.set(stage.x + Math.sin(f) * .75, ground(stage.x, stage.z), stage.z + Math.cos(f) * .75);
+      lizard.group.rotation.y = f + 2.6;
+      lizard.group.scale.setScalar(.8);
+    } else lizard.group.scale.setScalar(1);
+    for (const m of markers.values()) {
+      m.layers.set(mode === 'walk' ? 0 : 1);
+      if (!still.matches) m.rotation.y = now / 700;
+      m.scale.setScalar(m.position.distanceTo(camera.position) < 4.5 || Math.hypot(m.position.x - player.x, m.position.z - player.z) < 1.2 ? 0 : 1);
+    }
+  }
+  const moment = !game ? .25 : stage === 'night' ? 1.25 : game.spent / data.clock.actions;
+  world.update(still.matches ? 0 : dt, moment, mode === 'title' ? { x: 0, z: 2 } : player);
+  if (still.matches) world.shown = moment;
+  extras.forEach(a => a.animate(dt));
+  film(dt);
+  names();
+  renderer.render(scene, camera);
+}
+
+function fail(error) {
+  console.error(error);
+  $('title').hidden = false;
+  $('load').hidden = false;
+  $('load').textContent = 'A ilha não carregou inteira. Confira a conexão e abra a página de novo.';
+}
+function menu() {
+  const from = saved && !saved.game?.sunset ? saved : null;
+  const button = (text, side, go, onclick) => make('button', { className: go ? 'go' : '', onclick }, make('span', { textContent: text }), make('small', { textContent: side }));
+  $('days').replaceChildren(
+    ...(from ? [button(`Continuar o Dia ${from.dia}`, 'de onde parou', true, () => start(from.dia, from).catch(fail))] : []),
+    ...[1, 2, 3].map(n => button(DAYS[n], n === 1 && !from ? 'comece aqui' : '', n === 1 && !from, () => start(n).catch(fail))));
+  $('load').hidden = $('bar').hidden = true;
+}
+async function boot(state) {
+  saved = state?.dia ? state : store.read();
+  await load([...SCENERY, 'nilo', 'lara', 'breno', 'lagarto', 'galo', 'gato']);
+  samples = { idle: sampleClip(cache.get('nilo'), /idle/i, 12), walk: sampleClip(cache.get('nilo'), /walk/i, 14) };
+  world = new World(scene, name => cache.get(name).scene);
+  drawBase();
+  player = new Actor('nilo', cache.get('nilo'), samples);
+  companions = [new Companion('lara', cache.get('lara'), samples, 1.7), new Companion('breno', cache.get('breno'), samples, 2.9)];
+  lizard = new Lizard(cache.get('lagarto'));
+  player.place(6, 32);
+  player.turn(Math.PI);
+  companions.forEach((c, i) => c.place(5.2 + i * 1.6, 34));
+  scene.add(player.group, lizard.group, ...companions.map(c => c.group));
+  for (const [name, x, z, tall] of [['galo', -4, 9, .62], ['gato', 4.2, -2.5, .42]]) {
+    const gltf = cache.get(name), [px, pz] = free(x, z), animal = { group: gltf.scene, mixer: new THREE.AnimationMixer(gltf.scene) };
+    const box = new THREE.Box3().setFromObject(gltf.scene);
+    animal.group.scale.setScalar(tall / (box.max.y - box.min.y));
+    animal.group.position.set(px, ground(px, pz), pz);
+    animal.group.rotation.y = x;
+    animal.group.traverse(n => { n.frustumCulled = false; });
+    animal.mixer.clipAction(gltf.animations.find(a => /idle/i.test(a.name))).play();
+    animal.animate = dt => animal.mixer.update(dt);
+    extras.push(animal);
+    scene.add(animal.group);
+  }
+  menu();
+}
+requestAnimationFrame(frame);
+// Acesso para o teste automático.
+window.freyja = { get game() { return game; }, get player() { return player; }, get residents() { return residents; }, get lizard() { return lizard; }, get mode() { return mode; }, get places() { return places; }, info: renderer.info, set yaw(v) { yaw = v; } };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => snapshot() ?? {});
+if (hot?.ready) hot.ready(state => boot(state).catch(fail));
+else boot(hot?.data).catch(fail);

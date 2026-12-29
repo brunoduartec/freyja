@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Freyja 3D · teste no navegador</title>
+<meta name="claude:search" content="Jogo 3D de investigação para jogar no navegador do celular ou do computador. A pessoa anda com Nilo por uma ilha low poly com casas de telhado vermelho, conversa com moradores, examina lugares, pega um lagarto rosa e o entrega a quem mudou, antes do pôr do sol. Tem três dias. Parece uma aventura narrativa em terceira pessoa com pixels visíveis.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#232547">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="view" aria-label="Ilha dos Trinta em 3D"></canvas>
+<div id="names" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="clock"><strong id="hour"></strong><span id="light"><i></i></span><small id="left"></small></div>
+  <button id="objective" aria-expanded="false"><b>Objetivo</b><span id="goal"></span><em id="hint"></em></button>
+  <canvas id="map" width="96" height="76" role="button" tabindex="0" aria-label="Abrir mapa"></canvas>
+  <button id="book">Caderno<i id="fresh" hidden></i></button>
+  <button id="act" hidden></button>
+  <div id="stick" aria-hidden="true"><i></i></div>
+</div>
+<p id="toast" role="status" hidden></p>
+
+<section id="talk" hidden aria-live="polite">
+  <header><h2 id="who"></h2><button class="close" id="leave" aria-label="Fechar">×</button></header>
+  <div id="say"></div>
+</section>
+<section id="sheet" hidden role="dialog" aria-modal="true"></section>
+
+<section id="title">
+  <h1>Freyja</h1>
+  <p>Alguém na Ilha dos Trinta deixou de ser quem era. Descubra quem é e entregue o lagarto rosa a essa pessoa antes do pôr do sol.</p>
+  <div id="days"></div>
+  <p id="load" role="status">Preparando a ilha…</p>
+  <progress id="bar" max="1" value="0"></progress>
+</section>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="src/main.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Teste 3D no navegador
+
+Versão simples da ilha para testar os Dias 1 a 3 no celular, com os personagens do jogo. As regras e os casos vêm de `Tools/MysteryWeb`.
+
+- Montar e abrir: `bash Tools/Web3D/scripts/montar.sh /tmp/freyja3d && python3 -m http.server -d /tmp/freyja3d`
+- Testes: `node --test Tools/Web3D/tests/*.test.mjs`
+- Modelos: `scripts/converter_modelos.py scripts/modelos.json <pasta>` (precisa de `pip install bpy`)
+- Planta da ilha, postos e colisões: `src/layout.mjs`. Não é o terreno de `Ilha_Principal`.
+- `vendor/` traz three.js 0.180.0 (MIT).
