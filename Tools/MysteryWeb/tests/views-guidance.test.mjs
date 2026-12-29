@@ -76,3 +76,12 @@ test('summarizeLeads considera só a partida atual (depois do último restart)',
   log = le2(log, 'lead', {leadId: 'L01', state: 'shown'});
   assert.deepEqual(sl2(log), {shown: ['L01'], followed: [], ignored: ['L01']});
 });
+
+test('lugares em lista: somem depois de lidos e só existem no modo day', () => {
+  const point = {id: 'i-cais', point: {x: .5, y: .5, label: 'Cais'}, title: 'Olhar a mala', lines: [{speaker: 'Observação', text: '…', effects: {evidence: ['e01']}}]};
+  const place = {profile: 'day', characters: [], interactions: [point]};
+  const show = (known, profile = 'day') => renderMap({...place, profile}, {aliveSources: [], knownEvidence: known}, [{type: 'examine', interactionId: 'i-cais'}]);
+  assert.match(show([]), /place-chip" data-interaction="i-cais">Cais: olhar a mala</);
+  assert.doesNotMatch(show(['e01']), /place-chip/);
+  assert.doesNotMatch(show([], 'mvp'), /place-chip/);
+});
