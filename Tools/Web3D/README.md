@@ -5,5 +5,6 @@ Versão simples da ilha para testar os Dias 1 a 3 no celular, com os personagens
 - Montar e abrir: `bash Tools/Web3D/scripts/montar.sh /tmp/freyja3d && python3 -m http.server -d /tmp/freyja3d`
 - Testes: `node --test Tools/Web3D/tests/*.test.mjs`
 - Modelos: `scripts/converter_modelos.py scripts/modelos.json <pasta>` (precisa de `pip install bpy`)
+- Ameaça e cenas (proposta de 29/12, fora do GDD e do Unity): `src/drama.mjs` tem falas, sinais e a morte da véspera, e veste o caso sem mudar o MysteryWeb. `src/scenes.mjs` tem as cenas. O grito é sintetizado por `scripts/grito.py`; os outros sons vêm de `Assets/_Project/Audio`.
 - Planta da ilha, postos e colisões: `src/layout.mjs`. Não é o terreno de `Ilha_Principal`.
 - `vendor/` traz three.js 0.180.0 (MIT).

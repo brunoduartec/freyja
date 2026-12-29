@@ -4,6 +4,9 @@ import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { Game } from './game.mjs';
 import { HOUSES, LIZARD, PIER, PLACES, colliders, free, ground, height, postings } from './layout.mjs';
 import { World, flatten, tint } from './world.mjs';
+import { dress, GOAL } from './drama.mjs';
+import { attack, eve, scream, SPOT } from './scenes.mjs';
+import * as sound from './sound.mjs';
 import { Actor, Companion, Lizard, Resident, sampleClip } from './actors.mjs';
 
 const $ = id => document.getElementById(id);
@@ -53,25 +56,31 @@ const SCENERY = [...new Set(HOUSES.map(h => h[0])), 'chafariz', 'pier', 'bote', 
 // Estado da cena ----------------------------------------------------------
 let world, samples, player, lizard, companions = [], residents = new Map(), extras = [];
 let game = null, dayNumber = 1, places = {}, data = null;
-let mode = 'title'; // title, walk, talk, sheet, end
+let mode = 'title'; // title, walk, talk, sheet, scene, end
 let near = null, talkTo = null, trail = [], yaw = 0, pitch = .3, dragged = 0, leads = [], stage = null, fresh = false;
-let saved = null;
+let saved = null, past = {}, remains = null;
+let cut = null;     // cena em andamento
+let hunt = null;    // o tempo entre o grito e o ataque
+let quake = 0;
 
 const store = {
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
   write(value) { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* sem armazenamento: joga sem continuar depois */ } },
 };
-const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), at: [player.x, player.z], yaw } : saved;
+const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), past, at: [player.x, player.z], yaw } : saved;
 const keep = () => store.write(saved = snapshot());
 
 async function start(number, from = null) {
   $('days').querySelectorAll('button').forEach(b => { b.disabled = true; });
   $('load').hidden = $('bar').hidden = false;
   const response = await fetch(`data/case-dia${number}.json`);
-  data = await response.json();
+  if (from) past = from.past ?? {};
+  data = dress(await response.json(), number, past);
   await load(data.characters.map(c => c.id));
   dayNumber = number;
   game = new Game(data, { saved: from?.game });
+  remains?.removeFromParent();
+  remains = hunt = null;
   for (const r of residents.values()) scene.remove(r.group);
   residents = new Map();
   const posts = postings(data, number);
@@ -81,7 +90,9 @@ async function start(number, from = null) {
     scene.add(resident.group);
   }
   places = Object.fromEntries([...new Set(data.interactions.filter(i => i.point).map(i => i.point.label))].map(label => [label, PLACES[label]]));
+  residents.get(data.possessed).odd = true;
   setMarkers();
+  player.group.visible = true;
   player.place(...(from?.at ?? [6, 32]));
   yaw = from?.yaw ?? Math.PI;
   player.turn(yaw);
@@ -94,17 +105,20 @@ async function start(number, from = null) {
   $('hud').hidden = false;
   mode = 'walk';
   refresh();
-  if (from) keep();
+  sound.loop('mar', .16);
+  if (from) { keep(); if (game.turned) turnPoint(); }
+  else if (number === 1 && !again.asked) prologue();
   else opening();
 }
 
 function opening() {
   mode = 'sheet';
+  $('hud').hidden = false;
   sheet(DAYS[dayNumber], [
     make('p', { textContent: data.introduction }),
     make('p', { textContent: data.scenarios[0].opening }),
-    make('p', { className: 'note', textContent: 'Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. Perguntar e examinar gastam a luz do dia. O losango rosa mostra onde há uma pista a seguir.' }),
-  ], make('button', { className: 'main', textContent: 'Descer do bote', onclick: closeSheet }));
+    make('p', { className: 'note', textContent: 'Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. Perguntar e examinar gastam a luz do dia, e ao pôr do sol alguém mata. O losango rosa mostra onde há uma pista a seguir.' }),
+  ], make('button', { className: 'main', textContent: 'Começar o dia', onclick: closeSheet }));
 }
 
 // Losangos sobre os lugares.
@@ -126,11 +140,15 @@ function refresh() {
   const minutes = 8 * 60 + Math.round((total - left) / total * 600 / 5) * 5;
   $('hour').textContent = `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}`;
   $('light').firstElementChild.style.width = `${left / total * 100}%`;
-  $('left').textContent = left === 1 ? 'resta 1 ação' : `restam ${left} ações`;
+  $('left').textContent = hunt ? 'corra' : left === 1 ? '1 ação até o grito' : `${left} ações até o grito`;
+  $('clock').className = hunt || left <= total * .3 ? 'late' : '';
   const { text, hint } = game.objective();
   leads = game.leads();
-  $('goal').textContent = game.holding ? 'Entregue o lagarto a quem mudou.' : game.lizardOut() ? `O lagarto está por perto: ${LIZARD[data.caterpillar.location]}.` : text;
-  $('hint').textContent = hint ?? leads.map(l => l.text).slice(-2).join(' ');
+  const guide = dayNumber === 1 && !game.done.has('d-joaquim') && game.spent < 3;
+  $('goal').textContent = hunt ? `É ${hunt.name}. Os gritos vêm do largo.` : guide ? 'Fale com Joaquim, na saída do cais.' : game.holding ? 'Entregue o lagarto a quem vai matar.' : game.lizardOut() ? `O lagarto está por perto: ${LIZARD[data.caterpillar.location]}.` : GOAL;
+  $('hint').textContent = hunt ? '' : `${text} ` + (hint ?? leads.map(l => l.text).slice(-2).join(' '));
+  for (const r of residents.values()) r.stage = game.signs;
+  sound.loop('drone', hunt ? .5 : [.0, .14, .3][game.signs]);
   $('fresh').hidden = !fresh;
   for (const [label, m] of markers) {
     m.visible = game.topics({ type: 'place', id: label }).length > 0;
@@ -181,7 +199,7 @@ function say() {
   refresh();
   keep();
   if (!line) {
-    if (game.day.remaining <= 0) { closeTalk(); return finish(); }
+    if (game.day.remaining <= 0) return closeTalk();
     return topics();
   }
   if (line.clues.length) fresh = true;
@@ -203,7 +221,7 @@ function closeTalk() {
   mode = 'walk';
   refresh();
   keep();
-  if (game.day.remaining <= 0) finish();
+  dusk();
 }
 $('leave').onclick = closeTalk;
 
@@ -266,8 +284,120 @@ function deliverTo(person, evidence) {
   if (!result.correct) lizard.group.visible = false;
   refresh();
   keep();
-  if (game.day.over || game.day.remaining <= 0) return finish(result);
+  if (game.day.over) return finish();
+  if (dusk()) return;
   toast(`${person.name.split(' ')[0]} não era a pessoa. ${result.feedback}`, 4200);
+}
+
+// Sinais e cenas da possessão -----------------------------------------------
+// Depois de cada ação: a luz acabou, ou a possessão deu mais um sinal? Devolve true se o dia virou.
+function dusk() {
+  if (game.turned) { turnPoint(); return true; }
+  const sign = game.sign();
+  if (!sign) return false;
+  const one = residents.get(data.possessed);
+  const [spot] = Object.entries(PLACES).sort(([, a], [, b]) => Math.hypot(a[0] - one.x, a[1] - one.z) - Math.hypot(b[0] - one.x, b[1] - one.z))[0];
+  setTimeout(() => {
+    if (mode !== 'walk') return;
+    sound.play(sign === 1 ? 'grito-longe' : 'galo-errado', 1);
+    quake = sign === 1 ? .35 : .15;
+    toast(sign === 1 ? `Um grito ao longe, perto de: ${spot}. Todos fingem que não ouviram. Agora você pode olhar as pessoas de perto.` : 'O galo canta fora de hora. Quem está possuído já não consegue ficar parado.', 7000);
+  }, 700);
+  refresh();
+  keep();
+  return false;
+}
+const kit = {
+  scene, get eye() { return goalEye; }, get aim() { return goalAim; }, get player() { return player; }, get companions() { return companions; },
+  cut() { snap = true; }, black(on) { $('black').classList.toggle('on', on); }, shake(k) { quake = k; },
+  caption(text) { $('caption').textContent = text; $('caption').hidden = !text; },
+};
+function run(shot, then) {
+  cut = { ...shot, t: 0, step: 0, then };
+  mode = 'scene';
+  near = null;
+  snap = true;
+  world.shown = null;
+  for (const m of markers.values()) m.layers.set(1);
+  $('hud').hidden = $('toast').hidden = $('talk').hidden = true;
+  $('skip').hidden = false;
+  $('red').classList.toggle('on', Boolean(shot.red));
+}
+function endCut() {
+  const { then, end } = cut;
+  cut = null;
+  quake = 0;
+  $('skip').hidden = true;
+  $('red').classList.remove('on');
+  kit.black(false);
+  kit.caption('');
+  world.shown = null;
+  snap = true;
+  then(end());
+}
+$('skip').onclick = () => { if (cut) endCut(); };
+function rollCut(dt) {
+  cut.t += dt;
+  while (cut.beats[cut.step] && cut.beats[cut.step][0] <= cut.t) cut.beats[cut.step++][1]();
+  cut.tick(cut.t, dt);
+  cut.cast.forEach(a => { if (!a.fallen) a.animate(dt); });
+  if (cut.t >= cut.length) endCut();
+}
+function prologue() {
+  const dark = cache.get('marinheiro'), sailor = new Actor('marinheiro', dark), shade = new Actor('vulto', dark);
+  shade.body.traverse(n => { if (n.isMesh) n.material = new THREE.MeshBasicMaterial({ color: '#0d0b1c' }); });
+  scene.add(sailor.group, shade.group);
+  for (const r of residents.values()) r.group.visible = false;
+  player.place(6, 35); player.turn(Math.PI);
+  companions.forEach((c, i) => { c.place(5.1 + i * 1.8, 36); c.turn(Math.PI); });
+  $('hud').hidden = true;
+  run(eve(kit, sailor, shade), () => {
+    for (const r of residents.values()) r.group.visible = true;
+    player.place(6, 32);
+    companions.forEach((c, i) => c.place(player.x + (i ? .9 : -.9), player.z + 1.2));
+    sound.play('galo', .6);
+    opening();
+  });
+}
+// O grito revela a pessoa. Sobra correr até o largo, sem poder impedir.
+function turnPoint() {
+  const one = residents.get(data.possessed), victim = residents.get(game.doomed()), name = one => game.person(one.id).name.split(' ')[0];
+  lizard.group.visible = false;
+  run(scream(kit, one, name(one)), () => {
+    victim.place(...SPOT.victim);
+    victim.turn(-Math.PI / 2);
+    hunt = { t: 0, next: 4, one, victim, name: name(one) };
+    // Quem não é nem a vítima nem a pessoa possuída corre para dentro de casa.
+    for (const r of residents.values()) if (r !== one && r !== victim) {
+      const [, x, z] = [...HOUSES].sort((a, b) => Math.hypot(a[1] - r.x, a[2] - r.z) - Math.hypot(b[1] - r.x, b[2] - r.z))[0];
+      r.flee = [x, z];
+    }
+    mode = 'walk';
+    $('hud').hidden = false;
+    refresh();
+    toast('As portas batem, uma por uma. Ninguém vem ajudar.', 5000);
+  });
+}
+function chase(dt) {
+  hunt.t += dt;
+  const { one, victim } = hunt, far = Math.hypot(player.x - one.x, player.z - one.z);
+  if ((hunt.next -= dt) < 0) { hunt.next = 5.5; sound.play('grito', Math.min(1, 9 / Math.max(6, far)), .9 + Math.random() * .16); quake = Math.min(.4, 4 / far); }
+  for (const r of residents.values()) {
+    if (r === one || r === victim) { r.speed = 0; r.animate(dt); continue; }
+    if (!r.group.visible) continue;
+    const dx = r.flee[0] - r.x, dz = r.flee[1] - r.z, d = Math.hypot(dx, dz);
+    r.speed = 3.8;
+    r.face(Math.atan2(dx, dz), dt);
+    if (r.step(dx / d * 3.8 * dt, dz / d * 3.8 * dt) < dt || d < 3 || hunt.t > 12) r.group.visible = false;
+    else r.animate(dt);
+  }
+  if (far > 7.5 && hunt.t < 24) return;
+  kit.black(true);
+  const both = [one, victim].map(r => game.person(r.id).name.split(' ')[0]);
+  for (const r of residents.values()) if (r !== one && r !== victim) r.group.visible = false;
+  player.group.visible = false;
+  companions.forEach(c => { c.group.visible = false; });
+  run(attack(kit, one, victim, both), pool => { remains = pool; player.group.visible = true; hunt = null; finish(); });
 }
 
 function finish() {
@@ -276,11 +406,13 @@ function finish() {
   mode = 'end';
   $('hud').hidden = true;
   const cured = end.outcome === 'cured', person = residents.get(cured ? data.possessed : end.victim);
+  past = { ...past, [dayNumber]: { outcome: end.outcome, victim: end.victim, name: end.victim && game.person(end.victim).name } };
   stage = cured ? person : 'night';
-  if (cured) { lizard.group.visible = true; lizard.goal = null; } else { if (person) person.group.visible = false; lizard.group.visible = false; }
+  if (cured) { lizard.group.visible = true; lizard.goal = null; } else lizard.group.visible = false;
+  sound.loop('drone', 0);
   const last = [...game.log.events].reverse().find(e => e.type === 'deliver' && e.correct);
   const wrong = game.day.wrongDeliveries;
-  const proof = cured ? (last?.result === 'sustentada' ? 'Você provou a escolha com as pistas. ' : 'Foi um palpite, sem pistas que o sustentassem. ') : `Quem tinha mudado era ${game.person(data.possessed).name}. `;
+  const proof = cured ? (last?.result === 'sustentada' ? 'Você provou a escolha com as pistas. ' : 'Foi um palpite, sem pistas que o sustentassem. ') : 'O que estava dentro da pessoa saiu. Amanhã será outra. ';
   const erros = wrong === 1 ? ' e 1 entrega errada' : wrong ? ` e ${wrong} entregas erradas` : '';
   const actions = [];
   if (dayNumber < 3) actions.push(make('button', { className: 'main', textContent: `Seguir para o Dia ${dayNumber + 1}`, onclick: () => again(dayNumber + 1) }));
@@ -290,13 +422,14 @@ function finish() {
   } });
   $('sheet').className = 'see';
   $('sheet').replaceChildren(make('div', { id: 'end' },
-    make('h2', { textContent: cured ? 'O sol ainda está no céu.' : 'O sol se põe.' }), make('p', { textContent: end.text }),
-    make('p', { className: 'note', textContent: `${proof}${game.clues().length} pistas reunidas${erros}.` }), ...actions, copy));
+    make('h2', { textContent: cured ? 'Hoje ninguém morre.' : 'Ninguém impediu.' }), make('p', { textContent: end.text }),
+    make('p', { className: 'note', textContent: `${proof}${game.clues().length === 1 ? '1 pista reunida' : `${game.clues().length} pistas reunidas`}${erros}.` }), ...actions, copy));
   $('sheet').hidden = false;
   keep();
   record();
 }
 function again(number) {
+  again.asked = true;
   $('sheet').hidden = true;
   $('title').hidden = false;
   start(number).catch(fail);
@@ -419,6 +552,7 @@ function input() {
 }
 
 function findNear() {
+  if (hunt) return null;
   let best = null;
   const offer = (target, x, z, reach, text) => {
     const d = Math.hypot(player.x - x, player.z - z) / reach;
@@ -437,7 +571,7 @@ function act() {
   toast('Você pegou o lagarto. Agora decida a quem entregar.', 3600);
   refresh();
   keep();
-  if (game.day.remaining <= 0) finish();
+  dusk();
 }
 $('act').onclick = act;
 
@@ -472,14 +606,15 @@ function film(dt) {
   }
   player.body.visible = true;
   companions.forEach(c => { c.body.visible = true; });
-  if (mode === 'title') {
+  if (cut) { /* a cena já pôs a câmera no lugar */
+  } else if (mode === 'title') {
     const a = performance.now() / 24000;
     goalEye.set(Math.sin(a) * 24, 13, 6 + Math.cos(a) * 26);
     goalAim.set(0, 3, 0);
     if (goalEye.distanceTo(eye) > 30) snap = true;
   } else if (stage === 'night') {
-    goalEye.set(9, height(9, 10) + 5, 11);
-    goalAim.set(0, 2.2, -2);
+    goalEye.set(SPOT.victim[0] + .5, height(...SPOT.victim) + 4.4, SPOT.victim[1] + 7.2);
+    goalAim.set(SPOT.victim[0] + .2, height(...SPOT.victim) - (sideways() ? 0 : 2.2), SPOT.victim[1] + 1.4);
   } else if (stage) {
     portrait(stage, stage.yaw + .35, sideways() ? .72 : 1.35);
     player.body.visible = false;
@@ -503,6 +638,10 @@ function film(dt) {
   eye.lerp(goalEye, k);
   aim.lerp(goalAim, k);
   camera.position.copy(eye);
+  if (quake > .01) {
+    quake *= Math.exp(-dt * 1.6);
+    if (!still.matches) camera.position.add(dir.set(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(quake * .35));
+  }
   camera.lookAt(aim);
 }
 const tags = new Map(), point = new THREE.Vector3();
@@ -521,7 +660,7 @@ function names() {
     show.add(id);
   };
   if (mode === 'walk') {
-    for (const [id, r] of residents) if (r.group.visible) { const lead = leads.some(l => l.target.id === id); tag(id, game.person(id).name.split(' ')[0], r.x, r.group.position.y + r.tall + .22, r.z, lead ? 26 : 11, lead ? 'lead' : ''); }
+    for (const [id, r] of residents) if (r.group.visible) { const lead = hunt ? r === hunt.one : leads.some(l => l.target.id === id); tag(id, game.person(id).name.split(' ')[0], r.x, r.group.position.y + r.tall + .22, r.z, lead ? 60 : 11, lead ? 'lead' : ''); }
     for (const [id, [x, z]] of Object.entries(places)) if (markers.get(id).visible) { const lead = leads.some(l => l.target.id === id); tag(`p:${id}`, id, x, ground(x, z) + 2.5, z, lead ? 40 : 14, lead ? 'place lead' : 'place'); }
     if (game.lizardOut()) tag('lizard', 'Lagarto', lizard.x, lizard.group.position.y + .7, lizard.z, 30, 'lead');
   }
@@ -562,13 +701,16 @@ function frame(now) {
       minimap();
     }
   }
-  if (game) {
+  if (cut) rollCut(dt);
+  else if (hunt && mode === 'walk') { player.speed = speed; player.animate(dt); companions.forEach(c => c.update(dt, player, trail)); chase(dt); }
+  else if (game) {
     player.speed = speed;
     player.animate(dt);
     companions.forEach(c => c.update(dt, player, trail));
     for (const [id, r] of residents) {
       const talking = talkTo?.id === id;
-      if (stage === r) { r.speed = 0; r.animate(dt); } else r.update(dt, talking ? player : mode === 'walk' ? player : { x: 999, z: 999 }, mode !== 'walk');
+      if (r.fallen) continue;
+      if (stage === r || (stage === 'night' && r.id === data.possessed)) { r.speed = 0; r.animate(dt); } else r.update(dt, talking ? player : mode === 'walk' ? player : { x: 999, z: 999 }, mode !== 'walk');
     }
     if (game.holding) {
       const side = player.yaw - 1.25;
@@ -588,7 +730,7 @@ function frame(now) {
       m.scale.setScalar(m.position.distanceTo(camera.position) < 4.5 || Math.hypot(m.position.x - player.x, m.position.z - player.z) < 1.2 ? 0 : 1);
     }
   }
-  const moment = !game ? .25 : stage === 'night' ? 1.25 : game.spent / data.clock.actions;
+  const moment = cut ? cut.moment : !game ? .25 : stage === 'night' ? 1.12 : hunt ? 1.02 : game.spent / data.clock.actions;
   world.update(still.matches ? 0 : dt, moment, mode === 'title' ? { x: 0, z: 2 } : player);
   if (still.matches) world.shown = moment;
   extras.forEach(a => a.animate(dt));
@@ -613,7 +755,8 @@ function menu() {
 }
 async function boot(state) {
   saved = state?.dia ? state : store.read();
-  await load([...SCENERY, 'nilo', 'lara', 'breno', 'lagarto', 'galo', 'gato']);
+  past = saved?.past ?? {};
+  await load([...SCENERY, 'nilo', 'lara', 'breno', 'lagarto', 'galo', 'gato', 'marinheiro']);
   samples = { idle: sampleClip(cache.get('nilo'), /idle/i, 12), walk: sampleClip(cache.get('nilo'), /walk/i, 14) };
   world = new World(scene, name => cache.get(name).scene);
   drawBase();
@@ -639,8 +782,13 @@ async function boot(state) {
   menu();
 }
 requestAnimationFrame(frame);
+addEventListener('pointerdown', sound.wake);
+addEventListener('keydown', sound.wake);
+const mute = () => { $('sound').textContent = sound.enabled() ? 'Som' : 'Sem som'; $('sound').ariaPressed = String(sound.enabled()); };
+$('sound').onclick = () => { sound.toggle(); mute(); };
+mute();
 // Acesso para o teste automático.
-window.freyja = { get game() { return game; }, get player() { return player; }, get residents() { return residents; }, get lizard() { return lizard; }, get mode() { return mode; }, get places() { return places; }, info: renderer.info, set yaw(v) { yaw = v; } };
+window.freyja = { get game() { return game; }, get player() { return player; }, get residents() { return residents; }, get lizard() { return lizard; }, get mode() { return mode; }, get cut() { return cut; }, get hunt() { return hunt; }, dusk, get places() { return places; }, info: renderer.info, set yaw(v) { yaw = v; } };
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => snapshot() ?? {});
 if (hot?.ready) hot.ready(state => boot(state).catch(fail));
