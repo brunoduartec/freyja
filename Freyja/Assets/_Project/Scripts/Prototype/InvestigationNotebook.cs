@@ -157,6 +157,17 @@ namespace Freyja.Prototype
         /// <summary>Peças do caderno que o jogador pode apontar ao entregar o lagarto.</summary>
         internal IReadOnlyList<string> NotebookPieces() => notebook.ConvertAll(entry => entry.Source + ": " + entry.Content);
 
+        /// <summary>As mesmas peças, com a origem separada do texto, para julgar a entrega.</summary>
+        internal IReadOnlyList<(string Source, string Text)> NotebookPieceSources() =>
+            notebook.ConvertAll(entry => (entry.Source, entry.Title + " " + entry.Content));
+
+        /// <summary>Como a entrega terminou: prova, palpite ou erro (spec 245).</summary>
+        internal void RegisterDelivery(int day, string resident, bool cured, bool sustained) => RegisterEntry(
+            "entrega_" + day + "_" + resident, EntryKind.Observação, resident, "Vila",
+            cured ? (sustained ? "O lagarto sossegou na mão de " + resident + ". As peças que apontei sustentavam a escolha."
+                    : "O lagarto sossegou na mão de " + resident + ". Acertei, mas foi palpite: as peças não bastavam.")
+                : "O lagarto fugiu da mão de " + resident + ". Perdi mais de uma hora procurando de novo.");
+
         internal void RegisterDeath(string victim, int day) => RegisterEntry("morte_" + day, EntryKind.Observação, victim,
             "Vila", victim + " morreu ao pôr do sol.");
 

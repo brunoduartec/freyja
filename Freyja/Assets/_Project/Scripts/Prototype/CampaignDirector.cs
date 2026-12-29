@@ -73,18 +73,35 @@ namespace Freyja.Prototype
         {
             Animator model = panels.Dialogue.ResidentModel(resident);
             if (model == null) return;
-            panels.RequestDelivery(resident, panels.Dialogue.NotebookPieces(), _ => Deliver(resident),
+            var sources = panels.Dialogue.NotebookPieceSources();
+            panels.RequestDelivery(resident, panels.Dialogue.NotebookPieces(), marked => Deliver(resident, Pointed(sources, marked)),
                 model.transform);
         }
 
-        internal bool Deliver(string resident)
+        private static List<(string Source, string Text)> Pointed(IReadOnlyList<(string Source, string Text)> sources,
+            IReadOnlyList<int> marked)
+        {
+            var pointed = new List<(string Source, string Text)>();
+            if (marked == null) return pointed;
+            foreach (int i in marked)
+                if (i >= 0 && i < sources.Count) pointed.Add(sources[i]);
+            return pointed;
+        }
+
+        /// <summary>Se a cura de hoje foi sustentada pelas peças; o fim do dia diz se foi prova ou palpite.</summary>
+        public bool ProvedToday { get; private set; }
+
+        internal bool Deliver(string resident, IEnumerable<(string Source, string Text)> pointed = null)
         {
             if (!scenes.Lizard.Held || !SunUp) return false;
             if (Campaign.Cures(Day, resident, CuredToday))
             {
                 int day = Day;
+                bool proved = Campaign.Sustained(resident, pointed);
                 return scenes.Perform(Cures[day - 1], () =>
                 {
+                    ProvedToday = proved;
+                    panels.Dialogue.RegisterDelivery(day, resident, true, proved);
                     scenes.MarkPlayed(Campaign.Cure(day));
                     scenes.Lizard.Spend();
                     panels.Dialogue.CloseCampaignLeads();
@@ -94,6 +111,9 @@ namespace Freyja.Prototype
             var stage = SceneStage.Find(WrongDelivery, model != null ? model.transform.position : panels.Player.position, resident);
             // Sem espaço para a câmera, ele foge do mesmo jeito.
             if (stage == null || !scenes.Perform(WrongDelivery, scenes.Lizard.Escape, stage)) scenes.Lizard.Escape();
+            // Errar custa tempo (spec 245): se passar das 18h, o pôr do sol chega no próximo Update.
+            clock.SetHour(Campaign.AfterWrongDelivery(clock.Hour, CoastalDayNight.DayEnd));
+            panels.Dialogue.RegisterDelivery(Day, resident, false, false);
             return true;
         }
 
@@ -190,6 +210,7 @@ namespace Freyja.Prototype
         {
             scenes.Unmark(Campaign.Today(Day));
             Day++;
+            ProvedToday = false;
             panels.Dialogue.CloseLead(IslandDialogue.LossLead);
             scenes.MarkPlayed(Campaign.Today(Day));
             if (Day <= Campaign.LastDay)

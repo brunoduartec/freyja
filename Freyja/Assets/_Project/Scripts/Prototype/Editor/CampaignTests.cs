@@ -18,6 +18,25 @@ namespace Freyja.Prototype.Tests
             Assert.That(Campaign.Cures(day, resident, cured), Is.EqualTo(expected));
 
         [Test]
+        public void DeliveryNeedsTwoOriginsAboutThePerson()
+        {
+            var rosa = ("Rosa Marçal", "Artur riscou nomes de quem ainda está em terra.");
+            var caio = ("Caio Marçal", "O pai só está cansado. Artur não dorme.");
+            var self = ("Artur Marçal", "Artur diz que conferiu a lista.");
+            var other = ("Nuno Pires", "A lancha chega às dez.");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, caio }), Is.True);
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, rosa }), Is.False, "mesma origem duas vezes");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, self }), Is.False, "a própria pessoa não conta");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, other }), Is.False, "peça sobre outra pessoa");
+            Assert.That(Campaign.Sustained("Artur Marçal", null), Is.False);
+        }
+
+        [TestCase(10f, 11.25f)]
+        [TestCase(17.5f, 18f)]
+        public void WrongDeliveryCostsTimeUntilSunset(float hour, float expected) =>
+            Assert.That(Campaign.AfterWrongDelivery(hour, 18f), Is.EqualTo(expected).Within(1e-4f));
+
+        [Test]
         public void VictimsAreAliveAndRunOut()
         {
             var random = new System.Random(7);

@@ -35,6 +35,31 @@ namespace Freyja.Prototype
         /// <summary>A entrega certa só vale para o possuído do dia, enquanto há sol e antes da cura.</summary>
         public static bool Cures(int day, string resident, bool alreadyCured) => !alreadyCured && resident == Possessed(day);
 
+        /// <summary>Quanto a entrega errada adianta o relógio (spec 245): 1h15.</summary>
+        public const float WrongDeliveryHours = 1.25f;
+
+        /// <summary>Hora depois de uma entrega errada; nunca passa do pôr do sol.</summary>
+        public static float AfterWrongDelivery(float hour, float sunset) => Math.Min(hour + WrongDeliveryHours, sunset);
+
+        /// <summary>
+        /// A entrega é sustentada quando o jogador aponta duas peças sobre a pessoa, de origens distintas e que não
+        /// sejam dela mesma (spec 245, regra do protótipo web). Sem isso, a cura certa vale como palpite.
+        /// </summary>
+        /// <param name="pieces">Origem e texto de cada peça apontada.</param>
+        public static bool Sustained(string resident, IEnumerable<(string Source, string Text)> pieces)
+        {
+            if (string.IsNullOrWhiteSpace(resident) || pieces == null) return false;
+            string first = resident.Split(' ')[0];
+            var origins = new HashSet<string>();
+            foreach (var (source, text) in pieces)
+            {
+                if (string.IsNullOrWhiteSpace(source) || source == resident) continue;
+                if ((text ?? "").IndexOf(first, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                origins.Add(source);
+            }
+            return origins.Count >= 2;
+        }
+
         /// <returns>Uma das três vítimas do possuído que ainda vive, ou nulo se nenhuma resta.</returns>
         /// <param name="met">Quem Nilo já conheceu. Havendo algum entre os três, o sorteio fica entre eles.</param>
         public static string DrawVictim(int day, ICollection<string> dead, Random random, Predicate<string> met = null)
