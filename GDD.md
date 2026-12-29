@@ -1,6 +1,8 @@
 # GDD — Freyja
 
-*Versão 0.7.3 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+*Versão 0.7.6 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+
+**Changelog v0.7.6 (2026-12-29, spec 252; `docs/canon/decisoes-v0.7.6.md`).** Um marinheiro morre na madrugada em que os três chegam, antes do primeiro galo. O possuído do Dia 1 é sorteado a cada partida entre Artur, Rosa, Nuno e Rita. Luana e Ivo seguem fixos nos dias 2 e 3.
 
 **Changelog v0.7.3 (2026-12-17; `docs/canon/decisoes-v0.7.3.md`).** Uma tempestade provocada por Maura arrasta os visitantes até a ilha e danifica o barco; o conserto passa a ser motivo físico para ficar, somado ao vínculo com Ivo e Luana. A autoria de Maura é revelada tarde.
 
@@ -22,7 +24,7 @@ O jogador deve reconhecer as pessoas pelo rosto, pela silhueta, pelo lugar onde 
 
 Na [fuga do hotel](specs/248-fuga-do-hotel/spec.md), Nilo acorda com batidas na porta do quarto onde se esconde com os amigos, no andar de cima de um hotel no continente. Lara diz que viram um fantasma e que ela avisou: vão pegar os três. Uma mulher translúcida envolta em fumaça azul guia os três pelo corredor dos quartos. Eles descem a escada, atravessam a recepção e seguem pelo corredor externo até o píer. Assim que embarcam, a polícia abre fogo e um tiro atinge o motor de popa, que chega à ilha soltando fumaça. O motivo da perseguição permanece em aberto.
 
-A mulher é Maura. Sem revelar sua identidade, ela conduz os três até o bote. A tempestade os arrasta até a ilha. Desembarcam antes que Artur, responsável pelo cais, os veja. A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
+A mulher é Maura. Sem revelar sua identidade, ela conduz os três até o bote. A tempestade os arrasta até a ilha. Desembarcam ainda no escuro, antes que Artur, responsável pelo cais, os veja. **Alguém grita na vila.** Num clarão aparece um homem caído, com um vulto de pé ao lado. No clarão seguinte, só o homem. Era um marinheiro do barco de mantimentos, o único que Artur já deixou dormir em terra. Então o galo canta (v0.7.6). A tempestade não foi acaso: Maura a provocou porque viu nos três quem poderia ajudar a quebrar a maldição. O jogador só descobre isso tarde. Os 30 moradores passam a dividir a ilha com os três visitantes. Artur pergunta quando vão embora e quer o barco consertado o quanto antes. Nuno recebe mantimentos de um barco do continente. A tripulação permanece a bordo, e a morte do marinheiro mostra o motivo. A vila desencoraja desembarques de fora e organiza a vida em torno de quem já mora ali.
 
 Maura, uma bruxa, amaldiçoou o povoado a nunca crescer. Os moradores associam as mortes ao canto do galo nos dias em que há mais de trinta pessoas em terra e ainda esperam descobrir a causa. A história da bruxa circula entre eles com diferentes graus de crença. A verdade da maldição e o que cada morador sabe devem ser tratados separadamente nos diálogos.
 
@@ -46,14 +48,14 @@ O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma
 
 ## Ciclo diário da possessão
 
-**Estrutura da campanha (v0.7).** No lançamento, os possuídos são escritos e ordenados: Artur no dia 1, Luana no dia 2 e Ivo no dia 3, com epílogo no quarto amanhecer. Dentro de cada dia o jogador escolhe por onde investigar, a quem perguntar e a quem entregar o lagarto. O gatilho numérico (mais de 30 em terra) não governa a possessão escrita: ele continua sendo o que a vila acredita e o que o cais registra. O sorteio sistêmico e o gatilho descritos abaixo valem como regra no modo posterior, e as regras e os dados nascem parametrizados para isso. A morte é persistente: quem morre ao pôr do sol permanece morto nos dias seguintes. Cada possuído escrito tem três vítimas possíveis definidas pela autoria: Artur → Raul Marçal, Lídia Pires e Marina Costa; Luana → Teresa Faria, Clara Faria e Joana Nogueira; Ivo → Dalva Seixas, Mauro Neves e Osvaldo Seixas. Nenhuma é fonte única de pista necessária, e a festa continua viável com qualquer combinação de mortes dentro das listas.
+**Estrutura da campanha (v0.7).** No lançamento, o possuído do dia 1 é sorteado a cada partida entre quatro suspeitos escritos: Artur, Rosa, Nuno e Rita (v0.7.6). Luana no dia 2 e Ivo no dia 3 são fixos, com epílogo no quarto amanhecer. Dentro de cada dia o jogador escolhe por onde investigar, a quem perguntar e a quem entregar o lagarto. O gatilho numérico (mais de 30 em terra) não governa a possessão escrita: ele continua sendo o que a vila acredita e o que o cais registra. O sorteio sistêmico e o gatilho descritos abaixo valem como regra no modo posterior, e as regras e os dados nascem parametrizados para isso. A morte é persistente: quem morre ao pôr do sol permanece morto nos dias seguintes. Cada possuído escrito tem três vítimas possíveis definidas pela autoria: qualquer possuído do dia 1 → Raul Marçal, Lídia Pires e Marina Costa; Luana → Teresa Faria, Clara Faria e Joana Nogueira; Ivo → Dalva Seixas, Mauro Neves e Osvaldo Seixas. Nenhuma é fonte única de pista necessária, e a festa continua viável com qualquer combinação de mortes dentro das listas.
 
 A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em terra para 33. O gatilho da possessão é haver **mais de 30 pessoas em terra ao amanhecer**.
 
 | Momento | O que acontece |
 | --- | --- |
 | Amanhecer com mais de 30 pessoas em terra | *(Regra do modo sistêmico; na campanha escrita a possessão segue o roteiro, ver v0.7.1.)* Um morador elegível é sorteado e possuído, excluindo o idoso. Os visitantes não entram nesse sorteio. O jogador tem até o pôr do sol para curar o possuído e impedir a morte do dia. |
-| Amanhecer com 30 pessoas ou menos | Não há nova possessão no modo sistêmico. Na campanha escrita, Artur, Luana e Ivo continuam sendo possuídos nos dias 1, 2 e 3. |
+| Amanhecer com 30 pessoas ou menos | Não há nova possessão no modo sistêmico. Na campanha escrita, o sorteado do dia 1, Luana e Ivo continuam sendo possuídos nos dias 1, 2 e 3. |
 | Durante o dia | O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura um lagarto rosa, em qualquer ordem. |
 | Entrega correta antes do pôr do sol | A possessão desaparece e a pessoa sobrevive. Isso não resolve automaticamente a maldição nem concede dias extras. |
 | Entrega à pessoa errada | O lagarto escapa e o relógio adianta 1h15, sem passar do pôr do sol (spec 245). O inocente sobrevive e o possuído continua ameaçado. É possível reencontrar o lagarto e tentar novamente antes do pôr do sol, sem ganhar tempo extra. |
@@ -78,7 +80,7 @@ A partida dura no máximo três dias. No modo sistêmico, com 33 pessoas e uma m
 | Padrão | Examina o caderno do cais e confronta as datas com os depoimentos. Consulta a foto na sala comunitária e visita a ruína da encosta. | Houve partidas que a vila lembra de outro jeito. Uma ampliação ficou pelo caminho. |
 | Regra | Relaciona a marca de Ivo, os registros e mudanças de comportamento. | Por que a vila controla as chegadas e o que pode interromper a possessão. |
 
-O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. A página “Rostos” reúne quem já conversou com Nilo: retrato, nome, uma anotação dele, o lugar da última conversa e o que a pessoa contou. A anotação só usa o que ele viu e ouviu ao conhecê-la. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer e a sequência de pessoas possuídas precisam de decisão narrativa.
+O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado. A página “Rostos” reúne quem já conversou com Nilo: retrato, nome, uma anotação dele, o lugar da última conversa e o que a pessoa contou. A anotação só usa o que ele viu e ouviu ao conhecê-la. Testar o acesso à primeira pista por conversa e por exploração. A motivação que leva os amigos a permanecer precisa de decisão narrativa.
 
 ### Deduzir e entregar
 
@@ -89,9 +91,18 @@ Regras da spec 245, no código desde 29/12 e **ainda sem Play Mode**.
 
 | Dia | Possuído | Suspeitos que não são | Quem cobre a verdade |
 | --- | --- | --- | --- |
-| 1 | Artur | Nuno, que chama por número; Rosa, calada | Caio diz que o pai só está cansado |
+| 1 | Sorteado: Artur, Rosa, Nuno ou Rita | Os outros três, cada um com um segredo | Caio diz que o pai só está cansado |
 | 2 | Luana | Ivo, dono da voz; Sara, que soltou a turma antes da hora | Helena diz que a filha está ótima |
 | 3 | Ivo | Mauro, que levou bronca da mãe | Luana diz que o pai está como sempre |
+
+**Dia 1 com possuído sorteado (v0.7.6, [spec 252](specs/252-possuido-sorteado/spec.md)).** As perguntas são as mesmas em toda partida. A resposta de quem convive separa segredo de possessão. Joaquim nomeia os quatro.
+
+| Suspeito | O estranho, em toda partida | Se está possuído | Se é só segredo |
+| --- | --- | --- | --- |
+| Artur | Riscou nomes de gente que está em terra | Não reconheceu Caio | Culpa pelo marinheiro; quer a família longe antes do sol baixar |
+| Rosa | Passou calada por Dalva | Chama o filho de moço e deixa levarem a agulha | Cortou a mão no escuro e esconde |
+| Nuno | Chama gente pelo número da casa | Fala alto, passou a noite em pé olhando Lídia, não ouve Bia | Escreve um pedido de desculpa a Ivo |
+| Rita | Senta no caderno para ninguém ler | Come a casca da mãe e atende ninguém no escuro | Lista quem estava na rua na hora do grito |
 
 ### Missões com desafio
 
@@ -333,6 +344,7 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 
 - A dupla do continente (249): por que persegue os três e qual a ligação com a mulher do hotel.
 - Dias 2 e 3: as falas de suspeito, de quem cobre e de quem admite foram escritas na nuvem em 29/12 e aguardam a leitura do Bruno em jogo.
+- Possuído sorteado também nos dias 2 e 3 (v0.7.6): pede missões novas no lugar da escola, da mala e do casaco do bebê.
 - Duração real de cada dia e dificuldade (playtest).
 - Alcance das escolhas e formato final do caderno; a partida tem limite de três dias.
 - Estado civil de Joaquim e Elisa: ele vive sozinho na casa da ilhota e as cenas de Elisa na Lore precisam de revisão.

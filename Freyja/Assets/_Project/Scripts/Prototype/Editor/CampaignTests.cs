@@ -7,6 +7,64 @@ namespace Freyja.Prototype.Tests
 {
     public sealed class CampaignTests
     {
+        private const string Artur = "Artur Marçal", Rosa = "Rosa Marçal", Nuno = "Nuno Pires", Rita = "Rita Nogueira";
+
+        [SetUp, TearDown]
+        public void ArturIsTheWrittenCase() => Campaign.Cast(Artur);
+
+        [Test]
+        public void TheFirstDayDrawsFourSuspectsAndNeverRepeats()
+        {
+            var random = new System.Random(3);
+            var seen = new HashSet<string>();
+            string before = Campaign.Possessed(1);
+            for (int i = 0; i < 60; i++)
+            {
+                string now = Campaign.Draw(random);
+                Assert.That(now, Is.Not.EqualTo(before));
+                Assert.That(Campaign.Possessed(1), Is.EqualTo(now));
+                seen.Add(before = now);
+            }
+            Assert.That(seen, Is.EquivalentTo(new[] { Artur, Rosa, Nuno, Rita }));
+            Assert.That(Campaign.Possessed(2), Is.EqualTo("Luana Batista"));
+            Assert.That(Campaign.Possessed(3), Is.EqualTo("Ivo Batista"));
+            Assert.Throws<System.ArgumentException>(() => Campaign.Cast("Joaquim Neves"));
+        }
+
+        [TestCase(Rosa, "Caio Marçal", "CaioOnRosa", Artur, "ArturOnRosa")]
+        [TestCase(Rosa, "Dalva Seixas", "DalvaOnRosa", "Caio Marçal", "CaioOnRosa")]
+        [TestCase(Nuno, "Rita Nogueira", "NunoNumbers", "Lídia Pires", "LidiaOnNuno")]
+        [TestCase(Nuno, "Lídia Pires", "LidiaOnNuno", "Bia Pires", "BiaOnNuno")]
+        [TestCase(Rita, "Joana Nogueira", "JoanaOnRita", "Marina Costa", "MarinaOnRita")]
+        [TestCase(Rita, "Luana Batista", "LuanaOnRita", "Joana Nogueira", "JoanaOnRita")]
+        public void TheSameRecordsProveOnlyTheOneWhoIsPossessed(string who, string sourceA, string a, string sourceB, string b)
+        {
+            var pieces = new[] { (sourceA, a), (sourceB, b) };
+            foreach (string suspect in Campaign.Suspects)
+            {
+                Campaign.Cast(suspect);
+                Assert.That(Campaign.Cures(1, who, false), Is.EqualTo(suspect == who), suspect);
+                Assert.That(Campaign.Sustained(who, pieces), Is.EqualTo(suspect == who), suspect);
+                Assert.That(Confrontations.Verdict(a, b), suspect == who || a == "JoanaOnRita" ? Is.EqualTo(Confrontations.Supports) : Is.Not.EqualTo(Confrontations.Supports), suspect);
+            }
+        }
+
+        [Test]
+        public void EverySuspectHasACureAndSomeoneElseToLose()
+        {
+            foreach (string suspect in Campaign.Suspects)
+            {
+                Campaign.Cast(suspect);
+                var script = Resources.Load<CinematicScript>("Cinematics/" + CampaignDirector.CureOf(1));
+                Assert.That(script, Is.Not.Null, suspect);
+                Assert.That(script.Notes.Source, Is.EqualTo(suspect));
+                Assert.That(NotebookTitles.ById, Contains.Key(script.Notes.Id));
+                string victim = Campaign.DrawVictim(1, new HashSet<string>(), new System.Random(1));
+                Assert.That(victim, Is.Not.EqualTo(suspect));
+            }
+            Assert.That(CampaignDirector.CureOf(2), Is.EqualTo("M05_CuraDeLuana"));
+        }
+
         [TestCase(1, "Artur Marçal", false, true)]
         [TestCase(1, "Rosa Marçal", false, false)]
         [TestCase(1, "Luana Batista", false, false)]
@@ -56,6 +114,8 @@ namespace Freyja.Prototype.Tests
         [TestCase("E11", "RosaCrossedNames", Confrontations.Supports)]
         [TestCase("RosaCrossedNames", "E11", Confrontations.Supports)]
         [TestCase("CaioTired", "E11", Confrontations.Contradicts)]
+        [TestCase("NunoNumbers", "LidiaOnNuno", Confrontations.Contradicts)]
+        [TestCase("DalvaOnRosa", "CaioOnRosa", Confrontations.Contradicts)]
         [TestCase("C11", "OsvaldoHeardIvo", Confrontations.Contradicts)]
         [TestCase("LuanaCovers", "HelenaOnIvo", Confrontations.Contradicts)]
         [TestCase("E11", "NextBoat", Confrontations.Nothing)]

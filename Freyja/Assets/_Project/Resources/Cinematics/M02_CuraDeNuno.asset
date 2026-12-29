@@ -1,0 +1,265 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_CuraDeNuno
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_CuraDeNuno
+  duration: 14.6
+  fadeIn: 0.4
+  fadeOut: 0.5
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 0, y: 0, z: 0}
+  objective: 
+  clearRadius: 4
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds: []
+  shots:
+  - Note: Nilo oferece o lagarto
+    Start: 0
+    Eye: {x: 0.6, y: 1.5, z: -2.7}
+    EyeEnd: {x: 0.6, y: 1.48, z: -2.4}
+    Focus: {x: 0.6, y: 1.2, z: 0}
+    FocusEnd: {x: 0.55, y: 1.25, z: 0}
+    Fov: 40
+    FovEnd: 38
+  - Note: O lagarto passa para a pessoa e brilha
+    Start: 3.2
+    Eye: {x: 0.95, y: 1.55, z: -1.7}
+    EyeEnd: {x: 0.85, y: 1.55, z: -1.5}
+    Focus: {x: 0, y: 1.38, z: -0.1}
+    FocusEnd: {x: 0, y: 1.4, z: -0.1}
+    Fov: 36
+    FovEnd: 33
+  - Note: Ele desce e vai embora
+    Start: 7
+    Eye: {x: -0.6, y: 0.75, z: -2.3}
+    EyeEnd: {x: -0.4, y: 0.8, z: -1.9}
+    Focus: {x: 0.55, y: 0.4, z: 0.1}
+    FocusEnd: {x: 0.9, y: 0.3, z: 1.4}
+    Fov: 44
+    FovEnd: 40
+  - Note: A pessoa volta a si
+    Start: 8.4
+    Eye: {x: 0.95, y: 1.55, z: -1.7}
+    EyeEnd: {x: 0.85, y: 1.55, z: -1.5}
+    Focus: {x: 0, y: 1.38, z: -0.1}
+    FocusEnd: {x: 0, y: 1.4, z: -0.1}
+    Fov: 36
+    FovEnd: 33
+  actors:
+  - Role: Alvo
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 92
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Nilo
+    Position: {x: 1.25, y: 0, z: 0}
+    Yaw: 268
+    Stays: 1
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: Lagarto
+    Position: {x: 1.25, y: 0, z: 0.2}
+    Yaw: 270
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props: []
+  beats:
+  - Role: Lagarto
+    Start: 0
+    Kind: 10
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nilo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Alvo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Alvo
+    Start: 0
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 3, y: 1.2, z: -2}
+  - Role: Lagarto
+    Start: 2.7
+    Kind: 16
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 2
+    Seconds: 0.75
+    Yaw: 0
+    TargetRole: Alvo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Alvo
+    Start: 3.3
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Lagarto
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 3.4
+    Kind: 12
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 3.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Alvo
+    Start: 6.6
+    Kind: 5
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 7
+    Kind: 16
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 2
+    Seconds: 0.6
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0.5, y: 0, z: -0.55}
+  - Role: Nilo
+    Start: 7.2
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Lagarto
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Lagarto
+    Start: 7.65
+    Kind: 4
+    Clip: {fileID: 2667949614841947897, guid: cbc5b92abf1e24507a385a66f31f48cc, type: 3}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 2
+    Seconds: 4
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 1.25, y: 0, z: 2.9}
+  - Role: Alvo
+    Start: 8.4
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Nilo
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Nilo
+    Start: 8.8
+    Kind: 2
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: Alvo
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Alvo
+    Text: "Embarque \u00e9 comigo! Quem quiser ir, vai!"
+    Start: 0.5
+    Seconds: 2.3
+    Card: 0
+  - Speaker: Alvo
+    Text: "Fala baixo. \u2026 Quem tava gritando? Era eu?"
+    Start: 8.7
+    Seconds: 2.7
+    Card: 0
+  - Speaker: Alvo
+    Text: "Tecnicamente, seu Nilo\u2026 obrigado."
+    Start: 11.6
+    Seconds: 2.5
+    Card: 0
+  glides: []
+  record:
+    Id: C06_Nuno
+    Source: "Nuno Pires"
+    Location: Vila
+    Text: "O lagarto brilhou no ombro de Nuno e foi embora. Ele voltou a cochichar e me agradeceu pelo nome."
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: -1

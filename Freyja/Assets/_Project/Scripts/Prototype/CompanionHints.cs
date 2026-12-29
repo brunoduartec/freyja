@@ -60,6 +60,8 @@ namespace Freyja.Prototype
             /// <summary>A marmita que Luana mandou a Ivo ainda está com Nilo (spec 245).</summary>
             public bool CarryingLunch;
             public bool Carrying, Escaped, Cured, RosaAfterCure;
+            /// <summary>Foi Artur quem voltou a si; os outros suspeitos não mexem na história dele com Caio (spec 252).</summary>
+            public bool ArturBack;
             /// <summary>Os dois policiais andam por perto (spec 249).</summary>
             public bool PatrolNear;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
@@ -80,7 +82,7 @@ namespace Freyja.Prototype
             if (known.PatrolNear) return Patrol;
             if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch, known.Nuno);
             if (known.FirstDay && !known.Carrying && !known.Cured && !known.Escaped && known.Garden != null) return known.Garden;
-            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known));
+            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known), known.ArturBack);
             if (known.Own != null) return known.Own;
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno. Dá pra ler até daqui."));
@@ -137,7 +139,7 @@ namespace Freyja.Prototype
                 Says(Lara, "Sair antes do pôr do sol, tá. Por quê? Aí ninguém sabe."))
         };
 
-        private static Hint OnSearch(Search stage)
+        private static Hint OnSearch(Search stage, bool arturBack)
         {
             string key = "m02:" + stage;
             switch (stage)
@@ -170,6 +172,10 @@ namespace Freyja.Prototype
                     return Make(key, Says(Breno, "O lagarto voltou pra horta do Mauro. Ele janta lá."),
                         Says(Lara, "Ele não quis ficar. A gente leu alguma coisa torta. Você leu."),
                         Says(Breno, "Ainda tem sol. Dá pra tentar de novo. Dá, né? Dá."));
+                case Search.Cured when !arturBack:
+                    return Make(key + ":outro", Says(Lara, "A Rosa tá no cais. Ela sabe de todo mundo. Vai ouvir."),
+                        Says(Lara, "Uma pessoa a menos pra desconfiar. Só faltam trinta."),
+                        Says(Breno, "Viu a cara de quando voltou? Entrou um cisco em mim."));
                 case Search.Cured:
                     return Make(key, Says(Lara, "A Rosa tá no cais. Vai ouvir como ela tá. Vai sobrar rede."),
                         Says(Lara, "O Artur pediu desculpa ao Caio. Eu já tinha ofensa pronta."),

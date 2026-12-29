@@ -17,7 +17,7 @@ namespace Freyja.Prototype
         private const float CheckSeconds = .25f;
         private const string WrongDelivery = "M02_Escapou";
         private const string Secret = "M08_Segredo";
-        private static readonly string[] Cures = { "M02_Cura", "M05_CuraDeLuana", "M07_CasacoDoBebe" };
+        private static readonly string[] Cures = { null, "M05_CuraDeLuana", "M07_CasacoDoBebe" };
         private static readonly string[] Mornings = { null, null, "M05_TrintaEUm", "M07_MalaNoCais", "M09_AlemDaCabecaDePedra" };
         // Onde o lagarto está em cada dia; no primeiro, quem o mostra é Caio (spec 232).
         private static readonly Vector3[] Gardens = { default, new Vector3(411.6f, 10.3f, 12.6f), new Vector3(420.2f, 5.55f, -11.8f) };
@@ -61,6 +61,7 @@ namespace Freyja.Prototype
             panels = owner;
             clock = time;
             dawn = transition;
+            Campaign.Draw(random);
             scenes.MarkPlayed(Campaign.Today(Day));
             var gutter = Resources.Load<WaterRun>("Calha_Canteiro");
             if (gutter != null) Instantiate(gutter).Init(scenes);
@@ -77,6 +78,15 @@ namespace Freyja.Prototype
             panels.RequestDelivery(resident, panels.Dialogue.NotebookPieces(), marked => Deliver(resident, Pointed(sources, marked)),
                 model.transform);
         }
+
+        /// <summary>Artur se cura no cais, com Caio (spec 230). Os outros, onde estiverem.</summary>
+        internal static string CureOf(int day) => day > 1 ? Cures[day - 1] : Campaign.Possessed(1) switch
+        {
+            "Rosa Marçal" => "M02_CuraDeRosa",
+            "Nuno Pires" => "M02_CuraDeNuno",
+            "Rita Nogueira" => "M02_CuraDeRita",
+            _ => "M02_Cura"
+        };
 
         private static List<(string Source, string Id)> Pointed(IReadOnlyList<(string Source, string Id)> sources,
             IReadOnlyList<int> marked)
@@ -103,23 +113,38 @@ namespace Freyja.Prototype
             {
                 int day = Day;
                 bool proved = Campaign.Sustained(resident, pointed);
-                return scenes.Perform(Cures[day - 1], () =>
+                string scene = CureOf(day);
+                void Settle()
                 {
                     proofs[day] = proved;
                     panels.Dialogue.RegisterDelivery(day, resident, true, proved);
                     scenes.MarkPlayed(Campaign.Cure(day));
                     scenes.Lizard.Spend();
                     panels.Dialogue.CloseCampaignLeads();
-                });
+                }
+                if (day > 1 || scene == "M02_Cura") return scenes.Perform(scene, Settle);
+                SceneStage spot = SceneStage.Find(scene, Place(resident), resident);
+                // Sem espaço para a câmera, a cura vale do mesmo jeito.
+                if (spot == null || !scenes.Perform(scene, Settle, spot))
+                {
+                    Settle();
+                    panels.Dialogue.RegisterScene(Resources.Load<CinematicScript>("Cinematics/" + scene).Notes);
+                }
+                return true;
             }
-            Animator model = panels.Dialogue.ResidentModel(resident);
-            var stage = SceneStage.Find(WrongDelivery, model != null ? model.transform.position : panels.Player.position, resident);
+            var stage = SceneStage.Find(WrongDelivery, Place(resident), resident);
             // Sem espaço para a câmera, ele foge do mesmo jeito.
             if (stage == null || !scenes.Perform(WrongDelivery, scenes.Lizard.Escape, stage)) scenes.Lizard.Escape();
             // Errar custa tempo (spec 245): se passar das 18h, o pôr do sol chega no próximo Update.
             clock.SetHour(Campaign.AfterWrongDelivery(clock.Hour, CoastalDayNight.DayEnd));
             panels.Dialogue.RegisterDelivery(Day, resident, false, false);
             return true;
+        }
+
+        private Vector3 Place(string resident)
+        {
+            Animator model = panels.Dialogue.ResidentModel(resident);
+            return (model != null ? model.transform : panels.Player).position;
         }
 
         private void Update()
@@ -174,7 +199,8 @@ namespace Freyja.Prototype
                 SceneStage door = SceneStage.AtHome(victim);
                 Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(victim), door, after));
             }
-            else if (Day == 1) Next(() => scenes.Perform("M02_PorDoSolCura", null, null, after));
+            // Artur e Caio na rede: só cabe quando é Artur quem voltou.
+            else if (Day == 1 && Campaign.Possessed(1) == "Artur Marçal") Next(() => scenes.Perform("M02_PorDoSolCura", null, null, after));
             else after();
         }
 

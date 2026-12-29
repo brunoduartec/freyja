@@ -71,6 +71,9 @@ namespace Freyja.Prototype.Tests
                 Assert.That(IslandDialogue.ArturOn(id, false, true), Is.Null, id);
             }
             Assert.That(IslandDialogue.ArturOn("Helena", true, false), Is.Null);
+            foreach (string id in new[] { "SunsetWarning", "RescueCount", "E01", "E11", "M04_Registro" })
+                Assert.That(IslandDialogue.ArturHimself(id, false), Is.Not.Null, "Artur sem possessão: " + id);
+            Assert.That(IslandDialogue.ArturHimself("E11", true), Is.Null);
         }
 
         [Test]

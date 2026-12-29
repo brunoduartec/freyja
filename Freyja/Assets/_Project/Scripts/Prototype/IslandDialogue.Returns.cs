@@ -32,8 +32,11 @@ namespace Freyja.Prototype
             return line == null ? greeting : greeting + " " + line;
         }
 
-        // No luto a graça para, e quem está possuído perde o jeito (spec 250). Artur, no primeiro dia, já chega contando.
-        private bool Subdued(string name) => StoryDay > 1 && name == Campaign.Possessed(StoryDay) && !Cured(StoryDay);
+        // No luto a graça para, e quem está possuído perde o jeito (spec 250). No primeiro dia Artur já chega contando; os outros suspeitos perdem o jeito como todo mundo (spec 252).
+        private bool Subdued(string name) => (StoryDay > 1 || name != "Artur Marçal") && name == Campaign.Possessed(StoryDay) && !Cured(StoryDay);
+
+        /// <summary>Quem o lagarto trouxe de volta no primeiro dia.</summary>
+        private bool Freed(string name) => Cured(1) && Campaign.Possessed(1) == name;
 
         private bool CanChat(string name)
         {
@@ -59,8 +62,21 @@ namespace Freyja.Prototype
                     _ => null
                 };
 
+            // Possuídos do primeiro dia: educados demais, altos demais ou generosos demais (spec 252).
+            if (StoryDay == 1 && Subdued(name))
+                switch (name)
+                {
+                    case "Rosa Marçal": return "Pode se sentar onde preferir. Obrigada pela visita.";
+                    case "Nuno Pires": return "Bom dia! Embarque é comigo! Quem quiser ir, vai!";
+                    case "Rita Nogueira": return "Pode levar. Paga quando quiser.";
+                }
+
             switch (name)
             {
+                case "Rita Nogueira" when Freed(name) && StoryDay <= 2: return "Se eu te dei troco a mais, devolve, zero compras. Eu escrevia o mesmo número e não conseguia parar. … Devolve assim mesmo.";
+                case "Lídia Pires" when Freed("Nuno Pires") && StoryDay == 1: return "Primeiro, ele leu o meu nome na lista e era eu. Segundo, eu já tinha escondido a chave da cozinha. Terceiro… obrigada. Não tem terceiro.";
+                case "Joana Nogueira" when Freed("Rita Nogueira") && StoryDay == 1: return "Ela me deu a casca, querido. Bateu a porta e me deu a casca. Eu guardei. Não vou comer nunca.";
+                case "Nuno Pires" when Freed(name) && StoryDay == 1: return "Tecnicamente, seu Nilo, eu não estava. Alguém assinava por mim. Aí o senhor me pôs aquele lagarto na mão, e eu li o nome da Lídia. E era ela.";
                 case "Nuno Pires":
                     if (HasEntry("M07_Adiado")) return "Deixei a data em branco no livro, seu Nilo. Em branco! Eu! E ainda dormi oito horas.";
                     if (HasEntry("M03_Visto") || HasEntry("E05")) return "A hora em que eu entrego o aviso, eu anoto. A hora em que a pessoa abre o papel… não tem coluna, seu Nilo. Eu procurei.";
@@ -88,17 +104,20 @@ namespace Freyja.Prototype
                     return null;
                 case "Artur Marçal":
                     if (HasEntry("M07_Adiado")) return "A conta, amanhã. Hoje o Ivo janta em casa. Que horas? A hora que ele quiser. … Não me olha assim, visitante.";
-                    if (Cured(1)) return "Fui chamar o Caio e a voz falhou. Ele esperou eu dizer o nome inteiro. Eu disse. Demorou. Mas disse.";
+                    if (Freed(name)) return "Fui chamar o Caio e a voz falhou. Ele esperou eu dizer o nome inteiro. Eu disse. Demorou. Mas disse.";
                     return Today(1) ? "Os três ainda em terra. Que horas vocês saem? “Mais tarde” não é hora." : "O Caio ficou com a chave do galpão. Larguei o caderno um pouco. Um pouco, visitante. Não espalha.";
                 case "Caio Marçal":
-                    if (Cured(1)) return "Meu pai segurou a rede pra mim. E olhou o meu nó, cara. Olhou bem! E não corrigiu nada!";
+                    if (Freed("Rosa Marçal") && StoryDay <= 2) return "A mãe me chamou de inútil e encheu o meu prato, cara. Quer dizer, é ela. Voltou.";
+                    if (Freed("Artur Marçal")) return "Meu pai segurou a rede pra mim. E olhou o meu nó, cara. Olhou bem! E não corrigiu nada!";
                     if (CarryingLizard) return "Não aperta a mão, cara. Deixa ele escolher onde fica. Uma vez ele escolheu a minha cabeça.";
+                    if (Knows(EntryId.CaioSentAway) && Campaign.Possessed(1) != "Artur Marçal") return "Ele me ensinou a amarrar o barco e agora quer me ver longe do cais. É medo, cara. Quer dizer, ele nunca ia falar essa palavra.";
                     if (Knows(EntryId.CaioSentAway)) return "Ele que me ensinou a amarrar o barco. Como é que ia esquecer que eu moro aqui? Eu esqueço chave, cara. Filho é maior.";
                     if (HasEntry("E11") && Today(1)) return "Você pegou aquela folha? Nem ligo. Quer dizer… posso ver?";
                     return null;
                 case "Rosa Marçal":
                     if (HasEntry("M08_Rosa")) return "Guardei a gravação. Quando eu quiser ouvir, eu mesma ponho pra tocar. Se alguém vier me mostrar o botão, leva peixe na cara.";
-                    if (Cured(1)) return "Olha aqueles dois dividindo um serviço. Fazia tempo. Não fica olhando muito, criatura, que eles param.";
+                    if (Freed(name) && StoryDay <= 2) return "Que cara é essa? Eu tô bem. Tô com as duas mãos no mesmo serviço. Segura essa ponta, criatura.";
+                    if (Freed("Artur Marçal")) return "Olha aqueles dois dividindo um serviço. Fazia tempo. Não fica olhando muito, criatura, que eles param.";
                     if (Knows(EntryId.RosaGarden) && Today(1)) return "Dá um tempo pro Caio. E se ele falar do pai, fecha a boca e deixa ele acabar. Você tem cara de quem interrompe.";
                     if (Knows(EntryId.Celina)) return "Eu ainda separo a linha que minha irmã gostava de usar. É uma porcaria de linha. Arrebenta à toa. Eu separo.";
                     return null;

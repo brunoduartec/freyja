@@ -78,6 +78,10 @@ namespace Freyja.Prototype
                 MeetPerson("Artur Marçal", "Cais", "Cais");
         }
 
+        /// <summary>O que os três viram do bote antes de o galo cantar (spec 252). Fica no caderno mesmo com a abertura pulada.</summary>
+        internal void RegisterArrivalDeath() => RegisterObservedClue("MorteNaChegada", "O largo, visto do bote", "Cais",
+            "Antes de clarear, alguém gritou na vila. No clarão havia um homem caído e outra pessoa de pé ao lado dele. No clarão seguinte, só o homem.");
+
         private string NotebookTime
         {
             get
@@ -223,6 +227,8 @@ namespace Freyja.Prototype
                 record = "VistoLuana";
                 return LuanaReaction;
             }
+            if (Subdued(speaker.Name) && StoryDay == 1 && Strange(speaker.Name, entry.Id) is { } strange) return strange;
+            if (speaker.Name == "Artur Marçal" && Campaign.Possessed(1) != speaker.Name) return ArturHimself(entry.Id, StoryDay > Campaign.LastDay);
             if (speaker.Name == "Artur Marçal") return ArturOn(entry.Id, Today(1) && !Cured(1), StoryDay > Campaign.LastDay);
             return (speaker.Name, entry.Id) switch
             {
@@ -235,9 +241,14 @@ namespace Freyja.Prototype
                 ("Caio Marçal", "RosaGarden") => "A mãe sabe onde eu vou? Achei que era segredo, cara. … Eu ia pra lá com meu pai.",
                 ("Caio Marçal", "E11") => "Olha como ele apertou o lápis no meu nome, cara. Marcou até do outro lado. Nos outros nem apertou tanto.",
                 ("Rosa Marçal", "CaioTired") => "Cansado. Ele disse cansado? Esse menino mente igual ao pai: olhando pro nó. Vai lá e pergunta de novo, criatura.",
+                ("Rosa Marçal", "DalvaOnRosa") when Campaign.Possessed(1) != "Artur Marçal" => "Eu não dei bom-dia pra Dalva? Então hoje a ilha inteira já sabe. Eu tava escondendo a mão, criatura. Cortei no escuro. Não conta. Segura essa ponta.",
                 ("Rosa Marçal", "DalvaOnRosa") => "Eu não dei bom-dia pra Dalva? Então hoje a ilha inteira já sabe. Tô com a cabeça no Artur, criatura. Segura essa ponta.",
                 ("Nuno Pires", "NunoNumbers") => "Eu chamei a Rita de L1? Alto? Tecnicamente, é o que tá na etiqueta da entrega. … Vou pedir desculpa. Por escrito, seu Nilo.",
+                ("Lídia Pires", "NunoNumbers") when Campaign.Possessed(1) == "Nuno Pires" => "Primeiro, isso é antigo. Segundo, o resto não é. Me pergunta do resto. Baixo, que a Bia escuta.",
+                ("Rita Nogueira", "LuanaOnRita") => "Ela viu? Então anota aí que eu sento onde eu quiser. É uma lista. Se for pra alguém ler, eu aviso antes.",
+                ("Nuno Pires", "BiaOnNuno") => "Ela desenhou o sapato? … Tecnicamente, seu Nilo, aquilo é um rascunho.",
                 ("Lídia Pires", "NunoNumbers") => "Primeiro, ele faz isso desde que pegou as listas. Segundo, estranho seria ele acertar o nome da Rita.",
+                ("Dalva Seixas", "CaioOnRosa") when Campaign.Possessed(1) == "Rosa Marçal" => "Moço? O próprio filho? Ai, meu anjo. Essa eu não conto pra ninguém. … Pra quase ninguém.",
                 ("Dalva Seixas", "CaioOnRosa") => "Então não era comigo? Ai, meu anjo. Eu já contei em três portas que ela tava de mal. Vou ter que passar em todas de novo.",
                 ("Ivo Batista", "C11") => "Com a minha voz? E era boa, pelo menos? … Eu não brinco com isso, menino. Quem tava lá dentro?",
                 ("Osvaldo Seixas", "C11" or "M05_Voz") => "Shh. Voz engana. Martelo, não. O martelo dele tava na escada.",
@@ -259,6 +270,35 @@ namespace Freyja.Prototype
             };
         }
 
+        /// <summary>O possuído do primeiro dia diante do que dizem dele (spec 252). Concorda com tudo e não se ofende.</summary>
+        internal static string Strange(string name, string id) => (name, id) switch
+        {
+            ("Rosa Marçal", "DalvaOnRosa") => "Não dei? Bom dia, então. Diga a ela que pode vir quando quiser.",
+            ("Rosa Marçal", "CaioOnRosa" or "CaioTired") => "É um bom moço. De quem ele é filho?",
+            ("Rosa Marçal", "ArturOnRosa") => "A agulha? Podem levar. Podem levar tudo.",
+            ("Rosa Marçal", "E11") => "Que letra bonita. São amigos seus?",
+            ("Nuno Pires", "NunoNumbers") => "L1! B2! C4! Casa é casa!",
+            ("Nuno Pires", "LidiaOnNuno") => "A senhora do B2? Dormiu bem, ela. Eu vi. Eu vi a noite toda!",
+            ("Nuno Pires", "BiaOnNuno") => "Que menina?",
+            ("Rita Nogueira", "LuanaOnRita") => "Pode ler. Trinta, trinta, trinta. É tudo assim até o fim.",
+            ("Rita Nogueira", "JoanaOnRita") => "A senhora queria o pão? Eu não sabia que ela queria.",
+            ("Rita Nogueira", "MarinaOnRita") => "Tinha fila. Você não viu a fila?",
+            _ => null
+        };
+
+        /// <summary>Artur quando outra pessoa é a possuída do primeiro dia: a conta é medo, e ele lembra de tudo.</summary>
+        internal static string ArturHimself(string id, bool forgot) => forgot ? null : id switch
+        {
+            nameof(EntryId.SunsetWarning) => "Falei e falo de novo. O galo cantou errado e eu já enterrei gente demais. Que horas são?",
+            nameof(EntryId.RescueCount) => "Seu amigo na água e eu contando. Eu sei. Se eu paro de contar, eu começo a pensar naquele homem.",
+            "MorteNaChegada" or nameof(EntryId.SailorDeath) => "Eu assinei a hora em que ele desceu. A hora em que ele caiu, ninguém sabe me dizer.",
+            nameof(EntryId.ArturOnRosa) => "Eu falei isso da Rosa, sim. Não conta pra ela que eu olho o relógio.",
+            "E01" => "Um embarca, ficam trinta e dois. Ainda não dá. Faz a conta você. Faz!",
+            "E11" => "Me devolve isso. Risquei quem eu queria longe daqui antes do sol baixar. O meu filho. O meu irmão. Eles não vão, claro. Ninguém nessa ilha me obedece quando importa.",
+            "M04_Registro" => "Riscaram a entrega da Celina e fecharam a conta. Abri esse livro todo dia. Nunca parei nessa linha. Tava ocupado contando.",
+            _ => null
+        };
+
         /// <summary>Artur diante do que ele mesmo contou. No primeiro dia ele se agarra à conta; livre dela, vê as pessoas.</summary>
         internal static string ArturOn(string id, bool counting, bool forgot) => forgot ? null : (id, counting) switch
         {
@@ -266,6 +306,8 @@ namespace Freyja.Prototype
             (nameof(EntryId.RescueCount), true) => "Trinta e dois. Aí ele pisou. Trinta e três. Quer que eu conte de novo? Eu conto de novo.",
             ("E01", true) => "Um embarca, ficam trinta e dois. Ainda não dá. Faz a conta você. Faz!",
             ("E11", true) => "Isso é do meu caderno! Onde tava? A que horas você pegou?",
+            ("MorteNaChegada", true) => "Ele não tava na conta. Não põe ele na conta!",
+            ("MorteNaChegada", false) => "Eu assinei pra ele descer. Disso eu lembro. … Queria não lembrar.",
             ("M04_Registro", true) => "Trinta e um de manhã, trinta de tarde. Tá certo. Tá tudo certo. Eu não tô gritando!",
             (nameof(EntryId.SunsetWarning), false) => "Eu disse isso pra vocês? A Rosa me contou. Eu só lembro da chuva. … Não foi… Não devia. É isso.",
             (nameof(EntryId.RescueCount), false) => "Seu amigo dentro da água, e eu de lápis na mão. De lápis, visitante.",
@@ -379,7 +421,7 @@ namespace Freyja.Prototype
                     return ("Por que Artur riscou gente que continua na ilha?",
                         new[] { "E11", nameof(EntryId.CaioSentAway), nameof(EntryId.RosaCrossedNames) });
                 if (Today(1) && !Cured(1) && Knows(EntryId.VillageBelief))
-                    return ("Quem não está em si hoje?", new[] { nameof(EntryId.VillageBelief), nameof(EntryId.LizardCalms) });
+                    return ("Quem não está em si hoje?", new[] { nameof(EntryId.VillageBelief), nameof(EntryId.FourOutside), nameof(EntryId.LizardCalms) });
                 if (HasEntry("M04_Registro"))
                     return (CelinaQuestion, new[] { "Celina", "M04_Registro" });
                 if (Knows(EntryId.IvoDeparture))

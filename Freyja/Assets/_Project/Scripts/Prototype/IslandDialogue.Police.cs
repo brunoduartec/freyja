@@ -63,7 +63,7 @@ namespace Freyja.Prototype
             MissionBoard board = Missions;
             return name switch
             {
-                "Artur Marçal" or "Rosa Marçal" or "Caio Marçal" => Cured(1),
+                "Artur Marçal" or "Rosa Marçal" or "Caio Marçal" => Freed("Artur Marçal") || Freed("Rosa Marçal"),
                 "Ivo Batista" or "Helena Batista" => board != null && board.Get<StepMission>() is { Firm: true },
                 "Mauro Neves" => HasEntry(LureMission.Shelter),
                 "Joaquim Neves" => HasEntry("M04_Maura"),

@@ -17,17 +17,8 @@ namespace Freyja.Prototype
             [Key("E11", "CaioSentAway")] = Supports,
             [Key("RosaCrossedNames", "CaioSentAway")] = Supports,
             [Key("SunsetWarning", "morte_1")] = Supports,
-            // Caio protege o pai: a folha e Rosa desmentem o cansaço.
-            [Key("CaioTired", "E11")] = Contradicts,
-            [Key("CaioTired", "RosaCrossedNames")] = Contradicts,
-            [Key("CaioTired", "CaioSentAway")] = Contradicts,
-            [Key("CaioTired", "CaioAdmits")] = Contradicts,
             [Key("CaioAdmits", "E11")] = Supports,
             [Key("CaioAdmits", "RosaCrossedNames")] = Supports,
-            // Suspeitos que não são: Nuno sempre falou assim; Rosa se cala porque vigia Artur.
-            [Key("NunoNumbers", "LidiaOnNuno")] = Contradicts,
-            [Key("DalvaOnRosa", "CaioOnRosa")] = Contradicts,
-            [Key("CaioOnRosa", "RosaCrossedNames")] = Supports,
             // Dia 2 · a voz é de Ivo, mas Ivo não saiu da escada; Sara só reagiu ao que viu; Helena cobre a filha.
             [Key("C11", "OsvaldoHeardIvo")] = Contradicts,
             [Key("C11", "IvoOnVoice")] = Contradicts,
@@ -53,6 +44,31 @@ namespace Freyja.Prototype
             // A crença e o que o lagarto faz.
             [Key("VillageBelief", "SunsetWarning")] = Supports,
             [Key("LizardCalms", "CaioNotMine")] = Supports,
+            // A morte da madrugada em que os três chegaram.
+            [Key("MorteNaChegada", "VillageBelief")] = Supports,
+            [Key("MorteNaChegada", "SailorDeath")] = Supports,
+            [Key("MorteNaChegada", "FourOutside")] = Supports,
+        };
+
+        // Dia 1 com culpado sorteado (spec 252). O que cada par conclui depende de a pessoa estar possuída ou só guardar um segredo.
+        // O testemunho muda junto, então o veredito nunca diz mais do que os dois registros já dizem.
+        private static readonly Dictionary<(string, string), (string Resident, string Possessed, string Innocent)> Shifting = new()
+        {
+            [Key("NunoNumbers", "LidiaOnNuno")] = ("Nuno Pires", Supports, Contradicts),
+            [Key("NunoNumbers", "BiaOnNuno")] = ("Nuno Pires", Supports, Nothing),
+            [Key("LidiaOnNuno", "BiaOnNuno")] = ("Nuno Pires", Supports, Nothing),
+            [Key("DalvaOnRosa", "CaioOnRosa")] = ("Rosa Marçal", Supports, Contradicts),
+            [Key("DalvaOnRosa", "ArturOnRosa")] = ("Rosa Marçal", Supports, Contradicts),
+            [Key("CaioOnRosa", "ArturOnRosa")] = ("Rosa Marçal", Supports, Nothing),
+            [Key("LuanaOnRita", "JoanaOnRita")] = ("Rita Nogueira", Supports, Contradicts),
+            [Key("LuanaOnRita", "MarinaOnRita")] = ("Rita Nogueira", Supports, Contradicts),
+            [Key("JoanaOnRita", "MarinaOnRita")] = ("Rita Nogueira", Supports, Supports),
+            // Com Artur em si, os riscos na folha são medo de perder a família, e Caio não mentiu sobre o cansaço.
+            [Key("CaioTired", "E11")] = ("Artur Marçal", Contradicts, Nothing),
+            [Key("CaioTired", "RosaCrossedNames")] = ("Artur Marçal", Contradicts, Supports),
+            [Key("CaioTired", "CaioSentAway")] = ("Artur Marçal", Contradicts, Supports),
+            [Key("CaioTired", "CaioAdmits")] = ("Artur Marçal", Contradicts, Supports),
+            [Key("CaioOnRosa", "RosaCrossedNames")] = ("Artur Marçal", Supports, Nothing),
         };
 
         /// <summary>Todo registro citado num par; os testes conferem que existem no caderno.</summary>
@@ -65,12 +81,22 @@ namespace Freyja.Prototype
                     yield return pair.Item1;
                     yield return pair.Item2;
                 }
+                foreach (var pair in Shifting.Keys)
+                {
+                    yield return pair.Item1;
+                    yield return pair.Item2;
+                }
             }
         }
 
         private static (string, string) Key(string a, string b) => string.CompareOrdinal(a, b) <= 0 ? (a, b) : (b, a);
 
-        public static string Verdict(string a, string b) =>
-            a == null || b == null || a == b ? Nothing : Pairs.TryGetValue(Key(a, b), out string verdict) ? verdict : Nothing;
+        public static string Verdict(string a, string b)
+        {
+            if (a == null || b == null || a == b) return Nothing;
+            if (Shifting.TryGetValue(Key(a, b), out var pair))
+                return pair.Resident == Campaign.Possessed(1) ? pair.Possessed : pair.Innocent;
+            return Pairs.TryGetValue(Key(a, b), out string verdict) ? verdict : Nothing;
+        }
     }
 }

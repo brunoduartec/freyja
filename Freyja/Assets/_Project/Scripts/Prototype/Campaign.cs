@@ -10,7 +10,12 @@ namespace Freyja.Prototype
     {
         public const int LastDay = 3;
 
+        /// <summary>Quem pode amanhecer possuído no primeiro dia (spec 252). Cada partida sorteia um.</summary>
+        internal static readonly string[] Suspects = { "Artur Marçal", "Rosa Marçal", "Nuno Pires", "Rita Nogueira" };
+
+        // O primeiro muda a cada partida; os outros dois são escritos, porque as missões deles dependem de quem são.
         private static readonly string[] possessed = { "Artur Marçal", "Luana Batista", "Ivo Batista" };
+        private static bool drawn;
         private static readonly string[][] victims =
         {
             new[] { "Raul Marçal", "Lídia Pires", "Marina Costa" },
@@ -32,6 +37,22 @@ namespace Freyja.Prototype
 
         public static string Possessed(int day) => day >= 1 && day <= LastDay ? possessed[day - 1] : null;
 
+        /// <summary>Sorteia o possuído do primeiro dia. Recomeçar nunca repete o da partida anterior.</summary>
+        internal static string Draw(Random random)
+        {
+            string[] others = drawn ? Array.FindAll(Suspects, name => name != possessed[0]) : Suspects;
+            Cast(others[random.Next(others.Length)]);
+            return possessed[0];
+        }
+
+        /// <summary>Escolhe o possuído do primeiro dia. Serve ao sorteio, ao F3 e aos testes.</summary>
+        internal static void Cast(string suspect)
+        {
+            if (Array.IndexOf(Suspects, suspect) < 0) throw new ArgumentException("Não é suspeito do primeiro dia: " + suspect);
+            possessed[0] = suspect;
+            drawn = true;
+        }
+
         /// <summary>A entrega certa só vale para o possuído do dia, enquanto há sol e antes da cura.</summary>
         public static bool Cures(int day, string resident, bool alreadyCured) => !alreadyCured && resident == Possessed(day);
 
@@ -47,6 +68,10 @@ namespace Freyja.Prototype
         {
             ["E11"] = ("Artur Marçal", null), ["RosaCrossedNames"] = ("Artur Marçal", null),
             ["CaioSentAway"] = ("Artur Marçal", null), ["CaioAdmits"] = ("Artur Marçal", null),
+            // Só contam quando a pessoa é a possuída: para os outros, o mesmo registro guarda a explicação do segredo.
+            ["DalvaOnRosa"] = ("Rosa Marçal", null), ["CaioOnRosa"] = ("Rosa Marçal", null), ["ArturOnRosa"] = ("Rosa Marçal", null),
+            ["NunoNumbers"] = ("Nuno Pires", null), ["LidiaOnNuno"] = ("Nuno Pires", null), ["BiaOnNuno"] = ("Nuno Pires", null),
+            ["LuanaOnRita"] = ("Rita Nogueira", null), ["JoanaOnRita"] = ("Rita Nogueira", null), ["MarinaOnRita"] = ("Rita Nogueira", null),
             ["C11"] = ("Luana Batista", "A voz na escola"), ["M05_Voz"] = ("Luana Batista", "A voz na escola"),
             ["M05_Etiqueta"] = ("Luana Batista", null), ["M05_Sara"] = ("Luana Batista", null),
             ["SaraOnLuana"] = ("Luana Batista", null), ["HelenaAdmits"] = ("Luana Batista", null),
@@ -62,6 +87,8 @@ namespace Freyja.Prototype
         public static bool Sustained(string resident, IEnumerable<(string Source, string Id)> pieces)
         {
             if (string.IsNullOrWhiteSpace(resident) || pieces == null) return false;
+            // No primeiro dia, o que se diz de um suspeito inocente é a explicação dele, não um sinal.
+            if (Array.IndexOf(Suspects, resident) >= 0 && resident != possessed[0]) return false;
             var origins = new HashSet<string>();
             foreach (var (source, id) in pieces)
             {

@@ -49,6 +49,7 @@ namespace Freyja.Prototype
             Carrying = CarryingLizard,
             Escaped = leads.Exists(lead => lead.Scene == GardenLead),
             Cured = Cured(1),
+            ArturBack = Freed("Artur Marçal"),
             RosaAfterCure = Knows(EntryId.RosaAfterCure),
             PatrolNear = cinematics != null && cinematics.PatrolWithin(player.position, 24f),
             Lead = LatestSharedLead.Text,
