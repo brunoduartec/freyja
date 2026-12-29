@@ -105,7 +105,7 @@ namespace Freyja.Prototype
                 "Primeiro, a ordem da lista. Segundo, quem saiu da fila pra acudir um filho não perde a vez. Terceiro, não adianta inventar filho. Eu conheço todos.",
                 "Uma vez fui acudir a Bia, voltei e tinha acabado a farinha. Não levantei a voz. No dia seguinte a fila tinha regra.",
                 null, new Topic("O Nuno chamou a Rita pelo número da casa.",
-                    "Chama desde que pegou as listas. Em casa me chama de B2 quando quer ganhar discussão. Não ganha. Se ele tivesse mudado, eu seria a primeira a saber. E a segunda é a fila.",
+                    "Primeiro: ele chama assim desde que pegou as listas. Segundo: em casa me chama de B2 quando quer ganhar discussão. Não ganha. Se ele mudasse, eu saberia antes da fila.",
                     EntryId.LidiaOnNuno, when: () => Today(1) && !Cured(1) && Knows(EntryId.NunoNumbers)));
             yield return Line("Bia Pires", "Bia", "Eu sou a Bia. Você é o que fala ou o que quase morreu? É pra eu pôr a boca certa no desenho.",
                 "Desculpa, mas como você reconhece um barco de longe?",
@@ -185,7 +185,7 @@ namespace Freyja.Prototype
                     "Não fui eu que te contei, meu anjo. Tem dia que o galo canta e alguém acorda sem ser quem é. Mesma cara, mesmo nome, mas não é. E quando o sol baixa, falta um. Pronto. Agora fui eu.",
                     EntryId.VillageBelief, when: () => Today(1) && !Cured(1) && Knows(EntryId.RescueCount)),
                 new Topic("Alguém amanheceu diferente hoje?",
-                    "Eu não reparo em ninguém, meu anjo. Mas a Rosa passou por mim na fonte e nem bom-dia. A Rosa! Que conversa até com peixe. Não tô dizendo nada. Tô só dizendo.",
+                    "Eu não falei nada, mas a Rosa passou por mim na fonte e nem bom-dia, meu anjo. A Rosa! Que conversa até com peixe. Não tô dizendo nada. Tô só dizendo.",
                     EntryId.DalvaOnRosa, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)));
             yield return Line("Osvaldo Seixas", "Osvaldo", "Shh. … Ouviu? … Nem eu. É isso que me preocupa. Osvaldo.",
                 "Como você descobre onde a água parou?",
@@ -206,7 +206,7 @@ namespace Freyja.Prototype
                 "Só o preço. O resto fica na cabeça, que é de graça. Tem gente que baixa a voz e esquece que eu tô ali, a dois palmos, com o lápis na mão.",
                 "Quer um truque, zero compras? Para de escrever no meio da frase deles. Na mesma hora começam a escolher as palavras.",
                 null, new Topic("Notou alguém estranho hoje?",
-                    "O seu Nuno passou aqui e me chamou de L1. L1, zero compras! Como se eu fosse a casa. Anotei. Não o preço, a frase.",
+                    "O seu Nuno passou e me chamou de L1. L1, zero compras. Como se eu fosse a casa. Anotado. Não o preço, a frase.",
                     EntryId.NunoNumbers, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)));
             yield return Line("Inês Costa", "Ines", "Com licença. Põe a língua pra fora. Ótimo. Inês, enfermeira. Agora responde, olheira: vocês três tão bem?",
                 "Eu tô. O que eu preciso observar nos outros dois?",
