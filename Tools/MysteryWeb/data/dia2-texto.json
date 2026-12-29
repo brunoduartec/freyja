@@ -1,0 +1,824 @@
+{
+  "meta": {
+    "id": "dia2-voz",
+    "title": "Dia 2: a voz na escola",
+    "introduction": "Segundo amanhecer. Ontem Artur voltou a si. Hoje, no largo, a voz de Ivo chamou Nilo de dentro da escola. Ivo estava na escadaria.",
+    "question": "De quem era a voz que veio da escola, e quem não está em si hoje?",
+    "opening": "Lara para no meio do largo. «Escuta. Esse é o Ivo?» Breno aponta para o outro lado: Ivo está na escadaria, assentando pedra."
+  },
+  "characters": {
+    "luana": {
+      "name": "Luana Batista",
+      "profile": "Ajuda na escola. Desmonta frase feita palavra por palavra e não deixa ninguém terminar o que ela diz.",
+      "position": {
+        "x": 0.5,
+        "y": 0.24
+      }
+    },
+    "ivo": {
+      "name": "Ivo Batista",
+      "profile": "Cuida dos caminhos e degraus. Faz piada quando a conversa chega perto da partida.",
+      "position": {
+        "x": 0.1,
+        "y": 0.46
+      }
+    },
+    "helena": {
+      "name": "Helena Batista",
+      "profile": "Costureira, grávida. Briga com a vila inteira e ri no meio.",
+      "position": {
+        "x": 0.27,
+        "y": 0.5
+      }
+    },
+    "sara": {
+      "name": "Sara Faria",
+      "profile": "Professora. Fala com adulto como se fosse aluno, percebe e pede desculpa.",
+      "position": {
+        "x": 0.7,
+        "y": 0.2
+      }
+    },
+    "tomas": {
+      "name": "Tomás Faria",
+      "profile": "Nove anos, filho de Sara. Inventa regra para sempre ganhar.",
+      "position": {
+        "x": 0.62,
+        "y": 0.55
+      }
+    },
+    "duda": {
+      "name": "Duda Neves",
+      "profile": "Catorze anos. Imita os adultos com aspas na voz.",
+      "position": {
+        "x": 0.33,
+        "y": 0.18
+      }
+    },
+    "osvaldo": {
+      "name": "Osvaldo Seixas",
+      "profile": "Cuida das calhas e da cisterna. Escuta a ilha inteira.",
+      "position": {
+        "x": 0.88,
+        "y": 0.26
+      }
+    },
+    "nuno": {
+      "name": "Nuno Pires",
+      "profile": "Cuida dos embarques. Tudo tem coluna, via e hora.",
+      "position": {
+        "x": 0.47,
+        "y": 0.72
+      }
+    },
+    "artur": {
+      "name": "Artur Marçal",
+      "profile": "Cuida do cais. Ontem não estava em si. Hoje tenta falar com o filho.",
+      "position": {
+        "x": 0.68,
+        "y": 0.82
+      }
+    },
+    "rosa": {
+      "name": "Rosa Marçal",
+      "profile": "Redes e peixe. Insulta quem ela gosta e põe a pessoa para trabalhar.",
+      "position": {
+        "x": 0.88,
+        "y": 0.56
+      }
+    },
+    "dalva": {
+      "name": "Dalva Seixas",
+      "profile": "Ovos e galinhas. Espalha, se arrepende e sai corrigindo.",
+      "position": {
+        "x": 0.12,
+        "y": 0.24
+      }
+    },
+    "teresa": {
+      "name": "Teresa Faria",
+      "profile": "Empresta livros. Insulta com elegância.",
+      "position": {
+        "x": 0.12,
+        "y": 0.7
+      }
+    },
+    "clara": {
+      "name": "Clara Faria",
+      "profile": "Cozinha por encomenda. Diz as coisas mais duras baixinho.",
+      "position": {
+        "x": 0.27,
+        "y": 0.76
+      }
+    },
+    "joana": {
+      "name": "Joana Nogueira",
+      "profile": "Faz o pão. Nunca está chateada.",
+      "position": {
+        "x": 0.88,
+        "y": 0.78
+      }
+    }
+  },
+  "places": {
+    "janela": {
+      "kind": "place",
+      "label": "Janela da escola",
+      "point": {
+        "x": 0.53,
+        "y": 0.38
+      }
+    },
+    "largo": {
+      "kind": "place",
+      "label": "Largo",
+      "point": {
+        "x": 0.6,
+        "y": 0.4
+      }
+    },
+    "sala": {
+      "kind": "place",
+      "label": "Sala de aula",
+      "point": {
+        "x": 0.45,
+        "y": 0.36
+      }
+    },
+    "escadaria": {
+      "kind": "place",
+      "label": "Escadaria",
+      "point": {
+        "x": 0.2,
+        "y": 0.36
+      }
+    },
+    "cisterna": {
+      "kind": "place",
+      "label": "Cisterna",
+      "point": {
+        "x": 0.76,
+        "y": 0.42
+      }
+    },
+    "galpao": {
+      "kind": "place",
+      "label": "Galpão do cais",
+      "point": {
+        "x": 0.72,
+        "y": 0.64
+      }
+    }
+  },
+  "evidence": {
+    "E01": {
+      "title": "A voz na escola",
+      "description": "A voz de Ivo me chamou de dentro da escola: “Nilo! Me dá uma mão aqui dentro!”",
+      "interaction": {
+        "title": "Escutar na janela",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "“Entra, menino. Tá aberto.” É a voz de Ivo, sem tirar nem pôr. Quando chego à janela, ela para."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E02": {
+      "title": "Argamassa fresca",
+      "description": "Na escadaria, a massa de três degraus ainda está mole, e só há pegadas de Ivo em volta.",
+      "interaction": {
+        "title": "Examinar os degraus",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Três degraus com a massa ainda mole. As pegadas são de uma bota só e não saem do lugar."
+          },
+          {
+            "speaker": "Observação",
+            "text": "Quem fez isso não teve tempo de ir até a escola e voltar."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E03": {
+      "title": "O martelo na escada",
+      "description": "Osvaldo ouviu o martelo de Ivo na escadaria a manhã inteira, sem pausa.",
+      "interaction": {
+        "title": "Perguntar a Osvaldo se Ivo saiu da escadaria",
+        "lines": [
+          {
+            "speaker": "Osvaldo",
+            "text": "Shh. … Esse é o martelo dele. Três batidas e para. Tá assim desde cedo."
+          },
+          {
+            "speaker": "Osvaldo",
+            "text": "Se ele tivesse saído, a escada calava. Escada calada eu escuto daqui."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E04": {
+      "title": "Dalva jura que era Ivo",
+      "description": "Dalva diz que ouviu Ivo na escola e que conhece aquela voz.",
+      "interaction": {
+        "title": "Perguntar a Dalva sobre a voz",
+        "lines": [
+          {
+            "speaker": "Dalva",
+            "text": "Era o Ivo, meu anjo! Doze anos de piada do degrau, eu ia errar a voz? Tava na escola. Já contei em duas portas."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E05": {
+      "title": "Três pontos do largo",
+      "description": "De três pontos do largo, a voz sempre vinha da sala de aula. A escadaria fica do outro lado.",
+      "interaction": {
+        "title": "Escutar de três pontos do largo",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "No primeiro ponto o eco engana. No segundo, a voz chega antes pela esquerda. No terceiro, não há dúvida."
+          },
+          {
+            "speaker": "Observação",
+            "text": "As três linhas se cruzam na sala de aula."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E06": {
+      "title": "Etiqueta riscada",
+      "description": "Na sala, a etiqueta da mesa de Luana está com o nome riscado. A letra é a mesma das outras.",
+      "interaction": {
+        "title": "Examinar as mesas",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Cada mesa tem uma etiqueta virada para a porta. Todas com a mesma letra, caprichada."
+          },
+          {
+            "speaker": "Observação",
+            "text": "Na mesa de Luana, o nome está riscado. A tinta é a mesma."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E07": {
+      "title": "A conta no quadro",
+      "description": "Sara viu Luana errar uma conta sem apagar e terminar a frase dela com a voz do pai.",
+      "interaction": {
+        "title": "Perguntar a Sara sobre a manhã",
+        "lines": [
+          {
+            "speaker": "Sara",
+            "text": "Vamos por partes. A Luana errou uma conta no quadro e não apagou. Ela sempre apaga."
+          },
+          {
+            "speaker": "Sara",
+            "text": "Aí terminou a minha frase, com a voz do pai. Mandei a turma pro recreio. Não era hora do recreio."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E08": {
+      "title": "O “já vou” de Luana",
+      "description": "Helena admite que Luana respondeu “já vou” com a voz de Ivo, em casa.",
+      "interaction": {
+        "title": "Contar a Helena o que Sara ouviu",
+        "lines": [
+          {
+            "speaker": "Helena",
+            "text": "Tá! Quem brigou pela janela fui eu! Sozinha! Ela disse “já vou”."
+          },
+          {
+            "speaker": "Helena",
+            "text": "Virei pra xingar o Ivo, Nilo, e quem tava na porta era ela. Vai, conta pra vila inteira!"
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E09": {
+      "title": "Luana me chamou de menino",
+      "description": "Luana me chamou de “menino”, como só Ivo faz, e ficou sem saber por quê.",
+      "interaction": {
+        "title": "Conversar com Luana",
+        "lines": [
+          {
+            "speaker": "Luana",
+            "text": "Fica um pouco, menino. Eu… Por que é que eu te chamei assim?"
+          },
+          {
+            "speaker": "Observação",
+            "text": "Ela não fez nenhuma pergunta. Terminou a minha frase, e ela odeia quando fazem isso."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E10": {
+      "title": "Tudo ótimo, diz Helena",
+      "description": "Helena diz que Luana está ótima e que já brigou com ela hoje.",
+      "interaction": {
+        "title": "Perguntar a Helena se Luana está bem",
+        "lines": [
+          {
+            "speaker": "Helena",
+            "text": "Tá ótima! Já brigou comigo por causa da janela! Se a minha filha não brigar comigo até as nove, aí você me pergunta se ela tá bem!"
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E11": {
+      "title": "Recreio antes da hora",
+      "description": "Duda acha que a estranha é Sara, que soltou a turma cedo e ficou branca na porta.",
+      "interaction": {
+        "title": "Perguntar a Duda se alguém está estranho",
+        "lines": [
+          {
+            "speaker": "Duda",
+            "text": "Nossa, a professora Sara. Recreio antes da hora. Ela mandou a turma pro largo e ficou na porta, branca."
+          },
+          {
+            "speaker": "Duda",
+            "text": "“Muito bem, turma.” Muito bem o quê?"
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E12": {
+      "title": "A conta errada",
+      "description": "No quadro há uma conta errada que ninguém apagou, e a turma saiu deixando os lápis abertos.",
+      "interaction": {
+        "title": "Olhar o quadro",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Sete vezes oito, cinquenta e quatro. Ao lado, o apagador limpo."
+          },
+          {
+            "speaker": "Observação",
+            "text": "Os lápis ficaram abertos nas mesas. A turma saiu depressa, mas ninguém derrubou nada. Alguém organizou a saída."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E13": {
+      "title": "A mãe de Tomás na porta",
+      "description": "Tomás conta que a mãe pôs todo mundo para fora e ficou segurando a porta, para ninguém voltar.",
+      "interaction": {
+        "title": "Perguntar a Tomás pelo recreio",
+        "lines": [
+          {
+            "speaker": "Tomás",
+            "text": "Foi o melhor recreio, tio! Aí eu quis voltar pra pegar a bola e a mãe segurou a porta. Com as duas mãos."
+          },
+          {
+            "speaker": "Tomás",
+            "text": "Ela falou “lá dentro não, filho”. Ela só me chama de filho quando tá com medo."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E14": {
+      "title": "Rastro rosa na cisterna",
+      "description": "Na beira da cisterna há pegadas rosadas e uma casca de fruta mordida.",
+      "interaction": {
+        "title": "Examinar a beira da cisterna",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Pegadas pequenas e rosadas na pedra molhada. Ao lado, uma casca de laranja mordida."
+          },
+          {
+            "speaker": "Observação",
+            "text": "As pegadas dão a volta e somem na sombra."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E15": {
+      "title": "Duda viu o lagarto",
+      "description": "Duda viu o lagarto rosa bebendo água na cisterna.",
+      "interaction": {
+        "title": "Perguntar a Duda pelo lagarto",
+        "lines": [
+          {
+            "speaker": "Duda",
+            "text": "O rosa? Tava bebendo água na cisterna. Uau, um lagarto com sede. Achei que ele ia pedir copo."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E16": {
+      "title": "O que Artur sentiu",
+      "description": "Artur conta que, com o lagarto na mão, voltou a ouvir o filho chamar.",
+      "interaction": {
+        "title": "Perguntar a Artur sobre ontem",
+        "lines": [
+          {
+            "speaker": "Artur",
+            "text": "Eu tava contando. Só contando. Aí você me pôs aquele bicho na mão e eu ouvi o Caio. Pelo nome. Que horas eram? Não sei. Eu não sei, visitante."
+          },
+          {
+            "speaker": "Artur",
+            "text": "Se tem outro assim hoje, não espera o sol baixar."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E17": {
+      "title": "Rosa e o lagarto",
+      "description": "Rosa viu o lagarto devolver Artur a si e diz que precisa ser a pessoa certa.",
+      "interaction": {
+        "title": "Perguntar a Rosa sobre ontem",
+        "lines": [
+          {
+            "speaker": "Rosa",
+            "text": "Achei que era febre. Aí ele segurou o bicho e pediu desculpa. O Artur! Desculpa!"
+          },
+          {
+            "speaker": "Rosa",
+            "text": "Só não sai entregando pra qualquer um, criatura. Na mão errada ele foge, e aí vai procurar de novo."
+          }
+        ]
+      },
+      "author_proposal": true
+    },
+    "E18": {
+      "title": "O pedido de Luana",
+      "description": "Luana pediu a Nuno que atrasasse o barco até o bebê nascer.",
+      "interaction": {
+        "title": "Perguntar a Nuno sobre Luana",
+        "lines": [
+          {
+            "speaker": "Nuno",
+            "text": "Ela me pediu um dia. Fiquei a noite procurando no livro uma regra que deixasse. Tem regra até pra galinha a bordo, seu Nilo. Pra isso, não."
+          }
+        ]
+      },
+      "author_proposal": false
+    },
+    "E19": {
+      "title": "Uma linha no livro",
+      "description": "No livro de embarques, ao lado do nome de Ivo, há um “L. pediu um dia” escrito e apagado.",
+      "interaction": {
+        "title": "Folhear o livro de embarques",
+        "lines": [
+          {
+            "speaker": "Observação",
+            "text": "Embarque de Ivo Batista, com hora e lugar. Na margem, a lápis e mal apagado: “L. pediu um dia”."
+          },
+          {
+            "speaker": "Observação",
+            "text": "A letra é miúda e cuidadosa, a mesma dos embarques."
+          }
+        ]
+      },
+      "author_proposal": true
+    }
+  },
+  "flavor": [
+    {
+      "id": "talk-ivo-0",
+      "characterId": "ivo",
+      "title": "Conversar com Ivo",
+      "lines": [
+        {
+          "speaker": "Ivo",
+          "text": "Eu? Menino, pra eu estar aqui e na escola ao mesmo tempo, só se a escada tivesse dois fins. Não saí desse degrau. Pergunta pra ele."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "talk-teresa-1",
+      "characterId": "teresa",
+      "title": "Conversar com Teresa",
+      "lines": [
+        {
+          "speaker": "Teresa",
+          "text": "A escola gritou o seu nome e você veio perguntar a mim, meu bem? Que confiança comovente na literatura."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "talk-clara-2",
+      "characterId": "clara",
+      "title": "Conversar com Clara",
+      "lines": [
+        {
+          "speaker": "Clara",
+          "text": "Ouvi alguém chamar. Não fui ver. A sopa tava no ponto. As duas coisas são verdade."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "talk-joana-3",
+      "characterId": "joana",
+      "title": "Conversar com Joana",
+      "lines": [
+        {
+          "speaker": "Joana",
+          "text": "Imagina, querido, ninguém me conta nada. Não tô chateada. Leva um pão pra Helena, que hoje ela nem veio buscar."
+        }
+      ],
+      "author_proposal": true
+    }
+  ],
+  "reactions": [
+    {
+      "id": "show-e01-ivo",
+      "characterId": "ivo",
+      "presentEvidence": "E01",
+      "title": "Mostrar a Ivo: A voz na escola",
+      "lines": [
+        {
+          "speaker": "Ivo",
+          "text": "Com a minha voz? E era boa, pelo menos? … Eu não brinco com isso, menino. Quem tava lá dentro?"
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "show-e06-sara",
+      "characterId": "sara",
+      "presentEvidence": "E06",
+      "title": "Mostrar a Sara: Etiqueta riscada",
+      "lines": [
+        {
+          "speaker": "Sara",
+          "text": "Vamos por partes. Olha as outras letras. E ela sempre deixou o próprio nome virado pra porta. Sempre, turma. … Nilo."
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "show-e06-helena",
+      "characterId": "helena",
+      "presentEvidence": "E06",
+      "title": "Mostrar a Helena: Etiqueta riscada",
+      "lines": [
+        {
+          "speaker": "Helena",
+          "text": "Ela riscou o próprio nome? Fui eu que escolhi esse nome! Briguei nove meses por ele!"
+        }
+      ],
+      "author_proposal": true
+    },
+    {
+      "id": "show-e11-sara",
+      "characterId": "sara",
+      "presentEvidence": "E11",
+      "title": "Mostrar a Sara: Recreio antes da hora",
+      "lines": [
+        {
+          "speaker": "Sara",
+          "text": "A Duda reparou? Muito bem, Duda. Eu… mandei a turma sair porque não queria que eles ouvissem aquilo."
+        }
+      ],
+      "author_proposal": true
+    }
+  ],
+  "claims": {
+    "ivo-chamou": {
+      "text": "Foi Ivo quem chamou da escola."
+    },
+    "luana-otima": {
+      "text": "Luana está como sempre."
+    },
+    "sara-estranha": {
+      "text": "Quem não está em si é Sara."
+    }
+  },
+  "conclusions": {
+    "C1": {
+      "text": "A voz era a de Ivo, mas ele não saiu da escadaria.",
+      "conclusion": "Alguém na escola falou com a voz de Ivo."
+    },
+    "C3": {
+      "text": "A turma saiu antes da hora porque Sara quis proteger as crianças.",
+      "conclusion": "Sara viu algo na sala e tirou as crianças de lá."
+    },
+    "C2": {
+      "text": "Uma pessoa da escola não está em si, e a família dela sabe.",
+      "conclusion": "Luana não está em si."
+    },
+    "C5": {
+      "text": "O lagarto rosa devolve a pessoa a si mesma.",
+      "conclusion": "O lagarto rosa, na mão certa e antes do pôr do sol, devolve a pessoa a si."
+    },
+    "C4": {
+      "text": "O lagarto rosa está perto da cisterna.",
+      "conclusion": "O lagarto rosa anda pela cisterna."
+    },
+    "C6": {
+      "text": "Alguém tentou segurar o barco de Ivo.",
+      "conclusion": "Luana pediu a Nuno um dia a mais para o pai."
+    }
+  },
+  "guidance": {
+    "objectives": [
+      {
+        "id": "O1",
+        "conclusion": "C1",
+        "text": "De quem era a voz que veio da escola?",
+        "hint": "Descubra de onde ela vinha e onde Ivo estava. O largo e a escadaria respondem a isso."
+      },
+      {
+        "id": "O2",
+        "conclusion": "C3",
+        "text": "Por que a turma saiu antes da hora?",
+        "hint": "Quem estava na sala deixou marcas. E criança conta o que viu."
+      },
+      {
+        "id": "O3",
+        "conclusion": "C2",
+        "text": "Quem não está em si hoje?",
+        "hint": "Olhe as mesas da sala. Depois compare o que a escola conta com o que a família conta."
+      },
+      {
+        "id": "O4",
+        "conclusion": "C5",
+        "text": "Como se ajuda alguém assim?",
+        "hint": "Na casa dos Marçal, isso aconteceu ontem."
+      },
+      {
+        "id": "O5",
+        "conclusion": "C4",
+        "text": "Onde está o lagarto hoje?",
+        "hint": "Ele não volta para a horta de Mauro. Procure onde há água."
+      },
+      {
+        "id": "O6",
+        "conclusion": "C6",
+        "text": "Quem tentou segurar o barco?",
+        "hint": "Nuno anota tudo, até o que não tem coluna."
+      }
+    ],
+    "immediate": [
+      "E01"
+    ],
+    "openAtStart": [
+      "ivo",
+      "sara",
+      "duda",
+      "dalva"
+    ],
+    "leads": [
+      {
+        "id": "L01",
+        "afterEvidence": null,
+        "target": {
+          "type": "place",
+          "id": "largo"
+        },
+        "text": "Lara: «Isso tem eco. Escuta de mais de um lugar antes de sair correndo, gênio.»"
+      },
+      {
+        "id": "L02",
+        "afterEvidence": null,
+        "target": {
+          "type": "place",
+          "id": "escadaria"
+        },
+        "text": "Breno: «O Ivo tava ali na escada, Nilão. Eu vi. Vamos olhar o degrau.»"
+      },
+      {
+        "id": "L03",
+        "afterEvidence": null,
+        "target": {
+          "type": "place",
+          "id": "sala"
+        },
+        "text": "Lara: «A sala tá vazia. Cadê a turma?»"
+      },
+      {
+        "id": "L04",
+        "afterEvidence": "E01",
+        "target": {
+          "type": "character",
+          "id": "sara"
+        },
+        "text": "Caderno: Sara dá aula naquela sala. Pergunte pela manhã dela."
+      },
+      {
+        "id": "L05",
+        "afterEvidence": "E05",
+        "target": {
+          "type": "character",
+          "id": "osvaldo"
+        },
+        "text": "Breno: «O seu Osvaldo escuta até goteira. Deve ter escutado o martelo.»"
+      },
+      {
+        "id": "L06",
+        "afterEvidence": "E11",
+        "target": {
+          "type": "character",
+          "id": "tomas"
+        },
+        "text": "Caderno: Duda desconfia da professora. Tomás estava na turma e é filho dela."
+      },
+      {
+        "id": "L07",
+        "afterEvidence": "E06",
+        "target": {
+          "type": "character",
+          "id": "luana"
+        },
+        "text": "Caderno: a etiqueta é de Luana. Vale ouvir como ela fala hoje."
+      },
+      {
+        "id": "L08",
+        "afterEvidence": "E07",
+        "target": {
+          "type": "character",
+          "id": "helena"
+        },
+        "text": "Caderno: Sara ouviu a voz do pai na boca da filha. Conte isso a Helena."
+      },
+      {
+        "id": "L09",
+        "afterEvidence": "E09",
+        "target": {
+          "type": "character",
+          "id": "helena"
+        },
+        "text": "Lara: «“Menino”? Só o Ivo fala assim. A mãe dela notou?»"
+      },
+      {
+        "id": "L10",
+        "afterEvidence": "E06",
+        "target": {
+          "type": "character",
+          "id": "artur"
+        },
+        "text": "Caderno: Artur passou por isso ontem. O que ele sentiu?"
+      },
+      {
+        "id": "L11",
+        "afterEvidence": "E16",
+        "target": {
+          "type": "character",
+          "id": "rosa"
+        },
+        "text": "Artur: «Pergunta pra Rosa. Eu só lembro do Caio.»"
+      },
+      {
+        "id": "L12",
+        "afterEvidence": "E16",
+        "target": {
+          "type": "place",
+          "id": "cisterna"
+        },
+        "text": "Breno: «Bicho com calor vai atrás de água. Eu iria pra cisterna.»"
+      },
+      {
+        "id": "L13",
+        "afterEvidence": "E17",
+        "target": {
+          "type": "character",
+          "id": "duda"
+        },
+        "text": "Rosa: «A menina dos Neves vive na rua. Ela vê onde o bicho anda.»"
+      },
+      {
+        "id": "L14",
+        "afterEvidence": "E09",
+        "target": {
+          "type": "character",
+          "id": "nuno"
+        },
+        "text": "Caderno: Luana conversou com Nuno sobre o barco do pai."
+      },
+      {
+        "id": "L15",
+        "afterEvidence": "E18",
+        "target": {
+          "type": "place",
+          "id": "galpao"
+        },
+        "text": "Caderno: Nuno passou a noite no livro de embarques. Ele fica no galpão."
+      }
+    ]
+  }
+}

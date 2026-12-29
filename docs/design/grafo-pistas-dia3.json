@@ -1,0 +1,42 @@
+{
+  "case": "dia3-mala",
+  "version": "0.1.0",
+  "contract": "mesmo contrato de grafo-pistas-dia1.json",
+  "note": "Fatos e falas da campanha no Unity (spec 245, 243, 250). O que é novo aqui está em new:true e aguarda a leitura do Bruno.",
+  "possible_victims": ["dalva", "mauro", "osvaldo"],
+  "options": {"clockActions": 16, "wrongDeliveryCost": 3, "possessed": "ivo", "caterpillar": {"foundBy": ["E11", "E12"], "location": "horta das casas altas"}, "dayLabel": "Dia 3", "victims": ["dalva", "mauro", "osvaldo"]},
+  "evidence": [
+    {"id": "E01", "text": "Ivo amanheceu no cais, de mala na mão, e não lembra de tê-la feito.", "nature": "observation", "source": "cais", "access": "explore", "origin_id": "O-mala", "requires": [], "signOf": "ivo", "immediate": true},
+    {"id": "E02", "text": "Helena conta que Ivo falou como quem já foi, sem piada, e não disse o nome do bebê.", "nature": "testimony", "source": "helena", "access": "talk", "origin_id": "O-helena", "requires": [], "signOf": "ivo", "reliability": "true"},
+    {"id": "E03", "text": "Luana diz que o pai acordou cedo e foi para a escada, como todo dia.", "nature": "testimony", "source": "luana", "access": "talk", "origin_id": "O-luana-cobre", "requires": [], "reliability": "protective_lie"},
+    {"id": "E04", "text": "Luana admite que o pai não riu da própria piada e perguntou de quem ela era filha.", "nature": "testimony", "source": "luana", "access": "talk", "origin_id": "O-luana-admite", "requires": ["E02"], "via": "present", "presentEvidence": "E02", "signOf": "ivo", "reliability": "true"},
+    {"id": "E05", "text": "Ivo diz que conhece cada pedra da ilha, mas não sabe dizer qual é a porta de casa.", "nature": "observation", "source": "ivo", "access": "talk", "origin_id": "O-ivo", "requires": [], "signOf": "ivo"},
+    {"id": "E06", "text": "Na escadaria, um degrau ficou pela metade. O martelo está no chão e a massa secou.", "nature": "observation", "source": "escadaria", "access": "explore", "origin_id": "O-degrau", "requires": [], "signOf": "ivo", "new": true},
+    {"id": "E07", "text": "Duda acha que o estranho é o pai, Mauro, que hoje não falou nem com a abobrinha.", "nature": "testimony", "source": "duda", "access": "talk", "origin_id": "O-duda", "requires": [], "reliability": "opinion"},
+    {"id": "E08", "text": "Elisa mandou Mauro parar de dizer “tudo bem” e responder direito. Ele está pensando desde cedo.", "nature": "testimony", "source": "elisa", "access": "talk", "origin_id": "O-elisa", "requires": ["E07"], "reliability": "true"},
+    {"id": "E09", "text": "No banco da horta há um pão com uma mordida e um bilhete: “Come e me responde. Tua mãe.”", "nature": "observation", "source": "banco", "access": "explore", "origin_id": "O-banco", "requires": [], "new": true},
+    {"id": "E10", "text": "Rita entende a mala como prova de que Ivo aceitou partir.", "nature": "testimony", "source": "rita", "access": "talk", "origin_id": "O-rita", "requires": [], "reliability": "opinion", "new": true},
+    {"id": "E11", "text": "Na parte úmida da horta das casas altas há pegadas rosadas e folhas mordidas.", "nature": "observation", "source": "horta", "access": "explore", "origin_id": "O-rastro", "requires": []},
+    {"id": "E12", "text": "Elisa viu o lagarto rosa comendo couve na parte úmida da horta.", "nature": "testimony", "source": "elisa", "access": "talk", "origin_id": "O-elisa-lagarto", "requires": [], "new": true, "reliability": "true"},
+    {"id": "E13", "text": "Luana conta que, com o lagarto na mão, a primeira palavra que saiu foi dela.", "nature": "testimony", "source": "luana", "access": "talk", "origin_id": "O-luana-ontem", "requires": [], "new": true, "reliability": "true"},
+    {"id": "E14", "text": "Artur conta que o lagarto o fez voltar a ouvir o filho e que não se deve esperar o sol baixar.", "nature": "testimony", "source": "artur", "access": "talk", "origin_id": "O-artur", "requires": [], "new": true, "reliability": "true"},
+    {"id": "E15", "text": "O registro mostra que quem dorme a bordo nunca entrou na conta de quem está em terra.", "nature": "observation", "source": "galpao", "access": "explore", "origin_id": "O-registro", "requires": []},
+    {"id": "E16", "text": "Nuno confirma que quem dorme a bordo não conta, e que o embarque pode ser adiado.", "nature": "testimony", "source": "nuno", "access": "talk", "origin_id": "O-nuno", "requires": [], "reliability": "true"},
+    {"id": "E17", "text": "Na casa dos Batista, todas as camisas de Ivo estão no cesto de costura. A mala não foi feita por quem ia viajar.", "nature": "observation", "source": "casa", "access": "explore", "origin_id": "O-camisas", "requires": [], "new": true},
+    {"id": "E18", "text": "Inês atendeu Ivo de madrugada: ele andava pela rua, de olhos abertos, sem responder.", "nature": "testimony", "source": "ines", "access": "talk", "origin_id": "O-ines", "requires": [], "new": true, "reliability": "true"}
+  ],
+  "claims": [
+    {"id": "ivo-igual", "true": false, "refutedBy": ["E02", "E06"], "assertedBy": ["E03"]},
+    {"id": "mauro-estranho", "true": false, "refutedBy": ["E08", "E09"], "assertedBy": ["E07"]},
+    {"id": "mala-aceite", "true": false, "refutedBy": ["E17", "E18"], "assertedBy": ["E10"]}
+  ],
+  "conclusions": [
+    {"id": "C1", "text": "Ivo não fez a mala por vontade dele.", "alternatives": [["E17"], ["E18"]]},
+    {"id": "C2", "text": "Ivo não está em si.", "alternatives": [["E05", "E06"], ["E02", "E04"], ["E01", "E02"]]},
+    {"id": "C3", "text": "Mauro levou uma bronca da mãe e está procurando a resposta.", "alternatives": [["E08"], ["E09"]]},
+    {"id": "C5", "text": "O lagarto rosa, na mão certa e antes do pôr do sol, devolve a pessoa a si.", "alternatives": [["E13"], ["E14"]]},
+    {"id": "C4", "text": "O lagarto rosa come couve na horta das casas altas.", "alternatives": [["E11"], ["E12"]]},
+    {"id": "C6", "text": "Quem dorme a bordo não conta, e o embarque pode ser adiado.", "alternatives": [["E15"], ["E16"]]}
+  ],
+  "start_conclusions": ["C1", "C2", "C3"]
+}

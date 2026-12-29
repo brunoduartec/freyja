@@ -82,5 +82,5 @@ export function resolveSunset(data, day) {
   next.victim = victim;
   next.dead.push(victim);
   next.log.push({kind: 'sunset', event: 'death', victim});
-  return result(next, `Ao pôr do sol, ${nameOf(data, victim)} foi encontrado morto.`);
+  return result(next, `${nameOf(data, victim)} morreu ao pôr do sol.`);
 }

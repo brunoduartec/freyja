@@ -1,0 +1,43 @@
+{
+  "case": "dia2-voz",
+  "version": "0.1.0",
+  "contract": "mesmo contrato de grafo-pistas-dia1.json",
+  "note": "Fatos e falas da campanha no Unity (spec 245, 243, 250). O que é novo aqui está em new:true e aguarda a leitura do Bruno.",
+  "possible_victims": ["teresa", "clara", "joana"],
+  "options": {"clockActions": 18, "wrongDeliveryCost": 3, "possessed": "luana", "caterpillar": {"foundBy": ["E14", "E15"], "location": "cisterna"}, "dayLabel": "Dia 2", "victims": ["teresa", "clara", "joana"]},
+  "evidence": [
+    {"id": "E01", "text": "A voz de Ivo me chamou de dentro da escola: “Nilo! Me dá uma mão aqui dentro!”", "nature": "observation", "source": "janela", "access": "explore", "origin_id": "O-voz", "requires": [], "immediate": true},
+    {"id": "E02", "text": "Na escadaria, a massa de três degraus ainda está mole, e só há pegadas de Ivo em volta.", "nature": "observation", "source": "escadaria", "access": "explore", "origin_id": "O-escadaria", "requires": [], "new": true},
+    {"id": "E03", "text": "Osvaldo ouviu o martelo de Ivo na escadaria a manhã inteira, sem pausa.", "nature": "testimony", "source": "osvaldo", "access": "talk", "origin_id": "O-osvaldo", "requires": [], "reliability": "true"},
+    {"id": "E04", "text": "Dalva diz que ouviu Ivo na escola e que conhece aquela voz.", "nature": "testimony", "source": "dalva", "access": "talk", "origin_id": "O-dalva", "requires": [], "reliability": "belief", "new": true},
+    {"id": "E05", "text": "De três pontos do largo, a voz sempre vinha da sala de aula. A escadaria fica do outro lado.", "nature": "observation", "source": "largo", "access": "explore", "origin_id": "O-escuta", "requires": []},
+    {"id": "E06", "text": "Na sala, a etiqueta da mesa de Luana está com o nome riscado. A letra é a mesma das outras.", "nature": "observation", "source": "sala", "access": "explore", "origin_id": "O-etiqueta", "requires": [], "signOf": "luana"},
+    {"id": "E07", "text": "Sara viu Luana errar uma conta sem apagar e terminar a frase dela com a voz do pai.", "nature": "testimony", "source": "sara", "access": "talk", "origin_id": "O-sara", "requires": [], "signOf": "luana", "reliability": "true"},
+    {"id": "E08", "text": "Helena admite que Luana respondeu “já vou” com a voz de Ivo, em casa.", "nature": "testimony", "source": "helena", "access": "talk", "origin_id": "O-helena-admite", "requires": ["E07"], "via": "present", "presentEvidence": "E07", "signOf": "luana", "reliability": "true"},
+    {"id": "E09", "text": "Luana me chamou de “menino”, como só Ivo faz, e ficou sem saber por quê.", "nature": "observation", "source": "luana", "access": "talk", "origin_id": "O-luana", "requires": [], "signOf": "luana"},
+    {"id": "E10", "text": "Helena diz que Luana está ótima e que já brigou com ela hoje.", "nature": "testimony", "source": "helena", "access": "talk", "origin_id": "O-helena-cobre", "requires": [], "reliability": "protective_lie"},
+    {"id": "E11", "text": "Duda acha que a estranha é Sara, que soltou a turma cedo e ficou branca na porta.", "nature": "testimony", "source": "duda", "access": "talk", "origin_id": "O-duda-sara", "requires": [], "reliability": "opinion"},
+    {"id": "E12", "text": "No quadro há uma conta errada que ninguém apagou, e a turma saiu deixando os lápis abertos.", "nature": "observation", "source": "sala", "access": "explore", "origin_id": "O-quadro", "requires": [], "new": true},
+    {"id": "E13", "text": "Tomás conta que a mãe pôs todo mundo para fora e ficou segurando a porta, para ninguém voltar.", "nature": "testimony", "source": "tomas", "access": "talk", "origin_id": "O-tomas", "requires": [], "new": true, "reliability": "true"},
+    {"id": "E14", "text": "Na beira da cisterna há pegadas rosadas e uma casca de fruta mordida.", "nature": "observation", "source": "cisterna", "access": "explore", "origin_id": "O-rastro", "requires": []},
+    {"id": "E15", "text": "Duda viu o lagarto rosa bebendo água na cisterna.", "nature": "testimony", "source": "duda", "access": "talk", "origin_id": "O-duda-lagarto", "requires": [], "new": true, "reliability": "true"},
+    {"id": "E16", "text": "Artur conta que, com o lagarto na mão, voltou a ouvir o filho chamar.", "nature": "testimony", "source": "artur", "access": "talk", "origin_id": "O-artur", "requires": [], "new": true, "reliability": "true"},
+    {"id": "E17", "text": "Rosa viu o lagarto devolver Artur a si e diz que precisa ser a pessoa certa.", "nature": "testimony", "source": "rosa", "access": "talk", "origin_id": "O-rosa", "requires": [], "new": true, "reliability": "true"},
+    {"id": "E18", "text": "Luana pediu a Nuno que atrasasse o barco até o bebê nascer.", "nature": "testimony", "source": "nuno", "access": "talk", "origin_id": "O-nuno", "requires": [], "reliability": "true"},
+    {"id": "E19", "text": "No livro de embarques, ao lado do nome de Ivo, há um “L. pediu um dia” escrito e apagado.", "nature": "observation", "source": "galpao", "access": "explore", "origin_id": "O-livro", "requires": [], "new": true}
+  ],
+  "claims": [
+    {"id": "ivo-chamou", "true": false, "refutedBy": ["E02", "E03"], "assertedBy": ["E04"]},
+    {"id": "luana-otima", "true": false, "refutedBy": ["E07", "E06"], "assertedBy": ["E10"]},
+    {"id": "sara-estranha", "true": false, "refutedBy": ["E13", "E12"], "assertedBy": ["E11"]}
+  ],
+  "conclusions": [
+    {"id": "C1", "text": "Alguém na escola falou com a voz de Ivo.", "alternatives": [["E01", "E02"], ["E03", "E05"]]},
+    {"id": "C3", "text": "Sara viu algo na sala e tirou as crianças de lá.", "alternatives": [["E12"], ["E13"]]},
+    {"id": "C2", "text": "Luana não está em si.", "alternatives": [["E06", "E09"], ["E07", "E08"]]},
+    {"id": "C5", "text": "O lagarto rosa, na mão certa e antes do pôr do sol, devolve a pessoa a si.", "alternatives": [["E16"], ["E17"]]},
+    {"id": "C4", "text": "O lagarto rosa anda pela cisterna.", "alternatives": [["E14"], ["E15"]]},
+    {"id": "C6", "text": "Luana pediu a Nuno um dia a mais para o pai.", "alternatives": [["E18"], ["E19"]]}
+  ],
+  "start_conclusions": ["C1", "C3", "C2"]
+}

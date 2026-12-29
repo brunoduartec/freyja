@@ -1,0 +1,1487 @@
+{
+  "id": "dia3-mala",
+  "version": 1,
+  "profile": "day",
+  "title": "Dia 3: a mala no cais",
+  "introduction": "Terceiro amanhecer. Ontem Luana voltou a si. Ivo apareceu no cais com uma mala que não lembra de ter feito. O barco sai à tarde.",
+  "question": "Quem não está em si hoje, e Ivo precisa mesmo partir?",
+  "clock": {
+    "actions": 16,
+    "wrongDeliveryCost": 3
+  },
+  "victims": [
+    "dalva",
+    "mauro",
+    "osvaldo"
+  ],
+  "possessed": "ivo",
+  "caterpillar": {
+    "foundBy": [
+      "e11",
+      "e12"
+    ],
+    "location": "horta das casas altas"
+  },
+  "markers": [],
+  "characters": [
+    {
+      "id": "ivo",
+      "name": "Ivo Batista",
+      "profile": "Cuida dos caminhos e degraus. Quanto pior o dia, pior a piada.",
+      "position": {
+        "x": 0.1,
+        "y": 0.46
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "luana",
+      "name": "Luana Batista",
+      "profile": "Ajuda na escola. Ontem não estava em si. Hoje voltou a perguntar tudo.",
+      "position": {
+        "x": 0.5,
+        "y": 0.24
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "helena",
+      "name": "Helena Batista",
+      "profile": "Costureira, grávida. Briga por bobagem para não falar do barco.",
+      "position": {
+        "x": 0.27,
+        "y": 0.5
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "elisa",
+      "name": "Elisa Neves",
+      "profile": "Faz conservas e governa pela comida.",
+      "position": {
+        "x": 0.33,
+        "y": 0.18
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "duda",
+      "name": "Duda Neves",
+      "profile": "Catorze anos, filha de Mauro. Nada impressiona, tudo cansa.",
+      "position": {
+        "x": 0.7,
+        "y": 0.2
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "nuno",
+      "name": "Nuno Pires",
+      "profile": "Cuida dos embarques. Tecnicamente.",
+      "position": {
+        "x": 0.47,
+        "y": 0.72
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "artur",
+      "name": "Artur Marçal",
+      "profile": "Cuida do cais. Ainda confere a conta, agora com medo dela.",
+      "position": {
+        "x": 0.68,
+        "y": 0.82
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "rita",
+      "name": "Rita Nogueira",
+      "profile": "Dezessete anos, balcão da venda. Anota tudo e usa contra você.",
+      "position": {
+        "x": 0.88,
+        "y": 0.56
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "ines",
+      "name": "Inês Costa",
+      "profile": "Enfermeira. Pergunta a um de cada vez.",
+      "position": {
+        "x": 0.62,
+        "y": 0.55
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "mauro",
+      "name": "Mauro Neves",
+      "profile": "Cuida das hortas. Quanto mais bravo, mais educado.",
+      "position": {
+        "x": 0.88,
+        "y": 0.26
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "dalva",
+      "name": "Dalva Seixas",
+      "profile": "Ovos e galinhas. Enche a casa de conversa.",
+      "position": {
+        "x": 0.12,
+        "y": 0.24
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    },
+    {
+      "id": "osvaldo",
+      "name": "Osvaldo Seixas",
+      "profile": "Calhas e cisterna. Anuncia desastre de encanamento há anos.",
+      "position": {
+        "x": 0.12,
+        "y": 0.7
+      },
+      "relationships": [],
+      "routine": "",
+      "knowledge": [],
+      "beliefs": [],
+      "omissions": []
+    }
+  ],
+  "origins": [
+    {
+      "id": "o-mala"
+    },
+    {
+      "id": "o-helena"
+    },
+    {
+      "id": "o-luana-cobre"
+    },
+    {
+      "id": "o-luana-admite"
+    },
+    {
+      "id": "o-ivo"
+    },
+    {
+      "id": "o-degrau"
+    },
+    {
+      "id": "o-duda"
+    },
+    {
+      "id": "o-elisa"
+    },
+    {
+      "id": "o-banco"
+    },
+    {
+      "id": "o-rita"
+    },
+    {
+      "id": "o-rastro"
+    },
+    {
+      "id": "o-elisa-lagarto"
+    },
+    {
+      "id": "o-luana-ontem"
+    },
+    {
+      "id": "o-artur"
+    },
+    {
+      "id": "o-registro"
+    },
+    {
+      "id": "o-nuno"
+    },
+    {
+      "id": "o-camisas"
+    },
+    {
+      "id": "o-ines"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-c1",
+      "text": "A mala não prova que Ivo quis partir.",
+      "true": true
+    },
+    {
+      "id": "claim-c2",
+      "text": "Uma pessoa não reconhece mais a própria casa nem a própria família.",
+      "true": true
+    },
+    {
+      "id": "claim-c3",
+      "text": "O silêncio de Mauro tem outro motivo.",
+      "true": true
+    },
+    {
+      "id": "claim-c5",
+      "text": "O lagarto rosa devolve a pessoa a si mesma.",
+      "true": true
+    },
+    {
+      "id": "claim-c4",
+      "text": "O lagarto rosa está na parte úmida da horta das casas altas.",
+      "true": true
+    },
+    {
+      "id": "claim-c6",
+      "text": "Ivo pode passar esta noite na ilha.",
+      "true": true
+    },
+    {
+      "id": "claim-ivo-igual",
+      "text": "Ivo está como sempre.",
+      "true": false,
+      "refutedBy": [
+        "e02",
+        "e06"
+      ]
+    },
+    {
+      "id": "claim-mauro-estranho",
+      "text": "Quem não está em si é Mauro.",
+      "true": false,
+      "refutedBy": [
+        "e08",
+        "e09"
+      ]
+    },
+    {
+      "id": "claim-mala-aceite",
+      "text": "A mala prova que Ivo quis partir.",
+      "true": false,
+      "refutedBy": [
+        "e17",
+        "e18"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e01",
+      "title": "A mala no cais",
+      "description": "Ivo amanheceu no cais, de mala na mão, e não lembra de tê-la feito.",
+      "nature": "observation",
+      "origin_id": "o-mala",
+      "claimIds": [
+        "claim-c2"
+      ],
+      "source": {
+        "kind": "place",
+        "id": "cais",
+        "label": "Cais"
+      },
+      "author_proposal": false,
+      "signOf": "ivo"
+    },
+    {
+      "id": "e02",
+      "title": "O degrau pela metade",
+      "description": "Helena conta que Ivo falou como quem já foi, sem piada, e não disse o nome do bebê.",
+      "nature": "testimony",
+      "origin_id": "o-helena",
+      "claimIds": [
+        "claim-c2"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "helena",
+        "label": "Helena Batista"
+      },
+      "author_proposal": false,
+      "reliability": "true",
+      "signOf": "ivo"
+    },
+    {
+      "id": "e03",
+      "title": "Tudo igual, diz Luana",
+      "description": "Luana diz que o pai acordou cedo e foi para a escada, como todo dia.",
+      "nature": "testimony",
+      "origin_id": "o-luana-cobre",
+      "claimIds": [
+        "claim-ivo-igual"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "luana",
+        "label": "Luana Batista"
+      },
+      "author_proposal": false,
+      "reliability": "protective_lie"
+    },
+    {
+      "id": "e04",
+      "title": "De quem você é filha?",
+      "description": "Luana admite que o pai não riu da própria piada e perguntou de quem ela era filha.",
+      "nature": "testimony",
+      "origin_id": "o-luana-admite",
+      "claimIds": [
+        "claim-c2"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "luana",
+        "label": "Luana Batista"
+      },
+      "author_proposal": false,
+      "reliability": "true",
+      "signOf": "ivo"
+    },
+    {
+      "id": "e05",
+      "title": "Ivo não acha a porta",
+      "description": "Ivo diz que conhece cada pedra da ilha, mas não sabe dizer qual é a porta de casa.",
+      "nature": "observation",
+      "origin_id": "o-ivo",
+      "claimIds": [
+        "claim-c2"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "ivo",
+        "label": "Ivo Batista"
+      },
+      "author_proposal": false,
+      "signOf": "ivo"
+    },
+    {
+      "id": "e06",
+      "title": "Martelo no chão",
+      "description": "Na escadaria, um degrau ficou pela metade. O martelo está no chão e a massa secou.",
+      "nature": "observation",
+      "origin_id": "o-degrau",
+      "claimIds": [
+        "claim-c2"
+      ],
+      "source": {
+        "kind": "place",
+        "id": "escadaria",
+        "label": "Escadaria"
+      },
+      "author_proposal": true,
+      "signOf": "ivo"
+    },
+    {
+      "id": "e07",
+      "title": "Mauro não fala nem só",
+      "description": "Duda acha que o estranho é o pai, Mauro, que hoje não falou nem com a abobrinha.",
+      "nature": "testimony",
+      "origin_id": "o-duda",
+      "claimIds": [
+        "claim-mauro-estranho"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "duda",
+        "label": "Duda Neves"
+      },
+      "author_proposal": false,
+      "reliability": "opinion"
+    },
+    {
+      "id": "e08",
+      "title": "A bronca de Elisa",
+      "description": "Elisa mandou Mauro parar de dizer “tudo bem” e responder direito. Ele está pensando desde cedo.",
+      "nature": "testimony",
+      "origin_id": "o-elisa",
+      "claimIds": [
+        "claim-c3"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "elisa",
+        "label": "Elisa Neves"
+      },
+      "author_proposal": false,
+      "reliability": "true"
+    },
+    {
+      "id": "e09",
+      "title": "Pão mordido na horta",
+      "description": "No banco da horta há um pão com uma mordida e um bilhete: “Come e me responde. Tua mãe.”",
+      "nature": "observation",
+      "origin_id": "o-banco",
+      "claimIds": [
+        "claim-c3"
+      ],
+      "source": {
+        "kind": "place",
+        "id": "banco",
+        "label": "Banco da horta"
+      },
+      "author_proposal": true
+    },
+    {
+      "id": "e10",
+      "title": "Mala feita, conta fechada",
+      "description": "Rita entende a mala como prova de que Ivo aceitou partir.",
+      "nature": "testimony",
+      "origin_id": "o-rita",
+      "claimIds": [
+        "claim-mala-aceite"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "rita",
+        "label": "Rita Nogueira"
+      },
+      "author_proposal": true,
+      "reliability": "opinion"
+    },
+    {
+      "id": "e11",
+      "title": "Rastro na parte úmida",
+      "description": "Na parte úmida da horta das casas altas há pegadas rosadas e folhas mordidas.",
+      "nature": "observation",
+      "origin_id": "o-rastro",
+      "claimIds": [
+        "claim-c4"
+      ],
+      "source": {
+        "kind": "place",
+        "id": "horta",
+        "label": "Horta das casas altas"
+      },
+      "author_proposal": false
+    },
+    {
+      "id": "e12",
+      "title": "O ladrão de couve",
+      "description": "Elisa viu o lagarto rosa comendo couve na parte úmida da horta.",
+      "nature": "testimony",
+      "origin_id": "o-elisa-lagarto",
+      "claimIds": [
+        "claim-c4"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "elisa",
+        "label": "Elisa Neves"
+      },
+      "author_proposal": true,
+      "reliability": "true"
+    },
+    {
+      "id": "e13",
+      "title": "O que Luana sentiu",
+      "description": "Luana conta que, com o lagarto na mão, a primeira palavra que saiu foi dela.",
+      "nature": "testimony",
+      "origin_id": "o-luana-ontem",
+      "claimIds": [
+        "claim-c5"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "luana",
+        "label": "Luana Batista"
+      },
+      "author_proposal": true,
+      "reliability": "true"
+    },
+    {
+      "id": "e14",
+      "title": "O que Artur lembra",
+      "description": "Artur conta que o lagarto o fez voltar a ouvir o filho e que não se deve esperar o sol baixar.",
+      "nature": "testimony",
+      "origin_id": "o-artur",
+      "claimIds": [
+        "claim-c5"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "artur",
+        "label": "Artur Marçal"
+      },
+      "author_proposal": true,
+      "reliability": "true"
+    },
+    {
+      "id": "e15",
+      "title": "Quem dormiu a bordo",
+      "description": "O registro mostra que quem dorme a bordo nunca entrou na conta de quem está em terra.",
+      "nature": "observation",
+      "origin_id": "o-registro",
+      "claimIds": [
+        "claim-c6"
+      ],
+      "source": {
+        "kind": "place",
+        "id": "galpao",
+        "label": "Galpão do cais"
+      },
+      "author_proposal": false
+    },
+    {
+      "id": "e16",
+      "title": "Tecnicamente, dá",
+      "description": "Nuno confirma que quem dorme a bordo não conta, e que o embarque pode ser adiado.",
+      "nature": "testimony",
+      "origin_id": "o-nuno",
+      "claimIds": [
+        "claim-c6"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "nuno",
+        "label": "Nuno Pires"
+      },
+      "author_proposal": false,
+      "reliability": "true"
+    },
+    {
+      "id": "e17",
+      "title": "As camisas no cesto",
+      "description": "Na casa dos Batista, todas as camisas de Ivo estão no cesto de costura. A mala não foi feita por quem ia viajar.",
+      "nature": "observation",
+      "origin_id": "o-camisas",
+      "claimIds": [
+        "claim-c1"
+      ],
+      "source": {
+        "kind": "place",
+        "id": "casa",
+        "label": "Casa dos Batista"
+      },
+      "author_proposal": true
+    },
+    {
+      "id": "e18",
+      "title": "Inês e a noite de Ivo",
+      "description": "Inês atendeu Ivo de madrugada: ele andava pela rua, de olhos abertos, sem responder.",
+      "nature": "testimony",
+      "origin_id": "o-ines",
+      "claimIds": [
+        "claim-c1"
+      ],
+      "source": {
+        "kind": "person",
+        "id": "ines",
+        "label": "Inês Costa"
+      },
+      "author_proposal": true,
+      "reliability": "true"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "i-e01",
+      "title": "Olhar a mala",
+      "point": {
+        "x": 0.5,
+        "y": 0.9,
+        "label": "Cais"
+      },
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Observação",
+          "text": "A mala é velha e está fechada com barbante. O nó é de quem tinha pressa."
+        },
+        {
+          "speaker": "Observação",
+          "text": "Ivo olha para a alça como se ela fosse de outra pessoa.",
+          "effects": {
+            "evidence": [
+              "e01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e02",
+      "title": "Perguntar a Helena se Ivo falou com ela",
+      "characterId": "helena",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Helena",
+          "text": "Falou como quem já foi! Eu xinguei e ele nem fez piada."
+        },
+        {
+          "speaker": "Helena",
+          "text": "Deixou um degrau pela metade e não disse o nome do bebê. Ontem ele dizia.",
+          "effects": {
+            "evidence": [
+              "e02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e03",
+      "title": "Perguntar a Luana se o pai está bem",
+      "characterId": "luana",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Luana",
+          "text": "Quem disse que não tá? Acordou cedo e foi pra escada. Todo dia ele faz isso. Desde quando isso é pergunta?",
+          "effects": {
+            "evidence": [
+              "e03"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e04",
+      "title": "Contar a Luana o que Helena viu",
+      "characterId": "luana",
+      "responseToEvidenceId": "e02",
+      "condition": {
+        "allEvidence": [
+          "e02"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "Luana",
+          "text": "Tá. Quem contou a do degrau hoje fui eu. A dele! Pra ver se ele ria."
+        },
+        {
+          "speaker": "Luana",
+          "text": "Ele esperou eu acabar e perguntou de quem eu era filha. Com essas palavras.",
+          "effects": {
+            "evidence": [
+              "e04"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e05",
+      "title": "Conversar com Ivo",
+      "characterId": "ivo",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Ivo",
+          "text": "Eu conheço cada pedra daqui. Agora, a porta de casa…"
+        },
+        {
+          "speaker": "Observação",
+          "text": "Nenhuma piada. Ele não me chamou de menino.",
+          "effects": {
+            "evidence": [
+              "e05"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e06",
+      "title": "Examinar o degrau",
+      "point": {
+        "x": 0.2,
+        "y": 0.36,
+        "label": "Escadaria"
+      },
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Observação",
+          "text": "Metade da pedra assentada, metade não. O martelo caiu com o cabo na massa, e a massa já secou em volta."
+        },
+        {
+          "speaker": "Observação",
+          "text": "Ao lado, quatro degraus novos, mais baixinhos. Perna de criança.",
+          "effects": {
+            "evidence": [
+              "e06"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e07",
+      "title": "Perguntar a Duda se alguém está diferente",
+      "characterId": "duda",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Duda",
+          "text": "Meu pai. Uau, que novidade. Só que hoje ele tava na horta sem falar nada. Nem com a abobrinha."
+        },
+        {
+          "speaker": "Duda",
+          "text": "Ela deve estar arrasada, turista.",
+          "effects": {
+            "evidence": [
+              "e07"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e08",
+      "title": "Perguntar a Elisa por Mauro",
+      "characterId": "elisa",
+      "condition": {
+        "allEvidence": [
+          "e07"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "Elisa",
+          "text": "Fui eu, meu filho. Ele veio com aquele “tudo bem, mãe” e eu mandei engolir o “tudo bem” com pão e me responder direito."
+        },
+        {
+          "speaker": "Elisa",
+          "text": "Tá mastigando até agora. Senta.",
+          "effects": {
+            "evidence": [
+              "e08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e09",
+      "title": "Olhar o banco da horta",
+      "point": {
+        "x": 0.76,
+        "y": 0.48,
+        "label": "Banco da horta"
+      },
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Observação",
+          "text": "Um pão com uma mordida só, num pano limpo. Embaixo, um bilhete: “Come e me responde. Tua mãe.”"
+        },
+        {
+          "speaker": "Observação",
+          "text": "No verso, a lápis, três começos de resposta riscados. O último diz: “Mãe, meu pai não é doido.”",
+          "effects": {
+            "evidence": [
+              "e09"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e10",
+      "title": "Perguntar a Rita sobre a mala",
+      "characterId": "rita",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Rita",
+          "text": "Mala feita, conta fechada. Se ele não quisesse ir, não fazia mala. Anotado, zero compras.",
+          "effects": {
+            "evidence": [
+              "e10"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e11",
+      "title": "Examinar a parte úmida da horta",
+      "point": {
+        "x": 0.78,
+        "y": 0.36,
+        "label": "Horta das casas altas"
+      },
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Observação",
+          "text": "Pegadas rosadas na terra molhada, em volta de um pé de couve com as folhas mordidas em meia-lua."
+        },
+        {
+          "speaker": "Observação",
+          "text": "A última pegada ainda está fresca.",
+          "effects": {
+            "evidence": [
+              "e11"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e12",
+      "title": "Perguntar a Elisa pelo lagarto",
+      "characterId": "elisa",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Elisa",
+          "text": "Aquele rosa? Tá comendo a minha couve desde que clareou, na parte molhada. Nem lavou. Leva ele daqui, meu filho, mas antes come alguma coisa.",
+          "effects": {
+            "evidence": [
+              "e12"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e13",
+      "title": "Perguntar a Luana sobre ontem",
+      "characterId": "luana",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Luana",
+          "text": "Quer saber como foi? Eu falava e a frase não era minha. Aí senti aquele bicho na mão, e a primeira palavra que saiu fui eu que escolhi."
+        },
+        {
+          "speaker": "Luana",
+          "text": "Foi “não”. Que palavra você queria?",
+          "effects": {
+            "evidence": [
+              "e13"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e14",
+      "title": "Perguntar a Artur pelo lagarto",
+      "characterId": "artur",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Artur",
+          "text": "Comigo foi na mão. Eu ouvi o Caio pelo nome. Não espera o sol baixar, visitante. Isso não é ordem. É… Vai.",
+          "effects": {
+            "evidence": [
+              "e14"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e15",
+      "title": "Ler o registro de quem ficou a bordo",
+      "point": {
+        "x": 0.74,
+        "y": 0.64,
+        "label": "Galpão do cais"
+      },
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Observação",
+          "text": "Barco, noite a bordo, total em terra. Quem dormiu no barco nunca aparece na conta da manhã."
+        },
+        {
+          "speaker": "Observação",
+          "text": "Se nós três dormirmos no bote e os dois policiais na lancha, sobra lugar para Ivo.",
+          "effects": {
+            "evidence": [
+              "e15"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e16",
+      "title": "Perguntar a Nuno se Ivo precisa ir hoje",
+      "characterId": "nuno",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Nuno",
+          "text": "O aviso manda o Ivo embora hoje. O registro, tecnicamente, não. Três no bote, dois na lancha: a conta fecha."
+        },
+        {
+          "speaker": "Nuno",
+          "text": "Eu posso abrir uma coluna pra isso, seu Nilo. Adiado. Nunca escrevi essa palavra. Fala baixo.",
+          "effects": {
+            "evidence": [
+              "e16"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e17",
+      "title": "Olhar o cesto de costura",
+      "point": {
+        "x": 0.38,
+        "y": 0.44,
+        "label": "Casa dos Batista"
+      },
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Observação",
+          "text": "As camisas de Ivo estão todas no cesto, dobradas, esperando botão. Nenhuma foi para a mala."
+        },
+        {
+          "speaker": "Observação",
+          "text": "Em cima, um casaquinho de bebê com uma manga só.",
+          "effects": {
+            "evidence": [
+              "e17"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-e18",
+      "title": "Perguntar a Inês por Ivo",
+      "characterId": "ines",
+      "condition": {
+        "allEvidence": []
+      },
+      "lines": [
+        {
+          "speaker": "Inês",
+          "text": "Com licença, isso é segredo de paciente. … Encontrei o Ivo na rua antes do galo. Olho aberto, mala na mão. Perguntei pra onde ia."
+        },
+        {
+          "speaker": "Inês",
+          "text": "Quem quer viajar responde, olheira. Ele não respondeu.",
+          "effects": {
+            "evidence": [
+              "e18"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "talk-mauro-0",
+      "title": "Conversar com Mauro",
+      "characterId": "mauro",
+      "condition": {},
+      "lines": [
+        {
+          "speaker": "Mauro",
+          "text": "Tudo bem, chefe. Imagina. Eu só tô mastigando. Desde cedo."
+        }
+      ]
+    },
+    {
+      "id": "talk-dalva-1",
+      "title": "Conversar com Dalva",
+      "characterId": "dalva",
+      "condition": {},
+      "lines": [
+        {
+          "speaker": "Dalva",
+          "text": "Me disseram que ele aceitou, e fui eu que disse, meu anjo. Hoje vou nas portas que faltam. Falta a igreja."
+        }
+      ]
+    },
+    {
+      "id": "talk-osvaldo-2",
+      "title": "Conversar com Osvaldo",
+      "characterId": "osvaldo",
+      "condition": {},
+      "lines": [
+        {
+          "speaker": "Osvaldo",
+          "text": "Shh. … Tá ouvindo? … Nem eu. A essa hora era pra ter martelo."
+        }
+      ]
+    },
+    {
+      "id": "show-e01-helena",
+      "title": "Mostrar a Helena: A mala no cais",
+      "characterId": "helena",
+      "responseToEvidenceId": "e01",
+      "condition": {
+        "allEvidence": [
+          "e01"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "Helena",
+          "text": "Que mala? Quem fez mala? Eu não fiz! As camisas dele ainda tão aqui, Nilo, esperando botão!"
+        }
+      ]
+    },
+    {
+      "id": "show-e07-elisa",
+      "title": "Mostrar a Elisa: Mauro não fala nem só",
+      "characterId": "elisa",
+      "responseToEvidenceId": "e07",
+      "condition": {
+        "allEvidence": [
+          "e07"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "Elisa",
+          "text": "Nem com a abobrinha? Então a bronca pegou. Leva esse pão pra ele, meu filho. E esse. Quem come não emburra."
+        }
+      ]
+    },
+    {
+      "id": "show-e08-mauro",
+      "title": "Mostrar a Mauro: A bronca de Elisa",
+      "characterId": "mauro",
+      "responseToEvidenceId": "e08",
+      "condition": {
+        "allEvidence": [
+          "e08"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "Mauro",
+          "text": "Ela contou? Tudo bem. Imagina. Eu só tô mastigando, chefe. Desde cedo."
+        }
+      ]
+    },
+    {
+      "id": "show-e06-luana",
+      "title": "Mostrar a Luana: Martelo no chão",
+      "characterId": "luana",
+      "responseToEvidenceId": "e06",
+      "condition": {
+        "allEvidence": [
+          "e06"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "Luana",
+          "text": "O martelo no chão? No chão? Ele não deixa nem eu encostar nesse martelo."
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-c1",
+      "text": "A mala não prova que Ivo quis partir.",
+      "conclusion": "Ivo não fez a mala por vontade dele.",
+      "contradictions": [],
+      "alternatives": [
+        {
+          "evidenceIds": [
+            "e17"
+          ],
+          "minOrigins": 1
+        },
+        {
+          "evidenceIds": [
+            "e18"
+          ],
+          "minOrigins": 1
+        }
+      ]
+    },
+    {
+      "id": "h-c2",
+      "text": "Uma pessoa não reconhece mais a própria casa nem a própria família.",
+      "conclusion": "Ivo não está em si.",
+      "contradictions": [],
+      "alternatives": [
+        {
+          "evidenceIds": [
+            "e05",
+            "e06"
+          ],
+          "minOrigins": 2
+        },
+        {
+          "evidenceIds": [
+            "e02",
+            "e04"
+          ],
+          "minOrigins": 2
+        },
+        {
+          "evidenceIds": [
+            "e01",
+            "e02"
+          ],
+          "minOrigins": 2
+        }
+      ]
+    },
+    {
+      "id": "h-c3",
+      "text": "O silêncio de Mauro tem outro motivo.",
+      "conclusion": "Mauro levou uma bronca da mãe e está procurando a resposta.",
+      "contradictions": [],
+      "alternatives": [
+        {
+          "evidenceIds": [
+            "e08"
+          ],
+          "minOrigins": 1
+        },
+        {
+          "evidenceIds": [
+            "e09"
+          ],
+          "minOrigins": 1
+        }
+      ]
+    },
+    {
+      "id": "h-c5",
+      "text": "O lagarto rosa devolve a pessoa a si mesma.",
+      "conclusion": "O lagarto rosa, na mão certa e antes do pôr do sol, devolve a pessoa a si.",
+      "contradictions": [],
+      "alternatives": [
+        {
+          "evidenceIds": [
+            "e13"
+          ],
+          "minOrigins": 1
+        },
+        {
+          "evidenceIds": [
+            "e14"
+          ],
+          "minOrigins": 1
+        }
+      ]
+    },
+    {
+      "id": "h-c4",
+      "text": "O lagarto rosa está na parte úmida da horta das casas altas.",
+      "conclusion": "O lagarto rosa come couve na horta das casas altas.",
+      "contradictions": [],
+      "alternatives": [
+        {
+          "evidenceIds": [
+            "e11"
+          ],
+          "minOrigins": 1
+        },
+        {
+          "evidenceIds": [
+            "e12"
+          ],
+          "minOrigins": 1
+        }
+      ]
+    },
+    {
+      "id": "h-c6",
+      "text": "Ivo pode passar esta noite na ilha.",
+      "conclusion": "Quem dorme a bordo não conta, e o embarque pode ser adiado.",
+      "contradictions": [],
+      "alternatives": [
+        {
+          "evidenceIds": [
+            "e15"
+          ],
+          "minOrigins": 1
+        },
+        {
+          "evidenceIds": [
+            "e16"
+          ],
+          "minOrigins": 1
+        }
+      ]
+    }
+  ],
+  "dayLabel": "Dia 3",
+  "scenarios": [
+    {
+      "id": "dia3",
+      "title": "Dia 3",
+      "opening": "Artur corre pela madeira: «Hoje não! Volta de tarde!» Ivo olha para a própria mão, com a alça dentro. «Eu não lembro de ter feito essa mala.»",
+      "prepareActions": [],
+      "lostSources": []
+    }
+  ],
+  "assets": [],
+  "guidance": {
+    "objectives": [
+      {
+        "id": "O1",
+        "conclusion": "C1",
+        "text": "A mala quer dizer que Ivo aceitou ir?",
+        "hint": "Veja o que ficou em casa. E pergunte a quem anda de noite."
+      },
+      {
+        "id": "O2",
+        "conclusion": "C2",
+        "text": "Quem não está em si hoje?",
+        "hint": "Quem mora com a pessoa nota primeiro, mas nem sempre conta. O trabalho de cada um também fala."
+      },
+      {
+        "id": "O3",
+        "conclusion": "C3",
+        "text": "Por que Mauro está calado?",
+        "hint": "Duda desconfia do pai. Na família Neves, quem manda é Elisa."
+      },
+      {
+        "id": "O4",
+        "conclusion": "C5",
+        "text": "Como se ajuda alguém assim?",
+        "hint": "Duas pessoas da ilha já passaram por isso."
+      },
+      {
+        "id": "O5",
+        "conclusion": "C4",
+        "text": "Onde está o lagarto hoje?",
+        "hint": "Ele gosta de lugar úmido e de couve."
+      },
+      {
+        "id": "O6",
+        "conclusion": "C6",
+        "text": "Ivo precisa mesmo partir hoje?",
+        "hint": "Compare o aviso com o registro de quem dormiu a bordo."
+      }
+    ],
+    "immediate": [
+      "e01"
+    ],
+    "openAtStart": [
+      "ivo",
+      "helena",
+      "duda",
+      "rita"
+    ],
+    "leads": [
+      {
+        "id": "L01",
+        "afterEvidence": null,
+        "target": {
+          "type": "place",
+          "id": "Casa dos Batista"
+        },
+        "text": "Lara: «Quem faz mala leva camisa. Vamos ver o que ficou em casa.»"
+      },
+      {
+        "id": "L02",
+        "afterEvidence": null,
+        "target": {
+          "type": "character",
+          "id": "helena"
+        },
+        "text": "Caderno: Helena mora com Ivo. Pergunte como ele amanheceu."
+      },
+      {
+        "id": "L03",
+        "afterEvidence": null,
+        "target": {
+          "type": "character",
+          "id": "duda"
+        },
+        "text": "Breno: «A Duda já tá de braço cruzado. Ela viu alguma coisa.»"
+      },
+      {
+        "id": "L04",
+        "afterEvidence": "e10",
+        "target": {
+          "type": "character",
+          "id": "ines"
+        },
+        "text": "Caderno: Rita só viu a mala. Inês anda pela vila de madrugada."
+      },
+      {
+        "id": "L05",
+        "afterEvidence": "e02",
+        "target": {
+          "type": "character",
+          "id": "luana"
+        },
+        "text": "Caderno: Helena notou algo que Luana não contou. Diga a ela o que a mãe viu."
+      },
+      {
+        "id": "L06",
+        "afterEvidence": "e02",
+        "target": {
+          "type": "place",
+          "id": "Escadaria"
+        },
+        "text": "Breno: «Degrau pela metade? O Ivo? Isso eu preciso ver.»"
+      },
+      {
+        "id": "L07",
+        "afterEvidence": "e06",
+        "target": {
+          "type": "character",
+          "id": "ivo"
+        },
+        "text": "Lara: «Fala com ele. E presta atenção no que ele não fala.»"
+      },
+      {
+        "id": "L08",
+        "afterEvidence": "e07",
+        "target": {
+          "type": "character",
+          "id": "elisa"
+        },
+        "text": "Caderno: Duda desconfia do pai. Elisa é a mãe dele."
+      },
+      {
+        "id": "L09",
+        "afterEvidence": "e07",
+        "target": {
+          "type": "place",
+          "id": "Banco da horta"
+        },
+        "text": "Breno: «O Mauro almoça num banco da horta. Quer dizer, eu reparei.»"
+      },
+      {
+        "id": "L10",
+        "afterEvidence": "e05",
+        "target": {
+          "type": "character",
+          "id": "luana"
+        },
+        "text": "Caderno: Luana passou por isso ontem. O que ela sentiu?"
+      },
+      {
+        "id": "L11",
+        "afterEvidence": "e04",
+        "target": {
+          "type": "character",
+          "id": "artur"
+        },
+        "text": "Caderno: Artur também passou por isso. Pergunte o que ele lembra."
+      },
+      {
+        "id": "L12",
+        "afterEvidence": "e08",
+        "target": {
+          "type": "character",
+          "id": "elisa"
+        },
+        "text": "Elisa: «E tem um bicho na minha couve! Pergunta que eu conto!»"
+      },
+      {
+        "id": "L13",
+        "afterEvidence": "e13",
+        "target": {
+          "type": "place",
+          "id": "Horta das casas altas"
+        },
+        "text": "Breno: «Lugar úmido, comida de graça. Se eu fosse lagarto, ia pra horta de cima.»"
+      },
+      {
+        "id": "L14",
+        "afterEvidence": "e14",
+        "target": {
+          "type": "place",
+          "id": "Horta das casas altas"
+        },
+        "text": "Artur: «O bicho gosta de lugar molhado. Procura lá em cima.»"
+      },
+      {
+        "id": "L15",
+        "afterEvidence": "e01",
+        "target": {
+          "type": "character",
+          "id": "nuno"
+        },
+        "text": "Caderno: o barco sai hoje. Nuno sabe o que o livro deixa fazer."
+      },
+      {
+        "id": "L16",
+        "afterEvidence": "e16",
+        "target": {
+          "type": "place",
+          "id": "Galpão do cais"
+        },
+        "text": "Nuno: «O registro fica no galpão. Eu não falei nada. Tecnicamente.»"
+      }
+    ]
+  }
+}
