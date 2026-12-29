@@ -38,7 +38,11 @@ async function load(names) {
   await Promise.all(names.map(async name => {
     if (cache.has(name)) return;
     wanted += 1; progress();
-    const gltf = await loader.loadAsync(`models/${name}.glb`);
+    // Cada modelo viaja como JSON em base64: a hospedagem não serve .glb.
+    const response = await fetch(`models/${name}.json`);
+    if (!response.ok) throw new Error(`Modelo ${name}: ${response.status}`);
+    const bytes = Uint8Array.from(atob((await response.json()).glb), c => c.charCodeAt(0));
+    const gltf = await loader.parseAsync(bytes.buffer, '');
     flatten(gltf.scene);
     cache.set(name, gltf);
     ready += 1; progress();

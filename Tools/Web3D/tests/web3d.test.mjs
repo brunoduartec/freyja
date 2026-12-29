@@ -39,7 +39,7 @@ cases.forEach((data, index) => {
     }
     for (const [id, [x, z]] of Object.entries(L.postings(data, n))) {
       assert.ok(reachable(x, z, 1), `morador isolado: ${id}`);
-      await access(join(site, `models/${id}.glb`));
+      await access(join(site, `models/${id}.json`));
     }
     assert.ok(reachable(...L.PLACES[L.LIZARD[data.caterpillar.location]], 1.2));
   });
