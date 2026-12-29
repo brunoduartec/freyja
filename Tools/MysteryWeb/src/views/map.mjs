@@ -39,7 +39,7 @@ export function renderMap(data, state, actions, dead = [], asked = null, guide =
 // Os pontos do mapa também em lista: no celular, retratos vizinhos cobrem parte deles.
 function renderPlaces(data, state, actions, guide, leadBadge) {
   // Lugar já lido sai da lista, para ninguém gastar ação à toa.
-  const unread = item => item.lines.some(line => (line.effects?.evidence ?? []).some(id => !state.knownEvidence.includes(id)));
+  const unread = item => !item.lines || item.lines.some(line => (line.effects?.evidence ?? []).some(id => !state.knownEvidence.includes(id)));
   const chips = data.interactions.filter(item => item.point && unread(item) && actions.some(action => action.interactionId === item.id)).map(item => {
     const isLead = Boolean(guide?.leadPlaces?.has(item.point.label));
     return `<button class="roster-chip place-chip${isLead ? ' is-lead' : ''}" data-interaction="${esc(item.id)}">${esc(item.point.label)}: ${esc(item.title.replace(/^./, first => first.toLowerCase()))}${isLead ? ' ' + leadBadge : ''}</button>`;
