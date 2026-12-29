@@ -77,7 +77,16 @@ namespace Freyja.Prototype
                 "Seu pai já deixa você cuidar dos barcos sozinho?",
                 "Sozinho, sozinho! Quer dizer, ele fica ali perto. Aí eu amarro, ele vem e puxa a corda pra ver. Mas nunca soltou, cara. Nunca!",
                 "No dia que ele não conferir o meu nó, eu vou lá e confiro o dele. Fazendo a mesma cara.",
-                null, new Topic("Seu nome está riscado nesta folha.",
+                null, new Topic("Seu pai anda diferente hoje?",
+                    "Cansado, cara. Só isso. Desde a chuva ele não dorme direito. Quer dizer, ninguém dorme. Mas ele é o pai.",
+                    EntryId.CaioTired, when: () => Today(1) && !Cured(1) && !Knows(EntryId.CaioSentAway)),
+                new Topic("Sua mãe viu seu pai riscar gente que ainda está aqui.",
+                    "Tá. Não é cansaço. No barco ele olhou pra mim e não me reconheceu, cara. Eu disse cansaço porque, se não for cansaço, é o quê? Quer dizer, você sabe o quê. Eu não quero saber.",
+                    EntryId.CaioAdmits, clue: nameof(EntryId.RosaCrossedNames), when: () => Today(1) && !Cured(1) && Knows(EntryId.CaioTired)),
+                new Topic("Sua mãe anda calada hoje?",
+                    "A mãe? Tá de olho no pai. Quando ele não dorme ela para de falar e fica vigiando. Comigo ela fala. Fala até demais. É dele que ela tá com medo, cara, não de mim.",
+                    EntryId.CaioOnRosa, when: () => Today(1) && !Cured(1) && Knows(EntryId.DalvaOnRosa)),
+                new Topic("Seu nome está riscado nesta folha.",
                     "Foi meu pai. Ele me mandou voltar pro barco. Que barco, cara? Eu moro aqui! E nem me chamou pelo nome.",
                     EntryId.CaioSentAway, clue: "E11"),
                 new Topic("Desculpa, mas o que você está fazendo aqui?",
@@ -94,7 +103,10 @@ namespace Freyja.Prototype
             yield return Line("Lídia Pires", "Lidia", "Lídia. Se é pedido, tem fila. Se é urgente, tem fila também.",
                 "Como você decide quem recebe primeiro?",
                 "Primeiro, a ordem da lista. Segundo, quem saiu da fila pra acudir um filho não perde a vez. Terceiro, não adianta inventar filho. Eu conheço todos.",
-                "Uma vez fui acudir a Bia, voltei e tinha acabado a farinha. Não levantei a voz. No dia seguinte a fila tinha regra.");
+                "Uma vez fui acudir a Bia, voltei e tinha acabado a farinha. Não levantei a voz. No dia seguinte a fila tinha regra.",
+                null, new Topic("O Nuno chamou a Rita pelo número da casa.",
+                    "Chama desde que pegou as listas. Em casa me chama de B2 quando quer ganhar discussão. Não ganha. Se ele tivesse mudado, eu seria a primeira a saber. E a segunda é a fila.",
+                    EntryId.LidiaOnNuno, when: () => Today(1) && !Cured(1) && Knows(EntryId.NunoNumbers)));
             yield return Line("Bia Pires", "Bia", "Eu sou a Bia. Você é o que fala ou o que quase morreu? É pra eu pôr a boca certa no desenho.",
                 "Desculpa, mas como você reconhece um barco de longe?",
                 "Pela frente. De lado é fácil, tem o nome escrito. Eu gosto de saber antes, aí dá tempo de chamar a mãe. O de vocês eu não chamei, moço. Achei que era um pedaço de barco.",
@@ -120,7 +132,10 @@ namespace Freyja.Prototype
             yield return Line("Joaquim Neves", "Joaquim", "Veio ver o doido, doutor? Pode olhar. Só não pisa na salsa, que a salsa não tem culpa. Joaquim.",
                 "Como o senhor sabe quando uma muda pegou?",
                 "Eu pergunto pra ela. … Olha aí, o doutor acreditou. Tem que esperar a folha nova. A que veio junto fica verdinha um tempão, mesmo sem raiz. Foi assim que eu perdi um pé de limão.",
-                "Aí o Mauro me apareceu com duas mudas de limão. Uma pra cada um tentar. A dele morreu primeiro. Não conta que eu contei, doutor.");
+                "Aí o Mauro me apareceu com duas mudas de limão. Uma pra cada um tentar. A dele morreu primeiro. Não conta que eu contei, doutor.",
+                null, new Topic("O que se faz com quem acorda sem ser quem é?",
+                    "Tem um bicho rosa que acalma quem não é mais quem era, doutor. Na mão certa ele sossega. Na errada ele foge, e aí é correr atrás. De quem ele é? Bicho não é de ninguém. Nem doido.",
+                    EntryId.LizardCalms, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)));
             yield return Line("Elisa Neves", "Elisa", "Senta. Come. Meu nome é Elisa. O seu você me diz depois, meu filho, que de barriga vazia todo mundo mente.",
                 "Como sabe quantos vidros guardar pra casa?",
                 "Conto quem dorme lá e ponho mais um, que o Joaquim mora na ilhota e gosta do figo com a casca inteira. Prova esse. Eu não perguntei se você quer, meu filho.",
@@ -165,7 +180,13 @@ namespace Freyja.Prototype
             yield return Line("Dalva Seixas", "Dalva", "É você! Eu já sabia. Quer dizer, me contaram. Quer dizer, fui eu que espalhei. Dalva!",
                 "Como soube da gente tão depressa?",
                 "Eu não falei nada, mas vieram me pedir mais três ovos. Três! Perguntei se era visita. Só perguntei, meu anjo! Quando cheguei no largo já era eu que tinha visto o barco.",
-                "Se disserem que eu tava no cais, desmente, meu anjo. Eu também tô desmentindo. Já fui em quatro portas. Numa delas eu acabei contando mais um pouco.");
+                "Se disserem que eu tava no cais, desmente, meu anjo. Eu também tô desmentindo. Já fui em quatro portas. Numa delas eu acabei contando mais um pouco.",
+                null, new Topic("Por que todo mundo quer a gente longe antes da noite?",
+                    "Não fui eu que te contei, meu anjo. Tem dia que o galo canta e alguém acorda sem ser quem é. Mesma cara, mesmo nome, mas não é. E quando o sol baixa, falta um. Pronto. Agora fui eu.",
+                    EntryId.VillageBelief, when: () => Today(1) && !Cured(1) && Knows(EntryId.RescueCount)),
+                new Topic("Alguém amanheceu diferente hoje?",
+                    "Eu não reparo em ninguém, meu anjo. Mas a Rosa passou por mim na fonte e nem bom-dia. A Rosa! Que conversa até com peixe. Não tô dizendo nada. Tô só dizendo.",
+                    EntryId.DalvaOnRosa, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)));
             yield return Line("Osvaldo Seixas", "Osvaldo", "Shh. … Ouviu? … Nem eu. É isso que me preocupa. Osvaldo.",
                 "Como você descobre onde a água parou?",
                 "Escutando. Calha seca ainda estala um pouco. A última que estalou é por onde eu… Shh. … Não era nada. É por ela que eu começo.",
@@ -183,7 +204,10 @@ namespace Freyja.Prototype
             yield return Line("Rita Nogueira", "Rita", "Três pessoas, um bote, zero compras. Rita. Eu reparo em tudo.",
                 "Você anota tudo? Tudo mesmo?",
                 "Só o preço. O resto fica na cabeça, que é de graça. Tem gente que baixa a voz e esquece que eu tô ali, a dois palmos, com o lápis na mão.",
-                "Quer um truque, zero compras? Para de escrever no meio da frase deles. Na mesma hora começam a escolher as palavras.");
+                "Quer um truque, zero compras? Para de escrever no meio da frase deles. Na mesma hora começam a escolher as palavras.",
+                null, new Topic("Notou alguém estranho hoje?",
+                    "O seu Nuno passou aqui e me chamou de L1. L1, zero compras! Como se eu fosse a casa. Anotei. Não o preço, a frase.",
+                    EntryId.NunoNumbers, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)));
             yield return Line("Inês Costa", "Ines", "Com licença. Põe a língua pra fora. Ótimo. Inês, enfermeira. Agora responde, olheira: vocês três tão bem?",
                 "Eu tô. O que eu preciso observar nos outros dois?",
                 "Pergunta a um de cada vez, a sós. Na frente dos amigos todo mundo responde “eu tô”, igualzinho a você agora. E olha a mão antes de olhar a cara.",

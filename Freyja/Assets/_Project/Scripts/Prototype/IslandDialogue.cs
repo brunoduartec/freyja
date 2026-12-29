@@ -23,7 +23,8 @@ namespace Freyja.Prototype
         {
             None, NextBoat, Helena, BlueRibbon, IvoDeparture, Celina, CaioSentAway, RosaCrossedNames, CaioLizard,
             RosaGarden, MauroMessage, LizardInHand, CaioNotMine, RosaAfterCure, SaraOnLuana, HelenaOnIvo, CrabPlea, HatOrigin,
-            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch, ColdLunch, RibbonAtHome
+            RescueCount, SunsetWarning, Aboard, IvoListed, LandingRule, BoatDelay, IvoLunch, ColdLunch, RibbonAtHome, CaioTired, CaioAdmits, VillageBelief, LizardCalms, NunoNumbers, LidiaOnNuno,
+            DalvaOnRosa, CaioOnRosa
         }
         private enum EntryKind { Depoimento, Observação }
 

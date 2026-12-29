@@ -41,21 +41,32 @@ namespace Freyja.Prototype
         /// <summary>Hora depois de uma entrega errada; nunca passa do pôr do sol.</summary>
         public static float AfterWrongDelivery(float hour, float sunset) => Math.Min(hour + WrongDeliveryHours, sunset);
 
+        // De quem fala cada registro, quando o texto não diz o nome (spec 245). O resto vale pelo primeiro nome no texto.
+        private static readonly Dictionary<string, string> about = new()
+        {
+            ["E11"] = "Artur Marçal", ["RosaCrossedNames"] = "Artur Marçal", ["CaioSentAway"] = "Artur Marçal",
+            ["CaioAdmits"] = "Artur Marçal", ["SunsetWarning"] = "Artur Marçal", ["RescueCount"] = "Artur Marçal",
+            ["NunoNumbers"] = "Nuno Pires", ["DalvaOnRosa"] = "Rosa Marçal",
+            ["M05_Voz"] = "Luana Batista", ["C13"] = "Ivo Batista",
+        };
+
         /// <summary>
         /// A entrega é sustentada quando o jogador aponta duas peças sobre a pessoa, de origens distintas e que não
         /// sejam dela mesma (spec 245, regra do protótipo web). Sem isso, a cura certa vale como palpite.
         /// </summary>
-        /// <param name="pieces">Origem e texto de cada peça apontada.</param>
-        public static bool Sustained(string resident, IEnumerable<(string Source, string Text)> pieces)
+        /// <param name="pieces">Origem, registro e texto de cada peça apontada.</param>
+        public static bool Sustained(string resident, IEnumerable<(string Source, string Id, string Text)> pieces)
         {
             if (string.IsNullOrWhiteSpace(resident) || pieces == null) return false;
             string first = resident.Split(' ')[0];
             var origins = new HashSet<string>();
-            foreach (var (source, text) in pieces)
+            foreach (var (source, id, text) in pieces)
             {
                 if (string.IsNullOrWhiteSpace(source) || source == resident) continue;
-                if ((text ?? "").IndexOf(first, StringComparison.OrdinalIgnoreCase) < 0) continue;
-                origins.Add(source);
+                bool onThem = id != null && about.TryGetValue(id, out string subject)
+                    ? subject == resident
+                    : (text ?? "").IndexOf(first, StringComparison.OrdinalIgnoreCase) >= 0;
+                if (onThem) origins.Add(source);
             }
             return origins.Count >= 2;
         }

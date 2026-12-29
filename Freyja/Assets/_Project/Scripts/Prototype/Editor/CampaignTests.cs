@@ -20,14 +20,17 @@ namespace Freyja.Prototype.Tests
         [Test]
         public void DeliveryNeedsTwoOriginsAboutThePerson()
         {
-            var rosa = ("Rosa Marçal", "Artur riscou nomes de quem ainda está em terra.");
-            var caio = ("Caio Marçal", "O pai só está cansado. Artur não dorme.");
-            var self = ("Artur Marçal", "Artur diz que conferiu a lista.");
-            var other = ("Nuno Pires", "A lancha chega às dez.");
+            var rosa = ("Rosa Marçal", "RosaCrossedNames", "Era gente que ainda tava em terra.");
+            var caio = ("Caio Marçal", "CaioSentAway", "Ele me mandou voltar pro barco.");
+            var self = ("Artur Marçal", "SunsetWarning", "Quando o sol baixar.");
+            var other = ("Nuno Pires", (string)null, "A lancha chega às dez.");
+            var named = ("Dalva Seixas", (string)null, "O Artur passou por mim sem me ver.");
             Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, caio }), Is.True);
             Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, rosa }), Is.False, "mesma origem duas vezes");
             Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, self }), Is.False, "a própria pessoa não conta");
             Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, other }), Is.False, "peça sobre outra pessoa");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, named }), Is.True, "nome no texto também vale");
+            Assert.That(Campaign.Sustained("Rosa Marçal", new[] { rosa, caio }), Is.False, "as peças falam de Artur");
             Assert.That(Campaign.Sustained("Artur Marçal", null), Is.False);
         }
 
@@ -35,6 +38,14 @@ namespace Freyja.Prototype.Tests
         [TestCase(17.5f, 18f)]
         public void WrongDeliveryCostsTimeUntilSunset(float hour, float expected) =>
             Assert.That(Campaign.AfterWrongDelivery(hour, 18f), Is.EqualTo(expected).Within(1e-4f));
+
+        [TestCase("E11", "RosaCrossedNames", Confrontations.Supports)]
+        [TestCase("RosaCrossedNames", "E11", Confrontations.Supports)]
+        [TestCase("CaioTired", "E11", Confrontations.Contradicts)]
+        [TestCase("E11", "NextBoat", Confrontations.Nothing)]
+        [TestCase("E11", "E11", Confrontations.Nothing)]
+        public void ConfrontingConcludesOnlyAuthoredPairs(string a, string b, string expected) =>
+            Assert.That(Confrontations.Verdict(a, b), Is.EqualTo(expected));
 
         [Test]
         public void VictimsAreAliveAndRunOut()

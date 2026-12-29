@@ -158,8 +158,8 @@ namespace Freyja.Prototype
         internal IReadOnlyList<string> NotebookPieces() => notebook.ConvertAll(entry => entry.Source + ": " + entry.Content);
 
         /// <summary>As mesmas peças, com a origem separada do texto, para julgar a entrega.</summary>
-        internal IReadOnlyList<(string Source, string Text)> NotebookPieceSources() =>
-            notebook.ConvertAll(entry => (entry.Source, entry.Title + " " + entry.Content));
+        internal IReadOnlyList<(string Source, string Id, string Text)> NotebookPieceSources() =>
+            notebook.ConvertAll(entry => (entry.Source, entry.Id, entry.Title + " " + entry.Content));
 
         /// <summary>Como a entrega terminou: prova, palpite ou erro (spec 245).</summary>
         internal void RegisterDelivery(int day, string resident, bool cured, bool sustained) => RegisterEntry(
@@ -364,6 +364,8 @@ namespace Freyja.Prototype
                 if (Today(1) && !Cured(1) && HasEntry("E11"))
                     return ("Por que Artur riscou gente que continua na ilha?",
                         new[] { "E11", nameof(EntryId.CaioSentAway), nameof(EntryId.RosaCrossedNames) });
+                if (Today(1) && !Cured(1) && Knows(EntryId.VillageBelief))
+                    return ("Quem não está em si hoje?", new[] { nameof(EntryId.VillageBelief), nameof(EntryId.LizardCalms) });
                 if (HasEntry("M04_Registro"))
                     return (CelinaQuestion, new[] { "Celina", "M04_Registro" });
                 if (Knows(EntryId.IvoDeparture))

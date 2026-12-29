@@ -93,15 +93,19 @@ namespace Freyja.Prototype
         private void DrawConfrontation(Rect left, Rect right)
         {
             DrawConfronted(left, pinnedEntry, ref notebookScroll, "Comparar com outro", CompareWithAnother);
-            DrawConfronted(right, selectedEntry, ref detailScroll, "Encerrar confronto", EndConfrontation);
+            DrawConfronted(right, selectedEntry, ref detailScroll, "Encerrar confronto", EndConfrontation,
+                Confrontations.Verdict(pinnedEntry.Id, selectedEntry.Id));
         }
 
-        private void DrawConfronted(Rect page, NotebookEntry entry, ref Vector2 scroll, string action, System.Action choose)
+        private void DrawConfronted(Rect page, NotebookEntry entry, ref Vector2 scroll, string action, System.Action choose,
+            string verdict = null)
         {
             GUILayout.BeginArea(page);
             scroll = GUILayout.BeginScrollView(scroll);
             DrawRecordPage(entry);
             GUILayout.EndScrollView();
+            // O confronto conclui algo sobre as duas peças, nunca sobre quem está possuído (spec 245).
+            if (verdict != null) GUILayout.Label("Confronto: " + verdict, paperBody);
             PaperAction(action, choose);
             GUILayout.EndArea();
         }

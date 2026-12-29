@@ -78,10 +78,10 @@ namespace Freyja.Prototype
                 model.transform);
         }
 
-        private static List<(string Source, string Text)> Pointed(IReadOnlyList<(string Source, string Text)> sources,
+        private static List<(string Source, string Id, string Text)> Pointed(IReadOnlyList<(string Source, string Id, string Text)> sources,
             IReadOnlyList<int> marked)
         {
-            var pointed = new List<(string Source, string Text)>();
+            var pointed = new List<(string Source, string Id, string Text)>();
             if (marked == null) return pointed;
             foreach (int i in marked)
                 if (i >= 0 && i < sources.Count) pointed.Add(sources[i]);
@@ -91,7 +91,7 @@ namespace Freyja.Prototype
         /// <summary>Se a cura de hoje foi sustentada pelas peças; o fim do dia diz se foi prova ou palpite.</summary>
         public bool ProvedToday { get; private set; }
 
-        internal bool Deliver(string resident, IEnumerable<(string Source, string Text)> pointed = null)
+        internal bool Deliver(string resident, IEnumerable<(string Source, string Id, string Text)> pointed = null)
         {
             if (!scenes.Lizard.Held || !SunUp) return false;
             if (Campaign.Cures(Day, resident, CuredToday))
@@ -160,6 +160,9 @@ namespace Freyja.Prototype
             scenes.StopPatrol();
             Action after = Day == 1 ? NightAtPier : Day < Campaign.LastDay ? Turn : Feast;
             lost = null;
+            // O fim do dia diz se a cura foi prova ou palpite (spec 245); Lara fala de manhã, até 85 caracteres.
+            if (CuredToday) remark = ProvedToday ? "Você juntou as peças antes de entregar. Deu certo por mérito."
+                : "Acertou no chute. Da próxima vez, quero ver as peças antes.";
             string victim = CuredToday ? null : Campaign.DrawVictim(Day, dead, random, panels.Dialogue.HasMet);
             if (victim != null)
             {
