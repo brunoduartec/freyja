@@ -192,7 +192,7 @@ export class Game {
   doomed() {
     const met = new Set([...this.done].map(id => this.interaction(id)?.characterId));
     const all = this.data.victims, known = all.filter(id => met.has(id)), pool = known.length ? known : all;
-    return pool[this.day.seed % pool.length];
+    return pool[Math.floor(this.day.seed / 4) % pool.length];
   }
 
   // Fecha o dia quando a luz acaba ou alguém é curado. Devolve o desfecho uma única vez.
