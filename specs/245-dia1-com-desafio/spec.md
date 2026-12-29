@@ -1,6 +1,6 @@
 # 245 · Dia 1 com desafio
 
-*24/12/2026 · Proposta, aguardando aprovação. Pedido do Bruno: "transforme em um jogo que tenha graça jogar". Regras de base: [conclusão](../../docs/design/mecanica-conclusao.md), [sinais do Dia 1](../../docs/design/matriz-sinais-dia1.md) e [221](../221-dia-de-artur/spec.md).*
+*24/12/2026 · Aprovada em 29/12 ("Ande tudo que puder. Eu aprovo tudo"). Pedido do Bruno: "transforme em um jogo que tenha graça jogar". Regras de base: [conclusão](../../docs/design/mecanica-conclusao.md), [sinais do Dia 1](../../docs/design/matriz-sinais-dia1.md) e [221](../221-dia-de-artur/spec.md).*
 
 O jogador deve sentir que tem um dia para descobrir quem não está em si, que pode errar e que acertar foi mérito dele.
 
@@ -42,8 +42,8 @@ O jogador deve sentir que tem um dia para descobrir quem não está em si, que p
 
 Dias 2 e 3, sorteio do possuído, arte nova e a festa. A festa é a próxima: hoje basta visitar Joaquim no dia 3 para vencer.
 
-## A decidir
+## Decidido em 29/12
 
-Em 17/12, ficou decidido esperar o playtest do protótipo web antes de levar as regras ao Unity. A etapa 1 não depende dele. **Sugestão:** começar por ela e fazer o playtest web antes da etapa 2, que é a que usa aquelas regras.
+As etapas 1 e 2 seguem sem esperar o playtest do protótipo web, o que substitui a decisão de 17/12. O primeiro teste com gente de fora é o da etapa 3, no Unity.
 
-*Propostas de autoria desta spec: a fala sobre a crença, a fruta como isca, os três esconderijos e a distância de 5 m.*
+*Autoria desta spec, aprovada junto: a fala sobre a crença, a fruta como isca, os três esconderijos e a distância de 5 m.*
