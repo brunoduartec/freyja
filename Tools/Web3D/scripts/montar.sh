@@ -7,6 +7,9 @@ mkdir -p "$out"/{src,rules,data,vendor,models}
 cp "$here"/index.html "$here"/styles.css "$out"/
 cp "$here"/src/*.mjs "$out"/src/
 cp "$here"/vendor/* "$out"/vendor/
-cp "$here"/models/*.glb "$out"/models/
+node -e '
+const {readdirSync, readFileSync, writeFileSync} = require("fs"), [from, to] = process.argv.slice(1);
+for (const f of readdirSync(from)) writeFileSync(`${to}/${f.replace(".glb", ".json")}`, JSON.stringify({glb: readFileSync(`${from}/${f}`).toString("base64")}));
+' "$here/models" "$out/models"
 cp "$here"/../MysteryWeb/src/{investigation,day,guidance,session-log}.mjs "$out"/rules/
 cp "$here"/../MysteryWeb/data/case-dia{1,2,3}.json "$out"/data/

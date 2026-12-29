@@ -84,6 +84,6 @@ button:focus-visible, canvas:focus-visible { outline:3px solid var(--sun); outli
 #days button:disabled { opacity:.6; }
 #title #load { margin:12px auto 6px; font-size:15px; }
 progress { height:8px; accent-color:var(--pink); }
-@media (min-width:760px) and (min-height:560px) { #title { justify-content:center; background:linear-gradient(90deg,#232547e6 20%,#23254700 72%); } #title > * { margin-inline:4vw 0; } }
+@media (min-width:760px) and (min-height:560px) { #title { justify-content:center; background:linear-gradient(90deg,#232547e6 20%,#23254700 72%); } #title > *, #title p, #title #load { margin-inline:4vw 0; } }
 @media (max-height:480px) { #talk { left:auto; top:0; width:52%; max-height:none; border-radius:18px 0 0 18px; } #say .line { min-height:0; } #sheet.see { left:48%; background:#232547ee; } #end { min-height:0; } #title { justify-content:flex-start; } #title h1 { font-size:44px; } #stick { bottom:16px; } #act { bottom:20px; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
