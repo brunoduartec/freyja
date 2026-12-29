@@ -5,6 +5,7 @@ import { Game } from './game.mjs';
 import { HOUSES, LIZARD, PIER, PLACES, colliders, free, ground, height, postings } from './layout.mjs';
 import { World, flatten, tint } from './world.mjs';
 import { dress, GOAL } from './drama.mjs';
+import { suspectOf } from './suspects.mjs';
 import { attack, eve, scream, SPOT } from './scenes.mjs';
 import * as sound from './sound.mjs';
 import { Actor, Companion, Lizard, Resident, sampleClip } from './actors.mjs';
@@ -67,18 +68,31 @@ const store = {
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
   write(value) { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* sem armazenamento: joga sem continuar depois */ } },
 };
-const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), past, at: [player.x, player.z], yaw } : saved;
+const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), past, cast: 2, at: [player.x, player.z], yaw } : saved;
 const keep = () => store.write(saved = snapshot());
 
+// No Dia 1 o culpado é sorteado, e nunca é o mesmo da partida anterior.
+function draw(number) {
+  const LAST = 'freyja3d-ultimo', roll = () => Math.floor(Math.random() * 4294967296);
+  let seed = roll();
+  if (number !== 1) return seed;
+  let last = draw.last;
+  try { last = localStorage.getItem(LAST) ?? last; } catch { /* sem armazenamento */ }
+  while (suspectOf(seed) === last) seed = roll();
+  draw.last = suspectOf(seed);
+  try { localStorage.setItem(LAST, draw.last); } catch { /* sem armazenamento */ }
+  return seed;
+}
 async function start(number, from = null) {
   $('days').querySelectorAll('button').forEach(b => { b.disabled = true; });
   $('load').hidden = $('bar').hidden = false;
   const response = await fetch(`data/case-dia${number}.json`);
   if (from) past = from.past ?? {};
-  data = dress(await response.json(), number, past);
+  const seed = from?.game.day.seed ?? draw(number);
+  data = dress(await response.json(), number, past, seed);
   await load(data.characters.map(c => c.id));
   dayNumber = number;
-  game = new Game(data, { saved: from?.game });
+  game = new Game(data, { seed, saved: from?.game });
   remains?.removeFromParent();
   remains = hunt = null;
   for (const r of residents.values()) scene.remove(r.group);
@@ -145,7 +159,7 @@ function refresh() {
   const { text, hint } = game.objective();
   leads = game.leads();
   const guide = dayNumber === 1 && !game.done.has('d-joaquim') && game.spent < 3;
-  $('goal').textContent = hunt ? `É ${hunt.name}. Os gritos vêm do largo.` : guide ? 'Fale com Joaquim, na saída do cais.' : game.holding ? 'Entregue o lagarto a quem vai matar.' : game.lizardOut() ? `O lagarto está por perto: ${LIZARD[data.caterpillar.location]}.` : GOAL;
+  $('goal').textContent = hunt ? `É ${hunt.name}. Os gritos vêm do largo.` : guide ? 'Fale com Joaquim, na saída do cais.' : game.holding ? 'Entregue o lagarto a quem vai matar.' : game.lizardOut() ? `O lagarto está por perto: ${LIZARD[data.caterpillar.location]}.` : dayNumber === 1 ? 'Artur, Rosa, Nuno ou Rita? Ache quem vai matar antes do grito.' : GOAL;
   $('hint').textContent = hunt ? '' : `${text} ` + (hint ?? leads.map(l => l.text).slice(-2).join(' '));
   for (const r of residents.values()) r.stage = game.signs;
   sound.loop('drone', hunt ? .5 : [.0, .14, .3][game.signs]);
@@ -244,7 +258,7 @@ function pieces(picked, limit, changed) {
   return game.clues().map(clue => {
     const node = make('button', { className: `piece${game.refuted(clue.id) ? ' false' : ''}`, ariaPressed: String(picked.has(clue.id)) },
       make('b', { textContent: clue.title }), make('span', { textContent: clue.description }),
-      make('small', { textContent: `${clue.nature === 'testimony' ? 'Depoimento' : 'Observação'} · ${clue.source.label}${game.refuted(clue.id) ? ' · desmentida por outra pista' : ''}` }));
+      make('small', { textContent: `${clue.nature === 'testimony' ? 'Depoimento' : 'Observação'} · ${clue.source.label}${clue.about && !clue.source.label.startsWith(clue.about) ? ` · sobre ${clue.about}` : ''}${game.refuted(clue.id) ? ' · desmentida por outra pista' : ''}` }));
     node.onclick = () => {
       if (picked.has(clue.id)) picked.delete(clue.id);
       else { if (picked.size >= limit) picked.delete([...picked][0]); picked.add(clue.id); }
@@ -406,7 +420,7 @@ function finish() {
   mode = 'end';
   $('hud').hidden = true;
   const cured = end.outcome === 'cured', person = residents.get(cured ? data.possessed : end.victim);
-  past = { ...past, [dayNumber]: { outcome: end.outcome, victim: end.victim, name: end.victim && game.person(end.victim).name } };
+  past = { ...past, [dayNumber]: { who: data.possessed, outcome: end.outcome, victim: end.victim, name: end.victim && game.person(end.victim).name } };
   stage = cured ? person : 'night';
   if (cured) { lizard.group.visible = true; lizard.goal = null; } else lizard.group.visible = false;
   sound.loop('drone', 0);
@@ -416,7 +430,7 @@ function finish() {
   const erros = wrong === 1 ? ' e 1 entrega errada' : wrong ? ` e ${wrong} entregas erradas` : '';
   const actions = [];
   if (dayNumber < 3) actions.push(make('button', { className: 'main', textContent: `Seguir para o Dia ${dayNumber + 1}`, onclick: () => again(dayNumber + 1) }));
-  actions.push(make('button', { className: actions.length ? 'plain' : 'main', textContent: `Recomeçar o Dia ${dayNumber}`, onclick: () => again(dayNumber) }));
+  actions.push(make('button', { className: actions.length ? 'plain' : 'main', textContent: dayNumber === 1 ? 'Jogar o Dia 1 com outro culpado' : `Recomeçar o Dia ${dayNumber}`, onclick: () => again(dayNumber) }));
   const copy = make('button', { className: 'plain', textContent: 'Copiar registro da partida', onclick: async () => {
     try { await navigator.clipboard.writeText(game.report()); copy.textContent = 'Registro copiado'; } catch { copy.textContent = 'Este aparelho não deixou copiar'; }
   } });
@@ -438,7 +452,7 @@ function again(number) {
 async function record() {
   try {
     const db = await window.claude?.use?.('db');
-    await db?.doc(`sessoes/d${dayNumber}-${game.day.seed}`).set({ savedAt: new Date().toString(), session: game.report() });
+    await db?.doc(`sessoes/d${dayNumber}-${game.day.seed}`).set({ savedAt: new Date().toString(), who: data.possessed, session: game.report() });
   } catch { /* sem permissão: o botão de copiar continua valendo */ }
 }
 
@@ -756,6 +770,7 @@ function menu() {
 async function boot(state) {
   saved = state?.dia ? state : store.read();
   past = saved?.past ?? {};
+  if (saved && saved.cast !== 2) saved = null; // partida de antes do culpado sorteado
   await load([...SCENERY, 'nilo', 'lara', 'breno', 'lagarto', 'galo', 'gato', 'marinheiro']);
   samples = { idle: sampleClip(cache.get('nilo'), /idle/i, 12), walk: sampleClip(cache.get('nilo'), /walk/i, 14) };
   world = new World(scene, name => cache.get(name).scene);

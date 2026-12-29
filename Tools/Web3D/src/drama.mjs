@@ -1,5 +1,6 @@
 // Ameaça, motivo e sinais da possessão no teste 3D. Veste o caso do MysteryWeb sem mudar os arquivos dele.
 // Proposta de 29/12, ainda fora do GDD: véspera com morte, grito antes do ataque, gente que explica por que não age.
+import { MORNING, NAMES, cast, suspectOf } from './suspects.mjs';
 const say = (speaker, text, effects) => ({ speaker, text, ...(effects && { effects }) });
 const first = c => c.name.split(' ')[0];
 export const GOAL = 'Ache quem vai matar hoje e entregue o lagarto antes do grito.';
@@ -26,6 +27,9 @@ const VILLAGE = {
 const CLOSE = {
   artur: ['As mãos de Artur tremem, cada uma num ritmo. Ele aperta o caderno para que eu não veja.', 'Quando ele respira, ouço duas respirações. A segunda chega atrasada.'],
   luana: ['Luana sorri para mim. A boca para de se mexer, e a última palavra ainda sai.', 'Quando ela respira, ouço duas respirações. A segunda é mais grossa.'],
+  rosa: ['As mãos de Rosa dão um nó no ar e desfazem. Ela olha para mim, não para elas.', 'Quando ela respira, ouço duas respirações. A segunda chega atrasada.'],
+  nuno: ['A boca de Nuno se mexe antes das palavras. Quando ele para de falar, ela continua.', 'Quando ele respira, ouço duas respirações. A segunda não cochicha.'],
+  rita: ['O lápis treme na orelha de Rita, mas ela está parada. Não pisca desde que cheguei.', 'Quando ela respira, ouço duas respirações. A segunda é mais grossa.'],
   ivo: ['Ivo pisca um olho, depois o outro. O dedo dele bate na perna, sem parar, e ele não percebe.', 'Quando ele respira, ouço duas respirações. A segunda não para quando ele prende o ar.'],
 };
 const CLEAR = [
@@ -38,34 +42,52 @@ const JOAQUIM = [
   say('Nilo', 'Então quem matou aquele marinheiro?'),
   say('Joaquim', 'Um de nós. Tem manhã em que alguém acorda com uma coisa dentro, feito praga em broto. Fala, trabalha, dá bom-dia. E não sabe.'),
   say('Joaquim', 'Quando o sol encosta no mar, a pessoa grita e mata. Depois volta a si e não lembra de nada. Quem matou ontem tomou café hoje cedo.'),
-  say('Joaquim', 'Hoje já é outra pessoa. O lagarto rosa tira aquilo dela, se chegar antes do grito. Depois do grito, doutor, não tem mais volta.', { evidence: ['e24'] }),
+  say('Joaquim', 'Hoje já é outra pessoa. Antes de clarear, ouvi quatro portas: a do Artur, a da Rosa, a do Nuno e a da Rita. A praga pega quem está na rua quando amanhece.'),
+  say('Joaquim', 'É um dos quatro. O lagarto rosa tira aquilo dela, se chegar antes do grito. Depois do grito, doutor, não tem mais volta.', { evidence: ['e24'] }),
   say('Nilo', 'E por que o senhor não conta isso para a vila?'),
   say('Joaquim', 'Contei. Trinta anos contando. Me chamam de louco, e ainda bem. No dia em que acreditarem, vão amarrar o vizinho errado.'),
 ];
 
-// O que aconteceu de verdade ontem muda o que se conta hoje. past = { 1: { outcome, victim }, 2: {…} }
+// O que aconteceu de verdade ontem muda o que se conta hoje. past = { 1: { outcome, victim, name, who }, 2: {…} }
 function yesterday(data, day, past) {
   const line = (id, lines, clue, description) => {
     const interaction = data.interactions.find(i => i.lines.some(l => l.effects?.evidence?.includes(id)));
     interaction.lines = lines.map(([who, text], i) => say(who, text, i === lines.length - 1 && { evidence: [id] }));
     Object.assign(data.evidence.find(e => e.id === id), { title: clue, description });
   };
-  if (day === 2 && past[1]?.outcome === 'death') {
-    data.introduction = `Segundo amanhecer. Ontem, ao pôr do sol, Artur matou ${past[1].name} na frente de vocês e voltou a si sem lembrar. Hoje, no largo, a voz de Ivo chamou Nilo de dentro da escola. Ivo estava na escadaria.`;
-    line('e16', [['Artur', 'Eu tava contando. Só contando. Depois eu tava no largo, e todo mundo olhava para as minhas mãos. Que horas eram? Eu não sei, visitante.'], ['Artur', 'Se tem outro assim hoje, não espera o sol baixar. Comigo esperaram.']], 'O que Artur lembra', 'Artur não lembra do que fez ao pôr do sol e diz que não se deve esperar por ele.');
-    line('e17', [['Rosa', 'Achei que era febre. Febre! Eu servi o prato dele no almoço, criatura.'], ['Rosa', 'Aquele bicho rosa teria tirado a coisa dele, se chegasse a tempo. E tem que ser na pessoa certa: na mão errada ele foge.']], 'Rosa e o lagarto', 'Rosa diz que o lagarto teria devolvido Artur a si, se chegasse antes do pôr do sol e à pessoa certa.');
+  const before = past[1], who = before?.who ?? 'artur', name = NAMES[who], died = before?.outcome === 'death';
+  if (day === 2) {
+    const told = MORNING[who][died ? 'death' : 'cured'];
+    data.introduction = data.introduction.replace('Ontem Artur voltou a si.', died ? `Ontem, ao pôr do sol, ${name} matou ${before.name} na frente de vocês e voltou a si sem lembrar.` : `Ontem ${name} voltou a si.`);
+    if (told) {
+      const [[teller, clue, description, lines], rosa] = told, talk = NAMES[teller];
+      const interaction = data.interactions.find(i => i.lines.some(l => l.effects?.evidence?.includes('e16')));
+      Object.assign(interaction, { characterId: teller, title: `Perguntar a ${talk} sobre ontem` });
+      Object.assign(data.evidence.find(e => e.id === 'e16').source, { id: teller, label: data.characters.find(c => c.id === teller).name });
+      line('e16', lines.map(text => [talk, text]), clue, description);
+      line('e17', rosa.map(text => ['Rosa', text]), 'Rosa e o lagarto', `Rosa conta como foi com ${who === 'rosa' ? 'ela' : name} e diz que o lagarto precisa ir para a pessoa certa.`);
+      const lead = id => data.guidance.leads.find(l => l.id === id);
+      Object.assign(lead('L10'), { target: { type: 'character', id: teller }, text: `Caderno: ${talk} ${teller === who ? 'passou por isso ontem. O que sentiu?' : `viu de perto o que houve com ${name} ontem. Pergunte.`}` });
+      lead('L11').text = `${talk}: «Pergunta pra Rosa também.»`;
+      data.guidance.objectives.find(o => o.conclusion === 'C5').hint = `Ontem isso aconteceu com ${name}. Quem estava perto viu como foi.`;
+    }
   }
   if (day === 3 && past[2]?.outcome === 'death') {
     data.introduction = `Terceiro amanhecer. Ontem, ao pôr do sol, Luana matou ${past[2].name} e voltou a si sem lembrar. Ivo apareceu no cais com uma mala que não lembra de ter feito. O barco sai à tarde.`;
     line('e13', [['Luana', 'Quer saber como foi? Eu falava e a frase não era minha. Depois eu estava no largo, e ninguém chegava perto de mim.'], ['Luana', 'Ninguém me pôs bicho nenhum na mão. Você ia dizer que a culpa não foi minha? Não termina essa frase.']], 'O que Luana lembra', 'Luana conta que falava com frases que não eram dela e não lembra do ataque. O lagarto não chegou a ela.');
   }
-  if (day === 3 && past[1]?.outcome === 'death') {
-    line('e14', [['Artur', 'Comigo ninguém chegou a tempo. Dizem que o bicho rosa, na mão, traz a pessoa de volta. Não espera o sol baixar, visitante. Isso não é ordem. É… Vai.']], 'O que Artur pede', 'Artur diz que o lagarto não chegou a tempo para ele e que não se deve esperar o sol baixar.');
+  if (day === 3 && who !== 'artur') {
+    data.guidance.leads.find(l => l.id === 'L11').text = `Caderno: Artur viu de perto o que houve com ${name}. Pergunte o que ele lembra.`;
+    if (!died) line('e14', [['Artur', `Eu vi com ${name}. Foi na mão, e voltou na hora. Não espera o sol baixar, visitante. Isso não é ordem. É… Vai.`]], 'O que Artur viu', `Artur viu o lagarto trazer ${name} de volta e diz que não se deve esperar o sol baixar.`);
+  }
+  if (day === 3 && died) {
+    line('e14', [['Artur', `${who === 'artur' ? 'Comigo' : `Com ${name}`} ninguém chegou a tempo. Dizem que o bicho rosa, na mão, traz a pessoa de volta. Não espera o sol baixar, visitante. Isso não é ordem. É… Vai.`]], 'O que Artur pede', `Artur diz que o lagarto não chegou a tempo para ${who === 'artur' ? 'ele' : name} e que não se deve esperar o sol baixar.`);
   }
 }
 
-export function dress(original, day, past = {}) {
+export function dress(original, day, past = {}, seed = 0) {
   const data = structuredClone(original);
+  if (day === 1) cast(data, suspectOf(seed));
   yesterday(data, day, past);
   if (day === 1) {
     data.introduction = 'Ontem, ao pôr do sol, vocês atracaram na Ilha dos Trinta e viram um homem morrer no largo. A vila diz que foi o galo. Vocês dormiram a bordo, de porta trancada.';
@@ -86,12 +108,15 @@ export function dress(original, day, past = {}) {
     });
   });
   const one = data.characters.find(c => c.id === data.possessed);
-  data.evidence.push({ id: 'd-perto', title: `Duas respirações em ${first(one)}`, description: `De perto, o corpo de ${first(one)} falha, e há uma segunda respiração atrás da dele.`.replace('da dele', one.id === 'luana' ? 'da dela' : 'da dele'), nature: 'observation', origin_id: 'o-perto', claimIds: [], signOf: one.id, source: { kind: 'person', id: one.id, label: one.name } });
+  data.evidence.push({ id: 'd-perto', title: `Duas respirações em ${first(one)}`, description: `De perto, o corpo de ${first(one)} falha, e há uma segunda respiração atrás da dele.`.replace('da dele', ['luana', 'rosa', 'rita'].includes(one.id) ? 'da dela' : 'da dele'), about: first(one), nature: 'observation', origin_id: 'o-perto', claimIds: [], signOf: one.id, source: { kind: 'person', id: one.id, label: one.name } });
   return data;
 }
 
 export const AFTER = {
   artur: 'Artur: «Que horas são? … Por que está todo mundo olhando para mim?»',
   luana: 'Luana: «Quem fez isso? Por que ninguém responde? … Por que ninguém chega perto?»',
+  rosa: 'Rosa: «Que caras são essas? … Quem derrubou essa criatura no chão? Alguém me responde!»',
+  nuno: 'Nuno: «De quem é esse sangue, seu Nilo? … Por que está na minha mão?»',
+  rita: 'Rita: «Que horas são? O que aconteceu? … Por que está todo mundo olhando para mim?»',
   ivo: 'Ivo: «Alguém caiu! Me ajudem aqui! … Por que vocês estão com medo de mim?»',
 };
