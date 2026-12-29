@@ -107,7 +107,7 @@ namespace Freyja.Prototype.Missions
             nextCall = Time.time + 16f;
             foreach (GameObject ring in rings) ring.SetActive(true);
             MissionBoard.Sound("Voz_Longe", .6f);
-            Dialogue.Tell(Scenes.PatrolWithin(Plaza, 16f) ? "É a voz de Ivo. Os policiais nem viraram a cabeça." : "É a voz de Ivo. O eco do largo não deixa saber de onde.");
+            Dialogue.Tell(Scenes.PatrolWithin(Plaza, 16f) ? "É a voz de Ivo. Os policiais nem viraram a cabeça." : "Lara: “Isso é o Ivo, mas tem eco. Fica parado num dos anéis e escuta de que lado vem primeiro.”");
             Dialogue.SetLead(Lead, "Escutar a voz de três pontos do largo e marcar de que lado ela vem.");
         }
 
