@@ -4,7 +4,7 @@ import {buildCase} from '../scripts/build-dia1.mjs';
 import {validateCase} from '../src/case-loader.mjs';
 import {graphMini, textMini} from './fixtures-dia1.mjs';
 
-// A lagarta do teste aponta para E01 (o grafo real usa E13-E15, que o caso mínimo não tem).
+// O lagarto do teste aponta para E01 (o grafo real usa E13-E15, que o caso mínimo não tem).
 const options = {caterpillar: {foundBy: ['E01'], location: 'galpao'}};
 const build = (graph = graphMini(), text = textMini()) => buildCase(graph, text, options);
 const ID = /^[a-z][a-z0-9_-]*$/;

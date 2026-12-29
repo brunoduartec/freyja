@@ -150,7 +150,7 @@ test('(4) nenhuma pista exige vítima possível como fonte e nenhuma vítima con
     .map(i => i.id), []);
 });
 
-test('(5) lagarta (E15 → pegar) e entrega certa cabem em 24 ações; entrega errada não encerra', () => {
+test('(5) lagarto (E15 → pegar) e entrega certa cabem em 24 ações; entrega errada não encerra', () => {
   assert.equal(data.clock.actions, 24);
   const path = [];
   const state = step(createSession(data), {type: 'examine', interactionId: 'i-e15'}, path);
@@ -166,7 +166,7 @@ test('(5) lagarta (E15 → pegar) e entrega certa cabem em 24 ações; entrega e
   assert.equal(cured.day.outcome, 'cured');
   const cost = data.clock.actions - cured.day.remaining;
   assert.equal(cost, 3, 'examinar + pegar + entregar');
-  assert.ok(cost <= data.clock.actions, `Lagarta + entrega custam ${cost} ações, acima de ${data.clock.actions}`);
+  assert.ok(cost <= data.clock.actions, `Lagarto + entrega custam ${cost} ações, acima de ${data.clock.actions}`);
 
   const wrong = deliver(data, day, 'rosa');
   assert.equal(wrong.ok, true, wrong.feedback);
@@ -175,7 +175,7 @@ test('(5) lagarta (E15 → pegar) e entrega certa cabem em 24 ações; entrega e
   assert.equal(wrong.day.wrongDeliveries, 1);
   assert.equal(data.clock.wrongDeliveryCost, 3);
   assert.equal(day.remaining - wrong.day.remaining, data.clock.wrongDeliveryCost, 'entrega errada custa wrongDeliveryCost ações');
-  assert.equal(takeCaterpillar(data, wrong.day, state.knownEvidence).ok, true, 'a lagarta deve poder ser pega de novo');
+  assert.equal(takeCaterpillar(data, wrong.day, state.knownEvidence).ok, true, 'o lagarto deve poder ser pego de novo');
 });
 
 test('registro: custo do percurso mínimo (informativo, não falha por custo)', () => {
@@ -204,7 +204,7 @@ test('registro: custo do percurso mínimo (informativo, não falha por custo)', 
   };
   search(0);
 
-  console.log(`[custo Dia 1] lagarta (examinar E15 + pegar): ${lagartaCost} ações; lagarta + entrega: ${withDelivery} ações (de ${data.clock.actions}); `
+  console.log(`[custo Dia 1] lagarto (examinar E15 + pegar): ${lagartaCost} ações; lagarto + entrega: ${withDelivery} ações (de ${data.clock.actions}); `
     + `7 conclusões em sequência: ${best.cost} ações de investigação (alternativas ${best.combo.join(' | ')}).`);
   assert.ok(Number.isFinite(best.cost));
 });

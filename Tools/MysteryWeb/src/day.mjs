@@ -1,4 +1,4 @@
-// Estado do Dia 1: relógio de ações, lagarta e pôr do sol. Funções puras (não mutam os argumentos).
+// Estado do Dia 1: relógio de ações, lagarto e pôr do sol. Funções puras (não mutam os argumentos).
 const COSTED_KINDS = new Set(['examine','talk','take','deliver']);
 
 function mulberry32(seed) {
@@ -37,18 +37,18 @@ export function canTakeCaterpillar(data, knownEvidence) {
 
 export function takeCaterpillar(data, day, knownEvidence) {
   if (isSunset(day)) return fail(day, 'Não há ações restantes hoje.');
-  if (day.caterpillar === 'held') return fail(day, 'Você já está com a lagarta.');
-  if (!canTakeCaterpillar(data, knownEvidence)) return fail(day, 'Ainda não há pistas que levem à lagarta.');
+  if (day.caterpillar === 'held') return fail(day, 'Você já está com o lagarto.');
+  if (!canTakeCaterpillar(data, knownEvidence)) return fail(day, 'Ainda não há pistas que levem ao lagarto.');
   const next = spendAction(day, 'take').day;
   next.caterpillar = 'held';
   next.log.push({kind: 'caterpillar', event: 'taken'});
-  return result(next, 'Você pegou a lagarta.');
+  return result(next, 'Você pegou o lagarto.');
 }
 
 // supported: a escolha veio com peças que sustentam a pessoa (canAccuse). Sem isso, a entrega é um chute.
 export function deliver(data, day, characterId, {supported = false} = {}) {
   if (isSunset(day)) return fail(day, 'Não há ações restantes hoje.');
-  if (day.caterpillar !== 'held') return fail(day, 'Você não está com a lagarta.');
+  if (day.caterpillar !== 'held') return fail(day, 'Você não está com o lagarto.');
   if (!data.characters.some(c => c.id === characterId)) return fail(day, 'Pessoa desconhecida.');
   const next = spendAction(day, 'deliver').day;
   const correct = characterId === data.possessed;
@@ -58,12 +58,12 @@ export function deliver(data, day, characterId, {supported = false} = {}) {
   if (correct) {
     next.over = true;
     next.outcome = 'cured';
-    return {...result(next, `${nameOf(data, characterId)} foi libertado da lagarta.`), correct, chute};
+    return {...result(next, `${nameOf(data, characterId)} voltou a si com o lagarto nas mãos.`), correct, chute};
   }
   const extra = (data.clock?.wrongDeliveryCost ?? 1) - 1;
   next.remaining = Math.max(0, next.remaining - extra);
   next.wrongDeliveries += 1;
-  return {...result(next, 'A lagarta escapa e volta a se esconder.'), correct, chute};
+  return {...result(next, 'O lagarto escapa e volta a se esconder.'), correct, chute};
 }
 
 export function resolveSunset(data, day) {

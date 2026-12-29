@@ -105,16 +105,16 @@ test('chaves novas rejeitam valores inválidos (possessed)', () => {
 
 test('chaves novas rejeitam valores inválidos (caterpillar)', () => {
   const emptyFound = dayCase(); emptyFound.caterpillar = {foundBy: [], location: 'Celeiro'};
-  assert.throws(() => validateCase(emptyFound), /Lagarta sem pistas/);
+  assert.throws(() => validateCase(emptyFound), /Lagarto sem pistas/);
 
   const unknownEvidence = dayCase(); unknownEvidence.caterpillar = {foundBy: ['ghost'], location: 'Celeiro'};
   assert.throws(() => validateCase(unknownEvidence), /referência inválida ghost/);
 
   const noLocation = dayCase(); noLocation.caterpillar = {foundBy: ['report']};
-  assert.throws(() => validateCase(noLocation), /Local da lagarta inválido/);
+  assert.throws(() => validateCase(noLocation), /Local do lagarto inválido/);
 
   const emptyLocation = dayCase(); emptyLocation.caterpillar = {foundBy: ['report'], location: ''};
-  assert.throws(() => validateCase(emptyLocation), /Local da lagarta inválido/);
+  assert.throws(() => validateCase(emptyLocation), /Local do lagarto inválido/);
 });
 
 test('fixture sem profile continua rejeitando 2 personagens e 10 evidências', () => {

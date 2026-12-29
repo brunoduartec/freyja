@@ -39,7 +39,7 @@ node Tools/MysteryWeb/scripts/build-dia1.mjs --graph docs/design/grafo-pistas-di
 Abra <http://localhost:8009/?case=dia1> (opcional `&seed=N` para repetir o sorteio da vítima). O seletor "Caso" alterna com o caso da 009.
 
 - **Relógio:** 24 ações. Examinar e Perguntar gastam 1; Mostrar, ler o caderno, confrontar e propor não gastam. Sem ações, o pôr do sol resolve o dia.
-- **Lagarta:** depois de uma pista que leve à horta, "Procurar a lagarta" (1 ação). Escolha a pessoa e marque as peças; o painel diz se a acusação é «Sustentada» (duas peças de sinal com origens distintas, nenhuma refutada) ou um chute. Entrega errada custa 3 ações e a lagarta volta à horta. Entrega certa cura Artur.
+- **Lagarto:** depois de uma pista que leve à horta, "Procurar o lagarto" (1 ação). Escolha a pessoa e marque as peças; o painel diz se a acusação é «Sustentada» (duas peças de sinal com origens distintas, nenhuma refutada) ou um chute. Entrega errada custa 3 ações e o lagarto volta à horta. Entrega certa cura Artur.
 - **Sem entrega:** uma vítima (Raul, Lídia ou Marina) é sorteada e morre fora de cena.
 - **Caderno:** abas Fatos, Depoimentos e Hipóteses; selo «Conflita com outra peça» e Confrontar (contradiz, apoia, nada).
 - **Orientação (spec 162):** painel de objetivo no topo (avança quando as peças sustentam a conclusão), dica após 3 ações sem pista nova, seção «Pessoas para procurar» no caderno, selo «Pista» em quem tem encaminhamento e assuntos filtrados aos moradores sugeridos, com «Mostrar todos os moradores». Os textos vêm de `guidance` em `data/dia1-texto.json` (contrato em `specs/162-orientacao-jogador-dia1/schema-guidance.md`).
