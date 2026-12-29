@@ -55,6 +55,19 @@ namespace Freyja.Prototype
             [Key("LizardCalms", "CaioNotMine")] = Supports,
         };
 
+        /// <summary>Todo registro citado num par; os testes conferem que existem no caderno.</summary>
+        internal static IEnumerable<string> Records
+        {
+            get
+            {
+                foreach (var pair in Pairs.Keys)
+                {
+                    yield return pair.Item1;
+                    yield return pair.Item2;
+                }
+            }
+        }
+
         private static (string, string) Key(string a, string b) => string.CompareOrdinal(a, b) <= 0 ? (a, b) : (b, a);
 
         public static string Verdict(string a, string b) =>
