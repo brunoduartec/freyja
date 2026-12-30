@@ -14,6 +14,6 @@
 ## Etapa 2 · Discutir, preço do chute e última página
 
 - [ ] T009 De quem cada registro fala, também para os inocentes.
-- [ ] T010 Falas para o Bruno ler: Lara e Breno, recusa e reparo por família.
+- [ ] T010 Bruno lê as [falas](falas.md): Lara e Breno, recusa e reparo.
 - [ ] T011 Conferência, aviso na entrega e motivo na última página.
 - [ ] T012 Casa que se fecha, reparo e gravação.

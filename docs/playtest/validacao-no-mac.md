@@ -73,7 +73,23 @@ c. Dias 2 e 3: uma cura pela acusação em cada um. A página do dia começa em 
 
 d. Sair com uma acusação escrita e `Continuar`: ela volta igual.
 
-## 9. Leitura do Bruno
+## 9. Roteiro que joga sozinho (30/12)
+
+`CampaignRehearsal` joga os três dias e a travessia: conversa com todos, erra uma entrega, acusa, cura, espera o pôr do sol e chega à última página. Começa no cais, depois da abertura. Pode ser rodado logo depois do passo 1.
+
+Em lote, com o Unity da versão do projeto e sem `-quit`:
+
+```
+<Unity> -batchmode -projectPath Freyja -runTests -testPlatform PlayMode -testFilter "Freyja.NpcWorldAgendas.Tests.CampaignRehearsalTests" -testResults Freyja/Logs/Roteiro/testes.xml -logFile Freyja/Logs/Roteiro/unity.log
+```
+
+- São cinco partidas, uma por possuído e uma sem nenhuma cura. Cada uma tem até 40 minutos. Para começar por uma só, acrescente `.ThreeDaysWithoutACureAlsoEnd` ao filtro.
+- Para rodar os outros testes de Play Mode sem ele, use `-testCategory "!Roteiro"`.
+- No jogo, o F3 tem os mesmos botões em `Jogar os três dias sozinho`. Eles recomeçam a ilha e não mexem na partida guardada.
+- O relatório fica em `Freyja/Logs/Roteiro/roteiro-<possuído>.md`: onde travou, com dia, hora, tela e posição, os erros do Console e os atalhos usados.
+- O que ele não prova: caminhada entre os lugares, abertura, desafios de habilidade, polícia dos Dias 2 e 3, leitura, som e imagem.
+
+## 10. Leitura do Bruno
 
 Falas novas das specs 252 e 253 e de `PoliceVoices.cs`. Marcar as que não soam como a pessoa.
 
