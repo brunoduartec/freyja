@@ -63,6 +63,16 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void MineLampsCatchOneByOneFromTheLever()
+        {
+            Assert.That(GrutaDaMina.Chama(0f, 0f), Is.Zero);
+            Assert.That(GrutaDaMina.Chama(1f, 0f), Is.EqualTo(1f));
+            Assert.That(GrutaDaMina.Chama(1f, 20f), Is.Zero, "o de longe espera o de perto");
+            // A mina vai da margem do lago à ilhota: nenhum lampião fica para trás.
+            Assert.That(GrutaDaMina.Chama(9f, 400f), Is.EqualTo(1f));
+        }
+
+        [Test]
         public void EveryStoneFitsExactlyOneGap()
         {
             foreach (StepMission.Shape shape in Enum.GetValues(typeof(StepMission.Shape)))

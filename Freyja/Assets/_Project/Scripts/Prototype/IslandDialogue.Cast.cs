@@ -249,7 +249,7 @@ namespace Freyja.Prototype
                 "Eu não falei nada, mas vieram me pedir mais três ovos. Três! Perguntei se era visita. Só perguntei, meu anjo! Quando cheguei no largo já era eu que tinha visto o barco.",
                 "Se disserem que eu tava no cais, desmente, meu anjo. Eu também tô desmentindo. Já fui em quatro portas. Numa delas eu acabei contando mais um pouco.",
                 null, new Topic("Por que todo mundo quer a gente longe antes da noite?",
-                    "Não fui eu que te contei, meu anjo. Tem dia que o galo canta e alguém acorda sem ser quem é. Mesma cara, mesmo nome, mas não é. E quando o sol baixa, falta um. Pronto. Agora fui eu.",
+                    "Não fui eu que te contei, meu anjo. Tem dia que o galo canta e alguém acorda sem ser quem é. Mesma cara, mesmo nome, mas não é. E quando o sol baixa, falta um. O Joaquim é que entende disso, lá na ilhota. A Elisa, mulher dele, sabe o caminho. Pronto. Agora fui eu.",
                     EntryId.VillageBelief, when: () => Today(1) && !Cured(1) && Knows(EntryId.RescueCount)),
                 new Topic("Alguém amanheceu diferente hoje?",
                     "Eu não falei nada, mas a Rosa passou por mim na fonte e nem bom-dia, meu anjo. A Rosa! Que conversa até com peixe. Não tô dizendo nada. Tô só dizendo.",

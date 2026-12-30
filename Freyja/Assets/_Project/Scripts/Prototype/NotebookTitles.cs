@@ -81,6 +81,8 @@ namespace Freyja.Prototype
             ["M03_Visto"] = "Receber não é concordar",
             ["M03_Rita"] = "Vinte e duas xícaras",
             ["M03_Luana"] = "Ninguém levantou a mão",
+            ["M04_Casebre"] = "O casebre de Joaquim",
+            ["M04_Prego"] = "O prego vazio da oficina",
             ["M04_Data"] = "A data de Celina",
             ["M04_Registro"] = "A manhã de Celina",
             ["M04_Maura"] = "Joaquim conheceu Maura",

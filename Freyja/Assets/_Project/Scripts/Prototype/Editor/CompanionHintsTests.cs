@@ -47,6 +47,12 @@ namespace Freyja.Prototype.Tests
                     yield return new Known { Mission = step, Hour = hour, FirstDay = true };
             yield return new Known { Mission = Step.Ivo, Hour = 10f, FirstDay = true, CarryingLunch = true };
             foreach (Known known in EverySearch()) yield return known;
+            foreach (Known searching in EverySearch())
+            {
+                Known known = searching;
+                known.AskJoaquim = true;
+                yield return known;
+            }
             yield return new Known { Mission = Step.Done, Hour = 12f, Lead = "O lagarto foi visto perto da cisterna." };
             yield return new Known { Mission = Step.Done, Hour = 12f };
         }
@@ -199,6 +205,27 @@ namespace Freyja.Prototype.Tests
                 Hint hint = CompanionHints.For(known);
                 foreach (Line line in Lines(hint)) Assert.That(line.Text, Does.Not.Contain("Artur"), hint.Key);
             }
+        }
+
+        [Test]
+        public void JoaquimIsPointedOutUntilSomeoneIsCured()
+        {
+            foreach (Known searching in EverySearch())
+            {
+                Known known = searching;
+                known.AskJoaquim = true;
+                Assert.That(CompanionHints.For(known).Remarks.Any(line => line.Text.Contains("Joaquim")), Is.EqualTo(!known.Cured));
+            }
+        }
+
+        [Test]
+        public void AtTheMineItsOwnHintComesFirst()
+        {
+            Known known = Searching();
+            known.Nearby = CompanionHints.Make("M04-escuro", CompanionHints.Says("Lara", "Um chapéu."));
+            Assert.That(CompanionHints.For(known).Key, Is.EqualTo("M04-escuro"));
+            known.PatrolNear = true;
+            Assert.That(CompanionHints.For(known).Key, Is.EqualTo("patrulha"));
         }
 
         [Test]

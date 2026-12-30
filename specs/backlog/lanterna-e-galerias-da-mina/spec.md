@@ -1,5 +1,7 @@
 # Ideia — Lanterna para entrar na mina e galerias com bifurcações
 
+> **29/12/2026:** substituída pela [spec 253](../../253-casebre-e-mina-escura/spec.md). A luz vem de uma alavanca marcada no mapa do chapéu, sem lanterna de mão. As galerias com bifurcações existem desde a 235.
+
 **Criada:** 09/12/2026 · **Estado:** ideia do Bruno, ainda **não aprovada**. Sem número até virar spec.
 **Origem:** ao aprovar o protótipo rústico do túnel 183, Bruno escreveu: "Pensei mesmo de ele só poder entrar se tiver encontrado uma lanterna, talvez dá pra fazer umas bifurcações debaixo da terra que daí o mapa tbem mostra com chegar". Em seguida pediu: "Construa reto por hora, depois pensamos nas bifurcações, mas faça já escuro".
 
