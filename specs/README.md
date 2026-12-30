@@ -165,7 +165,7 @@ As fichas da [campanha e da missão dos caranguejos](243-missoes-da-campanha/spe
 | [160 · biblia-mecanicas-pistas](arquivo/160-biblia-mecanicas-pistas/spec.md) | 10/10 tarefas |
 | [161 · prototipo-dia1-playtest](161-prototipo-dia1-playtest/spec.md) | em andamento (playtest pendente) |
 
-**Backlog:** [Primeiro encontro com Artur](backlog/encontro-com-artur/spec.md), [Action Composer](backlog/action-composer/README.md), [Pesquisa de referências e dias 2 e 3](backlog/prototipo-playtest-dia1.md) e [Lanterna e galerias da mina](backlog/lanterna-e-galerias-da-mina/spec.md) (ideia não aprovada). Propostas futuras sem spec própria: vila explorável e rotinas; arquivos, partidas e dedução da regra; possessão e consequências.
+**Backlog:** [Primeiro encontro com Artur](backlog/encontro-com-artur/spec.md), [Action Composer](backlog/action-composer/README.md), [Pesquisa de referências e dias 2 e 3](backlog/prototipo-playtest-dia1.md) e [Lanterna e galerias da mina](backlog/lanterna-e-galerias-da-mina/spec.md) (ideia não aprovada), [Vida noturna e pernoite no barco](backlog/ciclo-noturno-e-pernoite/spec.md) e [Missões secundárias dos moradores](backlog/missoes-secundarias-moradores/spec.md) (08/12, anteriores ao cânone v0.7; onde divergem, vale o GDD). Entraram em 30/12, sem retomada: [127 · Kit modular próprio de casas](127-kit-modular-casas/spec.md) (divide o número com a 127 do arquivo) e [205 · Prova visual no cais](205-prova-visual-cais/spec.md). Propostas futuras sem spec própria: vila explorável e rotinas; arquivos, partidas e dedução da regra; possessão e consequências.
 
 *Tabela gerada em 2026-12-05 (spec 159) a partir das caixas de `tasks.md`; o estado narrativo de cada entrega fica na sua `spec.md`. Roadmap: [docs/ROADMAP.md](../docs/ROADMAP.md).*
 

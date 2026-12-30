@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="553" viewBox="0 0 1000 553" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><pattern id="hach" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b8b0a4" stroke-width="2"/></pattern></defs>
+<rect width="1000" height="553" fill="#fbf8f2"/>
+<text x="50" y="38" font-size="22" font-weight="bold" fill="#2f2a24">Bote dos visitantes · Os três visitantes</text>
+<text x="50" y="62" font-size="13" fill="#6b6257">Base externa 9 × 3 m · grade de 0,90 m (linhas fortes a cada 1,80 m, um painel) · medidas de eixo a eixo das paredes</text>
+<text x="50.0" y="100" font-size="15" font-weight="bold" fill="#2f2a24">Convés e cabine (pé-direito 1,9 m)</text>
+<line x1="18.5" y1="110.0" x2="18.5" y2="383.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="81.5" y1="110.0" x2="81.5" y2="383.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="144.5" y1="110.0" x2="144.5" y2="383.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="207.5" y1="110.0" x2="207.5" y2="383.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="270.5" y1="110.0" x2="270.5" y2="383.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="333.5" y1="110.0" x2="333.5" y2="383.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="396.5" y1="110.0" x2="396.5" y2="383.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="459.5" y1="110.0" x2="459.5" y2="383.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="522.5" y1="110.0" x2="522.5" y2="383.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="585.5" y1="110.0" x2="585.5" y2="383.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="648.5" y1="110.0" x2="648.5" y2="383.0" stroke="#ece4d6" stroke-width="1"/>
+<line x1="711.5" y1="110.0" x2="711.5" y2="383.0" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="50.0" y1="414.5" x2="743.0" y2="414.5" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="351.5" x2="743.0" y2="351.5" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="50.0" y1="288.5" x2="743.0" y2="288.5" stroke="#ece4d6" stroke-width="1"/>
+<line x1="50.0" y1="225.5" x2="743.0" y2="225.5" stroke="#d6cbb8" stroke-width="1"/>
+<line x1="50.0" y1="162.5" x2="743.0" y2="162.5" stroke="#ece4d6" stroke-width="1"/>
+<polygon points="81.5,330.5 529.5,351.5 711.5,246.5 529.5,141.5 81.5,162.5" fill="#d9bf98" stroke="#6b4f33" stroke-width="4"/>
+<rect x="291.5" y="169.5" width="252.0" height="154.0" fill="#ffffff"/>
+<rect x="85.0" y="218.5" width="28.0" height="56.0" fill="#8a6f5a" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="207.5" y="225.5" width="35.0" height="42.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="123.5" y="278.0" width="49.0" height="35.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="298.5" y="285.0" width="35.0" height="31.5" fill="#8a6f5a" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="312.5" y="225.5" width="56.0" height="42.0" fill="#d9714e" stroke="#9c3f22" stroke-width="1.2" rx="2"/>
+<rect x="298.5" y="180.0" width="49.0" height="35.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="403.5" y="267.5" width="133.0" height="49.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="403.5" y="176.5" width="133.0" height="49.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="571.5" y="225.5" width="63.0" height="42.0" fill="#e8dcc4" stroke="#7a6a55" stroke-width="1.2" rx="2"/>
+<rect x="291.5" y="169.5" width="252.0" height="154.0" fill="none" stroke="#3b342c" stroke-width="10.5"/>
+<rect x="375.5" y="315.8" width="42.0" height="15.4" fill="#ffffff" stroke="none"/>
+<line x1="375.5" y1="327.0" x2="417.5" y2="327.0" stroke="#4f8fa0" stroke-width="2"/>
+<line x1="375.5" y1="320.0" x2="417.5" y2="320.0" stroke="#4f8fa0" stroke-width="2"/>
+<rect x="375.5" y="161.8" width="42.0" height="15.4" fill="#ffffff" stroke="none"/>
+<line x1="375.5" y1="173.0" x2="417.5" y2="173.0" stroke="#4f8fa0" stroke-width="2"/>
+<line x1="375.5" y1="166.0" x2="417.5" y2="166.0" stroke="#4f8fa0" stroke-width="2"/>
+<rect x="535.8" y="225.5" width="15.4" height="42.0" fill="#ffffff" stroke="none"/>
+<line x1="540.0" y1="267.5" x2="540.0" y2="225.5" stroke="#4f8fa0" stroke-width="2"/>
+<line x1="547.0" y1="267.5" x2="547.0" y2="225.5" stroke="#4f8fa0" stroke-width="2"/>
+<rect x="283.1" y="222.0" width="16.8" height="49.0" fill="#ffffff" stroke="none"/>
+<line x1="291.5" y1="271.0" x2="340.5" y2="271.0" stroke="#7a4a2a" stroke-width="2"/>
+<path d="M340.5,271.0 A49.0,49.0 0 0 0 291.5,222.0" fill="none" stroke="#b08a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<g transform="rotate(-90 99.0 246.5)">
+<text x="99.0" y="250.0" font-size="10" fill="#ffffff" font-weight="normal" text-anchor="middle">motor</text>
+</g>
+<text x="225.0" y="250.0" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">leme</text>
+<text x="148.0" y="293.2" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">caixa</text>
+<text x="148.0" y="304.8" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">térmica</text>
+<text x="316.0" y="278.5" font-size="9" fill="#4a3f33" text-anchor="middle" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">fogareiro</text>
+<text x="340.5" y="244.2" font-size="10" fill="#ffffff" font-weight="normal" text-anchor="middle">mesa +</text>
+<text x="340.5" y="255.8" font-size="10" fill="#ffffff" font-weight="normal" text-anchor="middle">caderno</text>
+<text x="323.0" y="201.0" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">mochilas</text>
+<text x="470.0" y="295.5" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">beliche (2 camas)</text>
+<text x="470.0" y="204.5" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">banco-cama</text>
+<text x="603.0" y="250.0" font-size="10" fill="#4a3f33" font-weight="normal" text-anchor="middle">defensas</text>
+<rect x="89.5" y="170.5" width="111.6" height="15.0" fill="#fbf8f2" fill-opacity="0.85" rx="2"/>
+<text x="92.5" y="181.5" font-size="11" fill="#2f2a24"><tspan font-weight="bold">Popa</tspan> · 3 × 2,4 m</text>
+<rect x="397.5" y="239.5" width="138.0" height="15.0" fill="#fbf8f2" fill-opacity="0.85" rx="2"/>
+<text x="400.5" y="250.5" font-size="11" fill="#2f2a24"><tspan font-weight="bold">Cabine</tspan> · 3,6 × 2,2 m</text>
+<rect x="551.5" y="184.5" width="111.6" height="15.0" fill="#fbf8f2" fill-opacity="0.85" rx="2"/>
+<text x="554.5" y="195.5" font-size="11" fill="#2f2a24"><tspan font-weight="bold">Proa</tspan> · 1,8 × 2 m</text>
+<g transform="translate(50,453)">
+<rect x="0" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<rect x="70" y="0" width="70" height="8" fill="#ffffff" stroke="#2f2a24" stroke-width="1"/>
+<rect x="140" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<rect x="210" y="0" width="70" height="8" fill="#ffffff" stroke="#2f2a24" stroke-width="1"/>
+<rect x="280" y="0" width="70" height="8" fill="#2f2a24" stroke="#2f2a24" stroke-width="1"/>
+<text x="0" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">0</text>
+<text x="70" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">1</text>
+<text x="140" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">2</text>
+<text x="210" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">3</text>
+<text x="280" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">4</text>
+<text x="350" y="24" font-size="11" fill="#2f2a24" text-anchor="middle">5</text>
+<text x="362" y="10" font-size="11" fill="#2f2a24">m</text>
+<g transform="translate(0,46)">
+<rect x="0" y="-2" width="16" height="12" fill="#e8dcc4" stroke="#7a6a55"/>
+<text x="22" y="9" font-size="11" fill="#2f2a24">móvel</text>
+<rect x="79.0" y="-2" width="16" height="12" fill="#8a6f5a" stroke="#7a6a55"/>
+<text x="101.0" y="9" font-size="11" fill="#2f2a24">fogão, forno</text>
+<rect x="204.2" y="-2" width="16" height="12" fill="#a9cfd6" stroke="#7a6a55"/>
+<text x="226.2" y="9" font-size="11" fill="#2f2a24">pia, água</text>
+<rect x="309.6" y="-2" width="16" height="12" fill="#d9714e" stroke="#7a6a55"/>
+<text x="331.6" y="9" font-size="11" fill="#2f2a24">objeto de missão ou pista</text>
+<rect x="520.6" y="-2" width="16" height="12" fill="url(#hach)" stroke="#7a6a55"/>
+<text x="542.6" y="9" font-size="11" fill="#2f2a24">porta fechada, sem interior</text>
+</g></g>
+<defs><marker id="seta" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b4a36"/></marker></defs>
+</svg>
