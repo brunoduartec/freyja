@@ -297,8 +297,14 @@ namespace Freyja.Prototype
         private void Recover()
         {
             Vector3 safe = refuge.Resolve();
+            StartAwayFrom(safe);
+            recover(safe);
+        }
+
+        /// <summary>Depois de uma captura ou de Continuar, a dupla começa longe de Nilo.</summary>
+        internal void StartAwayFrom(Vector3 safe)
+        {
             ResetRoute();
-            // Durante a retomada, a dupla começa longe da saída do abrigo.
             Vector3 school = PoliceRounds.SchoolDoor, bend = PoliceRounds.SchoolBend;
             if ((safe - PoliceDock.Lead).sqrMagnitude < (safe - school).sqrMagnitude)
             {
@@ -314,7 +320,6 @@ namespace Freyja.Prototype
             // Na espera do barco, passa antes no Armazém: dá tempo de sair do cais.
             next = PoliceRounds.Nearest(round, first.Position);
             if (round != PoliceRounds.Round.Supply) next = (next + 1) % Stops.Length;
-            recover(safe);
         }
 
         internal void LateTick(float dt)

@@ -66,14 +66,33 @@ namespace Freyja.Prototype
             state = State.Delivered;
             deliveredAt = clock.Hour;
             panels.Dialogue.CloseLead(Lead);
+            LeaveOnStones();
+            return null;
+        }
+
+        private void LeaveOnStones()
+        {
             var script = Resources.Load<CinematicScript>("Cinematics/" + Scene);
-            if (script == null || script.Left.Prefab == null) return null;
+            if (script == null || script.Left.Prefab == null) return;
             onStones = Instantiate(script.Left.Prefab, CinematicTake.Ground(script.Anchor + script.Left.Position),
                 Quaternion.Euler(0f, script.Left.Yaw, 0f));
             onStones.name = "Marmita entregue";
             // Ainda é só o almoço dele: vira pista quando esfria.
             onStones.enabled = false;
-            return null;
+        }
+
+        internal void Capture(SavedPage page)
+        {
+            page.Write("estado", (int)state);
+            page.Write("hora", deliveredAt);
+        }
+
+        /// <summary>Antes das cenas: a marmita fria que a E01 deixou muda conforme quem a levou.</summary>
+        internal void Restore(SavedPage page, bool called)
+        {
+            state = (State)page.Count("estado");
+            deliveredAt = page.Number("hora");
+            if (Delivered && !called) LeaveOnStones();
         }
 
         /// <summary>Com a marmita já nas pedras, Luana chega de mãos vazias.</summary>

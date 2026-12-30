@@ -77,6 +77,20 @@ namespace Freyja.Prototype
             mine = FindFirstObjectByType<GrutaDaMina>();
         }
 
+        internal void Capture(SavedPage page)
+        {
+            page.Write("mina", MineVisited);
+            if (challenge == null) return;
+            page.Write("etapa", (int)Stage);
+            page.Write("erros", Misses);
+        }
+
+        internal void Restore(SavedPage page)
+        {
+            MineVisited = page.Is("mina");
+            challenge?.Resume((CrabChallenge.Stage)page.Count("etapa"), page.Count("erros"));
+        }
+
         private void Update()
         {
             if (Running) Run();

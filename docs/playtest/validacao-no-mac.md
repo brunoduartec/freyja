@@ -1,12 +1,12 @@
 # Validação no Mac, em ordem
 
-*30/12/2026. Reúne o que as specs 245, 252 e 253 e a revisão de falas de 30/12 deixaram para o Unity 6. Tudo foi escrito na nuvem, sem Editor. Pare no primeiro passo que falhar: os seguintes dependem dele.*
+*30/12/2026. Reúne o que as specs 245, 252 e 253 e a revisão de falas de 30/12 deixaram para o Unity 6. Tudo foi escrito na nuvem, sem Editor. Num ambiente com Unity 6 fora do Mac, como o do Codex, os passos 1 e 7a já podem rodar em lote. Pare no primeiro passo que falhar: os seguintes dependem dele.*
 
 ## 1. Compilar
 
 1. Atualizar a `main`, abrir o projeto e esperar a importação.
 2. Console sem erro novo. Se houver, anotar arquivo e linha e parar aqui.
-3. EditMode, filtro `Freyja.Prototype.Tests`. Na nuvem, 179 testes passam, nenhum falha e 150 só rodam no Editor. Esses 150 são a novidade.
+3. EditMode, filtro `Freyja.Prototype.Tests`. Na nuvem, 185 testes passam, nenhum falha e 159 só rodam no Editor. Esses 159 são a novidade.
 
 ## 2. Abertura (252)
 
@@ -49,8 +49,22 @@ Pegar o lagarto sem ter falado com Dalva nem com Joaquim.
 - Uma cura por prova em cada dia.
 - Falas novas da polícia: ouvir seis moradores no Dia 2, dois deles ajudados antes, e conferir se o texto cabe na caixa.
 
-## 7. Leitura do Bruno
+## 7. Salvar e continuar (245)
+
+a. PlayMode, `ResumeGameTests`: a ilha volta numa tarde do Dia 2 com mina aberta, polícia em terra e Rosa como possuída do Dia 1.
+
+b. À mão, sair para o título e usar `Continuar` em cada ponto. Tudo deve estar como antes:
+
+- Dia 1, com duas pedras do degrau no lugar e a terceira na mão. A da mão volta para o chão.
+- Dentro da mina acesa, com um desvio virado e o vagonete em pé.
+- Dia 2, com a dupla em terra e Nilo no cais. Ela não pode pegá-lo na volta.
+- Dia 3, com três casas convidadas e quatro lampiões acesos.
+- Durante a cena da morte: ao continuar, morre a mesma pessoa.
+
+c. `Novo jogo` com partida guardada pede confirmação, e o fim da história apaga o arquivo.
+
+## 8. Leitura do Bruno
 
 Falas novas das specs 252 e 253 e de `PoliceVoices.cs`. Marcar as que não soam como a pessoa.
 
-*Depois do passo 6, atualizar `tasks.md` da 252 e da 253 e `NOTES.md`.*
+*Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*

@@ -360,6 +360,25 @@ namespace Freyja.Prototype.Missions
             }
         }
 
+        internal override void Capture(SavedPage page)
+        {
+            page.Write("acabou", finished);
+            page.Write("contou", told);
+            page.Write("mauro", fromMauro);
+            page.Write("banca", fromStall);
+            page.Write("isca", fruit != null);
+        }
+
+        /// <summary>A fruta que estava no chão volta à bolsa, e o lagarto ao primeiro canteiro.</summary>
+        internal override void Restore(SavedPage page)
+        {
+            finished = page.Is("acabou");
+            told = page.Is("contou");
+            fromMauro = page.Is("mauro");
+            fromStall = page.Is("banca");
+            if (page.Is("isca") && !Dialogue.Has(Fruit)) Dialogue.Inventory.Give(Fruit, "Fruta madura", "Horta");
+        }
+
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {
             get { yield return ("M02: fruta na bolsa", () => { if (CanCarry) TakeFruit("Guardada: fruta madura."); }); }

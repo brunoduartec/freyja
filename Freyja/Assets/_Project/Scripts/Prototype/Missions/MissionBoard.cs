@@ -94,6 +94,28 @@ namespace Freyja.Prototype.Missions
 
         internal T Get<T>() where T : CampaignMission => missions.Find(mission => mission is T) as T;
 
+        // Os objetos de pegar, pelo id do item. Fora da cena, já foi pego ou ainda não apareceu.
+        private readonly Dictionary<string, GameObject> things = new Dictionary<string, GameObject>();
+
+        internal void Track(string item, GameObject thing) => things[item] = thing;
+
+        internal void Capture(SavedGame game)
+        {
+            var kept = new SavedPage(game, "objeto");
+            foreach (var (item, thing) in things) kept.Write(item, !thing.activeSelf);
+            foreach (CampaignMission mission in missions) mission.Capture(PageOf(game, mission));
+        }
+
+        /// <summary>Depois do caderno, da bolsa e da campanha, com Nilo já no lugar.</summary>
+        internal void Restore(SavedGame game)
+        {
+            var kept = new SavedPage(game, "objeto");
+            foreach (var (item, thing) in things) thing.SetActive(!kept.Is(item));
+            foreach (CampaignMission mission in missions) mission.Restore(PageOf(game, mission));
+        }
+
+        private static SavedPage PageOf(SavedGame game, CampaignMission mission) => new SavedPage(game, mission.GetType().Name);
+
         internal MissionSpot Add(MissionSpot spot)
         {
             spots.Add(spot);

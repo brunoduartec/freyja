@@ -52,6 +52,14 @@ namespace Freyja.Prototype
             clock = current;
         }
 
+        internal void Capture(SavedPage page) => page.Write("passou", phase == Phase.Over);
+
+        /// <summary>Quem saiu no meio da pancada pega outra ao voltar.</summary>
+        internal void Restore(SavedPage page)
+        {
+            if (page.Is("passou")) phase = Phase.Over;
+        }
+
         /// <summary>Repete a pancada a qualquer momento, para teste no F6.</summary>
         internal void Repeat()
         {

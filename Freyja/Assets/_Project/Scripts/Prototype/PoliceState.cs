@@ -10,6 +10,25 @@ namespace Freyja.Prototype
         public bool Called { get; private set; }
         /// <summary>Vítor ou André contou do bote visto na costa oposta.</summary>
         public bool Tipped { get; private set; }
+
+        internal void Capture(SavedPage page)
+        {
+            page.Write("presente", Present);
+            page.Write("foi", Gone);
+            page.Write("chamada", Called);
+            page.Write("avisada", Tipped);
+        }
+
+        /// <summary>Lara e Breno só dormem a bordo na virada, quando nada é gravado.</summary>
+        internal void Restore(SavedPage page)
+        {
+            Sleeping = false;
+            Present = page.Is("presente");
+            Gone = page.Is("foi");
+            Called = page.Is("chamada");
+            Tipped = page.Is("avisada");
+        }
+
         public int Count(int dead) => 31 - dead + (Sleeping ? 0 : 2) + (Present ? 2 : 0);
         public void Sleep() => Sleeping = true;
         public void Reunite() => Sleeping = false;

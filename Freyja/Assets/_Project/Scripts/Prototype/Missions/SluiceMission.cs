@@ -372,6 +372,26 @@ namespace Freyja.Prototype.Missions
             Animal.Release();
         }
 
+        internal override void Capture(SavedPage page)
+        {
+            for (int i = 0; i < Gates; i++) page.Write("comporta" + i, open[i]);
+            page.Write("procurou", searched);
+            page.Write("resolveu", solved);
+        }
+
+        /// <summary>A água volta a correr, e o lagarto sai quando ela chega.</summary>
+        internal override void Restore(SavedPage page)
+        {
+            for (int i = 0; i < Gates; i++)
+            {
+                open[i] = page.Is("comporta" + i);
+                raised[i] = open[i] ? 1f : 0f;
+            }
+            searched = page.Is("procurou");
+            solved = page.Is("resolveu");
+            Lift(0f);
+        }
+
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {
             get

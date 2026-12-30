@@ -39,6 +39,12 @@ namespace Freyja.Prototype.Missions
 
         protected abstract void Prepare();
 
+        /// <summary>O que esta missão guarda da partida (spec 245). Os próximos passos e os registros já vão com o caderno.</summary>
+        internal virtual void Capture(SavedPage page) { }
+
+        /// <summary>Deixa a missão como estava, sem som, faixa nem aviso. O que estava em movimento volta ao repouso.</summary>
+        internal virtual void Restore(SavedPage page) { }
+
         internal MissionSpot Spot(Func<Vector3> place, float range, Func<string> label, Action act, bool reaching = false) =>
             Board.Add(new MissionSpot(place, range, label, act) { Reaching = reaching });
 
@@ -89,6 +95,7 @@ namespace Freyja.Prototype.Missions
             Func<bool> when = null, Action after = null, float range = 1.8f, float scale = 1f)
         {
             GameObject thing = Put(id, place, turn, null, scale);
+            Board.Track(id, thing);
             MissionItem call = thing.AddComponent<MissionItem>();
             call.Player = Player;
             call.Ready = when;

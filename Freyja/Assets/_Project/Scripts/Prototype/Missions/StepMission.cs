@@ -114,6 +114,33 @@ namespace Freyja.Prototype.Missions
             stone.Body.localRotation = Quaternion.identity;
         }
 
+        private static Vector3 Home(Stone stone, int gap) =>
+            Gap(gap) + Vector3.up * (.045f - stone.Body.GetComponentInChildren<Renderer>().bounds.size.y);
+
+        private static void PutWedge() => Put(Wedge, Step + new Vector3(.36f, .22f, -.30f), 180f);
+
+        internal override void Capture(SavedPage page)
+        {
+            page.Write("pediu", asked);
+            page.Write("firme", firm);
+            foreach (Stone stone in stones) page.Write(stone.Shape.ToString(), stone.Set);
+        }
+
+        /// <summary>A pedra que estava na mão volta para perto do degrau.</summary>
+        internal override void Restore(SavedPage page)
+        {
+            asked = page.Is("pediu");
+            firm = page.Is("firme");
+            foreach (Stone stone in stones)
+            {
+                if (!page.Is(stone.Shape.ToString())) continue;
+                stone.Set = true;
+                stone.Body.rotation = Quaternion.identity;
+                stone.Body.position = Home(stone, Array.FindIndex(Gaps, gap => gap.Shape == stone.Shape));
+            }
+            if (firm) PutWedge();
+        }
+
         private IEnumerator Try(int gap)
         {
             busy = true;
@@ -130,7 +157,7 @@ namespace Freyja.Prototype.Missions
             if (fits)
             {
                 // Só a face de cima fica à vista, rente à laje.
-                Vector3 home = Gap(gap) + Vector3.up * (.045f - stone.Body.GetComponentInChildren<Renderer>().bounds.size.y);
+                Vector3 home = Home(stone, gap);
                 for (float t = 0f; t < 1f; t += Time.deltaTime / .14f)
                 {
                     stone.Body.position = Vector3.Lerp(over, home, t * t);
@@ -180,7 +207,7 @@ namespace Freyja.Prototype.Missions
             }
             Dialogue.Take(Wedge);
             firm = true;
-            Put(Wedge, Step + new Vector3(.36f, .22f, -.30f), 180f);
+            PutWedge();
             MissionBoard.Sound("Tabua_Estalo");
             MissionBoard.Sound("Pedra_Encaixe");
             MissionBurst.Dust(Step + Vector3.up * .3f, 16);

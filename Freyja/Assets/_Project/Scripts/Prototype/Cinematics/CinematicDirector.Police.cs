@@ -44,6 +44,15 @@ namespace Freyja.Prototype.Cinematics
             StartCoroutine(ShowEscapeRoute(patrol));
         }
 
+        /// <summary>A ronda recomeça pela hora, longe de quem acabou de voltar à partida (spec 245).</summary>
+        internal void ResumePatrol()
+        {
+            if (!Campaign.Police.Present || Campaign.Day > Prototype.Campaign.LastDay) return;
+            StartPatrol(false);
+            patrol.StartAwayFrom(panels.Player.position);
+            leavingPier = panels.Dialogue.HasLead(PierLead);
+        }
+
         private PoliceRounds.Round ChooseRound()
         {
             GatherQuiet();

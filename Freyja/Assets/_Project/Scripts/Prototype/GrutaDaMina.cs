@@ -85,11 +85,12 @@ namespace Freyja.Prototype
         }
 
         /// <summary>Os lampiões acendem um a um, a partir da alavanca.</summary>
-        internal void Acender(Vector3 daqui)
+        /// <param name="jaAcesa">Partida retomada: sem a luz correr de lampião em lampião.</param>
+        internal void Acender(Vector3 daqui, bool jaAcesa = false)
         {
             if (Acesa) return;
             Acesa = true;
-            acesaEm = Time.time;
+            acesaEm = jaAcesa ? -1000f : Time.time;
             alavanca = daqui;
             vidrosProntos = false;
         }

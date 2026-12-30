@@ -303,15 +303,45 @@ namespace Freyja.Prototype.Missions
                 Follow();
                 return;
             }
-            cleared = true;
             MissionBoard.Sound("Tabua_Estalo");
             MissionBurst.Dust(Boards + Vector3.up * .4f, 16);
+            Clear();
+            Follow();
+        }
+
+        private void Clear()
+        {
+            cleared = true;
             if (barrier != null) barrier.gameObject.SetActive(false);
             if (barrierSolid != null) barrierSolid.SetActive(false);
             for (int i = 0; i < 2; i++)
                 Hang(Put("Tabua", new Vector3(386.7f + .5f * i, Bed + .02f, -3.9f + .9f * i), 35f + 60f * i));
             mine.RefazerContorno();
-            Follow();
+        }
+
+        internal override void Capture(SavedPage page)
+        {
+            for (int i = 0; i < Parts; i++) page.Write("nivel" + i, level[i]);
+            page.Write("registro", open);
+            page.Write("livre", cleared);
+            page.Write("resolveu", solved);
+            page.Write("viu", told);
+        }
+
+        internal override void Restore(SavedPage page)
+        {
+            for (int i = 0; i < Parts; i++)
+            {
+                level[i] = Mathf.Clamp(page.Count("nivel" + i, Start[i]), 0, Room[i]);
+                shown[i] = Share(i);
+            }
+            open = page.Count("registro", -1);
+            // Gravada no meio da última bombeada, a água já está nas marcas.
+            solved = page.Is("resolveu") || Dry(level);
+            told = page.Is("viu");
+            Settle();
+            if (page.Is("livre")) Clear();
+            else mine.RefazerContorno();
         }
 
         private void FindCanal()

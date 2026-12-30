@@ -24,7 +24,8 @@ namespace Freyja.Prototype
         private const float ShortcutSeconds = 240f;
         private const float ShortcutReminder = 12f;
 
-        private HudPlate actionPlate, noticePlate, placePlate;
+        private HudPlate actionPlate, noticePlate, placePlate, savePlate;
+        private SaveKeeper saves;
         private Shortcut notebookShortcut, inventoryShortcut, hintShortcut;
         private FirstRain firstRain;
         private SunDial dial;
@@ -83,6 +84,7 @@ namespace Freyja.Prototype
             actionPlate = new HudPlate(root, "Ação contextual", new Vector2(.5f, 0f), new Vector2(0f, 30f), 42f, 25, IslandInput.Button.Act);
             noticePlate = new HudPlate(root, "Aviso", new Vector2(.5f, 0f), new Vector2(0f, 82f), 34f, 19);
             placePlate = new HudPlate(root, "Lugar", new Vector2(.5f, 1f), new Vector2(0f, -20f), 40f, 24);
+            savePlate = new HudPlate(root, "Partida salva", Vector2.zero, new Vector2(22f, 22f), 28f, 16);
             notebookShortcut = new Shortcut(new HudPlate(root, "Atalho do caderno", Vector2.right, new Vector2(-22f, 62f), 34f, 18,
                 IslandInput.Button.Notebook), "Caderno");
             inventoryShortcut = new Shortcut(new HudPlate(root, "Atalho do inventário", Vector2.right, new Vector2(-22f, 22f), 34f, 18,
@@ -153,6 +155,10 @@ namespace Freyja.Prototype
             RefreshHighlight(exploring, inspectionAction, storyAction);
             noticePlate.Refresh(dialogue != null ? dialogue.ExplorationNotice : null, exploring);
 
+            // O diretor das cenas cria quem salva depois desta tela.
+            if (saves == null && cameraRig != null && exploring) saves = FindFirstObjectByType<SaveKeeper>();
+            savePlate.Refresh(saves != null ? saves.Notice : null, exploring);
+
             // Enquanto o jogador está dentro de uma construção, o nome do lugar fica no alto da tela.
             BuildingReveal building = cameraRig != null ? cameraRig.OccupiedBuilding : null;
             placePlate.Refresh(building != null ? building.DisplayName : null, exploring);
@@ -204,6 +210,7 @@ namespace Freyja.Prototype
                 actionPlate.Hide();
                 noticePlate.Hide();
                 placePlate.Hide();
+                savePlate.Hide();
                 notebookShortcut.Hide();
                 inventoryShortcut.Hide();
                 hintShortcut.Hide();

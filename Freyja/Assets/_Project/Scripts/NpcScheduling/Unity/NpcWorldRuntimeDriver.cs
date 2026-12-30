@@ -80,8 +80,28 @@ namespace Freyja.NpcScheduling.Unity
         {
             if (String.IsNullOrWhiteSpace(flag)) return;
             dayFlags[flag] = true;
-            dayFlagsDay = currentTime?.AbsoluteDay ?? 1;
+            dayFlagsDay = currentTime?.AbsoluteDay ?? projection?.AbsoluteDay ?? 1;
             RefreshContext();
+        }
+
+        internal void Capture(out int day, List<string> flags)
+        {
+            day = currentTime?.AbsoluteDay ?? 1;
+            foreach (KeyValuePair<string, bool> flag in dayFlags)
+                if (flag.Value) flags.Add(flag.Key);
+        }
+
+        /// <summary>
+        /// Recomeça o calendário num dia salvo (spec 245), com o relógio já na hora certa. Só vale antes do primeiro
+        /// quadro das rotinas: depois dele, voltar no tempo as pararia.
+        /// </summary>
+        internal void Restore(int day, List<string> flags)
+        {
+            projection = new WorldClockProjection(day);
+            currentTime = null;
+            dayFlags.Clear();
+            RefreshContext();
+            foreach (string flag in flags) RaiseForToday(flag);
         }
 
         private void RefreshContext() =>

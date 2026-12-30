@@ -509,6 +509,35 @@ namespace Freyja.Prototype.Missions
             : CompanionHints.Make("M08-casas", CompanionHints.Says("Lara", "Chama uma pessoa de cada casa. Se hesitar, escuta o motivo. De boca fechada."),
                 CompanionHints.Says("Breno", "Eu carrego os bancos e provo a comida. Você só chama o pessoal. Moleza."));
 
+        internal override void Capture(SavedPage page)
+        {
+            page.Write("sala", room);
+            page.Write("agua", water);
+            page.Write("fita", tape);
+            page.Write("lista", listed);
+            foreach (House house in houses)
+            {
+                page.Write("vem " + house.Name, house.Coming);
+                page.Write("pediu " + house.Name, house.Asked);
+            }
+            for (int i = 0; i < lamps.Count; i++) page.Write("lampiao" + i, lamps[i].Lit);
+        }
+
+        /// <summary>Os lampiões acendem no primeiro <see cref="Update"/>, que confere o dia.</summary>
+        internal override void Restore(SavedPage page)
+        {
+            room = page.Is("sala");
+            water = page.Is("agua");
+            tape = page.Is("fita");
+            listed = page.Is("lista");
+            foreach (House house in houses)
+            {
+                house.Coming = page.Is("vem " + house.Name);
+                house.Asked = page.Is("pediu " + house.Name);
+            }
+            for (int i = 0; i < lamps.Count; i++) lamps[i].Lit = page.Is("lampiao" + i);
+        }
+
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {
             get
