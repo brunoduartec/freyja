@@ -82,6 +82,18 @@ namespace Freyja.Prototype
         /// <summary>O título ou uma tela aberta a partir dele.</summary>
         internal bool OnTitle => titleView;
         internal string DayResult => dayResult;
+        /// <summary>A entrega aberta já traz as peças da acusação do caderno.</summary>
+        internal bool DeliveryDecided => panel == Panel.Delivery && evidenceDecided;
+        /// <summary>Do título direto para a ilha, sem abertura nem gravação: só para o roteiro automático.</summary>
+        internal void LeaveTitle()
+        {
+            if (panel == Panel.Title) Close(true);
+        }
+
+        internal void StopReading()
+        {
+            if (panel == Panel.Inspection) Close();
+        }
         internal bool ObjectiveVisible => ShowingObjective;
         internal Animator HarbourMaster => dialogue != null ? dialogue.HarbourMaster : null;
         internal IslandDialogue Dialogue => dialogue;
@@ -537,7 +549,7 @@ namespace Freyja.Prototype
             GUI.Label(row, label, onPaper && !focused ? paperButtonLabel : buttonLabel);
         }
 
-        private void ConfirmDelivery()
+        internal void ConfirmDelivery()
         {
             var chosen = new List<int>();
             for (int i = 0; i < included.Length; i++)

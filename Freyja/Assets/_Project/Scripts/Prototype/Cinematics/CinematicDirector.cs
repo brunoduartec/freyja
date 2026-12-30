@@ -157,7 +157,9 @@ namespace Freyja.Prototype.Cinematics
             if (IsPlaying)
             {
                 if (patrol != null) patrol.Tick(0f);
-                if (Time.unscaledTime - startedAt >= .5f && OpeningSequence.SkipPressed())
+                // O roteiro automático deixa a cena montar e a pula em seguida.
+                if (Time.unscaledTime - startedAt >= .5f && OpeningSequence.SkipPressed() ||
+                    CaisSessionController.Unattended && Time.unscaledTime - startedAt >= 1.5f)
                 {
                     // O mesmo botão conversa e examina: pular não pode abrir o que está perto.
                     skipped = true;

@@ -48,6 +48,8 @@ namespace Freyja.Prototype
         public bool IsModalOpen => modalOpen;
         public bool HasFocus => focused;
         public bool IsInitialized => initialized;
+        /// <summary>O roteiro automático joga: sem janela em foco nem cursor preso, o controle continua com ele.</summary>
+        internal static bool Unattended { get; set; }
         public int RecoveryCount { get; private set; }
 
         private void OnEnable()
@@ -110,14 +112,14 @@ namespace Freyja.Prototype
         private void Update()
         {
             if (!initialized || modalOpen) return;
-            if (!focused)
+            if (!focused && !Unattended)
             {
                 ReleaseControl();
                 return;
             }
             // No controle, B só volta de telas; soltar o personagem deixaria o jogador sem ter como retomar.
             if (captured && ((Time.frameCount != modalClosedFrame && !IslandInput.GamepadActive && release.WasPressedThisFrame()) ||
-                Cursor.lockState != CursorLockMode.Locked))
+                Cursor.lockState != CursorLockMode.Locked && !Unattended))
             {
                 ReleaseControl();
                 return;
@@ -244,7 +246,7 @@ namespace Freyja.Prototype
 
         public void CaptureControl()
         {
-            if (!initialized || !focused || modalOpen) return;
+            if (!initialized || !focused && !Unattended || modalOpen) return;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             captured = true;
@@ -312,7 +314,7 @@ namespace Freyja.Prototype
         private void OnApplicationFocus(bool hasFocus)
         {
             focused = hasFocus;
-            if (!hasFocus) ReleaseControl();
+            if (!hasFocus && !Unattended) ReleaseControl();
         }
 
         private void Fail(string message)
