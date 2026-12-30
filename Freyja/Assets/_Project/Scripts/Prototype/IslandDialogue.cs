@@ -562,6 +562,7 @@ namespace Freyja.Prototype
             openScreen = null;
             conversationLines.Clear();
             readingNotebook = readingInventory = readingPlan = choosingEvidence = typing = false;
+            CancelAccusation();
             // O confronto vale enquanto o caderno está aberto.
             pinnedEntry = null;
             nearbyPickup = null;

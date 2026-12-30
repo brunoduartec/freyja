@@ -13,7 +13,7 @@ namespace Freyja.Prototype
                 int steps = 0;
                 // O próximo passo muda com quase tudo o que uma missão guarda.
                 foreach (var (scene, text) in leads) steps = (steps, scene, text).GetHashCode();
-                return (notebook.Count, askedTopics.Count, faces.All.Count, steps, visitedPlaces.Count, hypothesis, drawingDay,
+                return (notebook.Count, askedTopics.Count, faces.All.Count, steps, visitedPlaces.Count, hypothesis, accusations.Mark, drawingDay,
                     FirstMissionStarted).GetHashCode();
             }
         }
@@ -62,6 +62,7 @@ namespace Freyja.Prototype
             game.NamedPlaces.AddRange(namedPlaces);
             game.VisitedPlaces.AddRange(visitedPlaces);
             game.Hypothesis = hypothesis;
+            accusations.Capture(game);
             game.Pinned = pinnedEntry != null ? pinnedEntry.Id : string.Empty;
             game.DrawingDay = drawingDay;
             game.MissionStarted = FirstMissionStarted;
@@ -95,6 +96,7 @@ namespace Freyja.Prototype
             namedPlaces.UnionWith(game.NamedPlaces);
             visitedPlaces.UnionWith(game.VisitedPlaces);
             hypothesis = game.Hypothesis ?? string.Empty;
+            accusations.Restore(game);
             pinnedEntry = notebook.Find(entry => entry.Id == game.Pinned);
             drawingDay = game.DrawingDay;
             FirstMissionStarted = game.MissionStarted;

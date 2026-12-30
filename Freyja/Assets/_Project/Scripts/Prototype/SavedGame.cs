@@ -31,6 +31,14 @@ namespace Freyja.Prototype
         }
 
         [Serializable]
+        internal struct Accusation
+        {
+            public int Day;
+            public string Resident, First, Second;
+            public bool Fallen;
+        }
+
+        [Serializable]
         internal struct Item
         {
             public string Id, Name, Origin;
@@ -87,6 +95,7 @@ namespace Freyja.Prototype
         public List<Face> Faces = new();
         public List<string> Asked = new(), NamedPlaces = new(), VisitedPlaces = new();
         public string Hypothesis = string.Empty, Pinned = string.Empty;
+        public List<Accusation> Accusations = new();
         public int DrawingDay = -1;
         public bool MissionStarted;
 

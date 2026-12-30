@@ -1,6 +1,6 @@
 # 254 · Acusação no caderno
 
-*30/12/2026 · Proposta, aguardando aprovação do Bruno. Parte do teste 3D no navegador (`Game.accuse`) e completa a etapa 2 da [245](../245-dia1-com-desafio/spec.md).*
+*30/12/2026 · Aprovada pelo Bruno em 30/12, com “A família se fecha” como preço do chute. Parte do teste 3D no navegador (`Game.accuse`) e completa a etapa 2 da [245](../245-dia1-com-desafio/spec.md).*
 
 O jogador deve chegar à entrega já sabendo de quem suspeita e por quê. Hoje as peças só são pedidas na hora de entregar o lagarto, em uma lista com o caderno inteiro, e quase nada muda por escolhê-las bem.
 
@@ -57,4 +57,4 @@ Seguir suspeitos, sorteio nos Dias 2 e 3, confronto em público e pistas novas.
 
 ## Decidido
 
-Palpite certo continua curando, agora com o preço acima. Falta o Bruno aprovar a forma desse preço.
+Palpite certo continua curando, agora com o preço acima. O Bruno escolheu esse preço em 30/12.
