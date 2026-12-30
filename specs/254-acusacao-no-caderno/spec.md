@@ -17,9 +17,9 @@ O jogador deve chegar à entrega já sabendo de quem suspeita e por quê. Hoje a
 
 O chute certo salva a vida, mas ninguém entende como Nilo sabia, e a família de quem voltou a si se fecha.
 
-- **Antes:** sem duas peças que sustentem a escolha, Lara avisa na tela de entrega que vão perguntar como ele sabia. O jogador arrisca sabendo. Ela diz isso para qualquer pessoa, certa ou errada.
+- **Antes:** se as peças não passam na conferência dos amigos, Lara avisa na tela de entrega que vão perguntar como ele sabia. O jogador arrisca sabendo. O aviso olha só as peças, então não revela se a pessoa é a certa.
 - **Depois:** a casa da pessoa recusa o convite para a mesa do Dia 3: Marçal por Artur ou Rosa, Pires por Nuno, Nogueira por Rita, Batista por Luana ou Ivo. Se já tinha aceitado, volta atrás. Sem todas as casas, a maldição continua.
-- **Como reparar:** ir até a pessoa curada, admitir que foi palpite e ouvir o que ela lembra daquele dia. Isso adianta o relógio em 1h15, o mesmo preço do erro, e a casa volta a aceitar. Assim o chute nunca trava a partida.
+- **Como reparar:** ir até a pessoa curada, admitir que foi palpite e ouvir o que ela lembra daquele dia. Isso adianta o relógio em 1h15, o mesmo preço do erro, e a casa volta a aceitar. Dá para reparar desde o dia da cura. Quem chuta no fim da tarde do Dia 3 pode ficar sem tempo.
 - **Se a pessoa não estiver ao alcance**, alguém da mesma casa ouve no lugar dela.
 
 ## Regras
