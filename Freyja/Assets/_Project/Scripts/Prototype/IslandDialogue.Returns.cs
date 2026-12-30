@@ -23,7 +23,7 @@ namespace Freyja.Prototype
             string loss = Mourning(name);
             string missed = loss ?? Memory.Unheard(name, Remembrance(name, LostYesterday));
             string subject = missed ?? person.Mood?.Invoke() ?? CurrentSubject(name);
-            if (pending && loss == null && CanChat(name) && !(name == "Tomás Faria" && CrabsCalled)) subject = reply.Text;
+            if (pending && !StillPossessed(name) && CanChat(name) && !(name == "Tomás Faria" && CrabsCalled)) subject = reply.Text;
             string line = Memory.Once(name, subject);
             // "a Nina" é a de quem o caderno fala; o luto dos outros não conta como visita.
             if (loss != null && VisitAfter(LostYesterday)?.Mourner.Substring(2) == name.Split(' ')[0]) CloseLead(LossLead);
@@ -40,7 +40,7 @@ namespace Freyja.Prototype
 
         private bool CanChat(string name)
         {
-            if (Mourning(name) != null || name == Campaign.Possessed(StoryDay) && !Cured(StoryDay)) return false;
+            if (Mourning(name) != null || (StoryDay > 1 && StillPossessed(name))) return false;
             if (name == "Helena Batista" && (Cured(3) || StoryDay > Campaign.LastDay)) return false;
             if (name == "Ivo Batista" && (Cured(3) || StoryDay > Campaign.LastDay)) return false;
             // Na manhã do epílogo ele esqueceu a contagem: não cabe explicar como conta.
