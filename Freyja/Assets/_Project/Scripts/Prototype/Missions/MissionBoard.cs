@@ -122,6 +122,9 @@ namespace Freyja.Prototype.Missions
             return spot;
         }
 
+        /// <summary>O lugar que oferece esta ação agora, onde quer que esteja, ou nulo.</summary>
+        internal MissionSpot Offering(string label) => spots.Find(spot => spot.Label == label);
+
         /// <summary>O lugar de agir ao alcance, o mais à frente de quem joga.</summary>
         internal MissionSpot Nearest(Vector3 player, Vector3 forward, Func<Vector3, bool> clear, out float cost)
         {

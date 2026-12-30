@@ -161,6 +161,12 @@ namespace Freyja.Diagnostics
             foreach (string suspect in Campaign.Suspects)
                 if (GUILayout.Button(suspect.Split(' ')[0])) Campaign.Cast(suspect);
             GUILayout.EndHorizontal();
+            GUILayout.Label("Jogar os três dias sozinho (recomeça a ilha)");
+            GUILayout.BeginHorizontal();
+            foreach (string suspect in Campaign.Suspects)
+                if (GUILayout.Button(suspect.Split(' ')[0])) Rehearse(suspect, true);
+            if (GUILayout.Button("Sem curar")) Rehearse(null, false);
+            GUILayout.EndHorizontal();
             if (cinematics != null && cinematics.Crabs != null && !cinematics.Crabs.Called &&
                 GUILayout.Button("Tomás na praia: caranguejos (243)"))
                 cinematics.MarkPlayed(cinematics.Crabs.Settings.After);
@@ -224,6 +230,12 @@ namespace Freyja.Diagnostics
         {
             GUILayout.Label($"{label}: {value:F2}");
             return GUILayout.HorizontalSlider(value, min, max);
+        }
+
+        private void Rehearse(string suspect, bool cures)
+        {
+            Close();
+            CampaignRehearsal.Begin(suspect, cures, true);
         }
 
         private void PlayTransition(bool death, bool possessed)
