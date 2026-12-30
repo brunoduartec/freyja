@@ -12,11 +12,14 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const site = mkdtempSync(join(tmpdir(), 'web3d-'));
 execFileSync('bash', [join(root, 'scripts/montar.sh'), site]);
 const { Game } = await import(join(site, 'src/game.mjs'));
-const { POOL, suspectOf } = await import(join(site, 'src/suspects.mjs'));
+const { POOL, POOLS, suspectOf } = await import(join(site, 'src/suspects.mjs'));
 const { dress } = await import(join(site, 'src/drama.mjs'));
+const { OUTINGS } = await import(join(site, 'src/suspects-later.mjs'));
+const { Outing, NOTICE } = await import(join(site, 'src/outing.mjs'));
 const L = await import(join(site, 'src/layout.mjs'));
 const raw = await Promise.all([1, 2, 3].map(async n => JSON.parse(await readFile(join(site, `data/case-dia${n}.json`), 'utf8'))));
-const cases = [...POOL.map((_, seed) => dress(raw[0], 1, {}, seed)), dress(raw[1], 2), dress(raw[2], 3)];
+const cases = [...POOL.map((_, seed) => dress(raw[0], 1, {}, seed)), ...[2, 3].flatMap(n => POOLS[n].map((_, seed) => dress(raw[n - 1], n, {}, seed)))];
+const dayOf = index => index < 4 ? 1 : index < 7 ? 2 : 3;
 
 // Do cais, por passos de meio metro, dá para chegar a quê?
 function reach() {
@@ -34,7 +37,7 @@ function reach() {
 const reachable = reach();
 
 cases.forEach((data, index) => {
-  const n = Math.max(1, index - 2), tag = n === 1 ? `1 (${data.possessed})` : n;
+  const n = dayOf(index), tag = `${n} (${data.possessed})`;
   test(`dia ${tag}: todo lugar, morador e lagarto fica ao alcance de Nilo`, async () => {
     for (const label of new Set(data.interactions.filter(i => i.point).map(i => i.point.label))) {
       assert.ok(L.PLACES[label], `lugar sem posição: ${label}`);
@@ -135,22 +138,107 @@ test('a coisa prefere quem falou com Nilo, e a morte de ontem muda as falas de h
   assert.match(cases[4].introduction, /Artur voltou a si/);
 });
 
-test('dia 1: qualquer um dos quatro pode ser o culpado, e só ele se sustenta', () => {
-  const menus = cases.slice(0, 4).map(data => data.interactions.map(i => `${i.characterId ?? i.point.label}: ${i.title}`).sort());
+for (const day of [1, 2, 3]) test(`dia ${day}: qualquer suspeito pode ser o culpado, e só ele se sustenta`, () => {
+  const variants = cases.filter((_, i) => dayOf(i) === day);
+  assert.deepEqual(variants.map(d => d.possessed), POOLS[day]);
+  const menus = variants.map(data => data.interactions.map(i => `${i.characterId ?? i.point.label}: ${i.title}`).sort());
   for (const menu of menus) assert.deepEqual(menu, menus[0], 'o menu não pode entregar o culpado');
-  assert.deepEqual(cases.slice(0, 4).map(d => d.possessed), POOL);
-  for (const data of cases.slice(0, 4)) {
+  for (const data of variants) {
     const all = data.evidence.map(e => e.id), game = new Game(data, { seed: 1 });
-    for (const id of POOL) {
+    assert.ok(data.victims.length > 1 && !data.victims.some(id => POOLS[day].includes(id)));
+    for (const id of POOLS[day]) {
       const signs = data.evidence.filter(e => e.signOf === id).map(e => e.id), guilty = id === data.possessed;
-      assert.equal(signs.length, guilty ? 5 : 1, `${id} com ${data.possessed} possuído`);
-      game.state.knownEvidence = [...signs];
-      assert.equal(game.refuted(signs[0]), false);
-      assert.equal(game.supported(id, signs), guilty);
+      assert.ok(guilty ? signs.length >= 6 : signs.length <= 2, `${id} com ${data.possessed} possuído: ${signs}`);
       game.state.knownEvidence = all;
-      if (!guilty) assert.ok(game.refuted(signs[0]), `a estranheza de ${id} fica sem explicação`);
+      assert.equal(game.supported(id, signs), guilty);
+      assert.equal(game.accuse(id, signs).ok, guilty);
+      if (!guilty) for (const sign of signs) assert.ok(game.refuted(sign), `a estranheza de ${id} fica sem explicação`);
+      assert.ok(game.suspects().find(s => s.id === id).clues.length >= 5);
     }
-    assert.doesNotMatch(JSON.stringify(data.interactions), /undefined/);
+    assert.doesNotMatch(JSON.stringify([data.interactions, data.guidance, data.evidence]), /undefined/);
+  }
+});
+
+test('cada leva de saídas tem dois suspeitos, e quem é visto vira pista de graça', () => {
+  cases.forEach((data, index) => {
+    for (let seed = 0; seed < 400; seed += 37) {
+      const game = new Game(data, { seed }), total = data.clock.actions;
+      assert.equal(game.outing(), null);
+      game.day.remaining = Math.floor(total * .75);
+      const first = game.outing();
+      assert.equal(new Set(first).size, 2);
+      const spent = game.spent;
+      assert.equal(game.witness(first[0]).about, game.suspects().find(s => s.id === first[0]).name);
+      assert.equal(game.spent, spent);
+      game.outs = 1;
+      assert.equal(game.outing(), null);
+      game.day.remaining = Math.floor(total * .45);
+      const second = game.outing();
+      assert.equal(second.length, 2);
+      assert.ok(!second.includes(first[0]));
+      game.outs = 2;
+      assert.equal(game.outing(), null);
+    }
+  });
+});
+
+test('todo suspeito tem caminho até o lugar da saída, e perto demais ele desiste', () => {
+  cases.forEach((data, index) => {
+    const posts = L.postings(data, dayOf(index));
+    for (const id of data.suspects) {
+      const make = () => { const a = { x: posts[id][0], z: posts[id][1], speed: 0, place(x, z) { a.x = x; a.z = z; }, face() {} }; return a; };
+      const run = (distance, limit = 200) => {
+        const actor = make(), outing = new Outing(id, actor, OUTINGS[id].to), news = [];
+        assert.ok(outing.path.length > 6, `sem caminho: ${id}`);
+        const legs = outing.path.length;
+        for (let t = 0; t < limit && outing.out; t += .05) {
+          const event = outing.update(.05, { x: actor.x + distance, z: actor.z });
+          if (event) news.push(event);
+        }
+        assert.ok(!outing.out, `${id} não voltou`);
+        assert.ok(Math.hypot(actor.x - posts[id][0], actor.z - posts[id][1]) < .1);
+        assert.ok(legs < 75, `${id} anda demais: ${legs}`);
+        return news;
+      };
+      assert.deepEqual(run(NOTICE + 3), ['arrived', 'seen']);
+      assert.deepEqual(run(NOTICE - 1), ['noticed']);
+      assert.deepEqual(run(40), ['arrived', 'missed']);
+    }
+  });
+});
+
+test('Lara e Breno avisam quando dá para acusar, quando falta o lagarto e quando a luz acaba, sem dizer quem é', () => {
+  for (const data of cases) {
+    const game = new Game(data, { seed: 1 }), who = data.characters.find(c => c.id === data.possessed).name.split(' ')[0];
+    assert.equal(game.nudge(), null);
+    game.day.remaining = Math.floor(data.clock.actions * .6);
+    assert.match(game.nudge(), /bicho rosa/);
+    assert.equal(game.nudge(), null);
+    const signs = data.evidence.filter(e => e.signOf === data.possessed).map(e => e.id);
+    game.state.knownEvidence.push(...signs.slice(0, 3));
+    const said = game.nudge();
+    assert.match(said, /apontar alguém/);
+    assert.ok(!said.includes(who));
+    assert.ok(game.accuse(data.possessed, signs.slice(0, 3)).ok);
+    game.state.knownEvidence.push(data.caterpillar.foundBy[0]);
+    game.day.remaining = 4;
+    assert.match(game.nudge(), /mesmo sem certeza/i);
+    const copy = new Game(data, { saved: JSON.parse(JSON.stringify(game.save())) });
+    assert.equal(copy.accused.id, data.possessed);
+    assert.equal(copy.nudge(), null);
+  }
+});
+
+test('o dia 3 conta quem foi o culpado do dia 2', () => {
+  for (const who of POOLS[2]) for (const outcome of ['cured', 'death']) for (let seed = 0; seed < 3; seed++) {
+    const name = who[0].toUpperCase() + who.slice(1);
+    const three = dress(raw[2], 3, { 1: { who: 'rosa', outcome: 'cured' }, 2: { who, outcome, name: outcome === 'death' ? 'Clara Seixas' : null } }, seed);
+    assert.match(three.introduction, outcome === 'death' ? new RegExp(`${name} matou Clara`) : new RegExp(`${name} voltou a si`));
+    const game = new Game(three, { seed });
+    assert.ok(game.begin('i-e13'));
+    while (game.next());
+    assert.ok(game.state.knownEvidence.includes('e13'));
+    assert.doesNotMatch(JSON.stringify(three), /undefined|null matou/);
   }
 });
 

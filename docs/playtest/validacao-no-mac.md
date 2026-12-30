@@ -1,0 +1,56 @@
+# Validação no Mac, em ordem
+
+*30/12/2026. Reúne o que as specs 245, 252 e 253 e a revisão de falas de 30/12 deixaram para o Unity 6. Tudo foi escrito na nuvem, sem Editor. Pare no primeiro passo que falhar: os seguintes dependem dele.*
+
+## 1. Compilar
+
+1. Atualizar a `main`, abrir o projeto e esperar a importação.
+2. Console sem erro novo. Se houver, anotar arquivo e linha e parar aqui.
+3. EditMode, filtro `Freyja.Prototype.Tests`. Na nuvem, 179 testes passam, nenhum falha e 150 só rodam no Editor. Esses 150 são a novidade.
+
+## 2. Abertura (252)
+
+- A luz da atracação, às 5h42, deixa ver o corpo e o vulto.
+- O marinheiro, que usa o corpo de Raul com outra cor, não parece Raul.
+- O grito não estoura no volume normal.
+- Na fuga do hotel, “Parem o barco, por favor!” e “Vão pegar a gente, gênio. Palavra dela.” cabem no tempo da legenda.
+
+## 3. Dia 1, uma partida por possuído (245 e 252)
+
+O F3 mostra e troca o possuído. Uma combinação por partida cobre tudo:
+
+| Possuído | Fim | Olhar |
+| --- | --- | --- |
+| Artur | Cura por prova | Confrontos no caderno e última página com “prova” |
+| Rosa | Entrega errada e depois cura | Relógio adianta 1h15, lagarto volta à horta, câmera da cura nova |
+| Nuno | Cura por palpite | Última página com “palpite”, câmera da cura nova |
+| Rita | Morte e, em outra partida, cura | Luto na manhã seguinte, câmera da cura nova |
+
+Nas quatro, a M01 também fecha a volta falando com Rosa e Caio.
+
+## 4. Lagarto sem explicação (30/12)
+
+Pegar o lagarto sem ter falado com Dalva nem com Joaquim.
+
+- Com H, Lara manda perguntar a Joaquim e diz que Elisa sabe o caminho.
+- Elisa responde “Como eu chego ao casebre do Joaquim?”, e Joaquim explica para que o bicho serve.
+- Entrar na mina com o lagarto no ombro não o prende nem o esconde.
+
+## 5. Mina no escuro (253)
+
+- Antes da planta: o escuro assusta, mas dá para andar até os vagonetes. Ajustes em `alcanceNoEscuro`, `forcaNoEscuro` e `Penumbra`.
+- O vidro dos lampiões está apagado.
+- A alavanca, em (392,7; -24; 21,3), não atravessa o poste nem fecha a passagem.
+- Pegar o chapéu antes das tábuas numa partida e depois delas em outra.
+- Refazer a M06, que usa o fundo da mina.
+
+## 6. Dias 2 e 3
+
+- Uma cura por prova em cada dia.
+- Falas novas da polícia: ouvir seis moradores no Dia 2, dois deles ajudados antes, e conferir se o texto cabe na caixa.
+
+## 7. Leitura do Bruno
+
+Falas novas das specs 252 e 253 e de `PoliceVoices.cs`. Marcar as que não soam como a pessoa.
+
+*Depois do passo 6, atualizar `tasks.md` da 252 e da 253 e `NOTES.md`.*

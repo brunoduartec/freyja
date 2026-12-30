@@ -23,6 +23,9 @@ export class Game {
       this.sinceClue = saved.sinceClue;
       this.sunset = saved.sunset;
       this.signs = saved.signs ?? 0;
+      this.outs = saved.outs ?? 0;
+      this.accused = saved.accused ?? null;
+      this.told = new Set(saved.told);
       return;
     }
     this.day = createDay(data, { seed });
@@ -34,6 +37,9 @@ export class Game {
     this.sinceClue = 0;
     this.sunset = null;
     this.signs = 0;
+    this.outs = 0;        // saídas de suspeitos que já terminaram
+    this.accused = null;  // { id, evidence }: acusação fechada no caderno
+    this.told = new Set(); // avisos de Lara e Breno que já foram dados
     this.state = { ...this.state, knownEvidence: [...new Set([...this.state.knownEvidence, ...initialKnown(data)])] };
     this.noteClues();
     this.leads();
@@ -44,6 +50,7 @@ export class Game {
     return {
       state: { ...this.state, dialogue: null }, day: this.day, log: this.log, done: [...this.done],
       seenLeads: [...this.seenLeads], knownAt: [...this.knownAt], sinceClue: this.sinceClue, sunset: this.sunset, signs: this.signs,
+      outs: this.outs, accused: this.accused, told: [...this.told],
     };
   }
 
@@ -158,6 +165,66 @@ export class Game {
   }
 
   supported(personId, evidenceIds) { return canAccuse(this.data, this.state, personId, evidenceIds); }
+
+  // Caderno: o que se sabe de cada suspeito.
+  suspects() {
+    return this.data.suspects.map(id => {
+      const name = this.person(id).name.split(' ')[0], clues = this.clues().filter(c => c.about === name);
+      return { id, name, clues, explained: clues.filter(c => this.refuted(c.id)).length };
+    });
+  }
+
+  // Fecha a acusação: duas pistas da pessoa, de fontes diferentes, sem outra explicação.
+  accuse(personId, evidenceIds) {
+    const name = this.person(personId).name.split(' ')[0], ok = evidenceIds.length > 1 && this.supported(personId, evidenceIds);
+    this.log = logEvent(this.log, 'accuse', { characterId: personId, evidenceIds, result: ok ? 'sustentada' : 'fraca' });
+    if (ok) this.accused = { id: personId, evidence: evidenceIds };
+    return { ok, text: ok ? `Duas fontes, e nenhuma outra explicação. É ${name}.`
+      : evidenceIds.length < 2 ? 'Marque pelo menos duas pistas.'
+        : evidenceIds.some(id => this.refuted(id)) ? 'Uma destas pistas já tem outra explicação. Ela não prova nada.'
+          : 'Ainda não basta. Estar num dia ruim não é estar possuído. Procure algo que ninguém consiga explicar.' };
+  }
+  get ready() { return this.supported(this.data.possessed, this.clues().filter(c => c.signOf === this.data.possessed && !this.refuted(c.id)).map(c => c.id)); }
+
+  // Onde ainda dá para descobrir o lagarto, quando metade do dia passa sem ninguém falar dele.
+  lizardSource() {
+    if (canTakeCaterpillar(this.data, this.state.knownEvidence)) return null;
+    const open = new Set(this.context().availableInteractionIds);
+    const found = this.data.interactions.find(i => open.has(i.id) && i.lines.some(l => l.effects?.evidence?.some(id => this.data.caterpillar.foundBy.includes(id))));
+    return found ? found.point ? { type: 'place', id: found.point.label } : { type: 'character', id: found.characterId } : null;
+  }
+
+  // Um aviso de Lara ou Breno, cada um uma vez por dia. Nunca diz quem é.
+  nudge() {
+    if (this.over || this.day.over) return null;
+    const once = (key, text) => { this.told.add(key); return text; }, left = this.day.remaining, source = this.lizardSource();
+    if (!this.told.has('late') && left <= 5 && left > 1 && !source) return once('late', `Lara: «Só mais ${left} ações, gênio. Mesmo sem certeza, entrega o lagarto. Pior é esperar o grito.»`);
+    if (!this.told.has('ready') && !this.accused && this.ready) return once('ready', 'Lara: «Já dá pra apontar alguém, gênio. Abre o caderno e liga as pistas.»');
+    if (!this.told.has('lizard') && source && this.spent >= this.data.clock.actions * .35) {
+      return once('lizard', `Breno: «E o bicho rosa, Nilão? Sem ele não adianta saber quem é. ${source.type === 'place' ? `Vamos olhar: ${source.id}.` : `Pergunta pra ${this.person(source.id).name.split(' ')[0]}.`}»`);
+    }
+    return null;
+  }
+
+  // Duas vezes por dia, dois suspeitos saem sozinhos ao mesmo tempo. Devolve quem sai agora, ou null.
+  outing() {
+    const part = this.spent / this.data.clock.actions, due = part >= .5 ? 2 : part >= .2 ? 1 : 0;
+    if (this.over || this.day.over || this.turned || due <= this.outs) return null;
+    let mix = Math.floor(this.day.seed / 16);
+    const all = [...this.data.suspects], order = [];
+    while (all.length) { order.push(...all.splice(mix % all.length, 1)); mix = Math.floor(mix / 5); }
+    if (!this.outs) return order.slice(0, 2);
+    const missed = order.slice(0, 2).filter(id => !this.state.knownEvidence.includes(`f-${id}`));
+    return [...order.slice(2), ...missed].slice(0, 2);
+  }
+  witness(id) {
+    const evidence = `f-${id}`;
+    if (!this.state.knownEvidence.includes(evidence)) this.state = { ...this.state, knownEvidence: [...this.state.knownEvidence, evidence] };
+    this.sinceClue = 0;
+    this.log = logEvent(this.log, 'follow', { characterId: id, remaining: this.day.remaining });
+    this.noteClues();
+    return this.evidence(evidence);
+  }
 
   give(personId, evidenceIds) {
     const supported = this.supported(personId, evidenceIds);

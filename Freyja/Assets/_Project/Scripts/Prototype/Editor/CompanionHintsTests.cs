@@ -219,6 +219,27 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void WhoCaughtTheLizardWithoutKnowingWhyIsSentToJoaquim()
+        {
+            foreach (Known searching in EverySearch())
+            {
+                Known known = searching;
+                known.LizardUnexplained = true;
+                Hint hint = CompanionHints.For(known), before = CompanionHints.For(searching);
+                bool lost = !known.Cured && (known.Carrying || known.Escaped);
+                Assert.That(hint.Direction.Text.Contains("Joaquim"), Is.EqualTo(lost));
+                if (!lost) continue;
+                Assert.That(hint.Key, Is.Not.EqualTo(before.Key), "é outra dica, e a dupla volta a falar");
+                Assert.That(hint.Remarks.Select(line => line.Text), Does.Contain(before.Direction.Text));
+                foreach (Line line in Lines(hint))
+                {
+                    Assert.LessOrEqual(line.Text.Length, 85, line.Text);
+                    Assert.That(line.Text, Does.Not.Contain("Artur"));
+                }
+            }
+        }
+
+        [Test]
         public void AtTheMineItsOwnHintComesFirst()
         {
             Known known = Searching();

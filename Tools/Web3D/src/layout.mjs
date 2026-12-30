@@ -8,8 +8,8 @@ export const PLACES = {
 export const LIZARD = { 'horta': 'Horta da encosta', 'cisterna': 'Cisterna', 'horta das casas altas': 'Horta das casas altas' };
 // Quem tem posto certo na história do dia. Os demais saem da posição do caso.
 const POSTS = {
-  1: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], caio: [9.5, 27], rosa: [20, 6], joaquim: [7.6, 25.2] },
-  2: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], luana: [-7, -6.5], sara: [-17, -6.5] },
+  1: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], caio: [9.5, 27], rosa: [20, 6], joaquim: [7.6, 25.2], nuno: [-5.5, 26.5], rita: [2.6, -11.4] },
+  2: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], luana: [-7, -6.5], sara: [-17, -6.5], dalva: [-4.5, 6.5] },
   3: { artur: [3.2, 28.5], ivo: [9, 27.5], luana: [-14, 10.5], helena: [-20, 10.5] },
 };
 // modelo, x, z, giro em quartos de volta (0 = porta para o sul), escala, largura e fundo da colisão
@@ -60,6 +60,27 @@ export function free(x, z, radius = .5, taken = []) {
     if (walkable(px, pz, radius) && taken.every(t => Math.hypot(t[0] - px, t[1] - pz) > 2)) return [px, pz];
   }
   return [0, 6];
+}
+// Caminho a pé entre dois pontos, em passos de um metro, desviando das casas. Vazio se não houver.
+export function route(from, to) {
+  const cell = ([x, z]) => { const near = free(x, z, .4); return [Math.round(near[0]), Math.round(near[1])]; };
+  const ok = (x, z) => walkable(x, z, .4), a = cell(from), b = cell(to), id = (x, z) => `${x},${z}`;
+  const came = new Map([[id(...a), null]]), queue = [a];
+  for (let i = 0; i < queue.length; i++) {
+    const [x, z] = queue[i];
+    if (x === b[0] && z === b[1]) {
+      const path = [to];
+      for (let at = queue[i]; at; at = came.get(id(...at))) path.unshift(at);
+      return path;
+    }
+    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const next = [x + dx, z + dz];
+      if (came.has(id(...next)) || (!ok(...next) && id(...next) !== id(...b)) || (dx && dz && (!ok(x + dx, z) || !ok(x, z + dz)))) continue;
+      came.set(id(...next), [x, z]);
+      queue.push(next);
+    }
+  }
+  return [];
 }
 export function postings(data, dayNumber) {
   const taken = Object.values(PLACES).map(p => [...p]);

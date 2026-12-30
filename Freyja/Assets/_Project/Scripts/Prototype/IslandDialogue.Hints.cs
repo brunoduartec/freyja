@@ -31,6 +31,11 @@ namespace Freyja.Prototype
             return (place, task);
         }
 
+        private bool LizardEscaped => leads.Exists(lead => lead.Scene == GardenLead);
+
+        /// <summary>Nilo está com o lagarto ou já o perdeu uma vez. Abre as perguntas sobre ele a quem pulou Dalva.</summary>
+        internal bool CaughtLizard => CarryingLizard || LizardEscaped;
+
         internal CompanionHints.Known Hints(float hour) => new CompanionHints.Known
         {
             Mission = MissionStep,
@@ -47,13 +52,14 @@ namespace Freyja.Prototype
             CaioOnLizard = Knows(EntryId.CaioLizard),
             CarryingLunch = Lunch != null && Lunch.Carrying,
             Carrying = CarryingLizard,
-            Escaped = leads.Exists(lead => lead.Scene == GardenLead),
+            Escaped = LizardEscaped,
             Cured = Cured(1),
             ArturBack = Freed("Artur Marçal"),
             RosaAfterCure = Knows(EntryId.RosaAfterCure),
             PatrolNear = cinematics != null && cinematics.PatrolWithin(player.position, 24f),
             Nearby = Missions != null ? Missions.Get<MineMission>()?.MouthHint : null,
             AskJoaquim = Knows(EntryId.VillageBelief) && !Knows(EntryId.LizardCalms),
+            LizardUnexplained = CaughtLizard && !Knows(EntryId.LizardCalms),
             Lead = LatestSharedLead.Text,
             Own = Missions != null ? Missions.HintFor(LatestSharedLead.Id) : null
         };

@@ -1,6 +1,6 @@
 // Registro de sessão do Dia 1: módulo puro, sem DOM, sem timestamps e sem dados do navegador ou pessoais.
 // Funções não mutam os argumentos.
-const EVENT_TYPES = new Set(['start','examine','talk','advance','close','present','take','deliver','propose','confront','tab','sunset','restart','lead','clue']);
+const EVENT_TYPES = new Set(['start','examine','talk','advance','close','present','take','deliver','propose','confront','tab','sunset','restart','lead','clue','accuse','follow']);
 const PAYLOAD_KEYS = ['interactionId','characterId','evidenceId','evidenceIds','hypothesisId','accepted','remaining','outcome','victim','correct','cost','pair','result','tab','leadId','state'];
 
 export function createLog({caseId, seed} = {}) {
