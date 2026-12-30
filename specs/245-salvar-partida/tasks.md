@@ -36,7 +36,7 @@
 ## Etapa 3 · O jogo de dezembro (escrita em 30/12, na nuvem, falta validar no Unity)
 
 - [x] T014 Juntar a branch à `main` com M01 a M09, polícia, possuído sorteado e mina às escuras.
-- [x] T015 `SavedPage`, com `Capture` e `Restore` em dez missões, polícia, caranguejos, marmita, chuva da chegada, conversa e eventos. A travessia fica fora: o quarto dia não é gravado.
+- [x] T015 `SavedPage`, com `Capture` e `Restore` em onze missões, polícia, caranguejos, marmita, chuva da chegada, conversa e eventos. A travessia fica fora: o quarto dia não é gravado.
 - [x] T016 Assuntos com a mesma pergunta ganham chave própria. Perseguição e desafio com tempo adiam a gravação.
 - [x] T017 `SaveFileTests` com cinco casos novos e `ResumeGameTests` com missões, polícia e possuído.
 - [ ] T018 No Unity: T006 a T008 e T013, mais o passo 7 de [validacao-no-mac](../../docs/playtest/validacao-no-mac.md).
