@@ -222,8 +222,7 @@ namespace Freyja.Prototype.Missions
                 return;
             }
             caught = true;
-            bottle = Put(Bottle, Deck + Vector3.up * .07f, 0f);
-            bottle.transform.rotation = Quaternion.Euler(0f, 65f, 0f) * Quaternion.Euler(90f, 0f, 0f) * bottle.transform.rotation;
+            DropBottle();
             MissionBoard.Sound("Barco_Bater", .35f);
             MissionBurst.Splash(bottle.transform.position, 8);
             Board.Win("Não era peixe", "Uma garrafa fechada, com papel dentro", bottle.transform.position);
@@ -232,6 +231,28 @@ namespace Freyja.Prototype.Missions
 
         // A garrafa cai no meio das tábuas, ao lado de Nilo.
         private Vector3 Deck => Ground(new Vector3(363.6f, Player.position.y, Mathf.Clamp(Player.position.z + .8f, -61f, -58.5f)));
+
+        private void DropBottle()
+        {
+            bottle = Put(Bottle, Deck + Vector3.up * .07f, 0f);
+            bottle.transform.rotation = Quaternion.Euler(0f, 65f, 0f) * Quaternion.Euler(90f, 0f, 0f) * bottle.transform.rotation;
+        }
+
+        internal override void Capture(SavedPage page)
+        {
+            page.Write("perguntou", asked);
+            page.Write("falta", missing);
+            page.Write("pescou", caught);
+        }
+
+        /// <summary>A garrafa que ficou nas tábuas continua lá.</summary>
+        internal override void Restore(SavedPage page)
+        {
+            asked = page.Is("perguntou");
+            missing = page.Is("falta");
+            caught = page.Is("pescou");
+            if (caught && !Dialogue.HasEntry(Bottle)) DropBottle();
+        }
 
         private void PickUp()
         {

@@ -25,6 +25,14 @@ namespace Freyja.Prototype
             Seconds = Remaining = Mathf.Max(1f, seconds);
         }
 
+        /// <summary>Partida retomada (spec 245). Uma corrida nunca é gravada no meio.</summary>
+        internal void Resume(Stage stage, int misses)
+        {
+            Current = stage == Stage.Running ? Stage.Waiting : stage;
+            Caught = Current == Stage.Full ? Goal : 0;
+            Misses = Mathf.Max(0, misses);
+        }
+
         /// <summary>Começa do zero. Só quando não há tentativa correndo nem coleta completa.</summary>
         public bool Start()
         {

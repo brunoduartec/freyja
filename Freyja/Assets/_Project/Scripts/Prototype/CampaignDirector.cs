@@ -37,6 +37,8 @@ namespace Freyja.Prototype
         private bool sunSeen;
         // Quem morreu no último pôr do sol, e o que um dos amigos diz disso de manhã.
         private string lost, remark;
+        // Sorteada e gravada antes da cena: fechar o jogo não troca quem morre (spec 245).
+        private string victim;
         private float nextCheck;
 
         /// <summary>1 a 3; 4 é o amanhecer do epílogo.</summary>
@@ -64,8 +66,58 @@ namespace Freyja.Prototype
             Campaign.Draw(random);
             scenes.MarkPlayed(Campaign.Today(Day));
             var gutter = Resources.Load<WaterRun>("Calha_Canteiro");
-            if (gutter != null) Instantiate(gutter).Init(scenes);
+            if (gutter == null) return;
+            channel = Instantiate(gutter);
+            channel.Init(scenes);
         }
+
+        private WaterRun channel;
+
+        /// <summary>Nenhum passo da campanha espera a vez, e a história ainda não acabou.</summary>
+        internal bool Settled => pending == null && Day <= Campaign.LastDay;
+
+        internal void Capture(SavedGame game)
+        {
+            game.Day = Day;
+            // Na ordem das mortes, que a última página repete.
+            game.Dead.AddRange(lostNames);
+            game.Victim = victim ?? string.Empty;
+            game.SunSeen = sunSeen;
+            game.Suspect = Campaign.Possessed(1);
+            game.Lost = lost ?? string.Empty;
+            game.Remark = remark ?? string.Empty;
+            Police.Capture(new SavedPage(game, "polícia"));
+            var page = new SavedPage(game, "campanha");
+            foreach (var (day, proved) in proofs)
+            {
+                page.Write("cura" + day, true);
+                page.Write("prova" + day, proved);
+            }
+        }
+
+        internal void Restore(SavedGame game)
+        {
+            Day = game.Day;
+            sunSeen = game.SunSeen;
+            victim = Name(game.Victim);
+            lost = Name(game.Lost);
+            remark = Name(game.Remark);
+            // Substitui o sorteio que a cena acabou de fazer.
+            if (Array.IndexOf(Campaign.Suspects, game.Suspect) >= 0) Campaign.Cast(game.Suspect);
+            Police.Restore(new SavedPage(game, "polícia"));
+            var page = new SavedPage(game, "campanha");
+            for (int day = 1; day <= Campaign.LastDay; day++)
+                if (page.Is("cura" + day)) proofs[day] = page.Is("prova" + day);
+            foreach (string resident in game.Dead)
+            {
+                if (dead.Add(resident)) lostNames.Add(resident);
+                Remove(resident);
+            }
+            if (channel != null) channel.SkipDraining();
+        }
+
+        // O JSON não guarda nulo: vazio é ninguém.
+        private static string Name(string saved) => string.IsNullOrEmpty(saved) ? null : saved;
 
         private bool SunUp => clock.Hour >= CoastalDayNight.DayStart && clock.Hour < CoastalDayNight.DayEnd;
 
@@ -171,8 +223,8 @@ namespace Freyja.Prototype
             }
             if (!sunSeen) return;
             panels.Dialogue.StopUse();
-            if (!scenes.Free) return;
-            sunSeen = false;
+            // A travessia da mina leva Nilo no escuro: a cena e a gravação esperam ele chegar.
+            if (!scenes.Free || PassagemMina.Crossing) return;
             Sunset();
         }
 
@@ -193,29 +245,40 @@ namespace Freyja.Prototype
             // O fim do dia diz se a cura foi prova ou palpite (spec 245); Lara fala de manhã, até 85 caracteres.
             if (CuredToday) remark = ProvedToday ? "Você juntou as peças antes de entregar. Deu certo por mérito."
                 : "Acertou no chute. Da próxima vez, quero ver as peças antes.";
-            string victim = CuredToday ? null : Campaign.DrawVictim(Day, dead, random, panels.Dialogue.HasMet);
+            victim = CuredToday ? null : victim ?? Campaign.DrawVictim(Day, dead, random, panels.Dialogue.HasMet);
+            // Ainda com sunSeen ligado: quem continuar daqui volta a este pôr do sol.
+            scenes.FinishLive();
+            scenes.Saves.Save();
+            sunSeen = false;
             if (victim != null)
             {
-                SceneStage door = SceneStage.AtHome(victim);
-                Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(victim), door, after));
+                string fallen = victim;
+                SceneStage door = SceneStage.AtHome(fallen);
+                Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(fallen), door, after));
             }
             // Artur e Caio na rede: só cabe quando é Artur quem voltou.
             else if (Day == 1 && Campaign.Possessed(1) == "Artur Marçal") Next(() => scenes.Perform("M02_PorDoSolCura", null, null, after));
             else after();
         }
 
-        private void Bury(string victim)
+        private void Bury(string fallen)
         {
-            if (dead.Add(victim)) lostNames.Add(victim);
-            lost = victim;
+            victim = null;
+            if (dead.Add(fallen)) lostNames.Add(fallen);
+            lost = fallen;
             scenes.MarkPlayed("morte_" + Day);
-            Animator model = panels.Dialogue.ResidentModel(victim);
-            if (model == null) return;
+            if (Remove(fallen)) panels.Dialogue.RegisterDeath(fallen, Day);
+        }
+
+        private bool Remove(string resident)
+        {
+            Animator model = panels.Dialogue.ResidentModel(resident);
+            if (model == null) return false;
             var routine = model.GetComponentInParent<NpcActivityController>();
             GameObject body = routine != null ? routine.gameObject : model.gameObject;
             if (routine != null) routine.CancelExternal("campaign");
             body.SetActive(false);
-            panels.Dialogue.RegisterDeath(victim, Day);
+            return true;
         }
 
         private void NightAtPier() =>
@@ -298,11 +361,19 @@ namespace Freyja.Prototype
             if (missing == null)
                 Next(() => scenes.Perform("M08_Mesa", panels.Dialogue.CloseFeastLead, null, Turn));
             else
-                Next(() => panels.PresentDayEnd("Fim do terceiro dia", (missing.Length == 0 ? "A mesa ficou vazia. A maldição continua."
+                Next(() => Conclude("Fim do terceiro dia", (missing.Length == 0 ? "A mesa ficou vazia. A maldição continua."
                     : $"Faltou gente à mesa: {missing}. A maldição continua.") + "\n\n" + Reckoning, panels.Restart));
         }
 
-        private void End() => Next(() => panels.PresentDayEnd("O livro do que se reparte",
+        // Só apaga a partida com o desfecho na tela: fechar o jogo antes disso ainda permite revê-lo.
+        private bool Conclude(string heading, string result, Action advance)
+        {
+            if (!panels.PresentDayEnd(heading, result, advance)) return false;
+            scenes.Saves.Finish();
+            return true;
+        }
+
+        private void End() => Next(() => Conclude("O livro do que se reparte",
             "Quarto amanhecer. Trinta em terra seria só um número.\n\n" + Reckoning, () => { }));
     }
 }

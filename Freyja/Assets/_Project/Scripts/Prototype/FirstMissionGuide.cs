@@ -36,6 +36,13 @@ namespace Freyja.Prototype
         private NavMeshAgent laraAgent;
         private float laraSpeed;
 
+        /// <summary>Lara já levou Nilo ao largo. No meio do caminho ainda não conta: quem continua daí recomeça a subida.</summary>
+        internal bool Guided
+        {
+            get => guided && lara == null;
+            set => guided = value;
+        }
+
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time)
         {
             scenes = director;

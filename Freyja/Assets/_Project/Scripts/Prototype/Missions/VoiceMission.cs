@@ -232,7 +232,19 @@ namespace Freyja.Prototype.Missions
         // A linha corre do ponto até a escola e fica no chão até alguém entrar lá.
         private IEnumerator Draw(int point)
         {
-            Vector3 from = Ground(Points[point]) + Vector3.up * .06f, to = new Vector3(Source.x, from.y, Source.z);
+            Transform line = Lay(point, out Vector3 from, out Vector3 to);
+            for (float t = 0f; t < 1f; t += Time.deltaTime * 1.4f)
+            {
+                Stretch(line, from, to, t);
+                yield return null;
+            }
+            Stretch(line, from, to, 1f);
+        }
+
+        private Transform Lay(int point, out Vector3 from, out Vector3 to)
+        {
+            from = Ground(Points[point]) + Vector3.up * .06f;
+            to = new Vector3(Source.x, from.y, Source.z);
             GameObject line = GameObject.CreatePrimitive(PrimitiveType.Cube);
             Destroy(line.GetComponent<Collider>());
             line.name = "Direção da voz";
@@ -240,12 +252,29 @@ namespace Freyja.Prototype.Missions
             line.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             lines[point] = line;
             line.transform.rotation = Quaternion.LookRotation(to - from);
-            for (float t = 0f; t < 1f; t += Time.deltaTime * 1.4f)
+            return line.transform;
+        }
+
+        internal override void Capture(SavedPage page)
+        {
+            page.Write("aberta", open);
+            page.Write("resolveu", solved);
+            for (int i = 0; i < Points.Length; i++) page.Write("lado" + i, lines[i] != null);
+        }
+
+        internal override void Restore(SavedPage page)
+        {
+            open = page.Is("aberta");
+            solved = page.Is("resolveu");
+            nextCall = Time.time + 16f;
+            for (int i = 0; i < Points.Length; i++)
             {
-                Stretch(line.transform, from, to, t);
-                yield return null;
+                bool done = page.Is("lado" + i);
+                if (done) marked++;
+                rings[i].SetActive(open && !done);
+                if (open && done) Stretch(Lay(i, out Vector3 from, out Vector3 to), from, to, 1f);
             }
-            Stretch(line.transform, from, to, 1f);
+            cross.SetActive(open && solved);
         }
 
         private static void Stretch(Transform line, Vector3 from, Vector3 to, float share)

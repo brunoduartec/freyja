@@ -179,12 +179,29 @@ namespace Freyja.Prototype.Missions
             StartCoroutine(Drag());
         }
 
+        // Dois puxões curtos, e no último ela sai.
+        private static Vector3 Pulled(int left) => left > 0 ? PaleSide * .1f : PaleSide * .55f + Vector3.down * .1f;
+
+        internal override void Capture(SavedPage page)
+        {
+            for (int i = 0; i < matched.Length; i++) page.Write("foto" + i, matched[i]);
+            // O papel só vai para a bolsa quando a pedra para: antes disso, falta um puxão.
+            page.Write("puxoes", pulls > 0 || Dialogue.HasEntry(Holes) ? pulls : 1);
+        }
+
+        internal override void Restore(SavedPage page)
+        {
+            for (int i = 0; i < matched.Length; i++) matched[i] = page.Is("foto" + i);
+            int left = Mathf.Clamp(page.Count("puxoes", pulls), 0, pulls);
+            while (pulls > left) pale.position += Pulled(--pulls);
+        }
+
         private IEnumerator Drag()
         {
             pulling = true;
             pulls--;
             MissionBoard.Sound("Pedra_Solta", .7f);
-            Vector3 from = pale.position, to = from + PaleSide * (pulls > 0 ? .1f : .55f) + Vector3.down * (pulls > 0 ? 0f : .1f);
+            Vector3 from = pale.position, to = from + Pulled(pulls);
             for (float t = 0f; t < 1f; t += Time.deltaTime * 3f)
             {
                 pale.position = Vector3.Lerp(from, to, t) + Vector3.right * (.02f * Mathf.Sin(t * 30f) * (1f - t));

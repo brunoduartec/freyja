@@ -10,6 +10,18 @@ namespace Freyja.Prototype
         private readonly HashSet<string> known = new() { "Lara", "Breno" };
         private readonly HashSet<(string Person, string Text)> heard = new();
 
+        internal void Capture(SavedGame game)
+        {
+            game.Known.AddRange(known);
+            foreach (var (person, text) in heard) game.Heard.Add(new SavedGame.Said { Who = person, Text = text });
+        }
+
+        internal void Restore(SavedGame game)
+        {
+            known.UnionWith(game.Known);
+            foreach (SavedGame.Said said in game.Heard) heard.Add((said.Who, said.Text));
+        }
+
         internal bool Known(string name) => known.Contains(name);
         internal bool Introduce(string name) => known.Add(name);
 

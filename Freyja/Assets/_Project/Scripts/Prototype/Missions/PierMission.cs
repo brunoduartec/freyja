@@ -77,6 +77,9 @@ namespace Freyja.Prototype.Missions
             Board.Win("Embarque adiado", "Os visitantes e a dupla passam a noite a bordo", Stand);
         }
 
+        internal override void Capture(SavedPage page) => page.Write("adiado", settled);
+        internal override void Restore(SavedPage page) => settled = page.Is("adiado");
+
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {
             get { yield return ("M07: embarque adiado", () => { if (!settled) Agree(); }); }

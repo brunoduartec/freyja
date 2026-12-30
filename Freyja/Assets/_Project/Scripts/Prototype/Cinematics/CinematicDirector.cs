@@ -37,6 +37,8 @@ namespace Freyja.Prototype.Cinematics
         // Janelas de horário já abertas, na mesma ordem de waiting.
         private readonly List<bool> windows = new List<bool>();
         private readonly HashSet<string> played = new HashSet<string>();
+        // Cenas que deixaram uma pista no mundo, para devolvê-la com a partida (spec 245).
+        private readonly List<string> left = new List<string>();
         private CinematicTake take;
         private bool skipped;
         private float nextCheck, restUntil, startedAt, shade;
@@ -59,6 +61,12 @@ namespace Freyja.Prototype.Cinematics
         internal CompanionVoice Voice { get; private set; }
         /// <summary>A marmita de Ivo (spec 245).</summary>
         internal LunchErrand Lunch { get; private set; }
+        /// <summary>A pancada do começo da M01 (spec 245).</summary>
+        internal FirstRain Rain { get; private set; }
+        /// <summary>Lara na frente até o largo (spec 233).</summary>
+        internal FirstMissionGuide Guide { get; private set; }
+        /// <summary>Partida guardada (spec 245).</summary>
+        internal SaveKeeper Saves { get; private set; }
         // Além disto, a legenda da cena ao vivo não alcança o jogador.
         private const float EarshotRadius = 14f;
         // Cena sem câmera, com o jogador no controle.
@@ -101,12 +109,47 @@ namespace Freyja.Prototype.Cinematics
             Voice.Init(this, panels, clock);
             Lunch = gameObject.AddComponent<LunchErrand>();
             Lunch.Init(this, panels, clock);
-            gameObject.AddComponent<FirstMissionGuide>().Init(this, panels, clock);
-            gameObject.AddComponent<FirstRain>().Init(this, panels, clock);
+            Guide = gameObject.AddComponent<FirstMissionGuide>();
+            Guide.Init(this, panels, clock);
+            Rain = gameObject.AddComponent<FirstRain>();
+            Rain.Init(this, panels, clock);
             Crabs = gameObject.AddComponent<CrabHunt>();
             Crabs.Init(this, panels, clock, session);
             Missions = gameObject.AddComponent<MissionBoard>();
             Missions.Init(this, panels, clock, session);
+            Saves = gameObject.AddComponent<SaveKeeper>();
+            Saves.Init(this, panels, clock, session);
+        }
+
+        internal int PlayedCount => played.Count;
+
+        /// <summary>Jogador livre e nenhuma cena ao vivo pela metade.</summary>
+        internal bool Quiet => Free && live == null;
+
+        internal void Capture(SavedGame game)
+        {
+            game.Played.AddRange(played);
+            game.Left.AddRange(left);
+            foreach (CinematicScript script in Resources.LoadAll<CinematicScript>("Cinematics"))
+                if (script.Start.IsSet && !waiting.Contains(script)) game.Spent.Add(script.Id);
+            for (int i = 0; i < waiting.Count; i++)
+                if (windows[i]) game.Opened.Add(waiting[i].Id);
+        }
+
+        internal void Restore(SavedGame game)
+        {
+            played.Clear();
+            played.UnionWith(game.Played);
+            for (int i = waiting.Count - 1; i >= 0; i--)
+            {
+                windows[i] = game.Opened.Contains(waiting[i].Id);
+                if (!game.Spent.Contains(waiting[i].Id)) continue;
+                waiting.RemoveAt(i);
+                windows.RemoveAt(i);
+            }
+            foreach (string id in game.Left)
+                if (Resources.Load<CinematicScript>("Cinematics/" + id) is { } script) Leave(script);
+            restUntil = Time.unscaledTime + RestSeconds;
         }
 
         private void Update()
@@ -168,6 +211,9 @@ namespace Freyja.Prototype.Cinematics
             live.Advance(Time.deltaTime, null);
             if (live.Finished) EndLive();
         }
+
+        /// <summary>Encerra a cena ao vivo com tudo o que ela deixaria.</summary>
+        internal void FinishLive() => EndLive();
 
         private void EndLive()
         {
@@ -299,6 +345,7 @@ namespace Freyja.Prototype.Cinematics
         {
             CinematicScript.Trace trace = script.Left;
             if (trace.Prefab == null) return;
+            left.Add(script.Id);
             ReadableClue clue = Instantiate(trace.Prefab, CinematicTake.Ground(script.Anchor + trace.Position),
                 Quaternion.Euler(0f, trace.Yaw, 0f));
             clue.name = trace.Prefab.name;

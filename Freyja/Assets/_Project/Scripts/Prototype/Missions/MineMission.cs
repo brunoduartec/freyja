@@ -41,6 +41,7 @@ namespace Freyja.Prototype.Missions
         private GameObject crowbar, wagon, blocker;
         private GrutaDaMina mine;
         private readonly Transform[] levers = new Transform[2];
+        private readonly Quaternion[] leverRests = new Quaternion[2];
         private Transform lightBar;
         private Quaternion lightRest;
         private readonly bool[] turned = new bool[2];
@@ -402,7 +403,7 @@ namespace Freyja.Prototype.Missions
             GameObject bar = Put("Alavanca_Haste", place + Vector3.up * .34f, Turn(points - place));
             mine.Acrescentar(bar, false);
             levers[index] = bar.transform;
-            Quaternion rest = bar.transform.rotation;
+            Quaternion rest = leverRests[index] = bar.transform.rotation;
             bar.transform.rotation = rest * Quaternion.Euler(0f, 0f, 34f);
             MissionSpot lever = Spot(place + Vector3.up * .8f, 1.7f, () => sided || !Lit ? null : label, () =>
             {
@@ -516,8 +517,7 @@ namespace Freyja.Prototype.Missions
             {
                 sided = true;
                 rolling = false;
-                var body = wagon.AddComponent<BoxCollider>();
-                body.size = new Vector3(body.size.x * .9f, body.size.y, body.size.z * .85f);
+                Block();
                 Point();
                 Board.Win("Galeria aberta", "O vagonete coube no recuo", line[^1]);
                 Follow();
@@ -537,6 +537,61 @@ namespace Freyja.Prototype.Missions
             // Dos dois lados dá para soltá-lo de novo, e a boca fica livre enquanto ele vai e volta: ninguém fica preso.
             blocker.SetActive(true);
             rolling = false;
+        }
+
+        // Parado no recuo, o vagonete vira parede.
+        private void Block()
+        {
+            var body = wagon.AddComponent<BoxCollider>();
+            body.size = new Vector3(body.size.x * .9f, body.size.y, body.size.z * .85f);
+        }
+
+        internal override void Capture(SavedPage page)
+        {
+            if (!enabled) return;
+            page.Write("tabuas", planks);
+            page.Write("luz", Lit);
+            for (int i = 0; i < turned.Length; i++) page.Write("desvio" + i, turned[i]);
+            page.Write("em pe", upright);
+            page.Write("livre", sided);
+            page.Write("tentou", triedBoards);
+            page.Write("maura", heardMaura);
+            page.Write("terra", earthTaken);
+            page.Write("escuro", toldDark);
+        }
+
+        /// <summary>O vagonete que ainda corria volta para a boca da galeria.</summary>
+        internal override void Restore(SavedPage page)
+        {
+            if (!enabled) return;
+            planks = Mathf.Clamp(page.Count("tabuas", PlankCount), 0, PlankCount);
+            for (int i = planks; i < PlankCount; i++) boards[i].gameObject.SetActive(false);
+            if (MineOpen) Close(false);
+            if (page.Is("luz"))
+            {
+                mine.Acender(LightLever, true);
+                lightBar.rotation = lightRest * Quaternion.Euler(0f, 0f, -34f);
+            }
+            for (int i = 0; i < turned.Length; i++)
+            {
+                turned[i] = page.Is("desvio" + i);
+                levers[i].rotation = leverRests[i] * Quaternion.Euler(0f, 0f, turned[i] ? -34f : 34f);
+            }
+            upright = page.Is("em pe");
+            sided = page.Is("livre");
+            triedBoards = page.Is("tentou");
+            heardMaura = page.Is("maura");
+            earthTaken = page.Is("terra");
+            toldDark = page.Is("escuro");
+            if (sided)
+            {
+                Vector3[] line = Routes[2];
+                wagon.transform.SetPositionAndRotation(line[^1], Facing(line[^1] - line[^2]));
+                blocker.SetActive(false);
+                Block();
+            }
+            else if (upright) wagon.transform.SetPositionAndRotation(Home, Facing(First - Home));
+            Point();
         }
 
         private void Ride(Vector3[] line, float gone)

@@ -235,6 +235,19 @@ namespace Freyja.Prototype.Missions
             Animal.Release();
         }
 
+        // As tampas recomeçam: o lagarto volta ao alto da calha.
+        internal override void Capture(SavedPage page)
+        {
+            page.Write("nina", nina);
+            page.Write("antes", before);
+        }
+
+        internal override void Restore(SavedPage page)
+        {
+            nina = page.Is("nina");
+            before = page.Is("antes");
+        }
+
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {
             get
