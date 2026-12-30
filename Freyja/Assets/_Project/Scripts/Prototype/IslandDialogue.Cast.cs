@@ -16,7 +16,16 @@ namespace Freyja.Prototype
             Resident Line(string sceneName, string portrait, string greeting, string question, string answer, string followUp,
                 string name = null, params Topic[] extra) =>
                 new Resident(cast.Find(sceneName), name ?? sceneName, "Retrato" + portrait, greeting,
-                    extra.Prepend(new Topic(question, answer) { Familiar = true, FollowUp = followUp }).ToArray());
+                    extra.Prepend(new Topic(question, answer) {
+                        Familiar = true,
+                        FollowUp = followUp,
+                        Plain = sceneName switch
+                        {
+                            "Rosa Marçal" => "Minha irmã. Pode deixar a rede aí. Eu termino sozinha.",
+                            "Rita Nogueira" => "Não precisa anotar. Pode levar o que quiser.",
+                            _ => null
+                        }
+                    }).ToArray());
 
             // A lembrança do bote continua fresca até a primeira conversa sobre a partida.
             bool JustLanded() => Knows(EntryId.RescueCount) && !Knows(EntryId.NextBoat) && Today(1);
