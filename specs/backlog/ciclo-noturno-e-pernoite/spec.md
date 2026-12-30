@@ -2,6 +2,8 @@
 
 **Registrada:** 08/12/2026 · **Estado:** ideia de design aprovada pelo usuário em 08/12/2026 e registrada no GDD; sem numeração de spec, sem plano e sem implementação.
 
+> **30/12/2026:** registro histórico, integrado à main sem mudar o GDD. O cânone v0.7 é posterior e prevalece: a possessão começa ao amanhecer, a partida dura três dias e pode acabar em fracasso.
+
 ## Ideia do usuário
 
 Alguns moradores só circulam à noite, como quem cuida da venda e mais algumas pessoas. Para falar com eles, o grupo precisa ficar até tarde na ilha. A maioria das pistas pode ser obtida de dia. Nesse caso, os três visitantes dormem no barco e o ciclo da maldição não avança. Algumas pistas, porém, só aparecem em horários que obrigam o grupo a estar em terra ao amanhecer. O galo canta, a possessão começa e o jogador precisa correr para achar a lagarta rosa e a pessoa possuída.
