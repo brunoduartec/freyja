@@ -107,11 +107,12 @@ namespace Freyja.Prototype.Missions
             guidePlace = new Vector3(first.x, 0f, first.y);
             guideHeading = Mathf.Atan2(then.x - first.x, then.y - first.y) * Mathf.Rad2Deg;
             boat = Place_(hull, place, heading).transform;
+            CabinBoat.Mount(boat, Vector3.forward, boat.GetComponentInChildren<MeshRenderer>()).Condition(false, true);
             guide = Place_(hull, guidePlace, guideHeading).transform;
             // Quem rema fica no banco da proa, de costas para ela; os amigos, no da popa, de frente para Nilo.
-            nilo = Seat(Dialogue.ResidentModel("Nilo") ?? Player.GetComponentInChildren<Animator>(), boat, new Vector3(0f, .34f, .71f), 180f, seat);
-            Seat(Dialogue.ResidentModel("Lara"), boat, new Vector3(-.3f, .27f, -.71f), 0f, seat);
-            Seat(Dialogue.ResidentModel("Breno"), boat, new Vector3(.3f, .27f, -.71f), 0f, seat);
+            nilo = Seat(Dialogue.ResidentModel("Nilo") ?? Player.GetComponentInChildren<Animator>(), boat, new Vector3(0f, .18f, .22f), 180f, seat);
+            Seat(Dialogue.ResidentModel("Lara"), boat, new Vector3(-.3f, .18f, -.73f), 0f, seat);
+            Seat(Dialogue.ResidentModel("Breno"), boat, new Vector3(.3f, .18f, -.73f), 0f, seat);
             vitor = Seat(Dialogue.ResidentModel("Vítor Gomes"), guide, new Vector3(0f, .27f, .71f), 180f, seat);
             foreach (CinematicActor rower in new[] { nilo, vitor })
                 for (int i = 0; i < 2 && rower != null; i++) rower.HoldOar(Place_(oar, Vector3.zero, 0f).transform);
@@ -325,9 +326,9 @@ namespace Freyja.Prototype.Missions
         {
             if (!rowing) return;
             float wave = .07f * GlobalWindController.WaveScale;
-            SeaSwell.Float(boat, place + Vector3.down * CinematicActor.Draft, Quaternion.Euler(0f, heading, 0f), wave, Time.timeSinceLevelLoad);
+            SeaSwell.Float(boat, place, Quaternion.Euler(0f, heading, 0f), wave, Time.timeSinceLevelLoad);
             SeaSwell.Float(guide, guidePlace + Vector3.down * CinematicActor.Draft, Quaternion.Euler(0f, guideHeading, 0f), wave, Time.timeSinceLevelLoad);
-            foreach (Renderer bit in foam) bit.enabled = !Under(boat, bit.transform.position) && !Under(guide, bit.transform.position);
+            foreach (Renderer bit in foam) bit.enabled = !Under(boat, bit.transform.position - boat.forward * 1.18f) && !Under(guide, bit.transform.position);
         }
 
         /// <summary>A espuma flutua acima do fundo do barco: debaixo do casco, ela apareceria dentro dele.</summary>
@@ -366,8 +367,8 @@ namespace Freyja.Prototype.Missions
 
         private void Follow() => Dialogue.SetLead(Lead, rowing ? "Seguir Vítor entre as pedras, até passar a cabeça de pedra."
             : epilogue == null ? null
-            : Dialogue.HasEntry("M07_Adiado") ? "O bote amanheceu consertado, e a noite a bordo foi boa. Vítor espera no píer."
-            : "O bote amanheceu consertado. Descer ao cais: Vítor espera no píer.");
+            : Dialogue.HasEntry("M07_Adiado") ? "O barco amanheceu consertado, e a noite a bordo foi boa. Vítor espera no píer."
+            : "O barco amanheceu consertado. Descer ao cais: Vítor espera no píer.");
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
             : CompanionHints.Make("M09", CompanionHints.Says("Breno", "O Vítor tá te esperando no píer. Dá pra ir atrás dele. Eu levo o lanche."),

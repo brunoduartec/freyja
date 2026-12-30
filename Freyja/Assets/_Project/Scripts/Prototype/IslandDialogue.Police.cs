@@ -79,8 +79,8 @@ namespace Freyja.Prototype
         // Relato do que a dupla pergunta. A dúvida de Nilo vai para as hipóteses, sem virar fato.
         private Topic WhatTheyWant(string name) => new Topic("O que esses dois querem com a gente?",
             name == "Nuno Pires"
-                ? "Três jovens e um bote, seu Nilo. Depois baixam a voz e perguntam se uma mulher veio junto. O motivo não dizem. Perguntei duas vezes. Com licença, que eu anotei."
-                : "Três jovens, um bote, zero compras. Aí chegam perto do balcão e perguntam se vinha uma mulher com vocês. Por quê, não disseram. Anotado. A pergunta, não a resposta.",
+                ? "Três jovens e um barco, seu Nilo. Depois baixam a voz e perguntam se uma mulher veio junto. O motivo não dizem. Perguntei duas vezes. Com licença, que eu anotei."
+                : "Três jovens, um barco, zero compras. Aí chegam perto do balcão e perguntam se vinha uma mulher com vocês. Por quê, não disseram. Anotado. A pergunta, não a resposta.",
             when: () => OfficersHere && !StillPossessed(name) && !HasEntry(Search) && (name == "Nuno Pires" || Mourning(name) == null))
         {
             Record = Search,
@@ -104,8 +104,8 @@ namespace Freyja.Prototype
                 "Foi, Nilão. Eu me abaixei, quer dizer, me joguei, e o motor engasgou do meu lado. Veio do píer do hotel. Vi os quepes. As caras, só aqui.",
                 when: () => StoryDay is 2 or 3 && OfficersHere && !HasEntry(Shot))
             {
-                Then = () => Note(Shot, false, "Motor do bote", "Cais",
-                    "O tiro que ouvimos no píer do hotel furou o motor do bote. Breno estava ao lado. Ninguém explicou por que atiraram.")
+                Then = () => Note(Shot, false, "Motor do barco", "Cais",
+                    "O tiro que ouvimos no píer do hotel furou o motor do barco. Breno estava ao lado. Ninguém explicou por que atiraram.")
             };
             yield return new Topic("Dá pra dormir sem olhar pro cais?",
                 "Hoje eu durmo do lado da amarra. Se a lancha voltar, puxo uma ponta e ela solta. Antes eu como alguma coisa. Vigiar dá fome.", when: () => StoryDay > Campaign.LastDay && OfficersGone);

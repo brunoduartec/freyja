@@ -196,7 +196,7 @@ namespace Freyja.Prototype.Cinematics
         // O clipe senta mais alto que o banco do barco: sem isto as botas atravessam o assoalho.
         private void RestFeet()
         {
-            float floor = transform.parent.TransformPoint(Vector3.up * Deck).y + ankleHeight;
+            float floor = transform.parent.TransformPoint(Vector3.up * (cabinDeck ? .21f : Deck)).y + ankleHeight;
             foreach (HumanBodyBones bone in new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot })
             {
                 Transform foot = animator.GetBoneTransform(bone);
@@ -514,13 +514,13 @@ namespace Freyja.Prototype.Cinematics
             if (!Rows) return;
             Transform boat = transform.parent;
             Vector3 up = boat.up, ahead = transform.forward, right = transform.right;
-            float pull = Mathf.Sin(RowPhase), blade = Draft + .08f - .2f * pull;
+            float pull = Mathf.Sin(RowPhase), blade = (cabinDeck ? 0 : Draft) + .08f - .2f * pull;
             float dip = Mathf.Asin((RowlockHeight - blade) / OarBlade), sweep = Mathf.Asin(Stroke * Mathf.Cos(RowPhase) / OarGrip);
             Vector3 middle = transform.position + up * (RowlockHeight - boat.InverseTransformPoint(transform.position).y) + ahead * RowlockAhead;
             for (int i = 0; i < 2; i++)
             {
                 bool left = i == 0;
-                Vector3 side = left ? -right : right, rowlock = middle + side * RowlockSide;
+                Vector3 side = left ? -right : right, rowlock = middle + side * (cabinDeck ? 1.11f : RowlockSide);
                 Vector3 inboard = Mathf.Cos(dip) * (Mathf.Cos(sweep) * -side + Mathf.Sin(sweep) * ahead) + Mathf.Sin(dip) * up;
                 oars[i].SetPositionAndRotation(rowlock, Quaternion.LookRotation(-inboard, Vector3.Slerp(up, ahead, Mathf.SmoothStep(0f, 1f, pull * 2f + .5f))));
                 // Palma por cima do punho, dedos à frente e fechados em volta dele.
@@ -810,10 +810,13 @@ namespace Freyja.Prototype.Cinematics
 
         /// <summary>A bordo, o giro é relativo ao barco: só o barco vira o corpo.</summary>
         /// <param name="bench">Sentado num banco do barco do pescador: os pés vão ao assoalho dele.</param>
+        private bool cabinDeck;
+
         public void Board(bool bench = false)
         {
             aboard = true;
             onBench = bench;
+            cabinDeck = bench && transform.parent != null && transform.parent.GetComponentInChildren<CabinBoat>() != null;
         }
 
         internal void Disembark() => aboard = onBench = false;

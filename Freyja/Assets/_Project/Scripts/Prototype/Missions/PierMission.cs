@@ -40,10 +40,10 @@ namespace Freyja.Prototype.Missions
             Func<bool> offered = () => Campaign.Day == 3 && !Campaign.CuredToday && Campaign.Police.Present && !Campaign.Police.Called;
             const string away = "Dá pra tirar os dois da vila por um tempo?";
             Talk("Nuno Pires", away,
-                "Mentir eu não minto. O barco de mantimentos volta hoje, e a tripulação viu o bote de vocês. Eu conto isso a eles. Vão querer esperar na ponta do píer.",
+                "Mentir eu não minto. O barco de mantimentos volta hoje, e a tripulação viu o barco de vocês. Eu conto isso a eles. Vão querer esperar na ponta do píer.",
                 Boat, offered, Campaign.Police.Call);
             Talk("Lídia Pires", away,
-                "Os pedidos chegam no barco de hoje, e foi a tripulação dele que viu o bote. Digo que alguém tem de conferir a carga. Eles não saem do píer enquanto eu não riscar a última linha.",
+                "Os pedidos chegam no barco de hoje, e foi a tripulação dele que viu o barco. Digo que alguém tem de conferir a carga. Eles não saem do píer enquanto eu não riscar a última linha.",
                 Boat, offered, Campaign.Police.Call);
         }
 
@@ -73,7 +73,7 @@ namespace Freyja.Prototype.Missions
             settled = true;
             Dialogue.SetLead(Lead, null);
             MissionBoard.Sound("Etapa");
-            Dialogue.Note(Deal, false, "Aviso e registro", "Cais", "O aviso mandava embora quem passasse de trinta em terra. O registro mostra que quem ficou a bordo não contou. Nós três dormimos no bote, os dois policiais na lancha. O embarque de Ivo foi adiado.");
+            Dialogue.Note(Deal, false, "Aviso e registro", "Cais", "O aviso mandava embora quem passasse de trinta em terra. O registro mostra que quem ficou a bordo não contou. Nós três dormimos no barco, os dois policiais na lancha. O embarque de Ivo foi adiado.");
             Board.Win("Embarque adiado", "Os visitantes e a dupla passam a noite a bordo", Stand);
         }
 

@@ -129,8 +129,8 @@ namespace Freyja.Prototype
                 case "Amélia Faria" when Has("Foto"): return "O senhor achou o lugar de alguma das fotos? As pessoas eu reconheço. Já a paisagem não teve a cortesia de ficar parada.";
                 case "Breno" when CarryingLizard: return "Ele grudou em você, Nilão. Se precisar das duas mãos, eu levo o resto. O resto. Ele não. Ele tá me olhando.";
                 case "Lara" when CarryingLizard: return "Antes de entregar, gênio: o que a gente viu e o que só contaram pra gente. São duas listas. Não mistura.";
-                case "Breno": return StoryDay == 1 ? "Quando eu fechar o olho hoje, ainda vou sentir a corda correndo. E fome. Também vou sentir fome." : "Se a gente precisar voltar correndo pro bote, eu vou contigo, Nilão. Na frente, inclusive.";
-                case "Lara": return StoryDay == 1 ? "O Artur perguntou se o bote flutuava. O bote! Do Breno, nada. Parabéns pra ele." : "Eu queria ouvir o que eles dizem quando a gente sai de perto. Vai andando, gênio. Eu finjo que amarro o sapato.";
+                case "Breno": return StoryDay == 1 ? "Quando eu fechar o olho hoje, ainda vou sentir a corda correndo. E fome. Também vou sentir fome." : "Se a gente precisar voltar correndo pro barco, eu vou contigo, Nilão. Na frente, inclusive.";
+                case "Lara": return StoryDay == 1 ? "O Artur perguntou se o barco flutuava. O barco! Do Breno, nada. Parabéns pra ele." : "Eu queria ouvir o que eles dizem quando a gente sai de perto. Vai andando, gênio. Eu finjo que amarro o sapato.";
                 default: return null;
             }
         }

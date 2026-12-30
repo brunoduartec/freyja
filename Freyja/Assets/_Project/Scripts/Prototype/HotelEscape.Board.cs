@@ -18,7 +18,7 @@ namespace Freyja.Prototype
         private void Embark(HotelActor actor, int index, float begin, float along, float weight, float dt)
         {
             float start = Leap[index];
-            Vector3 from = takeOff[index], edge = At(3.76f, 0, 27 + along), deck = boat.TransformPoint(0, .55f, along);
+            Vector3 from = takeOff[index], edge = At(3.76f, 0, 27 + along), deck = boat.TransformPoint(index == 1 ? .45f : index == 0 ? -.43f : -.23f, .21f, along);
             // Breno volta-se para o motor na partida e pilota de lado, sem perder a polícia de vista.
             float final = index == 1 ? -90 : index == 0 ? 8 : age < Launch - .95f ? -120 : age < Launch + .66f ? -172 : -143;
             float aim = Quaternion.LookRotation(new Vector3(edge.x - from.x, 0, edge.z - from.z)).eulerAngles.y;
@@ -81,9 +81,9 @@ namespace Freyja.Prototype
             trim = -4.5f * Hold(age, Launch + .1f, Hit + .3f, .4f);
             FloatBoat(new Vector3(.49f, 0, 1.36f) * (.49f * thrust * (thrust + 2 * coast)), dt);
             // Solta a amarra e dá um passo até o motor.
-            Embark(breno, 2, 0, Mathf.Lerp(-.77f, -1.03f, Ease((age - Launch + 1.15f) / .55f)), 1.1f, dt);
-            Embark(lara, 1, .5f, .73f, .85f, dt);
-            Embark(hero, 0, 1.5f, .02f, .8f, dt);
+            Embark(breno, 2, 0, Mathf.Lerp(-1.09f, -1.29f, Ease((age - Launch + 1.15f) / .55f)), 1.1f, dt);
+            Embark(lara, 1, .5f, -.17f, .85f, dt);
+            Embark(hero, 0, 1.5f, -.23f, .8f, dt);
             CrewLooks();
             bob = Mathf.Sin(age * 1.9f);
             woman.Lean = 0;
@@ -116,9 +116,9 @@ namespace Freyja.Prototype
                 if (run > late - .1f) partner.Play("Talk", .3f);
             }
             if (age < 1.96f)
-                Frame(At(7.64f - .12f * age, 2.1f, 23.86f + .06f * age), At(4.4f, .72f, 26.9f), 43);
+                Frame(At(8.64f - .12f * age, 2.36f, 23.46f + .06f * age), At(4.85f, .55f, 26.7f), 43);
             else if (age < Chase + .24f)
-                Frame(At(2.11f, 1.60f, 30.59f), At(4.38f + .14f * (age - 1.96f), 1.09f, 27), 39);
+                Frame(At(1.59f, 2.16f, 28.36f), At(4.38f + .14f * (age - 1.96f), 1.09f, 27), 39);
             else if (age < Chase + .24f + HarbourView)
             {
                 float pan = Ease((age - Chase - .24f) / HarbourView);
@@ -261,8 +261,8 @@ namespace Freyja.Prototype
             float flick = Tug(age - Untie + .08f);
             // As mãos se alternam: uma avança pela corda enquanto a outra a traz para o corpo.
             float swing = Mathf.Sin(beatOf) * haul;
-            Vector3 near = boat.TransformPoint(-.5f - .09f * swing, 1.18f + .2f * flick - .04f * swing, -1.03f);
-            Vector3 far = boat.TransformPoint(-.36f + .09f * swing, 1.17f + .12f * flick + .05f * swing, -.89f);
+            Vector3 near = boat.TransformPoint(-.5f - .09f * swing, 1.03f + .2f * flick - .04f * swing, -1.03f);
+            Vector3 far = boat.TransformPoint(-.36f + .09f * swing, 1.02f + .12f * flick + .05f * swing, -.89f);
             Vector3 reach = (near - Bone(breno, HumanBodyBones.LeftUpperArm).position).normalized;
             var left = breno.Reach(true, near, reach + Vector3.down * .4f, Vector3.up, bend, 48, 46);
             var right = breno.Reach(false, far, reach + Vector3.down * .4f, Vector3.up, bend, 48, 46);

@@ -32,6 +32,9 @@ namespace Freyja.Prototype
         private AnimationClipPlayable playable;
         private float walkSpeed;
         private bool seated;
+        private float duck;
+        private Transform sleepingBoat;
+        private float berthSide, sleepBlend;
         private float seed;
 
         /// <summary>0: tranquilo, mãos nos joelhos. 1: agarrado à borda.</summary>
@@ -56,8 +59,26 @@ namespace Freyja.Prototype
         public Vector3 Gaze { get; set; }
         public float Attention { get; set; }
 
+        internal void PrepareSeat(Transform boat, Vector3 position)
+        {
+            seat.SetPositionAndRotation(boat.TransformPoint(position), boat.rotation);
+            feet = new Vector3(.125f, .29f - position.y, .375f);
+            // Só quem está no canto alcança a borda. As outras mãos se firmam no banco.
+            void Grip(Transform grip, float side)
+            {
+                bool rail = position.x * side > .3f;
+                Vector3 point = rail ? new Vector3(side * 1.08f, .84f, position.z + .17f)
+                    : position + new Vector3(.34f * side, -.086f, .12f);
+                grip.SetPositionAndRotation(boat.TransformPoint(point), boat.rotation);
+            }
+            Grip(leftGrip, -1);
+            Grip(rightGrip, 1);
+        }
+
         public void Sit()
         {
+            sleepingBoat = null;
+            duck = Attention = Reaching = 0f;
             seated = true;
             Loop(sitting);
         }
@@ -68,6 +89,33 @@ namespace Freyja.Prototype
             walkSpeed = metersPerSecond;
             Loop(walking);
             playable.SetSpeed(metersPerSecond / strideSpeed);
+        }
+
+        // A cabine é baixa. O caminho acompanha o convés, inclusive quando o casco oscila.
+        internal void StepAt(Vector3 point, Quaternion rotation, float pace, float crouch)
+        {
+            sleepingBoat = null;
+            if (seated || !graph.IsValid()) Walk(0f);
+            playable.SetSpeed(pace / strideSpeed);
+            transform.SetPositionAndRotation(point, rotation);
+            duck = crouch;
+        }
+
+        internal void RestOnBerth(Transform boat, float side, float blend)
+        {
+            StepAt(boat.TransformPoint(side, .63f, 1.52f), boat.rotation, 0f, 0f);
+            playable.SetTime(0);
+            sleepingBoat = boat;
+            berthSide = side;
+            sleepBlend = blend;
+            CabinBoat.LieDown(animator, boat, side, blend);
+        }
+
+        internal void ReachFor(Vector3 point, float amount)
+        {
+            Transform shoulder = Bone(HumanBodyBones.RightUpperArm);
+            Vector3 way = (point - shoulder.position).normalized;
+            Pose(false, point - way * .065f, way, seat.up, seat.right - seat.up, amount, 12f, 18f);
         }
 
         // O clipe de caminhada não é importado como repetição: sem voltar ao início, as pernas congelam.
@@ -105,7 +153,23 @@ namespace Freyja.Prototype
         // Depois do Animator: ele reescreve os ossos a cada quadro, então nada se acumula.
         private void LateUpdate()
         {
-            if (!seated || !graph.IsValid()) return;
+            if (!graph.IsValid()) return;
+            if (sleepingBoat != null)
+            {
+                CabinBoat.LieDown(animator, sleepingBoat, berthSide, sleepBlend);
+                return;
+            }
+            if (!seated)
+            {
+                if (duck > 0f)
+                {
+                    Transform hips = Bone(HumanBodyBones.Hips);
+                    hips.position -= transform.up * (.21f * duck);
+                    Transform back = Bone(HumanBodyBones.Spine);
+                    back.rotation = Quaternion.AngleAxis(59f * duck, transform.right) * back.rotation;
+                }
+                return;
+            }
             float time = Time.time + seed;
             transform.rotation = seat.rotation;
             transform.position += seat.TransformPoint(Shift) - Bone(HumanBodyBones.Hips).position;

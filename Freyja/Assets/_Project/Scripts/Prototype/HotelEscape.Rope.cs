@@ -12,7 +12,7 @@ namespace Freyja.Prototype
         private LineRenderer cord;
         private bool flung;
 
-        private Vector3 Cleat => boat.TransformPoint(-.51f, .6f, -.95f);
+        private Vector3 Cleat => boat.TransformPoint(-.96f, .85f, -1.02f);
         private Vector3 Post => At(3.55f, 0, 25.6f);
 
         // Duas voltas no cabeço. O chicote que sobra descansa nas tábuas.
@@ -154,7 +154,7 @@ namespace Freyja.Prototype
             }
             Vector3 aboard = boat.InverseTransformPoint(point);
             float floor = point.x < edge ? planks
-                : Mathf.Abs(aboard.x) < .46f && aboard.z > -1.5f && aboard.z < 1.5f ? boat.TransformPoint(aboard.x, .57f, aboard.z).y
+                : Mathf.Abs(aboard.x) < .95f && aboard.z > -1.7f && aboard.z < .85f ? boat.TransformPoint(aboard.x, .23f, aboard.z).y
                 : origin.y - .8f;
             if (point.y >= floor) return;
             point.y = floor;

@@ -200,7 +200,7 @@ namespace Freyja.Prototype
                 heel += heelRate * h;
             }
             float t = Time.time;
-            boat.SetPositionAndRotation(At(5.17f, -.76f + .028f * Mathf.Sin(t * 1.7f) + .012f * Mathf.Sin(t * 2.9f) + sink, 27) + castOff,
+            boat.SetPositionAndRotation(At(5.54f, -.76f + .028f * Mathf.Sin(t * 1.7f) + .012f * Mathf.Sin(t * 2.9f) + sink, 27) + castOff,
                 Quaternion.Euler(trim + .9f * Mathf.Sin(t * 1.3f), 0, 1.7f * Mathf.Sin(t * 1.9f) + heel));
         }
 

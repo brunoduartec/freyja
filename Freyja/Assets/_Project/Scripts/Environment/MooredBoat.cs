@@ -10,7 +10,8 @@ namespace Freyja.Environment
         private Quaternion heading;
         private float amplitude;
 
-        internal Vector3 Berth => berth;
+        internal Vector3 Berth => berth + BerthOffset;
+        internal Vector3 BerthOffset { get; set; }
         internal Quaternion Heading => heading;
         internal float Amplitude => Shader.GetGlobalFloat(IslandEnvironment.Coast) > 0f
             ? amplitude * GlobalWindController.WaveScale : amplitude;
@@ -24,7 +25,7 @@ namespace Freyja.Environment
 
         private void LateUpdate()
         {
-            SeaSwell.Float(transform, berth, heading, Amplitude, Time.timeSinceLevelLoad, tiltResponse, Vector3.right);
+            SeaSwell.Float(transform, Berth, heading, Amplitude, Time.timeSinceLevelLoad, tiltResponse, Vector3.right);
         }
     }
 }

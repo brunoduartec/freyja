@@ -72,15 +72,15 @@ namespace Freyja.Prototype
         internal void RegisterRescue()
         {
             RegisterObservedClue(nameof(EntryId.RescueCount), "Desembarque de Breno", "Cais",
-                "Com Breno no bote, Artur disse “trinta e dois”. Tentou barrá-lo. Quando o pé de Breno tocou a madeira, disse “trinta e três”.");
+                "Com Breno no barco, Artur disse “trinta e dois”. Tentou barrá-lo. Quando o pé de Breno tocou a madeira, disse “trinta e três”.");
             if (RegisterEntry(nameof(EntryId.SunsetWarning), EntryKind.Depoimento, "Artur Marçal", "Cais",
                 "Então hoje, quando o sol baixar, alguém aqui vai morrer."))
                 MeetPerson("Artur Marçal", "Cais", "Cais");
         }
 
-        /// <summary>O que os três viram do bote antes de o galo cantar (spec 252). Fica no caderno mesmo com a abertura pulada.</summary>
-        internal void RegisterArrivalDeath() => RegisterObservedClue("MorteNaChegada", "O largo, visto do bote", "Cais",
-            "Antes de clarear, alguém gritou na vila. No clarão havia um homem caído e outra pessoa de pé ao lado dele. No clarão seguinte, só o homem.");
+        /// <summary>O que os três viram do barco antes de o galo cantar (spec 255). Fica no caderno mesmo com a abertura pulada.</summary>
+        internal void RegisterArrivalDeath() => RegisterObservedClue("MorteNaChegada", "Do convés, antes de clarear", "Cais",
+            "Ainda no barco, ouvimos um grito. Sob o lampião, um homem recuou. Um vulto o alcançou e o homem caiu. O vulto virou para o mar. Quando olhei de novo, já tinha sumido.");
 
         private string NotebookTime
         {

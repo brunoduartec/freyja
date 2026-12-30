@@ -13,7 +13,7 @@ namespace Freyja.Prototype
         /// <summary>O ponto do píer que as cenas da dupla usam como origem.</summary>
         internal static readonly Vector3 Pier = new(362.7f, 1.5f, -57.16f);
         /// <summary>Onde a lancha fica, a partir da vaga do bote.</summary>
-        internal static readonly Vector3 Beside = new(0f, 0f, 4.06f);
+        internal static readonly Vector3 Beside = new(.4f, -.22f, 6.38f);
         internal static readonly Vector3 Cleat = new(-.49f, .61f, -.46f), Post = new(.03f, .24f, 4.32f);
 
         internal static void StackCrates(Transform parent)
@@ -35,6 +35,8 @@ namespace Freyja.Prototype
         {
             var vessel = Object.Instantiate(opening.Vessel, parent);
             vessel.name = "Lancha do continente";
+            vessel.GetComponentInChildren<CabinBoat>(true).gameObject.SetActive(false);
+            vessel.Find("Casco").GetComponent<Renderer>().enabled = true;
             foreach (var passenger in vessel.GetComponentsInChildren<BoatPassenger>(true)) passenger.gameObject.SetActive(false);
             vessel.Find("Casco").GetComponent<MeshFilter>().sharedMesh = opening.Intact;
             Motor(vessel);

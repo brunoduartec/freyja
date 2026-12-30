@@ -12,7 +12,7 @@ namespace Freyja.Environment
     public sealed class OutboardMotor : MonoBehaviour
     {
         // Topo do espelho de popa no eixo do bote dos visitantes (Z: proa).
-        private static readonly Vector3 Transom = new Vector3(0f, .66f, -1.76f);
+        private static readonly Vector3 Transom = new Vector3(0f, .62f, -1.83f);
         private static readonly int Flow = Shader.PropertyToID("_Fluxo"), Blow = Shader.PropertyToID("_Blow");
         private const int OutlinePass = 2;
 
@@ -44,9 +44,9 @@ namespace Freyja.Environment
         public Vector3 Gale { get; set; }
 
         /// <summary>O rombo do tiro, de onde sai a fumaça.</summary>
-        public Vector3 Vent => vent.position;
+        public Vector3 Vent => transform.TransformPoint(.217f, .426f, -.34f);
         /// <summary>Punho da cana de leme.</summary>
-        public Vector3 Grip => tiller.TransformPoint(0f, .035f, .235f);
+        public Vector3 Grip => transform.TransformPoint(-.294f, .32f, .355f);
         /// <summary>Puxador da partida, na frente da capota.</summary>
         public Vector3 Cord => body.TransformPoint(.03f, .43f, .1f);
 
@@ -55,6 +55,8 @@ namespace Freyja.Environment
         {
             var made = Instantiate(Resources.Load<OutboardMotor>("Hotel248/Motor"), hull);
             made.name = "Motor de popa";
+            // A malha do motor faz parte do barco. Este componente controla fumaça e partida.
+            foreach (Renderer part in made.GetComponentsInChildren<Renderer>(true)) part.enabled = false;
             Quaternion ahead = Quaternion.LookRotation(bow);
             made.transform.SetLocalPositionAndRotation(ahead * Transom, ahead);
             foreach (Transform part in made.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = hull.gameObject.layer;
@@ -106,7 +108,7 @@ namespace Freyja.Environment
                 return;
             }
             if (plume == null) Light();
-            plume.transform.position = vent.position;
+            plume.transform.position = Vent;
             block.SetVector(Flow, new Vector4(from, until, volume, .37f));
             plume.SetPropertyBlock(block);
             ink.SetVector(Blow, Gale);

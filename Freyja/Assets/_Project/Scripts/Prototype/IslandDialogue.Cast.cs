@@ -37,7 +37,7 @@ namespace Freyja.Prototype
             yield return new Resident(cast.Find("Amiga de coral"), "Lara", "RetratoLara",
                 "Fala, gênio.",
                 new Topic("Você viu quando ele esticou a mão?",
-                    "Vi. Achei que ele ia puxar o Breno. Que nada! A palma tava virada pra fora, tipo “pare”. O Breno pendurado no bote e o homem organizando fila.", when: JustLanded),
+                    "Vi. Achei que ele ia puxar o Breno. Que nada! A palma tava virada pra fora, tipo “pare”. O Breno pendurado no barco e o homem organizando fila.", when: JustLanded),
                 new Topic("Acha que eles querem mesmo que a gente vá embora?",
                     "Gênio, ninguém perguntou de onde a gente veio. Só a que horas a gente sai. Já me perguntaram isso mais do que o meu nome.", when: AwayFromPier),
                 new Topic("Aquela voz vinha da escola?",
@@ -47,13 +47,13 @@ namespace Freyja.Prototype
                 new Topic("O que eu digo quando for chamar o pessoal?",
                     "Pergunta se querem vir e fecha a boca. Essa é a parte difícil pra você, gênio: esperar a resposta.", when: () => Today(3) && HasEntry("C16")))
             {
-                Mood = () => JustLanded() ? "Ouviu o homem do cais? O Breno pendurado no bote e ele contando. Contando, Nilo! Em voz alta!" : null
+                Mood = () => JustLanded() ? "Ouviu o homem do cais? O Breno pendurado no barco e ele contando. Contando, Nilo! Em voz alta!" : null
             };
             yield return new Resident(cast.Find("Amigo de verde"), "Breno", "RetratoBreno",
                 "Nilão! Tem comida?",
                 new Topic("Machucou a mão?",
                     "Vou perder os dez dedos. … Tá, queimou um pouco. Na hora eu pensei em soltar. Aí vi você e a Lara puxando do outro lado e fiquei com vergonha.", when: JustLanded),
-                new Topic("Você ainda quer voltar pro bote?", "Querer, querer, eu quero um bife. Mas se você for, eu vou. É que uma hora ali eu vi vocês dois ficando pequenininhos, e não gostei do tamanho.", when: AwayFromPier),
+                new Topic("Você ainda quer voltar pro barco?", "Querer, querer, eu quero um bife. Mas se você for, eu vou. É que uma hora ali eu vi vocês dois ficando pequenininhos, e não gostei do tamanho.", when: AwayFromPier),
                 new Topic("Você viu o barco do André fazer a curva?",
                     "Que curva, Nilão? Não teve curva! Eu não tirei o olho da proa. Ele remou reto, reto, e deu de cara com a gente de novo.", when: () => HasEntry("C08")),
                 new Topic("Como foi dormir no barco?",
@@ -173,8 +173,8 @@ namespace Freyja.Prototype
                 "Você cozinha até pra quem tá indo embora?",
                 "Faço duas porções. Uma vai pro barco. A outra fica com quem deu tchau, e é essa que volta inteira. Não é o tempero. Eu provei.",
                 "Tem gente que só come depois que o barco some de vista. Aí come bem. Repete, até. Eu deixo a panela no fogo baixo.");
-            yield return Line("Raul Marçal", "Raul", "Esse bote é seu, rapaz? Meus pêsames. Raul.",
-                "Tem conserto pro nosso bote? Pode falar a verdade.",
+            yield return Line("Raul Marçal", "Raul", "Esse barco é seu, rapaz? Meus pêsames. Raul.",
+                "Tem conserto pro nosso barco? Pode falar a verdade.",
                 "Conserto tem. O que não tem é vergonha na cara de quem pregou isso. Por fora qualquer tábua engana, rapaz. Até a primeira onda. Quero ver o rombo por dentro.",
                 "Minha filha, a Nina, vai querer olhar também. Deixa. Ela acha trinca onde eu só vejo risco. É um defeito que ela tem.");
             yield return Line("Nina Marçal", "Nina", "Tá com as duas mãos livres? Ótimo. Aperta aqui. Com força. Nina, prazer.",
@@ -289,7 +289,7 @@ namespace Freyja.Prototype
                 new Topic("A Rita está bem hoje?",
                     "Bateu a porta e largou a casca na mesa. Tá ótima, querido. Tá é fazendo lista de quem tava na rua na hora do grito, e senta em cima pra ninguém ler. Tem medo de achar o pai de alguém ali.",
                     EntryId.JoanaOnRita, when: () => !Lost("Rita Nogueira") && Hunt(EntryId.LuanaOnRita)));
-            yield return Line("Rita Nogueira", "Rita", "Três pessoas, um bote, zero compras. Rita. Eu reparo em tudo.",
+            yield return Line("Rita Nogueira", "Rita", "Três pessoas, um barco, zero compras. Rita. Eu reparo em tudo.",
                 "Você anota tudo? Tudo mesmo?",
                 "Só o preço. O resto fica na cabeça, que é de graça. Tem gente que baixa a voz e esquece que eu tô ali, a dois palmos, com o lápis na mão.",
                 "Quer um truque, zero compras? Para de escrever no meio da frase deles. Na mesma hora começam a escolher as palavras.",

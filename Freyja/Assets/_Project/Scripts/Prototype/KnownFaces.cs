@@ -39,7 +39,7 @@ namespace Freyja.Prototype
         internal static readonly IReadOnlyDictionary<string, string> Notes = new Dictionary<string, string>
         {
             ["Lara"] = "Veio comigo. Ouve até o que as pessoas deixam pela metade. E comenta.",
-            ["Breno"] = "Veio comigo. Foi buscar a amarra quando o bote escapou. Diz que está com fome.",
+            ["Breno"] = "Veio comigo. Foi buscar a amarra quando o barco escapou. Diz que está com fome.",
 
             ["Artur Marçal"] = "Responde pelo cais e confere os desembarques.",
             ["Rosa Marçal"] = "Remenda as redes e separa o pescado.",

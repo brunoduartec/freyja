@@ -13,7 +13,7 @@ namespace Freyja.Prototype
         private const float Snag = 3.3f, LeftSlip = 4.42f, Lost = 4.82f;
         private const float Stroke = 1.22f;
         // Onde o cabo cruza a borda, no eixo do bote.
-        private static readonly Vector3 Gunwale = new Vector3(-.665f, .64f, -.1f);
+        private static readonly Vector3 Gunwale = new Vector3(-1.1f, .85f, .09f);
 
         private readonly Transform oar, boat;
         private readonly SeaSpray spray;

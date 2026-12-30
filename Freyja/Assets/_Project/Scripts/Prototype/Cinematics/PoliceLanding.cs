@@ -16,6 +16,8 @@ namespace Freyja.Prototype.Cinematics
         private Transform nuno;
         private PoliceCast pair;
         private Transform hull, launch, bagL, bagB, motor;
+        private CabinBoat cabin;
+        private CaisCameraRig rig;
         private LineRenderer cord;
         private Material twine;
         private bool night, leaving;
@@ -43,6 +45,7 @@ namespace Freyja.Prototype.Cinematics
         private void Setup(IslandInterfacePanels panels, OpeningSequence opening)
         {
             var dialogue = panels.Dialogue;
+            rig = panels.GetComponent<CaisSessionController>()?.CameraRig;
             HotelActor Person(string name, Animator source, bool female = false)
             {
                 var copy = PoliceCast.Copy(transform, source, name, female);
@@ -58,12 +61,11 @@ namespace Freyja.Prototype.Cinematics
             foreach (var c in Physics.OverlapSphere(At(0, .55f, 0), .38f))
                 if (c.name.StartsWith("pier_corda_de_guarda")) take.Hide(c.transform);
             hull = Boat(opening);
-            motor = PoliceDock.Motor(hull);
-            if (!leaving)
-            {
-                var quilt = Instantiate(Resources.Load<GameObject>("Colcha249"), hull, false);
-                quilt.transform.localPosition = Vector3.zero;
-            }
+            cabin = hull.GetComponentInChildren<CabinBoat>();
+            cabin.Condition(true);
+            cabin.Open(night || leaving ? 0 : 1);
+            cabin.Light(night);
+            motor = cabin.Motor;
             cord = PoliceDock.Cord(gameObject, out twine);
             if (night)
             {
@@ -142,7 +144,18 @@ namespace Freyja.Prototype.Cinematics
             float t = TimeInShot;
             nilo.Focus = Head(t < 6 ? lara : breno);
             nilo.Watch(dt);
-            Tie(At(.08f, .33f, 1.3f), hull.TransformPoint(.42f, .57f, 1.28f));
+            Tie(At(.08f, .33f, 1.3f), hull.TransformPoint(1.06f, .85f, .6f));
+            cabin.Open(Ramp(7.28f, .54f) * (1 - Ramp(11.2f, .58f)));
+            cabin.Light(t < 11.2f);
+            bool inCabin = t >= 11.24f && t < 13.2f;
+            cabin.IlluminateBerths(inCabin);
+            if (inCabin && rig != null)
+            {
+                Vector3 eye = hull.TransformPoint(CabinBoat.BedsideCamera);
+                Vector3 focus = hull.TransformPoint(CabinBoat.BerthFocus);
+                rig.ShowConversation(eye, Quaternion.LookRotation(focus - eye), 80f);
+                rig.Tick(1f);
+            }
             Board(lara, bagL, true, 4.58f, dt);
             Board(breno, bagB, false, 7.25f, dt);
             // Na troca de peso, o amigo no cais se inclina e oferece apoio.
@@ -164,16 +177,19 @@ namespace Freyja.Prototype.Cinematics
             float t = TimeInShot;
             float step = Ramp(start, 1.05f), sit = Ramp(start + 1, .86f);
             float rest = Ramp(first ? 8.65f : 9.55f, 1.62f);
-            float side = first ? -.275f : .275f;
+            float side = first ? -.54f : .54f;
             var foot = Vector3.Lerp(first ? At(1.25f, 0, 3.6f) : At(.44f, 0, 4.5f),
                 first ? At(.66f, 0, .16f) : At(.21f, 0, .49f), Ramp(first ? .35f : 0, 2.95f));
             foot = Vector3.Lerp(foot, At(.12f, 0, first ? -.12f : .14f), Ramp(start - .95f, .9f));
             float help = first ? Ramp(5.18f, .64f) * (1 - Ramp(7.56f, .81f)) : 0;
-            var point = Vector3.Lerp(foot, hull.TransformPoint(Mathf.Lerp(side, .435f, help), .55f, -.24f), step);
-            point.y += Mathf.Sin(step * Mathf.PI) * .38f;
+            var point = Vector3.Lerp(foot, hull.TransformPoint(Mathf.Lerp(side, .88f, help), .21f, -.24f), step);
+            point.y += Mathf.Sin(step * Mathf.PI) * .61f;
+            float enter = Ramp(first ? 8.13f : 9.14f, 1.18f);
+            var doorway = hull.TransformPoint(0, .22f + .39f * Mathf.Sin(enter * Mathf.PI), .98f);
+            point = Vector3.Lerp(point, doorway, enter);
             float yaw = Mathf.Lerp(180, 270, Ramp(2.4f, .95f));
             if (first) yaw += 180 * Ramp(5.25f, .85f);
-            person.Move(point, yaw, dt);
+            person.Move(point, Mathf.LerpAngle(yaw, 0, enter), dt);
             if (!first && t > 5.35f && t < start)
             {
                 person.Play("Crouch", .48f, .9f);
@@ -185,36 +201,22 @@ namespace Freyja.Prototype.Cinematics
             if (!first && step == 0)
             {
                 person.Bend(Chest, 31 * Ramp(3.4f, .68f));
-                person.Reach(false, hull.TransformPoint(.51f, .64f, .72f), Vector3.down, Vector3.left,
+                person.Reach(false, hull.TransformPoint(1.09f, .85f, .72f), Vector3.down, Vector3.left,
                     Ramp(3.6f, .75f) * (1 - Ramp(5.32f, .62f)));
             }
-            var pillow = hull.TransformPoint(side, .795f, .85f);
             var back = person.Bone(Chest).position - person.transform.forward * .19f;
-            bag.SetPositionAndRotation(Vector3.Lerp(back, pillow, sit),
+            bag.SetPositionAndRotation(Vector3.Lerp(back, hull.TransformPoint(side, .28f, 1.06f), sit),
                 Quaternion.Slerp(person.transform.rotation, hull.rotation, sit));
             if (rest <= 0) return;
-            // Girar ao redor do quadril, apoiando a nuca sobre a mochila.
+            CabinBoat.LieDown(person.Body, hull, side, rest);
             var hip = person.Bone(Hips);
-            var pivot = hip.position;
-            var body = person.transform;
-            body.rotation = Quaternion.Slerp(body.rotation, hull.rotation * Quaternion.Euler(90, 0, 0) *
-                Quaternion.Euler(0, 180, 0), rest);
-            body.position += pivot - hip.position;
-            body.position += (pillow + hull.up * .167f - Head(person)) * rest;
             // Mãos sobre o abdome e pernas dentro da borda do casco.
             var stomach = hip.position + hull.up * .19f + hull.forward * .13f;
             for (int sign = -1; sign <= 1; sign += 2)
             {
                 var hand = stomach + hull.right * (.105f * sign);
                 person.Reach(sign < 0, hand, -hull.right * sign, hull.up, rest, 14, 19);
-                var thigh = person.Bone(sign < 0 ? LeftUpperLeg : RightUpperLeg);
-                var ankle = person.Bone(sign < 0 ? LeftFoot : RightFoot);
-                var target = hull.TransformPoint(side + sign * .105f, .856f, -.74f);
-                var turn = Quaternion.FromToRotation(ankle.position - thigh.position, target - thigh.position);
-                thigh.rotation = Quaternion.Slerp(Quaternion.identity, turn, rest) * thigh.rotation;
             }
-            person.Bend(LeftLowerLeg, 15 * rest);
-            person.Bend(RightLowerLeg, 21 * rest);
         }
 
         private void Count()
@@ -356,11 +358,11 @@ namespace Freyja.Prototype.Cinematics
         private void StepOff(HotelActor person, Transform boat, float side, float z, float start, Vector3 end, float dt)
         {
             float go = Ramp(start, 1.04f);
-            var point = boat.TransformPoint(side, boat == hull ? .75f : .61f, z);
+            var point = boat == hull ? boat.TransformPoint(side, .21f, -.21f) : boat.TransformPoint(side, .61f, z);
             float direction = boat == launch ? -1 : 1;
             var edge = At(.25f, 0, boat.position.z - transform.position.z + z * direction);
             if (boat == launch) edge.z = At(0, 0, side < 0 ? 3.33f : 3.95f).z;
-            point = Vector3.Lerp(point, edge, go) + Vector3.up * (.32f * Mathf.Sin(go * Mathf.PI));
+            point = Vector3.Lerp(point, edge, go) + Vector3.up * ((boat == hull ? .65f : .32f) * Mathf.Sin(go * Mathf.PI));
             float walk = Ramp(start + 1, 1.05f);
             person.Move(Vector3.Lerp(point, end, walk), Mathf.Lerp(90, 40, walk), dt);
         }

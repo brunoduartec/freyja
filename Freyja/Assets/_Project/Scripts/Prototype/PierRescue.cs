@@ -39,7 +39,7 @@ namespace Freyja.Prototype
             rig = cameraRig;
             berth = mooring;
             boat = hull;
-            edge = new Vector3(berth.Berth.x + 1.2f, floor, berth.Berth.z + .2f);
+            edge = new Vector3(berth.Berth.x + 1.6f, floor, berth.Berth.z + .2f);
             CinematicActor At(string role, float x, float z, float yaw) =>
                 CinematicTake.Clone(cast[role], Point(x, 0, z), yaw, role, true);
             nilo = At("Nilo", .48f, -.29f, -85);
@@ -180,7 +180,7 @@ namespace Freyja.Prototype
             var position = berth.Berth + new Vector3(-drift * 3.6f, .15f * drift * tug, .25f * drift);
             SeaSwell.Float(boat, position, Quaternion.LookRotation(berth.Heading * Vector3.right),
                 berth.Amplitude, Time.timeSinceLevelLoad);
-            Vector3 bench = boat.TransformPoint(.18f, .61f, .52f);
+            Vector3 bench = boat.TransformPoint(.48f, .604f, .22f);
             Vector3 landing = Point(.29f, 0, .36f);
             float jump = Mathf.Clamp01((elapsed - .32f) / .83f);
             float climb = Mathf.Clamp01((home - .53f) / (Return - .53f));

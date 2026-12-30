@@ -17,6 +17,7 @@ namespace Freyja.Prototype
         private HotelActor hero, lara, breno, woman, officer, partner;
         private Transform door, luggage, boat, gun, cape;
         private OutboardMotor engine;
+        private CabinBoat cabin;
         private PoliceCast police;
         private Quaternion closed;
         private Vector3 origin;
@@ -84,8 +85,10 @@ namespace Freyja.Prototype
             boat.gameObject.SetActive(true);
             foreach (var passenger in boat.GetComponentsInChildren<BoatPassenger>(true))
                 passenger.gameObject.SetActive(false);
-            var shell = boat.Find("Casco");
-            if (shell && shell.TryGetComponent(out MeshFilter skin)) skin.sharedMesh = hull;
+            cabin = boat.GetComponentInChildren<CabinBoat>();
+            cabin.Condition(false);
+            cabin.Open(0);
+            cabin.Light(true);
             // O motor já vem na popa: é o mesmo da tempestade e da ilha.
             engine = boat.GetComponentInChildren<OutboardMotor>();
             engine.Broken = engine.Folded = false;
@@ -166,7 +169,11 @@ namespace Freyja.Prototype
             {
                 if (Crossed(Launch + .19f)) Sound(motor);
                 if (Crossed(Launch + .19f)) engine.Running = true;
-                if (Crossed(Hit)) engine.Hit();
+                if (Crossed(Hit))
+                {
+                    engine.Hit();
+                    cabin.Condition(true);
+                }
                 if (Crossed(Shot)) Sound(gunshot);
                 if (Crossed(Hit)) Sound(impact);
                 Board(dt);

@@ -93,11 +93,11 @@ namespace Freyja.Prototype.Missions
             Talk("Rita Nogueira", "Peguei uma laranja da banca. Quanto devo?",
                 "Já anotei. Laranja, uma. Visitantes, três. Minha mãe viu vocês encharcados e perguntou por que ninguém tinha oferecido a casa. Estou oferecendo. Fica ao lado da padaria.",
                 Bill, () => fromStall && !Campaign.IsDead("Joana Nogueira") && Campaign.Day <= Prototype.Campaign.LastDay);
-            Talk("Nuno Pires", "Alguém de fora viu o nosso bote?",
-                "O barco de mantimentos passou ao largo logo depois da chuva. Da amurada, um deles apontou pro bote de vocês. Isso eu vi. O que eles contam do outro lado, eu não tenho como registrar.",
+            Talk("Nuno Pires", "Alguém de fora viu o nosso barco?",
+                "O barco de mantimentos passou ao largo logo depois da chuva. Da amurada, um deles apontou pro barco de vocês. Isso eu vi. O que eles contam do outro lado, eu não tenho como registrar.",
                 Sighting, () => Campaign.Day == 1 && Dialogue.HasEntry("NextBoat"));
             Talk("Nuno Pires", "Como eles souberam que a gente estava aqui?",
-                "Eu não mandei recado. No dia em que vocês chegaram, o barco de mantimentos passou ao largo e um tripulante apontou pro bote. Se foi ele que contou, não sei.",
+                "Eu não mandei recado. No dia em que vocês chegaram, o barco de mantimentos passou ao largo e um tripulante apontou pro barco. Se foi ele que contou, não sei.",
                 Sighting, () => Campaign.Day > 1 && Campaign.Police.Present && !Dialogue.HasEntry(Sighting));
         }
 
@@ -113,7 +113,7 @@ namespace Freyja.Prototype.Missions
         private void Compare()
         {
             Dialogue.OpenScreen(new PaperScreen("Manhã da chegada · Dia 1", "Todos os nomes riscados na folha de Artur estão nesta conta.",
-                "33 em terra na manhã do Dia 1.", "Trinta da ilha. Três do bote que a tempestade trouxe.", "Caio Marçal, no cais desde cedo.", "Nenhuma partida naquela manhã."));
+                "33 em terra na manhã do Dia 1.", "Trinta da ilha. Três do barco que a tempestade trouxe.", "Caio Marçal, no cais desde cedo.", "Nenhuma partida naquela manhã."));
             Dialogue.Note(Compared, false, "Registro do cais", "Armazém do cais",
                 "Na manhã da chegada, Dia 1, o registro contou 33 em terra. Os nomes que Artur riscou na folha estão na conta, inclusive o de Caio. Ninguém partiu naquela manhã.");
         }

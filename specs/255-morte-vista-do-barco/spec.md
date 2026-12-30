@@ -1,6 +1,6 @@
 # 255 · A morte vista do barco
 
-*30/12/2026 · Bruno aprovou o [modelo do barco](../../Barco255/LEIA-ME.md) na etapa 1. A cena abaixo aguarda aprovação. Revê a [chegada](../246-chegada-sob-chuva/spec.md) e a [morte](../252-possuido-sorteado/spec.md).*
+*30/12/2026 · Bruno aprovou o [modelo do barco](../../Barco255/LEIA-ME.md) na etapa 1. Bruno aprovou a implementação da chegada e pediu o mesmo barco já na fuga do hotel. Revê a [chegada](../246-chegada-sob-chuva/spec.md) e a [morte](../252-possuido-sorteado/spec.md).*
 
 ## A chegada proposta (cerca de 30 s)
 
