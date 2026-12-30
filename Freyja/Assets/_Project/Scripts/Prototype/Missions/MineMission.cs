@@ -7,19 +7,22 @@ using UnityEngine.AI;
 namespace Freyja.Prototype.Missions
 {
     /// <summary>
-    /// M04 · O menino das estações: o dia de Celina no registro, as tábuas da mina, o vagonete da galeria norte e
+    /// M04 · O menino das estações: o dia de Celina no registro, as tábuas da mina, a luz (spec 253), o vagonete da galeria norte e
     /// Joaquim na ilhota. Tábuas e vagonete ficam como foram deixados.
     /// </summary>
     internal sealed class MineMission : CampaignMission
     {
         internal const string Crowbar = "Pe_De_Cabra", PaleEarth = "Terra_Clara";
-        private const string SamePier = "M04_MesmoPier", Lead = "M04", Date = "M04_Data", Register = "M04_Registro", Maura = "M04_Maura", Lizard = "M04_Lagarto", Earth = "M04_Terra";
+        private const string SamePier = "M04_MesmoPier", Lead = "M04", Date = "M04_Data", Register = "M04_Registro", Maura = "M04_Maura", Lizard = "M04_Lagarto", Earth = "M04_Terra",
+            Hut = "M04_Casebre", Nail = "M04_Prego";
         private const int PlankCount = 4;
         private const float RollSpeed = 3.4f, Clearance = 1f;
 
         private static readonly Vector3 Bench = new Vector3(402.3f, 24.36f, 41.3f), Boards = new Vector3(405.93f, 19.3f, 37.9f),
             Inside = new Vector3(405.9f, -23.9f, 40.3f),
-            Book = new Vector3(369.35f, 2.85f, -41.42f), NoteAt = new Vector3(397.95f, -23.94f, 23.55f), Islet = new Vector3(399.7f, 3.29f, 93.9f);
+            Book = new Vector3(369.35f, 2.85f, -41.42f), NoteAt = new Vector3(397.95f, -23.94f, 23.55f), Islet = new Vector3(399.7f, 3.29f, 93.9f),
+            // No chão, ao pé do poste dos vagonetes.
+            LightLever = new Vector3(392.7f, -24f, 21.3f);
 
         // Trilhos da junção norte, no piso das escoras. O vagonete para em H; os dois desvios escolhem o fim.
         private const float Floor = -24f;
@@ -38,14 +41,22 @@ namespace Freyja.Prototype.Missions
         private GameObject crowbar, wagon, blocker;
         private GrutaDaMina mine;
         private readonly Transform[] levers = new Transform[2];
+        private Transform lightBar;
+        private Quaternion lightRest;
         private readonly bool[] turned = new bool[2];
         private readonly List<(Transform Arrow, int Route)> arrows = new List<(Transform, int)>();
         private int planks = PlankCount;
-        private bool upright, rolling, sided, warned, triedBoards, heardMaura, earthTaken, peeked;
+        private bool upright, rolling, sided, warned, triedBoards, heardMaura, earthTaken, peeked, toldDark;
         private float nextLook;
 
         internal bool MineOpen => planks == 0;
         internal bool NorthOpen => sided;
+        /// <summary>Os lampiões da mina estão acesos.</summary>
+        internal bool Lit => mine == null || mine.Acesa;
+        // A planta vem no chapéu de Tomás e diz qual das alavancas é a da luz.
+        private bool HasPlan => Dialogue.HasEntry(IslandDialogue.MinePlan);
+        /// <summary>O que Lara e Breno dizem diante da boca da mina, enquanto o caminho até Joaquim não abre.</summary>
+        internal CompanionHints.Hint MouthHint => enabled && !sided && Near(Boards, 14f) ? HintFor(Lead) : null;
 
         protected override void Prepare()
         {
@@ -60,15 +71,18 @@ namespace Freyja.Prototype.Missions
             }
             NailBoards();
             Close(true);
+            mine.Apagar();
 
             crowbar = Item(Crowbar, "Pé de cabra", "Pegar o pé de cabra", Bench, 24f, "Pé de cabra: solta tábuas e endireita o que tombou.",
                 "Metal", after: Follow, range: 2f, scale: 1.25f);
             Spot(Boards, 2.3f, BoardsLabel, PullPlank, reaching: true).Thing = () => MineOpen ? null : boards[planks - 1];
             Spot(Inside, 2f, BoardsLabel, PullPlank, reaching: true);
             Spot(Book, 1.9f, () => Board.Get<LureMission>().ToCompare ? null : "Ler o registro antigo", ReadRegister).Thing = () => Dialogue.UsePropNear(Book);
+            Spot(Bench, 2f, () => Dialogue.Has(Crowbar) && !HasPlan && !Dialogue.HasEntry(Nail) ? "Examinar a bancada" : null, FindNail, reaching: true);
             Transform note = Board.Locate("Pista_Nota_do_Mineiro");
             Spot(NoteAt, 1.8f, () => "Ler a nota do mineiro", ReadNote, reaching: true).Thing = () => note;
             LayTracks();
+            LayLight();
             PrepareTalk();
         }
 
@@ -76,6 +90,14 @@ namespace Freyja.Prototype.Missions
 
         private void PrepareTalk()
         {
+            Talk("Elisa Neves", "Como eu chego ao casebre do Joaquim?",
+                "Ele mora na ilhota, no meio das mudas, de teimoso. Barco não encosta lá, meu filho. O caminho é por dentro da mina, e pregaram tábua na boca. Procura um ferro na oficina em ruínas. Ele tem uma história de lagarto rosa. Eu mandei comer.",
+                Hut, () => Dialogue.HasEntry("VillageBelief") || Campaign.Day >= 2, () =>
+                {
+                    Dialogue.Reveal("Ilhota");
+                    Dialogue.Reveal("Entrada da mina");
+                    Follow();
+                });
             Talk("Rosa Marçal", "A Celina deixou a rede daquele jeito em que dia?",
                 "Antes de clarear, um barco encostou. Uma mulher pediu socorro. Depois ouvi o galo. Pra mim foi aquele canto que levou a Celina. A data tá no registro do cais. Eu abro peixe, criatura. Aquele livro eu nunca abri.",
                 Date, () => Dialogue.HasEntry("Celina"), Follow);
@@ -121,13 +143,19 @@ namespace Freyja.Prototype.Missions
                 : earth ? read ? "Contar a Joaquim o que diz o registro da manhã de Celina." : dated ? "No Armazém do cais, procurar no registro o dia de Celina."
                     : "Perguntar a Rosa quando Celina parou a rede."
                 : sided ? "Seguir a galeria norte da mina até a ilhota e falar com Joaquim."
+                : MineOpen && !Lit ? HasPlan ? "Na mina, puxar a alavanca da luz. A planta a marca junto dos vagonetes."
+                    : Dialogue.Has(CrabHunt.HatId) ? "Na bolsa, examinar o papel dobrado na fita do chapéu."
+                    : Dialogue.HasEntry(Nail) ? "Achar a criança que levou o chapéu da oficina dos mineiros."
+                    : "A mina está às escuras. Descobrir onde se acende a luz."
                 : MineOpen ? "Na mina, seguir os vagonetes, a placa e as Três Escoras. A galeria do norte vai para a ilhota."
                 : Dialogue.Has(Crowbar) ? "Soltar as tábuas da mina com o pé de cabra. A boca fica na encosta, abaixo da oficina em ruínas."
                 : read ? "Joaquim, na ilhota, lembra desse tempo. O caminho é pela mina. Procurar uma alavanca na oficina em ruínas."
                 : dated ? "No Armazém do cais, procurar no registro o dia de Celina."
                 : triedBoards ? "As tábuas que fecham a mina pedem uma alavanca."
                 // A mina é o único caminho até Joaquim, e sem ele não há festa.
-                : Campaign.Day >= 2 ? "Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas." : null;
+                : Campaign.Day >= 2 ? "Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas."
+                : Dialogue.HasEntry(Hut) ? "Joaquim mora na ilhota. O caminho é pela mina, na encosta, fechada com tábuas. Procurar um ferro na oficina em ruínas."
+                : Dialogue.HasEntry("VillageBelief") && !Dialogue.HasEntry("LizardCalms") ? "Perguntar a Elisa Neves como se chega ao casebre de Joaquim, na ilhota." : null;
             Dialogue.SetLead(Lead, next);
         }
 
@@ -135,13 +163,75 @@ namespace Freyja.Prototype.Missions
         {
             if (lead != Lead) return null;
             if (sided) return CompanionHints.Make("M04-ilhota", CompanionHints.Says("Breno", "O caminho do norte tá livre. A gente fica aqui fora, vigiando o sol. Difícil."));
+            if (MineOpen && !Lit)
+                return HasPlan ? CompanionHints.Make("M04-luz", CompanionHints.Says("Lara", "A planta marca a alavanca da luz junto dos vagonetes. Vai devagar, gênio."),
+                        CompanionHints.Says("Breno", "Vagonete fica no trilho. Se topar com um, é ali. De preferência com a canela."))
+                    : Dialogue.Has(CrabHunt.HatId) ? CompanionHints.Make("M04-chapeu", CompanionHints.Says("Lara", "Tem papel na fita desse chapéu. Abre a bolsa e lê."),
+                        CompanionHints.Says("Breno", "Chapéu de mineiro, papel de mineiro. Eu leria antes de entrar."))
+                    : CompanionHints.Make("M04-escuro", CompanionHints.Says("Lara", "O Tomás anda de chapéu de mineiro lá na praia. Tem papel na fita."),
+                        CompanionHints.Says("Breno", "Tá um breu aí dentro, Nilão. Mineiro nenhum trabalhava assim. Tem luz em algum canto."));
             if (MineOpen) return CompanionHints.Make("M04-mina", CompanionHints.Says("Lara", "A mina abriu. Segue os vagonetes e a placa. A gente guarda a saída. E volta, tá?"),
                 CompanionHints.Says("Breno", "Vagonete anda sozinho se o trilho deixa. Olha as setas. E sai da frente."));
             if (Dialogue.Has(Crowbar)) return CompanionHints.Make("M04-tabuas", CompanionHints.Says("Breno", "Com esse ferro, as tábuas da mina saem fácil. É logo abaixo da ruína, Nilão."));
-            if (Dialogue.HasEntry(Register) || !Dialogue.HasEntry(Date))
+            if (Dialogue.HasEntry(Register) || !Dialogue.HasEntry(Date) || Near(Boards, 14f))
                 return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas, lá na encosta, tem ferramenta. Caindo aos pedaços, tipo o Breno."),
                     CompanionHints.Says("Breno", "Tábua pregada não sai com a mão. Eu tentei. Tem que ser com ferro."));
             return CompanionHints.Make("M04-registro", CompanionHints.Says("Lara", "O registro fica no armazém do cais. A Rosa lembra do dia. Falta a página, gênio."));
+        }
+
+        // A luz
+
+        private void LayLight()
+        {
+            float turn = Turn(On(390.2f, 21.2f) - LightLever);
+            GameObject stand = Put("Alavanca_Base", LightLever, turn);
+            stand.AddComponent<BoxCollider>();
+            mine.Acrescentar(stand, false);
+            GameObject bar = Put("Alavanca_Haste", LightLever + Vector3.up * .34f, turn);
+            mine.Acrescentar(bar, false);
+            lightBar = bar.transform;
+            lightRest = lightBar.rotation;
+            lightBar.rotation = lightRest * Quaternion.Euler(0f, 0f, 34f);
+            Spot(LightLever + Vector3.up * .8f, 1.8f, () => Lit ? null : HasPlan ? "Acender a luz" : "Tatear a alavanca", PullLight, reaching: true).Thing = () => lightBar;
+        }
+
+        private void PullLight()
+        {
+            if (!HasPlan)
+            {
+                Dialogue.Tell("Uma alavanca. No escuro, não sei o que ela solta. Sem uma planta, não puxo.");
+                return;
+            }
+            LightUp();
+        }
+
+        private void LightUp()
+        {
+            if (Lit) return;
+            MissionBoard.Sound("Alavanca");
+            StartCoroutine(Swing(lightBar, lightRest * Quaternion.Euler(0f, 0f, -34f)));
+            mine.Acender(LightLever);
+            MissionBoard.Sound("Lampiao_Acender");
+            Board.Win("A mina acendeu", "Os lampiões mostram o caminho até a ilhota", LightLever);
+            Point();
+            Follow();
+        }
+
+        private void FindNail()
+        {
+            Dialogue.Note(Nail, false, "Prego na parede", "Oficina em ruínas",
+                "Na oficina dos mineiros há um prego vazio com a palavra “planta”. Na poeira ficaram a marca de um chapéu e pegadas de criança.");
+            Dialogue.Tell("Um prego vazio, escrito “planta”. Alguém levou o chapéu que ficava aqui.");
+            Follow();
+        }
+
+        // Sem chapéu nem luz, a primeira passada no escuro diz o que falta.
+        private void NoticeDark()
+        {
+            if (toldDark || Lit || !mine.Dentro) return;
+            toldDark = true;
+            Dialogue.Tell(HasPlan ? "Um breu. A planta marca a alavanca da luz junto dos vagonetes." : "Um breu. Sem um mapa da mina, não acho nem onde se acende a luz.");
+            Follow();
         }
 
         // As tábuas
@@ -236,9 +326,17 @@ namespace Freyja.Prototype.Missions
 
         // O vagonete
 
-        private void ReadNote() => Dialogue.OpenScreen(new PaperScreen("Nota do mineiro", null,
+        private void ReadNote()
+        {
+            if (!Lit)
+            {
+                Dialogue.Tell("Tem um papel aqui. Sem luz, não leio nada.");
+                return;
+            }
+            Dialogue.OpenScreen(new PaperScreen("Nota do mineiro", null,
             "O vagonete tombou outra vez na boca da galeria norte.", "Endireitar com o ferro e soltar. Ele desce sozinho e vai para onde os dois desvios mandarem.",
             "Contra um batente, ele bate e volta.", "O recuo é o trilho curto, rente à parede, ao lado da escada. Lá ele para, e a gente passa."));
+        }
 
         private void LayTracks()
         {
@@ -306,7 +404,7 @@ namespace Freyja.Prototype.Missions
             levers[index] = bar.transform;
             Quaternion rest = bar.transform.rotation;
             bar.transform.rotation = rest * Quaternion.Euler(0f, 0f, 34f);
-            MissionSpot lever = Spot(place + Vector3.up * .8f, 1.7f, () => sided ? null : label, () =>
+            MissionSpot lever = Spot(place + Vector3.up * .8f, 1.7f, () => sided || !Lit ? null : label, () =>
             {
                 if (rolling)
                 {
@@ -335,11 +433,11 @@ namespace Freyja.Prototype.Missions
         // Só a rota escolhida fica com setas.
         private void Point()
         {
-            foreach ((Transform arrow, int route) in arrows) arrow.gameObject.SetActive(!sided && route == Route);
+            foreach ((Transform arrow, int route) in arrows) arrow.gameObject.SetActive(!sided && Lit && route == Route);
             mine.RefazerContorno();
         }
 
-        private string WagonLabel() => sided || rolling ? null : !upright ? Dialogue.Has(Crowbar) ? "Endireitar o vagonete" : "Examinar o vagonete" : "Soltar o vagonete";
+        private string WagonLabel() => sided || rolling ? null : !Lit ? "Tatear o vagonete" : !upright ? Dialogue.Has(Crowbar) ? "Endireitar o vagonete" : "Examinar o vagonete" : "Soltar o vagonete";
 
         private void Tip()
         {
@@ -348,6 +446,11 @@ namespace Freyja.Prototype.Missions
 
         private void PushWagon()
         {
+            if (!Lit)
+            {
+                Dialogue.Tell("Um vagonete tombado fecha a galeria. No escuro não vejo os trilhos. Preciso de luz.");
+                return;
+            }
             if (!upright)
             {
                 if (!Dialogue.Has(Crowbar))
@@ -489,7 +592,9 @@ namespace Freyja.Prototype.Missions
         private void Update()
         {
             Peek();
-            if ((earthTaken && heardMaura || !MineOpen && Campaign.Day >= 2) && Time.time >= nextLook)
+            NoticeDark();
+            // A conversa com Dalva, o chapéu e a planta mudam o próximo passo fora daqui.
+            if ((earthTaken && heardMaura || !Lit) && Time.time >= nextLook)
             {
                 nextLook = Time.time + 2f;
                 Follow();
@@ -521,9 +626,11 @@ namespace Freyja.Prototype.Missions
                     crowbar.SetActive(false);
                     while (!MineOpen) PullPlank();
                 });
+                yield return ("M04: luz da mina", LightUp);
                 yield return ("M04: galeria norte livre", () =>
                 {
                     if (sided) return;
+                    LightUp();
                     upright = turned[0] = turned[1] = true;
                     StartCoroutine(Roll());
                 });

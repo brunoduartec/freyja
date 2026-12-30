@@ -64,6 +64,72 @@ namespace Freyja.Prototype
         public bool Dentro { get; private set; }
         public int NivelAtual { get; private set; } = 1;
 
+        // Spec 253: a mina abre às escuras. Sem os lampiões restam as duas saídas, os cristais do lago e um palmo em volta de Nilo.
+        const float PassoDaLuz = .11f, TempoDoLampiao = .5f, UltimoLampiao = 9f, Penumbra = .16f;
+        [Header("Às escuras (spec 253)")]
+        public float alcanceNoEscuro = 2.3f;
+        public float forcaNoEscuro = .30f;
+
+        /// <summary>Os lampiões foram acesos. Quem apaga a mina é a M04, ao começar a partida.</summary>
+        internal bool Acesa { get; private set; } = true;
+        float acesaEm = -1000f;
+        Vector3 alavanca;
+        readonly List<(Renderer Peca, int Material, Color Cor, Color Brilho)> vidros = new List<(Renderer, int, Color, Color)>();
+        MaterialPropertyBlock tinta;
+        bool vidrosProntos;
+
+        internal void Apagar()
+        {
+            Acesa = false;
+            vidrosProntos = false;
+        }
+
+        /// <summary>Os lampiões acendem um a um, a partir da alavanca.</summary>
+        internal void Acender(Vector3 daqui)
+        {
+            if (Acesa) return;
+            Acesa = true;
+            acesaEm = Time.time;
+            alavanca = daqui;
+            vidrosProntos = false;
+        }
+
+        /// <summary>Quanto um lampião já acendeu, pela distância até a alavanca.</summary>
+        internal static float Chama(float segundos, float distancia) =>
+            Mathf.Clamp01((segundos - Mathf.Min(distancia * PassoDaLuz, UltimoLampiao - TempoDoLampiao)) / TempoDoLampiao);
+
+        float ChamaEm(Vector3 lugar) => Acesa ? Chama(Time.time - acesaEm, Vector3.Distance(lugar, alavanca)) : 0f;
+        float Clareou => Acesa ? Mathf.Clamp01((Time.time - acesaEm) / UltimoLampiao) : 0f;
+
+        // O vidro dos lampiões brilha pelo material: apagado, fica escuro junto com a luz.
+        void Vidros()
+        {
+            if (vidrosProntos) return;
+            if (tinta == null)
+            {
+                tinta = new MaterialPropertyBlock();
+                foreach (GameObject nivel in new[] { nivelDasEscoras, nivelDoLago })
+                    if (nivel)
+                        foreach (Renderer r in nivel.GetComponentsInChildren<Renderer>(true))
+                        {
+                            Material[] ms = r.sharedMaterials;
+                            for (int i = 0; i < ms.Length; i++)
+                                if (ms[i] && ms[i].name.Contains("Vidro_Ambar") && ms[i].HasProperty(Emissao))
+                                    vidros.Add((r, i, ms[i].color, ms[i].GetColor(Emissao)));
+                        }
+            }
+            foreach (var (peca, material, cor, brilho) in vidros)
+            {
+                if (!peca) continue;
+                float chama = ChamaEm(peca.bounds.center);
+                tinta.Clear();
+                tinta.SetColor(CorDoVidro, Color.Lerp(cor * .12f, cor, chama));
+                tinta.SetColor(Emissao, brilho * chama);
+                peca.SetPropertyBlock(tinta, material);
+            }
+            vidrosProntos = !Acesa || Time.time - acesaEm > UltimoLampiao;
+        }
+
         static readonly int Pos = Shader.PropertyToID("_GrutaPos"), Cor = Shader.PropertyToID("_GrutaCor"),
             Quantas = Shader.PropertyToID("_GrutaQuantas"), Nivel = Shader.PropertyToID("_GrutaNivel"),
             Agua = Shader.PropertyToID("_GrutaAgua"), Amb1 = Shader.PropertyToID("_GrutaAmbiente1"),
@@ -71,7 +137,7 @@ namespace Freyja.Prototype
             Pulso = Shader.PropertyToID("_GrutaPulso"), Caustica = Shader.PropertyToID("_GrutaCaustica"),
             Mapa = Shader.PropertyToID("_GrutaMapa"), MapaLago = Shader.PropertyToID("_GrutaMapaLago"),
             Queda = Shader.PropertyToID("_GrutaQueda"), Mina = Shader.PropertyToID("_FreyjaMina"),
-            Dia = Shader.PropertyToID("_GrutaDia");
+            Dia = Shader.PropertyToID("_GrutaDia"), Emissao = Shader.PropertyToID("_EmissionColor"), CorDoVidro = Shader.PropertyToID("_Color");
 
         readonly Vector4[] posicoes = new Vector4[MaximoDeLuzes], cores = new Vector4[MaximoDeLuzes];
         readonly List<int> proximas = new List<int>();
@@ -137,6 +203,7 @@ namespace Freyja.Prototype
 
             Ambiente();
             Iluminar();
+            Vidros();
             Enquadrar(local);
         }
 
@@ -248,9 +315,10 @@ namespace Freyja.Prototype
         {
             Mascara();
             Contorno();
+            float geral = Mathf.Lerp(Penumbra, 1f, Clareou);
             RenderSettings.ambientMode = RenderSettings.ambientMode == AmbientMode.Skybox ? AmbientMode.Trilight : RenderSettings.ambientMode;
             RenderSettings.ambientSkyColor = RenderSettings.ambientEquatorColor = RenderSettings.ambientGroundColor =
-                RenderSettings.ambientLight = ambienteObjetos;
+                RenderSettings.ambientLight = ambienteObjetos * geral;
             RenderSettings.fog = false;
             if (sol) sol.intensity = 0f;
             camera.backgroundColor = escuro;
@@ -260,8 +328,8 @@ namespace Freyja.Prototype
             claridade = Mathf.Lerp(.12f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(5f, 7f, h)) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(19.5f, 17.5f, h)));
             Shader.SetGlobalFloat(Dia, claridade);
             Shader.SetGlobalVector(Nivel, new Vector4(mostra1, mostra2, 0f, 0f));
-            Shader.SetGlobalColor(Amb1, ambienteEscoras);
-            Shader.SetGlobalColor(Amb2, ambienteLago);
+            Shader.SetGlobalColor(Amb1, ambienteEscoras * geral);
+            Shader.SetGlobalColor(Amb2, ambienteLago * geral);
             Shader.SetGlobalColor(Caustica, caustica);
             Shader.SetGlobalVector(Pulso, new Vector4(pulsacao, 0f, 0f, 0f));
             Vector3 peito = jogador.transform.position + Vector3.up;
@@ -286,8 +354,8 @@ namespace Freyja.Prototype
             if (LuzDeMina.jogadorTemLanterna)
             {
                 Vector3 mao = centro + new Vector3(0f, 1.7f, 0f);
-                posicoes[n] = new Vector4(mao.x, mao.y, mao.z, alcanceDaLanterna);
-                cores[n++] = Linear(corDaLanterna, forcaDaLanterna);
+                posicoes[n] = new Vector4(mao.x, mao.y, mao.z, Mathf.Lerp(alcanceNoEscuro, alcanceDaLanterna, Clareou));
+                cores[n++] = Linear(corDaLanterna, Mathf.Lerp(forcaNoEscuro, forcaDaLanterna, Clareou));
             }
             int real = 0;
             foreach (int i in proximas)
@@ -297,6 +365,7 @@ namespace Freyja.Prototype
                 if (l.tipo == "dia") l.cor = Color.Lerp(Luar, l.cor, claridade);
                 float vida = Vida(l, i), nivel = l.nivel == 1 ? mostra1 : mostra2;
                 Vector3 p = transform.TransformPoint(l.posicao);
+                if (l.tipo == "lampiao") vida *= ChamaEm(p);
                 posicoes[n] = new Vector4(p.x, p.y, p.z, l.alcance);
                 cores[n++] = Linear(l.cor, l.forca * vida * nivel);
                 if (real >= LuzesReais || l.tipo == "teto") continue;

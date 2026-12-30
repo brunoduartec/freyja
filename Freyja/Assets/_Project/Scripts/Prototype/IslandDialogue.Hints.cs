@@ -52,6 +52,8 @@ namespace Freyja.Prototype
             ArturBack = Freed("Artur Marçal"),
             RosaAfterCure = Knows(EntryId.RosaAfterCure),
             PatrolNear = cinematics != null && cinematics.PatrolWithin(player.position, 24f),
+            Nearby = Missions != null ? Missions.Get<MineMission>()?.MouthHint : null,
+            AskJoaquim = Knows(EntryId.VillageBelief) && !Knows(EntryId.LizardCalms),
             Lead = LatestSharedLead.Text,
             Own = Missions != null ? Missions.HintFor(LatestSharedLead.Id) : null
         };

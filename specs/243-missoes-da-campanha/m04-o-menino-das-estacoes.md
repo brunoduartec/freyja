@@ -7,7 +7,7 @@
 ## O que o jogador faz
 
 1. Examina a rede de Celina e pergunta a Rosa por que ela ficou por terminar. Com a data, consulta o registro do cais e confere quem estava a bordo e quem estava em terra.
-2. A divergência leva a Joaquim. Na oficina em ruínas, Nilo pega o **pé de cabra** e solta as tábuas que fecham a mina. A planta do [chapéu de Tomás](caranguejos.md) ajuda e não é exigida.
+2. A divergência leva a Joaquim. Na oficina em ruínas, Nilo pega o **pé de cabra** e solta as tábuas que fecham a mina. Dentro está escuro. A planta do [chapéu de Tomás](caranguejos.md) mostra onde acender a luz ([253](../253-casebre-e-mina-escura/spec.md)).
 3. **Dungeon.** Lara e Breno esperam na entrada. Nilo se orienta pelos vagonetes, pela placa e pelas Três Escoras. Um caminho errado volta a um marco conhecido. Um vagonete tombado no trilho fecha a galeria norte. Para passar, Nilo acerta dois desvios do trilho e o empurra até o recuo. Junto à placa há a nota de um mineiro.
 4. Na ilhota, Joaquim conta que Maura ajudou a vila. Ele guarda terra em vasos e mostra a **terra clara**, que só existe onde passa a água da cisterna.
 5. Do dia 2 em diante, na enseada, observa André remar e voltar ao mesmo píer (C08).
@@ -19,6 +19,6 @@ O caminho até a ilhota fica aberto pelo resto da partida. O caderno guarda a co
 ## Aceite
 
 - Rede, registro e Rosa bastam para concluir quem estava em terra. A travessia da mina acrescenta o relato sobre Maura.
-- Percorrer a mina com e sem a planta, sair no meio e voltar. Tábuas e vagonete continuam como foram deixados, e o vagonete nunca prende o jogador.
+- Entrar na mina sem a planta, sair e voltar com ela. Sem luz, o vagonete não se move. Tábuas, luz e vagonete continuam como foram deixados, e o vagonete nunca prende o jogador.
 - A autoria da tempestade continua reservada para a revelação tardia. [Cânone](../../docs/canon/decisoes-v0.7.3.md)
 - Nenhuma cura depende de entrar na mina.

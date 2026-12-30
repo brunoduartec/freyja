@@ -1,6 +1,8 @@
 # GDD — Freyja
 
-*Versão 0.7.6 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+*Versão 0.7.7 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+
+**Changelog v0.7.7 (2026-12-29, spec 253; `docs/canon/decisoes-v0.7.7.md`).** A vila aponta o casebre de Joaquim. A mina abre só com o pé de cabra e está às escuras. O mapa no chapéu de Tomás mostra onde se acende a luz.
 
 **Changelog v0.7.6 (2026-12-29, spec 252; `docs/canon/decisoes-v0.7.6.md`).** Um marinheiro morre na madrugada em que os três chegam, antes do primeiro galo. O possuído do Dia 1 é sorteado a cada partida entre Artur, Rosa, Nuno e Rita. Luana e Ivo seguem fixos nos dias 2 e 3.
 
@@ -108,7 +110,11 @@ Regras da spec 245, no código desde 29/12 e **ainda sem Play Mode**.
 
 Decisão do Bruno em 24/12: toda missão da campanha pede uma ação, um item, uma dungeon ou um desafio. Falhar permite tentar de novo na hora e não tira item. O único prazo definitivo é o pôr do sol das curas e da festa. Vencer dá acesso, ferramenta ou pista, e o jogo nunca diz quem está possuído. Fichas e estado na [spec 243](specs/243-missoes-da-campanha/spec.md).
 
-Fatos aprovados junto: o recibo dos Seixas está atrás da pedra clara da cisterna, a segunda boca liga a cisterna ao andar das bombas da gruta, a mina fica fechada até o pé de cabra e o barco amanhece consertado no quarto dia.
+Fatos aprovados junto: o recibo dos Seixas está atrás da pedra clara da cisterna, a segunda boca liga a cisterna ao andar das bombas da gruta, a mina fica fechada até o pé de cabra, às escuras até alguém acender a luz, e o barco amanhece consertado no quarto dia.
+
+### O caminho até Joaquim
+
+Decisão do Bruno em 29/12 ([v0.7.7](docs/canon/decisoes-v0.7.7.md), [spec 253](specs/253-casebre-e-mina-escura/spec.md)). Joaquim conhece o lagarto rosa e mora na ilhota, que só se alcança pela mina. Dalva cita Joaquim e manda falar com Elisa, que explica o caminho. O pé de cabra da oficina em ruínas solta as tábuas. Dentro está tudo escuro. O mapa no chapéu de Tomás marca a alavanca da luz, junto dos vagonetes. Com os lampiões acesos, Nilo consegue mover o vagonete que fecha a galeria da ilhota. A cura do dia não depende desse caminho.
 
 ### A dupla do continente
 
@@ -132,7 +138,7 @@ Um gatilho narrativo, ainda a definir, muda a rotina de um menino. Ele passa a a
 
 A planta da [gruta](specs/235-dungeon-da-mina/spec.md) vem no chapéu. Tomás conta que o achou na oficina em ruínas.
 
-A [proposta da gruta](specs/235-dungeon-da-mina/spec.md) ainda descreve a planta na oficina em ruínas. Ao retomar a implementação, alinhar a obtenção do mapa à missão.
+Sem o mapa, a mina fica às escuras. Na oficina, um prego vazio e pegadas de criança levam a Tomás.
 
 ## Mapa e elenco
 
@@ -350,7 +356,7 @@ A primeira versão passa quando o jogador encontra o largo a pé, reconhece os p
 - Estado civil de Joaquim e Elisa: ele vive sozinho na casa da ilhota e as cenas de Elisa na Lore precisam de revisão.
 - Contagem de casas: o GDD fala em 12 casas, mas com a casa do Joaquim na ilhota a ilha v3 tem 13 casas ocupadas. Falta decidir a conta e conferir se as agendas do Joaquim funcionam do outro lado do túnel (ver `docs/canon/decisoes-v0.7.2.md`).
 - Plataformas, controles finais, versão do Unity e configuração final de renderização.
-- Mina (183): só entrar com uma lanterna achada pelo jogador e galerias com bifurcações mostradas no mapa. Ideia não aprovada; ver `specs/backlog/lanterna-e-galerias-da-mina/spec.md`. Por ora o túnel é reto e escuro.
+- Mina: a lanterna de mão (183) deu lugar à luz que se acende pelo mapa (v0.7.7).
 
 ## Referências do projeto
 

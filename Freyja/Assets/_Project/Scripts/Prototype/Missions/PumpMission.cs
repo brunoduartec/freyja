@@ -430,6 +430,7 @@ namespace Freyja.Prototype.Missions
                 : Dialogue.HasEntry(SecondMouth) || told ? cleared && Dry(level) ? "Seguir o ramal seco até o canal antigo."
                     : Dry(level) ? "Derrubar a barreira e entrar no ramal seco."
                     : !MineOpen ? "A segunda boca fica no fundo da mina. Soltar as tábuas da entrada com uma alavanca."
+                    : !Board.Get<MineMission>().Lit ? "O fundo da mina está às escuras. Primeiro, achar onde se acende a luz."
                     : !Dialogue.Has(SluiceMission.Crank) ? "Os registros da bomba pedem manivela. Procurar na bancada do galpão do cais."
                     : "No fundo da mina, levar a água da entrada até o fundo do ramal, com os registros e a bomba."
                 : order ? "Perguntar a Osvaldo ou a Nina por onde a água passava antes."
@@ -439,7 +440,7 @@ namespace Freyja.Prototype.Missions
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
             : Dialogue.HasEntry(Canal) ? CompanionHints.Make("M06-canal", CompanionHints.Says("Lara", "O Joaquim conheceu a Maura. Conta você, Nilo. E sem gracinha."))
-            : Dialogue.Has(SluiceMission.Crank) && MineOpen ? CompanionHints.Make("M06-bomba", CompanionHints.Says("Breno", "A bomba tira de um trecho e joga no seguinte. Começa pela entrada. Eu torço no seco."),
+            : Dialogue.Has(SluiceMission.Crank) && MineOpen && Board.Get<MineMission>().Lit ? CompanionHints.Make("M06-bomba", CompanionHints.Says("Breno", "A bomba tira de um trecho e joga no seguinte. Começa pela entrada. Eu torço no seco."),
                 CompanionHints.Says("Lara", "Tá vendo o risco dourado na régua? É ali que a água tem que parar. Ali, gênio."))
             : CompanionHints.Make("M06-papel", CompanionHints.Says("Lara", "Dois furos, papel de maço. Bota um em cima do outro. Se bater, era o mesmo."));
 

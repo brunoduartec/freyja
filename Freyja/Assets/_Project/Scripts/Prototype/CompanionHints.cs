@@ -64,6 +64,10 @@ namespace Freyja.Prototype
             public bool ArturBack;
             /// <summary>Os dois policiais andam por perto (spec 249).</summary>
             public bool PatrolNear;
+            /// <summary>Diante da mina, a dica é dela, mesmo no meio da busca do primeiro dia (spec 253).</summary>
+            public Hint Nearby;
+            /// <summary>Dalva já falou de Joaquim, e ele ainda não contou o que sabe.</summary>
+            public bool AskJoaquim;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
             public string Lead;
             /// <summary>Dica própria da missão que deixou esse passo, ou nulo.</summary>
@@ -77,12 +81,19 @@ namespace Freyja.Prototype
         private static readonly Hint Patrol = new Hint("patrulha", Says(Breno, "Dá a volta por trás de uma casa. Porta amiga também serve."), true,
             Says(Lara, "Enquanto eles perguntam, olham para quem responde."), Says(Breno, "Se um apontar, a gente recua antes de correr."));
 
+        private static readonly Line AboutJoaquim = Says(Lara, "O Joaquim da ilhota entende de bicho. A Elisa sabe o caminho.");
+
         internal static Hint For(in Known known)
         {
             if (known.PatrolNear) return Patrol;
             if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch, known.Nuno);
+            if (known.Nearby != null) return known.Nearby;
             if (known.FirstDay && !known.Carrying && !known.Cured && !known.Escaped && known.Garden != null) return known.Garden;
-            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) return OnSearch(SearchStage(known), known.ArturBack);
+            if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) 
+            {
+                Hint search = OnSearch(SearchStage(known), known.ArturBack);
+                return known.AskJoaquim && !known.Cured ? new Hint(search.Key, search.Direction, search.Quiet, AboutJoaquim, search.Remarks[0]) : search;
+            }
             if (known.Own != null) return known.Own;
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno. Dá pra ler até daqui."));

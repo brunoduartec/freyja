@@ -6,7 +6,8 @@ namespace Freyja.Prototype
     // Falas, próximos passos e recompensa da missão dos caranguejos (spec 243). As regras ficam em CrabHunt.
     public sealed partial class IslandDialogue
     {
-        private const string CrabLead = "caranguejos", MineLead = "mina", MinePlan = "PlantaMina";
+        private const string CrabLead = "caranguejos", MineLead = "mina";
+        internal const string MinePlan = "PlantaMina";
         private const string Beach = "Praia";
 
         private bool readingPlan;
@@ -112,7 +113,7 @@ namespace Freyja.Prototype
         {
             OpenPlan();
             if (!RegisterObservedClue(MinePlan, "Papel na fita do chapéu", FindNearestLandmark(player.position).Name,
-                    "“Planta dos Mineiros”: galerias em dois níveis. A entrada fica na encosta. Um trecho está sem levantamento.")) return;
+                    "“Planta dos Mineiros”: galerias em dois níveis. A entrada fica na encosta. Junto dos vagonetes alguém marcou “alavanca da luz”. Um trecho está sem levantamento.")) return;
             NamePlace(Mine);
             LeadToCrabs(null);
             if (Crabs == null || !Crabs.MineVisited) AddLead(MineLead, "Procure a entrada da mina na encosta.");
