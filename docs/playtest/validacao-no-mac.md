@@ -6,7 +6,7 @@
 
 1. Atualizar a `main`, abrir o projeto e esperar a importação.
 2. Console sem erro novo. Se houver, anotar arquivo e linha e parar aqui.
-3. EditMode, filtro `Freyja.Prototype.Tests`. Na nuvem, 185 testes passam, nenhum falha e 159 só rodam no Editor. Esses 159 são a novidade.
+3. EditMode, filtro `Freyja.Prototype.Tests`. Na nuvem, 200 testes passam, nenhum falha e 159 só rodam no Editor. Esses 159 são a novidade.
 
 ## 2. Abertura (252)
 
@@ -63,7 +63,17 @@ b. À mão, sair para o título e usar `Continuar` em cada ponto. Tudo deve esta
 
 c. `Novo jogo` com partida guardada pede confirmação, e o fim da história apaga o arquivo.
 
-## 8. Leitura do Bruno
+## 8. Acusar no caderno (254)
+
+a. Em Hipóteses, `Desconfiar de alguém`, escolher um rosto e duas peças, só com controle e depois só com teclado. Voltar uma página de cada vez com o botão de voltar.
+
+b. Dia 1: acusar um inocente e entregar. A tela já traz as duas peças. O lagarto foge, passa 1h15 e a frase fica riscada no caderno. Acusar outra pessoa e curar no mesmo dia.
+
+c. Dias 2 e 3: uma cura pela acusação em cada um. A página do dia começa em branco e a anterior continua legível.
+
+d. Sair com uma acusação escrita e `Continuar`: ela volta igual.
+
+## 9. Leitura do Bruno
 
 Falas novas das specs 252 e 253 e de `PoliceVoices.cs`. Marcar as que não soam como a pessoa.
 

@@ -59,6 +59,7 @@ namespace Freyja.Prototype
         private string recipient;
         private string[] evidence;
         private bool[] included;
+        private bool evidenceDecided;
         private Vector2 evidenceScroll;
         private Action<IReadOnlyList<int>> confirmDelivery;
         private Action continueDay;
@@ -68,7 +69,7 @@ namespace Freyja.Prototype
         private CoastalDayNight lighting;
         private ConversationFraming deliveryFraming;
         private bool presentationCamera;
-        private GUIStyle title, heading, line, evidenceLine, buttonLabel, paperButtonLabel, paperHeading, paperLine, largeLine, menuOption, outcomeHeading, outcomeLine;
+        private GUIStyle title, heading, line, evidenceLine, decidedLine, buttonLabel, paperButtonLabel, paperHeading, paperLine, largeLine, menuOption, outcomeHeading, outcomeLine;
         private float objectiveSeconds;
         private bool firstNoticeReading, noticeDiscussed;
         private ReadableClue reading;
@@ -232,8 +233,9 @@ namespace Freyja.Prototype
         }
 
         // O fluxo de campanha fornece o destinatário e recebe os índices das peças selecionadas.
+        // Decididas no caderno (spec 254), as peças chegam escolhidas e a tela só pede a confirmação.
         public bool RequestDelivery(string recipientName, IReadOnlyList<string> pieces,
-            Action<IReadOnlyList<int>> confirm, Transform recipientAnchor = null)
+            Action<IReadOnlyList<int>> confirm, Transform recipientAnchor = null, bool decided = false)
         {
             if (string.IsNullOrWhiteSpace(recipientName) || confirm == null || !Open(Panel.Delivery))
                 return false;
@@ -241,7 +243,12 @@ namespace Freyja.Prototype
             recipient = recipientName;
             evidence = new string[pieces?.Count ?? 0];
             included = new bool[evidence.Length];
-            for (int i = 0; i < evidence.Length; i++) evidence[i] = pieces[i];
+            for (int i = 0; i < evidence.Length; i++)
+            {
+                evidence[i] = pieces[i];
+                included[i] = decided;
+            }
+            evidenceDecided = decided;
             evidenceScroll = Vector2.zero;
             confirmDelivery = confirm;
             if (player != null && recipientAnchor != null)
@@ -469,6 +476,13 @@ namespace Freyja.Prototype
         {
             // Até cinco pistas à vista; as demais ficam na rolagem.
             float tall = 240 + Mathf.Clamp(evidence.Length - 2, 0, 3) * 30;
+            if (evidenceDecided)
+            {
+                // A acusação do caderno cabe inteira, porque não há opção que role a lista.
+                float text = 0f;
+                foreach (string piece in evidence) text += decidedLine.CalcHeight(new GUIContent(piece), 480);
+                tall = Mathf.Clamp(190 + text, 240, height - 64);
+            }
             var bounds = new Rect((width - 540) * .5f, height - 32 - tall, 540, tall);
             IslandUiArt.Fill(bounds, IslandUiArt.Blue);
             bounds = new Rect(bounds.x+1, bounds.y+1, bounds.width-2, bounds.height-2);
@@ -494,6 +508,11 @@ namespace Freyja.Prototype
         private void DrawEvidence(int piece)
         {
             var content = new GUIContent(evidence[piece]);
+            if (evidenceDecided)
+            {
+                GUILayout.Label(content, decidedLine);
+                return;
+            }
             Rect row = GUILayoutUtility.GetRect(content, evidenceLine, GUILayout.ExpandWidth(true));
             if (focus.Add(row, () => included[piece] = !included[piece])) IslandUiArt.Fill(row, Focus);
             GUI.Label(row, content, evidenceLine);
@@ -584,6 +603,7 @@ namespace Freyja.Prototype
             };
             line = MakeLabel(21, Ivory, FontStyle.Normal);
             evidenceLine = new GUIStyle(line) { padding = new RectOffset(32, 6, 2, 4), margin = new RectOffset(0, 0, 0, 0) };
+            decidedLine = new GUIStyle(line) { fontSize = 19, padding = new RectOffset(6, 6, 2, 6), margin = new RectOffset(0, 0, 0, 0) };
             paperHeading = MakeLabel(32, Ink, FontStyle.Bold);
             paperLine = MakeLabel(21, Ink, FontStyle.Normal);
             largeLine = MakeLabel(28, Ink, FontStyle.Normal);

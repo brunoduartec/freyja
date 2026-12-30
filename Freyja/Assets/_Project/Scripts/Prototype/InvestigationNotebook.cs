@@ -166,11 +166,15 @@ namespace Freyja.Prototype
             notebook.ConvertAll(entry => (entry.Source, entry.Id));
 
         /// <summary>Como a entrega terminou: prova, palpite ou erro (spec 245).</summary>
-        internal void RegisterDelivery(int day, string resident, bool cured, bool sustained) => RegisterEntry(
+        internal void RegisterDelivery(int day, string resident, bool cured, bool sustained)
+        {
+            if (!cured) accusations.Fall(day, resident);
+            RegisterEntry(
             "entrega_" + day + "_" + resident, EntryKind.Observação, resident, "Vila",
             cured ? (sustained ? "O lagarto sossegou na mão de " + resident + ". As peças que apontei sustentavam a escolha."
                     : "O lagarto sossegou na mão de " + resident + ". Acertei, mas foi palpite: as peças não bastavam.")
                 : "O lagarto fugiu da mão de " + resident + ". Perdi mais de uma hora procurando de novo.");
+        }
 
         internal void RegisterDeath(string victim, int day) => RegisterEntry("morte_" + day, EntryKind.Observação, victim,
             "Vila", victim + " morreu ao pôr do sol.");
@@ -363,6 +367,7 @@ namespace Freyja.Prototype
         private void SelectNotebookView(NotebookView view)
         {
             notebookView = view;
+            CancelAccusation();
             notebookScroll = detailScroll = Vector2.zero;
             selectedEntry = null;
             typing = false;
@@ -483,6 +488,11 @@ namespace Freyja.Prototype
             }
             if (notebookView == NotebookView.Hypotheses)
             {
+                if (accusationStep != AccusationStep.None)
+                {
+                    DrawAccusation(left, right);
+                    return;
+                }
                 DrawRecordsToConsult(left);
                 DrawHypothesis(right);
                 return;
@@ -594,6 +604,7 @@ namespace Freyja.Prototype
             int page = IslandInput.Page;
             if (page != 0)
                 SelectNotebookView((NotebookView)(((int)notebookView + page + ViewLabels.Length) % ViewLabels.Length));
+            else if (back && accusationStep != AccusationStep.None) StepBackFromAccusation();
             else if (back && map) SelectNotebookView(NotebookView.Questions);
             else if (back || IslandInput.Notebook) ClosePanel();
             else if (IslandInput.Cats) ToggleCatsOnMap();
@@ -608,6 +619,7 @@ namespace Freyja.Prototype
             GUILayout.Label("Anote uma leitura das pistas.", paperMeta);
             GUILayout.Space(8f);
             detailScroll = GUILayout.BeginScrollView(detailScroll);
+            DrawAccusations();
             if (Knows(EntryId.RescueCount)) GUILayout.Label("O que mudou na conta quando Breno pisou no cais?", paperMeta);
             foreach (string question in wondered) GUILayout.Label(question, paperMeta);
             GUILayout.Space(6f);
@@ -616,6 +628,7 @@ namespace Freyja.Prototype
             GUILayout.Space(6f);
             GUILayout.Label(typing ? "Esc termina de escrever." : IslandInput.GamepadActive
                 ? "Escrever pede um teclado." : "Enter para escrever.", paperMeta);
+            if (CanAccuse) PaperAction(accusations.Current(StoryDay) != null ? "Mudar a acusação" : "Desconfiar de alguém", BeginAccusation);
             GUILayout.EndArea();
         }
 

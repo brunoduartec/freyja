@@ -38,6 +38,10 @@ namespace Freyja.Prototype.Tests
             game.Leads.Add(new SavedGame.Lead { Scene = "campanha", Text = "O lagarto foi visto perto da cisterna." });
             game.Items.Add(new SavedGame.Item { Id = "line-spool", Name = "Carretel", Quantity = 2, Origin = "Cais" });
             game.Trail.Add(new Vector3(396f, 7f, -8f));
+            game.Accusations.Add(new SavedGame.Accusation
+            {
+                Day = 1, Resident = "Rosa Marçal", First = "DalvaOnRosa", Second = "CaioOnRosa", Fallen = true
+            });
             game.Suspect = "Rosa Marçal";
             game.Lost = "Raul Marçal";
             game.Known.Add("Nuno Pires");

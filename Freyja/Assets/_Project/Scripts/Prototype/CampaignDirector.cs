@@ -127,8 +127,16 @@ namespace Freyja.Prototype
             Animator model = panels.Dialogue.ResidentModel(resident);
             if (model == null) return;
             var sources = panels.Dialogue.NotebookPieceSources();
-            panels.RequestDelivery(resident, panels.Dialogue.NotebookPieces(), marked => Deliver(resident, Pointed(sources, marked)),
-                model.transform);
+            IReadOnlyList<string> pieces = panels.Dialogue.NotebookPieces();
+            // Quem já foi acusado no caderno chega aqui com as duas peças; para os outros, a lista inteira.
+            IReadOnlyList<int> accused = panels.Dialogue.AccusationAgainst(resident);
+            if (accused != null)
+            {
+                panels.RequestDelivery(resident, new[] { pieces[accused[0]], pieces[accused[1]] },
+                    _ => Deliver(resident, Pointed(sources, accused)), model.transform, decided: true);
+                return;
+            }
+            panels.RequestDelivery(resident, pieces, marked => Deliver(resident, Pointed(sources, marked)), model.transform);
         }
 
         /// <summary>Artur se cura no cais, com Caio (spec 230). Os outros, onde estiverem.</summary>

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -42,6 +43,18 @@ namespace Freyja.Prototype
 
         private void DrawFaceList(Rect bounds)
         {
+            GUILayout.BeginArea(bounds);
+            DrawHeading("Rostos");
+            notebookScroll = GUILayout.BeginScrollView(notebookScroll);
+            if (faces.All.Count == 0)
+                GUILayout.Label("Nenhum rosto anotado. Quem conversar com Nilo aparece aqui.", paperBody);
+            DrawFaceGrid(faces.All, selectedFace?.Name, SelectFace);
+            GUILayout.EndScrollView();
+            GUILayout.EndArea();
+        }
+
+        private void DrawFaceGrid(IReadOnlyList<KnownFaces.Face> shown, string selected, System.Action<KnownFaces.Face> choose)
+        {
             faceName ??= new GUIStyle(paperSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = false, padding = new RectOffset() };
             if (faceNameSelected == null)
             {
@@ -49,27 +62,19 @@ namespace Freyja.Prototype
                 IslandUiArt.SetInk(faceNameSelected, PaperLight);
             }
 
-            GUILayout.BeginArea(bounds);
-            DrawHeading("Rostos");
-            notebookScroll = GUILayout.BeginScrollView(notebookScroll);
-            if (faces.All.Count == 0)
-                GUILayout.Label("Nenhum rosto anotado. Quem conversar com Nilo aparece aqui.", paperBody);
-
             var cell = new Vector2(FaceSize.x, FaceSize.y + FaceNameHeight);
-            int rows = (faces.All.Count + FaceColumns - 1) / FaceColumns;
+            int rows = (shown.Count + FaceColumns - 1) / FaceColumns;
             Rect grid = GUILayoutUtility.GetRect(FaceColumns * (cell.x + FaceGap) - FaceGap, rows * (cell.y + FaceGap), GUILayout.ExpandWidth(false));
-            for (int i = 0; i < faces.All.Count; i++)
+            for (int i = 0; i < shown.Count; i++)
             {
-                KnownFaces.Face face = faces.All[i];
+                KnownFaces.Face face = shown[i];
                 var area = new Rect(grid.x + i % FaceColumns * (cell.x + FaceGap), grid.y + i / FaceColumns * (cell.y + FaceGap), cell.x, cell.y);
-                bool chosen = face == selectedFace, focused = screenFocus.Add(area, () => SelectFace(face));
+                bool chosen = face.Name == selected, focused = screenFocus.Add(area, () => choose(face));
                 if (chosen || focused) Fill(area, chosen ? BlueInk : FocusWash);
                 DrawPortrait(new Rect(area.x + 3f, area.y + 3f, area.width - 6f, FaceSize.y - 3f), face.Name);
                 GUI.Label(new Rect(area.x, area.yMax - FaceNameHeight, area.width, FaceNameHeight), face.FirstName, chosen ? faceNameSelected : faceName);
                 if (focused) IslandUiArt.Frame(area, chosen ? IslandUiArt.Blue : BlueInk);
             }
-            GUILayout.EndScrollView();
-            GUILayout.EndArea();
         }
 
         private void DrawFaceDetail(Rect bounds)
