@@ -92,7 +92,7 @@ namespace Freyja.Prototype.Missions
         {
             Talk("Elisa Neves", "Como eu chego ao casebre do Joaquim?",
                 "Ele mora na ilhota, no meio das mudas, de teimoso. Barco não encosta lá, meu filho. O caminho é por dentro da mina, e pregaram tábua na boca. Procura um ferro na oficina em ruínas. Ele tem uma história de lagarto rosa. Eu mandei comer.",
-                Hut, () => Dialogue.HasEntry("VillageBelief") || Campaign.Day >= 2, () =>
+                Hut, () => Dialogue.HasEntry("VillageBelief") || Dialogue.CaughtLizard || Campaign.Day >= 2, () =>
                 {
                     Dialogue.Reveal("Ilhota");
                     Dialogue.Reveal("Entrada da mina");

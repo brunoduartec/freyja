@@ -26,6 +26,7 @@
 | Lagarto no ombro | L “Quem anda diferente por aqui?” · B “Comigo ele nem olha. Procura outra pessoa.” | Sem a folha: B “Tem uma folha no chão do cais. Lê antes de escolher.” Sem relato: L “Antes de escolher, ouve a Rosa, lá no cais.” Com os dois: L “Põe a folha ao lado do que te contaram. Aí você escolhe.” |
 | Entrega errada | L “Ele não quis ficar. A gente leu alguma coisa torta.” · B “Ainda tem sol. Dá para tentar de novo.” | B “O lagarto voltou para a horta do Mauro.” |
 | Artur curado | L “O Artur pediu desculpas ao Caio. Eu não esperava.” · B “Agora os dois puxam a mesma rede.” | L “A Rosa está no cais. Vale ouvir como ela está.” |
+| Com o lagarto, ou depois que ele fugiu, sem saber para que serve | B “Bicho desses não vem com manual, Nilão. O Joaquim deve saber.” · a direção de antes | L “Bonito. E serve pra quê? O Joaquim sabe. A Elisa ensina o caminho, gênio.” |
 
 ## Mina (M04)
 

@@ -363,7 +363,7 @@ namespace Freyja.Prototype
                 CinematicSubtitles.Draw("", "Toc, toc…", age - .26f, 1.94f);
                 CinematicSubtitles.Draw("", "Por aqui. Depressa!", age - 9.42f, 2.21f);
                 CinematicSubtitles.Draw("Lara", "Corre! A gente viu um fantasma.", age - 2.99f, 2.81f);
-                CinematicSubtitles.Draw("Lara", "Ela disse que vão pegar a gente.", age - 5.81f, 3.4f);
+                CinematicSubtitles.Draw("Lara", "Vão pegar a gente, gênio. Palavra dela.", age - 5.81f, 3.4f);
             }
             if (beat == Beat.Run)
             {
@@ -374,7 +374,7 @@ namespace Freyja.Prototype
             else CinematicSubtitles.DrawSkipHint(age);
             if (beat == Beat.Board)
             {
-                CinematicSubtitles.Draw("Polícia", "Parem o barco!", age - Launch - .15f, 1.61f);
+                CinematicSubtitles.Draw("Polícia", "Parem o barco, por favor!", age - Launch - .15f, 1.61f);
                 CinematicSubtitles.Draw("Breno", "Acertaram o motor!", age - Hit, 1.29f);
                 float flash = Ease((age - Hit - 1.14f) / .2f);
                 if (flash > 0) IslandUiArt.Fill(new Rect(0, 0, Screen.width, Screen.height), new Color(1, .93f, .75f, flash));

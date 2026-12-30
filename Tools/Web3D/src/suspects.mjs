@@ -1,8 +1,10 @@
-// Dia 1 com culpado sorteado entre quatro. Cada suspeito tem os mesmos quatro assuntos em toda partida:
+// Culpado sorteado: quatro possíveis no Dia 1 e três nos Dias 2 e 3 (suspects-later.mjs). Cada suspeito tem os mesmos quatro assuntos em toda partida:
 // observar a pessoa, olhar um lugar e ouvir duas testemunhas. Só o conteúdo muda, para o menu não entregar a resposta.
 // Na versão inocente, o que parece estranho (a primeira pista) tem explicação em outra.
-export const POOL = ['artur', 'rosa', 'nuno', 'rita'];
-export const suspectOf = seed => POOL[(seed >>> 0) % POOL.length];
+import { LATER, OUTINGS, SIDE } from './suspects-later.mjs';
+export const POOLS = { 1: ['artur', 'rosa', 'nuno', 'rita'], 2: ['luana', 'sara', 'dalva'], 3: ['ivo', 'mauro', 'ines'] };
+export const POOL = POOLS[1];
+export const suspectOf = (seed, day = 1) => POOLS[day][(seed >>> 0) % POOLS[day].length];
 const O = 'Observação';
 
 // slot: [id da pista, id do assunto, título do assunto, alvo, condição]
@@ -79,53 +81,83 @@ const FILES = {
     ],
   },
 };
-const NAMES = { artur: 'Artur', rosa: 'Rosa', nuno: 'Nuno', rita: 'Rita' };
+Object.assign(FILES, LATER);
+const NAMES = { artur: 'Artur', rosa: 'Rosa', nuno: 'Nuno', rita: 'Rita', luana: 'Luana', sara: 'Sara', dalva: 'Dalva', ivo: 'Ivo', mauro: 'Mauro', ines: 'Inês' };
 const HINTS = {
   rosa: ['Caderno: há algo diferente em Rosa. Caio mora com ela e pode saber.', 'caio'],
   nuno: ['Caderno: há algo diferente em Nuno. Lídia é casada com ele e pode saber.', 'lidia'],
   rita: ['Caderno: há algo diferente em Rita. Luana conversa muito com ela.', 'luana'],
+  sara: ['Caderno: há algo diferente em Sara. Tomás é filho dela e estava na turma.', 'tomas'],
+  dalva: ['Caderno: há algo diferente em Dalva. Ela passou cedo na casa de Joana.', 'joana'],
+  mauro: ['Caderno: há algo diferente em Mauro. Duda é filha dele.', 'duda'],
+  ines: ['Caderno: há algo diferente em Inês. Osvaldo não dorme e escuta a rua a noite toda.', 'osvaldo'],
 };
 
-export function cast(data, who) {
+export function cast(data, who, day = 1) {
   data.possessed = who;
-  for (const id of POOL) {
-    const file = FILES[id], guilty = id === who, facts = guilty ? file.guilty : file.clear;
-    if (!facts) { for (const [e] of file.slots) data.evidence.find(x => x.id === e).about = NAMES[id]; continue; }
+  data.suspects = POOLS[day];
+  data.victims = data.victims.filter(id => id !== who && !POOLS[day].includes(id));
+  for (const id of POOLS[day]) {
+    const file = FILES[id], guilty = id === who, facts = (guilty ? file.guilty : file.clear) ?? file.slots.map(() => ({ keep: true }));
     const odd = `claim-estranho-${id}`;
     file.slots.forEach(([evidenceId, interactionId, title, target], n) => {
-      const fact = facts[n];
+      const fact = facts[n], old = fact.keep && (!fact.unless || fact.unless === who);
       let interaction = data.interactions.find(i => i.id === interactionId);
       if (!interaction) {
-        interaction = { id: interactionId, title, condition: { allEvidence: [] }, ...(target.place ? { point: { ...data.interactions.find(i => i.point?.label === target.place).point } } : target) };
+        interaction = { id: interactionId, title, condition: { allEvidence: [] }, ...(target.place ? { point: { ...data.interactions.find(i => i.point?.label === target.place)?.point, label: target.place } } : target) };
         // Observar vem primeiro na lista: é por onde a suspeita começa.
         if (n) data.interactions.push(interaction); else data.interactions.unshift(interaction);
       }
-      interaction.lines = fact.l.map(([speaker, text], i) => ({ speaker, text, ...(i === fact.l.length - 1 && { effects: { evidence: [evidenceId] } }) }));
-      const seen = fact.l.at(-1)[0] === O;
-      const label = interaction.point?.label ?? data.characters.find(c => c.id === (seen ? id : interaction.characterId)).name;
       let evidence = data.evidence.find(e => e.id === evidenceId);
       if (!evidence) data.evidence.push(evidence = { id: evidenceId, origin_id: `o-${evidenceId}` });
+      if (!old) {
+        interaction.lines = fact.l.map(([speaker, text], i) => ({ speaker, text, ...(i === fact.l.length - 1 && { effects: { evidence: [evidenceId] } }) }));
+        const seen = fact.l.at(-1)[0] === O;
+        const label = interaction.point?.label ?? data.characters.find(c => c.id === (seen ? id : interaction.characterId)).name;
+        Object.assign(evidence, {
+          title: fact.t, description: fact.d, nature: seen ? 'observation' : 'testimony',
+          source: { kind: interaction.point ? 'place' : 'person', id: interaction.characterId ?? label, label },
+        });
+      }
+      evidence.about = NAMES[id];
+      // Culpado com o caso já escrito mantém os sinais que o caso marca.
+      if (guilty && !file.guilty) return;
       delete evidence.signOf;
-      Object.assign(evidence, {
-        title: fact.t, description: fact.d, about: NAMES[id], nature: seen ? 'observation' : 'testimony',
-        source: { kind: interaction.point ? 'place' : 'person', id: interaction.characterId ?? label, label },
-        claimIds: !guilty && n === 0 ? [odd] : [], ...((guilty || n === 0) && { signOf: id }),
-      });
+      Object.assign(evidence, { claimIds: !guilty && n === 0 ? [odd] : [], ...((guilty || n === 0) && { signOf: id }) });
     });
-    if (!guilty) data.claims.push({ id: odd, text: `O que ${NAMES[id]} esconde é a possessão.`, true: false, refutedBy: file.slots.filter((_, n) => facts[n].explains).map(s => s[0]) });
+    // A saída do meio do dia: quem segue de longe vê mais um sinal, ou o motivo do segredo.
+    const out = OUTINGS[id], [t, d] = guilty ? out.guilty : out.clear;
+    data.evidence.push({ id: `f-${id}`, origin_id: `o-f-${id}`, title: t, description: d, about: NAMES[id], nature: 'observation', source: { kind: 'place', id: out.to, label: out.to }, claimIds: [], ...(guilty && { signOf: id }) });
+    if (!guilty) data.claims.push({ id: odd, text: `O que ${NAMES[id]} esconde é a possessão.`, true: false, refutedBy: [...file.slots.filter((_, n) => facts[n].explains).map(s => s[0]), `f-${id}`] });
   }
-  if (who !== 'artur') data.claims.find(c => c.id === 'claim-pai-cansado').true = true;
+  for (const [key, topics] of Object.entries(SIDE)) if (key === who || (key.startsWith('not-') && POOLS[day].includes(key.slice(4)) && key.slice(4) !== who)) {
+    for (const [id, lines] of Object.entries(topics)) data.interactions.find(i => i.id === id).lines = lines.map(([speaker, text]) => ({ speaker, text }));
+  }
+  const settle = id => { data.claims.find(c => c.id === id).true = true; };
+  const g = data.guidance, pick = c => g.objectives.find(o => o.conclusion === c), lead = id => g.leads.find(l => l.id === id);
+  if (day === 1 && who !== 'artur') settle('claim-pai-cansado');
+  if (day === 2) {
+    if (who !== 'luana') { settle('claim-luana-otima'); lead('L08').text = 'Caderno: Sara contou da manhã de Luana. Diga a Helena o que ela viu.'; }
+    if (who === 'sara') settle('claim-sara-estranha');
+  }
+  if (day === 3) {
+    const bag = data.evidence.find(e => e.id === 'e01');
+    bag.about = 'Ivo';
+    if (who !== 'ivo') { settle('claim-ivo-igual'); bag.claimIds = [...bag.claimIds, 'claim-estranho-ivo']; }
+    if (who === 'mauro') settle('claim-mauro-estranho');
+  }
 
-  const signs = FILES[who].slots.map(s => s[0]);
-  data.hypotheses.find(h => h.id === 'h-c3').alternatives = signs.flatMap((a, i) => signs.slice(i + 1).map(b => ({ evidenceIds: [a, b], minOrigins: 2 })));
-  const g = data.guidance, pick = c => g.objectives.find(o => o.conclusion === c);
-  Object.assign(pick('C3'), { text: 'Artur, Rosa, Nuno ou Rita: quem deixou de ser quem era?', hint: 'Todos têm algo estranho hoje. Pergunte a quem convive com cada um: um segredo tem explicação, a possessão não.' });
-  Object.assign(pick('C7'), { text: 'O que devolve uma pessoa ao que ela era?' });
-  g.objectives.sort((a, b) => ['C3', 'C7', 'C4'].includes(b.conclusion) - ['C3', 'C7', 'C4'].includes(a.conclusion));
-  Object.assign(g.leads.find(l => l.id === 'L10'), { text: 'Caderno: a folha do cais diz algo sobre Artur, e Caio passa o dia por lá. Pergunte o que ele viu.' });
-  for (const id of ['rosa', 'nuno', 'rita']) {
-    g.leads.push({ id: `L-${id}`, afterEvidence: 'e24', target: { type: 'character', id }, text: `Joaquim: a porta de ${NAMES[id]} bateu antes de clarear. Observe o que ${NAMES[id]} faz.` });
-    g.leads.push({ id: `L-${id}-2`, afterEvidence: `s-${id}-1`, target: { type: 'character', id: HINTS[id][1] }, text: HINTS[id][0] });
+  const signs = [...FILES[who].slots.map(s => s[0]), `f-${who}`], who3 = day === 1 ? 'C3' : 'C2';
+  data.hypotheses.find(h => h.id === `h-${who3.toLowerCase()}`).alternatives = signs.flatMap((a, i) => signs.slice(i + 1).map(b => ({ evidenceIds: [a, b], minOrigins: 2 })));
+  const names = POOLS[day].map(id => NAMES[id]), last = names.pop();
+  Object.assign(pick(who3), { text: `${names.join(', ')} ou ${last}: quem deixou de ser quem era?`, hint: 'Todos têm algo estranho hoje. Pergunte a quem convive com cada um: um segredo tem explicação, a possessão não.' });
+  const top = day === 1 ? ['C3', 'C7', 'C4'] : ['C2', 'C5', 'C4'];
+  if (day === 1) Object.assign(pick('C7'), { text: 'O que devolve uma pessoa ao que ela era?' });
+  g.objectives.sort((a, b) => top.includes(b.conclusion) - top.includes(a.conclusion));
+  if (day === 1) Object.assign(lead('L10'), { text: 'Caderno: a folha do cais diz algo sobre Artur, e Caio passa o dia por lá. Pergunte o que ele viu.' });
+  for (const id of POOLS[day]) if (HINTS[id]) {
+    g.leads.push({ id: `L-${id}`, afterEvidence: day === 1 ? 'e24' : null, target: { type: 'character', id }, text: `Joaquim: a porta de ${NAMES[id]} bateu antes de clarear. Observe o que ${NAMES[id]} faz.` });
+    g.leads.push({ id: `L-${id}-2`, afterEvidence: FILES[id].slots[0][0], target: { type: 'character', id: HINTS[id][1] }, text: HINTS[id][0] });
   }
 }
 

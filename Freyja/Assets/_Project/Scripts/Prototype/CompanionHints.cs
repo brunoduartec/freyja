@@ -68,6 +68,8 @@ namespace Freyja.Prototype
             public Hint Nearby;
             /// <summary>Dalva já falou de Joaquim, e ele ainda não contou o que sabe.</summary>
             public bool AskJoaquim;
+            /// <summary>Nilo já pegou o lagarto, mas ninguém contou para que ele serve.</summary>
+            public bool LizardUnexplained;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
             public string Lead;
             /// <summary>Dica própria da missão que deixou esse passo, ou nulo.</summary>
@@ -82,6 +84,8 @@ namespace Freyja.Prototype
             Says(Lara, "Enquanto eles perguntam, olham para quem responde."), Says(Breno, "Se um apontar, a gente recua antes de correr."));
 
         private static readonly Line AboutJoaquim = Says(Lara, "O Joaquim da ilhota entende de bicho. A Elisa sabe o caminho.");
+        private static readonly Line WhatIsItFor = Says(Lara, "Bonito. E serve pra quê? O Joaquim sabe. A Elisa ensina o caminho, gênio.");
+        private static readonly Line NoManual = Says(Breno, "Bicho desses não vem com manual, Nilão. O Joaquim deve saber.");
 
         internal static Hint For(in Known known)
         {
@@ -92,6 +96,9 @@ namespace Freyja.Prototype
             if (known.FirstDay && known.PageDropped && !(known.Cured && known.RosaAfterCure)) 
             {
                 Hint search = OnSearch(SearchStage(known), known.ArturBack);
+                // A direção anterior vira comentário: dá para seguir as pistas sem passar pela ilhota.
+                if (known.LizardUnexplained && !known.Cured && (known.Carrying || known.Escaped))
+                    return new Hint(search.Key + ":serve", WhatIsItFor, search.Quiet, NoManual, search.Direction, search.Remarks[0]);
                 return known.AskJoaquim && !known.Cured ? new Hint(search.Key, search.Direction, search.Quiet, AboutJoaquim, search.Remarks[0]) : search;
             }
             if (known.Own != null) return known.Own;

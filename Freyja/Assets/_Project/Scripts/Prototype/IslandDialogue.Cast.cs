@@ -180,7 +180,7 @@ namespace Freyja.Prototype
                 "Aí o Mauro me apareceu com duas mudas de limão. Uma pra cada um tentar. A dele morreu primeiro. Não conta que eu contei, doutor.",
                 null, new Topic("O que se faz com quem acorda sem ser quem é?",
                     "Tem um bicho rosa que acalma quem não é mais quem era, doutor. Na mão certa ele sossega. Na errada ele foge, e aí é correr atrás. De quem ele é? Bicho não é de ninguém. Nem doido.",
-                    EntryId.LizardCalms, when: () => Today(1) && !Cured(1) && Knows(EntryId.VillageBelief)),
+                    EntryId.LizardCalms, when: () => Today(1) && !Cured(1) && (Knows(EntryId.VillageBelief) || CaughtLizard)),
                 new Topic("Se é gente da vila, por que ninguém faz nada?",
                     "Já contei, doutor. Riram. O dia em que acreditarem vai ser pior: vão amarrar o vizinho errado. Ontem o sol baixou e todo mundo se trancou com medo. Quem ficou de fora foi o homem do barco.",
                     when: () => Hunt(EntryId.VillageBelief)),

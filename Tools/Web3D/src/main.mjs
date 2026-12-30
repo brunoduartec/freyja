@@ -4,8 +4,10 @@ import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { Game } from './game.mjs';
 import { HOUSES, LIZARD, PIER, PLACES, colliders, free, ground, height, postings } from './layout.mjs';
 import { World, flatten, tint } from './world.mjs';
-import { dress, GOAL } from './drama.mjs';
+import { dress } from './drama.mjs';
 import { suspectOf } from './suspects.mjs';
+import { OUTINGS } from './suspects-later.mjs';
+import { Outing } from './outing.mjs';
 import { attack, eve, scream, SPOT } from './scenes.mjs';
 import * as sound from './sound.mjs';
 import { Actor, Companion, Lizard, Resident, sampleClip } from './actors.mjs';
@@ -63,24 +65,24 @@ let saved = null, past = {}, remains = null;
 let cut = null;     // cena em andamento
 let hunt = null;    // o tempo entre o grito e o ataque
 let quake = 0;
+let outings = [];   // suspeitos que saíram sozinhos agora
 
 const store = {
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
   write(value) { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* sem armazenamento: joga sem continuar depois */ } },
 };
-const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), past, cast: 2, at: [player.x, player.z], yaw } : saved;
+const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), past, cast: 3, at: [player.x, player.z], yaw } : saved;
 const keep = () => store.write(saved = snapshot());
 
-// No Dia 1 o culpado é sorteado, e nunca é o mesmo da partida anterior.
+// O culpado é sorteado, e nunca é o mesmo da última vez que aquele dia foi jogado.
 function draw(number) {
-  const LAST = 'freyja3d-ultimo', roll = () => Math.floor(Math.random() * 4294967296);
+  const LAST = `freyja3d-ultimo${number === 1 ? '' : number}`, roll = () => Math.floor(Math.random() * 4294967296);
   let seed = roll();
-  if (number !== 1) return seed;
-  let last = draw.last;
+  let last = (draw.last ??= {})[number];
   try { last = localStorage.getItem(LAST) ?? last; } catch { /* sem armazenamento */ }
-  while (suspectOf(seed) === last) seed = roll();
-  draw.last = suspectOf(seed);
-  try { localStorage.setItem(LAST, draw.last); } catch { /* sem armazenamento */ }
+  while (suspectOf(seed, number) === last) seed = roll();
+  draw.last[number] = suspectOf(seed, number);
+  try { localStorage.setItem(LAST, draw.last[number]); } catch { /* sem armazenamento */ }
   return seed;
 }
 async function start(number, from = null) {
@@ -95,6 +97,7 @@ async function start(number, from = null) {
   game = new Game(data, { seed, saved: from?.game });
   remains?.removeFromParent();
   remains = hunt = null;
+  outings = [];
   for (const r of residents.values()) scene.remove(r.group);
   residents = new Map();
   const posts = postings(data, number);
@@ -131,7 +134,7 @@ function opening() {
   sheet(DAYS[dayNumber], [
     make('p', { textContent: data.introduction }),
     make('p', { textContent: data.scenarios[0].opening }),
-    make('p', { className: 'note', textContent: 'Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. Perguntar e examinar gastam a luz do dia, e ao pôr do sol alguém mata. O losango rosa mostra onde há uma pista a seguir.' }),
+    make('p', { className: 'note', textContent: 'Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. Perguntar e examinar gastam a luz do dia, e ao pôr do sol alguém mata. O losango rosa mostra onde há uma pista a seguir. Quando um suspeito sair andando sozinho, siga de longe: isso não gasta luz.' }),
   ], make('button', { className: 'main', textContent: 'Começar o dia', onclick: closeSheet }));
 }
 
@@ -159,7 +162,8 @@ function refresh() {
   const { text, hint } = game.objective();
   leads = game.leads();
   const guide = dayNumber === 1 && !game.done.has('d-joaquim') && game.spent < 3;
-  $('goal').textContent = hunt ? `É ${hunt.name}. Os gritos vêm do largo.` : guide ? 'Fale com Joaquim, na saída do cais.' : game.holding ? 'Entregue o lagarto a quem vai matar.' : game.lizardOut() ? `O lagarto está por perto: ${LIZARD[data.caterpillar.location]}.` : dayNumber === 1 ? 'Artur, Rosa, Nuno ou Rita? Ache quem vai matar antes do grito.' : GOAL;
+  $('goal').textContent = hunt ? `É ${hunt.name}. Os gritos vêm do largo.` : guide ? 'Fale com Joaquim, na saída do cais.' : goalText();
+  $('book').classList.toggle('call', game.ready && !game.accused && !hunt);
   $('hint').textContent = hunt ? '' : `${text} ` + (hint ?? leads.map(l => l.text).slice(-2).join(' '));
   for (const r of residents.values()) r.stage = game.signs;
   sound.loop('drone', hunt ? .5 : [.0, .14, .3][game.signs]);
@@ -170,6 +174,17 @@ function refresh() {
   }
   if (game.lizardOut() && !lizard.group.visible) lizard.appear(PLACES[LIZARD[data.caterpillar.location]]);
   if (game.holding) hold();
+}
+function goalText() {
+  const active = outings.filter(o => o.open).map(o => game.person(o.id).name.split(' ')[0]);
+  const sure = game.accused && game.person(game.accused.id).name.split(' ')[0], where = LIZARD[data.caterpillar.location];
+  if (active.length) return `Siga ${active.join(' ou ')} de longe. Se chegar perto, a pessoa desiste.`;
+  if (game.holding) return sure ? `Entregue o lagarto a ${sure}.` : 'Entregue o lagarto a quem vai matar.';
+  if (game.ready && !sure) return 'Você já tem provas contra alguém. Abra o caderno e acuse.';
+  if (game.lizardOut()) return sure ? `É ${sure}. Pegue o lagarto: ${where}.` : `O lagarto está por perto: ${where}.`;
+  if (sure) return `É ${sure}. Agora descubra onde está o lagarto.`;
+  const names = game.suspects().map(s => s.name), last = names.pop();
+  return `${names.join(', ')} ou ${last}? Ache quem vai matar antes do grito.`;
 }
 function hold() {
   lizard.group.visible = true;
@@ -254,15 +269,15 @@ function closeSheet() {
   mode = talkTo ? 'talk' : 'walk';
   if (!talkTo) { refresh(); keep(); }
 }
-function pieces(picked, limit, changed) {
-  return game.clues().map(clue => {
+function pieces(picked, limit, changed, list = game.clues()) {
+  return list.map(clue => {
     const node = make('button', { className: `piece${game.refuted(clue.id) ? ' false' : ''}`, ariaPressed: String(picked.has(clue.id)) },
       make('b', { textContent: clue.title }), make('span', { textContent: clue.description }),
       make('small', { textContent: `${clue.nature === 'testimony' ? 'Depoimento' : 'Observação'} · ${clue.source.label}${clue.about && !clue.source.label.startsWith(clue.about) ? ` · sobre ${clue.about}` : ''}${game.refuted(clue.id) ? ' · desmentida por outra pista' : ''}` }));
     node.onclick = () => {
       if (picked.has(clue.id)) picked.delete(clue.id);
       else { if (picked.size >= limit) picked.delete([...picked][0]); picked.add(clue.id); }
-      node.parentElement.querySelectorAll('.piece').forEach((n, i) => { n.ariaPressed = String(picked.has(game.clues()[i].id)); });
+      node.parentElement.querySelectorAll('.piece').forEach((n, i) => { n.ariaPressed = String(picked.has(list[i].id)); });
       changed();
     };
     return node;
@@ -274,15 +289,38 @@ function notebook() {
   const picked = new Set(), result = make('p', { textContent: 'Marque duas pistas para confrontar.' });
   const button = make('button', { className: 'main', disabled: true, textContent: 'Confrontar', onclick: () => { result.textContent = game.compare(...picked); } });
   sheet('Caderno', [
+    make('h3', { textContent: 'Quem mudou?' }),
+    make('p', { className: 'note', textContent: 'Todo mundo tem um segredo. Acuse quem tem duas estranhezas que ninguém explica.' }),
+    ...game.suspects().map(s => {
+      const sure = game.accused?.id === s.id, open = s.clues.length - s.explained;
+      const state = sure ? 'Acusação fechada, com provas' : !s.clues.length ? 'Nada ainda' : `${s.clues.length === 1 ? '1 pista' : `${s.clues.length} pistas`}${s.explained ? ' · o estranho já tem explicação' : ''}`;
+      return make('button', { className: `row suspect${sure ? ' sure' : ''}`, disabled: !s.clues.length, onclick: () => accusing(s) }, make('span', { textContent: s.name }), make('small', { textContent: state }), open > 0 && !sure && make('b', { textContent: 'Acusar' }));
+    }),
     make('h3', { textContent: `Pistas (${game.clues().length})` }),
     ...pieces(picked, 2, () => { button.disabled = picked.size !== 2; result.textContent = 'Marque duas pistas para confrontar.'; }),
     leads.length && make('h3', { textContent: 'Para seguir' }), ...leads.map(l => make('p', { className: 'note', textContent: l.text })),
   ], make('div', {}, result, button));
 }
+function accusing(suspect) {
+  const picked = new Set(), result = make('p', { textContent: `O que prova que ${suspect.name} deixou de ser quem era? Marque duas pistas.` });
+  const button = make('button', { className: 'main', disabled: true, textContent: `Acusar ${suspect.name}`, onclick: () => {
+    const { ok, text } = game.accuse(suspect.id, [...picked]);
+    result.textContent = text;
+    keep();
+    if (!ok) return;
+    sound.play('tensao', .5);
+    button.textContent = 'Fechar o caderno';
+    button.onclick = closeSheet;
+  } });
+  sheet(`Acusar ${suspect.name}?`, pieces(picked, 9, () => { button.disabled = picked.size < 2; }, suspect.clues), make('div', {}, result, button, make('button', { className: 'plain', textContent: 'Voltar ao caderno', onclick: notebook })));
+}
 function giving() {
   mode = 'sheet';
   const person = game.person(talkTo.id), picked = new Set(), note = make('p');
   const update = () => { note.textContent = game.supported(person.id, [...picked]) ? 'As pistas marcadas sustentam sua escolha.' : `Sem sustentação ainda: será um palpite. Errar custa ${data.clock.wrongDeliveryCost} ações.`; };
+  if (game.accused?.id === person.id) return sheet(`Entregar a ${person.name.split(' ')[0]}?`, [
+    make('p', { textContent: 'Sua acusação já está fechada no caderno, com estas provas:' }), ...game.accused.evidence.map(id => make('p', { className: 'clue' }, make('b', { textContent: game.evidence(id).title }), game.evidence(id).description)),
+  ], make('button', { className: 'main', textContent: 'Entregar o lagarto', onclick: () => deliverTo(person, game.accused.evidence) }));
   update();
   sheet(`Entregar a ${person.name.split(' ')[0]}?`, [
     make('p', { textContent: `Marque o que mostra que ${person.name} deixou de ser quem era.` }), ...pieces(picked, 9, update),
@@ -308,7 +346,13 @@ function deliverTo(person, evidence) {
 function dusk() {
   if (game.turned) { turnPoint(); return true; }
   const sign = game.sign();
-  if (!sign) return false;
+  if (!sign) {
+    if (outings.some(o => o.open)) return false;
+    if (depart()) return false;
+    const text = game.nudge();
+    if (text) { toast(text, 6500); refresh(); keep(); }
+    return false;
+  }
   const one = residents.get(data.possessed);
   const [spot] = Object.entries(PLACES).sort(([, a], [, b]) => Math.hypot(a[0] - one.x, a[1] - one.z) - Math.hypot(b[0] - one.x, b[1] - one.z))[0];
   setTimeout(() => {
@@ -320,6 +364,49 @@ function dusk() {
   refresh();
   keep();
   return false;
+}
+// Dois suspeitos saem sozinhos ao mesmo tempo, cada um para um lado. Só dá para seguir um.
+function depart() {
+  const who = game.outing();
+  if (!who) return false;
+  // Quem ainda voltava da saída anterior continua o caminho, ou sai de novo com a mesma casa.
+  outings = [...outings.filter(o => !who.includes(o.id)), ...who.map(id => new Outing(id, residents.get(id), OUTINGS[id].to, outings.find(o => o.id === id)?.home))];
+  const names = who.map(id => game.person(id).name.split(' ')[0]);
+  toast(`${names.join(' e ')} ${names.length > 1 ? 'saíram andando, para lados diferentes' : 'saiu andando'}, sem dizer aonde. ${names.length > 1 ? 'Siga só uma pessoa, de longe' : 'Vá atrás, de longe'}: não gasta luz.`, 7000);
+  refresh();
+  return true;
+}
+function followOutings(dt) {
+  for (const o of [...outings]) {
+    const name = game.person(o.id).name.split(' ')[0], r = o.actor, news = o.update(dt, player);
+    if (o.phase === 'act' && r.odd && Math.random() < dt * .5) r.jolt = .2;
+    r.animate(dt);
+    if (news === 'noticed') { toast(`${name} percebeu você e desistiu. Da próxima vez, fique mais longe.`, 4200); r.lookAt(player.x, player.z, 1); }
+    if (news === 'arrived' && Math.hypot(player.x - r.x, player.z - r.z) < 24) toast(`${name} parou e olhou em volta. Veja o que faz, sem chegar perto.`, 3600);
+    if (news === 'seen') return caught(o);
+    if (!o.out) outings.splice(outings.indexOf(o), 1);
+    if (news) closeOuting();
+  }
+}
+// A leva termina quando ninguém mais está indo ou agindo.
+function closeOuting() {
+  if (!outings.some(o => o.open) && game.outing()) game.outs += 1;
+  refresh();
+  keep();
+}
+function caught(o) {
+  const clue = game.witness(o.id);
+  // Quem não foi seguido termina o que tinha de fazer sem testemunha.
+  for (const other of outings) if (other.open) other.leave();
+  closeOuting();
+  talkTo = { type: 'character', id: o.id, spying: true };
+  mode = 'talk';
+  fresh = true;
+  $('talk').hidden = false;
+  $('hud').hidden = $('toast').hidden = true;
+  $('who').textContent = 'De longe, sem ser visto';
+  $('say').replaceChildren(make('p', { className: 'who', textContent: clue.source.label }), make('p', { className: 'line', textContent: clue.description }),
+    make('p', { className: 'clue' }, make('b', { textContent: `Pista: ${clue.title}` })), make('button', { className: 'main', textContent: 'Concluir', onclick: closeTalk }));
 }
 const kit = {
   scene, get eye() { return goalEye; }, get aim() { return goalAim; }, get player() { return player; }, get companions() { return companions; },
@@ -375,6 +462,7 @@ function prologue() {
 }
 // O grito revela a pessoa. Sobra correr até o largo, sem poder impedir.
 function turnPoint() {
+  outings = [];
   const one = residents.get(data.possessed), victim = residents.get(game.doomed()), name = one => game.person(one.id).name.split(' ')[0];
   lizard.group.visible = false;
   run(scream(kit, one, name(one)), () => {
@@ -430,7 +518,7 @@ function finish() {
   const erros = wrong === 1 ? ' e 1 entrega errada' : wrong ? ` e ${wrong} entregas erradas` : '';
   const actions = [];
   if (dayNumber < 3) actions.push(make('button', { className: 'main', textContent: `Seguir para o Dia ${dayNumber + 1}`, onclick: () => again(dayNumber + 1) }));
-  actions.push(make('button', { className: actions.length ? 'plain' : 'main', textContent: dayNumber === 1 ? 'Jogar o Dia 1 com outro culpado' : `Recomeçar o Dia ${dayNumber}`, onclick: () => again(dayNumber) }));
+  actions.push(make('button', { className: actions.length ? 'plain' : 'main', textContent: `Jogar o Dia ${dayNumber} com outro culpado`, onclick: () => again(dayNumber) }));
   const copy = make('button', { className: 'plain', textContent: 'Copiar registro da partida', onclick: async () => {
     try { await navigator.clipboard.writeText(game.report()); copy.textContent = 'Registro copiado'; } catch { copy.textContent = 'Este aparelho não deixou copiar'; }
   } });
@@ -473,7 +561,7 @@ function drawBase() {
   for (const c of colliders.slice(0, HOUSES.length)) g.fillRect((c.x - c.hw - MAP.x) * 2, (c.z - c.hd - MAP.z) * 2, c.hw * 4, c.hd * 4);
 }
 const spots = () => [
-  ...data.characters.filter(c => game.state.aliveSources.includes(c.id)).map(c => ({ name: c.name.split(' ')[0], x: residents.get(c.id).x, z: residents.get(c.id).z, lead: leads.some(l => l.target.id === c.id) })),
+  ...data.characters.filter(c => game.state.aliveSources.includes(c.id)).map(c => ({ name: c.name.split(' ')[0], x: residents.get(c.id).x, z: residents.get(c.id).z, lead: outings.some(o => o.id === c.id && o.open) || leads.some(l => l.target.id === c.id) })),
   ...Object.entries(places).filter(([label]) => game.topics({ type: 'place', id: label }).length).map(([label, [x, z]]) => ({ name: label, x, z, place: true, lead: leads.some(l => l.target.id === label) })),
   ...(game.lizardOut() ? [{ name: 'Lagarto', x: lizard.x, z: lizard.z, lead: true }] : []),
 ];
@@ -674,7 +762,7 @@ function names() {
     show.add(id);
   };
   if (mode === 'walk') {
-    for (const [id, r] of residents) if (r.group.visible) { const lead = hunt ? r === hunt.one : leads.some(l => l.target.id === id); tag(id, game.person(id).name.split(' ')[0], r.x, r.group.position.y + r.tall + .22, r.z, lead ? 60 : 11, lead ? 'lead' : ''); }
+    for (const [id, r] of residents) if (r.group.visible) { const lead = hunt ? r === hunt.one : outings.some(o => o.id === id && o.open) || leads.some(l => l.target.id === id); tag(id, game.person(id).name.split(' ')[0], r.x, r.group.position.y + r.tall + .22, r.z, lead ? 60 : 11, lead ? 'lead' : ''); }
     for (const [id, [x, z]] of Object.entries(places)) if (markers.get(id).visible) { const lead = leads.some(l => l.target.id === id); tag(`p:${id}`, id, x, ground(x, z) + 2.5, z, lead ? 40 : 14, lead ? 'place lead' : 'place'); }
     if (game.lizardOut()) tag('lizard', 'Lagarto', lizard.x, lizard.group.position.y + .7, lizard.z, 30, 'lead');
   }
@@ -708,7 +796,8 @@ function frame(now) {
     }
     dragged -= dt;
     if (game.lizardOut() && lizard.update(dt, player, speed)) toast(lizard.scares < 3 ? 'O lagarto se assustou. Chegue devagar.' : 'O lagarto cansou de fugir.');
-    if (ticks % 6 === 0) {
+    if (outings.length && !hunt) followOutings(dt);
+    if (ticks % 6 === 0 && mode === 'walk') {
       near = findNear();
       $('act').hidden = !near;
       if (near && $('act').textContent !== near.text) $('act').textContent = near.text;
@@ -724,6 +813,8 @@ function frame(now) {
     for (const [id, r] of residents) {
       const talking = talkTo?.id === id;
       if (r.fallen) continue;
+      // Quem saiu sozinho segue o próprio caminho e espera enquanto há conversa ou caderno aberto.
+      if (outings.some(o => o.id === id)) { if (mode !== 'walk') { r.speed = 0; r.animate(dt); } continue; }
       if (stage === r || (stage === 'night' && r.id === data.possessed)) { r.speed = 0; r.animate(dt); } else r.update(dt, talking ? player : mode === 'walk' ? player : { x: 999, z: 999 }, mode !== 'walk');
     }
     if (game.holding) {
@@ -770,7 +861,7 @@ function menu() {
 async function boot(state) {
   saved = state?.dia ? state : store.read();
   past = saved?.past ?? {};
-  if (saved && saved.cast !== 2) saved = null; // partida de antes do culpado sorteado
+  if (saved && saved.cast !== 3) saved = null; // partida de antes do sorteio nos três dias
   await load([...SCENERY, 'nilo', 'lara', 'breno', 'lagarto', 'galo', 'gato', 'marinheiro']);
   samples = { idle: sampleClip(cache.get('nilo'), /idle/i, 12), walk: sampleClip(cache.get('nilo'), /walk/i, 14) };
   world = new World(scene, name => cache.get(name).scene);
@@ -803,7 +894,7 @@ const mute = () => { $('sound').textContent = sound.enabled() ? 'Som' : 'Sem som
 $('sound').onclick = () => { sound.toggle(); mute(); };
 mute();
 // Acesso para o teste automático.
-window.freyja = { get game() { return game; }, get player() { return player; }, get residents() { return residents; }, get lizard() { return lizard; }, get mode() { return mode; }, get cut() { return cut; }, get hunt() { return hunt; }, dusk, get places() { return places; }, info: renderer.info, set yaw(v) { yaw = v; } };
+window.freyja = { get game() { return game; }, get player() { return player; }, get residents() { return residents; }, get lizard() { return lizard; }, get mode() { return mode; }, get cut() { return cut; }, get hunt() { return hunt; }, get outings() { return outings; }, dusk, get places() { return places; }, info: renderer.info, set yaw(v) { yaw = v; } };
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => snapshot() ?? {});
 if (hot?.ready) hot.ready(state => boot(state).catch(fail));
