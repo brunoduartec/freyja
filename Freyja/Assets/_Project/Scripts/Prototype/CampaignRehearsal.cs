@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using Freyja.Environment;
 using Freyja.Prototype.Cinematics;
@@ -163,6 +164,8 @@ namespace Freyja.Prototype
             Stand(Pier);
             yield return Until(() => scenes.HasPlayed("M02_FolhaRasgada"), 40f, "a folha rasgada no cais (M02_FolhaRasgada)");
             yield return Settle("o fim da folha rasgada");
+            if (!met) yield break;
+            yield return ReadClue("E11", "a folha rasgada de Artur");
             // Caio anda até a horta. A cada segundo passam seis minutos, até ele chegar ou a história seguir sem ele.
             for (float hour = 11.2f; hour < 14f && scenes.Events.LizardGarden == null; hour += .1f)
             {
@@ -210,6 +213,12 @@ namespace Freyja.Prototype
             yield return Visit(Islet, "M04_Joaquim");
             yield return Visit(Islet, "M08_Segredo");
             yield return Collect("Pegar a chave do prego");
+            yield return Ask("Lara", "Lara, você ainda tem a gravação da Rosa?");
+            if (Check(Dialogue.Has("Gravador"), "Lara entrega a gravação de Rosa"))
+            {
+                yield return Ask("Rosa Marçal", "Trouxe a gravação. Quer ficar com ela?");
+                Check(Dialogue.HasEntry("M08_Rosa"), "devolver a gravação à Rosa");
+            }
             // Primeiro as devoluções, depois os convites.
             yield return Interviews();
             var feast = scenes.Missions.Get<FeastMission>();
@@ -288,6 +297,22 @@ namespace Freyja.Prototype
         }
 
         /// <summary>Fala com todo mundo até ninguém ter assunto novo: uma resposta abre a pergunta de outro.</summary>
+        private IEnumerator Ask(string name, string question)
+        {
+            yield return Settle("conversar com " + name);
+            if (!met) yield break;
+            for (int attempt = 0; attempt < 4; ++attempt)
+            {
+                if (Dialogue.Approach(name) && Dialogue.Choose(name, question))
+                {
+                    Step("Ok: " + name + " respondeu a “" + question + "”");
+                    yield break;
+                }
+                yield return new WaitForSecondsRealtime(.25f);
+            }
+            Problem(name + " não respondeu a “" + question + "”. " + State());
+        }
+
         private IEnumerator Interviews()
         {
             var unreachable = new List<string>();
@@ -324,6 +349,23 @@ namespace Freyja.Prototype
             Stand(place);
             yield return Until(() => scenes.HasPlayed(scene), 40f, "a cena " + scene);
             yield return Settle("o fim de " + scene);
+        }
+
+        private IEnumerator ReadClue(string id, string label)
+        {
+            if (Dialogue.HasEntry(id)) yield break;
+            var clue = ReadableClue.Active.FirstOrDefault(item => item.Id == id);
+            if (!Check(clue != null, "encontrar " + label)) yield break;
+            Vector3 place = clue.transform.position;
+            if (!Check(StandBy(panels.Player, place, () =>
+                panels.InspectionTarget == clue.transform && panels.InspectionAction != null),
+                "chegar perto de " + label)) yield break;
+            yield return null;
+            if (!Check(panels.TryInspect(), "examinar " + label)) yield break;
+            yield return new WaitForSecondsRealtime(1f);
+            panels.StopReading();
+            Check(Dialogue.HasEntry(id), "registrar " + label + " no caderno");
+            yield return Settle("fechar a leitura");
         }
 
         private IEnumerator Collect(string label)

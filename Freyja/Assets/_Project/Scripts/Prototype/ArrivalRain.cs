@@ -113,10 +113,10 @@ namespace Freyja.Prototype
             amber.intensity = 2.75f * shine;
             wet.SetFloat("_Rain", shine);
             if (outside <= 0) return;
+            Material sky = RenderSettings.skybox;
             void Tint(string key, Color color)
             {
-                Material sky = RenderSettings.skybox;
-                sky.SetColor(key, Color.Lerp(sky.GetColor(key), color, outside));
+                if (sky != null) sky.SetColor(key, Color.Lerp(sky.GetColor(key), color, outside));
             }
             Tint("_Zenith", new Color(.1f,.17f,.29f));
             Tint("_Middle", new Color(.26f,.37f,.49f));
@@ -125,8 +125,11 @@ namespace Freyja.Prototype
             Tint("_CloudLight", new Color(.54f,.64f,.74f));
             Tint("_SolarTint", Color.black);
             Light sun = RenderSettings.sun;
-            sun.intensity *= 1 - .65f * outside;
-            sun.color = Color.Lerp(sun.color, new Color(.69f,.80f,1), outside);
+            if (sun != null)
+            {
+                sun.intensity *= 1 - .65f * outside;
+                sun.color = Color.Lerp(sun.color, new Color(.69f,.80f,1), outside);
+            }
             RenderSettings.ambientSkyColor = Color.Lerp(RenderSettings.ambientSkyColor, new Color(.47f,.58f,.71f), outside);
             RenderSettings.ambientEquatorColor = Color.Lerp(RenderSettings.ambientEquatorColor, new Color(.36f,.44f,.54f), outside);
             var weather = Shader.GetGlobalVector("_FreyjaWeather");

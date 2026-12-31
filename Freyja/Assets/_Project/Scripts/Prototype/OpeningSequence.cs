@@ -632,6 +632,7 @@ namespace Freyja.Prototype
             if (arrivalTime >= 0f) PoseArrival();
             if (!storm && !hotel) return;
             Material sky = RenderSettings.skybox;
+            if (sky == null) return;
             if (hotel) flash = hotel.Lightning;
             Color Lit(Color dark, Color bright) => Color.Lerp(dark, bright, flash);
             sky.SetColor("_Zenith", Lit(new Color(.018f, .026f, .045f), new Color(.40f, .46f, .62f)));
