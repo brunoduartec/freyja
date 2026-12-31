@@ -16,6 +16,7 @@ const { POOL, POOLS, suspectOf } = await import(join(site, 'src/suspects.mjs'));
 const { dress } = await import(join(site, 'src/drama.mjs'));
 const { OUTINGS } = await import(join(site, 'src/suspects-later.mjs'));
 const { Outing, NOTICE } = await import(join(site, 'src/outing.mjs'));
+const { Island, QUESTIONS, WORDS, blanks } = await import(join(site, 'src/ilha.mjs'));
 const L = await import(join(site, 'src/layout.mjs'));
 const raw = await Promise.all([1, 2, 3].map(async n => JSON.parse(await readFile(join(site, `data/case-dia${n}.json`), 'utf8'))));
 const cases = [...POOL.map((_, seed) => dress(raw[0], 1, {}, seed)), ...[2, 3].flatMap(n => POOLS[n].map((_, seed) => dress(raw[n - 1], n, {}, seed)))];
@@ -111,7 +112,7 @@ cases.forEach((data, index) => {
 
   test(`dia ${tag}: perguntar por que a vila não age é de graça`, () => {
     const game = new Game(data, { seed: 7 });
-    const free = data.interactions.filter(i => i.free);
+    const free = data.interactions.filter(i => i.free && !i.condition.markers);
     assert.ok(free.length > 1);
     for (const i of free) { assert.ok(game.begin(i.id)); while (game.next()); }
     assert.equal(game.spent, 0);
@@ -252,5 +253,74 @@ test('os dias 2 e 3 contam quem foi o culpado do dia 1', () => {
     for (const id of ['i-e16', 'i-e17']) { assert.ok(game.begin(id)); while (game.next()); }
     assert.ok(['e16', 'e17'].every(id => game.state.knownEvidence.includes(id)));
     if (who !== 'artur') assert.doesNotMatch(JSON.stringify(two.interactions.find(i => i.id === 'i-e17').lines), /O Artur!/);
+  }
+});
+
+const hear = (game, id) => { assert.ok(game.begin(id), id); while (game.next()); };
+const solve = (game, id) => assert.ok(game.solve(id, blanks(QUESTIONS.flatMap(q => q.parts).find(p => p.id === id))), id);
+
+test('dá para entender a ilha inteira em três dias, e ainda sobra luz', () => {
+  const one = new Game(cases[0], { seed: 1 });
+  assert.equal(one.ilha.questions().length, 0);
+  for (const id of ['d-joaquim', 'i-e09', 'i-e26', 'i-e07', 'i-e17']) hear(one, id);
+  assert.equal(one.begin('m-acudiu'), null);
+  assert.equal(one.solve('celina-1', ['galo', 'amanhecer']), false);
+  solve(one, 'celina-1'); solve(one, 'celina-2');
+  for (const id of ['m-acudiu', 'i-e18', 'i-e19']) hear(one, id);
+  solve(one, 'maura-1'); hear(one, 'm-ombro');
+  assert.equal(one.spent, 6);
+  assert.equal(one.ilha.questions().at(-1).parts.length, 1, 'a frase da ordem espera a ordem');
+  const two = new Game(cases[4], { seed: 1, ilha: JSON.parse(JSON.stringify(one.ilha.save())) });
+  assert.equal(two.begin('m-celina'), null);
+  assert.equal(two.begin('m-acudiu'), null);
+  hear(two, 'm-ordem'); solve(two, 'maura-2'); hear(two, 'm-festa');
+  assert.ok(two.ilha.open('saida'));
+  const three = new Game(cases[7], { seed: 1, ilha: two.ilha.save() });
+  hear(three, 'm-mesa'); solve(three, 'saida-1'); hear(three, 'm-silencio');
+  assert.equal(two.spent + three.spent, 2);
+  assert.equal(three.ilha.summary().length, 3);
+  const copy = new Game(cases[7], { saved: JSON.parse(JSON.stringify(three.save())) });
+  assert.deepEqual(copy.ilha.save(), three.ilha.save());
+});
+
+test('quem chega à ilha só no Dia 3 ainda consegue entender tudo', () => {
+  const game = new Game(cases[7], { seed: 1 });
+  for (const id of ['m-celina', 'm-maura', 'm-ordem', 'm-mesa']) hear(game, id);
+  for (const id of ['celina-1', 'celina-2', 'maura-1', 'maura-2']) solve(game, id);
+  hear(game, 'm-festa'); solve(game, 'saida-1');
+  assert.equal(game.spent, 4);
+});
+
+test('toda lacuna tem escolha errada, e nenhuma palavra solta vira resposta', () => {
+  const game = new Game(cases[7], { seed: 1 });
+  for (const w of Object.keys(WORDS)) game.ilha.words.add(w);
+  for (const part of QUESTIONS.flatMap(q => q.parts)) for (const w of blanks(part)) assert.ok(game.ilha.words4(w).length > 2);
+  const cold = new Game(cases[0], { seed: 1 });
+  assert.equal(cold.solve('celina-1', ['possuido', 'amanhecer']), false);
+});
+
+test('o caderno não entrega o culpado: comparar e desconfiar respondem igual para todos', () => {
+  for (const data of cases) {
+    const game = new Game(data, { seed: 1 });
+    game.state.knownEvidence = data.evidence.map(e => e.id);
+    for (const s of game.suspects()) for (const a of s.clues) for (const b of s.clues) if (a !== b) assert.notEqual(game.compare(a.id, b.id).kind, 'supports');
+    const fresh = new Game(data, { seed: 1 });
+    for (const id of data.suspects) {
+      const mine = data.evidence.filter(e => e.about === fresh.first(id));
+      const pair = mine.flatMap(a => mine.map(b => [a, b])).find(([a, b]) => { fresh.state.knownEvidence = [a.id, b.id]; return a !== b && !fresh.refuted(a.id) && !fresh.refuted(b.id); });
+      fresh.state.knownEvidence = pair.map(e => e.id);
+      assert.equal(fresh.accuse(id, pair.map(e => e.id)).text, 'Anotado. Só o lagarto vai dizer se você está certo.');
+    }
+  }
+});
+
+test('toda pista tem uma página, e cada pessoa mostra o que disse e o que se sabe dela', () => {
+  for (const data of cases) {
+    const game = new Game(data, { seed: 1 });
+    game.state.knownEvidence = data.evidence.map(e => e.id);
+    const people = game.people();
+    for (const clue of game.clues()) assert.ok(['Hoje', 'Ilha'].includes(game.page(clue)) || people.some(p => p.name === game.page(clue)), clue.title);
+    assert.deepEqual(people.slice(0, data.suspects.length).map(p => p.id).sort(), [...data.suspects].sort());
+    assert.ok(!data.victims.includes('joaquim'));
   }
 });

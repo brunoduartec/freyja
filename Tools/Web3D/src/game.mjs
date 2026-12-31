@@ -3,16 +3,15 @@ import { applyAction, availableActions, canAccuse, confront, createSession, isRe
 import { canTakeCaterpillar, createDay, deliver, isSunset, resolveSunset, spendAction, takeCaterpillar } from '../rules/day.mjs';
 import { activeLeads, currentObjective, idleHint, initialKnown } from '../rules/guidance.mjs';
 import { createLog, exportLog, logEvent } from '../rules/session-log.mjs';
+import { Island } from './ilha.mjs';
 
-const CONFRONT = {
-  contradicts: 'Estas peças não combinam: uma delas desmente a outra.',
-  supports: 'Estas peças apoiam a mesma leitura.',
-  nothing: 'Nada a concluir só com estas duas.',
-};
 
 export class Game {
-  constructor(data, { seed = Math.floor(Math.random() * 4294967296), saved = null } = {}) {
+  constructor(data, { seed = Math.floor(Math.random() * 4294967296), saved = null, ilha = null } = {}) {
     this.data = data;
+    this.ilha = new Island(data.island?.day ?? 1, saved?.ilha ?? ilha);
+    this.pairs = saved?.pairs ?? []; // comparações feitas: { a, b, kind }
+    this.cleared = saved?.cleared ?? []; // o lagarto já fugiu das mãos destas pessoas
     if (saved) {
       this.state = saved.state;
       this.day = saved.day;
@@ -41,6 +40,7 @@ export class Game {
     this.accused = null;  // { id, evidence }: acusação fechada no caderno
     this.told = new Set(); // avisos de Lara e Breno que já foram dados
     this.state = { ...this.state, knownEvidence: [...new Set([...this.state.knownEvidence, ...initialKnown(data)])] };
+    this.state.markers = [...this.state.markers, ...this.ilha.markers(), ...[...this.ilha.heard].map(id => `ouvi-${id}`)];
     this.noteClues();
     this.leads();
   }
@@ -51,6 +51,7 @@ export class Game {
       state: { ...this.state, dialogue: null }, day: this.day, log: this.log, done: [...this.done],
       seenLeads: [...this.seenLeads], knownAt: [...this.knownAt], sinceClue: this.sinceClue, sunset: this.sunset, signs: this.signs,
       outs: this.outs, accused: this.accused, told: [...this.told],
+      ilha: this.ilha.save(), pairs: this.pairs, cleared: this.cleared,
     };
   }
 
@@ -66,6 +67,7 @@ export class Game {
     const fresh = this.state.knownEvidence.filter(id => !this.knownAt.has(id));
     for (const id of fresh) {
       this.knownAt.set(id, this.spent);
+      this.ilha.learn(this.evidence(id));
       this.log = logEvent(this.log, 'clue', { evidenceId: id, remaining: this.day.remaining });
     }
     return fresh.map(id => this.evidence(id));
@@ -174,15 +176,19 @@ export class Game {
     });
   }
 
-  // Fecha a acusação: duas pistas da pessoa, de fontes diferentes, sem outra explicação.
+  // Escreve a desconfiança: duas pistas sobre a pessoa, de fontes diferentes, que nada explique.
+  // O caderno trata culpado e inocente do mesmo jeito: quem confirma é o lagarto.
   accuse(personId, evidenceIds) {
-    const name = this.person(personId).name.split(' ')[0], ok = evidenceIds.length > 1 && this.supported(personId, evidenceIds);
-    this.log = logEvent(this.log, 'accuse', { characterId: personId, evidenceIds, result: ok ? 'sustentada' : 'fraca' });
+    const name = this.person(personId).name.split(' ')[0], picked = evidenceIds.map(id => this.evidence(id));
+    const explained = picked.find(e => this.refuted(e.id));
+    const ok = picked.length > 1 && picked.every(e => e.about === name) && new Set(picked.map(e => e.origin_id)).size > 1 && !explained;
+    this.log = logEvent(this.log, 'accuse', { characterId: personId, evidenceIds, result: !ok ? 'recusada' : this.supported(personId, evidenceIds) ? 'sustentada' : 'fraca' });
     if (ok) this.accused = { id: personId, evidence: evidenceIds };
-    return { ok, text: ok ? `Duas fontes, e nenhuma outra explicação. É ${name}.`
-      : evidenceIds.length < 2 ? 'Marque pelo menos duas pistas.'
-        : evidenceIds.some(id => this.refuted(id)) ? 'Uma destas pistas já tem outra explicação. Ela não prova nada.'
-          : 'Ainda não basta. Estar num dia ruim não é estar possuído. Procure algo que ninguém consiga explicar.' };
+    return { ok, text: ok ? 'Anotado. Só o lagarto vai dizer se você está certo.'
+      : evidenceIds.length < 2 ? 'Marque duas pistas.'
+        : !explained ? `Marque duas pistas sobre ${name}.`
+          : this.struck(explained.id) ? `«${explained.title}» já tem outra explicação. Escolha outra pista.`
+            : `Espere: algo nesta página explica «${explained.title}». Compare as duas.` };
   }
   get ready() { return this.supported(this.data.possessed, this.clues().filter(c => c.signOf === this.data.possessed && !this.refuted(c.id)).map(c => c.id)); }
 
@@ -199,7 +205,7 @@ export class Game {
     if (this.over || this.day.over) return null;
     const once = (key, text) => { this.told.add(key); return text; }, left = this.day.remaining, source = this.lizardSource();
     if (!this.told.has('late') && left <= 5 && left > 1 && !source) return once('late', `Lara: «Só mais ${left} ações, gênio. Mesmo sem certeza, entrega o lagarto. Pior é esperar o grito.»`);
-    if (!this.told.has('ready') && !this.accused && this.ready) return once('ready', 'Lara: «Já dá pra apontar alguém, gênio. Abre o caderno e liga as pistas.»');
+    if (!this.told.has('ready') && !this.accused && this.ready) return once('ready', 'Lara: «Já dá pra apontar alguém, gênio. Abre o caderno e escreve de quem você desconfia.»');
     if (!this.told.has('lizard') && source && this.spent >= this.data.clock.actions * .35) {
       return once('lizard', `Breno: «E o bicho rosa, Nilão? Sem ele não adianta saber quem é. ${source.type === 'place' ? `Vamos olhar: ${source.id}.` : `Pergunta pra ${this.person(source.id).name.split(' ')[0]}.`}»`);
     }
@@ -232,14 +238,52 @@ export class Game {
     const result = deliver(this.data, this.day, personId, { supported });
     if (!result.ok) return result;
     this.day = result.day;
+    if (!result.correct && this.accused?.id === personId) this.accused = null;
+    if (!result.correct) this.cleared = [...this.cleared, personId];
     this.log = logEvent(this.log, 'deliver', { characterId: personId, correct: result.correct, cost: before - this.day.remaining, result: supported ? 'sustentada' : 'chute', remaining: this.day.remaining });
     return { ...result, supported };
   }
 
+  // Compara duas pistas. O resultado fica escrito na página.
   compare(a, b) {
+    const against = (x, y) => (this.evidence(x).claimIds ?? []).some(id => { const claim = this.data.claims.find(c => c.id === id); return claim?.true === false && (claim.refutedBy ?? []).includes(y); });
+    if (!against(a, b) && against(b, a)) [a, b] = [b, a];
     const { result } = confront(this.data, this.state, a, b);
+    const about = this.evidence(a).about, watched = this.data.suspects.some(id => this.person(id).name.split(' ')[0] === about) && about === this.evidence(b).about;
+    // Entre duas pistas do mesmo suspeito, "combinam" só apareceria com o culpado. O caderno não entrega isso.
+    const kind = result === 'supports' && watched ? 'nothing' : result;
     this.log = logEvent(this.log, 'confront', { pair: [a, b], result });
-    return CONFRONT[result];
+    const pair = this.pairs.find(p => (p.a === a && p.b === b) || (p.a === b && p.b === a)) ?? { a, b, kind };
+    if (!this.pairs.includes(pair)) this.pairs.push(pair);
+    return pair;
+  }
+  verdict({ a, b, kind }) {
+    const [one, two] = [a, b].map(id => `«${this.evidence(id).title}»`);
+    return kind === 'contradicts' ? `Não bate: ${two} dá outra explicação para ${one}.` : kind === 'supports' ? `Combina: ${one} e ${two} contam a mesma coisa.` : `${one} e ${two}: uma não desmente a outra.`;
+  }
+  struck(id) { return this.pairs.some(p => p.kind === 'contradicts' && p.a === id); }
+
+  // Caderno: em que página cada pista foi parar.
+  first(id) { return this.person(id).name.split(' ')[0]; }
+  page(clue) {
+    const question = Island.filed(this.ilha.day, clue.id);
+    if (question && this.ilha.open(question)) return 'Ilha';
+    return clue.about ?? (clue.source.kind === 'person' ? clue.source.label.split(' ')[0] : 'Hoje');
+  }
+  // Todo mundo de quem se sabe algo: o que disse e o que se sabe a respeito. As três ou quatro portas vêm primeiro.
+  people() {
+    const known = this.clues(), doors = this.data.suspects;
+    return this.data.characters.map(c => {
+      const name = this.first(c.id), about = known.filter(e => e.about === name), said = known.filter(e => e.source.kind === 'person' && e.source.id === c.id && e.about !== name && e.nature === 'testimony');
+      return { id: c.id, name, about, said, door: doors.includes(c.id) };
+    }).filter(p => p.door || p.about.length || p.said.length).sort((a, b) => b.door - a.door);
+  }
+  loose() { return this.clues().filter(e => this.page(e) === 'Hoje'); }
+
+  solve(part, given) {
+    const ok = this.ilha.answer(part, given);
+    if (ok) this.state = { ...this.state, markers: [...new Set([...this.state.markers, ...this.ilha.markers()])] };
+    return ok;
   }
 
   // A possessão cresce com o dia: 1 = um grito ao longe, 2 = o galo canta fora de hora. Devolve o sinal novo, uma vez.
