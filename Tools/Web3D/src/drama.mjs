@@ -2,6 +2,7 @@
 // Proposta de 29/12, ainda fora do GDD: véspera com morte, grito antes do ataque, gente que explica por que não age.
 import { MORNING, NAMES, POOLS, cast, suspectOf } from './suspects.mjs';
 import { MORNING3 } from './suspects-later.mjs';
+import { dressIsland } from './ilha.mjs';
 const say = (speaker, text, effects) => ({ speaker, text, ...(effects && { effects }) });
 const first = c => c.name.split(' ')[0];
 
@@ -41,6 +42,7 @@ const CLEAR = [
   name => [`${name} se assusta quando chego tão perto e me encara de volta. É medo, mas é medo de gente.`],
 ];
 
+const JOAQUIM_ID = { id: 'joaquim', name: 'Joaquim Neves', profile: '', position: { x: .84, y: .8 }, relationships: [], routine: '', knowledge: [], beliefs: [], omissions: [] };
 const JOAQUIM = [
   say('Joaquim', 'Doutor. Você viu do barco, ontem. … Não faz essa cara. Eu também vi, e já não tenho idade pra fingir que foi o galo.'),
   say('Nilo', 'Então quem matou aquele marinheiro?'),
@@ -97,7 +99,8 @@ function yesterday(data, day, past) {
   }
 }
 
-export function dress(original, day, past = {}, seed = 0) {
+// joaquim: o morador do Dia 1, que nos outros dias fica perto da enseada para falar da ilha.
+export function dress(original, day, past = {}, seed = 0, joaquim = JOAQUIM_ID) {
   const data = structuredClone(original);
   cast(data, suspectOf(seed, day), day);
   yesterday(data, day, past);
@@ -111,6 +114,13 @@ export function dress(original, day, past = {}, seed = 0) {
   if (day > 1) {
     const doors = POOLS[day].map(id => NAMES[id]);
     data.scenarios[0].opening += ` Joaquim deixou um recado no cais: «Ouvi três portas antes de clarear. ${doors[0]}, ${doors[1]} e ${doors[2]}. É um deles.»`;
+  }
+  dressIsland(data, day, joaquim);
+  // Rosa lembra do que foi feito com a rede de Celina, salvo se ontem era ela.
+  if (day === 2 && past.choices?.rede && past[1]?.who !== 'rosa') {
+    const left = past.choices.rede === 'deixou';
+    data.gift = left ? 'laranja' : null;
+    data.scenarios[0].opening += left ? ' No bote havia uma laranja e um recado de Rosa: «Você não mexeu na rede dela. Eu vi.»' : ' Rosa passou pelo cais sem dar bom-dia. Ela sabe que mexeram na rede de Celina.';
   }
   for (const [id, lines] of Object.entries(VILLAGE[day])) {
     data.interactions.push({ id: `d-vila-${id}`, title: 'Perguntar por que ninguém age', characterId: id, free: true, condition: {}, lines: lines.map(l => say(...l)) });

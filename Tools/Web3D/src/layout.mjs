@@ -5,12 +5,13 @@ export const PLACES = {
   'Escadaria': [-21, -4], 'Largo': [0, 4.6], 'Cisterna': [24, -9], 'Banco da horta': [23, -17],
   'Horta das casas altas': [29, -19], 'Casa dos Batista': [-17, 9.5],
 };
+export const FRUIT = [4.8, -9.6]; // caixote de laranjas na porta da venda
 export const LIZARD = { 'horta': 'Horta da encosta', 'cisterna': 'Cisterna', 'horta das casas altas': 'Horta das casas altas' };
 // Quem tem posto certo na história do dia. Os demais saem da posição do caso.
 const POSTS = {
   1: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], caio: [9.5, 27], rosa: [20, 6], joaquim: [7.6, 25.2], nuno: [-5.5, 26.5], rita: [2.6, -11.4] },
-  2: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], luana: [-7, -6.5], sara: [-17, -6.5], dalva: [-4.5, 6.5] },
-  3: { artur: [3.2, 28.5], ivo: [9, 27.5], luana: [-14, 10.5], helena: [-20, 10.5] },
+  2: { artur: [3.2, 28.5], ivo: [-23.5, -5.5], luana: [-7, -6.5], sara: [-17, -6.5], dalva: [-4.5, 6.5], joaquim: [27, 18] },
+  3: { artur: [3.2, 28.5], ivo: [9, 27.5], luana: [-14, 10.5], helena: [-20, 10.5], joaquim: [27, 18] },
 };
 // modelo, x, z, giro em quartos de volta (0 = porta para o sul), escala, largura e fundo da colisão
 export const HOUSES = [
