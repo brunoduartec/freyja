@@ -17,6 +17,18 @@ O objetivo dizia “Armazém do cais” e o lugar se identificava como “Galpã
 
 A sessão ficou aberta durante uma interrupção e o relógio do jogo avançou até o encerramento da campanha. A parte sem controle do jogador fica fora da validação.
 
+## Retomada manual · nova partida
+
+A opção Continuar do encerramento levou à tempestade e a outro resgate. Repeti a corda, li o aviso de Ivo e conversei com Nuno. Ainda não confirmei a identidade do possuído.
+
+| Verificação | Resultado | Evidência |
+|---|---|---|
+| Sair para o título | Passou | A pausa confirmou a partida salva e o título mostrou o mesmo dia e horário. [Confirmação](dia-1/15-salvo.png) · [Título](dia-1/16-titulo.png) |
+| Continuar | Passou nos itens comparados | Nilo voltou à mesa do aviso. O objetivo, a pergunta sobre Luana, as duas pistas relacionadas e os três registros recentes coincidiram. [Antes](dia-1/14-antes.png) · [Posição](dia-1/17-retomada.png) · [Depois](dia-1/18-depois.png) |
+| Orientação junto a Artur | Parcial | O Armazém é outro prédio acima do Galpão. Ao lado de Artur, E oferece conversa. Ao deslocar Nilo junto à mesa, aparece “Ler o registro antigo”. A resposta diz que falta saber qual dia procurar. [Artur](dia-1/19-artur.png) · [Comando](dia-1/20-registro.png) · [Resposta](dia-1/21-resposta.png) |
+
+O aviso no balcão não identifica a folha pelo nome de Artur. Falta verificar se é o mesmo documento pedido mais adiante. A retomada aconteceu de manhã, logo após a primeira escolha de investigação.
+
 ## Retomada automática
 
 `ResumeGameTests.TheIslandComesBackAsItWasSaved` passou em Play Mode após as correções. O XML da execução registrou um teste aprovado, zero falhas e zero ignorados.
