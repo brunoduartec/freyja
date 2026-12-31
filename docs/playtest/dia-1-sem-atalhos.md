@@ -1,30 +1,20 @@
-# Playtest do Dia 1 sem atalhos
+# Dia 1 · validação funcional no Unity 6
 
-Base `1db86187` (`origin/main`). Unity `6000.3.25f1` no Linux da nuvem.
+Base `1db86187`, Editor 6000.3.25f1 no Linux. Partida iniciada pelo título com Novo jogo, controle por teclado e salvamento separado. A avaliação considera somente o funcionamento.
 
-## Resultado desta tentativa
+## Primeira partida
 
-| Item | Estado | Evidência |
+| Trecho | Resultado | Evidência |
 |---|---|---|
-| Atualizar a base e criar a branch | Passou | `git rev-list --left-right --count HEAD...origin/main` retornou `0 0` antes deste registro. |
-| Partida 1, desembarque ao fim do Dia 1, tentando a cura por prova | Não testado | O Editor parou na verificação de licença, antes do Play Mode. |
-| Partida 2, com outro possuído e uma entrega errada | Não testado | O Editor parou antes do Play Mode. |
-| Joaquim, pé de cabra, mina escura, planta no chapéu e luz | Não testado | Nenhuma das partidas começou. |
-| Voltar ao título a meio do dia e usar Continuar | Não testado | Nenhuma das partidas começou. |
-| `ResumeGameTests` em Play Mode | Não testado | Unity encerrou com código `198` antes dos testes e sem gerar o XML. |
-| Pistas, aviso sobre a folha de Artur, câmera, colisões e dificuldade | Não testado | Sem observação em jogo. |
+| Fuga e embarque | Passou | Segui a guia com WASD e usei E para embarcar. [Hotel](dia-1/01-hotel.png) · [Embarque](dia-1/02-embarque.png) |
+| Tempestade | Falha visual | Surgiram blocos pretos sobre o barco e o remo. A cena prosseguiu. [Captura](dia-1/03-tempestade.png) |
+| Chegada | Passou | Os dois vultos apareceram no cais. O grupo entrou na cabine e desembarcou antes do galo. [Convés](dia-1/04-chegada.png) · [Cabine](dia-1/05-cabine.png) · [Cais](dia-1/06-desembarque.png) |
+| Resgate de Breno | Passou | A corda escapou, usei H para pedir ajuda e alternei segurar e soltar E conforme os avisos. Artur contou 32 e depois 33. [32](dia-1/07-contagem.png) · [Corda](dia-1/08-resgate.png) · [33](dia-1/09-breno.png) |
 
-O log do runner registra `Access token is unavailable` e `No valid Unity Editor license found. Please activate your license.` O Unity Hub abriu na tela de login. O bloqueio observado é do ambiente. Ainda não há diagnóstico de bugs do jogo.
+## Retomada automática
 
-## Tempos de jogo
+`ResumeGameTests.TheIslandComesBackAsItWasSaved` passou em Play Mode após as correções. O XML da execução registrou um teste aprovado, zero falhas e zero ignorados.
 
-| Atividade | Partida 1 | Partida 2 |
-|---|---|---|
-| Caminhada | — | — |
-| Conversa | — | — |
-| Investigação | — | — |
-| Desafios | — | — |
-| Sem saber o que fazer | — | — |
-| Caminhada mais longa sem evento | — | — |
-
-As duas colunas estão sem medição. Faltam as capturas das partidas e os cinco problemas de diversão em ordem de impacto.
+- Jogo — ao retirar um morador, a campanha mantinha o controlador inativo na lista de rotinas. Agora cancela e remove o registro antes de desativar o objeto.
+- Teste — a partida de exemplo omitia uma orientação gerada pela etapa já registrada. A comparação continua exigindo igualdade de todas as pistas.
+- Teste — a busca por caminho encontrou o modelo que a campanha preserva desativado. O diagnóstico confirmou que o objeto e o controlador estavam inativos. O teste exige que o modelo exista e verifica diretamente que ele está desativado e inativo na hierarquia.
