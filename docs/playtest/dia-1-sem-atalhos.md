@@ -27,7 +27,7 @@ A opção Continuar do encerramento levou à tempestade e a outro resgate. Repet
 | Continuar | Passou nos itens comparados | Nilo voltou à mesa do aviso. O objetivo, a pergunta sobre Luana, as duas pistas relacionadas e os três registros recentes coincidiram. [Antes](dia-1/14-antes.png) · [Posição](dia-1/17-retomada.png) · [Depois](dia-1/18-depois.png) |
 | Orientação junto a Artur | Parcial | O Armazém é outro prédio acima do Galpão. Ao lado de Artur, E oferece conversa. Ao deslocar Nilo junto à mesa, aparece “Ler o registro antigo”. A resposta diz que falta saber qual dia procurar. [Artur](dia-1/19-artur.png) · [Comando](dia-1/20-registro.png) · [Resposta](dia-1/21-resposta.png) |
 
-O aviso no balcão não identifica a folha pelo nome de Artur. Falta verificar se é o mesmo documento pedido mais adiante. A retomada aconteceu de manhã, logo após a primeira escolha de investigação.
+O aviso no balcão não identifica a folha pelo nome de Artur. A cena posterior confirmou que são documentos diferentes. A retomada aconteceu de manhã, logo após a primeira escolha de investigação.
 
 ## Retomada automática
 
@@ -36,3 +36,26 @@ O aviso no balcão não identifica a folha pelo nome de Artur. Falta verificar s
 - Jogo — ao retirar um morador, a campanha mantinha o controlador inativo na lista de rotinas. Agora cancela e remove o registro antes de desativar o objeto.
 - Teste — a partida de exemplo omitia uma orientação gerada pela etapa já registrada. A comparação continua exigindo igualdade de todas as pistas.
 - Teste — a busca por caminho encontrou o modelo que a campanha preserva desativado. O diagnóstico confirmou que o objeto e o controlador estavam inativos. O teste exige que o modelo exista e verifica diretamente que ele está desativado e inativo na hierarquia.
+
+## Investigação depois de Continuar
+
+- Encontrei [Rosa junto à fonte](dia-1/22-rosa.png). Perguntei pela rede de Celina. [Rosa indicou o registro do cais](dia-1/23-celina.png) e o jogo confirmou o depoimento no caderno.
+- De volta ao Armazém, a câmera mostrou [uma folha caindo](dia-1/24-folha.png) no cais. [Artur mandou Caio voltar ao barco](dia-1/25-artur-caio.png) e [Caio respondeu que morava ali](dia-1/26-caio.png).
+- **Há um aviso claro para ler a folha de Artur.** A câmera [destaca a folha no chão](dia-1/27-chao.png). O controle volta no píer com [“E Examinar folha rasgada”](dia-1/28-examinar.png) já disponível. Não precisei procurar o ponto de interação. [Leitura comum](dia-1/29-lista.png) e [ampliada](dia-1/30-ampliada.png) mostraram Caio, Clara e Raul riscados.
+- O [caderno](dia-1/31-antes-folha.png) abriu a pergunta sobre os nomes riscados e indicou procurar o dia de Celina no Armazém. O [mapa](dia-1/32-mapa.png) continuou com o salão como destino.
+
+### Segunda retomada no Dia 1
+
+O horário da [confirmação](dia-1/33-salvo.png) e o do [título](dia-1/34-continuar.png) coincidiram. Ao continuar, [Nilo voltou ao píer](dia-1/35-pier.png) junto à folha, com o mesmo comando. A [pergunta, os próximos passos e os três registros recentes](dia-1/36-depois-folha.png) coincidiram com os de [antes](dia-1/31-antes-folha.png). Artur não estava mais ao lado da folha. Encontrei-o depois no Armazém. Não confirmei se essa mudança de posição era esperada.
+
+No Armazém, [E ofereceu a comparação](dia-1/38-comparar.png). A [contagem](dia-1/39-contagem.png) incluiu os nomes riscados nos 33. Nova interação mostrou [o registro de Celina](dia-1/40-registro-celina.png), com 31 pela manhã e 30 à tarde. O caderno registrou as duas descobertas e [indicou a oficina em ruínas e o caminho pela mina até Joaquim](dia-1/41-oficina.png).
+
+## Cinco dificuldades observadas até o registro, em ordem de impacto
+
+1. O objetivo aponta o Armazém para o aviso de Ivo, mas há dois prédios distintos e o aviso fica no Galpão. Usar o nome da placa ajudaria a localizar a primeira pista.
+2. [No Galpão](dia-1/37-galpao.png), o piso continua visualmente onde a parede desaparece. Voltei a entrar tentando atravessar o píer. Consegui sair pela porta em mais de uma tentativa. Manter a soleira visível ajudaria.
+3. A pista da oficina fica abaixo do trecho inicial da página. O mapa ainda indica o salão. Um indicador de texto abaixo da área visível ajudaria.
+4. A orientação sugere Rosa no cais. Encontrei-a junto à fonte. Indicar que ela circula evitaria uma busca restrita ao cais.
+5. Os blocos pretos na tempestade encobrem parte da ação do remo. A causa visual ainda precisa de diagnóstico.
+
+Essas sugestões não alteraram falas, ritmo ou dificuldade. A corda foi recuperável com a ajuda oferecida em tela. Não há base para julgar os demais desafios neste trecho.
