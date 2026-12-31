@@ -5,6 +5,7 @@ export const PLACES = {
   'Escadaria': [-21, -4], 'Largo': [0, 4.6], 'Cisterna': [24, -9], 'Banco da horta': [23, -17],
   'Horta das casas altas': [29, -19], 'Casa dos Batista': [-17, 9.5],
 };
+export const FRUIT = [4.8, -9.6]; // caixote de laranjas na porta da venda
 export const LIZARD = { 'horta': 'Horta da encosta', 'cisterna': 'Cisterna', 'horta das casas altas': 'Horta das casas altas' };
 // Quem tem posto certo na história do dia. Os demais saem da posição do caso.
 const POSTS = {

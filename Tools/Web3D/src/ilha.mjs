@@ -36,6 +36,8 @@ const FACTS = {
 const FILED = { 1: { celina: ['e04', 'e09', 'e10', 'e16', 'e17', 'e26'], maura: ['e07', 'e08', 'e18', 'e19', 'e20'] } };
 const OWN = {
   'm-barco': ['celina', ['mulher'], 'A mulher do barco', 'Na manhã em que Celina se foi, um barco encostou antes de clarear e uma mulher pediu socorro. Só depois o galo cantou.', 'rosa'],
+  'm-lenco': ['celina', ['mulher'], 'Um lenço de fora', 'Dobrado dentro da rede de Celina há um lenço que ninguém daqui usa, duro de sal. Veio num barco.', null, 'Casa dos Marçal (B1)'],
+  'm-laje': ['maura', ['maura', 'agua'], 'A laje inteira', 'As duas metades se encaixam: «Recebido da casa de Maura». A laje cobria a cisterna. A água da vila vinha da casa dela.', null, 'Cisterna'],
   'm-celina': ['celina', ['rede', 'n30', 'n31', 'mulher', 'amanhecer'], 'A manhã de Celina', 'Contaram trinta e um em terra. Antes do sol, uma mulher desceu de um barco pedindo socorro. O galo só avisou que clareava.', 'joaquim'],
   'm-maura': ['maura', ['maura', 'agua', 'semente'], 'O balde de Maura', 'Maura repartia a água quando o poço baixava e ensinou a guardar semente. Depois deixaram de chamá-la.', 'joaquim'],
   'm-acudiu': ['maura', ['maura'], 'Quem foi acudir', 'Quem acudiu a mulher do barco foi Maura. Quando contam a história, pulam essa parte.', 'joaquim'],
@@ -73,6 +75,10 @@ const LATER = [
     say('Joaquim', 'Ensinou a guardar semente para a seca. Depois deixaram de chamar. Essa parte ninguém conta.', 'm-maura')] },
 ];
 const PLACED = {
+  // needs: só dá para fazer com esse objeto no bolso. O lugar mostra que falta algo.
+  'm-laje': { title: 'Encaixar a laje quebrada', days: [1], needs: 'laje', lines: [
+    say('Observação', 'A pedra fecha sem folga: «Recebido da casa de Maura».'),
+    say('Observação', 'Esta laje cobria a cisterna. A água da vila vinha da casa dela, e alguém quebrou a pedra bem no nome.', 'm-laje')] },
   'm-ordem': { title: 'Olhar atrás da bomba', days: [2, 3], lines: [
     say('Observação', 'Um papel dobrado em quatro, duro de umidade. «Recolher a vasilha da casa da água. Fechar a levada de baixo até segunda ordem. Não avisar a moradora.»'),
     say('Observação', 'Embaixo, um nome riscado: Maura. No lugar da assinatura não há nada.', 'm-ordem')] },
@@ -95,16 +101,17 @@ export function dressIsland(data, day, joaquim) {
   }
   for (const [name, ids] of Object.entries(ABOUT[day])) for (const id of ids) { const e = data.evidence.find(x => x.id === id); e.about ??= name; }
   for (const [id, [, , title, description, person, place]] of Object.entries(OWN)) {
-    if (id === 'm-barco' && day > 1) continue; // só Rosa conta, no Dia 1
+    if (['m-barco', 'm-lenco', 'm-laje'].includes(id) && day > 1) continue; // só existem no Dia 1
     data.evidence.push({ id, origin_id: `o-${id}`, title, description, nature: person ? 'testimony' : 'observation', claimIds: [],
       source: person ? { kind: 'person', id: person, label: { rosa: 'Rosa Marçal', joaquim: 'Joaquim Neves' }[person] } : { kind: 'place', id: place, label: place } });
   }
   const talk = (t, condition, free) => data.interactions.push({ id: t.id, title: t.title, characterId: 'joaquim', free, condition: { ...condition, notMarkers: [...(condition.notMarkers ?? []), `ouvi-${t.id}`] }, lines: structuredClone(t.lines) });
   for (const t of TALKS) talk(t, { markers: [`ilha-${t.marca}`] }, true);
   if (day > 1) for (const t of LATER) talk(t, { notMarkers: [`ilha-${t.falta}`] }, false);
-  for (const [id, { title, days, lines }] of Object.entries(PLACED)) if (days.includes(day)) {
-    data.interactions.push({ id, title, point: { x: .5, y: .5, label: OWN[id][5] }, condition: { notMarkers: [`ouvi-${id}`] }, lines: structuredClone(lines) });
+  for (const [id, { title, days, lines, needs }] of Object.entries(PLACED)) if (days.includes(day)) {
+    data.interactions.push({ id, title, point: { x: .5, y: .5, label: OWN[id][5] }, condition: { notMarkers: [`ouvi-${id}`], ...(needs && { markers: [`tem-${needs}`] }) }, ...(needs && { needs }), lines: structuredClone(lines) });
   }
+  if (day === 1) Object.assign(data.interactions.find(i => i.id === 'i-e09'), { title: 'Ajudar Rosa a remendar a rede', doing: 'rede' });
   if (day === 1) data.interactions.find(i => i.id === 'i-e26').lines.push(say('Rosa', 'Antes de clarear, um barco encostou e uma mulher pediu socorro. Depois ouvi o galo. Foi ele, criatura. Tem que ter sido.', 'm-barco'));
   data.island = { day };
 }
@@ -151,11 +158,12 @@ export class Island {
     if ((this.done('celina') && !heard('m-acudiu')) || (this.solved.has('maura-1') && !heard('m-ombro')) || (this.done('maura') && !heard('m-festa'))) return 'Conte a Joaquim o que você entendeu.';
     if (!this.done('celina')) {
       if (!first) return ['mulher', 'amanhecer', 'n31'].every(has) ? 'Releia o que você já sabe de Celina.' : 'Joaquim está perto da enseada. Ele lembra da manhã em que Celina se foi.';
-      if (!has('rede')) return 'Rosa guarda a rede de uma menina chamada Celina. Pergunte a ela.';
+      if (!has('rede')) return 'Rosa remenda uma rede rasgada, sozinha. Ofereça ajuda.';
       if (!has('mulher')) return 'Rosa culpa o galo por Celina. Pergunte a ela sobre o galo.';
       if (!has('amanhecer')) return this.notes.has('1-e07') ? 'Joaquim conhece a regra dos trinta. Pergunte a ele o que o galo tem com isso.' : 'Há uma foto antiga na sala comunitária. Joaquim vai querer falar dela.';
       return 'Releia o que você já sabe de Celina.';
     }
+    if (!this.solved.has('maura-1') && first && !heard('m-laje')) return this.notes.has('1-e08') ? 'O pedaço de laje da sala tem o fim de um nome. A outra metade deve estar perto da água.' : 'Há uma pedra quebrada na sala comunitária, com letras gravadas.';
     if (!this.solved.has('maura-1')) return ['agua', 'semente'].every(has) ? 'Releia o que você já sabe de Maura.' : first ? 'Rosa e Joaquim conheceram Maura. Pergunte aos dois.' : 'Joaquim conheceu Maura. Pergunte a ele.';
     if (!has('ninguem')) return first ? 'O que fizeram com Maura ainda não apareceu. Amanhã, procure onde ela cuidava da água.' : 'Maura cuidava da água. Olhe atrás da bomba, na cisterna.';
     if (!this.done('maura')) return 'Releia o que você já sabe de Maura.';

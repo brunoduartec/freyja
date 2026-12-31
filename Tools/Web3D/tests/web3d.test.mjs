@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { cpSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -323,4 +323,46 @@ test('toda pista tem uma página, e cada pessoa mostra o que disse e o que se sa
     assert.deepEqual(people.slice(0, data.suspects.length).map(p => p.id).sort(), [...data.suspects].sort());
     assert.ok(!data.victims.includes('joaquim'));
   }
+});
+
+test('laje quebrada: só encaixa com o pedaço no bolso, e o bolso atravessa a gravação', () => {
+  const game = new Game(cases[0], { seed: 1 });
+  assert.equal(game.things().find(t => t.id === 'm-laje').needs, 'laje');
+  assert.equal(game.begin('m-laje'), null);
+  hear(game, 'i-e08');
+  game.take('laje');
+  const copy = new Game(cases[0], { saved: JSON.parse(JSON.stringify(game.save())) });
+  assert.equal(copy.things().find(t => t.id === 'm-laje').needs, null);
+  hear(copy, 'm-laje');
+  assert.ok(copy.ilha.words.has('maura') && copy.ilha.words.has('agua'));
+  assert.ok(!copy.things().some(t => t.id === 'm-laje'));
+});
+
+test('a rede de Celina: mexer adianta uma pista, deixar rende uma laranja, e Rosa lembra dos dois', () => {
+  const nosy = new Game(cases[0], { seed: 1 }), kind = new Game(cases[0], { seed: 1 });
+  assert.equal(nosy.choose('rede', 'mexeu')[0].id, 'm-lenco');
+  assert.ok(nosy.ilha.words.has('mulher'));
+  assert.equal(kind.choose('rede', 'deixou').length, 0);
+  const next = (choice, who = 'artur') => dress(raw[1], 2, { 1: { who, outcome: 'cured' }, choices: { rede: choice } }, 0);
+  assert.equal(next('deixou').gift, 'laranja');
+  assert.match(next('mexeu').scenarios[0].opening, /sem dar bom-dia/);
+  assert.doesNotMatch(next('mexeu', 'rosa').scenarios[0].opening, /Rosa passou/);
+});
+
+test('o lagarto foge de mãos vazias e vem comer quando há fruta e distância', async () => {
+  // O navegador acha o three pelo importmap; o Node precisa de um pacote com esse nome.
+  cpSync(join(site, 'vendor'), join(site, 'node_modules/three'), { recursive: true });
+  writeFileSync(join(site, 'node_modules/three/package.json'), '{"type":"module","exports":"./three.module.min.js"}');
+  const { Lizard } = await import(join(site, 'src/actors.mjs'));
+  const liz = Object.create(Lizard.prototype), at = L.free(...L.PLACES['Horta da encosta'], .4);
+  Object.assign(liz, { group: { position: { x: at[0], z: at[1], set(x, y, z) { this.x = x; this.z = z; } }, rotation: {} }, mixer: { update() {} }, scares: 0, goal: null, home: at });
+  assert.ok(liz.update(.05, { x: at[0] + 2, z: at[1] }, 1));
+  for (let i = 0; i < 100; i++) liz.update(.05, { x: 99, z: 99 }, 0);
+  const bait = [liz.x + 2, liz.z];
+  for (let i = 0; i < 60; i++) liz.update(.05, { x: bait[0] + 1, z: bait[1] }, 0, bait);
+  assert.ok(!liz.eating, 'perto demais, ele não vem');
+  for (let i = 0; i < 100; i++) liz.update(.05, { x: bait[0] + 5, z: bait[1] }, 0, bait);
+  assert.ok(liz.eating);
+  assert.equal(liz.update(.05, { x: bait[0] + 1, z: bait[1] }, 1.5, bait), false, 'devagar, dá para chegar');
+  assert.ok(L.walkable(...L.free(...L.FRUIT, .5)));
 });

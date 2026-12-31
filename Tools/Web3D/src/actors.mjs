@@ -238,19 +238,28 @@ export class Lizard {
     this.goal = null;
     this.scares = 0;
   }
+  // bait: onde Nilo deixou a fruta. Sem ela, o lagarto foge de qualquer um; com ela, vem comer se houver distância.
   // Devolve true no instante em que se assusta.
-  update(dt, player, speed) {
+  update(dt, player, speed, bait = null) {
     const near = Math.hypot(player.x - this.x, player.z - this.z);
     let scared = false;
-    if (!this.goal && this.scares < 3 && near < 5 && speed > 2.6) {
+    this.eating = Boolean(bait) && Math.hypot(bait[0] - this.x, bait[1] - this.z) < .7;
+    if (!this.goal && near < 4.6 && (this.eating || bait ? speed > 2.6 : true)) {
       const away = Math.atan2(this.z - player.z, this.x - player.x);
       for (const turn of [0, .5, -.5, 1, -1, 1.6, -1.6, 2.3]) {
         const goal = [this.x + Math.cos(away + turn) * 6, this.z + Math.sin(away + turn) * 6];
         const clear = [.25, .5, .75, 1].every(k => walkable(this.x + (goal[0] - this.x) * k, this.z + (goal[1] - this.z) * k, .4));
         if (clear && Math.hypot(goal[0] - this.home[0], goal[1] - this.home[1]) < 13) { this.goal = goal; break; }
       }
-      this.scares += 1;
-      scared = true;
+      if (this.goal) { this.scares += 1; scared = true; this.wary = 2.5; }
+    }
+    this.wary = Math.max(0, (this.wary ?? 0) - dt);
+    if (bait && !this.goal && !this.eating && !this.wary && Math.hypot(player.x - bait[0], player.z - bait[1]) > 3.2) {
+      const dx = bait[0] - this.x, dz = bait[1] - this.z, d = Math.hypot(dx, dz), k = Math.min(1, 2.4 * dt / d), x = this.x + dx * k, z = this.z + dz * k;
+      this.group.position.set(x, ground(x, z), z);
+      this.group.rotation.y = Math.atan2(dx, dz);
+      this.mixer.update(dt * 1.2);
+      return false;
     }
     if (this.goal) {
       const dx = this.goal[0] - this.x, dz = this.goal[1] - this.z, d = Math.hypot(dx, dz), k = Math.min(1, 7.5 * dt / Math.max(d, .001));

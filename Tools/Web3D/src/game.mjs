@@ -10,6 +10,8 @@ export class Game {
   constructor(data, { seed = Math.floor(Math.random() * 4294967296), saved = null, ilha = null } = {}) {
     this.data = data;
     this.ilha = new Island(data.island?.day ?? 1, saved?.ilha ?? ilha);
+    this.items = new Set(saved?.items);       // o que Nilo carrega no bolso
+    this.choices = saved?.choices ?? {};      // escolhas que alguém vai lembrar
     this.pairs = saved?.pairs ?? []; // comparações feitas: { a, b, kind }
     this.cleared = saved?.cleared ?? []; // o lagarto já fugiu das mãos destas pessoas
     if (saved) {
@@ -51,7 +53,7 @@ export class Game {
       state: { ...this.state, dialogue: null }, day: this.day, log: this.log, done: [...this.done],
       seenLeads: [...this.seenLeads], knownAt: [...this.knownAt], sinceClue: this.sinceClue, sunset: this.sunset, signs: this.signs,
       outs: this.outs, accused: this.accused, told: [...this.told],
-      ilha: this.ilha.save(), pairs: this.pairs, cleared: this.cleared,
+      ilha: this.ilha.save(), pairs: this.pairs, cleared: this.cleared, items: [...this.items], choices: this.choices,
     };
   }
 
@@ -152,6 +154,27 @@ export class Game {
     // Ao examinar, o motor já entregou todas as pistas: elas aparecem na última fala.
     const last = this.open.index === interaction.lines.length - 1;
     return { ...line, clues: type !== 'examine' || last ? this.noteClues() : [], last };
+  }
+
+  // Bolso e escolhas ------------------------------------------------------
+  take(item) {
+    this.items.add(item);
+    if (!this.state.markers.includes(`tem-${item}`)) this.state = { ...this.state, markers: [...this.state.markers, `tem-${item}`] };
+  }
+  drop(item) { this.items.delete(item); this.state = { ...this.state, markers: this.state.markers.filter(m => m !== `tem-${item}`) }; }
+  // Mexer na rede de Celina adianta uma pista, e Rosa percebe.
+  choose(key, value) {
+    this.choices[key] = value;
+    if (key !== 'rede' || value !== 'mexeu') return [];
+    this.state = { ...this.state, knownEvidence: [...new Set([...this.state.knownEvidence, 'm-lenco'])] };
+    this.sinceClue = 0;
+    return this.noteClues();
+  }
+  // Coisas à vista: as que dá para examinar e as que ainda pedem um objeto.
+  things() {
+    const open = new Set(availableActions(this.data, { ...this.state, dialogue: null }).map(a => a.interactionId));
+    return this.data.interactions.filter(i => i.point && !this.done.has(i.id) && (open.has(i.id) || (i.needs && !this.items.has(i.needs))))
+      .map(i => ({ id: i.id, title: i.title, place: i.point.label, needs: i.needs && !this.items.has(i.needs) ? i.needs : null }));
   }
 
   lizardOut() { return !this.over && this.day.caterpillar !== 'held' && canTakeCaterpillar(this.data, this.state.knownEvidence); }

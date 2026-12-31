@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Freyja 3D · teste no navegador</title>
-<meta name="claude:search" content="Jogo 3D de investigação para jogar no navegador do celular ou do computador. A pessoa anda com Nilo por uma ilha low poly com casas de telhado vermelho, conversa com moradores, examina lugares, pega um lagarto rosa e o entrega a quem mudou, antes do pôr do sol. Tem três dias. Parece uma aventura narrativa em terceira pessoa com pixels visíveis.">
+<meta name="claude:search" content="Jogo 3D de investigação para jogar no navegador do celular ou do computador. A pessoa anda com Nilo por uma ilha low poly com casas de telhado vermelho, conversa com moradores, pega e vira objetos na mão, conserta uma rede, encaixa uma laje quebrada, atrai um lagarto rosa com fruta e o entrega a quem mudou, antes do pôr do sol. Tem três dias. Parece uma aventura narrativa em terceira pessoa com pixels visíveis.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#232547">
 <link rel="icon" href="data:,">
@@ -20,6 +20,7 @@
   <canvas id="map" width="96" height="76" role="button" tabindex="0" aria-label="Abrir mapa"></canvas>
   <button id="book">Caderno<i id="fresh" hidden></i></button>
   <button id="sound" aria-pressed="true">Som</button>
+  <div id="bag"></div>
   <button id="act" hidden></button>
   <div id="stick" aria-hidden="true"><i></i></div>
 </div>
@@ -32,6 +33,11 @@
 <section id="talk" hidden aria-live="polite">
   <header><h2 id="who"></h2><button class="close" id="leave" aria-label="Fechar">×</button></header>
   <div id="say"></div>
+</section>
+<section id="hands" hidden>
+  <header><h2 id="hands-title"></h2><button class="close" id="hands-close" aria-label="Fechar">×</button></header>
+  <div id="hands-stage"></div>
+  <div id="hands-say" aria-live="polite"></div>
 </section>
 <section id="sheet" hidden role="dialog" aria-modal="true"></section>
 
