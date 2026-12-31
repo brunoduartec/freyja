@@ -10,6 +10,12 @@ Base `1db86187`, Editor 6000.3.25f1 no Linux. Partida iniciada pelo título com 
 | Tempestade | Falha visual | Surgiram blocos pretos sobre o barco e o remo. A cena prosseguiu. [Captura](dia-1/03-tempestade.png) |
 | Chegada | Passou | Os dois vultos apareceram no cais. O grupo entrou na cabine e desembarcou antes do galo. [Convés](dia-1/04-chegada.png) · [Cabine](dia-1/05-cabine.png) · [Cais](dia-1/06-desembarque.png) |
 | Resgate de Breno | Passou | A corda escapou, usei H para pedir ajuda e alternei segurar e soltar E conforme os avisos. Artur contou 32 e depois 33. [32](dia-1/07-contagem.png) · [Corda](dia-1/08-resgate.png) · [33](dia-1/09-breno.png) |
+| Caderno e registro de Ivo | Passou | Tab abriu os registros do cais. Examinei o aviso com E. [Caderno](dia-1/10-caderno.png) · [Aviso](dia-1/11-aviso.png) |
+| Investigação com Nuno | Passou | Nuno explicou a marca no aviso. O caderno registrou o depoimento e o jogo ofereceu seguir até Luana ou procurar Rosa e Caio. Apareceu “Partida salva”. [Conversa](dia-1/12-nuno.png) · [Objetivo](dia-1/13-objetivo.png) |
+
+O objetivo dizia “Armazém do cais” e o lugar se identificava como “Galpão do cais”. Examinar o aviso ali fez a missão avançar. Até essa escolha, não vi instrução explícita para ler a folha de Artur. O aviso que li era o de embarque de Ivo.
+
+A sessão ficou aberta durante uma interrupção e o relógio do jogo avançou até o encerramento da campanha. A parte sem controle do jogador fica fora da validação.
 
 ## Retomada automática
 
