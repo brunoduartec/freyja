@@ -59,3 +59,9 @@ No Armazém, [E ofereceu a comparação](dia-1/38-comparar.png). A [contagem](di
 5. Os blocos pretos na tempestade encobrem parte da ação do remo. A causa visual ainda precisa de diagnóstico.
 
 Essas sugestões não alteraram falas, ritmo ou dificuldade. A corda foi recuperável com a ajuda oferecida em tela. Não há base para julgar os demais desafios neste trecho.
+
+## Mina até a interrupção
+
+Encontrei a Ruína dos mineiros, recolhi o pé de cabra e [examinei a bancada](dia-1/43-bancada.png). A bancada informou que alguém levou o chapéu do prego marcado “planta”. Na entrada da mina, [soltei as tábuas com E](dia-1/44-tabuas.png). O jogo confirmou a abertura e deixou Lara e Breno do lado de fora. Entrei e [caminhei pela galeria escura](dia-1/45-mina.png). Um pilar encobriu Nilo em alguns pontos.
+
+Junto aos carrinhos, a interação com uma alavanca informou que Nilo não a puxaria sem uma planta. A interrupção do acesso aos controles deixou a sessão avançar sozinha até o fim do terceiro dia. Esse trecho não foi jogado nem validado. Permanecem sem teste o chapéu e a planta, acender a luz, encontrar Joaquim e os dois desfechos pedidos para o Dia 1.
