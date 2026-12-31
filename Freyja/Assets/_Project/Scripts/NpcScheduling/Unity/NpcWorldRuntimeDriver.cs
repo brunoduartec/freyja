@@ -84,6 +84,15 @@ namespace Freyja.NpcScheduling.Unity
             RefreshContext();
         }
 
+        // A campanha pode retirar um morador antes da primeira validação ou com a rotina em curso.
+        internal void Unregister(NpcActivityController host)
+        {
+            if (host == null || hosts == null) return;
+            hosts = Array.FindAll(hosts, candidate => candidate != host);
+            activeHosts.Remove(host);
+            resumeAfterCleanup.Remove(host);
+        }
+
         internal void Capture(out int day, List<string> flags)
         {
             day = currentTime?.AbsoluteDay ?? 1;

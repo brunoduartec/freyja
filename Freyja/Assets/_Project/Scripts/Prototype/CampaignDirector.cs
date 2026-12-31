@@ -284,7 +284,12 @@ namespace Freyja.Prototype
             if (model == null) return false;
             var routine = model.GetComponentInParent<NpcActivityController>();
             GameObject body = routine != null ? routine.gameObject : model.gameObject;
-            if (routine != null) routine.CancelExternal("campaign");
+            if (routine != null)
+            {
+                routine.CancelExternal("campaign");
+                var calendar = FindFirstObjectByType<NpcWorldRuntimeDriver>();
+                if (calendar != null) calendar.Unregister(routine);
+            }
             body.SetActive(false);
             return true;
         }

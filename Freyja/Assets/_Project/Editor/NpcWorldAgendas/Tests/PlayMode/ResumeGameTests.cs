@@ -29,7 +29,9 @@ namespace Freyja.NpcWorldAgendas.Tests
             "\"Yaw\":90,\"Trail\":[],\"Played\":[\"hoje_2\",\"morte_1\",\"M05_TrintaEUm\"],\"Spent\":[],\"Opened\":[],\"Left\":[],\"Events\":[],\"Dead\":[\"Raul Marçal\"]," +
             "\"Victim\":\"\",\"SunSeen\":true,\"LizardMoved\":true,\"LizardHome\":{\"x\":411.6,\"y\":10.3,\"z\":12.6}," +
             "\"Notebook\":[{\"Id\":\"E01\",\"Source\":\"Aviso de embarque\",\"Location\":\"Galpão do cais\",\"Content\":\"A passagem de Ivo.\",\"Time\":\"Dia 1 · 08:10\",\"Testimony\":false}]," +
-            "\"Leads\":[{\"Scene\":\"campanha\",\"Text\":\"O lagarto foi visto perto da cisterna.\"}]," +
+            "\"Leads\":[{\"Scene\":\"campanha\",\"Text\":\"O lagarto foi visto perto da cisterna.\"}," +
+            // StepMission.Quadrada em Facts já abriu a orientação para o degrau.
+            "{\"Scene\":\"M01_Degrau\",\"Text\":\"Buscar a cunha de Ivo com Mauro, na horta, ou na mesa da casa dele.\"}]," +
             "\"Faces\":[{\"Name\":\"Nuno Pires\",\"Place\":\"Cais\",\"Landmark\":\"Cais\",\"Time\":\"Dia 1 · 08:30\"}]," +
             "\"Asked\":[\"Nuno Pires|Quando sai o próximo barco?|0\"],\"NamedPlaces\":[\"Largo\"],\"VisitedPlaces\":[\"Largo\"]," +
             "\"Hypothesis\":\"Luana não dorme.\",\"Pinned\":\"E01\",\"DrawingDay\":-1,\"MissionStarted\":true," +
@@ -91,7 +93,12 @@ namespace Freyja.NpcWorldAgendas.Tests
             Assert.That(Read<string>(now, "Pinned"), Is.EqualTo("E01"));
             Assert.That(Read<bool>(now, "LizardMoved"), Is.True);
 
-            Assert.That(GameObject.Find(Residents + "Raul Marçal"), Is.Null, "quem morreu não volta");
+            // A busca por caminho também encontra filhos inativos. A campanha mantém o modelo na cena.
+            var residents = GameObject.Find(Residents.TrimEnd('/')).transform;
+            var absent = residents.Find("Raul Marçal");
+            Assert.That(absent, Is.Not.Null, "o modelo continua na cena");
+            Assert.That(absent.gameObject.activeSelf, Is.False, "quem morreu não volta");
+            Assert.That(absent.gameObject.activeInHierarchy, Is.False);
             foreach (string friend in new[] { "Amiga de coral", "Amigo de verde" })
             {
                 GameObject body = GameObject.Find(Residents + friend);
