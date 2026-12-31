@@ -144,7 +144,7 @@ summary { min-height:44px; padding:10px 0; color:var(--sun); cursor:pointer; }
 @media (max-height:480px) { #sheet .top { flex-wrap:nowrap; gap:12px; padding-block:8px; } .tabs { flex:1; margin:0; } #sheet .top .close { order:2; } .foot { display:block; padding-block:6px 10px; } .foot .pair { max-width:460px; } }
 
 /* Fazer com as mãos */
-#bag { left:10px; top:84px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+#bag { left:10px; top:102px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
 #bag button { padding:4px 12px; background:var(--cream); color:var(--ink); font-size:15px; font-weight:700; }
 #hands { position:fixed; inset:0; display:grid; grid-template-rows:auto 1fr auto; pointer-events:none; }
 #hands > * { pointer-events:auto; }
@@ -173,3 +173,16 @@ summary { min-height:44px; padding:10px 0; color:var(--sun); cursor:pointer; }
 #hands.solid { background:#1c1d3a; }
 #hands-say { min-height:104px; }
 #hands-say .soft + .soft { margin-top:9px; }
+
+/* Dentro de casa */
+.pen { fill:#2c2550; font:600 30px Alegreya, Georgia, serif; }
+.sheet-bit { fill:#f0e0bd; stroke:#b79c6c; stroke-width:1.5; }
+.scratch { stroke:#2c2550; stroke-width:3; }
+.thin { stroke-width:2.6; fill:none; }
+.node { fill:#efe2bd; }
+.row-net { transition:opacity .35s; }
+.row-net.gone { opacity:0; }
+.row-net.again .cord { stroke:#c9b083; }
+.stain { fill:#8c2f36; }
+.stain { opacity:0; transition:opacity .5s; }
+.stain.seen { opacity:1; }

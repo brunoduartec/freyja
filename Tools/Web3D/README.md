@@ -10,5 +10,6 @@ Versão simples da ilha para testar os Dias 1 a 3 no celular, com os personagens
 - Propostas de 30/12, só aqui: desconfiar no caderno com duas pistas sem explicação (`Game.accuse`), avisos de Lara e Breno (`Game.nudge`) e suspeitos que saem sozinhos duas vezes por dia e podem ser seguidos de longe, sem gastar luz (`src/outing.mjs`).
 - Caderno de quatro páginas (proposta de 31/12, só aqui): Hoje, Pessoas, Ilha e Mapa. As perguntas da ilha, as lacunas e as falas de Joaquim ficam em `src/ilha.mjs` e atravessam os três dias. O caderno anota a desconfiança sem confirmar o culpado, e a entrega aceita até duas pistas.
 - Fazer com as mãos (proposta de 31/12, só aqui): `src/hands.mjs` tem os objetos que giram, a rede de Rosa e a laje da cisterna. O lagarto só vem com fruta no chão e distância. Mexer ou não na rede de Celina muda a manhã do Dia 2.
+- Casa de Artur e Rosa (spec 256, etapa 1, Dia 1): `src/casa.mjs` tem os seis objetos, as falas e a regra "a mão do possuído repete"; `src/interior.mjs` tem os dois cômodos. O tempo de Artur corre enquanto Nilo anda e para com o objeto na mão. `Game.morning` e `Game.focus` limitam os lugares marcados: um de manhã, até três depois.
 - Planta da ilha, postos e colisões: `src/layout.mjs`. Não é o terreno de `Ilha_Principal`.
 - `vendor/` traz three.js 0.180.0 (MIT).

@@ -23,19 +23,19 @@ const FILES = {
   rosa: {
     slots: [
       ['s-rosa-1', 'i-rosa-1', 'Observar Rosa com as redes', { characterId: 'rosa' }],
-      ['s-rosa-2', 'i-rosa-2', 'Olhar a mesa da casa', { place: 'Casa dos Marçal (B1)' }],
+      ['s-rosa-2', 'i-rosa-2', 'Puxar o fio solto da rede', { place: 'Casa dos Marçal (B1)' }],
       ['s-rosa-3', 'i-rosa-3', 'Perguntar a Caio sobre a mãe', { characterId: 'caio' }],
       ['s-rosa-4', 'i-rosa-4', 'Perguntar a Artur sobre Rosa', { characterId: 'artur' }],
     ],
     guilty: [
       { t: 'O nó que Rosa desfaz', d: 'Rosa dá um nó com uma das mãos e o desfaz com a outra, sem notar. Está educada demais.', l: [['Rosa', 'Pode se sentar onde preferir. Obrigada pela visita.'], [O, 'Ela remenda sem olhar. O nó que a mão direita faz, a esquerda desfaz. Um prato esfria ao lado, e ela não me oferece.']] },
-      { t: 'Pratos virados para baixo', d: 'Na casa de Rosa, os pratos estão virados para baixo e a comida é de anteontem.', l: [[O, 'A mesa está posta para quatro, com todos os pratos virados para baixo. A panela tem comida de anteontem.'], [O, 'Rosa nunca deixou um prato vazio nesta casa.']] },
+      { t: 'A rede que não avança', d: 'Na rede de Rosa, cada nó foi feito, desfeito e feito de novo no mesmo lugar. A noite inteira, e nenhuma carreira a mais.', l: [[O, 'Cada nó foi feito, desfeito e feito de novo. O fio está gasto sempre no mesmo ponto.'], [O, 'É trabalho de uma noite inteira, e a rede não tem uma carreira a mais.']] },
       { t: 'Caio e o “moço”', d: 'Caio conta que a mãe serviu café e o chamou de moço.', l: [['Caio', 'Ela me serviu café e falou “de nada, moço”. Moço, cara! Eu ri. Quer dizer, ela tava brincando.'], ['Caio', 'Ela não riu. Ficou esperando eu ir embora.']] },
       { t: 'Artur e a agulha de Rosa', d: 'Artur conta que Rosa deixou levarem a agulha dela sem reclamar.', l: [['Artur', 'Sete e dez, o Raul levou a agulha dela. A agulha da Rosa. Sabe o que ela disse? “Fique à vontade.”'], ['Artur', 'Vinte e tantos anos com ela, visitante. Nem o padre leva aquela agulha.']] },
     ],
     clear: [
       { t: 'Sangue na manga de Rosa', d: 'Rosa esconde as mãos embaixo da rede, e há sangue seco na manga dela.', l: [['Rosa', 'Não encosta. Hoje não. Tem peixe pra limpar, se quer ser útil, criatura.'], [O, 'Ela enfia as mãos embaixo da rede quando chego. Na manga há sangue seco.']] },
-      { explains: true, t: 'Agulha e pano na pia', d: 'Na casa de Rosa há uma agulha de rede suja e um pano de curativo. A mesa está posta como sempre.', l: [[O, 'Na pia, uma agulha de rede e um pano rasgado em tiras, com sangue de um corte pequeno.'], [O, 'A mesa está posta para quatro, com pão coberto e um prato a mais para visita.']] },
+      { explains: true, t: 'Sangue na carreira nova', d: 'O fio da rede de Rosa acaba numa mancha de sangue pequena. Ela se cortou ali, remendando no escuro, e terminou a carreira mesmo assim.', l: [[O, 'O fio para numa mancha de sangue seco, pequena. A agulha escapou bem aqui, no escuro.'], [O, 'Depois da mancha os nós seguem tortos, mas seguem. Ela terminou a carreira.']] },
       { explains: true, t: 'Caio e o corte da mãe', d: 'Caio conta que a mãe cortou a mão de madrugada, remendando rede no escuro.', l: [['Caio', 'Ela cortou a mão remendando no escuro, cara. Depois do grito ela não deixou acender a luz.'], ['Caio', 'Mandou eu não contar. Eu falei “deixa comigo”. Quer dizer… Você não ouviu isso de mim.']] },
       { t: 'Artur e os gritos de Rosa', d: 'Artur diz que Rosa xingou a casa inteira desde cedo.', l: [['Artur', 'Xingou a mim, ao Raul e ao peixe. Nessa ordem. Às seis e vinte. Por que a pergunta?']] },
     ],

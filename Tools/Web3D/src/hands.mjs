@@ -13,7 +13,10 @@ export const THINGS = {
     'i-e07': { kind: 'photo', back: ['Todos os que', 'dividiam', 'a água.', '', '     Amélia'], spots: [[-.36, -.06, F], [0, .05, B]] },
     'i-e08': { kind: 'slab', spots: [[.05, .16, F], [-.2, -.22, B]], take: 'laje' },
     'i-e10': { kind: 'net', tag: ['Celina', '16'], spots: [[.3, -.1, F], [.3, -.1, B]], choice: 'rede' },
-    'i-e11': paper(['hoje', '', 'em terra:', '33', '', 'Raul', 'Lídia', 'Marina'], [[0, .2, F], [-.1, -.2, F]], { torn: true }),
+    'i-e11': paper(['', '', '', ''], [], { torn: true }),
+    'i-rosa-2': { kind: 'net', spots: [] },
+    'c-ver-relogio': { kind: 'clock', spots: [[0, 0, F]] },
+    'c-ver-bone': { kind: 'cap', spots: [[0, -.12, B]] },
     'i-e16': book(['barco   noite', 'Aurora  a bordo', 'S. Pedro a bordo'], ['em terra', '', '30', '30'], [[-.3, .1, F], [.3, -.05, F]]),
     'i-e20': { kind: 'rock', spots: [[0, .1, F], [.3, -.12, F]] },
     'i-nuno-2': paper(['Ivo,', '', 'eu queria', 'dizer que', '~~~~~~'], [[0, 0, F]], { crumpled: true }),
@@ -31,12 +34,15 @@ export const THINGS = {
   },
 };
 const ORDER = paper(['Recolher a', 'vasilha da casa', 'da água.', 'Fechar a levada', 'de baixo.', 'Não avisar', 'a moradora.'], [[0, .1, F], [0, 0, B]], { back: ['', 'Maura', '', '', '__________'], backStrike: 1 });
+const NEEDLE = { kind: 'needle', spots: [[0, .25, F], [0, -.42, B]], take: 'osso' };
 const TABLE = { kind: 'table', spots: [[0, 0, F], [.1, .02, B]] };
-export const thingFor = (day, id) => THINGS[day]?.[id] ?? { 'm-ordem': ORDER, 'm-mesa': TABLE }[id] ?? null;
+export const thingFor = (day, id) => THINGS[day]?.[id] ?? { 'm-ordem': ORDER, 'm-mesa': TABLE, 'm-agulha': NEEDLE }[id] ?? null;
 
 // Objetos que cabem no bolso.
 export const ITEMS = {
   laje: { name: 'Pedaço de laje', kind: 'slab', text: 'Uma ponta de pedra com «Recebido» e o fim de um nome. A borda quebrada quer encontrar a outra.' },
+  agulha: { name: 'Agulha de rede', kind: 'needle', wood: true, text: 'De madeira, gasta no meio. É a que Rosa procurava.' },
+  osso: { name: 'Agulha de osso', kind: 'needle', text: 'Osso polido, com um M no cabo. Inteira, sem uma lasca. Rosa deve saber de quem é.' },
   laranja: { name: 'Laranja', kind: 'orange', text: 'Madura. Tem cheiro forte. Alguém pequeno gosta de morder essas.' },
 };
 
@@ -123,6 +129,27 @@ export function build(spec) {
     const wood = '#8d6238', under = sheetOf(['Seixas  Marçal  Pires', 'Batista  Neves  Moura', '         Maura'], { w: 640, h: 320, size: 54, tone: '#a87a49' });
     add(panel(1.2, .6, .05, sheetOf([''], { w: 640, h: 320, tone: wood }), under, '#6d4826'));
     for (const [x, y] of [[-.53, .24], [.53, .24], [-.53, -.24], [.53, -.24]]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, .34), flat(null, '#6d4826')); leg.position.set(x, y, -.19); add(leg); }
+  } else if (kind === 'needle') {
+    const bone = new THREE.MeshLambertMaterial({ color: spec.wood ? '#9a6b3f' : '#f1e8d0', flatShading: true });
+    const shape = new THREE.Shape([[-.11, -.55], [.11, -.55], [.13, .3], [0, .62], [-.13, .3]].map(p => new THREE.Vector2(...p))), gap = new THREE.Path([[-.07, .28], [.07, .28], [.06, -.05], [-.06, -.05]].map(p => new THREE.Vector2(...p)));
+    shape.holes.push(gap);
+    const body = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: .05, bevelEnabled: false }), bone); body.position.z = -.025; add(body);
+    const tongue = new THREE.Mesh(new THREE.BoxGeometry(.035, .26, .04), bone); tongue.position.y = .07; add(tongue);
+    if (!spec.wood) for (const [x, y, h, t] of [[-.05, -.42, .13, 0], [.05, -.42, .13, 0], [-.025, -.4, .08, .5], [.025, -.4, .08, -.5]]) { const cut = new THREE.Mesh(new THREE.BoxGeometry(.016, h, .012), new THREE.MeshBasicMaterial({ color: '#5a3f2c' })); cut.position.set(x, y, -.03); cut.rotation.z = t; add(cut); }
+  } else if (kind === 'tin') {
+    const tin = add(new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .5, 10), new THREE.MeshLambertMaterial({ color: '#b5483e', flatShading: true }))); tin.position.y = .2;
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(.37, .37, .1, 10), new THREE.MeshLambertMaterial({ color: '#d8a84a', flatShading: true })); lid.position.y = .48; add(lid);
+  } else if (kind === 'clock') {
+    const rim = add(new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .12, 14), new THREE.MeshLambertMaterial({ color: '#6d4a30', flatShading: true }))); rim.rotation.x = Math.PI / 2;
+    const dial = new THREE.Mesh(new THREE.CircleGeometry(.35, 14), new THREE.MeshLambertMaterial({ color: '#f0e0bd' })); dial.position.z = .065; add(dial);
+    const ink = new THREE.MeshBasicMaterial({ color: '#2c2550' });
+    for (let i = 0; i < 12; i++) { const tick = new THREE.Mesh(new THREE.BoxGeometry(.02, .06, .01), ink), a = i * Math.PI / 6; tick.position.set(Math.sin(a) * .29, Math.cos(a) * .29, .07); tick.rotation.z = -a; add(tick); }
+    for (const [l, a] of [[.17, -1.9], [.26, .7]]) { const hand = new THREE.Mesh(new THREE.BoxGeometry(.03, l, .012), ink); hand.position.set(Math.sin(a) * l / 2, Math.cos(a) * l / 2, .08); hand.rotation.z = -a; add(hand); }
+  } else if (kind === 'cap') {
+    const cloth = new THREE.MeshLambertMaterial({ color: '#33507a', flatShading: true, side: THREE.DoubleSide });
+    const top = new THREE.Mesh(new THREE.SphereGeometry(.38, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2), cloth); top.rotation.x = Math.PI / 2; add(top);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(.36, .36, .04, 12, 1, false, -Math.PI / 2, Math.PI), cloth); brim.rotation.x = Math.PI / 2; brim.position.set(0, -.18, .02); brim.scale.set(.95, 1, 1.1); add(brim);
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(.36, .15), new THREE.MeshLambertMaterial({ map: sheetOf(['Caio, cais'], { w: 384, h: 160, size: 80 }) })); label.position.set(0, -.12, -.01); label.rotation.y = Math.PI; add(label);
   } else if (kind === 'orange') {
     add(new THREE.Mesh(new THREE.IcosahedronGeometry(.36, 2), new THREE.MeshLambertMaterial({ color: '#f58a2c', flatShading: true })));
     const leaf = new THREE.Mesh(new THREE.ConeGeometry(.09, .3, 4), new THREE.MeshLambertMaterial({ color: '#4e8a3a' })); leaf.position.set(.08, .4, 0); leaf.rotation.z = -1; add(leaf);
@@ -223,5 +250,79 @@ export function fitStone(progress, done) {
     else { x = Math.max(-120, Math.min(140, x)); y = Math.max(-60, Math.min(230, y)); }
     place();
   });
+  return root;
+}
+
+// Juntar as tiras: arrastar cada uma para o lado até a frase aparecer. A ordem inicial nunca é a certa.
+export function joinStrips(lines, strike, progress, done) {
+  const root = svg('svg', { viewBox: '0 0 320 380', class: 'craft', role: 'img', 'aria-label': 'Folha rasgada em cinco tiras. Arraste cada tira para o lado até a folha fazer sentido.' });
+  const count = 5, w = 54, gap = 4, h = 300, top = 36, left = (320 - count * (w + gap) + gap) / 2, step = Math.min(44, (h - 40) / lines.length);
+  const order = [3, 0, 4, 2, 1], strips = [], slot = i => left + i * (w + gap), tilt = [2, -2.5, 1.5, -1, 2.5];
+  const place = (n, x) => strips[n].setAttribute('transform', `translate(${x} ${top}) rotate(${over ? 0 : tilt[n]} ${w / 2} ${h / 2})`);
+  let over = false, from = null;
+  for (let n = 0; n < count; n++) {
+    const id = `tira-${n}`, text = svg('g', { 'clip-path': `url(#${id})` });
+    lines.forEach((line, i) => {
+      const y = 34 + i * step + step / 2, t = svg('text', { x: -n * w + 14, y, class: 'pen', textLength: line ? Math.min(244, line.length * 20.5) : 0, lengthAdjust: 'spacingAndGlyphs' });
+      t.textContent = line; text.append(t);
+      if (i === strike) for (const d of [-9, -5, -1]) text.append(svg('line', { x1: -n * w + 14, x2: -n * w + 254, y1: y + d, y2: y + d - 3, class: 'scratch' }));
+    });
+    const edge = `0,0 ${w},0 ${w - 2},60 ${w + 1},130 ${w - 2},210 ${w},${h} 0,${h} 2,220 -1,140 2,70`;
+    strips.push(svg('g', { class: 'move' }, svg('clipPath', { id }, svg('polygon', { points: edge })), svg('polygon', { points: edge, class: 'sheet-bit' }), text));
+    root.append(strips[n]);
+  }
+  order.forEach((n, i) => place(n, slot(i)));
+  strips.forEach((strip, n) => {
+    strip.addEventListener('pointerdown', e => { if (over || from) return; root.append(strip); strip.setPointerCapture(e.pointerId); from = { x: at(root, e)[0], was: slot(order.indexOf(n)), id: e.pointerId }; e.preventDefault(); });
+    strip.addEventListener('pointermove', e => {
+      if (from?.id !== e.pointerId) return;
+      const x = from.was + at(root, e)[0] - from.x, to = Math.max(0, Math.min(count - 1, Math.round((x - left) / (w + gap)))), now = order.indexOf(n);
+      if (to !== now) { order.splice(now, 1); order.splice(to, 0, n); order.forEach((m, i) => { if (m !== n) place(m, slot(i)); }); }
+      place(n, x);
+    });
+    const drop = e => {
+      if (from?.id !== e.pointerId) return;
+      from = null;
+      over = order.every((m, i) => m === i);
+      order.forEach((m, i) => place(m, over ? left + (gap * 2) + i * w : slot(i)));
+      if (over) done(); else progress();
+    };
+    strip.addEventListener('pointerup', drop); strip.addEventListener('pointercancel', drop);
+  });
+  return root;
+}
+
+// Puxar o fio: cada puxão solta uma carreira. Na rede do possuído, ela se fecha de novo no mesmo lugar.
+export function pullThread(repeats, progress, done) {
+  const root = svg('svg', { viewBox: '0 0 320 380', class: 'craft', role: 'img', 'aria-label': 'Rede com um fio solto. Puxe o fio para baixo, várias vezes.' });
+  const rows = [], total = 4;
+  for (let r = 0; r < 7; r++) {
+    const y = 28 + r * 30, g = svg('g', { class: 'row-net' });
+    for (let c = 0; c < 9; c++) { const x = 24 + c * 32 + (r % 2 ? 16 : 0); g.append(svg('path', { d: `M${x} ${y} l16 30 l16 -30`, class: 'cord thin' }), svg('circle', { cx: x + 16, cy: y + 30, r: 3.4, class: 'node' })); }
+    root.append(g); rows.push(g);
+  }
+  const stain = svg('ellipse', { cx: 204, cy: 122, rx: 21, ry: 12, class: 'stain' });
+  if (!repeats) root.prepend(stain);
+  const rest = [160, 262], cord = svg('path', { class: 'cord loose', fill: 'none' }), dot = svg('circle', { r: 11, class: 'end' }), grab = svg('circle', { r: 34, class: 'grab' });
+  root.append(cord, dot, grab);
+  let pulls = 0, from = null, over = false;
+  const move = (x, y) => { cord.setAttribute('d', `M${repeats ? 160 : 160 + pulls * 11} ${repeats ? 238 : 238 - pulls * 30} Q ${x - 18} ${(y + 220) / 2} ${x} ${y}`); for (const n of [dot, grab]) { n.setAttribute('cx', x); n.setAttribute('cy', y); } };
+  move(...rest);
+  grab.addEventListener('pointerdown', e => { if (over) return; grab.setPointerCapture(e.pointerId); from = { p: at(root, e), id: e.pointerId, spent: false }; e.preventDefault(); });
+  grab.addEventListener('pointermove', e => {
+    if (from?.id !== e.pointerId || from.spent) return;
+    const p = at(root, e), y = Math.max(rest[1], Math.min(362, rest[1] + p[1] - from.p[1]));
+    move(Math.max(30, Math.min(290, rest[0] + p[0] - from.p[0])), y);
+    if (y < 338) return;
+    from.spent = true;
+    const row = rows[repeats ? 6 : 6 - pulls];
+    row.classList.add('gone');
+    if (repeats) setTimeout(() => { row.classList.remove('gone'); row.classList.add('again'); }, 420);
+    pulls += 1;
+    if (pulls > 2) stain.classList.add('seen');
+    if (pulls === total) { over = true; setTimeout(done, repeats ? 700 : 250); } else progress(pulls);
+    move(...rest);
+  });
+  for (const type of ['pointerup', 'pointercancel']) grab.addEventListener(type, e => { if (from?.id === e.pointerId) { from = null; if (!over) move(...rest); } });
   return root;
 }

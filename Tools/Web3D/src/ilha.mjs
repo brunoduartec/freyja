@@ -37,6 +37,8 @@ const FILED = { 1: { celina: ['e04', 'e09', 'e10', 'e16', 'e17', 'e26'], maura: 
 const OWN = {
   'm-barco': ['celina', ['mulher'], 'A mulher do barco', 'Na manhã em que Celina se foi, um barco encostou antes de clarear e uma mulher pediu socorro. Só depois o galo cantou.', 'rosa'],
   'm-lenco': ['celina', ['mulher'], 'Um lenço de fora', 'Dobrado dentro da rede de Celina há um lenço que ninguém daqui usa, duro de sal. Veio num barco.', null, 'Casa dos Marçal (B1)'],
+  'm-agulha': ['maura', [], 'Uma agulha de osso', 'Numa lata da cozinha dos Marçal há uma agulha de rede feita de osso, inteira e bem polida, com um M gravado no cabo. Ninguém nesta casa tem nome com M.', null, 'Casa dos Marçal (B1)'],
+  'm-presente': ['maura', ['maura', 'rede'], 'O presente de Maura', 'Maura fez a agulha de osso para Celina aprender o primeiro nó. Rosa a guarda numa lata e não conta a ninguém.', 'rosa'],
   'm-laje': ['maura', ['maura', 'agua'], 'A laje inteira', 'As duas metades se encaixam: «Recebido da casa de Maura». A laje cobria a cisterna. A água da vila vinha da casa dela.', null, 'Cisterna'],
   'm-celina': ['celina', ['rede', 'n30', 'n31', 'mulher', 'amanhecer'], 'A manhã de Celina', 'Contaram trinta e um em terra. Antes do sol, uma mulher desceu de um barco pedindo socorro. O galo só avisou que clareava.', 'joaquim'],
   'm-maura': ['maura', ['maura', 'agua', 'semente'], 'O balde de Maura', 'Maura repartia a água quando o poço baixava e ensinou a guardar semente. Depois deixaram de chamá-la.', 'joaquim'],
@@ -75,6 +77,9 @@ const LATER = [
     say('Joaquim', 'Ensinou a guardar semente para a seca. Depois deixaram de chamar. Essa parte ninguém conta.', 'm-maura')] },
 ];
 const PLACED = {
+  'm-agulha': { title: 'Abrir a lata da prateleira', days: [1], lines: [
+    say('Observação', 'Entre botões e anzóis, uma agulha de rede feita de osso. Nenhum risco, nenhuma lasca: alguém fez isto com calma.'),
+    say('Observação', 'No cabo há um M gravado. Artur, Rosa, Caio. Nenhum nome desta casa começa com M.', 'm-agulha')] },
   // needs: só dá para fazer com esse objeto no bolso. O lugar mostra que falta algo.
   'm-laje': { title: 'Encaixar a laje quebrada', days: [1], needs: 'laje', lines: [
     say('Observação', 'A pedra fecha sem folga: «Recebido da casa de Maura».'),
@@ -101,7 +106,7 @@ export function dressIsland(data, day, joaquim) {
   }
   for (const [name, ids] of Object.entries(ABOUT[day])) for (const id of ids) { const e = data.evidence.find(x => x.id === id); e.about ??= name; }
   for (const [id, [, , title, description, person, place]] of Object.entries(OWN)) {
-    if (['m-barco', 'm-lenco', 'm-laje'].includes(id) && day > 1) continue; // só existem no Dia 1
+    if (['m-barco', 'm-lenco', 'm-laje', 'm-agulha', 'm-presente'].includes(id) && day > 1) continue; // só existem no Dia 1
     data.evidence.push({ id, origin_id: `o-${id}`, title, description, nature: person ? 'testimony' : 'observation', claimIds: [],
       source: person ? { kind: 'person', id: person, label: { rosa: 'Rosa Marçal', joaquim: 'Joaquim Neves' }[person] } : { kind: 'place', id: place, label: place } });
   }

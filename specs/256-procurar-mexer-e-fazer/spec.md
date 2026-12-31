@@ -1,6 +1,6 @@
 # 256 · Procurar, mexer e fazer
 
-*31/12/2026 · Proposta, aguardando aprovação para implementar. Pedidos do Bruno: "transformar o jogo trazendo mais essa ideia que o life is strange trás de pesquisar por items e fazer coisas além de so falar" e "como guiar o jogador pra não ficar muito perdido". Análise e fontes: [documento](https://claude.ai/artifact/KR5tjKT9h5S66LcjJBtnkL).*
+*31/12/2026 · Etapa 1 aprovada ("Pode seguir") e feita no 3D do navegador, aguardando avaliação do Bruno. Etapas 2 a 5 esperam essa avaliação. Pedidos do Bruno: "transformar o jogo trazendo mais essa ideia que o life is strange trás de pesquisar por items e fazer coisas além de so falar" e "como guiar o jogador pra não ficar muito perdido". Análise e fontes: [documento](https://claude.ai/artifact/KR5tjKT9h5S66LcjJBtnkL).*
 
 Nilo descobre com as mãos e conversa para entender o que achou. Hoje, 18 dos 23 registros que provam quem está possuído vêm de conversa, e as missões têm ação que quase nunca ajuda a investigar (leitura do código, sem jogar).
 
